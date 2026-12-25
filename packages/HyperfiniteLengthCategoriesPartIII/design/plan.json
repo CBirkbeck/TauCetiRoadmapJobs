@@ -1,0 +1,1130 @@
+{
+ "roadmap": "HyperfiniteLengthCategoriesPartIII",
+ "title": "Hyperfinite length categories, part III",
+ "parent": "HyperfiniteLengthCategories",
+ "summary": "Supplier roadmap for ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness, reached through HyperfiniteLengthCategoriesPartIV–PartVI. It states the axioms of a length category at a scale G (wires, arrows, pins at every precision, zones with lengths in R_G, detection, rank–nullity, lifting and tuples over internal index types) and derives the modular lattice of zones with leakage, objects as subquotients, additive relations and maps with rank–nullity on every subobject, isomorphisms, quotients, hyperfinite products, sums, joins and meets, the dimension of a hyperfinite product as a residue sum, telescoping, triangular rank and iterated composites; and the general form of Layers 2–3 for algebraic length categories with values in an ordered abelian group.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Relative ranks in an ordered abelian group",
+   "targets": [
+    {
+     "id": "0.21",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.relativeRank_laws_ordered",
+     "statement": "For a function val : L → Γ on a lattice L with values in a linearly ordered abelian group Γ, the identities and inequalities of ContinuousRankLatticesAndFiltrationsPartIII §§2.1, 2.2(a)–(f), (h), (i), 2.3, 3.1(a)–(b) and 3.2 hold with rel and rd in Γ and 2·x = x + x: in 2.2(b) rd ≥ 0, rd(a, a) = 0, symmetry and the triangle inequality; in 2.2(e) the inequality; in 2.2(f) the three inequalities |val a − val b| ≤ rd(a, b), rd(u ⊓ a, u ⊓ b) ≤ rd(a, b), rd(u ⊔ a, u ⊔ b) ≤ rd(a, b); in 2.2(h) val′ in the same Γ; in 2.2(i) k ∈ Γ; in 3.1(a)–(b) and 3.2 for val with (V1) and strictly increasing. Not covered: 2.2(g), the topological sentences of 2.2(e)–(f), 3.1(c), 3.3. Belongs with the Conventions of ContinuousRankLatticesAndFiltrationsPartIII.",
+     "hypotheses": [
+      "Γ a linearly ordered abelian group",
+      "L a lattice",
+      "(V1) and (V2), or (V1) and strict increase, as each clause assumes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here, as the reading in Γ of the Conventions of ContinuousRankLatticesAndFiltrationsPartIII; RC/HX/Leak.lean proves the consequences for zones"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.2",
+      "mathlib:Lattice",
+      "mathlib:LinearOrder",
+      "mathlib:IsOrderedAddMonoid",
+      "gap:relative-ranks-in-ordered-groups"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nonArchimedeanChain",
+       "kind": "computation",
+       "statement": "Γ = ℤ ×ₗ ℤ, chain 0 < a < b with val (0,0), (0,1), (1,0): rel(b, a) = (1, −1) > 0, rel(a, b) = 0, rd(0,a) + rd(a,b) = (1,0) = rd(0,b), and no n·(0,1) reaches (1,0)."
+      },
+      {
+       "name": "latticeBoundsAttained",
+       "kind": "computation",
+       "statement": "Subspaces of 𝔽₂², u = a = ℓ₁, b = ℓ₂: rd(ℓ₁,0) + rd(ℓ₁,𝔽₂²) = 1 + 1 ≤ 0 + 2, equality; each bound 1 ≤ 2 strict."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Precisions and signatures",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "HyperfiniteLengthCategoriesPartIII.Precision",
+     "statement": "(a) A precision s at G is a scale s.q ≤ G with a unit s.u ∈ R, s.u > 0 (default 1); ⊤ = (G, 1). x ∈ R vanishes at s iff val x ≺_(v(s.q)) val s.u, equivalently val(x/s.u) is s.q-tiny; x vanishes at ⊤ iff x = 0. (b) v(s.q) is G-moderate and every s.q-small type is G-small (cited from HyperfiniteLengthCategoriesPartII §§1.2(c)–(d), 4.12(a)). (c) A precision order on a partial order L: relations ⊆[s] with ⊆[⊤] = ≤, ≤ ⊆ ⊆[s], each ⊆[s] transitive; then ⊆[s] is a preorder composing with ≤ and ≡[s], ≡[s] an equivalence, ≡[⊤] equality.",
+     "hypotheses": [
+      "G a scale",
+      "R = R_G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Obs.lean (Obs, Obs.Vanish, Obs.vanish_iff, vanish_top, Obs.small); RC/HX/ObsOrder.lean (ObsOrder, LeAt, EqAt, LeAt.of_le, LeAt.trans)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "mathlib:PartialOrder"
+     ],
+     "api": [
+      {
+       "name": "Precision.Vanishes",
+       "role": "definition",
+       "statement": "x vanishes at s iff val x ≺_(v(s.q)) val s.u"
+      },
+      {
+       "name": "vanishes_top_iff",
+       "role": "theorem",
+       "statement": "x vanishes at ⊤ iff x = 0"
+      },
+      {
+       "name": "PrecisionOrder",
+       "role": "class",
+       "statement": "the laws of (c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zeroVanishes",
+       "kind": "characterisation",
+       "statement": "0 vanishes at every precision, as (D) needs at U = V; under the reversed relation 0 would vanish at no precision, as 0 > v(s.q)^n·val s.u fails, and (D) would fail at U = V."
+      },
+      {
+       "name": "oneNotTop",
+       "kind": "computation",
+       "statement": "val 1 = 1 is not G-tiny since v(G) ≥ 2, so 1 does not vanish at ⊤."
+      },
+      {
+       "name": "extremeOrders",
+       "kind": "non-example",
+       "statement": "⊆[s] = ≤ for all s, and ⊆[s] = all pairs for s ≠ ⊤, are both precision orders; ≡[s] need not be equality away from ⊤."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "HyperfiniteLengthCategoriesPartIII.Signature",
+     "statement": "(a) Knobs: wires; abelian groups Arr(A, B); an arity predicate on index types; laws coding wires and arrows into tagged internal values, all legal; A × B, id, ∘, pairing, fst, snd, inl, inr; ΠW, tuple, eval_i, diag, single_i, subtotal_p; derived f × g, swap, add, sub, block, codiag. (b) Coherence: legality of the operations (of Π, tuple, eval, diag, single, subtotal as functions of the arity) and the identities fst∘inl = id, fst∘inr = 0, snd∘inl = 0, snd∘inr = id, inl∘fst + inr∘snd = id, fst∘⟨f,g⟩ = f, snd∘⟨f,g⟩ = g, and for every arity eval_i∘diag = id, subtotal_∅ = 0, subtotal_(p+i) = eval_i + subtotal_p (i ∉ p), eval_i∘tuple f = f_i (W, f legal), eval_i∘single_i = id and eval_j∘single_i = 0 (j ≠ i, W legal), codiag∘single_i = id, f∘codiag = codiag∘block(i ↦ f); then ×, swap, add, sub, block, codiag are legal. (c) A signature at G: coherent knobs in which every G-small index type is an arity.",
+     "hypotheses": [
+      "G a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Signature.lean (Knobs, Knobs.Ar, Knobs.Coherent, Sig)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "mathlib:AddCommGroup"
+     ],
+     "api": [
+      {
+       "name": "Signature.Coherent",
+       "role": "class",
+       "statement": "the identities and legality of (b)"
+      },
+      {
+       "name": "Signature.legal_derived",
+       "role": "theorem",
+       "statement": "×, swap, add, sub, block, codiag are legal"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zeroKnobs",
+       "kind": "degenerate",
+       "statement": "One wire 0 with zero arrows: every identity reads 0 = 0, coherent."
+      },
+      {
+       "name": "subtotalWrongRule",
+       "kind": "non-example",
+       "statement": "Knobs on abelian groups with A = ℤ, I = [2], Π_I A = ℤ², coordinate eval_i, single_i and subtotal_p(x) = Σ_(j∈p) x_j: subtotal_{0}(x) = x_0, codiag x = x_0 + x_1; the rule subtotal_(p+i) = subtotal_p would give codiag = 0, contradicting codiag∘single_0 = id."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "construction",
+     "name": "HyperfiniteLengthCategoriesPartIII.ordinarySignature",
+     "statement": "The ordinary knobs: wires the internal standard abelian groups, arrows the internal additive homomorphisms, arity = testable, operations the transfers of the product group and of AddMonoidHom.id, comp, prod, fst, snd, inl, inr, single, pi and Finset.sum (subtotal 0 on infinite index types; eval, single 0 where types disagree). (a) For testable I the identities of 1.2(b) hold (with families for legal W, f; without families for internally finite I, and testable types are internally finite), eval_i∘block f = f_i∘eval_i for legal W, Z, f; all operations legal; the knobs are coherent. (b) They form a signature at every G, as G-small types are testable.",
+     "hypotheses": [
+      "G a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Wire.lean (StdWire, Wire, Wire.Arr, ordinary, the instance ordinary.Coherent, ordinarySig)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "mathlib:AddMonoidHom.id",
+      "mathlib:AddMonoidHom.comp",
+      "mathlib:AddMonoidHom.prod",
+      "mathlib:AddMonoidHom.fst",
+      "mathlib:AddMonoidHom.snd",
+      "mathlib:AddMonoidHom.inl",
+      "mathlib:AddMonoidHom.inr",
+      "mathlib:AddMonoidHom.single",
+      "mathlib:AddMonoidHom.pi",
+      "mathlib:Finset.sum"
+     ],
+     "api": [
+      {
+       "name": "ordinarySignature_coherent",
+       "role": "theorem",
+       "statement": "the ordinary knobs are coherent (T2)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "infiniteIndex",
+       "kind": "non-example",
+       "statement": "On ℕˢ (not internally finite) subtotal_p = 0, so subtotal_(∅+0) = eval_0 + subtotal_∅ fails on the wire of ℤ: arities must be testable."
+      },
+      {
+       "name": "singleEval",
+       "kind": "computation",
+       "statement": "I = [2], W = (ℤ, ℤ/2ℤ): eval_0∘single_0 = id and eval_1∘single_0 = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Length categories at a scale and the calculus of zones",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "HyperfiniteLengthCategoriesPartIII.LengthCategory",
+     "statement": "A length category C at G with signature kx: (i) abelian groups Pin_s(A) for precisions s and wires A; (ii) zones of A with subgroups of elements at each s and a length len U ∈ R; (iii) an action of arrows on pins, additive in both arguments, unital and compatible with composition; with axioms (E) equal elements at ⊤ give equal zones; (M) U ⊆ V at ⊤ gives len U ≤ len V; (D) for U ⊆ V at ⊤ and every s, V ⊆ U at s iff len V − len U vanishes at s; (Z) zones ⊥, f(U), ker(U, f), U × V with the stated elements at every s; (RN) len ker(U, f) + len f(U) = len U; (L) spaces and laws of pins and zones, every pin and zone legal, the operations legal; (LI) lifting over probes; (T) tuples of pins and product zones over s.q-small / G-small index types; (O) a predicate on families of zones over level-3 internal types, true by default. No statement uses (O).",
+     "hypotheses": [
+      "G a scale",
+      "kx a signature at G (default the ordinary one)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Basic.lean, the structure HX"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "mathlib:AddCommGroup",
+      "mathlib:AddSubgroup"
+     ],
+     "api": [
+      {
+       "name": "LengthCategory.ext",
+       "role": "axiom",
+       "statement": "(E)"
+      },
+      {
+       "name": "LengthCategory.detect",
+       "role": "axiom",
+       "statement": "(D)"
+      },
+      {
+       "name": "LengthCategory.rank_nullity",
+       "role": "axiom",
+       "statement": "(RN)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "strictLengthTop",
+       "kind": "characterisation",
+       "statement": "(D) at ⊤ with 1.1(a): U ⊆ V and len U = len V give U = V."
+      },
+      {
+       "name": "detectNotRedundant",
+       "kind": "non-example",
+       "statement": "Finite-dimensional K-vector spaces as wires, linear maps as arrows, subspaces as zones, one precision, len ≡ 0: (E), (M), (Z), (RN) hold but not (D) at the zones 0 ⊆ K² of the wire K²; with len the dimension (D) holds."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.pin_laws",
+     "statement": "(a) f0 = 0, 0x = 0, f(−x) = −fx, (−f)x = −fx, and for differences; negation legal. (b) On A × B: fst, snd, pair(x, y) = inl x + inr y legal; fst pair = x, snd pair = y, pair(fst z, snd z) = z; ⟨f,g⟩x = pair(fx, gx), (f × g)z, swap z, inl x = pair(x, 0), add z, sub z. (c) eval_i legal over arities; for s.q-small I and legal W, pi = tuple with eval_i pi(p) = p_i (p legal), extensionality, pi(eval x) = x, pi(0) = 0; for G-small I and legal families eval_i(tuple(f)x) = f_i x, eval_i(block(f)x) = f_i(eval_i x), eval_i(single_i x) = x, eval_j(single_i x) = 0 (j ≠ i). (d) For s.q-small I, Σ_i x_i = codiag(pi x), legal; Σ0 = 0; additive, commutes with − and subtraction for legal families; f(Σx) = Σfx for legal x.",
+     "hypotheses": [
+      "C a length category at G with signature kx"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Pin.lean; RC/HX/Pi.lean (Pin.eval, Pin.pi); RC/HX/WirePi.lean; RC/HX/Codiag.lean (Pin.sum)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptyIndex",
+       "kind": "degenerate",
+       "statement": "For I empty, Π_I A has the single pin 0 by (T), and Σ over I is 0."
+      },
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "For I = {i}, pi(x) = single_i x_i and Σx = x_i."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.zone_lattice",
+     "statement": "(a) U ≤ V iff elements at every s are contained, equivalently at ⊤; a partial order with least element ⊥ (elements 0). (b) U ⊓ V = fst(ker(U × V, sub)), U ⊔ V = add(U × V), with elementwise memberships at every s; a lattice, ⊓, ⊔ legal. (c) U ⊆[s] V by elements at s: a precision order; ≡[s] same elements at s. (d) where(U, f, V) = fst(ker(U × V, f∘fst − snd)), elements x ∈ U with fx ∈ V; legal. (e) f(U) ≤ V iff fx ∈ V for x ∈ U at ⊤; image monotone; fst(U × V) = U, snd(U × V) = V, f(⊥) = ⊥, ker(⊥, f) = ⊥; dim = len, legal.",
+     "hypotheses": [
+      "C a length category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Zone.lean; RC/HX/ZoneDim.lean (Zone.image_bot, Zone.ker_bot, Zone.image_le_iff, Zone.image_mono)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:2.5",
+      "mathlib:Lattice"
+     ],
+     "api": [
+      {
+       "name": "Zone.whereIn",
+       "role": "definition",
+       "statement": "where(U, f, V)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "whereId",
+       "kind": "compatibility",
+       "statement": "where(U, id, V) = U ⊓ V."
+      },
+      {
+       "name": "testAtTop",
+       "kind": "non-example",
+       "statement": "In graded pairs (2.22(d)) the zone (0, K) and ⊥ agree at c but not at ⊤."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.zone_rank_nullity_modular",
+     "statement": "For zones U, V of A and f : A → B, D(U, V) = dim U − dim(U ⊓ V) (legal). (a) U ⊆[s] V iff D(U, V) vanishes at s; D(U, V) = 0 iff U ≤ V. (b) dim monotone; U ≤ V and dim V ≤ dim U give U = V; D ≥ 0; dim ⊥ = 0; dim ≥ 0; dim U = 0 iff U = ⊥. (c) dim ker(U, f) + dim f(U) = dim U; dim f(U) ≤ dim U with equality if f is injective on U at ⊤; dim(U × V) = dim U + dim V. (d) dim(U ⊓ V) + dim(U ⊔ V) = dim U + dim V; D(U, V) = dim(U ⊔ V) − dim V; the zones of A form a modular lattice. (e) dim where(U, f, V) = dim U − D(f(U), V). Remark: dim is a positive valuation (read in R by 0.21) with relative rank D.",
+     "hypotheses": [
+      "C a length category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/ZoneDim.lean (Zone.leak, Zone.leAt_iff_vanish, Zone.dim_ker_add_image, Zone.dim_inf_add_sup, Zone.leak_eq, IsModularLattice instance, Zone.dim_whereIn); OAI26TSF Definition 5.1, p. 73"
+     },
+     "prerequisites": [
+      "target:0.21",
+      "target:1.1",
+      "target:2.4",
+      "target:2.6",
+      "mathlib:IsModularLattice"
+     ],
+     "api": [
+      {
+       "name": "Zone.leakage",
+       "role": "definition",
+       "statement": "D(U, V) = dim U − dim(U ⊓ V)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "linesInPlane",
+       "kind": "computation",
+       "statement": "Distinct lines in K²: 0 + 2 = 1 + 1 and D = 1 = 2 − 1."
+      },
+      {
+       "name": "leakAsymmetric",
+       "kind": "non-example",
+       "statement": "Line U ≤ K²: D(U, K²) = 0, D(K², U) = 1."
+      },
+      {
+       "name": "projectionNotInjective",
+       "kind": "computation",
+       "statement": "First projection K² → K: dim f(K²) = 1 < 2, kernel a line, 1 + 1 = 2."
+      },
+      {
+       "name": "coarseDetection",
+       "kind": "computation",
+       "statement": "Graded pairs: D((0,K), ⊥) = (0,1) ∈ N_c, so (0,K) ⊆[c] ⊥ but not ≤."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.zone_leakage_laws",
+     "statement": "(a) D(⊥, U) = 0, D(U, ⊥) = dim U, D(U, U) = 0; D increasing in the first, decreasing in the second argument; D(U, V) ≤ dim U; dim U ≤ dim V + D(U, V). (b) D(U, V ⊓ W) = D(U, V) + D(U ⊓ V, W); D(U ⊔ V, W) = D(U, V ⊔ W) + D(V, W); triangle inequality; D(U ⊓ V, W ⊓ Z) ≤ D(U, W) + D(V, Z); D(U ⊔ V, W ⊔ Z) ≤ D(U, W) + D(V, Z). (c) D(U × V, W × Z) = D(U, W) + D(V, Z). (d) For P, Q zones of B, R of E, f : E → A, g : E → B with U ≤ f(R), g(R) ≤ P and fx ∈ V for x ∈ R at ⊤ with gx ∈ Q: D(U, V) ≤ D(P, Q). (e) D(f(U), f(V)) ≤ D(U, V).",
+     "hypotheses": [
+      "C a length category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Leak.lean (Zone.leak_mono_left … Zone.leak_image_le); OAI26TSF after Definition 5.1, p. 73"
+     },
+     "prerequisites": [
+      "target:0.21",
+      "target:2.6",
+      "target:2.7",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "triangleStrictAttained",
+       "kind": "computation",
+       "statement": "Lines of 𝔽₂²: D(ℓ₁,ℓ₂) = 1 < 1 + 1 via ℓ₃, = 0 + 1 via 𝔽₂²."
+      },
+      {
+       "name": "splitting",
+       "kind": "computation",
+       "statement": "U = 𝔽₂², V = ℓ₁, W = ℓ₂: 2 = (2 − 1) + (1 − 0)."
+      },
+      {
+       "name": "strictContraction",
+       "kind": "computation",
+       "statement": "f(x, y) = (x, 0), U = 𝔽₂(0,1), V = 0: D(U,V) = 1, D(fU, fV) = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.22",
+     "kind": "definition",
+     "name": "HyperfiniteLengthCategoriesPartIII.AlgebraicLengthCategory",
+     "statement": "(a) Over a linearly ordered abelian group Γ, a type P with ⊤ and sets N_s ⊆ Γ with N_⊤ = {0}: wires, abelian groups of arrows with identities, composition and binary products satisfying the binary identities of 1.2(b), abelian groups of pins with an action as in 2.4(iii), zones with elements and lengths in Γ, and the axioms (E), (M), (D), (Z), (RN) with vanishing read as membership in N_s. (b) Every length category at G is one over (R, precisions, vanishing sets). (c) Finite-dimensional vector spaces with the dimension (Γ = ℤ, one precision). (d) Graded pairs: Γ = ℤ ×ₗ ℤ, P = {⊤, c}, N_c = {0} × ℤ, wires pairs (E, F), pins at c the vectors of E, length (dim U_E, dim U_F).",
+     "hypotheses": [
+      "Γ a linearly ordered abelian group",
+      "N_⊤ = {0}"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Basic.lean, the fields of HX kept here (ext, length_mono, detect, the zones of (Z), rank_length); written here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "mathlib:LinearOrder",
+      "mathlib:IsOrderedAddMonoid",
+      "mathlib:AddCommGroup",
+      "mathlib:AddSubgroup",
+      "mathlib:Submodule.eq_of_le_of_finrank_eq",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coarsePrecision",
+       "kind": "computation",
+       "statement": "Graded pairs: len (0,K) − len ⊥ = (0,1) ∈ N_c, so by (D) (0,K) and ⊥ have the same elements at c, while (0,K) ≠ ⊥."
+      },
+      {
+       "name": "nonArchimedean",
+       "kind": "computation",
+       "statement": "Graded pairs: (1,0) > (0,n) for all n."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Objects and maps",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "HyperfiniteLengthCategoriesPartIII.LcObject",
+     "statement": "(a) An object: a wire with zones den ≤ num; elements X_s = (num at s)/(den at s ∩ num at s) with view; view p = view q iff p − q ∈ den; coded by (wire, num, den); plots of elements are views of plots of pins; every element legal; group operations legal. (b) Subobjects: zones between den and num; memberships; order at every s, equivalently ⊤; ⊥ = den, ⊤ = num; ⊓, ⊔ zonewise; a bounded modular lattice; ⊆[s] a precision order equal to that of zones. (c) dim U = dim zone − dim den, D unchanged; the laws of 2.7 for subobjects; dim X = dim num − dim den ≥ 0. (d) hull(Y) = (Y ⊓ num) ⊔ den, elements the views of pins in Y ∩ num.",
+     "hypotheses": [
+      "C a length category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Object.lean (Obj, Obj.El, Obj.view); RC/HX/Sub.lean (Obj.Sub, Obj.Sub.dim, Obj.Sub.leak, Obj.dim, Obj.hull)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "mathlib:QuotientAddGroup.mk",
+      "mathlib:BoundedOrder",
+      "mathlib:IsModularLattice"
+     ],
+     "api": [
+      {
+       "name": "LcObject.dim",
+       "role": "definition",
+       "statement": "dim X = dim num − dim den"
+      },
+      {
+       "name": "LcObject.hull",
+       "role": "definition",
+       "statement": "(Y ⊓ num) ⊔ den"
+      }
+     ],
+     "tests": [
+      {
+       "name": "subquotientK3",
+       "kind": "computation",
+       "statement": "(K³, plane, line): dim 1, subobjects den and num only."
+      },
+      {
+       "name": "denominatorCounts",
+       "kind": "non-example",
+       "statement": "(K³, P, 0) has dim 2 ≠ 1: dim is not the dim of num."
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.descends_and_products",
+     "statement": "(a) f descends if f(num_X) ≤ num_Y and f(den_X) ≤ den_Y; closed under identities, 0, composites, sums, negatives, differences; acts on elements; push(U) = f(U) ⊔ den_Y, pull(V) = where(num_X, f, V) with memberships; dim(U ⊓ pull ⊥) + dim push U = dim U. (b) X × Y with product num, den; fst, snd, pair legal with the laws of 2.5(b); U × V a subobject; dim(U × V) = dim U + dim V, dim(X × Y) = dim X + dim Y.",
+     "hypotheses": [
+      "C a length category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/External.lean (Descends, Descends.push, Descends.pull, Descends.dim); RC/HX/Prod.lean (Obj.prod, Obj.Sub.prod, Obj.dim_prod)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "denominatorCondition",
+       "kind": "non-example",
+       "statement": "id of K descends from (K,K,0) to (K,K,K) but not back."
+      },
+      {
+       "name": "kernelTerm",
+       "kind": "computation",
+       "statement": "Projection (K²,K²,0) → (K,K,0): 1 + 1 = 2."
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.relations_and_graphs",
+     "statement": "Relations are subobjects of X × Y. (a) dom, range, inverse, vert, ker, R(U), preimage, composite S∘R, pairing, all legal with memberships at every s. (b) dim vert R + dim dom R = dim R; dim ker R + dim range R = dim R; dom R has zone fst(R). (c) Lifting over a testable index for legal families: through images of zones, views of pins, and domains of relations. (d) Graph at s iff every x has exactly one y; iff ⊤ ⊆[s] dom R and vert R ⊆[s] ⊥; graph at ⊤ is a graph at every s; run additive and legal.",
+     "hypotheses": [
+      "C a length category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Rel.lean; RC/HX/Graph.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:2.6",
+      "target:2.7",
+      "target:3.9",
+      "target:3.10",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fullAndDiagonal",
+       "kind": "computation",
+       "statement": "On (K,K,0): full relation 1 + 1 = 2, not a graph; diagonal 0 + 1 = 1, graph of id."
+      },
+      {
+       "name": "graphCoarseOnly",
+       "kind": "non-example",
+       "statement": "Graded pairs: X = Y on (0,K), R = X × Y is a graph at c but not at ⊤."
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.maps_images_kernels",
+     "statement": "(a) Maps are relations that are graphs at ⊤; composites, pairing, maps of descending arrows, id, projections, injections, swap, plus; the maps X → Y form an abelian group; composition associative and unital; all legal. (b) Image, preimage, ker, range, rank with memberships; f(U) ⊆[s] V iff U ⊆[s] f⁻¹V; a Galois connection, with f(U ⊓ f⁻¹V) = f(U) ⊓ V, f⁻¹(V ⊔ f(U)) = f⁻¹V ⊔ U, f(f⁻¹V) = range f ⊓ V, f⁻¹(f(U)) = ker f ⊔ U, functoriality. (c) dim(U ⊓ ker f) + dim f(U) = dim U; dim ker f + rank f = dim X; dim f(U) ≤ dim U; 0 ≤ rank f ≤ min(dim X, dim Y); dim graph f = dim X. (d) D(f(U), V) = D(U, f⁻¹V). (e) push and pull are image and preimage. (f) Legal lifting through images and ranges.",
+     "hypotheses": [
+      "C a length category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Hom.lean (Hom, Hom.graph_inj, Hom.apply, Hom.ext, Obj.Sub.toHom, Hom.comp, Hom.pair, Descends.hom, Descends.hom_view, Hom.id, Hom.fst, Hom.snd, Hom.inl, Hom.inr, Hom.swap, Hom.plus, the AddCommGroup instance, Hom.prod, Hom.copair, Hom.id_comp, Hom.comp_id, Hom.comp_assoc); RC/HX/Image.lean (Hom.image, Hom.preimage, Hom.gc, Hom.dim_inf_ker_add_image, Hom.leak_image)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.9",
+      "target:3.10",
+      "target:3.11",
+      "mathlib:GaloisConnection",
+      "mathlib:AddCommGroup"
+     ],
+     "api": [
+      {
+       "name": "LcMap",
+       "role": "definition",
+       "statement": "a relation that is a graph at ⊤"
+      },
+      {
+       "name": "LcMap.rank",
+       "role": "definition",
+       "statement": "dim range f"
+      }
+     ],
+     "tests": [
+      {
+       "name": "projectionLeak",
+       "kind": "computation",
+       "statement": "f(x,y) = (x,0): D(f K², 0) = 1 = D(K², ker f)."
+      },
+      {
+       "name": "imagePreimageZero",
+       "kind": "non-example",
+       "statement": "f = 0, V = ⊤: f(f⁻¹V) = ⊥ ≠ V."
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.injective_surjective_iso",
+     "statement": "(a) Injective iff ker f = ⊥ iff injective at ⊤; surjective iff range f = ⊤ iff surjective at ⊤; consequences for images and rank; injective iff dim X ≤ rank f, surjective iff dim Y ≤ rank f; injective with dim Y ≤ dim X or surjective with dim X ≤ dim Y is bijective; bijective gives dim X = dim Y; composites. (b) Factorisation through injective and surjective maps; inverses; bijective from inverse pairs at ⊤. (c) Isomorphisms preserve memberships, images, ⊆[s], dim, D, ⊓ and give an order isomorphism of subobject lattices; Aut X a group acting on subobjects; End X a ring; Aut X ≅ (End X)ˣ; units are the bijective endomorphisms.",
+     "hypotheses": [
+      "C a length category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Factor.lean; RC/HX/Iso.lean (Obj.Iso, Obj.Aut, Obj.End, unitsEquiv, Hom.isUnit_iff)"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "target:3.11",
+      "target:3.12",
+      "mathlib:OrderIso",
+      "mathlib:Group",
+      "mathlib:MulAction",
+      "mathlib:Ring",
+      "mathlib:Units"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "criterionHypothesis",
+       "kind": "non-example",
+       "statement": "K → K², x ↦ (x,0): injective, rank = dim X, not bijective (dim Y = 2)."
+      },
+      {
+       "name": "gl2F2",
+       "kind": "computation",
+       "statement": "X = 𝔽₂²: End = 16 matrices, 6 units, Aut ≅ S₃ permuting the three lines."
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.subobjects_quotients_leakage",
+     "statement": "(a) U as an object (num U, den den_X) of dim U; X/U (num num_X, den U) with dim X − dim U; inclusion injective with range U, projection surjective with kernel U; restriction, corestriction, induced maps on subobjects and quotients; zones as objects (A, Y, ⊥) with injective readout and induced maps. (b) D on subobjects satisfies 2.8(a)–(c), D(U, ⊤) = 0, D(⊤, U) = dim X − dim U; the comparison through a subobject R and maps f, g; D(R(U), R(V)) ≤ D(U, V) for relations; D(f(U), f(V)) ≤ D(U, V) and D(f⁻¹U, f⁻¹V) ≤ D(U, V), with equality for f injective, resp. surjective.",
+     "hypotheses": [
+      "C a length category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Quotient.lean; RC/HX/Leak.lean (Obj.Sub.leak_le, Obj.Sub.leak_relImage_le, Hom.leak_preimage_le); OAI26TSF Definition 7.12, p. 136"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.9",
+      "target:3.10",
+      "target:3.11",
+      "target:3.12",
+      "target:3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quotientDim",
+       "kind": "computation",
+       "statement": "(K³,K³,0)/plane has dim 1."
+      },
+      {
+       "name": "preimageStrict",
+       "kind": "non-example",
+       "statement": "K → K², U = 𝔽(0,1), V = 0: D(f⁻¹U, f⁻¹V) = 0 < 1."
+      }
+     ]
+    },
+    {
+     "id": "3.23",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.algebraic_calculus",
+     "statement": "For every algebraic length category over (Γ, P, N), with R read as Γ, vanishing as membership in N_s and legality dropped: (a) the statements of 2.5(a)–(b), 2.6, 2.7, 2.8, 3.9 (without coding and plots), 3.10, 3.11(a), (b), (d), 3.12(a)–(e), 3.13 and 3.14 hold; (b) a function w from zones to Γ with w ≥ 0, grading and the product bound has w(⊥) = 0, w(f(U)) ≤ w(U), w(U × V) = w(U) + w(V) and the split equality. With 2.22(b) these give the named sections for length categories at G.",
+     "hypotheses": [
+      "an algebraic length category (2.22)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; RC/HX/Weight.lean proves (b) for legal R-valued weights (IsWeight.bot, IsWeight.split)"
+     },
+     "prerequisites": [
+      "target:0.21",
+      "target:1.2",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "target:2.22",
+      "target:3.9",
+      "target:3.10",
+      "target:3.11",
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mathlibInstance",
+       "kind": "compatibility",
+       "statement": "For vector spaces: 2.7(c) is LinearMap.finrank_range_add_finrank_ker, 2.7(d) the modular lattice of Submodule, 3.12(b) Submodule.gc_map_comap."
+      },
+      {
+       "name": "dimSquared",
+       "kind": "non-example",
+       "statement": "w = dim² satisfies grading but w(K × K) = 4 > 2: not a weight; w = c·dim is."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Hyperfinite constructions",
+   "targets": [
+    {
+     "id": "4.15",
+     "kind": "construction",
+     "name": "HyperfiniteLengthCategoriesPartIII.hyperfiniteProduct",
+     "statement": "For G-small I: (a) product zones ΠU (⊥ unless W, U legal) with memberships for s.q-small I, eval_i(ΠU) ≤ U_i, monotone, Π⊥ = ⊥. (b) Product objects Π_i X_i (num = den unless X legal), evaluations, extensionality, pi(x), eval_i pi(x) = x_i, legality of pi. (c) Πf with eval_i∘Πf = f_i (0 unless legal), extensionality, block, single_i, with the image, preimage, kernel and range identities. (d) Products of subobjects as hulls, memberships, zone, monotone, Π⊥ = ⊥, Π⊤ = ⊤, Π(U ⊓ V) = ΠU ⊓ ΠV. (e) diag, the meet ⋀U = diag⁻¹(ΠU) with membership, greatest lower bound (also for ⊆[s]), monotone, ⋀⊤ = ⊤, ⋀(U ⊓ V), ΠU = ⋀ eval_i⁻¹U_i, f⁻¹(⋀U) = ⋀ f⁻¹U_i. (f) Wire tuples, blocks, single_i and diag of descending arrows descend to Πf, block, single_i, diag.",
+     "hypotheses": [
+      "I a G-small internal type",
+      "legality as stated per clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Pi.lean; RC/HX/PiMap.lean; RC/HX/Meet.lean; RC/HX/DescPi.lean; OAI26TSF §7.3.4, p. 134"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "target:2.5",
+      "target:2.6",
+      "target:3.9",
+      "target:3.10",
+      "target:3.11",
+      "target:3.12",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptyIndex",
+       "kind": "degenerate",
+       "statement": "I empty: the product has only 0 and the meet is ⊤."
+      },
+      {
+       "name": "legalityEval",
+       "kind": "non-example",
+       "statement": "U not legal: ΠU = ⊥, so eval_i(ΠU) = U_i fails while ≤ holds."
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "construction",
+     "name": "HyperfiniteLengthCategoriesPartIII.hyperfiniteSumJoin",
+     "statement": "For G-small I: (a) codiag(Π_I U) ≤ U for a zone U, so zones are closed under Σ of legal families. (b) codiag descends; Σ of elements, with Σ eval_i x = codiag x, Σ0 = 0, one-term sums, additivity, views, projections, maps, closure of subobjects, exchange of sums, Σ single_i x_i = pi(x). (c) Σ of maps = codiag∘Πf with (Σf)x = Σ f_i x, one-term sums, additivity, composition on both sides, exchange, Σ single_i∘eval_i = id, extensionality out of ΠA, copi with its identities. (d) Joins ⋁U = codiag(ΠU) (⊤ unless legal): membership as sums of legal families, least upper bound (also for ⊆[s]), monotone, ⋁⊥ = ⊥, ⋁(U ⊔ V), ΠU = ⋁ single_i(U_i), Π(U ⊔ V), f(⋁U), copi f(ΠU), (Πf)⁻¹(ΠU), ker Πf, range copi f; legal lifting of summands.",
+     "hypotheses": [
+      "I a G-small internal type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Codiag.lean (Zone.image_codiag_le); RC/HX/Sum.lean; RC/HX/SumHom.lean; RC/HX/Join.lean; OAI26TSF §7.3.4, p. 134"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:3.9",
+      "target:3.11",
+      "target:3.12",
+      "target:4.15",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptyAndPointJoin",
+       "kind": "degenerate",
+       "statement": "I empty: ⋁U = ⊥; I = {i}: ⋁U = U_i."
+      },
+      {
+       "name": "junkJoin",
+       "kind": "non-example",
+       "statement": "U not legal: ⋁U = ⊤; U_i ≤ ⋁U always, least upper bound needs legality."
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.dim_hyperfinite_product",
+     "statement": "Weights: legal w ≥ 0 with w(ker(U,f)) + w(f(U)) ≤ w(U) and w(U × V) ≤ w(U) + w(V). (a) w(⊥) = 0, w(f(U)) ≤ w(U), w(U × V) = w(U) + w(V), split equality. (b) w(ΠU) = Σ_i w(U_i) for G-small I and legal W, U. (c) dim is a weight; dim ΠU = Σ dim U_i, Π(U ⊓ V) = ΠU ⊓ ΠV, D(ΠU, ΠV) = Σ D(U_i, V_i), for zones and for subobjects. (d) Headline: for G-small I and a legal family A of objects, dim Π_i A_i = Σ_i dim A_i. (e) D(⋀U, ⋀V), D(⋁U, ⋁V) ≤ Σ D(U_i, V_i); D(W, ⋀U) ≤ Σ D(W, U_i); D(⋁U, W) ≤ Σ D(U_i, W); dim ⋁U ≤ Σ dim U_i.",
+     "hypotheses": [
+      "I a G-small internal type",
+      "A a legal family of objects"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Weight.lean (IsWeight, IsWeight.split, IsWeight.pi, Zone.dim_pi); RC/HX/DimPi.lean (Obj.dim_pi); OAI26TSF Definition 7.10(iii), p. 132"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "target:3.9",
+      "target:3.14",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13"
+     ],
+     "api": [
+      {
+       "name": "IsLengthWeight",
+       "role": "definition",
+       "statement": "the weight conditions"
+      }
+     ],
+     "tests": [
+      {
+       "name": "emptyIndex",
+       "kind": "degenerate",
+       "statement": "I empty: ΠU = ⊥, dim 0 = empty residue sum."
+      },
+      {
+       "name": "notLegal",
+       "kind": "non-example",
+       "statement": "A not legal: num = den, dim Π = 0 while Σ dim A_i need not vanish."
+      },
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "I = {i}: w(ΠU) = w(U_i)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Telescoping and triangular rank",
+   "targets": [
+    {
+     "id": "5.18",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.telescoping_maps",
+     "statement": "For G-small I and maps X → Y: (a) range f = ⊥ iff f = 0, rank f = 0 iff f = 0. (b) partSum(f, p) = Σ_i (f_i if i ∈ p else 0), legal; partSum(f, ∅) = 0, partSum(f, I) = Σf, partSum(f, p + i) = f_i + partSum(f, p) (i ∉ p, f legal). (c) Legal u with u(p + i) = u(p) has u(I) = u(∅); with u(p + i) = f_i + u(p), u(I) = Σf + u(∅). (d) Reindexing by internal bijections, sums over internal products, and over the internal booleans. (e) If ker(id + id) = ⊥ on Y and [2^b] is G-small, the sum of 2^b copies of f : X → Y has kernel ker f.",
+     "hypotheses": [
+      "I a G-small internal type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/Tel.lean; ER/HX/HSum.lean (Hom.copies_two_ker)"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "target:3.12",
+      "target:4.16",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "idPlusId",
+       "kind": "non-example",
+       "statement": "If id + id = 0 on Y = X ≠ 0 and f = id, two copies sum to 0 with kernel X ≠ ⊥."
+      },
+      {
+       "name": "bZero",
+       "kind": "degenerate",
+       "statement": "b = 0: one copy is f."
+      }
+     ]
+    },
+    {
+     "id": "5.19",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.triangular_rank",
+     "statement": "For G-small I and legal scores w : I → ℝˢ: (a) Σ r ≤ Y(I) − Y(∅) when r_i ≤ Y(p + i) − Y(p) for i ∉ p with w_i ≤ w_j on p. (b) Σ r ≤ dim ⋁U given maps f with U_j ≤ ker f for j ≠ i, w_i ≤ w_j, and r_i ≤ dim f(U_i). (c) Σ_i dim (b_i∘a_i)(U_i) ≤ dim Z under a_i(U_i) ≤ Z and U_j ≤ ker(b_i∘a_j) for i ≠ j, w_i ≤ w_j; and Σ rank(b_i∘a_i) ≤ dim Z. (d) D : ΠA → ΠA with injective diagonal blocks and eval_i∘D∘single_j = 0 for i ≠ j, w_i ≤ w_j is bijective.",
+     "hypotheses": [
+      "I a G-small internal type",
+      "w legal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/Peel.lean (NSA.peel_chain, Obj.Sub.peel, Obj.Sub.triangular, Obj.Sub.triangular_rank); ER/HX/Advance.lean (Hom.bijective_of_lower); OAI26TSF §7.3.4, pp. 134–135"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "target:3.12",
+      "target:3.13",
+      "target:4.15",
+      "target:4.16",
+      "target:4.17",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lowerTriangular",
+       "kind": "computation",
+       "statement": "w_0 < w_1: D = [[1,0],[1,1]] over 𝔽₂ invertible; [[1,1],[1,1]] has injective diagonal blocks, det 0."
+      },
+      {
+       "name": "matrixComparison",
+       "kind": "compatibility",
+       "statement": "Mathlib Matrix.BlockTriangular.det: det = product of diagonal block determinants."
+      }
+     ]
+    },
+    {
+     "id": "5.20",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartIII.advance_costs",
+     "statement": "For an object V, G-moderate n ∈ ℕˢ and legal f : ℕˢ → End V: (a) a legal family advance(n, f, k) with advance(0) = id and advance(k + 1) = f_k∘advance(k) for k < n. (b) Naturality: a_(i+1)∘f_i = g_i∘a_i for i < n gives a_n∘advance(n, f, n) = advance(n, g, n)∘a_0. (c) For legal U_i with f_i(U_i) ≤ U_(i+1): advance(n, f, k)(U_0) ≤ U_k (k ≤ n); dim U_n − dim advance(n, f, n)(U_0) ≤ res(n)·p if each step loses at most p; dim(U_0 ⊓ ker advance(n, f, n)) ≤ res(n)·p if dim(U_i ⊓ ker f_i) ≤ p. (d) F(i + 1) ≤ F(i) + p for i < n gives F(n) ≤ F(0) + res(n)·p.",
+     "hypotheses": [
+      "n G-moderate",
+      "f legal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/Advance.lean (Hom.advance, Hom.advance_succ); ER/HX/Journey.lean (NSA.Legal.pay_steps, Hom.advance_square, Hom.advance_in, Hom.advance_short, Hom.advance_null); OAI26TSF §7.3.4, p. 135"
+     },
+     "prerequisites": [
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "target:4.15",
+      "target:4.16",
+      "target:4.17",
+      "target:5.18",
+      "target:5.19",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "orderOfComposition",
+       "kind": "computation",
+       "statement": "f_0 = [[0,1],[0,0]], f_1 = [[0,0],[1,0]]: f_1∘f_0 = [[0,0],[0,1]] ≠ f_0∘f_1 = [[1,0],[0,0]]."
+      },
+      {
+       "name": "smallN",
+       "kind": "degenerate",
+       "statement": "n = 0: bounds 0 ≤ 0; n = 1: the bound is the hypothesis, res(1) = 1."
+      },
+      {
+       "name": "signOfP",
+       "kind": "characterisation",
+       "statement": "n ≥ 1 forces p ≥ 0 in (c)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "internal types, transfer and ★, internal maps, predicates, finiteness, [n], Dyn and box, testable types and probes with retracts, spaces, laws, plots, legality, closure rules, packing, sections, presented families and legal selection (filed §§4(c), 5, 6, 8, 9–12)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§4.12",
+    "§4.13",
+    "§5.14"
+   ],
+   "what": "≺_g, scales, moderate and tiny, R_G with val and res, G-small types, residue sums, telescoping over internal predicates and on [n], internal bijections (filed §§1, 2, 5–7, 12–14)"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "relative-rank and rank-distance laws of isotone and positive valuations, read with values in a linearly ordered abelian group by 0.21"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "what": "flags of an object: 1.1, 2.8, 3.9, 3.12–3.14, 4.16, 4.17"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "what": "the selection oracle and rich families: 2.4, 2.6, 3.9–4.17"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "what": "the flag arena and its views: 0.21, 2.8, 3.9, 3.14–4.17"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "planned, Parts I–VIII: 1.1, 2.4–5.18"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "what": "planned, Parts I–III: 1.1, 1.2, 2.4–5.18, 0.21"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "what": "planned: 1.1, 1.2, 2.4, 2.6–3.10, 3.12–4.17"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "what": "planned: 1.1, 1.2, 2.4, 2.6–4.17"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "planned: 2.7–3.9, 3.12–4.17, 0.21"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "planned: 2.4, 2.7, 3.9–4.15, 4.17"
+  },
+  {
+   "roadmap": "ObstructionToMixing",
+   "what": "planned: 1.2, 2.4, 2.7–3.9, 3.12–4.15, 4.17–5.20, 0.21"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "what": "planned: 3.9, 3.12, 4.15–5.19"
+  },
+  {
+   "roadmap": "InternalWeakCurves",
+   "what": "planned: 1.2, 2.4, 2.6–4.17, 0.21"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "relative-ranks-in-ordered-groups",
+   "title": "Relative ranks of isotone and positive valuations with values in a linearly ordered abelian group",
+   "neededBy": [
+    "0.21",
+    "2.7",
+    "2.8",
+    "3.23"
+   ],
+   "detail": "ContinuousRankLatticesAndFiltrationsPartIII states the laws of relative rank and rank distance (its Conventions, §§2.1–2.3, 3.1 and 3.2) for valuations with real values, while the dimension of zones takes values in R_G and 3.23 in any linearly ordered abelian group. That roadmap is still in a pull request, so the reading in Γ is planned here as 0.21, a section of its own, which says that it belongs with the Conventions of that roadmap.",
+   "needs": "The identities and inequalities of ContinuousRankLatticesAndFiltrationsPartIII §§2.1, 2.2(a)–(f), (h), (i), 2.3, 3.1(a)–(b) and 3.2 for isotone and positive valuations with values in a linearly ordered abelian group.",
+   "supplier": "HyperfiniteLengthCategoriesPartIII",
+   "section": "0.21 (a section of its own; belongs with the Conventions of ContinuousRankLatticesAndFiltrationsPartIII)"
+  }
+ ]
+}

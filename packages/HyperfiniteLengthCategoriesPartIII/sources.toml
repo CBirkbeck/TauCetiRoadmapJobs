@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 73, 134, 135, 136 and 137). Cite printed numbers and pages only, never lines of build/main.tex or of the PDF, which the filing used. Comparison only: no route of this roadmap takes an input from it. Same key and file as in the manifests of HyperfiniteLengthCategories, ActivationOfProjectedProducts and SimultaneousFeasibilityOfPrices on the board."
-cited_for = ["Scope", "1", "4", "7", "8", "14", "15", "16", "17", "19", "20"]
+cited_for = ["1.1", "2.4", "2.7", "2.8", "3.14", "4.15", "4.16", "4.17", "5.19", "5.20"]
 
 [[source]]
 id = "OAI26lib"
@@ -32,5 +32,5 @@ sha256 = "421422fb6bcff1dab7d5a65e5bc0e10011a063138fa7201dd6b8909af86fcef8"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/HX/Basic.lean (the structure HX, the axioms of filed §4). Obs, ObsOrder, Signature, Wire, ZoneDim, Leak, Weight, DimPi, Codiag, Rel, Image, Iso, Join, Meet, Sub (RankCircuits/HX) and Tel, HSum, Peel, Advance, Journey (EllipticRank/HX) were read at the same commit through the same service; every other file the filing names exists at that commit. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line numbers. Same key as in the HyperfiniteLengthCategories, NonstandardExtensionsAndTransfer and ActivationOfProjectedProducts manifests."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/HX/Basic.lean (the structure HX, the axioms of filed §4). Obs, ObsOrder, Signature, Wire, ZoneDim, Leak, Weight, DimPi, Codiag, Rel, Image, Iso, Join, Meet, Sub (RankCircuits/HX) and Tel, HSum, Peel, Advance, Journey (EllipticRank/HX) were read at the same commit through the same service, as were Pin, WirePi, Zone, Object, External, Prod, Graph, Hom, Factor, Quotient, Pi, PiMap, DescPi, Sum and SumHom; 3.12 names the declarations of Hom.lean. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line numbers. Same key as in the HyperfiniteLengthCategories, NonstandardExtensionsAndTransfer and ActivationOfProjectedProducts manifests."
+cited_for = ["0.21", "1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.22", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.23", "4.15", "4.16", "4.17", "5.18", "5.19", "5.20"]
