@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiskMeasures~4",
+  "head": "82b40e504d2ebdc963c694feb7ad5caa75c3d50b",
+  "pr": 7134,
+  "folder": "RiskMeasures",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 42 changed lines since 78f175a: all 42 are in the generated PROGRESS.md and STATUS.md, brought in by a merge of main and equal to main's; README.md and Suggested.lean unchanged since 78f175a, pins unchanged. Checked: scope line carried (diff adds no section, target or source); the previous report's one format note (5.1 without locators, untouched text) not repaired and written again; pull request title and description against the head; one adversarial row computed for 4.1 (two-point law, t = 1/2); dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 12 sorry warnings only; all automatic checks passed; no source locator in a changed passage, 0 re-read.",
+  "text": "0ab78be06cf21acb",
+  "supplier_gaps": "add"
+ }
+}
