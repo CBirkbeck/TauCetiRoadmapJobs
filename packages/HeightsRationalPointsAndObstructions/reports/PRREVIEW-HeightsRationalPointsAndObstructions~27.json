@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~27",
+  "head": "096c981e7be565aa784a5fe9efa5b2c1a825aa8d",
+  "pr": 7685,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 2ce376f: the three repaired lines of §2.30 (Needs line now SchemeAndStackFoundations §0.32, base change over noetherian X̃, Unicode in the Check) recomputed; 3 supplier citations resolved at this head; title and description read against the head (one omission: #8224 also adds a §2.30); D01 stands; dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with sorry as the only warning; none of the seeded sample lies in the changed text.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C05: whichever of #4629, #7690, #7710 and this pull request merges second must renumber its SchemeAndStackFoundations §0.32 addition and the citations of it.",
+    "where": "SchemeAndStackFoundations §0.32, renumbered by whichever adder merges second",
+    "raised": "PRREVIEW-HeightsRationalPointsAndObstructions~23"
+   }
+  ],
+  "text": "29c8443ea974824c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "096c981e7be565aa784a5fe9efa5b2c1a825aa8d",
+   "head": "0b32a83fd26d5e9b2cd9b2b9671c2ad2260bee4d",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "HeightsRationalPointsAndObstructions"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "6192b8e1319d9234",
+   "to": "29c8443ea974824c"
+  }
+ }
+}
