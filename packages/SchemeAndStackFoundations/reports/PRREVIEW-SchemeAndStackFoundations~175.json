@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~175",
+  "head": "ebd44f1b2aad5879fa7d4d0ffc26115e45a2cb5d",
+  "pr": 7915,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 82 changed lines since 8894460. Checked: the two added sections 4.26 and 4.27 (statements, routes, eight Checks recomputed; adversarial table with values); Stacks Lemmas 33.48.1-33.48.3 read at the tag; seven Tau Ceti declarations opened at the pin; StableReduction 4.1 and own 0.3, 0.8, 4.11, 4.13 resolved; duplication search over main and open heads; no seeded sample target falls in the change; automatic checks all passed, dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry as the only warning (66); no fingerprint change; folder text identical to the head the previous review read.",
+  "text": "07b0e459955e2128",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ebd44f1b2aad5879fa7d4d0ffc26115e45a2cb5d",
+   "head": "a2ea18bca3129a6694d5e0f296e6cc7eee6df957",
+   "findings": 4,
+   "lines": 35,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "c6a7d8772ab5f17210341dec26fe126396d82d50"
+  }
+ }
+}
