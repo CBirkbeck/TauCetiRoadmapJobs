@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FractionalCoversAndJoinSizeBounds~3",
+  "head": "aaa4da6f132d330e4fa266cb980ecef69f48b13b",
+  "pr": 3373,
+  "folder": "FractionalCoversAndJoinSizeBounds",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 55 changed lines since 14704a7. Checked: the added prior-work credits against the outside files (TheoremOS at 20808cfc, MeTTapedia, atlas-lean at 59666f06 read and matching; agentic-information-theory not found at its address); scope check made in full with venues verified; locators of 1.1, 2.2 beside the changed passages; the scope section's roadmap citations re-resolved (EntropyCountingInGraphs no longer exists); pull-request text against the head; core key. Automatic checks all passed; depcheck 0 problems, sections 0 findings; Suggested.lean elaborates with eight sorry warnings only and is unchanged. Previous report had no finding; its C01, N01, N02 are not repaired and are written again.",
+  "text": "fda261cdddee23c2",
+  "supplier_gaps": "add"
+ }
+}
