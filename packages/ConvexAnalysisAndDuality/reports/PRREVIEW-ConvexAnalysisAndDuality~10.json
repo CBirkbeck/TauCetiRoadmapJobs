@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvexAnalysisAndDuality~10",
+  "head": "29bf8e5265fcd249be1a2122277f0704b9e53090",
+  "pr": 8982,
+  "folder": "ConvexAnalysisAndDuality",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 119 changed lines since aae12c3. Checked the supplier additions §1.5 (Fourier-Motzkin elimination along a finite-dimensional factor, with images, sums and the affine form; exists_nonneg_combination_projection_eq) and §1.6 (cuts of a convex set with interior by nonconstant affine functions; interior_cut_eq_and_iUnion_cut_eq): both proof routes rederived (pair resultants, the two nonnegative eliminations through TauCeti.exists_nonneg_mul_le_iff, density of the interior minus the hyperplanes), all six Checks and further instances recomputed (infinite-dimensional A, B = R^2, repeated and parallel hyperplanes), elaborated Lean types compared with the prose, closedness of P shown unnecessary (C03, a Lean-checked instance). Consumer uses ActivationOfProjectedProductsPartII 3.10(a),(e) and 3.11(a) covered. Placement and ids follow the rule; no list line, record line or hidden text added; no fingerprint change. No duplicate: Tau Ceti has only the one-parameter step and whole-space sign cells, Mathlib none, TensorProductCombinatorics 1.3 is a rational adapter, openai/math PolyCone.proj states only polyhedrality. Seeded sample: no sampled target in changed or affected text; the change adds no locator. Suggested.lean elaborates with 50 sorry warnings and nothing else; simp and aesop close neither new theorem. Dependency check 0 problems; section check 0 findings; supplier-gap check no gap; the worker's checks all passed. Small corrections: description does not name the added sections; #8496 and #8975 also add a §1.5 (second to merge renumbers); IsClosed P unnecessary in 1.6; untouched text: Tau Ceti proves 1.3 and 1.4. Scope first form.",
+  "text": "0b18416659a7916c",
+  "supplier_gaps": "add"
+ }
+}
