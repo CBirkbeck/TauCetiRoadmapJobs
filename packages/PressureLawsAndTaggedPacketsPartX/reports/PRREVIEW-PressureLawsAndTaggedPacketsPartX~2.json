@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartX~2",
+  "head": "da3edb787d97040360714eb5fe53a22bc35606bc",
+  "pr": 8814,
+  "folder": "PressureLawsAndTaggedPacketsPartX",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review at da3edb7. Previous R01, C01 and N01 checked as repaired. All 11 sampled sections: numerics recomputed, 59 files of OAI26lib at 25d68c0 opened and the cited declarations found, the manuscript's locators read at pp. 244-279. 101 supplier citations resolved at the open heads and on main. Dependency check and section check re-run with 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe fails on all three theorems. Filed text: 11 sections compared, no departure. Scope: in scope by maintainers' decision 1.",
+  "text": "f95dcc6b61917a66",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "da3edb787d97040360714eb5fe53a22bc35606bc",
+   "head": "e0f47b3aae725e464b6449660550d6b8f3944a80",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "PressureLawsAndTaggedPacketsPartX"
+   ],
+   "corrections": true
+  }
+ }
+}
