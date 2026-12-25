@@ -1,0 +1,91 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NeronModelsAndHeightsPartII"
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "theorem"
+locator = "Section 1.2 and formula (1.1) (p. 2); Definition 13.3 (p. 63); Lemma 13.7 with its proof (pp. 65-67); Lemma 13.12 (p. 69) with its proof (pp. 69-73)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T17:33:59Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers. The filing cites lines of a text of the manuscript that matches neither paper.pdf nor build/main.tex; cite the printed numbers only. Same key as the family's other manifests."
+cited_for = ["Provenance"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: FrobeniusPolynomials (Defs, Spec, API, Tate, Instance, Extension), NeronModels (LocalPoly, LocalFactors, Definition, Volume, LocalFactors/*), StatementComparison/LocalSetup, Heights (NeronTateHeight, Witness, Reg, MWSpec, Weak, ProperSpec, ProperProof and their support), WeilRestriction (MordellWeil, Weak, Spec, Definition), CompactSupportCohomology (WeakMW, Bounds), Assembly/BirchSwinnertonDyer.lean (closed terms FFPoly.Available, WeakMW, MWPackage, LocalFactors, ProperHeights, StatementComparison.LocalSetup)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials/Spec.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials/Spec.lean"
+fetched_at = "2026-12-25T17:34:00Z"
+sha256 = "53f547ad98baf96e38e8eb9de121b72e07950507456b0ba9246fafff857b26b8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by FrobeniusPolynomials/Spec.lean; the 46 files named in the filed Source lines were read at the same commit (Defs.lean, LocalFactors/InertiaInvariants.lean and Heights/Reg.lean through their GitHub blob pages). Same key as the family's other manifests."
+cited_for = ["1.1", "2.2", "3.3", "3.4", "3.5"]
+
+[[source]]
+id = "EGA4-4"
+authors = "A. Grothendieck; J. Dieudonne"
+title = "Elements de geometrie algebrique IV. Etude locale des schemas et des morphismes de schemas (Quatrieme partie)"
+year = 1967
+venue = "Publications Mathematiques de l'IHES 32"
+locator_scheme = "theorem"
+locator = "Corollaire 21.4.13 (p. 361), with Proposition 21.4.9 and Corollaire 21.4.11 (pp. 358-360)"
+url = "https://www.numdam.org/item/PMIHES_1967__32__5_0.pdf"
+fetched_from = "https://www.numdam.org/item/PMIHES_1967__32__5_0.pdf"
+fetched_at = "2026-12-25T17:39:43Z"
+sha256 = "b4277fb99c6edf8feec5b01f54368e4b8521bcd52871316c0edf6ff4ae69389e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Numdam scan of the published volume; printed page numbers (in the list of errata and addenda that closes the volume)"
+cited_for = ["1.1"]
+
+[[source]]
+id = "MilneADT"
+authors = "J. S. Milne"
+title = "Arithmetic Duality Theorems"
+year = 2006
+venue = "Second edition, BookSurge (author's online edition)"
+locator_scheme = "theorem"
+locator = "Chapter III, Proposition 9.2 (p. 295) and Appendix C, Proposition C.12 (p. 323)"
+url = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_at = "2026-12-25T17:42:56Z"
+sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Author's PDF of the second edition; printed page numbers"
+cited_for = ["3.3"]
+
+[[source]]
+id = "Conrad06"
+authors = "Brian Conrad"
+title = "Chow's K/k-image and K/k-trace, and the Lang-Neron theorem"
+year = 2006
+venue = "L'Enseignement Mathematique 52"
+locator_scheme = "theorem"
+locator = "Theorem 7.1 and Corollary 7.2 (p. 23); Remark 9.9 and Theorem 9.10 (p. 34); Theorem 9.15 (p. 35); Corollary 9.17 (p. 37)"
+url = "https://math.stanford.edu/~conrad/papers/Kktrace.pdf"
+fetched_from = "https://math.stanford.edu/~conrad/papers/Kktrace.pdf"
+fetched_at = "2026-12-25T17:43:01Z"
+sha256 = "f73508a447bd0110aa5c2646f2cde9a70f96055b6a5f6846112b88c8d15611ec"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Author's preprint on his page; page numbers are those of the preprint (1-41), not of the journal; the theorem numbers are the ones the manuscript and HeightsRationalPointsAndObstructions cite"
+cited_for = ["3.4"]
