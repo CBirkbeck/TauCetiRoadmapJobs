@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecoratedRadoGroups~5",
+  "head": "b41e6ac69063509ffcbfc675469e136e078b3d3c",
+  "pr": 7666,
+  "folder": "DecoratedRadoGroups",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 9 changed lines since f025a58: the rewritten Downstream consumers sentence on Q(sqrt(-7)) recomputed (h = 1, 2 splits, 3 inert) and read against KP Cor. 1.5 and section 8.3 in arXiv:2301.10342v1; previous format note repaired, previous report had no finding; consumer README read at this head; all automatic checks passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 20 sorry warnings only; pull request description agrees with the head; scope line carried over (the diff adds no section, target or source).",
+  "text": "828bd5dc038beb67",
+  "supplier_gaps": "add"
+ }
+}
