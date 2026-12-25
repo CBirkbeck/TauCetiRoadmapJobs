@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SemiclassicalAnalysis~2",
+  "head": "c76164b5de43e6edb688258c2acc1e93d63bb595",
+  "pr": 7689,
+  "folder": "SemiclassicalAnalysis",
+  "date": "2026-12-25",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full re-review. All seven findings of the previous review are repaired. New: R01 (P2) the proof route of 4.2 holds only for time-independent q (9.2 uses the time-dependent case); R02 (P2) a formula in the second Check of 3.2 drops a term. Adversarial pass over every section and all 14 Lean theorems with computed values; one-tactic probe closes none; Suggested.lean elaborates with sorry the only warning; dependency check 0 problems, section check 0 findings; the only failed automatic check is TeX-style syntax (format note). Sources: Simon 1983 read on Numdam (3 locators correct); Zworski, Guillemin-Sternberg, Bates-Weinstein, Robbin-Salamon, Duistermaat, Dimassi-Sjostrand not readable legally, so the sampled locators into them are unverified and the wording and arrangement were not compared with Zworski (left to the human reviewers). 12 supplier sections of 7 roadmaps resolved on main. Scope: mainstream mathematics.",
+  "text": "5b40b20e14c61ed7",
+  "supplier_gaps": "add"
+ }
+}
