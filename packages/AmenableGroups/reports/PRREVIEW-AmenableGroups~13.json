@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AmenableGroups~13",
+  "head": "fa88cf9f3cf562170ba0398e86c21414700ab299",
+  "pr": 8410,
+  "folder": "AmenableGroups",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 46 changed lines since 2d69cd0. Checked the supplier addition §9.7 and its Lean statement: statement, route through §9.2 and three Checks recomputed (one-point, null, right-zero and empty semigroups, ℕ); Lean probes (definitional readings, negative control on ℕ, one-tactic probe, WeakDual instances); placement and numbering; duplication in Mathlib, Tau Ceti and the roadmaps; the consumer's citations in PressureLawsAndTaggedPacketsPartII. Seeded sample: only §9.7 lies in the change, and it cites no source. Elaboration: ten sorry warnings only. Dependency check 0 problems, section check 0 findings, no supplier gap, no fingerprint change. Previous C02 repaired; C01 and two format notes carried.",
+  "text": "990488ea4a85b63b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fa88cf9f3cf562170ba0398e86c21414700ab299",
+   "head": "fa88cf9f3cf562170ba0398e86c21414700ab299",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
