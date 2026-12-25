@@ -72,7 +72,7 @@ proofs close in the family.
   elements.
 - **Subfields.** Subfields lie in one ambient normed field `Z` with the restricted norm. For a ring
   map `σ : D → Z` and a frame `g ∈ U_m(D)`, `σ(g) = U_m(σ)(g)`, and the ratio `σ(g)/g = σ(g)·g⁻¹` is
-  read in `U_m(Z)` with the frame norm of ResolutionInPositiveCharacteristicPartIV 1.2. For an
+  read in `U_m(Z)` with the frame norm of ResolutionInPositiveCharacteristicPartIV §1.2. For an
   automorphism `σ` of a field `M ⊇ D`, its restriction to `D` is the ring map `x ↦ σ(x)` from `D`
   to `Z`. `κ_D` is the residue field of `D`.
 - **Objects of ResolutionInPositiveCharacteristicPartIV, used unchanged.** Frames `U_m(R)` (Tau
@@ -81,35 +81,35 @@ proofs close in the family.
   Tate series (Mathlib `PowerSeries.IsRestricted`), trivial reduction and the distance from the
   constants (its Layer 2); the distortion of a finite family, orthonormal p-bases, perturbation
   along a p-basis and the largest contractive radius (its Layer 3); frame actions and wound
-  reduction (its 5.1, 5.2) and the norm gap (its 5.5); potent arcs, potent extensions,
+  reduction (its §§5.1 and 5.2) and the norm gap (its §5.5); potent arcs, potent extensions,
   specialisation of polynomial norms, metric ultrapowers, diagonal data and diagonal-stable
   subfields (its Layer 6); defect fields `(k, F, Ω, t, μ)` of p-degree `n`, the ring `k[X]`, the
   closure `D̂`, coordinate bases `(X; D)`, full residue rank, complete and admissible coordinate
-  bases (its 7.1); Cartier data of a coordinate basis (its 8.3), of which this roadmap names the
+  bases (its §7.1); Cartier data of a coordinate basis (its §8.3), of which this roadmap names the
   components: the *basis change* `g ∈ U_m(D)`, the *original vectors* `y`, the *vectors*
   `Y = g·y`, the *original data* `u` (entries in `k[X]`), the *data* `w = g·u`, the *axis* (the
   orthonormal p-basis of `D̂` in the span of `Y`) and the *Plücker action*, a frame action of some
-  degree `N` (its 5.1(a), 8.1). "Motion" always means the normed motion of
-  ResolutionInPositiveCharacteristicPartIV 2.2, a contractive ring map into bounded series with
+  degree `N` (its §§5.1(a) and 8.1). "Motion" always means the normed motion of
+  ResolutionInPositiveCharacteristicPartIV §2.2, a contractive ring map into bounded series with
   constant term the inclusion.
 - **Objects of ResolutionInPositiveCharacteristicPartIII, used unchanged.** The value field `𝕍`
   (Mathlib `Hyperreal`), log valuations, values `value_v`, triviality on `k`, the graded ring
-  `gr_v` and Abhyankar valuations (its 1.1, 1.2); the scales `α_R`, `β_R` and the spaces `O(R)`,
-  `o(R)` (its 1.4); orthogonal p-monomials and Cartier coefficients `C_e` (its 2.1); formal motions,
-  shifts and contraction at a cost (its 3.1); capped motions for a finite set and their costs (its
+  `gr_v` and Abhyankar valuations (its §§1.1 and 1.2); the scales `α_R`, `β_R` and the spaces `O(R)`,
+  `o(R)` (its §1.4); orthogonal p-monomials and Cartier coefficients `C_e` (its §2.1); formal motions,
+  shifts and contraction at a cost (its §3.1); capped motions for a finite set and their costs (its
   4.1). A *formal motion* is a `k`-algebra map `K → K⟦T⟧` with constant term the identity whose
   coefficients preserve a subalgebra; it carries no norm conditions and is not a motion in the sense
   above.
 - **The standing hypothesis (H).** `Z` is an ultrametric normed field of characteristic `p`,
   algebraically closed and complete, and `(k, F, Ω, t, μ)` is a defect field of p-degree `n` in `Z`
-  (ResolutionInPositiveCharacteristicPartIV 7.1). Where a statement says "under (H)", every name
+  (ResolutionInPositiveCharacteristicPartIV §7.1). Where a statement says "under (H)", every name
   `k`, `F`, `Ω`, `t`, `μ`, `n` refers to these data.
 - **Universes.** Where a statement quantifies over all ultrametric fields or all algebras, it does
   so in the universe of the fields in play; `k` and `K` lie in one universe in 6.2, 6.4, 7.2 and
   7.3, and the field built in 6.2(i) lies in the universe of `K`. This is the form the formal
   statements need, as in ResolutionInPositiveCharacteristicPartIII, not a restriction of the
   mathematics.
-- **Statuses.** Each section carries the status its filing gave, in the words of
+- **Statuses.** Each section carries a status, in the words of
   ResolutionInPositiveCharacteristicPartIII and ResolutionInPositiveCharacteristicPartIV: *T1*,
   the route is complete along OAI26lib; *T2*, the statement is exact and its route an outline along
   OAI26lib; *source form*, the definition or statement is the one OAI26lib has, with no other home
@@ -119,18 +119,19 @@ proofs close in the family.
 - **Sections added to suppliers.** Two general statements this roadmap needs are new sections at
   the ends of layers of suppliers on main, stated in full under *Exact supplier contracts*:
   - *intersections and the Frobenius chain of a p-independent family*, DerivedDeRhamCohomology
-    §0.29, at the end of Layer 0, after the sections ResolutionInPositiveCharacteristicPartII and
-    ResolutionInPositiveCharacteristicPartIII add there (§§0.27 and 0.28);
+    §0.30, at the end of Layer 0, after §0.27, which ResolutionInPositiveCharacteristicPartV adds,
+    and the sections ResolutionInPositiveCharacteristicPartII (*p-bases of rings*) and
+    ResolutionInPositiveCharacteristicPartIII (*Jacobians, Hasse–Schmidt lifts and transcendence
+    bases*) add there, which take §§0.28 and 0.29;
   - *Krasner's lemma in closed-subfield form*, DefectOfValuedFields §4.3, at the end of Layer 4,
     after the section ResolutionInPositiveCharacteristicPartVI adds there (§4.2).
 
   The sections ResolutionInPositiveCharacteristicPartII adds to its suppliers are cited by clause:
-  *p-bases of rings*, DerivedDeRhamCohomology §0.27; *valuation p-bases*, DefectOfValuedFields
-  §2.7; *graded rings of valuations*, LocalFieldsRamificationPartII §5.7. *Needs:* lines cite each
-  added section as the supplier layer it ends, with its title.
-- **Citing the sibling parts.** On *Needs:* lines and in Dependencies paragraphs, a section of
-  ResolutionInPositiveCharacteristicPartII, PartIII, PartIV, PartV or PartVI is written as the
-  roadmap's name followed by the section's id, one id per citation.
+  *p-bases of rings*, DerivedDeRhamCohomology §0.28; *valuation p-bases*, DefectOfValuedFields
+  §2.7; *graded rings of valuations*, at the end of LocalFieldsRamificationPartII Layer 5. The ids
+  are those ResolutionInPositiveCharacteristicPartII plans, and a citation here follows the id each
+  section takes when it is written. *Needs:* lines cite each added section as the supplier layer it
+  ends, with its title.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit
   25d68c0, folder `lean/OAI`, machine-written and unrefereed; it is read as text and nothing in it
   was built. Its files are cited by path and declaration name, with these short names: RES =
@@ -151,11 +152,11 @@ and land in a level, and the groups they generate are finite.
 ### 1.1 Automorphisms and agreement along a p-basis
 
 Let `E` be a normed field of characteristic `p` and `x ∈ Eⁿ` a p-basis of distortion at most `a`
-(ResolutionInPositiveCharacteristicPartIV 3.1). For a ring map `f : E → A` into an ultrametric
+(ResolutionInPositiveCharacteristicPartIV §3.1). For a ring map `f : E → A` into an ultrametric
 normed commutative ring with `|f(y)| ≤ |y|`, a ring map `g` with `|g(y) − f(y)| ≤ d·|y|` for every
 `y`, `a·d < 1` and `g(x_i) = f(x_i)` for every `i` is `f`; and for complete `A`, `u ≥ 0` with
 `a²u < 1` and `Y ∈ Aⁿ` with `|Y_i − f(x_i)| ≤ u·|x_i|`, some ring map `g` has `g(x_i) = Y_i` and
-`|g(y) − f(y)| ≤ a·u·|y|`. These are ResolutionInPositiveCharacteristicPartIV 3.5(b) and (c).
+`|g(y) − f(y)| ≤ a·u·|y|`. These are ResolutionInPositiveCharacteristicPartIV §3.5(b) and (c).
 Prove (OAI26lib, FR/Perturbation.lean: IsPBasis.perturb_unique, eq_of_iterated_roots,
 IsPBasis.exists_perturbation, IsPBasis.exists_isometricEquiv_of_close):
 
@@ -169,7 +170,7 @@ IsPBasis.exists_perturbation, IsPBasis.exists_isometricEquiv_of_close):
 
 Route:
 
-1. *(a)* ResolutionInPositiveCharacteristicPartIV 3.5(c), with `A = E` and `f` the identity, gives a
+1. *(a)* ResolutionInPositiveCharacteristicPartIV §3.5(c), with `A = E` and `f` the identity, gives a
    ring map `e` with `e(x_i) = Y_i` and `|e(y) − y| ≤ a·u·|y|`, and `a·u ≤ a²u < 1` since `a ≥ 1`.
    For `y ≠ 0` the ultrametric inequality and `|e(y) − y| < |y|` give `|e(y)| = |y|`, so `e` is
    isometric and injective. For `y ∈ E`, the map `z ↦ y − (e(z) − z)` is a contraction of the
@@ -179,8 +180,8 @@ Route:
    `p·1 = f(p·1) = 0`. For `z` with `z^(p^m) = y`, `g(y) − f(y) = (g(z) − f(z))^(p^m)`, so
    `|g(y) − f(y)| ≤ (d·|z|)^(p^m) = d^(p^m)·|y|`, which tends to `0` as `m` grows.
 
-*Needs:* ResolutionInPositiveCharacteristicPartIV 3.1; ResolutionInPositiveCharacteristicPartIV
-3.5; Mathlib `ContractingWith`, `ContractingWith.fixedPoint`.
+*Needs:* ResolutionInPositiveCharacteristicPartIV §§3.1 and 3.5; Mathlib `ContractingWith`,
+`ContractingWith.fixedPoint`.
 
 **Checks.**
 
@@ -189,13 +190,13 @@ Route:
   `v` a unit power series, `g(y) − y = tⁿ·((1 + t)ⁿ·v(t + t²) − v(t))` and the bracket lies in
   `t·𝔽_p⟦t⟧`. Yet `g(t) = t + t² ≠ t`, and `t` has no p-th root in `E`.
 - *(a) at distortion one.* In `𝔽_p((t))` the p-basis `(t)` has distortion `1`
-  (ResolutionInPositiveCharacteristicPartIV 3.1, Checks). For `Y = (t + t²)`, `u = 1/2` and
+  (ResolutionInPositiveCharacteristicPartIV §3.1, Checks). For `Y = (t + t²)`, `u = 1/2` and
   `a²u = 1/2 < 1`, and (a) gives an isometric automorphism with `t ↦ t + t²`, the map of the
   previous Check, moving every `y` by at most `(1/2)·|y|`.
 - *The bound `a²u < 1` cannot be dropped in (a).* For `Y = (0)`, `u = 1`, no automorphism sends `t`
   to `0`.
 
-*Status (as filed):* (a) T2, in source form (the estimates in the distortion are the collection's);
+*Status:* (a) T2, in source form (the estimates in the distortion are the collection's);
 (b) T1.
 
 ### 1.2 Levels
@@ -238,7 +239,7 @@ Route (outline):
 4. *(e)* The residue extension `κ_M/κ_D` is separable of degree `[M : D]`, so its trace is onto; lift
    an element of residue trace `1` and correct by an element of `D` of norm less than one: the
    trace is `1 + δ` with `|δ| < 1`, and dividing by `1 + δ ∈ D` keeps the element integral.
-5. *(f)* `M/D` is separable, so a p-basis of `D` stays one (DerivedDeRhamCohomology §0.27(f), the
+5. *(f)* `M/D` is separable, so a p-basis of `D` stays one (DerivedDeRhamCohomology §0.28(f), the
    section ResolutionInPositiveCharacteristicPartII adds). `M` has a `D`-basis `w_j` of units whose
    residues form a `κ_D`-basis of `κ_M`, and so do the `w_j^p`, `κ_M/κ_D` being separable; a p-sum
    with coefficients in `M` is `Σ_j w_j^p·s_j` with `s_j` p-sums over `D`, whose norm is
@@ -246,7 +247,7 @@ Route (outline):
 
 *Needs:* LocalFieldsRamificationPartII §2.2; LocalFieldsRamificationPartII §2.3; DerivedDeRhamCohomology
 Layer 0 (p-bases of rings, the section ResolutionInPositiveCharacteristicPartII adds at the end of
-that layer); ResolutionInPositiveCharacteristicPartIV 3.1; Mathlib `IsGalois`, `spectralNorm_unique`,
+that layer); ResolutionInPositiveCharacteristicPartIV §3.1; Mathlib `IsGalois`, `spectralNorm_unique`,
 `Algebra.trace`.
 
 **Checks.**
@@ -263,7 +264,7 @@ that layer); ResolutionInPositiveCharacteristicPartIV 3.1; Mathlib `IsGalois`, `
 - *(e) for the unramified quadratic level.* Any `c ∈ 𝔽_(p²)` with `c + c^p = 1` serves as `t`; one
   exists because the trace `𝔽_(p²) → 𝔽_p` is onto.
 
-*Status (as filed):* the definition in source form; the facts (a)–(f) T2. (g) is written here, T1
+*Status:* the definition in source form; the facts (a)–(f) T2. (g) is written here, T1
 from LocalFieldsRamificationPartII §§2.2 and 2.3.
 
 ### 1.3 Close maps and marked embeddings
@@ -297,7 +298,7 @@ Prove, for `Z` of characteristic `p`:
 Route:
 
 1. *(i)* For close `σ, τ` with constants `c, c′`, `|σ(x) − τ(x)| ≤ max(c, c′)·|x|` and both are
-   isometric; ResolutionInPositiveCharacteristicPartIV 3.5(b) with `a = 1` gives `σ = τ`. The second
+   isometric; ResolutionInPositiveCharacteristicPartIV §3.5(b) with `a = 1` gives `σ = τ`. The second
    clause is 1.1(b) for `σ` and the inclusion.
 2. *(ii)* 1.1(a) in `M` with `Y_i = τ(x_i)`, `u = c` and `a = 1` gives a close automorphism `σ` of `M`
    with `σ(x_i) = τ(x_i)`; its restriction and `τ` are close and agree on `x`, so they are equal by
@@ -306,8 +307,7 @@ Route:
    the inclusion, `σ ∈ Gal(M/D)`; were `σ ≠ 1`, some integral `x` would have `|σ(x) − x| = 1`,
    against `|σ(x) − x| ≤ c·|x| < 1`.
 
-*Needs:* 1.1, 1.2; ResolutionInPositiveCharacteristicPartIV 3.1; ResolutionInPositiveCharacteristicPartIV
-3.5.
+*Needs:* 1.1, 1.2; ResolutionInPositiveCharacteristicPartIV §§3.1 and 3.5.
 
 **Checks.**
 
@@ -318,7 +318,7 @@ Route:
 - *(iii) on the quadratic level.* For `M = 𝔽_(p²)((t))` over `𝔽_p((t))`, the Frobenius `γ` of
   `𝔽_(p²)` restricts to the inclusion of `D`, and it is not in `A_Y(M)`: it moves `ω` by `1`.
 
-*Status (as filed):* definitions in source form; (i), (iii) T1; (ii) T1 given 1.1(a) (T2).
+*Status:* definitions in source form; (i), (iii) T1; (ii) T1 given 1.1(a) (T2).
 
 ### 1.4 Finite groups of close automorphisms
 
@@ -339,16 +339,15 @@ Route (outline, along OAI26lib):
    induction on the length of words in the generators, for every `N` the group lies within `c^N` of
    finitely many approximating maps. With `a·c^N < 1`, `a` the distortion of `x`, two elements
    within `c^N` of one approximant agree on `x` and are within `c^N` of each other, so they are
-   equal by ResolutionInPositiveCharacteristicPartIV 3.5(b).
+   equal by ResolutionInPositiveCharacteristicPartIV §3.5(b).
 2. *(v)* Let `H` be generated by the `Gal(M/D)`-conjugates `γσγ⁻¹` of the members of `S`. Conjugation
    keeps `A_Y(M)`, since `γ` fixes `Y ⊆ D` and is an isometry, and keeps the ratio bound, since `γ`
-   fixes `g` and preserves the frame norm (ResolutionInPositiveCharacteristicPartIV 1.2(b)); the
-   isometries with `|σ(g)/g| ≤ 1` form a group by ResolutionInPositiveCharacteristicPartIV 1.2(d).
+   fixes `g` and preserves the frame norm (ResolutionInPositiveCharacteristicPartIV §1.2(b)); the
+   isometries with `|σ(g)/g| ≤ 1` form a group by ResolutionInPositiveCharacteristicPartIV §1.2(d).
    The p-basis has finite distortion as `M` is complete (ResolutionInPositiveCharacteristicPartIV
-   3.1(c)), and (iv) makes `H` finite.
+   §3.1(c)), and (iv) makes `H` finite.
 
-*Needs:* 1.3; ResolutionInPositiveCharacteristicPartIV 1.2; ResolutionInPositiveCharacteristicPartIV
-3.1; ResolutionInPositiveCharacteristicPartIV 3.5.
+*Needs:* 1.3; ResolutionInPositiveCharacteristicPartIV §§1.2, 3.1 and 3.5.
 
 **Checks.**
 
@@ -359,7 +358,7 @@ Route (outline, along OAI26lib):
   subgroup of `A_Y(M)`; `Y` contains no p-basis of `M`, whose p-rank is `2`.
 - *(v) with `S` empty* holds with `H = {1}`.
 
-*Status (as filed):* (iv), (v) T2.
+*Status:* (iv), (v) T2.
 
 ### Examples
 
@@ -369,12 +368,12 @@ automorphisms of `𝔽_p(s)((t))` fixing `t` (1.4).
 
 ### Dependencies
 
-1.1 uses ResolutionInPositiveCharacteristicPartIV 3.1 and ResolutionInPositiveCharacteristicPartIV
-3.5. 1.2 uses LocalFieldsRamificationPartII §§2.2 and 2.3, DerivedDeRhamCohomology Layer 0 (p-bases of
-rings, the section ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and
-ResolutionInPositiveCharacteristicPartIV 3.1. 1.3 uses 1.1, 1.2, ResolutionInPositiveCharacteristicPartIV
-3.1 and ResolutionInPositiveCharacteristicPartIV 3.5. 1.4 uses 1.3, ResolutionInPositiveCharacteristicPartIV
-1.2, ResolutionInPositiveCharacteristicPartIV 3.1 and ResolutionInPositiveCharacteristicPartIV 3.5.
+1.1 uses ResolutionInPositiveCharacteristicPartIV §§3.1 and 3.5. 1.2 uses
+LocalFieldsRamificationPartII §§2.2 and 2.3, DerivedDeRhamCohomology Layer 0 (p-bases of rings, the
+section ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and
+ResolutionInPositiveCharacteristicPartIV §3.1. 1.3 uses 1.1, 1.2,
+ResolutionInPositiveCharacteristicPartIV §§3.1 and 3.5. 1.4 uses 1.3,
+ResolutionInPositiveCharacteristicPartIV §§1.2, 3.1 and 3.5.
 
 ## Layer 2: Fixed fields and descending chains
 
@@ -399,35 +398,34 @@ AdmissibleBasis.of_finite_extension):
 Route:
 
 1. *(a)* `X` is a p-basis of every `D_i`, hence of the intersection, by clause (1) of
-   DerivedDeRhamCohomology §0.29, the section this roadmap adds; `X` is powered, and
+   DerivedDeRhamCohomology §0.30, the section this roadmap adds; `X` is powered, and
    `k ⊆ ⋂_i D_i ⊆ Ω`.
 2. *(b)* `D̂ = Ĉ·D`: the right side is finite over the complete `Ĉ`, hence complete
    (DefectOfValuedFields §4.1, finite-dimensional spaces over a complete field), and it contains
    `D` and the `t_i`. So `κ_D̂` is finite over `κ_Ĉ` (DefectOfValuedFields §1.1) and they have the
-   same p-rank (DerivedDeRhamCohomology §0.27(f), the section ResolutionInPositiveCharacteristicPartII
+   same p-rank (DerivedDeRhamCohomology §0.28(f), the section ResolutionInPositiveCharacteristicPartII
    adds); `n` p-independent residues in `κ_D̂` give `n` in `κ_Ĉ`.
 3. *(c)* `X ⊆ k[X] ⊆ C`, `X` is p-independent in `C`, and `C` has the p-rank of `D`
-   (DerivedDeRhamCohomology §0.27(f)), so `X` is a p-basis of `C`. `C` has full residue rank by
+   (DerivedDeRhamCohomology §0.28(f)), so `X` is a p-basis of `C`. `C` has full residue rank by
    (b); it is spherically complete, being diagonal-stable (ResolutionInPositiveCharacteristicPartIV
-   6.3(b)); and `κ_C` is infinite, `κ_D` being infinite and finite over it.
+   §6.3(b)); and `κ_C` is infinite, `κ_D` being infinite and finite over it.
 
 *Needs:* DerivedDeRhamCohomology Layer 0 (intersections and the Frobenius chain of a p-independent
 family, the section this roadmap adds at the end of that layer; p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds there); DefectOfValuedFields §1.1;
-DefectOfValuedFields §4.1; ResolutionInPositiveCharacteristicPartIV 6.3;
-ResolutionInPositiveCharacteristicPartIV 7.1.
+DefectOfValuedFields §4.1; ResolutionInPositiveCharacteristicPartIV §§6.3 and 7.1.
 
 **Checks.**
 
 - *The chain is decreasing.* For the coordinate bases `(t; Ω)` and `(t; F)` of a defect field
-  (ResolutionInPositiveCharacteristicPartIV 7.1, Checks, and the definition of `F`), the
+  (ResolutionInPositiveCharacteristicPartIV §7.1, Checks, and the definition of `F`), the
   intersection `F` is again one, as (a) says for the chain `Ω ⊇ F ⊇ F ⊇ ⋯`.
 - *Finiteness is needed in (b).* `Ω` has full residue rank: it is spherically complete with all
-  radii and p-basis `t`, so `κ_Ω` has p-rank `n` (ResolutionInPositiveCharacteristicPartIV 3.2(b)).
+  radii and p-basis `t`, so `κ_Ω` has p-rank `n` (ResolutionInPositiveCharacteristicPartIV §3.2(b)).
   `F ⊆ Ω` does not, `F̂ = F` and `κ_F` having fewer than `n` p-independent elements by the clause
   (defect); consistently, `Ω` is not finite over `F`.
 
-*Status (as filed):* (a)–(c) T1 with the section added to DerivedDeRhamCohomology.
+*Status:* (a)–(c) T1 with the section added to DerivedDeRhamCohomology.
 
 ### 2.2 Fixed fields of Galois-stable groups
 
@@ -454,7 +452,7 @@ Route: `H` is normalised by `Gal(M/D)`, so `G = H·Gal(M/D)` is a finite group o
 - *`H = Gal(M/D)`* is Galois stable and fixes `D` pointwise, so again `C = D`: the fixed field is
   taken in `D`, not in `M`.
 
-*Status (as filed):* T1.
+*Status:* T1.
 
 ### 2.3 Reflection of closeness
 
@@ -487,12 +485,12 @@ characteristic-`p` approximation of an algebraic element by traces), which is co
   does not reflect closeness over `C`, and indeed `γ` is a `C`-embedding that is not close.
 - *`C = D`* reflects closeness trivially.
 
-*Status (as filed):* T2.
+*Status:* T2.
 
 ### 2.4 Diagonal stability of fixed fields
 
 Let `Z` be ultrametric of characteristic `p` with a diagonal datum
-(ResolutionInPositiveCharacteristicPartIV 6.3), and `D` a diagonal-stable subfield with a finite
+(ResolutionInPositiveCharacteristicPartIV §6.3), and `D` a diagonal-stable subfield with a finite
 orthonormal p-basis. Prove: the subfield of the elements of `D` fixed by countably many given close
 maps `D → Z` is diagonal-stable (OAI26lib, AR/FixedField.lean, the commutation of close maps with
 diagonals).
@@ -504,15 +502,15 @@ p-basis `b`; a close map `σ` with constant `c` moves the coefficient of a p-exp
 `|σ(a_e) − d_e| ≤ r·|a_e|`). So `σ` commutes with taking a diagonal up to an error tending to `0`,
 and a diagonal of a sequence of fixed elements is fixed for `Φ`-most indices. Countably many
 conditions hold together because `Φ` is closed under countable intersections
-(ResolutionInPositiveCharacteristicPartIV 6.3(a)).
+(ResolutionInPositiveCharacteristicPartIV §6.3(a)).
 
-*Needs:* ResolutionInPositiveCharacteristicPartIV 3.1; ResolutionInPositiveCharacteristicPartIV 6.3.
+*Needs:* ResolutionInPositiveCharacteristicPartIV §§3.1 and 6.3.
 
 **Checks.**
 
 - *No maps.* With no close maps the fixed field is `D`, diagonal-stable by hypothesis.
 
-*Status (as filed):* T2.
+*Status:* T2.
 
 ### 2.5 Groups of marked embeddings and their fixed fields
 
@@ -534,7 +532,7 @@ Route:
 
 1. *(iv)* 1.2(b) gives a common level `M` for the `σ_j`. `D` is spherically complete, hence
    complete, and `M` is complete (1.2(a)). `D` has an orthonormal p-basis
-   (ResolutionInPositiveCharacteristicPartIV 7.1(b)), which stays one in `M` (1.2(f)). 1.3(ii)
+   (ResolutionInPositiveCharacteristicPartIV §7.1(b)), which stays one in `M` (1.2(f)). 1.3(ii)
    extends each `σ_j` to a close automorphism of `M`, which fixes `k[X] ⊆ D` and so lies in
    `A_(k[X])(M)`. 1.4(v), with `Y = k[X] ⊇ X`, a p-basis of `M` (1.2(f)), gives `H`.
 2. *(v)* 2.2 gives `C`, finite and separable under `D`, whose `C`-embeddings are the restrictions
@@ -543,14 +541,14 @@ Route:
    map `D → Z` isometric on the complete `C` is isometric, the norm of `D` being the unique extension
    of that of `C` (Mathlib `spectralNorm_unique`); so 2.3 applies.
 
-*Needs:* 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4; ResolutionInPositiveCharacteristicPartIV 1.2;
-ResolutionInPositiveCharacteristicPartIV 7.1; Mathlib `spectralNorm_unique`.
+*Needs:* 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4; ResolutionInPositiveCharacteristicPartIV §§1.2 and 7.1;
+Mathlib `spectralNorm_unique`.
 
 **Checks.**
 
 - *No embeddings.* For `r = 0`, (iv) holds with `M = D` and `H = {1}`, and (v) then gives `C = D`.
 
-*Status (as filed):* (iv) T1 given 1.2 and 1.4(v) (T2) and 1.3(ii); (v) T2.
+*Status:* (iv) T1 given 1.2 and 1.4(v) (T2) and 1.3(ii); (v) T2.
 
 ### 2.6 Descending chains of admissible coordinate bases
 
@@ -579,13 +577,14 @@ Route:
 - *A rigid field stops the chain.* If `D` is rigid for `k[X]`, (a) has no hypothesis to work with,
   and (b)'s hypothesis fails at `C = D`.
 
-*Status (as filed):* (a) T1 given 2.5(iv) and 2.5(v) (T2); (b) T1 given (a).
+*Status:* (a) T1 given 2.5(iv) and 2.5(v) (T2); (b) T1 given (a).
 
 ### 2.7 Diagonal stability under powers, finite extensions and decreasing intersections
 
-Let `Z` be a normed field with a diagonal datum (ResolutionInPositiveCharacteristicPartIV 6.3) and
+Let `Z` be a normed field with a diagonal datum (ResolutionInPositiveCharacteristicPartIV §6.3) and
 `D` a diagonal-stable subfield. Prove (OAI26lib, NA/Saturation/Subfield.lean: pow_image,
-of_finite_extension, infinite_residue_iInf; NA/Saturation/PBasis.lean: DiagonalStable.iInf_pMonomialBound):
+of_finite_extension, infinite_residue_iInf; NA/Saturation/PBasis.lean:
+DiagonalStable.iInf_pMonomialBound):
 
 - (a) For `q ≥ 1`, if `C` is the set of `q`-th powers of elements of `D` and is a subfield, it is
   diagonal-stable; in particular `D^p` is diagonal-stable when `Z` has characteristic `p`.
@@ -601,23 +600,23 @@ Route (outline, along OAI26lib):
 1. *(a)* For a sequence `x` of `q`-th powers `z_m^q` bounded for `U`-most indices, the `z_m` are bounded
    too; a diagonal of `(z_m)` raised to the `q`-th power is a diagonal of `x`, and its terms lie in
    `D` for `Φ`-most indices.
-2. *(b)* `D` is spherically complete (ResolutionInPositiveCharacteristicPartIV 6.3(b)), so `C` has a
+2. *(b)* `D` is spherically complete (ResolutionInPositiveCharacteristicPartIV §6.3(b)), so `C` has a
    `D`-basis that is orthogonal with constant `1` (Tau Ceti
    `TauCeti.exists_basis_isTOrthogonalFamily_one_of_sphericallyComplete`). The coordinates of a
    bounded sequence in this basis are bounded, their diagonals lie in `D` for `Φ`-most indices, and
    the recombined diagonal lies in `C`.
 3. *(c)* Choose in each `D_m` integral elements with pairwise distinct residues; diagonals of the
    resulting sequences lie in every `D_i` for `Φ`-most indices
-   (ResolutionInPositiveCharacteristicPartIV 6.3(a)) and keep pairwise distinct residues.
+   (ResolutionInPositiveCharacteristicPartIV §6.3(a)) and keep pairwise distinct residues.
 4. *(d)* Were it false for some `c > 1`, p-sums in `b` over `D_i` violating the bound `c` for
    infinitely many `i` would, normalised, have a diagonal that is a p-sum in `b` over `⋂_i D_i`
-   (ResolutionInPositiveCharacteristicPartIV 6.3(a) and 6.3(c)) violating the bound `c` there,
+   (ResolutionInPositiveCharacteristicPartIV §6.3(a), (c)) violating the bound `c` there,
    against distortion `1`.
 
 This section belongs with Layer 6 of ResolutionInPositiveCharacteristicPartIV, which owns diagonal
 data and diagonal-stable subfields; it is stated here at that generality.
 
-*Needs:* ResolutionInPositiveCharacteristicPartIV 6.3; Tau Ceti
+*Needs:* ResolutionInPositiveCharacteristicPartIV §6.3; Tau Ceti
 `TauCeti.exists_basis_isTOrthogonalFamily_one_of_sphericallyComplete`.
 
 **Checks.**
@@ -628,8 +627,7 @@ data and diagonal-stable subfields; it is stated here at that generality.
   characteristic `p` and for `q = p`, the powers `D^p` are the image of the Frobenius ring map, a
   subfield.
 
-*Status:* not filed as a separate statement (steps of the route of 5.3, read by statement in the
-filing); T2, outlined along OAI26lib.
+*Status:* T2, outlined along OAI26lib; (a)–(d) are steps of the route of 5.3, taken by statement.
 
 ### Examples
 
@@ -641,12 +639,11 @@ which is not close, so that the extension does not reflect closeness (2.3).
 2.1 uses DerivedDeRhamCohomology Layer 0 (intersections and the Frobenius chain of a p-independent
 family, the section this roadmap adds at the end of that layer; p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds there), DefectOfValuedFields §§1.1 and 4.1,
-ResolutionInPositiveCharacteristicPartIV 6.3 and ResolutionInPositiveCharacteristicPartIV 7.1. 2.2
+ResolutionInPositiveCharacteristicPartIV §§6.3 and 7.1. 2.2
 uses Mathlib's Galois theory. 2.3 uses Mathlib's traces. 2.4 uses
-ResolutionInPositiveCharacteristicPartIV 3.1 and ResolutionInPositiveCharacteristicPartIV 6.3. 2.5
-uses 1.2–1.4, 2.1–2.4, ResolutionInPositiveCharacteristicPartIV 1.2 and
-ResolutionInPositiveCharacteristicPartIV 7.1. 2.6 uses 2.5. 2.7 uses
-ResolutionInPositiveCharacteristicPartIV 6.3 and Tau Ceti's orthogonal bases over spherically complete
+ResolutionInPositiveCharacteristicPartIV §§3.1 and 6.3. 2.5
+uses 1.2–1.4, 2.1–2.4, ResolutionInPositiveCharacteristicPartIV §§1.2 and 7.1. 2.6 uses 2.5. 2.7 uses
+ResolutionInPositiveCharacteristicPartIV §6.3 and Tau Ceti's orthogonal bases over spherically complete
 fields.
 
 ## Layer 3: Unit balls, averaging and the order bound
@@ -688,7 +685,7 @@ Route:
    coefficients is `Σ_i (μ_i − σ(a)·λ_i)·y_i = s − σ(a)`.
 2. *(ii)* For `v` with `|v·y| ≤ 1`, `v·y = (v·g⁻¹)·(g·y)`, so the row `w = v·g⁻¹` is integral by
    orthonormality. Then `σ(v)·y = σ(w)·(σ(g)·g⁻¹)·(g·y)`, where `σ(w)` is integral, `σ(g)·g⁻¹` is an
-   integral frame (ResolutionInPositiveCharacteristicPartIV 1.2(c)) and the entries of `g·y` have
+   integral frame (ResolutionInPositiveCharacteristicPartIV §1.2(c)) and the entries of `g·y` have
    norm `1`.
 3. *(iii)* (outline, along OAI26lib) Let `r` be a row of `σ(g)·g⁻¹` and suppose `|r_j| > 1` for some
    `j`. The pairings `Σ_l γ(r_l)·(g·y)_l` are integral for every `γ`, by the hypothesis applied to
@@ -701,7 +698,7 @@ Route:
    recovered from these sums by Lagrange interpolation at the nodes, whose Vandermonde determinant
    is a unit (Mathlib `Lagrange.interpolate`, `Matrix.det_vandermonde`).
 
-*Needs:* ResolutionInPositiveCharacteristicPartIV 1.2; Mathlib `trace_eq_sum_embeddings`,
+*Needs:* ResolutionInPositiveCharacteristicPartIV §1.2; Mathlib `trace_eq_sum_embeddings`,
 `Lagrange.interpolate`, `Matrix.det_vandermonde`.
 
 **Checks.**
@@ -712,7 +709,7 @@ Route:
   `2 > 1`.
 - *The inclusion* preserves the unit ball of every `y`, and (ii) holds for it with `σ(g)/g = 1`.
 
-*Status (as filed):* the definition in source form; (i), (ii) T1; (iii), (iv) T2.
+*Status:* the definition in source form; (i), (ii) T1; (iii), (iv) T2.
 
 ### 3.2 Averaging
 
@@ -722,8 +719,8 @@ Let `Z` be ultrametric, `D ⊆ M` subfields, `H` a group of automorphisms of `M`
 - the *shift*, a motion `S` of `D` in `D` with `dist(S, C) < 1`;
 - the *mean*, a map `A : D → B(D)` with Tate values and constant term the identity, and
   `A(x) = S(x)` for every `x` fixed by every element of `H`;
-- the *labels* `ℓ : H → κ_M`, `ℓ(σ)` the residue of `σ(a) − a`, with `ℓ(στ) = ℓ(σ) + ℓ(τ)`, and `ℓ`
-  injective;
+- the *labels* `ℓ : H → κ_M`, `ℓ(σ)` the residue of `σ(a) − a` (`0` if `σ(a) − a` is not
+  integral), with `ℓ(στ) = ℓ(σ) + ℓ(τ)`, and `ℓ` injective;
 - the *cover*, an additive polynomial `P` over `κ_D` with nonzero linear coefficient and degree `|H|`;
 
 such that for all `x, y ∈ D^r` with every `z_σ = Σ_j σ(x_j)·y_j` integral (`σ ∈ H`), the series
@@ -749,21 +746,21 @@ Route (outline, along OAI26lib):
 4. Descent along `T ↦ P(T)` gives the shift and the mean on `D`, and interpolation is Lagrange's
    formula after reduction.
 
-*Needs:* 1.2, 1.3; ResolutionInPositiveCharacteristicPartIV 2.1; ResolutionInPositiveCharacteristicPartIV
-2.2; ResolutionInPositiveCharacteristicPartIV 7.1; AdditivePolynomialsAndWoundUnipotentGroups §2.3;
-Tau Ceti `AddSubgroup.additivePolynomial`; Mathlib `Lagrange.interpolate`, `ContractingWith`.
+*Needs:* 1.2, 1.3; ResolutionInPositiveCharacteristicPartIV §§2.1, 2.2 and 7.1;
+AdditivePolynomialsAndWoundUnipotentGroups §2.3; Tau Ceti `AddSubgroup.additivePolynomial`; Mathlib
+`Lagrange.interpolate`, `ContractingWith`.
 
 **Checks.**
 
 - *The trivial group.* For `H = {1}`, the constant motion as shift and mean, `ℓ = 0` and `P = T`
   form an averaging: `e = C(Σ_j x_j y_j)`, whose reduction is the constant `Q` equal to the residue
   of `z_1`, of degree `0 < 1`.
-- *Labels make `H` an elementary abelian p-group.* `ℓ` embeds `H` in the additive group of `κ_M`, of
-  characteristic `p`; so `|H|` is a power of `p`, as the degree of an additive polynomial with
-  nonzero linear coefficient must be. A group of order prime to `p` other than `{1}` has no
-  averaging.
+- *Labels make `H` an elementary abelian p-group* when `Z` has characteristic `p`, as under (H) in
+  the statement: `ℓ` embeds `H` in the additive group of `κ_M`, of characteristic `p`; so `|H|` is a
+  power of `p`, as the degree of an additive polynomial with nonzero linear coefficient must be. A
+  group of order prime to `p` other than `{1}` has no averaging.
 
-*Status (as filed):* the definition in source form; the statement T2.
+*Status:* the definition in source form; the statement T2.
 
 ### 3.3 The order bound
 
@@ -774,7 +771,8 @@ change `g ∈ U_s(D)` and Plücker action of degree `N`, and put `q = N(N + 1)`,
 `σ ∈ H`, and `a ∈ D` has `|σ(a) − a| = 1` for every `σ ≠ 1` in `H`, then `|H| ≤ B(Π)` (OAI26lib,
 AR/EmbeddingBound.lean: card_le_degreeBound; AR/Decimation.lean: jetCount, degreeBound). The bound
 depends on `Π` only, not on `M` or `H`; it is the degree bound `Λ(p, U, κ_D, N)` of
-ResolutionInPositiveCharacteristicPartVI 2.2 for the Plücker action `U` of `Π`.
+ResolutionInPositiveCharacteristicPartVI §7.1 for the Plücker action `U` of `Π`, which is
+`p^J(p, s, κ_D, q)` with that section's jet count `J(p, s, κ_D, q) = q·s²·(p^q)^r`.
 
 Route (outline, along OAI26lib):
 
@@ -783,21 +781,21 @@ Route (outline, along OAI26lib):
    frame of degree less than `|H|` whose values at the labels are the reduced jumps `σ(g)/g`. The
    jumps form a cocycle on `H`, so interpolation on the group of labels makes the reduced ratio a
    formal additive homomorphism, whose orbit on the data has degree at most `N`.
-3. The frame ratio criterion (ResolutionInPositiveCharacteristicPartVI 3.4), with the identity
-   substitution, gives an integral additive substitution whose cover has degree at most `B(Π)`; the
-   motion `S` is Tate on `X`, as `A = S` there.
+3. The frame ratio criterion (ResolutionInPositiveCharacteristicPartVI §10.4, clauses (b) and (c)
+   with `d = N`), with the identity substitution, gives an integral additive substitution whose
+   cover has degree at most `B(Π)`; the motion `S` is Tate on `X`, as `A = S` there.
 4. The scalar `A(a) − S(a)` reduces, after `T ↦ P(T)`, to `T`, which forces the cover's degree to be
    at least `|H|`.
 
-*Needs:* 3.2; ResolutionInPositiveCharacteristicPartIV 5.1; ResolutionInPositiveCharacteristicPartIV
-8.3; ResolutionInPositiveCharacteristicPartVI 2.2; ResolutionInPositiveCharacteristicPartVI 3.4.
+*Needs:* 3.2; ResolutionInPositiveCharacteristicPartIV §§5.1 and 8.3;
+ResolutionInPositiveCharacteristicPartVI §§7.1 and 10.4.
 
 **Checks.**
 
 - *A value.* For `s = 1`, `N = 1` and `r = 0`: `q = 2`, `J = 2` and `B(Π) = p²`.
 - *The trivial group* satisfies `|H| = 1 ≤ B(Π)`, as `B(Π) = p^J ≥ 1`.
 
-*Status (as filed):* T2 (given Part VI).
+*Status:* T2 (given Part VI).
 
 ### Examples
 
@@ -806,12 +804,11 @@ the averaging of the trivial group (3.2).
 
 ### Dependencies
 
-3.1 uses ResolutionInPositiveCharacteristicPartIV 1.2 and Mathlib's traces, Lagrange interpolation
-and Vandermonde determinants. 3.2 uses 1.2, 1.3, ResolutionInPositiveCharacteristicPartIV 2.1,
-ResolutionInPositiveCharacteristicPartIV 2.2, ResolutionInPositiveCharacteristicPartIV 7.1,
-AdditivePolynomialsAndWoundUnipotentGroups §2.3 and Tau Ceti's additive polynomials of subgroups. 3.3
-uses 3.2, ResolutionInPositiveCharacteristicPartIV 5.1, ResolutionInPositiveCharacteristicPartIV 8.3,
-ResolutionInPositiveCharacteristicPartVI 2.2 and ResolutionInPositiveCharacteristicPartVI 3.4.
+3.1 uses ResolutionInPositiveCharacteristicPartIV §1.2 and Mathlib's traces, Lagrange interpolation
+and Vandermonde determinants. 3.2 uses 1.2, 1.3, ResolutionInPositiveCharacteristicPartIV §§2.1, 2.2
+and 7.1, AdditivePolynomialsAndWoundUnipotentGroups §2.3 and Tau Ceti's additive polynomials of
+subgroups. 3.3 uses 3.2, ResolutionInPositiveCharacteristicPartIV §§5.1 and 8.3,
+ResolutionInPositiveCharacteristicPartVI §§7.1 and 10.4.
 
 ## Layer 4: Frobenius chains, oscillation and full residue rank
 
@@ -834,7 +831,7 @@ AR/FrobeniusTower.lean: CodimensionOneBasis, FrobeniusTower). Prove:
   `B = ⋂_j A_j`; and for `a ∈ A_j ∖ A_(j+1)`, `(a, y)` is a p-basis of `A_j`.
 
 Route: this is the case `|y| = p-rank(D) − 1` of clauses (2) and (3) of DerivedDeRhamCohomology
-§0.29, the section this roadmap adds, with `A_j = D^(p^j)(y)`; `A_0` is finite over `A_j` because it
+§0.30, the section this roadmap adds, with `A_j = D^(p^j)(y)`; `A_0` is finite over `A_j` because it
 is finite over `A_0^(p^j) ⊆ A_j`, of finite p-rank.
 
 *Needs:* DerivedDeRhamCohomology Layer 0 (intersections and the Frobenius chain of a p-independent
@@ -850,7 +847,7 @@ family, the section this roadmap adds at the end of that layer).
 - *Codimension one is needed for the last clause.* For `y` empty in `𝔽_p(s, t)` (codimension two),
   `A_j = D^(p^j)`, and `a = s^(p^j) ∈ A_j ∖ A_(j+1)` alone is not a p-basis of `A_j`, of p-rank `2`.
 
-*Status (as filed):* T1 with the section added to DerivedDeRhamCohomology. "Codimension one" and
+*Status:* T1 with the section added to DerivedDeRhamCohomology. "Codimension one" and
 "Frobenius chain" are this roadmap's words for a p-independent family one short of a p-basis and for
 its chain.
 
@@ -878,17 +875,17 @@ Route (outline, along OAI26lib):
    `u = w^p` and the bound over `A_(j+1)` give the bound over `A_j`.
 3. At stage `m` adjoin `z` in the same way, and let `r` tend to `1`.
 
-*Needs:* 4.1; ResolutionInPositiveCharacteristicPartIV 3.1.
+*Needs:* 4.1; ResolutionInPositiveCharacteristicPartIV §3.1.
 
 **Checks.**
 
 - *An empty family.* In the Hahn field `A = 𝔽_p(s)((t^ℝ))`, with `𝔽_p(s)` trivially normed, of
   p-rank `1`, the chain in `y = ∅` is `A_j = A^(p^j)`, and `w = s^(p^j)` is a residue witness for
   `(A_j, A_(j+1))` whose p-th power is one for the next pair. (ii) gives the orthonormal p-basis `(s)`
-  of `A_0`, as ResolutionInPositiveCharacteristicPartIV 3.2, Checks, does.
+  of `A_0`, as ResolutionInPositiveCharacteristicPartIV §3.2, Checks, does.
 - *A witness has norm one.* `e = 0 ∈ E` gives `|z| ≥ 1`.
 
-*Status (as filed):* residue witnesses and (ii) in source form, T2.
+*Status:* residue witnesses and (ii) in source form, T2.
 
 ### 4.3 Oscillation
 
@@ -902,7 +899,7 @@ of characteristic `p` (OAI26lib, AR/Oscillation.lean: exists_oscillation, exists
   `0 < i < p^n` and `x ∈ D`, and with `F_(n+1)(x) = |c|` for every `n` whenever `τ(x) = a + c·T`
   (`a, c ∈ D`).
 - (ii) Let `(A_j)` be a Frobenius chain in `y` with every `A_j` diagonal-stable for one diagonal
-  datum (ResolutionInPositiveCharacteristicPartIV 6.3), `F` an oscillation on `A_0` vanishing on the
+  datum (ResolutionInPositiveCharacteristicPartIV §6.3), `F` an oscillation on `A_0` vanishing on the
   `y_i` with `F_n(x′) ≥ 1` for some `n` and some integral `x′ ∈ A_0`, `k ⊆ B = ⋂_j A_j` a subfield
   with all radii, and `x ∈ A_0`, `r > 0` with `F_(n+1)(x) = r` for every `n`. Then for some `m`:
   for every `j ≥ m` some residue witness `w` for `(A_j, A_(j+1))` has `w^p` a residue witness for
@@ -919,13 +916,12 @@ Route:
 2. *(ii)* (outline, along OAI26lib) `F_n` vanishes on `A_n`, since `A_(n+1)` is generated by `A_n^p`
    and `y`. The least offset `d` with `F_(m+d)(a′) = 1` for an integral `a′` at some stage `m` yields
    the witnesses. Every `x ∈ A_m` with all `F_n(x) ≤ ρ` lies within `ρ` of `B` (best approximation in
-   the spherically complete stages, ResolutionInPositiveCharacteristicPartIV 6.3(b) and 6.3(c)).
+   the spherically complete stages, ResolutionInPositiveCharacteristicPartIV §6.3(b), (c)).
    `x^(p^m)`, of oscillation `r^(p^m)`, lies within `|c| = r^(p^m)` of some `a″ ∈ B`, `c ∈ k` by all
    radii, and `a = a″/c`. An element of `A_(m+1)` within distance less than `1` of the witness would
    put `c·u + a″` in `A_(m+1)`, where `F_(m+1)` vanishes, against `F_(m+1)(x^(p^m)) = r^(p^m)`.
 
-*Needs:* 4.1, 4.2; ResolutionInPositiveCharacteristicPartIV 2.1; ResolutionInPositiveCharacteristicPartIV
-3.1; ResolutionInPositiveCharacteristicPartIV 6.3.
+*Needs:* 4.1, 4.2; ResolutionInPositiveCharacteristicPartIV §§2.1, 3.1 and 6.3.
 
 **Checks.**
 
@@ -934,7 +930,7 @@ Route:
   `F_1(s^p) = 0 = F_0(s)^p` and `F_2(s^p) = 1 = F_1(s)^p`, as the Frobenius rule requires.
 - *The constant motion* has `F_n = 0` for every `n`.
 
-*Status (as filed):* the definition in source form; (i) T1; (ii) T2.
+*Status:* the definition in source form; (i) T1; (ii) T2.
 
 ### 4.4 Full residue rank descends
 
@@ -955,43 +951,42 @@ CompleteCoordinateBasis.fullResidueRank_of_extension, not_completeCoordinateBasi
 Route:
 
 1. *(i)* (written out) Residue fields of finite extensions are finite extensions
-   (DefectOfValuedFields §1.1), of equal p-rank (DerivedDeRhamCohomology §0.27(f)). The compositum
+   (DefectOfValuedFields §1.1), of equal p-rank (DerivedDeRhamCohomology §0.28(f)). The compositum
    `L = κ_D̂·κ_(D′)·κ_T` is finite over `κ_D̂`, so its p-rank is at least `n`. The subfield `P` of `L`
    generated by `L^p` and `κ_T` contains `κ_(D′)` by the first hypothesis and then `κ_D̂` by the
    second, so `P = L`; a p-basis of `L` can be chosen inside `κ_T` (Tau Ceti
    `TauCeti.exists_isPIndependent_subset_adjoin_eq`), and it stays p-independent in `κ_T`. So the
    p-rank of `κ_T`, which is that of `κ_Ĉ`, is at least `n`.
 2. *(ii)* (outline, along OAI26lib) Cartier data `Π` of `(X; D)`
-   (ResolutionInPositiveCharacteristicPartIV 8.3(i)) have original data in `k[X]`, inside
-   `H = C(y)`. Their data have wound reduction (ResolutionInPositiveCharacteristicPartVI 3.3), so
-   algebraic frames (ResolutionInPositiveCharacteristicPartVI 1.7(ii)) give `f` with entries
-   algebraic over `H ⊆ Ĉ` and `|f/g| ≤ 1`. The residues of the orthonormal vectors, hence of the axis
-   (integral coordinates, ResolutionInPositiveCharacteristicPartIV 8.3(ii)), lie in the compositum of
+   (ResolutionInPositiveCharacteristicPartIV §8.3(i)) have original data in `k[X]`, inside
+   `H = C(y)`. Their data have wound reduction (ResolutionInPositiveCharacteristicPartVI §10.3), so
+   algebraic frames (ResolutionInPositiveCharacteristicPartVI §5.4(a), for the inclusion of `C` in
+   `D`, the family `b` and the orthonormal p-basis `y`) give `f` with entries algebraic over
+   `H ⊆ Ĉ` and `|f/g| ≤ 1`. The residues of the orthonormal vectors, hence of the axis
+   (integral coordinates, ResolutionInPositiveCharacteristicPartIV §8.3(ii)), lie in the compositum of
    `κ_D` and `κ_T`, `T = Ĉ(entries of f)`. Then (i) applies with `D′ = D`, `κ_D` being p-generated by
    the residues of `y ⊆ Ĉ`.
 3. *(iii)* (outline, along OAI26lib) With no coordinates, `κ_D` has p-rank `0`
-   (ResolutionInPositiveCharacteristicPartIV 3.2(b)) and the original data lie in `k`. The wound
-   reduction of the data persists in `Z` (ResolutionInPositiveCharacteristicPartIV 5.4(a)); the
-   algebraically closed form of algebraic frames (ResolutionInPositiveCharacteristicPartVI 1.7(iii))
-   gives `f` algebraic over `k` with `|f/g| ≤ 1`. (i) with `C = k`, `Ĉ = F` and `D′ = D(entries of f)`
-   makes `F` of full residue rank, against the clause (defect)
-   (ResolutionInPositiveCharacteristicPartIV 7.1).
+   (ResolutionInPositiveCharacteristicPartIV §3.2(b)) and the original data lie in `k`. The wound
+   reduction of the data persists in `Z` (ResolutionInPositiveCharacteristicPartIV §5.4(a)); the
+   algebraically closed form of algebraic frames (ResolutionInPositiveCharacteristicPartVI §5.4(b),
+   with the ambient `Z` and the subfield `k`) gives `f` algebraic over `k` with `|f/g| ≤ 1`. (i)
+   with `C = k`, `Ĉ = F` and `D′ = D(entries of f)` makes `F` of full residue rank, against the
+   clause (defect) (ResolutionInPositiveCharacteristicPartIV §7.1).
 
 *Needs:* DefectOfValuedFields §1.1; DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer); Tau Ceti
-`TauCeti.exists_isPIndependent_subset_adjoin_eq`; ResolutionInPositiveCharacteristicPartIV 3.2;
-ResolutionInPositiveCharacteristicPartIV 5.4; ResolutionInPositiveCharacteristicPartIV 7.1;
-ResolutionInPositiveCharacteristicPartIV 8.3; ResolutionInPositiveCharacteristicPartVI 1.7;
-ResolutionInPositiveCharacteristicPartVI 3.3.
+`TauCeti.exists_isPIndependent_subset_adjoin_eq`; ResolutionInPositiveCharacteristicPartIV §§3.2,
+5.4, 7.1 and 8.3; ResolutionInPositiveCharacteristicPartVI §§5.4 and 10.3.
 
 **Checks.**
 
 - *(i) with `C = D`.* `D′ = D` and `T = D̂` satisfy both hypotheses, since `κ_D ⊆ κ_D̂`, and (i)
   returns the hypothesis on `D`.
 - *(iii) for `n = 0`* is empty: no defect field of p-degree `0` exists
-  (ResolutionInPositiveCharacteristicPartIV 7.1, Checks).
+  (ResolutionInPositiveCharacteristicPartIV §7.1, Checks).
 
-*Status (as filed):* (i) T1; (ii), (iii) T2 (given Part VI).
+*Status:* (i) T1; (ii), (iii) T2 (given Part VI).
 
 ### Examples
 
@@ -1002,13 +997,12 @@ shift on `𝔽_p(s)` (4.3); the witnesses `s^(p^j)` in the Hahn field `𝔽_p(s)
 
 4.1 uses DerivedDeRhamCohomology Layer 0 (intersections and the Frobenius chain of a p-independent
 family, the section this roadmap adds at the end of that layer). 4.2 uses 4.1 and
-ResolutionInPositiveCharacteristicPartIV 3.1. 4.3 uses 4.1, 4.2, ResolutionInPositiveCharacteristicPartIV
-2.1, ResolutionInPositiveCharacteristicPartIV 3.1 and ResolutionInPositiveCharacteristicPartIV 6.3.
-4.4 uses DefectOfValuedFields §1.1, DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
+ResolutionInPositiveCharacteristicPartIV §3.1. 4.3 uses 4.1, 4.2,
+ResolutionInPositiveCharacteristicPartIV §§2.1, 3.1 and 6.3. 4.4 uses DefectOfValuedFields §1.1,
+DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer), Tau Ceti's p-independent
-subsets, ResolutionInPositiveCharacteristicPartIV 3.2, ResolutionInPositiveCharacteristicPartIV 5.4,
-ResolutionInPositiveCharacteristicPartIV 7.1, ResolutionInPositiveCharacteristicPartIV 8.3,
-ResolutionInPositiveCharacteristicPartVI 1.7 and ResolutionInPositiveCharacteristicPartVI 3.3.
+subsets, ResolutionInPositiveCharacteristicPartIV §§3.2, 5.4, 7.1 and 8.3,
+ResolutionInPositiveCharacteristicPartVI §§5.4 and 10.3.
 
 ## Layer 5: Rigid bases and the emptiness of defect fields
 
@@ -1035,20 +1029,20 @@ isTate_of_rigid, exists_shift_nontrivial_reduction):
 Route:
 
 1. *(i)* (along OAI26lib) The ring map `σ : F → F⟦T⟧` with constant term the identity and
-   `σ(x_i) = x_i + y_i·T` exists by clause (d) of DerivedDeRhamCohomology §0.27, the section
+   `σ(x_i) = x_i + y_i·T` exists by clause (d) of DerivedDeRhamCohomology §0.28, the section
    ResolutionInPositiveCharacteristicPartII adds. Its value at `x_i` is polynomial, and it is not
    contractive at radii `r > |x_i|/|y_i|` for `y_i ≠ 0` (ResolutionInPositiveCharacteristicPartIV
-   3.6, Checks). ResolutionInPositiveCharacteristicPartIV 3.6(b), at its largest contractive radius
+   §3.6, Checks). ResolutionInPositiveCharacteristicPartIV §3.6(b), at its largest contractive radius
    `s` and with `c ∈ P` of norm `s`, gives the motion `τ(z) = σ(z)(c·T)`.
 2. *(ii)* (outline, along OAI26lib) Apply (i) with `F = D`, `x = X`, `y = (1, 0, …, 0)` and `P = k`.
    Suppose `τ` had trivial reduction.
    - `τ` is constant on the perfect `k`: for `z = w^(p^j)`, `τ(z) = τ(w)^(p^j)` has no coefficients in
      degrees `1, …, p^j − 1`. So `τ` is polynomial on `k[X]`.
-   - Take Cartier data of `(X; D)` (ResolutionInPositiveCharacteristicPartIV 8.3(i)); its data have
-     wound reduction (ResolutionInPositiveCharacteristicPartVI 3.3). The factorisation of a
-     transported frame (ResolutionInPositiveCharacteristicPartVI 2.5) factors the transported frame
+   - Take Cartier data of `(X; D)` (ResolutionInPositiveCharacteristicPartIV §8.3(i)); its data have
+     wound reduction (ResolutionInPositiveCharacteristicPartVI §10.3). The factorisation of a
+     transported frame (ResolutionInPositiveCharacteristicPartVI §8.4) factors the transported frame
      through an integral additive substitution, and the frame ratio criterion
-     (ResolutionInPositiveCharacteristicPartVI 3.4) gives `dist(τ, C) < 1` and a substitution after
+     (ResolutionInPositiveCharacteristicPartVI §10.4(b)) gives `dist(τ, C) < 1` and a substitution after
      which every `τ(z)` is Tate.
    - *Tate descent.* Over a level splitting the substitution's cover, whose roots are integral and at
      mutual distance `1` (1.2(d)), translation by a root and constant terms give the `p^q`-th power
@@ -1059,9 +1053,8 @@ Route:
 
 *Needs:* 1.2, 1.3; DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer);
-ResolutionInPositiveCharacteristicPartIV 2.2; ResolutionInPositiveCharacteristicPartIV 3.6;
-ResolutionInPositiveCharacteristicPartIV 8.3; ResolutionInPositiveCharacteristicPartVI 2.5;
-ResolutionInPositiveCharacteristicPartVI 3.3; ResolutionInPositiveCharacteristicPartVI 3.4.
+ResolutionInPositiveCharacteristicPartIV §§2.2, 3.6 and 8.3;
+ResolutionInPositiveCharacteristicPartVI §§8.4, 10.3 and 10.4.
 
 **Checks.**
 
@@ -1070,11 +1063,11 @@ ResolutionInPositiveCharacteristicPartVI 3.3; ResolutionInPositiveCharacteristic
   coefficients is contractive exactly at the radii `r ≤ 1 = |s|/|1|`. At `|c| = 1`, `τ = σ`:
   `τ(1/s) = Σ_m (−1)^m s^(−1−m) T^m` has coefficients of norm `1`, so `τ` is not Tate, and
   `|τ_1(s)| = 1 = |s|`, so `dist(τ, C) = 1`. Both alternatives of (i) fail, as (i) allows.
-- *Trivial reduction is what rigidity excludes.* By ResolutionInPositiveCharacteristicPartIV 2.2,
+- *Trivial reduction is what rigidity excludes.* By ResolutionInPositiveCharacteristicPartIV §2.2,
   `dist(τ, C) < 1` would give trivial reduction; (ii) produces a shift of `X_0` by a unit multiple of
   `T` whose reduction moves some integral element.
 
-*Status (as filed):* T2 (given Part VI).
+*Status:* T2 (given Part VI).
 
 ### 5.2 Rigid bases
 
@@ -1086,7 +1079,7 @@ Assume (H). Let `(X; D)` be an admissible coordinate basis, `a ∈ D` and `u ∈
 Route (outline, along OAI26lib):
 
 1. *Compatible embeddings move `a` by one.* Take Cartier data `Π` of `(X; D)` whose original vectors
-   cover `u` (ResolutionInPositiveCharacteristicPartIV 8.3(i)), and let `S` be the set of marked
+   cover `u` (ResolutionInPositiveCharacteristicPartIV §8.3(i)), and let `S` be the set of marked
    embeddings `σ` with `|σ(g)/g| ≤ 1` for the basis change `g`. For `σ ∈ S`, 3.1(ii) and then 3.1(i)
    with `s = u` give `|σ(a) − a| ≤ 1`, hence `= 1` unless `σ` is the inclusion.
 2. *`S` is finite.* `B(Π) + 1` members of `S` would lie in one group as in 2.5(iv), of order at most
@@ -1100,25 +1093,31 @@ Route (outline, along OAI26lib):
    lifts differ at `a` by exactly `1`, closeness being reflected; 3.1(iv) transfers `|u − τ(a)| ≤ 1`
    and the unit-ball bound of `Π` to every lift `τ`; a lift lands in a level over `D`, its conjugates
    being separated at `a` (1.2(d)); and 3.1(iii) puts it in `S`, which fixes `C_1`.
-5. *No infinite descent.* The data of `Q` have wound reduction (ResolutionInPositiveCharacteristicPartVI
-   3.3), and the norm gap (ResolutionInPositiveCharacteristicPartIV 5.5) gives `Δ > 1` such that a
-   marked embedding of `C_1` with ratio at most `Δ` at `Q` is the inclusion. If no admissible `(X; C)`
-   had `C` rigid for `k[X]`, 2.6(b) from `C_1` would give a strictly decreasing chain of admissible
-   `C_i` reflecting closeness, over each of which distinct embeddings agreeing on `C_i` have ratio
-   greater than `Δ` at `Q`. The absence of strictly decreasing chains under a frame gap
-   (ResolutionInPositiveCharacteristicPartVI 1.5), with an orthonormal p-basis of `⋂_i C_i` of
-   distortion tending to `1` along the chain (2.7(d)), forbids it.
+5. *No infinite descent.* The data of `Q` have wound reduction
+   (ResolutionInPositiveCharacteristicPartVI §10.3), and the norm gap
+   (ResolutionInPositiveCharacteristicPartIV §5.5) gives `Δ > 1` such that a marked embedding of
+   `C_1` with ratio at most `Δ` at `Q` is the inclusion. If no admissible `(X; C)` had `C` rigid for
+   `k[X]`, 2.6(b) from `C_1` would give a strictly decreasing chain of admissible `C_i` reflecting
+   closeness, over each of which distinct embeddings agreeing on `C_i` have ratio greater than `Δ`
+   at `Q`. The absence of strictly decreasing chains under a frame gap
+   (ResolutionInPositiveCharacteristicPartVI §4.3) forbids it. It applies with its `D` the field
+   `C_1`, its `C_i` the members of the chain, its `H` the field `⋂_i C_i`, complete and containing
+   `k[X]`, its `b` an orthonormal p-basis of `⋂_i C_i` (ResolutionInPositiveCharacteristicPartIV
+   §3.2(b), `⋂_i C_i` being diagonal-stable by ResolutionInPositiveCharacteristicPartIV §6.3(a),
+   hence spherically complete, with the p-basis `X` by 2.1(a)), whose distortion in `C_i` tends to
+   `1` (2.7(d)), so that it is a p-basis of every late `C_i`, of p-rank `|X|`
+   (ResolutionInPositiveCharacteristicPartIV §3.1(b)), and the original data of `Q`, in `k[X]`, as
+   its `y`.
 
-*Needs:* 1.2, 1.3, 2.5, 2.6, 2.7, 3.1, 3.3; ResolutionInPositiveCharacteristicPartIV 5.5;
-ResolutionInPositiveCharacteristicPartIV 6.3; ResolutionInPositiveCharacteristicPartIV 8.3;
-ResolutionInPositiveCharacteristicPartVI 1.5; ResolutionInPositiveCharacteristicPartVI 3.3.
+*Needs:* 1.2, 1.3, 2.1, 2.5, 2.6, 2.7, 3.1, 3.3; ResolutionInPositiveCharacteristicPartIV §§3.1,
+3.2, 5.5, 6.3 and 8.3; ResolutionInPositiveCharacteristicPartVI §§4.3 and 10.3.
 
 **Checks.**
 
 - *A rigid `D` is its own answer:* if `D` is rigid for `k[X]`, the hypothesis on `a` is vacuous and
   `C = D` serves.
 
-*Status (as filed):* T2 (given Part VI).
+*Status:* T2 (given Part VI).
 
 ### 5.3 Losing a coordinate
 
@@ -1131,8 +1130,8 @@ Route (along OAI26lib, by steps):
 1. *The chain.* `Y = (X_1, …, X_d)` has codimension one in `D`; let `(A_j)` be its Frobenius chain
    with `A_0 = D` (4.1) and `B = ⋂_j A_j`. Each `A_(j+1)` is finite over `A_j^p`, which is
    diagonal-stable (2.7(a)); so every `A_j` is diagonal-stable (2.7(b)), and so is `B`
-   (ResolutionInPositiveCharacteristicPartIV 6.3(a)). They are spherically complete
-   (ResolutionInPositiveCharacteristicPartIV 6.3(b)), `κ_B` is infinite (2.7(c)), `k ⊆ B` because
+   (ResolutionInPositiveCharacteristicPartIV §6.3(a)). They are spherically complete
+   (ResolutionInPositiveCharacteristicPartIV §6.3(b)), `κ_B` is infinite (2.7(c)), `k ⊆ B` because
    `k = k^(p^j)`, which gives all radii, and `(Y; B)` is a coordinate basis (4.1).
 2. *A shift and its oscillation.* 5.1(ii) gives `c` and a shift `τ` of `X_0` with nontrivial
    reduction; 4.3(i) its oscillation `F`, with `F_(n+1)(X_0) = |c|`, `F` vanishing on `Y`, and
@@ -1141,68 +1140,65 @@ Route (along OAI26lib, by steps):
    witnesses beyond.
 3. `(X_0^(p^m), Y; A_m)` is a complete coordinate basis (2.1(b), 4.1).
 4. *An orthonormal p-basis.* Let `b` be an orthonormal p-basis of `B`
-   (ResolutionInPositiveCharacteristicPartIV 3.2(b)). Then `(z, b)` is an orthonormal p-basis of
+   (ResolutionInPositiveCharacteristicPartIV §3.2(b)). Then `(z, b)` is an orthonormal p-basis of
    `A_m` (4.2(ii)), the distortion of `b` in `A_j` tending to `1` (2.7(d)).
 5. *Full residue rank.* 4.4(ii) with `C = B`, `D = A_m` and `y = (z, b)` (`z ∈ B̂`, as
    `X_0^(p^m) ∈ k[t]` and `a ∈ B`) makes `(Y; B)` admissible.
 6. *Marked embeddings move `a`.* `A_m` is rigid for the ring generated by `k[Y]` and `X_0^(p^m)/c′`:
    for a marked embedding `σ` of `A_m`, `x ↦ σ(x^(p^m))^(1/p^m)` is one of `D` for `k[X]`. So a marked
    embedding `σ ≠` inclusion of `B` for `k[Y]` has `|σ(a) − a| ≥ 1`: otherwise the perturbation of
-   ResolutionInPositiveCharacteristicPartIV 3.5(c) takes `(z, b)` to `(z − (σ(a) − a), σ(b))` and
+   ResolutionInPositiveCharacteristicPartIV §3.5(c) takes `(z, b)` to `(z − (σ(a) − a), σ(b))` and
    gives a close map of `A_m` extending `σ` (1.3(i)) that fixes `z + a` and `k[Y]` and lands in a
    level, hence the inclusion. 5.2 for `(Y; B)`, with `a` and `u = X_0^(p^m)/c′ ∈ k[t]`, gives the
    field of the statement, which need not be this `B`.
 
 *Needs:* 1.2, 1.3, 2.1, 2.7, 4.1, 4.2, 4.3, 4.4, 5.1, 5.2; ResolutionInPositiveCharacteristicPartIV
-3.2; ResolutionInPositiveCharacteristicPartIV 3.5; ResolutionInPositiveCharacteristicPartIV 6.3;
-ResolutionInPositiveCharacteristicPartIV 7.1.
+§§3.2, 3.5, 6.3 and 7.1.
 
 **Checks.**
 
 - *One coordinate.* For `d = 0`, `Y` is empty, the Frobenius chain is `A_j = D^(p^j)`, and the
   statement gives an admissible `(∅; B)`, a complete coordinate basis with no coordinates; 4.4(iii)
-  says there is none, so for `d = 0` the hypothesis of 5.3 never holds under (H). This is the base of
-  the induction of 5.4.
+  says there is none, so for `d = 0` the hypothesis of 5.3 never holds under (H). This is the first
+  step of the induction of 5.4, from one coordinate to none, whose base is 4.4(iii).
 
-*Status (as filed):* T2 (given Part VI, through 4.4, 5.1 and 5.2).
+*Status:* T2 (given Part VI, through 4.4, 5.1 and 5.2).
 
 ### 5.4 Defect fields are empty
 
 Prove: if `Z` is a complete, algebraically closed, ultrametric normed field of characteristic `p`,
 there is no defect field of any p-degree `n` in `Z` (OAI26lib, AR/BasisDescent.lean:
 DefectField.isEmpty). This is the named statement DE_p of ResolutionInPositiveCharacteristicPartIV
-9.1.
+§9.1.
 
 Route (along OAI26lib, written out):
 
 1. *`(t; Ω)` is admissible.* `t` is a p-basis of `Ω` (ResolutionInPositiveCharacteristicPartIV
-   6.2(d)); `Ω̂ = Ω`, and `κ_Ω` has p-rank `n` (ResolutionInPositiveCharacteristicPartIV 3.2(b)).
+   §6.2(d)); `Ω̂ = Ω`, and `κ_Ω` has p-rank `n` (ResolutionInPositiveCharacteristicPartIV §3.2(b)).
    `κ_Ω` is infinite: otherwise `κ_F ⊆ κ_Ω` would be finite with `κ_Ω` finite over it, of equal p-rank
    `n`, against the clause (defect). `Ω` is diagonal-stable by definition.
 2. *`Ω` is rigid for `k[t]`.* A marked embedding `σ`, close with constant `c`, fixes `k[t]`, hence
    its closure `F`. A p-basis of `F` of distortion `a < 1/c` (ResolutionInPositiveCharacteristicPartIV
-   3.3) is one of `Ω` (ResolutionInPositiveCharacteristicPartIV 6.2(c), (d)), and `σ` agrees with the
-   inclusion on it; ResolutionInPositiveCharacteristicPartIV 3.5(b) gives `σ =` inclusion.
+   §3.3) is one of `Ω` (ResolutionInPositiveCharacteristicPartIV §6.2(c), (d)), and `σ` agrees with the
+   inclusion on it; ResolutionInPositiveCharacteristicPartIV §3.5(b) gives `σ =` inclusion.
 3. *Induction on the number `m` of coordinates.* No admissible `(X; D)` with `m` coordinates has `D`
    rigid for `k[X]`: for `m = 0` by 4.4(iii), and from `m + 1` to `m` by 5.3. For `m = n`, `(t; Ω)` is
    a contradiction.
 
-*Needs:* 4.4, 5.3; ResolutionInPositiveCharacteristicPartIV 3.2; ResolutionInPositiveCharacteristicPartIV
-3.3; ResolutionInPositiveCharacteristicPartIV 3.5; ResolutionInPositiveCharacteristicPartIV 6.2;
-ResolutionInPositiveCharacteristicPartIV 7.1; ResolutionInPositiveCharacteristicPartIV 9.1.
+*Needs:* 4.4, 5.3; ResolutionInPositiveCharacteristicPartIV §§3.2, 3.3, 3.5, 6.2, 7.1 and 9.1.
 
 **Checks.**
 
 - *p-degree `0`.* The empty family is p-independent, so the clause (defect) fails and no defect field
   of p-degree `0` exists, as the statement says; the induction is then its base alone.
 - *Completeness of `Z` is used.* In step 1, `t` is a p-basis of `Ω` through
-  ResolutionInPositiveCharacteristicPartIV 6.2(d), which needs the completeness of `F`, closed in the
+  ResolutionInPositiveCharacteristicPartIV §6.2(d), which needs the completeness of `F`, closed in the
   complete `Z`.
 
-*Status (as filed):* T1 given 5.3 and 4.4(iii) (both T2, given Part VI), the uniqueness of
-ResolutionInPositiveCharacteristicPartIV 3.5(b), and the p-basis statements of
-ResolutionInPositiveCharacteristicPartIV 3.2, 3.3 (T2 there), 6.2, 6.3 and 7.1. It is the named
-statement of ResolutionInPositiveCharacteristicPartIV 9.1, proved in the collection's Lean development
+*Status:* T1 given 5.3 and 4.4(iii) (both T2, given Part VI), the uniqueness of
+ResolutionInPositiveCharacteristicPartIV §3.5(b), and the p-basis statements of
+ResolutionInPositiveCharacteristicPartIV §§3.2, 3.3 (T2 there), 6.2, 6.3 and 7.1. It is the named
+statement of ResolutionInPositiveCharacteristicPartIV §9.1, proved in the collection's Lean development
 (the closed term at the declaration above).
 
 ### Examples
@@ -1214,18 +1210,12 @@ coordinate basis `(t; Ω)` of a defect field, admissible and rigid (5.4).
 
 5.1 uses 1.2, 1.3, DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer),
-ResolutionInPositiveCharacteristicPartIV 2.2, ResolutionInPositiveCharacteristicPartIV 3.6,
-ResolutionInPositiveCharacteristicPartIV 8.3, ResolutionInPositiveCharacteristicPartVI 2.5,
-ResolutionInPositiveCharacteristicPartVI 3.3 and ResolutionInPositiveCharacteristicPartVI 3.4. 5.2
-uses 1.2, 1.3, 2.5, 2.6, 2.7, 3.1, 3.3, ResolutionInPositiveCharacteristicPartIV 5.5,
-ResolutionInPositiveCharacteristicPartIV 6.3, ResolutionInPositiveCharacteristicPartIV 8.3,
-ResolutionInPositiveCharacteristicPartVI 1.5 and ResolutionInPositiveCharacteristicPartVI 3.3. 5.3
-uses 1.2, 1.3, 2.1, 2.7, 4.1–4.4, 5.1, 5.2, ResolutionInPositiveCharacteristicPartIV 3.2,
-ResolutionInPositiveCharacteristicPartIV 3.5, ResolutionInPositiveCharacteristicPartIV 6.3 and
-ResolutionInPositiveCharacteristicPartIV 7.1. 5.4 uses 4.4, 5.3, ResolutionInPositiveCharacteristicPartIV
-3.2, ResolutionInPositiveCharacteristicPartIV 3.3, ResolutionInPositiveCharacteristicPartIV 3.5,
-ResolutionInPositiveCharacteristicPartIV 6.2, ResolutionInPositiveCharacteristicPartIV 7.1 and
-ResolutionInPositiveCharacteristicPartIV 9.1.
+ResolutionInPositiveCharacteristicPartIV §§2.2, 3.6 and 8.3, and
+ResolutionInPositiveCharacteristicPartVI §§8.4, 10.3 and 10.4. 5.2 uses 1.2, 1.3, 2.1, 2.5, 2.6,
+2.7, 3.1, 3.3, ResolutionInPositiveCharacteristicPartIV §§3.1, 3.2, 5.5, 6.3 and 8.3,
+ResolutionInPositiveCharacteristicPartVI §§4.3 and 10.3. 5.3 uses 1.2, 1.3, 2.1, 2.7, 4.1–4.4, 5.1,
+5.2, ResolutionInPositiveCharacteristicPartIV §§3.2, 3.5, 6.3 and 7.1. 5.4 uses 4.4, 5.3,
+ResolutionInPositiveCharacteristicPartIV §§3.2, 3.3, 3.5, 6.2, 7.1 and 9.1.
 
 ## Layer 6: Potent arcs and potent extensions
 
@@ -1240,46 +1230,44 @@ applies; the arc restricts to the function field.
 Let `F` be a complete ultrametric normed field of characteristic `p`, `k ⊆ F` a perfect subfield
 with all radii, and `x ∈ Fⁿ` a p-basis such that the field `k(x)` generated by `k` and `x` is dense in
 `F`. Prove: if no `n` elements of `κ_F` are p-independent, some ring map `F → F⟦T⟧` is a potent arc
-of radius `1` (ResolutionInPositiveCharacteristicPartIV 6.1) (OAI26lib, AR/RationalPotency.lean:
+of radius `1` (ResolutionInPositiveCharacteristicPartIV §6.1) (OAI26lib, AR/RationalPotency.lean:
 exists_potent_arc_of_residue_rank_lt). This is the named statement PA_p of
-ResolutionInPositiveCharacteristicPartIV 9.2.
+ResolutionInPositiveCharacteristicPartIV §9.2.
 
 Route (along OAI26lib, written out):
 
 1. `F` is nontrivially normed, `k` having elements of norm `2`.
-   ResolutionInPositiveCharacteristicPartIV 6.4 gives a complete, algebraically closed, ultrametric
+   ResolutionInPositiveCharacteristicPartIV §6.4 gives a complete, algebraically closed, ultrametric
    `Z`, of characteristic `p` as `F ≅ E ⊆ Z`, subfields `E ⊆ Ω` of `Z`, a diagonal datum on `Z` and
    an isometric isomorphism `e : F → E`, with `E ⊆ Ω` a metric ultrapower and `Ω` diagonal-stable.
 2. `e(k)` is perfect with all radii, `e(x)` is a p-basis of `E`, and `E` is the closure of the field
    generated by `e(k)` and `e(x)`.
 3. *Residue lift.* As `E` has finite p-rank, some integral `μ_1, …, μ_ρ` in the ring generated by
    `e(k)` and `e(x)` have residues forming a p-basis of `κ_E` (ResolutionInPositiveCharacteristicPartIV
-   3.4(b)).
+   §3.4(b)).
 4. A potent arc of `E` of radius `1` transports coefficientwise to one of `F`. So if `F` had none,
    `(e(k), E, Ω, e(x), μ)` would be a defect field of p-degree `n` in `Z`
-   (ResolutionInPositiveCharacteristicPartIV 7.1), `κ_E` being isomorphic to `κ_F`, against 5.4.
+   (ResolutionInPositiveCharacteristicPartIV §7.1), `κ_E` being isomorphic to `κ_F`, against 5.4.
 
 The hypothesis on `κ_F` says that `F`, valued by `−log|·|`, is not inseparably defectless
-(ResolutionInPositiveCharacteristicPartIV 7.2, with DefectOfValuedFields §2.5), with which it is
+(ResolutionInPositiveCharacteristicPartIV §7.2, with DefectOfValuedFields §2.5), with which it is
 compared.
 
-*Needs:* 5.4; ResolutionInPositiveCharacteristicPartIV 3.4; ResolutionInPositiveCharacteristicPartIV
-6.1; ResolutionInPositiveCharacteristicPartIV 6.4; ResolutionInPositiveCharacteristicPartIV 7.1;
-ResolutionInPositiveCharacteristicPartIV 9.2.
+*Needs:* 5.4; ResolutionInPositiveCharacteristicPartIV §§3.4, 6.1, 6.4, 7.1 and 9.2.
 
 **Checks.**
 
 - *`n = 0`.* The empty family is p-independent, so the hypothesis fails and nothing is claimed.
 - *Spherically complete fields are excluded.* A spherically complete `F` with all radii has residue
-  p-rank equal to `n` (ResolutionInPositiveCharacteristicPartIV 3.2(b)), so the hypothesis fails for
+  p-rank equal to `n` (ResolutionInPositiveCharacteristicPartIV §3.2(b)), so the hypothesis fails for
   it. For instance the Hahn field `𝔽_p(s)((t^ℝ))`, with `𝔽_p(s)` trivially normed, is spherically
   complete with all radii and p-basis `(s)`, and `s̄` is p-independent in its residue field
   `𝔽_p(s)`.
 
-*Status (as filed):* T1 given 5.4 (with the T2 statements and the statements of
-ResolutionInPositiveCharacteristicPartVI it rests on), ResolutionInPositiveCharacteristicPartIV 6.4
-(T2 there) and the residue lift, ResolutionInPositiveCharacteristicPartIV 3.4(b). It is the named
-statement of ResolutionInPositiveCharacteristicPartIV 9.2, proved in the collection's Lean development
+*Status:* T1 given 5.4 (with the T2 statements and the statements of
+ResolutionInPositiveCharacteristicPartVI it rests on), ResolutionInPositiveCharacteristicPartIV §6.4
+(T2 there) and the residue lift, ResolutionInPositiveCharacteristicPartIV §3.4(b). It is the named
+statement of ResolutionInPositiveCharacteristicPartIV §9.2, proved in the collection's Lean development
 (the closed term at the declaration above).
 
 ### 6.2 Gauss monomial families
@@ -1298,8 +1286,9 @@ family over `K` in `F`* is a map `τ : ℝ × ℕ → F` such that (OAI26lib, GC
 - (a) *Comparison with Gauss valuations.* If `F` is ultrametric, orthogonality says that
   `|Σ_(j∈S) a_j·τ(r_j, m_j)| = max_(j∈S) |a_j|·e^(r_j)` for distinct `(r_j, m_j)`; that is, the
   `K`-algebra map from the monoid algebra `K[ℝ × ℕ]` to `F` sending `χ^d` to `τ(d)` carries the Gauss
-  valuation for the weights `(r, m) ↦ −r` (clause (b) of LocalFieldsRamificationPartII §5.7, the
-  section ResolutionInPositiveCharacteristicPartII adds, in the convention `v = −log|·|`) to
+  valuation for the weights `(r, m) ↦ −r` (clause (b) of *graded rings of valuations*, the
+  section ResolutionInPositiveCharacteristicPartII adds at the end of LocalFieldsRamificationPartII
+  Layer 5, in the convention `v = −log|·|`) to
   `−log|·|`.
 - (i) If `K` is ultrametric and its norm has dense image (for `0 ≤ a < b` some `w ∈ K` has
   `a < |w| < b`), there are, in the universe of `K`, a complete ultrametric normed field `F` that is a
@@ -1338,10 +1327,9 @@ ResolutionInPositiveCharacteristicPartII adds at the end of that layer); Mathlib
   `0.35` from `2^ℤ ∪ {0}`.
 - *The variable is transcendental over `K` with residue transcendental over `κ_K`:* by
   orthogonality `|Σ_j a_j z^j| = max_j |a_j|` for `a ∈ K^m`, the Gauss norm of
-  RestrictedPowerSeries §0.1 in one variable.
+  RestrictedPowerSeries §1.1 in one variable.
 
-*Status (as filed):* the definition in source form; (i) T2. (a) is the filing's comparison, written
-as a statement, T1.
+*Status:* the definition in source form; (i) T2; (a), a comparison, T1.
 
 ### 6.3 Perfect subfields, p-bases, residues and restriction
 
@@ -1355,7 +1343,7 @@ not_isPIndependent_residue, isPotentArc_comp):
   is a p-basis of finite distortion, then for every perfect subfield `C ⊆ F` containing the image of
   `k` and the scales, `F` has a p-basis `y ∈ F^(n+1)` with `C(y)` dense in `F`.
 - (iv) If `K` and `F` are ultrametric, `|c| = 1` for the image of every `c ∈ k ∖ 0`, and the graded
-  ring of the log valuation `log|·|` of `K` (ResolutionInPositiveCharacteristicPartIII 1.2) has
+  ring of the log valuation `log|·|` of `K` (ResolutionInPositiveCharacteristicPartIII §1.2) has
   transcendence degree less than `n` over `k`, then no `n + 1` elements of `κ_F` are p-independent.
 - (v) If `F` is ultrametric, a potent arc `F → F⟦T⟧` of radius `r` that is constant on the scales
   restricts to a potent arc `K → F⟦T⟧` of radius `r`.
@@ -1369,7 +1357,7 @@ Route (outline, along OAI26lib):
      and `z` is not in the closure of the p-span of `x` over `F^p`, by orthogonality; so `F` has p-rank
      at least `n + 1`. A family generating a dense subfield over the perfect `C` p-spans the complete
      `F`.
-   - `K` is finite and separable over `k(x)` (DerivedDeRhamCohomology §0.27(f)); let `α` be a
+   - `K` is finite and separable over `k(x)` (DerivedDeRhamCohomology §0.28(f)); let `α` be a
      primitive element (Mathlib `Field.exists_primitive_element`) and `λ` a scale of small norm.
      Put `y = (α + λ·z, x)`. The closure `S` of `C(y)` is a closed subfield containing `k(x)` and an
      element within `|λ|` of `α`; by Krasner's lemma in closed-subfield form (DefectOfValuedFields
@@ -1378,15 +1366,15 @@ Route (outline, along OAI26lib):
 3. *(iv)* Every residue class of `F` is a quotient of polynomials in the residue of `z` and the
    residues of the rescaled elements `a·τ(−d, 0)`, `a ∈ K` with `|a| = e^d`. So `κ_F` is generated
    by the image of `gr(K)[X]`, of transcendence degree less than `n + 1` over `k`, and p-independent
-   elements over a perfect field are algebraically independent (DerivedDeRhamCohomology §0.27(a)).
+   elements over a perfect field are algebraically independent (DerivedDeRhamCohomology §0.28(a)).
 4. *(v)* The arc moves `z` by less than `1`: a reduction of `a(z)/z` with a nonconstant term would
    not be a unit of the Tate algebra. If the restriction had displacement at most `c < 1` on `K`, then
    with `d` the larger of `c` and the displacement at `z`, two contractive maps out of `F` that are
    equal on the scales and at distance at most `d` on `K` and on `z` are at distance at most `d` on
    `F`, against the potency of the arc.
 
-*Needs:* 6.2; ResolutionInPositiveCharacteristicPartIII 1.2; ResolutionInPositiveCharacteristicPartIV
-3.1; ResolutionInPositiveCharacteristicPartIV 6.1; MetricUltraproductsOfNormedRings §6.4;
+*Needs:* 6.2; ResolutionInPositiveCharacteristicPartIII §1.2; ResolutionInPositiveCharacteristicPartIV
+§§3.1 and 6.1; MetricUltraproductsOfNormedRings §6.4;
 DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section ResolutionInPositiveCharacteristicPartII
 adds at the end of that layer); DefectOfValuedFields Layer 4 (Krasner's lemma in closed-subfield form,
 the section this roadmap adds at the end of that layer); Mathlib `Field.exists_primitive_element`.
@@ -1401,7 +1389,7 @@ clause also follows from the closed-subfield form and Newton's method.
 - *(ii) at `p = 2`.* `τ(1, 0) = τ(1/2, 0)²`, a scale of norm `e` with a square root `τ(1/2, 0)` among
   the scales, of norm `e^(1/2)`.
 
-*Status (as filed):* T2.
+*Status:* T2.
 
 ### 6.4 Potent extensions of function fields
 
@@ -1409,17 +1397,17 @@ Let `k` be a perfect field of prime characteristic `p` and `K` an ultrametric no
 `k`-algebra of characteristic `p`, `k` and `K` in one universe, essentially of finite type over `k`
 (Mathlib `Algebra.EssFiniteType`), with `|c| = 1` for every `c ∈ k ∖ 0`. Let `x ∈ Kⁿ` be a p-basis of
 finite distortion, and suppose the graded ring of `log|·|` has transcendence degree less than `n`
-over `k`. Prove: `K` has a potent extension (ResolutionInPositiveCharacteristicPartIV 6.1)
+over `k`. Prove: `K` has a potent extension (ResolutionInPositiveCharacteristicPartIV §6.1)
 (OAI26lib, AP/RankOne.lean: hasPotentExtension_of_graded_trdeg_lt).
 
 Route (along OAI26lib, written out):
 
-1. *The norm has dense image.* For `r > 1`, ResolutionInPositiveCharacteristicPartIV 3.3, in the
+1. *The norm has dense image.* For `r > 1`, ResolutionInPositiveCharacteristicPartIV §3.3, in the
    completion of `K`, where `x` stays a p-basis of finite distortion, gives `y ∈ Kⁿ` with nonzero
    entries and distortion at most `r`. `y` does not have distortion `1`: otherwise its p-monomials
    would be valuation independent, its symbols p-independent in `gr(K)` (clause (a) of
    DefectOfValuedFields §2.7, the section ResolutionInPositiveCharacteristicPartII adds), hence
-   algebraically independent over `k` (DerivedDeRhamCohomology §0.27(a)), and `n ≤ trdeg_k gr(K)`. A
+   algebraically independent over `k` (DerivedDeRhamCohomology §0.28(a)), and `n ≤ trdeg_k gr(K)`. A
    p-sum of norm smaller than one of its terms gives `w ∈ K` with `1 < |w| ≤ r`, and the powers of
    such elements meet every interval.
 2. 6.2(i), 6.3(ii) and 6.3(iii) give `F`, `C` and `y` with `C(y)` dense; 6.3(iv) leaves no `n + 1`
@@ -1430,8 +1418,8 @@ Route (along OAI26lib, written out):
 4. 6.3(v) restricts it to `K`. `F`, in the universe of `K` (6.2(i)), specialises the polynomial norms
    of `K`, so it is a potent extension.
 
-*Needs:* 6.1, 6.2, 6.3; ResolutionInPositiveCharacteristicPartIII 1.2;
-ResolutionInPositiveCharacteristicPartIV 3.3; ResolutionInPositiveCharacteristicPartIV 6.1;
+*Needs:* 6.1, 6.2, 6.3; ResolutionInPositiveCharacteristicPartIII §1.2;
+ResolutionInPositiveCharacteristicPartIV §§3.3 and 6.1;
 DefectOfValuedFields Layer 2 (valuation p-bases, the section ResolutionInPositiveCharacteristicPartII
 adds at the end of that layer); DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer); Mathlib
@@ -1441,12 +1429,12 @@ ResolutionInPositiveCharacteristicPartII adds at the end of that layer); Mathlib
 
 - *Finite distortion is a real hypothesis.* `K = 𝔽_p(t, s)` with `s ∈ 𝔽_p⟦t⟧` transcendental and the
   `t`-adic norm has graded ring `𝔽_p[τ, τ⁻¹]` of transcendence degree `1 < 2`, but its p-basis
-  `(t, s)` has infinite distortion (ResolutionInPositiveCharacteristicPartIV 3.1, Checks), and its
+  `(t, s)` has infinite distortion (ResolutionInPositiveCharacteristicPartIV §3.1, Checks), and its
   value group `2^ℤ` is not dense, as step 1 would require.
 - *`n = 0`.* A transcendence degree less than `0` is impossible, so nothing is claimed.
 
-*Status (as filed):* T1 given 6.1, 6.2(i), 6.3(ii)–(v) (T2), ResolutionInPositiveCharacteristicPartIV
-3.3 (T2 there) and the cited clauses of the sections ResolutionInPositiveCharacteristicPartII adds to
+*Status:* T1 given 6.1, 6.2(i), 6.3(ii)–(v) (T2), ResolutionInPositiveCharacteristicPartIV
+§3.3 (T2 there) and the cited clauses of the sections ResolutionInPositiveCharacteristicPartII adds to
 DefectOfValuedFields and DerivedDeRhamCohomology.
 
 ### Examples
@@ -1456,20 +1444,18 @@ norm, whose p-basis has infinite distortion (6.4).
 
 ### Dependencies
 
-6.1 uses 5.4, ResolutionInPositiveCharacteristicPartIV 3.4, ResolutionInPositiveCharacteristicPartIV
-6.1, ResolutionInPositiveCharacteristicPartIV 6.4, ResolutionInPositiveCharacteristicPartIV 7.1 and
-ResolutionInPositiveCharacteristicPartIV 9.2. 6.2 uses MetricUltraproductsOfNormedRings §§2.4, 2.5,
-3.1, 3.4, 5.5 and 6.4, LocalFieldsRamificationPartII Layer 5 (graded rings of valuations, the section
-ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and Mathlib's recurrence in
-compact groups. 6.3 uses 6.2, ResolutionInPositiveCharacteristicPartIII 1.2,
-ResolutionInPositiveCharacteristicPartIV 3.1, ResolutionInPositiveCharacteristicPartIV 6.1,
-MetricUltraproductsOfNormedRings §6.4, DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
-ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and DefectOfValuedFields
-Layer 4 (Krasner's lemma in closed-subfield form, the section this roadmap adds at the end of that
-layer). 6.4 uses 6.1–6.3, ResolutionInPositiveCharacteristicPartIII 1.2,
-ResolutionInPositiveCharacteristicPartIV 3.3, ResolutionInPositiveCharacteristicPartIV 6.1,
-DefectOfValuedFields Layer 2 (valuation p-bases, the section ResolutionInPositiveCharacteristicPartII
-adds at the end of that layer) and DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
+6.1 uses 5.4, ResolutionInPositiveCharacteristicPartIV §§3.4, 6.1, 6.4, 7.1 and 9.2. 6.2 uses
+MetricUltraproductsOfNormedRings §§2.4, 2.5, 3.1, 3.4, 5.5 and 6.4, LocalFieldsRamificationPartII
+Layer 5 (graded rings of valuations, the section ResolutionInPositiveCharacteristicPartII adds at
+the end of that layer) and Mathlib's recurrence in compact groups. 6.3 uses 6.2,
+ResolutionInPositiveCharacteristicPartIII §1.2, ResolutionInPositiveCharacteristicPartIV §§3.1 and
+6.1, MetricUltraproductsOfNormedRings §6.4, DerivedDeRhamCohomology Layer 0 (p-bases of rings, the
+section ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and
+DefectOfValuedFields Layer 4 (Krasner's lemma in closed-subfield form, the section this roadmap adds
+at the end of that layer). 6.4 uses 6.1–6.3, ResolutionInPositiveCharacteristicPartIII §1.2,
+ResolutionInPositiveCharacteristicPartIV §§3.3 and 6.1, DefectOfValuedFields Layer 2 (valuation
+p-bases, the section ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and
+DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer).
 
 ## Layer 7: Motions passing finite tests and the Abhyankar step
@@ -1483,7 +1469,7 @@ capped motion contracts.
 ### 7.1 Motions passing finite tests
 
 Let `K` be a field, `w : K → ℝ ∪ {−∞}` a log valuation with real values
-(ResolutionInPositiveCharacteristicPartIII 1.1) and `x ∈ Kⁿ`. `w` *has motions for finite tests on
+(ResolutionInPositiveCharacteristicPartIII §1.1) and `x ∈ Kⁿ`. `w` *has motions for finite tests on
 `x`* if for every finite `H ⊆ K`, real `N` and function `J : ℕ → ℕ` there are a ring map
 `σ : K → K⟦T⟧` with constant term the identity, `σ(f) = Σ_j σ_j(f)·T^j`, a real `c` and `d ∈ ℕ` such
 that (OAI26lib, AP/Specialization.lean: HasMotionForFiniteTests):
@@ -1494,7 +1480,7 @@ that (OAI26lib, AP/Specialization.lean: HasMotionForFiniteTests):
   `w(σ_j(f)) + j·c + N ≤ w(f)` if moreover `j > d`.
 
 Prove: if `K` is an ultrametric normed field of characteristic `p` with a potent extension
-(ResolutionInPositiveCharacteristicPartIV 6.1) and `x ∈ Kⁿ` is a p-basis of finite distortion, then
+(ResolutionInPositiveCharacteristicPartIV §6.1) and `x ∈ Kⁿ` is a p-basis of finite distortion, then
 `log|·|` has motions for finite tests on `x` (OAI26lib, AP/Specialization.lean:
 hasMotionForFiniteTests_of_hasPotentExtension).
 
@@ -1503,9 +1489,9 @@ Route (outline, along OAI26lib):
 1. Take a potent arc `a : K → Ω⟦T⟧` of radius `r` into a normed `K`-algebra `Ω` that specialises the
    polynomial norms of `K`.
 2. Truncating `a` on `x` at a degree `d`, that is, taking the ring map with constant term the
-   inclusion and these truncated values on `x` (clause (d) of DerivedDeRhamCohomology §0.27, the
+   inclusion and these truncated values on `x` (clause (d) of DerivedDeRhamCohomology §0.28, the
    section ResolutionInPositiveCharacteristicPartII adds), changes it uniformly little by the
-   distortion of `x` (ResolutionInPositiveCharacteristicPartIV 3.5(a)). So the tests hold with margin
+   distortion of `x` (ResolutionInPositiveCharacteristicPartIV §3.5(a)). So the tests hold with margin
    `e^(−N)`, and a radius `s > r` slightly larger shows a violation, potency giving elements whose
    weighted coefficients exceed their norm at `s`.
 3. The universal map over `K[Y_(i,j)]` with `x_i ↦ x_i + Σ_(j<d) Y_(i,j)·T^(j+1)` evaluates at the
@@ -1513,10 +1499,9 @@ Route (outline, along OAI26lib):
    polynomial norms of its coefficients, so by specialisation (MetricUltraproductsOfNormedRings
    §6.4) they hold at a point of `K^(n×d)`; `c = log s`.
 
-*Needs:* ResolutionInPositiveCharacteristicPartIII 1.1; ResolutionInPositiveCharacteristicPartIV 3.1;
-ResolutionInPositiveCharacteristicPartIV 3.5; ResolutionInPositiveCharacteristicPartIV 6.1;
-MetricUltraproductsOfNormedRings §6.4; DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
-ResolutionInPositiveCharacteristicPartII adds at the end of that layer).
+*Needs:* ResolutionInPositiveCharacteristicPartIII §1.1; ResolutionInPositiveCharacteristicPartIV
+§§3.1, 3.5 and 6.1; MetricUltraproductsOfNormedRings §6.4; DerivedDeRhamCohomology Layer 0 (p-bases
+of rings, the section ResolutionInPositiveCharacteristicPartII adds at the end of that layer).
 
 **Checks.**
 
@@ -1525,18 +1510,18 @@ ResolutionInPositiveCharacteristicPartII adds at the end of that layer).
   `w(σ_j(y)) = −∞` for `j > 0`.
 - *The degree-zero test is automatic:* `w(σ_0(f)) + 0·c = w(f)`.
 
-*Status (as filed):* the definition in source form; the statement T2.
+*Status:* the definition in source form; the statement T2.
 
 ### 7.2 Motions at the first non-Abhyankar scale
 
 Let `k` be a perfect field of prime characteristic `p` and `K` a field over `k` of characteristic `p`,
 `k` and `K` in one universe, essentially of finite type over `k`. Let `v : K → 𝕍` be a log valuation
 trivial on `k` and `R ∈ 𝕍`, `R > 0`, with `β_R(value_v(f)) = value_v(f)` for every `f ∈ K`
-(ResolutionInPositiveCharacteristicPartIII 1.4); suppose `v` is not Abhyankar and `α_R ∘ v` is
+(ResolutionInPositiveCharacteristicPartIII §1.4); suppose `v` is not Abhyankar and `α_R ∘ v` is
 Abhyankar. Prove: there is a finite p-basis `x` of `K` with orthogonal p-monomials for `α_R ∘ v`
-(ResolutionInPositiveCharacteristicPartIII 2.1) such that for every real `C` with
+(ResolutionInPositiveCharacteristicPartIII §2.1) such that for every real `C` with
 `v(C_e(f)^p·x^e) ≤ v(f) + C·R` for all `f` and `e`, every finite `H ⊆ K`, every real `N` and every
-`J : ℕ → ℕ`, some formal motion `σ` of `K` (ResolutionInPositiveCharacteristicPartIII 3.1, with
+`J : ℕ → ℕ`, some formal motion `σ` of `K` (ResolutionInPositiveCharacteristicPartIII §3.1, with
 `A = K`), some `c ∈ 𝕍` and some `d ∈ ℕ` satisfy:
 
 - `σ_j(x_i) = 0` for every `i` and every `j > d`;
@@ -1550,55 +1535,53 @@ Route (outline, along OAI26lib):
 
 1. *The coarsening.* `m = α_R ∘ v` is Abhyankar, so its value group and residue field `κ_m` are
    finitely generated (DefectOfValuedFields §8.1, through
-   ResolutionInPositiveCharacteristicPartIII 1.2(a)).
+   ResolutionInPositiveCharacteristicPartIII §1.2(a)).
 2. *The residual valuation.* `v` is the composite of `m` with a real log valuation `w` of `κ_m`,
    trivial on `k`, scaled by `R`: for `x` with `m(x) = 0`, `w(x̄)` is the real coefficient of
-   `value_v(x)` at `R` (ResolutionInPositiveCharacteristicPartIII 1.4; OAI26lib, LV/Refinement.lean:
+   `value_v(x)` at `R` (ResolutionInPositiveCharacteristicPartIII §1.4; OAI26lib, LV/Refinement.lean:
    exists_residue_valuation; compare the composed valuations of LocalFieldsRamificationPartII §5.1).
 3. *The p-basis.* Elements `t` whose values form a basis of the value group of `m`, and units `Y`
    lifting a p-basis of `κ_m`, form a p-basis `x = (t, Y)` of `K` orthogonal for `m` (clauses (b) and
    (d) of DefectOfValuedFields §2.7, the section ResolutionInPositiveCharacteristicPartII adds).
 4. *`w` is not Abhyankar*: otherwise the lifts could be chosen orthogonal for `w`, `x` would be
    orthogonal for `v` (DefectOfValuedFields §2.7(d)), and `v` would be Abhyankar
-   (ResolutionInPositiveCharacteristicPartIII 2.3).
+   (ResolutionInPositiveCharacteristicPartIII §2.3).
 5. *Residual motions.* The loss bound gives the residual p-basis `Ȳ` distortion at most `e^C` for the
    norm `e^w` of `κ_m`. So 6.4 gives `κ_m` a potent extension and 7.1 residual motions passing finite
    tests.
 6. *Lifting.* Each residual motion lifts coefficientwise on `Y`, fixing `t` (DerivedDeRhamCohomology
-   §0.27(d)), to a formal motion of `K` that contracts `m` by orthogonality (as in
-   ResolutionInPositiveCharacteristicPartIII 3.3(ii)) and reduces to the residual motion. Test
+   §0.28(d)), to a formal motion of `K` that contracts `m` by orthogonality (as in
+   ResolutionInPositiveCharacteristicPartIII §3.3(ii)) and reduces to the residual motion. Test
    elements divided by toric monomials in `t` become units, where the estimates and the violation
    transfer.
 
-*Needs:* 6.4, 7.1; ResolutionInPositiveCharacteristicPartIII 1.1; ResolutionInPositiveCharacteristicPartIII
-1.2; ResolutionInPositiveCharacteristicPartIII 1.4; ResolutionInPositiveCharacteristicPartIII 2.1;
-ResolutionInPositiveCharacteristicPartIII 2.3; ResolutionInPositiveCharacteristicPartIII 3.1;
-ResolutionInPositiveCharacteristicPartIII 3.3; DefectOfValuedFields §8.1; LocalFieldsRamificationPartII
-§5.1; DefectOfValuedFields Layer 2 (valuation p-bases, the section ResolutionInPositiveCharacteristicPartII
-adds at the end of that layer); DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
+*Needs:* 6.4, 7.1; ResolutionInPositiveCharacteristicPartIII §§1.1, 1.2, 1.4, 2.1, 2.3, 3.1 and 3.3;
+DefectOfValuedFields §8.1; LocalFieldsRamificationPartII §5.1; DefectOfValuedFields Layer 2
+(valuation p-bases, the section ResolutionInPositiveCharacteristicPartII adds at the end of that
+layer); DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer).
 
 **Checks.**
 
 - *Rank one at the scale `R`.* If every value of `v` is a real multiple of `R`, then `α_R ∘ v` is the
-  trivial valuation, Abhyankar (ResolutionInPositiveCharacteristicPartIII 1.2(c)); every p-basis of
+  trivial valuation, Abhyankar (ResolutionInPositiveCharacteristicPartIII §1.2(c)); every p-basis of
   `K` is orthogonal for it, `κ_m = K`, and the residual valuation is `w = v/R`, real-valued. The
   statement is then 6.4 and 7.1 for `K` normed by `e^w`, read in `𝕍` through multiplication by `R`.
 - *A valuation in the scope of the statement.* On `K = k(s, t)` with `φ = t + a₂t² + ⋯ ∈ k⟦t⟧`
   transcendental over `k(t)`, `v(f) = −ε·ord_t f(φ, t)` has values in `ℤ·ε`, fixed by `β_ε`; `α_ε ∘ v`
-  is trivial, hence Abhyankar, and `v` is not (ResolutionInPositiveCharacteristicPartIII 1.2,
+  is trivial, hence Abhyankar, and `v` is not (ResolutionInPositiveCharacteristicPartIII §1.2,
   Checks).
 
-*Status (as filed):* T2.
+*Status:* T2.
 
 ### 7.3 Abhyankar equality from the coarsening
 
 Prove: for every perfect field `k` of prime characteristic `p`, the named statement `(AC)_k` of
-ResolutionInPositiveCharacteristicPartIII 4.2 holds (OAI26lib, S/CappedMotion/Abhyankar.lean:
+ResolutionInPositiveCharacteristicPartIII §4.2 holds (OAI26lib, S/CappedMotion/Abhyankar.lean:
 isAbhyankar_of_coarsening). That is: let `K` be a field over `k`, in the universe of `k`, and
 `A ⊆ K` finitely generated over `k` with fraction field `K`; let `M ⊆ K` be finite and `v : K → 𝕍`
 a log valuation trivial on `k` that every capped motion for `M`
-(ResolutionInPositiveCharacteristicPartIII 4.1) contracts at its cost; let `R ∈ 𝕍`, `R > 0`, with
+(ResolutionInPositiveCharacteristicPartIII §4.1) contracts at its cost; let `R ∈ 𝕍`, `R > 0`, with
 `β_R(value_v(f)) = value_v(f)` for every `f ∈ K`, so that no value of `v` has a part in `o(R)`; and
 suppose that `α_R ∘ v` is Abhyankar. Then `v` is Abhyankar. `K` has characteristic `p`, and these are
 exactly the hypotheses of the formal statement.
@@ -1607,44 +1590,41 @@ Route (along OAI26lib, written out). Suppose `v` is not Abhyankar. `K` is essent
 over `k`, a localisation of `A`.
 
 1. *The p-basis.* 7.2 gives `x`, orthogonal for `m = α_R ∘ v`.
-2. *Loss bound.* By ResolutionInPositiveCharacteristicPartIII 4.1(ii) for `m`, each `x_i` has a
+2. *Loss bound.* By ResolutionInPositiveCharacteristicPartIII §4.1(ii) for `m`, each `x_i` has a
    capped motion `c_i` for `M` that shifts `x_i` by some `d_i ≠ 0` with
    `value_m(x_i) − value_m(d_i) ≤ cost_i(m) = α_R(cost_i(v))`
-   (ResolutionInPositiveCharacteristicPartIII 4.1(o)). So
+   (ResolutionInPositiveCharacteristicPartIII §4.1(o)). So
    `value_v(x_i) − value_v(d_i) ≤ cost_i(v) + N_i·R` for some `N_i ∈ ℕ`
-   (ResolutionInPositiveCharacteristicPartIII 1.4(d)).
+   (ResolutionInPositiveCharacteristicPartIII §1.4(d)).
 3. The `c_i` contract `v` at their costs, by hypothesis. With `N = max_i N_i`,
-   ResolutionInPositiveCharacteristicPartIII 3.3(iii) gives the volume bound `|x|·N·R`, and
-   ResolutionInPositiveCharacteristicPartIII 2.4(ii) the loss
+   ResolutionInPositiveCharacteristicPartIII §3.3(iii) gives the volume bound `|x|·N·R`, and
+   ResolutionInPositiveCharacteristicPartIII §2.4(ii) the loss
    `v(C_e(f)^p·x^e) ≤ v(f) + C·R` with `C = |x|²·(p − 1)·N`.
-4. ResolutionInPositiveCharacteristicPartIII 4.1(i) with `B = C·R` gives `H` and `J`; 7.2 with `C`,
+4. ResolutionInPositiveCharacteristicPartIII §4.1(i) with `B = C·R` gives `H` and `J`; 7.2 with `C`,
    `H`, `N = C` and `J` gives `σ`, `c` and `d`.
 5. *Rescaling into `A`.* The rescaling of OAI26lib (S/FormalMotion/Rescaling.lean: exists_rescaling,
-   the scaling in the route of ResolutionInPositiveCharacteristicPartIII 3.2, taken by statement)
+   the scaling in the route of ResolutionInPositiveCharacteristicPartIII §3.2, taken by statement)
    gives `q ≠ 0` and a formal motion `τ` of `A` with `τ_j = q^j·σ_j`, whose weights at
    `a = c − value_v(q)` equal those of `σ` at `c`.
 6. `σ` does not contract `v`, so some `σ_j(y) ≠ 0` with `j > 0`, and `τ_j(y) ≠ 0`.
-   ResolutionInPositiveCharacteristicPartIII 4.1(i) makes `τ` the motion of a capped motion for `M`
+   ResolutionInPositiveCharacteristicPartIII §4.1(i) makes `τ` the motion of a capped motion for `M`
    with cost at `v` at least `a`. It contracts `v` at its cost, hence at `a`
-   (ResolutionInPositiveCharacteristicPartIII 3.1(b)); so `σ` contracts `v` at `c`, against 7.2.
+   (ResolutionInPositiveCharacteristicPartIII §3.1(b)); so `σ` contracts `v` at `c`, against 7.2.
 
-*Needs:* 7.2; ResolutionInPositiveCharacteristicPartIII 1.4; ResolutionInPositiveCharacteristicPartIII
-2.4; ResolutionInPositiveCharacteristicPartIII 3.1; ResolutionInPositiveCharacteristicPartIII 3.2;
-ResolutionInPositiveCharacteristicPartIII 3.3; ResolutionInPositiveCharacteristicPartIII 4.1;
-ResolutionInPositiveCharacteristicPartIII 4.2.
+*Needs:* 7.2; ResolutionInPositiveCharacteristicPartIII §§1.4, 2.4, 3.1, 3.2, 3.3, 4.1 and 4.2.
 
 **Checks.**
 
 - *The arithmetic of the loss.* For `|x| = 2`, `p = 3` and `N = 1`, the volume bound is `2R` and
   `C = 2²·2·1 = 8`: each Cartier term loses at most `8R`, `|x|·(p − 1) = 4` times the volume bound,
-  as ResolutionInPositiveCharacteristicPartIII 2.4(ii) states.
+  as ResolutionInPositiveCharacteristicPartIII §2.4(ii) states.
 - *The contraction hypothesis carries the content.* The valuation of 7.2, Checks, is not Abhyankar
   while `α_ε ∘ v` is; so for `A = k[s, t]` and every finite `M`, some capped motion for `M` does not
-  contract it at its cost, which is consistent with ResolutionInPositiveCharacteristicPartIII 4.2,
+  contract it at its cost, which is consistent with ResolutionInPositiveCharacteristicPartIII §4.2,
   Checks.
 
-*Status (as filed):* T1 given 7.2 (T2), ResolutionInPositiveCharacteristicPartIII 4.1(i) (T2 there),
-ResolutionInPositiveCharacteristicPartIII 1.4, 1.5, 2.4(ii), 3.3(iii), 4.1(ii) and the rescaling
+*Status:* T1 given 7.2 (T2), ResolutionInPositiveCharacteristicPartIII §4.1(i) (T2 there),
+ResolutionInPositiveCharacteristicPartIII §§1.4, 1.5, 2.4(ii), 3.3(iii), 4.1(ii) and the rescaling
 (taken by statement from OAI26lib). It is proved in the collection's Lean development (the closed
 term at the declaration above).
 
@@ -1655,21 +1635,15 @@ The constant map, which passes every finite test and violates none (7.1); the va
 
 ### Dependencies
 
-7.1 uses ResolutionInPositiveCharacteristicPartIII 1.1, ResolutionInPositiveCharacteristicPartIV 3.1,
-ResolutionInPositiveCharacteristicPartIV 3.5, ResolutionInPositiveCharacteristicPartIV 6.1,
-MetricUltraproductsOfNormedRings §6.4 and DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
-ResolutionInPositiveCharacteristicPartII adds at the end of that layer). 7.2 uses 6.4, 7.1,
-ResolutionInPositiveCharacteristicPartIII 1.1, ResolutionInPositiveCharacteristicPartIII 1.2,
-ResolutionInPositiveCharacteristicPartIII 1.4, ResolutionInPositiveCharacteristicPartIII 2.1,
-ResolutionInPositiveCharacteristicPartIII 2.3, ResolutionInPositiveCharacteristicPartIII 3.1,
-ResolutionInPositiveCharacteristicPartIII 3.3, DefectOfValuedFields §8.1, LocalFieldsRamificationPartII
-§5.1, DefectOfValuedFields Layer 2 (valuation p-bases, the section ResolutionInPositiveCharacteristicPartII
-adds at the end of that layer) and DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
+7.1 uses ResolutionInPositiveCharacteristicPartIII §1.1, ResolutionInPositiveCharacteristicPartIV
+§§3.1, 3.5 and 6.1, MetricUltraproductsOfNormedRings §6.4 and DerivedDeRhamCohomology Layer 0
+(p-bases of rings, the section ResolutionInPositiveCharacteristicPartII adds at the end of that
+layer). 7.2 uses 6.4, 7.1, ResolutionInPositiveCharacteristicPartIII §§1.1, 1.2, 1.4, 2.1, 2.3, 3.1
+and 3.3, DefectOfValuedFields §8.1, LocalFieldsRamificationPartII §5.1, DefectOfValuedFields Layer 2
+(valuation p-bases, the section ResolutionInPositiveCharacteristicPartII adds at the end of that
+layer) and DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer). 7.3 uses 7.2,
-ResolutionInPositiveCharacteristicPartIII 1.4, ResolutionInPositiveCharacteristicPartIII 2.4,
-ResolutionInPositiveCharacteristicPartIII 3.1, ResolutionInPositiveCharacteristicPartIII 3.2,
-ResolutionInPositiveCharacteristicPartIII 3.3, ResolutionInPositiveCharacteristicPartIII 4.1 and
-ResolutionInPositiveCharacteristicPartIII 4.2.
+ResolutionInPositiveCharacteristicPartIII §§1.4, 2.4, 3.1, 3.2, 3.3, 4.1 and 4.2.
 
 ## Layer 8: What the three proofs close
 
@@ -1681,8 +1655,8 @@ states them in that form and records where they enter the family above.
 ### 8.1 The named statements, and the chain they close
 
 Prove: for every prime `p`, the named statements DE_p and PA_p of
-ResolutionInPositiveCharacteristicPartIV 9.1 and 9.2 hold; and for every perfect field `k` of prime
-characteristic, the named statement `(AC)_k` of ResolutionInPositiveCharacteristicPartIII 4.2 holds.
+ResolutionInPositiveCharacteristicPartIV §§9.1 and 9.2 hold; and for every perfect field `k` of prime
+characteristic, the named statement `(AC)_k` of ResolutionInPositiveCharacteristicPartIII §4.2 holds.
 
 Route: DE_p is 5.4, PA_p is 6.1 and `(AC)_k` is 7.3, each stated there in the words of its named
 statement.
@@ -1699,23 +1673,24 @@ ResolutionInPositiveCharacteristicPartVI.
   7.2 (AP/FiniteMotion.lean: exists_motion_of_not_isAbhyankar), whose proof applies 6.4
   (AP/RankOne.lean: hasPotentExtension_of_graded_trdeg_lt), whose proof applies (b).
 - (d) Upward, through the other parts. `(AC)_k` is applied in "contracted by every capped motion
-  implies Abhyankar" of ResolutionInPositiveCharacteristicPartIII 4.3(iii)
+  implies Abhyankar" of ResolutionInPositiveCharacteristicPartIII §4.3(iii)
   (S/CappedMotion/Orthogonality.lean), on which the finite orthogonality test of
-  ResolutionInPositiveCharacteristicPartIII 4.4 rests (exists_finite_orthogonality_test). That test
-  is applied in simultaneous refinement, ResolutionInPositiveCharacteristicPartIII 5.4 (S/Extension.lean:
-  exists_refinement), which is the statement SR_k of ResolutionInPositiveCharacteristicPartII 6.2.
-  SR_k is applied in the finite frame cover of ResolutionInPositiveCharacteristicPartII 8.3
-  (RES/Graded/MarkedAlgebra/Orbit.lean: exists_finite_frame_cover), which with resolving centres,
-  ResolutionInPositiveCharacteristicPartII 9.1, whose route is ResolutionInPositiveCharacteristicPartV
-  7.4, gives the graded affine theorem, ResolutionInPositiveCharacteristicPartII 9.2
-  (RES/Graded/AffineResolution.lean: affine_resolution), that is the statement GAR_k of
-  ResolutionInPositiveCharacteristic §4.2. ResolutionInPositiveCharacteristic §7.2 derives from it
-  the log resolution statement (R)_k of its §2.3 (RES/Supported.lean: supported_log_resolution). The
-  terms up to the graded affine theorem lie in the import closure of RES/Graded/AffineResolution.lean,
-  and that file in the import closure of RES/Supported.lean.
+  ResolutionInPositiveCharacteristicPartIII §4.4 rests (exists_finite_orthogonality_test). That test
+  is applied in simultaneous refinement, ResolutionInPositiveCharacteristicPartIII §5.4
+  (S/Extension.lean: exists_refinement), which is the statement SR_k of
+  ResolutionInPositiveCharacteristicPartII §6.2. SR_k is applied in the finite frame cover of
+  ResolutionInPositiveCharacteristicPartII §8.3 (RES/Graded/MarkedAlgebra/Orbit.lean:
+  exists_finite_frame_cover), which with resolving centres, ResolutionInPositiveCharacteristicPartII
+  §9.1, whose route is ResolutionInPositiveCharacteristicPartV §7.4, gives the graded affine
+  theorem, ResolutionInPositiveCharacteristicPartII §9.2 (RES/Graded/AffineResolution.lean:
+  affine_resolution), that is the statement GAR_k of ResolutionInPositiveCharacteristic §4.2.
+  ResolutionInPositiveCharacteristic §7.2 derives from it the log resolution statement (R)_k of its
+  §2.3 (RES/Supported.lean: supported_log_resolution). The terms up to the graded affine theorem lie
+  in the import closure of RES/Graded/AffineResolution.lean, and that file in the import closure of
+  RES/Supported.lean.
 
-*Needs:* 5.4, 6.1, 7.3; ResolutionInPositiveCharacteristicPartIII 4.2;
-ResolutionInPositiveCharacteristicPartIV 9.1; ResolutionInPositiveCharacteristicPartIV 9.2.
+*Needs:* 5.4, 6.1, 7.3; ResolutionInPositiveCharacteristicPartIII §4.2;
+ResolutionInPositiveCharacteristicPartIV §§9.1 and 9.2.
 
 **Checks.**
 
@@ -1723,7 +1698,7 @@ ResolutionInPositiveCharacteristicPartIV 9.1; ResolutionInPositiveCharacteristic
   implications from named statements (given `(AC)_k`, given SR_k and RC_k, given GAR_k); this
   section adds no theorem to them.
 
-*Status (as filed):* a record. (a)–(c) are the statements of 5.4, 6.1 and 7.3, with their statuses.
+*Status:* a record. (a)–(c) are the statements of 5.4, 6.1 and 7.3, with their statuses.
 
 ### Examples
 
@@ -1731,8 +1706,8 @@ The chain from DE_p through PA_p and 6.4 to `(AC)_k` (8.1).
 
 ### Dependencies
 
-8.1 uses 5.4, 6.1, 7.3, ResolutionInPositiveCharacteristicPartIII 4.2,
-ResolutionInPositiveCharacteristicPartIV 9.1 and ResolutionInPositiveCharacteristicPartIV 9.2.
+8.1 uses 5.4, 6.1, 7.3, ResolutionInPositiveCharacteristicPartIII §4.2,
+ResolutionInPositiveCharacteristicPartIV §§9.1 and 9.2.
 
 ## Downstream consumers
 
@@ -1766,7 +1741,7 @@ This roadmap owns:
 - motions passing finite tests, motions at the first non-Abhyankar scale and the proof of `(AC)_k`
   (Layer 7);
 - the record of 8.1 (Layer 8);
-- the two sections it adds to suppliers: DerivedDeRhamCohomology §0.29 and DefectOfValuedFields §4.3.
+- the two sections it adds to suppliers: DerivedDeRhamCohomology §0.30 and DefectOfValuedFields §4.3.
 
 2.7 belongs with Layer 6 of ResolutionInPositiveCharacteristicPartIV, which owns diagonal data; it is
 stated here, at that roadmap's generality, because the descent of Layer 5 is its only use.
@@ -1776,22 +1751,22 @@ It leaves to named owners:
 - *ResolutionInPositiveCharacteristicPartIV*: frames and their norm and reduction (its Layer 1);
   bounded series and motions (its Layer 2); the distortion of finite families, residue and
   orthonormal p-bases, p-bases of small distortion, the residue lift, perturbation along a p-basis
-  (its 3.5, whose uniqueness and existence clauses are the first two clauses of the perturbation that
+  (its §3.5, whose uniqueness and existence clauses are the first two clauses of the perturbation that
   1.1 completes) and the largest contractive radius (its Layer 3); frame actions, wound reduction,
   its change of field and the norm gap (its Layer 5); potent arcs, potent extensions, metric
   ultrapowers, diagonal data and the ambient field (its Layer 6); defect fields, coordinate bases and
   the comparison with inseparable defect (its Layer 7); Cartier data of a coordinate basis (its
-  Layer 8); and DE_p and PA_p as propositions (its 9.1, 9.2).
+  Layer 8); and DE_p and PA_p as propositions (its §§9.1 and 9.2).
 - *ResolutionInPositiveCharacteristicPartVI*: the five frame statements the routes of Layers 3–5 use
-  (its 1.5, 1.7, 2.5, 3.3 and 3.4) and the degree bound of its 2.2, with their routes.
+  (its §§4.3, 5.4, 8.4, 10.3 and 10.4) and the degree bound of its §7.1, with their routes.
 - *ResolutionInPositiveCharacteristicPartIII*: log valuations, graded rings and Abhyankar valuations,
   the scales, Cartier coefficients, orthogonal p-bases and log volume, formal motions, shifts and
-  their contraction, capped motions and their finite tests, `(AC)_k` as a proposition (its 4.2), and
+  their contraction, capped motions and their finite tests, `(AC)_k` as a proposition (its §4.2), and
   everything it derives from `(AC)_k`.
 - *ResolutionInPositiveCharacteristicPartII*: its sections added to DerivedDeRhamCohomology (p-bases
-  of rings, §0.27), DefectOfValuedFields (valuation p-bases, §2.7) and LocalFieldsRamificationPartII
-  (graded rings of valuations, §5.7), cited here by clause; and the graded affine theorem from its two
-  named inputs.
+  of rings, §0.28), DefectOfValuedFields (valuation p-bases, §2.7) and LocalFieldsRamificationPartII
+  (graded rings of valuations, at the end of its Layer 5), cited here by clause; and the graded
+  affine theorem from its two named inputs.
 - *ResolutionInPositiveCharacteristicPartV* and *ResolutionInPositiveCharacteristic*: resolving
   centres, and the passage from the graded affine statement to log resolution; named only in the
   record of 8.1.
@@ -1807,6 +1782,8 @@ It leaves to named owners:
 - *PadicDifferentialEquationsAndRigidCohomology*: the trace approximation in characteristic `p` (its
   §RD.0.51), compared in 2.3.
 - *DerivedDeRhamCohomology*: p-bases of fields (its §0.23).
+- *RestrictedPowerSeries*: the Gauss norm on restricted power series (its §1.1), compared in a
+  Check of 6.2.
 - *Mathlib*: Galois theory and Artin's theorem, traces as sums over embeddings, primitive elements,
   Lagrange interpolation and Vandermonde determinants, the contraction principle, ultrafilters and
   recurrence in compact groups, uniqueness of the extension of a complete norm.
@@ -1814,8 +1791,8 @@ It leaves to named owners:
   spherical completeness, orthogonal bases over spherically complete fields, and the additive
   polynomial of a finite subgroup.
 
-The unconditional forms of the statements of ResolutionInPositiveCharacteristicPartIII 4.3(iii), 4.4
-and 5.4, of ResolutionInPositiveCharacteristicPartII 9.2 and of the log resolution statement of
+The unconditional forms of the statements of ResolutionInPositiveCharacteristicPartIII §§4.3(iii), 4.4
+and 5.4, of ResolutionInPositiveCharacteristicPartII §9.2 and of the log resolution statement of
 ResolutionInPositiveCharacteristic are not stated here: 8.1 records the chain and asserts nothing
 beyond 5.4, 6.1 and 7.3.
 
@@ -1852,49 +1829,49 @@ beyond 5.4, 6.1 and 7.3.
 
 ### From TauCetiRoadmap.ResolutionInPositiveCharacteristicPartIV
 
-- 1.2: the frame norm, `‖g‖ ≤ 1` exactly for integral frames, and the ultrametric rules for products,
+- §1.2: the frame norm, `‖g‖ ≤ 1` exactly for integral frames, and the ultrametric rules for products,
   inverses and ratios.
-- 2.1, 2.2: bounded series and their reduction; motions, Tate values, trivial reduction and
+- §§2.1 and 2.2: bounded series and their reduction; motions, Tate values, trivial reduction and
   `dist(σ, C) < 1 ⇒` trivial reduction.
-- 3.1–3.6: the distortion of a finite family; residue and orthonormal p-bases; p-bases of small
+- §§3.1–3.6: the distortion of a finite family; residue and orthonormal p-bases; p-bases of small
   distortion in complete fields; the residue lift 3.4(b); perturbation 3.5(a)–(c); the largest
   contractive radius 3.6(b).
-- 5.1, 5.4, 5.5: frame actions and their degree; wound reduction under change of field; the norm
+- §§5.1, 5.4 and 5.5: frame actions and their degree; wound reduction under change of field; the norm
   gap.
-- 6.1–6.4: potent arcs and potent extensions; metric ultrapowers and their p-bases; diagonal data,
+- §§6.1–6.4: potent arcs and potent extensions; metric ultrapowers and their p-bases; diagonal data,
   diagonal-stable subfields, 6.3(a)–(c); the algebraically closed ambient field.
-- 7.1, 7.2: defect fields, coordinate bases, full residue rank, complete and admissible coordinate
+- §§7.1 and 7.2: defect fields, coordinate bases, full residue rank, complete and admissible coordinate
   bases; the comparison with inseparable defect.
-- 8.3: Cartier data of a complete coordinate basis, covering any finite subset of `k[t]`, with
+- §8.3: Cartier data of a complete coordinate basis, covering any finite subset of `k[t]`, with
   integral coordinates.
-- 9.1, 9.2: the named statements DE_p and PA_p.
+- §§9.1 and 9.2: the named statements DE_p and PA_p.
 
 ### From TauCetiRoadmap.ResolutionInPositiveCharacteristicPartVI
 
-- 1.5: no strictly decreasing sequence of complete subfields, over each of which distinct embeddings
+- §4.3: no strictly decreasing sequence of complete subfields, over each of which distinct embeddings
   carry a frame to frames of ratio norm at least one `Δ > 1`.
-- 1.7(ii), (iii): frames algebraic over a subfield with integral ratio to a frame of wound reduction,
+- §5.4(a), (b): frames algebraic over a subfield with integral ratio to a frame of wound reduction,
   also over an algebraically closed ambient field.
-- 2.2: the degree bound `Λ(p, U, k, d)` of decimation.
-- 2.5: the factorisation of a transported frame.
-- 3.3: the data of Cartier data of a complete coordinate basis have wound reduction.
-- 3.4: the frame ratio criterion.
+- §7.1: the jet count `J(p, n, k, m)` and the degree bound `Λ(p, U, k, d)` of decimation.
+- §8.4: the factorisation of a transported frame.
+- §10.3: the data of Cartier data of a complete coordinate basis have wound reduction.
+- §10.4: the frame ratio criterion, with the bound `deg c_B ≤ Λ(p, U, κ_D, d)` of its clause (c).
 
 ### From TauCetiRoadmap.ResolutionInPositiveCharacteristicPartIII
 
-- 1.1, 1.2: log valuations, values, triviality on `k`; graded rings and Abhyankar valuations, with
+- §§1.1 and 1.2: log valuations, values, triviality on `k`; graded rings and Abhyankar valuations, with
   1.2(a) (Abhyankar is "without transcendence defect") and 1.2(c).
-- 1.4: the scales `α_R`, `β_R`, with 1.4(d).
-- 2.1, 2.3, 2.4: Cartier coefficients and orthogonal p-monomials; Abhyankar valuations are those with
-  an orthogonal p-basis; log volume and the loss 2.4(ii).
-- 3.1–3.3: formal motions, shifts, contraction 3.1(b); shifts along a p-basis and the rescaling in
+- §1.4: the scales `α_R`, `β_R`, with 1.4(d).
+- §§2.1, 2.3 and 2.4: Cartier coefficients and orthogonal p-monomials; Abhyankar valuations are
+  those with an orthogonal p-basis; log volume and the loss 2.4(ii).
+- §§3.1–3.3: formal motions, shifts, contraction 3.1(b); shifts along a p-basis and the rescaling in
   the route of 3.2; contraction of shifts 3.3(ii) and the volume bound 3.3(iii).
-- 4.1, 4.2: capped motions, their costs 4.1(o), finite tests 4.1(i), shift caps 4.1(ii); the named
+- §§4.1 and 4.2: capped motions, their costs 4.1(o), finite tests 4.1(i), shift caps 4.1(ii); the named
   statement `(AC)_k`.
 
 ### From TauCetiRoadmap.ResolutionInPositiveCharacteristicPartV and TauCetiRoadmap.ResolutionInPositiveCharacteristic
 
-- ResolutionInPositiveCharacteristicPartV 7.4 and ResolutionInPositiveCharacteristic §§2.3, 4.2 and
+- ResolutionInPositiveCharacteristicPartV §7.4 and ResolutionInPositiveCharacteristic §§2.3, 4.2 and
   7.2, named in the record of 8.1 only.
 
 ### From TauCetiRoadmap.MetricUltraproductsOfNormedRings
@@ -1910,8 +1887,9 @@ beyond 5.4, 6.1 and 7.3.
 - §§2.2 and 2.3: the inertia subgroup and the maximal unramified extension; unramified extensions,
   and over a henselian field their correspondence with finite separable residue extensions.
 - §5.1: composed valuations, compared in 7.2.
-- §5.7, the section ResolutionInPositiveCharacteristicPartII adds (graded rings of valuations), clause
-  (b): Gauss valuations on monoid algebras, used in 6.2(a).
+- *Graded rings of valuations*, the section ResolutionInPositiveCharacteristicPartII adds at the end
+  of Layer 5 (planned there as §5.7), clause (b): Gauss valuations on monoid algebras, used in
+  6.2(a).
 
 ### From TauCetiRoadmap.DefectOfValuedFields
 
@@ -1923,8 +1901,8 @@ beyond 5.4, 6.1 and 7.3.
 - §2.7, the section ResolutionInPositiveCharacteristicPartII adds (valuation p-bases), clauses (a),
   (b) and (d).
 - **Addition: §4.3, Krasner's lemma in closed-subfield form.** A new section at the end of Layer 4
-  (completions of valued fields of arbitrary height), after the section ResolutionInPositiveCharacteristicPartVI
-  adds there.
+  (completions of valued fields of arbitrary height), after the section
+  ResolutionInPositiveCharacteristicPartVI adds there.
 
   Let `F` be a normed field, `B` a field with a ring map to `F`, and `x ∈ F` algebraic and separable
   over `B`. Prove: there is `ε > 0` such that every closed subfield `S` of `F` that contains the image
@@ -1938,13 +1916,21 @@ beyond 5.4, 6.1 and 7.3.
   consequence of the Krasner lemma of §4.1, applied over the closure of `S` in the completion of `F`
   (complete, hence henselian in height one, and meeting `F` in `S`), the conjugates of `x` over it
   being among the roots of `P`; the form added asks nothing of `B`, of completeness or of the kind of
-  absolute value, and gives one `ε` for all `S`.
+  absolute value, and gives one `ε` for all `S`. It is compared with Mathlib's Krasner lemma
+  (`IsKrasner` and its instance `IsKrasner.of_completeSpace`, in
+  `Mathlib/Analysis/Normed/Field/Krasner.lean`): for an algebraic normed extension `L` of a
+  complete, nontrivially normed, ultrametric field `K`, a separable `x ∈ L` whose conjugates lie
+  in `L` lies in `K(y)` for every `y ∈ L` integral over `K` that is closer to `x` than every other
+  conjugate. There the base is complete and the bound depends on the conjugates; here the base is
+  any field, and one `ε` serves every closed subfield.
 
   **Checks.**
 
   - *Closedness is needed.* For `B = ℚ`, `F = ℚ_7` and `x = √2 ∈ ℚ_7` (`3² ≡ 2` modulo `7`), the
     subfield `ℚ` contains rational `y` arbitrarily close to `x` and does not contain `x`; it is not
     closed. Its closure `ℚ_7` contains `x`.
+  - *The trivial norm.* If `F` is trivially normed, `|y − x| < ε ≤ 1` forces `y = x ∈ S`: the
+    statement holds there with no nontrivial absolute value, so it is stated for every normed field.
 
   The section rests on §4.1 and Mathlib `Polynomial.Separable`. Used in 6.3(iii). OAI26lib:
   NA/GaussCylinder/PBasis.lean (mem_of_separable_of_close).
@@ -1952,14 +1938,16 @@ beyond 5.4, 6.1 and 7.3.
 ### From TauCetiRoadmap.DerivedDeRhamCohomology
 
 - §0.23: p-bases of fields.
-- §0.27, the section ResolutionInPositiveCharacteristicPartII adds (p-bases of rings), clauses (a)
+- §0.28, the section ResolutionInPositiveCharacteristicPartII adds (p-bases of rings), clauses (a)
   (a p-independent family is algebraically independent over every perfect subfield), (d) (lifting
   along a p-basis into power series; a perfect subring goes to constants) and (f) (p-ranks under
   finite and separable algebraic extensions).
-- **Addition: §0.29, intersections and the Frobenius chain of a p-independent family.** A new
-  section at the end of Layer 0 (André–Quillen criteria and local differential algebra), after the
-  sections ResolutionInPositiveCharacteristicPartII and ResolutionInPositiveCharacteristicPartIII add
-  there.
+- **Addition: §0.30, intersections and the Frobenius chain of a p-independent family.** A new
+  section at the end of Layer 0 (André–Quillen criteria and local differential algebra), after
+  §0.27, which ResolutionInPositiveCharacteristicPartV adds, and the sections
+  ResolutionInPositiveCharacteristicPartII (§0.28, p-bases of rings) and
+  ResolutionInPositiveCharacteristicPartIII (Jacobians, Hasse–Schmidt lifts and transcendence
+  bases, the next id) add there.
 
   Let `K` be a field of characteristic `p`. Prove:
 
@@ -1984,7 +1972,7 @@ beyond 5.4, 6.1 and 7.3.
      with p-basis `y` has `L = L^p(y)`, hence `L ⊆ K_j` for every `j` by induction.
   3. *(3)* `K_j ⊇ K^(p^j)`, so `K` is finite over `K_j`; and for a finite extension `K/L`,
      `[K : L^p] = [K : L]·[L : L^p] = [K : K^p]·[K^p : L^p]` with `[K^p : L^p] = [K : L]` by Frobenius,
-     so `[L : L^p] = [K : K^p]`, the finite case of clause (f) of §0.27. `a ∉ K_j^p(y)` makes `(a, y)`
+     so `[L : L^p] = [K : K^p]`, the finite case of clause (f) of §0.28. `a ∉ K_j^p(y)` makes `(a, y)`
      p-independent (Tau Ceti `TauCeti.isPIndependent_option_iff`), of length `r`, hence a p-basis.
 
   **Checks.**
@@ -1994,7 +1982,7 @@ beyond 5.4, 6.1 and 7.3.
   - *The perfect kernel.* For `K = 𝔽_p(t)` and `y` empty, `B = ⋂_j 𝔽_p(t^(p^j)) = 𝔽_p`, the largest
     perfect subfield.
 
-  The section rests on §0.23, the clauses of §0.27 named in its route, and Tau Ceti
+  The section rests on §0.23, the clauses of §0.28 named in its route, and Tau Ceti
   `TauCeti.IsPBasis`, `TauCeti.IsPIndependent`, `TauCeti.isPIndependent_option_iff`. Used in 2.1(a)
   and 4.1. OAI26lib: AR/DefectField.lean (CoordinateBasis.iInf); AR/FrobeniusTower.lean.
 
@@ -2011,7 +1999,7 @@ beyond 5.4, 6.1 and 7.3.
 ## References
 
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository
-  `openai/math`, folder `lean/OAI`, commit 25d68c0 (the update of December 19, 2026), Apache-2.0,
+  `openai/math`, folder `lean/OAI`, commit 25d68c0, Apache-2.0,
   machine-written and not refereed. The sections above name, for each statement, the file and the
   declarations; no manuscript of the collection states this material. Files cited:
   `RingTheory/Frobenius/Perturbation`; `Analysis/Nonarchimedean/{Unramified/Basic,
