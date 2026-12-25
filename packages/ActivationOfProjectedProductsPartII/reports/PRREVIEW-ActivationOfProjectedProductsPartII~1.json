@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProductsPartII~1",
+  "head": "29bf8e5265fcd249be1a2122277f0704b9e53090",
+  "pr": 8982,
+  "folder": "ActivationOfProjectedProductsPartII",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample 1.1-1.5, 2.6-2.8, 3.10-3.13, 4.15-4.17 checked against OAI26lib (25 files at 25d68c0) and OAI26TSF (13 locators, printed pages); 1.18, 2.9, 4.14 also checked. Adversarial table with computed values for every sampled section and headline. 44 Needs citations resolved at the suppliers' open heads; Part I clauses in its accepted board design. Automatic checks all passed; depcheck and section check rerun clean; Suggested.lean elaborates with sorry only; one-tactic probe fails on polyhedralCone_sandwich. Filed text: 17 sections, no departure.",
+  "text": "0b18416659a7916c",
+  "supplier_gaps": "add"
+ }
+}
