@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "IndexBoundsOnSubquotients"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "§19 'The cost of local conditions at ramified primes' (from p. 492): §19.2 with Definition 19.2 'Binomial interpolation matrices', Definition 19.3, displays (19.1)–(19.4) and Theorem 19.4 (p. 494); Definition 19.5 and (19.5), §19.3 with (19.6)–(19.7) (p. 495); (19.8) and §19.4 (p. 496); §19.5 with Lemma 19.6 (p. 499)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T14:45:49Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 493, 494, 495, 496, 500). Cited by printed number and page, never by build/main.tex line. Comparison section only (filed §15)."
+cited_for = ["15"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Pas/Mahler/{Core, Matrix, Twin, Bounds, Compression}.lean, Pas/Axis/{Port, Matrix, Interpolate, Compress}.lean, Pas/Axis.lean, Pas/Cabin.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Pas/Mahler/Compression.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Pas/Mahler/Compression.lean"
+fetched_at = "2026-12-25T14:51:21Z"
+sha256 = "5b0dd14a9a3541d0504e976a11a32a70feaa1b7dbd83b0e49f3eb61bafda2542"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Mahler/Compression.lean (the first headline); the other ten files of the locator were read at the same commit through the sources service. Read as text, nothing built; cited by file path and declaration name."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]
