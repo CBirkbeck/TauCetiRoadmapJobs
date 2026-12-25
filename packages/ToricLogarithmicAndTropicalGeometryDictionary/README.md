@@ -134,9 +134,10 @@ a separate hypothesis.
 - In the strict case the quotient `[T_L/G_β]` is the torus `T_N`, and the action of `T_L` on
   `X(Σ, R)` descends to an action of `T_N` on `X_(Σ,β)`. If Σ is nonempty, `T_N` is a dense open
   substack of `X_(Σ,β)`. Route: Σ then contains the zero cone (`TauCeti.Toric.Fan.bot_mem`), whose
-  chart `T_L` is open in `X(Σ, R)`; on a chart `Spec R[σ^∨ ∩ L^*]` it is the locus where a monomial
-  `χ^m` with m interior to `σ^∨` is invertible, and a monomial is a nonzerodivisor, so it lies in
-  no minimal prime and `T_L` is dense in the chart.
+  chart `T_L` is open in `X(Σ, R)` (for `R = ℂ` this is
+  `TauCeti.Toric.Fan.isOpenImmersion_denseTorusι`); on a chart `Spec R[σ^∨ ∩ L^*]` it is the locus
+  where a monomial `χ^m` with m interior to `σ^∨` is invertible, and a monomial is a nonzerodivisor,
+  so it lies in no minimal prime and `T_L` is dense in the chart.
 - Identities and composites of morphisms of stacky fans give identities and composites of toric
   morphisms.
 - Formation of `X_(Σ,β)` commutes with every base change `R → R′`.
@@ -938,14 +939,14 @@ where `m₊ ∈ K_vσ₊ ∩ Λ_v` maps to a generator of `Λ_v/Λ_ρ ≅ ℤ` a
 `m₀ − m₊ ∈ K_vσ₋`; the right side does not depend on these choices. The *twisted inclusion*
 `V → V(v)` is given by `z^m ↦ h_m z^m`, read as 0 off `V(v)_m`, and the log structure of `X₀†` on V
 is the pull-back of the toric log structure of `Spec k[P_v]` along the twisted inclusion followed by
-`V(v) ⊆ Spec k[P_v]` (Chan–Leung–Ma, §2.4, (2.11)–(2.13), over ℂ; GS I, Definition 4.23, for the
-domains `V(v)_m`). Such `h_m` exist near every point of `X₀ ∖ Z`, two choices for the same slab
-functions differ, after shrinking V, by a homomorphism `Λ_v → Γ(V, O^×)` and give isomorphic log
-structures, and these log structures glue to a log structure on `X₀ ∖ Z`, log smooth over the
-standard log point `Spec(ℕ → k)`, `1 ↦ 0`. These are cited statements (GS I, Theorem 3.22 and its
-proof, Theorem 3.27 and Definition 4.24, over an algebraically closed field; Chan–Leung–Ma, §2.4,
-which cites GS I, Theorem 3.22, for (2.13)). `X₀†` is `X₀ ∖ Z` with this log structure, the log
-structure that the slab functions determine (4.3).
+`V(v) ⊆ Spec k[P_v]` (Chan–Leung–Ma, §2.4, (2.11)–(2.13), over ℂ; GS I, the paragraph after
+Definition 4.23, for the domains `V(v)_m`). Such `h_m` exist near every point of `X₀ ∖ Z`, two
+choices for the same slab functions differ, after shrinking V, by a homomorphism `Λ_v → Γ(V, O^×)`
+and give isomorphic log structures, and these log structures glue to a log structure on `X₀ ∖ Z`,
+log smooth over the standard log point `Spec(ℕ → k)`, `1 ↦ 0`. These are cited statements (GS I,
+Theorem 3.22 and its proof, Theorem 3.27 and Definition 4.24, over an algebraically closed field;
+Chan–Leung–Ma, §2.4, which cites GS I, Theorem 3.22, for (2.13)). `X₀†` is `X₀ ∖ Z` with this log
+structure, the log structure that the slab functions determine (4.3).
 
 At a point x of Z in the stratum of a cell τ of dimension l, the model is
 `Spec k[P_(τ,x)] → Spec k[q]` with `P_(τ,x) = {(m, a₀, …, a_l) ∈ Q_τ ⊕ ℤ^(l+1) : a_i ≥ ψ_(x,i)(m)}`
@@ -1190,10 +1191,19 @@ and C.9).
   structure has one zero cone for each connected component. For the disjoint union of countably
   many copies of `Spec k`, this is an infinite diagram of zero cones: a generalized cone complex in
   the sense of ACGS, Appendix C, and not one of ConeComplexesAndSubdivisions §6.1.
-- The plane with the divisorial log structure of a nodal cubic. The node is a stratum with cone the
-  quadrant, and the cubic minus the node is a stratum with cone a ray. The two arrows from the ray
-  onto the two boundary rays of the quadrant make `|Σ(X)|` a cone over a circle (ToroidalEmbeddings
-  §8.1, Checks). It is a generalized cone complex and not a cone complex.
+- The plane with the divisorial log structure of a nodal cubic whose node is split, that is, whose
+  two tangent directions at the node are defined over its residue field: `y² = x²(x + 1)` over a
+  field of characteristic not 2, or any nodal cubic over an algebraically closed field. The node is
+  a stratum with cone the quadrant, and the cubic minus the node is a stratum with cone a ray. The
+  arrows from the quadrant to itself are the monodromy group of the node acting on `M̄ = ℕ²` (ACGS,
+  Appendix C, (C.5) and the paragraph after (C.7)), which is trivial here, since the Galois group
+  of the residue field fixes the two branches. The two arrows from the ray onto the two boundary
+  rays of the quadrant make `|Σ(X)|` a cone over a circle (ToroidalEmbeddings §8.1, Checks). It is a
+  generalized cone complex and not a cone complex.
+- The split hypothesis is needed. For `y² = x²(x − 1)` over ℝ the tangent cone at the node is
+  `x² + y² = 0`, complex conjugation exchanges the two branches, and the exchange of the two
+  boundary rays is an arrow from the quadrant to itself. Then `|Σ(X)|` is the quadrant modulo that
+  exchange, a cone over a segment and not over a circle.
 - `(𝔸², xy = 0)` has `Σ(X)` the quadrant with its faces.
 
 *Needs:* 5.1; ConeComplexesAndSubdivisions §6.1; ToroidalEmbeddings §§3.4 and 8.1.
@@ -1248,20 +1258,27 @@ GS13, Definition 1.12, with its balancing condition.
 - A punctured leg of slope `−1` in `Σ = ℝ_(≥0)` from a vertex at height `h_s(v) = a(s)` must stop
   before leaving the cone, so its length is at most `a(s)`. An infinite leg of negative slope does
   not exist, which is why negative contact orders need punctures.
-- The tropicalization Σ of the plane with a nodal cubic (5.4, Checks) is not simple: the ray has two
-  arrows to the quadrant, onto its two boundary rays, and the quadrant has no automorphism in Σ that
-  exchanges them, its log stratum being the node, a point. Take a vertex v mapping to the ray and an
-  edge E from v to a vertex mapping to the interior of the quadrant. The two choices of `ι_Ev` give
-  two framed types with the same `(G, g, σ, u)` and not related by automorphisms, so two types: the
-  data `(G, g, σ, u)` do not say along which boundary ray `h(v)` enters the edge.
+- The tropicalization Σ of the plane with a split nodal cubic (5.4, Checks) is not simple: the ray
+  has two arrows to the quadrant, onto its two boundary rays, and the quadrant has no automorphism
+  in Σ that exchanges them, the node being split, so that the Galois group of its residue field
+  fixes the two branches. Take a vertex v mapping to the ray and an edge E from v to a vertex `v′`
+  mapping to the interior of the quadrant. The two choices of `ι_Ev` give two framed types with the
+  same `(G, g, σ, u)` and not related by automorphisms, so two types: the data `(G, g, σ, u)` do not
+  say along which boundary ray `h(v)` enters the edge. For the non-split cubic of 5.4, Checks, the
+  exchange s of the two boundary rays is an automorphism of the quadrant in Σ. Applied at E and at
+  `v′`, it carries the framed type with `ι_Ev` onto one boundary ray and slope `u_E` to the one
+  with `ι_Ev` onto the other and slope `s(u_E)` (ACGS, Definition 2.61 (2)). So for a slope fixed by
+  s, `u_E = (1, 1)` in the coordinates given by the two branches, the two framed types are one
+  type.
 
 *Needs:* 5.4; ConeComplexesAndSubdivisions §§1.1 and 6.1; TropicalAndBerkovichArithmetic §3.1.
 
 ### Examples
 
 `[𝔸¹/𝔾_m]` as a log stack and as the Artin cone of ℕ; the node `xy = 0` as a log curve over the
-standard log point; the cone over a circle as the tropicalization of the plane with a nodal cubic; a
-one-edge family of tropical maps to `ℝ_(≥0)` over `ℝ_(≥0)`.
+standard log point; the cone over a circle as the tropicalization of the plane with a split nodal
+cubic, and the cone over a segment for a non-split one; a one-edge family of tropical maps to
+`ℝ_(≥0)` over `ℝ_(≥0)`.
 
 ### Dependencies
 
@@ -1975,6 +1992,8 @@ asymptotic to Reeb orbits, which are not the punctured log maps of Layer 6.
 - `TauCeti.Toric.Fan`, `TauCeti.Toric.FanHom`: fans and their morphisms, with strongly convex cones
   (1.1, 3.1, 3.2). The structure admits the empty fan.
 - `TauCeti.Toric.Fan.bot_mem`: a fan with a cone contains the zero cone (1.1).
+- `TauCeti.Toric.Fan.isOpenImmersion_denseTorusι`: for a nonempty fan, the chart of the zero cone is
+  an open subscheme of the toric scheme over ℂ (1.1, the case `R = ℂ` of the route to density).
 - `TauCeti.Toric.integralAffineGroupoid`, `TauCeti.Toric.tangentLatticeChange`: the structure
   groupoid of integral affine chart changes, and for a charted space over it the linear parts of
   the chart changes, the transition maps of its integral tangent lattice (3.2).
