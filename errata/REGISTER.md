@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15990 mistakes recorded on the board: 8956 misprints, 4217 errors, 2291 gaps, 526 unparsed bullets.
+15991 mistakes recorded on the board: 8957 misprints, 4217 errors, 2291 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5983,6 +5983,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## chan-leung-ma-fukaya-conjecture
 
 - **Gap** at §2.4, (2.11)–(2.13), printed pp. 17–18: the source says `h_m` on the locus where `z^m` is a unit and then imposes (2.13) on `V_ρ(v)`, where `z^(m₀±m₊)` vanishes; it should be use the closure of the nonvanishing locus, as Gross–Siebert do; affects nothing. Found by ToricLogarithmicAndTropicalGeometryDictionary (#45200 at 199ffcb, 2026-12-25, claude fable).
+- **Misprint** at §2.4, between (2.11) and (2.12), printed page 18: the source says each twisting function lives on the locus where its monomial is a unit; it should be the closure of the locus where the monomial is nonzero, as in Gross–Siebert I after Definition 4.23, since (2.13) restricts to a stratum where two of the monomials vanish; affects nothing. Found by ToricLogarithmicAndTropicalGeometryDictionary (#45200 at 199ffcb, 2026-12-25, claude fable).
 
 ## CHANG14
 
