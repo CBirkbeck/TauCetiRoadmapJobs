@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AbelianTorsorPoints"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§2.7 (p. 35); Lemma 2.13 and its proof (pp. 28–31); Lemma 2.14 (p. 32); Definition 2.15 and Lemma 2.16 (p. 34); Definition 24.1 (p. 536); Lemma 24.3 (p. 537)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T15:42:05Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running head of p. 36 checked; §2.7 begins on p. 35). The filing cites lines of the manuscript's source text; the roadmap cites printed numbers and pages only. Same key and file (same sha256) as in the manifests of the family's other packages on the board. A comparison only (the closing comparison, section 9 = the packet paragraph of filed §17), never a route input."
+cited_for = ["Scope", "9"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaAV. Restated: Taylor/{Balancing, Interpolation} (Layer 1), Taylor/{PacketKit, Frame, Good, Origin, Pair, PacketProof} (Layer 2); located only (for the ownership of the Bertini instance): Polar/{Bertini, Proof}; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Taylor/PacketKit.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Taylor/PacketKit.lean"
+fetched_at = "2026-12-25T15:42:43Z"
+sha256 = "bbff42c5fc7666cd756b2de3b4d906618de05c74f8cfac08ea7b27f3d41e1151"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed. Keyed by ShaAV/Taylor/PacketKit.lean (Fits and the class PacketKit). The seven further Taylor files and Polar/{Bertini, Proof}.lean were read at the same commit through the same service; every line locator the filing gives for §§1–8 lands on the declaration it names. Consulted as text for definitions and routes, nothing built. The roadmap cites the library by file path and declaration name, never by line. Same key as in the family's other manifests on the board."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8"]
