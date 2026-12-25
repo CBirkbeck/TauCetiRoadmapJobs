@@ -1,0 +1,1067 @@
+{
+ "roadmap": "SamplingFromExpandingNetsPartII",
+ "title": "Sampling from expanding nets, part II — the sampling theorem",
+ "parent": "SamplingFromExpandingNets",
+ "summary": "Proves the collection's sampling theorem (Sampling(c, V) of SamplingFromExpandingNets §7(a)) for every scale, signature, length category, clock and object: from one expanding permutation net with a short seed on the flags of V, one testable menu of choirs with q^a rows has, for every rig with a laser whose k-fold input embeds in V, a seed whose matrix has kernel at most res(q^a)h + b·dim X + ε. Serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through ObstructionToMixingPartIII.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Screens, returns, fills, tolls and the twist inequality",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Screen.Paint",
+     "statement": "A flag X on V is painted by x : A → ℝˢ through a screen s of A on V if the x(a) lie in one grain, x is the value map of an internal map, and X_t = s({t ≤ x}) for all t. (a) Screens are monotone, ⊤ on the full mask, ⊥ on the empty mask, and a G-small internal cover of p by masks f_i with s(f_i) ≤ U gives s(p) ≤ U. (b) Canvases are painted; const_b and indicators are painted; painting is monotone, gives boxes, and is additive for +, shift and scale (b ≥ 0); opposite weights give X + Y = 0. (c) Ink flags of (x, u). (d) For X painted by u·x (x ≤ n, [n] G-small, u ≥ 0 G-moderate): pair(F, X) = res(u)·Σ_(i<n) moment(F, s(wall(x, i+1))); for −u·x the dual formula with moment(F, s(¬wall)) − tr F.",
+     "hypotheses": [
+      "s a screen of an internal type A on an object V of a length category C at a scale G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Mask.lean (Screen.mono, Screen.all, Screen.none, Screen.cover); SAM/Paint.lean (Screen.Paint, canvas, Paint.add, Paint.shift, Paint.scale, Paint.box, Paint.axis); SAM/Ink.lean (ink, paint_ink); SAM/Walls.lean (Mask.wall, Paint.rise, Paint.fall)"
+     },
+     "prerequisites": [
+      "roadmap:SamplingFromExpandingNets §3",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.11"
+     ],
+     "api": [
+      {
+       "name": "cover",
+       "role": "inequality",
+       "statement": "A G-small internal cover of p whose images lie below U gives s(p) ≤ U."
+      },
+      {
+       "name": "paint_add",
+       "role": "operation",
+       "statement": "If X, Y are painted by x, y then X + Y is painted by x + y."
+      },
+      {
+       "name": "paint_eq",
+       "role": "extensionality",
+       "statement": "Flags painted by equal weights through one screen are equal."
+      },
+      {
+       "name": "rise",
+       "role": "formula",
+       "statement": "pair(F, X) = res(u)·Σ_(i<n) moment(F, s(wall(x, i+1))) for X painted by u·x."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cuts_use_le",
+       "kind": "non-example",
+       "statement": "The canvas of the indicator of p is 1_(s(p)); with t < x the cut map is right-continuous and is not the cut map of a flag."
+      },
+      {
+       "name": "one_wall",
+       "kind": "degenerate",
+       "statement": "For n = 1, u = 1 and x the indicator of p, the wall formula is pair(F, 1_(s(p))) = moment(F, s(p)); the negative form is the shift rule pair(F, shift(Y, −1)) = pair(F, Y) − tr F."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "ret",
+     "statement": "For flags p, m, X: ret(X) = (X + p) + m, energy(X) = d(X, ret X)², width(X) = −pair(X, p) − pair(X, m). (a) ret is 1-Lipschitz. For an opposite pair (p + m = 0): (b) (m, p) opposite, ret 0 = 0, ret const_a = const_a, ret keeps within [0,1] and tr, ‖ret X‖ ≤ ‖X‖, ‖p‖ = ‖m‖; (c) −pair(X, p) − (‖X‖² − ‖ret X‖²)/2 ≤ pair(ret X, m); (d) 0 ≤ energy ≤ 2·width and width ≤ d(X, ret X)(‖p‖ + ‖X‖); (e) (Y + m) + p = Y gives pair(X, Y) ≤ pair(ret X, Y); (f) energy(X) ≤ 8d(X, Y)² + 8width(Y); (g) slope bound and bend for painted pairs; (h) width scales by res(u).",
+     "hypotheses": [
+      "(p, m) an opposite pair for (b)–(h)",
+      "in (g), flags painted through one screen; [n] G-small and nonempty for the bend"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Return.lean (ringBack, energy, width, Axis, Axis.contraction, Axis.norm_eq, Axis.rebate, Axis.energy_le, Axis.width_nonneg, Axis.width_le, Axis.improves, Axis.weak); SAM/Bend.lean (slope_bound, bend, width_scale)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §5",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §6",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §13"
+     ],
+     "api": [
+      {
+       "name": "energy_le",
+       "role": "inequality",
+       "statement": "energy ≤ 2·width for an opposite pair."
+      },
+      {
+       "name": "weak",
+       "role": "inequality",
+       "statement": "energy(X) ≤ 8·d(X, Y)² + 8·width(Y)."
+      },
+      {
+       "name": "bend",
+       "role": "inequality",
+       "statement": "avg_(i<n) width_(U,D)(ret_(i+1) F) ≤ ‖F‖² + width_(U,D)(F)/res(n)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane_witness",
+       "kind": "computation",
+       "statement": "In a plane with lines u, v, w and the screen {a ↦ u, b ↦ v}: P = 1_u, M = shift(1_v, −1), ret(1_w) = 1_v, width(1_w) = 1, energy(1_w) = 2 = 2·width (equality in (d)), ‖P‖² = ‖M‖² = 1."
+      },
+      {
+       "name": "opposite_needed",
+       "kind": "non-example",
+       "statement": "For p = m = const_1, ret 0 = const_2 ≠ 0."
+      },
+      {
+       "name": "order_of_sum",
+       "kind": "non-example",
+       "statement": "1_w + (P + M) = 1_w ≠ 1_v = ret(1_w): the return is not X + (p + m)."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "fill",
+     "statement": "fill_f(X) = tr X − moment(X, ker f) for a map f : V → W and a flag X on V. (a) fill_f(X) = lift(X, U ↦ dim f(U)), = leak_f(X, 0) for X within [0,1], fill_f(1_U) = dim f(U). (b) midpoint convexity, |fill_f X − fill_f Y| ≤ d(X, Y)(2 + 2dim V), the moment Lipschitz bound with 1 + dim V, tr mid and the midpoint moment inequality. (c) For X within [0,1]: moment(X, ·) monotone, between 0 and dim, slope ≤ dim difference; pair(X, ·) monotone; 0 ≤ fill ≤ dim V; moment(X, U) ≤ fill_f(X) + dim(U ⊓ ker f).",
+     "hypotheses": [
+      "f : V → W a map of objects of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Fill.lean (fill, fill_lift, fill_leak, fill_marker, fill_mid, fill_lip, moment_lip, fill_nonneg, fill_le, pay_marker, moment_mono, moment_slope, pair_mono)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §6",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §13"
+     ],
+     "api": [
+      {
+       "name": "fill_marker",
+       "role": "evaluation",
+       "statement": "fill_f(1_U) = dim f(U)."
+      },
+      {
+       "name": "fill_mid",
+       "role": "convexity",
+       "statement": "fill_f(mid(X, Y)) ≤ (fill_f X + fill_f Y)/2."
+      },
+      {
+       "name": "pay_marker",
+       "role": "inequality",
+       "statement": "moment(X, U) ≤ fill_f(X) + dim(U ⊓ ker f) for X within [0,1]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "extreme_maps",
+       "kind": "degenerate",
+       "statement": "fill_0 = 0 and fill_f = tr for injective f."
+      },
+      {
+       "name": "kernel_not_complement",
+       "kind": "non-example",
+       "statement": "For a rank-one map of a plane with kernel ℓ: fill(1_ℓ) = 0, fill(1_w) = 1, fill(const_1) = 1; subtracting the moment on a complement would give 1 at 1_ℓ."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Screen.mass",
+     "statement": "mass(p) = moment(F, s(p)). (a) mass is supermodular with mass(∅) = 0, mass(full) = tr F, and monotone and ≥ 0 for F within [0,1]. (b) Overlap Σ_i mass(e_i) ≤ res(b)·mass(p), packing, blackouts avg_i mass(p ∩ ¬e_i) ≤ (1 − res b)·mass(p). (c) crossings and tolls with their split, composition and terminal inequalities. (d) Price of a toll: res(u)·res(k)·toll_y(p) ≤ width_(P,M)(F) for P, M painted by ±u·x when y is constant on p across differences of x at most k.",
+     "hypotheses": [
+      "s a screen of A on V, F a flag on V; F within [0,1] and I G-small where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Overlap.lean (Screen.mass, overlap, packing, blackouts); SAM/Traverse.lean (slide_sum, crossing, split_fee, toll, toll_nonneg, toll_split, toll_constant, toll_comp, terminal, price_toll)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10"
+     ],
+     "api": [
+      {
+       "name": "overlap",
+       "role": "inequality",
+       "statement": "Σ_i mass(e_i) ≤ res(b)·mass(p) when each label of p lies in at most b masks."
+      },
+      {
+       "name": "price_toll",
+       "role": "inequality",
+       "statement": "res(u)·res(k)·toll_y(p) ≤ width_(P,M)(F)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "overlap_attained",
+       "kind": "computation",
+       "statement": "e_i = p for all i ∈ I with |I|ₕ = b gives equality."
+      },
+      {
+       "name": "positive_toll",
+       "kind": "computation",
+       "statement": "In the plane witness with F = 1_w and y the identity: toll = 1, crossing = 1; with F = 1_u both are 0."
+      },
+      {
+       "name": "blackout_ends",
+       "kind": "degenerate",
+       "statement": "b = 1 gives 0 ≤ 0; b = 0 gives monotonicity."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "twist",
+     "statement": "Twist inequality: fill_(Σ_i f_i)(ret_(p,m) F) ≤ₐ_d avg_(z∈Time) fill_(tuned(z))(F). An oak of a beat u is a flag within [0,1] passing through every u(a) to itself; taps f_i with delays δ_i see (p, p′, k, η) if f_i(p_t) ≤ p′_(t − k·δ_i − η).",
+     "hypotheses": [
+      "I G-small",
+      "(δ, f) a good datum for beats u on X and v on Z (SamplingFromExpandingNets §20)",
+      "(p, m) opposite on X and (p′, m′) opposite on Z",
+      "k G-moderate, 0 ≤ η ≺_q 1",
+      "f sees (p, p′, k, η) and (m, m′, −k, η)",
+      "dim X ≼_d 1",
+      "F an oak of u"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Twist.lean (Beat.Oak, Convolution.Sees, Convolution.Good.lift_low, Convolution.Good.lift_high, Convolution.Good.twist); SAM/Axle.lean (plus_pi, Axis.pi, leak_fee, cancel_ring); SAM/Augment.lean (augment)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:SamplingFromExpandingNets §1",
+      "roadmap:SamplingFromExpandingNets §3",
+      "roadmap:SamplingFromExpandingNets §19",
+      "roadmap:SamplingFromExpandingNets §20",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §11"
+     ],
+     "api": [
+      {
+       "name": "augment",
+       "role": "inequality",
+       "statement": "res(T)·dim (Σ_i f_i)(U) ≤ dim conv(Π_T U): the bound for consecutive times."
+      },
+      {
+       "name": "oak_stable",
+       "role": "structure",
+       "statement": "The cuts of an oak of u are u-stable."
+      }
+     ],
+     "tests": [
+      {
+       "name": "untwisted",
+       "kind": "degenerate",
+       "statement": "Zero pairs, k = η = 0, F = 1_U: dim (Σ f_i)(U) ≤ₐ avg_z dim tuned(z)(U); one tap at delay 0 gives equality."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The one-row theorem",
+   "targets": [
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "Pose",
+     "statement": "Pages, meters, rays w = (w₁, w₂). (a) Pose(c, P, B, w): readings ≤ B·M on pages fitting P and |w₁(x) − (w₂(z) + w₂(y))| ≤ B when |x_i − (z_i + y_i)| ≤ 1/M; Room(c, B): 1 ≤ B ≼_S 1, then n ≤ B·M forces n ≤ M². (b) warm, cold ink flags of min(x, M²) with units ±1/M: an opposite pair, painted by ±x/M under Room, warm has box B. (c) For a rig and a ray: read_w, warm_w, cold_w, spin_w, fee_w, work_w; tr spin = tr, fee ≥ 0, ‖warm_w‖² ≤ res(B)²res(P) for a laser. (d) OK(c, P): 2 ≤ P ≼_q 1 gives Room(c, 10P²); the seed ray ⌊2PM(x_i + 2P)⌋, ⌊2PM(x_i + P)⌋ has Pose(c, P, 10P²) and resolution 1/P.",
+     "hypotheses": [
+      "c a clock of G",
+      "r a rig with a laser (P, p, h) in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Ray.lean (Pose, Room, Room.cap, Screen.warm, Screen.cold, Screen.axis_heat, Rig.spin, Rig.fee, Rig.work, Rig.Laser.warm_norm); SAM/SeedRay.lean (OK, OK.initial_room, seedRay, pose, resolution)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:SamplingFromExpandingNets §1",
+      "roadmap:SamplingFromExpandingNets §3",
+      "roadmap:SamplingFromExpandingNets §4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.11"
+     ],
+     "api": [
+      {
+       "name": "seed_pose",
+       "role": "construction",
+       "statement": "The seed ray of i has Pose(c, P, 10P²)."
+      },
+      {
+       "name": "resolution",
+       "role": "inequality",
+       "statement": "w₁(x) ≤ w₁(y) + M gives x_i − y_i ≤ 1/P."
+      }
+     ],
+     "tests": [
+      {
+       "name": "offsets",
+       "kind": "non-example",
+       "statement": "With offset P in both meters the law error is about 2P²M, not ≤ 10P²."
+      },
+      {
+       "name": "numbers_P2",
+       "kind": "computation",
+       "statement": "At P = 2: readings ≤ 24M ≤ 40M, law error ≤ 6 ≤ 40."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "dawn",
+     "statement": "First payout: (a) toll_y(ν) ≤ fee_i(F) when y is constant on readings within 1/P; (b) mass(good) ≤ mass(good ∩ θ_e) + mass(good ∩ ¬θ_e) + res(P)²·Q; (c) res(p)·tr F − avg_e fill_(bare e)(F) ≤ h + res(P)²·res(|I|ₕ)·avg_i fee_i(F); (d) ≤ (h + ε) + K₀·avg_i work_i(F) with K₀ = (res(P)²res(|I|ₕ)(res(10P²)²res(P) + res(P) + 2))²/ε, K₀ ≼_d 1 when |I|ₕ ≼_q 1 and 1 ≼_d ε.",
+     "hypotheses": [
+      "OK(c, P)",
+      "r a rig with a laser (P, p, h)",
+      "F within [0,1]",
+      "I, D G-small, hyperfinite, nonempty",
+      "ε > 0 in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Dawn.lean (Rig.laser_fee, headFactor, headFactor_props, Rig.dawn)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:2.6",
+      "roadmap:SamplingFromExpandingNets §1",
+      "roadmap:SamplingFromExpandingNets §3",
+      "roadmap:SamplingFromExpandingNets §4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_flag",
+       "kind": "degenerate",
+       "statement": "F = 0 gives 0 ≤ h and 0 ≤ h + ε."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "temper",
+     "statement": "(a) Overlays and merged rays have Pose(c, P, q·S·(n+1)·B) and Room; merge(W, b with b_j := t) = test(t + 1). (b) Enough(c, B, n): n ≼_S 1, B ≺_q n, [n] tiny; Room gives such n. (c) fee_w(F) ≤ 2res(B)res(P). (d) Temper: avg_b fee_(W_j)(spin_(merge(W, b)) F) ≤ₐ_d 0.",
+     "hypotheses": [
+      "OK(c, P)",
+      "a laser (P, p, h)",
+      "Room(c, B)",
+      "Enough(c, B, n)",
+      "decks of length q over [n] testable and nonempty",
+      "Pose(c, P, B, W_j) for j < q",
+      "F within [0,1]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Merge.lean (overlay, bigger, merge, testRay, merge_pose, merge_write, test_succ); SAM/Temper.lean (Enough, Room.enough, Rig.fee_cap, Rig.temper)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.6",
+      "roadmap:SamplingFromExpandingNets §1",
+      "roadmap:SamplingFromExpandingNets §2",
+      "roadmap:SamplingFromExpandingNets §4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "write_slot",
+       "kind": "computation",
+       "statement": "For q = 2, merge(W, (b_0, t)) = test(W, b, 1, t + 1), and consecutive test rays differ by S·W_(1,1) in the first meter."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "push",
+     "statement": "(a) reverb(a, w, z) = (e, y ↦ φ(y) + z·w₂(y)). (b) fill_(eval a)(spin_w F) ≤ₐ_d avg_z fill_(eval reverb(a, w, z))(F) and spin_w F is an oak. (c) Draws, mark_(T,p), effort_R ≤ dim X, elastic functions; mark and −fee are elastic. (d) Push: some draw W of plays has mark_(W,p)(F) ≤ₐ_d avg_i mark_(T,p)(spin_(R_i) F) for every rig with a laser and every oak F.",
+     "hypotheses": [
+      "a laser (P, p, h) with P ≼_q 1",
+      "Pose(c, P, B, ·) and Room(c, B)",
+      "dim X ≼_d 1 in (b)",
+      "F an oak of the input beat"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Reverb.lean (reverb, Rig.voice, Rig.sum_voice, Rig.reverb_eval, Rig.Laser.pay, Rig.Laser.spin_oak); SAM/Score.lean (Draw, Rig.mark, Rig.effort, Rig.Laser.mark_elastic, Rig.Laser.fee_elastic, push); SAM/Transfer.lean (Elastic)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.5",
+      "target:2.6",
+      "roadmap:SamplingFromExpandingNets §1",
+      "roadmap:SamplingFromExpandingNets §2",
+      "roadmap:SamplingFromExpandingNets §3",
+      "roadmap:SamplingFromExpandingNets §4",
+      "roadmap:SamplingFromExpandingNets §5",
+      "roadmap:SamplingFromExpandingNets §8",
+      "roadmap:SamplingFromExpandingNets §19",
+      "roadmap:SamplingFromExpandingNets §20",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §5.18",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §13"
+     ],
+     "api": [
+      {
+       "name": "Elastic",
+       "role": "definition",
+       "statement": "ψ is elastic if midpoint concave and ψX =ₐ_d ψY whenever d(X, Y)² ≺_(res S) 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_ray",
+       "kind": "degenerate",
+       "statement": "The zero ray has Pose(c, P, 1), spin = id and reverb(a, 0, z) = a."
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "gate_mild",
+     "statement": "(a) Hinge moves: 4·edge(move, F) = 2avg_i edge(α, F(i,·)) + avg_i edge(γ, F(i,·)) + gap(F, F∘e); the residual bound; projection; the move net is mild when p expands on V at d. (b) Walk seeds, frames, left_k, right_k, swap_k, gate_k: gates keep vertex_s when (β₁ = 1 iff k < s), swap_k projects p, gates are mild. (c) Bisection: b_t = 1 iff pivot_(b′)(t) < target_b; the bisection driver keeps the vertex at the target.",
+     "hypotheses": [
+      "I, W, J, A testable and nonempty where stated",
+      "p a net on I with seeds J expanding on V at d for mildness"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Hinge.lean (move, cost, residual, Projects, hinge, mild, Mix.Mild.equiv); SAM/BarrierStd.lean (rot, regular, left, right, swap, frame, gate, fixed); SAM/Barrier.lean (vertex_walk, fixed_vertex, swap_projects, mild); SAM/Pivot.lean (start, pivot, target, hit, drive, keep)"
+     },
+     "prerequisites": [
+      "roadmap:SamplingFromExpandingNets §2",
+      "roadmap:SamplingFromExpandingNets §6",
+      "roadmap:SamplingFromExpandingNets §8",
+      "roadmap:SamplingFromExpandingNets §9",
+      "roadmap:SamplingFromExpandingNets §15",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "mathlib:Equiv.addLeft",
+      "mathlib:Equiv.addRight",
+      "mathlib:Fintype.equivFin"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ticket_weights",
+       "kind": "computation",
+       "statement": "Weights 1/2, 1/4, 1/4 times 4 give the coefficients 2, 1, 1."
+      },
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "96·100 + 16 = 9,616 ≤ 1,000,000."
+      },
+      {
+       "name": "bisection_two_bits",
+       "kind": "computation",
+       "statement": "L = 2, b = (1, 0): target 2, pivot(0) = 1 < 2, pivot(1) = 2 not < 2."
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "definition",
+     "name": "factor",
+     "statement": "factor(c) = 32·res(ρ^L) with ρ = 1 − 1/2,000,000: 0 < factor ≺ 1, 1 ≼_d factor, d ≼_(1/factor) 1. (a) Free scores along gossip runs of length L.",
+     "hypotheses": [
+      "c a clock of G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Transfer.lean (factor, factor_props, Mix.free)"
+     },
+     "prerequisites": [
+      "target:2.9",
+      "target:2.10",
+      "roadmap:SamplingFromExpandingNets §2",
+      "roadmap:SamplingFromExpandingNets §8",
+      "roadmap:SamplingFromExpandingNets §10",
+      "roadmap:SamplingFromExpandingNets §14",
+      "roadmap:SamplingFromExpandingNets §15",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "growth_bounds",
+       "kind": "computation",
+       "statement": "ρ ≥ 1/2 gives factor ≥ 32/d; ρ^(2,000,000) < 1/2 gives d ≤ (1/factor)^(4,000,000)."
+      }
+     ]
+    },
+    {
+     "id": "2.11.b",
+     "kind": "theorem",
+     "name": "transfer",
+     "statement": "Transfer: avg_z f(F_z) ≤ₐ_d b + factor(c)·K·avg_z d(o, F_z)² for every flag o.",
+     "hypotheses": [
+      "c fast",
+      "p a net on I with seeds J expanding on V at d, dim V ≼_d 1",
+      "Q = q; I, J, A testable and nonempty; Trail(Q, J) and the decks of length L of tickets testable",
+      "F legal within [0,1] on Seed(Q, I, J, A)",
+      "f legal elastic; Φ_i, Ψ_i legal with −Ψ_i elastic",
+      "avg_z Ψ_(vertex_s z)(F_z) ≤ₐ_d 0 for s < Q",
+      "Φ_i(X) ≤ 8d(X, Y)² + 8Ψ_i(Y)",
+      "0 ≤ K ≼_d 1",
+      "f(X) ≤ₐ_d b + K·avg_i Φ_i(X) for flags X within [0,1] held for F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Transfer.lean (transfer)"
+     },
+     "prerequisites": [
+      "target:2.11",
+      "target:2.9",
+      "target:2.10",
+      "roadmap:SamplingFromExpandingNets §2",
+      "roadmap:SamplingFromExpandingNets §6",
+      "roadmap:SamplingFromExpandingNets §8",
+      "roadmap:SamplingFromExpandingNets §10",
+      "roadmap:SamplingFromExpandingNets §14",
+      "roadmap:SamplingFromExpandingNets §15",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.12",
+     "kind": "definition",
+     "name": "Level",
+     "statement": "A level (c, V, I, D, P, ε, K): 0 ≤ K ≼_d 1, draws T of plays and R of rays, Room(c, B) and Pose(c, P, B, R_i), with mark_(T,p)(F) ≤ₐ_d (h + ε) + K·effort_R(F) for every rig with a laser whose input embeds in V and every oak F. Short types. (a) First level with K₀; (b) next level with factor(c)·K.",
+     "hypotheses": [
+      "OK(c, P)",
+      "I, D short",
+      "ε > 0, 1 ≼_d ε",
+      "c fast and Supply(c, V) in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Rise.lean (Level, Level.next); SAM/Phase.lean (Short, Level.first, Level.iter)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "target:2.11",
+      "target:2.11.b",
+      "roadmap:SamplingFromExpandingNets §1",
+      "roadmap:SamplingFromExpandingNets §2",
+      "roadmap:SamplingFromExpandingNets §4",
+      "roadmap:SamplingFromExpandingNets §5",
+      "roadmap:SamplingFromExpandingNets §9",
+      "roadmap:SamplingFromExpandingNets §11",
+      "roadmap:SamplingFromExpandingNets §18"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.12.c",
+     "kind": "theorem",
+     "name": "phase",
+     "statement": "One-row theorem: there is a draw T of plays with res(p)·dim U − avg_t dim eval(T_t)(U) ≤ₐ_d h + ε for every rig with a laser (P, p, h) whose input X embeds in V and every u-stable U ≤ X.",
+     "hypotheses": [
+      "c fast",
+      "OK(c, P)",
+      "I, D short",
+      "Supply(c, V)",
+      "ε > 0 and 1 ≼_d ε"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Phase.lean (phase)"
+     },
+     "prerequisites": [
+      "target:2.12",
+      "target:1.3",
+      "roadmap:SamplingFromExpandingNets §11",
+      "roadmap:SamplingFromExpandingNets §18"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degenerate_U",
+       "kind": "degenerate",
+       "statement": "U = ⊥ gives 0 ≤ h + ε; p = 0 gives −avg ≤ 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Many rows",
+   "targets": [
+    {
+     "id": "3.13",
+     "kind": "definition",
+     "name": "cool",
+     "statement": "cool(p, n, i): the law after n steps from i of the decrement chain on the stops 0..k (step to max(j − 1, 0) with probability p). (a) point mass at n = 0, semigroup law, one-step formula, support {j ≤ i}. (b) E j² ≤ max(i − pn, 0)² + n. (c) k ≤ p·m and res(m) ≤ b² give E_(cool(p, m, k)) res j ≤ b.",
+     "hypotheses": [
+      "0 ≤ p ≤ 1 where stated",
+      "[k] G-small and m G-moderate in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Cool.lean (Cool.Std.flow, Cool.Std.semigroup, Cool.Std.step, Cool.Std.tail, cool, cool_support, cool_zero, cool_add, cool_one, cool_end)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "binomial",
+       "kind": "computation",
+       "statement": "For i ≥ n: E j² = (i − np)² + np(1 − p) ≤ (i − np)² + n; without + n the bound fails for 0 < p < 1."
+      },
+      {
+       "name": "stop_zero",
+       "kind": "degenerate",
+       "statement": "cool(p, 1, 0) is the point mass at 0."
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "tremolo_fill",
+     "statement": "Columns of X^k: (a) board screen, left, right, band, stock with dim left(i) = res(i)dim X, band(i, i) = ⊥, the band bound, dim band(j, k) = dim X^k − res(j)dim X, band(j, j+1) ≤ range key_j. (b) strum with notes M − (j+1): cost ≥ 0, cost(columns < j) ≤ₐ_d 0 and moment(F, left(i)) − moment(F, left(j)) ≤ₐ_d moment(strum F, band(j, i)). (c) packed beats; run_k locks them; eval_i∘run_k∘key_j = eval(Γ(i, j)). (d) tremolo: fill_(run_k Γ)(strum F) ≤ₐ_d avg_z fill_(run_k tremolo(Γ, z))(F).",
+     "hypotheses": [
+      "[k] G-small",
+      "F within [0,1], dim X^k ≼_d 1 and k < M in (b)",
+      "F an oak of the packed beat in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Keyboard.lean (board, left, right, band, stock, band_bound, band_last, key, band_key); SAM/Strum.lean (note, up, down, strum, cost, cost_low, finds); SAM/Chords.lean (pack, strum_oak, entry, run_lock); SAM/Tremolo.lean (tremolo, tremolo_eval, slot, good_slot, sees_slot, tremolo_fill)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.5",
+      "roadmap:SamplingFromExpandingNets §1",
+      "roadmap:SamplingFromExpandingNets §3",
+      "roadmap:SamplingFromExpandingNets §4",
+      "roadmap:SamplingFromExpandingNets §5",
+      "roadmap:SamplingFromExpandingNets §19",
+      "roadmap:SamplingFromExpandingNets §20",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "notes",
+       "kind": "non-example",
+       "statement": "With notes M − j the wall at M − j would include column j."
+      },
+      {
+       "name": "two_columns",
+       "kind": "computation",
+       "statement": "k = 2: dim left(1) = dim X, dim band(1, 2) = dim X, band(1, 1) = ⊥."
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "theorem",
+     "name": "Rig.tip_covers",
+     "statement": "cue(r, k, T, p, b): E_(cool(p,m,i)) dim(band(j, i) ⊓ U) − avg_a dim run_k(T_a)(U) ≤ₐ_d b for stable U and stops i; ticketed draws; tip. (a) tip midpoint concave and (3 + 3dim X^k)-Lipschitz from above; (b) a cue bounds avg tip at oaks, and passes to balanced reindexing; (c) heat inequality.",
+     "hypotheses": [
+      "[k] G-small, A testable nonempty",
+      "k < M and dim X^k ≼_d 1 in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Cue.lean (Cue, Ticketed, Rig.tip, Rig.tip_mid, Rig.tip_lip, Cue.tip, Cue.base, Rig.tip_covers)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.13",
+      "target:3.14",
+      "roadmap:SamplingFromExpandingNets §2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_row",
+       "kind": "computation",
+       "statement": "For m = 1 the expectation is res(p)·dim(band(i − 1, i) ⊓ U)."
+      }
+     ]
+    },
+    {
+     "id": "3.16",
+     "kind": "theorem",
+     "name": "tally",
+     "statement": "Setlists, stack (row (j, t) at index t + m·j), pools. (a) pool laws and stock_U(i) − stock_(pool(U,q))(i) ≤ dim run_k(stack Λ)(U). (b) Tally: block heat bounds ≤ₐ_d b give cue(r, k, stack ∘ Λ, p, res(q)·b).",
+     "hypotheses": [
+      "[q], [qm] G-small",
+      "0 ≤ p ≤ 1",
+      "res(q) ≼_d 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Scorecard.lean (Setlist, stack, Rig.pool, Rig.pool_step, Rig.to_pool, Rig.pool_income, tally)"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "mathlib:finProdFinEquiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_blocks",
+       "kind": "degenerate",
+       "statement": "q = 0: the cue reads 0 ≤ₐ 0."
+      },
+      {
+       "name": "row_order",
+       "kind": "computation",
+       "statement": "q = 2, m = 3: index 4 is row 1 of Λ_1."
+      }
+     ]
+    },
+    {
+     "id": "3.17",
+     "kind": "theorem",
+     "name": "Site.March.cue",
+     "statement": "Marches for a site s and T : s.I → choirs of m rows exist; cue(r, k, T, p, b) gives cue(r, k, out, p, res(q)·b).",
+     "hypotheses": [
+      "[q], [qm], [m] G-small",
+      "c fast",
+      "0 ≤ p ≤ 1",
+      "k < M",
+      "dim V ≼_d 1",
+      "X^k embeds in V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/March.lean (Site.March, Site.march, Site.March.refresh, Site.March.here, Site.March.earlier, Site.March.cue)"
+     },
+     "prerequisites": [
+      "target:3.14",
+      "target:3.15",
+      "target:3.16",
+      "roadmap:SamplingFromExpandingNets §2",
+      "roadmap:SamplingFromExpandingNets §9",
+      "roadmap:SamplingFromExpandingNets §11",
+      "roadmap:SamplingFromExpandingNets §14",
+      "roadmap:SamplingFromExpandingNets §15",
+      "roadmap:SamplingFromExpandingNets §18"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rows_multiply",
+       "kind": "computation",
+       "statement": "res(q)·res(m)·(h + ε) = res(qm)·(h + ε): the payout per row is kept."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The sampling theorem",
+   "targets": [
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "Can.run",
+     "statement": "(a) h ≥ 0 for D nonempty. (b) A ticketed draw of one-row choirs exists. (c) A ticketed draw with m rows gives one with q·m rows; hence one with q^a rows for every standard a with [q^a] G-small.",
+     "hypotheses": [
+      "c fast",
+      "OK(c, P)",
+      "I, D short",
+      "Supply(c, V)",
+      "dim V ≼_d 1",
+      "ε > 0 and 1 ≼_d ε"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Start.lean (Rig.Laser.error_nonneg, first_row); SAM/Sampling.lean (Can, Can.step, Can.powers, Can.run)"
+     },
+     "prerequisites": [
+      "target:2.12.c",
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "target:3.16",
+      "target:3.17",
+      "roadmap:SamplingFromExpandingNets §2",
+      "roadmap:SamplingFromExpandingNets §4",
+      "roadmap:SamplingFromExpandingNets §11",
+      "roadmap:SamplingFromExpandingNets §18"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_row_exact",
+       "kind": "computation",
+       "statement": "For m = 1, i = j + 1 the expectation is exactly res(p)·dim(band(j, j+1) ⊓ U)."
+      }
+     ]
+    },
+    {
+     "id": "4.19.a",
+     "kind": "theorem",
+     "name": "Cue.cash",
+     "statement": "Cash: avg_a dim ker run_k(T_a) ≤ₐ_d h + b·dim X.",
+     "hypotheses": [
+      "A testable nonempty",
+      "0 ≤ p ≤ 1",
+      "k ≤ p·m",
+      "b ≥ 0",
+      "res(m) ≤ b²",
+      "cue(r, k, T, p, h)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Sampling.lean (Cue.cash)"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bound_bites",
+       "kind": "computation",
+       "statement": "k = m, p = 1, b = √(res m): the bound is h + √(res m)·dim X against dim X^k = res(m)·dim X."
+      }
+     ]
+    },
+    {
+     "id": "4.19.b",
+     "kind": "theorem",
+     "name": "sampling",
+     "statement": "Sampling theorem: there is a menu with q^a rows such that for every k with [k] G-small, all X, Z, every rig with a laser (P, p, h) and k ≤ p·q^a, every f : X^k → V with ker f = ⊥ and every b ≥ 0 with res(q^a) ≤ b², some seed σ has dim ker run_k(ℳ(σ)) ≤ res(q^a)·h + b·dim X + ε; the menu depends only on G, C, c, V, I, D, P, ε, a. Equivalently Sampling(c, V) (SamplingFromExpandingNets §7(a)) for all G, kx, C, c, V.",
+     "hypotheses": [
+      "G a scale, kx a signature, C a length category at G with signature kx, c a clock of G, V an object of C",
+      "c fast",
+      "Port(c, V)",
+      "dim V ≼_d 1",
+      "I, D hyperfinite with |I|ₕ = 2^e, |D|ₕ = 2^e′, both ≼_q 1",
+      "2 ≤ P ≼_q 1",
+      "ε > 0 in R_G with 1 ≼_d ε",
+      "a standard with [q^a] G-small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Sampling.lean (sampling); SAM/Spec.lean (Sampling); SAM/Rig.lean (Menu, Menu.Solves); SAM/Port.lean (Port)"
+     },
+     "prerequisites": [
+      "target:4.18",
+      "target:4.19.a",
+      "roadmap:SamplingFromExpandingNets §1",
+      "roadmap:SamplingFromExpandingNets §4",
+      "roadmap:SamplingFromExpandingNets §5",
+      "roadmap:SamplingFromExpandingNets §6",
+      "roadmap:SamplingFromExpandingNets §7",
+      "roadmap:SamplingFromExpandingNets §18"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_row",
+       "kind": "degenerate",
+       "statement": "a = 0: k ≤ 1 and b ≥ 1 make the bound immediate."
+      },
+      {
+       "name": "no_columns",
+       "kind": "degenerate",
+       "statement": "k = 0: X^0 has dimension 0."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "sections": [
+    "§1",
+    "§2",
+    "§3",
+    "§4",
+    "§5",
+    "§6",
+    "§7",
+    "§8",
+    "§9",
+    "§10",
+    "§11",
+    "§14",
+    "§15",
+    "§18",
+    "§19",
+    "§20"
+   ],
+   "what": "clocks, decks, beats, screens, readers, rigs, lasers, plays, choirs, menus, nets, expansion, ports, the sampling property, gossip, lazy walks, decay, embeddings, held flags, gossip runs, mildness, consensus, sites and Supply, Time, good data, the Fourier and lost-lanes bounds"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§4.10"
+   ],
+   "what": "transfer; legal families on testable types are internal"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§4.11",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "growth relations, R_G and res, small types, attained maxima, residue expectations, sums, averages, telescoping"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§3.9",
+    "§3.12",
+    "§4.15",
+    "§4.16",
+    "§4.17",
+    "§5.18"
+   ],
+   "what": "subobjects, rank–nullity, hyperfinite products, sums, joins, dim of products, telescoping maps"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.9",
+    "§3.10",
+    "§3.11"
+   ],
+   "what": "grains, flags, indicators, cone operations, layer integrals, tr, over, leak, moment, pair, cone identities"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§5",
+    "§6",
+    "§10",
+    "§11",
+    "§13"
+   ],
+   "what": "distance, norm and pairing bounds of flags, products of flags, mid and the CN inequality"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ObstructionToMixingPartIII",
+   "what": "NeedsSampling (its §21(e)) is 4.19(b)"
+  },
+  {
+   "roadmap": "ObstructionToMixing",
+   "what": "names 4.19(b) as the input of Part III's veto"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartII",
+   "what": "names 4.19(b) as the input of Part III's veto"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "what": "a headline hypothesis rests on 4.19(b)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "cites 4.19(b) in its chain"
+  }
+ ],
+ "gaps": []
+}
