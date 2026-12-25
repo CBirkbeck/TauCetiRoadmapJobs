@@ -1,6 +1,6 @@
 # Roadmap: resolution in positive characteristic, part II: the graded affine theorem from simultaneous refinement and resolving centres
 
-**Summary.** This roadmap serves two end goals that the planned roadmap DivisorClassesOnSurfacesOverFiniteFields states given named inputs: for smooth projective schemes of dimension at most two over a finite field, line-bundle classes span the Frobenius-fixed part of ℓ-adic H²(1); for abelian varieties over a global function field, Ш is finite and the rank and leading-coefficient formula holds. It reaches them through ResolutionInPositiveCharacteristic, which reduces log resolution by one blow-up over a perfect field k of positive characteristic, the input of that roadmap, to one graded affine statement GAR_k about finitely generated algebras inside a field. This roadmap derives GAR_k, for every perfect field k of prime characteristic p, from two named statements: simultaneous refinement SR_k and resolving centres RC_k. It never asserts either of them, and no statement bounds the dimension or uses schemes.
+**Summary.** This roadmap serves two end goals that the roadmap DivisorClassesOnSurfacesOverFiniteFields states given named inputs: for smooth projective schemes of dimension at most two over a finite field, line-bundle classes span the Frobenius-fixed part of ℓ-adic H²(1); for abelian varieties over a global function field, Ш is finite and the rank and leading-coefficient formula holds. It reaches them through ResolutionInPositiveCharacteristic, which reduces log resolution by one blow-up over a perfect field k of positive characteristic, the input of that roadmap, to one graded affine statement GAR_k about finitely generated algebras inside a field. This roadmap derives GAR_k, for every perfect field k of prime characteristic p, from two named statements: simultaneous refinement SR_k and resolving centres RC_k. It never asserts either of them, and no statement bounds the dimension or uses schemes.
 
 The objects live inside one field K over k, and those this roadmap shares with ResolutionInPositiveCharacteristicPartV are stated there. A *weight* of a k-subalgebra A ⊆ K is a log valuation of K with real values together with a leading-part map and homogeneous components, the real shadow of a multigrading. A *marked algebra* is a finitely generated A with fraction field K, a weight, finitely many homogeneous generators and a nonempty set of marks, smooth off the ideal the marks generate. Its *centred valuations* are log valuations x of K with values in the infinitesimals of the hyperreal field 𝕍 and x ≤ 0 on A; the weight *tilted* by x is f ↦ W(f) + x(lead f). A *valuation family* assigns to every centred x a log valuation between the tilt and the weight, equal to the weight at depth zero.
 
@@ -8,7 +8,7 @@ The headline theorems:
 
 - *The graded affine theorem* (9.2). For every perfect field k of prime characteristic, SR_k and RC_k together imply GAR_k: if A ⊆ K is a finitely generated k-algebra with fraction field K, (P_d) an ℕ^J-grading of A with J finite, and a a nonzero finite homogeneous span such that A is smooth off a, then some nonzero finite homogeneous span resolves a over A.
 - *The finite frame cover* (8.3). Given SR_k, every marked algebra over a perfect field k of prime characteristic has a valuation family whose values are common maxima of finitely many tilted and refined values and which finitely many Cartier frames cover.
-- *Weights of multigradings* (2.2). For J finite, the elements of the pieces of an ℕ^J-grading of A ⊆ K are exactly the elements of A homogeneous for some weight of A.
+- *Weights of multigradings* (2.2). For J finite and A ⊆ K with fraction field K, every ℕ^J-grading (P_d) of A has a weight W of A such that the elements of the P_d are exactly the elements of A homogeneous for W.
 
 Neighbours. ResolutionInPositiveCharacteristic supplies GAR_k, smoothness off a subspace and resolving. LocalFieldsRamificationPartII, DerivedDeRhamCohomology, DefectOfValuedFields and SaturationAndQuantifierElimination receive general sections this roadmap uses: the graded ring of a valuation with Gauss valuations, p-bases of rings, valuation p-bases, and embeddings of countable ordered groups into saturated divisible ones. ResolutionInPositiveCharacteristicPartV supplies weights, tropical bound pairs, Cartier frames, marked algebras, centred valuations, tilts, valuation families, finite covers and ideal values, and proves RC_k. ResolutionInPositiveCharacteristicPartIII proves SR_k from this roadmap's objects.
 
@@ -27,9 +27,9 @@ Layer guide. Layer 1 fixes log valuations, the value field 𝕍 and the substitu
 - **Named statements and routes.** SR_k (6.2) and RC_k (9.1) are named statements, defined here and never asserted; a statement made "given SR_k" is an implication. A route is complete from what is stated unless it is marked *outline*: an outline names its steps and their inputs, and the formal library OAI26lib carries the remaining detail.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, read as text; nothing in it was built. Module paths are under lean/OAI, with these short names: G = AlgebraicGeometry/Resolution/Graded; S = AlgebraicGeometry/Resolution/Simultaneous; LV = RingTheory/LogValuation; FR = RingTheory/Frobenius; VF = RingTheory/ValueField. Its value field is an opaque copy of the germ ring of real sequences along `hyperfilter ℕ` with the same order, which is Mathlib's `Hyperreal`.
 - **Sections added to suppliers.** Five general sections, used here and by the later parts of the resolution series, are new sections at the ends of layers of this roadmap's suppliers, stated under Exact supplier contracts (below). The *Needs:* lines cite each by the supplier layer it ends, and the routes cite them by these titles and clause letters:
-  - *graded rings of valuations*, LocalFieldsRamificationPartII §5.7 (end of Layer 5): the graded ring of a valuation, Gauss valuations and the graded inequality, clauses (a)–(c);
+  - *graded rings of valuations*, at the end of LocalFieldsRamificationPartII Layer 5, cited by that layer and this title: the graded ring of a valuation, Gauss valuations and the graded inequality, clauses (a)–(c);
   - *countable ordered groups in saturated groups*, SaturationAndQuantifierElimination §3.5 (end of Layer 3);
-  - *p-bases of rings*, DerivedDeRhamCohomology §0.28 (end of Layer 0), clauses (a)–(g), which go on from the p-bases of rings, their Cartier coefficients and the regularity statements of DerivedDeRhamCohomology §0.27;
+  - *p-bases of rings*, DerivedDeRhamCohomology §0.28 (end of Layer 0, after DerivedDeRhamCohomology §0.27, which ResolutionInPositiveCharacteristicPartV adds there), clauses (a)–(g), which go on from the p-bases of rings, their Cartier coefficients and the regularity statements of DerivedDeRhamCohomology §0.27;
   - *valuation p-bases*, DefectOfValuedFields §2.7 (end of Layer 2), clauses (a)–(d);
   - *valuation p-bases of function fields*, DefectOfValuedFields §8.5 (end of Layer 8).
 
@@ -195,7 +195,7 @@ Throughout, p is prime and K has characteristic p. p-bases of K are Tau Ceti's `
 
 ### 3.1 Cartier coefficients and Cartier frames
 
-For a finite p-basis x = (x_1, …, x_r) of K, every f ∈ K is uniquely Σ_e c_e^p·x^e over the exponents e with 0 ≤ e_i < p, and the *Cartier coefficients* C_e(f) = c_e are those of ResolutionInPositiveCharacteristicPartV §2.1: the p-th roots of the coordinates of f in `TauCeti.IsPBasis.basis`. That section proves that each C_e is additive, that C_e(a^p·f) = a·C_e(f), and that C_e(x^(e′)) is 1 for e = e′ and 0 otherwise (OAI26lib, FR/PBasis.lean: IsPBasis, IsPBasis.coeff). For rings they are the Cartier coefficients of DerivedDeRhamCohomology §0.27.
+For a finite p-basis x = (x_1, …, x_r) of K, every f ∈ K is uniquely Σ_e c_e^p·x^e over the exponents e with 0 ≤ e_i < p, and the *Cartier coefficients* C_e(f) = c_e are those of ResolutionInPositiveCharacteristicPartV §2.1: the p-th roots of the coordinates of f in `TauCeti.IsPBasis.fintypeBasis`. That section proves that each C_e is additive, that C_e(a^p·f) = a·C_e(f), and that C_e(x^(e′)) is 1 for e = e′ and 0 otherwise (OAI26lib, FR/PBasis.lean: IsPBasis, IsPBasis.coeff). For rings they are the Cartier coefficients of DerivedDeRhamCohomology §0.27.
 
 Define: for a k-subalgebra A ⊆ K and a finite p-basis x of K, a *denominator* for (A, x) is d ∈ K with d·C_e(f) ∈ A for all f ∈ A and all e (OAI26lib, S/CartierFrame/Denominators.lean: CartierFrame.IsDenominator). Cartier frames are those of ResolutionInPositiveCharacteristicPartV §2.1: for K of finite transcendence degree n over k and a k-subalgebra A ⊆ K with fraction field K, a *Cartier frame* of A is a p-basis x = (x_1, …, x_n) of K with every x_i ∈ A, together with a nonzero denominator d ∈ A for (A, x) (OAI26lib, S/CartierFrame/Basic.lean: CartierFrame). That section proves that d·a is again a denominator for every nonzero a ∈ A, and that d²·f ∈ A implies d²·C_e(f) ∈ A for every e.
 
@@ -204,7 +204,7 @@ API, for a Cartier frame (x, d) of A:
 - if f^p ∈ A, then d·f ∈ A (f = C_0(f^p));
 - the x_i are nonzero.
 
-*Needs:* ResolutionInPositiveCharacteristicPartV §2.1; Tau Ceti `TauCeti.IsPBasis`, `TauCeti.IsPBasis.basis`, `TauCeti.IsPIndependent.ne_zero`, `TauCeti.pMonomial`; Mathlib `frobenius`, `Algebra.trdeg`.
+*Needs:* ResolutionInPositiveCharacteristicPartV §2.1; Tau Ceti `TauCeti.IsPBasis`, `TauCeti.IsPBasis.fintypeBasis`, `TauCeti.IsPIndependent.ne_zero`, `TauCeti.pMonomial`; Mathlib `frobenius`, `Algebra.trdeg`.
 
 **Checks.**
 
@@ -548,11 +548,9 @@ Centred valuations of a marked algebra, their depth and the parameters are those
 - its *depth* is depth(x) = −max_(f ∈ M) x(f);
 - the *parameters* are the function x ↦ depth(x) on centred valuations and the constant functions x ↦ W(f), f ∈ K nonzero.
 
-That section proves: (o) a centred valuation is trivial on k, and its depth is infinitesimal and nonnegative; (i) the log valuation that is 0 on K^× is centred, of depth 0; (ii) *domination*: if trdeg(K/k) is finite, every local k-subalgebra R of K has a log valuation x of K with values in 𝕍 and infinitesimal values such that x ≤ 0 on R and f⁻¹ ∈ R whenever f ∈ R and x(f) = 0, and x is centred when R ⊇ A. Prove further: the depth of a centred x equals −x(f) for some mark f.
+That section proves: (a) a centred valuation is trivial on k, and its depth is infinitesimal and nonnegative; (b) the log valuation that is 0 on K^× is centred, of depth 0; (c) *domination*: if trdeg(K/k) is finite, every local k-subalgebra R of K has a log valuation x of K with values in 𝕍 and infinitesimal values such that x ≤ 0 on R and f⁻¹ ∈ R whenever f ∈ R and x(f) = 0, and x is centred when R ⊇ A. A remark, by unfolding the definition: since M is finite and nonempty, the maximum defining the depth is attained, so the depth of a centred x equals −x(f) for some mark f. 8.2 uses it at depth 0, where some mark has value 0.
 
 *Needs:* ResolutionInPositiveCharacteristicPartV §1.3.
-
-Route: the maximum over the finite nonempty set M is attained.
 
 **Checks.**
 
@@ -561,13 +559,13 @@ Route: the maximum over the finite nonempty set M is attained.
 
 ### 7.3 Tilts
 
-The *tilt* of a centred x is that of ResolutionInPositiveCharacteristicPartV §1.4: tilt_x(f) = W(f) + x(lead f) for f ≠ 0, and tilt_x(0) = ⊥ (OAI26lib, G/MarkedAlgebra/Tilt.lean: MarkedAlgebra.tilt, tilt_le, lt_tilt). That section proves (a) tilt_x is a log valuation of K, trivial on k, with tilt_x ≤ W on A, and (b) if W(f) < W(g) with g ≠ 0, then W(f) < tilt_x(g). Prove (OAI26lib, G/MarkedAlgebra/Tilt.lean: valuation_lead_of_bounds):
+The *tilt* of a centred x is that of ResolutionInPositiveCharacteristicPartV §1.4: tilt_x(f) = W(f) + x(lead f) for f ≠ 0, and tilt_x(0) = ⊥ (OAI26lib, G/MarkedAlgebra/Tilt.lean: MarkedAlgebra.tilt, tilt_le, lt_tilt). That section proves (a) tilt_x is a log valuation of K, trivial on k, (b) tilt_x ≤ W on A, and (c) if W(f) < W(g) with g ≠ 0, then W(f) < tilt_x(g); its (d) is the bound from generators of 7.4. Prove (OAI26lib, G/MarkedAlgebra/Tilt.lean: valuation_lead_of_bounds):
 
-- (c) if a log valuation g has tilt_x ≤ g ≤ W on A, then g(lead f) = g(f) for every f ∈ A.
+- *Leading parts between the tilt and the weight.* If a log valuation g has tilt_x ≤ g ≤ W on A, then g(lead f) = g(f) for every f ∈ A.
 
 *Needs:* 2.1, 7.2; ResolutionInPositiveCharacteristicPartV §1.4.
 
-Route: (c) For f ∈ A with f ≠ lead f, W(f − lead f) < W(f) (ResolutionInPositiveCharacteristicPartV §1.1), so g(f − lead f) ≤ W(f − lead f) < tilt_x(f) ≤ g(f) by (b), and g(lead f) = g(f).
+Route: for f ∈ A with f ≠ lead f, W(f − lead f) < W(f) (ResolutionInPositiveCharacteristicPartV §1.1), so g(f − lead f) ≤ W(f − lead f) < tilt_x(f) ≤ g(f) by ResolutionInPositiveCharacteristicPartV §1.4(c), and g(lead f) = g(f).
 
 **Checks.**
 
@@ -754,7 +752,7 @@ Boundaries:
 - **ValuationsOfOrderedFields** states in its §4.2 the sequence form of 1.2(b) for `Hyperreal`: an increasing and a decreasing sequence a_n < b_m have an element strictly between. 1.2(b) is the form for two countable sets, equivalent to it through running maxima and minima, and is obtained here from the section added to SaturationAndQuantifierElimination.
 - **LocalUniformization** owns domination of local rings by valuation rings (its §0.1), which the domination statement of ResolutionInPositiveCharacteristicPartV §1.3 rests on through Mathlib `LocalSubring.exists_le_valuationSubring`, and **JetSchemesAndArcSpaces** owns Hasse–Schmidt derivations.
 - **Mathlib** owns valuations, valuation subrings, the hyperreals, Hahn series and power series. **Tau Ceti** owns p-bases of fields, their coordinate derivations, and the comparison of regular and formally smooth local algebras.
-- LogVolumesOfLabelledMatrices concerns a different notion of log volume. The log-volume change of 3.4 is a valuation of a Jacobian determinant of a change of p-basis.
+- LogVolumesOfLabelledMatricesAndTheirModels concerns a different notion of log volume. The log-volume change of 3.4 is a valuation of a Jacobian determinant of a change of p-basis.
 
 ## Exact supplier contracts
 
@@ -769,7 +767,7 @@ Boundaries:
 
 ### From Tau Ceti
 
-- `TauCeti.IsPIndependent`, `TauCeti.IsPIndependent.ne_zero`, `TauCeti.pMonomial`, `TauCeti.IsPBasis`, `TauCeti.IsPBasis.basis` (TauCeti/FieldTheory/Frobenius): p-independence and p-bases of a field over its subfield of p-th powers, and the basis of p-monomials.
+- `TauCeti.IsPIndependent`, `TauCeti.IsPIndependent.ne_zero`, `TauCeti.pMonomial`, `TauCeti.IsPBasis`, `TauCeti.IsPBasis.fintypeBasis` (TauCeti/FieldTheory/Frobenius): p-independence and p-bases of a field over its subfield of p-th powers, and, for a finite p-basis, the basis of p-monomials indexed by the exponents with entries below p.
 - `TauCeti.IsPBasis.coordDerivation` (TauCeti/RingTheory/Derivation/PBasis.lean): the derivations dual to a p-basis.
 - `TauCeti.IsPBasis.kaehlerBasis`, `TauCeti.IsPBasis.derivationEquiv` and `TauCeti.isPBasis_iff_linearIndependent_and_span_D` (TauCeti/RingTheory/Kaehler/PBasis.lean): for a field K of characteristic p and a base whose image lies in K^p, the differentials of a p-basis form a basis of the differentials of K, a derivation of K is determined by, and may be prescribed on, a p-basis, and a family is a p-basis exactly when its differentials form a basis. 3.4 and 5.3 use them over 𝔽_p.
 - `Valuation.centerIdeal` and `Valuation.isPrime_centerIdeal` (TauCeti/RingTheory/Valuation/Center.lean): for a valuation of K bounded by 1 on the image of a ring R, the ideal of the elements of R of value below 1, and its primality. 8.2 uses them for R = A and the multiplicative form of a centred valuation.
@@ -792,7 +790,7 @@ Boundaries:
 
 ### From TauCetiRoadmap.LocalFieldsRamificationPartII
 
-§5.3: algebraic independence from valuation independence, and the Abhyankar inequality. Added at the end of Layer 5, as §5.7, *graded rings of valuations*:
+§5.3: algebraic independence from valuation independence, and the Abhyankar inequality. Added at the end of Layer 5, after §5.6 and cited by its title, *graded rings of valuations*:
 
 - (a) *The graded ring.* For a valuation v of a commutative ring A with values in Γ ∪ {∞}, support allowed, put gr_v A = ⊕_(γ ∈ Γ) {v ≥ γ}/{v > γ}, a Γ-graded domain (Tei03, §2.3). The initial form in_γ(a) is the class of a if v(a) = γ and 0 otherwise; the principal symbol sym(a) = in_(v(a))(a), 0 on the support, is multiplicative, and the symbols generate gr_v A additively. Prove:
   - for a and b of the same finite value γ, in_γ(a) = in_γ(b) exactly when v(a − b) > γ;
@@ -802,7 +800,7 @@ Boundaries:
 - (b) *Gauss valuations.* Let M be a commutative monoid with unique sums (for instance ℕ^σ, ℤ^σ, or any torsion-free cancellative monoid) and γ : M → Γ additive. Then Σ a_m·χ^m ↦ min_m (v(a_m) + γ(m)) is a valuation v_γ of A[M]. It equals v on A, has v_γ(χ^m) = γ(m), and has trivial support when v has. Every valuation w of A[M] with w ≥ v on A and w(χ^m) ≥ γ(m) satisfies w ≥ v_γ. v_γ is monotone in (v, γ) and commutes with ordered maps of value groups and with ring maps into A. Hence, for an A-algebra B with a valuation w ≥ v on A and elements x_i with w(x_i) ≥ γ_i, w(P(x)) ≥ v_γ(P) for every polynomial P. The case of one variable and weight 0 is the Gauss valuation of ClassicalAdicEtaleCohomology §5.3. *Graded domains:* if a domain A is graded by a torsion-free abelian monoid M and χ : M → Γ is additive and injective, then f = Σ f_d ↦ min{χ(d) : f_d ≠ 0} is a valuation of A, hence of Frac A, with multiplicative leading-component map; every valuation w of A with w(f) ≥ χ(d) for all homogeneous f of degree d is ≥ it.
 - (c) *The graded inequality.* For a field k ⊆ A on which v is trivial, trdeg_k gr_v A ≤ trdeg_k A, in ℕ ∪ {∞}.
   - For A → B and a valuation w of B restricting to v, gr_w B is a gr_v A-algebra. If v has trivial support, trdeg_(gr_v A) gr_w B ≤ trdeg_A B, and trdeg_k gr_w B = trdeg_k gr_v A when B is algebraic over A or a localisation of A.
-  - For a field K ⊇ k, trdeg_(κ_v) gr_v K is the rational rank of Γ_v, so trdeg_k gr_v K = rr(Γ_v) + trdeg_k κ_v (Tei03, Proposition 3.5), and (a) gives the inequality for K/k.
+  - For a field K ⊇ k, trdeg_(κ_v) gr_v K is the rational rank of Γ_v (Tei03, Proposition 3.5, for the valuation ring of v), so trdeg_k gr_v K = rr(Γ_v) + trdeg_k κ_v by additivity of transcendence degree over k ⊆ κ_v, and (a) gives the inequality for K/k.
   - If w is a coarsening of v (v(a) ≤ v(b) implies w(a) ≤ w(b), and supp w ⊆ supp v), then trdeg_k gr_v A ≤ trdeg_k gr_w A.
   - If trdeg_k gr_v K = trdeg_k K and K/k is finitely generated, then Frac(gr_v K) is finitely generated over k, gr_v K is generated over κ_v by the symbols of t_i and t_i⁻¹ for t_i whose values are a basis of Γ_v, and Γ_v is finitely generated.
 
@@ -822,7 +820,7 @@ Route: (i) is saturation for the type of an element of the cut, finitely satisfi
 
 ### From TauCetiRoadmap.DerivedDeRhamCohomology
 
-§0.23 (p-bases of fields), and §0.27 (p-bases of local rings and regularity over a perfect field): for a commutative ring R with p = 0, a family (x_i) is *p-independent*, *p-spanning* or a *p-basis* when the map (c_e) ↦ Σ_e c_e^p·x^e, on finitely supported families indexed by exponents e of finite support with 0 ≤ e_i < p, is injective, surjective or bijective; for a p-basis the inverse gives the Cartier coefficients c_e(r), additive with c_e(a^p·r) = a·c_e(r); for fields and finite families this is Tau Ceti's `TauCeti.IsPBasis`. That section proves (a) a ring with a p-basis is formally smooth over every perfect ring of characteristic p of which it is an algebra, (b) in a local ring with a p-basis the members of the p-basis in the maximal ideal are part of a regular system of parameters, and (c) for a local algebra R essentially of finite type over a perfect field k, with residue field κ, the k-derivations of R into κ form a space of dimension embdim R + trdeg_k κ, R is regular exactly when this dimension is at most trdeg_k R, and a finite p-spanning family with at most trdeg_k R members is a p-basis, R being then regular. Added at the end of Layer 0, as §0.28, *p-bases of rings*, for the p-bases of rings of §0.27. Prove:
+§0.23 (p-bases of fields), and §0.27 (p-bases of local rings and regularity over a perfect field): for a commutative ring R with p = 0, a family (x_i) is *p-independent*, *p-spanning* or a *p-basis* when the map (c_e) ↦ Σ_e c_e^p·x^e, on finitely supported families indexed by exponents e of finite support with 0 ≤ e_i < p, is injective, surjective or bijective; for a p-basis the inverse gives the Cartier coefficients c_e(r), additive with c_e(a^p·r) = a·c_e(r); for fields and finite families this is Tau Ceti's `TauCeti.IsPBasis`. That section proves (a) a ring with a p-basis is formally smooth over every perfect ring of characteristic p of which it is an algebra, (b) in a local ring with a p-basis the members of the p-basis in the maximal ideal are part of a regular system of parameters, and (c) for a local algebra R essentially of finite type over a perfect field k, with residue field κ, the k-derivations of R into κ form a space of dimension embdim R + trdeg_k κ, R is regular exactly when this dimension is at most trdeg_k R, and a finite p-spanning family with at most trdeg_k R members is a p-basis, R being then regular. Added at the end of Layer 0, as §0.28, *p-bases of rings*, for the p-bases of rings of §0.27; it comes after §0.27, which ResolutionInPositiveCharacteristicPartV adds at the end of that layer. Prove:
 
 - (a) A ring with a p-independent family is reduced. p-independent families, p-spanning families and p-bases pass to localisations and can be tested at the maximal ideals. A p-basis is a p^r-basis for every r ≥ 1. A p-independent family is algebraically independent over every perfect subfield. If the Frobenius of R is finite and x p-spans S⁻¹R, one m ∈ S has m^p·r in the image for all r.
 - (b) For a p-basis (x_i), here and in (c), (d): the dx_i form a basis of Ω_(R/𝔽_p); a derivation is determined by, and may be prescribed on, the x_i; a family of the same finite size is a p-basis exactly when its Jacobian in the partial derivatives is invertible.
@@ -843,21 +841,21 @@ Route: (i) is saturation for the type of an element of the cut, finitely satisfi
 
 At the end of Layer 2, as §2.7, *valuation p-bases*. Let (K, V) have characteristic p and [K : K^p] = p^n. A p-basis x_1, …, x_n of K is a *valuation p-basis* when its p^n p-monomials form a valuation basis of K over K^p (§0.3): v(Σ_e c_e^p·x^e) = min_e v(c_e^p·x^e). In height one this is the valuation p-basis of PadicDifferentialEquationsAndRigidCohomology §RD.0.48 for a finite set. Prove:
 
-- (a) for nonzero x_1, …, x_m (any m), the p-monomials are valuation independent over K^p exactly when the principal symbols of the x_i are p-independent in gr_v K (LocalFieldsRamificationPartII §5.7(a)), and then the x_i are p-independent; for units this says that their residues are p-independent in κ;
+- (a) for nonzero x_1, …, x_m (any m), the p-monomials are valuation independent over K^p exactly when the principal symbols of the x_i are p-independent in gr_v K (clause (a) of *graded rings of valuations*, the section at the end of LocalFieldsRamificationPartII Layer 5), and then the x_i are p-independent; for units this says that their residues are p-independent in κ;
 - (b) if the values of t_1, …, t_ρ are a basis of Γ/pΓ over 𝔽_p and u_1, …, u_τ are units whose residues are a p-basis of κ, the family (t, u) is p-independent with valuation-independent p-monomials, the p-basis form of the standard valuation basis of §0.3; so the largest m in (a) is log_p((Γ : pΓ)·[κ : κ^p]) ≤ n;
 - (c) K has a valuation p-basis exactly when [K : K^p] = (Γ : pΓ)·[κ : κ^p], that is, by §2.5, exactly when K is inseparably defectless. Then every family as in (b) is one, and a valuation p-basis can be chosen with all entries in any prescribed subring with fraction field K (replace t = a/b by a·b^(p−1));
 - (d) for a composite V = W ∘ V̄ with Γ_W free of finite rank on the values of t_1, …, t_ρ, if u_1, …, u_τ are units of W whose residues have valuation-independent p-monomials for V̄ over κ_W^p, then (t, u) has valuation-independent p-monomials for V.
 
-*Needs* of the added section: DefectOfValuedFields §§0.3 and 2.5; LocalFieldsRamificationPartII §5.7(a).
+*Needs* of the added section: DefectOfValuedFields §§0.3 and 2.5; LocalFieldsRamificationPartII Layer 5 (its section *graded rings of valuations*, clause (a)).
 
 At the end of Layer 8, as §8.5, *valuation p-bases of function fields*. Let k be a field, F ⊇ k a field and V ⊇ k a valuation of F.
 
-- (a) If trdeg(F/k) is finite, V is without transcendence defect (§8.1) exactly when trdeg_k gr_v F = trdeg_k F (LocalFieldsRamificationPartII §5.7(c)).
+- (a) If trdeg(F/k) is finite, V is without transcendence defect (§8.1) exactly when trdeg_k gr_v F = trdeg_k F (clause (c) of *graded rings of valuations*, the section at the end of LocalFieldsRamificationPartII Layer 5).
 - (b) If F/k is a function field and k is perfect of characteristic p, V is without transcendence defect exactly when F has a valuation p-basis (§2.7), exactly when F is inseparably defectless. Such a basis has trdeg(F/k) elements, is a separating transcendence basis of F/k, and can be chosen in any finitely generated k-subalgebra with fraction field F.
 
-Route: (a) trdeg_k gr_v F = rr(Γ) + trdeg_k κ (LocalFieldsRamificationPartII §5.7(c)). (b) If V is without transcendence defect, §8.1 gives Γ ≅ ℤ^ρ and κ finitely generated of transcendence degree τ, so (Γ : pΓ) = p^ρ, [κ : κ^p] = p^τ and [F : F^p] = p^(ρ+τ) (DerivedDeRhamCohomology §0.23). Conversely (Γ : pΓ) ≤ p^(rr Γ) and [κ : κ^p] ≤ p^(trdeg κ/k), and the Abhyankar inequality (LocalFieldsRamificationPartII §5.3) forces equality. The rest is §2.7(c) and *p-bases of rings* (f).
+Route: (a) trdeg_k gr_v F = rr(Γ) + trdeg_k κ (clause (c) of *graded rings of valuations*, the section at the end of LocalFieldsRamificationPartII Layer 5). (b) If V is without transcendence defect, §8.1 gives Γ ≅ ℤ^ρ and κ finitely generated of transcendence degree τ, so (Γ : pΓ) = p^ρ, [κ : κ^p] = p^τ and [F : F^p] = p^(ρ+τ) (DerivedDeRhamCohomology §0.23). Conversely (Γ : pΓ) ≤ p^(rr Γ) and [κ : κ^p] ≤ p^(trdeg κ/k), and the Abhyankar inequality (LocalFieldsRamificationPartII §5.3) forces equality. The rest is §2.7(c) and *p-bases of rings* (f).
 
-*Needs* of the added section: DefectOfValuedFields §§2.7 and 8.1; LocalFieldsRamificationPartII §§5.3 and 5.7; DerivedDeRhamCohomology §§0.23 and 0.28.
+*Needs* of the added section: DefectOfValuedFields §§2.7 and 8.1; LocalFieldsRamificationPartII §5.3 and LocalFieldsRamificationPartII Layer 5 (its section *graded rings of valuations*); DerivedDeRhamCohomology §§0.23 and 0.28.
 
 ### From TauCetiRoadmap.JetSchemesAndArcSpaces
 

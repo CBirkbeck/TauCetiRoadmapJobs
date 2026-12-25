@@ -354,7 +354,7 @@
      "prerequisites": [
       "roadmap:ResolutionInPositiveCharacteristicPartV §2.1",
       "tauceti:TauCeti.IsPBasis",
-      "tauceti:TauCeti.IsPBasis.basis",
+      "tauceti:TauCeti.IsPBasis.fintypeBasis",
       "tauceti:TauCeti.IsPIndependent.ne_zero",
       "tauceti:TauCeti.pMonomial",
       "mathlib:frobenius",
@@ -1031,9 +1031,9 @@
     },
     {
      "id": "7.2",
-     "kind": "theorem",
-     "name": "CenteredValuation.exists_mark_eq_depth",
-     "statement": "Centred valuations, depth and parameters are those of ResolutionInPositiveCharacteristicPartV §1.3, with its statements: triviality on k, infinitesimal nonnegative depth, the zero valuation of depth 0, and domination of local k-subalgebras for finite trdeg(K/k). Beyond it: the depth of a centred x equals −x(f) for some mark f.",
+     "kind": "definition",
+     "name": "MarkedAlgebra.CenteredValuation",
+     "statement": "Centred valuations, depth and parameters are those of ResolutionInPositiveCharacteristicPartV §1.3, with its statements (a) triviality on k and infinitesimal nonnegative depth, (b) the zero valuation of depth 0, and (c) domination of local k-subalgebras for finite trdeg(K/k). A remark by unfolding the definition, used in 8.2: the depth of a centred x equals −x(f) for some mark f, M being finite and nonempty.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -1046,7 +1046,7 @@
       {
        "name": "CenteredValuation.exists_mark_eq_depth",
        "role": "depth",
-       "statement": "depth(x) = −x(f) for some mark f."
+       "statement": "Remark, by unfolding the definition: depth(x) = −x(f) for some mark f."
       }
      ],
      "tests": [
@@ -1066,7 +1066,7 @@
      "id": "7.3",
      "kind": "theorem",
      "name": "MarkedAlgebra.valuation_lead_of_bounds",
-     "statement": "The tilt tilt_x(f) = W(f) + x(lead f) is that of ResolutionInPositiveCharacteristicPartV §1.4, with (a) its log-valuation property, tilt_x ≤ W on A, and (b) W(f) < W(g) ⇒ W(f) < tilt_x(g). Beyond it: (c) a log valuation g with tilt_x ≤ g ≤ W on A has g(lead f) = g(f) for f ∈ A.",
+     "statement": "The tilt tilt_x(f) = W(f) + x(lead f) is that of ResolutionInPositiveCharacteristicPartV §1.4, with (a) its log-valuation property, (b) tilt_x ≤ W on A, and (c) W(f) < W(g) ⇒ W(f) < tilt_x(g). Beyond it, leading parts between the tilt and the weight: a log valuation g with tilt_x ≤ g ≤ W on A has g(lead f) = g(f) for f ∈ A.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -1365,7 +1365,7 @@
    "sections": [
     "§5.3"
    ],
-   "what": "the Abhyankar inequality and algebraic independence from valuation independence; plus the section added at the end of Layer 5 (graded rings of valuations, §5.7)"
+   "what": "the Abhyankar inequality and algebraic independence from valuation independence; plus the section added at the end of Layer 5 (graded rings of valuations, cited by layer and title)"
   },
   {
    "roadmap": "SaturationAndQuantifierElimination",
@@ -1413,7 +1413,7 @@
     "3.3",
     "8.3"
    ],
-   "detail": "LocalFieldsRamificationPartII §5.3 has the Abhyankar inequality and algebraic independence from valuation independence, but no graded ring of a valuation, no Gauss valuations over a monoid algebra and no graded inequality. Planned as §5.7 at the end of its Layer 5, whose last labelled section is 5.6. The clause on transcendence defect moves to DefectOfValuedFields §8.5, which comes later in the merge order, and the comparison with LocalUniformization §1.2 moves to this roadmap's Scope. Full text under Exact supplier contracts.",
+   "detail": "LocalFieldsRamificationPartII §5.3 has the Abhyankar inequality and algebraic independence from valuation independence, but no graded ring of a valuation, no Gauss valuations over a monoid algebra and no graded inequality. Planned at the end of its Layer 5, whose last labelled section on main is 5.6, and cited by layer and title: ValuationsOfOrderedFields adds a §5.7 to that layer too, so the package gives this unit the next free id. The clause on transcendence defect moves to DefectOfValuedFields §8.5, which comes later in the merge order, and the comparison with LocalUniformization §1.2 moves to this roadmap's Scope. Full text under Exact supplier contracts.",
    "needs": "(a) gr_v A = ⊕ {v ≥ γ}/{v > γ}, a graded domain, with initial forms and principal symbols; symbols independent over a trivially valued k iff valuation independent; independent symbols give independent elements and monomial values; for fields, degree 0 is κ_v and homogeneous symbols are independent over κ_v iff their values are ℤ-independent. (b) Gauss valuations v_γ on A[M] for monoids with unique sums: values, minimality, monotonicity, functoriality; graded domains with injective additive χ give a valuation with multiplicative leading components, minimal among valuations bounded below on homogeneous pieces. (c) trdeg_k gr_v A ≤ trdeg_k A; behaviour under extensions, localisations and coarsenings; trdeg_k gr_v K = rr(Γ_v) + trdeg_k κ_v; finiteness when equality holds for K/k finitely generated.",
    "supplier": "LocalFieldsRamificationPartII",
    "section": "Layer 5: composition and finite height"
