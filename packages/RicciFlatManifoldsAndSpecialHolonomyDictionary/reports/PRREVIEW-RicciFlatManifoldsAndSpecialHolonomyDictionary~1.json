@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RicciFlatManifoldsAndSpecialHolonomyDictionary~1",
+  "head": "4113bcab4ddfb0029d8ed1cca4b87b28a0a3ad77",
+  "pr": 9035,
+  "folder": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 targets (1.2, 1.3, 1.4, 2.2, 2.3, 3.1, 3.3, 5.1, 5.2, 8.1, 8.3, 8.4, 9.1, 9.3, 9.7) checked against CHNP15, Bry05, FY17, CH24, CH13, LZ26, HHN15, CGN25, Nor23, Kov03, Liu24, Huy99, DHMV24, MSYZ25, Cha16, Mat99/00/01; conventions, the four headlines and the supplier additions (RiemannianGeometry 1.4, SpinGeometry 4.5, ComplexKahlerGeometry 1.5, ComplexComparisonPartII C-1.6) recomputed. Automatic checks: dependency check 0 problems, section check 0 findings, all worker checks passed; Suggested.lean elaborates with 6 sorry warnings only; #check and one-tactic probes run (no padding). Filed text: 22 sections, no departures. Small corrections: C-1.6 id also added by #8696; Summary does not name the results served; 'spin diffeomorphisms' used for diffeomorphisms preserving P.",
+  "text": "4b870fa20ac65122",
+  "supplier_gaps": "add"
+ }
+}
