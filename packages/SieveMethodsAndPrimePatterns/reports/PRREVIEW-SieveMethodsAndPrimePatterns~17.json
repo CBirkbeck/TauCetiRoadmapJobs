@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SieveMethodsAndPrimePatterns~17",
+  "head": "3406cbfff23a13eca1be5cd8bf53a55f0b0b8ffa",
+  "pr": 8422,
+  "folder": "SieveMethodsAndPrimePatterns",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 49 changed lines since 5006ff2. Checked the added section 0.12 (packing and covering by a tile) and its two Lean declarations: both proved in scratch at the pins, the three Checks recomputed, nine Mathlib declarations and the Tau Ceti lattice cell count opened, roadmaps on main and at open heads searched for the same count, the consumer's citation resolved. Dependency check 0 problems, section check 0 findings, elaboration 45 sorry warnings only. The seeded sample has no target in the changed text. No list line added; nothing changed outside the pull request's three folders.",
+  "text": "93ff5e6858a9de3d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3406cbfff23a13eca1be5cd8bf53a55f0b0b8ffa",
+   "head": "9924448b067221c7a3277b434113d33e7a18abaa",
+   "findings": 3,
+   "lines": 22,
+   "folders": [
+    "SieveMethodsAndPrimePatterns"
+   ],
+   "corrections": true,
+   "onto": "6239687d889488bdb61522e3b4ed13947ad42c37"
+  }
+ }
+}
