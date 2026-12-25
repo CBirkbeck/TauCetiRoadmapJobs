@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariantsPartII~14",
+  "head": "9d03372417092899d1c3f614c0287f13a766377d",
+  "pr": 8690,
+  "folder": "QuadraticFormInvariantsPartII",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 57 changed lines since 15e52f0. Checked: the supplier addition §6.6 (maximal subfields of a henselian valuation ring of residue characteristic zero are exactly its coefficient fields) and its Lean theorem bijective_residue_iff_maximal. The statement, route and four Checks were computed; the ADH locator (Proposition 3.3.8 with Lemma 3.3.9, pp. 117-118 of arXiv v7) was verified against the text. The Lean signature matches the README; a one-tactic probe (simp, aesop) does not close it. Duplication searched in Mathlib, Tau Ceti, AxKochenErshov Layer 4, roadmaps on main, open heads and board packages: none found. No seeded-sample target lies in the change. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 20 sorry warnings only. Small corrections: References and Downstream consumers lack the addition's lines; two in untouched text (inherited gap:rost-cycle-modules; docstring says Milnor K-theory is not at the pins).",
+  "text": "23fbeb6a332c8690",
+  "supplier_gaps": "add"
+ }
+}
