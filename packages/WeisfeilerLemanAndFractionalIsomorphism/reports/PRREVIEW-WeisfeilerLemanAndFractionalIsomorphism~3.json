@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeisfeilerLemanAndFractionalIsomorphism~3",
+  "head": "b0dbd2df0376b277b03a341ca11aaba0bf169271",
+  "pr": 3372,
+  "folder": "WeisfeilerLemanAndFractionalIsomorphism",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 63 changed lines since 2c1f60c: the new Prior formalization paragraph and the five Prior work clauses (1.1, 1.2, 2.1, 2.3, 2.4) were checked against the files of google-deepmind formal-papers-2021, formal-papers-2022 and formal-papers (declarations, hypotheses, bounds, licence, no sorry); core = true checked; scope check made in full (the previous report had no Scope line); no statement changed, adversarial rows computed for 2.4, 2.3 and 1.1 against the credited theorems; Suggested.lean elaborates with ten sorry warnings only; dependency check 0 problems, section check 0 findings, all automatic checks passed; previous small correction C01 not repaired and carried.",
+  "text": "ef0a5c4b005d71fe",
+  "supplier_gaps": "add"
+ }
+}
