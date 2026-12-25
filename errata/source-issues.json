@@ -257941,10 +257941,26 @@
    "reported": "2026-12-25",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45200#issuecomment-8071287201"
+  },
+  {
+   "kind": "misprint",
+   "source": "chan-leung-ma-fukaya-conjecture",
+   "locator": "§2.4, between (2.11) and (2.12), printed page 18",
+   "says": "each twisting function lives on the locus where its monomial is a unit",
+   "should": "the closure of the locus where the monomial is nonzero, as in Gross–Siebert I after Definition 4.23, since (2.13) restricts to a stratum where two of the monomials vanish",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "ToricLogarithmicAndTropicalGeometryDictionary",
+   "job": "RT-ToricLogarithmicAndTropicalGeometryDictionary~2b",
+   "board_pr": 45200,
+   "head": "199ffcb",
+   "reported": "2026-12-25",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45200#issuecomment-8071630513"
   }
  ],
- "scanned_to": "2026-12-25T16:37:22Z",
- "updated": "2026-12-25T16:39:31Z",
+ "scanned_to": "2026-12-25T16:54:50Z",
+ "updated": "2026-12-25T16:56:22Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
