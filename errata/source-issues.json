@@ -257717,10 +257717,42 @@
    "reported": "2026-12-25",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45177#issuecomment-8062871123"
+  },
+  {
+   "kind": "misprint",
+   "source": "Tao10",
+   "locator": "the sentence before (12), printed page 4",
+   "says": "the source spells the distance \"Rusza\"",
+   "should": "\"Ruzsa\", as elsewhere in the paper",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "job": "REV-PKG-SimultaneousFeasibilityOfPrices",
+   "board_pr": 45183,
+   "head": "a8148fb",
+   "reported": "2026-12-25",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45183#issuecomment-8063371082"
+  },
+  {
+   "kind": "gap",
+   "source": "gross-siebert-log-degeneration-data-i",
+   "locator": "Definition 1.58, printed p. 44",
+   "says": "the auxiliary polytope of a cell is a face of the full monodromy polytope, with no hypothesis",
+   "should": "assume positivity, as the hexagon instance of 3.6 (a manifold with boundary) shows",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "ToricLogarithmicAndTropicalGeometryDictionary",
+   "job": "REV-PKG-ToricLogarithmicAndTropicalGeometryDictionary",
+   "board_pr": 45200,
+   "head": "31c2373",
+   "reported": "2026-12-25",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45200#issuecomment-8063370210"
   }
  ],
- "scanned_to": "2026-12-25T09:57:05Z",
- "updated": "2026-12-25T10:00:52Z",
+ "scanned_to": "2026-12-25T10:21:36Z",
+ "updated": "2026-12-25T10:25:51Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
