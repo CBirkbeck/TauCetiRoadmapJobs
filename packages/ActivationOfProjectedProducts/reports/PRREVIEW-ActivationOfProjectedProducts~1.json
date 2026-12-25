@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProducts~1",
+  "head": "e040032350ebd5cfb9aa516c1b9fb8b304f290d4",
+  "pr": 9034,
+  "folder": "ActivationOfProjectedProducts",
+  "date": "2026-12-25",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample: all 15 sections. Every declaration named in the 13 OAI26lib Locators lines was found in the cached library files at 25d68c0; about 45 statements and every core definition were compared with the README; OAI26TSF locators were checked (Section 8.4 to Assumption 8.62, Theorem 8.40(3)). Supplier sections of PressureLawsAndTaggedPackets, Part II and Part IV were read at their heads. Mathlib names were checked at the pin. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with no output (no declarations). Findings: R01 stitching of tests has no single owner (2.3(d) is narrower than LX/Stitch.lean and is restated by SimultaneousFeasibilityOfPrices 1.21 and Part II 0.21); R02 the overview's definition of a sound chart drops the closure condition. Scope line in the second form, for 4.15 only.",
+  "text": "7d7bf7dfaedd930b",
+  "supplier_gaps": "add"
+ }
+}
