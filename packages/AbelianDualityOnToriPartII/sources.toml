@@ -1,0 +1,94 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AbelianDualityOnToriPartII"
+
+[[source]]
+id = "MilneADT"
+authors = "J. S. Milne"
+title = "Arithmetic Duality Theorems"
+year = 2006
+venue = "Second edition, BookSurge, 2006; electronic version on the author's page"
+version_note = "second edition as posted by the author; page numbers are the printed ones of that edition, read from the running heads (PDF page = printed page + 8); same key as the family's other manifests"
+locator_scheme = "theorem"
+locator = "III, Theorem 5.1 (p. 267), Theorem 5.6 (p. 268), Example 5.9 (p. 270), Propositions 5.10-5.11 (p. 271), Lemma 8.1 (p. 289), Theorem 8.2 (p. 290), Lemma 8.5 (p. 291), Propositions 9.1-9.2 (p. 295), Theorem 9.4 and Corollary 9.5 (p. 297), Corollary 9.7 (p. 298); II, Proposition 5.1 (p. 197), Theorem 5.2 with its proof (pp. 199-200)"
+url = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_at = "2026-12-25T19:53:36Z"
+sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["Final targets G1", "Scope C8", "3.10"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by CompactSupportDuality/Duality.lean; CompactSupportDuality/{Spec, Residue, Scalar, Column, Cotype, Steps, Gen, Law, Transpose, Loom, WildBr}.lean, EtaleCohomology/QC.lean and Assembly/BirchSwinnertonDyer.lean read at the same commit. Same key as the family's other manifests."
+locator_scheme = "section"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: CompactSupportDuality/Duality.lean lines 106-153 (the instance); CompactSupportDuality/{Gen, Law, LawEt, PocketLaw, Scalar, Residue, Column, High, WildBr, Trace, Steps, Transpose, Shift, Whistle, Grid, Weave, Loom, Grids, Cotype, Wild, Watch, Lock, Spec}.lean; EtaleCohomology/QC.lean lines 15-17; Assembly/BirchSwinnertonDyer.lean lines 267-270 and 295-311 (closed terms)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Duality.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Duality.lean"
+fetched_at = "2026-12-25T19:54:57Z"
+sha256 = "6d77d59de223dfaa74c78ab6430b5c22d6478f988e8a7b10bfc4d31d7a3bb683"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["Final targets", "Scope"]
+
+[[source]]
+id = "tate1968"
+authors = "John Tate"
+title = "Residues of differentials on curves"
+year = 1968
+venue = "Annales scientifiques de l'École normale supérieure 1"
+doi = "10.24033/asens.1162"
+version_note = "printed page numbers of the journal, read from the running heads; same key as JacobianChallenge's manifest"
+locator_scheme = "section"
+locator = "§3, Theorems 2 and 3 with the Corollary (p. 155) and the proof of Theorem 3 (pp. 156-157); §4, Theorem 5 (p. 158) and its Corollary (p. 159)"
+url = "https://doi.org/10.24033/asens.1162"
+fetched_from = "https://www.numdam.org/item/10.24033/asens.1162.pdf"
+fetched_at = "2026-12-25T19:56:21Z"
+sha256 = "f2cc15171e5d44d9b2cb358dc3088c53467bffe399ab887ac7feb187774b4fc4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["Suppliers: the Addition"]
+
+[[source]]
+id = "Suz20"
+authors = "Takashi Suzuki"
+title = "Duality for cohomology of curves with coefficients in abelian varieties"
+year = 2018
+venue = "Nagoya Math. J. 240 (2020) 42-149"
+doi = "10.1017/nmj.2018.46"
+arxiv = "1803.09291v4"
+locator_scheme = "theorem"
+locator = "Theorem A (p. 3); Theorem 3.1.3 (p. 40); Proposition 3.2.1 (p. 41); Theorem 3.4.1 (p. 61); Proposition 4.1.4 (p. 65); Propositions 4.2.2, 4.2.3 (p. 67), 4.2.5 (p. 69), 4.2.8 (p. 72), 4.2.10 and Remark 4.2.11 (p. 73)"
+url = "https://arxiv.org/abs/1803.09291v4"
+fetched_from = "https://arxiv.org/pdf/1803.09291v4"
+fetched_at = "2026-12-25T19:56:56Z"
+sha256 = "641eb68e0234b3fcf2327686b427b8dd1f08bd0b54c6d81751ca2c4c8286022e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "arXiv v4 (2 January 2019), read; theorem and page numbers are those of v4, which the manuscript OAI26TCD also cites; the numbering of the published Nagoya version was not checked; same key as the family's other manifests"
+cited_for = ["Final targets G1", "Scope C8", "3.10"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers, read from the running heads; same key as the family's other manifests"
+locator_scheme = "section"
+locator = "Section 13.2.1, duality over the locus of good reduction (p. 64)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T19:57:05Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["Scope C7", "3.10"]
