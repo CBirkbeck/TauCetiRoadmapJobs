@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencilsPartIV~4",
+  "head": "0e20112b8345af08e9ce55ffea1588e1caccb232",
+  "pr": 8224,
+  "folder": "TwistedBundlesAndHermitianPencilsPartIV",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 27 changed lines since c434c44: the 9 changed passages (all naming TwistedBundlesAndHermitianPencilsPartV) checked against that roadmap's open head, including the list of sections it cites; the three supplier READMEs changed since c434c44 checked against the sections here that cite them and three Tau Ceti declarations opened at the pin; the title and description checked against this head and the heads of the pull requests they name; previous C01 repaired, D02 resolved, D01 stands; automatic checks all pass (dependency check 0 problems, section check 0 findings); Suggested.lean elaborates with no output; the fingerprint report was not available.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: once the earlier pull requests that add HeightsRationalPointsAndObstructions §2.30 and SchemeAndStackFoundations §2.26 have merged, this pull request's additions in those two folders take the nex",
+    "where": "the supplier additions, renumbered when the earlier adders of the same ids merge",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartIV~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: when each of those two pull requests is rebased onto this one, it moves its own SchemeAndStackFoundations §3.9 (\"Negative twists and kernel bundles on curves\"; \"Surjectivity of Pic along flat mon",
+    "where": "the pull requests adding TwistedBundlesAndHermitianPencilsPartV and DivisorClassesOnSurfacesOverFiniteFieldsPartIII renumber their §3.9",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartIV~4"
+   }
+  ],
+  "text": "cdf6f65211e9c750",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0e20112b8345af08e9ce55ffea1588e1caccb232",
+   "head": "0e20112b8345af08e9ce55ffea1588e1caccb232",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
