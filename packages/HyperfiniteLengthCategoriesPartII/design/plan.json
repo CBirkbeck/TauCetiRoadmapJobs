@@ -1,0 +1,1540 @@
+{
+ "roadmap": "HyperfiniteLengthCategoriesPartII",
+ "title": "Hyperfinite length categories, part II: scales, residue fields and residue sums",
+ "parent": "HyperfiniteLengthCategories",
+ "summary": "Supplier part of the HyperfiniteLengthCategories family, serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through Parts III–VI. Layer 0 states the facts about the collection's universe that the other layers use (transfer, internal types, the horizon, testable types, legality and countable saturation), each belonging in HyperfiniteLengthCategories. In the collection's hyperreal field ℝˢ: laws of orders of magnitude, scales below the horizon and their density (ℝˢ has property (S)); the coefficient field and residue field at a scale with the residue map (ℝˢ is real closed), the legal calculus of residue families and small types; extrema and meshes; finitely supported measures, residue integrals, residue sums, averages and telescoping; the collection's fixed scales and internal permutations.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "The collection's universe",
+   "targets": [
+    {
+     "id": "0.3",
+     "kind": "definition",
+     "name": "horizonCount",
+     "statement": "(c) horizonCount(n) = ⌈exp(exp((57/100000)·log d(n)))⌉ with d(n) = 2^(2^(n^510000001)), a natural number ≥ 1.",
+     "hypotheses": [
+      "n ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/RootCount.lean (horizonCount, horizonCount_pos)"
+     },
+     "prerequisites": [
+      "mathlib:Real.exp",
+      "mathlib:Real.log",
+      "mathlib:Nat.ceil"
+     ],
+     "api": [
+      {
+       "name": "horizonCount",
+       "role": "definition",
+       "statement": "the collection's horizon count, positive"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_exponentials",
+       "kind": "computation",
+       "statement": "horizonCount(0) = horizonCount(1) = 3; with one exponential fewer the value at 0 would be 2"
+      }
+     ]
+    },
+    {
+     "id": "0.4",
+     "kind": "definition",
+     "name": "Obj",
+     "statement": "Over the collection's index set (worlds with the world ultrafilter, stages j with trims trim_j and image ultrafilters base_j, reindexing preorder, upper bounds of sequences of stages, idx infinite at the first stage): (a) reindexing of base_j; (b) germs of bounded support G(α), equality base_j-most, common stages, classwise maps; (c) αˢ with std and αˢ ≅ G(α), internal types of level u, their elements, token and payload; (d) representation of elements and internal types at stages, with uniqueness base_j-most.",
+     "hypotheses": [
+      "the collection's index set with the three properties listed (constructed in HyperfiniteLengthCategories)",
+      "α, β types; u a universe level"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Hull.lean (Stage, trim, first, sequence_bound, joint, idx_ge) and RankCircuits/NSA/Boot.lean (base, G, g, Obj, std, token, payload, Rep, Rep.eq_iff)"
+     },
+     "prerequisites": [
+      "mathlib:Ultrafilter",
+      "mathlib:Filter.Germ",
+      "mathlib:Filter.Germ.coe_eq",
+      "mathlib:Small",
+      "mathlib:Shrink"
+     ],
+     "api": [
+      {
+       "name": "Rep",
+       "role": "representation",
+       "statement": "elements of internal types are represented at stages by families, uniquely up to base_j-most equality"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "0.5",
+     "kind": "theorem",
+     "name": "transfer",
+     "statement": "(a)–(d) Transfer at a stage of equality, connectives and quantifiers over internal types (and over proofs), and the conclusion from samplewise truth; (e) models, extension and reading, and the quotation ★(t), so that a statement written with ★ holds iff its ordinary counterpart holds for base_j-most samples.",
+     "hypotheses": [
+      "j a stage",
+      "I an internal type represented at j"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Runtime.lean (Tr, tr_eq, tr_and, tr_ex, tr_all, tr_nonempty, finish, Models, push, read, rep_read) and RankCircuits/NSA/Sequences.lean (TransferMeta.proveRep)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "gap:universe-germs-internal-types",
+      "mathlib:Ultrafilter"
+     ],
+     "api": [
+      {
+       "name": "quotation",
+       "role": "construction",
+       "statement": "★(t) is represented samplewise by t applied to representatives"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_type",
+       "kind": "degenerate",
+       "statement": "for an internal type with no element, α(s) is empty base_j-most and both sides of the rule for ∃ are false"
+      }
+     ]
+    },
+    {
+     "id": "0.6",
+     "kind": "theorem",
+     "name": "IPred",
+     "statement": "(a) internal maps, products, dependent maps and pairs; (b) Truth, internal predicates IPred A and subtypes, cond; (c) internal finiteness, |A|ₕ, [n] with its value map onto {k < n}; (d) Dyn, box, type; (e) idx with std n < idx; (f) x < y iff x + 1 ≤ y in ℕˢ, ℤˢ, and elements ≤ std n are standard.",
+     "hypotheses": [
+      "A, B internal types"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Internal.lean (Arr, ieval, IPred, HFinite, hcard, ISub, HFin, hval, DArr, icond), RankCircuits/NSA/Legal.lean (ISigma), RankCircuits/NSA/InternalLaw.lean (Dyn, ibox), RankCircuits/NSA/Sections.lean (Dyn.type), RankCircuits/NSA/Sequences.lean (idx, atIndex_idx), RankCircuits/NSA/Cast.lean (hnat_lt, hnat_std, std_lt_idx)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.5",
+      "gap:universe-germs-internal-types",
+      "gap:universe-transfer-quotation",
+      "mathlib:Nat.card",
+      "mathlib:Finite"
+     ],
+     "api": [
+      {
+       "name": "hcard",
+       "role": "cardinality",
+       "statement": "|A|ₕ = ★(Nat.card A) ∈ ℕˢ, |[n]|ₕ = n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_and_three",
+       "kind": "degenerate",
+       "statement": "[0] has no element; [std 3] has the elements of values 0, 1, 2 and |[std 3]|ₕ = std 3"
+      }
+     ]
+    },
+    {
+     "id": "0.7",
+     "kind": "theorem",
+     "name": "hyperArithmetic",
+     "statement": "(a) operations, relations and Mathlib algebraic and order classes pass from α to αˢ, std injective ordered ring map, ℝˢ a linearly ordered field; (b) internal casts from ℕˢ, ℤˢ, ℚˢ; (c) internal √ (of max(x, 0)), ⌊·⌋, ⌈·⌉, exp and log on ℝˢ.",
+     "hypotheses": [
+      "α a type with the operations named"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Algebra.lean (instances on αˢ, std_injective, std_le, stdRingHom, hnatCast), RankCircuits/NSA/Cast.lean, RankCircuits/NSA/Real.lean (hsqrt, hfloor, hceil), RankCircuits/NSA/Analytic.lean (hexp, hlog)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "gap:universe-germs-internal-types",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "mathlib:Field",
+      "mathlib:LinearOrder",
+      "mathlib:IsStrictOrderedRing",
+      "mathlib:Real.sqrt",
+      "mathlib:Int.floor",
+      "mathlib:Int.ceil",
+      "mathlib:Nat.floor",
+      "mathlib:Nat.ceil",
+      "mathlib:Real.exp",
+      "mathlib:Real.log"
+     ],
+     "api": [
+      {
+       "name": "std",
+       "role": "embedding",
+       "statement": "std : ℝ → ℝˢ is an injective ordered ring map"
+      }
+     ],
+     "tests": [
+      {
+       "name": "junk_values",
+       "kind": "degenerate",
+       "statement": "x/0 = 0 and √x = 0 for x < 0 in ℝˢ, by transfer"
+      }
+     ]
+    },
+    {
+     "id": "0.8",
+     "kind": "definition",
+     "name": "Testable",
+     "statement": "(a) horizonN = ★(max(idx, horizonCount(idx))); (b) testable types (internally finite, |A|ₕ ≤ horizonNⁿ for some n ∈ ℕ) and probes (level 3), one-point types testable; (c) closure under internal products, subtypes and dependent pairs; (d) every testable type is an internal retract of a probe.",
+     "hypotheses": [
+      "A an internal type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Horizon.lean (horizonN, Testable, Probe), RankCircuits/NSA/Solo.lean (solo), RankCircuits/NSA/Legal.lean (testable_prod, testable_sub, testable_sigma), RankCircuits/NSA/InternalLaw.lean (Testable.exists_retract)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:0.5",
+      "target:0.6",
+      "target:0.7",
+      "gap:universe-horizon-count",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-hyper-arithmetic",
+      "mathlib:Nat.card_prod",
+      "mathlib:Nat.card_le_card_of_injective",
+      "mathlib:Nat.card_sigma",
+      "mathlib:Finite.exists_max",
+      "mathlib:Finset.sum_le_sum"
+     ],
+     "api": [
+      {
+       "name": "Probe",
+       "role": "index",
+       "statement": "testable internal types of level 3"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "0.9",
+     "kind": "definition",
+     "name": "Legal",
+     "statement": "(a) spaces with plots over probes (empty probes, internal reindexing, patching; locality); (b) laws, plots of families, legal elements, all-legal types; (c) trivial space, propositions, pull-backs, subtypes, products, relation space and function types, witness space and presented laws; (d) the calculus of plots and legal functions, and presented laws.",
+     "hypotheses": [
+      "S a space",
+      "probes I, J"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Law.lean (Space, Law, Plot, Legal, AllLegal, plot_locality, Space.hom, Space.witness, Law.present, plot_present, legal_present)"
+     },
+     "prerequisites": [
+      "target:0.6",
+      "target:0.8",
+      "gap:universe-internal-maps-index",
+      "gap:universe-horizon-testable"
+     ],
+     "api": [
+      {
+       "name": "Legal",
+       "role": "legality",
+       "statement": "x is legal if every constant family x over a probe is a plot"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_probes",
+       "kind": "degenerate",
+       "statement": "families over a probe with no element are plots; in the trivial space every element is legal"
+      }
+     ]
+    },
+    {
+     "id": "0.10",
+     "kind": "theorem",
+     "name": "Legal.internal",
+     "statement": "(a) the internal space; internal types and Prop all-legal; (b) a family over a probe is a plot iff internal; internal maps are legal; (c) on a testable type, legal functions, predicates and dependent maps are internal; internal predicates, std on propositions and Truth are legal.",
+     "hypotheses": [
+      "A, B internal types; A testable in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/InternalLaw.lean (internalSpace, plot_internal, plot_iff_legal, Legal.internal, Legal.predicate, Legal.dinternal, legal_truth)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:0.6",
+      "target:0.8",
+      "target:0.9",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-horizon-testable",
+      "gap:universe-spaces-laws-plots"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.11",
+     "kind": "theorem",
+     "name": "legal_rules",
+     "statement": "(a) the quotation preserves plots (models, reading, evaluation, classwise maps); (b) logic: internal equality, nonemptiness, functions of propositions, quantification over proofs, std and Truth, definitions by cases; (c) data: pairs, dependent pairs, subtypes, absolute value.",
+     "hypotheses": [
+      "families over a probe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/LegalRules.lean (plot_map, plot_read, legal_ieval, plot_ite, plot_dite, plot_pair, legal_internal_eq) and RankCircuits/NSA/Algebra.lean (legal_abs)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "target:0.7",
+      "target:0.9",
+      "target:0.10",
+      "gap:universe-germs-internal-types",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-hyper-arithmetic",
+      "gap:universe-spaces-laws-plots",
+      "gap:universe-legality-internal"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.12",
+     "kind": "theorem",
+     "name": "ipack",
+     "statement": "(a) packing of maps between internal types, samplewise packs and packs on a predicate; (b) quantifiers over testable types and packing of plots (T2); (c) internal sections over testable types; (d) presented families: legal iff some legal family of witnesses, over testable index; (e) selection over testable types.",
+     "hypotheses": [
+      "A, B internal types; I testable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Legal.lean (ipack, plot_ipack, iAll, plot_internal_forall), RankCircuits/NSA/Opack.lean (opack, opackOn), RankCircuits/NSA/Sections.lean (ISections, Legal.sections), RankCircuits/NSA/Present.lean (legal_family_present_iff), RankCircuits/NSA/Select.lean (select2)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "target:0.8",
+      "target:0.9",
+      "target:0.10",
+      "target:0.11",
+      "gap:universe-germs-internal-types",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-horizon-testable",
+      "gap:universe-spaces-laws-plots",
+      "gap:universe-legality-internal",
+      "gap:universe-closure-rules"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.13",
+     "kind": "theorem",
+     "name": "saturation",
+     "statement": "(a) every sequence in an internal type extends to an internal map on ℕˢ; (b) std n ≤ idx, std n < horizonN, [horizonN] testable with exponent 1; (c) overspill for legal predicates on ℕˢ; (d) k ≤ std n implies k standard; (e) countable saturation for internal and for legal predicates.",
+     "hypotheses": [
+      "I an internal type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Saturation.lean (extend_seq, idx_large, horizonN_gt, overspill, initial_std, saturation_ipred, saturation)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "target:0.7",
+      "target:0.8",
+      "target:0.9",
+      "target:0.10",
+      "target:0.11",
+      "target:0.12",
+      "gap:universe-germs-internal-types",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-hyper-arithmetic",
+      "gap:universe-horizon-testable",
+      "gap:universe-spaces-laws-plots",
+      "gap:universe-legality-internal",
+      "gap:universe-closure-rules",
+      "gap:universe-packing-selection",
+      "mathlib:Finite.exists_max"
+     ],
+     "api": [
+      {
+       "name": "overspill",
+       "role": "principle",
+       "statement": "a legal predicate true at every std n holds at some k above all std n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "overspill_needs_legality",
+       "kind": "non-example",
+       "statement": "'k = std n for some n' holds at every std n and at no k above all of them: not legal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Orders of magnitude and scales",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "comparison_laws",
+     "statement": "(a) The relations x ≼_g y, x ≺_g y, x ≤ₐ_g y, x =ₐ_g y are those of ValuationsOfOrderedFields §2.3. (b) ≼_g is reflexive, transitive, compatible with products, powers and sums with a common bound, and x ≼_g 0 forces x = 0; x ≺_g y gives |x| < |y| and y ≠ 0, and ≺_g composes with ≼_g on either side; ≤ₐ_g is a preorder and =ₐ_g an equivalence, both compatible with sums, =ₐ_g with products by factors ≼_g 1 and ≤ₐ_g with products by nonnegative factors ≼_g 1; if x ≼_g y and s_g ≼_h 1 then x ≼_h y.",
+     "hypotheses": [
+      "K an ordered field (Field, LinearOrder, IsStrictOrderedRing)",
+      "g, h, x, y, z, w, c ∈ K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Trop/Defs.lean (Grow, Much, AlmostLE, AlmostEq); RankCircuits/Trop/Basic.lean (scale, Grow.refl, Grow.trans, Grow.mul, Grow.pow, Grow.add, Grow.eq_zero, Grow.mono_scale, Much.abs_lt, Much.nonzero, Grow.trans_much, Much.trans_grow); RankCircuits/Trop.lean (AlmostLE.*, AlmostEq.*)"
+     },
+     "prerequisites": [
+      "roadmap:ValuationsOfOrderedFields §2.1",
+      "roadmap:ValuationsOfOrderedFields §2.3"
+     ],
+     "api": [
+      {
+       "name": "comparison relations",
+       "role": "notation",
+       "statement": "the four relations of ValuationsOfOrderedFields §2.3 with s_g = max(2, |g|)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "archimedean",
+       "kind": "degenerate",
+       "statement": "in ℝ, m_g = {0}: x ≺_g y iff x = 0 ≠ y, and =ₐ_g is equality"
+      },
+      {
+       "name": "negative_factor",
+       "kind": "non-example",
+       "statement": "1 ≤ₐ_g 2 but −1 ≤ₐ_g −2 fails: the product law needs c ≥ 0"
+      },
+      {
+       "name": "change_of_scale",
+       "kind": "computation",
+       "statement": "in ℝ(t), t ≼_t 1 but not t ≼_2 1; s_2 ≼_t 1 so ≼_2 implies ≼_t, not conversely"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "Scale",
+     "statement": "(a) H > 0 and 1 ≺ H; x is below the horizon if 1 ≺_x H. (b) Scales are the classes of x ∼ y (x ≼_y 1 and y ≼_x 1) of elements below the horizon; v(⊥) = 2, v(G) = max(2, |r_G|) otherwise; v(G) ≥ 2, v(G) below the horizon, of(v(G)) = G, v(of x) ∼ x. (c) G ≤ G′ iff v(G) ≼_v(G′) 1, G < G′ iff 1 ≺_v(G) v(G′): a linear order with least element ⊥, v strictly increasing. (d) Moderate (x ≼_v(G) 1) and tiny (x ≺_v(G) 1) elements, of(x) ≤ G iff x moderate at G, their closure laws, monotonicity in G, std r moderate at every scale. (e) Internally finite I is testable iff |I|ₕ ≼_H 1. (f) General form: for an ordered field K and H′ ∈ K with 1 ≺ H′, the scales of K below H′ satisfy (b)–(d), with f(r) for an ordered embedding f : ℝ → K; they are the growth classes [x] < [H′] of ValuationsOfOrderedFields §4.1.",
+     "hypotheses": [
+      "ℝˢ, horizonN, H, std from HyperfiniteLengthCategories",
+      "for (f): K an ordered field, H′ ∈ K with 1 ≺ H′"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Scale.lean (scaleSetoid, horizonH, horizon_inf, BelowHorizon, Scale, Scale.of, Scale.v, Scale.two_le, Scale.below, Scale.of_v, Scale.v_of, LinearOrder Scale, Scale.v_strictMono, Scale.Mod, Scale.Tiny, Scale.of_le, Scale.mod_iff, Scale.tiny_iff, Scale.Mod.mono, Scale.Tiny.mono, trop_std, Scale.mod_std, testable_iff_card)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:0.6",
+      "target:0.7",
+      "target:0.8",
+      "target:0.13",
+      "target:1.1",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-hyper-arithmetic",
+      "gap:universe-horizon-testable",
+      "gap:universe-countable-saturation",
+      "roadmap:ValuationsOfOrderedFields §2.3",
+      "roadmap:ValuationsOfOrderedFields §4.1"
+     ],
+     "api": [
+      {
+       "name": "Scale.v",
+       "role": "value",
+       "statement": "v(G) ≥ 2, below the horizon, of(v G) = G, strictly increasing"
+      },
+      {
+       "name": "Scale.Mod",
+       "role": "moderate",
+       "statement": "x moderate at G iff |x| ≤ v(G)^n for a standard n; a subring closed under max, min, |·|"
+      },
+      {
+       "name": "Scale.Tiny",
+       "role": "tiny",
+       "statement": "x tiny at G iff |x| < v(G)^(−n) for every standard n; an ideal of the moderate elements, closed under max, min, |·|"
+      },
+      {
+       "name": "Scale.of_le",
+       "role": "order",
+       "statement": "of(x) ≤ G iff x is moderate at G"
+      }
+     ],
+     "tests": [
+      {
+       "name": "bot",
+       "kind": "degenerate",
+       "statement": "at ⊥ moderate = finite and tiny = infinitesimal"
+      },
+      {
+       "name": "value_at_bot",
+       "kind": "non-example",
+       "statement": "0 ∼ 2, so ⊥ contains 0; v(⊥) = 2 by definition keeps v ≥ 2"
+      },
+      {
+       "name": "monotonicity_directions",
+       "kind": "computation",
+       "statement": "for G > ⊥: g moderate at G not at ⊥; 1/g tiny at ⊥ not at G"
+      },
+      {
+       "name": "equal_and_distinct",
+       "kind": "computation",
+       "statement": "of(idx) = of(idx²) and of(idx) < of(2^idx)"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Scale.denselyOrdered",
+     "statement": "(a) The scales are densely ordered without a largest element. (b) mid(G, G′) is a chosen scale strictly between G and G′ when G < G′ (G otherwise), with 1 ≺_v(G) v(mid) and 1 ≺_v(mid) v(G′). (c) ℝˢ has property (S) of ValuationsOfOrderedFields §4.2.",
+     "hypotheses": [
+      "G, G′ scales of ℝˢ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Between.lean (dense_aux, DenselyOrdered Scale, NoMaxOrder Scale, Scale.mid, Scale.mid_gap)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:0.6",
+      "target:0.7",
+      "target:0.13",
+      "target:1.2",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-hyper-arithmetic",
+      "gap:universe-countable-saturation",
+      "roadmap:ValuationsOfOrderedFields §4.1",
+      "roadmap:ValuationsOfOrderedFields §4.2"
+     ],
+     "api": [
+      {
+       "name": "Scale.mid",
+       "role": "choice",
+       "statement": "mid(G, G′) strictly between G and G′ when G < G′"
+      }
+     ],
+     "tests": [
+      {
+       "name": "between_bot_idx",
+       "kind": "computation",
+       "statement": "t = 2^⌊√(log₂ idx)⌋ gives ⊥ < of(t) < of(idx)"
+      },
+      {
+       "name": "no_saturation",
+       "kind": "non-example",
+       "statement": "ℝ(t) has growth classes [2] < [t] and nothing between; fails (S)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The residue field at a scale",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "Scale.coefficient",
+     "statement": "(a) C_G, a chosen moderate subfield of ℝˢ containing std(ℝ) and maximal among moderate subfields (Zorn); its nonzero elements are not tiny. (b) Every moderate x has z ∈ C_G with x =ₐ_g z. (c) For every polynomial p over ℝˢ and x, y with min(p(x), p(y)) ≤ 0 ≤ max(p(x), p(y)), some z between x and y has p(z) = 0. (d) ℝˢ is real closed.",
+     "hypotheses": [
+      "G a scale, g = v(G)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Coefficient.lean (Scale.IsModField, Scale.coefficientChoice, Scale.coefficient, Scale.std_mem, Scale.mod_mem, Scale.nontiny_mem, mod_eval, denominator, shift, eval_internal, iv, newton, lift_induct, Scale.coefficient_surj)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:0.6",
+      "target:0.7",
+      "target:1.1",
+      "target:1.2",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-hyper-arithmetic",
+      "roadmap:ValuationsOfOrderedFields §2.3",
+      "roadmap:ValuationsOfOrderedFields §3.3",
+      "roadmap:RealRootCountingAndIsolation §1.1",
+      "mathlib:intermediate_value_uIcc",
+      "mathlib:zorn_le_nonempty₀",
+      "mathlib:Subfield.mem_iSup_of_directed",
+      "mathlib:IsRealClosed"
+     ],
+     "api": [
+      {
+       "name": "Scale.coefficient",
+       "role": "definition",
+       "statement": "a maximal moderate subfield containing std(ℝ)"
+      },
+      {
+       "name": "Scale.coefficient_surj",
+       "role": "theorem",
+       "statement": "every moderate x is =ₐ_g to an element of C_G"
+      }
+     ],
+     "tests": [
+      {
+       "name": "bot",
+       "kind": "compatibility",
+       "statement": "C_⊥ = std(ℝ) (ValuationsOfOrderedFields §3.3(c))"
+      },
+      {
+       "name": "choice",
+       "kind": "non-example",
+       "statement": "with ε = g^(−idx), positive and tiny, std(ℝ)(g) and std(ℝ)(g + ε) are moderate and lie in no common moderate subfield, which would contain 1/ε = g^idx; 1/g is no witness (moderate, not tiny, in std(ℝ)(g))"
+      },
+      {
+       "name": "needs_moderate",
+       "kind": "non-example",
+       "statement": "H is =ₐ_g to no element of C_G"
+      },
+      {
+       "name": "closed_form",
+       "kind": "degenerate",
+       "statement": "x = y with p(x) = 0: the root is x itself"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "Scale.res",
+     "statement": "(a) R_G = C_G as an ordered field; val the inclusion; x = y iff val x =ₐ_g val y; x ≤ y iff val x ≤ₐ_g val y; x < y iff not val y ≤ₐ_g val x; the relations of 1.1 in R_G are those of the values. (b) res : ℝˢ → R_G, the element of 2.5(b) on moderate x and 0 elsewhere; its laws (approximation, order, sums, products, powers, max, min, |·|, inverses and quotients by non-tiny elements, res(−x) = −res x, res ∘ val = id, res(std r) = ofReal r). (c) √ on R_G with (√x)² = max(x, 0), val √x = √(val x), res(√y) = √(res y) for moderate y. (d) General form for an ordered real closed field K, a convex ring A with maximal ideal m and a maximal subfield C ⊆ A, with res_C = ρ on A and 0 off A.",
+     "hypotheses": [
+      "G a scale",
+      "for (d): K ordered real closed, A convex ring, C maximal subfield in A, f : ℝ → K ordered embedding with f(ℝ) ⊆ C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Residue.lean (Scale.R, R.val, gap, eq_iff, le_iff, lt_iff, Scale.res, res_approx, res_val, Scale.ofReal, res_std, res_eq_iff, res_le_iff, res_eq, res_of_not_mod, res_neg, res_add, res_sub, res_max, res_min, res_abs, res_mul, res_pow, res_inv, res_div); RankCircuits/NSA/ResidueLaw.lean (R.sqrt, R.sqrt_props, R.val_sqrt, res_sqrt); RankCircuits/NSA/RTrop.lean"
+     },
+     "prerequisites": [
+      "target:0.7",
+      "target:1.1",
+      "target:1.2",
+      "target:2.5",
+      "gap:universe-hyper-arithmetic",
+      "roadmap:ValuationsOfOrderedFields §2.3",
+      "roadmap:ValuationsOfOrderedFields §3.3"
+     ],
+     "api": [
+      {
+       "name": "Scale.R",
+       "role": "definition",
+       "statement": "the residue field at G, an ordered field"
+      },
+      {
+       "name": "Scale.res",
+       "role": "definition",
+       "statement": "residue map, 0 off the moderate elements"
+      },
+      {
+       "name": "Scale.res_le_iff",
+       "role": "theorem",
+       "statement": "for moderate x, y: res x ≤ res y iff x ≤ₐ_g y"
+      },
+      {
+       "name": "Scale.R.sqrt",
+       "role": "definition",
+       "statement": "square root on R_G"
+      }
+     ],
+     "tests": [
+      {
+       "name": "bot",
+       "kind": "compatibility",
+       "statement": "R_⊥ = std(ℝ), res = std ∘ ArchimedeanClass.stdPart on finite elements, 0 on infinite"
+      },
+      {
+       "name": "not_monotone_globally",
+       "kind": "non-example",
+       "statement": "1 ≤ idx but res(idx) = 0 < 1 = res(1) at ⊥"
+      },
+      {
+       "name": "quotient_needs_nontiny",
+       "kind": "non-example",
+       "statement": "res(x/x) = 1 but res x / res x = 0 for tiny x ≠ 0"
+      },
+      {
+       "name": "non_archimedean",
+       "kind": "computation",
+       "statement": "for G > ⊥, res(g) − n > 0 for all standard n"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Scale.residueLaw",
+     "statement": "(a) R_G has the presented law of 'x moderate and y = res x'; plots are res of internal moderate families; every element is legal. (b) res of a legal moderate family is legal; legality from a legal approximation; on testable I every legal f : I → R_G is res ∘ g with g internal and moderate. (c) Legal maps: +, −, ×, max, min, negation, |·|, natural powers, division by a fixed element, inversion of nonzero elements (with a proof), √, res on moderate arguments (with a proof); the two-variable criterion. (d) Small types (internally finite, |I|ₕ moderate) are testable; |I|ₕ ≤ H gives testable.",
+     "hypotheses": [
+      "G a scale",
+      "I an internal type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/ResidueLaw.lean (Law and AllLegal instances, Scale.legal_res_of_mod, Legal.liftRes, legal_of_approx, Legal.approxRes, Scale.res', legal_binary, legal_add … legal_div_const, invNZ, legal_invNZ, Scale.Small, small_hFinite, small_mod, testable_of_bound, Small.testable, legal_sqrt)"
+     },
+     "prerequisites": [
+      "target:0.6",
+      "target:0.8",
+      "target:0.9",
+      "target:0.10",
+      "target:0.11",
+      "target:0.12",
+      "target:1.2",
+      "target:2.6",
+      "gap:universe-internal-maps-index",
+      "gap:universe-horizon-testable",
+      "gap:universe-spaces-laws-plots",
+      "gap:universe-legality-internal",
+      "gap:universe-closure-rules",
+      "gap:universe-packing-selection"
+     ],
+     "api": [
+      {
+       "name": "Scale.Small",
+       "role": "definition",
+       "statement": "small at G: internally finite with moderate internal cardinality"
+      }
+     ],
+     "tests": [
+      {
+       "name": "equality_not_legal",
+       "kind": "non-example",
+       "statement": "u_i = 2^(i − horizonN) on [horizonN + 1]: the zero set of res u_i is not internal, so equality on R_G is not legal"
+      },
+      {
+       "name": "small_vs_testable",
+       "kind": "non-example",
+       "statement": "[horizonN] is testable and small at no scale; [idx] small at of(idx), not at ⊥"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Extrema and meshes",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "Legal.exists_max",
+     "statement": "(a) ε_G = 1/g^(idx+1) is positive and tiny and bounds moderate values: |f| ≤ 1/ε_G. (b) Near-maxima of bounded internal maps on nonempty internal types. (c) Legal moderate-valued families have one moderate bound. (d) On testable I legal tiny-valued families have one tiny bound b > 0. (e) Legal f : I → R_G on nonempty testable I attains max and min. (f) Joint internal lifts over a legal family of testable types and a legal selection of maximisers and minimisers.",
+     "hypotheses": [
+      "G a scale",
+      "I internal (testable where stated), J a legal family of testable types"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/Extrema.lean (Scale.exists_tiny, nearMax_exists, mod_bdd, Legal.exists_mod_bound, Legal.exists_tiny_bound, Legal.exists_max, Legal.exists_min, curryISigma, Legal.approxRes2, Legal.liftRes2, pickNear, Legal.choose_max, Legal.choose_min)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:0.6",
+      "target:0.8",
+      "target:0.9",
+      "target:0.10",
+      "target:0.11",
+      "target:0.12",
+      "target:0.13",
+      "target:1.2",
+      "target:2.6",
+      "target:2.7",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-horizon-testable",
+      "gap:universe-spaces-laws-plots",
+      "gap:universe-legality-internal",
+      "gap:universe-closure-rules",
+      "gap:universe-packing-selection",
+      "gap:universe-countable-saturation",
+      "mathlib:exists_lt_of_lt_csSup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "eps_infinite_exponent",
+       "kind": "non-example",
+       "statement": "1/g is not tiny; ε_⊥ = 2^(−(idx+1)) is infinitesimal"
+      },
+      {
+       "name": "near_not_exact",
+       "kind": "non-example",
+       "statement": "n ↦ 1 − 1/(n+1) on ℕˢ attains no maximum"
+      },
+      {
+       "name": "empty",
+       "kind": "degenerate",
+       "statement": "no maximiser on an empty type; (d) holds with b = ε_G"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Legal.max_interval",
+     "statement": "(a) The clamp to [a, b] is legal. (b) The mesh [horizonN] with w(i) = i/H within 1/H of every point of [0, 1], dial onto [0, 1], mesh(a, b) onto [a, b]. (c) Legal f : R_G → R_G attains its maximum on [a, b]. (d) Cut lemma: f legal, f(x) ≺ 1 for infinite x ≥ 0, f(b) ≤ 0 for some b ≥ 0, r > 0 with 1 ≼ r: some finite x ≥ 0 has f(x) ≤ r. (e) cap(t) = w(t)·g has residues onto [0, res g].",
+     "hypotheses": [
+      "G a scale",
+      "a ≤ b in R_G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/MaxRange.lean (interval_legal, MeshIndex, meshWeight, approx_meshWeight, Scale.probeDial, Scale.probeDial_surject, Scale.probeMesh, Scale.probeMesh_surject, Legal.max_interval, Legal.cut); RankCircuits/NSA/CapMesh.lean (Scale.capMesh, capMesh_res_surject)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:0.7",
+      "target:0.8",
+      "target:0.9",
+      "target:0.10",
+      "target:0.11",
+      "target:0.12",
+      "target:0.13",
+      "target:1.2",
+      "target:2.6",
+      "target:2.7",
+      "target:3.8",
+      "gap:universe-transfer-quotation",
+      "gap:universe-hyper-arithmetic",
+      "gap:universe-horizon-testable",
+      "gap:universe-spaces-laws-plots",
+      "gap:universe-legality-internal",
+      "gap:universe-closure-rules",
+      "gap:universe-packing-selection",
+      "gap:universe-countable-saturation"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mesh_endpoint",
+       "kind": "computation",
+       "statement": "x = 1 at i = horizonN − 1 with |w(i) − 1| = 1/H"
+      },
+      {
+       "name": "cap_bot",
+       "kind": "computation",
+       "statement": "at ⊥, cap(t) = 2t/H with residues onto [0, 2]"
+      },
+      {
+       "name": "cut_needs_r_noninfinitesimal",
+       "kind": "non-example",
+       "statement": "f(x) = max(0, δ − δ²x), δ = 1/res g, r = δ/2: conclusion fails"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Internal measures and residue sums",
+   "targets": [
+    {
+     "id": "4.10",
+     "kind": "definition",
+     "name": "FinSuppMeasure",
+     "statement": "(a) Finite-support measures E (additive, homogeneous, monotone, finitely determined), weights, support, E(f) = Σ w(i) f(i), constructions (count, Dirac, bind, image, product, density, zero, sums, scaling, normalisation, probabilities, uniform) and laws (linearity, strict monotonicity on the support, exchange, Cauchy–Schwarz, masses). (b) Internal transfers on internal types, ∫f dμ via a chosen internal function agreeing on the support, hsum. (c) Slim measures (testable support) and their closure. (d) Laws of ∫ for slim μ and legal integrands, Dirac, normalisation, image, bind, product with exchange, plots of integrals. (e) The weight map is a bijection onto the nonnegative elements of I →₀ ℝ, with E_w(f) = Finsupp.linearCombination ℝ f w.",
+     "hypotheses": [
+      "I a type (internal for (b)–(d))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/FMeasure.lean (FMeasure, weight, supp, eval_eq, mono_on_strict, eval_comm, cs, count, dirac, bind, map, prod, density, FProb, uniform); RankCircuits/NSA/HMeasure.lean (HFinset, HMeasure, HDist, heval, hsumOn, hsum, SlimSupport, plot_heval, heval_* laws, heval_prod, heval_comm); RankCircuits/NSA/MeasureOps.lean (scale, sum, slim_iff, slim_sum)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "target:0.8",
+      "target:0.9",
+      "target:0.10",
+      "target:0.11",
+      "target:0.12",
+      "target:1.2",
+      "gap:universe-germs-internal-types",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-horizon-testable",
+      "gap:universe-spaces-laws-plots",
+      "gap:universe-legality-internal",
+      "gap:universe-closure-rules",
+      "gap:universe-packing-selection",
+      "mathlib:Finsupp",
+      "mathlib:Finsupp.linearCombination",
+      "mathlib:Finsupp.single",
+      "mathlib:Finsupp.mapDomain",
+      "mathlib:Finset.sum",
+      "mathlib:Finset.sum_comm",
+      "mathlib:Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul"
+     ],
+     "api": [
+      {
+       "name": "weights",
+       "role": "characterisation",
+       "statement": "E ↦ w bijective onto nonnegative finitely supported weights"
+      },
+      {
+       "name": "count",
+       "role": "construction",
+       "statement": "summation over a finite set, mass #s"
+      },
+      {
+       "name": "slim",
+       "role": "definition",
+       "statement": "support testable, equivalently card(supp) ≼_H 1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "weights",
+       "kind": "computation",
+       "statement": "E(f) = 2f(a) + 3f(b): weights 2, 3, mass 5"
+      },
+      {
+       "name": "monotone_needed",
+       "kind": "non-example",
+       "statement": "E(f) = f(a) − f(b) has weight −1"
+      },
+      {
+       "name": "cauchy_schwarz",
+       "kind": "computation",
+       "statement": "count{a,b}, f = 1_a, g = 1_b: 0 ≤ 1"
+      },
+      {
+       "name": "slim",
+       "kind": "non-example",
+       "statement": "count([horizonN²]) slim, count([2^horizonN]) not"
+      }
+     ]
+    },
+    {
+     "id": "4.11",
+     "kind": "definition",
+     "name": "Scale.residueIntegral",
+     "statement": "(a) Moderate mass and its closure (probabilities, Dirac, products, images, bind over testable I). (b) For slim μ: mass·f(i) ≤ ∫f ≤ mass·f(j) on the support, moderateness, and ≤ₐ_s, =ₐ_s preserved when mass ≼_s 1. (c) ∫ᴿf dμ = res ∫g dμ for a chosen legal g with g =ₐ_g val f on the support, else 0; E^R_P. (d) Approximation identities, internal approximations, plots of residue integrals. (e) Laws of ∫ᴿ and E^R: monotone, constants, additive, homogeneous, nonnegative, Cauchy–Schwarz, Dirac, image, bind, product with exchange.",
+     "hypotheses": [
+      "G a scale",
+      "μ an internal finite-support measure (slim, of moderate mass where stated)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/REval.lean (Scale.ModMass, heval_bounds, heval_mod, heval_ale, heval_aeq, reval, rexpect, reval_approx_on, reval_res_on, plot_reval, Legal.approxRes_on, reval_* laws, modMass_bind, reval_prod, reval_comm, rexpect_*)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "target:0.8",
+      "target:0.9",
+      "target:0.10",
+      "target:0.11",
+      "target:0.12",
+      "target:1.1",
+      "target:1.2",
+      "target:2.6",
+      "target:2.7",
+      "target:3.8",
+      "target:4.10",
+      "gap:universe-germs-internal-types",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-horizon-testable",
+      "gap:universe-spaces-laws-plots",
+      "gap:universe-legality-internal",
+      "gap:universe-closure-rules",
+      "gap:universe-packing-selection"
+     ],
+     "api": [
+      {
+       "name": "Scale.reval",
+       "role": "definition",
+       "statement": "residue integral"
+      },
+      {
+       "name": "Scale.rexpect",
+       "role": "definition",
+       "statement": "residue expectation"
+      }
+     ],
+     "tests": [
+      {
+       "name": "mass_condition",
+       "kind": "non-example",
+       "statement": "count([horizonN]), f = 1/H, g = 0: pointwise =ₐ_g but integrals 1 and 0"
+      },
+      {
+       "name": "uniform_expectation",
+       "kind": "computation",
+       "statement": "uniform on [horizonN], E^R of res(i/H) = 1/2"
+      },
+      {
+       "name": "junk",
+       "kind": "degenerate",
+       "statement": "no legal approximation gives ∫ᴿ = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "definition",
+     "name": "Scale.residueSum",
+     "statement": "(a) Small types and light sets with their closure. (b) Σ_s f = ∫ᴿf d count(s), Σ over small I, legality, constants, additivity, homogeneity, monotonicity, approximation, insertion, empty sum, spike, single term bound, strict monotonicity. (c) Reindexing by legal bijections, subtypes, unions, differences, subsets, masks, products and dependent sums; legal maps agree with internal ones on testable subtypes. (d) res(card s) > 0 for nonempty light s, normalisation, uniform expectations, avg with its laws (strict monotonicity for small I, reindexing, products).",
+     "hypotheses": [
+      "G a scale",
+      "s light, I small (testable where stated)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/RSum.lean (Small instances, Light, sumOn, sum, laws); RankCircuits/NSA/RSumMore.lean (filter, ofPred, Legal.extend_on, sumOn_bij … sum_sigma, rexpect_normalize, light_card_pos, small_card_pos, rexpect_uniform, rexpect_unif); RankCircuits/NSA/RAvg.lean (ravg and its laws)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "target:0.8",
+      "target:0.9",
+      "target:0.10",
+      "target:0.11",
+      "target:0.12",
+      "target:1.2",
+      "target:2.6",
+      "target:2.7",
+      "target:4.10",
+      "target:4.11",
+      "gap:universe-germs-internal-types",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-horizon-testable",
+      "gap:universe-spaces-laws-plots",
+      "gap:universe-legality-internal",
+      "gap:universe-closure-rules",
+      "gap:universe-packing-selection",
+      "mathlib:Finset.sum_insert",
+      "mathlib:Finset.sum_bij",
+      "mathlib:Finset.sum_union",
+      "mathlib:Finset.sum_sdiff",
+      "mathlib:Finset.sum_product",
+      "mathlib:Finset.sum_sigma'"
+     ],
+     "api": [
+      {
+       "name": "Scale.Light",
+       "role": "definition",
+       "statement": "card s moderate"
+      },
+      {
+       "name": "Scale.sumOn",
+       "role": "definition",
+       "statement": "residue sum over a light set"
+      },
+      {
+       "name": "ravg",
+       "role": "definition",
+       "statement": "residue average"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sum_five",
+       "kind": "computation",
+       "statement": "Σ over [std 5] of res(i) = ofReal 10"
+      },
+      {
+       "name": "strict_needs_small",
+       "kind": "non-example",
+       "statement": "on [horizonN], avg of the spike is res(1/H) = 0"
+      },
+      {
+       "name": "normalisation_needs_light",
+       "kind": "non-example",
+       "statement": "res(card [horizonN]) = 0, so a quotient by it is 0 under 1/0 = 0 while the uniform residue expectation of 1 is 1"
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "Scale.sum_telescope",
+     "statement": "(a) Σ_j [f(p(j) + j) − f(p(j))] = f(full) − f(empty) for a legal predecessor map p of an internal strict total order on small I. (b) Through F ≤ G with I small at F: val f ≤ₐ_h 0 pointwise gives val Σ f ≤ₐ_h 0. (c) Monotone set functions through F, exactly at F = G. (d) cost_f and the comparisons of μ with μ(empty) + Σ f through F, exact at F = G. (e) Telescoping on [n] for small [n]; ascent and descent for moderate n.",
+     "hypotheses": [
+      "G a scale, F ≤ G a scale, h = v(F)",
+      "I small at G (at F in (b)–(d))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/NSA/IPredTelescope.lean (fullP, emptyP, plus, sum_chain₀, sum_chain, Scale.sum_nonpos_thru, ipred_telescope_thru, ipred_telescope); RankCircuits/NSA/IPredSum.lean (cost, cost_plus, ipred_le/ge/eq_sum_thru, ipred_le/ge/eq_sum); RankCircuits/NSA/Step.lean (Legal.sum_step, Legal.ascend, Legal.descend)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "target:0.8",
+      "target:0.9",
+      "target:0.10",
+      "target:0.11",
+      "target:0.12",
+      "target:1.2",
+      "target:2.6",
+      "target:4.11",
+      "target:4.12",
+      "gap:universe-germs-internal-types",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-horizon-testable",
+      "gap:universe-spaces-laws-plots",
+      "gap:universe-legality-internal",
+      "gap:universe-closure-rules",
+      "gap:universe-packing-selection",
+      "mathlib:WellOrderingRel",
+      "mathlib:Finset.sum_range_sub"
+     ],
+     "api": [
+      {
+       "name": "cost",
+       "role": "definition",
+       "statement": "cost_f(s) = Σ_i (f(i) if i ∈ s, else 0)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_points",
+       "kind": "computation",
+       "statement": "I = [2]: two terms telescope"
+      },
+      {
+       "name": "empty_range",
+       "kind": "degenerate",
+       "statement": "n = 0: 0 = f(0) − f(0)"
+      },
+      {
+       "name": "through_smaller_scale",
+       "kind": "non-example",
+       "statement": "δ = 1/res g > 0 on [std 5]: Σ δ ≤ₐ_2 0 yet Σ δ > 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Fixed scales and internal permutations",
+   "targets": [
+    {
+     "id": "5.14",
+     "kind": "theorem",
+     "name": "collectionScales",
+     "statement": "(a) Exponential gaps: 1 ≺_x exp x for infinite x > 0; 1 ≺_(exp x) exp y if 2 ≤ exp x, y > 0, x ≺ y; 1/2 ≤ log 2 ≤ 1. (b) Qbits_i = 2^(idx^(i+1)), Q_i = 2^(Qbits_i): logarithms, gaps, monotonicity, divisibility. (c) L = exp(c·log Q_K): horizonN = ⌈exp L⌉, exp L ≤ H ≤ exp L + 1, 1 ≺_(Q_i) L for i < K, every Q_i below the horizon, QS_i strictly increasing. (d) Slack_i = 2^⌊Qbits_K/idx^i⌋ and Cloud_i = exp(Slack_i) with their gaps; Cloud_i below the horizon for i > 0. (e) Ej_j = 2^(Qbits_K^(j+1)) with its gaps, below Q_(K+1). (f) Internal bijections and the group of internal permutations, internally finite for internally finite types.",
+     "hypotheses": [
+      "K = 510000000, c = 57/100000",
+      "i, j, n standard naturals",
+      "A, B internal types"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/ScaleSeq.lean (Qbits, Q, hexp_fast, hexp_gap, hlog_two, Q_gap, logHorizonCore, horizonN_formula, Q_below, QS, QN_dvd); EllipticRank/Scale.lean (Slack, Q_Slack_gap, Slack_gap, SlackS, Cloud, Q_Cloud_gap, Cloud_below); EllipticRank/ScaleEj.lean (Ejbits, Ej_gap, Ej_trigger, EjS); RankCircuits/HPerm.lean (HEquiv, HPerm, Group HPerm)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "target:0.7",
+      "target:0.8",
+      "target:1.1",
+      "target:1.2",
+      "gap:universe-horizon-count",
+      "gap:universe-germs-internal-types",
+      "gap:universe-transfer-quotation",
+      "gap:universe-internal-maps-index",
+      "gap:universe-hyper-arithmetic",
+      "gap:universe-horizon-testable",
+      "mathlib:Real.pow_div_factorial_le_exp",
+      "mathlib:Real.exp_log",
+      "mathlib:Real.one_sub_inv_le_log_of_pos",
+      "mathlib:Real.log_le_sub_one_of_pos",
+      "mathlib:Equiv",
+      "mathlib:Equiv.Perm",
+      "mathlib:Equiv.finite_left"
+     ],
+     "api": [
+      {
+       "name": "QS",
+       "role": "definition",
+       "statement": "the scale of Q_i"
+      },
+      {
+       "name": "SlackS",
+       "role": "definition",
+       "statement": "the scale of Slack_i"
+      },
+      {
+       "name": "EjS",
+       "role": "definition",
+       "statement": "the scale of Ej_j"
+      },
+      {
+       "name": "HPerm",
+       "role": "definition",
+       "statement": "internal permutations, a group"
+      }
+     ],
+     "tests": [
+      {
+       "name": "horizon_formula",
+       "kind": "computation",
+       "statement": "the inner power of horizonCount at idx is Q_K"
+      },
+      {
+       "name": "i_lt_K",
+       "kind": "non-example",
+       "statement": "1 ≺_(Q_K) L fails since L = Q_K^c ≤ Q_K"
+      },
+      {
+       "name": "cloud_zero",
+       "kind": "non-example",
+       "statement": "Cloud_0 = exp(Q_K) > H"
+      },
+      {
+       "name": "two_term_gap",
+       "kind": "computation",
+       "statement": "1 ≺_(Q_0) Q_1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ValuationsOfOrderedFields",
+   "sections": [
+    "§2.1",
+    "§2.3",
+    "§3.3",
+    "§4.1",
+    "§4.2"
+   ],
+   "what": "convex rings; the comparison relations and the ring P_g at a scale with maximal ideal m_g; fields of representatives with the retraction ρ; growth classes and the identification of the collection's scales; property (S) and density of growth classes"
+  },
+  {
+   "roadmap": "RealRootCountingAndIsolation",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "real closed iff the intermediate value property for polynomials"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "what": "orders of magnitude, scales, R_G, small types, residue sums and telescoping"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "what": "scales, R_G and res, lifts, extrema and selections, meshes, internal measures, residue integrals and sums"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "what": "scales and density, R_G, the legal calculus, extrema, meshes, measures, residue integrals and sums"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "what": "all five layers, including the fixed scales"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "what": "orders of magnitude, scales, R_G, small types, residue sums and telescoping (with its Parts II–V)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "what": "scales, R_G, residue sums, fixed scales (with its Parts)"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "what": "scales, R_G, extrema, residue sums and telescoping"
+  },
+  {
+   "roadmap": "SimultaneousNearMinimizers",
+   "what": "1.1(a), 1.2(a), 4.10(a)"
+  },
+  {
+   "roadmap": "ObstructionToMixing",
+   "what": "scales, R_G, extrema, residue sums, telescoping, fixed scales (with its Parts)"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "scales, R_G, the legal calculus, residue sums, fixed scales (with its Parts)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "all layers (with its Parts II–IV)"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "what": "scales, R_G, extrema, residue sums, telescoping, fixed scales (with its Parts)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "scales, R_G, extrema, residue sums, telescoping, fixed scales (with its Parts II–VIII)"
+  },
+  {
+   "roadmap": "InternalWeakCurves",
+   "what": "scales, R_G, residue integrals and sums (with its Part II)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "universe-horizon-count",
+   "title": "The horizon count",
+   "neededBy": [
+    "5.14",
+    "0.8"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 3. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.3, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "horizonCount(n) = ⌈exp(exp((57/100000)·log 2^(2^(n^510000001))))⌉ is a positive natural number.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.3)"
+  },
+  {
+   "slug": "universe-germs-internal-types",
+   "title": "Germs of bounded support; internal types",
+   "neededBy": [
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "5.14",
+    "0.5",
+    "0.6",
+    "0.7",
+    "0.11",
+    "0.12",
+    "0.13"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 4. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.4, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "The universe of germs of bounded support over the collection's index set, with standard and internal types and representation at stages.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.4)"
+  },
+  {
+   "slug": "universe-transfer-quotation",
+   "title": "Transfer and the quotation",
+   "neededBy": [
+    "1.2",
+    "1.4",
+    "2.5",
+    "3.8",
+    "3.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "5.14",
+    "0.6",
+    "0.7",
+    "0.8",
+    "0.10",
+    "0.11",
+    "0.12",
+    "0.13"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 5. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.5, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "Transfer (Łoś's rules along base_j) and the quotation ★ for the universe of 0.4.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.5)"
+  },
+  {
+   "slug": "universe-internal-maps-index",
+   "title": "Internal maps, predicates, finiteness and the index",
+   "neededBy": [
+    "1.2",
+    "1.4",
+    "2.5",
+    "2.7",
+    "3.8",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "5.14",
+    "0.7",
+    "0.8",
+    "0.9",
+    "0.10",
+    "0.11",
+    "0.12",
+    "0.13"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 6. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.6, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "Internal maps, pairs, predicates and subtypes, internal finiteness and cardinality, [n], boxes, and the infinite hypernatural idx.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.6)"
+  },
+  {
+   "slug": "universe-hyper-arithmetic",
+   "title": "Hyper arithmetic",
+   "neededBy": [
+    "1.2",
+    "1.4",
+    "2.5",
+    "2.6",
+    "3.9",
+    "5.14",
+    "0.8",
+    "0.11",
+    "0.13"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 7. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.7, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "ℝˢ is a linearly ordered field with std an injective ordered ring map, internal casts, and the internal √, ⌊·⌋, ⌈·⌉, exp and log.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.7)"
+  },
+  {
+   "slug": "universe-horizon-testable",
+   "title": "The horizon and testable types",
+   "neededBy": [
+    "1.2",
+    "2.7",
+    "3.8",
+    "3.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "5.14",
+    "0.9",
+    "0.10",
+    "0.12",
+    "0.13"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 8. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.8, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "horizonN, testable types and probes with their closure and the retract onto a probe.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.8)"
+  },
+  {
+   "slug": "universe-spaces-laws-plots",
+   "title": "Spaces, laws, plots and legal elements",
+   "neededBy": [
+    "2.7",
+    "3.8",
+    "3.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "0.10",
+    "0.11",
+    "0.12",
+    "0.13"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 9. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.9, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "Spaces, laws, plots and legality, with their constructions (presented laws, witness space) and calculus.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.9)"
+  },
+  {
+   "slug": "universe-legality-internal",
+   "title": "Legality on internal types",
+   "neededBy": [
+    "2.7",
+    "3.8",
+    "3.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "0.11",
+    "0.12",
+    "0.13"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 10. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.10, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "On internal types, plots are internal families, and on testable types legal functions and predicates are internal.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.10)"
+  },
+  {
+   "slug": "universe-closure-rules",
+   "title": "Closure rules of legality",
+   "neededBy": [
+    "2.7",
+    "3.8",
+    "3.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "0.12",
+    "0.13"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 11. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.11, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "The closure rules of legality: the quotation, logic and data preserve plots.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.11)"
+  },
+  {
+   "slug": "universe-packing-selection",
+   "title": "Packing, sections, presented families and selection",
+   "neededBy": [
+    "2.7",
+    "3.8",
+    "3.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "0.13"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 12. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.12, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "Packing of maps, quantifiers over testable types, internal sections, presented families and selection.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.12)"
+  },
+  {
+   "slug": "universe-countable-saturation",
+   "title": "Countable saturation, overspill and extension of sequences",
+   "neededBy": [
+    "1.2",
+    "1.4",
+    "3.8",
+    "3.9"
+   ],
+   "detail": "Belongs in HyperfiniteLengthCategories, in the section the family numbers 13. HyperfiniteLengthCategories has no text that a section can cite (a board target with no design, not on main, in no open pull request and not in the merge order), so the statement is stated here as 0.13, with that sentence, and the citations of the filed text follow it here.",
+   "needs": "Extension of sequences, std n < idx ≤ horizonN, overspill for legal predicates, initial segments of ℕˢ, and countable saturation for internal and legal predicates.",
+   "supplier": "HyperfiniteLengthCategoriesPartII",
+   "section": "Layer 0: the collection's universe (0.13)"
+  }
+ ]
+}
