@@ -257765,10 +257765,26 @@
    "reported": "2026-12-25",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45177#issuecomment-8065871871"
+  },
+  {
+   "kind": "misprint",
+   "source": "Tao10",
+   "locator": "(12), p. 4",
+   "says": "the name of the distance defined there is spelt with the letters s and z transposed",
+   "should": "\"Ruzsa\", as in its Theorem 1.10",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "job": "RT-SimultaneousFeasibilityOfPrices~2b",
+   "board_pr": 45183,
+   "head": "58e6dcc",
+   "reported": "2026-12-25",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45183#issuecomment-8066332503"
   }
  ],
- "scanned_to": "2026-12-25T12:19:12Z",
- "updated": "2026-12-25T12:27:39Z",
+ "scanned_to": "2026-12-25T12:36:40Z",
+ "updated": "2026-12-25T12:48:09Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
