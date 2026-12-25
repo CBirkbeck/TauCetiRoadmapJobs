@@ -1,0 +1,1348 @@
+{
+ "roadmap": "RestrictionSpacesOfStations",
+ "title": "restriction spaces of stations",
+ "parent": null,
+ "summary": "Part I of the family RestrictionSpacesOfStations, which serves, through RestrictionSpacesOfStationsPartII–PartVI and the family's headline on fair boats, the source collection's assemblies of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. It states row heights and clearing prices of matrices over number fields, guards and rounding, kits, station fields, slots and station parameters; rolling actions and free bars on length categories; radial and sized views and lucid objects; gaps, kernels and the regularised height of decks under a flow; and gauges with reductions at labels and the grading on pairs.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "numbers, fields and parameters",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.rowHt",
+     "statement": "logHouse(x) = log max(1, H(x)) with H Mathlib's house, and rowHt(A) = log max(1, N(A)) with N(A) the largest row sum Σ_j |σ(A_ij)| over σ : K → ℂ and rows i (0 without rows). (a) both are ≥ 0; logHouse(x) ≤ r iff r ≥ 0 and all |σx| ≤ e^r; rowHt(A) ≤ r iff r ≥ 0 and every row of every σ(A) has ℓ¹ norm ≤ e^r; logHouse(0) = logHouse(1) = 0; logHouse(xy) ≤ logHouse x + logHouse y. (b) rowHt(AB) ≤ rowHt A + rowHt B; rowHt(0) = rowHt(1) = 0; rowHt(−A) = rowHt A; rowHt(A + B) ≤ max(rowHt A, rowHt B) + 1; rowHt(xA) ≤ logHouse x + rowHt A; integral matrices contain 0, 1 and are closed under +, −, products and integral scalars.",
+     "hypotheses": [
+      "K a number field",
+      "matrices with finite index sets"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Square/RowHt.lean (logMax, house, Integral, rowHt, rowHt_mul, rowHt_add, rowHt_smul)"
+     },
+     "prerequisites": [
+      "mathlib:NumberField.house",
+      "mathlib:NumberField.house_mul_le",
+      "mathlib:Matrix.linfty_opNorm_def",
+      "mathlib:Matrix.linfty_opNNNorm_mul",
+      "target:1.1c",
+      "gap:row-sum-size-over-number-field"
+     ],
+     "api": [
+      {
+       "name": "logHouse",
+       "role": "definition",
+       "statement": "log⁺ of Mathlib's house"
+      },
+      {
+       "name": "rowHt_le_iff",
+       "role": "characterisation",
+       "statement": "rowHt A ≤ r ↔ 0 ≤ r ∧ every row of every σ(A) has ℓ¹ norm ≤ e^r"
+      },
+      {
+       "name": "rowHt_mul",
+       "role": "law",
+       "statement": "rowHt(AB) ≤ rowHt A + rowHt B"
+      },
+      {
+       "name": "rowHt_add",
+       "role": "law",
+       "statement": "rowHt(A + B) ≤ max(rowHt A, rowHt B) + 1"
+      },
+      {
+       "name": "rowHt_smul",
+       "role": "law",
+       "statement": "rowHt(xA) ≤ logHouse x + rowHt A"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rowHt_row_not_entry",
+       "kind": "non-example",
+       "statement": "Over ℚ(i), rowHt(1, i) = log 2, while an entrywise size gives 0"
+      },
+      {
+       "name": "rowHt_add_constant_needed",
+       "kind": "non-example",
+       "statement": "rowHt((1) + (1)) = log 2 > 0 = max of the rowHt: the +1 is needed"
+      },
+      {
+       "name": "rowHt_smul_sharp",
+       "kind": "computation",
+       "statement": "rowHt(2·(1)) = log 2 = logHouse 2 + rowHt (1) over ℚ"
+      },
+      {
+       "name": "rowHt_no_rows",
+       "kind": "degenerate",
+       "statement": "a matrix with no rows has rowHt 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStations.rowSumSize_laws",
+     "statement": "The classical half of 1.1: N(A) ≥ 0, N(AB) ≤ N(A)N(B), N(A + B) ≤ N(A) + N(B), N(xA) ≤ H(x)N(A), N(−A) = N(A), N(0) = 0, N(1) = 1 on a nonempty index set, and N of the 1 × 1 matrix (x) is H(x).",
+     "hypotheses": [
+      "K a number field",
+      "finite index sets"
+     ],
+     "prerequisites": [
+      "mathlib:Matrix.linfty_opNorm_def",
+      "mathlib:Matrix.linfty_opNNNorm_mul",
+      "mathlib:NumberField.house",
+      "gap:row-sum-size-over-number-field"
+     ],
+     "api": [
+      {
+       "name": "rowSumSize",
+       "role": "definition",
+       "statement": "N(A) = max over σ ∈ Arch K of the ℓ^∞ operator norm of σ(A)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rowSumSize_one_by_one",
+       "kind": "compatibility",
+       "statement": "N((x)) = H(x), Mathlib's house"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.commonPrice",
+     "statement": "b clears A at r if b ≠ 0 is an algebraic integer, bA is integral, logHouse b ≤ r and rowHt(bA) ≤ r; commonPrice of a family is the sInf of the r at which one b clears all members; rowPrice(A) is the commonPrice of {A}. (b) clearing gives r ≥ 0 and is monotone in r; for α nonempty commonPrice ≤ r when one b clears all at r; integral A is cleared by 1 at rowHt A, so rowPrice A ≤ rowHt A; ab clears AB at r + s and A + B at r + s + 1; b clears −B at s. (c) for α finite nonempty: a common clearer exists, commonPrice ≥ 0, commonPrice < r gives a clearer at r, commonPrice(A + B) ≤ cP A + cP B + 1, commonPrice(−A) = cP A, commonPrice(AB) ≤ cP A + cP B; a constant family over a nonempty type has the rowPrice of its member; rowPrice(0) = rowPrice(1) = 0 and the rowPrice laws.",
+     "hypotheses": [
+      "K a number field",
+      "for (c): the index type finite and nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Square/RowPrice.lean (Clear, commonPrice, rowPrice, Clear.mul, Clear.add, commonClear_nonempty, commonPrice_add, commonPrice_mul, commonPrice_const)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:IsLocalization.exist_integer_multiples_of_finite",
+      "mathlib:Real.sInf_of_not_bddBelow"
+     ],
+     "api": [
+      {
+       "name": "Clears",
+       "role": "definition",
+       "statement": "the five conditions of clearing"
+      },
+      {
+       "name": "Clears.mono",
+       "role": "law",
+       "statement": "clearing at r gives clearing at s ≥ r"
+      },
+      {
+       "name": "Clears.mul",
+       "role": "law",
+       "statement": "ab clears AB at r + s"
+      },
+      {
+       "name": "Clears.add",
+       "role": "law",
+       "statement": "ab clears A + B at r + s + 1"
+      },
+      {
+       "name": "commonPrice_exists",
+       "role": "existence",
+       "statement": "finite nonempty families have a common clearer"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rowPrice_needs_integral",
+       "kind": "non-example",
+       "statement": "over ℚ, rowPrice((1/2)) = log 2 > 0 = rowHt((1/2))"
+      },
+      {
+       "name": "commonPrice_empty",
+       "kind": "degenerate",
+       "statement": "the empty family has commonPrice 0 by sInf of an unbounded set"
+      },
+      {
+       "name": "rowPrice_one",
+       "kind": "computation",
+       "statement": "rowPrice((1)) = 0, attained by b = 1"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.Guarded",
+     "statement": "weight(a) = 0 for a = 0 and max(1, ‖a‖) otherwise; A is u-guarded if every row has Σ_j weight(A_ij) ≤ e^u. (a) weight laws (≥ 0, ≥ ‖a‖, ≥ 1 off 0, subadditive, submultiplicative). (b) the guard calculus (monotone in u, 0, −A, A ± B at max(u, v) + 1, AC at u + v, row and entry bounds and support count, dense matrices, masks, diagonals, identity and powers when ‖1‖ = 1, rows through injections). (c) rounding ⌊dA⌉ = (round(d·A_ij)) of real square matrices: ⌊dM⌉ = dM for integer M, ⌊dA⌉ = 0 when all d|A_ij| < 1/2, and for d ≥ 1 the guards u, log d + u, log d + u + 1, max(u, v) + 2, log d + u + v + 3 of dA − ⌊dA⌉, dA, ⌊dA⌉, ⌊d(A+B)⌉ − ⌊dA⌉ − ⌊dB⌉, ⌊dA⌉⌊dB⌉ − d⌊d(AB)⌉; the box bound |(Mx)_i| ≤ e^(u+v).",
+     "hypotheses": [
+      "R a normed ring",
+      "finite column sets",
+      "for (c): real square matrices over a finite index set, d ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Glaze/Guard.lean (weight, Guard and its lemmas); RC/Glaze/Trim.lean (trim, err, err_add, Guard.err_mul, Guard.box)"
+     },
+     "prerequisites": [
+      "mathlib:round",
+      "mathlib:abs_sub_round",
+      "mathlib:round_eq_zero_iff"
+     ],
+     "api": [
+      {
+       "name": "weight",
+       "role": "definition",
+       "statement": "0 at 0, max(1, ‖a‖) elsewhere"
+      },
+      {
+       "name": "Guarded.mul",
+       "role": "law",
+       "statement": "AC is (u + v)-guarded"
+      },
+      {
+       "name": "roundMat",
+       "role": "definition",
+       "statement": "entrywise round(d·A_ij)"
+      },
+      {
+       "name": "roundMat_err_guarded",
+       "role": "law",
+       "statement": "dA − ⌊dA⌉ is u-guarded"
+      }
+     ],
+     "tests": [
+      {
+       "name": "guard_counts_supports",
+       "kind": "non-example",
+       "statement": "the row (1/n, …, 1/n) has ℓ¹ norm 1 and weight sum n: (log n)-guarded, not 0-guarded"
+      },
+      {
+       "name": "rounding_not_additive",
+       "kind": "computation",
+       "statement": "⌊1⌉ − ⌊1/2⌉ − ⌊1/2⌉ = −1, within the guard e^2"
+      },
+      {
+       "name": "negative_guard",
+       "kind": "degenerate",
+       "statement": "for u < 0 a u-guarded matrix is 0"
+      },
+      {
+       "name": "round_halves_up",
+       "kind": "computation",
+       "statement": "⌊1/2⌉ = 1 and ⌊−1/2⌉ = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.Kit",
+     "statement": "A kit of K: a ℤ-basis (b_τ) of O_K indexed by Arch K, H = (har_σ(b_τ)), H′ with H′H = 1, cost ≥ 0 bounding all |H_στ|, |H′_στ| by e^cost; scaleCost(K) = 2 + log n_K + R_K; Calibrates: ∃ d ∈ ℕ, every Galois number field has a kit of cost ≤ scaleCost^d. (a) HH′ = 1; |σ(b_τ)| ≤ e^cost; Hc = (har_σ x) and H′(har x) = c; the four coordinate bounds with n_K e^cost (and 2B for the bound from |σx| ≤ B).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Square/Kit.lean (scaleCost, harMat, Kit, Calibrates, mul_inv, arch_bound, har_size, arch_size, coord_size, repr_size)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4b",
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "mathlib:NumberField.Embeddings.card",
+      "gap:coordinates-against-conjugates"
+     ],
+     "api": [
+      {
+       "name": "Kit.harMat",
+       "role": "definition",
+       "statement": "the Hartley matrix of the basis"
+      },
+      {
+       "name": "Kit.mul_inv",
+       "role": "law",
+       "statement": "HH′ = 1"
+      },
+      {
+       "name": "scaleCost",
+       "role": "definition",
+       "statement": "2 + log n_K + R_K"
+      },
+      {
+       "name": "Calibrates",
+       "role": "definition",
+       "statement": "∃ d, ∀ Galois K, ∃ kit of cost ≤ scaleCost K ^ d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "kit_rat",
+       "kind": "computation",
+       "statement": "the kit of ℚ: b = (1), H = H′ = (1), cost 0; scaleCost ℚ = 2"
+      },
+      {
+       "name": "kit_gaussian",
+       "kind": "computation",
+       "statement": "ℚ(i): H = [[1,1],[1,−1]], H′ = H/2, cost 0; scaleCost = 2 + 2 log 2"
+      },
+      {
+       "name": "har_exceeds_abs",
+       "kind": "non-example",
+       "statement": "x = 1 + i: har_id(x) = 2 > √2 = |σx|, so the factor 2 is needed"
+      }
+     ]
+    },
+    {
+     "id": "1.4b",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStations.coord_le_conj",
+     "statement": "The classical half of 1.4: for a ℚ-basis ω of a number field K of degree d and Ω = (σ_i(ω_j)), Ω is invertible and max_i|σ_i x| ≤ ‖Ω‖_∞ max_j|c_j|, max_j|c_j| ≤ ‖Ω⁻¹‖_∞ max_i|σ_i x|; the same for any ℝ-linear isomorphism φ : K ⊗ ℝ → ℝ^d with Φ = (φ_i(ω_j)); coordinates of Ax bounded by ‖Ω⁻¹‖_∞‖Ω‖_∞N(A)C; the regular representation R : K → M_d(ℚ) is an injective ℚ-algebra map with |R(a)_jk| ≤ ‖Ω⁻¹‖_∞‖Ω‖_∞ max_i|σ_i a|, integral exactly when aΛ ⊆ Λ, restricting to O → M_d(ℤ) for a ℤ-basis of an order O.",
+     "hypotheses": [
+      "K a number field",
+      "ω a ℚ-basis of K"
+     ],
+     "prerequisites": [
+      "target:1.1c",
+      "mathlib:Algebra.discr_not_zero_of_basis",
+      "mathlib:Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
+      "mathlib:Algebra.leftMulMatrix",
+      "mathlib:Algebra.leftMulMatrix_injective",
+      "mathlib:Matrix.linfty_opNorm_mulVec",
+      "gap:coordinates-against-conjugates"
+     ],
+     "api": [
+      {
+       "name": "embeddingMatrix_invertible",
+       "role": "law",
+       "statement": "Ω is invertible for every ℚ-basis"
+      }
+     ],
+     "tests": [
+      {
+       "name": "regular_rep_gaussian",
+       "kind": "computation",
+       "statement": "in the basis (1, i) of ℚ(i), R(i) = [[0, −1],[1, 0]], with ‖Ω‖_∞ = 2 and |R(i)_jk| ≤ 1"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.StationField",
+     "statement": "A station field is a Galois number field; an internal station field carries by ★ its field, integers, matrices on internal types, Galois group, Arch and p-adic embeddings (hyperfinite), the operations, home = ★logHouse, ht = ★rowHt, price = ★rowPrice, total = ★commonPrice, Full, kits, kitCost, dg = ★n_K, rd = ★R_K and Ram. (a) price ≥ 0, price(AB) ≤ price A + price B, kitCost ≥ 0, dg ≥ 1, rd ≥ 0. (b) an internal prime p has 2 ≤ num p, 1/2 ≤ log p ≤ num p, log p > 0.",
+     "hypotheses": [
+      "k an internal station field",
+      "p an internal prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Square/Fields.lean (StationField, home, ht, price, total, Full, price_nonneg, price_mul); RC/Square/HPrime.lean (HPrime, num, log, log_bounds); RC/Square/Station.lean (kits, kitCost, dg, rd, Ram)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "mathlib:Real.log_two_gt_d9",
+      "mathlib:Real.log_le_self"
+     ],
+     "api": [
+      {
+       "name": "StationField.price",
+       "role": "definition",
+       "statement": "★ of rowPrice"
+      },
+      {
+       "name": "HPrime.log",
+       "role": "definition",
+       "statement": "hlog of the value"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gaussian_station",
+       "kind": "computation",
+       "statement": "for ★ℚ(i): dg = 2, rd = log 2, Ram(p) iff p = 2"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.Slot",
+     "statement": "Stamps (a band with b ≤ 2a and thickness t > 0, order ⌈nt⌉, order relation) and slots (internal stamps) with ℓ = hlog(b/a), μ = tℓ, ν = t(1/a − 1/b), self = tν hlog(2/ℓ), apart, Mod_g, Good_g; cells, clip, μ_s, ν_s and the restriction s|(l, r). (b) 0 < ℓ < 1, μ, ν > 0, μ/b ≤ ν ≤ μ/a, tν/2 ≤ self ≤ 2t²/a, nt ≤ m(n) < nt + 1. (c) the cell laws of μ_s, ν_s. (d) the restriction keeps t, lies below s, has fine length μ_s(l, r) and slope ν_s(l, r), and is moderate when s is.",
+     "hypotheses": [
+      "0 < a < b ≤ 2a",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Square/Stamp.lean (Stamp, Slot, ell, mu, nu, self, nu_bounds, self_bounds, m_bounds); RC/Lens/Cell.lean (Cell, clip, muOn, nuOn, muOn_add, Cell.ratio, trim, Mod.trim)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "mathlib:Real.one_sub_inv_le_log_of_pos",
+      "mathlib:Real.log_le_sub_one_of_pos",
+      "mathlib:Nat.ceil"
+     ],
+     "api": [
+      {
+       "name": "Slot.mu",
+       "role": "definition",
+       "statement": "fine length tℓ"
+      },
+      {
+       "name": "Slot.nu",
+       "role": "definition",
+       "statement": "slope t(1/a − 1/b)"
+      },
+      {
+       "name": "Slot.muOn",
+       "role": "definition",
+       "statement": "clipped fine length of a pair"
+      },
+      {
+       "name": "Slot.restrict",
+       "role": "definition",
+       "statement": "the slot on a cell"
+      }
+     ],
+     "tests": [
+      {
+       "name": "stamp_computed",
+       "kind": "computation",
+       "statement": "a = 1, b = 2, t = 1: ℓ = μ = log 2, ν = 1/2, self ≈ 0.5298"
+      },
+      {
+       "name": "band_cap",
+       "kind": "non-example",
+       "statement": "(1, 3) is not a stamp; log 3 > 1"
+      },
+      {
+       "name": "slope_sign",
+       "kind": "non-example",
+       "statement": "t(1/r − 1/l) < 0 would break μ_s ≤ rν_s"
+      },
+      {
+       "name": "clip_outside",
+       "kind": "computation",
+       "statement": "μ_s(0, 3) = log 2 = μ for s = ((1, 2), 1)"
+      },
+      {
+       "name": "order_rounds_up",
+       "kind": "computation",
+       "statement": "⌈3·(1/2)⌉ = 2"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.StationParams",
+     "statement": "(a) roofs over G (⊥ < r < h < G, bar > 0 moderate at r, primes light at r, pays ⊆ primes), with 1 ≺ v(r), 1 ≺_v(r) v(h), 1 ≺_v(h) v(G) and the lightness of primes and pays at r and G. (b) ambient data (internally totally complex internal station field with an internal kit; 1 ≤ K0 ≼ 1). (c) settings, with u < r, n > 0, |L|ₕ ≥ 1 and the roof (h, r, bar, primes, primes). (d) fits, station parameters, mat, ent(z) = dg·|L|ₕ·n, area(z) = ent(z)·n.",
+     "hypotheses": [
+      "scales ⊥ < u, r < h < G ≤ sharp as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Square/Roof.lean (Roof, gaps_r, gaps_h, primes_light, pays_light); RC/Square/Station.lean (Ambient, Settings, roof, n_pos, Fits, Params, ent, area)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:1.6",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [
+      {
+       "name": "Settings.u_lt_r",
+       "role": "law",
+       "statement": "u < r"
+      },
+      {
+       "name": "Settings.roof",
+       "role": "construction",
+       "statement": "the roof (h, r, bar, primes, primes)"
+      },
+      {
+       "name": "StationParams.ent",
+       "role": "definition",
+       "statement": "dg·|L|ₕ·n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "u_lt_r_forced",
+       "kind": "non-example",
+       "statement": "r ≤ u would make bar moderate at u, against 1 ≺_v(u) bar"
+      },
+      {
+       "name": "ent_area",
+       "kind": "computation",
+       "statement": "dg = 2, |L|ₕ = 1, n = N: ent = 2N, area = 2N²"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "rolling actions and free bars",
+   "targets": [
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.RollingAction",
+     "statement": "(a) a rolling action on a length category C at G: maps ρ_t on pins (t ∈ R_G), zones push(U, t) and pull(U, t, V), with ρ_t = id for t ≤ 0, ρ_uρ_t = ρ_(t+u) for t, u ≥ 0, additivity, commutation with arrows, zone stability, the membership laws of push and pull, dim pull(U, t, V) = dim U − leak(push(U, t), V), legality. (b) the action on elements and subobjects, ρ_t(U), ρ_t⁻¹(U), Ker_t, Im_t. (c) the Galois connection and its consequences, the leak identities. (d) Im_t antitone, Ker_t monotone, ρ_tρ_t⁻¹U = Im_t ⊓ U, ρ_t⁻¹ρ_tU = Ker_t ⊔ U, the dimension formulas, dim Ker_t + dim Im_t = dim X. (e) maps commute with rolls.",
+     "hypotheses": [
+      "C a length category at a scale G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Roll.lean (Rolls, roll, rollPre, roll_comm, leak_roll); RC/HX/RollOps.lean (roll_gc, rollKer, rollIm, dim_rollKer_add_rollIm, image_roll, preimage_back)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "mathlib:GaloisConnection"
+     ],
+     "api": [
+      {
+       "name": "RollingAction.roll_gc",
+       "role": "characterisation",
+       "statement": "ρ_t(U) ≤ V ↔ U ≤ ρ_t⁻¹(V)"
+      },
+      {
+       "name": "rollKer",
+       "role": "definition",
+       "statement": "ρ_t⁻¹(0)"
+      },
+      {
+       "name": "rollIm",
+       "role": "definition",
+       "statement": "ρ_t(⊤)"
+      },
+      {
+       "name": "dim_rollKer_add_rollIm",
+       "role": "law",
+       "statement": "dim Ker_t + dim Im_t = dim X"
+      }
+     ],
+     "tests": [
+      {
+       "name": "classical_Zp3",
+       "kind": "computation",
+       "statement": "on ℤ/p³ with ρ_t = p^t: dim Ker_1 = 1, dim Im_1 = 2"
+      },
+      {
+       "name": "zones_stable",
+       "kind": "non-example",
+       "statement": "the shift (x, y) ↦ (0, x) on k² does not preserve the zone k(1, 0)"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.FreeBar",
+     "statement": "depth_U(t) = dim U − dim ρ_t(U) = dim(U ⊓ Ker_t); Free(U, B, m) iff B ≥ 0 and dim ρ_t U = (B − t⁺)⁺m for all t. (a) consequences of freeness (dim U = Bm, depth, ρ_B U = 0, U ⊓ Ker_t = ρ_(B−t)U, rolled bars, Ker_t = Im_(B−t) in free X, U ⊓ Im_t = ρ_t U, leak(U, Im_t)). (b) depth monotone, bounded, depth(0) = 0, shifted depth, concavity on [0, ∞), ratio, images. (c) Nakayama. (d) criteria: linear on [0, B]; the chord; freeness from the reverse inequality, from one time s ∈ (0, B), from U ⊓ Ker_s ≤ ρ_(B−s)U.",
+     "hypotheses": [
+      "a rolling action on C",
+      "U a subobject of an object X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Bar.lean (Sub.depth, Sub.Free, inf_ker, inf_rollIm, leak_rollIm); RC/HX/BarDepth.lean (depth_concave, depth_ratio, eq_bot_of_full_roll, roll_chord, free_of_one, free_of_ker)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:ClassicalArithmeticCompletion §3.4",
+      "roadmap:ClassicalArithmeticCompletion §3.41",
+      "gap:torsion-lengths-type-bm"
+     ],
+     "api": [
+      {
+       "name": "depth",
+       "role": "definition",
+       "statement": "dim U − dim ρ_t(U)"
+      },
+      {
+       "name": "Free",
+       "role": "definition",
+       "statement": "dim ρ_t U = (B − t⁺)⁺m for all t, B ≥ 0"
+      },
+      {
+       "name": "depth_concave",
+       "role": "law",
+       "statement": "concavity on [a, b] ⊆ [0, ∞)"
+      },
+      {
+       "name": "free_of_one",
+       "role": "criterion",
+       "statement": "freeness from one time"
+      }
+     ],
+     "tests": [
+      {
+       "name": "free_Zp3_squared",
+       "kind": "computation",
+       "statement": "(ℤ/p³)² is free (3, 2); depth(1) = 2"
+      },
+      {
+       "name": "needs_rho_B_zero",
+       "kind": "non-example",
+       "statement": "ℤ/p ⊕ ℤ/p⁵: length 6, ℓ(pM) = 4 ≥ 4, not of type (3²)"
+      },
+      {
+       "name": "nakayama_needs_rho_B",
+       "kind": "non-example",
+       "statement": "ℚ_p/ℤ_p = p·(ℚ_p/ℤ_p) ≠ 0"
+      },
+      {
+       "name": "concave_classical",
+       "kind": "computation",
+       "statement": "ℤ/p ⊕ ℤ/p³: depths 0, 2, 3, 4, 4"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStations.FreeBar.exact",
+     "statement": "(a) depth_(fU)(t) = leak(U, ker f ⊔ ρ_tU), dim ρ_t(fU) = leak(ρ_tU, ker f). (b) U ≤ V free (B, m), (B, k) give U ⊓ ρ_t V = ρ_t U. (c) kernel and image freeness, both directions, with masses adding. (d) injective maps, subobjects as objects, quotients: depth_(X/U)(t) = leak(⊤, U ⊔ Im_t), X/U free (B, k − m). (e) masses: Free(U, B, m), dim U = Bk give Free(U, B, k); Free(U, B, dim U/B); summands. (f) truncation: Free(fU, t, m) when U ⊓ ker f = ρ_t U; images in X/Im_t free (t, m).",
+     "hypotheses": [
+      "f : X → Y a map",
+      "U, V subobjects of X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/BarExact.lean (depth_image, Free.inf_roll, free_of_ker_image, Free.image, Free.kernel, Free.quo, free_of_summand, Free.image_prefix)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "projection_kernel",
+       "kind": "computation",
+       "statement": "(x, y) ↦ x on (ℤ/p²)²: image free (2, 1)"
+      },
+      {
+       "name": "kernel_hypothesis_needed",
+       "kind": "non-example",
+       "statement": "multiplication by p on ℤ/p²: kernel and image not free of length 2"
+      },
+      {
+       "name": "mass_B_zero",
+       "kind": "degenerate",
+       "statement": "Free(U, 0, m) for all m when dim U = 0; mass dim U/0 = 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "projectors, radial views and lucid objects",
+   "targets": [
+    {
+     "id": "3.11",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.RadialView",
+     "statement": "(a) projectors p = p∘p and their identities, including leak(pU, U) = dim pU + dim(1 − p)U − dim U. (b) radial views P : ℝˢ → End(X), slices, product views; P radial on [a, b] if legal, P(x)P(y) = P(min(x, y)), P(a) = 0, P(b) = id. (c) the laws of a radial view on [a, b]: projectors, commuting, slice identities, range slice(l, r) = ker P(l) ⊓ range P(r), rank slice = rank P(r) − rank P(l), products.",
+     "hypotheses": [
+      "X an object of a length category at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Lens/Projector.lean (Projector, inf_range, compl, leak); RC/Lens/Radial.lean (RadialView, slice, On, comm, slice_proj, split_left, split_right, range_slice)"
+     },
+     "prerequisites": [
+      "target:3.11d",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "mathlib:IsIdempotentElem.one_sub"
+     ],
+     "api": [
+      {
+       "name": "Projector",
+       "role": "definition",
+       "statement": "p ∘ p = p"
+      },
+      {
+       "name": "RadialView.On",
+       "role": "definition",
+       "statement": "radial on [a, b]"
+      },
+      {
+       "name": "RadialView.slice",
+       "role": "definition",
+       "statement": "P(r) − P(l)"
+      },
+      {
+       "name": "rank_slice",
+       "role": "law",
+       "statement": "rank P(r) − rank P(l)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "diag_view",
+       "kind": "computation",
+       "statement": "diag([x≥1],[x≥2],[x≥3]) on k³: rank slice(1, 2) = 1"
+      },
+      {
+       "name": "min_not_max",
+       "kind": "non-example",
+       "statement": "P(x)P(y) = P(max) with P(a) = 0, P(b) = id forces X = 0"
+      },
+      {
+       "name": "leak_formula",
+       "kind": "computation",
+       "statement": "p = first-coordinate projection, U = k(1, 1): leak(pU, U) = 1"
+      }
+     ]
+    },
+    {
+     "id": "3.11d",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStations.completeOrthogonalIdempotents_of_resolution",
+     "statement": "For a ring R, a linear order T and e : T → R with e_x e_y = e_min(x, y), e_a = 0, e_b = 1: each e_x is idempotent, the e_x commute, e_r − e_l is idempotent for l ≤ r, e_m(e_r − e_l) = e_m − e_l for l ≤ m ≤ r, and for a = x_0 ≤ … ≤ x_n = b the differences e_(x_i) − e_(x_(i−1)) form complete orthogonal idempotents.",
+     "hypotheses": [
+      "R a ring",
+      "T a linear order"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Lens/Radial.lean (comm, prefix_slice, slice_proj, split_left, split_right: the identities for End(X), of which this is the ring form)"
+     },
+     "prerequisites": [
+      "mathlib:CompleteOrthogonalIdempotents",
+      "mathlib:IsIdempotentElem.one_sub"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "resolution_R3",
+       "kind": "computation",
+       "statement": "e_x = ([1≤x],[2≤x],[3≤x]) in ℝ³, points 0 ≤ 1 ≤ 3: differences (1,0,0), (0,1,1)"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.Sized",
+     "statement": "eye(g) = (min(g, G), 1); U ⊆ₐ[g] V iff val leak(U, V) tiny at min(g, G); split subobjects; views sized on (s, k). (a) weakening, dimension comparison, ≡ₐ from one direction and dimensions. (b) split is stable under weakening, ≡ₐ, ⊓, ⊔, intertwined images and preimages, products; for radial views: P(x)(U), slices split, slice(l, r)(U) ⊆ₐ U, approximate additivity of val dim of slices. (c) products of sized views, dim X = k res μ, dim slice(l, r)(U) ≤ k res μ_s(l, r), moderation of val dim U under Mod_g(s).",
+     "hypotheses": [
+      "P a radial view",
+      "s a slot",
+      "k ∈ R_G with k ≥ 0, val k ≼ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Lens/Eye.lean (NSA.Scale.eye, LeAt.approx_dim, LeAt.eq_of_approx_dim); RC/Lens/Split.lean (Split, inf, sup, image, preimage, dim_slice_add); RC/Lens/Sized.lean (Sized, prod, dim, dim_slice_le, dim_mod)"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [
+      {
+       "name": "eye",
+       "role": "definition",
+       "statement": "the precision (min(g, G), 1)"
+      },
+      {
+       "name": "Split",
+       "role": "definition",
+       "statement": "P(x)(U) ⊆ₐ[g] U for all x"
+      },
+      {
+       "name": "Sized",
+       "role": "definition",
+       "statement": "rank slice(l, r) = k·res μ_s(l, r) on cells"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exact_above_scale",
+       "kind": "degenerate",
+       "statement": "for g > G, ⊆ₐ[g] is ≤"
+      },
+      {
+       "name": "sized_nonintegral",
+       "kind": "computation",
+       "statement": "sized on ((1, 2), 1) with k = 1: dim X = res log 2"
+      },
+      {
+       "name": "exact_split_additivity",
+       "kind": "degenerate",
+       "statement": "P(x)U ≤ U for all x gives exact additivity"
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.Whole",
+     "statement": "(a) lucid (den = 0) and whole (lucid, every zone ≤ num) objects; products; dim; raw pins. (b) zones of whole objects as subobjects; byMap(f) for wire arrows, functorial and additive. (c) zone images: composites, identity, products, w(f(U)) = w(U) for a weight w when f has a left inverse arrow, kernels and images of blocks over G-small I.",
+     "hypotheses": [
+      "X, Y objects of a length category at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/Lucid.lean (Lucid, Whole, raw, byMap, byMap_comp); ER/HX/ZoneImage.lean (image_comp, image_prod, IsWeight.image_retract, ker_block, image_block)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [
+      {
+       "name": "Lucid",
+       "role": "definition",
+       "statement": "den = 0"
+      },
+      {
+       "name": "Whole",
+       "role": "definition",
+       "statement": "lucid with every zone below num"
+      },
+      {
+       "name": "byMap",
+       "role": "construction",
+       "statement": "the map of a wire arrow between whole objects"
+      }
+     ],
+     "tests": [
+      {
+       "name": "lucid_not_whole",
+       "kind": "non-example",
+       "statement": "(A, U, 0) with U ≠ ⊤ is lucid and not whole"
+      },
+      {
+       "name": "retraction_needed",
+       "kind": "non-example",
+       "statement": "the zero arrow: dim 0(U) = 0 < dim U"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "gaps, kernels and heights of decks",
+   "targets": [
+    {
+     "id": "4.14",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.gap",
+     "statement": "(a) mass(r), nil, charge_r(x, f) = Σ_v wt(v)(d_v ent map(x, f) − rank(retime(x, 0), v, exact(d_v, f))), kernels of (x, f) (k ≤ x, ent map(k, f) = 0, ent x ≤ ent k + ent map(x, f)), gap_m(x, y) = 2 ent(x + m·y) − ent x − ent y. (b) under the flow laws: mass ≥ 0, charge_nil = 0, charge of mk is a rebate, charge ≥ 0, charges and kernels of blocks, ent k + ent map(x, f) ≤ ent(k + x) when ent map(k, f) = 0, ent k + ent map(x, f) ≤ ent x + δ(x) for kernels. (c) gap_m(x, 0) = ent x, monotone in m, ≥ 0 for m ≥ 1, monotone in y under ≤ with reversed entropy, additive on prod, #I on blocks, invariant under injective maps, gap_m(z, y) ≤ gap_m(x, y) + gap_1(z, flip x). (d) for x full, m ≥ 1: charge_r(x, f) ≤ charge_r(y, f) + mass(r) gap_m(x, y); gap_m(k, l) + gap_m(map(x, f), map(y, f)) ≤ gap_2m(x, y) + 2δ(x) for kernels k, l. (e) a good flow gives kernels.",
+     "hypotheses": [
+      "F a flow",
+      "A, B abelian groups",
+      "f : A → B a homomorphism",
+      "x, y, z decks over A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flow/Rebate.lean (mass, charge, Kernel, gap, charge_nonneg, gap_change, charge_change, gap_grade, exists_kernel)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.2"
+     ],
+     "api": [
+      {
+       "name": "charge",
+       "role": "definition",
+       "statement": "the weighted rebate of a request on a deck"
+      },
+      {
+       "name": "IsKernel",
+       "role": "definition",
+       "statement": "the three kernel conditions"
+      },
+      {
+       "name": "gap",
+       "role": "definition",
+       "statement": "2 ent(x + m·y) − ent x − ent y"
+      },
+      {
+       "name": "exists_kernel",
+       "role": "existence",
+       "statement": "good flows have kernels"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point_decks",
+       "kind": "computation",
+       "statement": "point decks have charge 0, are their own kernels, and have gap 0"
+      },
+      {
+       "name": "gap_m_zero",
+       "kind": "non-example",
+       "statement": "gap_0(point 0, y) = −log 2 for a fresh two-point packet deck y"
+      },
+      {
+       "name": "gap_at_zero",
+       "kind": "computation",
+       "statement": "gap_m(x, 0) = ent x, so charge_r(x, f) ≤ mass(r) ent x for full x"
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.heightB",
+     "statement": "(a) quotes Quote_m(x, h, d) generated by budgets with gap_m(x, y) ≤ d and by division of quotes of blocks; b_m^S(x) = sInf{h + S d}. (b) for m ≥ 1, S ≥ 0 under the flow laws: h, d ≥ 0; quotes pass to injective maps, blocks, products and changes of deck; b ≥ 0, b(x) ≤ h + S gap_m(x, y), b ≤ S ent x, b(map(x, f)) ≤ b(x) for injective f, monotone and concave in S, b(z) ≤ b(x) + S gap_1(z, flip x), b(prod) ≤ sum, b(block(x, I)) = #I b(x). (c) a good flow, m ≥ 1, S ≥ 0, x full, k a kernel of (x, f): b_m^S(k) + b_m^S(map(x, f)) + charge_r(x, f) ≤ b_2m^(S + mass r)(x) + 2S δ(x).",
+     "hypotheses": [
+      "F a flow satisfying the flow laws (good for (c))",
+      "m ≥ 1",
+      "S ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flow/Height.lean (Quote, b, Quote.prod, Quote.change, b_concave, b_change, b_block, b_grade)"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.2"
+     ],
+     "api": [
+      {
+       "name": "Quote",
+       "role": "definition",
+       "statement": "the inductive family of quotes"
+      },
+      {
+       "name": "heightB",
+       "role": "definition",
+       "statement": "b_m^S"
+      },
+      {
+       "name": "heightB_grade",
+       "role": "law",
+       "statement": "the kernel inequality (c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "S_zero",
+       "kind": "degenerate",
+       "statement": "b_m^0 = 0 for every deck"
+      },
+      {
+       "name": "point_height",
+       "kind": "computation",
+       "statement": "b_m^S(point a) = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.Under",
+     "statement": "(a) x under y: support x ⊆ support y and, for every context z and map h, ent push(prod(x, mk(z, 0, id)), h) ≤ ent push(prod(y, mk(z, 0, id)), h); reflexive and transitive. (b) under the flow laws: mk(c, s, f) under mk(c′, s′, g) iff Dom(c, f; c′, g); under gives ≤ and passes to push and map; in a good flow packets and kernels under a deck exist.",
+     "hypotheses": [
+      "F a flow",
+      "x, y decks over A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flow/Marginal.lean (Under, under_mk, Under.le, pack_under, kernel_under)"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1"
+     ],
+     "api": [
+      {
+       "name": "Under",
+       "role": "definition",
+       "statement": "domination as a marginal"
+      }
+     ],
+     "tests": [
+      {
+       "name": "under_stronger_than_le",
+       "kind": "non-example",
+       "statement": "point(5) ≤ x but point(5) is not under the deck of a fresh packet on {0, 1}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "gauges",
+   "targets": [
+    {
+     "id": "5.17",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStations.Gauge",
+     "statement": "(a) reduction data at labels with depth D: cold C and hot H at G with signature sig, a rolling action on H, red_p(U) zones of H, legal, D ≥ 0, free bars of length D and mass dim U on labels, 0 off labels, carried by arrows. (b) a gauge (labels light at G): δ, lip ≥ 0 and a weight ht on cold zones with ht(U) ≤ ht(V) + lip(leak(U, V) + leak(V, U)) and the grading with rebate ht(ker(U, f)) + ht(f(U)) + Σ_(p ∈ labels)(D dim f(U) − dim f(red_p U)) ≤ (1 + δ) ht(U); ht legal.",
+     "hypotheses": [
+      "G a scale",
+      "P an internal type, labels ⊆ P hyperfinite (light at G for gauges)",
+      "D ∈ R_G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/QBar/Base.lean (QBar, QGauge, QGauge.legal_ht)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [
+      {
+       "name": "ReductionData",
+       "role": "definition",
+       "statement": "the structure (a)"
+      },
+      {
+       "name": "Gauge",
+       "role": "definition",
+       "statement": "the structure (b)"
+      },
+      {
+       "name": "Gauge.legal_ht",
+       "role": "law",
+       "statement": "ht is legal"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_gauge",
+       "kind": "degenerate",
+       "statement": "labels = ∅, ρ = id, ht = dim, δ = 0, lip = 1 is a gauge"
+      },
+      {
+       "name": "depth_zero",
+       "kind": "degenerate",
+       "statement": "D = 0 forces red_p = 0 and zero rebates"
+      }
+     ]
+    },
+    {
+     "id": "5.18",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStations.ReductionData.red_laws",
+     "statement": "active(p) = D on labels, 0 off. (a) dim red_p U = active(p) dim U, red_p 0 = 0, f(red_p U) ≤ red_p(fU), monotone, red_p(where(U, f, V)) ≤ where(red_p U, f, red_p V). (b) leak(red_p U, red_p V) ≤ active(p) leak(U, V), leak(f(red_p U), red_p V) ≤ active(p) leak(fU, V). (c) red_p of products and hyperfinite products.",
+     "hypotheses": [
+      "reduction data"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/QBar/Reduction.lean (active, dim_red, image_red_le, red_whereIn_le, leak_red_le, leak_image_red_le, red_prod, red_pi)"
+     },
+     "prerequisites": [
+      "target:2.9",
+      "target:5.17",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [
+      {
+       "name": "active",
+       "role": "definition",
+       "statement": "D on labels, 0 off"
+      }
+     ],
+     "tests": [
+      {
+       "name": "off_labels",
+       "kind": "degenerate",
+       "statement": "active(p) = 0 off the labels"
+      },
+      {
+       "name": "rebate_nonneg",
+       "kind": "computation",
+       "statement": "dim f(red_p U) ≤ D dim f(U): each rebate term ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "5.19",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStations.Gauge.grading_pairs",
+     "statement": "(a) ht(0) = 0, ht ≥ 0, ht(fU) ≤ ht U, ht(U × V) = ht U + ht V, ht(ΠU) = Σ ht(U_i). (b) ht(where(U, f, V)) + ht(f(U) ⊔ V) + Σ_(p ∈ labels)(D leak(fU, V) − leak(f(red_p U), red_p V)) ≤ (1 + δ)(ht U + ht V); the plain form; each rebate term between 0 and (1 + δ)(ht U + ht V); the case f = id. (c) flat zones: ht U = ht V = 0 give ht(where) = ht(f(U) ⊔ V) = 0, leak(f(red_p U), red_p V) = D leak(fU, V), red_p(where) = where(red_p U, f, red_p V), red_p(f(U) ⊔ V) = f(red_p U) ⊔ red_p V, and the case f = id.",
+     "hypotheses": [
+      "q a gauge",
+      "U a zone of A, V a zone of B, f : A → B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/QBar/Rebate.lean (ht_whereIn, ht_whereIn_plain, joint_kernel); ER/QBar/Flat.lean (ht_zero_whereIn, red_whereIn, red_image_sup, red_inf, red_sup)"
+     },
+     "prerequisites": [
+      "target:5.17",
+      "target:5.18",
+      "target:5.19d",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dim_modular",
+       "kind": "computation",
+       "statement": "for w = dim, f = id gives the modular law, an equality"
+      }
+     ]
+    },
+    {
+     "id": "5.19d",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStations.IsWeight.grading_pairs",
+     "statement": "For every weight w of a length category, zones U of A and V of B and an arrow f : A → B: w(where(U, f, V)) + w(f(U) ⊔ V) ≤ w(U) + w(V); in particular w(U ⊓ V) + w(U ⊔ V) ≤ w(U) + w(V).",
+     "hypotheses": [
+      "w a weight of a length category at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/QBar/Rebate.lean (ht_whereIn_plain, stated for the height of a gauge, whose proof uses only the axioms of a weight)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "product_axiom_needed",
+       "kind": "non-example",
+       "statement": "dim² satisfies the grading but not the product axiom, and two lines of a plane give 0 + 4 > 1 + 1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§4.9",
+    "§4.10",
+    "§4.11"
+   ],
+   "what": "internal types, ★, transfer, internal maps and cardinality, hlog, legal families"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.9",
+    "§4.12"
+   ],
+   "what": "growth relations, scales, moderate and tiny, R_G with val and res, small types, maxima on intervals, light sets and residue sums"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.4",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§3.9",
+    "§3.10",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.17"
+   ],
+   "what": "precisions, signatures, length categories, zones, leakage, objects, maps, endomorphism rings, quotients, hyperfinite products, weights"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "Conventions",
+    "§1.7",
+    "§1.8",
+    "§1.10"
+   ],
+   "what": "bands, Arch K, R_K, Hartley coordinates; flows, contexts, Dom, requests, rebates; the flow laws"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "decks, rank, ent, Full, data processing, the Ruzsa inequality, the defect"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartII",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "budgets, the entropy preorder, packets, good flows with packing and grading, blocks and rows"
+  },
+  {
+   "roadmap": "ClassicalArithmeticCompletion",
+   "sections": [
+    "§3.4",
+    "§3.41",
+    "§3.68 (added)"
+   ],
+   "what": "the structure theorem over a PID, uniqueness of invariant factors, and the added torsion lengths of modules of type (B^m)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "what": "station plates, the nine pages, the gauge law and the air page; every layer"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "what": "consequences of the pages and rebasing"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIV",
+   "what": "lattices in a prism ring"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartV",
+   "what": "lands, volumes and berths"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartVI",
+   "what": "colours, drawing and the pages on a fair boat; the family's headline"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "what": "rolling actions (2.8(a)) and gauges (5.17), also in Parts II, IV and V"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "Layers 1, 3, 4, 5 and 1.4(b), also in Parts II–V"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "gauges (5.17(b)); Part III uses whole objects (3.13(b))"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "station parameters, rolls, free bars, views, gauges, Calibrates, the classical half of 2.9; Parts I–VIII"
+  },
+  {
+   "roadmap": "InternalWeakCurves",
+   "what": "roofs, settings, rolls, free bars, reduction operations and heights of a gauge; Parts I–II"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "row-sum-size-over-number-field",
+   "title": "The row-sum size of a matrix over a number field",
+   "neededBy": [
+    "1.1",
+    "1.1c"
+   ],
+   "detail": "N(A) = max over σ : K → ℂ and rows of Σ_j |σ(A_ij)|, with N(AB) ≤ N(A)N(B), N(A + B) ≤ N(A) + N(B), N(xA) ≤ H(x)N(A), N(−A) = N(A), N(0) = 0, N(1) = 1, N((x)) = H(x). The filed text asks it as an addition to the sizes of algebraic numbers of the roadmap on linear forms in logarithms, which this brief forbids as a supplier; by the triage's fallback it is stated here as 1.1(c).",
+   "needs": "A general row-sum size of matrices over a number field with its submultiplicative, subadditive and scalar laws.",
+   "supplier": "RestrictionSpacesOfStations",
+   "section": "1.1(c)"
+  },
+  {
+   "slug": "coordinates-against-conjugates",
+   "title": "Coordinates in a basis against conjugates, and the regular representation",
+   "neededBy": [
+    "1.4",
+    "1.4b"
+   ],
+   "detail": "For every ℚ-basis ω of a number field: invertibility of Ω = (σ_i(ω_j)) and of Φ = (φ_i(ω_j)) for an ℝ-linear isomorphism φ, the two-sided comparison of coordinates and conjugates through ‖Ω‖_∞ and ‖Ω⁻¹‖_∞, the bound for coordinates of Ax, and the size and integrality of the regular representation. The filed text asks it as an addition after the row-sum size; stated here as 1.4(b) by the triage's fallback.",
+   "needs": "The comparison of coordinates in an arbitrary ℚ-basis with the sizes of the conjugates, with explicit constants, and the bounds on the regular representation.",
+   "supplier": "RestrictionSpacesOfStations",
+   "section": "1.4(b)"
+  },
+  {
+   "slug": "torsion-lengths-type-bm",
+   "title": "Torsion lengths and modules of type (B^m) over a principal ideal domain",
+   "neededBy": [
+    "2.9",
+    "2.10"
+   ],
+   "detail": "For a finitely generated module M over a PID with π^n M = 0: d_M(t) = ℓ(M/π^tM) = ℓ(M[π^t]) = λ′_1 + … + λ′_t, concave with d_M(0) = 0; M = πM forces M = 0; M has type (B^m) iff d_M(t) = min(t, B)m, and for B ≥ 2 from π^B M = 0, ℓ(M) = Bm and ℓ(π^s M) ≥ (B − s)m at one 0 < s < B; exactness of types (B^k) under kernels, images, summands and quotients by π^t, through the self-injectivity of R/π^B. Full text in the README's contract for ClassicalArithmeticCompletion.",
+   "needs": "Torsion lengths of finitely generated torsion modules over a PID at a prime and the characterisation and exactness of modules of type (B^m).",
+   "supplier": "ClassicalArithmeticCompletion",
+   "section": "Layer 3: polynomial and matrix arithmetic (new §3.68, after §3.67)"
+  }
+ ]
+}
