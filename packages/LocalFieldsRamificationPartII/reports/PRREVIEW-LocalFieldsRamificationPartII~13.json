@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalFieldsRamificationPartII~13",
+  "head": "9d03372417092899d1c3f614c0287f13a766377d",
+  "pr": 8690,
+  "folder": "LocalFieldsRamificationPartII",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 55 changed lines since 15e52f0; the supplier addition §5.7 (overrings and convex subgroups) and its Lean signature: statement, route, bullets and three Checks computed (trivial valuation, Z_(p), composite on Q_p((t)), non-convex 2Z control), coarsening bullet proved in a scratch Lean file, ADH Lemmas 3.1.4-3.1.5 (p. 98) and §3.4 (p. 134) read in arXiv v7; placement and numbering by the rule; duplication searched in Mathlib, Tau Ceti, main, open heads and board packages (none); seeded sample outside the changed text; worker checks all passed, dependency check 0 problems, section check 0 findings, elaboration sorry-only; four small corrections (lists not extended, chain bullet restates library, description omits the Lean change, inherited supplier gaps in untouched text)",
+  "text": "23fbeb6a332c8690",
+  "supplier_gaps": "add"
+ }
+}
