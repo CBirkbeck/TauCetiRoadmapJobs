@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~36",
+  "head": "0e20112b8345af08e9ce55ffea1588e1caccb232",
+  "pr": 8224,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 3 changed lines since 8fbc132: both small corrections of the previous review repaired (degree of the cone in the route of F.9, computed on Z empty, Z = X and P1 minus two points; supplier-table row for AlgebraicModuliForArithmeticGeometry 4.20, each clause read against that section on main); title and description checked against the head; dependency check 0 problems, section check 0 findings, all worker checks passed, Suggested.lean elaborates with sorry warnings only; one small correction on untouched text (Needs line of F.0.1); fingerprint report not available.",
+  "text": "cdf6f65211e9c750",
+  "supplier_gaps": "add"
+ }
+}
