@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~35",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 38 changed lines since b25317f. Checked: the six new sections 6A.1-6A.6 (statements, Checks recomputed, Needs lines as the goal tools read them), the previous review's C01 (repaired), 6 supplier citations resolved, 3 library declarations at the pin, dependency check and section check (0 problems), elaboration of Suggested.lean (25 sorry warnings only, file equal to main's). No seeded-sample target falls in the changed passages. All automatic checks passed. Fingerprint record kinds not verifiable (no fingerprint report).",
+  "text": "a8b4c1b27720835c",
+  "supplier_gaps": "add"
+ }
+}
