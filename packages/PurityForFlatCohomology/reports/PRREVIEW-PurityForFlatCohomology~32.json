@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~32",
+  "head": "0fcf12c489ea80e8e31376fadf9d2bbe0ee3fd49",
+  "pr": 7897,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 67 changed lines since 53d7dd4. Checked the supplier addition §5.11 (three clauses, routes and four Checks recomputed), its two Lean theorems (elaborated types against the README, one-tactic probes fail), the consumer's citations in ResolutionInPositiveCharacteristicPartV §3.2, duplication against the pinned Mathlib and Tau Ceti and the open heads, and the description. Folder identical to the previously reviewed head 4c4c733. No seeded-sample target lies in the changed passages. Elaboration: exit 0, 17 sorry warnings only. Dependency check 0 problems; section check 0 findings; automatic checks all passed.",
+  "text": "7046037a42219e50",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0fcf12c489ea80e8e31376fadf9d2bbe0ee3fd49",
+   "head": "7146d9aedff25c1f40ba194e616215e91637f88e",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "PurityForFlatCohomology"
+   ],
+   "corrections": true,
+   "onto": "69d23f741605a8dea6ebe0cd29ddc1d964be7810"
+  }
+ }
+}
