@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartII~4",
+  "head": "717f7e578a206c80e63913b578a1b6da0f710466",
+  "pr": 7944,
+  "folder": "NoPatchRuleByDiagonalizationPartII",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 43e69c7; checked the pull request's title and description against the head (two small corrections: the fingerprint-change record the description still asks for is at the head; a second difference from #7229 in PlanarMaps), the PlanarMaps changes outside the new section against the description and against #7229, the 36-entry record file, the dependency check (0 problems), the section check (0 findings), elaboration of both Suggested.lean files (sorry warnings only); D01 stands; three format notes carried.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: once EdgeSeparatorsOfMinorSparseGraphs (#7764) has merged, this pull request is rebased onto main.",
+    "where": "PlanarMaps Layer 1 addition, renumbered 1.9 at the rebase after EdgeSeparatorsOfMinorSparseGraphs merges",
+    "raised": "PRREVIEW-NoPatchRuleByDiagonalizationPartII~3"
+   }
+  ],
+  "text": "9b6c37389eb2fbc2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "717f7e578a206c80e63913b578a1b6da0f710466",
+   "head": "717f7e578a206c80e63913b578a1b6da0f710466",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "9be017973aed7241",
+   "to": "9b6c37389eb2fbc2"
+  }
+ }
+}
