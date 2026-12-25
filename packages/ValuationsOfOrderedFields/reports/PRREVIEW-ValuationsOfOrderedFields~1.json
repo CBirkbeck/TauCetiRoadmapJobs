@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ValuationsOfOrderedFields~1",
+  "head": "9d03372417092899d1c3f614c0287f13a766377d",
+  "pr": 8690,
+  "folder": "ValuationsOfOrderedFields",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1-4.2 checked against ADH arXiv v7 at every locator (printed = file page - 18), plus the supplier additions LocalFieldsRamificationPartII 5.7 and QuadraticFormInvariantsPartII 6.6; ADH venue from arXiv journal-ref. Adversarial table over 11 sections, 8 Lean declarations and 2 supplier units. Automatic checks all passed; depcheck 0 problems, section check 0 findings; Suggested.lean and both supplier Suggested.lean files elaborate with sorry only; one-tactic probes fail on all headlines; downstream probes for Hyperreal elaborate. Filed text: 10 sections, no departures.",
+  "text": "23fbeb6a332c8690",
+  "supplier_gaps": "add"
+ }
+}
