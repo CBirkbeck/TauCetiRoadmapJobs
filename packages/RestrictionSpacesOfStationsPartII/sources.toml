@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 436–442). Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the manifest of RestrictionSpacesOfStations (Part I) on the board. A comparison and locator only, never a route input."
-cited_for = ["Scope", "2", "3", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "18", "19"]
+cited_for = ["1.2", "1.3", "1.6", "2.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "3.16", "4.18", "5.19"]
 
 [[source]]
 id = "OAI26BSD"
@@ -35,7 +35,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 50–54, 58–59, 104, 122–123). Cited by the PDF's own numbers and printed pages; build/main.tex is not cited. Same key and file as in the RestrictionSpacesOfStations (Part I) manifest. A comparison and locator only, never a route input."
-cited_for = ["Scope", "3", "7", "9", "14", "15", "16", "18", "19"]
+cited_for = ["1.3", "2.7", "3.9", "3.14", "3.15", "3.16", "4.18", "5.19"]
 
 [[source]]
 id = "OAI26lib"
@@ -52,4 +52,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Rectangle/Plates.lean; the thirty other restated files were read at the same commit through the same service, and every filed line range encloses the declarations it names. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line. Same key as in the RestrictionSpacesOfStations (Part I) manifest, which is keyed by another file of the same library."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "3.16", "4.17", "4.18", "5.19", "5.20"]
