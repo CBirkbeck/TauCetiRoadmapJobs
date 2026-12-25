@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteJacobiMatricesAndInverseSpectralProblems~2",
+  "head": "f2e015b01301e020510d8c67ae9dd171e3ec743d",
+  "pr": 3349,
+  "folder": "FiniteJacobiMatricesAndInverseSpectralProblems",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "incremental re-review of 74 changed lines since 95d6ac1: scope check made in full (venues of the three sources verified in Crossref records); the six earlier corrections and notes accounted for (one repaired, five carried); every outside Lean declaration the new prior-formalization text names opened in its repository and compared with the README's description (13 of 13 present, no sorry in the 8 files read); supplier citations of the changed sections resolved on main; Suggested.lean unchanged and elaborated (11 sorry warnings only); dependency check 0 problems, section check 0 findings, all automatic checks passed; no change outside the folder; de Boor-Golub still unread (reported to the human reviewers).",
+  "text": "0c86ec3f0b0e03dd",
+  "supplier_gaps": "add"
+ }
+}
