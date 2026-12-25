@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~34",
+  "head": "ad5954df7b13f23e8d93fe0d343c3e134722c4fb",
+  "pr": 7719,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-25",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since f8019b2: both previous findings checked at this head and not repaired (the upward supplier SpectralPointsOfPlacedTensors, absent from main; the unsigned citation in the Dependencies of Layer 8, line 651); the two supplier citations of 8.6 resolved again at the head of the supplier's open pull request; dependency check (1 UPWARD, real), section check (0 findings), elaboration of Suggested.lean (ten sorry warnings only), fingerprint record (kinds right), outside changes (none), pull request text read against the head.",
+  "text": "38addd2039dbf863",
+  "supplier_gaps": "add"
+ }
+}
