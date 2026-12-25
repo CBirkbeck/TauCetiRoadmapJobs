@@ -34,4 +34,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v1; cite the arXiv numbering"
-cited_for = ["LocalFieldsRamificationPartII §5.5 (addition)"]
+cited_for = ["LocalFieldsRamificationPartII Layer 5, section graded rings of valuations (added by this roadmap), clauses (a) and (c)"]

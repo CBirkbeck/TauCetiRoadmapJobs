@@ -1,0 +1,1467 @@
+{
+ "roadmap": "ResolutionInPositiveCharacteristicPartII",
+ "title": "Resolution in positive characteristic, part II: the graded affine theorem from simultaneous refinement and resolving centres",
+ "parent": "ResolutionInPositiveCharacteristic",
+ "summary": "Weights of multigradings, orthogonal tuples and log volume, formal motions and orbit valuations, and the finite frame cover of a valuation family given SR_k, over a field K over k with values in Mathlib's Hyperreal; the shared vocabulary (weights, tropical bound pairs, Cartier frames, marked algebras, centred valuations, tilts, valuation families, finite covers, ideal values) is cited from ResolutionInPositiveCharacteristicPartV. Headlines: SR_k and RC_k imply GAR_k (9.2); given SR_k every marked algebra has a valuation family with a finite cover (8.3); weights of multigradings (2.2). SR_k (6.2) and RC_k (9.1) are named statements, proved in ResolutionInPositiveCharacteristicPartIII and in ResolutionInPositiveCharacteristicPartV §7.4. End goal: DivisorClassesOnSurfacesOverFiniteFields, through ResolutionInPositiveCharacteristic.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Log valuations with hyperreal values",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "LogValuation.eq_of_eqOn_subalgebra",
+     "statement": "For a k-subalgebra A ⊆ K with fraction field K and log valuations v, w of K with values in Γ: (a) v = w on A implies v = w on K; (b) v ≤ 0 on A implies v trivial on k; (c) v ≤ w on A with w trivial on k implies v trivial on k.",
+     "hypotheses": [
+      "A a k-subalgebra of K with fraction field K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LV/Basic.lean: LogValuation; LV/Subalgebra.lean: LeOn"
+     },
+     "prerequisites": [
+      "mathlib:Valuation",
+      "mathlib:IsFractionRing"
+     ],
+     "api": [
+      {
+       "name": "LogValuation.trivial_of_nonpos",
+       "role": "triviality",
+       "statement": "v ≤ 0 on A ⊇ k implies v(c) = 0 for c ∈ k^×."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sign",
+       "kind": "computation",
+       "statement": "−ε·ord_t on k(t) is −ε at t, ε at 1/t, and ≤ 0 on k[t]."
+      },
+      {
+       "name": "kNotInA",
+       "kind": "non-example",
+       "statement": "The p-adic log valuation on ℚ(t) is ≤ 0 on ℤ[t] but v(p) = −1: (b) needs k ⊆ A."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Hyperreal.realizes_countable_cut",
+     "statement": "(a) The ordered additive group of 𝕍 = Mathlib Hyperreal is the ultrapower of ℝ along hyperfilter ℕ and is ℵ₁-saturated; (b) for countable L < U in 𝕍 some a has L < a < U; (c) every countable linearly ordered abelian group embeds in 𝕍 by an injective order-preserving homomorphism with infinitesimal values.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "VF/Ultrapower.lean: UltrapowerSpec, ValueField; VF/Embedding.lean: realizes_countable_cut, exists_embedding, exists_infinitesimal_embedding"
+     },
+     "prerequisites": [
+      "mathlib:Hyperreal",
+      "mathlib:Filter.Germ",
+      "mathlib:hyperfilter",
+      "roadmap:SaturationAndQuantifierElimination §0.4",
+      "roadmap:SaturationAndQuantifierElimination §3.1",
+      "gap:sqe-countable-ordered-groups-in-saturated-groups"
+     ],
+     "api": [
+      {
+       "name": "Hyperreal.exists_infinitesimal_embedding",
+       "role": "embedding",
+       "statement": "Countable ordered groups embed into the infinitesimals of 𝕍."
+      }
+     ],
+     "tests": [
+      {
+       "name": "countableCut",
+       "kind": "computation",
+       "statement": "L = {0}, U = {1/m}: the germ of (1/m) lies between; no real does."
+      },
+      {
+       "name": "lexZ2",
+       "kind": "computation",
+       "statement": "ℤ² lexicographic embeds by (a, b) ↦ aε + bε², impossible in ℝ."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "ValuationSubring.exists_infinitesimal_logValuation",
+     "statement": "(a) A valuation ring O of K with countable value group is {x ≤ 0} for a log valuation x of K with values in 𝕍 and infinitesimal values. (b) If trdeg(K/k) is finite, every valuation ring O ⊇ k of K has value group of rational rank ≤ trdeg(K/k), countable, so O = {x ≤ 0} for such x trivial on k.",
+     "hypotheses": [
+      "trdeg(K/k) finite in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LV/Center.lean: LogValuation.exists_dominating; G/MarkedAlgebra/Basic.lean: exists_dominating"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:LocalFieldsRamificationPartII §5.3",
+      "mathlib:ValuationSubring",
+      "mathlib:ValuationSubring.valuation"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tAdic",
+       "kind": "computation",
+       "statement": "O = k[t]_(t): x = −ε·ord_t; the real −ord_t has the same ring but is not infinitesimal."
+      },
+      {
+       "name": "rankTwo",
+       "kind": "computation",
+       "statement": "The rank-two valuation on k(s, t) becomes x(s) = −ε, x(t) = −ε²."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "LogValuation.eq_of_independent_symbols",
+     "statement": "Let B be the total ring of fractions of a k-subalgebra S and v, u log valuations of B trivial on k with v ≤ u on S. If x_1, …, x_r ∈ S have v(x_i) = u(x_i), algebraically independent v-symbols over k, and trdeg_k gr_u B ≤ r, then v = u on B.",
+     "hypotheses": [
+      "v ≤ u on S",
+      "v = u at x_1, …, x_r",
+      "v-symbols algebraically independent over k",
+      "trdeg_k gr_u B ≤ r"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LV/AbhyankarExtension.lean: eq_of_independent_symbols_on"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "gap:lfr2-graded-rings-of-valuations"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "boundNeeded",
+       "kind": "non-example",
+       "statement": "On k[s, t], v = monomial (1, 1/2) ≤ u = degree, agree at s with r = 1 < 2 = trdeg gr_u, and differ at t."
+      },
+      {
+       "name": "equality",
+       "kind": "degenerate",
+       "statement": "v = u satisfies every hypothesis trivially."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "TropicalBounds.rebase",
+     "statement": "Tropical bound pairs on Y for parameters P and entries (m_i, g_i), with values in a linearly ordered ℚ-vector space E, and common-maximum formulas are those of ResolutionInPositiveCharacteristicPartV §2.2. (a) Substitution: if every q ∈ P has a common-maximum formula and every (m_i, g_i) is a tropical bound pair for P′ and (m′_j, g′_j), every tropical bound pair for P and the (m_i, g_i) is one for P′ and the (m′_j, g′_j). (b) Common-maximum formulas are closed under minima; pairs on Y are pairs on every subset of Y; pairs agreeing on Y with a pair are pairs.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/CommonMax.lean: TropicalBounds, CommonMax"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartV §2.2"
+     ],
+     "api": [
+      {
+       "name": "TropicalBounds.rebase",
+       "role": "substitution",
+       "statement": "Pairs for P and (m_i, g_i) are pairs for P′ and (m′_j, g′_j) when every q ∈ P has a formula and every (m_i, g_i) is a pair for the new data."
+      },
+      {
+       "name": "CommonMax.min",
+       "role": "closure",
+       "statement": "Common-maximum formulas are closed under minima; pairs restrict to subsets and pass to functions equal on Y."
+      }
+     ],
+     "tests": [
+      {
+       "name": "absValue",
+       "kind": "computation",
+       "statement": "|x| = max(x, −x) has a formula with P = {id}."
+      },
+      {
+       "name": "square",
+       "kind": "non-example",
+       "statement": "x² has no formula: derived functions are positively homogeneous, and 4 = 2·1 fails."
+      },
+      {
+       "name": "negation",
+       "kind": "non-example",
+       "statement": "For Y nonempty, with the entry (0, 1), (0, −1) is never derived; (−1, 0) is, by weakening."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Weights of multigradings",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "Weight",
+     "statement": "Weights of a k-subalgebra A ⊆ K and homogeneous elements are those of ResolutionInPositiveCharacteristicPartV §1.1 (W real-valued log valuation with values in 𝕍, multiplicative lead fixing k, k-linear components f ↦ f_d with the five conditions there). Beyond that section: 0 and inverses of nonzero homogeneous elements are homogeneous; homogeneous elements of one degree form a subspace; the leading part of a sum; and, for A with fraction field K, two weights with the same components on A have the same W, the same lead and the same components g_d for every g ∈ K and every d that is not negatively infinite.",
+     "hypotheses": [
+      "A has fraction field K in the uniqueness clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/Weight/Basic.lean: Weight, Weight.Homogeneous"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartV §1.1",
+      "mathlib:Hyperreal",
+      "mathlib:Subalgebra",
+      "mathlib:MonoidWithZeroHom"
+     ],
+     "api": [
+      {
+       "name": "Weight.lead_add",
+       "role": "leading part of a sum",
+       "statement": "If W(y_l) ≤ W(Σ y_l) for all l, lead(Σ y_l) is the sum of the lead y_l with W(y_l) = W(Σ y_l)."
+      },
+      {
+       "name": "Weight.Homogeneous.inv",
+       "role": "closure",
+       "statement": "0 and inverses of nonzero homogeneous elements are homogeneous; homogeneous elements of one degree, with 0, form a k-subspace."
+      },
+      {
+       "name": "Weight.ext_of_components",
+       "role": "uniqueness",
+       "statement": "If A has fraction field K, two weights of A with the same components on A have the same W, the same lead and the same components g_d for every g ∈ K and every d ∈ 𝕍 that is not negatively infinite."
+      }
+     ],
+     "tests": [
+      {
+       "name": "largestLeads",
+       "kind": "computation",
+       "statement": "Degree weight on k[t]: W(t + t²) = 2, lead = t²."
+      },
+      {
+       "name": "infiniteComponents",
+       "kind": "computation",
+       "statement": "1/(1 + t) has W = −1 and components (−1)^(m−1)·t^(−m) in every degree −m."
+      },
+      {
+       "name": "trivialWeight",
+       "kind": "degenerate",
+       "statement": "W = 0, lead = id, f_0 = f is a weight of every A."
+      },
+      {
+       "name": "uniquenessNegInfinite",
+       "kind": "non-example",
+       "statement": "Degree weight of k[t]: changing the components in the degrees −ω + r (ω positive infinite) by t^r·λ(t^(−r)·f), λ vanishing on k[t, t⁻¹] with λ(1/(1 + t)) = 1, gives a second weight with the same W, lead and components on k[t], differing at 1/(1 + t) in degree −ω."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Weight.exists_of_grading",
+     "statement": "(a) If M has an injective additive χ : M → ℝ and A ⊆ K has fraction field K and an M-grading (P_m), there is a weight W with W(f) = χ(m) on P_m ∖ 0 such that f lies in some P_m iff f ∈ A is homogeneous. (b) The case M = ℕ^J, J finite (ResolutionInPositiveCharacteristic §4.1). (c) M has such χ iff M is cancellative, torsion-free and of cardinality ≤ |ℝ|.",
+     "hypotheses": [
+      "A has fraction field K",
+      "χ additive and injective in (a)",
+      "J finite in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/Weight/HahnEmbedding.lean: Weight.exists_of_multigrading"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:ResolutionInPositiveCharacteristic §4.1",
+      "gap:lfr2-graded-rings-of-valuations",
+      "mathlib:HahnSeries",
+      "mathlib:HahnSeries.orderTop",
+      "mathlib:HahnSeries.leadingCoeff",
+      "mathlib:OrderDual",
+      "mathlib:Module.Free.exists_linearMap_injective_of_lift_rank_lt",
+      "mathlib:Module.Free.exists_linearMap_injective_of_linearIndependent_of_lift_rank_le",
+      "mathlib:Real.rank_rat_real"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "twoVariables",
+       "kind": "computation",
+       "statement": "χ(a, b) = a + b√2 on k[s, t]: W(s + t) = √2, lead = t."
+      },
+      {
+       "name": "injectivityNeeded",
+       "kind": "non-example",
+       "statement": "χ(a, b) = a + b makes s + t homogeneous though it lies in no P_d."
+      },
+      {
+       "name": "emptyJ",
+       "kind": "degenerate",
+       "statement": "J = ∅ gives the trivial weight."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Weight.exists_homogeneous_generators",
+     "statement": "If A is finitely generated over k, W is a weight of A and m is a finite set of nonzero homogeneous elements of A, some finite set G ⊇ m ∪ {1} of nonzero homogeneous elements generates A as a k-algebra.",
+     "hypotheses": [
+      "A finitely generated over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/Weight/HahnEmbedding.lean: Weight.exists_homogeneous_generators"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:Algebra.FiniteType",
+      "mathlib:Algebra.adjoin"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "componentNeeded",
+       "kind": "computation",
+       "statement": "On k[t] with m = {t²}, G = {1, t, t²} works and {1, t²} does not."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Cartier frames, orthogonality and log volume",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "CartierFrame",
+     "statement": "Cartier coefficients of a finite p-basis of K and Cartier frames of a k-subalgebra A ⊆ K with fraction field K (a p-basis x_1, …, x_n of K in A, n = trdeg(K/k), with a nonzero denominator d ∈ A) are those of ResolutionInPositiveCharacteristicPartV §2.1. Defined here: a denominator for (A, x), for any k-subalgebra A and finite p-basis x, is d ∈ K with d·C_e(f) ∈ A for f ∈ A. For a Cartier frame: f^p ∈ A implies d·f ∈ A, and the x_i are nonzero.",
+     "hypotheses": [
+      "char K = p prime",
+      "trdeg(K/k) = n finite",
+      "A has fraction field K for Cartier frames"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FR/PBasis.lean: IsPBasis, IsPBasis.coeff; S/CartierFrame/Basic.lean: CartierFrame; S/CartierFrame/Denominators.lean: CartierFrame.IsDenominator"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartV §2.1",
+      "tauceti:TauCeti.IsPBasis",
+      "tauceti:TauCeti.IsPBasis.fintypeBasis",
+      "tauceti:TauCeti.IsPIndependent.ne_zero",
+      "tauceti:TauCeti.pMonomial",
+      "mathlib:frobenius",
+      "mathlib:Algebra.trdeg"
+     ],
+     "api": [
+      {
+       "name": "CartierFrame.mul_mem_of_pow_mem",
+       "role": "p-th roots",
+       "statement": "f^p ∈ A implies d·f ∈ A."
+      },
+      {
+       "name": "CartierFrame.coord_ne_zero",
+       "role": "nonvanishing",
+       "statement": "The coordinates of a Cartier frame are nonzero."
+      }
+     ],
+     "tests": [
+      {
+       "name": "emptyFrame",
+       "kind": "degenerate",
+       "statement": "n = 0, K = A perfect: (∅, 1) is a frame."
+      },
+      {
+       "name": "polynomialRing",
+       "kind": "computation",
+       "statement": "k[t] with x = (t): d = 1 works."
+      },
+      {
+       "name": "cusp",
+       "kind": "non-example",
+       "statement": "p = 2, A = k[t², t³], x = (t³): C_0(t²) = t ∉ A, so d = 1 fails and d = t² works."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "OrthogonalPMonomials",
+     "statement": "A finite tuple x of K is orthogonal for a log valuation g when g(c_e^p·x^e) ≤ g(Σ c_e′^p·x^e′) for all (c_e) and e. For the tuple of a Cartier frame this is orthogonality of the frame, and adapted pairs (frame orthogonal for g, m(d) = g(d)) are those of ResolutionInPositiveCharacteristicPartV §2.1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LV/OrthogonalPMonomials.lean: OrthogonalPMonomials; S/CartierFrame/Basic.lean: CartierFrame.Orthogonal, CartierFrame.IsAdaptedPair"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartV §2.1",
+      "roadmap:DefectOfValuedFields §0.3"
+     ],
+     "api": [
+      {
+       "name": "orthogonal_iff_cartierTerm_le",
+       "role": "criterion",
+       "statement": "For a p-basis, orthogonality is g(C_e(f)^p x^e) ≤ g(f) for all f, e, and is the valuation-basis property of the p-monomials over K^p for −g."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tAdic",
+       "kind": "computation",
+       "statement": "p = 2, g = −ord_t: (t) is orthogonal; (1 + t) is not, since 1 + (1 + t) = t has value −1 < 0."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "OrthogonalPMonomials.algebraicIndependent",
+     "statement": "For a log valuation m of K trivial on k, a tuple of nonzero elements orthogonal for m has p-independent principal symbols in gr_m K; if k is perfect they are algebraically independent over k.",
+     "hypotheses": [
+      "char K = p prime",
+      "m trivial on k",
+      "k perfect for the second clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LV/GradedPRank.lean: OrthogonalPMonomials.independent_principalSymbol, OrthogonalPMonomials.algebraicIndependent"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "gap:dvf-valuation-p-bases",
+      "gap:ddr-p-bases-of-rings",
+      "gap:lfr2-graded-rings-of-valuations"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tAdicSymbol",
+       "kind": "computation",
+       "statement": "gr of −ord_t on k(t) is k[τ, τ⁻¹]; τ is p-independent; the symbol of 1 + t is 1."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "logVolumeBound_zero_iff",
+     "statement": "For a p-basis x of K of length N with dual derivations ∂_i and a log valuation v, λ_v(x, y) = v(J_x(y)) + Σ v(x_i) − Σ v(y_i); x has volume bound b when λ_v(x, y) ≤ b for all p-bases y of length N. (o) λ is a cocycle, b ≥ 0; (i) derivations D_j with v(D_j f) + c_j ≤ v(f), v(x_i) ≤ w_i and v(det(D_j x_i)) ≥ Σ w_i − Σ c_j − b give bound b; (ii) bound b gives v(C_e(f)^p x^e) ≤ v(f) + N(p − 1)·b; (iii) bound 0 iff x orthogonal for v.",
+     "hypotheses": [
+      "char K = p prime",
+      "x a p-basis of length N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/CartierFrame/Jacobian.lean: logVolumeChange, LogVolumeBound, logVolumeBound_of_jacobianDet, cartierTerm_le, logVolumeBound_zero_iff (locators as filed; file not read); FR/Jacobian.lean: jacobian, jacobian_chain"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "tauceti:TauCeti.IsPBasis.coordDerivation",
+      "tauceti:TauCeti.IsPBasis.kaehlerBasis",
+      "tauceti:TauCeti.IsPBasis.derivationEquiv",
+      "tauceti:TauCeti.isPBasis_iff_linearIndependent_and_span_D",
+      "mathlib:Matrix.det",
+      "mathlib:Derivation"
+     ],
+     "api": [
+      {
+       "name": "logVolumeChange_add",
+       "role": "cocycle",
+       "statement": "λ(x, y) + λ(y, z) = λ(x, z) and λ(x, x) = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tAdicLine",
+       "kind": "computation",
+       "statement": "x = (t), v = −ord_t: λ(t, 1 + t) = −1, λ(t, t^(p+1)) = 0; λ(1 + t, t) = 1 > 0."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "Weight.orthogonalPMonomials_of_homogeneous",
+     "statement": "For a weight W of a k-subalgebra A ⊆ K, a p-independent tuple of homogeneous elements of K is orthogonal for W; likewise for a power P of p with P-monomials and P-th powers.",
+     "hypotheses": [
+      "char K = p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/Weight/BasisShift.lean: orthogonalPMonomials_of_homogeneous"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.2",
+      "tauceti:TauCeti.IsPIndependent"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "homogeneityNeeded",
+       "kind": "non-example",
+       "statement": "p = 2, degree weight on k(s, t): (s + t², t) is not orthogonal, (s + t²) + t²·1 = s."
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "Weight.exists_homogeneous_denominator",
+     "statement": "For a weight W of A and a p-basis x of K with homogeneous entries: (a) Cartier coefficients of homogeneous elements are homogeneous; (b) if a ∈ A is a denominator for (A, x) and a ∉ q for an ideal q, some homogeneous a′ ∈ A ∖ q is a denominator.",
+     "hypotheses": [
+      "char K = p prime",
+      "x homogeneous"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/Weight/BasisShift.lean: homogeneous_cartier, isDenominator_coeff, exists_homogeneous_denominator"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.1",
+      "target:3.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp",
+       "kind": "computation",
+       "statement": "p = 2, A = k[t², t³], x = (t³): t² + t³ has the homogeneous components t², t³ as denominators; t² avoids q = (t³)k[t] ∩ A."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Formal motions",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "FormalMotion",
+     "statement": "A formal motion of a k-subalgebra A ⊆ K is a k-algebra map σ : K → K[[T]] with σ_0 = id and σ_j(A) ⊆ A. It is a shift of x_i by q when σ(x_i) = x_i + qT and σ(x_l) = x_l (l ≠ i); it contracts m at c when m(σ_j f) + jc ≤ m(f); it is algebraic when K is algebraic over the algebra generated by the f with σ_j f = 0 for large j; it has a cutoff on s for (m, c, L) as in the README.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/FormalMotion/Basic.lean: FormalMotion, FormalMotion.taylor, FormalMotion.IsShift, FormalMotion.Contracts; S/FormalMotion/Cutoff.lean: FormalMotion.IsAlgebraic, FormalMotion.HasCutoff"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:JetSchemesAndArcSpaces §0.2",
+      "mathlib:PowerSeries",
+      "mathlib:AlgHom",
+      "mathlib:Derivation"
+     ],
+     "api": [
+      {
+       "name": "FormalMotion.Contracts.mono",
+       "role": "monotonicity",
+       "statement": "Contraction at c gives contraction at c′ ≤ c and of φ∘m at φ(c)."
+      },
+      {
+       "name": "FormalMotion.contracts_of_frac",
+       "role": "fraction field",
+       "statement": "Contraction tested on A holds on K = Frac A."
+      },
+      {
+       "name": "FormalMotion.HasCutoff.mono",
+       "role": "cutoffs",
+       "statement": "Cutoffs pass to smaller costs, larger L, subsets and families agreeing on L."
+      }
+     ],
+     "tests": [
+      {
+       "name": "taylorShift",
+       "kind": "computation",
+       "statement": "f ↦ f(t + T) contracts deg at 1, not at 2."
+      },
+      {
+       "name": "frobenius",
+       "kind": "computation",
+       "statement": "σ(t^p) = t^p + T^p."
+      },
+      {
+       "name": "algebraic",
+       "kind": "computation",
+       "statement": "The Taylor shift is algebraic: σ_j(t) = 0 for j ≥ 2."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "CartierFrame.exists_shift",
+     "statement": "Let k be perfect, char K = p, x a finite p-basis of K. (a) If x ⊆ A and d ∈ A is a nonzero denominator for (A, x), each x_i has a shift by d^(2p) that is a formal motion of A. (b) If K is finitely generated over k, a formal motion with σ_j(x_l) = 0 for all l and large j is algebraic. (c) Hence coordinates of Cartier frames have algebraic shifts by d^(2p).",
+     "hypotheses": [
+      "k perfect",
+      "char K = p prime",
+      "K finitely generated over k in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/CartierFrame/Contraction.lean: CartierFrame.shift, CartierFrame.isShift; S/FormalMotion/Rescaling.lean: exists_shift_of_denominator, isAlgebraic_of_cutoff"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:4.1",
+      "gap:ddr-p-bases-of-rings"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cuspDenominator",
+       "kind": "non-example",
+       "statement": "p = 2, A = k[t², t³]: the shift of t³ by 1 has σ_2(t²) = t^(−4) ∉ A; the shift by t^8 preserves A."
+      },
+      {
+       "name": "polynomial",
+       "kind": "computation",
+       "statement": "k[t], x = (t), d = 1: the Taylor shift."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "FormalMotion.contracts_shift_of_orthogonal",
+     "statement": "If a finite p-basis x of K is orthogonal for m and σ is a formal motion that is a shift of x_i by q with m(q) + c ≤ m(x_i), then σ contracts m at c.",
+     "hypotheses": [
+      "char K = p prime",
+      "x orthogonal for m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/CartierFrame/Contraction.lean: contracts_shift_of_orthogonalPMonomials"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equality",
+       "kind": "computation",
+       "statement": "σ(t) = t + t²T contracts −ord_t at 1 and at no c > 1."
+      },
+      {
+       "name": "orthogonalityNeeded",
+       "kind": "non-example",
+       "statement": "p = 2: the shift of 1 + t by t does not contract −ord_t at 1."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "logVolumeBound_of_shift",
+     "statement": "If shifts σ_i of x_i by q_i contract v at c_i and v(x_i) ≤ v(q_i) + c_i + b, then x has volume bound N·b; for b = 0, x is orthogonal for v.",
+     "hypotheses": [
+      "char K = p prime",
+      "x a p-basis of length N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/CartierFrame/Contraction.lean: logVolumeBound_of_shift; S/CartierFrame/Jacobian.lean: logVolumeBound_zero_iff"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tAdic",
+       "kind": "computation",
+       "statement": "The shift of t by t² gives orthogonality of (t) for −ord_t."
+      },
+      {
+       "name": "obstruction",
+       "kind": "non-example",
+       "statement": "p = 2: no shift of 1 + t satisfies the hypothesis with b = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "Weight.gradedMotion_of_shift",
+     "statement": "A formal motion σ is graded of degree c for W when σ_j of a homogeneous f is zero or homogeneous of weight W(f) − jc. For a finite p-basis x with homogeneous entries and homogeneous q, every shift of x_i by q is graded of degree W(x_i) − W(q), W(0) read as 0.",
+     "hypotheses": [
+      "char K = p prime",
+      "x homogeneous",
+      "q homogeneous"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/Weight/Motion.lean: Weight.GradedMotion; G/Weight/BasisShift.lean: Weight.gradedMotion_of_shift"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.5",
+      "target:4.1",
+      "gap:ddr-p-bases-of-rings"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "taylorGraded",
+       "kind": "computation",
+       "statement": "The Taylor shift on k[t] is graded of degree 1."
+      },
+      {
+       "name": "qHomogeneous",
+       "kind": "non-example",
+       "statement": "The shift of t by 1 + t is not graded."
+      },
+      {
+       "name": "xHomogeneous",
+       "kind": "non-example",
+       "statement": "p odd, k perfect: for u = t + t², the shift of u by 1 has σ_1(t) = 1/(1 + 2t), not homogeneous."
+      },
+      {
+       "name": "qZero",
+       "kind": "degenerate",
+       "statement": "A shift by 0 is the constant map (uniqueness of lifts through a p-basis), graded of every degree, in particular W(x_i) − 0."
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "definition",
+     "name": "Word.weightedValue",
+     "statement": "Words are finite sequences of letters (i, j), j ≥ 1; σ_w composes the (σ_i)_j, rightmost first; deg w = Σ j, cost_c(w) = Σ j·c_i; the weighted value of f is m(σ_w f) + cost_c(w).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/FormalMotion/Word.lean: Word, Word.taylor, Word.degree, Word.cost, Word.weightedValue"
+     },
+     "prerequisites": [
+      "target:4.1"
+     ],
+     "api": [
+      {
+       "name": "Word.weightedValue_le_of_contracts",
+       "role": "contraction",
+       "statement": "If every σ_i contracts m at c_i, every weighted value of f is ≤ m(f)."
+      },
+      {
+       "name": "Word.finite_degree_le",
+       "role": "finiteness",
+       "statement": "For ι finite, finitely many words have degree ≤ N."
+      }
+     ],
+     "tests": [
+      {
+       "name": "higherOrders",
+       "kind": "computation",
+       "statement": "p = 2: σ_1σ_1(t²) = 0 while σ_2(t²) = 1 attains deg t²."
+      }
+     ]
+    },
+    {
+     "id": "4.7",
+     "kind": "theorem",
+     "name": "Weight.word_cutoff",
+     "statement": "For A finitely generated, a weight W and finitely many letters graded of degrees c_i: (a) for f ∈ A some N works for every m ≤ W on A, R ≥ 0 and word w: a word of degree ≤ N has weighted value of f for (m, c − R) at least that of w; (b) for one letter and finitely many f_t, some N gives σ_j f_t = Σ_(r ≤ N) b_r σ_r f_t with m(b_r) + j(c − R) ≤ r(c − R).",
+     "hypotheses": [
+      "A finitely generated over k",
+      "letters graded",
+      "m ≤ W on A",
+      "R ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/Weight/Motion.lean: Weight.word_cutoff, Weight.GradedMotion.coefficient_cutoff"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:4.5",
+      "target:4.6",
+      "mathlib:IsNoetherianRing",
+      "mathlib:Algebra.FiniteType"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "singleLetter",
+       "kind": "computation",
+       "statement": "Taylor shift, f = t^a: N = a."
+      },
+      {
+       "name": "degreeTerm",
+       "kind": "computation",
+       "statement": "m = deg, R = 1, costs 0: the weighted values of t^a are a − deg w."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Orbit valuations",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "IsOrbit.least",
+     "statement": "An orbit valuation μ of (σ, m, c) has μ(f), f ∈ A, the attained maximum of the weighted values. (i) m ≤ μ on A, μ trivial on k if m is, μ ≤ g on A for every g ≥ m on A contracted by the σ_i; with Frac A = K, the σ_i contract μ and μ is unique. (ii) With Frac A = K, attained maxima give an orbit valuation. (iii) With ι finite, uniform degree bounds make the orbit valuations an orbit family on s.",
+     "hypotheses": [
+      "Frac A = K for contraction, uniqueness, (ii), (iii)",
+      "ι finite in (iii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/FormalMotion/Orbit.lean: IsOrbit, isOrbit_orbit, IsOrbit.leOn, IsOrbit.contracts, IsOrbit.least, IsOrbit.unique; S/FormalMotion/OrbitFamily.lean: OrbitOn, orbitOn_of_cutoff"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.1",
+      "target:4.6"
+     ],
+     "api": [
+      {
+       "name": "OrbitOn.isOrbit",
+       "role": "families",
+       "statement": "Members of an orbit family are orbit valuations."
+      }
+     ],
+     "tests": [
+      {
+       "name": "taylorOrbit",
+       "kind": "computation",
+       "statement": "Taylor shift, m = deg, cost c: μ = max(1, c)·deg."
+      },
+      {
+       "name": "least",
+       "kind": "computation",
+       "statement": "Any g ≥ deg contracted at c has g(t) ≥ max(1, c)."
+      },
+      {
+       "name": "noLetters",
+       "kind": "degenerate",
+       "statement": "ι = ∅: μ = m."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "OrbitOn.tropicalBounds",
+     "statement": "For ι finite, Γ = 𝕍, an orbit family μ on s and g(x) contracted by the σ_i at c(x, i), with every x ↦ c(x, i) a common maximum for P and entries (m(x)(h), g(x)(h)), h ∈ A: (x ↦ μ(x)(f), x ↦ g(x)(f)) is a tropical bound pair for the same data, f ∈ A.",
+     "hypotheses": [
+      "ι finite",
+      "costs have common-maximum formulas"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/FormalMotion/OrbitFamily.lean: OrbitOn.tropicalBounds"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:4.6",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "taylor",
+       "kind": "computation",
+       "statement": "Cost x on x ≥ 0: the orbit value at t is max(1, x), from the entries of t and of 1."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "exists_finite_adaptedPairs_of_orbitOn",
+     "statement": "For char k = p prime, ι finite, an orbit family μ on s of (σ, m, c) and g(x) ≥ μ(x) on A contracted by the σ_i: if finitely many Cartier frames cover the pairs (μ(x), g(x)), finitely many cover the pairs (m(x), g(x)).",
+     "hypotheses": [
+      "char k = p prime",
+      "ι finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/CartierFrame/OrbitTransfer.lean: exists_finite_adaptedPairs_of_orbitOn, exists_adaptedPair_of_isOrbit"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.4",
+      "target:4.1",
+      "target:4.6",
+      "target:5.1",
+      "tauceti:TauCeti.IsPBasis.coordDerivation",
+      "tauceti:TauCeti.isPBasis_iff_linearIndependent_and_span_D"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "noLetters",
+       "kind": "degenerate",
+       "statement": "ι = ∅: μ = m."
+      },
+      {
+       "name": "framesChange",
+       "kind": "non-example",
+       "statement": "Taylor shift, c = 2, μ = g = 2deg: (t, t) is adapted to (μ, g) but not to (deg, g); (t, 1) to both."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Simultaneous refinement",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "ExtensionData",
+     "statement": "Extension data on A over X: log valuations m(x) of K with values in 𝕍, trivial on k; a finite set L ⊆ A of marks; formal motions σ_i of A; costs c(x, i) ∈ 𝕍; every σ_i contracts every m(x) at c(x, i), is algebraic and has a cutoff on X for (m, c(·, i), L). A family g refines them when m ≤ g on A, m = g on L, the σ_i contract g at c(x, i), and each x ↦ g(x)(f), f ∈ A, has a common-maximum formula with parameters the costs and entries (m(x)(h), g(x)(h)), h ∈ A.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/Extension.lean: ExtensionData, Refines (names as filed; this file was not read); S/FieldValues.lean"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:4.1"
+     ],
+     "api": [
+      {
+       "name": "Refines.restrict",
+       "role": "restriction",
+       "statement": "Refinement on X restricts to every Y ⊆ X."
+      },
+      {
+       "name": "Refines.trivial",
+       "role": "triviality",
+       "statement": "A refining family is trivial on k."
+      }
+     ],
+     "tests": [
+      {
+       "name": "noMotions",
+       "kind": "degenerate",
+       "statement": "ι = ∅: g = m refines."
+      },
+      {
+       "name": "marksFix",
+       "kind": "non-example",
+       "statement": "2·deg is above deg and contracted at 0 by the Taylor shift but differs from deg at the mark t."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "SR",
+     "statement": "SR_k, for k perfect of prime characteristic: for every K over k essentially of finite type, A ⊆ K finitely generated with fraction field K, ι finite, X a set (one universe) and extension data on A over X, some family g refines the data and some finite set Z of Cartier frames of A contains, for every x, a frame adapted to (m(x), g(x)). A named statement, never asserted; proved in OAI26lib, route in ResolutionInPositiveCharacteristicPartIII.",
+     "hypotheses": [
+      "k perfect",
+      "char k = p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/Extension.lean: exists_refinement (name as filed; this file was not read)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptyX",
+       "kind": "degenerate",
+       "statement": "X = ∅: Z = ∅."
+      },
+      {
+       "name": "trivialValuation",
+       "kind": "computation",
+       "statement": "One x, ι = ∅, m = 0 on K^×: g = m and any Cartier frame of A."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Marked algebras, centred valuations and tilts",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "MarkedAlgebra",
+     "statement": "Marked algebras (A finitely generated with fraction field K, a weight W, finite homogeneous generators G ∋ 1, nonempty marks M ⊆ G, A smooth off the boundary A·span(M)) and resolving centres are those of ResolutionInPositiveCharacteristicPartV §1.2.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/MarkedAlgebra/Basic.lean: MarkedAlgebra, MarkedAlgebra.boundary, MarkedAlgebra.HasResolvingCenter"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartV §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp",
+       "kind": "computation",
+       "statement": "k[t², t³], G = {1, t², t³}, M = {t², t³}: a marked algebra with resolving centre M."
+      },
+      {
+       "name": "unitBoundary",
+       "kind": "degenerate",
+       "statement": "M = {1}: A smooth, S = {1}."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "MarkedAlgebra.CenteredValuation",
+     "statement": "Centred valuations, depth and parameters are those of ResolutionInPositiveCharacteristicPartV §1.3, with its statements (a) triviality on k and infinitesimal nonnegative depth, (b) the zero valuation of depth 0, and (c) domination of local k-subalgebras for finite trdeg(K/k). A remark by unfolding the definition, used in 8.2: the depth of a centred x equals −x(f) for some mark f, M being finite and nonempty.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/MarkedAlgebra/Basic.lean: MarkedAlgebra.CenteredValuation, CenteredValuation.depth, MarkedAlgebra.parameters, exists_depth_eq_zero, exists_dominating; LV/Center.lean: LogValuation.exists_dominating"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartV §1.3"
+     ],
+     "api": [
+      {
+       "name": "CenteredValuation.exists_mark_eq_depth",
+       "role": "depth",
+       "statement": "Remark, by unfolding the definition: depth(x) = −x(f) for some mark f."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sign",
+       "kind": "non-example",
+       "statement": "On k[t], −ε·ord_t is centred of depth ε; +ε·ord_t and −ord_t are not."
+      },
+      {
+       "name": "domination",
+       "kind": "computation",
+       "statement": "−ε·ord_t dominates k[t]_(t)."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "MarkedAlgebra.valuation_lead_of_bounds",
+     "statement": "The tilt tilt_x(f) = W(f) + x(lead f) is that of ResolutionInPositiveCharacteristicPartV §1.4, with (a) its log-valuation property, (b) tilt_x ≤ W on A, and (c) W(f) < W(g) ⇒ W(f) < tilt_x(g). Beyond it, leading parts between the tilt and the weight: a log valuation g with tilt_x ≤ g ≤ W on A has g(lead f) = g(f) for f ∈ A.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/MarkedAlgebra/Tilt.lean: MarkedAlgebra.tilt, tilt_le, lt_tilt, valuation_lead_of_bounds"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:7.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartV §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tilt",
+       "kind": "computation",
+       "statement": "tilt_x(1 + t) = 1 − ε on k[t] at x = −ε·ord_t."
+      },
+      {
+       "name": "leadNeeded",
+       "kind": "non-example",
+       "statement": "W + x is not ultrametric at 1 + t."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "MarkedAlgebra.le_weight",
+     "statement": "Cited: ResolutionInPositiveCharacteristicPartV §1.4(d): for a marked algebra, a log valuation v of K trivial on k with v ≤ W on G has v ≤ W on A.",
+     "hypotheses": [
+      "v trivial on k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/MarkedAlgebra/Tilt.lean: le_weight"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartV §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "generators",
+       "kind": "computation",
+       "statement": "(1/2)·deg ≤ W on {1, t} hence on k[t]."
+      },
+      {
+       "name": "marksInsufficient",
+       "kind": "non-example",
+       "statement": "k[s, t], M = {s}: v(s) = 1, v(t) = 2 is ≤ W on M but not at t."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Valuation families and their finite cover",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "ValuationFamily",
+     "statement": "Valuation families (tilt_x ≤ g(x) ≤ W on A, g(x) = W on A at depth 0, mark gap), residual values r_x(f) = g(x)(f) − W(f) for f ≠ 0, and finite covers (common-maximum formulas for nonzero f ∈ A with the parameters of 7.2 and entries (tilt_x(h), g(x)(h)), h ∈ A nonzero; a finite set of Cartier frames with one adapted to (tilt_x, g(x)) for each x) are those of ResolutionInPositiveCharacteristicPartV §2.3, with its properties of residual values.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/ValuationFamily/Basic.lean: ValuationFamily, ValuationFamily.residualValue, ValuationFamily.HasFiniteCover"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartV §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tiltFamily",
+       "kind": "computation",
+       "statement": "On k[t] with M = {t}, g = tilt is a family with r_x(f) = −deg f·depth(x)."
+      },
+      {
+       "name": "covered",
+       "kind": "computation",
+       "statement": "It is covered by the frame (t, 1)."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "MarkedAlgebra.exists_frame_cover_off_boundary",
+     "statement": "For k perfect of prime characteristic p and char K = p, every marked algebra has a finite set S of Cartier frames of A with homogeneous coordinates and denominator, orthogonal for W, such that every centred x of depth 0 has F ∈ S with tilt_x(d_F) = W(d_F).",
+     "hypotheses": [
+      "k perfect",
+      "char K = p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/MarkedAlgebra/FrameCover.lean: exists_frame_cover_off_boundary"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.1",
+      "target:3.5",
+      "target:3.6",
+      "target:7.1",
+      "target:7.2",
+      "target:7.3",
+      "roadmap:ResolutionInPositiveCharacteristic §3.3",
+      "gap:ddr-p-bases-of-rings",
+      "tauceti:Valuation.centerIdeal",
+      "tauceti:Valuation.isPrime_centerIdeal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp",
+       "kind": "computation",
+       "statement": "p = 2: S = {((t³), t²)} for the marked cusp."
+      },
+      {
+       "name": "depthNeeded",
+       "kind": "non-example",
+       "statement": "At depth 2ε every homogeneous denominator has tilt below its weight."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "MarkedAlgebra.exists_finite_frame_cover",
+     "statement": "For k perfect of prime characteristic p and K of characteristic p essentially of finite type over k: given SR_k, every marked algebra has a valuation family with a finite cover.",
+     "hypotheses": [
+      "k perfect",
+      "char K = p prime",
+      "K essentially of finite type over k",
+      "SR_k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/MarkedAlgebra/Orbit.lean: exists_finite_frame_cover"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "target:1.5",
+      "target:3.3",
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4",
+      "target:4.5",
+      "target:4.7",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "target:6.2",
+      "target:7.2",
+      "target:7.3",
+      "target:7.4",
+      "target:8.1",
+      "target:8.2",
+      "gap:lfr2-graded-rings-of-valuations"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "k[t], M = {t}: the tilt family is a covered valuation family."
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "ValuationFamily.hasIdealValues_of_commonMax",
+     "statement": "Cited: lists, shared maxima and ideal values are those of ResolutionInPositiveCharacteristicPartV §2.4, and its §2.4(b): if every x ↦ g(x)(f), f ∈ A nonzero, has a common-maximum formula as in 8.1(i), then for each nonzero f ∈ A there are N ≥ 1 and lists b, b′ with shared maxima such that N·r_x(f) = b(x) − b′(x).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/HomogeneousGenerators.lean: HomogeneousGenerators; G/ValuationFamily/Basic.lean: ValuationFamily.HasSharedMaximum, ValuationFamily.HasIdealValues, ValuationFamily.mark_shared; G/ValuationFamily/IdealValues.lean: hasIdealValues_of_commonMax"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartV §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "Tilt family on k[t]: r_x(f) = b(x) − b′(x) with b = {t^a}, b′ = {1}."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Resolving centres and the graded affine theorem",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "RC",
+     "statement": "RC_k, for k perfect of prime characteristic, is the statement of ResolutionInPositiveCharacteristicPartV §7.4: for every K over k essentially of finite type (one universe) and every marked algebra, if some valuation family has a finite cover, the marked algebra has a resolving centre. A named statement, used here only as a hypothesis of 9.2; ResolutionInPositiveCharacteristicPartV §7.4 proves it.",
+     "hypotheses": [
+      "k perfect",
+      "char k = p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/ValuationFamily/ScalarPresentation.lean: ValuationFamily.exists_anchored_presentation; G/Center/AmplePresentation.lean: AmplePresentation.exists_of_anchored; G/Center/Resolution.lean: AmplePresentation.resolves_boundary; applied in G/AffineResolution.lean"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartV §1.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartV §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unitBoundary",
+       "kind": "degenerate",
+       "statement": "M = {1}: S = {1} works outright."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "gar_of_sr_of_rc",
+     "statement": "For every perfect field k of prime characteristic, SR_k and RC_k imply GAR_k (ResolutionInPositiveCharacteristic §4.2): for K over k, J finite (one universe), A ⊆ K finitely generated with fraction field K, an ℕ^J-grading (P_d) and a nonzero finite homogeneous span a with A smooth off a, some nonzero finite homogeneous span I resolves a over A.",
+     "hypotheses": [
+      "k perfect",
+      "char k = p prime",
+      "SR_k",
+      "RC_k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "G/AffineResolution.lean: affine_resolution"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:7.1",
+      "target:8.3",
+      "target:9.1",
+      "roadmap:ResolutionInPositiveCharacteristic §3.3",
+      "roadmap:ResolutionInPositiveCharacteristic §4.1",
+      "roadmap:ResolutionInPositiveCharacteristic §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptyJ",
+       "kind": "degenerate",
+       "statement": "J = ∅: the affine case of resolution inside K."
+      },
+      {
+       "name": "cusp",
+       "kind": "computation",
+       "statement": "A = k[t², t³], a = (t², t³): I = a."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ResolutionInPositiveCharacteristic",
+   "sections": [
+    "§3.3",
+    "§4.1",
+    "§4.2"
+   ],
+   "what": "smoothness off a subspace, resolving, regular iff formally smooth over a perfect field; N^J-gradings and finite homogeneous spans; the statement GAR_k"
+  },
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§7.4"
+   ],
+   "what": "weights, marked algebras, centred valuations, tilts and the bound from generators; Cartier coefficients, Cartier frames, orthogonality and adapted pairs; tropical bound pairs; valuation families, finite covers and ideal values; the statement named RC_k"
+  },
+  {
+   "roadmap": "LocalFieldsRamificationPartII",
+   "sections": [
+    "§5.3"
+   ],
+   "what": "the Abhyankar inequality and algebraic independence from valuation independence; plus the section added at the end of Layer 5 (graded rings of valuations, cited by layer and title)"
+  },
+  {
+   "roadmap": "SaturationAndQuantifierElimination",
+   "sections": [
+    "§0.4",
+    "§3.1"
+   ],
+   "what": "Keisler's theorem and the language of ordered groups; plus the section added at the end of Layer 3 (countable ordered groups in saturated groups, §3.5, from §§0.2 and 3.2)"
+  },
+  {
+   "roadmap": "DerivedDeRhamCohomology",
+   "sections": [
+    "§0.23"
+   ],
+   "what": "p-bases of fields (§0.23); p-bases of rings, their Cartier coefficients, formal smoothness over perfect rings, parameters and the regularity criterion (§0.27); plus the section added at the end of Layer 0 (p-bases of rings, §0.28)"
+  },
+  {
+   "roadmap": "DefectOfValuedFields",
+   "sections": [
+    "§0.3"
+   ],
+   "what": "valuation bases; plus the sections added at the ends of Layers 2 and 8 (valuation p-bases, §2.7, from §2.5; valuation p-bases of function fields, §8.5, from §8.1)"
+  },
+  {
+   "roadmap": "JetSchemesAndArcSpaces",
+   "sections": [
+    "§0.2"
+   ],
+   "what": "Hasse–Schmidt derivations of infinite order"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartIII",
+   "what": "proves SR_k (6.2) with the value field, tropical bounds, Cartier frames, log volume, formal motions, words, orbit valuations and extension data (Layers 1, 3-6)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "lfr2-graded-rings-of-valuations",
+   "title": "Graded rings of valuations, Gauss valuations and the graded inequality",
+   "neededBy": [
+    "1.4",
+    "2.2",
+    "3.3",
+    "8.3"
+   ],
+   "detail": "LocalFieldsRamificationPartII §5.3 has the Abhyankar inequality and algebraic independence from valuation independence, but no graded ring of a valuation, no Gauss valuations over a monoid algebra and no graded inequality. Planned at the end of its Layer 5, whose last labelled section on main is 5.6, and cited by layer and title: ValuationsOfOrderedFields adds a §5.7 to that layer too, so the package gives this unit the next free id. The clause on transcendence defect moves to DefectOfValuedFields §8.5, which comes later in the merge order, and the comparison with LocalUniformization §1.2 moves to this roadmap's Scope. Full text under Exact supplier contracts.",
+   "needs": "(a) gr_v A = ⊕ {v ≥ γ}/{v > γ}, a graded domain, with initial forms and principal symbols; symbols independent over a trivially valued k iff valuation independent; independent symbols give independent elements and monomial values; for fields, degree 0 is κ_v and homogeneous symbols are independent over κ_v iff their values are ℤ-independent. (b) Gauss valuations v_γ on A[M] for monoids with unique sums: values, minimality, monotonicity, functoriality; graded domains with injective additive χ give a valuation with multiplicative leading components, minimal among valuations bounded below on homogeneous pieces. (c) trdeg_k gr_v A ≤ trdeg_k A; behaviour under extensions, localisations and coarsenings; trdeg_k gr_v K = rr(Γ_v) + trdeg_k κ_v; finiteness when equality holds for K/k finitely generated.",
+   "supplier": "LocalFieldsRamificationPartII",
+   "section": "Layer 5: composition and finite height"
+  },
+  {
+   "slug": "sqe-countable-ordered-groups-in-saturated-groups",
+   "title": "Countable ordered groups in saturated divisible ordered groups",
+   "neededBy": [
+    "1.2"
+   ],
+   "detail": "SaturationAndQuantifierElimination has saturation (§§0.2, 0.4) and quantifier elimination for divisible ordered abelian groups (§3.2), but not the embedding of countable ordered groups into an ℵ₁-saturated divisible one. Planned as §3.5 at the end of its Layer 3. Full text under Exact supplier contracts.",
+   "needs": "For an ℵ₁-saturated nontrivial divisible ordered abelian group D: (i) countable L < U have an element between; (ii) countable ordered abelian groups embed into D, extending embeddings of subgroups; (iii) in an ordered field the embedding can have infinitesimal values.",
+   "supplier": "SaturationAndQuantifierElimination",
+   "section": "Layer 3: ordered abelian groups"
+  },
+  {
+   "slug": "ddr-p-bases-of-rings",
+   "title": "p-bases of rings",
+   "neededBy": [
+    "3.3",
+    "4.2",
+    "4.5",
+    "8.2"
+   ],
+   "detail": "DerivedDeRhamCohomology §0.23 and Tau Ceti treat p-bases of fields. DerivedDeRhamCohomology §0.27, which ResolutionInPositiveCharacteristicPartV adds at the end of that Layer 0, defines p-independent, p-spanning and p-basis families of rings with their Cartier coefficients and proves formal smoothness over perfect rings, that members of a p-basis in the maximal ideal are parameters, and the derivation count and p-spanning criterion for regularity. Planned as §0.28 at the end of Layer 0, after that section: the further clauses. The comparisons with NashBlowups §§5.1–5.3 and EnhancedDerivedSheaves §E1.6 stand in this roadmap's Scope. Full text under Exact supplier contracts.",
+   "needs": "For the p-bases of rings of DerivedDeRhamCohomology §0.27: (a) reducedness, localisation, p^r-bases, algebraic independence over perfect subfields; (b) differentials, derivations and the Jacobian criterion; (c) Frobenius-twisted lifting; (d) lifting along surjections with Frobenius-killed, nilpotent or complete kernels, and maps into power series; (e) formal unramifiedness, smoothness and étaleness relative to a base; (f) p-ranks of field extensions, separating transcendence bases over perfect fields; (g) for local rings essentially of finite type over a perfect field: the derivation count is at least trdeg with equality iff regular, regular iff a finite p-basis exists, and for regular rings the free-prescription criterion, extension of partial parameters and p-bases inside p-spanning families.",
+   "supplier": "DerivedDeRhamCohomology",
+   "section": "Layer 0: André–Quillen criteria and local differential algebra"
+  },
+  {
+   "slug": "dvf-valuation-p-bases",
+   "title": "Valuation p-bases",
+   "neededBy": [
+    "3.3"
+   ],
+   "detail": "DefectOfValuedFields has valuation bases (§0.3) and the inseparable defect (§2.5), but no valuation p-bases. Planned as §2.7 at the end of its Layer 2, clauses (a)-(d). Full text under Exact supplier contracts.",
+   "needs": "§2.7: (a) valuation-independent p-monomials iff p-independent principal symbols; (b) the standard p-independent family from a basis of Γ/pΓ and a residue p-basis; (c) existence iff inseparably defectless, with entries in any subring with fraction field K; (d) composites.",
+   "supplier": "DefectOfValuedFields",
+   "section": "Layer 2: defectless fields"
+  },
+  {
+   "slug": "dvf-valuation-p-bases-of-function-fields",
+   "title": "Valuation p-bases of function fields",
+   "neededBy": [],
+   "detail": "DefectOfValuedFields has valued function fields without transcendence defect (§8.1) but no characterisation by the graded ring or by valuation p-bases. Planned as §8.5 at the end of its Layer 8; it carries the filed clause on transcendence defect of the graded-ring addition and the function-field clause of the valuation p-basis addition, which need §8.1 and §2.7. No statement of this roadmap uses it. Full text under Exact supplier contracts.",
+   "needs": "§8.5: (a) for F ⊇ k of finite transcendence degree, without transcendence defect iff trdeg_k gr_v F = trdeg_k F; (b) for a function field F over a perfect k, without transcendence defect iff a valuation p-basis exists iff inseparably defectless, with trdeg(F/k) entries forming a separating transcendence basis, choosable in any finitely generated model.",
+   "supplier": "DefectOfValuedFields",
+   "section": "Layer 8: valued function fields without transcendence defect"
+  }
+ ]
+}
