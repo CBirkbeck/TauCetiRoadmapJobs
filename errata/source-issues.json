@@ -257925,10 +257925,26 @@
    "reported": "2026-12-25",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45177#issuecomment-8070104787"
+  },
+  {
+   "kind": "gap",
+   "source": "chan-leung-ma-fukaya-conjecture",
+   "locator": "§2.4, (2.11)–(2.13), printed pp. 17–18",
+   "says": "`h_m` on the locus where `z^m` is a unit and then imposes (2.13) on `V_ρ(v)`, where `z^(m₀±m₊)` vanishes",
+   "should": "use the closure of the nonvanishing locus, as Gross–Siebert do",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "ToricLogarithmicAndTropicalGeometryDictionary",
+   "job": "RT-ToricLogarithmicAndTropicalGeometryDictionary~2a",
+   "board_pr": 45200,
+   "head": "199ffcb",
+   "reported": "2026-12-25",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45200#issuecomment-8071287201"
   }
  ],
- "scanned_to": "2026-12-25T15:40:09Z",
- "updated": "2026-12-25T15:53:13Z",
+ "scanned_to": "2026-12-25T16:37:22Z",
+ "updated": "2026-12-25T16:39:31Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
