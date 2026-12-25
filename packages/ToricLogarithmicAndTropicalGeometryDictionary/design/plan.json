@@ -1,0 +1,1830 @@
+{
+ "roadmap": "ToricLogarithmicAndTropicalGeometryDictionary",
+ "title": "Toric, logarithmic and tropical geometry, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the definitions recent work on toric degenerations, logarithmic Gromov–Witten theory and non-archimedean geometry states its theorems in: toric stacks, toric Frobenius, toric DM stacks and virtual resolutions; Gross–Siebert integral tropical manifolds, monodromy, gluing data, maximally degenerate Calabi–Yau spaces, slab functions and local models; log stacks, Artin fans, log curves, tropicalization, tropical maps, punctured maps and their moduli; superforms, supercurrents, δ-forms and their integrals, weight functions and the essential skeleton. Each definition comes with its basic facts and computed Checks.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Toric stacks",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "ToricStack",
+     "statement": "For a stacky fan (Σ, β : L → N) and a ring R, X_(Σ,β) = [X(Σ,R)/G_β], with G_β = D(coker β^*) in the strict case and G_β = D(H⁰(C(β)^*)) × D(H¹(C(β)^*)) acting through L^* → H¹ in general; toric morphisms are induced by morphisms of stacky fans.",
+     "hypotheses": [
+      "R a commutative ring",
+      "Σ a fan of strongly convex rational cones on a lattice L",
+      "β : L → N, N finitely generated abelian"
+     ],
+     "locator": {
+      "source": "geraschenko-satriano-toric-stacks-i",
+      "where": "Definitions 2.4, 2.5, 2.14–2.16, 3.1–3.2; Remark 1.2"
+     },
+     "prerequisites": [
+      "gap:stacky-fans",
+      "roadmap:WeilConjectures §6.2",
+      "roadmap:GroupSchemesOverABase §1.1",
+      "roadmap:GroupSchemesOverABase §1.4",
+      "roadmap:SchemeAndStackFoundations §1.21",
+      "tauceti:TauCeti.Toric.Fan",
+      "tauceti:TauCeti.Toric.FanHom"
+     ],
+     "api": [
+      {
+       "name": "toricStack_torus",
+       "role": "structure",
+       "statement": "In the strict case [T_L/G_β] ≅ T_N is a dense open substack acting on X_(Σ,β)."
+      },
+      {
+       "name": "toricStack_map",
+       "role": "functoriality",
+       "statement": "Morphisms of stacky fans give toric morphisms, functorially."
+      },
+      {
+       "name": "toricStack_baseChange",
+       "role": "base change",
+       "statement": "Formation commutes with R → R′."
+      },
+      {
+       "name": "toricStack_subfan",
+       "role": "structure",
+       "statement": "Subfans give open substacks."
+      }
+     ],
+     "tests": [
+      {
+       "name": "id",
+       "kind": "degenerate",
+       "statement": "β = id gives X(Σ,R)."
+      },
+      {
+       "name": "projSpace",
+       "kind": "computation",
+       "statement": "Orthant faces with β the quotient by (1,…,1) give ℙⁿ."
+      },
+      {
+       "name": "theta",
+       "kind": "non-example",
+       "statement": "[𝔸¹/𝔾_m] has non-finite stabilizer 𝔾_m at 0."
+      },
+      {
+       "name": "nonsepLine",
+       "kind": "non-example",
+       "statement": "β(a,b) = a+b on {0, e₁, e₂} gives the line with doubled origin."
+      },
+      {
+       "name": "nonstrict",
+       "kind": "computation",
+       "statement": "β : ℤ → ℤ ⊕ ℤ/2, 1 ↦ (1,1) gives 𝔸¹ × Bμ₂."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "toricFrobenius",
+     "statement": "For ℓ ≥ 1, F_ℓ is the toric endomorphism of X_(Σ,β) induced by multiplication by ℓ on L and N: χ^m ↦ χ^(ℓm) on charts, g ↦ g^ℓ on G_β, coefficients fixed.",
+     "hypotheses": [
+      "ℓ ≥ 1"
+     ],
+     "locator": {
+      "source": "hanlon-hicks-lazarev-resolutions",
+      "where": "§5, opening paragraph"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "gap:stacky-fans",
+      "roadmap:AnalyticToricGeometryPartII §1.3",
+      "tauceti:TauCeti.Toric.Fan.nsmulHom",
+      "tauceti:TauCeti.Toric.Fan.nsmulHom_one",
+      "tauceti:TauCeti.Toric.Fan.nsmulHom_mul"
+     ],
+     "api": [
+      {
+       "name": "toricFrobenius_one",
+       "role": "law",
+       "statement": "F_1 = id."
+      },
+      {
+       "name": "toricFrobenius_mul",
+       "role": "law",
+       "statement": "F_ℓ ∘ F_m = F_(ℓm)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gm",
+       "kind": "computation",
+       "statement": "On 𝔾_m, t ↦ t^ℓ of degree ℓ; on ℙⁿ degree ℓⁿ."
+      },
+      {
+       "name": "rootStack",
+       "kind": "computation",
+       "statement": "On [𝔸¹/μ_m], F_m is trivial on μ_m."
+      },
+      {
+       "name": "relFrob",
+       "kind": "non-example",
+       "statement": "Over 𝔽₄, F_2 fixes a with a² = a+1; absolute Frobenius does not."
+      },
+      {
+       "name": "zero",
+       "kind": "non-example",
+       "statement": "Multiplication by 0 does not preserve the closed stratum."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "toricDMStack",
+     "statement": "Fantastacks F_(Σ,β) = X_(Σ̂,β) = [(𝔸ⁿ ∖ V(J_Σ))/D(coker β^*)]; for a Borisov–Chen–Smith stacky fan (N, Σ, β) the toric Deligne–Mumford stack [Z_Σ/G_Σ], G_Σ = D(DG(β)), with charts [𝔸^d/finite group of order [N : N_σ]], finite stabilizers, DM where their orders are invertible; over every ring R, 𝒳(Σ) → X(Σ, R) is a coarse moduli space compatible with base change; over ℂ DM (cited).",
+     "hypotheses": [
+      "Σ simplicial in N_ℚ, rays spanning N_ℚ",
+      "b_i ∈ N with b̄_i generating ρ_i",
+      "N finitely generated abelian"
+     ],
+     "locator": {
+      "source": "borisov-chen-smith-toric-dm",
+      "where": "§3; Lemma 3.1; Propositions 3.2, 3.7, 4.3"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "gap:stacky-fans",
+      "roadmap:ConeComplexesAndSubdivisions §2.4",
+      "roadmap:SchemeAndStackFoundations §1.21",
+      "roadmap:SchemeAndStackFoundations §1.23",
+      "roadmap:WeightedBlowUps §0.3",
+      "roadmap:GroupSchemesOverABase §1.4",
+      "roadmap:WeilConjectures §6.2"
+     ],
+     "api": [
+      {
+       "name": "charts",
+       "role": "structure",
+       "statement": "Open substacks [𝔸^d/G_σ] for d-dimensional cones, with N_τ a lattice alteration with regular cones."
+      },
+      {
+       "name": "stabilizers",
+       "role": "structure",
+       "statement": "Geometric stabilizers finite diagonalizable; DM where orders invertible."
+      },
+      {
+       "name": "coarseSpace",
+       "role": "structure",
+       "statement": "For every ring R, 𝒳(Σ) → X(Σ, R) (toric scheme of Σ on N̄) is a coarse moduli space whose formation commutes with base change; route: over a cone σ the chart is [(𝔸^(dim σ) × 𝔾_m^J)/K_σ] with K_σ finite diagonalizable, coarse space Spec R[σ^∨ ∩ N^*] by WeightedBlowUps §0.3, glued along faces."
+      }
+     ],
+     "tests": [
+      {
+       "name": "P12",
+       "kind": "computation",
+       "statement": "ℙ(1,2): weights (1,2), [0:1] has stabilizer μ₂."
+      },
+      {
+       "name": "rootStack",
+       "kind": "computation",
+       "statement": "Σ the ray, b₁ = m gives [𝔸¹/μ_m] with coarse space 𝔸¹."
+      },
+      {
+       "name": "smooth",
+       "kind": "compatibility",
+       "statement": "Smooth Σ, N free, primitive b_i: X(Σ,R)."
+      },
+      {
+       "name": "torsion",
+       "kind": "non-example",
+       "statement": "N = ℤ ⊕ ℤ/3, b = (1,0),(−1,0): ℙ¹ × Bμ₃."
+      },
+      {
+       "name": "M11",
+       "kind": "computation",
+       "statement": "N = ℤ ⊕ ℤ/2, b = (2,1),(−3,0): weights (6,4)."
+      },
+      {
+       "name": "mwBlowup",
+       "kind": "compatibility",
+       "statement": "WeightedBlowUps §7.1 multi-weighted blow-up is a fantastack."
+      },
+      {
+       "name": "P12zeroCone",
+       "kind": "computation",
+       "statement": "ℙ(1,2) over the zero cone: J = {2} gives K_0 trivial and R[x₂^(±1)]; J = {1} gives K_0 = μ₂ and R[x₁^(±2)]; both Spec R[N^*]."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Cox presentations and virtual resolutions",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "construction",
+     "name": "CoxPresentation",
+     "statement": "For a stacky fan of coordinate type (L = ℤⁿ ⊕ L″, cones faces of the orthant), S = R[x₁..x_n] ⊗ R[L″^*] graded by A = coker β^*, B = (x^σ̂), X_(Σ̂,β) = [(Spec S ∖ V(B))/D(A)]; M̃ is the restriction of the sheaf of M on [Spec S/D(A)]; B-torsion, saturation, B-saturated ideals and modules (H⁰_B(M) = 0).",
+     "hypotheses": [
+      "R Noetherian",
+      "β with finite cokernel"
+     ],
+     "locator": {
+      "source": "cox-homogeneous-coordinate-ring",
+      "where": "§1, Proposition 1.1; Theorem 2.1; §3, the construction before Proposition 3.1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:WeightedBlowUps §0.2",
+      "roadmap:WeightedBlowUps §0.3",
+      "roadmap:SchemeAndStackFoundations §1.22",
+      "roadmap:GroebnerGeometry §4.10",
+      "roadmap:MinimalModelProgramDictionary §5.1"
+     ],
+     "api": [
+      {
+       "name": "sheafify_exact",
+       "role": "property",
+       "statement": "M ↦ M̃ is exact."
+      },
+      {
+       "name": "sheafify_eq_zero_iff",
+       "role": "characterisation",
+       "statement": "For f.g. M, M̃ = 0 iff M is B-torsion."
+      }
+     ],
+     "tests": [
+      {
+       "name": "Pn",
+       "kind": "compatibility",
+       "statement": "ℙⁿ: GroebnerGeometry §4.10's sheafification."
+      },
+      {
+       "name": "Gm",
+       "kind": "degenerate",
+       "statement": "𝔾_m: S = R[t,t⁻¹], B = S."
+      },
+      {
+       "name": "P1P1",
+       "kind": "non-example",
+       "statement": "S/(x₀,x₁) is B-torsion but not maximal-ideal torsion."
+      },
+      {
+       "name": "cox",
+       "kind": "compatibility",
+       "statement": "S_α ≅ H⁰(X, O(D)) over ℂ (Cox Proposition 1.1)."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "IsVirtualResolution",
+     "statement": "A complex F₀ ← ⋯ ← F_n of f.g. graded free S-modules with an isomorphism H₀(F)~ ≅ M̃ such that F̃ is a locally free resolution of M̃; equivalently H_i(F) is B-torsion for i > 0.",
+     "hypotheses": [
+      "(S, A, B) a Cox presentation over Noetherian R",
+      "M finitely generated A-graded"
+     ],
+     "locator": {
+      "source": "berkesch-erman-smith-virtual-resolutions",
+      "where": "Definition 1.1"
+     },
+     "prerequisites": [
+      "target:2.1"
+     ],
+     "api": [
+      {
+       "name": "equiv",
+       "role": "characterisation",
+       "statement": "F̃ exact in positive degrees iff higher homology B-torsion."
+      }
+     ],
+     "tests": [
+      {
+       "name": "freeRes",
+       "kind": "degenerate",
+       "statement": "A graded free resolution is a virtual resolution."
+      },
+      {
+       "name": "koszul",
+       "kind": "computation",
+       "statement": "The Koszul complex on ℙⁿ is a virtual resolution of 0."
+      },
+      {
+       "name": "SBk",
+       "kind": "non-example",
+       "statement": "S is not a virtual resolution of S/B^k since S̃ ≠ 0."
+      },
+      {
+       "name": "Gm",
+       "kind": "degenerate",
+       "statement": "On 𝔾_m virtual resolutions are free resolutions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Fan rings and integral tropical manifolds",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "construction",
+     "name": "fanRing",
+     "statement": "For a fan Σ of rational convex cones (lineality allowed) in M_ℝ and a ring R, R[Σ] = ⊕ R z^p, p ∈ |Σ| ∩ M, z^p z^q = z^(p+q) in a common cone and 0 otherwise.",
+     "hypotheses": [
+      "Σ a conical complex with common lineality"
+     ],
+     "locator": {
+      "source": "gross-siebert-real-affine-complex",
+      "where": "the paragraph before Construction 1.17"
+     },
+     "prerequisites": [
+      "roadmap:ScatteringDiagrams §1.1",
+      "roadmap:ToroidalEmbeddings §1.1",
+      "tauceti:TauCeti.Toric.Fan",
+      "mathlib:AddMonoidAlgebra"
+     ],
+     "api": [
+      {
+       "name": "proj",
+       "role": "homomorphism",
+       "statement": "Projections to R[σ ∩ M] are ring maps, jointly injective."
+      },
+      {
+       "name": "lineality",
+       "role": "structure",
+       "statement": "R[Σ] ≅ R[Λ] ⊗ R[Σ̄]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cone",
+       "kind": "degenerate",
+       "statement": "One cone gives R[σ ∩ M]."
+      },
+      {
+       "name": "twoRays",
+       "kind": "computation",
+       "statement": "R[x,y]/(xy)."
+      },
+      {
+       "name": "quadrants",
+       "kind": "computation",
+       "statement": "R[x,y,u,v]/(xu,yv)."
+      },
+      {
+       "name": "P2fan",
+       "kind": "computation",
+       "statement": "R[x,y,w]/(xyw)."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "IntegralTropicalManifold",
+     "statement": "An integral polyhedral complex P whose support B is a topological manifold, with a fan structure along every cell with complete fan, induced fan structures equivalent (as filed; Chan–Leung–Ma Definition 2.2); the general form with boundary has fan structures at vertices with convex support (GS-F Definition 1.2); it carries an integral affine structure on B ∖ Δ, an IntegralAffinePolyhedralBase.",
+     "hypotheses": [
+      "at most one morphism between cells"
+     ],
+     "locator": {
+      "source": "chan-leung-ma-fukaya-conjecture",
+      "where": "Definition 2.2; GS-F Definitions 1.1–1.2"
+     },
+     "prerequisites": [
+      "roadmap:ScatteringDiagrams §1.1",
+      "roadmap:ScatteringDiagrams §1.5",
+      "roadmap:ScatteringDiagrams §1.6",
+      "roadmap:ConeComplexesAndSubdivisions §7.1",
+      "roadmap:ConeComplexesAndSubdivisions §9.1",
+      "tauceti:TauCeti.Toric.Fan"
+     ],
+     "api": [
+      {
+       "name": "toBase",
+       "role": "structure",
+       "statement": "(P, Δ) is an IntegralAffinePolyhedralBase; facet maps of ScatteringDiagrams §1.6."
+      }
+     ],
+     "tests": [
+      {
+       "name": "reflexive",
+       "kind": "computation",
+       "statement": "Boundary of a reflexive polytope, a sphere."
+      },
+      {
+       "name": "cubes",
+       "kind": "degenerate",
+       "statement": "ℝⁿ with unit cubes, no monodromy."
+      },
+      {
+       "name": "allCells",
+       "kind": "characterisation",
+       "statement": "Fan structures along every cell equivalent to the vertex form."
+      },
+      {
+       "name": "Lshape",
+       "kind": "non-example",
+       "statement": "Three quadrants: |Σ_v| not convex."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "localMonodromy",
+     "statement": "κ_ωρ ∈ ℤ, m^ρ_(vv′) ∈ Λ_ρ and n^(σσ′)_ω from the chart changes around Δ: T(m) = m + κ_ωρ⟨m, ď_ρ⟩d_ω.",
+     "hypotheses": [],
+     "locator": {
+      "source": "gross-siebert-real-affine-complex",
+      "where": "(1.1)–(1.2)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:ScatteringDiagrams §1.5",
+      "roadmap:ScatteringDiagrams §6.3"
+     ],
+     "api": [
+      {
+       "name": "additive",
+       "role": "law",
+       "statement": "m^ρ_(vv″) = m^ρ_(vv′) + m^ρ_(v′v″)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "No monodromy gives zero invariants."
+      },
+      {
+       "name": "focusFocus",
+       "kind": "computation",
+       "statement": "Focus-focus base has κ = 1."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "MPLFunction",
+     "statement": "MPL_P = PL_P/Aff; convex and strictly convex sections at vertices; a polarization is a strictly convex section.",
+     "hypotheses": [],
+     "locator": {
+      "source": "gross-siebert-log-degeneration-data-i",
+      "where": "Definitions 1.43–1.48"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:ConeComplexesAndSubdivisions §4.1",
+      "roadmap:ConeComplexesAndSubdivisions §7.3",
+      "roadmap:ScatteringDiagrams §1.5",
+      "mathlib:ConvexOn"
+     ],
+     "api": [
+      {
+       "name": "convex_add",
+       "role": "law",
+       "statement": "Sums of convex sections are convex."
+      },
+      {
+       "name": "convex_iff_convexOn",
+       "role": "characterisation",
+       "statement": "At a vertex, φ is convex iff φ_v is ConvexOn the convex support |Σ_v| (the maximum of the l_σ); on a complete fan this is absolute convexity of ConeComplexesAndSubdivisions, not its convexity over the complex."
+      },
+      {
+       "name": "additive_form",
+       "role": "characterisation",
+       "statement": "For strictly convex φ_v and m, m′ ∈ |Σ_v|, φ_v(m + m′) = φ_v(m) + φ_v(m′) iff m and m′ lie in a common cone."
+      }
+     ],
+     "tests": [
+      {
+       "name": "completeFan",
+       "kind": "compatibility",
+       "statement": "On a complete fan: support functions −h_P."
+      },
+      {
+       "name": "P1",
+       "kind": "non-example",
+       "statement": "max(0,x) strictly convex, min(0,x) not convex."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "definition",
+     "name": "IsPositive",
+     "statement": "κ_ωρ ≥ 0 for bounded edges ω and codimension-one cells ρ ⊄ ∂B.",
+     "hypotheses": [],
+     "locator": {
+      "source": "gross-siebert-real-affine-complex",
+      "where": "Definition 1.4"
+     },
+     "prerequisites": [
+      "target:3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "No monodromy is positive."
+      },
+      {
+       "name": "focusFocus",
+       "kind": "computation",
+       "statement": "κ = 1, independent of orientation."
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "monodromyPolytope",
+     "statement": "Δ(ρ) = conv{m^ρ_(v₀v)}, Δ_ρ(τ), Ď(ω), Ď_ω(τ), defined up to translation.",
+     "hypotheses": [],
+     "locator": {
+      "source": "gross-siebert-log-degeneration-data-i",
+      "where": "Definition 1.58, Remark 1.59"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:3.5",
+      "target:3.2"
+     ],
+     "api": [
+      {
+       "name": "translate",
+       "role": "law",
+       "statement": "Changing v₀ to v₁ translates by −m^ρ_(v₀v₁)."
+      },
+      {
+       "name": "face_of_positive",
+       "role": "property",
+       "statement": "If (B, P) is positive, Δ_ρ(τ) is a face of Δ(ρ) and Ď_ω(τ) a face of Ď(ω)."
+      },
+      {
+       "name": "normalFan_refines_of_positive",
+       "role": "property",
+       "statement": "If (B, P) is positive, the normal fan of ρ refines that of Δ(ρ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "No monodromy: a point."
+      },
+      {
+       "name": "segment",
+       "kind": "computation",
+       "statement": "Segment ρ: [0, κ d_ω]."
+      },
+      {
+       "name": "hexagon",
+       "kind": "non-example",
+       "statement": "Hexagon ρ in two sheared prisms, κ = ±(1,−1,1,1,−1,1): Δ(ρ) the diamond conv{±e₁, ±e₂}, no refinement, Δ_ρ(τ) not a face."
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "IsSimple",
+     "statement": "Simple: for every cell τ, disjoint nonempty Ω_i, R_i with κ ≠ 0 exactly on Ω_i × R_i, polytopes independent up to translation, and elementary simplices; strongly simple: standard simplices.",
+     "hypotheses": [
+      "(B, P) positive"
+     ],
+     "locator": {
+      "source": "chan-leung-ma-fukaya-conjecture",
+      "where": "Definitions 2.9–2.10"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "target:3.6",
+      "roadmap:ScatteringDiagrams §1.5"
+     ],
+     "api": [
+      {
+       "name": "gsForm",
+       "role": "characterisation",
+       "statement": "Equivalent to GS I Definition 1.60 (GS I Remark 1.61 (3))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "No monodromy: p = 0."
+      },
+      {
+       "name": "elementary",
+       "kind": "non-example",
+       "statement": "[0,2] is not elementary."
+      },
+      {
+       "name": "kappa",
+       "kind": "computation",
+       "statement": "Dimension two: κ = 1 simple, κ = 2 not."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Maximally degenerate Calabi–Yau spaces and their smoothings",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "OpenGluingData",
+     "statement": "PM(τ); s = (s_ωτ) with s_ττ = 1, s_ωρ = s_τρ · s_ωτ|_ρ; cohomologous data; D(μ,ρ,v) = μ_σ(m)/μ_σ′(m′), m ∈ Λ_σ mapping to the generator of Λ_σ/Λ_ρ pointing to σ′, m′ its parallel transport through v; lifting condition D(s_vτ,ρ,v) = D(s_v′τ,ρ,v′) when m^ρ_(vv′) = 0.",
+     "hypotheses": [
+      "k a field"
+     ],
+     "locator": {
+      "source": "gross-siebert-real-affine-complex",
+      "where": "(1.4), Definitions 1.18, 1.20"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.3"
+     ],
+     "api": [
+      {
+       "name": "D_wellDefined",
+       "role": "property",
+       "statement": "D(μ,ρ,v) does not depend on m, on the order of σ, σ′, or on multiplying μ by a homomorphism Λ_v → k^×."
+      },
+      {
+       "name": "D_vertex",
+       "role": "law",
+       "statement": "D(μ,ρ,v) = μ(m^ρ_(vv′))⁻¹ D(μ,ρ,v′)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "s = 1 is open gluing data satisfying the lifting condition."
+      },
+      {
+       "name": "quotientNotProduct",
+       "kind": "non-example",
+       "statement": "Unit squares of ℝ², ρ the edge [(0,0),(1,0)], μ_σ = μ_σ′ = 2^a: m = (0,−1) and (1,−1) both give D = 1; the product μ_σ(m)μ_σ′(m′) would give 1 and 4."
+      },
+      {
+       "name": "maximal",
+       "kind": "computation",
+       "statement": "PM(τ) = Hom(Λ_τ, k^×) for maximal τ."
+      },
+      {
+       "name": "coboundary",
+       "kind": "law",
+       "statement": "Coboundaries satisfy the cocycle condition."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "construction",
+     "name": "maxDegenerateCY",
+     "statement": "X₀(B,P,s) = colimit of V(τ) along s_ωτ⁻¹-twisted open embeddings; components X_σ projective toric for compact B.",
+     "hypotheses": [
+      "k a field"
+     ],
+     "locator": {
+      "source": "gross-siebert-real-affine-complex",
+      "where": "Construction 1.17"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:4.1",
+      "mathlib:AlgebraicGeometry.Scheme.GlueData"
+     ],
+     "api": [
+      {
+       "name": "strata",
+       "role": "structure",
+       "statement": "Closed strata X_τ are toric varieties of τ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "simplex",
+       "kind": "computation",
+       "statement": "Standard reflexive simplex: coordinate hyperplanes of ℙⁿ."
+      },
+      {
+       "name": "circle",
+       "kind": "computation",
+       "statement": "Circle of k segments: cycle of k rational curves."
+      },
+      {
+       "name": "coboundary",
+       "kind": "compatibility",
+       "statement": "Cohomologous s give isomorphic X₀ (cited)."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "slabFunctions",
+     "statement": "LS⁺_pre = ⊕ ι_ρ* κ_ρ^*O(1); normalized sections (f_vρ) obeying (2.9) and the multiplicative condition (2.10) are slab functions, determining a log structure on X₀ ∖ Z.",
+     "hypotheses": [
+      "(B,P) compact, positive, simple",
+      "s satisfies the lifting condition"
+     ],
+     "locator": {
+      "source": "chan-leung-ma-fukaya-conjecture",
+      "where": "§2.4, (2.7)–(2.10)"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "target:3.7",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.1",
+      "roadmap:ScatteringDiagrams §4.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "No monodromy: f = 1."
+      },
+      {
+       "name": "focusFocus",
+       "kind": "computation",
+       "statement": "xy = t(1+w): slab function 1 + w, Z = {w = −1}."
+      },
+      {
+       "name": "scale",
+       "kind": "non-example",
+       "statement": "c·f is not normalized for c ≠ 1."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "definition",
+     "name": "localModel",
+     "statement": "Spec k[P_v] → Spec k[q], P_v = C_v ∩ (Λ_v ⊕ ℤ), C_v = {(m, h) : m ∈ |Σ_v|, h ≥ φ_v(m)}, q = z^(0,1); at Z, Spec k[P_(τ,x)] → Spec k[q]; k-th order thickenings with the toric log structure.",
+     "hypotheses": [
+      "(B,P,φ) polarized"
+     ],
+     "locator": {
+      "source": "chan-leung-ma-fukaya-conjecture",
+      "where": "§2.4, (2.16)–(2.17)"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:3.7",
+      "target:4.2",
+      "target:4.3",
+      "roadmap:ToroidalEmbeddings §1.1",
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.1",
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.4"
+     ],
+     "api": [
+      {
+       "name": "centralFibre",
+       "role": "compatibility",
+       "statement": "k[P_v]/(q) ≅ k[Σ_v], by the additive form of strict convexity (3.4)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "node",
+       "kind": "computation",
+       "statement": "φ_v = max(0,m) gives xy = q."
+      },
+      {
+       "name": "torus",
+       "kind": "property",
+       "statement": "Over q ≠ 0 a torus."
+      },
+      {
+       "name": "order0",
+       "kind": "degenerate",
+       "statement": "0-th order thickening is V(v)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Logarithmic stacks, log curves and tropicalization",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "LogStack",
+     "statement": "A log structure on an algebraic stack is a morphism of fibred categories to Log; characteristic monoids, strict morphisms.",
+     "hypotheses": [],
+     "locator": {
+      "source": "olsson-log-geometry-stacks",
+      "where": "Definition 5.1, Corollary 5.8 (as recalled in GS13 §1.1)"
+     },
+     "prerequisites": [
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.1",
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.2",
+      "roadmap:SchemeAndStackFoundations §1.18",
+      "roadmap:SchemeAndStackFoundations §1.19"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scheme",
+       "kind": "compatibility",
+       "statement": "On a scheme, CR.5:log-algebra.1's log structures."
+      },
+      {
+       "name": "A1Gm",
+       "kind": "computation",
+       "statement": "[𝔸¹/𝔾_m]: monoid ℕ at 0; maps ↔ Γ(M̄)."
+      },
+      {
+       "name": "nonStrict",
+       "kind": "non-example",
+       "statement": "Identity of 𝔸¹ from divisorial to trivial log structure is not strict."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "ArtinFan",
+     "statement": "Artin cones [A_P/T_P]; Artin fans; the Artin fan π₀(X/Log) of a log smooth X; the relative Artin fan 𝒳 = B ×_(𝒜_B) 𝒜_X of X → B for a square of strict morphisms X → 𝒜_X over B → 𝒜_B (𝒜_B = 𝒜_Q for a log point Spec(Q → k)).",
+     "hypotheses": [
+      "X log smooth over a field (Artin fan of X)",
+      "a square of strict morphisms X → 𝒜_X over B → 𝒜_B, 𝒜_X representable over Log (relative Artin fan)"
+     ],
+     "locator": {
+      "source": "abramovich-wise-birational-invariance",
+      "where": "Definitions 2.2.3, 2.3.2; Abramovich–Chen–Gross–Siebert, opening of §3"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:1.1",
+      "roadmap:ToroidalEmbeddings §1.1",
+      "roadmap:ToroidalEmbeddings §3.4",
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.3"
+     ],
+     "api": [
+      {
+       "name": "maps",
+       "role": "universal property",
+       "statement": "Maps to 𝒜_P ↔ P → Γ(X, M̄_X)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "A1",
+       "kind": "computation",
+       "statement": "[𝔸¹/𝔾_m] is the Artin fan of (𝔸¹,0)."
+      },
+      {
+       "name": "A2",
+       "kind": "computation",
+       "statement": "(𝔸², xy=0) has Artin fan 𝒜_(ℕ²)."
+      },
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "Trivial log structure: Spec k for geometrically connected X."
+      },
+      {
+       "name": "nodeRelative",
+       "kind": "computation",
+       "statement": "The node xy = 0 over the standard log point: 𝒳 = [V(xy)/𝔾_m], weights (1, −1)."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "LogCurve",
+     "statement": "Pre-stable marked log curve: proper log smooth integral C → W with reduced connected fibres and, on the characteristic sheaves, M̄_C|_U ≅ π^(−1)M̄_W ⊕ ⊕ x_i*ℕ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "gross-siebert-log-gw",
+      "where": "Definition 1.3, Theorem 1.1"
+     },
+     "prerequisites": [
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.1",
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.2",
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.3",
+      "tauceti:TauCeti.AlgebraicGeometry.PointedPrestableFamily"
+     ],
+     "api": [
+      {
+       "name": "local",
+       "role": "structure",
+       "statement": "Kato's three local models."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth",
+       "kind": "degenerate",
+       "statement": "Smooth curve over the trivial log point: M̄_C = ⊕ x_i*ℕ; the same condition on M_C itself fails for ℙ¹ marked at 0 (no function with divisor [0])."
+      },
+      {
+       "name": "node",
+       "kind": "computation",
+       "statement": "xy = 0 over the standard log point (ρ_q = 1 ↦ 0); the smoothing xy = t lives over Spec(ℕ → k[t])."
+      },
+      {
+       "name": "nodalTrivial",
+       "kind": "non-example",
+       "statement": "Nodal curve over the trivial log point is not a log curve."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "construction",
+     "name": "tropicalization",
+     "statement": "Σ(X): generalized cone complex with cones Hom(M̄_(X,x_Z), ℝ≥0) per log stratum, glued by generization; functorial.",
+     "hypotheses": [],
+     "locator": {
+      "source": "acgs-punctured-log-maps",
+      "where": "§2.2.1, (2.5), Appendix C"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:ConeComplexesAndSubdivisions §6.1",
+      "roadmap:ToroidalEmbeddings §3.4",
+      "roadmap:ToroidalEmbeddings §8.1"
+     ],
+     "api": [
+      {
+       "name": "toroidal",
+       "role": "compatibility",
+       "statement": "Σ_X of ToroidalEmbeddings §3.4."
+      }
+     ],
+     "tests": [
+      {
+       "name": "A1",
+       "kind": "computation",
+       "statement": "(𝔸¹,0): ℝ≥0."
+      },
+      {
+       "name": "nodalCubic",
+       "kind": "computation",
+       "statement": "Cone over a circle."
+      },
+      {
+       "name": "A2",
+       "kind": "computation",
+       "statement": "Quadrant."
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "definition",
+     "name": "TropicalMapFamily",
+     "statement": "Graph with genera, edge lengths in Hom(ω_ℤ, ℕ), punctured leg lengths, maps h_s integral affine with slopes; for simple Σ the type (G, g, σ, u); in general framed types (G, g, σ, u, ι) with arrows ι_xv : σ(v) → σ(x), the type a framed type up to automorphisms of the cones.",
+     "hypotheses": [],
+     "locator": {
+      "source": "acgs-punctured-log-maps",
+      "where": "Definitions 2.22, 2.24; §2.2.1; Proposition 2.59, Definition 2.61"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "roadmap:ConeComplexesAndSubdivisions §1.1",
+      "roadmap:ConeComplexesAndSubdivisions §6.1",
+      "roadmap:TropicalAndBerkovichArithmetic §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "vertex",
+       "kind": "computation",
+       "statement": "One vertex at 0, legs of slopes c_i."
+      },
+      {
+       "name": "edge",
+       "kind": "computation",
+       "statement": "h(v₂) = 2s; contracted at s = 0."
+      },
+      {
+       "name": "negative",
+       "kind": "non-example",
+       "statement": "Negative slope needs a punctured leg."
+      },
+      {
+       "name": "nodalCubic",
+       "kind": "non-example",
+       "statement": "Σ of the plane with a nodal cubic is not simple: two framed types with the same (G, g, σ, u)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Punctured maps and their moduli",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "PuncturedCurve",
+     "statement": "Puncturing M_(Y°) ⊆ M ⊕_(O^×) P^gp with α(m) = 0 on new sections; punctured curves.",
+     "hypotheses": [],
+     "locator": {
+      "source": "acgs-punctured-log-maps",
+      "where": "Definitions 2.1, 2.11"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "Trivial puncturing."
+      },
+      {
+       "name": "trivialBase",
+       "kind": "degenerate",
+       "statement": "Over trivial log point only trivial."
+      },
+      {
+       "name": "ghost",
+       "kind": "property",
+       "statement": "Ghost stalk between Q ⊕ ℕ and Q ⊕ ℤ."
+      },
+      {
+       "name": "example",
+       "kind": "computation",
+       "statement": "ℕ² with (1,−1)."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "PuncturedMap",
+     "statement": "Punctured curve with log morphism f : C° → X over B; pre-stable when generated by M_C and f^♭; stable when the underlying map is stable.",
+     "hypotheses": [],
+     "locator": {
+      "source": "acgs-punctured-log-maps",
+      "where": "Definitions 2.6, 2.14, 2.15"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:5.2",
+      "tauceti:TauCeti.AlgebraicGeometry.PrestableMap",
+      "tauceti:TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap"
+     ],
+     "api": [
+      {
+       "name": "prestabilize",
+       "role": "construction",
+       "statement": "Unique factorization through a pre-stable one."
+      }
+     ],
+     "tests": [
+      {
+       "name": "logMap",
+       "kind": "degenerate",
+       "statement": "Trivial puncturing: log map."
+      },
+      {
+       "name": "trivialTarget",
+       "kind": "property",
+       "statement": "Trivial target forces trivial puncturing."
+      },
+      {
+       "name": "minusOne",
+       "kind": "computation",
+       "statement": "(−1)-curve with contact order −1."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "contactOrder",
+     "statement": "u_x = pr₂ ∘ f̄^♭ : M̄_(X,f(x)) → ℤ; edge slopes at nodes; global contact orders.",
+     "hypotheses": [],
+     "locator": {
+      "source": "acgs-punctured-log-maps",
+      "where": "Definition 2.18"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:5.4",
+      "target:5.5",
+      "roadmap:ToroidalEmbeddings §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zk",
+       "kind": "computation",
+       "statement": "z ↦ z^k gives k."
+      },
+      {
+       "name": "off",
+       "kind": "degenerate",
+       "statement": "Off the boundary: 0."
+      },
+      {
+       "name": "puncture",
+       "kind": "non-example",
+       "statement": "−1 at a puncture, not at a mark."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "definition",
+     "name": "IsBasic",
+     "statement": "Basic monoid Q_τ dual to the cone of tropical maps of type τ ((2.16) for simple Σ(X); in general of the framed type, (2.31)); basic when Q_τ → Q is an isomorphism; puncture conditions do not enter.",
+     "hypotheses": [],
+     "locator": {
+      "source": "acgs-punctured-log-maps",
+      "where": "Proposition 2.32, Definitions 2.31, 2.33; §2.6.4, Proposition 2.64"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "target:5.5",
+      "target:6.2",
+      "target:6.3"
+     ],
+     "api": [
+      {
+       "name": "open",
+       "role": "property",
+       "statement": "Basicness is open (cited; ACGS §1.7 conventions; §2.6.4 for Σ(X) not simple)."
+      },
+      {
+       "name": "pullback",
+       "role": "property",
+       "statement": "For simple Σ(X), every pre-stable map is a pullback of a basic one (cited; ACGS §1.7 conventions)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth",
+       "kind": "degenerate",
+       "statement": "Q_τ = 0."
+      },
+      {
+       "name": "node",
+       "kind": "computation",
+       "statement": "Q_τ = ℕ; not basic over ℕ²."
+      },
+      {
+       "name": "baseChange",
+       "kind": "property",
+       "statement": "Preserved by strict base change."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "definition",
+     "name": "StableLogMap",
+     "statement": "Log curve over X with base W whose underlying map is stable; basic when W has the basic log structure; Kim's variant to expansions.",
+     "hypotheses": [],
+     "locator": {
+      "source": "gross-siebert-log-gw",
+      "where": "Definition 1.6 and the paragraph after it; Definition 1.20"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:6.3",
+      "target:6.4",
+      "tauceti:TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap"
+     ],
+     "api": [
+      {
+       "name": "pullback",
+       "role": "property",
+       "statement": "For S and X of finite type over a field of characteristic 0, Zariski log structures and X quasi-projective over S, every stable log map is the pullback of a basic one (GS13 Proposition 1.24, cited)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "Trivial target: contact orders 0."
+      },
+      {
+       "name": "zd",
+       "kind": "computation",
+       "statement": "z ↦ z^d on ℙ¹: contact order d."
+      },
+      {
+       "name": "vanishing",
+       "kind": "compatibility",
+       "statement": "Contact order = vanishing order of f^*t."
+      }
+     ]
+    },
+    {
+     "id": "6.6",
+     "kind": "definition",
+     "name": "puncturedMapsStack",
+     "statement": "M(X/B, β): fibred category of basic stable punctured maps of type β with cartesian isomorphisms; the stack 𝔐(𝒳/B, β) for the relative Artin fan 𝒳 of 5.2; algebraicity cited under the hypotheses of ACGS §3.",
+     "hypotheses": [],
+     "locator": {
+      "source": "acgs-punctured-log-maps",
+      "where": "Definition 3.8, (3.3); Theorem 3.10"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:6.3",
+      "target:6.4",
+      "target:5.2",
+      "roadmap:SchemeAndStackFoundations §1.18",
+      "tauceti:TauCeti.AlgebraicGeometry.PrestableMap",
+      "tauceti:TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap",
+      "tauceti:TauCeti.AlgebraicGeometry.PrestableMap.pullbackFunctor"
+     ],
+     "api": [
+      {
+       "name": "forget",
+       "role": "functoriality",
+       "statement": "Forgetful morphism to stable maps."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "compatibility",
+       "statement": "Trivial log structures: Tau Ceti stable maps."
+      },
+      {
+       "name": "fibred",
+       "kind": "property",
+       "statement": "Base change gives a category fibred in groupoids."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Superforms, supercurrents and δ-forms on tropical spaces",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "Superform",
+     "statement": "(p,q)-superforms on open U ⊆ ℝ^r with d′, d″, wedge, affine pullback and integration; smooth forms on piecewise linear spaces with linear functions.",
+     "hypotheses": [],
+     "locator": {
+      "source": "lagerberg-super-currents",
+      "where": "§1"
+     },
+     "prerequisites": [
+      "mathlib:ExteriorAlgebra",
+      "mathlib:TestFunction",
+      "mathlib:ContDiff",
+      "mathlib:integral_bilinear_hasFDerivAt_right_eq_neg_left_of_integrable"
+     ],
+     "api": [
+      {
+       "name": "stokes",
+       "role": "theorem",
+       "statement": "∫ d′β = 0 for compactly supported β."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dd",
+       "kind": "law",
+       "statement": "d′d″ = −d″d′."
+      },
+      {
+       "name": "integral",
+       "kind": "computation",
+       "statement": "∫ φ d′x ∧ d″x = ∫ φ dx; |det F| scaling."
+      },
+      {
+       "name": "notForms",
+       "kind": "non-example",
+       "statement": "d′x ∧ d″x ≠ 0 while dx ∧ dx = 0."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "PolyhedralCurrent",
+     "statement": "Weights, weighted polyhedra, polyhedral currents Σ α_i ∧ [σ_i, µ_i], tridegree, polyhedral derivatives, balancing, tropical spaces.",
+     "hypotheses": [],
+     "locator": {
+      "source": "mihatsch-delta-forms-lubin-tate",
+      "where": "Definitions 2.7–2.13, 2.30, 2.34"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "roadmap:TropicalAndBerkovichArithmetic §4.4",
+      "roadmap:ScatteringDiagrams §1.1"
+     ],
+     "api": [
+      {
+       "name": "balanceTropical",
+       "role": "compatibility",
+       "statement": "Integer case is TropicalAndBerkovichArithmetic §4.4's balancing."
+      }
+     ],
+     "tests": [
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "Tropical line balanced; two rays not."
+      },
+      {
+       "name": "nonprimitive",
+       "kind": "non-example",
+       "statement": "Non-primitive normal breaks balancing."
+      },
+      {
+       "name": "weightImage",
+       "kind": "computation",
+       "statement": "x ↦ 2x doubles the weight."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "definition",
+     "name": "Supercurrent",
+     "statement": "Continuous linear functionals on compactly supported (n−p, n−q)-superforms; (dT)(η) = (−1)^(p+q+1) T(dη); pushforward.",
+     "hypotheses": [],
+     "locator": {
+      "source": "gubler-kunnemann-tropical-arakelov",
+      "where": "Definition 3.2"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.2",
+      "mathlib:TestFunction",
+      "mathlib:Distribution"
+     ],
+     "api": [
+      {
+       "name": "leibniz",
+       "role": "law",
+       "statement": "d(α ∧ T) = dα ∧ T + (−1)^(deg α) α ∧ dT."
+      }
+     ],
+     "tests": [
+      {
+       "name": "stokesSign",
+       "kind": "characterisation",
+       "statement": "d′[α] = [d′α]; the other sign gives −."
+      },
+      {
+       "name": "polyhedron",
+       "kind": "computation",
+       "statement": "[σ, µ] is an (r−k, r−k)-supercurrent."
+      },
+      {
+       "name": "dd",
+       "kind": "law",
+       "statement": "d′d′ = 0 etc."
+      },
+      {
+       "name": "halfLine",
+       "kind": "computation",
+       "statement": "d′[ℝ≥0](g d″x) = g(0)."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "definition",
+     "name": "DeltaForm",
+     "statement": "On ℝ^r: polyhedral supercurrents with polyhedral d′, d″ (balanced); tridegree (p,q,c); on tropical spaces: locally f^⋆γ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "mihatsch-delta-forms-lubin-tate",
+      "where": "§1.1; Definition 2.30, Proposition 2.32, Definition 2.41"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "target:7.3",
+      "roadmap:TropicalAndBerkovichArithmetic §4.4"
+     ],
+     "api": [
+      {
+       "name": "pullback",
+       "role": "functoriality",
+       "statement": "f^⋆ commutes with d′, d″, d′_P, d″_P."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth",
+       "kind": "degenerate",
+       "statement": "Smooth superforms: tridegree (p,q,0)."
+      },
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "Tropical line: tridegree (0,0,1)."
+      },
+      {
+       "name": "bidegree",
+       "kind": "computation",
+       "statement": "[σ] ∧ α has bidegree (p+c, q+c)."
+      },
+      {
+       "name": "halfLine",
+       "kind": "non-example",
+       "statement": "[ℝ≥0] is not a δ-form."
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "definition",
+     "name": "deltaWedge",
+     "statement": "Graded-commutative product extending ∧ and stable intersection with lattice-index weights.",
+     "hypotheses": [],
+     "locator": {
+      "source": "jensen-yu-stable-intersections",
+      "where": "Definition 2.4, Proposition 2.7"
+     },
+     "prerequisites": [
+      "target:7.4"
+     ],
+     "api": [
+      {
+       "name": "assoc",
+       "role": "law",
+       "statement": "Associative, graded commutative, Leibniz."
+      }
+     ],
+     "tests": [
+      {
+       "name": "forms",
+       "kind": "degenerate",
+       "statement": "Weight-one ℝ^r: wedge of forms."
+      },
+      {
+       "name": "det2",
+       "kind": "computation",
+       "statement": "Lines (1,0), (1,2): weight 2."
+      },
+      {
+       "name": "selfLine",
+       "kind": "computation",
+       "statement": "Tropical line self-intersection: one point of weight 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "δ-forms on Berkovich spaces and skeleta",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "BerkovichDeltaForm",
+     "statement": "On good Hausdorff boundaryless pure-dimensional k-analytic X: the skeleton Σ(U,f) ⊆ U of toric coordinates f (n-dimensional locus of the points where the graded reductions of the f_i have transcendence degree n), skeletons in X (locally closed, locally closed pwl subspaces of some Σ(U,f)); a δ-form is a family of polyhedral currents on all skeletons in X, compatible under restriction, locally t_f^⋆γ.",
+     "hypotheses": [
+      "k complete non-archimedean",
+      "∂X = ∅"
+     ],
+     "locator": {
+      "source": "mihatsch-delta-forms-lubin-tate",
+      "where": "(3.3)–(3.5), Definition 3.8, Corollary 3.11; §4.1, Definition 4.2"
+     },
+     "prerequisites": [
+      "target:7.4",
+      "target:7.5",
+      "roadmap:TropicalAndBerkovichArithmetic §0.22",
+      "roadmap:TropicalAndBerkovichArithmetic §4.1",
+      "roadmap:TropicalAndBerkovichArithmetic §4.4"
+     ],
+     "api": [
+      {
+       "name": "pws",
+       "role": "compatibility",
+       "statement": "Tridegree (p,q,0) part = piecewise smooth forms (Mihatsch Proposition 4.7)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "Gm",
+       "kind": "computation",
+       "statement": "trop^*γ on 𝔾_m^an."
+      },
+      {
+       "name": "maxPullback",
+       "kind": "non-example",
+       "statement": "max(0,x) pulls back to a non-smooth δ-form."
+      },
+      {
+       "name": "skeletonInX",
+       "kind": "computation",
+       "statement": "X = 𝔸¹ ∖ {0,1}, f = x(x−1): Σ(X,f) is a tripod in X mapping two to one onto (0,∞) and onto ℝ under t_f."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "definition",
+     "name": "deltaIntegral",
+     "statement": "∫_X ω = Σ_i ∫ (ρ_i ω)_i over tropical charts, each the value T(1) of the polyhedral current; equivalently ∫_Σ ω|_Σ.",
+     "hypotheses": [
+      "ω compactly supported of bidegree (n,n)"
+     ],
+     "locator": {
+      "source": "mihatsch-delta-forms-lubin-tate",
+      "where": "Definitions 2.13 (3), 4.10"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:7.2",
+      "roadmap:TropicalAndBerkovichArithmetic §4.1"
+     ],
+     "api": [
+      {
+       "name": "stokes",
+       "role": "theorem",
+       "statement": "∫ d′α = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "Gm",
+       "kind": "computation",
+       "statement": "∫ trop^*(φ d′x∧d″x) = ∫ φ dx."
+      },
+      {
+       "name": "points",
+       "kind": "degenerate",
+       "statement": "Dimension 0: Σ f(x)."
+      },
+      {
+       "name": "square",
+       "kind": "computation",
+       "statement": "t ↦ t²: deg f · ∫ ω."
+      },
+      {
+       "name": "vertex",
+       "kind": "non-example",
+       "statement": "Vertex current: integral 1, zero on open edges."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "definition",
+     "name": "weightFunction",
+     "statement": "wt_ω(x_E) = μ_E/N_E with μ_E the order of ω as a section of (ω_(𝒳/R)(𝒳_(k,red) − 𝒳_k))^⊗m; wt^MN = wt + m; extension to X^an; Kontsevich–Soibelman skeleton.",
+     "hypotheses": [
+      "R complete DVR",
+      "X connected smooth separated"
+     ],
+     "locator": {
+      "source": "mustata-nicaise-weight-functions",
+      "where": "(4.2.3), Proposition 4.2.4, (4.4.4), (4.5.1), Theorem 4.5.5"
+     },
+     "prerequisites": [
+      "roadmap:NormalizedLinksAndModelFunctions §2.4",
+      "roadmap:NormalizedLinksAndModelFunctions §3.1",
+      "roadmap:NormalizedLinksAndModelFunctions §5.1",
+      "roadmap:NormalizedLinksAndModelFunctions §5.4",
+      "roadmap:TropicalAndBerkovichArithmetic §0.22"
+     ],
+     "api": [
+      {
+       "name": "normalization",
+       "role": "comparison",
+       "statement": "wt^MN = wt + m."
+      }
+     ],
+     "tests": [
+      {
+       "name": "shift",
+       "kind": "law",
+       "statement": "wt(t^a ω) = wt + a; wt(ω^r) = r wt."
+      },
+      {
+       "name": "norm",
+       "kind": "computation",
+       "statement": "Reduced fibre, no zeros: 0 versus m."
+      },
+      {
+       "name": "P1",
+       "kind": "degenerate",
+       "statement": "d(x/y) on ℙ¹: weight −∞."
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "definition",
+     "name": "essentialSkeleton",
+     "statement": "Sk(X) = ⋃_ω Sk(X, ω) over nonzero regular pluricanonical forms; = Sk(X, Ω) when ω_X trivial; for X_K from a smooth proper family over a punctured k-curve with K_X semi-ample, Sk(X_K) = Sk(𝒳) for a good minimal dlt-model 𝒳 (Nicaise–Xu Theorem 3.3.3, cited).",
+     "hypotheses": [
+      "K = k((t)), char k = 0",
+      "X connected smooth proper"
+     ],
+     "locator": {
+      "source": "mustata-nicaise-weight-functions",
+      "where": "Definition 4.6.2, (4.6.4); Nicaise–Xu, Theorem 3.3.3"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "roadmap:MinimalModelProgramDictionary §0.4",
+      "roadmap:MinimalModelProgramDictionary §3.2",
+      "roadmap:NormalizedLinksAndModelFunctions §5.1",
+      "roadmap:NormalizedLinksAndModelFunctions §5.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "goodRed",
+       "kind": "degenerate",
+       "statement": "Smooth model, irreducible fibre: one point."
+      },
+      {
+       "name": "P1",
+       "kind": "degenerate",
+       "statement": "ℙ¹: empty."
+      },
+      {
+       "name": "Tate",
+       "kind": "computation",
+       "statement": "I_n: circle, weight 0 (MN: 1)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ConeComplexesAndSubdivisions",
+   "sections": [
+    "§1.1",
+    "§2.4",
+    "§4.1",
+    "§6.1",
+    "§7.1",
+    "§7.3",
+    "§9.1",
+    "Layer 2 (addition: stacky fans)"
+   ],
+   "what": "cone complexes, lattice alterations, convexity, generalized cone complexes, normal fans, polytopes of convex functions, lattice polytopal complexes; the planned stacky-fan section"
+  },
+  {
+   "roadmap": "WeilConjectures",
+   "sections": [
+    "§6.2"
+   ],
+   "what": "toric schemes over any ring"
+  },
+  {
+   "roadmap": "AnalyticToricGeometryPartII",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "toric power morphisms"
+  },
+  {
+   "roadmap": "GroupSchemesOverABase",
+   "sections": [
+    "§1.1",
+    "§1.4"
+   ],
+   "what": "diagonalizable groups and their kernels"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§1.18",
+    "§1.19",
+    "§1.21",
+    "§1.22",
+    "§1.23"
+   ],
+   "what": "stacks, quotient and root stacks, quasi-coherent sheaves, coarse spaces"
+  },
+  {
+   "roadmap": "WeightedBlowUps",
+   "sections": [
+    "§0.2",
+    "§0.3",
+    "§7.1"
+   ],
+   "what": "gradings, quotients by diagonalizable groups, multi-weighted blow-ups"
+  },
+  {
+   "roadmap": "GroebnerGeometry",
+   "sections": [
+    "§4.10"
+   ],
+   "what": "graded sheafification on projective space"
+  },
+  {
+   "roadmap": "MinimalModelProgramDictionary",
+   "sections": [
+    "§0.4",
+    "§3.2",
+    "§5.1"
+   ],
+   "what": "dlt pairs, dlt modifications, Cox rings"
+  },
+  {
+   "roadmap": "ScatteringDiagrams",
+   "sections": [
+    "§1.1",
+    "§1.5",
+    "§1.6",
+    "§4.4",
+    "§6.3"
+   ],
+   "what": "polyhedral complexes, integral-affine bases, facet maps, slab algebras, focus-focus"
+  },
+  {
+   "roadmap": "CrystallineCohomology",
+   "sections": [
+    "§CR.5:log-algebra.1",
+    "§CR.5:log-algebra.2",
+    "§CR.5:log-algebra.3",
+    "§CR.5:log-algebra.4"
+   ],
+   "what": "log structures, morphisms, log smoothness, divisorial log structures"
+  },
+  {
+   "roadmap": "ToroidalEmbeddings",
+   "sections": [
+    "§1.1",
+    "§3.2",
+    "§3.4",
+    "§8.1"
+   ],
+   "what": "toric log schemes, Kato fans, cone complexes of log schemes"
+  },
+  {
+   "roadmap": "TropicalAndBerkovichArithmetic",
+   "sections": [
+    "§0.22",
+    "§3.1",
+    "§4.1",
+    "§4.4"
+   ],
+   "what": "analytification, metric graphs, tropicalization, weighted tropical cycles"
+  },
+  {
+   "roadmap": "NormalizedLinksAndModelFunctions",
+   "sections": [
+    "§2.4",
+    "§3.1",
+    "§5.1",
+    "§5.4"
+   ],
+   "what": "models, divisorial points, dual complexes, skeleta of sncd-models"
+  }
+ ],
+ "consumers": [],
+ "gaps": [
+  {
+   "slug": "stacky-fans",
+   "title": "Stacky fans and their morphisms",
+   "neededBy": [
+    "1.1",
+    "1.2",
+    "1.3"
+   ],
+   "detail": "A stacky fan is a pair (Σ, β) of a fan Σ on a lattice L (§1.4; Tau Ceti TauCeti.Toric.Fan) and a homomorphism β : L → N to a finitely generated abelian group; a non-strict stacky fan in Geraschenko–Satriano's sense; strict (their stacky fan) when N is a lattice and coker β finite. A morphism (Σ, β) → (Σ′, β′) is (Φ : L → L′, φ : N → N′) with β′Φ = φβ whose real extension carries every cone of Σ into a cone of Σ′ (Geraschenko–Satriano, Definitions 2.4, 2.15, 3.2). Prove: they form a category and Φ is a fan morphism; for lattices, coker β finite iff β^* injective (Remark 2.3); multiplication by ℓ ≥ 1 is an endomorphism; for N a lattice and β injective with finite cokernel, the subgroups β(L) ∩ span σ form a lattice alteration (§2.4). Checks: (Σ, id) strict; multiplication by m ≠ 0 on ℤ strict, by 0 not strict; the identity of ℤ² is not a morphism from the quadrant fan to the fan of its two rays.",
+   "needs": "ConeComplexesAndSubdivisions states no stacky fans: a fan on a lattice with a homomorphism to a finitely generated abelian group, and their morphisms.",
+   "supplier": "ConeComplexesAndSubdivisions",
+   "section": "Layer 2: Subdivisions and lattice alterations"
+  }
+ ]
+}
