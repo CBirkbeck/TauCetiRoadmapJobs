@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RepresentationTheoryOfGroupsAndAlgebrasDictionary~1",
+  "head": "0202fd55a37b517648c654b79fbb3da972536c09",
+  "pr": 8817,
+  "folder": "RepresentationTheoryOfGroupsAndAlgebrasDictionary",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 sections (1.2, 1.7, 2.3, 3.4, 3.7, 5.3, 5.7, 5.9, 5.10, 6.1, 6.5, 7.1, 7.2, 7.5, 7.8) checked against Lus03, BDT20, Spa25, Gec17, Ruh22, Ruh25, CS26, DWZ08 (incl. appendix), BW25, AGKRRV, AG15, DG16, Ber17, Ber21, FR25, GLC1, RY24 (about 200 locators); every Check and worked example recomputed; adversarial table of 18 rows. Supplier addition RepresentationTheory/QuiverRepresentations 0.2 reviewed (sound; its reference and consumer lists not updated, C02). Automatic checks: all passed at this head; dependency check 0 problems (126 roadmaps, 588 edges); section check 0 findings; Suggested.lean elaborates with only sorry warnings; 37 cited library names resolved at the pins; one-tactic probe closes nothing; 12 signatures compared. Filed text: 28 sections, departures none (corrected F01-F03 rows checked). Small corrections: misprinted Gec17 example cited in 2.3 (cite Example 2.11); supplier lists; one description sentence.",
+  "text": "645edc600fe21aeb",
+  "supplier_gaps": "add"
+ }
+}
