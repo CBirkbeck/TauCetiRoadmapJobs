@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15986 mistakes recorded on the board: 8955 misprints, 4216 errors, 2289 gaps, 526 unparsed bullets.
+15989 mistakes recorded on the board: 8956 misprints, 4217 errors, 2290 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5835,6 +5835,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Section 2.1, first paragraph: the source says a triple of closed 2-forms with equal squares and vanishing mixed wedges has `ω_J + iω_K` holomorphic for I; it should be also ask the triple to be oriented, since `(ω_I, ω_J, −ω_K)` satisfies the conditions; affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
 - **Gap** at Section 2.1, first paragraph: the source says a triple of closed forms with equal nowhere-zero squares and vanishing mixed products makes `ω_J + iω_K` holomorphic for I; it should be also ask that the triple be oriented (IJ = K), since `(ω_I, ω_J, −ω_K)` satisfies the relations; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
+- **Gap** at Section 2.1, first paragraph: the source says a triple of closed 2-forms with equal nowhere-zero squares and vanishing mixed wedges has `ω_J + iω_K` holomorphic for I; it should be also ask that the triple be oriented (`IJ = K`), since `(ω_I, ω_J, −ω_K)` satisfies the relations; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at c2d1079, 2026-12-25, claude fable).
 
 ## cgpt-2023
 
@@ -6165,6 +6166,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Definition 3.3, printed page 18: the source says the forms decay as t → ∞ on the complement of a compact set; it should be also ask that the complement of each end piece be compact, which the full cylinder violates; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 6a6803e, 2026-12-23, claude fable).
 - **Misprint** at eq. (3.10): the source says the gluing map reflects t on the region (T, T + 1) while the pieces are truncated at t = T + 1; it should be reflect about the truncation level, `t ↦ 2T + 2 − t` on (T, T + 2); affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
 - **Misprint** at eq. (3.10): the source says the gluing map sends t to `T + 1 − t` on the region `T < t < T + 1`; it should be send that region to itself, as `2T + 1 − t` does; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
+- **Misprint** at eq. (3.10): the source says the gluing map sends t to `T + 1 − t` on the region `T < t < T + 1`, which that map carries to (0, 1); it should be a reflection of the gluing region onto itself, such as `2T + 1 − t`; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at c2d1079, 2026-12-25, claude fable).
 - **Misprint** at eq. (3.10) (arXiv v3): the source says the gluing map sends the cylinder coordinate t to T + 1 − t on the region T < t < T + 1, which lands in (0, 1); it should be 2T + 1 − t, so that the region maps to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 9656f55, 2026-12-25, claude fable).
 - **Misprint** at eq. (3.10) (arXiv v3): the source says the gluing map sends t to T + 1 − t on the region T < t < T + 1, which lands in (0, 1); it should be 2T + 1 − t, so that the region maps to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
 - **Misprint** at eq. (3.10), printed page 21: the source says the gluing map sends the cylinder coordinate t to T + 1 − t on the region T < t < T + 1; it should be 2T + 1 − t, which maps that region to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at c562dcd, 2026-12-24, claude fable).
@@ -9399,6 +9401,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require the triple to be a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 294726b, 2026-12-23, claude fable).
 - **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple is definite; it should be also require a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at f115352, 2026-12-24, claude fable).
 - **Error** at Lemma 2.2, printed page 5: the source says the 3-form on X × T³ is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require `det A > 0`, otherwise B has signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
+- **Error** at Lemma 2.2, printed page 5: the source says the 3-form on `X × T³` is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require the triple to be positive, since `(ω_I, ω_J, −ω_K)` gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at c2d1079, 2026-12-25, claude fable).
 
 ## fyz
 
