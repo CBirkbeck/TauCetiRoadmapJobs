@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SeveralComplexVariablesDictionary~3",
+  "head": "4f4854a6ab4bf45c5e6724feffa4a0e1db6bec95",
+  "pr": 8696,
+  "folder": "SeveralComplexVariablesDictionary",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 85 changed lines since 1d61539: previous R01 (Hausdorff hypotheses of §4.6) and C01 (description) verified repaired; changed passages of §4.6 recomputed on instances (identity, one blow-up, doubled-origin plane, fibre counts); PP16 §2.1, Definitions 2.22, 2.32 and Proposition 3.12 read; 8 supplier citations of §4.6 resolved; description checked against the head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 9 sorry warnings only; one small correction (reason for the Hausdorff normalization).",
+  "text": "f8944137665f7dfc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4f4854a6ab4bf45c5e6724feffa4a0e1db6bec95",
+   "head": "a8444bad442bbb0b01506e915dff2828be704e73",
+   "findings": 1,
+   "lines": 15,
+   "folders": [
+    "SeveralComplexVariablesDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
