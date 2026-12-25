@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RegretMinimizationAndEquilibria~6",
+  "head": "a9f7484c0dbb68a8b422788f105be8e062747a31",
+  "pr": 8033,
+  "folder": "RegretMinimizationAndEquilibria",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 47 changed lines since b7ac6c7. Checked the added section 2.3 and its two Lean declarations: flip identity, logarithmic inequality and Check values recomputed (Check values proved in a Lean probe; simp does not close the theorem); folder identical to the head the previous review read; elaboration gives sorry warnings only (30); dependency check 0 problems; section check 0 findings; all automatic checks passed; no source cited by 2.3, rest of the seeded sample is untouched text; overlap with the other open pull request adding a section 2.3 recorded as a small correction.",
+  "text": "59dd8d7280b42969",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a9f7484c0dbb68a8b422788f105be8e062747a31",
+   "head": "807a35deced6dbffa7ff20d6da0258eee438014d",
+   "findings": 2,
+   "lines": 1,
+   "folders": [
+    "RegretMinimizationAndEquilibria"
+   ],
+   "corrections": true
+  }
+ }
+}
