@@ -50,4 +50,4 @@ url = "https://doi.org/10.1007/978-1-4613-8431-1"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text, the chapter that ScatteringDiagrams also cites for Fourier–Motzkin elimination"
-cited_for = ["3.10", "ConvexAnalysisAndDuality Layer 1 (planned addition on Fourier–Motzkin elimination)"]
+cited_for = ["3.10"]

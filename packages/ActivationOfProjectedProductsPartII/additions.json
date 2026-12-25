@@ -1,0 +1,25 @@
+{
+ "additions": [
+  {
+   "slug": "fourier-motzkin-elimination",
+   "supplier": "ConvexAnalysisAndDuality",
+   "layer": "Layer 1: convex sets and cones",
+   "id": "1.5",
+   "title": "Fourier–Motzkin elimination"
+  },
+  {
+   "slug": "cuts-of-convex-bodies-by-hyperplanes",
+   "supplier": "ConvexAnalysisAndDuality",
+   "layer": "Layer 1: convex sets and cones",
+   "id": "1.6",
+   "title": "Cuts of a convex body by hyperplanes"
+  },
+  {
+   "slug": "fresh-sector-stations-all-costs",
+   "supplier": "ActivationOfProjectedProductsPartII",
+   "layer": "Layer 1: booths and sector types on stations",
+   "id": "1.18",
+   "title": "Fresh sector stations for all costs"
+  }
+ ]
+}
