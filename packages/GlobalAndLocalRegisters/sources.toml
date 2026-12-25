@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 130, 280 and 281). The printed numbers of Definitions 7.5, 10.4, 10.8–10.13, 10.15, 10.19, 10.20 and Theorem 10.14 agree with the filing. Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the manifests of HyperfiniteLengthCategories, SimultaneousFeasibilityOfPrices and RestrictionSpacesOfStations on the board. A comparison and locator only, never a route input."
-cited_for = ["Scope", "1", "3", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 130, 280 and 281). The printed numbers of Definitions 7.5, 10.4, 10.8–10.13, 10.15, 10.19, 10.20 and Theorem 10.14 agree with the filing. Cited by printed numbers and pages only. Same key and file as in the manifests of HyperfiniteLengthCategories, SimultaneousFeasibilityOfPrices and RestrictionSpacesOfStations on the board. A comparison and locator only, never a route input."
+cited_for = ["1.1", "1.3", "2.5", "2.6", "3.7", "3.8", "3.9", "3.10", "4.11", "4.12", "5.13", "5.14", "5.15", "Relation to the manuscript"]
 
 [[source]]
 id = "OAI26lib"
@@ -34,4 +34,39 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/FQ/Delivery.lean; the 25 further files of the locator were read at the same commit through the same service, and the filed line ranges in them enclose the declarations they name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line. Same key as in the HyperfiniteLengthCategories, SimultaneousFeasibilityOfPrices and RestrictionSpacesOfStations manifests."
-cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "3.7", "3.8", "3.9", "3.10", "4.11", "4.12", "5.13", "5.14", "5.15"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project, chapter Fields"
+year = 2026
+locator_scheme = "tag"
+locator = "Tags 09GU and 09GV (extension of embeddings into an algebraic closure; uniqueness of algebraic closures), 030F (transcendence bases exist and have one cardinality), 030M (fixed field of the automorphisms of a normal extension is purely inseparable)"
+url = "https://stacks.math.columbia.edu/download/fields.pdf"
+fetched_from = "https://stacks.math.columbia.edu/download/fields.pdf"
+fetched_at = "2026-12-25T03:47:35Z"
+sha256 = "3fde1674e6fb9a36978636b120189f3b8ecfdffd0b84862fff969bb5b83ff5d1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Chapter Fields as downloaded on the access date; cited by tag, which is stable across versions (the tags read in the text are Lemma 10.5 = 09GU, Lemma 10.6 = 09GV, Lemma 26.3 = 030F, Lemma 27.3 = 030M of the chapter)."
+cited_for = ["1.1", "DeligneWeightsAndPurity Layer DWP.0 addition (vi), (vii)"]
+
+[[source]]
+id = "ECD"
+authors = "Peter Scholze"
+title = "Étale cohomology of diamonds"
+year = 2017
+arxiv = "1709.07343v4"
+locator_scheme = "theorem"
+locator = "Remark 4.3 (p. 20)"
+url = "https://arxiv.org/abs/1709.07343v4"
+fetched_from = "https://arxiv.org/pdf/1709.07343v4"
+fetched_at = "2026-12-25T03:48:05Z"
+sha256 = "78ca42bba46f1d43c894b0dbfdfb41105efab4959ba5ba6e32e1e5cf7ef33efc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "arXiv v4, read and cited by its own numbering and printed page."
+cited_for = ["1.1", "DeligneWeightsAndPurity Layer DWP.0 addition (v)"]

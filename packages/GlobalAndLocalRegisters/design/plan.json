@@ -1,0 +1,1131 @@
+{
+ "roadmap": "GlobalAndLocalRegisters",
+ "title": "Global and local registers",
+ "parent": null,
+ "summary": "Part I of the GlobalAndLocalRegisters family, serving the source collection's assemblies of the results on zeros and ranks of elliptic curves over ℚ and on finite Tate–Shafarevich groups through GlobalAndLocalRegistersPartV, which constructs a delivery. It states levels of cardinality (with the general closure rules for every infinite cardinal and #Alphabet_n = ℶ_n), admitted reads and narrow codes, price readers and their existence from the inventory contract, inputs and the evaluation of bounded readers against good worlds by any observer whose fullness holds, registers with their signature at G, bundles, namings and commands, lattice programs and compilers, and the delivery class (mills, plants, yields, zooms, chutes, deliveries).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Levels of cardinality and price readers",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegisters.HasLevel",
+     "statement": "Level of cardinality n: #α ≤ #Alphabet_n (lifted). (a) n ↦ #Alphabet_n monotone, ℵ₀ ≤ #Alphabet_n; level n gives every level m ≥ n; countable types have every level; ℝ every level ≥ 1. (b) level n is closed under ⊕, ×, List, Multiset, subtypes, surjective images, injective preimages and Σ over a level-n index with level-n fibres; Set α and α → β have level n + 1. (c) ℂ_p has every level ≥ 1 and A_inf every level ≥ 2. (d) general form: for every infinite cardinal κ the types of size ≤ κ have the closure properties of (b), and #Set α ≤ 2^κ, #(α → β) ≤ 2^κ. (e) #Alphabet_n = ℶ_n. (f) A_inf has every level ≥ 1.",
+     "hypotheses": [
+      "n ∈ ℕ",
+      "κ an infinite cardinal in (d)",
+      "p prime in (c), (f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/ShelfSpace.lean (Space and its closure lemmas), EllipticRank/FQ/GhostSpace.lean (Space.cp, Space.ainf); (d)–(f) written here"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:DeligneWeightsAndPurity §0.5",
+      "gap:dwp-cardinality-embeddings-fixed-fields",
+      "mathlib:Cardinal.beth",
+      "mathlib:Cardinal.beth_zero",
+      "mathlib:Cardinal.beth_succ",
+      "mathlib:Cardinal.mk_set",
+      "mathlib:Cardinal.cantor",
+      "mathlib:Cardinal.mk_nat",
+      "mathlib:Cardinal.mk_real",
+      "mathlib:Cardinal.mk_le_aleph0",
+      "mathlib:Cardinal.add_le_of_le",
+      "mathlib:Cardinal.mul_le_of_le",
+      "mathlib:Cardinal.mk_sigma",
+      "mathlib:Cardinal.sum_le_sum",
+      "mathlib:Cardinal.mk_list_le_max",
+      "mathlib:Cardinal.mk_le_of_surjective",
+      "mathlib:Cardinal.mk_le_of_injective",
+      "mathlib:Cardinal.power_le_power_left",
+      "mathlib:Cardinal.mk_arrow",
+      "mathlib:Cardinal.continuum_power_aleph0",
+      "mathlib:Function.graph_injective"
+     ],
+     "api": [
+      {
+       "name": "HasLevel.mono",
+       "role": "monotonicity",
+       "statement": "level n gives level m for n ≤ m"
+      },
+      {
+       "name": "HasLevel.of_countable",
+       "role": "base case",
+       "statement": "countable types have every level"
+      },
+      {
+       "name": "HasLevel.sum/prod/sigma/list/multiset/subtype/surj/inj",
+       "role": "closure",
+       "statement": "the closure rules of (b)"
+      },
+      {
+       "name": "HasLevel.set/arrow",
+       "role": "power",
+       "statement": "Set α and α → β have level n + 1"
+      },
+      {
+       "name": "card_alphabet_eq_beth",
+       "role": "comparison with Mathlib",
+       "statement": "#Alphabet_n = ℶ_n"
+      },
+      {
+       "name": "HasLevel.padicComplex / HasLevel.ainf",
+       "role": "instances",
+       "statement": "ℂ_p every level ≥ 1; A_inf every level ≥ 1 (hence ≥ 2)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "level zero",
+       "kind": "characterisation",
+       "statement": "level 0 is countability; ℝ has no level 0 since 2^ℵ₀ > ℵ₀"
+      },
+      {
+       "name": "set raises level",
+       "kind": "non-example",
+       "statement": "Set ℝ has level 2 and not level 1 (2^𝔠 > 𝔠)"
+      },
+      {
+       "name": "arrow bound not sharp",
+       "kind": "computation",
+       "statement": "ℕ → ℝ has level 1 (𝔠^ℵ₀ = 𝔠) though (b) gives 2"
+      },
+      {
+       "name": "lists need ℵ₀",
+       "kind": "non-example",
+       "statement": "List (Fin 1) is countably infinite; a rule #List α ≤ #α would make it finite"
+      },
+      {
+       "name": "beth values",
+       "kind": "computation",
+       "statement": "ℶ_0 = ℵ₀ = #ℕ, ℶ_1 = 2^ℵ₀ = #ℝ"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegisters.Spines.covers",
+     "statement": "Admitted reads (exact, or probe with label satisfying book) and qualified tests, closed under 0, exact tests, sums (iff), pull-backs, retimings, shifts, finite sums. Spines (Key of level 6, lab covering the book, value groups of level 6), the dry spine, lines and rendering; lines on finite Ω have level 7. Covering: every admitted read, and every qualified test, is equivalent (≤ both ways) to a rendering. Books on a clock, admits, spines of a book, codes (level 7 when the alphabets are finite and W has level 6) and render. Every query with a test qualified for admits(book, mode) has a code c with p(q) = p(render c) for every Invariant table p.",
+     "hypotheses": [
+      "P ports, book a predicate on probe labels",
+      "Ω finite for the level of lines",
+      "α(w) finite, W level 6 for the level of codes",
+      "p Invariant in (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Frame.lean (Admits, Qualified, Book, admits), FQ/Qualified.lean, FQ/Narrow.lean (Spine, Line, render, covers_read, covers_test, Spines, Code, covers)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3"
+     ],
+     "api": [
+      {
+       "name": "Qualified.add_iff",
+       "role": "closure",
+       "statement": "t + u qualified iff t and u are"
+      },
+      {
+       "name": "Qualified.pull/retime/shift/sum",
+       "role": "closure",
+       "statement": "qualified tests are closed under pull-back, retiming, shifting and finite sums"
+      },
+      {
+       "name": "Spine.covers_read",
+       "role": "covering",
+       "statement": "an admitted read r has a line with T ≤ {r} ≤ T"
+      },
+      {
+       "name": "Spine.covers_test",
+       "role": "covering",
+       "statement": "a qualified test is equivalent to a rendering"
+      },
+      {
+       "name": "Spines.covers",
+       "role": "theorem",
+       "statement": "(e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty book",
+       "kind": "degenerate",
+       "statement": "for the book false everywhere the qualified tests are the exact tests"
+      },
+      {
+       "name": "parity fibres",
+       "kind": "computation",
+       "statement": "on {0,1,2}, ex(d, parity) and ex(d, fibre map) determine each other"
+      },
+      {
+       "name": "invariance needed",
+       "kind": "non-example",
+       "statement": "the table 0 on renders and 1 elsewhere is not Invariant and separates q from every render(c)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegisters.PriceReader",
+     "statement": "Requested tickets (all but add(j) with an unqualified block test). A price reader of (P, E, b): tables table(w) on token-catalog queries and heights fee(w) for every world w, Blanket and Cap at every w, and for every requested t an oracle ticket x with Holds(E, table w, fee w, t) whenever card w ≤ M and x ∈ w; readers quote, spend, fresh. (b) quote(u) and spend(t) are capped: |quote(u)(w)| ≤ d·M^20 with d = max(0, |starts|, read depths) and 0 ≤ spend(t)(w) ≤ Γ^3·vol(t). Frames: palette, extra, countably many keys, book, price reader, depth 0 ≤ D ≤ B, labels, finite marks, groups of places of weight 1 for marks, disjoint for distinct marks; good worlds: Prices at the empty menu.",
+     "hypotheses": [
+      "P a palette, E an extra, b a book for its clock"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Frame.lean (Requested, Reader, quote, spend, fresh, ask, Frame), FQ/Good.lean (Frame.Good), FQ/Bounded.lean (quote_capped, spend_capped)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1"
+     ],
+     "api": [
+      {
+       "name": "PriceReader.quote_capped",
+       "role": "bound",
+       "statement": "|quote(u)(w)| ≤ d·M^20"
+      },
+      {
+       "name": "PriceReader.spend_capped",
+       "role": "bound",
+       "statement": "0 ≤ spend(t)(w) ≤ Γ^3·vol(t)"
+      },
+      {
+       "name": "Frame.Good",
+       "role": "definition",
+       "statement": "Prices(E, ∅, table w)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty query",
+       "kind": "degenerate",
+       "statement": "d = 0 forces quote = 0 at every world"
+      },
+      {
+       "name": "volume zero",
+       "kind": "computation",
+       "statement": "a token of volume 0 has spend 0"
+      },
+      {
+       "name": "requested",
+       "kind": "characterisation",
+       "statement": "add(j) with an unqualified probe is not requested; menus, cuts, trades always are"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegisters.exists_priceReader",
+     "statement": "If P has countably many keys and auxiliaries of level 6, E is an extra, b a book with spines, and the contract of (P, E) holds, a price reader of (P, E, b) exists. (a) Tokens and menus are countable. (b) States (blanket table, capped heights), winning, digests (level 8); equal digests win the same requested tickets.",
+     "hypotheses": [
+      "countably many keys",
+      "auxiliaries of level 6",
+      "spines of b",
+      "the contract of (P, E)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Countable.lean, FQ/Digest.lean (State, wins, digest, Same, winning), FQ/Reader.lean (exists_reader)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1",
+      "mathlib:Function.invFun",
+      "mathlib:Function.invFun_eq"
+     ],
+     "api": [
+      {
+       "name": "tokens_countable",
+       "role": "lemma",
+       "statement": "(a)"
+      },
+      {
+       "name": "digest_level",
+       "role": "lemma",
+       "statement": "digests have level 8"
+      },
+      {
+       "name": "wins_of_digest_eq",
+       "role": "lemma",
+       "statement": "equal digests win the same requested tickets"
+      }
+     ],
+     "tests": [
+      {
+       "name": "levels",
+       "kind": "computation",
+       "statement": "codes 7, digests 8, digest sets 9 ≤ 32; auxiliaries of level ≤ 29 suffice"
+      },
+      {
+       "name": "large worlds",
+       "kind": "degenerate",
+       "statement": "worlds of more than M tickets use the contract at ∅"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Inputs and evaluation",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegisters.Input",
+     "statement": "An input: ready, an internal frame f, a scale G, A ∈ ℝˢ with 1 ≤ A ≺ J, width ≤ M, L moderate at G, 1 ≺_v(G) Γ, marks light at G, places testable. (a) 1 ≺ J and 0 ≤ J ≤ l ≤ L. (b) 0 ≤ Γ ≤ M. (c) 1 ≤ B and 0 ≤ D ≤ B ≤ l. (d) d = 1/l.",
+     "hypotheses": [
+      "z an input"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Input.lean (Input, age_size, j_size, g_size, d_size, d_eq)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2"
+     ],
+     "api": [
+      {
+       "name": "Input.j_size",
+       "role": "size",
+       "statement": "(a)"
+      },
+      {
+       "name": "Input.g_size",
+       "role": "size",
+       "statement": "(b)"
+      },
+      {
+       "name": "Input.d_size",
+       "role": "size",
+       "statement": "(c)"
+      },
+      {
+       "name": "Input.d_eq",
+       "role": "identity",
+       "statement": "(d)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "1 ≺ J derived",
+       "kind": "characterisation",
+       "statement": "J ≼ 1 ≤ A would give J ≼ A"
+      },
+      {
+       "name": "G > ⊥",
+       "kind": "computation",
+       "statement": "L is infinite and moderate at G, so G > ⊥"
+      },
+      {
+       "name": "discount",
+       "kind": "computation",
+       "statement": "res d is a positive infinitesimal of R_G"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegisters.Input.eval_le",
+     "statement": "Needed tickets, Done, good worlds; good iff Done(empty menu ticket), which is needed. For an eye ω and bounded internal readers f, g: (a) a needed t is honoured on Good(s, ·) for a fitting s; (b) some w has Done(t, w) and ω.eval f ≤ₐ f(w); (c) f ≤ₐ g on Done(t, ·) gives ω.eval f ≤ₐ ω.eval g; (d) good worlds with ω.eval f ≤ₐ f(w) and f(w) ≤ₐ ω.eval f exist, and bounds at all good worlds pass to ω.eval f. (e) General form: (a)–(d) for any parameter triple with ν ≤ M and any observer whose fullness holds.",
+     "hypotheses": [
+      "z an input",
+      "ω an eye, or (e) an observer of a triple with ν ≤ M whose fullness holds",
+      "f, g bounded internal readers"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Good.lean (good_iff, needs_empty, honored, optimistic_on, eval_on, eval_mono, optimistic, pessimistic, eval_le, le_eval); (e) written here"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.4"
+     ],
+     "api": [
+      {
+       "name": "Input.good_iff",
+       "role": "characterisation",
+       "statement": "good iff Done(empty menu ticket)"
+      },
+      {
+       "name": "Input.optimistic_on",
+       "role": "theorem",
+       "statement": "(b)"
+      },
+      {
+       "name": "Input.eval_on",
+       "role": "theorem",
+       "statement": "(c)"
+      },
+      {
+       "name": "Input.eval_le / le_eval",
+       "role": "theorem",
+       "statement": "(d)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "good world produced",
+       "kind": "characterisation",
+       "statement": "(d) produces a good world with no hypothesis asking for one"
+      },
+      {
+       "name": "1/M tiny",
+       "kind": "computation",
+       "statement": "M ≥ Γ > v(G)^n for every standard n"
+      },
+      {
+       "name": "fullness needed",
+       "kind": "non-example",
+       "statement": "evaluation at the empty world (fullness False) violates (b) for the indicator of not-Done when Done(t, blank) fails"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Registers, signature, bundles, namings and commands",
+   "targets": [
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegisters.Input.many",
+     "statement": "Shapes of z, active shapes (volume moderate at G) = registers, Map(a, b) internal Hom, empty register, pair, focus, pi₀ (empty shape on internally infinite I), skeleton, many. (a) I small and w(i) active give pi₀(w) active. (b) I small and w legal give I internally finite and many(w) = pi₀(skeleton w). (c) many, Map, vol, pair and the group operations of arrows are legal; legal families of registers over testable I come from internal families of active shapes.",
+     "hypotheses": [
+      "z an input",
+      "I small at G in (a), (b); testable in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Carrier.lean (Active, Reg, Map, pair, focus, pi₀, pi_active, many, many_base, unpack)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [
+      {
+       "name": "pi_active",
+       "role": "theorem",
+       "statement": "(a)"
+      },
+      {
+       "name": "many_base",
+       "role": "theorem",
+       "statement": "(b)"
+      },
+      {
+       "name": "legal_many",
+       "role": "legality",
+       "statement": "(c)"
+      },
+      {
+       "name": "unpack",
+       "role": "structure",
+       "statement": "legal families over testable I are internal"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty index",
+       "kind": "degenerate",
+       "statement": "pi₀ over empty I has volume 0 and is active"
+      },
+      {
+       "name": "activity",
+       "kind": "non-example",
+       "statement": "a shape of volume Γ is not a register"
+      },
+      {
+       "name": "infinite index",
+       "kind": "non-example",
+       "statement": "over ℕˢ, pi₀ is the empty shape and many(const a) the empty register"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegisters.Input.sig",
+     "statement": "eval, single, tuple, diag, subtotal as transfers of LinearMap.proj, single, pi, pi of identities and finite sums of projections (0 where types disagree); the knobs of z (wires registers, arrows Map, arity small at G, pair, id, comp, prod, fst, snd, inl, inr, many). The knobs are coherent and form a signature sig(z) at G.",
+     "hypotheses": [
+      "z an input"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Ops.lean (eval, single, tuple, diag, subtotal, knobs), FQ/Wire.lean (packs, Coherent instance, sig), FQ/IndexLaw.lean"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "mathlib:LinearMap.proj",
+      "mathlib:LinearMap.single",
+      "mathlib:LinearMap.pi",
+      "mathlib:LinearMap.id",
+      "mathlib:LinearMap.comp",
+      "mathlib:LinearMap.prod",
+      "mathlib:LinearMap.fst",
+      "mathlib:LinearMap.snd",
+      "mathlib:LinearMap.inl",
+      "mathlib:LinearMap.inr"
+     ],
+     "api": [
+      {
+       "name": "knobs_coherent",
+       "role": "theorem",
+       "statement": "coherence (HyperfiniteLengthCategoriesPartIII §1.2(b))"
+      },
+      {
+       "name": "sig",
+       "role": "construction",
+       "statement": "a signature at G"
+      }
+     ],
+     "tests": [
+      {
+       "name": "subtotal on [2]",
+       "kind": "computation",
+       "statement": "subtotal_(p+1) = eval_1 + subtotal_p; the rule subtotal_(p+i) = subtotal_p contradicts codiag∘single_0 = id"
+      },
+      {
+       "name": "arity ℕˢ",
+       "kind": "non-example",
+       "statement": "eval_0∘diag = id fails over ℕˢ"
+      },
+      {
+       "name": "single",
+       "kind": "computation",
+       "statement": "eval_1∘single_0 = 0 on [2]"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegisters.Input.Ore",
+     "statement": "Projection of bundles along f; capacity (sum of rates), posted cost (sum of costs), entropy reader e(x, f); Ore(a), count, fine (count moderate), prod. Statement: products of fine bundles are fine.",
+     "hypotheses": [
+      "F a frame; z an input"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Ore.lean (Projects, normOre, feeOre, feeMap, Ore, countOre, Fine, prodOre, fine_prodOre)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.5",
+      "target:3.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [
+      {
+       "name": "fine_prodOre",
+       "role": "closure",
+       "statement": "fine × fine is fine"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity projection",
+       "kind": "degenerate",
+       "statement": "x projects to itself along id"
+      },
+      {
+       "name": "nil",
+       "kind": "degenerate",
+       "statement": "nil has count, cap and cost 0"
+      },
+      {
+       "name": "halves",
+       "kind": "non-example",
+       "statement": "fine × non-fine is not fine"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegisters.Input.Clear",
+     "statement": "Namings (N, code, additive cast with cast∘code = id), standard and product namings; joint; commands, valid (additive, bounded by 0, qualified), tap, blind, stereo, beam, meter; transfers, wait, flip; clearness. (i) 0, sums, wait(t, d) for d ≥ 0, taps, blinds, stereos of valid commands are valid. (ii) e, meter, joint are bounded readers. (iii) fine x with joint ≤ₐ cap at every good world is clear.",
+     "hypotheses": [
+      "F a frame; z an input; d ≥ 0 in wait"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Voice.lean (Voice, joint, Valid, tap, blind, stereo, beam, meter, Clear), FQ/Commands.lean, FQ/Bounded.lean (meter_capped, clear_of)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.6",
+      "target:3.9",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.4"
+     ],
+     "api": [
+      {
+       "name": "Valid.zero/add/waitCmd/tap/blind/stereo",
+       "role": "closure",
+       "statement": "(i)"
+      },
+      {
+       "name": "meter_bounded/joint_bounded/feeMap_bounded",
+       "role": "bound",
+       "statement": "(ii)"
+      },
+      {
+       "name": "clear_of",
+       "role": "criterion",
+       "statement": "(iii)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "non-additive code",
+       "kind": "computation",
+       "statement": "N = ℤ over Label = ℤ/2: code(1+1) = 0 ≠ 2"
+      },
+      {
+       "name": "wait sign",
+       "kind": "non-example",
+       "statement": "wait(ex(0, id), −1) is not bounded by 0"
+      },
+      {
+       "name": "additivity",
+       "kind": "non-example",
+       "statement": "the exact read of the indicator of 0 on ℤ/3 is not additive"
+      },
+      {
+       "name": "extreme blinds",
+       "kind": "degenerate",
+       "statement": "empty mask gives 0, full mask the exact read of cast"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Lattice programs and compilers",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegisters.Program",
+     "statement": "Lattice programs P → ((I → Sub V) → Sub V) generated by reads along legal r, legal constants, pointwise ⊓ and ⊔, and joins over small J; depth completeness at D ∈ ℕˢ. Programs are legal and closed under legal reindexing, cases on a legal decidable predicate, and substitution.",
+     "hypotheses": [
+      "C a length category at G, V an object, I, P index types"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Iter.lean (Schematic, IDC, Schematic.legal, reindex, ite, subst)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
+     ],
+     "api": [
+      {
+       "name": "Program.legal",
+       "role": "legality",
+       "statement": "programs are legal"
+      },
+      {
+       "name": "Program.reindex/ite/subst",
+       "role": "closure",
+       "statement": "reindexing, cases, substitution"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth 0",
+       "kind": "degenerate",
+       "statement": "every object is depth complete at 0"
+      },
+      {
+       "name": "selector",
+       "kind": "computation",
+       "statement": "c ≡ true gives f, c ≡ false gives g"
+      },
+      {
+       "name": "illegal condition",
+       "kind": "non-example",
+       "statement": "'p standard' gives illegal constants"
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegisters.Compiler",
+     "statement": "Readout(f, W); compilers Fast(d, Z) with (mono), (pull), (piece), (split), (sparse), (bot), (prod), (image, kernel), (window), (pi); catalogs of compilers; cold compilers (A > 0, supply at A·n, catalogs for 0 ≤ d ≼ A); hot compilers (supply at 0, reset, push and pull); compiler pairings (reductions hot-fast at 0, Readout of heights ≥ 0).",
+     "hypotheses": [
+      "K a signature at G; C, H length categories at G; H with a rolling action"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Low/Compiler.lean (Readout, Compiler, Catalog, Cold, Hot, Pairing)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.11",
+      "roadmap:RestrictionSpacesOfStations §2.8"
+     ],
+     "api": [
+      {
+       "name": "Compiler.Fast",
+       "role": "structure",
+       "statement": "the predicate with its ten laws"
+      },
+      {
+       "name": "Cold / Hot / Pairing",
+       "role": "structure",
+       "statement": "(d)–(f)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "readout of 0",
+       "kind": "characterisation",
+       "statement": "Readout(0, W) iff W(i, 0) for all i"
+      },
+      {
+       "name": "hot budgets",
+       "kind": "characterisation",
+       "statement": "reset and mono make every budget ≥ 0 equivalent"
+      },
+      {
+       "name": "bottom legal",
+       "kind": "compatibility",
+       "statement": "(bot) and (sparse) give ⊥ legal, as in a length category"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The delivery class",
+   "targets": [
+    {
+     "id": "5.13",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegisters.Mill",
+     "statement": "Gauges of z (RestrictionSpacesOfStations §5.17(b) at the labels, marks, depth res D and sig(z)); mean over the roll; Accept; ask. A mill: δ = res d, lip = res L; objects of C depth complete at N ≼ A; browse with enumeration of legal zones; dim U ≤ res vol(a); zones zone(x) of fine bundles with projection, product, capacity, cost and entropy laws; cash.",
+     "hypotheses": [
+      "z an input"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Mill.lean (Input.Gauge, meanRoll, Accept, gaugeAsk, Mill)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:3.7",
+      "target:3.8",
+      "target:3.9",
+      "target:4.11",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.3"
+     ],
+     "api": [
+      {
+       "name": "Mill.zone",
+       "role": "field",
+       "statement": "(v)"
+      },
+      {
+       "name": "Mill.cash",
+       "role": "field",
+       "statement": "(vi)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "mean of constant",
+       "kind": "computation",
+       "statement": "mean(c) = c; res|Ω|ₕ > 0 as Ω is nonempty and small"
+      },
+      {
+       "name": "empty register",
+       "kind": "degenerate",
+       "statement": "zones of the empty register are ⊥"
+      },
+      {
+       "name": "cash at ⊥",
+       "kind": "degenerate",
+       "statement": "(vi) at U = ⊥ reads val(−2·lip·ask) ≤ₐ S"
+      },
+      {
+       "name": "discount positive",
+       "kind": "computation",
+       "statement": "δ = res d > 0"
+      }
+     ]
+    },
+    {
+     "id": "5.14",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegisters.Plant",
+     "statement": "A plant: a mill with clearness of products and observation zones mute_p(x, t) ≤ red_p(zone x), metered price = colength at marks, mute of sums = meets, of stereos = products, of waits = pulls, of 0 = the reduction, of taps = kernels, and the splitting law for complementary blinds.",
+     "hypotheses": [
+      "z an input; x clear; t, u valid where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Plant.lean (Plant)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:5.13",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6"
+     ],
+     "api": [
+      {
+       "name": "Plant.mute",
+       "role": "field",
+       "statement": "(ii)"
+      },
+      {
+       "name": "Plant.mute_price",
+       "role": "field",
+       "statement": "(iv)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero command",
+       "kind": "compatibility",
+       "statement": "(iv) at t = 0 agrees with (viii): meter(p, x, 0) vanishes at good worlds"
+      },
+      {
+       "name": "wait 0",
+       "kind": "degenerate",
+       "statement": "(vii) at d = 0 agrees with wait(t, 0) = t"
+      },
+      {
+       "name": "stereo of zeros",
+       "kind": "compatibility",
+       "statement": "(vi) with (viii) is the product law of reductions"
+      }
+     ]
+    },
+    {
+     "id": "5.15",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegisters.Delivery",
+     "statement": "Yields (plant with a compiler pairing whose cold A is that of z); zooms (G ≤ G′, 1 ≺_v(G′) Γ), the high input, up, fold, spread; chutes (drop with dim, ht, onto, image, ker, product, zone, lattice and product-over-fold laws); deliveries. Statement: up(a) is a register, fine bundles stay fine, fold and spread are inverse identities and up(eval_i)∘fold = eval_i.",
+     "hypotheses": [
+      "z an input; I small at G and a legal in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Chute.lean (Zoom, high, up, fine_up, fold, spread, fold_spread, spread_fold, eval_fold, Chute), FQ/Delivery.lean (Yield, Delivery)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:3.7",
+      "target:3.8",
+      "target:3.9",
+      "target:4.12",
+      "target:5.13",
+      "target:5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15"
+     ],
+     "api": [
+      {
+       "name": "Zoom.fold_spread / spread_fold / eval_fold",
+       "role": "theorem",
+       "statement": "(b)"
+      },
+      {
+       "name": "Chute",
+       "role": "structure",
+       "statement": "(c)"
+      },
+      {
+       "name": "Delivery",
+       "role": "structure",
+       "statement": "(d)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial zoom",
+       "kind": "degenerate",
+       "statement": "G′ = G with the identity chute"
+      },
+      {
+       "name": "zooms go up",
+       "kind": "non-example",
+       "statement": "for G′ < G a register of volume ≈ v(G) is not moderate at G′"
+      },
+      {
+       "name": "empty family",
+       "kind": "degenerate",
+       "statement": "with no inputs the empty family is a delivery; inputs carry ready"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§1.1",
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "alphabets; internal types, ★, transfer, internal maps, finiteness, box; testable types and probes; spaces, laws, plots, legality, closure rules, packing, sections (filed HLC I §§1(a), 4–6, 8, 9–12); board design, not in the merge order"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§4.10",
+    "§4.12"
+   ],
+   "what": "≼_g etc., scales, moderate and tiny, R_G with res and val, small types, hyper sums, light sets and residue sums (filed HLC II §§1, 2, 5–7, 12); board design"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§1.2",
+    "§2.4",
+    "§2.6",
+    "§2.7",
+    "§3.9",
+    "§4.15",
+    "§4.16"
+   ],
+   "what": "knobs, coherence, signatures; length categories; zones, dim, subobjects; products and joins (filed HLC III §§2, 4, 6–9, 15–16); board design"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§3.11"
+   ],
+   "what": "tickets, worlds, readers, fitting sets, the collection's triple; observers, near, ready; the master oracle; evaluation calculus; boxed families (filed HLC V §§1–4, 11(b)); board design"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7"
+   ],
+   "what": "shapes, contexts, queries, tables; tokens and offer; reindexing and Invariant; bundles and prices; scales; coupons and palettes; the inventory contract (filed SFP §§1–7); board design"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.4",
+    "§1.6"
+   ],
+   "what": "A_inf; ports, reads, tests and their order (filed PL §§1(c), 2(a)); open pull request"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "bounded, shifted and additive tests and the calculus (o) of ≤ (filed PL IV Notation and §1); open pull request"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§2.8",
+    "§5.17"
+   ],
+   "what": "rolling actions with push and pull; reduction data and gauges (filed RSS §§8(a), 17); board design"
+  },
+  {
+   "roadmap": "DeligneWeightsAndPurity",
+   "sections": [
+    "§0.5",
+    "Layer DWP.0"
+   ],
+   "what": "§0.5 (iii) #ℚ̄_ℓ = 𝔠; the section this roadmap adds at the end of Layer DWP.0 (gap dwp-cardinality-embeddings-fixed-fields); on main"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "GlobalAndLocalRegistersPartII",
+   "what": "5.15(d)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartIII",
+   "what": "1.2(a), 1.2(d), 1.3, 2.5, 2.6, 2.6(c)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartIV",
+   "what": "1.2, 1.3, 2.5, 3.7–3.10, 5.15(d)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartV",
+   "what": "1.3, 1.4(a), 2.5, 2.6, 3.7–5.15; constructs a delivery"
+  },
+  {
+   "roadmap": "SimultaneousNearMinimizers",
+   "what": "1.1(a)–(b); proves ready"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "Parts I–V: 1.1–3.10, 5.13–5.15"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "1.3, 2.5, 3.7, 3.9, 4.11, 5.13"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartIII",
+   "what": "2.5, 4.11, 5.13"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "Parts I–II: 4.11"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "Parts I and VIII: 4.12(f), 5.15(b)–(c)"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironments",
+   "what": "the added DeligneWeightsAndPurity clauses (v)–(vii)"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddings",
+   "what": "the added DeligneWeightsAndPurity clauses (v)–(vii)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "dwp-cardinality-embeddings-fixed-fields",
+   "title": "Cardinalities through dense subsets, isomorphisms extending two embeddings, and fixed fields of automorphism groups",
+   "neededBy": [
+    "1.1"
+   ],
+   "detail": "DeligneWeightsAndPurity, new section at the end of Layer DWP.0 (after §0.19; the worker's accepted ids are 0.20, 0.21, 0.22, and no roadmap or open pull request uses DeligneWeightsAndPurity §0.20), whose clauses continue the labels (i)–(iv) of §0.5, as filed. (v) If Y is a first-countable Hausdorff space and D ⊆ Y dense, #Y ≤ (#D)^ℵ₀; hence a metric space with a dense subset of at most 𝔠 points has at most 𝔠 points, and #ℂ_p = 𝔠 for every prime p. Route: sequences from D (Mathlib mem_closure_iff_seq_limit, FirstCountableTopology.frechetUrysohnSpace) with unique limits (tendsto_nhds_unique) inject Y into ℕ → D; Cardinal.mk_arrow, Cardinal.continuum_power_aleph0; ℂ_p = PadicComplex is the completion of ℚ̄_p (UniformSpace.Completion.denseRange_coe), #ℚ̄_p = 𝔠 by §0.5(iii) (Tau Ceti TauCeti.Padic.cardinalMk_eq_continuum_of_isAlgebraic), and continuum_le_cardinal_of_nontriviallyNormedField; [ECD] Remark 4.3. (vi) For an integral domain K, algebraically closed fields L, M and injective i : K → L, j : K → M, a field isomorphism g with g∘i = j exists iff trdeg_K L = trdeg_K M (Tau Ceti TauCeti.IsAlgClosed.nonempty_algEquiv_of_lift_trdeg_eq, Mathlib AlgEquiv.lift_trdeg_eq, faithfulSMul_iff_algebraMap_injective); it holds when #L = #M = κ > max(#K, ℵ₀), as a nonempty transcendence basis s has #L = max(#K, #s, ℵ₀) (IsTranscendenceBasis.lift_cardinalMk_eq_max_lift) and an empty one would give #L ≤ max(#K, ℵ₀) (Algebra.IsAlgebraic.cardinalMk_le_max); countable K is TauCeti.IsAlgClosed.exists_ringEquiv_extend; [Stacks] Tags 030F, 09GU, 09GV. (vii) For L algebraically closed of characteristic exponent p and k ⊆ L, z is fixed by Aut(L/k) iff z^q ∈ k for a power q of p; the fixed field is k iff k is perfect. Route: injectivity of x ↦ x^q; Transcendental.exists_algEquiv_apply_eq_add_one for transcendental z; for algebraic z, a second root of the minimal polynomial and (vi), or AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed with TauCeti.IntermediateField.isPurelyInseparable_fixedField_top ([Stacks] Tag 030M); perfect k is TauCeti.IsAlgClosed.mem_range_algebraMap_iff_fixed. Checks: ℚ̄ and an algebraic closure of ℚ(x) (countable, degrees 0 and 1); t^(1/p) over 𝔽_p(t); ℝ ⊇ ℚ attains (v); an indiscrete space needs Hausdorff. Consumers: this roadmap 1.1(c), (f) through (v); EllipticCurveEnvironments and LocalDifferentsThroughEmbeddings cite (v)–(vii).",
+   "needs": "A section of DeligneWeightsAndPurity stating the cardinality bound #Y ≤ (#D)^ℵ₀ for a dense subset of a first-countable Hausdorff space with #ℂ_p = 𝔠, the cardinal clause of the isomorphism of algebraically closed fields extending two embeddings of an integral domain, and the fixed field of the automorphisms of an algebraically closed field over any subfield.",
+   "supplier": "DeligneWeightsAndPurity",
+   "section": "Layer DWP.0: Eigenvalue weights and functorial linear algebra"
+  }
+ ]
+}
