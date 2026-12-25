@@ -14,10 +14,10 @@ pins, so nothing is stated here; each remains a target of the README:
   the translator fed by the refinery with delay `1/v` is a machine that works; reading a tuned
   signal `f` at depth `d` and a motor `w` at depth `b/v` gives `T_w f` at depth `d + b` at fee
   `(|d| + |b|)·s^8·vol a`; and if the studio `space(r)` satisfies the activation inequality and
-  `vol a ≤ H²`, then `H_τ(U; f) ≤ H_(τ+{w})(U + w@0; T_w f) + 2·vol(a)/N` for every trace `τ` good
-  for `U`, every tuned `f` live at `U` and every motor `w` whose root is not a root of `τ`. It
-  lacks traces, feet and the entropy `H_τ` at a foot (ActivationOfProjectedProducts, the sections
-  its family numbers 7, 8 and 11), studios, typed signals, beams, pads and the activation
+  `vol a ≤ H²`, then `H_τ(U; f) ≤ H_(τ+{root w})(U + w@0; T_w f) + 2·vol(a)/N` for every trace
+  `τ` good for `U`, every tuned `f` live at `U` and every motor `w` whose root is not a root of `τ`.
+  It lacks traces, feet and the entropy `H_τ` at a foot (ActivationOfProjectedProducts, the
+  sections its family numbers 7, 8 and 11), studios, typed signals, beams, pads and the activation
   inequality (ActivationOfProjectedProductsPartII, the sections numbered 6, 15 and 16), machines
   with Works, Forward and Active (SimultaneousFeasibilityOfPricesPartIII §2.4), and theaters,
   sites and hops (SimultaneousArithmeticRealization, the sections numbered 9 to 11); neither pinned

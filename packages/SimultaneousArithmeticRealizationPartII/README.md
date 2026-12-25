@@ -60,7 +60,7 @@ Below, Layer 1 gives decks budgets, a preorder, packets and products; Layer 2 li
   - *ε*, *δ* are the dial's; the positive slack of the grading clause and of Safe is written η; δ(x) is the defect of a deck.
   - hop(i) is the vector of SimultaneousArithmeticRealization §2.11; Hop(a) is the activation problem of 3.9(b).
 - **Words with other meanings.** The packets of 1.1(c) are not the Packets of PressureLawsAndTaggedPackets §2.12; a good flow (1.1(d)) is not Good of PressureLawsAndTaggedPackets §2.10, nor a trace good for a test (ActivationOfProjectedProducts §3.7), nor a good configuration, nor a good cell (SimultaneousArithmeticRealization §1.1). The frames of 6.18 are not the frames of a scene (PressureLawsAndTaggedPackets §1.1) nor the theater's chart, which SimultaneousArithmeticRealization §2.9 calls its frame and 2.5(a) uses. A lift of shards (2.3) is not the integer lift of a lane block of SimultaneousArithmeticRealization §3.13. block(x, I) (1.2(d)) is not the block of Grading (PressureLawsAndTaggedPackets §2.3) nor a block of SimultaneousFeasibilityOfPricesPartII §0.4. Ready is SimultaneousArithmeticRealization §1.2(e)'s for tables and ActivationOfProjectedProductsPartII §4.15(b)'s for problems, neither a ready reel (PressureLawsAndTaggedPacketsPartIV §2.2) nor the readiness of an expedition. A band (6.21) is not a band (a, b) of the PressureLawsAndTaggedPackets Conventions; fee(u) is not "appended at fee c"; the rate of a pile is the rate of its packet at r, not the rate of a station. A bank arena, named in the chain under Downstream consumers, is that of ActivationOfProjectedProductsPartIV (in the section that family numbers 1, clause (d)), and a wallet bank is that of SimultaneousFeasibilityOfPricesPartII §0.12(e). Requests are those of PressureLawsAndTaggedPackets §1.7; cells and sites are those of SimultaneousArithmeticRealization §§1.1 and 2.8, not those of PressureLawsAndTaggedPackets §1.1. The translator is one hop of the manuscript's translator (M2 Definition 8.56, p. 220), and the table operator is the output map of its graph primitive (M2 Definition 9.30, p. 262), whose graph is 6.21(d).
-- **What carries depth.** No world rule, prism statement, estate or zero of a zeta function occurs in a statement of this part. Three hypotheses carry depth, and each is named where it is used: the activation inequality of a studio (ActivationOfProjectedProductsPartII §4.15(c)), which a house of SimultaneousArithmeticRealization §3.15(d) supplies for space(r); the certificates of a signed cell table, Ready (SimultaneousArithmeticRealization §1.2(e)); and traffic of the kit (PressureLawsAndTaggedPacketsPartIV §2.2), a hypothesis of 2.4(b) and a clause of rolling in 2.5(d). A theater has its field K Galois over ℚ; no statement of this part uses that.
+- **What carries depth.** No prism statement or zero of a zeta function occurs in a statement of this part, and world rules and estates occur only in the last clause of 1.1(f)(ii), which holds under WAPI (PressureLawsAndTaggedPackets §2.1) for kits with an estate and which no other statement of this part uses. Besides WAPI there, three hypotheses carry depth, and each is named where it is used: the activation inequality of a studio (ActivationOfProjectedProductsPartII §4.15(c)), which a house of SimultaneousArithmeticRealization §3.15(d) supplies for space(r); the certificates of a signed cell table, Ready (SimultaneousArithmeticRealization §1.2(e)); and traffic of the kit (PressureLawsAndTaggedPacketsPartIV §2.2), a hypothesis of 1.1(f)(ii) and 2.4(b) and a clause of rolling in 2.5(d). A theater has its field K Galois over ℚ; no statement of this part uses that.
 
 ## Layer 1: budgets, the preorder, packets and products of decks
 
@@ -102,7 +102,7 @@ Route.
 
 The first inequality of (e), for full y and without the term δ(y), is the last clause of PressureLawsAndTaggedPacketsPartV §1.2(c), the counterpart for flows of the second statement (the submodularity of the entropy of products of independent labels) of the section on entropy of products of independent labels in groups that PressureLawsAndTaggedPacketsPartV adds at the end of EntropyAndSourceCoding Layer 1 (a comparison only: deck entropy is a cost of a flow). The forms with δ carry data processing to decks that are not full, at the price of defects.
 
-*Needs:* PressureLawsAndTaggedPackets §§1.6, 1.7, 1.8, 1.9 and 2.3; PressureLawsAndTaggedPacketsPartIV §2.3; PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2.
+*Needs:* PressureLawsAndTaggedPackets §§1.6, 1.7, 1.8, 1.9, 2.1 and 2.3; PressureLawsAndTaggedPacketsPartIV §§2.2 and 2.3; PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2.
 
 Locators: OAI26lib Flow/Pack.lean (Budget, LE, Budget.pack, ent_dpi, defect_map, ent_fusion); Flow/Raw.lean (Packet, Good); for (f)(i) DT/Core.lean (the instance of Good for the flow of a setup with Grading), and for (f)(ii) also DT/Grading.lean (Traffic.grading). The packet of a flow, its deck and good flows are the collection's own notions; (f)(ii) is the instance of DT/Core.lean applied to the Grading of Traffic.grading, with no declaration of its own.
 
@@ -150,7 +150,7 @@ The deck of a fresh packet on a finite set S in a good flow (ent log #S, budget 
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §§1.6–1.8 and PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2; its clause (f) alone needs PressureLawsAndTaggedPackets §§1.9 and 2.3 and PressureLawsAndTaggedPacketsPartIV §2.3. 1.2 needs 1.1 and the same sections of PressureLawsAndTaggedPackets and PressureLawsAndTaggedPacketsPartV.
+1.1 needs PressureLawsAndTaggedPackets §§1.6–1.8 and PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2; its clause (f) alone needs PressureLawsAndTaggedPackets §§1.9, 2.1 and 2.3 and PressureLawsAndTaggedPacketsPartIV §§2.2 and 2.3. 1.2 needs 1.1 and the same sections of PressureLawsAndTaggedPackets and PressureLawsAndTaggedPacketsPartV.
 
 ## Layer 2: lifts of shards, joint packets and piles
 
@@ -262,7 +262,7 @@ The lift repeat(r, f) and the common lift of two repeats; the copy of the deck o
 
 ### Dependencies
 
-2.3 needs 1.2, SimultaneousArithmeticRealization 2.8, SimultaneousArithmeticRealization 2.9, SimultaneousFeasibilityOfPricesPartII §0.1 and PressureLawsAndTaggedPacketsPartV §1.2. 2.4 needs 1.1, 1.2, PressureLawsAndTaggedPackets §§1.7–1.9 and 2.3, PressureLawsAndTaggedPacketsPartIV §§2.2 and 2.3, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProductsPartII 1.1 and ActivationOfProjectedProductsPartII 1.2. 2.24 needs PressureLawsAndTaggedPacketsPartII §1.3 and PressureLawsAndTaggedPacketsPartIV §2.2. 2.5 needs 1.1, 1.2, 2.3, 2.4, 2.24 and the cited sections of SimultaneousArithmeticRealization, ActivationOfProjectedProductsPartII and PressureLawsAndTaggedPacketsPartIV.
+2.3 needs 1.2, SimultaneousArithmeticRealization 2.8, SimultaneousArithmeticRealization 2.9, SimultaneousFeasibilityOfPricesPartII §0.1 and PressureLawsAndTaggedPacketsPartV §1.2. 2.4 needs 1.1, 1.2, PressureLawsAndTaggedPackets §§1.7–1.9 and 2.3, PressureLawsAndTaggedPacketsPartIV §§2.2 and 2.3, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProductsPartII 1.1 and ActivationOfProjectedProductsPartII 1.2. 2.24 needs PressureLawsAndTaggedPacketsPartII §1.3 and PressureLawsAndTaggedPacketsPartIV §2.2. 2.5 needs 1.1, 1.2, 2.3, 2.4, 2.24, PressureLawsAndTaggedPackets §1.8, PressureLawsAndTaggedPacketsPartV §1.1 and the cited sections of SimultaneousArithmeticRealization, ActivationOfProjectedProductsPartII and PressureLawsAndTaggedPacketsPartIV.
 
 ## Layer 3: entropy at a foot, the return trip and warm activation problems
 
@@ -272,9 +272,9 @@ Entropy at a foot of a trace, as ActivationOfProjectedProducts defines it, is co
 
 Let E be a letter environment (ActivationOfProjectedProducts §1.1), τ a trace, A, B exact tests and f, g signals; root sets are written s, t.
 
-**(a) Pairs, independent parts and fresh seats.** f@d + g@d and (f, g)@d are each ≤ the other. Let τ be good for A and f live at A. If g is live at A, then H_τ(A; (f, g)) = p_τ(A⁰ + f@1 + g@1). If start(s) is good for B, roots(τ) ∩ s = ∅ and g is live at B for start(s), then H_(τ+s)(A + B; (f, g)) = H_τ(A; f) + H_(start s)(B; g). For a seat w of a station p, H_(start{w})(w@0; w) = rate(p), and if root(w) ∉ roots(τ), H_(τ+{w})(A + w@0; (f, w)) = H_τ(A; f) + rate(p).
+**(a) Pairs, independent parts and fresh seats.** f@d + g@d and (f, g)@d are each ≤ the other. Let τ be good for A and f live at A. If g is live at A, then H_τ(A; (f, g)) = p_τ(A⁰ + f@1 + g@1). If start(s) is good for B, roots(τ) ∩ s = ∅ and g is live at B for start(s), then H_(τ+s)(A + B; (f, g)) = H_τ(A; f) + H_(start s)(B; g). For a seat w of a station p, H_(start{root w})(w@0; w) = rate(p), and if root(w) ∉ roots(τ), H_(τ+{root w})(A + w@0; (f, w)) = H_τ(A; f) + rate(p).
 
-**(b) Bounces bound entropy.** If the bounce of (w, f, g, 0, 0, err) holds (SimultaneousFeasibilityOfPricesPartIII §1.3) for a seat w with root(w) ∉ roots(τ), τ is good for A, f is live at A, and g is live at A + w@0 for τ + {w}, then H_τ(A; f) ≤ H_(τ+{w})(A + w@0; g) + err.
+**(b) Bounces bound entropy.** If the bounce of (w, f, g, 0, 0, err) holds (SimultaneousFeasibilityOfPricesPartIII §1.3) for a seat w with root(w) ∉ roots(τ), τ is good for A, f is live at A, and g is live at A + w@0 for τ + {root w}, then H_τ(A; f) ≤ H_(τ+{root w})(A + w@0; g) + err.
 
 **(c) Wings.** Put wings(A, s) = A + roots(s, 0), Hw(τ, A, s; f) = H_(τ+s)(wings(A, s); f) and H₀(s; f) = H_(start s)(roots(s, 0); f). Let τ be good for A and roots(τ) ∩ s = ∅. Prove:
 - τ + s is good for wings(A, s); signals live at A, and signals live at roots(s, 0) for start(s) (those supported on s, ActivationOfProjectedProducts §1.2), are live at wings(A, s);
@@ -291,7 +291,7 @@ Let E be a letter environment (ActivationOfProjectedProducts §1.1), τ a trace,
 
 Route (T1).
 - (a) PressureLawsAndTaggedPackets §1.6 for the reads; ActivationOfProjectedProducts §§3.8(e), 4.9(d), 4.11 and 5.13(c).
-- (b) The bounce at A⁰ (τ is good for A⁰ + f@0, ActivationOfProjectedProducts §4.11(a)) gives p_τ(A⁰ + f@1) ≤ p_(τ+{w})(A⁰ + f@0 + w@0 + g@1) + err; f@0, known from A + w@0, is dropped (ActivationOfProjectedProducts §§3.8(a), 3.8(d) and 4.11(d)).
+- (b) The bounce at A⁰ (τ is good for A⁰ + f@0, ActivationOfProjectedProducts §4.11(a)) gives p_τ(A⁰ + f@1) ≤ p_(τ+{root w})(A⁰ + f@0 + w@0 + g@1) + err; f@0, known from A + w@0, is dropped (ActivationOfProjectedProducts §§3.8(a), 3.8(d) and 4.11(d)).
 - (c) ActivationOfProjectedProducts §§4.9(c)–(d), 4.11(c)–(d), 5.12 and 5.13, with (e) for batches.
 - (d) The swap of a pair; for the rebate, A + f@(−1) and A + f@0 know each other, raising f from depth −1 to 0 costs at most H_τ(f@0 + A; f) (ActivationOfProjectedProducts §4.11(b)), and p_τ(A + f@0) = 0 (ActivationOfProjectedProducts §3.7(c)).
 - (e) A seat's symbol is its code's bijection applied to its root's symbol (ActivationOfProjectedProducts §5.12(c)), and vec_x assembles the symbols of the seats (ActivationOfProjectedProducts §5.13); so each read of one of the two tests at depth d is a function of the reads of the other at depth d (PressureLawsAndTaggedPackets §1.6).
@@ -306,7 +306,7 @@ Locators: OAI26lib Gate/Lesson/Pair.lean (H_pair_eq, H_fresh); Gate/Lesson/Bounc
 
 **Checks.**
 - *The empty root set.* For s = ∅, wings(A, ∅) = A and τ + ∅ = τ, so Hw(τ, A, ∅; f) = H_τ(A; f); the third bullet of (c) at s = ∅ ⊆ t says that enlarging by fresh roots does not change the entropy of a signal live at A.
-- *A seat of a station of rate 0.* For a seat w of the fresh desk on a point (2.24, used by this Check only, not by the statements of 3.6), (a) gives H_(start{w})(w@0; w) = 0 and H_(τ+{w})(A + w@0; (f, w)) = H_τ(A; f).
+- *A seat of a station of rate 0.* For a seat w of the fresh desk on a point (2.24, used by this Check only, not by the statements of 3.6), (a) gives H_(start{root w})(w@0; w) = 0 and H_(τ+{root w})(A + w@0; (f, w)) = H_τ(A; f).
 
 ### 3.7 The return trip
 
@@ -314,16 +314,16 @@ Let E be a studio (ActivationOfProjectedProductsPartII §2.6), with units D and 
 
 **(a) The output bound.** If τ is good for U, f is live at U and root(w) ∉ roots(τ), then
 
-    val ≤ H_(τ+{w})(U + w@0; output(f, w)) + (2k + 1/a)·(xCap − H_τ(U; f)).
+    val ≤ H_(τ+{root w})(U + w@0; output(f, w)) + (2k + 1/a)·(xCap − H_τ(U; f)).
 
 **(b) Safe slacks.** Safe(a, b, m, u, η) means: η ≥ 0 and, for every q ∈ [a, b], 1 + u ≤ (1 + η)(1 − q) + m·q, −(1 + u) ≤ (−1 + η)(1 − q) − m·q and 1 ≤ (1 + η)(1 − q). Prove: under the standing hypotheses of this section, Safe(a, b, m, u, η) gives the bounce of (w, f, output(f, w), m, u, (xCap − val) + 3η·xCap) (SimultaneousFeasibilityOfPricesPartIII §1.3); and Safe(a, b, 0, 0, 2b) holds whenever 0 ≤ a ≤ b ≤ 1/2.
 
 **(c) The return trip.** Under the hypotheses of (a):
 
-    H_τ(U; f) ≤ H_(τ+{w})(U + w@0; output(f, w)) + (xCap − val) + 6b·xCap.
+    H_τ(U; f) ≤ H_(τ+{root w})(U + w@0; output(f, w)) + (xCap − val) + 6b·xCap.
 
 Route (T1).
-- (a) The activation inequality at τ + {w}, at the foot U + w@0 (ActivationOfProjectedProducts §5.13(c)), with inputs f and w, which are live there (ActivationOfProjectedProducts §§3.8(d) and 4.11(d)) and typed (ActivationOfProjectedProductsPartII §4.16(c)); and H_(τ+{w})(U + w@0; (f, w)) = H_τ(U; f) + yCap by 3.6(a), the multiplier pads being open at yCap.
+- (a) The activation inequality at τ + {root w}, at the foot U + w@0 (ActivationOfProjectedProducts §5.13(c)), with inputs f and w, which are live there (ActivationOfProjectedProducts §§3.8(d) and 4.11(d)) and typed (ActivationOfProjectedProductsPartII §4.16(c)); and H_(τ+{root w})(U + w@0; (f, w)) = H_τ(U; f) + yCap by 3.6(a), the multiplier pads being open at yCap.
 - (b) A trampoline (SimultaneousFeasibilityOfPricesPartIII §1.3) with p the input pads (open at xCap), x = f, y = output(f, w), y_z = output(z, w), c = xCap, fee η·xCap and ℓ = xCap − val. Liveness: ActivationOfProjectedProductsPartII §4.16(e). Copy: f + z is input-typed, hence cheap at xCap. Forward: output(f + z, w) ≡ output(f, w) + output(z, w), and the fee rule of ActivationOfProjectedProductsPartII §4.16(e) at (d, c, e) = (1, 1 + u, m). Up and down: the same rule at (1, 1, 0) and at (−1, −1 − u, −m). Activation: (a) on start{root z} at the foot z@0, where H(z@0; z) = xCap (3.6(a)). Then SimultaneousFeasibilityOfPricesPartIII §1.3(b) gives err = ℓ + 3η·xCap. For Safe(a, b, 0, 0, 2b): on [a, b], 2b(1 − q) ≥ 2b(1 − b) ≥ b ≥ q because b ≤ 1/2, so (1 + 2b)(1 − q) ≥ 1, and (−1 + 2b)(1 − q) = −1 + q + 2b(1 − q) ≥ −1 because q ≥ a ≥ 0.
 - (c) (b) at (m, u, η) = (0, 0, 2b), which applies because Ready gives 0 < a ≤ b ≤ 1/2, then 3.6(b).
 
@@ -351,7 +351,7 @@ Route (T1).
 - (b) 3πk ≤ 3ε·H² ≤ 3·s^(10^6)·s^(−2/10^4) ≤ s² by (F1)–(F3). Ready: 0 < π/2 ≤ 2π ≤ 2ε ≤ 1/2, (2π − π/2)·2k = 3πk ≤ 1 and k > 0. val = (1 − μ)(1 − ℓ)·xCap with μ = 3πk ∈ [0, s²], and 1 − ℓ − s² ≤ (1 − μ)(1 − ℓ) = 1 − ℓ − μ + μℓ since μ ≤ s² and μℓ ≥ 0; multiply by xCap ≥ 0.
 - (c) (b), the activation inequality, whose factor at a = π/2 is 2k + 2/π ≥ 0.
 
-*Needs:* ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 4.14; ActivationOfProjectedProductsPartII 4.15; ActivationOfProjectedProductsPartII 4.16; SimultaneousArithmeticRealization 1.1; SimultaneousArithmeticRealization 2.7; SimultaneousArithmeticRealization 2.8.
+*Needs:* ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 4.14; ActivationOfProjectedProductsPartII 4.15; ActivationOfProjectedProductsPartII 4.16; SimultaneousArithmeticRealization 1.1; SimultaneousArithmeticRealization 2.7; SimultaneousArithmeticRealization 2.8.
 
 Locators: OAI26lib Gate/Cert/Common.lean (Warm, value, bound).
 
@@ -399,7 +399,7 @@ The hop problem of the register S(r) (warm at (s², v)); the problem fire(𝒯) 
 
 ### Dependencies
 
-3.6 needs ActivationOfProjectedProducts 1.1, ActivationOfProjectedProducts 1.2, ActivationOfProjectedProducts 3.7, ActivationOfProjectedProducts 3.8, ActivationOfProjectedProducts 4.9, ActivationOfProjectedProducts 4.11, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProducts 5.13, SimultaneousFeasibilityOfPricesPartIII §1.3 and PressureLawsAndTaggedPackets §1.6. 3.7 needs 3.6, ActivationOfProjectedProducts 3.8, ActivationOfProjectedProducts 4.11, ActivationOfProjectedProducts 5.13, ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 4.15, ActivationOfProjectedProductsPartII 4.16 and SimultaneousFeasibilityOfPricesPartIII §1.3. 3.8 needs ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 4.14, ActivationOfProjectedProductsPartII 4.15, ActivationOfProjectedProductsPartII 4.16, SimultaneousArithmeticRealization 1.1, SimultaneousArithmeticRealization 2.7 and SimultaneousArithmeticRealization 2.8. 3.9 needs 3.8, SimultaneousArithmeticRealization 1.2, SimultaneousArithmeticRealization 1.6, SimultaneousArithmeticRealization 2.8, SimultaneousArithmeticRealization 2.9, SimultaneousArithmeticRealization 2.10 and SimultaneousArithmeticRealization 2.11.
+3.6 needs ActivationOfProjectedProducts 1.1, ActivationOfProjectedProducts 1.2, ActivationOfProjectedProducts 3.7, ActivationOfProjectedProducts 3.8, ActivationOfProjectedProducts 4.9, ActivationOfProjectedProducts 4.11, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProducts 5.13, SimultaneousFeasibilityOfPricesPartIII §1.3 and PressureLawsAndTaggedPackets §1.6. 3.7 needs 3.6, ActivationOfProjectedProducts 3.8, ActivationOfProjectedProducts 4.11, ActivationOfProjectedProducts 5.13, ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 4.15, ActivationOfProjectedProductsPartII 4.16 and SimultaneousFeasibilityOfPricesPartIII §1.3. 3.8 needs ActivationOfProjectedProducts 3.7, ActivationOfProjectedProducts 3.8, ActivationOfProjectedProducts 4.11, ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 4.14, ActivationOfProjectedProductsPartII 4.15, ActivationOfProjectedProductsPartII 4.16, SimultaneousArithmeticRealization 1.1, SimultaneousArithmeticRealization 2.7 and SimultaneousArithmeticRealization 2.8. 3.9 needs 3.8, ActivationOfProjectedProductsPartII 4.14, ActivationOfProjectedProductsPartII 4.15, SimultaneousArithmeticRealization 1.2, SimultaneousArithmeticRealization 1.6, SimultaneousArithmeticRealization 2.8, SimultaneousArithmeticRealization 2.9, SimultaneousArithmeticRealization 2.10 and SimultaneousArithmeticRealization 2.11.
 
 ## Layer 4: the translator
 
@@ -418,7 +418,7 @@ Route (T1).
 - (a) The coordinate bijection of SimultaneousFeasibilityOfPricesPartII §0.1(a). Vanishing: with r the indicator of the colours other than cell z, r·basis(x) = basis(x) when cell x ≠ cell z, and e is linear over the coefficients of the grid.
 - (b) see_a is an additive bijection; ActivationOfProjectedProducts §3.8(d) and ActivationOfProjectedProductsPartII §2.8 for the realm rules; cheapness by ActivationOfProjectedProductsPartII §4.16(a) (injective maps and tuples) with Σ_ξ cap(r, air ξ) = vol a, and log #R and n/Z(r) = 1/E(r) for typed signals; closure by ActivationOfProjectedProductsPartII §2.6(b) with (a), since air((ξ₁, z)) = air(ξ) when cell z = cell ξ₂.
 
-*Needs:* SimultaneousFeasibilityOfPricesPartII §0.1; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 2.8; ActivationOfProjectedProductsPartII 4.16; SimultaneousArithmeticRealization 2.8; SimultaneousArithmeticRealization 2.9; SimultaneousArithmeticRealization 2.10.
+*Needs:* SimultaneousFeasibilityOfPricesPartII §0.1; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 2.8; ActivationOfProjectedProductsPartII 4.16; SimultaneousArithmeticRealization 2.8; SimultaneousArithmeticRealization 2.9; SimultaneousArithmeticRealization 2.10.
 
 Locators: OAI26lib Gate/Move/Slot.lean (cf, cf_fiber); Gate/Move/Tune.lean (Tune, ear_map, cheap_register).
 
@@ -445,7 +445,7 @@ Route (T1).
 - (b) Beams ear by ear (ActivationOfProjectedProductsPartII §4.16(d) and 4.10(b)); linearity: beams are additive and ℤ/2^k-homogeneous up to ≡, with the formula of 4.10(b) for ear_ξ(e ∘ f) and air((ξ₁, z)) = air(ξ); permutations by ActivationOfProjectedProductsPartII §3.13(d).
 - (c) ActivationOfProjectedProductsPartII §4.16(d) at each ear off row 0, q_∗ of an edge of Hop(a) lying in strokes (3.9(b)), then ActivationOfProjectedProductsPartII §2.9. Arithmetic: q ≥ (1 − s^10)v ≥ v/2 > 0 and q ≤ (1 + s^10)v ≤ 2v; dq ≤ |d|q ≤ |d|s^8(1 − q) as q ≤ 2ε² ≤ s^8/2 ≤ s^8(1 − q); b(1 − q/v) ≤ |b|s^10 ≤ |b|s^8(1 − q); add. Fee: with d′ = d + (|d| + |b|)s^8 ≥ d, the free step from f@d′ + w@(b/v) to (T_w f)@(d + b), and f@d ⇝_((d′ − d)·vol a) f@d′ because f is cheap at vol a (4.10(b)).
 
-*Needs:* §§3.9 and 4.10; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProductsPartII 2.9; ActivationOfProjectedProductsPartII 3.13; ActivationOfProjectedProductsPartII 4.16.
+*Needs:* §§3.9 and 4.10; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProductsPartII 2.9; ActivationOfProjectedProductsPartII 3.13; ActivationOfProjectedProductsPartII 4.16.
 
 Locators: OAI26lib Gate/Move/Pass.lean (refinery, pass, pass_map); Gate/Move/Thrust.lean (strokes, thrust, stroke_eq, pass_fee). M2 counterpart: Definitions 8.55–8.56 (p. 220) and Theorem 8.64 (1)–(2) (p. 223), with the differences listed in the comparison below.
 
@@ -461,15 +461,15 @@ Locators: OAI26lib Gate/Move/Pass.lean (refinery, pass, pass_map); Gate/Move/Thr
 
 **(b) The translator keeps entropy.** Let space(r) satisfy the activation inequality, w be a motor, f tuned and live at U, τ good for U, root(w) ∉ roots(τ), and vol a ≤ H². The *looped translator* T°_w f is defined as T_w f with row 0 included and fed by row 2N − 1. Prove:
 
-    H_τ(U; f) ≤ H_(τ+{w})(U + w@0; T°_w f) + vol(a)/N;
+    H_τ(U; f) ≤ H_(τ+{root w})(U + w@0; T°_w f) + vol(a)/N;
 
 for every trace σ good for U′ with f and w live at U′, H_σ(U′; T°_w f) ≤ H_σ(U′; T_w f) + vol(a)/N; hence
 
-    H_τ(U; f) ≤ H_(τ+{w})(U + w@0; T_w f) + 2·vol(a)/N.
+    H_τ(U; f) ≤ H_(τ+{root w})(U + w@0; T_w f) + 2·vol(a)/N.
 
 Route.
 - (a) T2 for the renaming: isomorphic reels keep slope and height (ActivationOfProjectedProducts §5.12(c)) and types (ActivationOfProjectedProductsPartII §1.2(c)). T1 for the rest: fresh sector stations on K with alphabet R are open at mass(K)·log #R·n/Z(r) = cap(r, K) (ActivationOfProjectedProductsPartII §4.16(c)), finite products add (same clause), types by ActivationOfProjectedProductsPartII §2.6(b), and Σ_ξ cap(r, air ξ) = vol a.
-- (b) T1. T°_w f = output(Hop(a), f′, w) with f′(point, point, ξ) = ear_ξ(f), and f is a function of f′. Apply 3.7(c) to Hop(a), whose multiplier pads are the refinery for every a and which is warm at (s², v) (3.9(b), with k ≤ H² ≤ s^(−8) = hits): the cost is (xCap − val) + 12v·xCap ≤ (2s² + 12ε²)·vol a ≤ vol(a)/N, since xCap = vol a (3.9(e)), val ≥ (1 − 2s²)·vol a (3.8(b)) and 14s² ≤ s^(1/10^4) ≤ 1/N. Second: the tail (T°_w f on row 0, 0 elsewhere) is live and cheap at the row-0 sum of cap(r, air ξ), at most vol(a)/N (4.10(b), SimultaneousArithmeticRealization §2.10(d)), and T°_w f is a function of the pair (T_w f, tail) (ActivationOfProjectedProducts §4.11(c), ActivationOfProjectedProductsPartII §4.16(a)). Third: the first two, the second at τ + {w} and U + w@0.
+- (b) T1. T°_w f = output(Hop(a), f′, w) with f′(point, point, ξ) = ear_ξ(f), and f is a function of f′. Apply 3.7(c) to Hop(a), whose multiplier pads are the refinery for every a and which is warm at (s², v) (3.9(b), with k ≤ H² ≤ s^(−8) = hits): the cost is (xCap − val) + 12v·xCap ≤ (2s² + 12ε²)·vol a ≤ vol(a)/N, since xCap = vol a (3.9(e)), val ≥ (1 − 2s²)·vol a (3.8(b)) and 14s² ≤ s^(1/10^4) ≤ 1/N. Second: the tail (T°_w f on row 0, 0 elsewhere) is live and cheap at the row-0 sum of cap(r, air ξ), at most vol(a)/N (4.10(b), SimultaneousArithmeticRealization §2.10(d)), and T°_w f is a function of the pair (T_w f, tail) (ActivationOfProjectedProducts §4.11(c), ActivationOfProjectedProductsPartII §4.16(a)). Third: the first two, the second at τ + {root w} and U + w@0.
 
 *Needs:* §§3.7, 3.8, 3.9, 4.10 and 4.11; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProducts 5.13; ActivationOfProjectedProductsPartII 1.2; ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 4.15; ActivationOfProjectedProductsPartII 4.16; PressureLawsAndTaggedPacketsPartIV §5.11; SimultaneousArithmeticRealization 2.10; SimultaneousArithmeticRealization 2.11.
 
@@ -491,10 +491,10 @@ machine(t, r) is the machine on g(r) for lab(r) (SimultaneousFeasibilityOfPrices
 
 Route (T1).
 - (a) Clauses (1), (2): 4.10(b); (3): tuned signals are cheap at vol a; (4)–(6): 4.12(a); (7): 4.11(a); (8)–(10): 4.11(b); (11): T(e ∘ x) − e ∘ T(x) is transparent (4.11(b)), so it is held at every depth and appended for free (ActivationOfProjectedProductsPartII §2.9).
-- (d), first claim: 4.11(c) as it stands is Forward at delay 1/v with c = s^8·vol a. Second claim: for seats w of the refinery and z of spring(a) with distinct roots, 4.12(b) on start{z} at the foot z@0, where H(z@0; z) = vol a (3.6(a), 4.12(a)), gives vol a ≤ H_(start{w, z})(z + w; T_w z) + 2·vol(a)/N; it needs only vol a ≤ H².
+- (d), first claim: 4.11(c) as it stands is Forward at delay 1/v with c = s^8·vol a. Second claim: for seats w of the refinery and z of spring(a) with distinct roots, 4.12(b) on start{root z} at the foot z@0, where H(z@0; z) = vol a (3.6(a), 4.12(a)), gives vol a ≤ H_(start{root w, root z})(z + w; T_w z) + 2·vol(a)/N; it needs only vol a ≤ H².
 - (b), (c) from (d): Forward and Active are monotone in the fee; s^8·vol a ≤ s^8·H ≤ 1/H = dust when vol a ≤ H (s^8·H² ≤ 1 by (F2)); 2·vol(a)/N ≤ vol(a)/G^64 ≤ fee(vol a) because 2G^64 ≤ N; and vol a ≤ H ≤ H².
 
-SimultaneousFeasibilityOfPricesPartIII §4.13(f) states the reverse estimate for every working machine: for a shape α with Forward(α, φ), φ ≥ 0, and Active(α, ψ), the trampoline of SimultaneousFeasibilityOfPricesPartIII §1.3 with ℓ = ψ and ε = 2φ has a bounce with the error ℓ + 3ε = ψ + 6φ. For machine(t, r), which works by (a), the fees of (d) (the forward fee (|d| + |b|)·s^8·vol a at |d|, |b| ≤ 1, and the activation loss 2·vol(a)/N) give φ = s^8·vol a and ψ = 2·vol(a)/N. So, when space(r) satisfies the activation inequality and vol a ≤ H², that section gives H_τ(U; f) ≤ H_(τ+{w})(U + w@0; T_w f) + 2·vol(a)/N + 6·s^8·vol a for every motor w, f tuned and live at U, τ good for U and root(w) ∉ roots(τ). For the translator alone, 4.12(b) already gives the smaller loss 2·vol(a)/N.
+SimultaneousFeasibilityOfPricesPartIII §4.13(f) states the reverse estimate for every working machine: for a shape α with Forward(α, φ), φ ≥ 0, and Active(α, ψ), the trampoline of SimultaneousFeasibilityOfPricesPartIII §1.3 with ℓ = ψ and ε = 2φ has a bounce with the error ℓ + 3ε = ψ + 6φ. For machine(t, r), which works by (a), the fees of (d) (the forward fee (|d| + |b|)·s^8·vol a at |d|, |b| ≤ 1, and the activation loss 2·vol(a)/N) give φ = s^8·vol a and ψ = 2·vol(a)/N. So, when space(r) satisfies the activation inequality and vol a ≤ H², that section gives H_τ(U; f) ≤ H_(τ+{root w})(U + w@0; T_w f) + 2·vol(a)/N + 6·s^8·vol a for every motor w, f tuned and live at U, τ good for U and root(w) ∉ roots(τ). For the translator alone, 4.12(b) already gives the smaller loss 2·vol(a)/N.
 
 *Needs:* §§3.6, 4.10, 4.11 and 4.12; SimultaneousFeasibilityOfPricesPartII §0.5; SimultaneousFeasibilityOfPricesPartIII §2.4; ActivationOfProjectedProductsPartII 2.9.
 
@@ -512,7 +512,7 @@ The translator on the register S(r); the looped translator; the spring of the em
 
 ### Dependencies
 
-4.10 needs SimultaneousFeasibilityOfPricesPartII §0.1, ActivationOfProjectedProducts 3.8, ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 2.8, ActivationOfProjectedProductsPartII 4.16, SimultaneousArithmeticRealization 2.8, SimultaneousArithmeticRealization 2.9 and SimultaneousArithmeticRealization 2.10. 4.11 needs 3.9, 4.10, ActivationOfProjectedProductsPartII 2.9, ActivationOfProjectedProductsPartII 3.13 and ActivationOfProjectedProductsPartII 4.16. 4.12 needs 3.7–3.9, 4.10, 4.11, PressureLawsAndTaggedPacketsPartIV §5.11 and the cited sections of ActivationOfProjectedProducts, ActivationOfProjectedProductsPartII and SimultaneousArithmeticRealization. 4.13 needs 3.6, 4.10–4.12, SimultaneousFeasibilityOfPricesPartII §0.5, SimultaneousFeasibilityOfPricesPartIII §2.4 and ActivationOfProjectedProductsPartII 2.9.
+4.10 needs SimultaneousFeasibilityOfPricesPartII §0.1, ActivationOfProjectedProducts 3.8, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 2.8, ActivationOfProjectedProductsPartII 4.16, SimultaneousArithmeticRealization 2.8, SimultaneousArithmeticRealization 2.9 and SimultaneousArithmeticRealization 2.10. 4.11 needs 3.9, 4.10, ActivationOfProjectedProducts 3.8, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProductsPartII 2.9, ActivationOfProjectedProductsPartII 3.13 and ActivationOfProjectedProductsPartII 4.16. 4.12 needs 3.7–3.9, 4.10, 4.11, PressureLawsAndTaggedPacketsPartIV §5.11 and the cited sections of ActivationOfProjectedProducts, ActivationOfProjectedProductsPartII and SimultaneousArithmeticRealization. 4.13 needs 3.6, 4.10–4.12, SimultaneousFeasibilityOfPricesPartII §0.5, SimultaneousFeasibilityOfPricesPartIII §2.4 and ActivationOfProjectedProductsPartII 2.9.
 
 ## Layer 5: the table operator
 
@@ -537,7 +537,7 @@ Route (T1).
 - (b) ActivationOfProjectedProductsPartII §§2.6(b), 3.13(d) and 4.16.
 - (c) For a nonzero entry the shares lie in [(1 − s^8)δ, (1 + s^8)δ] ⊆ [0, 2δ] (SimultaneousArithmeticRealization §1.6(g)); then ActivationOfProjectedProductsPartII §4.16(d). Fee: c = d − 2δ·|d − e| satisfies c ≤ d − q(d − e) on [0, 2δ]; O f is cheap at vol S(r) ≤ G² (4.10(b), 3.9(d)), so (O f)@c ⇝_((d − c)·vol S) (O f)@d, and 2δ·|d − e|·vol S ≤ |d − e|·H·δ because 2G² ≤ H; finally leak = H·ε·s^20 ≤ s^(−1/10^4)·s^(10^6 + 20) ≤ s^5.
 
-*Needs:* §§3.9 and 4.10; ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 2.9; ActivationOfProjectedProductsPartII 3.13; ActivationOfProjectedProductsPartII 4.16; SimultaneousArithmeticRealization 1.2; SimultaneousArithmeticRealization 1.6; SimultaneousArithmeticRealization 2.8; SimultaneousArithmeticRealization 2.11.
+*Needs:* §§3.9 and 4.10; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 2.9; ActivationOfProjectedProductsPartII 3.13; ActivationOfProjectedProductsPartII 4.16; SimultaneousArithmeticRealization 1.2; SimultaneousArithmeticRealization 1.6; SimultaneousArithmeticRealization 2.8; SimultaneousArithmeticRealization 2.11.
 
 Locators: OAI26lib Gate/Wave/Basic.lean (pump, wave, wave_thrust, wave_fee). M2 counterpart: Definitions 9.29–9.30 (p. 262), with entries in {−1, 0, 1} and bits shared by rows and lanes.
 
@@ -559,7 +559,7 @@ Let E be a studio, x : Ω_E → ℤ/2^n typed on K, y, z : Ω_E → ℤ/2 typed 
 
 Route (T1). The triple crossing (ActivationOfProjectedProductsPartII §3.13(c)) for the family of the V_i with w_i ≠ 0, which is apart (one sector in (a)); multiply by c; the case c = 0 is the empty sum.
 
-*Needs:* ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 3.12; ActivationOfProjectedProductsPartII 3.13; ActivationOfProjectedProductsPartII 4.16.
+*Needs:* ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 2.8; ActivationOfProjectedProductsPartII 3.12; ActivationOfProjectedProductsPartII 3.13; ActivationOfProjectedProductsPartII 4.16.
 
 Locators: OAI26lib Gate/Wave/Algebra.lean (mirror_trip, routed_trip).
 
@@ -617,7 +617,7 @@ The zero table and its operator; a table with no one-step path, whose operator i
 
 ### Dependencies
 
-5.14 needs 3.9, 4.10, ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 2.9, ActivationOfProjectedProductsPartII 3.13, ActivationOfProjectedProductsPartII 4.16, SimultaneousArithmeticRealization 1.2, SimultaneousArithmeticRealization 1.6, SimultaneousArithmeticRealization 2.8 and SimultaneousArithmeticRealization 2.11. 5.15 needs ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 3.12, ActivationOfProjectedProductsPartII 3.13 and ActivationOfProjectedProductsPartII 4.16. 5.16 needs 5.14, 5.15, ActivationOfProjectedProductsPartII 3.13, ActivationOfProjectedProductsPartII 4.16, SimultaneousArithmeticRealization 1.2, SimultaneousArithmeticRealization 1.4, SimultaneousArithmeticRealization 2.11 and SimultaneousArithmeticRealization 3.14. 5.17 needs 3.6, 3.8, 3.9, 4.12, 5.14, ActivationOfProjectedProducts 4.11, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProductsPartII 4.15 and ActivationOfProjectedProductsPartII 4.16.
+5.14 needs 3.9, 4.10, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 2.9, ActivationOfProjectedProductsPartII 3.13, ActivationOfProjectedProductsPartII 4.16, SimultaneousArithmeticRealization 1.2, SimultaneousArithmeticRealization 1.6, SimultaneousArithmeticRealization 2.8 and SimultaneousArithmeticRealization 2.11. 5.15 needs ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 2.8, ActivationOfProjectedProductsPartII 3.12, ActivationOfProjectedProductsPartII 3.13 and ActivationOfProjectedProductsPartII 4.16. 5.16 needs 5.14, 5.15, ActivationOfProjectedProductsPartII 3.13, ActivationOfProjectedProductsPartII 4.16, SimultaneousArithmeticRealization 1.2, SimultaneousArithmeticRealization 1.4, SimultaneousArithmeticRealization 2.11 and SimultaneousArithmeticRealization 3.14. 5.17 needs 3.6, 3.8, 3.9, 4.12, 5.14, ActivationOfProjectedProducts 4.11, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProductsPartII 4.15 and ActivationOfProjectedProductsPartII 4.16.
 
 ## Layer 6: tracks, crossings and absorption
 
@@ -635,7 +635,7 @@ Route (T1). (a) Tracks are cheap at vol a (4.10(b), ActivationOfProjectedProduct
 
 Shannon monotonicity and subadditivity (EntropyAndSourceCoding §1.1) are the counterparts of (a), compared only. The triangle H(x − z) ≤ H(x − y) + H(y − z), for signals of one frame, follows from monotonicity and subadditivity alone; it is not Ruzsa's triangle inequality in entropy form, the special case of the first statement of the section that PressureLawsAndTaggedPacketsPartV adds at the end of EntropyAndSourceCoding Layer 1, which has H(y) added on the left and asks y independent of (x, z).
 
-*Needs:* §4.10; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProductsPartII 4.16.
+*Needs:* §4.10; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProductsPartII 4.16.
 
 Locators: OAI26lib Gate/Song/Track.lean (Frame, Track, dist_triangle, Listen).
 
@@ -656,11 +656,11 @@ Let F be a frame and a a shape.
 **(c) Losses.** A map Φ on tracks has *loss* d when H(Φx − Φy) ≤ H(x − y) + d for all tracks x, y; losses add under composition. Prove: if Φ and Ψ have losses d and e and proj_(core ξ)(ear_ξ Φx) ≡ proj_(core ξ)(ear_ξ Ψx) for every centred x and wire ξ, then H(Φx − Ψx) ≤ 3s³·vol a + d + e for every track x.
 
 Route (T1).
-- (a) A fresh seat ω of the fresh sector station on J with alphabet R, off roots(τ) (ActivationOfProjectedProducts §5.12(d)), typed on J and open at cap(r, J) (ActivationOfProjectedProductsPartII §§2.6(c) and 4.16(c)): H(x) + cap(r, J) = H_(τ+{ω})(Γ + ω@0; (x, ω)) (3.6(a)); proj_J(x + ω) ≡ ω (ActivationOfProjectedProductsPartII §3.12(d)), so a realm holding x + ω holds ω and x, and (x, ω)@1 is free from (x + ω)@1 (ActivationOfProjectedProductsPartII §2.9); and H(x + ω) ≤ cap(r, K) (4.10(b)).
+- (a) A fresh seat ω of the fresh sector station on J with alphabet R (PressureLawsAndTaggedPacketsPartIV §5.11), off roots(τ) (ActivationOfProjectedProducts §5.12(d)), typed on J and open at cap(r, J) (ActivationOfProjectedProductsPartII §§2.6(c) and 4.16(c)): H(x) + cap(r, J) = H_(τ+{root ω})(Γ + ω@0; (x, ω)) (3.6(a)); proj_J(x + ω) ≡ ω (ActivationOfProjectedProductsPartII §3.12(d)), so a realm holding x + ω holds ω and x, and (x, ω)@1 is free from (x + ω)@1 (ActivationOfProjectedProductsPartII §2.9); and H(x + ω) ≤ cap(r, K) (4.10(b)).
 - (b) H(x) ≤ Σ_ξ H(ear_ξ x) (ActivationOfProjectedProducts §4.11(c)); (a) with core ξ ⊆ air ξ and (1 − s³)·mass(site) ≤ mass(trimSite) (SimultaneousArithmeticRealization §2.11(a)) gives H(ear_ξ x) ≤ s³·cap(r, air ξ), and these sum to s³·vol a. For the centred y take ear_ξ y = proj_(core ξ)(ear_ξ x) (ActivationOfProjectedProductsPartII §§3.12(d) and 4.16(b)); then x − y is dark.
 - (c) For y centred near x, H(Φx − Ψx) ≤ H(Φx − Φy) + H(Φy − Ψy) + H(Ψy − Ψx).
 
-*Needs:* §§3.6, 4.10 and 6.18; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 2.8; ActivationOfProjectedProductsPartII 2.9; ActivationOfProjectedProductsPartII 3.12; ActivationOfProjectedProductsPartII 4.16; SimultaneousArithmeticRealization 2.10; SimultaneousArithmeticRealization 2.11.
+*Needs:* §§3.6, 4.10 and 6.18; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProductsPartII 2.6; ActivationOfProjectedProductsPartII 2.8; ActivationOfProjectedProductsPartII 2.9; ActivationOfProjectedProductsPartII 3.12; ActivationOfProjectedProductsPartII 4.16; PressureLawsAndTaggedPacketsPartIV §5.11; SimultaneousArithmeticRealization 2.10; SimultaneousArithmeticRealization 2.11.
 
 Locators: OAI26lib Gate/Song/Center.lean (edge, edge_cap, crop, crop_cross).
 
@@ -716,7 +716,7 @@ Route (T1).
 - (c) 6.19(c) with 6.20(d) for Φ = play_𝒯 ∘ play_(𝒯′) and Ψ = play_(𝒯″) ∘ play_(𝒯‴) (losses 2s^5 each), and with 6.20(b) for Φ = play_𝒯 ∘ go and Ψ = go ∘ play_𝒯 (go has loss s^8·vol S ≤ s^5); then 3s³·vol S + 4s^5 ≤ s² because 3s·G² + 4s³ ≤ 1.
 - (d) 6.18(b) with x ⊲_0 x. Absorption: graph(x) − go(graph y) = (x − go y, ω + ϵ) with ω = play x − play(go y) and ϵ = play(go y) − go(play y); H((x − go y, ω)) ≤ vol S + s^5 (6.18); adding ϵ costs H(ϵ) ≤ s² by (c); and s^5 + s² ≤ 1/H = dust by (F2).
 
-*Needs:* §§4.11, 5.14, 5.16, 6.18, 6.19 and 6.20.
+*Needs:* §§4.11, 5.14, 5.16, 6.18, 6.19 and 6.20; SimultaneousFeasibilityOfPricesPartII §0.5.
 
 Locators: OAI26lib Gate/Song/Gear.lean (go_dist); Gate/Song/Band.lean (square, cross, absorb). M2 counterpart: "Adding a translated graph to another graph" in Section 9.5 (p. 266).
 
@@ -756,7 +756,7 @@ The mask lyric, whose response is the pair of plays; the add lyric at (𝒯_a, �
 
 ### Dependencies
 
-6.18 needs 4.10, ActivationOfProjectedProducts 3.8, ActivationOfProjectedProducts 4.11 and ActivationOfProjectedProductsPartII 4.16. 6.19 needs 3.6, 4.10, 6.18, ActivationOfProjectedProducts 4.11, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 2.8, ActivationOfProjectedProductsPartII 2.9, ActivationOfProjectedProductsPartII 3.12, ActivationOfProjectedProductsPartII 4.16, SimultaneousArithmeticRealization 2.10 and SimultaneousArithmeticRealization 2.11. 6.20 needs 4.11, 5.14–5.16, 6.18, 6.19, ActivationOfProjectedProductsPartII 3.12, ActivationOfProjectedProductsPartII 3.13, SimultaneousArithmeticRealization 1.2, SimultaneousArithmeticRealization 1.4, SimultaneousArithmeticRealization 2.8 and SimultaneousArithmeticRealization 2.11. 6.21 needs 4.11, 5.14, 5.16 and 6.18–6.20. 6.22 needs 5.16, 6.18, 6.21, SimultaneousArithmeticRealization 1.2 and SimultaneousArithmeticRealization 3.14.
+6.18 needs 4.10, ActivationOfProjectedProducts 3.7, ActivationOfProjectedProducts 3.8, ActivationOfProjectedProducts 4.11 and ActivationOfProjectedProductsPartII 4.16. 6.19 needs 3.6, 4.10, 6.18, ActivationOfProjectedProducts 4.11, ActivationOfProjectedProducts 5.12, ActivationOfProjectedProductsPartII 2.6, ActivationOfProjectedProductsPartII 2.8, ActivationOfProjectedProductsPartII 2.9, ActivationOfProjectedProductsPartII 3.12, ActivationOfProjectedProductsPartII 4.16, PressureLawsAndTaggedPacketsPartIV §5.11, SimultaneousArithmeticRealization 2.10 and SimultaneousArithmeticRealization 2.11. 6.20 needs 4.11, 5.14–5.16, 6.18, 6.19, ActivationOfProjectedProductsPartII 3.12, ActivationOfProjectedProductsPartII 3.13, SimultaneousArithmeticRealization 1.2, SimultaneousArithmeticRealization 1.4, SimultaneousArithmeticRealization 2.8 and SimultaneousArithmeticRealization 2.11. 6.21 needs 4.11, 5.14, 5.16, 6.18–6.20 and SimultaneousFeasibilityOfPricesPartII §0.5. 6.22 needs 5.16, 6.18, 6.21, SimultaneousArithmeticRealization 1.2 and SimultaneousArithmeticRealization 3.14.
 
 ## Comparison with the manuscript
 
@@ -792,7 +792,7 @@ This roadmap owns:
 - frames, tracks, listening, cores, losses, the crossing identities, gears, bands, graphs, renders and quiet lyrics (Layer 6).
 
 It leaves:
-- flows, contexts, tests, the flow laws, desks, Carries, Vanish and Grading to PressureLawsAndTaggedPackets §§1.6–1.9 and 2.3;
+- flows, contexts, tests, the flow laws, desks, Carries, Vanish, WAPI and Grading to PressureLawsAndTaggedPackets §§1.6–1.9, 2.1 and 2.3;
 - costs and their laws, of which 2.24 uses pair and free, to PressureLawsAndTaggedPacketsPartII §1.3;
 - kits, reels, stations, rolls, stocks, ready reels, the setup and flow of a kit, estates, inlets, residuals, flights and traffic to PressureLawsAndTaggedPacketsPartIV §2.2; the flow laws for every kit, Grading from traffic and traffic from an estate to its §2.3(a); fresh sector stations to its §5.11;
 - decks, their operations, rank, ent, FullAt, Full, the defect, data processing and fusion to PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2;
@@ -822,8 +822,9 @@ Nothing specific: the objects of this roadmap are not in the pinned Tau Ceti.
 - §1.7: flows, contexts, starts, Q, ent_c, e, Dom, requests and rebates (Layer 1, 2.4).
 - §1.8: the flow laws, with nonnegative heights (Layer 1, 2.4, 2.5).
 - §1.9: setups, desks, tickets and liquid, Carries and Vanish (1.1(f), 2.4(b)).
+- §2.1: WAPI, the hypothesis of the last clause of 1.1(f)(ii); also named in the chain under Downstream consumers.
 - §2.3: Grading, with its fresh, ticket, merge, image and kernel clauses and the block (1.1(f), 2.4(a)).
-- Named in Conventions only: frames of a scene (§1.1), Good of designs (§2.10), Packets (§2.12), WAPI (§2.1).
+- Named in Conventions only: frames of a scene (§1.1), Good of designs (§2.10), Packets (§2.12).
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartII
 
@@ -831,7 +832,7 @@ Nothing specific: the objects of this roadmap are not in the pinned Tau Ceti.
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartIV
 
-- §2.2: kits, labs, reels, rolls, stocks, ready reels, stations, the setup and flow of a kit, prices and cold prices, configurations good for a reel, the API on heights of products and on the desk of a ready reel, estates, inlets, the residual and the flight of a reel, and traffic (Layer 2).
+- §2.2: kits, labs, reels, rolls, stocks, ready reels, stations, the setup and flow of a kit, prices and cold prices, configurations good for a reel, the API on heights of products and on the desk of a ready reel, estates, inlets, the residual and the flight of a reel, and traffic (1.1(f), Layer 2).
 - §2.3, clause (a): the flow of the setup of every kit satisfies the flow laws; the setup of every kit with traffic has Grading; under WAPI every kit with an estate has traffic (1.1(f), 2.4, 2.5(d)).
 - §5.11: the fresh sector station on a sector with a finite alphabet (4.12(a), 6.19(a)).
 - The fresh desk of every kit, which this roadmap needs for every kit, is stated as 2.24 above.
@@ -844,24 +845,24 @@ Nothing specific: the objects of this roadmap are not in the pinned Tau Ceti.
 ### From TauCetiRoadmap.ActivationOfProjectedProducts
 
 - §1.1: letter environments (3.6). §1.2: signals supported on a set of roots (3.6(c)).
-- §3.7: traces, cold test values p_τ and feet, with p_τ(A + f@0) = 0 at a foot (3.6, 3.7).
+- §3.7: traces, cold test values p_τ and feet, with p_τ(A + f@0) = 0 at a foot (3.6, 3.7, 3.8, 6.18).
 - §3.8: appending at a fee, live and known signals, the stitch of bids and the reads of pairs (Layers 3–6).
 - §4.9: start traces, τ + s and roots(s, d) (3.6).
 - §4.11: the entropy H_τ at a foot and its laws (monotonicity, pairs, raising depth, functions of signals) (Layers 3–6).
-- §5.12: permutations of roots, codes, seats, batches and fresh batches off a root set (2.4(c), 3.6, 4.12, 5.17, 6.19).
+- §5.12: permutations of roots, codes, seats, batches and fresh batches off a root set (2.4(c), 3.6, 4.10–4.12, 5.14, 5.17, 6.19).
 - §5.13: rosters and the seat added at a foot (3.6, 3.7, 4.12).
 
 ### From TauCetiRoadmap.ActivationOfProjectedProductsPartII
 
 - §1.1: solo prices at a chart and face (2.4(c)). §1.2: types on stations, constants of every type, types under isomorphisms of reels, the rig station (2.4, 2.5, 4.12(a)).
-- §2.6: studios, the environment lab, typed signals and their closure, fresh sector stations in a studio (Layers 3–6). §2.8: realms, transparency and ≡ (4.10, 6.19). §2.9: what every realm holding Y has may be appended to Y for free (4.11, 4.13, 6.19).
+- §2.6: studios, the environment lab, typed signals and their closure, fresh sector stations in a studio (Layers 3–6). §2.8: realms, transparency and ≡ (4.10, 5.15, 6.19). §2.9: what every realm holding Y has may be appended to Y for free (4.11, 4.13, 6.19).
 - §3.12: colorful signals and the angular projection with its algebra (5.15(c), 6.19, 6.20). §3.13: products, transparency of products without equilibrium, nested projections, permutations and the triple crossing (5.14–5.16, 6.20).
 - §4.14: activation problems, ranges, scalar certificates and activation (3.8, 3.9). §4.15: slot, output, xCap, yCap, Ready for problems and the activation inequality (3.7, 3.8, 3.9, 5.17). §4.16: cheap signals, open stations and the openness of fresh sector stations at mass(K)·log #A·D/Z, input and multiplier pads, beams and outputs with their depth rules (Layers 3–6).
 
 ### From TauCetiRoadmap.SimultaneousFeasibilityOfPricesPartII
 
 - §0.1: grids, shapes, Hom, vol, labels and the coordinate bijection, stated in that roadmap's Layer 0 for the base part SimultaneousFeasibilityOfPrices (2.3, 4.10).
-- §0.5: the tower of scales, dust = 1/H and fee(u) = dust + u/G^64 (Conventions, 4.13).
+- §0.5: the tower of scales, dust = 1/H and fee(u) = dust + u/G^64 (Conventions, 4.13, 6.21(d)).
 - Named only: blocks (§0.4) and wallet banks (§0.12(e)) in the Conventions; the inventory theorem (§5.17(e)) in the chain under Downstream consumers.
 
 ### From TauCetiRoadmap.SimultaneousFeasibilityOfPricesPartIII
