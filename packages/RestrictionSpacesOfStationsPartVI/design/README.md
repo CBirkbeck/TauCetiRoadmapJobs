@@ -4,7 +4,7 @@
 
 A *boat* is a set of plain plates with buoyant data: hot zones of the lane wire indexed by lands, and at each internal prime p and precision o a filter germ(p, o) on pixels, chips that colour every pin by a vector. The *fairness hypothesis* Fair(z) asks the section, cold and plus pages of the plates and twenty clauses tying hot zones to lands through colours taken eventually along the germ; two of them turn lattice volumes into dimensions. On a fair boat the roadmap builds a calculus of dyes, hues and tints, stages (subquotients of the lane wire that fit or model an interval [K, L] of lands), marks, maps that paint a pen, and drawing; then the twenty hot operations of a station and the printing stencil(z); and it proves for the pressed plates press(z) the seven pages a boat does not carry, the gauge law and the air page.
 
-The headline theorems, under the prism statement PrismAPI:
+The headline theorems, under the prism statement PrismAPI; the last three are stated on a boat z with Fair⁰(z), the fairness hypothesis without the plus page, and so hold on every fair boat:
 
 - *Regatta.* For every boat z with Fair(z), the plates press(z) = hoist(z, stencil(z)) satisfy the nine pages and the gauge law, and the air carry₂ satisfies the air page. The same holds with the plus page dropped from the hypothesis and, PrismAPI being a theorem, without the class argument.
 - *Drawing.* If a stage X fits [K, L], a stage Y models [P, Q] and a pen r sends K into P and L into Q, exactly one map obj X → obj Y paints r modulo P, and it is a plot with pen r.
@@ -44,12 +44,12 @@ Below, Layer 1 defines boats, fairness, hoisting and Regatta; Layer 2 the colour
   On the *Needs:* lines and in the Dependencies paragraphs these eight roadmaps are written without the section sign, one id per item and the name repeated before each id (`RestrictionSpacesOfStationsPartV 1.6`); elsewhere with it. PressureLawsAndTaggedPacketsPartIII is cited at its README ids with the section sign everywhere: PressureLawsAndTaggedPacketsPartIII §3.7 states Witt prisms and the class PrismAPI, and PressureLawsAndTaggedPacketsPartIII §3.8 proves that the class holds.
 - **Standing notation.** z is a boat (1.1). Its scale G, the residue field R = R_G with val and res, B = res(bar), unit ∈ R, the menu of internal primes, live slots, widths and valid modes are those of RestrictionSpacesOfStationsPartII. H is the hot category of the chassis and w its lane wire; a *pin* at a precision o is an element of Pin_o(w) in H (HyperfiniteLengthCategoriesPartIII §2.5), and x ∈ U for a zone U means membership at the precision of x. x ≲ y and x ≈ y are ≤ₐ and =ₐ at v(G) (HyperfiniteLengthCategoriesPartII §1.1); RestrictionSpacesOfStationsPartII takes them at v(sharp), and sharp = G on a fair boat (field (1) of 1.2). p is an internal prime, s, t, u slots, a, b, c modes, and q, e, j ∈ ℕˢ. Λ is the set of lanes of the station (RestrictionSpacesOfStations and RestrictionSpacesOfStationsPartV write it L): a *land on the lanes* at p is a land on the type Λ, a *ground* is a land on the twin Λ ⊔ Λ, O^Λ and O^(Λ ⊔ Λ) are their integral lands, and Fl is the floor of either. K, L, M, N, P, Q denote lands. For a pen r and a chip c, r_c(v) is r at c applied to a vector v at c. A stage is read as its object, and a subobject as its object, its roll image carried by the inclusion when it is compared inside the ambient object (HyperfiniteLengthCategoriesPartIII §3.14). rollIm(Y, t) is the roll image Im_t of an object Y (RestrictionSpacesOfStations §2.8). Mathlib's filters are used: "eventually along a filter F, φ(ω)" is `Filter.Eventually`.
 - **The class argument.** PrismAPI (PressureLawsAndTaggedPacketsPartIII §3.7) is an instance argument of every statement and construction of this roadmap, as of RestrictionSpacesOfStationsPartV's atlases. It is a proposition, so nothing defined under it depends on its proof, and PressureLawsAndTaggedPacketsPartIII §3.8 proves it; 5.31(c) uses this.
-- **The fairness hypotheses.** Fair(z) (1.2) is the filed hypothesis, with the plus page. Fair⁰(z) (1.2(d)) is Fair(z) without the plus page, which no route of 1.2(a)–(c) or of Layers 2–5 uses. From 2.6 on every statement on a boat assumes Fair⁰(z); the collection's declarations take Fair(z). For each such statement, its form under Fair(z) is a target beside the Fair⁰ form, follows from it because Fair(z) gives Fair⁰(z) (1.2(d)), and is what "proved in the collection's Lean development" refers to.
+- **The fairness hypotheses.** Fair(z) (1.2) is the hypothesis of the collection's declarations, with the plus page. Fair⁰(z) (1.2(d)) is Fair(z) without the plus page, which no route of 1.2(a)–(c) or of Layers 2–5 uses. From 2.6 on every statement on a boat assumes Fair⁰(z); the collection's declarations take Fair(z). For each such statement, its form under Fair(z) is a target beside the Fair⁰ form, follows from it because Fair(z) gives Fair⁰(z) (1.2(d)), and is what "proved in the collection's Lean development" refers to.
 - **Words with other meanings.**
   - *L, B, U, p, d, q* name two objects each in the family's texts. Here Λ is the lane set and L a land; B = res(bar) and B_s(a) is a berth (RestrictionSpacesOfStationsPartV §3.10), while subobjects are S, S′, V, W and local families A, A′; U is the element of a prism and U^d, U^(i) are its winds (RestrictionSpacesOfStationsPartV §2.8), never a subobject; p is a prime, and maps on a radial view are σ, τ; d is a pulse (RestrictionSpacesOfStationsPartV §1.5), the density of a radial splitting is κ (3.13) and a small element of R is ε (3.16); ϖ = z.q is the marked prime of the station (RestrictionSpacesOfStations §1.7), which RestrictionSpacesOfStationsPartII calls the distinguished prime, and q is an exponent.
   - *res* is the residue map of R_G only. The cold restriction X(s) → X(t) of a printing, which RestrictionSpacesOfStationsPartII calls res(s, t), is written resX(s, t); its projection slice(x, p) : film(x, p) → Vy(x, p) is written proj(x, p), and slice(P, l, r) is the slice of a radial view (RestrictionSpacesOfStations §3.11).
   - *hoist* is the hoisting of a printing (1.3); the winch being *safe* (4.20) is a condition on a mode, which the collection's library calls a structure Hoist.
-  - *Dye, hue, mark, paint* are colours of a fair boat, not the marks on worlds, O_K-valued dyes and paints into registers of InterpolationAtRetainedPlaces; a *stage* is not a stage of PressureLawsAndTaggedPacketsPartV; a *theater* is not a theater of SimultaneousArithmeticRealization; the *stencil* is not the stencil of RestrictionToSynchronizedIntervals nor a numerical stencil; *press* is not the press of GlobalAndLocalRegisters; a *fishtail* is a kernel of a clip (5.30), not a fishtail fibre.
+  - *Dye, hue, mark, paint* are colours of a fair boat, not the marks on worlds, O_K-valued dyes and paints into registers of InterpolationAtRetainedPlaces, nor the hues of PressureLawsAndTaggedPacketsPartX, and the dye theorem of SimultaneousArithmeticRealizationPartIII is another statement; a *stage* is not a stage of PressureLawsAndTaggedPacketsPartV; *stencils, stages* and *tints* are not those of ActivationOfProjectedProductsPartIV; a *theater* is not a theater of SimultaneousArithmeticRealization nor a rolling theater of SimultaneousArithmeticRealizationPartII; the *stencil* is not the stencil of RestrictionToSynchronizedIntervals nor a numerical stencil; *press* is not the press of GlobalAndLocalRegisters; a *fishtail* is a kernel of a clip (5.30), not a fishtail fibre.
 - **Sources and status.** OAI26TSF (M2) is the manuscript *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields* and OAI26BSD (M1) the manuscript *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ*, both cited by printed number and page. OAI26lib is the collection's formal library at commit 25d68c0, cited by path and declaration name in plain type, with Basin = lean/OAI/NumberTheory/EllipticRank/Ambient/Basin and Rect = lean/OAI/NumberTheory/RankCircuits/Rectangle; these are the library's names, not names of this roadmap. All three are machine-written and unrefereed and serve as comparisons and locators. Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections and earlier sections, and every comparison of scales it uses is written. *T2*: the statement is exact; the route names the library's steps in order with what each takes; side conditions among scales are the library's, closed by its tactics. *Definitions*: a part of a section without a theorem. Every theorem has a declaration with a closed term at its locator, under PrismAPI and, where stated, Fair(z), and is proved in the collection's Lean development; nothing is built here.
 - **Conventions with witnesses.**
   - *Colours are taken eventually.* At one chip with vectors in ℚ, lands X = 2ℤ and Y = 3ℤ, and pixels ℕ with the cofinite filter, a colouring n ↦ 2 (n even), 3 (n odd) lies frequently in X and frequently in Y but never in X ⊓ Y = 6ℤ; with "eventually" it lies in neither, and the meet law hot(X ⊓ Y) = hot(X) ⊓ hot(Y) of 1.2(b) survives.
@@ -116,7 +116,7 @@ and, for every p in the menu:
 
 **Statement.**
 
-(a) Let z satisfy Fair⁰(z) (which Fair(z), the filed hypothesis, gives) and let p be in the menu. Then eventually color(0) ∈ Fl; and for pins x, y ∈ master(p), eventually color(x − y) − (color x − color y) ∈ Fl.
+(a) Let z satisfy Fair⁰(z) (which Fair(z) gives, by (d)) and let p be in the menu. Then eventually color(0) ∈ Fl; and for pins x, y ∈ master(p), eventually color(x − y) − (color x − color y) ∈ Fl.
 
 (b) Under the same hypotheses: if Fl ≤ X ≤ Y are lands on the lanes, then hot(X) ≤ hot(Y); and if Fl ≤ X and Fl ≤ Y, then hot(X ⊓ Y) = hot(X) ⊓ hot(Y).
 
@@ -511,7 +511,7 @@ Route.
 
 *Needs:* §§1.2, 2.6, 2.7 and 2.8; RestrictionSpacesOfStations 2.8; RestrictionSpacesOfStations 5.17; RestrictionSpacesOfStations 5.18; RestrictionSpacesOfStationsPartII 1.2; RestrictionSpacesOfStationsPartII 1.4; RestrictionSpacesOfStationsPartV 1.1; RestrictionSpacesOfStationsPartV 1.5; RestrictionSpacesOfStationsPartV 2.9; HyperfiniteLengthCategoriesPartII 2.6.
 
-Locators: OAI26lib Rect/Deck/Sheet.lean (stage₂, stage₂_num, fits_stage₂, model_stage₂, master_fits₂), Rect/Deck/Spool.lean (stageFilm, stageY, marks_film, model_film, marks_film_exit, model_stageY_wide, master_marks_film, master_fits_film, master_marks_exit, master_fitsY, model_stageY) and Rect/Vessel/Port.lean (fits_sea); proved in the collection's Lean development.
+Locators: OAI26lib Rect/Deck/Sheet.lean (stage₂, stageFilm, stageY, stage₂_num, fits_stage₂, model_stage₂, master_fits₂), Rect/Deck/Spool.lean (marks_film, model_film, marks_film_exit, model_stageY_wide, master_marks_film, master_fits_film, master_marks_exit, master_fitsY, model_stageY) and Rect/Vessel/Port.lean (fits_sea); proved in the collection's Lean development.
 
 *Status:* definitions; (a) T1; (b), (c) T2.
 
@@ -689,7 +689,7 @@ Let ϖ = z.q be the marked prime. rewind(p, q, a) = twist(a, q) if p = ϖ and a 
 
 (b) rollIm(obj hull₂(s, p), B) ≤ basket(s, p, q, a); for valid a, basket(s, p, q, a) marks winch(q)·bowtop(s, a) and dim basket(s, p, q, a)/unit = 3B/2·res μ_s + dep(s, p, a) − c(p); and basket(s, p, q, unwind(p, q, canon)) = rollIm(obj hull₂(s, p), B/2).
 
-(c) For valid a, drain(s, p, q, a) is a plot with pen winch(q)⁻¹, onto, with kernel rollIm(basket(s, p, q, a), B).
+(c) For every mode a, drain(s, p, q, a) is a plot with pen winch(q)⁻¹ over [baseboard(s), winch(q)·bowtop(s, stow a)] → [stern(s, stow a), bowtop(s, stow a)], is onto, and has kernel rollIm(basket(s, p, q, a), B); for valid a these intervals are [baseboard(s), winch(q)·bowtop(s, a)] and [stern(s, a), bowtop(s, a)].
 
 (d) For valid a, b, the following pairs satisfy Mounts (RestrictionSpacesOfStationsPartII §3.12) with the pours at the modes shown:
 - (id, carry(s, p, a, b, 1)), from drain(s, p, q, a) to drain(s, p, q, b), under Visa(s, a, b, 1);
@@ -702,7 +702,7 @@ Let ϖ = z.q be the marked prime. rewind(p, q, a) = twist(a, q) if p = ϖ and a 
 Route (T2).
 - (a) rewind keeps modes light; strokes inward (RestrictionSpacesOfStationsPartV §3.14); the volume from the debts of winds, the gusts of 8 and 2 beats on berths, and drag(s, p, rewind(p, q, a)) ≈ dep(s, p, a) − c(p) (RestrictionSpacesOfStationsPartV §§3.12 and 3.13).
 - (b) 2.7(b), 2.7(c) and 2.8(b) on hull₂(s, p), and (a); rollIm(obj hull₂(s, p), B/2) marks U^(2)·plain(s) = winch(q)·bowtop(s, unwind(p, q, canon)).
-- (c) 2.11(b), 2.9(b) and 2.8(b).
+- (c) stow a is light (RestrictionSpacesOfStationsPartV §3.13), so by (a) the winch is safe at (s, p, q, stow a) and baseboard(s) ≤ winch(q)·stern(s, stow a) ≤ winch(q)·bowtop(s, stow a) ≤ plain(s): the condition Φ holds, basket(s, p, q, a) marks winch(q)·bowtop(s, stow a) and sub(hull₂(s, p), basket(s, p, q, a)) models [baseboard(s), winch(q)·bowtop(s, stow a)] (2.7(b), (c)), and hull(s, p, a) models [stern(s, stow a), bowtop(s, stow a)] (4.17(a)). Then 2.11(b) for the plot, 2.9(b) for onto and 2.8(b) for the kernel; stow a = a for valid a.
 - (d) If f paints r into hull₂(s, p), S marks K with r sending K into winch(q)·bowtop(s, a), π paints r₂, g is a plot with pen r₁ and winch(q)⁻¹·r = r₁·r₂, then Mounts(f, g, π, drain(s, p, q, a)): 2.9(a) for f(S) ≤ basket(s, p, q, a) and for the square.
 
 *Needs:* §§2.7, 2.8, 2.9, 2.11, 4.17, 4.18 and 4.19; RestrictionSpacesOfStations 1.7; RestrictionSpacesOfStations 2.8; RestrictionSpacesOfStationsPartII 1.2; RestrictionSpacesOfStationsPartII 1.4; RestrictionSpacesOfStationsPartII 1.6; RestrictionSpacesOfStationsPartII 3.12; RestrictionSpacesOfStationsPartV 1.5; RestrictionSpacesOfStationsPartV 2.8; RestrictionSpacesOfStationsPartV 3.10; RestrictionSpacesOfStationsPartV 3.12; RestrictionSpacesOfStationsPartV 3.13; RestrictionSpacesOfStationsPartV 3.14; RestrictionSpacesOfStationsPartV 3.16.
@@ -713,7 +713,7 @@ Locators: OAI26lib Rect/Vessel/Hoist.lean (rewind, winch, and the structure Hois
 
 **Checks.**
 - *The tray at the unwound mode.* At a = unwind(p, q, canon), (b) gives dim basket/unit = 3B/2·res μ_s + dep(s, p, unwind(p, q, canon)) − c(p). If p ≠ ϖ, unwind(p, q, canon) = canon and dep(s, p, canon) = 0 = c(p); if p = ϖ, unwind(p, q, canon) = twist(canon, −q) and dep(s, p, twist(canon, −q)) = 0 − res(fare(ϖ, −q)·ν_s) = res(fare(ϖ, q)·ν_s) = c(p) (RestrictionSpacesOfStationsPartV §3.13, load(q) being d-moderate under Seat q). Either way dim basket = 3B/2·unit·res μ_s, which is dim rollIm(obj hull₂(s, p), B/2) = (2B − B/2)·unit·res μ_s for the free bar of 5.24(a): the last clause of (b) agrees with its dimension formula.
-- *The pour loses one bar.* By (c) and rank–nullity, dim hull(s, p, a) = dim basket − dim rollIm(basket, B); for a = canon this is 3B/2·unit·res μ_s − B/2·unit·res μ_s = B·unit·res μ_s, the dimension of the hull in 5.24(a).
+- *The pour loses one bar.* By (c) and rank–nullity, dim hull(s, p, a) = dim basket − dim rollIm(basket, B). For a = unwind(p, q, canon), valid under Seat q, the tray is rollIm(obj hull₂(s, p), B/2) by (b), and its roll image at time B is rollIm(obj hull₂(s, p), 3B/2), rolls composing additively at nonnegative times (RestrictionSpacesOfStations §2.8); with m = unit·res μ_s and the free bar of 5.24(a), this is (2B − B/2)·m − (2B − 3B/2)·m = 3B/2·m − B/2·m = B·m, the dimension of the hull in 5.24(a), for p = ϖ and p ≠ ϖ alike. At a = canon and p = ϖ the tray has dimension (3B/2·res μ_s − c(p))·unit by (b), so both terms there move by c(p)·unit and only their difference stays B·m.
 
 ### 4.21 The radar
 
@@ -820,7 +820,7 @@ The sizes of the hulls (4.17, 5.24); the tray at the unwound mode (4.20); the no
 
 ## Layer 5: the pages hold
 
-The pressed plates press(z) = hoist(z, stencil(z)) carry the section and cold pages of z by 1.3; this layer proves the other seven pages of RestrictionSpacesOfStationsPartII, the gauge law and the air page for them, page by page, each clause from the sections of Layer 4 that give it, and assembles the headline. In 5.24–5.31, z is a boat with Fair⁰(z) (the filed forms take Fair(z)); in 5.24, p is in the menu and s is live.
+The pressed plates press(z) = hoist(z, stencil(z)) carry the section and cold pages of z by 1.3; this layer proves the other seven pages of RestrictionSpacesOfStationsPartII, the gauge law and the air page for them, page by page, each clause from the sections of Layer 4 that give it, and assembles the headline. In 5.24–5.31, z is a boat with Fair⁰(z) (the forms with the plus page take Fair(z)); in 5.24, p is in the menu and s is live.
 
 ### 5.24 Free hulls, changes and powers
 
@@ -939,11 +939,11 @@ Locators: OAI26lib Rect/Vessel/WakeDigit.lean (levelSlot, levelArc, marks_levelA
 
 **Statement.**
 
-Let z satisfy Fair⁰(z), p be in the menu, s be live, Seat q, a, b valid, x, y widths and CheapB A; let Ψ(x, y) be the image under launch₂(s, p, x) × launch₂(s, p, y) of the hull of red₂(p, MM(s, x, y, A)) in V₂(x, p) × V₂(y, p).
+Let z satisfy Fair⁰(z). In (a), let p be in the menu, s be live, Seat q, a, b valid, x, y widths and CheapB A, and let Ψ(x, y) be the image under launch₂(s, p, x) × launch₂(s, p, y) of the hull of red₂(p, MM(s, x, y, A)) in V₂(x, p) × V₂(y, p).
 
 (a) Under Visa(s, a, b, atPrime(p, A)), the image under drain(s, p, q, a) × drain(s, p, q, b) of the preimage of Ψ(x, y) under the inclusions of the trays lies in the graph of carry(s, p, a, b, atPrime(p, A)). Under Visa(s, canon, canon, atPrime(p, A)), Ψ(x, y) lies in the graph of carry₂(s, p, atPrime(p, A)).
 
-(b) Let s be a plus slot, p in the menu, x = s.t·log p, 0 ≤ y ≤ x, 0 ≤ h ≤ bar and res(y + h·s.b) < res x. Then onMiddle(p, ker ev(s, x)) ≤ levelArc(s, p, x, y, res h) (RestrictionSpacesOfStationsPartII §5.19).
+(b) Let s be a plus slot, not assumed live, p in the menu, x = s.t·log p, 0 ≤ y ≤ x, 0 ≤ h ≤ bar and res(y + h·s.b) < res x. Then onMiddle(p, ker ev(s, x)) ≤ levelArc(s, p, x, y, res h) (RestrictionSpacesOfStationsPartII §5.19).
 
 (c) With the air fly₂ = carry₂ of press(z), MaskPage(press z), AirPage(carry₂) and EdgePage(press z) hold.
 

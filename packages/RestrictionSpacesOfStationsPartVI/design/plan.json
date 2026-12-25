@@ -1273,13 +1273,13 @@
      "id": "4.20",
      "kind": "construction",
      "name": "RestrictionSpacesOfStationsPartVI.drain",
-     "statement": "rewind(p, q, a) = twist(a, q) if p = ϖ, else a; winch(q) = ϖ^q with winch(q)·B_s(a) = B_s(rewind(p, q, a)); the winch is safe if baseboard ≤ winch·stern, U^(4)·plain ≤ winch·bowtop ≤ plain; basket(s, p, q, a) = tile(hull₂(s, p), winch(q)·bowtop(s, stow a)); drain = render of pen(winch(q)⁻¹) from sub(hull₂, basket) to hull(s, p, a). With c(p) = res(fare(ϖ, q)·ν_s) at p = ϖ, 0 otherwise: (a) safety for light a; vol(baseboard, winch·bowtop(s, a)) ≈ val(3B/2·res μ_s + dep(s, p, a) − c(p)); (b) rollIm(hull₂, B) ≤ basket; basket marks winch·bowtop(s, a), dim basket/unit = 3B/2·res μ_s + dep − c(p); basket at unwind(p, q, canon) = rollIm(hull₂, B/2); (c) drain is a plot with pen winch(q)⁻¹, onto, kernel rollIm(basket, B); (d) the six Mounts of the tray page.",
+     "statement": "rewind(p, q, a) = twist(a, q) if p = ϖ, else a; winch(q) = ϖ^q with winch(q)·B_s(a) = B_s(rewind(p, q, a)); the winch is safe if baseboard ≤ winch·stern, U^(4)·plain ≤ winch·bowtop ≤ plain; basket(s, p, q, a) = tile(hull₂(s, p), winch(q)·bowtop(s, stow a)); drain = render of pen(winch(q)⁻¹) from sub(hull₂, basket) to hull(s, p, a). With c(p) = res(fare(ϖ, q)·ν_s) at p = ϖ, 0 otherwise: (a) safety for light a; vol(baseboard, winch·bowtop(s, a)) ≈ val(3B/2·res μ_s + dep(s, p, a) − c(p)); (b) rollIm(hull₂, B) ≤ basket; basket marks winch·bowtop(s, a), dim basket/unit = 3B/2·res μ_s + dep − c(p); basket at unwind(p, q, canon) = rollIm(hull₂, B/2); (c) for every mode a, drain is a plot with pen winch(q)⁻¹ over [baseboard, winch·bowtop(s, stow a)] → [stern(s, stow a), bowtop(s, stow a)], onto, kernel rollIm(basket, B) (stow a = a for valid a); (d) the six Mounts of the tray page.",
      "hypotheses": [
       "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
       "p in the menu",
       "s live",
       "Seat q",
-      "a, b valid as stated"
+      "a, b valid as stated (every mode in the first claim of (b) and in (c))"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -1316,7 +1316,7 @@
       {
        "name": "drain_ker",
        "role": "evaluation",
-       "statement": "ker drain = rollIm(basket, B)"
+       "statement": "ker drain = rollIm(basket, B), for every mode"
       }
      ],
      "tests": [
@@ -1328,7 +1328,7 @@
       {
        "name": "pour_loses_a_bar",
        "kind": "compatibility",
-       "statement": "3B/2 − B/2 = B: dim hull(s, p, canon) = B·unit·res μ_s by rank–nullity of the pour"
+       "statement": "at a = unwind(p, q, canon): tray rollIm(hull₂, B/2), kernel rollIm(hull₂, 3B/2), so dim hull = (3B/2 − B/2)·unit·res μ_s = B·unit·res μ_s by rank–nullity of the pour; at canon and p = ϖ both terms move by c(p)·unit"
       }
      ]
     },
@@ -1657,12 +1657,8 @@
      "statement": "With Ψ(x, y) the image under launch₂ × launch₂ of the hull of red₂(p, MM(s, x, y, A)): (a) under Visa(s, a, b, atPrime(p, A)) the pours of the preimage of Ψ lie in the graph of carry(s, p, a, b, atPrime(p, A)), and under Visa(s, canon, canon, atPrime(p, A)) Ψ lies in the graph of carry₂; (b) for a plus slot s, p in the menu, x = s.t·log p, 0 ≤ y ≤ x, 0 ≤ h ≤ bar, res(y + h·s.b) < res x: onMiddle(p, ker ev(s, x)) ≤ levelArc(s, p, x, y, res h); (c) MaskPage(press z), AirPage(carry₂) and EdgePage(press z).",
      "hypotheses": [
       "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
-      "p in the menu",
-      "s live (a plus slot in (b))",
-      "Seat q",
-      "a, b valid",
-      "x, y widths",
-      "CheapB A"
+      "in (a): p in the menu, s live, Seat q, a, b valid, x, y widths, CheapB A",
+      "in (b): s a plus slot, not assumed live, p in the menu"
      ],
      "locator": {
       "source": "OAI26lib",
