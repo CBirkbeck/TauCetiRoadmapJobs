@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~48",
+  "head": "7eb372a633d6e33a6e278fa0b509cf0ff32ff17c",
+  "pr": 8864,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 41 changed lines since 9b8bfb4, one supplier addition (section 6.16 at the end of Layer 6, the localization description over a Dedekind scheme of finite type over Z). Checked: its statement, every step of its route and its three Checks, with an adversarial table (A = Gm, Z/2 over Spec Z and over P1 over F_q, abelian schemes, Neron models with component groups, mu_p in characteristic p, the henselization-completion step, the stalks of R1 eta_*, the comparison with 6.4b); all 7 cited SchemeAndStackFoundations sections (6 on main, 2.27 added by this pull request); the consumer's uses in DivisorClassesOnSurfacesOverFiniteFieldsPartIII 2.1(d) and 2.3(b); Milne ADT II Lemma 5.5 and (5.5.1), I Remark 3.10, III Proposition 9.2 at their printed pages; duplication against main, open heads and Tau Ceti (none). The seeded sample falls in no changed passage. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean unchanged and elaborates with sorry warnings only. Small corrections: Milne covers only the abelian-variety cases; SchemeAndStackFoundations 2.27 is also claimed by #7685 and #8268, which merge first; Layer 6 Dependencies, supplier contracts and consumers list omit 6.16; the clause on separatedness is vacuous. Format note: a negative-control Check with G_m,B in place of eta_*G_m.",
+  "text": "f6179a53fbb22a4d",
+  "supplier_gaps": "add"
+ }
+}
