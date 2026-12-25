@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HopfCentralQuotients~4",
+  "head": "99b4b789564bcd36555b85aa2a40611d78ff22cc",
+  "pr": 6845,
+  "folder": "HopfCentralQuotients",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review of a repaired head. Previous findings R01, R02 and corrections C01-C05 checked: repaired. All 14 sampled targets read against Zhou arXiv:2403.02643v2, Shimizu arXiv:1602.06534v2 and Laugwitz-Walton arXiv:2010.11872v2 at their locators (13 locators). Adversarial table with computed values for all 14 sections and the 4 Lean theorems; the quotient criterion rechecked over an arbitrary field. 14 supplier citations resolved on main and at this head. Automatic checks all passed and reproduced (dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning); one-tactic probe closes no theorem. No filed text. Scope: mainstream mathematics.",
+  "text": "626f52ab1d3b22e4",
+  "supplier_gaps": "add"
+ }
+}
