@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~39",
+  "head": "807a35deced6dbffa7ff20d6da0258eee438014d",
+  "pr": 8033,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 22 changed lines since b7ac6c7. The added section 3.6 (calculus of P-closeness): statements (a)-(e), the route and the three Checks recomputed by hand, all true; Mathlib Nat.clog, Nat.le_pow_clog, GaussianInt opened at the pin; no duplicate in Tau Ceti or another roadmap; consumer citations from ArithmeticTensorProductFormulaPartIV resolved. Dependency check: one UPWARD edge to SpectralPointsOfPlacedTensors (not on main, open as #6836), inherited from main and real: R01 (P2), repaired by the merge order. Section check: 0 findings. Suggested.lean elaborates with ten sorry warnings only, unchanged. One small correction in untouched text (Conventions source list lacks 3.6), two format notes. The seeded sample lies in untouched, unaffected text and was not rechecked; OAI26lib Near.lean could not be opened (context only).",
+  "text": "59dd8d7280b42969",
+  "supplier_gaps": "add"
+ }
+}
