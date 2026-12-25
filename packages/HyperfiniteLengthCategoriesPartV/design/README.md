@@ -7,7 +7,7 @@ A *reader* is an internal real function on finite sets of tickets, called worlds
 - *The oracle exists without hypothesis.* Some observer whose fullness is the proposition "ready" satisfies the specification; when ready fails, evaluation at the empty world is one.
 - *Exact maxima.* Let f : I → R_G be a reward (a family offered by internal menus of readers), J a testable type and p an internal relation on J × I whose fibres are nonempty. Some internal g : J → I chooses in every fibre a point at which f is largest. For a global family (one with an internal family of representatives) J may be any internal type.
 - *Optimisation over stocked families.* If I is testable, the types α(i) have a token rack and f is a reward-like payoff, some legal choice of x(i) ∈ α(i) maximises f(i) on α(i) for every i. In a length category with full stock this applies to the subobjects of a legal family of objects.
-- *Richness of the operations.* In a length category with wealth, the dimensions, leakages, traces, distances and pairings of rich families of zones, subobjects and flags are two-way (rewards and penalties at once), and the points that rich flags show on petit charts are rich.
+- *Richness of the operations.* In a length category with wealth, the dimensions, leakages, traces, distances and pairings of rich families of zones, of subobjects of a petit family of objects, and of flags are two-way (rewards and penalties at once), and the points that rich flags show on petit charts are rich.
 
 The roadmap works in the bounded universe of HyperfiniteLengthCategories, which gives internal types, transfer and legality. HyperfiniteLengthCategoriesPartII gives the scales, the residue fields and the residue integrals in which payoffs take values, HyperfiniteLengthCategoriesPartIII the length categories whose zones and subobjects are optimised, and HyperfiniteLengthCategoriesPartIV the flags and charts of Layer 4. The planned roadmap SimultaneousNearMinimizers proves that the oracle is ready, and HyperfiniteLengthCategoriesPartVI builds its arena on Layer 4.
 
@@ -23,7 +23,7 @@ Layer 1 defines readers, forms, observers and the specification, proves that an 
 - **Scales and residues.** As in HyperfiniteLengthCategoriesPartII: the relations ≼_g, ≺_g, ≤ₐ_g and =ₐ_g with s_g = max(2, |g|) (HyperfiniteLengthCategoriesPartII §1); scales G with value v(G) below the horizon, and moderate and tiny elements at G (HyperfiniteLengthCategoriesPartII §2); the residue field R_G with val : R_G → ℝˢ and res : ℝˢ → R_G (HyperfiniteLengthCategoriesPartII §6). G is a scale; ≤ₐ and =ₐ are at G, and "moderate" and "tiny" are at G, unless another scale is named.
 - **Parameters.** A *parameter triple* (ν, ρ, γ) consists of a budget ν, a precision ρ and a ceiling γ in ℝˢ with ρ ≥ 2 and γ ≥ 2ρ. One parameter triple is fixed throughout; low scales, thin and guarded elements, the window, the comparison Wins, observers, the specification, ready, the master oracle and every notion of Layers 2–4 depend on it. The collection's triple (width, precision, ceiling) is defined in §1.1(c), and §1.1(d) proves that it is a parameter triple; a statement naming width, precision or ceiling is about that triple.
 - **The observer of Layers 2–4.** From 2.5 on, ω is an observer, of some fullness, that satisfies the specification (§1.2(c)). Sites, safe readers, offers, viable menus, winners, rewards, penalties, two-way families, reward-like and penalty-like payoffs, rich families whose liveness mentions these, wealth, full stock and lively chart points are relative to ω. Read with ω the master oracle (§1.3(d)) and the collection's triple, the statements of Layers 2–4 are the collection's.
-- **Homonyms.** A *world* here is a finite set of tickets (§1.1(a)); the worlds of the stage systems of HyperfiniteLengthCategories do not occur. The *window* of §1.1(c) is an interval of ℝˢ (the collection's Lean calls the predicate Box); the *box* of an element of an internal type (HyperfiniteLengthCategories §3.6(d)), *boxed* families (§3.11(b)) and the *box* of a flag (HyperfiniteLengthCategoriesPartIV §12(a)) are other objects. The layer integrals of 4.16 use the *mesh measure* of HyperfiniteLengthCategoriesPartIV §5. A *site* (§1.3(d)) is a neighbourhood of an observer, not a Grothendieck site; *tokens* (§3.13) are elements of an internal type.
+- **Homonyms.** A *world* here is a finite set of tickets (§1.1(a)); the worlds of the stage systems of HyperfiniteLengthCategories do not occur. The *window* of §1.1(c) is an interval of ℝˢ (the collection's Lean calls the predicate Box); the *box* of an element of an internal type (HyperfiniteLengthCategories §3.6(d)), *boxed* families (§3.11(b)) and the *box* of a flag (HyperfiniteLengthCategoriesPartIV §12(a)) are other objects. The layer integrals of 4.16 are taken against the *line measure* line(a, b) of HyperfiniteLengthCategoriesPartIV §5(b), the mesh measure of step 1/H on (a, b]; the *mesh* mesh(a, b) of HyperfiniteLengthCategoriesPartII §9(b), used in 2.10, is a map from a testable internal type onto [a, b] for a ≤ b. A *site* (§1.3(d)) is a neighbourhood of an observer, not a Grothendieck site; *tokens* (§3.13) are elements of an internal type.
 - **Routes and the collection's proofs.** Every route is complete from Mathlib, the cited sections of the other parts and earlier sections, with these exceptions, whose routes are outlines naming the collection's steps in order, the detailed proofs being the collection's in the files named there: §2.10(g), §3.11(c), §3.11(e), §3.11(f), §4.15(c), §4.15(d), 4.16, §4.17(a) and §4.17(b). Section 2.5 and §3.14(a) are definitions. The collection's Lean development (OAI26lib) proves every statement of this roadmap at the master oracle and the collection's triple, in the files each section names, which contain no sorry, axiom or native_decide; its routes use no feature of either beyond the hypotheses stated here. Files are named relative to `lean/OAI/NumberTheory` of the repository.
 - **Tactics.** The collection automates the rules of Layers 2–4 with tactics (is_internal for families written by ★, rich for petit, rich, reward, penalty, two-way and global goals, small_hoist for factoring finitely many knotted families through one probe, trop and rtrop for the relations of HyperfiniteLengthCategoriesPartII §1). This roadmap states the rules, not the tactics.
 - **The manuscript.** OAI26TSF (M2) states a selection principle and legal scalar families in another form, compared in 1.2, 1.3, 2.5, 2.10 and 3.12. No route uses it.
@@ -150,11 +150,11 @@ The collection's Lean development proves (a)–(e) (OAI26lib, `EllipticRank/Orac
 
 - *A blend, computed.* For the slim probability μ = ½δ_a + ½δ_b on a two-point type with r(a) the constant reader 2 and r(b) the constant reader 4, the blend is the constant reader 3, and ω.eval of it is 3 = ½·2 + ½·4, by (b) and (e).
 - *The bound is attained.* For f the constant reader b ≥ 0, |ω.eval f| = b by (b), so the bound of (c) cannot be improved.
-- *The full clause is needed in (d).* Let t be a nonempty fitting world and f the reader equal to −1 at blank and 0 elsewhere. It is bounded and nonnegative at every w with t ⊆ w, as blank does not contain t; the fallback of §1.3(c), whose fullness fails, has value −1 at f.
+- *The full clause is needed in (d).* Let t be a nonempty fitting world and f the reader equal to −1 at blank and 0 elsewhere. It is bounded and nonnegative at every w with t ⊆ w, as blank does not contain t; evaluation at blank, an observer with fullness False (Check of 1.2), has value −1 at f.
 
 ### Examples
 
-- The fallback of §1.3(c) is an observer satisfying the specification whose evaluation calculus is the evaluation at the empty world: (b)–(c) of 1.4 are then linearity and positivity of evaluation at a point.
+- If ready fails, the fallback of §1.3(c) is an observer satisfying the specification whose evaluation calculus is the evaluation at the empty world: (b)–(c) of 1.4 are then linearity and positivity of evaluation at a point.
 - For the master oracle with ready true, §1.4(d) says that its values are those of forms concentrated on the worlds of at most width tickets containing any given fitting world.
 
 ### Dependencies
@@ -310,7 +310,7 @@ The collection's Lean development proves (a)–(g) at the master oracle (OAI26li
 ### Examples
 
 - At a scale that is not low, every safe reader is constant, every reward is global (§2.7(b)), and §2.10(c) gives the conclusion of §2.10(a) for every internal J.
-- For the fallback of §1.3(c) as ω, offers are read at the empty world, and §2.6(c) selects winners of all viable menus at once.
+- If ready fails, for the fallback of §1.3(c) as ω, offers are read at the empty world, and §2.6(c) selects winners of all viable menus at once.
 
 ### Dependencies
 
@@ -405,7 +405,7 @@ The collection's Lean development proves (a)–(d) at the master oracle (OAI26li
 **Checks.**
 
 - *An empty type is not stocked.* If some α(i) is empty, no surjection from a nonempty T onto it exists, so α is not stocked, and (c) indeed has no x(i) ∈ α(i).
-- *A rack, and when it is a mint.* For one internal type A of the probes' level, with its law as an internal type and the rich law into the trivial rich space, T = A and get(i) the identity form a token rack, since j ↦ t(j) is internal for internal t, hence legal and rich. The rack is a mint exactly when every legal family into A over every internal J of the probes' level is internal, which HyperfiniteLengthCategories §4.10(c) gives on testable J only.
+- *A rack, and when it is a mint.* For a nonempty index type I and one nonempty internal type A of the probes' level, let α(i) = A for every i, with its law as an internal type and the rich law into the trivial rich space. Then T = A and get(i) the identity form a token rack, since j ↦ t(j) is internal for internal t, hence legal and rich. The rack is a mint exactly when every legal family into A over every internal J of the probes' level is internal (for the forward direction take f constant at one point of I), which HyperfiniteLengthCategories §4.10(c) gives on testable J only. Both nonemptiness hypotheses are needed: for A empty, T = A is no rack, as (a) asks T nonempty; for I empty, the only internal maps into I have empty domain, so every rack is a mint whatever the legal families into A are.
 
 ### 3.14 Wealth and full stock
 
@@ -484,7 +484,7 @@ The routes of this section are outlines of the collection's steps.
 
 (d) For rich flags, C having wealth, prove that the trace, over, d₁, the leak along maps with rich graphs, the moment at rich subobjects, and the pairing are two-way.
 
-Route. (a) The definitions; a family with petit objects, petit grains and rich cuts is legal by the criterion of HyperfiniteLengthCategoriesPartIV §2(b). Petit flags: factor objects and flags through one probe (§3.11(a)), where the family has legal grains (HyperfiniteLengthCategoriesPartIV §2(b)) and its cuts at petit thresholds are petit, hence rich (§4.15(b)). Common grains: unions (HyperfiniteLengthCategoriesPartIV §1). The box: factor the grains through a probe (§3.11(a)) and bound max(−lo, hi) by HyperfiniteLengthCategoriesPartII §8(c). (b) Take a common petit grain; each operation's cut at t is written through cuts of x and y by meets, joins, images and hyperfinite joins (HyperfiniteLengthCategoriesPartIV §§3–4); then 4.15. (c) With a common moderate box b, cross(x, z, f) = res(−b)·f(⊤, ⊤) − res(b)·f(⊥, ⊥) + ∫ᴿ of t ↦ f(cut_t x, cut_t z) against the mesh measure on (−b, b] (HyperfiniteLengthCategoriesPartIV §§5(b) and 6(a)); then §§2.8(b) and 3.11(f), cuts at petit thresholds being rich. (d) HyperfiniteLengthCategoriesPartIV §§7 and 10(c) define these as lifts and two-flag lifts of dim, of the leakage and of the moment; (c) with 4.15.
+Route. (a) The definitions; a family with petit objects, petit grains and rich cuts is legal by the criterion of HyperfiniteLengthCategoriesPartIV §2(b). Petit flags: factor objects and flags through one probe (§3.11(a)), where the family has legal grains (HyperfiniteLengthCategoriesPartIV §2(b)) and its cuts at petit thresholds are petit, hence rich (§4.15(b)). Common grains: unions (HyperfiniteLengthCategoriesPartIV §1). The box: factor the grains through a probe (§3.11(a)) and bound max(−lo, hi) by HyperfiniteLengthCategoriesPartII §8(c). (b) Take a common petit grain; each operation's cut at t is written through cuts of x and y by meets, joins, images and hyperfinite joins (HyperfiniteLengthCategoriesPartIV §§3–4); then 4.15. (c) With a common moderate box b, cross(x, z, f) = res(−b)·f(⊤, ⊤) − res(b)·f(⊥, ⊥) + ∫ᴿ of t ↦ f(cut_t x, cut_t z) against line(−b, b) (HyperfiniteLengthCategoriesPartIV §5(b)), the mesh measure of step 1/H on (−b, b], by the formula for cross of HyperfiniteLengthCategoriesPartIV §6(a) on the interval (−b, b] and the integral over (−b, b] of HyperfiniteLengthCategoriesPartIV §5(e); then §§2.8(b) and 3.11(f), cuts at petit thresholds being rich. (d) HyperfiniteLengthCategoriesPartIV §§7 and 10(c) define these as lifts and two-flag lifts of dim, of the leakage and of the moment; (c) with 4.15.
 
 The collection's Lean development proves (a)–(d) at the master oracle (OAI26lib, `RankCircuits/Rich/Flag.lean`, `RankCircuits/Rich/Zip.lean`, `RankCircuits/Rich/Cone.lean`, `RankCircuits/Rich/Lift.lean`: reward_cross, penalty_cross, twoway_cross, reward_lift; `RankCircuits/Rich/Pair.lean`: twoway_tr, twoway_over, twoway_d₁, twoway_leak, twoway_moment, twoway_pair).
 
@@ -517,7 +517,7 @@ The collection's Lean development proves (a)–(c) at the master oracle (OAI26li
 
 ### Examples
 
-- In a length category with wealth, the dimension, trace and d₁ of a rich family of flags fitting g, read on a petit family of charts at g, are two-way families in R_g, by 4.16(d) and 4.17(c).
+- In a length category with wealth, let v be a petit family of charts at g and X, Y rich families of flags on their carriers fitting g. The trace tr X(i), over(X(i), Y(i)), d₁(X(i), Y(i)) and the pairing pair(X(i), Y(i)) are chart-small for v(i) (HyperfiniteLengthCategoriesPartIV §12(c)), and their readings on v(i) are two-way families in R_g, by 4.16(d) and 4.17(c).
 - For a testable index type, every legal family of points of a legal family of charts is lively, and the pairing of two such families is two-way.
 
 ### Dependencies
@@ -546,7 +546,7 @@ Left to named roadmaps:
 
 - the proof that the oracle is ready, at the collection's triple, belongs to the planned roadmap SimultaneousNearMinimizers; ready is a definition here (§1.2(d)), and no statement of this roadmap assumes it;
 - the arena of views on flags and flag geometry belong to HyperfiniteLengthCategoriesPartVI;
-- the bounded universe, transfer and legality belong to HyperfiniteLengthCategories; scales, residue fields, extrema, meshes and residue integrals to HyperfiniteLengthCategoriesPartII; length categories, zones, subobjects, relations, maps and hyperfinite products to HyperfiniteLengthCategoriesPartIII; grains, flags, cuts, the mesh measure, lifts, trace, distances, moments, pairings, charts and their points to HyperfiniteLengthCategoriesPartIV. This roadmap cites them, section by section, at the places named above.
+- the bounded universe, transfer and legality belong to HyperfiniteLengthCategories; scales, residue fields, extrema, meshes and residue integrals to HyperfiniteLengthCategoriesPartII; length categories, zones, subobjects, relations, maps and hyperfinite products to HyperfiniteLengthCategoriesPartIII; grains, flags, cuts, the mesh measure and the line measures, lifts, trace, distances, moments, pairings, charts and their points to HyperfiniteLengthCategoriesPartIV. This roadmap cites them, section by section, at the places named above.
 
 Compared, not used in any route: NonstandardExtensionsAndTransfer §3.5(e), the near-maximum of one internal map in an ultrapower (compared in 1.3 and 2.10); AmenableGroups §1.3 and Tau Ceti `PositiveLinearMap.abs_apply_le_mul_norm`, the bound of a positive functional by its value at an order unit (compared in 1.4); and OAI26TSF, Definitions 7.5, 7.8 and 7.10 and Theorem 7.6 (compared in 1.2, 1.3, 2.5, 2.10 and 3.12).
 
@@ -597,7 +597,7 @@ Already in the library and cited, not restated: Mathlib's filters with proper fi
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartIV
 
 - §§1–4: grains, flags and their cuts, a flag lying on a grain, the legality criterion of §2(b), cutwise and cone operations (4.16).
-- §§5(b), 6(a), 7, 10(c): the mesh measure, the two-flag layer lift cross, lift, trace, over, d₁, the leak along a map, moment and pairing (4.16).
+- §§5(b), 5(e), 6(a), 7, 10(c): the line measures line(a, b), mesh measures of step 1/H, with the integral over (a, b] against them, the two-flag layer lift cross, lift, trace, over, d₁, the leak along a map, moment and pairing (4.16).
 - §§12(a)–(d) and 13(a)–(b): flags fitting a scale, charts with carrier and unit, rel, read, chart-small elements, points of a chart and their operations (4.17).
 
 ## References

@@ -245,7 +245,7 @@
       {
        "name": "full_needed",
        "kind": "non-example",
-       "statement": "The fallback has value -1 at the reader -1 at blank, nonnegative at worlds containing a nonempty t."
+       "statement": "Evaluation at blank, an observer with fullness False, has value -1 at the reader -1 at blank, nonnegative at worlds containing a nonempty t."
       }
      ]
     }
@@ -666,7 +666,7 @@
       {
        "name": "identity_rack",
        "kind": "characterisation",
-       "statement": "For one internal type with the trivial rich law, the identity rack is a mint iff legal families into it are internal."
+       "statement": "For a nonempty index type and one nonempty internal type A with the trivial rich law, the identity rack is a mint iff legal families into A are internal; for A empty it is no rack, for an empty index every rack is a mint."
       }
      ]
     },
@@ -904,7 +904,7 @@
     "§12",
     "§13"
    ],
-   "what": "grains, flags, cutwise and cone operations, the mesh measure, layer lifts, trace, distances, leakage, moments and pairing, charts and their points (filed section numbers)"
+   "what": "grains, flags, cutwise and cone operations, the mesh measure and the line measures line(a, b), layer lifts, trace, distances, leakage, moments and pairing, charts and their points (filed section numbers)"
   }
  ],
  "consumers": [
