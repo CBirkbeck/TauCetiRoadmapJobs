@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CrystalsAndSyntomicWindowsPartV"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: FrobeniusPolynomials (CrystalSpec with class CrystalTrace, CrystalInstance, Criterion, Recover, Corank, Height, VecBound, SmallFactor, CDegree, Defs, Spec, DetSpec, API, Devissage), LFunctions/L, CrystallineCohomology (Theory, Vtil, PC, KernelAlgebra, TanOver, ASSpec), AbelianVarieties (Degree, IsogenySpec), Assembly/BirchSwinnertonDyer.lean (closed term CrystalTrace.functionBSD); lean/OAI/RingTheory: Frobenius/Finite, AbsoluteDerivation/Evaluation; lean/OAI/NumberTheory/Transcendence: Geo/Scheme/FlatRank, MixedTate/AV/HomSmooth, MixedTate/AV/LieMap, MixedTate/AV/FieldDescent"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials/CrystalSpec.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials/CrystalSpec.lean"
+fetched_at = "2026-12-25T18:32:54Z"
+sha256 = "2cf4cc8071ce3e436f506a37be43fb1b9054cdddf449d1f376858fd471e91f4a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by FrobeniusPolynomials/CrystalSpec.lean; the other 29 files of the locator were read at the same commit. Same key as the family's other manifests (AbelianDualityAndLiftingPartII, CrystalsAndSyntomicWindowsPartIII)."
+cited_for = ["1.1", "2.2"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "section"
+locator = "§1.2 (p. 2), Definition 13.5 (p. 64), Definition 13.10 (p. 68), (13.2) (p. 69), Lemma 13.12 and §13.4.1 (p. 70): the contacts of the paragraph on known results of 2.2, other objects; provenance only"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T18:35:28Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers; same key as the family's other manifests"
+cited_for = ["2.2"]
