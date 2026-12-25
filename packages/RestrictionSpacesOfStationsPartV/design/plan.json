@@ -1,0 +1,1165 @@
+{
+ "roadmap": "RestrictionSpacesOfStationsPartV",
+ "title": "Restriction spaces of stations, part V: lands, volumes and berths",
+ "parent": "RestrictionSpacesOfStations",
+ "summary": "Fifth of six parts; serves, through RestrictionSpacesOfStationsPartVI (nine pages, gauge law and air page on a fair boat), the end goals ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. It spreads the lattices of one prism (RestrictionSpacesOfStationsPartIV) over an atlas of prisms indexed by embeddings and the cells of a mesh of the shell (1, p): lands, the mesh measure with fogs and clipping, integrals of native integrands, pulses, densities and volumes; pens and winds; walls, digits and bows; the berths of a slot with clearing exponents, gaps, depths of lattice modes, the exchange of p against U, grids and visas; the joint lattices of a pairing with the polar selector, the node volume and the trim pen. General tools: weighted lengths of families of submodules and telescoping over a geometric mesh. PrismAPI is a hypothesis of every statement that uses an atlas.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Weighted lengths of submodules and geometric meshes",
+   "targets": [
+    {
+     "id": "0.22",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.weightedVol",
+     "statement": "For a finite type C, modules M_c over rings R_c and weights w_c ≥ 0, vol_w(X, Y) = Σ_c w_c·log[Y_c : X_c ∩ Y_c] (relIndex, log 0 = 0), linked X ⇄ Y (commensurable at every c), debt_w = vol_w(X,Y) − vol_w(Y,X). (a) vol_w ≥ 0, additive along X ≤ Y ≤ Z with X ⇄ Z; (b) vol_w(X ∩ Y, Y) = vol_w(X, Y) = vol_w(X, X + Y), 0 if Y ≤ X; (c) W ⇄ Z, W ≤ X, Y ≤ Z ⇒ vol_w(X,Y) ≤ vol_w(W,Z); (d) X ≤ Y ≤ X + E ⇒ vol_w(X ∩ E, Y ∩ E) = vol_w(X, Y); (e) vol_w(r^*Y, X) = vol_w(Y, r_*X) for linear r, invariance under injective maps; (f) ⇄ equivalence, debt antisymmetric, additive along links, = vol for K ≤ L.",
+     "hypotheses": [
+      "C finite",
+      "w_c ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Volume.lean (vol_add, vol_inf, vol_sup, vol_zero, Link.mono, vol_trim), Dock/Debt.lean (debt_add); general form stated here"
+     },
+     "prerequisites": [
+      "mathlib:AddSubgroup.relIndex",
+      "mathlib:AddSubgroup.relIndex_mul_relIndex",
+      "mathlib:AddSubgroup.inf_relIndex_right",
+      "mathlib:AddSubgroup.relIndex_sup_left",
+      "mathlib:AddSubgroup.relIndex_eq_one",
+      "mathlib:AddSubgroup.relIndex_le_of_le_left",
+      "mathlib:AddSubgroup.relIndex_le_of_le_right",
+      "mathlib:AddSubgroup.relIndex_ne_zero_trans",
+      "mathlib:AddSubgroup.relIndex_comap",
+      "mathlib:AddSubgroup.relIndex_map_map_of_injective",
+      "mathlib:AddSubgroup.Commensurable.equivalence",
+      "mathlib:IsModularLattice",
+      "mathlib:sup_inf_assoc_of_le",
+      "mathlib:Submodule.map_inf",
+      "mathlib:Real.log"
+     ],
+     "api": [
+      {
+       "name": "RestrictionSpaces.weightedVol",
+       "role": "definition",
+       "statement": "Σ_c w_c·log (X_c.relIndex Y_c)"
+      },
+      {
+       "name": "RestrictionSpaces.Linked",
+       "role": "definition",
+       "statement": "∀ c, Commensurable X_c Y_c"
+      }
+     ],
+     "tests": [
+      {
+       "name": "linking needed",
+       "kind": "non-example",
+       "statement": "0 ≤ 2ℤ ≤ ℤ: vol(0,2ℤ) + vol(2ℤ,ℤ) = log 2 ≠ 0 = vol(0,ℤ)"
+      },
+      {
+       "name": "modular clause hypothesis",
+       "kind": "non-example",
+       "statement": "X = 4ℤ, Y = ℤ, E = 2ℤ: log 2 ≠ log 4"
+      },
+      {
+       "name": "pull-back",
+       "kind": "computation",
+       "statement": "r = ·2 on ℤ, X = ℤ, Y = 4ℤ: both sides log 2"
+      }
+     ]
+    },
+    {
+     "id": "0.23",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.telescope_geometricMesh",
+     "statement": "δ > 0, pt(z) = e^(zδ), 0 < α ≤ β, f nondecreasing on (0,∞), e ≥ f(pt(z+1)) − f(pt(z)) whenever pt(z+1) ≥ α: f(β) − f(α) − Σ_(α < pt(z), pt(z+1) < β) (f(pt(z+1)) − f(pt(z))) ∈ [0, 2e]; instances f = log (e = δ) and f = −1/x (e = (e^δ − 1)/α).",
+     "hypotheses": [
+      "δ > 0",
+      "0 < α ≤ β",
+      "f monotone on (0,∞)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Probe/Clip.lean (cutpoints, telescopes, clip, clip_ell, clip_mu)"
+     },
+     "prerequisites": [
+      "mathlib:Real.exp",
+      "mathlib:Real.log",
+      "mathlib:Finset.sum_range_sub"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "band (1.05, 1.9)",
+       "kind": "computation",
+       "statement": "δ = log2/10: log(1.9/1.05) − 8δ ≈ 0.038546 ∈ [0, 0.138629]"
+      },
+      {
+       "name": "monotonicity needed",
+       "kind": "non-example",
+       "statement": "f = −log gives ≈ −0.038546 < 0"
+      },
+      {
+       "name": "both ends at a mesh point",
+       "kind": "computation",
+       "statement": "α = β = pt(3) = 2^(3/10): z_α = 4, z_β = 2 = z_α − 2, S empty, difference 0; α = β = 1.3: z_α = 4, z_β = 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Atlases, lands, integrals, pulses and volume",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "RestrictionSpaces.Atlas",
+     "statement": "Meshes of the shell (1,p) (δ = log p/N, err = e^δ − 1, cells [e^(iδ), e^((i+1)δ)]), atlases at (K,p,n,b): a mesh with err ≤ e^(−n), J with b ≤ p^J, prisms P_v at (v,J) with μ ≤ e^(−n); chips (v,i); ceiling depth ⌈b_i h/μ⌉; panes, scanners and fit. (a) chips finite nonempty; (b) under PrismAPI an atlas exists; (c) b_i h ≤ depth·μ ≤ b_i h + μ (h ≥ 0), 2bn·b_i ≤ 8·beat·μ, scanner of fit 2bn; (d) station atlas A_p at (k,p,n,bar): 1 ≤ lo ≤ freq = (1+dust)lo, 0 < tick ≤ 1/n, 0 < dust ≤ e^(−n) ≤ 1/n, height additive and monotone, K_p = step(p, bar²), runs(K_p) ≈ bar²/log p.",
+     "hypotheses": [
+      "K Galois number field",
+      "PrismAPI for (b), (d)",
+      "n > 0 in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Atlas.lean (Atlas, Atlas.k, Chip, Chip.beat, Chip.D, Chip.fits, Atlas.scanner, Params.atlas), Engine/Pulse.lean (lo, freq, tick, height, runs, runs_step, run_master), Probe/Mesh.lean (Mesh, Mesh.fine), Probe/Depth.lean (ceilDepth_fit, ceilDepth_over)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "mathlib:Nat.ceil",
+      "mathlib:Nat.le_ceil",
+      "mathlib:Nat.ceil_lt_add_one",
+      "mathlib:Real.add_one_le_exp",
+      "mathlib:PadicComplex"
+     ],
+     "api": [
+      {
+       "name": "RestrictionSpaces.Mesh",
+       "role": "definition",
+       "statement": "N ≥ 1 cells of the shell (1,p)"
+      },
+      {
+       "name": "RestrictionSpaces.ceilDepth",
+       "role": "definition",
+       "statement": "⌈b_i·h/μ⌉₊"
+      }
+     ],
+     "tests": [
+      {
+       "name": "mesh p=2 N=10",
+       "kind": "computation",
+       "statement": "err ≈ 0.071773"
+      },
+      {
+       "name": "cells needed",
+       "kind": "computation",
+       "statement": "p=2,n=1: N=3 gives err ≈ 0.2599 ≤ e^(−1), N=2 gives 0.4142 > e^(−1)"
+      },
+      {
+       "name": "ceiling sign",
+       "kind": "non-example",
+       "statement": "h = −1: upper bound fails, needs h ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "RestrictionSpaces.Land",
+     "statement": "Lands on I: families of T_c-submodules of I → F_c; O^I, crates_j = (C(j, 8 beat(c))^I), floor Fl = crates_(k_A). Lands form a modular lattice chipwise; membership laws; Fl ≤ O^I; crates_(K_p) = Fl.",
+     "hypotheses": [
+      "I internal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Land.lean (Land, earth, sea, IsModularLattice instance, holds_sup, sea_earth), Deck/Ink.lean (crates, crates_master)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.6",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.9",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "mathlib:IsModularLattice",
+      "mathlib:Submodule.mem_sup",
+      "mathlib:Submodule.pi"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "crates at 0",
+       "kind": "degenerate",
+       "statement": "C(0,d) = O so crates_0 = O^I"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.mesh_measure_clip_fog",
+     "statement": "Measure weights b_i(1/a_i − 1/b_i)/[K:ℚ] = err/[K:ℚ], mass ∈ [log p, (1+err) log p]; clipping of a band with β ≤ pα by active cells and laps (instance of 0.23); fogs: monotone, empty unless x<y, invariant under p^k, Fog(I.a,I.b) = active chips, prefix clause, separation Fog(y,r) ∩ Fog(x,y) = ∅ for r ≤ xp; measure M_I of a fog: log(I.b/I.a) ≤ M_I + 2err, M_I ≤ (1+err) log(I.b/I.a).",
+     "hypotheses": [
+      "band with β ≤ p·α in (b)–(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Measure.lean (measure, mass_est), Probe/Active.lean (active, lap), Probe/Clip.lean (clip, clip_ell, clip_mu), Deck/Fog.lean (Fog, fog_prefix, fog_sep), Deck/Drizzle.lean (fog_bounds)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:0.23",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:PressureLawsAndTaggedPackets (Conventions)",
+      "mathlib:Real.add_one_le_exp",
+      "mathlib:Real.one_sub_inv_le_log_of_pos"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "uniform weights",
+       "kind": "computation",
+       "statement": "p=2,N=10: M = 10·err ≈ 0.717735 ∈ [0.693147, 0.742897]"
+      },
+      {
+       "name": "β ≤ pα needed",
+       "kind": "non-example",
+       "statement": "N=1, band (0.9, 9.5): three layers, 1.663505 > 1.386294"
+      },
+      {
+       "name": "fog of lap 1",
+       "kind": "computation",
+       "statement": "Fog(3,3.8) = cells 6–8, measure 3·err ≈ 0.215320 within the bounds"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.integral_native",
+     "statement": "Native integrands against internal finite-support measures (slim or not): monotone, additive, homogeneous, mean-value bounds, approximation when mass ≼_s 1; the cloud has mass ≈ log p for p in the menu; ∫shade_Fog(x,y) ≈ log(y/x) for 0 < x ≤ y ≤ xp, and ∫f ≈ d·log(y/x) for f ≈ d on the fog, ≈ 0 off it.",
+     "hypotheses": [
+      "μ internal finite-support measure",
+      "p in the menu in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Mass.lean (Native, eval_monoNative, eval_aeqNative), Engine/Measure.lean (cloud, mass_cloud, mod_cloud), Deck/Drizzle.lean (shade, fog_measure, integrate_shade)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mass condition",
+       "kind": "non-example",
+       "statement": "count of H points with 1/H tiny (H = n): f = 1/H ≈ 0 but ∫f = 1; H = ⌈v(G)⌉ is infinite and moderate, and 1/H is not tiny"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "RestrictionSpaces.Pulse",
+     "statement": "Pulses d : Cell_p → ℕˢ, beats, plays; pulse(h)(c) = depth(P_c, hn, i) with pulse(h)(c) ≤ d ⟺ h ≤ height_c(d) and h ≤ height ≤ h + tick/(freq n) for h ≥ 0; rhythm(r) = r·beat beats r·bar/4; plays res h from beats h; moderate representatives a, a′ of a play; pulses playing res h below x (res h > 0, h ≲ x) or above x (0 ≲ h, x ≲ h).",
+     "hypotheses": [
+      "h moderate where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Pulse.lean (pulse_le, pulse_est, beats_rhythm), lean/OAI/NumberTheory/EllipticRank/Ambient/Basin/Basin.lean (Plays, plays_of_beats, Plays.low, Plays.high), lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Slack.lean (no_later, no_earlier)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negative height",
+       "kind": "non-example",
+       "statement": "pulse(−1) = 0 does not beat −1"
+      },
+      {
+       "name": "rhythm 8",
+       "kind": "computation",
+       "statement": "heights in [2 bar, 2 bar + 8/n²]"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.vol",
+     "statement": "density(X,Y)(c) = len_c(X,Y)/(freq_c·area), vol = ∫density d cloud_p = Σ (1/a_i − 1/b_i) len/([k:ℚ] area); (a)–(c), (e) the laws of 0.22; (d) Fl ≤ X ≤ Y ≤ X ⊔ O^I gives links and vol(X,Y) ≤ vol(Fl,O^I); (f) density(Fl,O^I) = multiple(I)·runs(K_p)·height(rhythm 8); (g) density ≈ a moderate ⇒ vol ≈ log p·a; (h) vol(Fl,O^I) ≈ 2·bar·multiple(I)·bar²; (i) tab(req) = vol.",
+     "hypotheses": [
+      "I hyperfinite in (d), (f), (h)",
+      "p in the menu in (g), (h)",
+      "multiple(I) moderate in (h)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Mass.lean (density, vol, density_all, vol_constant, vol_all), Engine/Volume.lean (vol_add, vol_inf, vol_sup, vol_zero, Link.mono, link_ground, vol_le, mod_vol, vol_trim), Deck/Ink.lean (tab, req, total_req)"
+     },
+     "prerequisites": [
+      "target:0.22",
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.9",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "linking needed",
+       "kind": "non-example",
+       "statement": "0 ≤ C(1,1) ≤ O at one chip"
+      },
+      {
+       "name": "floor on the lanes",
+       "kind": "computation",
+       "statement": "multiple(L) = 1: vol(Fl, O^L) ≈ 2·bar³"
+      }
+     ]
+    },
+    {
+     "id": "1.6.h",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.vol_floor",
+     "statement": "For p in the menu and hyperfinite I with multiple(I) moderate: vol(Fl, O^I) ≈ 2·bar·multiple(I)·bar², and vol(X, Y) is moderate whenever Fl ≤ X and Y ≤ X ⊔ O^I.",
+     "hypotheses": [
+      "p in the menu",
+      "I hyperfinite",
+      "multiple(I) moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Mass.lean (vol_all), Engine/Volume.lean (mod_vol)"
+     },
+     "prerequisites": [
+      "target:1.6"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Pens, winds and walls",
+   "targets": [
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "RestrictionSpaces.Rod",
+     "statement": "Rods (families of T_c-linear maps (I → F_c) → (J → F_c)), pens, r^*, r_*, sends, time(d); Galois connection, r_* preserves ⊔, r^* preserves ⊓, vol(r^*Y, X) = vol(Y, r_*X); time(d) keeps lands and commutes with rods; pens form a monoid with the sending laws.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Rod.lean (Rod, pull, send, Sends, adjoint, Rod.vol, time_sends, time_natural), Deck/Ink.lean (Monoid instance, Sends.mul)"
+     },
+     "prerequisites": [
+      "target:0.22",
+      "target:1.2",
+      "target:1.5",
+      "target:1.6",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "mathlib:Submodule.gc_map_comap",
+      "mathlib:Submodule.map_sup",
+      "mathlib:Submodule.comap_inf",
+      "mathlib:AddSubgroup.relIndex_comap"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "volume of U",
+       "kind": "computation",
+       "statement": "r = time(1), cabin (j, 1), X = lat(X_j), Y = U²·lat(X_j): both sides have index q_c^[k:ℚ], term (1/a_i − 1/b_i)·μ_c/area; with X = O both are 0, [O : U·O] being infinite"
+      },
+      {
+       "name": "images and meets",
+       "kind": "non-example",
+       "statement": "sum map: r_*(X ⊓ X′) = 0 ≠ O"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "RestrictionSpaces.Wind",
+     "statement": "Winds (families of units), pen(ω), ω·K with its lattice laws and vol(ωK, ωL) = vol(K, L); gusts U^d, ballasts p^e, strokes U^(r), jibs ℓ^e and their laws; nibs κ(M)· with nib(MN) = nib(M)nib(N), OK matrices keep O^L, Fl and every X^L.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Deck/Wind.lean (Wind, pen, comm, vol), Deck/Gust.lean (gust, ballast, stroke), Deck/Nib.lean (jib, nib, nib_le, nib_earth, nib_sea)"
+     },
+     "prerequisites": [
+      "target:0.22",
+      "target:1.5",
+      "target:1.6",
+      "target:2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.15",
+      "mathlib:IsLocalization.linearMap_compatibleSMul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negative ballast",
+       "kind": "non-example",
+       "statement": "p^(−1)·O ⊋ O"
+      },
+      {
+       "name": "other primes",
+       "kind": "computation",
+       "statement": "ℓ ≠ p: ℓ^e·K = K"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.wall",
+     "statement": "Walls W(j,r) = p^j O^L ⊔ U^(r) O^L with their order and cross laws; raise, stock, tailstock, rim; Strip, Digits(p, j, x) with step, j ≤ K_p, runs(j) ≈ x/log p, min/max, density(W(j,r), O^L) and vol(W(j,8), O^L) ≈ 2·bar·x; prune, place flags, bows and their laws; the twin with multiple 2, grounds, zip.",
+     "hypotheses": [
+      "p in the menu for Digits"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Deck/Box.lean (wall, raise, cross_6), Deck/Digits.lean (Digits, wall_vol), Deck/BowGrid.lean (bow, bow_sep), lean/OAI/NumberTheory/EllipticRank/Ambient/Basin/Basin.lean (prune, placeFlag, Strip, twin, zip)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:1.6",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.15",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "mathlib:IsModularLattice"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "W(j,6)",
+       "kind": "computation",
+       "statement": "chipwise p^jO + U^(6β)O"
+      },
+      {
+       "name": "bows overlap",
+       "kind": "non-example",
+       "statement": "Fog(1.05,1.9) and Fog(1.9,3.8) share cells 1–8; 3.8 > 2·1.05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The berths of a slot",
+   "targets": [
+    {
+     "id": "3.10",
+     "kind": "definition",
+     "name": "RestrictionSpaces.berth",
+     "statement": "Lit chips, rooms (cabin (min(lap,J), m_s(n) or 0)), panes, pitch; ghost(s), berths B_s(a), plain(s); s.a < pitch < s.b at lit chips, rooms of t ≤ s divide those of s, live s has s.b ≤ bar; ghost laws, B_s(a) ⊔ ghost(t) = B_t(a), plain = O^L ⊔ ghost, twists, jibs, shapes.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Room.lean (Lit, room, pitch, panes, Lit.pitch, room_part), Dock/Berth.lean (ghost, berth, plain, berth_pad, berth_twist, berth_shape)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.15",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pitches",
+       "kind": "computation",
+       "statement": "band (3,3.8): pitches 3.24901, 3.48220, 3.73213"
+      },
+      {
+       "name": "negative laps",
+       "kind": "computation",
+       "statement": "p = 2, N = 10, band (0.55, 0.9): cells 2–7 lit at lap −1, rooms of shift −1"
+      },
+      {
+       "name": "unlit chips",
+       "kind": "degenerate",
+       "statement": "order 0: all berths F^L"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.berth_clearing",
+     "statement": "B_s(sep.twist sepBill) ≤ plain(s); B_s(ratio.twist ratioBill) ≤ B_s(sep); p^(b_full) B_s(ratio) ≤ plain(s); p^(shift a)·plain(s) ≤ B_s(a) ≤ p^(shift a − b_full)·plain(s).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Clear.lean (berth_sep, berth_ratio, fullBill, berth_low, berth_high)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartIV §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartIV §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unramified",
+       "kind": "degenerate",
+       "statement": "diff = 0: sepBill = 0"
+      },
+      {
+       "name": "ℚ(i) at 2",
+       "kind": "computation",
+       "statement": "b_full = 3 m_s(n)"
+      },
+      {
+       "name": "ceiling",
+       "kind": "non-example",
+       "statement": "ℚ(√−3) at 3: floor would give 0"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.berth_gaps",
+     "statement": "Links of berths; Δ(U^d B, B) = height(d)·runs(panes), Δ(p^e B, B) = fare(p,e)·runs(panes)/pitch, Δ(plain, B(sep)) = (diff/2)·runs(panes)²/pitch; altitude clipping and ∫alt ≈ 1/s.a − 1/s.b; runs(m_s) ≈ s.t, vol(U^d B, B) ≈ hμ_s, debt(p^e B, B) ≈ fare·ν_s, debt(plain, B(sep)) ≈ s.t ν_s diff/2.",
+     "hypotheses": [
+      "s live, h moderate, d beats h, p in the menu, load(e) moderate where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Totals.lean (delta_gust, delta_ballast, delta_sep), Dock/Altitude.lean (altitude_clip, altitude_mass, altitude_total), Dock/Fares.lean (vol_gust, debt_ballast, debt_sep)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:1.6",
+      "target:2.8",
+      "target:3.10",
+      "target:3.11",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIV §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sign of Δ",
+       "kind": "computation",
+       "statement": "m = 1 at a lit chip: gap [k:ℚ]·μ_c, Δ(U plain, plain) = height(1)·runs(1) > 0, the factor [k:ℚ] cancelling"
+      },
+      {
+       "name": "altitude",
+       "kind": "computation",
+       "statement": "band (3,3.8): 0.070175 − 0.061934 = 0.008242 ≤ 0.047849"
+      }
+     ]
+    },
+    {
+     "id": "3.12.c",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.vol_gust_berth",
+     "statement": "For live s, moderate h, d beating h and p in the menu: vol(U^d·B_s(a), B_s(a)) ≈ h·μ_s; debt(p^e·B_s(a), B_s(a)) ≈ fare(p,e)·ν_s for load(e) moderate; debt(plain(s), B_s(sep)) ≈ s.t·ν_s·diff(p)/2.",
+     "hypotheses": [
+      "s live",
+      "p in the menu",
+      "h moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Fares.lean (vol_gust, debt_ballast, debt_sep)"
+     },
+     "prerequisites": [
+      "target:3.12"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.13",
+     "kind": "definition",
+     "name": "RestrictionSpaces.modeDepth",
+     "statement": "Debt laws; buoy = mid(d, of bar), light modes, stow; drag(s,p,a) = debt(plain, B_s(a)) with drag(a′) − drag(a) = debt(B_s(a), B_s(a′)), drag(canon) = 0, twist rule, moderate for light a; dep(s,p,a) = res drag(stow a) (p in the menu, s live; else 0): legal, drag ≈ val dep for valid a, dep(canon) = 0, dep(sep) = res(s.t ν_s diff/2), dep(a.twist e) = dep(a) − res(fare(p,e) ν_s) for load(e) moderate at d.",
+     "hypotheses": [
+      "p in the menu, s live, a valid where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Debt.lean (debt_add, debt_wind), Dock/Keel.lean (buoy, Light, stow, drag, drag_twist, mod_drag, wharf, wharf_canon, wharf_sep, wharf_twist)"
+     },
+     "prerequisites": [
+      "target:0.22",
+      "target:1.6",
+      "target:2.8",
+      "target:3.10",
+      "target:3.11",
+      "target:3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unramified",
+       "kind": "degenerate",
+       "statement": "dep(sep) = 0 = dep(canon)"
+      },
+      {
+       "name": "sign of twist",
+       "kind": "characterisation",
+       "statement": "e > 0 lowers the depth"
+      },
+      {
+       "name": "stow",
+       "kind": "degenerate",
+       "statement": "|load| > v(buoy) stows to canon, depth 0"
+      }
+     ]
+    },
+    {
+     "id": "3.13.d",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.modeDepth_laws",
+     "statement": "For p in the menu, s live and a valid: drag(s,p,a) ≈ val dep(s,p,a); dep(canon) = 0; dep(sep) = res(s.t·ν_s·diff(p)/2); dep(a.twist e) = dep(a) − res(fare(p,e)·ν_s) when load(e) is moderate at d.",
+     "hypotheses": [
+      "p in the menu",
+      "s live",
+      "a valid"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Keel.lean (wharf_follows, wharf_canon, wharf_sep, wharf_twist)"
+     },
+     "prerequisites": [
+      "target:3.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.exchange",
+     "statement": "tempo, score (increasing, additive, score(tempo·e) = fare), ask ≈ s.t log p; tax exponent and the clearing of p^x U^y on power lattices; ghost(s) ≤ L reduces to lit chips; exchange of p^x against U^d on berths at lit chips; pulses realising it (e), (g); the bounds for light modes and the floor (f).",
+     "hypotheses": [
+      "p in the menu, s live, h moderate where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Score.lean (score, ask), Dock/Exchange.lean (tax, balance, ballast_vs_gust, gust_vs_ballast), Dock/Moored.lean (one_inward, stroke_inward, sea_plain, sea_berth, plain_roof), Dock/Slack.lean (pulse_low, pulse_high, ballast_le_roll, roll_le_ballast)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5",
+      "target:2.8",
+      "target:2.9",
+      "target:3.10",
+      "target:3.11",
+      "target:3.12",
+      "target:3.13",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIV §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "score at p=3",
+       "kind": "computation",
+       "statement": "score(e_1·2) = 2 log 3/n ≈ 0.219722 at n = 10"
+      },
+      {
+       "name": "ratio modes",
+       "kind": "characterisation",
+       "statement": "tax 0: invariance under p^x U^y for e_j x + y ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "3.14.f",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.exchange_light",
+     "statement": "For p in the menu and live s: U^(1)B_s(a) ≤ p^x B_s(a) for load(x) moderate at buoy; for light a, a′: U^(1)B_s(a) ≤ B_s(a′), U^(j)B_s(a) ≤ U^(i)B_s(a′) (i < j), U^(i)B_s(a) ≤ B_s(a′) (i ≥ 1); p^(K_p) plain ≤ U^(8) plain; Fl ≤ U^(8) plain; Fl ≤ U^(i) B_s(a) (light a, i < 8); ghost(s) ≤ K ⇒ plain(s) ≤ K ⊔ O^L.",
+     "hypotheses": [
+      "p in the menu",
+      "s live"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Moored.lean"
+     },
+     "prerequisites": [
+      "target:3.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.15",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.grid",
+     "statement": "ghost ∩ O ⊆ C(k,d) for e_j k + d ≤ e_j m; grids grid(i,d,K) = U^(4)K ⊔ p^iK ⊔ U^dK and their laws; bows send ghost ⊓ O^L into grids under the score condition; the raise of a grid and the floor.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Grid.lean (crate_cover, grid, grid_plain, grid_ghost, rim_grid, pull_grid, stock_grid)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "target:3.10",
+      "target:3.14",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.16",
+      "mathlib:IsModularLattice"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "content of (a)",
+       "kind": "computation",
+       "statement": "m=2, k=1, d=e_j: X_j² ∈ (p, U^(e_j))"
+      }
+     ]
+    },
+    {
+     "id": "3.16",
+     "kind": "definition",
+     "name": "RestrictionSpaces.Visa",
+     "statement": "Messages, Note(s, r, M), poem; Tax(a, a′, A); Visa(s, a, a′, A) = Tax ∧ ∃ pen r with Note(s, r, A) sending B_s(a) into B_s(a′); the internal permit predicate permits ⟺ Visa; visa laws (sums, products, monotone in s, identity, OkLocal, twist, sepBill, ratioBill).",
+     "hypotheses": [
+      "PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Post.lean (Note, poem, Note.stable), Dock/Tax.lean (Tax, tax_ok, tax_twist, Tax.mul), Dock/Visa.lean (Visa, permits_exist, permits, visa_ok, visa_twist, visa_sep, visa_ratio)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.10",
+      "target:3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.17",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tax of a twist",
+       "kind": "computation",
+       "statement": "vertical(p^(−e))·vertical(p^e) = 1"
+      },
+      {
+       "name": "shift raise",
+       "kind": "non-example",
+       "statement": "Visa(s, a, a.twist 1, 1) fails: |1/p| = p > 1"
+      }
+     ]
+    },
+    {
+     "id": "3.16.c",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.permits_spec",
+     "statement": "Some internal predicate F on (stamp, prime, lattice mode, lattice mode, local family) has F(s,p,a,a′,A) ⟺ Visa(s,a,a′,A); permits is a fixed one; with the visa laws used as the flight page of RestrictionSpacesOfStationsPartVI.",
+     "hypotheses": [
+      "PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Dock/Visa.lean (permits_exist, permits_spec)"
+     },
+     "prerequisites": [
+      "target:3.16"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Joint lattices of a pairing",
+   "targets": [
+    {
+     "id": "4.17",
+     "kind": "definition",
+     "name": "RestrictionSpaces.joint",
+     "statement": "Lens matches (s.b, t.b ≤ b, k > 0, band of t = p^k band of s): same lit chips, shifts differ by k; Pairing gives a lens match at A_p; joint = (lat(code_s code_t))^L, slit = (cut(code_s, code_t))^L, freejoint = plain(s) ⊓ plain(t); splitting; joint ≤ freejoint ≤ plain, O^L ≤ joint, ghost ≤ slit ≤ plain; joint = O^L ⊔ (ghost(s) ⊓ ghost(t)) for split pairs, wind and pen laws, monotonicity.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Lens/Match.lean (LensMatch, LensMatch.lit, Pairing.fit), Lens/Twin.lean (SplitJoint, joint, slit, freejoint, joint_eq, joint_mono)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.8",
+      "target:3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.6",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartIV §5.18"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lens match p=2",
+       "kind": "computation",
+       "statement": "(1.05,1.9) and (2.1,3.8): cells 1–8 at laps 0 and 1"
+      },
+      {
+       "name": "self pair",
+       "kind": "non-example",
+       "statement": "s and s do not split"
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.polaris",
+     "statement": "polaris(s,t) = multiplication by the focus f(code_s, code_t); commutes with pens; for split s, t: x − fx ∈ ghost(s), fx ∈ ghost(t); polaris^*(joint) = slit; sends plain(s) into freejoint; polaris(s,t) + polaris(t,s) keeps joint; slit ≤ ghost(s) ⊔ (joint ⊓ ghost(t)); freejoint ≤ joint ⊔ polaris_*(plain(s)); polaris(s,t) − polaris(s′,t′) sends every land into joint(s′,t′).",
+     "hypotheses": [
+      "s, t split"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Lens/Polaris.lean (polaris, residue, pull_polaris, sends_sum, slit_fill, polaris_onto, polaris_mono)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:2.8",
+      "target:3.10",
+      "target:4.17",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartIV §5.18"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "single focus",
+       "kind": "non-example",
+       "statement": "f(x,y)·1 ∉ lat(xy) when (x,y) ≠ T"
+      }
+     ]
+    },
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.pairing_bounds",
+     "statement": "Under Pairing(s,t,p,k): unlit chips lie in ω·joint; p^g joint ≤ U^d joint under the score condition; U^d plain ≤ slit and slit ≤ U^d plain bounds; digits j with m_t ≤ p^k j and g with p^g plain(t) ≤ slit(t,s) ≤ p^(g′) plain(t); vol(joint, freejoint) = vol(p^(m_s) plain(t), plain(t)) ≈ s.t ν_t log p; floor and stroke bounds and a pulse of positive residue for digits of a width.",
+     "hypotheses": [
+      "Pairing(s, t, p, k)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Lens/Rule.lean (joint_vs, slits_u, slit_u, slit_layer), Lens/Columns.lean (slab_count, slit_high_above, slit_high_below), Lens/Measure.lean (vol_joint_exact, vol_joint), Lens/Depth.lean (joint_sea, joint_extra, stroke_slits, stroke_free, stroke_roof)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5",
+      "target:2.8",
+      "target:2.9",
+      "target:3.10",
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "target:4.17",
+      "target:4.18",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIV §5.18",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "node volume",
+       "kind": "computation",
+       "statement": "bands (1,2), (3,6) at p=3: ≈ s.t·t.t·log3/6 ≈ 0.183102 s.t t.t"
+      },
+      {
+       "name": "digits",
+       "kind": "computation",
+       "statement": "m_t = 5, p^k = 2: j = 3, 5 ≤ 6"
+      }
+     ]
+    },
+    {
+     "id": "4.19.e",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.vol_node",
+     "statement": "Under Pairing(s,t,p,k): vol(joint(s,t), freejoint(s,t)) = vol(p^(m_s(n))·plain(t), plain(t)) ≈ s.t·ν_t·log p.",
+     "hypotheses": [
+      "Pairing(s, t, p, k)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Lens/Measure.lean (vol_joint_exact, vol_joint)"
+     },
+     "prerequisites": [
+      "target:4.19"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.19.f",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.pairing_strokes",
+     "statement": "Under Pairing(s,t,p,k): Fl ≤ U^(i) joint (i ≤ 8); U^(1) plain(s) ≤ slit(s,t), U^(1) plain(t) ≤ slit(t,s); U^(1) freejoint ≤ joint; U^(2) freejoint ≤ U^(2) joint ⊔ O^L; for a width x with Digits(p,j,x) and res((s.t + t.t) log p) < res x some pulse playing a > 0 has p^j joint ≤ U^d joint.",
+     "hypotheses": [
+      "Pairing(s, t, p, k)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Lens/Depth.lean (joint_sea, joint_extra, stroke_slits, stroke_free, stroke_roof)"
+     },
+     "prerequisites": [
+      "target:4.19"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.20",
+     "kind": "theorem",
+     "name": "RestrictionSpaces.trim",
+     "statement": "trim(s,p,f,l,w) = trim matrix D_w of the room at each chip; trim(w)·trim(−w) = 1, keeps every B_t(a); for tensor units, atPrime(p, spin) is OkLocal; with a universal order h and Note(s, r, atPrime(p, spin)), nib(A)·trim·r·nib(B) sends ghost(notch(s,q)) into ghost(notch(s,q+h)).",
+     "hypotheses": [
+      "f(y) tensor units at p",
+      "A, B integer matrices with universal order h"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/Rectangle/Compass/Trim.lean (spring_chip, trim, antiskew, trim_cancel, trim_preserves, whirl_ok, boost_ghost)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:3.16",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.18",
+      "roadmap:RestrictionSpacesOfStationsPartIV §5.21"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "notch 0",
+       "kind": "degenerate",
+       "statement": "order min(m, 1) = 1, ghost X_j·F"
+      },
+      {
+       "name": "exponent 0",
+       "kind": "degenerate",
+       "statement": "h = 0 keeps each notch ghost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.7"
+   ],
+   "what": "prisms at (v, J) with e_j·μ = p^(−j)·log p and Ξ_j = p·a − u^(e_j)·b; the statement PrismAPI (clause fine), a hypothesis of every statement using an atlas"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "Conventions",
+    "§1.1"
+   ],
+   "what": "bands (a, b) with μ_b = 1/a − 1/b; frames"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.5",
+    "§1.6",
+    "§1.7"
+   ],
+   "what": "station fields; stamps and slots with order, fine length and slope; station parameters with scales, bar, menu and area (board design, cited unsigned on Needs lines)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.6",
+    "§2.7",
+    "§3.10",
+    "§4.18"
+   ],
+   "what": "widths and live slots; matrices, local families, OK/OkLocal, diff, fare, load, step; lattice modes and notches; permit type and Pairing; coherence, sepBill, ratioBill; tensor units, universal orders, spin (board target, the family's §§1, 2, 6, 7, 10, 18, cited unsigned)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§1.2",
+    "§1.6"
+   ],
+   "what": "OkLocal of vertical families and the bounds on diff(p) (1.2(a), (d)); the toll bounds 1.6(d), free of pages (board design, cited unsigned)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17",
+    "§5.18",
+    "§5.21"
+   ],
+   "what": "the lattices of one prism: lengths and gaps, counts, localisation, clean elements, lat and cut, forks and foci, relaxed lattices, crates, separation and ratio lattices, masts, cabins and power lattices, realisations, two shifts, trims and the boost (board design, cited unsigned)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§4.9",
+    "§4.10",
+    "§4.11"
+   ],
+   "what": "internal types, transfer, internal maps and finiteness, hyper arithmetic, legality (board design, cited unsigned)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§2.6",
+    "§4.10",
+    "§4.11"
+   ],
+   "what": "orders of magnitude, scales, mid, residue field, internal measures and residue integrals (board design, cited unsigned)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartVI",
+   "what": "hot operations of a printing on a fair boat; permit = visa of 3.16, cost = unit times depth of 3.13; cites 1.1(d)–4.20 as listed in Downstream consumers"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "atlases, lands, ceiling depth, volumes, pens, winds, rooms, notes (1.1, 1.1(a), 1.1(c), 1.2, 1.6, 1.6(i), 2.7, 2.8, 3.10, 3.16, 3.16(a))"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "what": "pulses, berths, clearing exponents, gaps, depths, exchange (1.5, 3.10–3.14, 3.11, 3.14(f))"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIV",
+   "what": "digits and grounds (2.9(b), (d))"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "what": "atlases, lands, fogs, pulses, plays, volumes, berths, exchange (1.1, 1.2, 1.3, 1.5, 1.5(d), 1.6, 3.10(b), 3.14(f))"
+  }
+ ],
+ "gaps": []
+}
