@@ -11,14 +11,15 @@ a chosen lift. Prove:
 
 - **Independence of the metric.** The equivalence class of `f*P` does not depend on g, by G4.2's
   metric-change independence, so the diffeomorphisms preserving P depend only on the class of P.
-- **The group and its central extension.** The diffeomorphisms preserving P form a subgroup of the
+- **The group and its extension.** The diffeomorphisms preserving P form a subgroup of the
   orientation-preserving diffeomorphisms (Tau Ceti `TauCeti.Diff`): transport is functorial in f
   up to the equivalences of G4.2, by naturality under pullback and composite metric changes. The
   lifts of one such f form a torsor under the automorphisms of P over the identity of the frame
-  bundle, which are multiplication by a locally constant central sign, the group `H⁰(M; ℤ/2)`; on a
-  connected M each diffeomorphism preserving P has exactly two lifts, and the spin
-  diffeomorphisms form a central extension of the group of diffeomorphisms preserving P by
-  `H⁰(M; ℤ/2)`.
+  bundle, which are multiplication by a locally constant central sign, the group `H⁰(M; ℤ/2)`. The
+  spin diffeomorphisms form an extension of the group of diffeomorphisms preserving P by
+  `H⁰(M; ℤ/2)`, in which conjugation by a spin diffeomorphism over f acts on the kernel by
+  `ε ↦ ε ∘ f⁻¹`; on a connected M each diffeomorphism preserving P has exactly two lifts and the
+  extension is central.
 - **Isotopies.** The final map f of a smooth diffeotopy F of M (Tau Ceti `TauCeti.Diffeotopy`)
   preserves every spin structure. Route: the differentials of the time slices identify the pullback
   of TM along the projection `[0, 1] × M → M` with its pullback along F as oriented bundles, so the
@@ -29,6 +30,9 @@ a chosen lift. Prove:
 
 **Checks.**
 
+- On `M = S¹ ⊔ S¹` with the same spin structure on both circles, the swap f of the two circles
+  preserves P, and conjugation by a lift of f sends the sign `(−1, +1)` of the kernel `(ℤ/2)²` to
+  `(+1, −1)`: the extension is not central, which is why centrality is asked only for connected M.
 - The identity of a connected M preserves every P and has two lifts, `±1`; on S¹ with either of its
   two spin structures every orientation-preserving diffeomorphism is the final map of a diffeotopy
   (it is isotopic to the identity), hence preserves the structure.

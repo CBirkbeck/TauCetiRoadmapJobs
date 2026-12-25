@@ -479,8 +479,9 @@ decay for |α| ≤ 2 (§3.1).
 
 - The Eguchi–Hanson metric on T*ℂP¹ is AC with cone ℂ²/{±1} and rate 4: it is Calabi's metric on the
   total space of the canonical bundle of ℂP¹, whose potential differs from `r²` by terms in `r^(−2)` and
-  lower powers (CH13, Example 4.1); HyperkahlerAndQuaternionKahlerGeometryDictionary
-  §2.2 constructs it as a hyperkähler quotient.
+  lower powers (CH13, Example 4.1), and whose rate is 4 (CH13, Example 4.5: rate −2n in its sign
+  convention, n = 2 the complex dimension); HyperkahlerAndQuaternionKahlerGeometryDictionary §2.2
+  constructs it as a hyperkähler quotient.
 - Scaling: for c > 0, `c² g₀` is isometric to g₀ by `r ↦ cr`, so the same cone serves for `(W, c² g, J)`
   with the same rates; c = 1 recovers the definition.
 
@@ -596,8 +597,12 @@ Cited fact, not a target: a Ricci-flat ACyl manifold that is not a product cylin
 ### 4.2 Calabi–Yau cylinders and asymptotically cylindrical Calabi–Yau threefolds
 
 Let `(Σ, ω_I, ω_J, ω_K)` be a hyperkähler K3 surface: a K3 surface with closed forms satisfying
-`ω_I² = ω_J² = ω_K²` nowhere zero and `ω_I ∧ ω_J = ω_J ∧ ω_K = ω_K ∧ ω_I = 0`, as in K3Surfaces §2.1 and
-CGN25 (Section 2.1); `ω_I²/2` is the volume form of its metric g_Σ. For ζ > 0, the *Calabi–Yau
+`ω_I² = ω_J² = ω_K²` nowhere zero and `ω_I ∧ ω_J = ω_J ∧ ω_K = ω_K ∧ ω_I = 0`, such that `ω_J + iω_K` is
+of type (2, 0) for the complex structure I with `ω_I = g_Σ(I·, ·)`, g_Σ the metric of the triple
+(HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2); equivalently, `(ω_I, ω_J, ω_K)` is a
+hyperkähler triple in the sense of HyperkahlerAndQuaternionKahlerGeometryDictionary §1.2, oriented at
+every point, for the orientation of `ω_I²`, as in K3Surfaces §2.1, which normalises `σ = ω_J + iω_K`
+with `IJ = K`, and CGN25 (Section 2.1); `ω_I²/2` is the volume form of g_Σ. For ζ > 0, the *Calabi–Yau
 cylinder* over Σ is `V_∞ = ℝ_(>0) × S¹_ζ × Σ`, `S¹_ζ = ℝ/ζℤ`, with `ω_∞ = dt ∧ du + ω_I`,
 `Ω_∞ = (du − i dt) ∧ (ω_J + iω_K)`, `g_∞ = dt² + du² + g_Σ` and the complex structure for which `t + iu`
 and the I-holomorphic functions on Σ are holomorphic (CHNP15, Definition 3.1; CGN25, eq. (7)).
@@ -609,6 +614,11 @@ data, such that `V ∖ Ψ((1, ∞) × S¹_ζ × Σ)` is compact, with `Ψ*ω = �
 t → ∞, for some λ > 0 (CHNP15, Definition 3.3; CGN25, eq. (7); the compactness clause is the bounded
 complement of HHN15, Definition 1.1, the definition of §4.1). Prove:
 
+- The two forms of the orientation clause agree: the complex structures J, K with
+  `ω_J = g_Σ(J·, ·)` and `ω_K = g_Σ(K·, ·)` satisfy `IJ = ±K`
+  (HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2), and then `JI = ∓K` and `KI = ±J`, so
+  `(ω_J + iω_K)(Iu, v) = ±i (ω_J + iω_K)(u, v)` with the same sign; the form is of type (2, 0) exactly
+  when `IJ = K`.
 - The cylinder `(V_∞, g_∞, ω_∞, Ω_∞)` is a Calabi–Yau threefold (§2.1).
 - On an ACyl Calabi–Yau threefold, `Ψ*g − g_∞` and `Ψ*J − J_∞` and all their derivatives are
   `O(e^(−λt))`, since g and J are determined pointwise and smoothly by (ω, Ω) (CHNP15, remark after
@@ -636,6 +646,16 @@ CalibratedGeometry §5.3.
   α = β = 0 is an ACyl Calabi–Yau end.
 - `du − i dt = −i d(t + iu)` is of type (1, 0), so `dt ∧ du ∧ vol_Σ` is the complex orientation; the
   phase `(dt − i du)` instead would be of type (0, 1) for this complex structure.
+- The orientation clause cannot be dropped. On ℝ⁴ with the standard triple, I has holomorphic
+  coordinates `z₁ = x⁰ + ix¹`, `z₂ = x² + ix³`, and
+  `dz₁ ∧ dz₂ = (dx⁰² − dx¹³) + i(dx⁰³ + dx¹²) = ω_J + iω_K`.
+  The triple `(ω_I, ω_J, −ω_K)` satisfies the same wedge relations, with the same metric and the same
+  I, but `ω_J − iω_K` is the conjugate of `dz₁ ∧ dz₂`, of type (0, 2); its `Ω_∞` has type (1, 2) and is
+  no holomorphic volume form. Its seven-dimensional form
+  `dθ ∧ dt ∧ du + dθ ∧ ω_I + du ∧ ω_J − dt ∧ ω_K` is, with `(e¹, e², e³) = (dθ, du, −dt)`, the form of
+  the third Check of §1.4 after `t¹, t² ↦ −t¹, −t²`: B has the values +1 on the three circle and
+  cylinder directions and −1 on `∂_(x⁰), …, ∂_(x³)` (times the volume form), signature (3, 4), so it is
+  a G₂-form for neither orientation.
 - The compactness clause does not follow from the decay. On the full cylinder `ℝ × S¹_ζ × Σ` with
   `ω_∞` and `Ω_∞`, a complete Calabi–Yau threefold, take K = ∅ and `Ψ(t, u, x) = (ψ(t), u, x)`, with ψ
   an increasing diffeomorphism of `(0, ∞)` onto ℝ equal to the identity on `[2, ∞)`. Then
@@ -676,7 +696,10 @@ Cited facts, not targets: a seven-manifold admits a G₂-structure exactly when 
 G₂-structures with that metric and orientation that induce that spin structure correspond to the unit
 sections of the rank-8 real spinor bundle up to sign, G₂ being the stabiliser in Spin(7) of a unit
 spinor (CHNP15, Remark 2.30; CGN25, Section 1.1). Spin structures and spinor bundles are SpinGeometry
-§§4.2 and 5.0.
+§§4.2 and 5.0. The spin representation of Spin(7) is real of rank 8 (CHNP15, Remark 2.30), a real form
+of the complex spin representation of RepresentationTheory/SpinRepresentations Layer 4, which its §4.2
+shows irreducible under the compact group Spin(7); this comparison is not used by the statements
+above.
 
 *Needs:* §§1.1–1.2; SmoothBundlesConnections §B2.5; DifferentialGeometry §§0.3 and 0.4; Tau Ceti
 `TauCeti.SmoothForm`.
@@ -1083,7 +1106,8 @@ a torsion-free G₂-structure in its cohomology class, Kovalev's theorem (Kov03,
 Theorem 3.12; CGN25, Theorem 2.1; Nor23, Theorem 1.9); when V± have holonomy SU(3), the resulting
 metric has holonomy G₂ (CHNP15, Proposition 2.33 and Section 3).
 
-*Needs:* §§1.2, 4.2, 5.1, 5.2 and 8.3; GeometricTopology §1.3; K3Surfaces §5.2.
+*Needs:* §§1.2, 4.2, 5.1, 5.2 and 8.3; GeometricTopology §1.3; K3Surfaces §5.2 (the sphere of complex
+structures `aI + bJ + cK` of a K3 surface, in which the hyperkähler rotation r pulls I₋ back to J₊).
 
 **Checks.**
 
@@ -1136,8 +1160,8 @@ Cited fact, not a target: with a Ricci-flat Kähler metric, an IHS manifold is a
 hyperkähler manifold with holonomy Sp(n) (Huy99, 1.2–1.3), a hyperkähler manifold in the sense of
 HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1.
 
-*Needs:* ComplexKahlerGeometry §§2.5 and 6.1; AlgebraicTopology §§6.1 and 6.2; Mathlib
-`SimplyConnectedSpace`.
+*Needs:* ComplexKahlerGeometry §§2.5, 5.5 and 6.1; CharacteristicClasses §3.2; AlgebraicTopology §§6.1
+and 6.2; Mathlib `SimplyConnectedSpace`.
 
 **Checks.**
 
@@ -1160,11 +1184,12 @@ multiple of f whose symmetric bilinear form `q_X(α, β) = ½(q_X(α + β) − q
 `q_X(α, α) = q_X(α)`, takes integer values on `H²(X; ℤ)` and is primitive there (its values have no
 common divisor greater than 1); it is positive on Kähler classes (Huy99, 1.9; DHMV24, Section 2.1).
 Prove: f does not depend on the choice of the normalised σ; for `α = λσ + β + λ̄σ̄` with β of type
-(1, 1), `f(α) = (n/2) ∫ (σσ̄)^(n−1) β² + λλ̄`; `H^(1,1)` is f-orthogonal to `H^(2,0) ⊕ H^(0,2)`,
-`f(σ) = 0` and `f(σ + σ̄) = 1`. The constant c > 0 for which the bilinear form of `c f` is integral and
-primitive exists and is unique given that f is a real multiple of an integral form: the bilinear form of
-f is nonzero on `H²(X; ℤ)`, which spans `H²(X; ℝ)`, since `f(σ + σ̄) = 1`, and when the bilinear forms
-of `c f` and `c′ f` are both integral and primitive, `c′/c` and `c/c′` are integers.
+(1, 1), `f(α) = (n/2) ∫ (σσ̄)^(n−1) β² + λλ̄`; for the complex quadratic extension of f to `H²(X; ℂ)`,
+`H^(1,1)` is f-orthogonal to `H^(2,0) ⊕ H^(0,2)` and `f(σ) = 0`; and `f(σ + σ̄) = 1`. The constant
+c > 0 for which the bilinear form of `c f` is integral and primitive exists and is unique given that f
+is a real multiple of an integral form: the bilinear form of f is nonzero on `H²(X; ℤ)`, which spans
+`H²(X; ℝ)`, since `f(σ + σ̄) = 1`, and when the bilinear forms of `c f` and `c′ f` are both integral and
+primitive, `c′/c` and `c/c′` are integers.
 
 Cited facts, not targets: f is a positive real multiple of an integral form of signature
 `(3, b₂(X) − 3)`, positive on Kähler classes, and of a form on which the decomposition of `H²(X; ℝ)` along
@@ -1193,8 +1218,11 @@ X′ are deformation equivalent when a finite chain `X = X₀, X₁, …, X_k = 
 biholomorphic to fibres of one family, a proper surjective holomorphic submersion `𝒳 → B` onto a
 connected complex manifold B; fibres need not be projective. ComplexKahlerGeometry §1.5 proves that
 it is an equivalence relation and that deformation equivalent manifolds are diffeomorphic, so that
-their dimensions and Betti numbers agree. For n ≥ 1, an IHS manifold X is *of K3^[n]-type* when it
-is deformation equivalent to the analytification of the Hilbert scheme `S^[n] = Hilb^n(S)` of
+their dimensions and Betti numbers agree. For fibres of complex dimension one, a restricted analytic
+nodal family of ComplexCurveModuli Layer 2 (its §2.3) whose fibres are all smooth, over a connected
+base, is a family in this sense, while one with a nodal fibre is not a submersion at its nodes; the
+comparison concerns the smooth families only. For n ≥ 1, an IHS manifold X is *of K3^[n]-type* when
+it is deformation equivalent to the analytification of the Hilbert scheme `S^[n] = Hilb^n(S)` of
 length-n subschemes of a projective K3 surface S (SchemeAndStackFoundations §4.14;
 ComplexComparisonPartII §C-1.1) (MSYZ25, Section 0, after Conjecture 0.1, and footnote 1 of Section 1;
 Cha16, Theorem 2.4 (i)).
@@ -1208,7 +1236,7 @@ sections of `K_S ≅ O_S`, form the line `H⁰(S, O_S) = ℂ`, spanned by a triv
 canonical bundle, which vanishes nowhere and so is nondegenerate on a surface.
 
 Cited facts, not targets: S^[n] is a smooth projective variety of dimension 2n, IHS for S a K3 surface
-(Mat99, Example after Theorem 2; Cha16, Theorem 2.4 (ii)); the lattice `H²(X; ℤ)` of K3^[n]-type with
+(Mat99, Example after Theorem 2; Huy99, 2.2); the lattice `H²(X; ℤ)` of K3^[n]-type with
 n ≥ 2 is `Λ ⊕ ⟨2 − 2n⟩` (MSYZ25, Section 1); a complex surface is IHS exactly when it is a K3 surface,
 and every K3 surface, projective or not, is deformation equivalent to a smooth quartic surface in ℙ³,
 so the manifolds of K3^[1]-type are exactly the K3 surfaces (Huy99, 2.1; K3Surfaces §6.1 builds the
@@ -1219,7 +1247,8 @@ dimension 2n (Huy99, 2.2).
 
 *Needs:* §9.1; ComplexKahlerGeometry Layer 1 (its section on deformation equivalence);
 ComplexKahlerGeometry §§6.3 and 7.3; SchemeAndStackFoundations §4.14; ComplexComparisonPartII
-§C-1.1; K3Surfaces §§1.1, 2.1 and 3.1.
+§C-1.1; K3Surfaces §§1.1 and 2.1; K3Surfaces §3.1 (local families of K3 surfaces, proper holomorphic
+submersions and so families in the sense above).
 
 **Checks.**
 
@@ -1356,10 +1385,11 @@ Let (X, σ) be a holomorphic symplectic manifold of complex dimension 2n, typica
 fibration* is a proper surjective holomorphic map `f : X → B` with connected fibres onto a normal
 complex space B of dimension n (often ℙⁿ), the normal complex spaces being those of
 ComplexComparisonPartII §C-1.6, whose smooth fibres are Lagrangian: a
-fibre `X_b` along which f is a submersion is a compact complex submanifold of dimension n on which σ
-restricts to zero (DHMV24, Section 3, opening; Mat99, Definition 2 and Theorem 2). Prove: the smooth
-fibres of a Lagrangian fibration have dimension n, and the fibres over the points where f is a
-submersion form an open set of B.
+fibre `X_b` along which f is a submersion is a compact complex submanifold on which σ restricts to
+zero (DHMV24, Section 3, opening; Mat99, Definition 2 and Theorem 2). Prove: the smooth fibres of a
+Lagrangian fibration have dimension n, since there f is a submersion onto B of dimension n and
+`dim X − dim B = 2n − n`; and the fibres over the points where f is a submersion form an open set
+of B.
 
 Cited facts, not targets: the smooth fibres of a Lagrangian fibration are complex tori, abelian
 varieties when X is projective (Mat01, Remark after Theorem 1, after Beauville; DHMV24, Section 3);
@@ -1388,7 +1418,8 @@ surfaces (cited); elliptic K3 surfaces and their Hilbert schemes as Lagrangian f
 
 ### Dependencies
 
-§9.1 uses ComplexKahlerGeometry §§2.5 and 6.1 and AlgebraicTopology §§6.1 and 6.2; §9.2 uses §9.1,
+§9.1 uses ComplexKahlerGeometry §§2.5, 5.5 and 6.1, CharacteristicClasses §3.2 and AlgebraicTopology
+§§6.1 and 6.2; §9.2 uses §9.1,
 ComplexKahlerGeometry §5.5, AlgebraicTopology §§6.1 and 6.2 and K3Surfaces §2.1; §9.3 uses §9.1, the
 section on deformation equivalence at the end of ComplexKahlerGeometry Layer 1, ComplexKahlerGeometry
 §§6.3 and 7.3, SchemeAndStackFoundations §4.14, ComplexComparisonPartII §C-1.1 and K3Surfaces §§1.1,
@@ -1534,7 +1565,8 @@ variety in MinimalModelProgramDictionary.
 ### From TauCetiRoadmap.ComplexKahlerGeometry
 
 - §2.5 (holomorphic-form sheaves): 9.1. §4.1 (holomorphic bundles): 8.1. §5.3 (the Fréchet topology on
-  smooth sections): 5.3, 6.2. §5.5 (de Rham cohomology and integration with complex coefficients): 9.2.
+  smooth sections): 5.3, 6.2. §5.5 (de Rham cohomology and integration with complex coefficients): 9.1,
+  9.2.
   §6.1 (Kähler metrics and ∇J = 0): 2.1, 2.2, 3.2, 9.1. §6.3 (compact Kähler Hodge decomposition,
   `b_k = Σ h^(p,k−p)`): 9.3. §7.3 (closed complex submanifolds of projective space are compact
   Kähler): 9.3.
@@ -1610,7 +1642,7 @@ variety in MinimalModelProgramDictionary.
 - SchemeAndStackFoundations §4.14 (Hilbert schemes): 9.3; §5.8 (Riemann–Roch, algebraic case): the
   comparison in 9.5.
 - IndexTheory §7.3 (Hirzebruch–Riemann–Roch on compact complex manifolds): 9.5.
-- CharacteristicClasses §3.2 (Chern classes), §6.1 (Todd classes): 9.5.
+- CharacteristicClasses §3.2 (Chern classes), §6.1 (Todd classes): 9.1, 9.5.
 - EtaleCohomologyFoundations §F.2.3 (the cospecialisation map), §§F.2.1, F.2.2 (proper and smooth
   base change, which make it an isomorphism for a smooth proper family, and invariance under extension
   of separably closed fields), §F.4.2 (adic realization), §F.6 (smooth purity and its trace map,
@@ -1619,10 +1651,12 @@ variety in MinimalModelProgramDictionary.
 - AlgebraicTopology §6.1 (singular cochains and cohomology, with the universal coefficient sequence)
   and §6.2 (cup products): 9.1, 9.2.
 - ExceptionalThetaCorrespondencesForG2 §0.1: comparison in 1.2.
-- RepresentationTheory/SpinRepresentations, Layer 4 (the spin representations): the representation
-  behind the cited spinor comparisons of 5.1, 5.3 and 6.1.
-- ComplexCurveModuli, Layer 2 (restricted analytic families of nodal curves): the case of curves of the
-  families in 9.3, a comparison.
+- RepresentationTheory/SpinRepresentations, Layer 4 (the spin representations; its §4.2, their
+  irreducibility under compact real spin groups): the comparison with the real spin representation of
+  Spin(7) in the cited facts of 5.1.
+- ComplexCurveModuli, Layer 2 (restricted analytic families of nodal curves, its §2.3): those whose
+  fibres are all smooth, over a connected base, are families of curves in the sense of 9.3, the
+  comparison stated there; those with a nodal fibre are not.
 
 ## References
 
