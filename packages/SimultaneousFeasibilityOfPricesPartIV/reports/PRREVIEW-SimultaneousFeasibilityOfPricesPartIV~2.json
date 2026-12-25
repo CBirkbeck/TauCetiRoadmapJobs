@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SimultaneousFeasibilityOfPricesPartIV~2",
+  "head": "28c2280e635998db26dfc56b0818e190610a46bc",
+  "pr": 8871,
+  "folder": "SimultaneousFeasibilityOfPricesPartIV",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Earlier R01 is deferred (D01, stands); C01 and C02 repaired. Sample: the 15 seeded sections (1.1, 2.3, 3.7, 3.9-3.12, 4.13-4.19, 5.20) and the five headlines, compared with 29 files of OAI26lib at commit 25d68c0 and 14 manuscript locators of OAI26TSF at their printed pages; constants recomputed. Supplier citations of every Needs line resolved at the open heads of SimultaneousFeasibilityOfPricesPartIII, PressureLawsAndTaggedPackets and PressureLawsAndTaggedPacketsPartIV. Automatic checks: all passed (dependency check 0 problems, section check 0 findings, targeted build clean); elaboration of Suggested.lean exit 0 with no message. Filed text: 21 sections compared, no departure. Scope line in the second form for headline 2.4(c) only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Every section rests on SimultaneousFeasibilityOfPrices and ActivationOfProjectedProducts, which have no text in the roadmap repository, and the Needs lines are written so that no tool sees them",
+    "where": "SimultaneousFeasibilityOfPrices and ActivationOfProjectedProducts filed as roadmap pull requests merging first",
+    "raised": "PRREVIEW-SimultaneousFeasibilityOfPricesPartIV~1"
+   }
+  ],
+  "text": "a06117d943a8ef96",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "28c2280e635998db26dfc56b0818e190610a46bc",
+   "head": "28c2280e635998db26dfc56b0818e190610a46bc",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
