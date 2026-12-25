@@ -257957,10 +257957,26 @@
    "reported": "2026-12-25",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45200#issuecomment-8071630513"
+  },
+  {
+   "kind": "gap",
+   "source": "Stacks",
+   "locator": "Tag 030M (Lemma 27.3 of the chapter Fields)",
+   "says": "the fixed field of the automorphism group of a normal extension is the purely inseparable part, with the proof's details omitted",
+   "should": "give the argument",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "GlobalAndLocalRegisters",
+   "job": "REV-DESIGN-GlobalAndLocalRegisters",
+   "board_pr": 45096,
+   "head": "9dcd1be",
+   "reported": "2026-12-25",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45096#issuecomment-8074662718"
   }
  ],
- "scanned_to": "2026-12-25T16:54:50Z",
- "updated": "2026-12-25T16:56:22Z",
+ "scanned_to": "2026-12-25T19:32:04Z",
+ "updated": "2026-12-25T19:42:28Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
