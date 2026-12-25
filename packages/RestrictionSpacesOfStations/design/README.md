@@ -27,11 +27,11 @@ Below, Layer 1 treats numbers, matrices, kits, station fields, slots and station
   | §§14–16 | 4.14–4.16 | charges, kernels and gaps; quotes and the height b; domination as a marginal |
   | §§17–19 | 5.17–5.19 | reduction data and gauges; reduction operations; heights of a gauge |
 
-  Four clauses have no counterpart in the family's numbering and take the next free letter of their section: 1.1(c) (the row-sum size of a matrix over a number field) and 1.4(b) (coordinates in a basis against conjugates, and the regular representation), the classical halves of 1.1 and 1.4; 3.11(d) (resolutions of the identity in a ring); and 5.19(d) (the grading on pairs for every weight).
-- **The family's suppliers.** HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartIII take the numbers by which the family cites them as minor ids, the major id being the layer that holds the section: HyperfiniteLengthCategories §§2.4, 2.5, 3.6, 3.7, 4.9–4.11 (internal types, ★ and ℝˢ; transfer; internal maps, finiteness and cardinality |A|ₕ; hyper arithmetic and hlog, the ★ of the logarithm; legal families and their closure rules); HyperfiniteLengthCategoriesPartII §§1.1, 1.2 (the relations ≼_g, ≺_g, ≤ₐ_g, =ₐ_g; scales G with value v(G), least scale ⊥ with v(⊥) = 2, moderate and tiny elements), §§2.6, 2.7 (the residue field R_G with val and res; small types), §3.9 (maxima of legal maps on intervals), §4.12 (light sets and residue sums Σ); HyperfiniteLengthCategoriesPartIII §§1.1, 1.2 (precisions, signatures), §§2.4, 2.6–2.8 (length categories, pins, zones, where(U, f, V), dim, the leakage), §§3.9, 3.10, 3.12–3.14 (objects, subobjects, descending maps and products, maps with images, preimages, kernels, ranges and rank, endomorphism rings, subobjects as objects and quotients), §§4.15, 4.17 (hyperfinite products, weights). SimultaneousArithmeticRealizationPartII §1.1 (budgets, the entropy preorder, packets, good flows, packing and grading) and §1.2 (independent products, blocks and rows) are cited at the ids its text gives. On the *Needs:* lines and in the Dependencies paragraphs these four roadmaps are written without the section sign, one id per item and the name repeated before each id (`HyperfiniteLengthCategoriesPartIII 3.12`); elsewhere with it. PressureLawsAndTaggedPackets (its Conventions, §1.7 flows, contexts, Q, ent, Dom, requests and rebates, §1.8 the flow laws, §1.10 the Hartley coordinates) and PressureLawsAndTaggedPacketsPartV (§1.1 decks, §1.2 rank, entropy, data processing, the Ruzsa inequality and the defect) are cited at their README ids with the section sign everywhere.
+  Two sections have no counterpart in the family's numbering and take the next free minor ids, at the end of Layer 1: 1.20 (the row-sum size of a matrix over a number field) and 1.21 (coordinates in a basis against conjugates, and the regular representation), the classical halves of 1.1 and 1.4, which the clauses 1.1(c) and 1.4(b) recall so that a citation of §1 or §4 reaches them. Two clauses have no counterpart either and take the next free letter of their section: 3.11(d) (resolutions of the identity in a ring) and 5.19(d) (the grading on pairs for every weight).
+- **The family's suppliers.** HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartIII take the numbers by which the family cites them as minor ids, the major id being the layer that holds the section: HyperfiniteLengthCategories §§2.4, 2.5, 3.6, 3.7, 4.9–4.11 (internal types, ★ and ℝˢ; transfer; internal maps, finiteness and cardinality |A|ₕ; hyper arithmetic and hlog, the ★ of the logarithm; legal families and their closure rules); HyperfiniteLengthCategoriesPartII §§1.1, 1.2 (the relations ≼_g, ≺_g, ≤ₐ_g, =ₐ_g; scales G with value v(G), least scale ⊥ with v(⊥) = 2, moderate and tiny elements), §§2.6, 2.7 (the residue field R_G with val and res; small types), §3.9 (maxima of legal maps on intervals), §4.12 (light sets and residue sums Σ); HyperfiniteLengthCategoriesPartIII §§1.1, 1.2 (precisions, signatures), §§2.4, 2.6–2.8 (length categories, pins, zones, where(U, f, V), dim, the leakage), §§3.9, 3.10, 3.12–3.14 (objects, subobjects, descending maps and products, maps with images, preimages, kernels, ranges and rank, endomorphism rings, subobjects as objects and quotients), §§4.15, 4.17 (hyperfinite products, weights). On the *Needs:* lines and in the Dependencies paragraphs these three roadmaps are written without the section sign, one id per item and the name repeated before each id (`HyperfiniteLengthCategoriesPartIII 3.12`); elsewhere with it. PressureLawsAndTaggedPackets (its Conventions, §1.7 flows, contexts, Q, ent, Dom, requests and rebates, §1.8 the flow laws, §1.10 the Hartley coordinates), PressureLawsAndTaggedPacketsPartV (§1.1 decks, §1.2 rank, entropy, data processing, the Ruzsa inequality and the defect) and SimultaneousArithmeticRealizationPartII (§1.1 budgets, the entropy preorder, packets, good flows, packing and grading; §1.2 independent products, blocks and rows) are cited at their README ids with the section sign everywhere.
 - **Standing notation.** log⁺u = log max(1, u) and x⁺ = max(x, 0). For a number field K, Arch K is the set of ring maps K → ℂ, n_K = [K : ℚ] = #Arch K, d_K is the discriminant and R_K = log|d_K|/n_K; har_σ(x) = Re σ(x) + Im σ(x) is the Hartley coordinate at σ ∈ Arch K (PressureLawsAndTaggedPackets, Conventions and §1.10). H(x) = max_σ |σ(x)| is the house of x ∈ K (Mathlib `NumberField.house`), and logHouse(x) = log⁺ H(x). A matrix over K is *integral* if its entries are algebraic integers. ⌊y⌉ is the nearest integer to a real y, halves rounded up (Mathlib `round`). A band (a, b) has 0 < a < b (PressureLawsAndTaggedPackets, Conventions). Internal objects, ★, ℝˢ and ℕˢ, hlog and |A|ₕ are those of HyperfiniteLengthCategories; scales, R_G, val, res, light sets and residue sums are those of HyperfiniteLengthCategoriesPartII; for a length category, leak(U, V) = dim U − dim(U ⊓ V) is the leakage that HyperfiniteLengthCategoriesPartIII writes D(U, V). Flows, contexts, Dom, requests and the flow laws are those of PressureLawsAndTaggedPackets; decks with push, map, flip, prod, retime, rank, ent, Full and the defect δ(x) = ent(x + x) − ent(x) are those of PressureLawsAndTaggedPacketsPartV; budgets, the preorder x ≤ y on decks, packets p with their decks p̄, good flows, block(x, I) and rows(f, I) are those of SimultaneousArithmeticRealizationPartII. m·y is the independent sum of m copies of the deck y.
 - **Sources and status.** OAI26TSF (M2) is the manuscript *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields* and OAI26BSD (M1) the manuscript *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ*, both cited by printed number and page. OAI26lib is the collection's formal library at commit 25d68c0, cited by path and declaration name in plain type, with RC = lean/OAI/NumberTheory/RankCircuits and ER = lean/OAI/NumberTheory/EllipticRank; these are the library's names, not names of this roadmap. All three are machine-written and unrefereed and serve as comparisons and locators. Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections and earlier sections. *Definitions*: a part of a section without a theorem. "Proved in the collection's Lean development" means that the library has a declaration with a closed term for the statement; nothing is built here. A statement only a manuscript makes is one the manuscript states. The library closes inequalities by tactics that display no steps; each inequality a route uses is written out.
-- **Words with other meanings.** H(x) is Mathlib's house, the maximum itself; logHouse is its log⁺ (the filed text calls it house), and Tau Ceti's `TauCeti.house` is the house of an algebraic number through the roots of its minimal polynomial. The rounding ⌊dA⌉ of 1.3(c) and the restriction s|(l, r) of a slot to a cell (1.6(d)) are two objects that the library calls trim. A *kit* (1.4) is an integral basis, not a kit of a flow of PressureLawsAndTaggedPacketsPartIV; a *station* field or station parameter is not a station of PressureLawsAndTaggedPacketsPartV; a *gauge* (5.17) is not a gauge of PressureLawsAndTaggedPacketsPartX; a *quote* (4.15) is not a quote of a trip; the *packets* of SimultaneousArithmeticRealizationPartII are not the Packets of PressureLawsAndTaggedPackets §2.12. PressureLawsAndTaggedPackets writes μ_b = 1/a − 1/b for a band; here μ is the fine length tℓ of a slot and ν = t(1/a − 1/b) its slope. *Rolls* ρ_t are endomorphisms (2.8), not shifts of starts of decks (retime).
+- **Words with other meanings.** H(x) is Mathlib's house, the maximum itself; logHouse is its log⁺ (the other parts of the family call it house), and Tau Ceti's `TauCeti.house` is the house of an algebraic number through the roots of its minimal polynomial. The rounding ⌊dA⌉ of 1.3(c) and the restriction s|(l, r) of a slot to a cell (1.6(d)) are two objects that the library calls trim. A *kit* (1.4) is an integral basis, not a kit of a flow of PressureLawsAndTaggedPacketsPartIV; a *station* field or station parameter is not a station of PressureLawsAndTaggedPacketsPartV; a *gauge* (5.17) is not a gauge of PressureLawsAndTaggedPacketsPartX; a *quote* (4.15) is not a quote of a trip; the *packets* of SimultaneousArithmeticRealizationPartII are not the Packets of PressureLawsAndTaggedPackets §2.12. PressureLawsAndTaggedPackets writes μ_b = 1/a − 1/b for a band; here μ is the fine length tℓ of a slot and ν = t(1/a − 1/b) its slope. *Rolls* ρ_t are endomorphisms (2.8), not shifts of starts of decks (retime).
 - **Conventions with witnesses.**
   - *log⁺ clips at 1.* logHouse(1/2) = log max(1, 1/2) = 0, not log(1/2) = −log 2; and logHouse(3) = log 3.
   - *Rows, not entries.* Over ℚ(i), the 1 × 2 matrix (1, i) has rowHt = log(|1| + |±i|) = log 2, while log⁺ of its largest entry is 0.
@@ -40,15 +40,15 @@ Below, Layer 1 treats numbers, matrices, kits, station fields, slots and station
   - *Rolls do nothing at nonpositive times.* ρ_t = id for t ≤ 0, so Ker_t = 0 and Im_t = ⊤ for t ≤ 0, and depth_U(t) = 0 for t ≤ 0.
   - *The direction of the leakage.* leak(U, V) = dim U − dim(U ⊓ V) measures the part of U outside V: leak(⊤, 0) = dim X and leak(0, ⊤) = 0.
   - *The order of a stamp rounds up.* At t = 1/2 and n = 3, m(3) = ⌈3/2⌉ = 2.
-- **Formal statements.** Layer 1's number-field half (1.1–1.4, with the standard stamps and cells of 1.6) and the ring statement 3.11(d) are statable against the pinned Mathlib alone. Everything else is about internal objects, scales, length categories, flows and decks, whose carriers come from HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII, PressureLawsAndTaggedPackets, PressureLawsAndTaggedPacketsPartV and SimultaneousArithmeticRealizationPartII and are not in the pinned Mathlib or Tau Ceti.
+- **Formal statements.** Layer 1's number-field half (1.1–1.4, 1.20 and 1.21, with the standard stamps and cells of 1.6) and the ring statement 3.11(d) are statable against the pinned Mathlib alone. Everything else is about internal objects, scales, length categories, flows and decks, whose carriers come from HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII, PressureLawsAndTaggedPackets, PressureLawsAndTaggedPacketsPartV and SimultaneousArithmeticRealizationPartII and are not in the pinned Mathlib or Tau Ceti.
 
 ## Layer 1: numbers, fields and parameters
 
-Sizes of numbers and of matrices over a number field, the clearing prices of matrices, guards with the rounding of real matrices, and kits, the integral bases with a bounded Hartley matrix; then, in the collection's universe, station fields, slots and the parameters of a station. The standing hypothesis of 1.1–1.4 is that K is a number field and that matrices have finite index sets.
+Sizes of numbers and of matrices over a number field, the clearing prices of matrices, guards with the rounding of real matrices, and kits, the integral bases with a bounded Hartley matrix; then, in the collection's universe, station fields, slots and the parameters of a station; and, at its end, the classical row-sum size of a matrix and the comparison of coordinates with conjugates that 1.1 and 1.4 use. The standing hypothesis of 1.1–1.4, 1.20 and 1.21 is that K is a number field and that matrices have finite index sets.
 
 ### 1.1 Sizes of numbers and matrices
 
-For a matrix A over K with row set I and column set J, let N(A) be the largest, over σ ∈ Arch K and i ∈ I, of the row sums Σ_j |σ(A_ij)|, and N(A) = 0 when I is empty: N(A) is the largest ℓ^∞ operator norm of the complex matrices σ(A) (Mathlib `Matrix.linfty_opNorm_def`). Define the row height rowHt(A) = log⁺ N(A) and logHouse(x) = log⁺ H(x) for x ∈ K.
+For a matrix A over K with row set I and column set J, N(A) is the row-sum size of 1.20: the largest, over σ ∈ Arch K and i ∈ I, of the row sums Σ_j |σ(A_ij)|, and 0 when I is empty. Define the row height rowHt(A) = log⁺ N(A) and logHouse(x) = log⁺ H(x) for x ∈ K.
 
 **Statement.**
 
@@ -56,16 +56,13 @@ For a matrix A over K with row set I and column set J, let N(A) be the largest, 
 
 (b) rowHt(AB) ≤ rowHt(A) + rowHt(B); rowHt(0) = rowHt(1) = 0; rowHt(−A) = rowHt(A); rowHt(A + B) ≤ max(rowHt A, rowHt B) + 1; rowHt(xA) ≤ logHouse(x) + rowHt(A) for x ∈ K. Integral matrices contain 0 and 1 and are closed under sums, differences, products and multiplication by algebraic integers.
 
-(c) *The classical half: the row-sum size.* N(A) ≥ 0, N(AB) ≤ N(A)·N(B), N(A + B) ≤ N(A) + N(B), N(xA) ≤ H(x)·N(A) for x ∈ K, N(−A) = N(A), N(0) = 0, N(1) = 1 on a nonempty index set, and N of the 1 × 1 matrix (x) is H(x).
+(c) *The classical half: the row-sum size.* N and its laws are stated in 1.20.
 
 Route (T1).
-- (c) At each σ the row-sum norm of complex matrices is submultiplicative (for each row, Σ_j |Σ_l a_il b_lj| ≤ Σ_l |a_il| Σ_j |b_lj|; Mathlib `Matrix.linfty_opNNNorm_mul`), subadditive, and scales by |σ(x)| under multiplication by x, since σ is a ring map; take the maximum over σ. The 1 × 1 case is the definition of H.
 - (a) log max(1, M) ≤ r exactly when 1 ≤ e^r and M ≤ e^r. For logHouse(xy): H(xy) ≤ H(x)H(y) (Mathlib `NumberField.house_mul_le`) and log⁺(uv) ≤ log⁺u + log⁺v for u, v ≥ 0, since max(1, uv) ≤ max(1, u)·max(1, v).
-- (b) log⁺ is monotone on [0, ∞) with log⁺(uv) ≤ log⁺u + log⁺v and log⁺(u + v) ≤ log⁺(2·max(u, v)) ≤ max(log⁺u, log⁺v) + log 2; apply these to the laws of (c). As log 2 ≤ 1, the sum law holds with the constant 1, where (c) gives log 2. Integrality by the ring operations on algebraic integers.
+- (b) log⁺ is monotone on [0, ∞) with log⁺(uv) ≤ log⁺u + log⁺v and log⁺(u + v) ≤ log⁺(2·max(u, v)) ≤ max(log⁺u, log⁺v) + log 2; apply these to the laws of 1.20. As log 2 ≤ 1, the sum law holds with the constant 1, where 1.20 gives log 2. Integrality by the ring operations on algebraic integers.
 
-*Needs:* Mathlib `NumberField.house`, `NumberField.house_mul_le`, `Matrix.linfty_opNorm_def`, `Matrix.linfty_opNNNorm_mul`, `Real.log`.
-
-Clause (c) is the general row-sum size of a matrix over a number field. The filed text places it with the sizes of algebraic numbers of the roadmap on linear forms in logarithms, as an addition to that roadmap; this roadmap states it here as the classical half of 1.1 (Scope and ownership).
+*Needs:* §1.20; Mathlib `NumberField.house`, `NumberField.house_mul_le`, `Real.log`.
 
 Locators: OAI26lib RC/Square/RowHt.lean (logMax, logMax_nonneg, logMax_le, house, Integral, rowHt, house_nonneg, rowHt_nonneg, house_le, house_zero, house_one, house_mul, rowHt_le, rowHt_mul, rowHt_one, rowHt_zero, rowHt_neg, rowHt_add, rowHt_smul, and the closure lemmas of Integral); proved in the collection's Lean development. Comparison: M2 Definition 16.2 (p. 437) and M1 Definition 3.29 (pp. 50–51) take the cost n⁻¹ log⁺ max_τ ‖τ(M)‖_∞ of an integral matrix; rowHt has no factor 1/n (RestrictionSpacesOfStationsPartII divides by n) and no integrality.
 
@@ -123,7 +120,7 @@ Route (T1).
 
 *Needs:* Mathlib `round`, `abs_sub_round`, `round_eq_zero_iff`.
 
-Locators: OAI26lib RC/Glaze/Guard.lean (weight, weight_nn, norm_weight, weight_ne, weight_add, weight_sum, weight_mul, Guard and its lemmas mono, zero, neg, add, sub, mul, row, entry, dense, mask, diagonal, one, pow, support, viaRows) and RC/Glaze/Trim.lean (trim, trim_int, trim_zero, err, scaled, snap, err_add, Guard.err_mul, Guard.box); proved in the collection's Lean development. A guard is a row-sum bound in which each nonzero entry weighs at least 1, so that it also counts supports: the collection's variant of the row-sum size of 1.1(c).
+Locators: OAI26lib RC/Glaze/Guard.lean (weight, weight_nn, norm_weight, weight_ne, weight_add, weight_sum, weight_mul, Guard and its lemmas mono, zero, neg, add, sub, mul, row, entry, dense, mask, diagonal, one, pow, support, viaRows) and RC/Glaze/Trim.lean (trim, trim_int, trim_zero, err, scaled, snap, err_add, Guard.err_mul, Guard.box); proved in the collection's Lean development. A guard is a row-sum bound in which each nonzero entry weighs at least 1, so that it also counts supports: the collection's variant of the row-sum size of 1.20.
 
 *Status:* definitions; T1.
 
@@ -140,19 +137,12 @@ Let K be a number field and har_σ (σ ∈ Arch K) its Hartley coordinates. A *k
 
 (a) For a kit: HH′ = 1, and |σ(b_τ)| ≤ e^cost for all σ, τ. For x ∈ O_K with coordinates c (x = Σ_τ c_τ b_τ), Hc = (har_σ x)_σ and H′(har_σ x)_σ = c. If every |c_τ| ≤ B, then every |har_σ x| ≤ n_K e^cost B and every |σ(x)| ≤ n_K e^cost B; if every |har_σ x| ≤ B, then every |c_τ| ≤ n_K e^cost B; if every |σ(x)| ≤ B, then every |c_τ| ≤ n_K e^cost·2B.
 
-(b) *The classical half: coordinates in a basis against conjugates.* Let K have degree d with embeddings σ_1, …, σ_d into ℂ, extended ℝ-linearly to K ⊗_ℚ ℝ, let ω_1, …, ω_d be a ℚ-basis of K, Ω = (σ_i(ω_j)) ∈ M_d(ℂ), and ‖M‖_∞ = max_i Σ_j |M_ij|.
-- Ω is invertible, and for c ∈ ℝ^d and x = Σ_j c_j ω_j: max_i |σ_i x| ≤ ‖Ω‖_∞·max_j |c_j| and max_j |c_j| ≤ ‖Ω⁻¹‖_∞·max_i |σ_i x|.
-- The same holds for an ℝ-linear isomorphism φ : K ⊗_ℚ ℝ → ℝ^d, with the matrix Φ = (φ_i(ω_j)), which is invertible, in place of (σ_i) and Ω.
-- For a D × L matrix A over K (finite index sets) and x ∈ K^L all of whose coordinates in ω have absolute value at most C, every coordinate in ω of every entry of Ax has absolute value at most ‖Ω⁻¹‖_∞·‖Ω‖_∞·N(A)·C, N as in 1.1.
-- The matrix R(a) of multiplication by a ∈ K in ω (R(a)_jk the j-th coordinate of a·ω_k) defines an injective homomorphism of ℚ-algebras R : K → M_d(ℚ), the regular representation, with |R(a)_jk| ≤ ‖Ω⁻¹‖_∞·‖Ω‖_∞·max_i |σ_i a|. R(a) has integer entries exactly when a·Λ ⊆ Λ for Λ = ℤω_1 + ⋯ + ℤω_d, so R restricts to an injective ring homomorphism O → M_d(ℤ) when ω is a ℤ-basis of an order O of K, in particular of O_K.
+(b) *The classical half: coordinates in a basis against conjugates.* The comparison of coordinates in a ℚ-basis of K with the sizes of the conjugates, its form for an ℝ-linear coordinate system on K ⊗_ℚ ℝ, and the bounds on the regular representation are stated in 1.21.
 
 Route (T1).
-- (b) (σ_i x)_i = Ωc. The transpose of Ω times Ω is the trace matrix (Tr(ω_j ω_k)), whose determinant, the discriminant of ω, is nonzero since K/ℚ is separable (Mathlib `Algebra.discr_not_zero_of_basis`, `Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two`); so Ω is invertible. φ(x) = Φc, and Φ is invertible because ω is an ℝ-basis of K ⊗_ℚ ℝ. |(Mv)_i| ≤ (Σ_j |M_ij|)·max_j |v_j| for M = Ω, Ω⁻¹, Φ, Φ⁻¹ (Mathlib `Matrix.linfty_opNorm_mulVec`). σ_i((Ax)_r) = Σ_l σ_i(A_rl)·σ_i(x_l), each row of σ_i(A) having ℓ¹ norm at most N(A). The k-th column of R(a) holds the coordinates of a·ω_k, so R is additive, multiplication by ab is the composite, R(1) = 1, and R(a) sends the coordinates of 1 to those of a, which gives injectivity (Mathlib `Algebra.leftMulMatrix`, `Algebra.leftMulMatrix_injective`); |σ_i(a·ω_k)| ≤ |σ_i a|·‖Ω‖_∞.
-- (a) H′H = 1 for square real matrices gives HH′ = 1. For y ∈ K, |σ(y)|² = (har_σ(y)² + har_σ̄(y)²)/2, σ̄ the conjugate embedding (for real σ, σ̄ = σ and |σ(y)| = |har_σ(y)|), so |har| ≤ r at σ and σ̄ gives |σ(y)| ≤ r; and |har_σ(y)| ≤ |Re σ(y)| + |Im σ(y)| ≤ 2|σ(y)|. har_σ is additive, so Hc = (har_σ x)_σ and H′Hc = c. Each bound sums n_K = #Arch K terms (Mathlib `NumberField.Embeddings.card`). These are the bounds of (b) for φ = (har_σ) and Φ = H, the rows of H and of H′ = Φ⁻¹ having ℓ¹ norms at most n_K e^cost.
+- (a) H′H = 1 for square real matrices gives HH′ = 1. For y ∈ K, |σ(y)|² = (har_σ(y)² + har_σ̄(y)²)/2, σ̄ the conjugate embedding (for real σ, σ̄ = σ and |σ(y)| = |har_σ(y)|), so |har| ≤ r at σ and σ̄ gives |σ(y)| ≤ r; and |har_σ(y)| ≤ |Re σ(y)| + |Im σ(y)| ≤ 2|σ(y)|. har_σ is additive, so Hc = (har_σ x)_σ and H′Hc = c. Each bound sums n_K = #Arch K terms (Mathlib `NumberField.Embeddings.card`). These are the bounds of 1.21 for φ = (har_σ) and Φ = H, the rows of H and of H′ = Φ⁻¹ having ℓ¹ norms at most n_K e^cost.
 
-*Needs:* §1.1; PressureLawsAndTaggedPackets §1.10; Mathlib `NumberField.Embeddings.card`, `Algebra.discr_not_zero_of_basis`, `Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two`, `Algebra.leftMulMatrix`, `Algebra.leftMulMatrix_injective`, `Matrix.linfty_opNorm_mulVec`.
-
-Clause (b) is the general comparison of coordinates in a basis with the sizes of the conjugates. The filed text places it, after 1.1(c), with the sizes of algebraic numbers of the roadmap on linear forms in logarithms; this roadmap states it here as the classical half of 1.4. Mathlib has the regular representation (`Algebra.leftMulMatrix`, with `Algebra.leftMulMatrix_injective`) and, for its chosen integral basis, the second inequality with a constant depending on K (`NumberField.house.basis_repr_norm_le_const_mul_house`, through `NumberField.basisMatrix` and `NumberField.inverse_basisMatrix_mulVec_eq_repr`); (b) is the statement for every ℚ-basis and every ℝ-linear coordinate system, with explicit constants.
+*Needs:* §1.21; PressureLawsAndTaggedPackets §1.10; Mathlib `NumberField.Embeddings.card`.
 
 Locators: OAI26lib RC/Square/Kit.lean (scaleCost, harMat, Kit, Calibrates, fwd, mul_inv, arch_bound, fwd_mulVec, inv_mulVec, har_size, arch_size, coord_size, repr_size) and RC/Analytic/Hartley.lean (the Hartley coordinate and rdLog, the R_K of scaleCost); proved in the collection's Lean development. The collection's Lean development proves Calibrates with d = 6 (RC/Place/Calibrate.lean, calibrates, through its kit, which exists for every number field, has cost 10(1 + log n_K)² + R_K ≤ 11·scaleCost(K)² ≤ scaleCost(K)^6 and is built from a reduced basis in RC/Place/Frame.lean); that proof is not a target of this roadmap. Comparison: M2 Definition 16.2 (p. 437) compares costs through B = (τ(ω_i)) and ‖B‖_∞‖B⁻¹‖_∞, and M1 Definition 3.29 (pp. 50–51) asks moderation of log⁺ max_ij |B_ij| and log⁺ max_ij |(B⁻¹)_ij|; the kit bounds the entries of the Hartley matrix and of an inverse by e^cost, and 1.7(d) asks the cost to be moderate.
 
@@ -161,8 +151,7 @@ Locators: OAI26lib RC/Square/Kit.lean (scaleCost, harMat, Kit, Calibrates, fwd, 
 **Checks.**
 - *The kit of ℚ.* Arch ℚ = {id}, b = (1), H = H′ = (1), and cost 0 is allowed; scaleCost(ℚ) = 2 + log 1 + log 1 = 2.
 - *The kit of ℚ(i).* With b = (1, i) indexed by (id, conjugation), H = [[1, 1], [1, −1]] and H′ = H/2, all entries of absolute value at most 1, so cost 0 is allowed; scaleCost(ℚ(i)) = 2 + log 2 + (log 4)/2 = 2 + 2 log 2 ≈ 3.386.
-- *The regular representation of i.* In the basis (1, i) of ℚ(i), R(i) = [[0, −1], [1, 0]]; Ω = [[1, i], [1, −i]] has ‖Ω‖_∞ = 2 and Ω⁻¹ = [[1/2, 1/2], [−i/2, i/2]] has ‖Ω⁻¹‖_∞ = 1, so (b) bounds the entries of R(i) by 1·2·max_σ |σ(i)| = 2, and they are at most 1.
-- *The factor 2 in the last bound is needed.* For x = 1 + i ∈ ℤ[i], |σ(x)| = √2 for both σ, while har_id(x) = 2 > √2: a bound of |har_σ x| by max_σ |σ(x)| with constant 1 is false, and the route's constant 2 ≥ √2 covers it.
+- *A constant 1 fails in the Hartley step.* For x = 1 + i ∈ ℤ[i], |σ(x)| = √2 for both σ, while har_id(x) = 2 > √2: a bound of |har_σ x| by max_σ |σ(x)| with constant 1 is false. The route's constant 2 covers it, and √2 would do, since (Re z + Im z)² ≤ 2|z|².
 
 ### 1.5 Station fields and internal primes
 
@@ -243,13 +232,52 @@ Locators: OAI26lib RC/Square/Roof.lean (Roof, gaps_r, gaps_h, primes_light, pays
 - *u < r is forced.* No settings have r ≤ u: bar would be moderate at u by HyperfiniteLengthCategoriesPartII §1.2(d), against 1 ≺_v(u) bar.
 - *Computed sizes.* For dg = 2, |L|ₕ = 1 and n = N: ent(z) = 2N and area(z) = 2N².
 
+### 1.20 The row-sum size of a matrix over a number field
+
+Let K be a number field. For a matrix A over K with finite row set I and finite column set J, the *row-sum size* N(A) is the largest, over σ ∈ Arch K and i ∈ I, of the row sums Σ_j |σ(A_ij)|, and N(A) = 0 when I is empty: N(A) is the largest ℓ^∞ operator norm of the complex matrices σ(A) (Mathlib `Matrix.linfty_opNorm_def`).
+
+**Statement.** N(A) ≥ 0, N(AB) ≤ N(A)·N(B), N(A + B) ≤ N(A) + N(B), N(xA) ≤ H(x)·N(A) for x ∈ K, N(−A) = N(A), N(0) = 0, N(1) = 1 on a nonempty index set, and N of the 1 × 1 matrix (x) is H(x).
+
+Route (T1). At each σ the row-sum norm of complex matrices is submultiplicative (for each row, Σ_j |Σ_l a_il b_lj| ≤ Σ_l |a_il| Σ_j |b_lj|; Mathlib `Matrix.linfty_opNNNorm_mul`), subadditive, and scales by |σ(x)| under multiplication by x, since σ is a ring map; take the maximum over σ. The 1 × 1 case is the definition of H.
+
+*Needs:* Mathlib `NumberField.house`, `Matrix.linfty_opNorm_def`, `Matrix.linfty_opNNNorm_mul`.
+
+This is the general row-sum size of a matrix over a number field. It belongs, as an addition, with the sizes of algebraic numbers of the roadmap on linear forms in logarithms; this roadmap states it in a section of its own, which 1.1(c) recalls (Scope and ownership).
+
+*Status:* definitions; T1.
+
+**Checks.**
+- *Rows, not columns.* Over ℚ(i), the 2 × 1 column with entries 1 and i has row sums 1 and 1, so N = 1, while its transpose (1, i) has N = 2; a size taken by column sums (the ℓ¹ operator norm) would exchange the two values.
+- *The identity needs a nonempty index set.* On I = J = ∅ the identity matrix has no rows and N(1) = 0; on a nonempty index set every row of every σ(1) has one entry 1, so N(1) = 1.
+
+### 1.21 Coordinates in a basis against conjugates; the regular representation
+
+Let K be a number field of degree d with embeddings σ_1, …, σ_d into ℂ, extended ℝ-linearly to K ⊗_ℚ ℝ, let ω_1, …, ω_d be a ℚ-basis of K, Ω = (σ_i(ω_j)) ∈ M_d(ℂ), and ‖M‖_∞ = max_i Σ_j |M_ij|.
+
+**Statement.**
+- Ω is invertible, and for c ∈ ℝ^d and x = Σ_j c_j ω_j: max_i |σ_i x| ≤ ‖Ω‖_∞·max_j |c_j| and max_j |c_j| ≤ ‖Ω⁻¹‖_∞·max_i |σ_i x|.
+- The same holds for an ℝ-linear isomorphism φ : K ⊗_ℚ ℝ → ℝ^d, with the matrix Φ = (φ_i(ω_j)), which is invertible, in place of (σ_i) and Ω.
+- For a D × L matrix A over K (finite index sets) and x ∈ K^L all of whose coordinates in ω have absolute value at most C, every coordinate in ω of every entry of Ax has absolute value at most ‖Ω⁻¹‖_∞·‖Ω‖_∞·N(A)·C, N the row-sum size of 1.20.
+- The regular representation R of K in the basis ω is Mathlib's `Algebra.leftMulMatrix`, an injective homomorphism of ℚ-algebras K → M_d(ℚ) whose entry R(a)_jk is the j-th coordinate of a·ω_k (Mathlib `Algebra.leftMulMatrix_eq_repr_mul`, `Algebra.leftMulMatrix_injective`). Its entries satisfy |R(a)_jk| ≤ ‖Ω⁻¹‖_∞·‖Ω‖_∞·max_i |σ_i a|. R(a) has integer entries exactly when a·Λ ⊆ Λ for Λ = ℤω_1 + ⋯ + ℤω_d, so R restricts to an injective ring homomorphism O → M_d(ℤ) when ω is a ℤ-basis of an order O of K, in particular of O_K.
+
+Route (T1). (σ_i x)_i = Ωc. The transpose of Ω times Ω is the trace matrix (Tr(ω_j ω_k)), whose determinant, the discriminant of ω, is nonzero since K/ℚ is separable (Mathlib `Algebra.discr_not_zero_of_basis`, `Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two`); so Ω is invertible. φ(x) = Φc, and Φ is invertible because ω is an ℝ-basis of K ⊗_ℚ ℝ. |(Mv)_i| ≤ (Σ_j |M_ij|)·max_j |v_j| for M = Ω, Ω⁻¹, Φ, Φ⁻¹ (Mathlib `Matrix.linfty_opNorm_mulVec`). σ_i((Ax)_r) = Σ_l σ_i(A_rl)·σ_i(x_l), each row of σ_i(A) having ℓ¹ norm at most N(A). The k-th column of R(a) holds the coordinates of a·ω_k, and |σ_i(a·ω_k)| ≤ |σ_i a|·‖Ω‖_∞; the k-th column is integral exactly when a·ω_k ∈ Λ.
+
+*Needs:* §1.20; Mathlib `Algebra.discr_not_zero_of_basis`, `Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two`, `Algebra.leftMulMatrix`, `Algebra.leftMulMatrix_eq_repr_mul`, `Algebra.leftMulMatrix_injective`, `Matrix.linfty_opNorm_mulVec`.
+
+This is the general comparison of coordinates in a basis with the sizes of the conjugates. It belongs, as an addition after 1.20, with the sizes of algebraic numbers of the roadmap on linear forms in logarithms; this roadmap states it in a section of its own, which 1.4(b) recalls (Scope and ownership). Mathlib has the regular representation and, for its chosen integral basis, the second inequality with a constant depending on K (`NumberField.house.basis_repr_norm_le_const_mul_house`, through `NumberField.basisMatrix` and `NumberField.inverse_basisMatrix_mulVec_eq_repr`); 1.21 is the statement for every ℚ-basis and every ℝ-linear coordinate system, with explicit constants, and the bounds on the entries of R.
+
+*Status:* T1.
+
+**Checks.**
+- *The regular representation of i.* In the basis (1, i) of ℚ(i), R(i) = [[0, −1], [1, 0]]; Ω = [[1, i], [1, −i]] has ‖Ω‖_∞ = 2 and Ω⁻¹ = [[1/2, 1/2], [−i/2, i/2]] has ‖Ω⁻¹‖_∞ = 1, so 1.21 bounds the entries of R(i) by 1·2·max_σ |σ(i)| = 2, and they are at most 1.
+
 ### Examples
 
-The kits of ℚ and ℚ(i) with cost 0 (1.4); the stamp ((1, 2), t = 1) with ℓ = μ = log 2, ν = 1/2 and self ≈ 0.5298 (1.6); rowPrice((1/2)) = log 2 over ℚ (1.2).
+The kits of ℚ and ℚ(i) with cost 0 (1.4); the stamp ((1, 2), t = 1) with ℓ = μ = log 2, ν = 1/2 and self ≈ 0.5298 (1.6); rowPrice((1/2)) = log 2 over ℚ (1.2); the row (1, i) and its transpose, of row-sum sizes 2 and 1 (1.20); the regular representation of i in the basis (1, i) (1.21).
 
 ### Dependencies
 
-1.1 needs Mathlib only. 1.2 needs 1.1. 1.3 needs Mathlib only. 1.4 needs 1.1 and PressureLawsAndTaggedPackets §1.10. 1.5 needs 1.2, 1.4, HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6 and HyperfiniteLengthCategories 3.7. 1.6 needs HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategories 3.7 and HyperfiniteLengthCategoriesPartII 1.2. 1.7 needs 1.5, 1.6, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2 and HyperfiniteLengthCategoriesPartII 4.12.
+1.1 needs 1.20. 1.2 needs 1.1. 1.3 needs Mathlib only. 1.4 needs 1.21 and PressureLawsAndTaggedPackets §1.10. 1.5 needs 1.2, 1.4, HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6 and HyperfiniteLengthCategories 3.7. 1.6 needs HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategories 3.7 and HyperfiniteLengthCategoriesPartII 1.2. 1.7 needs 1.5, 1.6, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2 and HyperfiniteLengthCategoriesPartII 4.12. 1.20 needs Mathlib only. 1.21 needs 1.20.
 
 ## Layer 2: rolling actions and free bars
 
@@ -305,11 +333,11 @@ Route (T1).
 - (c) If B ≤ s, U ≤ ρ_s(U) ≤ ρ_B(U) = 0. Otherwise 0 < s < B, and s·depth(B) ≤ B·depth(s) with depth(B) = dim U and depth(s) = 0 gives dim U = 0. Modulo V, apply this to the image of U in X/V (HyperfiniteLengthCategoriesPartIII §3.14(a)).
 - (d) The first by cases on t ≤ 0, 0 ≤ t ≤ B, t ≥ B. The chord: t·depth(B) ≤ B·depth(t), that is tBm ≤ B(Bm − dim ρ_t(U)), divided by B > 0 (for B = 0, U = ρ_0(U) = 0). One time: for s ≤ t ≤ B, depth(t) ≤ (t/s)·depth(s) ≤ tm; for 0 ≤ t ≤ s, concavity at (t, s, B) gives (B − s)·depth(t) ≤ (B − t)sm − (s − t)Bm = t(B − s)m. The kernel form: dim ρ_s(U) = dim U − dim(U ⊓ Ker_s) ≥ Bm − dim ρ_(B − s)(U) ≥ (B − s)m by the chord.
 
-*Needs:* §2.8; HyperfiniteLengthCategoriesPartII 3.9; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.14; ClassicalArithmeticCompletion §§3.4 and 3.41; ClassicalArithmeticCompletion Layer 3 (torsion lengths and modules of type (B^m) over a principal ideal domain, the section this roadmap adds at the end of that layer).
+*Needs:* §2.8; HyperfiniteLengthCategoriesPartII 3.9; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.14; and, for the classical comparison and the Checks only, ClassicalArithmeticCompletion §§3.4 and 3.41 and ClassicalArithmeticCompletion Layer 3 (torsion lengths and modules of type (B^m) over a principal ideal domain, the section this roadmap adds at the end of that layer).
 
 *The classical half.* With ρ_t multiplication by π^t (t ∈ ℕ) on a module of finite length over a principal ideal domain R with prime π, and dim the length, depth_M is t ↦ ℓ(M/π^tM) and the free bars of length B and mass m are the modules of type (B^m), M ≅ (R/π^B)^m. That classical statement, with its concavity, Nakayama and the criterion for type (B^m) at one time, is ClassicalArithmeticCompletion §3.68, which this roadmap adds after the structure theorem of ClassicalArithmeticCompletion §3.41 (Exact supplier contracts); (a)–(d) are the collection's form for an action with times in R_G, concavity coming from the midpoint inequality and a minimum of a legal map.
 
-Locators: OAI26lib RC/HX/Bar.lean (Sub.depth, Sub.depth_ker, Sub.Free, Free, mass_nonneg, kill, inf_ker, roll, dim_rollIm, inf_rollIm, leak_rollIm) and RC/HX/BarDepth.lean (exists_min, depth_mono, depth_mono_time, depth_nonneg, depth_le, depth_zero, depth_roll, half, depth_concave, depth_ratio, depth_image_le, eq_bot_of_full_roll, le_of_full_roll, free_of_interval, roll_chord, free_of_lower, free_of_one, free_of_ker); proved in the collection's Lean development. Comparison: M1 Definition 3.29 (pp. 50–51) and M2 §7.5.5 (p. 160): reduction on a bar of width u multiplies length by u, and a subdivided bar gives an exact sequence, with the suffix as a subobject (here ρ_t) and the prefix as a quotient.
+Locators: OAI26lib RC/HX/Bar.lean (Sub.depth, Sub.depth_ker, Sub.Free, Free, mass_nonneg, kill, inf_ker, roll, dim_rollIm, inf_rollIm, leak_rollIm) and RC/HX/BarDepth.lean (exists_min, depth_mono, depth_mono_time, depth_nonneg, depth_le, depth_zero, depth_roll, half, depth_concave, depth_ratio, depth_image_le, eq_bot_of_full_roll, le_of_full_roll, free_of_interval, roll_chord, free_of_lower, free_of_one, free_of_ker); proved in the collection's Lean development. Comparison: M1 Definition 3.29 (pp. 50–51) and M2 §7.5.5 (p. 160), where lengths scale by the width of a bar under reduction and splitting a bar at an interior point yields a short exact sequence whose subobject is the later part; here the later part is ρ_t(U).
 
 *Status:* definitions; T1.
 
@@ -362,7 +390,7 @@ The modules (ℤ/p^B)^m with ρ_t = p^t at integer times, free of length B and m
 
 ### Dependencies
 
-2.8 needs HyperfiniteLengthCategoriesPartIII 2.4, HyperfiniteLengthCategoriesPartIII 2.6, HyperfiniteLengthCategoriesPartIII 2.7, HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.10, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 3.14. 2.9 needs 2.8, HyperfiniteLengthCategoriesPartII 3.9, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.14, ClassicalArithmeticCompletion §§3.4 and 3.41, and the section this roadmap adds at the end of ClassicalArithmeticCompletion Layer 3. 2.10 needs 2.8, 2.9, HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.13 and HyperfiniteLengthCategoriesPartIII 3.14.
+2.8 needs HyperfiniteLengthCategoriesPartIII 2.4, HyperfiniteLengthCategoriesPartIII 2.6, HyperfiniteLengthCategoriesPartIII 2.7, HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.10, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 3.14. 2.9 needs 2.8, HyperfiniteLengthCategoriesPartII 3.9, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.14 and, for its classical comparison and Checks only, ClassicalArithmeticCompletion §§3.4 and 3.41 and the section this roadmap adds at the end of ClassicalArithmeticCompletion Layer 3. 2.10 needs 2.8, 2.9, HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.13 and HyperfiniteLengthCategoriesPartIII 3.14.
 
 ## Layer 3: projectors, radial views and lucid objects
 
@@ -464,13 +492,13 @@ For the decks of a flow: the charge of a request, kernels of a deck along a homo
 
 **Statement.**
 
-(a) For a request r, with places v of weight wt(v) and depths d_v ≥ 0 (PressureLawsAndTaggedPackets §1.7): mass(r) = Σ_v wt(v)·d_v; nil is the empty request; charge_r(x, f) = Σ_v wt(v)·(d_v·ent map(x, f) − rank(retime(x, 0), v, exact(d_v, f))). A *kernel* of (x, f) is a deck k with k ≤ x (SimultaneousArithmeticRealizationPartII §1.1(b)), ent map(k, f) = 0 and ent x ≤ ent k + ent map(x, f). For m ∈ ℕ, gap_m(x, y) = 2·ent(x + m·y) − ent x − ent y.
+(a) Here rank and ent are those of PressureLawsAndTaggedPacketsPartV §1.2, which defines them, and proves every law of them used below, for a flow that satisfies the flow laws. For a request r, with places v of weight wt(v) and depths d_v ≥ 0 (PressureLawsAndTaggedPackets §1.7): mass(r) = Σ_v wt(v)·d_v; nil is the empty request; charge_r(x, f) = Σ_v wt(v)·(d_v·ent map(x, f) − rank(retime(x, 0), v, exact(d_v, f))). A *kernel* of (x, f) is a deck k with k ≤ x (SimultaneousArithmeticRealizationPartII §1.1(b)), ent map(k, f) = 0 and ent x ≤ ent k + ent map(x, f). For m ∈ ℕ, gap_m(x, y) = 2·ent(x + m·y) − ent x − ent y.
 
 (b) Under the flow laws: mass ≥ 0; charge_nil = 0; charge_r(mk(c, s, g), f) is the rebate of r on (c, f ∘ g); charge ≥ 0; charge_r(block(x, I), rows(f, I)) = #I·charge_r(x, f); kernels pass to blocks; ent map(k, f) = 0 gives ent k + ent map(x, f) ≤ ent(k + x); and a kernel has ent k + ent map(x, f) ≤ ent x + δ(x).
 
-(c) gap_m(x, 0) = ent x; gap_m is monotone in m; gap_m ≥ 0 for m ≥ 1; gap_m(x, y) ≤ gap_m(x, z) when y ≤ z and ent z ≤ ent y (with no flow laws); gap_m(prod(x, x′), prod(y, y′)) = gap_m(x, y) + gap_m(x′, y′); the gap of blocks over I is #I times the gap; gap_m is invariant under injective homomorphisms; and gap_m(z, y) ≤ gap_m(x, y) + gap_1(z, flip x).
+(c) Under the flow laws: gap_m(x, 0) = ent x; gap_m is monotone in m; gap_m ≥ 0 for m ≥ 1; gap_m(x, y) ≤ gap_m(x, z) when y ≤ z and ent z ≤ ent y (this comparison needs no flow law: it uses no law of rank or ent, only the monotonicity of sums in the preorder of SimultaneousArithmeticRealizationPartII §1.1(b), which that section proves for every flow); gap_m(prod(x, x′), prod(y, y′)) = gap_m(x, y) + gap_m(x′, y′); the gap of blocks over I is #I times the gap; gap_m is invariant under injective homomorphisms; and gap_m(z, y) ≤ gap_m(x, y) + gap_1(z, flip x).
 
-(d) For x full and m ≥ 1: charge_r(x, f) ≤ charge_r(y, f) + mass(r)·gap_m(x, y). For x full, k a kernel of (x, f) and l a kernel of (y, f): gap_m(k, l) + gap_m(map(x, f), map(y, f)) ≤ gap_2m(x, y) + 2δ(x).
+(d) Under the flow laws, for x full and m ≥ 1: charge_r(x, f) ≤ charge_r(y, f) + mass(r)·gap_m(x, y). For x full, k a kernel of (x, f) and l a kernel of (y, f): gap_m(k, l) + gap_m(map(x, f), map(y, f)) ≤ gap_2m(x, y) + 2δ(x).
 
 (e) If F is good (SimultaneousArithmeticRealizationPartII §1.1(d)), every (x, f) has a kernel.
 
@@ -480,16 +508,16 @@ Route (T1).
 - (d) At each place, with d = d_v ≥ 0: exact(d, f) is additive, since f(a − b) = f(a) − f(b) is determined by f(a) and f(b), and bounded by d. Data processing (PressureLawsAndTaggedPacketsPartV §1.2(c), second bullet), with retime(x, 0) full at 0 and retime(y, 0) starting at 0, gives rank_y ≤ rank_x + d(ent(x + y) − ent x), where rank_x = rank(retime(x, 0), v, exact(d, f)). Add d times ent y + ent map(x, f) ≤ ent(y + x) + ent map(y, f): d·ent map(x, f) − rank_x ≤ d·ent map(y, f) − rank_y + d·gap_1(x, y). Weight, sum, and use gap_1 ≤ gap_m. Second: ent(k + m·l) + ent(map(x, f) + m·map(y, f)) ≤ ent((k + m·l) + (x + m·y)) by (b), since ent map(k + m·l, f) = 0; ≤ ent((x + m·y) + (x + m·y)) since k + m·l ≤ x + m·y; ≤ ent(x + 2m·y) + δ(x) by the entropy form of data processing for the full x with b = 2m·y (PressureLawsAndTaggedPacketsPartV §1.2(c)). Then ent x ≤ ent k + ent map(x, f) and ent y ≤ ent l + ent map(y, f).
 - (e) Pack x into a packet p with p̄ ≤ x and ent p̄ = ent x (SimultaneousArithmeticRealizationPartII §1.1(e)). Grade (SimultaneousArithmeticRealizationPartII §1.1(d)) the desk d_p with the map f ∘ σ_p, the request nil and η = 1: this gives a packet q on the symbols of d_p with Dom(single d_q, σ_q; single d_p, id), ent(f ∘ σ_p ∘ σ_q) = 0 and e(d_q) = e(d_p) − ent(f ∘ σ_p). Then k′ = push(q̄, σ_p) is a kernel of (p̄, f) with ent p̄ = ent k′ + ent map(p̄, f): Dom(q; d_p, id), applied to the maps h(σ_p(·), ·), is Dom(d_q, σ_p ∘ σ_q; d_p, σ_p), so k′ ≤ p̄ (SimultaneousArithmeticRealizationPartII §1.1(b)), and ent k′ = e(d_q), σ_p being injective. Hence k′ is a kernel of (x, f): k′ ≤ p̄ ≤ x, and ent x = ent p̄ ≤ ent k′ + ent map(x, f), map and ent being monotone (SimultaneousArithmeticRealizationPartII §1.1(b)).
 
-*Needs:* PressureLawsAndTaggedPackets §§1.7 and 1.8; PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2; SimultaneousArithmeticRealizationPartII 1.1; SimultaneousArithmeticRealizationPartII 1.2.
+*Needs:* PressureLawsAndTaggedPackets §§1.7 and 1.8; PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2; SimultaneousArithmeticRealizationPartII §§1.1 and 1.2.
 
 Locators: OAI26lib RC/Flow/Rebate.lean (mass, mass_nonneg, nil, mass_nil, charge, charge_nil, Kernel, gap, charge_mk, charge_nonneg, charge_block, Kernel.block, zero_entropy_add, ent_kernel, Kernel.estimate, gap_zero, gap_mono, gap_nonneg, gap_le_of_dom, gap_prod, gap_block, gap_map_inj, gap_change, charge_change, gap_grade, kDeck, k_kernel, exists_kernel); proved in the collection's Lean development. The last inequality of (c) is Ruzsa's triangle inequality for decks (PressureLawsAndTaggedPacketsPartV §1.2(e), which compares it with the Shannon form that it adds to EntropyAndSourceCoding), and gap_1(x, flip y) = 2·ent(x + flip y) − ent x − ent y is the counterpart of 2H(X − Y) − H(X) − H(Y) for independent labels X and Y; deck entropy is a cost of a flow, so the Shannon forms are counterparts and are not applied. Comparison: M2 §10.2.1 (p. 277) requires, after Definition 10.13 (p. 279), a first height inequality in the quantity 2e(x − y) − e(x) − e(y).
 
 *Status:* definitions; T1.
 
 **Checks.**
-- *Point decks.* For x = point(a): ent x = 0, charge_r(point a, f) = 0 for every request (rank of a point deck is 0), point(a) is a kernel of (point a, f), and gap_m(point a, point b) = 2·ent(point(a + mb)) = 0.
+- *Point decks.* Under the flow laws, for x = point(a): ent x = 0, charge_r(point a, f) = 0 for every request (rank of a point deck is 0), point(a) is a kernel of (point a, f), and gap_m(point a, point b) = 2·ent(point(a + mb)) = 0.
 - *m ≥ 1 is needed for gap ≥ 0.* gap_0(x, y) = ent x − ent y; in a good flow, the deck y of the fresh packet on two points has ent y = log 2, so gap_0(point 0, y) = −log 2 < 0.
-- *The gap at zero.* gap_m(x, 0) = 2·ent x − ent x − 0 = ent x, so by (d) charge_r(x, f) ≤ charge_r(0, f) + mass(r)·ent x = mass(r)·ent x for full x.
+- *The gap at zero.* Under the flow laws, gap_m(x, 0) = 2·ent x − ent x − 0 = ent x (ent(x + 0) = ent x and ent 0 = 0), so by (d) charge_r(x, f) ≤ charge_r(0, f) + mass(r)·ent x = mass(r)·ent x for full x.
 
 ### 4.15 Quotes and the height b
 
@@ -505,15 +533,15 @@ Route (T1).
 - (b) Induction on quotes. Budgets are ≥ 0; blocks of blocks and of products go to blocks by injective homomorphisms (SimultaneousArithmeticRealizationPartII §1.2(d)), which keep gaps (4.14(c)); the change of deck by 4.14(c), blockwise. y = 0, of budget 0, with gap_m(x, 0) = ent x gives b ≤ S·ent x. Concavity and monotonicity termwise, as d ≥ 0. A quote of block(x, I) at (h, d) is one of x at (h/#I, d/#I) by the second rule.
 - (c) First, for a packet p (SimultaneousArithmeticRealizationPartII §1.1(c)) and ε > 0: grading (SimultaneousArithmeticRealizationPartII §1.1(d)) of (d_p, f ∘ σ_p, r, ε) gives packets k′ and y (y on I → B) with ht k′ + ht y/#I + rebate ≤ ht d_p + ε, the rebate being charge_r(p̄, f). Then b(k) ≤ ht k′ + S·gap_m(k, k″) with k″ = push(k̄′, σ_p), a kernel of (p̄, f); b(map(x, f)) ≤ ht y/#I + S·gap_m(map(x, f), map(p̄, f)), since ȳ ≤ block(map(p̄, f), I) with equal entropy and 4.14(c); S times 4.14(d) for (k, k″); and 4.14(d) gives charge_r(x, f) ≤ rebate + mass(r)·gap_2m(x, p̄). Summing, LHS − 2S·δ(x) ≤ ht d_p + (S + mass(r))·gap_2m(x, p̄) + ε. Then for each quote Quote_2m(x, h, d), LHS − 2S·δ(x) ≤ h + (S + mass(r))·d: for the first rule, pack y into p with p̄ ≤ y, ent p̄ = ent y and ht ≤ h (SimultaneousArithmeticRealizationPartII §1.1(e)), so gap_2m(x, p̄) ≤ gap_2m(x, y) ≤ d; for the second, the claim for blocks with 4.14(b) and (b), divided by #I.
 
-*Needs:* §4.14; SimultaneousArithmeticRealizationPartII 1.1; SimultaneousArithmeticRealizationPartII 1.2.
+*Needs:* §4.14; SimultaneousArithmeticRealizationPartII §§1.1 and 1.2.
 
 Locators: OAI26lib RC/Flow/Height.lean (Quote, b, Quote.nonneg, Quote.map, Quote.block, Quote.prod, Quote.change, le_b, Quote.bound, b_nonneg, b_le_budget, b_le, b_map_le, b_mono, b_concave, b_change, b_prod_le, b_block, image_bound, packet_bound, b_grade); proved in the collection's Lean development. b is the collection's own regularised height. Comparison: (b) and (c) are the counterparts of the height requirements that M2 states after Definition 10.13 (p. 279), h(x) − h(y) ≤ e₁₆(2e(x − y) − e(x) − e(y)) and h(x) ≥ (1 − e₁₅⁻¹)(h(y) + h(z)) + ∫(Q_glob − Q_loc), with 2m witnesses and the defect for flatness.
 
 *Status:* definitions; T1.
 
 **Checks.**
-- *S = 0 gives the zero height.* b_m^0(x) = 0 for every deck: the quote (x, 0, ent x) through y = 0 gives 0, and every quote has h ≥ 0.
-- *Point decks.* b_m^S(point a) = 0, from the quote (0, gap_m(point a, 0)) = (0, 0); (c) at x = k = point(a) reads 0 ≤ 0.
+- *S = 0 gives the zero height.* Under the flow laws, b_m^0(x) = 0 for every deck: the quote (x, 0, ent x) through y = 0 gives 0, and every quote has h ≥ 0.
+- *Point decks.* Under the flow laws, b_m^S(point a) = 0, from the quote (0, gap_m(point a, 0)) = (0, 0); (c) at x = k = point(a) reads 0 ≤ 0.
 
 ### 4.16 Domination as a marginal
 
@@ -525,7 +553,7 @@ Locators: OAI26lib RC/Flow/Height.lean (Quote, b, Quote.nonneg, Quote.map, Quote
 
 Route (T1). On representatives (PressureLawsAndTaggedPacketsPartV §1.1(a)): prod with mk(z, 0, id) and push give the spectator clause of Dom, and ent does not depend on the starts; Dom gives ≤ (SimultaneousArithmeticRealizationPartII §1.1(b)); pack and grade as in 4.14(e), Dom(k; d, id) giving "under".
 
-*Needs:* §4.14; PressureLawsAndTaggedPackets §1.7; PressureLawsAndTaggedPacketsPartV §1.1; SimultaneousArithmeticRealizationPartII 1.1.
+*Needs:* §4.14; PressureLawsAndTaggedPackets §1.7; PressureLawsAndTaggedPacketsPartV §1.1; SimultaneousArithmeticRealizationPartII §1.1.
 
 Locators: OAI26lib RC/Flow/Marginal.lean (Under, Under.refl, Under.trans, under_mk, Under.le, Under.push, Under.map, k_under, pack_under, kernel_under); proved in the collection's Lean development.
 
@@ -536,11 +564,11 @@ Locators: OAI26lib RC/Flow/Marginal.lean (Under, Under.refl, Under.trans, under_
 
 ### Examples
 
-Point decks, with zero charge, gap and height (4.14, 4.15); the deck of a fresh packet on two points, with gap_0(point 0, y) = −log 2 (4.14); point(5) and a deck supported on {0, 1} (4.16).
+Point decks under the flow laws, with zero charge, gap and height (4.14, 4.15); the deck of a fresh packet on two points, with gap_0(point 0, y) = −log 2 (4.14); point(5) and a deck supported on {0, 1} (4.16).
 
 ### Dependencies
 
-4.14 needs PressureLawsAndTaggedPackets §§1.7 and 1.8, PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2, SimultaneousArithmeticRealizationPartII 1.1 and SimultaneousArithmeticRealizationPartII 1.2. 4.15 needs 4.14, SimultaneousArithmeticRealizationPartII 1.1 and SimultaneousArithmeticRealizationPartII 1.2. 4.16 needs 4.14, PressureLawsAndTaggedPackets §1.7, PressureLawsAndTaggedPacketsPartV §1.1 and SimultaneousArithmeticRealizationPartII 1.1.
+4.14 needs PressureLawsAndTaggedPackets §§1.7 and 1.8, PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2 and SimultaneousArithmeticRealizationPartII §§1.1 and 1.2. 4.15 needs 4.14 and SimultaneousArithmeticRealizationPartII §§1.1 and 1.2. 4.16 needs 4.14, PressureLawsAndTaggedPackets §1.7, PressureLawsAndTaggedPacketsPartV §1.1 and SimultaneousArithmeticRealizationPartII §1.1.
 
 ## Layer 5: gauges
 
@@ -642,7 +670,7 @@ The trivial gauge (labels = ∅, ht = dim, δ = 0, lip = 1) (5.17); dim² on a p
 
 - RestrictionSpacesOfStationsPartII to RestrictionSpacesOfStationsPartVI, the later parts of this family: station plates and their nine pages, the gauge law and the air page (Part II, which divides the row height of 1.1 by n); consequences of the pages and the contracts of rebasing (Part III); lattices in a prism ring (Part IV); lands, volumes and berths (Part V); colours, drawing and the pages on a fair boat, with the family's headline (Part VI). They use every layer.
 - GlobalAndLocalRegisters and its Parts II, IV and V use rolling actions (2.8(a)) and gauges (5.17); GlobalAndLocalRegistersPartII constructs a rolling action in the sense of 2.8(a).
-- InterpolationAtRetainedPlaces and its Parts II–V use sizes, prices, guards and rounding, kits, slots, station parameters, radial and sized views, lucid objects, gaps, quotes, domination and reduction data (1.1–1.7, 3.11–3.13, 4.14–4.16, 5.17–5.19), and the classical half 1.4(b).
+- InterpolationAtRetainedPlaces and its Parts II–V use sizes, prices, guards and rounding, kits, slots, station parameters, radial and sized views, lucid objects, gaps, quotes, domination and reduction data (1.1–1.7, 3.11–3.13, 4.14–4.16, 5.17–5.19), and the classical half 1.21, which 1.4(b) recalls.
 - VerticalFluxReductionPartII and VerticalFluxReductionPartIII use gauges (5.17(b)) and whole objects with byMap (3.13(b)).
 - RestrictionToSynchronizedIntervals and its Parts II–VIII use station fields and parameters, rolls, free bars with their exactness, radial views, reduction data and the heights of a gauge, including the plain form of 5.19(b) and the classical half of 2.9 (ClassicalArithmeticCompletion §3.68); RestrictionToSynchronizedIntervalsPartII takes Calibrates (1.4) as a hypothesis.
 - InternalWeakCurves and InternalWeakCurvesPartII use roofs and settings (1.7), rolls and free bars (2.8, 2.9) and the reduction operations and heights of a gauge (5.17–5.19).
@@ -652,13 +680,13 @@ Through these, the three results named in the Summary consume this roadmap; none
 ## Scope and ownership
 
 This roadmap owns:
-- the row height, the clearing prices, guards and the rounding of real matrices, kits, scaleCost and the predicate Calibrates, station fields and internal primes, stamps, slots and cells, roofs and station parameters (Layer 1), with the two classical halves 1.1(c) (the row-sum size of a matrix over a number field) and 1.4(b) (coordinates in a basis against conjugates, and the regular representation);
+- the row height, the clearing prices, guards and the rounding of real matrices, kits, scaleCost and the predicate Calibrates, station fields and internal primes, stamps, slots and cells, roofs and station parameters (Layer 1), with the two classical halves 1.20 (the row-sum size of a matrix over a number field) and 1.21 (coordinates in a basis against conjugates, and the bounds on the regular representation), which 1.1(c) and 1.4(b) recall;
 - rolling actions, depth, free bars, their Nakayama lemma, criteria and exactness (Layer 2);
 - projectors and radial views with the ring statement 3.11(d), approximate inclusion, split subobjects, sized views, lucid and whole objects and zone images (Layer 3);
 - charges, kernels and gaps of decks, quotes and the regularised height b_m^S, and domination as a marginal (Layer 4);
 - reduction data, gauges, the reduction operations and the heights of a gauge, with the grading on pairs for every weight 5.19(d) (Layer 5).
 
-The two classical halves 1.1(c) and 1.4(b) are the general statements on sizes of matrices and of coordinates over a number field that the filed text places, as additions, with the sizes of algebraic numbers of the roadmap on linear forms in logarithms; this roadmap states them as its own clauses, and their consumers cite them through 1.1 and 1.4. The grading on pairs 5.19(d) is a statement about the weights of HyperfiniteLengthCategoriesPartIII §4.17, stated here.
+The two classical halves 1.20 and 1.21 are the general statements on sizes of matrices and of coordinates over a number field that belong, as additions, with the sizes of algebraic numbers of the roadmap on linear forms in logarithms; this roadmap states them in sections of their own, and the clauses 1.1(c) and 1.4(b) recall them, so that the consumers that cite them through 1.1 and 1.4 reach them. The grading on pairs 5.19(d) is a statement about the weights of HyperfiniteLengthCategoriesPartIII §4.17, stated here.
 
 It leaves:
 - the universe of internal types, transfer, internal maps and cardinalities, hlog and legality to HyperfiniteLengthCategories §§2.4, 2.5, 3.6, 3.7 and 4.9–4.11;
@@ -686,7 +714,7 @@ Compared only: UnboundedOperators §1.5 (spectral families), in 3.11; GraphConne
 - `IsLocalization.exist_integer_multiples_of_finite`: a finite family of elements of a localization has a common integral multiple by an element of the submonoid; used for O_K → K.
 - `Real.sInf_of_not_bddBelow`: sInf of a set of reals that is not bounded below is 0.
 - `round`, `abs_sub_round`, `round_eq_zero_iff`, `round_two_inv`, `round_neg_two_inv`: the nearest integer, halves rounded up, with |x − ⌊x⌉| ≤ 1/2 and ⌊x⌉ = 0 exactly for x ∈ [−1/2, 1/2).
-- `Algebra.discr_not_zero_of_basis` (a basis of a separable extension has nonzero discriminant) and `Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two` (the discriminant is the square of the determinant of the embedding matrix); `Algebra.leftMulMatrix` and `Algebra.leftMulMatrix_injective` (the regular representation in a basis, an injective algebra map); `NumberField.basisMatrix`, `NumberField.inverse_basisMatrix_mulVec_eq_repr` and `NumberField.house.basis_repr_norm_le_const_mul_house` (Mathlib's chosen integral basis, compared in 1.4).
+- `Algebra.discr_not_zero_of_basis` (a basis of a separable extension has nonzero discriminant) and `Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two` (the discriminant is the square of the determinant of the embedding matrix); `Algebra.leftMulMatrix`, `Algebra.leftMulMatrix_eq_repr_mul` and `Algebra.leftMulMatrix_injective` (the regular representation in a basis, whose (j, k) entry at a is the j-th coordinate of a times the k-th basis vector, an injective algebra map; used in 1.21); `NumberField.basisMatrix`, `NumberField.inverse_basisMatrix_mulVec_eq_repr` and `NumberField.house.basis_repr_norm_le_const_mul_house` (Mathlib's chosen integral basis, compared in 1.4).
 - `Real.log_le_sub_one_of_pos`, `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_self`, `Real.log_two_gt_d9`, `Nat.ceil`: the elementary inequalities of 1.5 and 1.6.
 - `IsIdempotentElem.one_sub` (1 − e is idempotent with e) and `CompleteOrthogonalIdempotents` (idempotents, pairwise orthogonal, with sum 1).
 - `GaloisConnection` and `Submodule.gc_map_comap` (image and preimage under a linear map), compared with 2.8(c).

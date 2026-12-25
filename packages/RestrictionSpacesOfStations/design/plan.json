@@ -16,7 +16,7 @@
      "id": "1.1",
      "kind": "definition",
      "name": "RestrictionSpacesOfStations.rowHt",
-     "statement": "logHouse(x) = log max(1, H(x)) with H Mathlib's house, and rowHt(A) = log max(1, N(A)) with N(A) the largest row sum Σ_j |σ(A_ij)| over σ : K → ℂ and rows i (0 without rows). (a) both are ≥ 0; logHouse(x) ≤ r iff r ≥ 0 and all |σx| ≤ e^r; rowHt(A) ≤ r iff r ≥ 0 and every row of every σ(A) has ℓ¹ norm ≤ e^r; logHouse(0) = logHouse(1) = 0; logHouse(xy) ≤ logHouse x + logHouse y. (b) rowHt(AB) ≤ rowHt A + rowHt B; rowHt(0) = rowHt(1) = 0; rowHt(−A) = rowHt A; rowHt(A + B) ≤ max(rowHt A, rowHt B) + 1; rowHt(xA) ≤ logHouse x + rowHt A; integral matrices contain 0, 1 and are closed under +, −, products and integral scalars.",
+     "statement": "logHouse(x) = log max(1, H(x)) with H Mathlib's house, and rowHt(A) = log max(1, N(A)) with N(A) the row-sum size of 1.20 (the largest row sum Σ_j |σ(A_ij)| over σ : K → ℂ and rows i, 0 without rows). (c) recalls 1.20. (a) both are ≥ 0; logHouse(x) ≤ r iff r ≥ 0 and all |σx| ≤ e^r; rowHt(A) ≤ r iff r ≥ 0 and every row of every σ(A) has ℓ¹ norm ≤ e^r; logHouse(0) = logHouse(1) = 0; logHouse(xy) ≤ logHouse x + logHouse y. (b) rowHt(AB) ≤ rowHt A + rowHt B; rowHt(0) = rowHt(1) = 0; rowHt(−A) = rowHt A; rowHt(A + B) ≤ max(rowHt A, rowHt B) + 1; rowHt(xA) ≤ logHouse x + rowHt A; integral matrices contain 0, 1 and are closed under +, −, products and integral scalars.",
      "hypotheses": [
       "K a number field",
       "matrices with finite index sets"
@@ -26,11 +26,9 @@
       "where": "RC/Square/RowHt.lean (logMax, house, Integral, rowHt, rowHt_mul, rowHt_add, rowHt_smul)"
      },
      "prerequisites": [
+      "target:1.20",
       "mathlib:NumberField.house",
       "mathlib:NumberField.house_mul_le",
-      "mathlib:Matrix.linfty_opNorm_def",
-      "mathlib:Matrix.linfty_opNNNorm_mul",
-      "target:1.1c",
       "gap:row-sum-size-over-number-field"
      ],
      "api": [
@@ -80,36 +78,6 @@
        "name": "rowHt_no_rows",
        "kind": "degenerate",
        "statement": "a matrix with no rows has rowHt 0"
-      }
-     ]
-    },
-    {
-     "id": "1.1c",
-     "kind": "theorem",
-     "name": "RestrictionSpacesOfStations.rowSumSize_laws",
-     "statement": "The classical half of 1.1: N(A) ≥ 0, N(AB) ≤ N(A)N(B), N(A + B) ≤ N(A) + N(B), N(xA) ≤ H(x)N(A), N(−A) = N(A), N(0) = 0, N(1) = 1 on a nonempty index set, and N of the 1 × 1 matrix (x) is H(x).",
-     "hypotheses": [
-      "K a number field",
-      "finite index sets"
-     ],
-     "prerequisites": [
-      "mathlib:Matrix.linfty_opNorm_def",
-      "mathlib:Matrix.linfty_opNNNorm_mul",
-      "mathlib:NumberField.house",
-      "gap:row-sum-size-over-number-field"
-     ],
-     "api": [
-      {
-       "name": "rowSumSize",
-       "role": "definition",
-       "statement": "N(A) = max over σ ∈ Arch K of the ℓ^∞ operator norm of σ(A)"
-      }
-     ],
-     "tests": [
-      {
-       "name": "rowSumSize_one_by_one",
-       "kind": "compatibility",
-       "statement": "N((x)) = H(x), Mathlib's house"
       }
      ]
     },
@@ -244,7 +212,7 @@
      "id": "1.4",
      "kind": "definition",
      "name": "RestrictionSpacesOfStations.Kit",
-     "statement": "A kit of K: a ℤ-basis (b_τ) of O_K indexed by Arch K, H = (har_σ(b_τ)), H′ with H′H = 1, cost ≥ 0 bounding all |H_στ|, |H′_στ| by e^cost; scaleCost(K) = 2 + log n_K + R_K; Calibrates: ∃ d ∈ ℕ, every Galois number field has a kit of cost ≤ scaleCost^d. (a) HH′ = 1; |σ(b_τ)| ≤ e^cost; Hc = (har_σ x) and H′(har x) = c; the four coordinate bounds with n_K e^cost (and 2B for the bound from |σx| ≤ B).",
+     "statement": "A kit of K: a ℤ-basis (b_τ) of O_K indexed by Arch K, H = (har_σ(b_τ)), H′ with H′H = 1, cost ≥ 0 bounding all |H_στ|, |H′_στ| by e^cost; scaleCost(K) = 2 + log n_K + R_K; Calibrates: ∃ d ∈ ℕ, every Galois number field has a kit of cost ≤ scaleCost^d. (a) HH′ = 1; |σ(b_τ)| ≤ e^cost; Hc = (har_σ x) and H′(har x) = c; the four coordinate bounds with n_K e^cost (and 2B for the bound from |σx| ≤ B). (b) recalls 1.21.",
      "hypotheses": [
       "K a number field"
      ],
@@ -253,8 +221,7 @@
       "where": "RC/Square/Kit.lean (scaleCost, harMat, Kit, Calibrates, mul_inv, arch_bound, har_size, arch_size, coord_size, repr_size)"
      },
      "prerequisites": [
-      "target:1.1",
-      "target:1.4b",
+      "target:1.21",
       "roadmap:PressureLawsAndTaggedPackets §1.10",
       "mathlib:NumberField.Embeddings.card",
       "gap:coordinates-against-conjugates"
@@ -295,40 +262,7 @@
       {
        "name": "har_exceeds_abs",
        "kind": "non-example",
-       "statement": "x = 1 + i: har_id(x) = 2 > √2 = |σx|, so the factor 2 is needed"
-      }
-     ]
-    },
-    {
-     "id": "1.4b",
-     "kind": "theorem",
-     "name": "RestrictionSpacesOfStations.coord_le_conj",
-     "statement": "The classical half of 1.4: for a ℚ-basis ω of a number field K of degree d and Ω = (σ_i(ω_j)), Ω is invertible and max_i|σ_i x| ≤ ‖Ω‖_∞ max_j|c_j|, max_j|c_j| ≤ ‖Ω⁻¹‖_∞ max_i|σ_i x|; the same for any ℝ-linear isomorphism φ : K ⊗ ℝ → ℝ^d with Φ = (φ_i(ω_j)); coordinates of Ax bounded by ‖Ω⁻¹‖_∞‖Ω‖_∞N(A)C; the regular representation R : K → M_d(ℚ) is an injective ℚ-algebra map with |R(a)_jk| ≤ ‖Ω⁻¹‖_∞‖Ω‖_∞ max_i|σ_i a|, integral exactly when aΛ ⊆ Λ, restricting to O → M_d(ℤ) for a ℤ-basis of an order O.",
-     "hypotheses": [
-      "K a number field",
-      "ω a ℚ-basis of K"
-     ],
-     "prerequisites": [
-      "target:1.1c",
-      "mathlib:Algebra.discr_not_zero_of_basis",
-      "mathlib:Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
-      "mathlib:Algebra.leftMulMatrix",
-      "mathlib:Algebra.leftMulMatrix_injective",
-      "mathlib:Matrix.linfty_opNorm_mulVec",
-      "gap:coordinates-against-conjugates"
-     ],
-     "api": [
-      {
-       "name": "embeddingMatrix_invertible",
-       "role": "law",
-       "statement": "Ω is invertible for every ℚ-basis"
-      }
-     ],
-     "tests": [
-      {
-       "name": "regular_rep_gaussian",
-       "kind": "computation",
-       "statement": "in the basis (1, i) of ℚ(i), R(i) = [[0, −1],[1, 0]], with ‖Ω‖_∞ = 2 and |R(i)_jk| ≤ 1"
+       "statement": "x = 1 + i: har_id(x) = 2 > √2 = |σx|, so a constant 1 fails in the Hartley step (√2 suffices)"
       }
      ]
     },
@@ -496,6 +430,80 @@
        "name": "ent_area",
        "kind": "computation",
        "statement": "dg = 2, |L|ₕ = 1, n = N: ent = 2N, area = 2N²"
+      }
+     ]
+    },
+    {
+     "id": "1.20",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStations.rowSumSize_laws",
+     "statement": "The row-sum size N(A) of a matrix A over a number field K with finite index sets: the largest, over σ : K → ℂ and rows i, of Σ_j |σ(A_ij)|, and 0 without rows. N(A) ≥ 0, N(AB) ≤ N(A)N(B), N(A + B) ≤ N(A) + N(B), N(xA) ≤ H(x)N(A), N(−A) = N(A), N(0) = 0, N(1) = 1 on a nonempty index set, and N of the 1 × 1 matrix (x) is H(x). The classical half of 1.1, which 1.1(c) recalls.",
+     "hypotheses": [
+      "K a number field",
+      "finite index sets"
+     ],
+     "prerequisites": [
+      "mathlib:Matrix.linfty_opNorm_def",
+      "mathlib:Matrix.linfty_opNNNorm_mul",
+      "mathlib:NumberField.house",
+      "gap:row-sum-size-over-number-field"
+     ],
+     "api": [
+      {
+       "name": "rowSumSize",
+       "role": "definition",
+       "statement": "N(A) = max over σ ∈ Arch K of the ℓ^∞ operator norm of σ(A)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rowSumSize_one_by_one",
+       "kind": "compatibility",
+       "statement": "N((x)) = H(x), Mathlib's house"
+      },
+      {
+       "name": "rowSumSize_rows_not_columns",
+       "kind": "non-example",
+       "statement": "over ℚ(i) the 2 × 1 column (1, i)ᵀ has N = 1 and its transpose (1, i) has N = 2; column sums would exchange them"
+      },
+      {
+       "name": "rowSumSize_one_empty",
+       "kind": "degenerate",
+       "statement": "on an empty index set the identity has no rows and N(1) = 0; on a nonempty one N(1) = 1"
+      }
+     ]
+    },
+    {
+     "id": "1.21",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStations.coord_le_conj",
+     "statement": "The classical half of 1.4, which 1.4(b) recalls: for a ℚ-basis ω of a number field K of degree d and Ω = (σ_i(ω_j)), Ω is invertible and max_i|σ_i x| ≤ ‖Ω‖_∞ max_j|c_j|, max_j|c_j| ≤ ‖Ω⁻¹‖_∞ max_i|σ_i x|; the same for any ℝ-linear isomorphism φ : K ⊗ ℝ → ℝ^d with Φ = (φ_i(ω_j)); coordinates of Ax bounded by ‖Ω⁻¹‖_∞‖Ω‖_∞N(A)C with N the row-sum size of 1.20; the regular representation R = Mathlib Algebra.leftMulMatrix in ω (an injective ℚ-algebra map K → M_d(ℚ), R(a)_jk the j-th coordinate of a·ω_k) has |R(a)_jk| ≤ ‖Ω⁻¹‖_∞‖Ω‖_∞ max_i|σ_i a|, is integral exactly when aΛ ⊆ Λ, and restricts to O → M_d(ℤ) for a ℤ-basis of an order O.",
+     "hypotheses": [
+      "K a number field",
+      "ω a ℚ-basis of K"
+     ],
+     "prerequisites": [
+      "target:1.20",
+      "mathlib:Algebra.discr_not_zero_of_basis",
+      "mathlib:Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
+      "mathlib:Algebra.leftMulMatrix",
+      "mathlib:Algebra.leftMulMatrix_eq_repr_mul",
+      "mathlib:Algebra.leftMulMatrix_injective",
+      "mathlib:Matrix.linfty_opNorm_mulVec",
+      "gap:coordinates-against-conjugates"
+     ],
+     "api": [
+      {
+       "name": "embeddingMatrix_invertible",
+       "role": "law",
+       "statement": "Ω is invertible for every ℚ-basis"
+      }
+     ],
+     "tests": [
+      {
+       "name": "regular_rep_gaussian",
+       "kind": "computation",
+       "statement": "in the basis (1, i) of ℚ(i), R(i) = [[0, −1],[1, 0]], with ‖Ω‖_∞ = 2 and |R(i)_jk| ≤ 1"
       }
      ]
     }
@@ -884,7 +892,7 @@
      "id": "4.14",
      "kind": "definition",
      "name": "RestrictionSpacesOfStations.gap",
-     "statement": "(a) mass(r), nil, charge_r(x, f) = Σ_v wt(v)(d_v ent map(x, f) − rank(retime(x, 0), v, exact(d_v, f))), kernels of (x, f) (k ≤ x, ent map(k, f) = 0, ent x ≤ ent k + ent map(x, f)), gap_m(x, y) = 2 ent(x + m·y) − ent x − ent y. (b) under the flow laws: mass ≥ 0, charge_nil = 0, charge of mk is a rebate, charge ≥ 0, charges and kernels of blocks, ent k + ent map(x, f) ≤ ent(k + x) when ent map(k, f) = 0, ent k + ent map(x, f) ≤ ent x + δ(x) for kernels. (c) gap_m(x, 0) = ent x, monotone in m, ≥ 0 for m ≥ 1, monotone in y under ≤ with reversed entropy, additive on prod, #I on blocks, invariant under injective maps, gap_m(z, y) ≤ gap_m(x, y) + gap_1(z, flip x). (d) for x full, m ≥ 1: charge_r(x, f) ≤ charge_r(y, f) + mass(r) gap_m(x, y); gap_m(k, l) + gap_m(map(x, f), map(y, f)) ≤ gap_2m(x, y) + 2δ(x) for kernels k, l. (e) a good flow gives kernels.",
+     "statement": "(a) with rank and ent of PressureLawsAndTaggedPacketsPartV §1.2 (defined there under the flow laws): mass(r), nil, charge_r(x, f) = Σ_v wt(v)(d_v ent map(x, f) − rank(retime(x, 0), v, exact(d_v, f))), kernels of (x, f) (k ≤ x, ent map(k, f) = 0, ent x ≤ ent k + ent map(x, f)), gap_m(x, y) = 2 ent(x + m·y) − ent x − ent y. (b) under the flow laws: mass ≥ 0, charge_nil = 0, charge of mk is a rebate, charge ≥ 0, charges and kernels of blocks, ent k + ent map(x, f) ≤ ent(k + x) when ent map(k, f) = 0, ent k + ent map(x, f) ≤ ent x + δ(x) for kernels. (c) under the flow laws: gap_m(x, 0) = ent x, monotone in m, ≥ 0 for m ≥ 1, monotone in y under ≤ with reversed entropy (this one with no flow laws), additive on prod, #I on blocks, invariant under injective maps, gap_m(z, y) ≤ gap_m(x, y) + gap_1(z, flip x). (d) under the flow laws, for x full, m ≥ 1: charge_r(x, f) ≤ charge_r(y, f) + mass(r) gap_m(x, y); gap_m(k, l) + gap_m(map(x, f), map(y, f)) ≤ gap_2m(x, y) + 2δ(x) for kernels k, l. (e) a good flow gives kernels.",
      "hypotheses": [
       "F a flow",
       "A, B abelian groups",
@@ -929,7 +937,7 @@
       {
        "name": "point_decks",
        "kind": "computation",
-       "statement": "point decks have charge 0, are their own kernels, and have gap 0"
+       "statement": "under the flow laws, point decks have charge 0, are their own kernels, and have gap 0"
       },
       {
        "name": "gap_m_zero",
@@ -939,7 +947,7 @@
       {
        "name": "gap_at_zero",
        "kind": "computation",
-       "statement": "gap_m(x, 0) = ent x, so charge_r(x, f) ≤ mass(r) ent x for full x"
+       "statement": "under the flow laws, gap_m(x, 0) = ent x, so charge_r(x, f) ≤ mass(r) ent x for full x"
       }
      ]
     },
@@ -983,12 +991,12 @@
       {
        "name": "S_zero",
        "kind": "degenerate",
-       "statement": "b_m^0 = 0 for every deck"
+       "statement": "under the flow laws, b_m^0 = 0 for every deck"
       },
       {
        "name": "point_height",
        "kind": "computation",
-       "statement": "b_m^S(point a) = 0"
+       "statement": "under the flow laws, b_m^S(point a) = 0"
       }
      ]
     },
@@ -1292,7 +1300,7 @@
   },
   {
    "roadmap": "InterpolationAtRetainedPlaces",
-   "what": "Layers 1, 3, 4, 5 and 1.4(b), also in Parts II–V"
+   "what": "Layers 1, 3, 4, 5 and 1.21 (through 1.4(b)), also in Parts II–V"
   },
   {
    "roadmap": "VerticalFluxReductionPartII",
@@ -1313,24 +1321,24 @@
    "title": "The row-sum size of a matrix over a number field",
    "neededBy": [
     "1.1",
-    "1.1c"
+    "1.20"
    ],
-   "detail": "N(A) = max over σ : K → ℂ and rows of Σ_j |σ(A_ij)|, with N(AB) ≤ N(A)N(B), N(A + B) ≤ N(A) + N(B), N(xA) ≤ H(x)N(A), N(−A) = N(A), N(0) = 0, N(1) = 1, N((x)) = H(x). The filed text asks it as an addition to the sizes of algebraic numbers of the roadmap on linear forms in logarithms, which this brief forbids as a supplier; by the triage's fallback it is stated here as 1.1(c).",
+   "detail": "N(A) = max over σ : K → ℂ and rows of Σ_j |σ(A_ij)|, with N(AB) ≤ N(A)N(B), N(A + B) ≤ N(A) + N(B), N(xA) ≤ H(x)N(A), N(−A) = N(A), N(0) = 0, N(1) = 1, N((x)) = H(x). The filed text asks it as an addition to the sizes of algebraic numbers of the roadmap on linear forms in logarithms, which this brief forbids as a supplier; by the triage's fallback it is stated here in a section of its own, 1.20, at the end of Layer 1, which 1.1(c) recalls.",
    "needs": "A general row-sum size of matrices over a number field with its submultiplicative, subadditive and scalar laws.",
    "supplier": "RestrictionSpacesOfStations",
-   "section": "1.1(c)"
+   "section": "1.20"
   },
   {
    "slug": "coordinates-against-conjugates",
    "title": "Coordinates in a basis against conjugates, and the regular representation",
    "neededBy": [
     "1.4",
-    "1.4b"
+    "1.21"
    ],
-   "detail": "For every ℚ-basis ω of a number field: invertibility of Ω = (σ_i(ω_j)) and of Φ = (φ_i(ω_j)) for an ℝ-linear isomorphism φ, the two-sided comparison of coordinates and conjugates through ‖Ω‖_∞ and ‖Ω⁻¹‖_∞, the bound for coordinates of Ax, and the size and integrality of the regular representation. The filed text asks it as an addition after the row-sum size; stated here as 1.4(b) by the triage's fallback.",
+   "detail": "For every ℚ-basis ω of a number field: invertibility of Ω = (σ_i(ω_j)) and of Φ = (φ_i(ω_j)) for an ℝ-linear isomorphism φ, the two-sided comparison of coordinates and conjugates through ‖Ω‖_∞ and ‖Ω⁻¹‖_∞, the bound for coordinates of Ax, and the size and integrality of the regular representation. The filed text asks it as an addition after the row-sum size; stated here by the triage's fallback in a section of its own, 1.21, at the end of Layer 1, which 1.4(b) recalls.",
    "needs": "The comparison of coordinates in an arbitrary ℚ-basis with the sizes of the conjugates, with explicit constants, and the bounds on the regular representation.",
    "supplier": "RestrictionSpacesOfStations",
-   "section": "1.4(b)"
+   "section": "1.21"
   },
   {
    "slug": "torsion-lengths-type-bm",
