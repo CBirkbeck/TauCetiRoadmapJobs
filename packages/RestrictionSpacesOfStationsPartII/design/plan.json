@@ -439,6 +439,7 @@
      "prerequisites": [
       "target:1.1",
       "target:1.2",
+      "target:1.4",
       "target:2.7",
       "target:3.8",
       "roadmap:RestrictionSpacesOfStations §1.6",
@@ -481,9 +482,11 @@
       "where": "Rect/FlightPage.lean (Coherent, sepBill, ratioBill, FlightPage)"
      },
      "prerequisites": [
+      "target:1.1",
       "target:1.2",
       "target:1.6",
       "target:2.7",
+      "roadmap:RestrictionSpacesOfStations §1.6",
       "roadmap:PressureLawsAndTaggedPacketsPartIII Conventions"
      ],
      "api": [],
@@ -609,6 +612,7 @@
       "target:1.1",
       "target:1.2",
       "target:1.4",
+      "target:1.6",
       "target:2.7",
       "target:3.12",
       "roadmap:RestrictionSpacesOfStations §1.6",
@@ -650,6 +654,7 @@
       "target:1.1",
       "target:1.2",
       "target:1.4",
+      "target:1.6",
       "target:2.7",
       "target:3.8",
       "target:3.11",
@@ -728,6 +733,7 @@
      "prerequisites": [
       "target:1.1",
       "target:1.4",
+      "target:2.7",
       "target:3.8",
       "target:3.9",
       "target:3.10",
@@ -740,6 +746,7 @@
       "roadmap:RestrictionSpacesOfStations §5.18",
       "roadmap:RestrictionSpacesOfStations §5.19",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
      ],
      "api": [
@@ -824,7 +831,9 @@
       "where": "Rect/TensorLift.lean (TensorLift, .one, .mul, .prod); Rect/Gauges.lean (UniversalOrder, TensorUnit, intSquare, fromInt, HasOrder, spin, Gauges)"
      },
      "prerequisites": [
+      "target:1.1",
       "target:1.2",
+      "target:1.6",
       "target:2.7",
       "target:4.17",
       "roadmap:HyperfiniteLengthCategories §2.5",
@@ -919,6 +928,7 @@
       "target:1.1",
       "target:1.2",
       "target:1.4",
+      "target:1.6",
       "target:2.7",
       "target:3.12",
       "target:3.13",
