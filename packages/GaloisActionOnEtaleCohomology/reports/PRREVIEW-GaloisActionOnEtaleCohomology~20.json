@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisActionOnEtaleCohomology~20",
+  "head": "7eb372a633d6e33a6e278fa0b509cf0ff32ff17c",
+  "pr": 8864,
+  "folder": "GaloisActionOnEtaleCohomology",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 38 changed lines since 9b8bfb4. Checked the supplier addition §2.7 in full: statements (a) and (b) computed on Spec F_q, Spec F_{q^2}, mu_3 over F_2 and F_7, the pointless real conic and the real circle; all four Checks; routes against SchemeAndStackFoundations §§2.1, 2.5, 2.11, 2.15, 3.6 and the pinned Tau Ceti; milneLEC §14 pp. 98-99 read; duplication against main and open heads; consumer use in DivisorClassesOnSurfacesOverFiniteFieldsPartIII §5.1. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, all automatic checks passed. The rest of the seeded sample lies in untouched text and was not rechecked.",
+  "text": "f6179a53fbb22a4d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7eb372a633d6e33a6e278fa0b509cf0ff32ff17c",
+   "head": "64b87d62dda4fbe83a713d0ebea4b75b2a96f656",
+   "findings": 5,
+   "lines": 42,
+   "folders": [
+    "GaloisActionOnEtaleCohomology"
+   ],
+   "corrections": true
+  }
+ }
+}
