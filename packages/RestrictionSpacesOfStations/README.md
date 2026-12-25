@@ -62,7 +62,7 @@ Route (T1).
 - (a) log max(1, M) ≤ r exactly when 1 ≤ e^r and M ≤ e^r. For logHouse(xy): H(xy) ≤ H(x)H(y) (Mathlib `NumberField.house_mul_le`) and log⁺(uv) ≤ log⁺u + log⁺v for u, v ≥ 0, since max(1, uv) ≤ max(1, u)·max(1, v).
 - (b) log⁺ is monotone on [0, ∞) with log⁺(uv) ≤ log⁺u + log⁺v and log⁺(u + v) ≤ log⁺(2·max(u, v)) ≤ max(log⁺u, log⁺v) + log 2; apply these to the laws of 1.20. As log 2 ≤ 1, the sum law holds with the constant 1, where 1.20 gives log 2. Integrality by the ring operations on algebraic integers.
 
-*Needs:* §1.20; Mathlib `NumberField.house`, `NumberField.house_mul_le`, `Real.log`.
+*Needs:* §1.20; PressureLawsAndTaggedPackets Conventions; Mathlib `NumberField.house`, `NumberField.house_mul_le`, `Real.log`.
 
 Locators: OAI26lib RC/Square/RowHt.lean (logMax, logMax_nonneg, logMax_le, house, Integral, rowHt, house_nonneg, rowHt_nonneg, house_le, house_zero, house_one, house_mul, rowHt_le, rowHt_mul, rowHt_one, rowHt_zero, rowHt_neg, rowHt_add, rowHt_smul, and the closure lemmas of Integral); proved in the collection's Lean development. Comparison: M2 Definition 16.2 (p. 437) and M1 Definition 3.29 (pp. 50–51) take the cost n⁻¹ log⁺ max_τ ‖τ(M)‖_∞ of an integral matrix; rowHt has no factor 1/n (RestrictionSpacesOfStationsPartII divides by n) and no integrality.
 
@@ -84,7 +84,7 @@ For a matrix A over K, b ∈ K and r ∈ ℝ, say that *b clears A at r* (`Clear
 
 (b) If b clears A at r, then r ≥ 0 and b clears A at every s ≥ r. For α nonempty, commonPrice(A) ≤ r whenever one b clears every A_i at r. An integral A is cleared by 1 at rowHt(A), so rowPrice(A) ≤ rowHt(A). If a clears A at r and b clears B at s, then ab clears AB at r + s and A + B at r + s + 1, and b clears −B at s.
 
-(c) Let α be finite and nonempty. The set of r of (a) is nonempty and bounded below by 0; commonPrice(A) ≥ 0, and commonPrice(A) < r gives one b clearing every A_i at r (`exists_clears_of_commonPrice_lt`). Termwise, commonPrice(A + B) ≤ commonPrice(A) + commonPrice(B) + 1, commonPrice(−A) = commonPrice(A) and commonPrice(AB) ≤ commonPrice(A) + commonPrice(B) (`commonPrice_mul_le`). A constant family over any nonempty index type has commonPrice equal to the rowPrice of its member. rowPrice(0) = rowPrice(1) = 0, rowPrice(AB) ≤ rowPrice(A) + rowPrice(B), rowPrice(A + B) ≤ rowPrice(A) + rowPrice(B) + 1 and rowPrice(−A) = rowPrice(A).
+(c) Let α be finite and nonempty. The set of r of (a) is nonempty and bounded below by 0; commonPrice(A) ≥ 0, and commonPrice(A) < r gives one b clearing every A_i at r (`exists_clears_of_commonPrice_lt`). Termwise, commonPrice(A + B) ≤ commonPrice(A) + commonPrice(B) + 1, commonPrice(−A) = commonPrice(A) and commonPrice(AB) ≤ commonPrice(A) + commonPrice(B) (`commonPrice_mul_le`). Of these statements only the lower bound by 0 needs α nonempty: for α empty the set is all of ℝ, commonPrice(A) = 0, the condition on b is vacuous, and the termwise laws read 0 ≤ 1, 0 = 0 and 0 ≤ 0. A constant family over any nonempty index type has commonPrice equal to the rowPrice of its member. rowPrice(0) = rowPrice(1) = 0, rowPrice(AB) ≤ rowPrice(A) + rowPrice(B), rowPrice(A + B) ≤ rowPrice(A) + rowPrice(B) + 1 and rowPrice(−A) = rowPrice(A).
 
 Route (T1).
 - (b) logHouse(b) ≥ 0 gives r ≥ 0. (ab)(AB) = (aA)(bB) and 1.1 give the product. (ab)(A + B) = b(aA) + a(bB) has rowHt at most max(logHouse(b) + r, logHouse(a) + s) + 1 ≤ r + s + 1 by 1.1(b), and logHouse(ab) ≤ r + s.
@@ -98,7 +98,7 @@ Locators: OAI26lib RC/Square/RowPrice.lean (Clear, commonPrice, rowPrice, Clear.
 
 **Checks.**
 - *Integrality is needed for rowPrice ≤ rowHt.* Over ℚ, A = (1/2) has rowHt(A) = log⁺(1/2) = 0, but b clears A only if b ∈ ℤ ∖ {0} with b/2 ∈ ℤ, so |b| ≥ 2 and logHouse(b) ≥ log 2; b = 2 clears A at log 2, and rowPrice(A) = log 2 > rowHt(A).
-- *The empty family.* For α empty every r ∈ ℝ qualifies (the condition on b is vacuous), the set is not bounded below and commonPrice = 0 by Mathlib's convention (`Real.sInf_of_not_bddBelow`); this is why (c) asks α nonempty.
+- *The empty family.* For α empty every r ∈ ℝ qualifies (the condition on b is vacuous), the set is not bounded below and commonPrice = 0 by Mathlib's convention (`Real.sInf_of_not_bddBelow`); this is why the lower bound of (c) asks α nonempty.
 - *Prices of units.* rowPrice((1)) = 0 over every K, attained by b = 1.
 - *b ≠ 0 is needed.* Without it, b = 0 would clear every matrix at r = 0 (0 is an algebraic integer, logHouse(0) = 0 and rowHt(0) = 0), so every commonPrice of a nonempty family would be 0; with it, rowPrice((1/2)) = log 2 ≈ 0.6931 over ℚ, as in the first Check.
 - *Termwise products can be sharp.* Over ℚ, rowPrice((1/2)) = log 2 and rowPrice((1/4)) = log 4, since b clears (1/4) only if 4 divides b; so the product law of (c) holds with equality for (1/2)·(1/2).
@@ -167,7 +167,7 @@ A *station field* is a Galois number field. An *internal station field* k (Hyper
 
 Route (T1). Transfer (HyperfiniteLengthCategories §2.5) of 1.2(c), of 2 ≤ p, log 2 ≥ 1/2 (Mathlib `Real.log_two_gt_d9`), log x ≤ x (Mathlib `Real.log_le_self`), n_K ≥ 1 and |d_K| ≥ 1.
 
-*Needs:* §§1.2 and 1.4; HyperfiniteLengthCategories 2.4; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.7; Mathlib `Real.log_two_gt_d9`, `Real.log_le_self`.
+*Needs:* §§1.1, 1.2 and 1.4; HyperfiniteLengthCategories 2.4; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.7; Mathlib `Real.log_two_gt_d9`, `Real.log_le_self`.
 
 Locators: OAI26lib RC/Square/Fields.lean (StationField, NF, HPri, K, O, mat, Gal, arch, fin, scalar, home, ht, price, total, Full, price_nonneg, price_mul), RC/Square/HPrime.lean (hPrimes, HPrime, nat, num, log, num_two_le, log_bounds, log_pos) and RC/Square/Station.lean (kits, kitCost, dg, rd, Ram, dg_ge, rd_nonneg, cost_nonneg); proved in the collection's Lean development.
 
@@ -196,7 +196,7 @@ Route (T1).
 - (c) clip is monotone into [a, b] and fixes the points of a cell; telescoping; 1 − l/r ≤ log(r/l) ≤ r/l − 1; μ_s ≤ (t/l)(r − l) ≤ (t/a)(r − l).
 - (d) Transfer of the case split; a ≤ l ≤ r ≤ b ≤ 2a, so l and 1/l are moderate when a and 1/a are.
 
-*Needs:* HyperfiniteLengthCategories 2.4; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.7; HyperfiniteLengthCategoriesPartII 1.2; Mathlib `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_sub_one_of_pos`, `Nat.ceil`.
+*Needs:* PressureLawsAndTaggedPackets Conventions; HyperfiniteLengthCategories 2.4; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.7; HyperfiniteLengthCategoriesPartII 1.2; Mathlib `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_sub_one_of_pos`, `Nat.ceil`.
 
 Locators: OAI26lib RC/Square/Stamp.lean (Stamp, Stamp.m, HB, Slot, ell, mu, nu, m, Apart, Mod, Good, self, ell_lt, mu_pos, nu_pos, nu_bounds, self_bounds, self_pos, m_bounds) and RC/Lens/Cell.lean (Cell, clip, muOn, nuOn, clip_bounds, clip_fix, muOn_full, nuOn_full, muOn_add, nuOn_add, muOn_self, nuOn_self, muOn_nonneg, nuOn_nonneg, Cell.ratio, Cell.mu_le, abs_muOn, abs_nuOn, trim, trim_t, trim_le, Cell.trim_mu, Cell.trim_nu, Mod.trim); proved in the collection's Lean development. Comparison: M2 Definition 16.3 (p. 438) and M1 Definition 3.30 (p. 51) have μ = tλ and ν = t∫ s⁻¹ dlog s = t(1/a − 1/b) over the band, as here; they cap λ at a constant in [0.54, 0.58] where the library asks b ≤ 2a, and take nt integral where the library has ⌈nt⌉; self is the scale of their bound Ctν·log(2/λ).
 
@@ -279,7 +279,7 @@ The kits of ℚ and ℚ(i) with cost 0 (1.4); the stamp ((1, 2), t = 1) with ℓ
 
 ### Dependencies
 
-1.1 needs 1.20. 1.2 needs 1.1. 1.3 needs Mathlib only. 1.4 needs 1.21 and PressureLawsAndTaggedPackets §1.10. 1.5 needs 1.2, 1.4, HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6 and HyperfiniteLengthCategories 3.7. 1.6 needs HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategories 3.7 and HyperfiniteLengthCategoriesPartII 1.2. 1.7 needs 1.5, 1.6, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2 and HyperfiniteLengthCategoriesPartII 4.12. 1.20 needs Mathlib only. 1.21 needs 1.20.
+1.1 needs 1.20 and PressureLawsAndTaggedPackets Conventions. 1.2 needs 1.1. 1.3 needs Mathlib only. 1.4 needs 1.21 and PressureLawsAndTaggedPackets §1.10. 1.5 needs 1.1, 1.2, 1.4, HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6 and HyperfiniteLengthCategories 3.7. 1.6 needs PressureLawsAndTaggedPackets Conventions, HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategories 3.7 and HyperfiniteLengthCategoriesPartII 1.2. 1.7 needs 1.5, 1.6, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2 and HyperfiniteLengthCategoriesPartII 4.12. 1.20 needs Mathlib only. 1.21 needs 1.20.
 
 ## Layer 2: rolling actions and free bars
 
@@ -337,7 +337,7 @@ Route (T1).
 
 *Needs:* §2.8; HyperfiniteLengthCategoriesPartII 3.9; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.14; ClassicalArithmeticCompletion §§3.4 and 3.41; ClassicalArithmeticCompletion Layer 3 (its section on torsion lengths and modules of type (B^m) over a principal ideal domain).
 
-*The classical half.* With ρ_t multiplication by π^t (t ∈ ℕ) on a module of finite length over a principal ideal domain R with prime π, and dim the length, depth_M is t ↦ ℓ(M/π^tM) and the free bars of length B and mass m are the modules of type (B^m), M ≅ (R/π^B)^m; the increments of depth_M are the numbers of cyclic summands of order at least π^t, which the proof of Con25PID Theorem 5.7 (p. 16) counts as dimensions of π^(t−1)M/π^tM over R/(π); the first increment, depth_M(1), is the number of cyclic summands, an invariant of M by Con25PID Example 5.32 (p. 23). That classical statement, with its concavity, Nakayama and the criterion for type (B^m) at one time, is ClassicalArithmeticCompletion §3.68, which rests on the structure theorem ClassicalArithmeticCompletion §3.41 and the count of invariant factors of ClassicalArithmeticCompletion §3.4; (a)–(d) are the collection's form for an action with times in R_G, concavity coming from the midpoint inequality and a minimum of a legal map. The routes of (a)–(d) use none of these three sections, which serve this comparison and the Checks below.
+*The classical half.* With ρ_t multiplication by π^t (t ∈ ℕ) on a finitely generated module M killed by a power of π, over a principal ideal domain R with prime π, and dim the length, depth_M is t ↦ ℓ(M/π^tM) and the free bars of length B and mass m are the modules of type (B^m), M ≅ (R/π^B)^m; the increments of depth_M are the numbers of cyclic summands of order at least π^t, which the proof of Con25PID Theorem 5.7 (p. 16) counts as dimensions of π^(t−1)M/π^tM over R/(π); the first increment, depth_M(1), is the number of cyclic summands, an invariant of M by Con25PID Example 5.32 (p. 23). That classical statement, with its concavity, Nakayama and the criterion for type (B^m) at one time, is ClassicalArithmeticCompletion §3.68, which rests on the structure theorem ClassicalArithmeticCompletion §3.41 and the count of invariant factors of ClassicalArithmeticCompletion §3.4; (a)–(d) are the collection's form for an action with times in R_G, concavity coming from the midpoint inequality and a minimum of a legal map. The routes of (a)–(d) use none of these three sections, which serve this comparison and the Checks below.
 
 Locators: OAI26lib RC/HX/Bar.lean (Sub.depth, Sub.depth_ker, Sub.Free, Free, mass_nonneg, kill, inf_ker, roll, dim_rollIm, inf_rollIm, leak_rollIm) and RC/HX/BarDepth.lean (exists_min, depth_mono, depth_mono_time, depth_nonneg, depth_le, depth_zero, depth_roll, half, depth_concave, depth_ratio, depth_image_le, eq_bot_of_full_roll, le_of_full_roll, free_of_interval, roll_chord, free_of_lower, free_of_one, free_of_ker); proved in the collection's Lean development. Comparison: M1 Definition 3.29 (pp. 50–51) and M2 §7.5.5 (p. 160), where lengths scale by the width of a bar under reduction and splitting a bar at an interior point yields a short exact sequence whose subobject is the later part; here the later part is ρ_t(U).
 
@@ -346,7 +346,7 @@ Locators: OAI26lib RC/HX/Bar.lean (Sub.depth, Sub.depth_ker, Sub.Free, Free, mas
 **Checks.**
 - *A computed free bar.* X = (ℤ/p³)² with ρ_t = p^t (t ∈ ℕ): dim ρ_t(X) = 2(3 − t) for 0 ≤ t ≤ 3, so X is free of length 3 and mass 2, and depth(1) = ℓ(X[p]) = 2 = min(1, 3)·2.
 - *ρ_B(U) = 0 is needed in the criteria.* M = ℤ/p ⊕ ℤ/p⁵ has ℓ(M) = 6 = 3·2 and ℓ(pM) = ℓ(ℤ/p⁴) = 4 ≥ (3 − 1)·2, so the one-time inequality holds at s = 1, yet M is not of type (3²): p³M ≠ 0.
-- *Nakayama needs ρ_B(U) = 0.* The divisible module ℚ_p/ℤ_p has p·M = M ≠ 0 and no B with p^B M = 0.
+- *Nakayama needs ρ_B(U) = 0.* Over ℤ with ρ_t multiplication by p^t (t ∈ ℕ) and dim the length, M = ℤ/q for a prime q ≠ p has length 1 and p·M = M ≠ 0, so M ≤ ρ_s(M) for every s > 0, yet M ≠ 0 and no B has p^B M = 0. The same module shows why the classical half asks M killed by a power of π: here depth_M(1) = ℓ(M/pM) = 0, while M has one cyclic summand.
 - *Concavity in the classical model.* For ℤ/p ⊕ ℤ/p³, depth(t) for t = 0, 1, 2, 3, 4 is 0, 2, 3, 4, 4, with increments 2, 1, 1, 0, nonincreasing.
 
 ### 2.10 Exactness of free bars

@@ -41,7 +41,7 @@ open NumberField
 /-- The row-sum size `N(A)` of a matrix `A` over a number field `K` (README §1.20): the largest,
 over the embeddings `σ : K →+* ℂ` and the rows `i`, of the row sums `Σ_j ‖σ (A i j)‖`, and `0` when
 there is no row; it is the largest `ℓ^∞` operator norm of the complex matrices `σ(A)`
-(Mathlib `Matrix.linfty_opNNNorm_def`). -/
+(Mathlib `Matrix.linfty_opNorm_def`). -/
 noncomputable def rowSumSize {K : Type*} [Field K] [NumberField K] {m n : Type*} [Fintype m]
     [Fintype n] (A : Matrix m n K) : NNReal :=
   Finset.univ.sup fun p : (K →+* ℂ) × m => ∑ j, ‖p.1 (A p.2 j)‖₊
