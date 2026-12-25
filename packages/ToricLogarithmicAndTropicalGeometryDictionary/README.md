@@ -19,16 +19,16 @@ wedge product and integral, weight functions and the essential skeleton.
 
 Among the facts stated with the definitions:
 
-- If `(Σ, β)` is a stacky fan with N a lattice and `coker β` finite, then over every ring R the
-  toric stack `[X(Σ, R)/G_β]`, with `G_β = D(coker β^*)`, contains the torus `T_N` as a dense open
-  substack acting on it. For `β = id` it is `X(Σ, R)`, and for the proper faces of the orthant of
-  `ℤ^(n+1)` with β the quotient by `(1, …, 1)` it is `ℙⁿ_R`.
+- If `(Σ, β)` is a stacky fan with Σ nonempty, N a lattice and `coker β` finite, then over every
+  ring R the toric stack `[X(Σ, R)/G_β]`, with `G_β = D(coker β^*)`, contains the torus `T_N` as a
+  dense open substack acting on it. For `β = id` it is `X(Σ, R)`, and for the proper faces of the
+  orthant of `ℤ^(n+1)` with β the quotient by `(1, …, 1)` it is `ℙⁿ_R`.
 - For every fan Σ of rational cones, lineality allowed, and every ring R, the monoid ring `R[Σ]`
-  embeds into the product of the monoid algebras `R[σ ∩ M]` of its maximal cones. If moreover the
-  support of Σ is convex and φ is a strictly convex integral piecewise linear function on Σ, the
-  monoid algebra over a field k of the lattice points on or above the graph of φ, modulo the
-  monomial `q = z^(0,1)`, is `k[Σ]`: the central fibre of the local model of a toric degeneration
-  is the fan ring.
+  embeds into the product of the monoid algebras `R[σ ∩ M]` of its maximal cones. If moreover Σ
+  is nonempty, its support is convex and φ is a strictly convex integral piecewise linear function
+  on Σ, the monoid algebra over a field k of the lattice points on or above the graph of φ, modulo
+  the monomial `q = z^(0,1)`, is `k[Σ]`: the central fibre of the local model of a toric
+  degeneration is the fan ring.
 - For a superform α on an open subset of `ℝ^r`, the supercurrent of `d′α` is `d′` of the
   supercurrent of α, with the sign `(dT)(η) = (−1)^(deg T + 1) T(dη)`.
 - For a smooth proper variety X over `k((t))`, `char k = 0`, and a nonzero pluricanonical form ω,
@@ -131,8 +131,12 @@ stacks. Such morphisms are the toric morphisms (Geraschenko–Satriano, Definiti
 stacks need not be separated and may have stabilizers that are not finite, and smoothness of Σ is
 a separate hypothesis.
 
-- In the strict case the quotient `[T_L/G_β]` is the torus `T_N`. It is a dense open substack of
-  `X_(Σ,β)`, and the action of `T_L` on `X(Σ, R)` descends to an action of `T_N` on `X_(Σ,β)`.
+- In the strict case the quotient `[T_L/G_β]` is the torus `T_N`, and the action of `T_L` on
+  `X(Σ, R)` descends to an action of `T_N` on `X_(Σ,β)`. If Σ is nonempty, `T_N` is a dense open
+  substack of `X_(Σ,β)`. Route: Σ then contains the zero cone (`TauCeti.Toric.Fan.bot_mem`), whose
+  chart `T_L` is open in `X(Σ, R)`; on a chart `Spec R[σ^∨ ∩ L^*]` it is the locus where a monomial
+  `χ^m` with m interior to `σ^∨` is invertible, and a monomial is a nonzerodivisor, so it lies in
+  no minimal prime and `T_L` is dense in the chart.
 - Identities and composites of morphisms of stacky fans give identities and composites of toric
   morphisms.
 - Formation of `X_(Σ,β)` commutes with every base change `R → R′`.
@@ -157,10 +161,13 @@ a separate hypothesis.
   `H⁰ = 0` and `H¹ = ℤ/2`. The image of `L^*` in `H¹` is zero. So `G_β = μ₂` acts trivially, and
   the toric stack is `𝔸¹ × Bμ₂`, with generic stabilizer `μ₂`. The torsion of N is invisible to
   Σ, and a definition that only used the image of β in `N/N_tors` would give `𝔸¹` instead.
+- The empty fan on `L = N = ℤ`, `β = id`, over `R = ℤ`: `X(Σ, ℤ)` is empty (WeilConjectures §6.2),
+  so `X_(Σ,β)` is empty while `T_N = Spec ℤ[t, t⁻¹]` is not, and the torus is no substack of it.
+  The zero cone alone gives `X_(Σ,β) = T_N`. The dense torus needs Σ nonempty.
 
 *Needs:* ConeComplexesAndSubdivisions Layer 2 (its section on stacky fans); WeilConjectures §6.2;
 GroupSchemesOverABase §§1.1 and 1.4; SchemeAndStackFoundations §1.21; Tau Ceti `TauCeti.Toric.Fan`,
-`TauCeti.Toric.FanHom`.
+`TauCeti.Toric.FanHom`, `TauCeti.Toric.Fan.bot_mem`.
 
 ### 1.2 Toric Frobenius morphisms
 
@@ -319,9 +326,10 @@ smooth fan Σ. Split `N = N′ ⊕ N″` with the rays of Σ spanning `N′_ℚ`
 `β(e_ρ) = u_ρ` (the primitive generator) on `ℤ^(Σ(1))`, the identity on `L″ = N″`. Then A is
 `ℤ^(Σ(1))` modulo the image of `N′^*`, the Laurent variables have degree 0, and the toric stack is
 `X(Σ, R)` (1.3, Checks, applied to the factor `N′`). Over a field, A is the class group of `X(Σ)`,
-which is its Picard group for smooth Σ (Cox, §1, diagram (1)). Without torus factor (`N″ = 0`) this is Cox's homogeneous coordinate ring with
-`B = (x^(σ̂) : σ maximal)` (Cox, §1, Proposition 1.1 and Theorem 2.1, over ℂ with the rays spanning
-`N_ℝ`). The ideal `J_Σ` of WeightedBlowUps §7.1 and of 1.3 is the case of those fans.
+which is its Picard group for smooth Σ (Cox, §1, diagram (1)). Without torus factor (`N″ = 0`)
+this is Cox's homogeneous coordinate ring with `B = (x^(σ̂) : σ maximal)` (Cox, §1,
+Proposition 1.1 and Theorem 2.1, over ℂ with the rays spanning `N_ℝ`). The ideal `J_Σ` of
+WeightedBlowUps §7.1 and of 1.3 is the case of those fans.
 
 For an A-graded S-module M, its sheafification `M̃` is the restriction to the open substack
 `X_(Σ̂,β)` of the quasi-coherent sheaf on `[Spec S/D(A)]` that corresponds to M under the equivalence
@@ -606,8 +614,15 @@ tropical manifold.
   `Suggested.lean` uses: the function agrees on each cone with an additive map to ℤ, and for each
   maximal cone σ it exceeds every additive map agreeing with it on σ at the lattice points of the
   support outside σ. The additive form holds in this form for every finite family of convex cones
-  any two of which meet in a face of each and whose support is convex, by the same route; a maximal
-  cone then spans the span of the support, so the additive map of σ is unique there.
+  any two of which meet in a face of each and whose support is convex, by the same route. When the
+  cones are moreover rational polyhedral, each generated by the images of finitely many lattice
+  points (as the cones of `Σ_v` are), a maximal cone σ spans the span of the support, and the
+  additive map agreeing with the function on σ is unique on the lattice points whose images lie in
+  that span. Route: the cones of full dimension in that span cover the support, since the others
+  are closed and nowhere dense there and the support is the closure of its relative interior; a
+  cone covered by finitely many of its faces is one of them, so σ is of full dimension; and such a
+  lattice point m is the difference of the lattice points `m + k·m₀` and `k·m₀` of σ, for `m₀` the
+  sum of the generators of σ and k large.
 
 **Checks.**
 
@@ -623,6 +638,13 @@ tropical manifold.
   the defining inequalities add.
 - For a reflexive polytope `Ξ` with B as in 3.2, the piecewise linear function on the face fan
   equal to 1 at every vertex of Ξ gives a strictly convex section (GS I, Example 1.53).
+- The uniqueness on lattice points needs rational polyhedral cones. In `ℝ²` with the lattice `ℤ²`,
+  the cone `{y > 0} ∪ {0}` and the rays of `e₁` and `−e₁` meet pairwise in the face 0, and their
+  support is the closed upper half-plane; the ray of `e₁` is maximal but spans a line, and an
+  additive map agreeing with a given one on it is free at `(0, 1)`. For the lattice map
+  `ℤ → ℝ²`, `1 ↦ e₁`, the closed cones spanned by `e₁ + e₂` and `−e₁ + e₂`, by `e₁` and `e₁ + e₂`,
+  and by `−e₁` and `−e₁ + e₂` have the same support; the first is maximal and spans the plane but
+  contains only the lattice point 0, so every additive map agrees with the function on it.
 
 *Needs:* 3.2; ConeComplexesAndSubdivisions §§4.1 and 7.3; ScatteringDiagrams §1.5; Mathlib `ConvexOn`.
 
@@ -742,9 +764,8 @@ ScatteringDiagrams §1.5. §3.5 needs 3.3; §3.6 needs 3.3 and 3.5, and 3.2 for 
 ## Layer 4: Maximally degenerate Calabi–Yau spaces and their smoothings
 
 Throughout this layer k is a field, `(B, P)` is an integral tropical manifold, and for a cell τ and
-a vertex `v ∈ τ`, `τ^(−1)Σ_v = {K + Λ_(τ,ℝ) : K a cone of Σ_v of a maximal cell containing τ}` is
-the localized fan, where the cones K are those of the cells containing τ. It is a fan of convex
-cones that need not be strictly convex.
+a vertex `v ∈ τ`, `τ^(−1)Σ_v = {K + Λ_(τ,ℝ) : K the cone of Σ_v of a cell containing τ}` is the
+localized fan. It is a fan of convex cones that need not be strictly convex.
 `V(τ) = Spec k[τ^(−1)Σ_v]` (3.1) depends on v only up to unique isomorphism, through parallel
 transport through the maximal cells containing τ (GS-F, Construction 1.17). For `ω ⊆ τ` there is an
 open embedding `V(τ) → V(ω)`.
@@ -1494,8 +1515,10 @@ projection formula `g_*((f^⋆γ)|_K) = g_*[K] ∧ p^*γ` on compact polyhedral 
 refinement `f = p ∘ g` with finite fibres (Mihatsch, Proposition 2.38 and Definition 2.41). They form
 a trigraded sheaf of algebras containing the smooth superforms, with derivatives `d′`, `d″`,
 polyhedral derivatives `d′_P`, `d″_P` and boundary derivatives `∂′ = d′_P − d′`, `∂″ = d″_P − d″`
-(Mihatsch, Definition 2.41 (3)). Gubler–Künnemann's δ-preforms (Definition 2.9) are δ-forms in this
-sense (Mihatsch, §1.2). The papers' Euclidean case is the tropical space `ℝ^r` with its standard
+(Mihatsch, Definition 2.41 (3)). Gubler–Künnemann's δ-preforms (Definition 2.9) are δ-forms on `ℝ^r`
+in this sense: they are polyhedral currents whose derivatives are their polyhedral derivatives
+(Gubler–Künnemann, Proposition 2.18), hence polyhedral, so they are balanced (Mihatsch,
+Proposition 2.32). The papers' Euclidean case is the tropical space `ℝ^r` with its standard
 weight and affine functions.
 
 - `f^⋆` commutes with `d′`, `d″`, `d′_P` and `d″_P` (Mihatsch, Proposition 2.39).
@@ -1576,11 +1599,14 @@ two properties. First, `ω_Σ = ω_(Σ′)|_Σ` for `Σ ⊆ Σ′`. Second, ever
 toric coordinates f on U and a δ-form γ on `ℝ^r` with `ω_Σ = t_f^⋆(γ)|_Σ` for every `Σ ⊆ U`
 (Mihatsch, Definition 4.2). They form a trigraded sheaf of algebras `B_X` with `d′`, `d″` and
 wedge product computed in charts (7.4, 7.5). It contains the smooth forms of Chambert-Loir–Ducros
-(Gubler, *Forms and currents*, §§4–5 for analytifications of
-varieties and §7 for analytic spaces), and its tridegree `(p, q, 0)` part is the sheaf of piecewise smooth
-forms (Mihatsch, Proposition 4.7). For the analytification of an algebraic variety (TropicalAndBerkovichArithmetic
-§0.22), Gubler–Künnemann construct δ-forms from tropical charts (Definitions 4.4 and 4.13). These
-are δ-forms in this sense (Mihatsch, §1.2).
+(Gubler, *Forms and currents*, §§4–5 for analytifications of varieties and §7 for analytic
+spaces), and its tridegree `(p, q, 0)` part is the sheaf of piecewise smooth forms (Mihatsch,
+Proposition 4.7). For the analytification of an algebraic variety over an
+algebraically closed, non-trivially valued field (TropicalAndBerkovichArithmetic §0.22),
+Gubler–Künnemann construct δ-forms from tropical charts (Definitions 4.4 and 4.13). Mihatsch
+mentions, without formal proof, an injective map from their sheaf of δ-forms to `B_X` under these
+hypotheses, sending the δ-form of a δ-preform γ on a tropical chart f to `t_f^⋆(γ)` (Mihatsch, §1.3
+and §4.2).
 
 - Pullback along morphisms of pure-dimensional analytic spaces (Mihatsch, Theorem 4.5), compatible
   with `d′`, `d″` and the wedge product.
@@ -1644,12 +1670,13 @@ Corollary 4.9 and §4; Gubler–Künnemann, Proposition 5.9).
 
 ### 8.3 Weight functions and Kontsevich–Soibelman skeleta
 
-Let R be a complete discrete valuation ring with fraction field K and residue field k, X a connected
-smooth separated K-scheme of dimension n, and ω a nonzero rational m-pluricanonical form on X (a
-rational section of `ω_(X/K)^⊗m`). Let x be a divisorial point of `X^an` (NormalizedLinksAndModelFunctions
-§3.1), associated to a regular R-model 𝒳 of X (NormalizedLinksAndModelFunctions §2.4) and an
-irreducible component E of `𝒳_k` of multiplicity `N_E`. Define `μ_E` as the order along E of ω,
-viewed as a rational section of `(ω_(𝒳/R)(𝒳_(k,red) − 𝒳_k))^⊗m`, and the *weight* `wt_ω(x) = μ_E/N_E`.
+Let R be a complete discrete valuation ring with fraction field K and residue field k. Let X be a
+smooth, separated and connected K-scheme, n-dimensional, and ω a rational section, not zero, of
+`ω_(X/K)^⊗m` (a rational m-pluricanonical form). For a divisorial point x of `X^an`
+(NormalizedLinksAndModelFunctions §3.1), fix a regular R-model 𝒳 of X
+(NormalizedLinksAndModelFunctions §2.4) and a component E of its special fibre `𝒳_k`, of
+multiplicity `N_E`, that define x. Define `μ_E` as the order along E of ω, viewed as a rational
+section of `(ω_(𝒳/R)(𝒳_(k,red) − 𝒳_k))^⊗m`, and the *weight* `wt_ω(x) = μ_E/N_E`.
 It does not depend on the model (Mustaţă–Nicaise, Proposition 4.2.4, in their normalisation). In
 Mustaţă–Nicaise's normalisation (4.2.3), `μ_E^MN − m` is the multiplicity of E in the divisor of ω
 as a section of `ω_(𝒳/R)^⊗m`. Since viewing a section of L as one of `L(D)` adds D, and
@@ -1663,7 +1690,9 @@ onto the skeleton `Sk(𝒳)` of NormalizedLinksAndModelFunctions §5.4 (Mustaţ�
 (4.4.4) and Proposition 4.4.5). On `Sk(𝒳)` it is `wt_ω(x) = v_x(div_𝒳(ω) + m(𝒳_k)_red) − m`, which
 is affine on faces. The *weight of X* is `wt_ω(X) = inf{wt_ω(x) : x divisorial}`. The
 *Kontsevich–Soibelman skeleton* `Sk(X, ω)` is the closure of the ω-essential divisorial points, those
-where `wt_ω(x) = wt_ω(X)` (Mustaţă–Nicaise, (4.5.1)). For X proper and ω regular with a proper
+where `wt_ω(x) = wt_ω(X)`, taken in the set of birational points of `X^an` (the points over the
+generic point of X, Mustaţă–Nicaise (2.1.2)) with the topology induced from `X^an`
+(Mustaţă–Nicaise, (4.5.1)). For X proper and ω regular with a proper
 sncd-model, it is the locus in `X^an` where `wt_ω` attains its minimum, a nonempty compact union of
 open faces of `Sk(𝒳)` (Mustaţă–Nicaise, Theorem 4.5.5).
 
@@ -1842,7 +1871,8 @@ asymptotic to Reeb orbits, which are not the punctured log maps of Layer 6.
 ### From Tau Ceti
 
 - `TauCeti.Toric.Fan`, `TauCeti.Toric.FanHom`: fans and their morphisms, with strongly convex cones
-  (1.1, 3.1, 3.2).
+  (1.1, 3.1, 3.2). The structure admits the empty fan.
+- `TauCeti.Toric.Fan.bot_mem`: a fan with a cone contains the zero cone (1.1).
 - `TauCeti.Toric.Fan.nsmulHom`, `TauCeti.Toric.Fan.nsmulHom_one`, `TauCeti.Toric.Fan.nsmulHom_mul`:
   the power endomorphisms of a fan and their identity and composition laws (1.2).
 - `TauCeti.Toric.IsNonface`, `TauCeti.Toric.stanleyReisnerIdeal`: the nonfaces of a facet
@@ -1869,9 +1899,11 @@ asymptotic to Reeb orbits, which are not the punctured log maps of Layer 6.
   Definition 3.2). Used here: that they form a category whose first components are fan morphisms
   (`TauCeti.Toric.FanHom`); that `coker β` is finite exactly when `β^*` is injective (their Remark
   2.3), which makes `G_β = D(coker β^*)` in the strict case of 1.1; that multiplication by `ℓ ≥ 1`
-  is an endomorphism carrying every cone onto itself (1.2); and that for β injective with finite
-  cokernel onto a lattice the subgroups `β(L) ∩ span τ` form a lattice alteration of the complex of
-  `β_ℝ(Σ)` (1.3).
+  is an endomorphism carrying every cone onto itself (1.2); and the non-strict stacky fans
+  `(Σ̂, β)` of 1.3. The unit also states that for β injective with finite cokernel onto a lattice
+  the subgroups `β(L) ∩ span τ` form a lattice alteration of the complex of `β_ℝ(Σ)`; 1.3 does not
+  use it, its alteration by the subgroups `N_τ` being proved there from the linear independence of
+  the `b_i`.
 
 ### From TauCetiRoadmap.WeilConjectures
 

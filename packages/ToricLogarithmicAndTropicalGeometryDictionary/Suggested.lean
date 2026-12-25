@@ -25,9 +25,9 @@ Stated here:
 
 Headline facts of the roadmap that are not statable at the pins, with what each lacks:
 
-* Layer 1 (1.1, 1.3): the toric stack `[X(Σ, R)/G_β]` of a strict stacky fan contains the torus
-  `T_N` as a dense open substack acting on it; a toric Deligne–Mumford stack has the simplicial
-  toric scheme of its fan as coarse moduli space over every ring. Tau Ceti has diagonalizable
+* Layer 1 (1.1, 1.3): the toric stack `[X(Σ, R)/G_β]` of a strict stacky fan with nonempty fan
+  contains the torus `T_N` as a dense open substack acting on it; a toric Deligne–Mumford stack
+  has the simplicial toric scheme of its fan as coarse moduli space over every ring. Tau Ceti has diagonalizable
   group schemes and quotient stacks of internal group actions on a site, but the pins have no open
   or dense substacks of a stack, no algebraic or Deligne–Mumford stacks and no coarse moduli
   spaces.
@@ -37,7 +37,8 @@ Headline facts of the roadmap that are not statable at the pins, with what each 
   graded modules over toric schemes.
 * Layers 3–4 (3.3, 3.6, 4.1–4.3): the monodromy invariants and monodromy polytopes of an integral
   tropical manifold, open gluing data and the space `X₀(B, P, s)`. Tau Ceti's integral affine
-  manifolds have no polyhedral decomposition with fan structures and no discriminant locus.
+  manifolds (charted spaces for `TauCeti.Toric.integralAffineGroupoid`) have no polyhedral
+  decomposition with fan structures and no discriminant locus.
 * Layers 5–6: every pre-stable punctured map is the pull-back of a basic one. Tau Ceti has prelog
   structures on rings, but no log structures on schemes or stacks, no log curves and no tropical
   types of log maps.
