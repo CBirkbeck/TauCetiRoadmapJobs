@@ -25,7 +25,9 @@ Fix a smooth projective geometrically connected curve `B` over a finite field `k
   `ℓ ≠ p`, the `ℓ`-primary part of `H²(Y, 𝔾_m)` is finite;
 * the minimal finiteness statement (README 5.2): given the strong property for all smooth projective
   schemes of dimension at most two over finite fields of characteristic `p`, every abelian variety
-  over `K` with a Jacobian witness has a finite `ℓ`-primary part of `Ш(A/K)` for some prime `ℓ ≠ p`,
+  `A` over `K` with a Jacobian witness `(C, A, n)` (README 3.5(b)), where `C` is a smooth projective
+  geometrically connected curve over `K` with a `K`-point and `n ≠ 0`, has a finite `ℓ`-primary part
+  of `Ш(A/K)` for some prime `ℓ ≠ p`,
   and given Jacobian retracts over the function fields of the bases, the minimal finiteness
   statement holds at `p`.
 

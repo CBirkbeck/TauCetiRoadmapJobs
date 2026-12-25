@@ -28,7 +28,7 @@ with a section, and lifts classes of `Ш` to the cohomology of that sheaf. The h
   every prime `ℓ ≠ p`. If an abelian variety `A` over `K` is, up to a nonzero integer `n`, a retract of
   the Picard groups of the base changes of a curve over `K` with a `K`-point, compatibly with field
   endomorphisms (a Jacobian witness), then some prime `ℓ ≠ p` has `Ш(A/K)[ℓ^∞]` finite; so if every
-  abelian variety over `K` has a Jacobian witness, as the Jacobian retracts of
+  abelian variety over `K` has a Jacobian witness with `n ≠ 0`, as the Jacobian retracts of
   DivisorClassesOnSurfacesOverFiniteFieldsPartII assert, every one has a finite `ℓ`-primary part of `Ш`
   at some `ℓ ≠ p`.
 
@@ -167,7 +167,9 @@ Let `S` be locally noetherian, `A` a commutative group scheme over `S` and `s : 
 Define the sheaf `A_s` on `X_ét` whose sections over an étale `U → X` are the `S`-morphisms `U → A`
 (through `s`), added by the group law; it is a sheaf because representable functors are sheaves for the
 étale topology (Tau Ceti `AlgebraicGeometry.Scheme.restrictSmallEtale` of the representable sheaf).
-For `A` over a field `K` and `s` the identity we write `A_K`. For `A` over `K`, let
+For `A` over a field `K` and `s` the identity we write `A_K`; for a field `L` with a ring map `K → L` and
+`s : Spec L → Spec K` the induced morphism we write `A_L` (it is the sheaf of the base change of `A` to
+`L`). For `A` over `K`, let
 `res_v : H¹(Spec K, A_K) → H¹(Spec K_v, A_(K_v))` be pullback along `Spec loc_v` composed with the map
 `A_K → A_(K_v)` over `Spec loc_v` of (c), and define `Ш(A/K) = ⋂_v ker res_v`.
 
@@ -546,7 +548,8 @@ Let `f : S → T` be quasi-compact and quasi-separated, `F` a sheaf on `S_ét`, 
 change of `f`. Prove:
 
 - (a) the stalk of `u` at `x̄` is the map `G_x̄ → H⁰(S_x̄, F|S_x̄)` obtained by pulling `u` back to the
-  strict localisation and taking sections (3.1(c) with `q = 0`);
+  strict localisation and taking sections (3.1(c) with `q = 0`); call this map the strict test of `u`
+  at `x̄`;
 - (b) if `u = w ∘ d` with `d : G → P` and `w : P → f_*F` an isomorphism, and the stalk map of (a) is onto
   (bijective) at `x̄`, then `d` is onto (bijective) on stalks at `x̄`;
 - (c) if the stalk map of (a) is bijective at every geometric point of `T`, `u` is an isomorphism.
@@ -623,8 +626,11 @@ Route. (a) `Spec O^sh_(S,x̄)` is strictly local, so `H¹(Spec O^sh, 𝔾_m) = 0
 `CommRingCat.isZero_rightDerived_sheafSections_localClosedPoint_succ`) and `edge_(f′)` is bijective by
 3.2(b) and 3.2(d); by 3.2(b) the stalk of `R(f)` at `x̄` is that of `R(f′)` at the closed point, which is
 `H⁰(Spec O^sh, R(f′))` (Tau Ceti `CommRingCat.localClosedPointSheafFiberIso`); endomorphisms act through
-`res` (3.2(a)). (c) The strict localisation of `Spec k` at the geometric point given by an algebraic
-closure is `Spec k^s`; (a) and the witness at `K′ = k^s` give `Gal(k^s/k)`-equivariant maps between the
+`res` (3.2(a)). Pointedness enters this route only through 3.2(b) and 3.2(d): the isomorphism of (a)
+exists for every quasi-compact quasi-separated `f`, since 3.1(c) with `q = 1`, and 3.1(d) for the base
+change `Y → X` of the strict localisation, give the stalk of `R(f)` at `x̄` as `H¹(Y, 𝔾_m) = Pic Y`,
+compatibly with `γ` and `j`. (c) The strict localisation of `Spec k` at the geometric point given by an
+algebraic closure is `Spec k^s`; (a) and the witness at `K′ = k^s` give `Gal(k^s/k)`-equivariant maps between the
 stalks `A(k^s)` (1.2(a)) and `Pic C_(k^s)` with composite `n`, and equivariant maps of stalks are maps of
 sheaves on `Spec k` (SchemeAndStackFoundations §2.15, `etale_galois_comparison`). (c) uses the witness
 only at `K′ = k^s` and for automorphisms of `k^s` over `k`; the definition keeps the quantification over
@@ -891,7 +897,7 @@ theorem. Against this roadmap:
 - (vii) a Jacobian witness (3.5(b)) asks for retracts over every field over `K`, and JR is stated for
   every infinite field; the manuscript works over a global function field.
 
-*Needs:* §§3.5, 4.2, 5.1 and 5.2.
+*Needs:* §§2.1, 3.2, 3.5, 4.1, 4.2, 5.1 and 5.2.
 
 ### Examples
 
@@ -903,7 +909,7 @@ theorem. Against this roadmap:
 EtaleCohomologyFoundations §F.3, GaloisActionOnEtaleCohomology §2.7 (the Frobenius fibre sequence) and
 MotivesAndAlgebraicCycles §7.28 (finite `ℓ`-primary Brauer groups from arithmetic surjectivity). 5.2 uses 1.1, 1.3, 3.5, 4.2, 5.1,
 DivisorClassesOnSurfacesOverFiniteFields §5.1 and TwistedBundlesAndHermitianPencils §4.2.
-5.3 uses 3.5, 4.2, 5.1 and 5.2.
+5.3 uses 2.1, 3.2, 3.5, 4.1, 4.2, 5.1 and 5.2.
 
 ## Downstream consumers
 
@@ -919,8 +925,9 @@ morphisms inducing isomorphisms of strict localisations, the relative Picard she
 the strict test, pointed regular fibred surfaces and retracts through the relative Picard sheaf over a
 field (Layer 3), the `ℓ`-primary lift and the `ℓ`-primary implication for fibred surfaces (Layer 4),
 finiteness of `ℓ`-primary Brauer groups of surfaces from the strong property and the minimal finiteness
-statement given Strong(p) and JR (Layer 5). 3.1–3.3 are general étale-cohomological facts,
-stated for every scheme.
+statement given Strong(p) and JR (Layer 5). 3.1–3.3 are general étale-cohomological facts about
+schemes, under the hypotheses each states (local noetherianity, quasi-compactness and quasi-separation
+among them); bases enter them only as particular cases.
 
 Seven general statements on the routes above belong to the subjects of their suppliers and are sections
 of those roadmaps: SchemeAndStackFoundations §2.26 (the split low-degree Leray sequence), §2.27 (cohomology
