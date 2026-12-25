@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~178",
+  "head": "02752b86c0ff761407bceb663bdef3541fde2a6f",
+  "pr": 7690,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since adf8bb9: both edits lie in 4.26 (clause (a) restricted to exponents at least one, recomputed on k[x,y]_(x,y) and a DVR; exists_stalkIdeal_eq_span opened at the Tau Ceti pin in its namespace). Title and description read against the head: one small correction (two more pull requests append the same ids). Dependency check 0 problems, section check 0 findings, no supplier gap, no fingerprint change, Suggested.lean elaborates with sorry as the only warning. None of the seeded sample lies in the changed passages.",
+  "text": "d9f902afccb53447",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "02752b86c0ff761407bceb663bdef3541fde2a6f",
+   "head": "02752b86c0ff761407bceb663bdef3541fde2a6f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "42f497152fc01337",
+   "to": "d9f902afccb53447"
+  }
+ }
+}
