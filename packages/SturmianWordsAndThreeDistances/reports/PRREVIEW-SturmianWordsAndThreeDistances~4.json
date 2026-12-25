@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SturmianWordsAndThreeDistances~4",
+  "head": "21e42aa37aa83b5287af1f6749ede0b133975637",
+  "pr": 2959,
+  "folder": "SturmianWordsAndThreeDistances",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 56 changed lines since 634540c: the five added README passages (credit of outside Lean developments) and core = true; 11 outside declarations opened in 4 repositories with their hypotheses, licences and the 4 commits of the description; the letter-shift reduction for 2.1 and the intercept reduction for 4.2 recomputed; scope check made in full (the previous report had no Scope line); previous C01 and C02 not repaired and carried; Suggested.lean elaborates with three sorry warnings; dependency check 0 problems, section check 0 findings, automatic checks all passed; no change outside the folder.",
+  "text": "6d13731ccb441ec1",
+  "supplier_gaps": "add"
+ }
+}
