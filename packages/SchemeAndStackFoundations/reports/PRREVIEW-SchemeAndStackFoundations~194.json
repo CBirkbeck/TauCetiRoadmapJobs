@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~194",
+  "head": "b23250b0e150edef42719cf445460972d5d912d0",
+  "pr": 8113,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 6 changed lines since 0f6964b: the new comparison sentence of §5.14 recomputed against Mayeux-Richarz-Romagny Definition 2.1 on a regular pair and on the second Check's data (they agree, resp. differ, as stated); the new References entry checked against arXiv v4; previous C02 and C03 repaired, C01, N01, N02 carried; title and description checked against the head for this folder; dependency check 0 problems, section check 0 findings, no supplier gap, elaboration exit 0 with 66 sorry warnings only; outside-folder hits are the pull request's own folders (set aside).",
+  "text": "55e49770f6042ea6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b23250b0e150edef42719cf445460972d5d912d0",
+   "head": "b23250b0e150edef42719cf445460972d5d912d0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
