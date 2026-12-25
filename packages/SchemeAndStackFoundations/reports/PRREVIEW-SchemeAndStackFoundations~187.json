@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~187",
+  "head": "c434c441481292beae318ae2a497d2ee998ecf16",
+  "pr": 8224,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 70 changed lines since aac8359; the added sections 2.26 and 3.9 recomputed on explicit instances (statements, routes, Checks), the four Tau Ceti declarations opened at the pin, the consumer's citations and the sibling pull requests' additions to this README read; folder text unchanged since the head of the previous review; seeded sample meets the change at 2.26 only (no source cited, derivation checked); dependency check, section check, signs and supplier-gap check pass; Suggested.lean elaborates with sorry warnings only; fingerprint report not available",
+  "text": "61c379ec35b596bb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c434c441481292beae318ae2a497d2ee998ecf16",
+   "head": "0e20112b8345af08e9ce55ffea1588e1caccb232",
+   "findings": 5,
+   "lines": 31,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "af3bb3b212c91d1e3475dd4ec98fc8a83bd29cd7"
+  }
+ }
+}
