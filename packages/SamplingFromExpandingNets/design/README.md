@@ -21,8 +21,8 @@ variance at most 100 times its edge energy, up to a negligible error. The headli
   net with 2^m vertices (m ≼ q⁴) and 2^s seeds (s ≼ q) expands on V, and its vertices map onto A
   with fibres of one size.
 - *Synchrony.* Let u, v be beats on objects X, Z (actions of ℤ/N in which N/2 acts as −1), f_i : X → Z
-  a legal family of maps intertwining them, num an injective internal map to ℕˢ with values
-  ≼_q 1, and U a u-stable subobject with dim U ≼_d 1. Then for every j,
+  a legal family of maps indexed by a small type I and intertwining them, num an injective internal
+  map to ℕˢ with values ≼_q 1, and U a u-stable subobject with dim U ≼_d 1. Then for every j,
   dim f_j(U) is at most, up to a negligible error, the average over a, b ∈ [N] of
   dim (Σ_i v(a·num(i) + b·num(i)²)∘f_i)(U).
 - *The tile inequality.* If a cloud net expands on V at an error scale ω, then on the tile of a
@@ -44,13 +44,13 @@ theorem; Layer 4 proves synchrony.
   Section N is the section L.N of layer L here: §§1–7 are 1.1–1.7, §§8–15 are 2.8–2.15, §§16–18
   are 3.16–3.18 and §§19–21 are 4.19–4.21. Clause letters are kept, so §9(b)(iii) is 2.9(b)(iii)
   and §18(e) is 3.18(e).
-- **The universe.** HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartIII,
-  HyperfiniteLengthCategoriesPartIV and HyperfiniteLengthCategoriesPartVI are cited by the section
-  numbers under which the family cites them; HyperfiniteLengthCategoriesPartII numbers its section
-  N as L.N and is cited by those ids. The objects used:
+- **The universe.** HyperfiniteLengthCategories and its Parts II, III, IV and VI number the
+  section N of the family's numbering as L.N, L being its layer, and are cited here by those ids.
+  The objects used:
   - from HyperfiniteLengthCategories: internal types and internal maps A →ᵢ B, internal
     predicates, the quotation ★, [n] = ★(Fin n), the internal cardinality |A|ₕ, ℕˢ, ℤˢ and ℝˢ
-    (its §§4–7); horizonN and testable types (its §8); legal families (its §§9–12);
+    (its §§2.4, 2.5, 3.6 and 3.7); horizonN and testable types (its §3.8); legal families (its
+    §§4.9, 4.10, 4.11 and 4.12);
   - from HyperfiniteLengthCategoriesPartII: the comparison relations ≼_g, ≺_g, ≤ₐ_g and =ₐ_g, with
     ≼ and ≺ for g = 2 (its §1.1); scales G, their values v(G), moderate and tiny elements, and
     testability as |I|ₕ ≼_H 1 for H the image of horizonN (its §1.2); the residue field G.R
@@ -58,16 +58,18 @@ theorem; Layer 4 proves synchrony.
     §3.8); residue sums Σ and averages avg (its §4.12); telescoping, with the exact ascent and
     descent over a moderate range (its §4.13); internal permutations HPerm(I) (its §5.14);
   - from HyperfiniteLengthCategoriesPartIII: a length category C at G with a signature, which is
-    suppressed; objects X, Z, V, subobjects Sub X, dim, maps, images and kernels (its §§9 and 12);
-    hyperfinite products Πₕ with single, eval and copi, sums and joins (its §§15–16); the dimension
-    of a product (its §17); sums of copies (its §18); peeling and triangular rank (its §19);
+    suppressed; objects X, Z, V, subobjects Sub X, dim, maps, images and kernels (its §§3.9 and
+    3.12); hyperfinite products Πₕ with single, eval and copi, sums and joins (its §§4.15 and
+    4.16); the dimension of a product (its §4.17); sums of copies (its §5.18); peeling and
+    triangular rank (its §5.19);
   - from HyperfiniteLengthCategoriesPartIV: flags of V with cuts X_t, "within [a, b]", 0, const_a,
-    shift, scale, +, span, feed, moment, pair, frames and codes (its §§2–11);
+    shift, scale, +, span, feed, moment, pair, frames and codes (its §§1.2, 1.4, 2.6, 3.8, 3.9,
+    3.10 and 3.11);
   - from HyperfiniteLengthCategoriesPartVI: the distance d(X, Y) ∈ G.R of two flags, with
-    d(X, Y)² = pair(X, X) + pair(Y, Y) − 2pair(X, Y) (its §10); d² = Σ_i (res x_i − res y_i)²·mass(i)
-    for codes on one frame (its §12); the triangle inequality (its §13); and
+    d(X, Y)² = pair(X, X) + pair(Y, Y) − 2pair(X, Y) (its §3.10); d² = Σ_i (res x_i − res y_i)²·mass(i)
+    for codes on one frame (its §4.12); the triangle inequality (its §4.13); and
     mid(X, Y) = scale(X + Y, 1/2) with the CN inequality
-    `d(mid(X, Y), Z)² ≤ (d(X, Z)² + d(Y, Z)²)/2 − d(X, Y)²/4` (its §13).
+    `d(mid(X, Y), Z)² ≤ (d(X, Z)² + d(Y, Z)²)/2 − d(X, Y)²/4` (its §4.13).
 - **Standing data.** G is a scale, C a length category at G, and V, X, Z are objects of C. "Small"
   is small at G. Families are legal, and averages are residue averages over testable nonempty
   internal types, unless said otherwise. Bit is the internal type ★(Bool) of booleans.
@@ -88,7 +90,7 @@ theorem; Layer 4 proves synchrony.
   cut parameter in X_t. h is a loss bound in 1.4–1.5, a size in 1.6 and a height in 3.18, where the
   size of the port is h₀. e is a design in 1.4–1.5 and an element of a testable type D in 2.9.
 - **Words with other meanings.** These are this roadmap's own objects: a *menu* (1.5) is a testable
-  type of seeds with choirs, not a menu of HyperfiniteLengthCategoriesPartVI §13, which is a finite
+  type of seeds with choirs, not a menu of HyperfiniteLengthCategoriesPartVI §4.13, which is a finite
   set of internal permutations; a *rig* (1.4) is not the rig of a context in
   ActivationOfProjectedProductsPartII; a *port* (1.6) is not a port numbering of a graph; the
   *sampling property* (1.7(a)) is not the Whittaker–Shannon sampling of
@@ -130,7 +132,7 @@ gives the chain of (a). N ≤ v(G)^k for a standard k and N > Mⁿ for every sta
 G.R. (b) 2ⁿ ≼_(2^(q^10)) 1 and 2^(q^10) ≤ horizonN, so |A|ₕ ≼_H 1 and A is testable
 (HyperfiniteLengthCategoriesPartII §1.2(e)); likewise 2ⁿ ≼_(2^(t²)) 1.
 
-*Needs:* HyperfiniteLengthCategories §§5, 7 and 8; HyperfiniteLengthCategoriesPartII §§1.1, 1.2
+*Needs:* HyperfiniteLengthCategories §§2.5, 3.7 and 3.8; HyperfiniteLengthCategoriesPartII §§1.1, 1.2
 and 2.6; Mathlib `tendsto_pow_const_div_const_pow_of_one_lt`.
 
 **Checks.**
@@ -180,7 +182,7 @@ of maps (Mathlib `Nat.card`); divisibility of powers of 2 and (a); testability b
 n ≼ q⁴ and n·m ≼ q^10; if n were not ≼ q, 2ⁿ would exceed every standard power of q; [N] has
 L·g³ ≤ L⁴ bits, and L⁴ ≼ q.
 
-*Needs:* 1.1; HyperfiniteLengthCategories §§5, 6 and 8; HyperfiniteLengthCategoriesPartII §4.12;
+*Needs:* 1.1; HyperfiniteLengthCategories §§2.5, 3.6 and 3.8; HyperfiniteLengthCategoriesPartII §4.12;
 Mathlib `Fintype.equivOfCardEq`, `Nat.card`.
 
 **Checks.**
@@ -223,7 +225,7 @@ A beat is an action of ℤ/N in which N/2 acts as −1 (4.19); a screen is a lat
 predicates; a reader is an automaton with at most P states and P steps that reads one coordinate
 per step at precision 1/P.
 
-*Needs:* 1.1; HyperfiniteLengthCategories §§6, 9 and 10; HyperfiniteLengthCategoriesPartIII §§9 and 12.
+*Needs:* 1.1; HyperfiniteLengthCategories §§3.6, 4.9 and 4.10; HyperfiniteLengthCategoriesPartIII §§3.9 and 3.12.
 
 **Checks.**
 
@@ -303,7 +305,8 @@ Define:
   `dim ker run_k(trial(s)) ≤ res(m)·h + b·dim X + ε`.
   One testable menu thus serves every rig, laser, k, embedding f and b.
 
-*Needs:* 1.4; HyperfiniteLengthCategoriesPartIII §§12, 15 and 16.
+*Needs:* 1.4; HyperfiniteLengthCategoriesPartII §4.12; HyperfiniteLengthCategoriesPartIII §§3.12, 4.15
+and 4.16.
 
 **Checks.**
 
@@ -329,8 +332,8 @@ Menu.Solves).
   with 2^50 ≤ h ≤ q, 2^40·s ≤ h, |I|ₕ = 2^h and |J|ₕ = 2^s, and a net with vertices I and seeds J
   expanding on V at d = res q.
 
-*Needs:* HyperfiniteLengthCategories §§6 and 8; HyperfiniteLengthCategoriesPartII §§1.1, 4.12 and
-5.14; HyperfiniteLengthCategoriesPartIV §2; HyperfiniteLengthCategoriesPartVI §10.
+*Needs:* 1.1; HyperfiniteLengthCategories §§3.6 and 3.8; HyperfiniteLengthCategoriesPartII §§1.1, 4.12
+and 5.14; HyperfiniteLengthCategoriesPartIV §1.2; HyperfiniteLengthCategoriesPartVI §3.10.
 
 **Checks.**
 
@@ -340,8 +343,16 @@ Menu.Solves).
   at d unless dim V ≺_d 1. Expansion is a property of the permutations, not of the vertex count.
 - *An invariant subset.* If every p(j) maps a nonempty proper internal subset W of I onto
   itself, F equal to const_0 on W and const_1 off it has edge(p, F) = 0 and
-  variance(F) = 2·w(1 − w)·dim V with w = res(|W|ₕ/|I|ₕ); so p does not expand on V at d when w is
-  neither 0 nor 1 and dim V is not ≺_d 1.
+  variance(F) = 2·w(1 − w)·dim V with w = res(|W|ₕ/|I|ₕ); so p does not expand on V at d when
+  w(1 − w)·dim V is not ≺_d 1.
+- *A negligible invariant subset.* An invariant subset whose density is ≺_d 1 need not prevent
+  expansion. On I = [M] with seeds [M − 1], let p(j) fix 0 and move the other M − 1 vertices
+  cyclically by j steps, so that W = {0} is invariant with w = 1/res M. For F within [0, 1] and S the
+  sum of d(F(i), F(i′))² over i, i′ ≠ 0, edge(p, F) = S/(res(M)·res(M − 1)) ≥ S/res(M)², as p(j)(i)
+  runs once through the vertices other than 0 when j runs (i ≠ 0); and
+  variance(F) ≤ S/res(M)² + 2·dim V/res M, the squared distances being at most dim V within [0, 1]
+  (2.8(d)). As 1 ≺_d res M (1.1(a)), variance(F) ≤ₐ_d edge(p, F) whenever dim V ≼_d 1, so p expands
+  on V at d, for instance when dim V = 1, which is not ≺_d 1.
 
 Comparison: (b) has the form of the Poincaré inequality Var ≤ γ·E of MetricPoincareInequalities
 §1.1(a), with exponent 2 and γ = 100, for the kernel of the permutation p(j) with j uniform
@@ -375,7 +386,7 @@ sampling theorem, proved in the collection's Lean development and stated in the 
 this roadmap. Synchrony(c, C) is proved in 4.21.
 
 *Needs:* 1.1, 1.3, 1.4, 1.5 and 1.6; HyperfiniteLengthCategoriesPartII §§4.12 and 5.14;
-HyperfiniteLengthCategoriesPartIII §16.
+HyperfiniteLengthCategoriesPartIII §4.16.
 
 **Checks.**
 
@@ -407,15 +418,15 @@ SAM/Sampling.lean (sampling, the sampling theorem).
 
 ### Dependencies
 
-1.1 needs HyperfiniteLengthCategories §§5, 7 and 8 and HyperfiniteLengthCategoriesPartII §§1.1,
-1.2 and 2.6. 1.2 needs 1.1, HyperfiniteLengthCategories §§5, 6 and 8 and
-HyperfiniteLengthCategoriesPartII §4.12. 1.3 needs 1.1, HyperfiniteLengthCategories §§6, 9 and 10 and
-HyperfiniteLengthCategoriesPartIII §§9 and 12. 1.4 needs 1.1, 1.3 and HyperfiniteLengthCategoriesPartII
-§2.6. 1.5 needs 1.4 and HyperfiniteLengthCategoriesPartIII §§12, 15 and 16. 1.6 needs
-HyperfiniteLengthCategories §§6 and 8, HyperfiniteLengthCategoriesPartII §§1.1, 4.12 and 5.14,
-HyperfiniteLengthCategoriesPartIV §2 and HyperfiniteLengthCategoriesPartVI §10. 1.7 needs 1.1 and
+1.1 needs HyperfiniteLengthCategories §§2.5, 3.7 and 3.8 and HyperfiniteLengthCategoriesPartII §§1.1,
+1.2 and 2.6. 1.2 needs 1.1, HyperfiniteLengthCategories §§2.5, 3.6 and 3.8 and
+HyperfiniteLengthCategoriesPartII §4.12. 1.3 needs 1.1, HyperfiniteLengthCategories §§3.6, 4.9 and 4.10 and
+HyperfiniteLengthCategoriesPartIII §§3.9 and 3.12. 1.4 needs 1.1, 1.3 and HyperfiniteLengthCategoriesPartII
+§2.6. 1.5 needs 1.4, HyperfiniteLengthCategoriesPartII §4.12 and HyperfiniteLengthCategoriesPartIII
+§§3.12, 4.15 and 4.16. 1.6 needs 1.1, HyperfiniteLengthCategories §§3.6 and 3.8,
+HyperfiniteLengthCategoriesPartII §§1.1, 4.12 and 5.14, HyperfiniteLengthCategoriesPartIV §1.2 and HyperfiniteLengthCategoriesPartVI §3.10. 1.7 needs 1.1 and
 1.3–1.6, HyperfiniteLengthCategoriesPartII §§4.12 and 5.14 and HyperfiniteLengthCategoriesPartIII
-§16. MetricPoincareInequalities §1.1 is named in 1.6 for comparison only.
+§4.16. MetricPoincareInequalities §1.1 is named in 1.6 for comparison only.
 
 ## Layer 2: gossip and midpoint programs on flags
 
@@ -454,13 +465,13 @@ d(F(i), H(i)) + d(F(j), H(j)) and (y₁ + y₂)² ≤ 2y₁² + 2y₂². For σ:
 d(F(i, j), F(k, s))² ≤ 2d(F(i, j), F(k, j))² + 2d(F(k, j), F(k, s))², averaged over i, j, k, s. (c) The
 CN inequality termwise; avg_i d(X, F(g(i)))² = avg_i d(X, F(i))² by reindexing; for the variance,
 the second claim at X = gossip(g, F)(i′), exchange of the averages, and the second claim again at
-X = F(i). (d) In the joint frame of X and Y (HyperfiniteLengthCategoriesPartIV §9) the codes satisfy
-|x_i − y_i| ≤ a at the atoms of positive mass (HyperfiniteLengthCategoriesPartIV §8), and the bound is
-HyperfiniteLengthCategoriesPartVI §12; within [0, 1], X ≤ shift(Y, 1), as shift(Y, 1)_t = Y_(t−1) = ⊤
+X = F(i). (d) In the joint frame of X and Y (HyperfiniteLengthCategoriesPartIV §3.9) the codes satisfy
+|x_i − y_i| ≤ a at the atoms of positive mass (HyperfiniteLengthCategoriesPartIV §3.8), and the bound is
+HyperfiniteLengthCategoriesPartVI §4.12; within [0, 1], X ≤ shift(Y, 1), as shift(Y, 1)_t = Y_(t−1) = ⊤
 for t ≤ 1 and X_t = ⊥ for t > 1.
 
-*Needs:* 1.2; HyperfiniteLengthCategoriesPartII §§4.12 and 5.14; HyperfiniteLengthCategoriesPartIV
-§§8 and 9; HyperfiniteLengthCategoriesPartVI §§12 and 13.
+*Needs:* 1.2 and 1.6; HyperfiniteLengthCategoriesPartII §§4.12 and 5.14; HyperfiniteLengthCategoriesPartIV
+§§3.8 and 3.9; HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13.
 
 **Checks.**
 
@@ -470,7 +481,7 @@ for t ≤ 1 and X_t = ⊥ for t > 1.
   variance(gossip(g, F)) = 0 = dim V/2 − dim V/2, so the third inequality of (c) is an equality.
 - *The term a·d(X, Z)² is needed.* For X = const_0, Y = const_(1/2), Z = const_1 the squared distances
   are dim V, dim V/4 and dim V/4; at a = 1 the first inequality reads dim V ≤ dim V/4 + dim V + dim V/4,
-  while without its middle term it would read dim V ≤ dim V/2, which is false.
+  while without its middle term it would read dim V ≤ dim V/2, which is false when dim V > 0.
 - *(d) is attained.* const_0 and const_1 are within [0, 1] at squared distance exactly dim V.
 
 Comparison: (c) is MetricPoincareInequalities §2.5(a)–(b) by the same argument, the flags with d
@@ -514,7 +525,7 @@ exact descent over the moderate range (HyperfiniteLengthCategoriesPartII §4.13(
 variance ≥ 0. (iv) (ii) with C(F₀, X) = d(F₀(i), X)², midpoint convex by the CN inequality, and k = s,
 averaged over i and s.
 
-*Needs:* 1.2 and 2.8; HyperfiniteLengthCategoriesPartII §§4.12 and 4.13.
+*Needs:* 1.2, 1.6 and 2.8; HyperfiniteLengthCategoriesPartII §§4.12, 4.13 and 5.14.
 
 **Checks.**
 
@@ -553,7 +564,7 @@ a factor in [0, 1] keeps ≤ₐ_d. (b) a ≥ 2^(−k) for a standard k gives a^(
 for a standard j gives (1/a)^(2^j) ≥ 2 by Bernoulli's inequality (Mathlib `one_add_mul_le_pow`), so
 2^m ≤ (a^(−m))^(2^j). Then 2^t = S with 1 ≺_q S; 2^m ≼_q 1 for m ≼ L (1.1); and 2^L = q with 1 ≺ q.
 
-*Needs:* 1.1; HyperfiniteLengthCategoriesPartII §§1.1, 2.6, 3.8 and 4.13; Mathlib
+*Needs:* 1.1; HyperfiniteLengthCategoriesPartII §§1.1, 2.6, 3.8, 4.12 and 4.13; Mathlib
 `one_add_mul_le_pow`.
 
 **Checks.**
@@ -585,22 +596,23 @@ Let ω ∈ G.R be an error scale; 3.18 uses ω = d.
   internal bijections and balanced maps of the vertices; edge is invariant under reseeding by a
   balanced map and under a bijection of the vertices that intertwines two nets.
 
-*Proof route.* (a) Levelwise (HyperfiniteLengthCategoriesPartIV §6): for t ≤ 0 both densities vanish;
+*Proof route.* (a) Levelwise (HyperfiniteLengthCategoriesPartIV §2.6): for t ≤ 0 both densities vanish;
 for t > 0, f(U) ⊓ f(F_t) = f(U ⊓ F_t), as f⁻¹(f(F_t)) = F_t, and f preserves dim
-(HyperfiniteLengthCategoriesPartIII §12); pair is the lift of moment, and d² by
-HyperfiniteLengthCategoriesPartVI §10; apply the expansion on V to F′. (b) Termwise
+(HyperfiniteLengthCategoriesPartIII §3.12); pair is the lift of moment, and d² by
+HyperfiniteLengthCategoriesPartVI §3.10; apply the expansion on V to F′. (b) Termwise
 d(F(i), F(j))² =ₐ_ω d(A(i), A(j))² from the triangle inequality and u² − v² = (u − v)(u + v), with
 d(F(i), F(j))² ≤ dim V ≼_ω 1 (2.8(d)); the invariances by 1.2(a).
 
-*Needs:* 1.2, 1.6 and 2.8; HyperfiniteLengthCategoriesPartIII §12; HyperfiniteLengthCategoriesPartIV
-§§6, 10 and 11; HyperfiniteLengthCategoriesPartVI §10.
+*Needs:* 1.2, 1.6 and 2.8; HyperfiniteLengthCategoriesPartIII §3.12; HyperfiniteLengthCategoriesPartIV
+§§2.6, 3.10 and 3.11; HyperfiniteLengthCategoriesPartVI §3.10.
 
 **Checks.**
 
 - *The identity embedding.* For f = id and F within [0, 1], F_t is already ⊤ for t ≤ 0, so
   feed(F, id, 0) = F.
-- *A price.* On I = Bit with the swap net and F = (const_0, const_1), price = dim V/2 − 100·dim V < 0;
-  the identity net gives price = dim V/2 > 0, the defect that expansion forbids up to ≺_ω 1.
+- *A price.* Let dim V > 0. On I = Bit with the swap net and F = (const_0, const_1),
+  price = dim V/2 − 100·dim V < 0; the identity net gives price = dim V/2 > 0, the defect that
+  expansion forbids up to ≺_ω 1.
 
 Comparison: (a) is the argument of MetricPoincareInequalities §1.3(a) (isometric maps of targets)
 for the map F ↦ F′.
@@ -611,7 +623,7 @@ price_near and the invariances).
 ### 2.12 Marks
 
 *Marks* of denominator m > 0 are a legal antitone U : ℕˢ → Sub V with U(0) = ⊤. For m ≤ M′ with
-[M′ + 1] small, flag(U) is the span (HyperfiniteLengthCategoriesPartIV §4(a)) over j ∈ [M′ + 1] of the
+[M′ + 1] small, flag(U) is the span (HyperfiniteLengthCategoriesPartIV §1.4(a)) over j ∈ [M′ + 1] of the
 weights min(j, m)/m and the subobjects U(min(j, m)). A flag X *shows* U if X_t ≤ S′ holds exactly
 when U(k) ≤ S′ for every k ≤ m with t ≤ k/m.
 
@@ -624,12 +636,12 @@ when U(k) ≤ S′ for every k ≤ m with t ≤ k/m.
 *Proof route.* (a) The join criterion of the span; rounding: X ≤ shift(F, 1/m) and
 F ≤ shift(X, 1/m) (with k = ⌊t·m⌋), then 2.8(d). (b) l runs over the splits k = l + (k − l) with both
 parts at most m, and k/(2m) = (l/m + (k − l)/m)/2; mid(X, Y)_t = (X + Y)_(2t), whose cut is ≤ S′
-exactly when X_a ⊓ Y_b ≤ S′ whenever 2t ≤ a + b (HyperfiniteLengthCategoriesPartIV §4(d)).
+exactly when X_a ⊓ Y_b ≤ S′ whenever 2t ≤ a + b (HyperfiniteLengthCategoriesPartIV §1.4(d)).
 Z ≤ mid(X, Y): A(l) ⊓ B(k − l) ≤ X_(l/m) ⊓ Y_((k−l)/m). mid(X, Y) ≤ Z: for a, b ≤ 1 with 2t ≤ a + b
 (otherwise the meet is ⊥) take the witnesses i, j of (a); then t ≤ (i + j)/(2m), and A(i) ⊓ B(j) is
 the term of U(i + j) at the index i.
 
-*Needs:* 2.8; HyperfiniteLengthCategoriesPartIV §§2 and 4.
+*Needs:* 2.8; HyperfiniteLengthCategoriesPartII §4.12; HyperfiniteLengthCategoriesPartIV §§1.2 and 1.4.
 
 **Checks.**
 
@@ -660,14 +672,15 @@ y(snoc(p, j, left)) = y(snoc(p, j, right)) for every j.
   nonempty, s ≤ n and X(target(p, i)) = ⊤ for all paths of length s, then game(s, i) = ⊤.
 
 *Proof route.* x ∈ game(s, i) if and only if a legal family y with y_nil = x satisfies the three
-conditions (HyperfiniteLengthCategoriesPartIII §§15 and 16). (a) ≤: x = Σ_j y(cons(j, left, nil)), and
+conditions (HyperfiniteLengthCategoriesPartIII §§4.15 and 4.16). (a) ≤: x = Σ_j y(cons(j, left, nil)), and
 for each j and b, p ↦ y(cons(j, b, p)) is such a family at s from r(s, i, j, b), the values for left
 and right agreeing. ≥: for fixed j and x in both games, with families y and y′, the family equal to x
 at nil, to y(p) at cons(j, left, p), to y′(p) at cons(j, right, p) and to 0 on other first letters
 works at s + 1. (b) Transport the families: unchanged; through the endomorphism; x on the paths
 with one fixed letter and 0 elsewhere.
 
-*Needs:* HyperfiniteLengthCategories §6; HyperfiniteLengthCategoriesPartIII §§12, 15 and 16.
+*Needs:* HyperfiniteLengthCategories §3.6; HyperfiniteLengthCategoriesPartII §4.12;
+HyperfiniteLengthCategoriesPartIII §§3.12, 4.15 and 4.16.
 
 **Checks.**
 
@@ -678,7 +691,7 @@ with one fixed letter and 0 elsewhere.
 Comparison: the collection's own; an iterated join of meets realised as one legal subobject.
 
 Status: T1. Locator: OAI26lib, SAM/Unroll.lean (Path, target, game, game_zero, game_succ, game_mono,
-game_top).
+game_stable, game_full).
 
 ### 2.14 Midpoint programs: traces, casts and runs on ranked graphs
 
@@ -716,10 +729,10 @@ the policy a′(s, _, j, i) = a(i, j) if ρ(i) = s + 1 and i otherwise (b likewi
 mid(Z, Z) = Z cutwise; a legal sequence of flags that is constant along a moderate range has equal
 ends, since dim(F_t ⊓ W) is constant for every W by the exact ascent and descent over a moderate
 range (HyperfiniteLengthCategoriesPartII §4.13(e); 2.10(a) would give only =ₐ_d), and equal dimensions
-under ≤ give equality (HyperfiniteLengthCategoriesPartIII §9).
+under ≤ give equality (HyperfiniteLengthCategoriesPartIII §3.9).
 
 *Needs:* 1.1, 1.2, 2.8, 2.12 and 2.13; HyperfiniteLengthCategoriesPartII §4.13;
-HyperfiniteLengthCategoriesPartIII §9; HyperfiniteLengthCategoriesPartIV §4.
+HyperfiniteLengthCategoriesPartIII §3.9; HyperfiniteLengthCategoriesPartIV §1.4.
 
 **Checks.**
 
@@ -782,8 +795,8 @@ the Lipschitz bound.
 - *A score.* For flags Z_i, S_i(X) = −d(X, Z_i) satisfies the hypotheses of (d) with ℓ = 1: it is
   1-Lipschitz by the triangle inequality, and midpoint concave because the CN inequality and
   d(X, Y) ≥ |d(X, Z) − d(Y, Z)| give d(mid(X, Y), Z)² ≤ (d(X, Z)² + d(Y, Z)²)/2 − (d(X, Z) − d(Y, Z))²/4
-  = ((d(X, Z) + d(Y, Z))/2)². The squared distance −d(X, Z_i)² is midpoint concave too but is not
-  Lipschitz on all flags.
+  = ((d(X, Z) + d(Y, Z))/2)². The squared distance −d(X, Z_i)² is midpoint concave too but, when
+  dim V > 0, is not Lipschitz on all flags.
 
 Comparison: (b) is MetricPoincareInequalities §2.6(b) in the form of its (f) with K = 1,000,000;
 (c) is MetricPoincareInequalities §2.5(c) along a run; (d) is MetricPoincareInequalities §2.7(d)
@@ -804,16 +817,18 @@ shrink, cost), SAM/Decouple.lean (sq_ravg, variance_bound, diagonal, decouple).
 
 ### Dependencies
 
-2.8 needs 1.2, HyperfiniteLengthCategoriesPartII §§4.12 and 5.14, HyperfiniteLengthCategoriesPartIV
-§§8 and 9 and HyperfiniteLengthCategoriesPartVI §§12 and 13. 2.9 needs 1.2, 2.8 and
-HyperfiniteLengthCategoriesPartII §§4.12 and 4.13. 2.10 needs 1.1 and HyperfiniteLengthCategoriesPartII
-§§1.1, 2.6, 3.8 and 4.13. 2.11 needs 1.2, 1.6, 2.8, HyperfiniteLengthCategoriesPartIII §12,
-HyperfiniteLengthCategoriesPartIV §§6, 10 and 11 and HyperfiniteLengthCategoriesPartVI §10. 2.12
-needs 2.8 and HyperfiniteLengthCategoriesPartIV §§2 and 4. 2.13 needs HyperfiniteLengthCategories §6
-and HyperfiniteLengthCategoriesPartIII §§12, 15 and 16. 2.14 needs 1.1, 1.2, 2.8, 2.12, 2.13,
-HyperfiniteLengthCategoriesPartII §4.13, HyperfiniteLengthCategoriesPartIII §9 and
-HyperfiniteLengthCategoriesPartIV §4. 2.15 needs 1.2, 2.8–2.11, 2.14 and HyperfiniteLengthCategoriesPartII
-§§4.12 and 4.13. MetricPoincareInequalities §§1.3, 2.4–2.7 and 3.8 are named for comparison only.
+2.8 needs 1.2, 1.6, HyperfiniteLengthCategoriesPartII §§4.12 and 5.14, HyperfiniteLengthCategoriesPartIV
+§§3.8 and 3.9 and HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13. 2.9 needs 1.2, 1.6, 2.8 and
+HyperfiniteLengthCategoriesPartII §§4.12, 4.13 and 5.14. 2.10 needs 1.1 and
+HyperfiniteLengthCategoriesPartII §§1.1, 2.6, 3.8, 4.12 and 4.13. 2.11 needs 1.2, 1.6, 2.8,
+HyperfiniteLengthCategoriesPartIII §3.12, HyperfiniteLengthCategoriesPartIV §§2.6, 3.10 and 3.11 and
+HyperfiniteLengthCategoriesPartVI §3.10. 2.12 needs 2.8, HyperfiniteLengthCategoriesPartII §4.12 and
+HyperfiniteLengthCategoriesPartIV §§1.2 and 1.4. 2.13 needs HyperfiniteLengthCategories §3.6,
+HyperfiniteLengthCategoriesPartII §4.12 and HyperfiniteLengthCategoriesPartIII §§3.12, 4.15 and 4.16.
+2.14 needs 1.1, 1.2, 2.8, 2.12, 2.13, HyperfiniteLengthCategoriesPartII §4.13,
+HyperfiniteLengthCategoriesPartIII §3.9 and HyperfiniteLengthCategoriesPartIV §1.4. 2.15 needs 1.2,
+2.8–2.11, 2.14 and HyperfiniteLengthCategoriesPartII §§4.12 and 4.13. MetricPoincareInequalities
+§§1.3, 2.4–2.7 and 3.8 are named for comparison only.
 
 ## Layer 3: the supply of expanding nets
 
@@ -903,7 +918,7 @@ So V₀ ≤ₐ_ω 48R̄ + 32Ē_s and avg price = V₀ − 100Ē_s ≤ₐ_ω 48R�
 gossip law of move(p, κ); the second gives avg_x price(p, Z(x)) = avg_x avg_s R(s, x) with
 R(s, x) = avg_u avg_i price(p, i′ ↦ Y_s(x)(u, i, i′)); 3.16(d) gives the hypothesis of (a).
 
-*Needs:* 1.2, 2.8, 2.9 and 3.16.
+*Needs:* 1.2, 2.8, 2.9 and 3.16; HyperfiniteLengthCategoriesPartII §4.12.
 
 **Checks.**
 
@@ -997,7 +1012,8 @@ SAM/Supply.lean (Site, Supply, Port.supply).
 
 ### Dependencies
 
-3.16 needs 1.2, 1.6, 2.8 and 2.11. 3.17 needs 1.2, 2.8, 2.9 and 3.16. 3.18 needs 1.1, 1.2, 1.6, 2.10,
+3.16 needs 1.2, 1.6, 2.8 and 2.11. 3.17 needs 1.2, 2.8, 2.9, 3.16 and
+HyperfiniteLengthCategoriesPartII §4.12. 3.18 needs 1.1, 1.2, 1.6, 2.10,
 2.11, 2.14, 3.16 and 3.17. ExpanderConstructions §§2.2, 3.1, 3.2 and 4.1 and
 MetricPoincareInequalities §§3.8, 3.9, 4.11 and 4.12 are named for comparison only.
 
@@ -1020,20 +1036,21 @@ z + a + n·r for some r ∈ ℤˢ. Let u be a beat on X and X^N = Πₕ over Tim
 
 *Proof route.* (a) Additivity, u(N·r) = id and u(N/2) = −id; f + f = 0 and ker(id + id) = ⊥. (b)
 N = 2^b; write a = 2^e·o with o odd and e < b, and put s = 2^(b−1−e), so that s·a = N/2 + N·r′.
-Reindexing along jump_N(s) (HyperfiniteLengthCategoriesPartIII §18) turns each term into
+Reindexing along jump_N(s) (HyperfiniteLengthCategoriesPartIII §5.18) turns each term into
 u(z·a + N/2 + N·r″) = −u(z·a), so the sum is its own negative, hence 0 by (a). (c) For t ≠ v,
 0 < |v − t| < N and (b) applies; for t = v, the sum of N = 2^(L·g³) copies of id has kernel ⊥
-(HyperfiniteLengthCategoriesPartIII §18). Each pick_t∘pulse_t has rank dim X and range pulse_t lies in
-range F_u, so triangular rank (HyperfiniteLengthCategoriesPartIII §19, all weights equal) gives
+(HyperfiniteLengthCategoriesPartIII §5.18). Each pick_t∘pulse_t has rank dim X and range pulse_t lies in
+range F_u, so triangular rank (HyperfiniteLengthCategoriesPartIII §5.19, all weights equal) gives
 res(N)·dim X ≤ dim range F_u = dim X^N − dim ker F_u, with dim X^N = res(N)·dim X
-(HyperfiniteLengthCategoriesPartIII §17).
+(HyperfiniteLengthCategoriesPartIII §4.17).
 
-*Needs:* 1.1, 1.2 and 1.3; HyperfiniteLengthCategoriesPartIII §§12, 15, 16, 17, 18 and 19.
+*Needs:* 1.1, 1.2 and 1.3; HyperfiniteLengthCategoriesPartII §§4.12 and 5.14;
+HyperfiniteLengthCategoriesPartIII §§3.12, 4.15, 4.16, 4.17, 5.18 and 5.19.
 
 **Checks.**
 
 - *The range of a.* For a = N, every term of (b) is u(z·N) = id and the sum is the sum of N copies of
-  id, whose kernel is ⊥ (HyperfiniteLengthCategoriesPartIII §18): it is 0 only on X = 0. The
+  id, whose kernel is ⊥ (HyperfiniteLengthCategoriesPartIII §5.18): it is 0 only on X = 0. The
   hypothesis −N < a < N, a ≠ 0, is what excludes the multiples of N.
 - *N must be a power of 2.* For N = 6 and u(a) = (−1)^a·id, u(N/2) = u(3) = −id and u(6) = id, but
   Σ_(z<6) u(2z) = 6·id, which is not 0 unless 3·id = 0: an action with N/2 acting as −1 and N not a
@@ -1069,14 +1086,14 @@ and δ and f are legal. Prove:
 *Proof route.* (a) ker F_v = ⊥ (4.19(c)), so dim conv(ΠU) = dim F_v(conv(ΠU)); coordinate z of
 F_v∘ray_r is tuned(z)∘u(z·r), since r + δ_i < N makes encode exact and each f_i locks; u(z·r)(U) ≤ U,
 so F_v(conv(ΠU)) ≤ Πₕ_z tuned(z)(U), whose dimension is the sum over z
-(HyperfiniteLengthCategoriesPartIII §17). (b) conv(ΠU) = ⋁_r ray_r(U); for lanes s ≤ r, evaluation at
+(HyperfiniteLengthCategoriesPartIII §4.17). (b) conv(ΠU) = ⋁_r ray_r(U); for lanes s ≤ r, evaluation at
 encode(s) after ray_r is f_j if s = r and 0 otherwise (encode(s) = encode(r + δ_i) forces s = r + δ_i,
-so s = r and i = j); peeling (HyperfiniteLengthCategoriesPartIII §19, the weight of a lane being its
+so s = r and i = j); peeling (HyperfiniteLengthCategoriesPartIII §5.19, the weight of a lane being its
 value) gives res(T)·dim f_j(U) ≤ dim conv(ΠU); then (a), and Σ_z = res(N)·avg_z. (c)
 res(T) = res(N) − res(M)², so res(N)·(x − y) ≤ res(M)²·x, and res(M)²/res(N) ≺_d 1 because 1 ≺_M N.
 
 *Needs:* 1.1, 1.3 and 4.19; HyperfiniteLengthCategoriesPartII §§2.6 and 4.12;
-HyperfiniteLengthCategoriesPartIII §§12, 15, 16, 17 and 19.
+HyperfiniteLengthCategoriesPartIII §§3.12, 4.15, 4.16, 4.17 and 5.19.
 
 **Checks.**
 
@@ -1141,9 +1158,10 @@ Status: T1; proved in the collection's Lean development. Locator: OAI26lib, SAM/
 
 ### Dependencies
 
-4.19 needs 1.1, 1.2, 1.3 and HyperfiniteLengthCategoriesPartIII §§12, 15, 16, 17, 18 and 19. 4.20 needs
+4.19 needs 1.1, 1.2, 1.3, HyperfiniteLengthCategoriesPartII §§4.12 and 5.14 and
+HyperfiniteLengthCategoriesPartIII §§3.12, 4.15, 4.16, 4.17, 5.18 and 5.19. 4.20 needs
 1.1, 1.3, 4.19, HyperfiniteLengthCategoriesPartII §§2.6 and 4.12 and HyperfiniteLengthCategoriesPartIII
-§§12, 15, 16, 17 and 19. 4.21 needs 1.2, 1.7, 4.19, 4.20 and HyperfiniteLengthCategoriesPartII §4.12.
+§§3.12, 4.15, 4.16, 4.17 and 5.19. 4.21 needs 1.2, 1.7, 4.19, 4.20 and HyperfiniteLengthCategoriesPartII §4.12.
 SamplingAndDiscreteFourierAnalysis Layers 1 and 2 (with the sections the package adds) and
 ConvolutionLayersAdjointsAndSpectra §2.1 are named for comparison only.
 
@@ -1151,8 +1169,8 @@ ConvolutionLayersAdjointsAndSpectra §2.1 are named for comparison only.
 
 - SamplingFromExpandingNetsPartII proves the sampling property 1.7(a) for every scale, signature,
   length category, clock and object. It uses Layer 1, 2.8 (with (b) and (d)), 2.9, 2.10(b), 2.11(a),
-  2.14 (with (b)), 2.15(a)–(d), 3.18(e) and 4.19–4.21, and the λ = 1 clause of the section this
-  roadmap adds to SamplingAndDiscreteFourierAnalysis Layer 2.
+  2.14 (with (b)), 2.15(a)–(d), 3.18(e) and 4.19–4.21, and compares its 1.5 with the λ = 1 clause
+  of the section this roadmap adds to SamplingAndDiscreteFourierAnalysis Layer 2.
 - ObstructionToMixingPartIII uses 1.1, 1.3–1.7 and 4.21: synchrony for its slices, rigs and lasers for
   its rotor.
 - ExtractionOfGaussianFlags starts its extraction theorem from the failure of a port and uses 1.1 and
@@ -1222,9 +1240,9 @@ clock. Their counterparts in the manuscript OAI26TSF differ as each Comparison l
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategories
 
-§§4–7 (internal types and maps, internal predicates, ★, [n], |A|ₕ, ℕˢ, ℤˢ, ℝˢ, transfer), §8
-(horizonN, testable types) and §§9–12 (legal families and their closure rules), in the numbering
-under which the family cites it. Assumed: transfer of first-order facts about finite types and
+§§2.4, 2.5, 3.6 and 3.7 (internal types and maps, internal predicates, ★, [n], |A|ₕ, ℕˢ, ℤˢ, ℝˢ,
+transfer), §3.8 (horizonN, testable types) and §§4.9, 4.10, 4.11 and 4.12 (legal families and their
+closure rules). Assumed: transfer of first-order facts about finite types and
 natural numbers to their internal counterparts, and closure of legality under the constructions
 used above.
 
@@ -1240,25 +1258,25 @@ permutations HPerm(I), a group).
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartIII
 
-§9 (subobjects, dim, and equality of comparable subobjects of equal dimension), §12 (maps, images,
-kernels; dim f(U) = dim U − dim(U ⊓ ker f)), §§15–16 (Πₕ, single, eval, copi, hyperfinite sums and
-joins), §17 (dim Πₕ_i A_i = Σ_i dim A_i), §18 (sums over internal bijections, and: the sum of 2^b
-copies of f has the kernel of f when id + id has kernel ⊥), §19 (peeling, its (b), and triangular
-rank, its (c)), in the numbering under which the family cites it.
+§3.9 (subobjects, dim, and equality of comparable subobjects of equal dimension), §3.12 (maps,
+images, kernels; dim f(U) = dim U − dim(U ⊓ ker f)), §§4.15 and 4.16 (Πₕ, single, eval, copi,
+hyperfinite sums and joins), §4.17 (dim Πₕ_i A_i = Σ_i dim A_i), §5.18 (sums over internal
+bijections, and: the sum of 2^b copies of f has the kernel of f when id + id has kernel ⊥), §5.19
+(peeling, its (b), and triangular rank, its (c)).
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartIV
 
-§2 (flags, cuts, "within [a, b]", const_a), §4 (span with its join criterion, its (a); the cut
-criterion of X + Y, its (d)), §6 (layer lifts), §8 (frames and codes: X ≤ Y if and only if the codes
-compare at the atoms of positive mass), §9 (the joint frame of two flags), §§10–11 (moment, pair,
-feed and the cone identities), in the numbering under which the family cites it.
+§1.2 (flags, cuts, "within [a, b]", const_a), §1.4 (span with its join criterion, its (a); the cut
+criterion of X + Y, its (d)), §2.6 (layer lifts), §3.8 (frames and codes: X ≤ Y if and only if the
+codes compare at the atoms of positive mass), §3.9 (the joint frame of two flags), §§3.10 and 3.11
+(moment, pair, feed and the cone identities).
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartVI
 
-§10 (the distance d(X, Y) ∈ G.R of two flags and d² = pair(X, X) + pair(Y, Y) − 2pair(X, Y)), §12
-(d² = Σ_i (res x_i − res y_i)²·mass(i) for codes on one frame, and d² ≤ res(b)²·dim V when the codes
-differ by at most b), §13 (d is a pseudometric with the triangle inequality; mid(X, Y) =
-scale(X + Y, 1/2) with the CN inequality), in the numbering under which the family cites it.
+§3.10 (the distance d(X, Y) ∈ G.R of two flags and d² = pair(X, X) + pair(Y, Y) − 2pair(X, Y)),
+§4.12 (d² = Σ_i (res x_i − res y_i)²·mass(i) for codes on one frame, and d² ≤ res(b)²·dim V when the
+codes differ by at most b), §4.13 (d is a pseudometric with the triangle inequality; mid(X, Y) =
+scale(X + Y, 1/2) with the CN inequality).
 
 ### From TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis
 

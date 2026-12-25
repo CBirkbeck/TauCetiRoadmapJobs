@@ -26,9 +26,9 @@
       "where": "SAM/Clock.lean: Clock, Clock.Fast, Clock.*_trigger, Clock.d, Clock.testable, Clock.depth"
      },
      "prerequisites": [
-      "roadmap:HyperfiniteLengthCategories §5",
-      "roadmap:HyperfiniteLengthCategories §7",
-      "roadmap:HyperfiniteLengthCategories §8",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
@@ -74,9 +74,9 @@
      },
      "prerequisites": [
       "target:1.1",
-      "roadmap:HyperfiniteLengthCategories §5",
-      "roadmap:HyperfiniteLengthCategories §6",
-      "roadmap:HyperfiniteLengthCategories §8",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "mathlib:Fintype.equivOfCardEq",
       "mathlib:Nat.card"
@@ -131,11 +131,11 @@
      },
      "prerequisites": [
       "target:1.1",
-      "roadmap:HyperfiniteLengthCategories §6",
-      "roadmap:HyperfiniteLengthCategories §9",
-      "roadmap:HyperfiniteLengthCategories §10",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §9",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §12"
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
      ],
      "api": [
       {
@@ -224,9 +224,10 @@
      },
      "prerequisites": [
       "target:1.4",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §15",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §16"
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
      ],
      "api": [
       {
@@ -257,13 +258,14 @@
       "where": "SAM/Port.lean: Net, variance, edge, Expands, Port"
      },
      "prerequisites": [
-      "roadmap:HyperfiniteLengthCategories §6",
-      "roadmap:HyperfiniteLengthCategories §8",
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
-      "roadmap:HyperfiniteLengthCategoriesPartIV §2",
-      "roadmap:HyperfiniteLengthCategoriesPartVI §10"
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10"
      ],
      "api": [
       {
@@ -291,7 +293,12 @@
       {
        "name": "invariant subset",
        "kind": "non-example",
-       "statement": "an invariant proper W gives edge 0 and variance 2w(1 − w)·dim V"
+       "statement": "an invariant proper W gives edge 0 and variance 2w(1 − w)·dim V, so no expansion at d when w(1 − w)·dim V is not ≺_d 1"
+      },
+      {
+       "name": "negligible invariant subset",
+       "kind": "computation",
+       "statement": "on [M] with seeds [M − 1], p(j) fixing 0 and rotating the rest: W = {0} invariant with w = 1/res M, yet variance ≤ edge + 2·dim V/res M, so p expands at d when dim V ≼_d 1 (e.g. dim V = 1)"
       }
      ]
     },
@@ -316,7 +323,7 @@
       "target:1.6",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §16"
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
      ],
      "api": [
       {
@@ -374,12 +381,13 @@
      },
      "prerequisites": [
       "target:1.2",
+      "target:1.6",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
-      "roadmap:HyperfiniteLengthCategoriesPartIV §8",
-      "roadmap:HyperfiniteLengthCategoriesPartIV §9",
-      "roadmap:HyperfiniteLengthCategoriesPartVI §12",
-      "roadmap:HyperfiniteLengthCategoriesPartVI §13"
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
      ],
      "api": [
       {
@@ -407,7 +415,7 @@
       {
        "name": "middle term needed",
        "kind": "non-example",
-       "statement": "const_0, const_(1/2), const_1 at a = 1: without a·d(X, Z)² the bound reads dim V ≤ dim V/2"
+       "statement": "const_0, const_(1/2), const_1 at a = 1: without a·d(X, Z)² the bound reads dim V ≤ dim V/2, false when dim V > 0"
       },
       {
        "name": "attained",
@@ -431,9 +439,11 @@
      },
      "prerequisites": [
       "target:1.2",
+      "target:1.6",
       "target:2.8",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
-      "roadmap:HyperfiniteLengthCategoriesPartII §4.13"
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
      ],
      "api": [
       {
@@ -483,6 +493,7 @@
       "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
       "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
       "mathlib:one_add_mul_le_pow"
      ],
@@ -521,11 +532,11 @@
       "target:1.2",
       "target:1.6",
       "target:2.8",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
-      "roadmap:HyperfiniteLengthCategoriesPartIV §6",
-      "roadmap:HyperfiniteLengthCategoriesPartIV §10",
-      "roadmap:HyperfiniteLengthCategoriesPartIV §11",
-      "roadmap:HyperfiniteLengthCategoriesPartVI §10"
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10"
      ],
      "api": [
       {
@@ -566,8 +577,9 @@
      },
      "prerequisites": [
       "target:2.8",
-      "roadmap:HyperfiniteLengthCategoriesPartIV §2",
-      "roadmap:HyperfiniteLengthCategoriesPartIV §4"
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4"
      ],
      "api": [
       {
@@ -604,13 +616,14 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "SAM/Unroll.lean: Path, target, game, game_succ"
+      "where": "SAM/Unroll.lean: Path, target, game, game_zero, game_succ, game_mono, game_stable, game_full"
      },
      "prerequisites": [
-      "roadmap:HyperfiniteLengthCategories §6",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §15",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §16"
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
      ],
      "api": [
       {
@@ -653,8 +666,8 @@
       "target:2.12",
       "target:2.13",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §9",
-      "roadmap:HyperfiniteLengthCategoriesPartIV §4"
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4"
      ],
      "api": [
       {
@@ -796,7 +809,8 @@
       "target:1.2",
       "target:2.8",
       "target:2.9",
-      "target:3.16"
+      "target:3.16",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
      ],
      "api": [
       {
@@ -900,12 +914,14 @@
       "target:1.1",
       "target:1.2",
       "target:1.3",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §15",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §16",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §17",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §18",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §19"
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §5.18",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §5.19"
      ],
      "api": [
       {
@@ -951,11 +967,11 @@
       "target:4.19",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §15",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §16",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §17",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §19"
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §5.19"
      ],
      "api": [
       {
@@ -1033,14 +1049,14 @@
   {
    "roadmap": "HyperfiniteLengthCategories",
    "sections": [
-    "§5",
-    "§6",
-    "§7",
-    "§8",
-    "§9",
-    "§10"
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10"
    ],
-   "what": "universe, transfer, internal types and maps, [n], |A|ₕ, ℕˢ, ℤˢ, ℝˢ, horizonN, testable types, legality (family numbering; board-only supplier)"
+   "what": "universe, transfer, internal types and maps, [n], |A|ₕ, ℕˢ, ℤˢ, ℝˢ, horizonN, testable types, legality (design ids; board-only supplier)"
   },
   {
    "roadmap": "HyperfiniteLengthCategoriesPartII",
@@ -1058,37 +1074,37 @@
   {
    "roadmap": "HyperfiniteLengthCategoriesPartIII",
    "sections": [
-    "§9",
-    "§12",
-    "§15",
-    "§16",
-    "§17",
-    "§18",
-    "§19"
+    "§3.9",
+    "§3.12",
+    "§4.15",
+    "§4.16",
+    "§4.17",
+    "§5.18",
+    "§5.19"
    ],
-   "what": "length categories, subobjects and dim, maps, hyperfinite products and sums, dim of products, sums of copies, peeling and triangular rank (family numbering; board-only supplier)"
+   "what": "length categories, subobjects and dim, maps, hyperfinite products and sums, dim of products, sums of copies, peeling and triangular rank (design ids; board-only supplier)"
   },
   {
    "roadmap": "HyperfiniteLengthCategoriesPartIV",
    "sections": [
-    "§2",
-    "§4",
-    "§6",
-    "§8",
-    "§9",
-    "§10",
-    "§11"
+    "§1.2",
+    "§1.4",
+    "§2.6",
+    "§3.8",
+    "§3.9",
+    "§3.10",
+    "§3.11"
    ],
-   "what": "flags, span and the cut criterion, layer lifts, frames and codes, joint frame, moment, pair, feed (family numbering; board-only supplier)"
+   "what": "flags, span and the cut criterion, layer lifts, frames and codes, joint frame, moment, pair, feed (design ids; board-only supplier)"
   },
   {
    "roadmap": "HyperfiniteLengthCategoriesPartVI",
    "sections": [
-    "§10",
-    "§12",
-    "§13"
+    "§3.10",
+    "§4.12",
+    "§4.13"
    ],
-   "what": "the distance of flags, its frame formula, triangle inequality, mid and the CN inequality (family numbering; board-only supplier)"
+   "what": "the distance of flags, its frame formula, triangle inequality, mid and the CN inequality (design ids; board-only supplier)"
   },
   {
    "roadmap": "MetricPoincareInequalities",
@@ -1136,7 +1152,7 @@
  "consumers": [
   {
    "roadmap": "SamplingFromExpandingNetsPartII",
-   "what": "Layer 1, 2.8, 2.9, 2.10(b), 2.11(a), 2.14, 2.15, 3.18(e), 4.19–4.21; the λ = 1 clause of the Layer 2 addition to SamplingAndDiscreteFourierAnalysis"
+   "what": "Layer 1, 2.8, 2.9, 2.10(b), 2.11(a), 2.14, 2.15, 3.18(e), 4.19–4.21; compares its 1.5 with the λ = 1 clause of the Layer 2 addition to SamplingAndDiscreteFourierAnalysis"
   },
   {
    "roadmap": "ObstructionToMixingPartIII",
@@ -1177,7 +1193,7 @@
    "neededBy": [
     "4.20"
    ],
-   "detail": "Filed addition to SamplingAndDiscreteFourierAnalysis, carried as filed. For linear f_i : X → Z with delays δ_i, T ≥ 1, N ≥ T + max δ_i and C the multiplication by A = Σ f_i·s^(δ_i): T·dim A(λ)(U) ≤ dim C(U^T) for every λ, with the bounds at λ = 1 and, for a unique zero delay, at λ = 0, and T·ρ ≤ dim C(U^T) for the rank ρ over K(s); the upper bound dim C(U^T) ≤ Σ_z dim R(z)(U) for N invertible, Φ_N(v) = 0 and intertwined u-stable U, also for cyclic times; the extension to modules of finite length; the bound by N distinct values; the comparisons with ConvolutionLayersAdjointsAndSpectra §2.1 and SamplingAndDiscreteFourierAnalysis §2.1. 4.20 names it as the classical form of what it proves; the route of 4.20 is complete without it; SamplingFromExpandingNetsPartII uses its λ = 1 clause.",
+   "detail": "Filed addition to SamplingAndDiscreteFourierAnalysis, carried as filed. For linear f_i : X → Z with delays δ_i, T ≥ 1, N ≥ T + max δ_i and C the multiplication by A = Σ f_i·s^(δ_i): T·dim A(λ)(U) ≤ dim C(U^T) for every λ, with the bounds at λ = 1 and, for a unique zero delay, at λ = 0, and T·ρ ≤ dim C(U^T) for the rank ρ over K(s); the upper bound dim C(U^T) ≤ Σ_z dim R(z)(U) for N invertible, Φ_N(v) = 0 and intertwined u-stable U, also for cyclic times; the extension to modules of finite length; the bound by N distinct values; the comparisons with ConvolutionLayersAdjointsAndSpectra §2.1 and SamplingAndDiscreteFourierAnalysis §2.1. 4.20 names it as the classical form of what it proves; the route of 4.20 is complete without it; SamplingFromExpandingNetsPartII compares its 1.5 with its λ = 1 clause.",
    "needs": "Lower and upper rank bounds for multiplication by a polynomial with linear-map coefficients on polynomials of bounded degree, over a field and over modules of finite length.",
    "supplier": "SamplingAndDiscreteFourierAnalysis",
    "section": "Layer 2: circulant matrices"
