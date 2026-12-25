@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymbolicMethodAndCombinatorialClasses~8",
+  "head": "65875e201a29629162b1bf85a019df3dc6add649",
+  "pr": 8013,
+  "folder": "SymbolicMethodAndCombinatorialClasses",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 48 changed lines since d6212b7. Checked the supplier addition 6.6: full Lean proof of exists_split_of_not_crosses at the pins (hD unused), one-tactic probe (simp does not close it), exhaustive Check recomputed (25,216 sets, 164,992 cases, 0 failures), degenerate cases, the triangle corollary on N=3, pentagon and hexagon fan, duplication by object at the pins and in roadmaps on main and open, the consumer use in NoPatchRuleByDiagonalizationPartVI 3.2(a). Seeded sample: only 6.6 falls in changed text (no source locator). Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning (67). Automatic checks set aside: three library names in backticks, and two choice-based definitions whose value is choice-independent, both in untouched text. Previous review's C01, C02, N01 not repaired, repeated; none blocking.",
+  "text": "cba42b8bec59925b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "65875e201a29629162b1bf85a019df3dc6add649",
+   "head": "3c9d4af982c14b070a97641a68cf8d89cc7db161",
+   "findings": 2,
+   "lines": 67,
+   "folders": [
+    "SymbolicMethodAndCombinatorialClasses"
+   ],
+   "corrections": true
+  }
+ }
+}
