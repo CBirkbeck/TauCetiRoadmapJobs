@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/RankCircuits: Sharp/Test (Radio, Channel, Slots, Tags, Station, DepthGauge, Decoder, Frozen, Routing, Seeding, Homing, Purchase, Reports, SeedGate, Perturbation, Console, Transmission); Sharp/Payload (Peel, Supply and the layout files to Complete); Sharp/Realize (Barrier, Moves, Console, Pad, Fee, Debit); Sharp/Gates.lean; DeskTheory/Vanish.lean; each section names its files and declarations"
+locator = "lean/OAI/NumberTheory: RankCircuits/Sharp/Test/{Radio, Channel, Slots, Frozen, Tags, Station, DepthGauge, Decoder, Reports, Routing, Seeding, Homing, Purchase, SeedGate, Perturbation, Transmission}.lean; RankCircuits/Sharp/Payload/{Peel, Supply, Places, Beacon, Mix, Intervals, Residue, Parameters, Tiles, Messages, Tokens, Errors, Grid, Roster, Widths, Radio, Mixer, Trial, Complete}.lean; RankCircuits/Sharp/Realize/{Barrier, Moves, Pad, Fee, Debit, Console}.lean; RankCircuits/Sharp/Gate/{Microscope, Lane, Selector, Vocabulary, Perturb}.lean; RankCircuits/Sharp/{Gates, Zoom, Flowering}.lean; RankCircuits/DeskTheory/Vanish.lean; RankCircuits/W/{Tag, Branch, Depth}.lean; RankCircuits/Analytic/Box.lean; RankCircuits/Spindle/Prism.lean; EllipticRank/{Ambient/Fees, Production}.lean; BSD/RADCOM/C02/Market/Sources.lean; each section names its files and declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Sharp/Test/Transmission.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Sharp/Test/Transmission.lean"
 fetched_at = "2026-12-22T07:58:48Z"
@@ -36,3 +36,18 @@ status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0. Keyed by Sharp/Test/Transmission.lean; other modules read through the sources service at the same commit. Consulted as text, not built. Same work and key as in Parts I-VI."
 cited_for = ["Conventions", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.7", "2.8", "3.9", "3.10", "4.11", "References"]
+
+[[source]]
+id = "Neukirch99"
+authors = "Jürgen Neukirch"
+title = "Algebraic Number Theory"
+year = 1999
+venue = "Grundlehren der mathematischen Wissenschaften"
+doi = "10.1007/978-3-662-03983-0"
+locator_scheme = "theorem"
+locator = "Chapter I, (7.3)"
+url = "https://doi.org/10.1007/978-3-662-03983-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.10"]
