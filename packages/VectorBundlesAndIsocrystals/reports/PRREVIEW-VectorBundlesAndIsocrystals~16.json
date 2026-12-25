@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystals~16",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "VectorBundlesAndIsocrystals",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 52 changed lines since 70f8b4d: all are STATUS.md, PROGRESS.md and the core key of metadata.toml, merged from main; README.md and Suggested.lean are unchanged. Checked: the two carried format notes (not repaired, not blocking); the description's entry against the head's section counts; the cited supplier sections after the merge; scope (venues verified on publisher and arXiv pages); automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning. Fingerprint record kinds not verifiable.",
+  "text": "06aec8e0ec5de693",
+  "supplier_gaps": "add"
+ }
+}
