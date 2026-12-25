@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PreparationAtComplexPlaces"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 25 'Comparing translations at the complex places' (pp. 545–561): Section 25.1 (p. 545), Definition 25.1 'Controlled transfer' and Definition 25.3 'Coarse and formal tests' (p. 546), Theorem 25.5 'Measurement and preparation' (p. 547); Section 25.4 and Definition 25.6 'Colors and their initial intervals' (p. 553); Definitions 25.7 'Growth at the complex places' and 25.8 'The bracket of a family of matrices', Lemma 25.9 'Compression by colors' (p. 554); Proposition 26.3 'Switches on one slot' (p. 564)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T23:38:24Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 545, 546, 547, 553, 554, 564). M2 of the filing; comparisons only."
+cited_for = ["1", "3", "4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: ShaFiniteness/{ActData, Layout}.lean, ShaFiniteness/Jets/{ArchKit, Pool, MatrixKit, OnPort}.lean, ShaFiniteness/Arch/{Test, Pass, Paint, Fill, Ticket, Stripe, Canvas, Bracket, Tiles, Taper, TileGap, Prism, Holes, Mesh, Transport, Aut, Control}.lean, ShaFiniteness/Direct/{Spec, Contain, Warp, WarpAPI}.lean, ShaFiniteness/Op/PortCoeff.lean, ShaAV/SF/{ActData, Layout, Dummy}.lean, ShaAV/SF/Jets/{ArchKit, Pool, MatrixKit}.lean, ShaAV/SF/Arch/Test.lean, RankCircuits/Glaze/{Lantern, Column}.lean; located, not restated: ShaFiniteness/Op/{Space, Block, Port, Power}.lean, ShaFiniteness/Tape/Theory.lean, ShaFiniteness/Flags/GaussianClip.lean, HeckeWeil/AR/LatticeDefs.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Jets/MatrixKit.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Jets/MatrixKit.lean"
+fetched_at = "2026-12-25T23:38:25Z"
+sha256 = "66eda3f99d422f4d234bb8dd0a72ef24d432547c5919a1d695ab42b46bb2cc13"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaFiniteness/Jets/MatrixKit.lean; the other 43 files named were read at the same commit. Read as text; cited by file and declaration name."
+cited_for = ["1", "2", "3", "4"]
