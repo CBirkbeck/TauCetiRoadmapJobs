@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProductsPartII~2",
+  "head": "29bf8e5265fcd249be1a2122277f0704b9e53090",
+  "pr": 8982,
+  "folder": "ActivationOfProjectedProductsPartII",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change). Sample: 1.1-1.5, 1.18, 2.7, 2.8, 3.10-3.12, 4.14-4.17, each against the OAI26lib files it names (35 files at commit 25d68c0) and OAI26TSF at 13 printed-page locators; adversarial table with computed values for the sample and every headline; 3.10(e), 3.12(e), 3.13(e), 4.16(f) re-derived. Filed text: 17 sections compared, no departure. Every Needs citation resolved at the open heads of its supplier; Part I read in its board design only (left to the human reviewers). Automatic checks all passed; dependency check and section check rerun clean; Suggested.lean elaborates with sorry as the only warning; one-tactic probe does not close the one theorem. Small corrections: description and Part I; ConvexAnalysisAndDuality 1.5 id clash with #8496 and #8975; an out-of-date consumer sentence; 3.11 Needs lists 3.10 unused. One format note.",
+  "text": "0b18416659a7916c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "29bf8e5265fcd249be1a2122277f0704b9e53090",
+   "head": "63c359e821c97c26c548e21616586d163aa63530",
+   "findings": 4,
+   "lines": 8,
+   "folders": [
+    "ActivationOfProjectedProductsPartII"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: at its rebase onto #8496 (2c424ca) and #8975 (a3ca37f), this pull request's two units in `TauCetiRoadmap/ConvexAnalysisAndDuality/README.md` must take ids §1.6 and §1.7.",
+    "where": "ConvexAnalysisAndDuality additions renumbered to §§1.6–1.7 at rebase after the other adders",
+    "raised": "PRREVIEW-ActivationOfProjectedProductsPartII~2"
+   }
+  ]
+ }
+}
