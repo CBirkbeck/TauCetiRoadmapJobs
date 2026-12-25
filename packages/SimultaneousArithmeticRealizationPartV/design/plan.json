@@ -1,0 +1,1037 @@
+{
+ "roadmap": "SimultaneousArithmeticRealizationPartV",
+ "title": "Simultaneous arithmetic realization, part V: absorption, tags of mask entries, plays, the trip and the realization theorem",
+ "parent": "SimultaneousArithmeticRealization",
+ "summary": "Proves the realization theorem of the family: under WAPI and PrismAPI every script whose theater has a house has a booking, and with both hypotheses discharged outright; on the way, near-winners with steady noise are steady and steady piles are flat (absorption), top mask entries are steady (tags), a house gives steady plays with Quality and Meets, the trip of a play is ready under rolling, sociality, steady suppliers and the activation inequality, and every ready expedition has a contract for its extra laws.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Absorption at piles",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "hingeSteady",
+     "statement": "Hinges of a pile (two seats and a motor on three distinct roots, a sign), x_h, y_h, z_h = y_h + σ T x_h, pair_h, gain(h) = H(z_h) − e(p), Steady(p, δ). (a) H(y_h) = e(p), gain ≥ 0; (b) Steady monotone in δ; (c) e(p) = vol a gives Steady(p, 0); (d) Steady(p, δ) bounds H(x_w + σ T_f x_u) ≤ e(p) + δ at every clean frame containing the three distinct roots.",
+     "hypotheses": [
+      "t a theater, r a shard, p a pile on a shape a at r"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Hinge/Triad.lean (Hinge, Hinge.gain, Hinge.gain_nn, Pile.Steady, Pile.Steady.mono, Pile.Steady.full); Gate/Hinge/Turn.lean"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6",
+      "roadmap:SimultaneousArithmeticRealizationPartII §4.11",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.18",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:ActivationOfProjectedProducts §4.11"
+     ],
+     "api": [
+      {
+       "name": "gain_nonneg",
+       "role": "API",
+       "statement": "gain(h) ≥ 0 and H(y_h) = e(p)"
+      },
+      {
+       "name": "steady_mono",
+       "role": "API",
+       "statement": "Steady(p, δ), δ ≤ δ′ give Steady(p, δ′)"
+      },
+      {
+       "name": "steady_full",
+       "role": "API",
+       "statement": "e(p) = vol a gives Steady(p, 0)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "null pile",
+       "kind": "degenerate",
+       "statement": "for the null pile 0 ≤ gain(h) ≤ s^8 vol a"
+      },
+      {
+       "name": "fountain",
+       "kind": "computation",
+       "statement": "the fountain has e = vol a, so it is steady at 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "bending_entropy",
+     "statement": "(a) H((xψ, (z + T x)ψ)) ≤ H(xψ) + H(zψ) + s^8 vol c; (b) H(((x,u)ψ, (z + T x, w)ψ)) ≤ H((x,u)ψ) + H((z, w − T u)ψ) + s^8 vol c, for T = σ·go of a gear at a frame and ψ a homomorphism of shapes.",
+     "hypotheses": [
+      "F a frame, g a gear at F, σ a sign",
+      "x, z tracks on a (and u, w on b)",
+      "ψ ∈ Hom(a, c) (resp. Hom(a × b, c))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Hinge/Turn.lean"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.18",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.21",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no translate",
+       "kind": "degenerate",
+       "statement": "x = 0 gives H(zψ) ≤ H(zψ) + s^8 vol c"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "hinge_centre_bounds",
+     "statement": "Centre C_h = gas@(−1) + pair_h@0, credit(h) = p_τ(C_h) + fuel, open frame = step of start(R_h) at (gas@(−1), pair_h@0). (a)–(i) as in the README: root heights sum to 2 ht(p); bids of reads of the seats and the gas; C_h a foot; translated bid under the stroke condition; gain ≤ arm·credit, credit ≥ 0; secant bound at every real scale k; 2e(p) ≤ H_open(pair_h); open price of run(pair_h) ≤ 2 ramp(p) − gain(h); gain ≤ arm (H(pair_h) − 2e(p)).",
+     "hypotheses": [
+      "h a hinge of a pile p on a",
+      "τ = start(R_h)",
+      "d1, d2, d3, k reals"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Hinge/Poster.lean, Gate/Hinge/Wind.lean, Gate/Hinge/Open.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.10",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6",
+      "roadmap:SimultaneousArithmeticRealizationPartII §4.11",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth conditions",
+       "kind": "computation",
+       "statement": "(0,1,arm): 1 ≤ 2q/v for every stroke; (−1,−1,−1): equality"
+      },
+      {
+       "name": "rise inequality",
+       "kind": "non-example",
+       "statement": "rise(i) = 5i would fail (h)"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "exists_loot",
+     "statement": "Loot(h, q): ht(q) ≤ 2 ht(p), 2 e(p) ≤ e(q), ramp(q) ≤ 2 ramp(p) − gain(h), and the display bound ent(push(prod(deck q, c), ξ))/E(r) ≤ H₀(R_h ∪ R; ξ(pair_h, g)) for displays off R_h. Every hinge has a loot.",
+     "hypotheses": [
+      "h a hinge of a pile p on a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Hinge/Loot.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.12",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "full pile",
+       "kind": "computation",
+       "statement": "the loot of a pile with e = vol a is full"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "screen_test_entropy",
+     "statement": "Duo decks duoDeck(x, θ). (a) perturbed-screen bound H((x_y, fog_W + n)∘test_θ) ≤ ask_θ(p) + H(fog_W + n) − Σ e(pile_j); (b) subadditivity over coordinates; (c) steady noise bounds with #I·δ; (d) ent(duoDeck(x, θ))/E(r) ≤ 2 ask_θ(p) + #I δ + s^8 vol(dst_θ) for a loot x of a hinge of an entry p.",
+     "hypotheses": [
+      "b a bill with noise piles pile_j (j ∈ I)",
+      "p an entry of receipt(b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Bridge/Timer.lean; Gate/Hinge/Stable.lean; Gate/Hinge/Winner.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §2.7",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.12",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.18",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.21",
+      "roadmap:ActivationOfProjectedProducts §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no noise",
+       "kind": "degenerate",
+       "statement": "I empty: the bounds read 0 ≤ 0 and ask ≤ ask"
+      },
+      {
+       "name": "no perturbation",
+       "kind": "compatibility",
+       "statement": "n = 0 gives the screen identity of SimultaneousArithmeticRealizationPartIV §4.13(e)"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "near_winner_steady",
+     "statement": "(a) the receipt lifted to dbl(r) asks ent(duoDeck(x, θ))/(2E(r)) at stretch(x); (b) squeeze: under Rolling, g ≤ dust^8; (c) under Rolling, noise piles steady at dust^64, #I ≤ H², vol dst_θ ≤ H²: every near-winner of receipt(b) is steady at dust^8.",
+     "hypotheses": [
+      "Rolling(t) in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Hinge/Toll.lean; Gate/Hinge/Winner.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §2.7",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "squeeze arithmetic",
+       "kind": "computation",
+       "statement": "2 dust^64 + 4L dust^48 ≤ dust^16 for H ≥ 10^6, L ≤ H"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "steady_flat",
+     "statement": "(a) translator entropy loss at a clean frame: H(x) ≤ H₀(Q ∪ {f}; T_f x) + 2 vol a/N; (b) the sum of two notes is displayed by deck + deck; (c) Steady(p, dust^8), activation inequality at space(r), vol a ≤ H² give flatness.",
+     "hypotheses": [
+      "space(r) satisfies the activation inequality",
+      "vol a ≤ H²"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Hinge/Flat.lean (launch, display_sum, Steady.flat)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartII §4.11",
+      "roadmap:SimultaneousArithmeticRealizationPartII §4.12",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §2.6",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.12",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fountain flat",
+       "kind": "compatibility",
+       "statement": "the fountain is flat and steady at 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Tags of mask entries",
+   "targets": [
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "publish_manuscript",
+     "statement": "Marked_A and Manuscript_A. Given an estate, λ ≤ 2, E(r′) = λE(r), w ≤ N^10, x live and Manuscript_A(F, w, m, x): a pile p on Pair(r′) with Marked_A(w, m, p), λ ht(p) ≤ Σ root heights, H(x) ≤ λ e(p) + ε^16.",
+     "hypotheses": [
+      "WAPI (through the estate)",
+      "an estate of the kit of t"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tag/Print.lean"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.7",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.9",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.12",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §3.13",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.18",
+      "roadmap:SimultaneousArithmeticRealization §2.10",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "page count",
+       "kind": "computation",
+       "statement": "2·(1/ε)·ε^10000/ε^101 = 2ε^9898 ≤ ε^16"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "ink_draft",
+     "statement": "Ink_A and Draft_A. (a) given an estate, Marked gives Ink of the blocks of a seat's note; (b) under PrismAPI, Ink gives Draft with fog 0; (c) given an estate and PrismAPI, Ink beamed against a flake grazing at ε gives Draft at trim m + 2ε, side e^(w + N/2), fee dyefee(r).",
+     "hypotheses": [
+      "(a), (c): an estate (WAPI)",
+      "(b), (c): PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tag/Ink.lean"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.7",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.8",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.9",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.11",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.12",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "mathlib:ZMod.valMinAbs"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "valMinAbs on ZMod 4",
+       "kind": "computation",
+       "statement": "0,1,2,3 ↦ 0,1,2,−1"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "seal_poster",
+     "statement": "face, edge, bulk; Seal_A, Poster_A, glyphs. (a) room ≤ face, trim ≤ edge, edge + 2ε ≤ s^5, e^face + bulk/ε ≤ e^(N^10); (b) notes of entries' seats are seals; (c) glyphs closed under |n| ≤ 1 multiples, sums of ≤ 1/ε glyphs; (d) given an estate and PrismAPI, a poster x, a seal y and Limit(A, β): H(y + x) ≤ β + ε^16.",
+     "hypotheses": [
+      "(b), (d): an estate",
+      "(d): PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tag/Seal.lean"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.7",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.9",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §3.13",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §3.9",
+      "roadmap:SimultaneousArithmeticRealization §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "room ends",
+       "kind": "computation",
+       "statement": "room(1, 2N−1) < face; room(N^10, 0) > face"
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "poster_of_play",
+     "statement": "(a) coordinate formulas for slot and table plays of a duet; (b) under PrismAPI a seal gives a poster of its slot play; (c) given an estate and PrismAPI, a seal and a signed cell table give a poster of the table play.",
+     "hypotheses": [
+      "(b): PrismAPI",
+      "(c): an estate, PrismAPI, 𝒯 a signed cell table"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tag/Poster.lean"
+     },
+     "prerequisites": [
+      "target:2.9",
+      "target:2.10",
+      "roadmap:SimultaneousArithmeticRealizationPartII §5.14",
+      "roadmap:SimultaneousArithmeticRealizationPartII §5.16",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.21",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.22",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.8",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.12",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §1.6",
+      "roadmap:SimultaneousArithmeticRealization §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero table",
+       "kind": "degenerate",
+       "statement": "playPair with 𝒯 = 0 is 0"
+      }
+     ]
+    },
+    {
+     "id": "2.12",
+     "kind": "theorem",
+     "name": "mask_entry_steady",
+     "statement": "(a) given an estate and PrismAPI, Manuscript_A(F_h, ceiling(p), trim, stretch∘pair_h) on dbl(r); (b) given an estate, PrismAPI, Rolling, an initial supply and a top entry p: Steady(p.x, dust^64).",
+     "hypotheses": [
+      "an estate (WAPI)",
+      "PrismAPI",
+      "(b): Rolling(t), A with an initial supply, p top"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tag/Pass.lean (print, steady)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.8",
+      "target:2.9",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.12",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §3.13",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §3.9",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:SimultaneousArithmeticRealizationPartII §4.11",
+      "roadmap:SimultaneousArithmeticRealization §2.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gain arithmetic",
+       "kind": "computation",
+       "statement": "(2/ε²)(2ε^8 + ε^16) ≤ 5ε^6 ≤ dust^64"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Plays and casts",
+   "targets": [
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "play_cast",
+     "statement": "The supplier and cast of a play. (a) the supplier honors every accepted coupon; under Rolling (b) Quality and (c) Meets.",
+     "hypotheses": [
+      "t a script, q a play of t at r",
+      "(b), (c): Rolling(t)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Cash/Company.lean"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §2.7",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §3.9",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §3.10",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §3.11",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "register rates",
+       "kind": "non-example",
+       "statement": "putting the full pile at a table mark breaks Quality"
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "steady_from_house",
+     "statement": "(a) null piles of volume ≤ M_I steady at dust; under WAPI with a house (b) Rolling; with PrismAPI (c) admissible origins steady at dust^64, (d) near-winners of bills in scope H² steady at dust^8, (e) Social, (f) non-table suppliers steady at dust; (g) under WAPI an estate gives Rolling.",
+     "hypotheses": [
+      "WAPI",
+      "a house of t (estate in (g))",
+      "PrismAPI in (c)–(f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Run.lean (nil_steady, Theater.House.rolling, origin, winner, social, Script.Play.steady)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.6",
+      "target:1.7",
+      "target:2.12",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §3.10",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §3.11",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.18",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.21",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "null constant",
+       "kind": "computation",
+       "statement": "s^8 M_I ≤ dust"
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "theorem",
+     "name": "exists_play",
+     "statement": "Under WAPI and PrismAPI a house of t gives a shard r and a play of t at r.",
+     "hypotheses": [
+      "WAPI",
+      "PrismAPI",
+      "a house of t"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/RunInitial.lean (Script.play)"
+     },
+     "prerequisites": [
+      "target:3.14",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §3.11",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §3.16",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.16",
+     "kind": "theorem",
+     "name": "direct_of_plain_agreement",
+     "statement": "If a table agrees with the cast's physical prices on every query of at most M_I^5 plain slots, Direct(x, p).",
+     "hypotheses": [
+      "q a play of t at r with cast x"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Cash/Direct.lean"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The trip of a play",
+   "targets": [
+    {
+     "id": "4.17",
+     "kind": "definition",
+     "name": "trip",
+     "statement": "The horn, fix, duplex, the issue and the trip of a play (an expedition of lab(r) over the cast's palette). (a) issues tuned; (b) equivariant under permutations fixing y; (c) symbols functions of issues; (d) appended at fee |d − d′|·leak; (e) live at the seat and y.",
+     "hypotheses": [
+      "q a play with Meets m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Trip/Lineup.lean"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.5",
+      "roadmap:SimultaneousArithmeticRealizationPartII §4.10",
+      "roadmap:SimultaneousArithmeticRealizationPartII §4.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §5.14",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §5.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fix of an unsigned table",
+       "kind": "non-example",
+       "statement": "a table with entry 2 is issued through 0"
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "trip_absorb",
+     "statement": "(a) under WAPI, PrismAPI and a house: H(issue(w) − T_f issue(z)) ≤ rate(k) + dust on start{y, w, z, f}; (b) the same under Rolling and steadiness of the non-table suppliers at dust.",
+     "hypotheses": [
+      "(a): WAPI, PrismAPI, a house",
+      "(b): Rolling(t), suppliers of non-table keys steady at dust"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Trip/Steady.lean (absorb)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.13",
+      "target:3.14",
+      "target:4.17",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.21",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nil key",
+       "kind": "degenerate",
+       "statement": "rate 0, bound dust from 3.14(a)"
+      }
+     ]
+    },
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "trip_pay",
+     "statement": "(a) matched piles have height ≤ spent; (b) invoice score bounds give Pay at every frame; (c) under WAPI, PrismAPI and a house, Pay for lists of ≤ H accepted coupons with fees; (d) the same under WAPI, Rolling and Social.",
+     "hypotheses": [
+      "(c): WAPI, PrismAPI, a house",
+      "(d): WAPI, Rolling(t), Social(t)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Trip/Cash.lean (cost, pay, pay_lot)"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:3.14",
+      "target:4.17",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.5",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §2.7",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §3.10",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty list",
+       "kind": "degenerate",
+       "statement": "Pay at fee 0 iff spent ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "4.20",
+     "kind": "theorem",
+     "name": "trip_ready",
+     "statement": "(a) under WAPI, PrismAPI and a house the trip is ready (SimultaneousFeasibilityOfPricesPartIII §2.6); (b) under WAPI, Rolling, Social, steady non-table suppliers and the activation inequality at space(r), the trip is ready.",
+     "hypotheses": [
+      "WAPI",
+      "(a): PrismAPI, a house",
+      "(b): Rolling(t), Social(t), steady suppliers, activation inequality in space(r)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Trip/Ready.lean (ready)"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:3.14",
+      "target:4.17",
+      "target:4.18",
+      "target:4.19",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
+      "roadmap:SimultaneousArithmeticRealizationPartII §4.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §5.14",
+      "roadmap:SimultaneousArithmeticRealizationPartIV §4.13",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "leak against dust",
+       "kind": "computation",
+       "statement": "leak = Hεs^20 ≤ dust"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Quotes, choruses, voices and the realization theorem",
+   "targets": [
+    {
+     "id": "5.21",
+     "kind": "theorem",
+     "name": "quote_direct",
+     "statement": "(a) at a fresh roster on a plain context the trip's read of a query is valid with value physical(query); (b) a quote gives Direct(x, p).",
+     "hypotheses": [
+      "q a play with cast x and Meets"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Trip/Direct.lean"
+     },
+     "prerequisites": [
+      "target:3.16",
+      "target:4.17",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.7",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §5.13",
+      "roadmap:SimultaneousArithmeticRealization §3.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.22",
+     "kind": "theorem",
+     "name": "quote_chorus",
+     "statement": "line(c, z) and Chorus(p, F). A quote gives a frame with Chorus(p, F).",
+     "hypotheses": [
+      "p with Quote(m′, p)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Encore/Soloist.lean"
+     },
+     "prerequisites": [
+      "target:4.17",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.7",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "horn margin",
+       "kind": "computation",
+       "statement": "on start{y} the cold bound holds with margin H·leak"
+      }
+     ]
+    },
+    {
+     "id": "5.23",
+     "kind": "theorem",
+     "name": "chorus_voice",
+     "statement": "Given Chorus(p, F): (a) lyric entropies at fresh seats; (b) IsGraph; (c) Active under the activation inequality for Ready(tol, 𝒯), tol ≥ 0; (d) Echo from response bounds, with err = s when quiet; (e) under WAPI, PrismAPI and a house, Voice(p).",
+     "hypotheses": [
+      "Chorus(p, F)",
+      "(c): activation inequality in space(r)",
+      "(e): WAPI, PrismAPI, a house"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Encore/Stage.lean, Gate/Encore/End.lean"
+     },
+     "prerequisites": [
+      "target:2.10",
+      "target:2.11",
+      "target:4.17",
+      "target:5.22",
+      "roadmap:SimultaneousArithmeticRealizationPartII §5.17",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.21",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.22",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §3.14",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "error budget",
+       "kind": "computation",
+       "statement": "s² + 6s^5 ≤ s and ε^16 + 6s^5 ≤ s"
+      }
+     ]
+    },
+    {
+     "id": "5.24",
+     "kind": "theorem",
+     "name": "realization_theorem",
+     "statement": "(a) contracts are monotone in the extra menu by menu; (b) under WAPI and PrismAPI, if every wallet bank gives a contract, every script whose theater has a house has a booking; (c) under WAPI and PrismAPI, Audience; (d) every ready expedition has a contract for its extra laws; (e) Audience with WAPI and PrismAPI discharged.",
+     "hypotheses": [
+      "(b), (c): WAPI, PrismAPI",
+      "(d): an expedition ready in the sense of SimultaneousFeasibilityOfPricesPartIII §2.6"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Curtain.lean (relax, audience), Gate/Audience.lean (fullAudience), Production.lean"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "target:4.20",
+      "target:5.21",
+      "target:5.22",
+      "target:5.23",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.13",
+      "roadmap:SimultaneousFeasibilityOfPricesPartII §5.17",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.7",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIV §5.20",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "mathlib:convexHull_mono"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "(a) at E′ = E is the identity"
+      },
+      {
+       "name": "empty extra",
+       "kind": "non-example",
+       "statement": "an extra with an empty menu set has no contract, so it is never the extra of a ready expedition"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§1.2",
+    "§1.6",
+    "§2.9",
+    "§2.10",
+    "§2.11",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§3.15"
+   ],
+   "what": "signed cell tables and their range, dials, theaters, site masses, hops, scripts, casts, palettes, Direct, lyrics, Voice, Quality, bookings, houses, Audience"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartII",
+   "sections": [
+    "§2.3",
+    "§2.5",
+    "§3.6",
+    "§4.10",
+    "§4.11",
+    "§4.12",
+    "§4.13",
+    "§5.14",
+    "§5.16",
+    "§5.17",
+    "§6.18",
+    "§6.21",
+    "§6.22"
+   ],
+   "what": "lifts, piles, rolling, clean-start entropy, the translator and its machine, the table operator, the festival, tracks, gears, bands, absorption of graphs, quiet responses"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartIII",
+   "sections": [
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.11",
+    "§2.12",
+    "§3.13",
+    "§3.16"
+   ],
+   "what": "clear letters, flakes, costumes, grazing, shades, the dye property, minting, room and trim, initial supplies"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3",
+    "§2.6",
+    "§2.7",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "clean-start data processing and triangle, ramps and stretching, receipts and awards, flatness, bills, entries, the ledger, plays, displays, players, matched tracks, screens, rolling as traffic"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.1",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§3.12",
+    "§3.13"
+   ],
+   "what": "shapes, scale, rolls, coupons, contracts, wallet banks, the recalled inventory theorem"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartII",
+   "sections": [
+    "§5.17"
+   ],
+   "what": "the inventory theorem"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIII",
+   "sections": [
+    "§1.2",
+    "§2.5",
+    "§2.6",
+    "§2.7"
+   ],
+   "what": "thawing, expeditions, readiness, quotes"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIV",
+   "sections": [
+    "§5.20"
+   ],
+   "what": "the wallet bank of a ready expedition"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "sections": [
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§5.12",
+    "§5.13"
+   ],
+   "what": "test values, bids, start traces, steps and the secant bound, entropy at a foot, seats, rosters"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§4.15",
+    "§4.16"
+   ],
+   "what": "the activation inequality, beams"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.6",
+    "§2.1"
+   ],
+   "what": "tests; WAPI"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.7",
+    "§3.8",
+    "§4.9"
+   ],
+   "what": "PrismAPI, its proof, WAPI holds"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§2.2",
+    "§2.3"
+   ],
+   "what": "kits, estates, traffic from an estate"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "decks and their entropy"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "Audience as a hypothesis, proved in 5.24(c) (also its Parts II–V)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "5.24(c) in its production chain"
+  }
+ ],
+ "gaps": []
+}
