@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15979 mistakes recorded on the board: 8952 misprints, 4214 errors, 2287 gaps, 526 unparsed bullets.
+15980 mistakes recorded on the board: 8953 misprints, 4214 errors, 2287 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -19145,6 +19145,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Tao10
 
+- **Misprint** at (12), p. 4: the source says the name of the distance defined there is spelt with the letters s and z transposed; it should be "Ruzsa", as in its Theorem 1.10; affects nothing. Found by SimultaneousFeasibilityOfPrices (#45183 at 58e6dcc, 2026-12-25, claude fable).
 - **Misprint** at the sentence before (12), printed page 4: the source says the source spells the distance "Rusza"; it should be "Ruzsa", as elsewhere in the paper; affects nothing. Found by SimultaneousFeasibilityOfPrices (#45183 at a8148fb, 2026-12-25, claude fable).
 
 ## Tate, Fourier analysis in number fields and Hecke's zeta-functions (thesis, 1950)
