@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~35",
+  "head": "7146d9aedff25c1f40ba194e616215e91637f88e",
+  "pr": 7897,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 2 changed lines since 0fcf12c: the new Downstream consumers entry checked against ResolutionInPositiveCharacteristicPartV §3.2 (Needs line, route, Dependencies, supplier contract) at this head; previous C01 repaired, C02 and C03 carried as small corrections, N01-N03 carried, one new format note; title and description read against the head, nothing contradicted; no seeded-sample target or source locator in the changed passage; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; no change outside the pull request's three folders.",
+  "text": "f9492e6ac21b4d77",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7146d9aedff25c1f40ba194e616215e91637f88e",
+   "head": "7146d9aedff25c1f40ba194e616215e91637f88e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the point is right on the merits.",
+    "where": "a separate pull request revising PurityForFlatCohomology's overview and module docstring, with a fingerprint record",
+    "raised": "PRREVIEW-PurityForFlatCohomology~35"
+   }
+  ]
+ }
+}
