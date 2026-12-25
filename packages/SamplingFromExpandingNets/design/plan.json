@@ -201,7 +201,7 @@
       {
        "name": "loss nonnegative",
        "kind": "characterisation",
-       "statement": "every laser has h ≥ 0"
+       "statement": "every laser of a rig with nonempty D has h ≥ 0, and the bound of 1.5(c) is then nonnegative for ε ≥ 0; with D empty, (1, 0, h) is a laser on X = Z = 0 for every h, h = −1 included"
       },
       {
        "name": "coverage at p = 0",
@@ -224,6 +224,7 @@
      },
      "prerequisites": [
       "target:1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
       "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
@@ -240,7 +241,7 @@
       {
        "name": "no columns",
        "kind": "degenerate",
-       "statement": "k = 0: X^0 = 0 and the bound holds for every ε ≥ 0"
+       "statement": "k = 0: X^0 = 0 and the bound holds for every ε ≥ 0, since b·dim X ≥ 0 and res(m)·h ≥ 0 (a menu with m ≥ 1 rows forces D nonempty; for m = 0 the term is 0)"
       }
      ]
     },
@@ -430,7 +431,7 @@
      "name": "SamplingFromExpandingNets.gossip_law",
      "statement": "Lazy walks walk(p, x, s) along trails over J × Bit; stroll_n(p) with seeds [n] × trails. (a) one refresh step of the walk. (b) for a gossip law Y of p of length n on D: (i) variance drops by edge/2 per step; (ii) midpoint convex costs along the law are bounded by the cost along walks of moderate length k ≤ n; (iii) res(n)·avg_s avg_e edge ≤ 2·avg_e variance(Y_0) for small nonempty [n], res n > 0; (iv) avg_s avg_e gap(Y_s, Y_0) ≤ avg_e edge(stroll_n(p), Y_0).",
      "hypotheses": [
-      "trails of length n testable",
+      "trails of length n testable (in (a), (b)(ii) and (b)(iv))",
       "D testable nonempty"
      ],
      "locator": {
@@ -836,7 +837,7 @@
      "id": "3.18",
      "kind": "theorem",
      "name": "SamplingFromExpandingNets.Port.supply",
-     "statement": "(a) windows W_(i+1) = U × W_i × W_i and tower nets net_(i+1)(u) = stroll_k(move(net_i, κ)) at g(u); (b) the gates as a DAG run, forming blocks; (c) price identity and alarm(h) ≤ₐ_d 0 for h ≼ L; (d) net_h expands on V at d (fast clock, g balanced, κ expanding, dim V ≼_d 1, 32,000,000 ≤ res k, k ≼ 1, h ≼ L, windows testable); (e) sites (I slim, J tiny, p expanding at d) and Supply(c, V); theorem: a fast clock, Port(c, V) and dim V ≼_d 1 give Supply(c, V), proved in the collection's Lean development.",
+     "statement": "(a) windows W_(i+1) = U × W_i × W_i and tower nets net_(i+1)(u) = stroll_k(move(net_i, κ)) at g(u); (b) the gates as a DAG run, forming blocks; (c) price identity and alarm(h) ≤ₐ_d 0 for h ≼ L; (d) net_h expands on V at d (fast clock, g balanced, κ expanding, dim V ≼_d 1, 32,000,000 ≤ res k, k ≼ 1, h ≼ L, windows and decks of length h(k + 1) over the dice testable); (e) sites (I slim, J tiny, p expanding at d) and Supply(c, V); theorem: a fast clock, Port(c, V) and dim V ≼_d 1 give Supply(c, V), proved in the collection's Lean development.",
      "hypotheses": [
       "c fast",
       "Port(c, V)",
@@ -1064,12 +1065,13 @@
     "§1.1",
     "§1.2",
     "§2.6",
+    "§2.7",
     "§3.8",
     "§4.12",
     "§4.13",
     "§5.14"
    ],
-   "what": "comparison relations, scales, testability, G.R and res, extrema, residue sums and averages, telescoping with exact ascent and descent, internal permutations (design ids; board-only supplier)"
+   "what": "comparison relations, scales, testability, G.R and res, small types, extrema, residue sums and averages, telescoping with exact ascent and descent, internal permutations (design ids; board-only supplier)"
   },
   {
    "roadmap": "HyperfiniteLengthCategoriesPartIII",

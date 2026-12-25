@@ -275,8 +275,12 @@ Let I (coordinates) and D (designs) be internal types and X, Z objects. Define:
 
 **Checks.**
 
-- *The loss is nonnegative.* The first term of (loss) is dim X − dim W with W ≤ X and the second is
-  a dimension, so every laser has h ≥ 0, and the bound of 1.5(c) is nonnegative.
+- *The loss is nonnegative when D is nonempty.* The first term of (loss) is dim X − dim W with W ≤ X
+  and the second is a dimension, so every laser of a rig with a nonempty D has h ≥ 0, and the bound of
+  1.5(c) is then nonnegative when ε ≥ 0. With D empty, (reads) and (loss) hold vacuously: on
+  X = Z = 0 with the beats 0 (1.3, Checks), the screens constant at ⊤ = ⊥, labels with momenta 0 and
+  the shift defined on the empty D, take θ the empty map, good = all and p = 0 (coverage reads
+  0 ≤ freq_θ(a) = ★(0/0) = 0); then (1, 0, h) is a laser for every h ∈ G.R, h = −1 included.
 - *Coverage at p = 0.* Coverage holds for p = 0 whatever θ is; the content of a laser is the pair
   (coverage, loss) at a positive p.
 
@@ -305,14 +309,15 @@ Define:
   `dim ker run_k(trial(s)) ≤ res(m)·h + b·dim X + ε`.
   One testable menu thus serves every rig, laser, k, embedding f and b.
 
-*Needs:* 1.4; HyperfiniteLengthCategoriesPartII §4.12; HyperfiniteLengthCategoriesPartIII §§3.12, 4.15
-and 4.16.
+*Needs:* 1.4; HyperfiniteLengthCategoriesPartII §§2.7 and 4.12; HyperfiniteLengthCategoriesPartIII
+§§3.12, 4.15 and 4.16.
 
 **Checks.**
 
 - *No columns.* For k = 0, X^0 = Πₕ over the empty type is the zero object, the kernel of run_0 has
-  dimension 0, and the bound holds for every ε ≥ 0 because h ≥ 0 (1.4) and b ≥ 0: the content of
-  solving is in k up to p·m.
+  dimension 0, and the bound holds for every ε ≥ 0 because b·dim X ≥ 0 and res(m)·h ≥ 0: a menu with
+  m ≥ 1 rows has a choir, hence a play, so D is nonempty and h ≥ 0 (1.4, Checks), and for m = 0 the
+  term is 0. The content of solving is in k up to p·m.
 
 Comparison: OAI26TSF Definition 11.4 (p. 295) has queries with entries in {−1, 0, 1} as functions
 of y; here the entries are integer phases acting through v, the phase N/2 acting as the sign −1.
@@ -347,10 +352,10 @@ and 5.14; HyperfiniteLengthCategoriesPartIV §1.2; HyperfiniteLengthCategoriesPa
   w(1 − w)·dim V is not ≺_d 1.
 - *A negligible invariant subset.* An invariant subset whose density is ≺_d 1 need not prevent
   expansion. On I = [M] with seeds [M − 1], let p(j) fix 0 and move the other M − 1 vertices
-  cyclically by j steps, so that W = {0} is invariant with w = 1/res M. For F within [0, 1] and S the
-  sum of d(F(i), F(i′))² over i, i′ ≠ 0, edge(p, F) = S/(res(M)·res(M − 1)) ≥ S/res(M)², as p(j)(i)
+  cyclically by j steps, so that W = {0} is invariant with w = 1/res M. For F within [0, 1] and Σ₀ the
+  sum of d(F(i), F(i′))² over i, i′ ≠ 0, edge(p, F) = Σ₀/(res(M)·res(M − 1)) ≥ Σ₀/res(M)², as p(j)(i)
   runs once through the vertices other than 0 when j runs (i ≠ 0); and
-  variance(F) ≤ S/res(M)² + 2·dim V/res M, the squared distances being at most dim V within [0, 1]
+  variance(F) ≤ Σ₀/res(M)² + 2·dim V/res M, the squared distances being at most dim V within [0, 1]
   (2.8(d)). As 1 ≺_d res M (1.1(a)), variance(F) ≤ₐ_d edge(p, F) whenever dim V ≼_d 1, so p expands
   on V at d, for instance when dim V = 1, which is not ≺_d 1.
 
@@ -422,8 +427,8 @@ SAM/Sampling.lean (sampling, the sampling theorem).
 1.2 and 2.6. 1.2 needs 1.1, HyperfiniteLengthCategories §§2.5, 3.6 and 3.8 and
 HyperfiniteLengthCategoriesPartII §4.12. 1.3 needs 1.1, HyperfiniteLengthCategories §§3.6, 4.9 and 4.10 and
 HyperfiniteLengthCategoriesPartIII §§3.9 and 3.12. 1.4 needs 1.1, 1.3 and HyperfiniteLengthCategoriesPartII
-§2.6. 1.5 needs 1.4, HyperfiniteLengthCategoriesPartII §4.12 and HyperfiniteLengthCategoriesPartIII
-§§3.12, 4.15 and 4.16. 1.6 needs 1.1, HyperfiniteLengthCategories §§3.6 and 3.8,
+§2.6. 1.5 needs 1.4, HyperfiniteLengthCategoriesPartII §§2.7 and 4.12 and
+HyperfiniteLengthCategoriesPartIII §§3.12, 4.15 and 4.16. 1.6 needs 1.1, HyperfiniteLengthCategories §§3.6 and 3.8,
 HyperfiniteLengthCategoriesPartII §§1.1, 4.12 and 5.14, HyperfiniteLengthCategoriesPartIV §1.2 and HyperfiniteLengthCategoriesPartVI §3.10. 1.7 needs 1.1 and
 1.3–1.6, HyperfiniteLengthCategoriesPartII §§4.12 and 5.14 and HyperfiniteLengthCategoriesPartIII
 §4.16. MetricPoincareInequalities §1.1 is named in 1.6 for comparison only.
@@ -496,8 +501,9 @@ variance_gossip), SAM/Price.lean (variance_pair, gap_shift), SAM/Marks.lean (the
 
 ### 2.9 Lazy walks and gossip in law
 
-Let p be a net with vertices I and seeds J. A *trail* of length n is a deck of length n over J × Bit,
-and trails of length n are testable. walk(p, x, s) ∈ HPerm(I) applies, for r < min(s, n) in
+Let p be a net with vertices I and seeds J. A *trail* of length n is a deck of length n over J × Bit;
+in (a), (b)(ii) and (b)(iv), which average over trails, the trails of length n are assumed testable.
+walk(p, x, s) ∈ HPerm(I) applies, for r < min(s, n) in
 increasing order, p(j_r) if the bit b_r is true and the identity otherwise, where (j_r, b_r) = x(r).
 stroll_n(p) is the net with seeds [n] × trails of length n and (s, x) ↦ walk(p, x, s): the lazy walk
 stopped at a uniform time below n.
@@ -953,7 +959,8 @@ Status: T1. Locator: OAI26lib, SAM/Power.lean (Wind.discount, Seat, seatVal, Blo
   V at d and 32,000,000 ≤ res k, then (1/48)·alarm(i + 1) ≤ₐ_d alarm(i) for i < h; if moreover h ≼ L
   and every W_i, i ≤ h, is testable, then alarm(h) ≤ₐ_d 0.
 - **(d)** *The tower expands.* If the clock is fast, g is balanced, κ expands on V at d, dim V ≼_d 1,
-  32,000,000 ≤ res k, k ≼ 1, h ≼ L and every W_i (i ≤ h) is testable, then net_h expands on V at d.
+  32,000,000 ≤ res k, k ≼ 1, h ≼ L, every W_i (i ≤ h) is testable and the decks of length h(k + 1)
+  over the dice are testable, then net_h expands on V at d.
 - **(e)** *Supply.* A *site* is a triple (I, J, p) with I slim, J tiny and p a net with vertices I
   and seeds J expanding on V at d. Supply(c, V) says: for every slim A there are a site and a
   balanced internal map I →ᵢ A. **Theorem.** If c is fast, Port(c, V) holds and dim V ≼_d 1, then
