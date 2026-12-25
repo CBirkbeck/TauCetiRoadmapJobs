@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AbelianDualityAndLiftingPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: WeakCompletion (Defs, WC, HomOver, HomCart, Noetherian, Lift), InfinitesimalLifting (FFree, DagFree, Cocy, UVE, UVFamily with class UVBC, UVBCProof, UVSpec with class UVExists, UVProof, UVConstruct, Coord, Step, Hilbert with class Hilbert, Criterion, Artin, GraphLift, Ob2, Separates, Direction, Euler, ModelSpec with class ModelExists, ModelProof), CoherentSheaves (HilbertSchemes/Proof, SerreVanishing), CrystallineCohomology (Scalar, Model), Assembly/BirchSwinnertonDyer.lean (closed terms Lift.UVBC.functionBSD, Lift.UVExists.functionBSD, Lift.Hilbert.functionBSD, Lift.ModelExists.functionBSD); lean/OAI/NumberTheory/Transcendence: PeriodRelations/MonskyWashnitzer (WeakCompletion, WeakRing, Integrality), Geo/Point/SFT, Geo/QC/Cohom, Geo/Topos/AbCohom"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/ModelProof.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/ModelProof.lean"
+fetched_at = "2026-12-25T17:10:40Z"
+sha256 = "d5f1d1f7a838b63e63739a616dbd49ea214cf85c888e91cdc827f73b1dbb54f6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by InfinitesimalLifting/ModelProof.lean; the other 37 files of the locator were read at the same commit. Same key as the family's other manifests."
+cited_for = ["1.1", "1.2", "2.3", "2.4", "3.5"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "section"
+locator = "whole manuscript, provenance only: it states nothing on universal vector extensions, weak completions or the lifting of abelian schemes along henselian surjections"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T16:40:01Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers; same key as the family's other manifests"
+cited_for = ["Provenance"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project"
+year = 2026
+locator_scheme = "tag"
+locator = "More on Morphisms, Lemma 37.12.1 (02HX), p. 39: smoothness at a point by lifting along small extensions; Descent, Lemma 35.23.29 (02VL), p. 59: smoothness is fpqc local on the base; Quot and Hilbert Spaces, Remark 99.7.9 (0CZU), p. 22: the obstruction class of a quotient in an Ext^1 group"
+url = "https://stacks.math.columbia.edu/tag/02HX"
+fetched_from = "https://stacks.math.columbia.edu/download/more-morphisms.pdf#nameddest=02HX"
+fetched_at = "2026-12-25T17:15:57Z"
+sha256 = "a58ad63bf5d7167eeceb06450e722e360bb789b0deed774041f9ab51184f5c64"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Chapter PDFs as served on 2026-12-25; page numbers are those printed in the running heads of each chapter PDF. Descent and Quot chapters retained below."
+cited_for = ["2.3", "1.2"]
+additional_fetched_from = ["https://stacks.math.columbia.edu/download/descent.pdf#nameddest=02VL", "https://stacks.math.columbia.edu/download/quot.pdf#nameddest=0D01"]
+additional_sha256 = ["90a60ab0e7182cf97328cbca6eb4be261dd6ab6e8089e40c6a0b15122ccbe3c2", "0db55d0d246f66a1f1242763b0d3100bd86454752c747a827605c55c1c04186e"]
