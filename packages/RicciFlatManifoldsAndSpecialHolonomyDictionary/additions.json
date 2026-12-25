@@ -1,0 +1,39 @@
+{
+  "additions": [
+    {
+      "slug": "riemannian-holonomy",
+      "supplier": "RiemannianGeometry",
+      "layer": "Layer 1: curvature and connection algebra",
+      "id": "1.4",
+      "title": "The Riemannian holonomy group and the holonomy principle"
+    },
+    {
+      "slug": "spin-diffeomorphism",
+      "supplier": "SpinGeometry",
+      "layer": "Layer 4: Spin lifts, obstruction and classification",
+      "id": "4.5",
+      "title": "Spin diffeomorphisms (G4.5)"
+    },
+    {
+      "slug": "deformation-equivalence",
+      "supplier": "ComplexKahlerGeometry",
+      "layer": "Layer 1: complex structures and type calculus (K1)",
+      "id": "1.5",
+      "title": "Families of compact complex manifolds and deformation equivalence"
+    },
+    {
+      "slug": "normal-complex-space",
+      "supplier": "ComplexComparisonPartII",
+      "layer": "Layer C-1: Analytic local foundations",
+      "id": "C-1.6",
+      "title": "Normal complex spaces"
+    },
+    {
+      "slug": "positive-definite-triples",
+      "supplier": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+      "layer": "Layer 1: linear G₂-structures",
+      "id": "1.4",
+      "title": "Positive definite triples and their G₂-forms"
+    }
+  ]
+}
