@@ -257685,10 +257685,42 @@
    "reported": "2026-12-25",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43627#issuecomment-8057314962"
+  },
+  {
+   "kind": "error",
+   "source": "FY17",
+   "locator": "Lemma 2.2, printed p. 5",
+   "says": "the 3-form on X × T³ is a G₂-structure exactly when the triple spans a maximal definite subspace",
+   "should": "also require the triple to be positively oriented (det A > 0 in its eq. (6)), since `(ω_I, ω_J, −ω_K)` gives signature (3, 4)",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+   "job": "REV-PKG-RicciFlatManifoldsAndSpecialHolonomyDictionary",
+   "board_pr": 45177,
+   "head": "9656f55",
+   "reported": "2026-12-25",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45177#issuecomment-8062871123"
+  },
+  {
+   "kind": "misprint",
+   "source": "CHNP15",
+   "locator": "eq. (3.10) (arXiv v3)",
+   "says": "the gluing map sends the cylinder coordinate t to T + 1 − t on the region T < t < T + 1, which lands in (0, 1)",
+   "should": "2T + 1 − t, so that the region maps to itself",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+   "job": "REV-PKG-RicciFlatManifoldsAndSpecialHolonomyDictionary",
+   "board_pr": 45177,
+   "head": "9656f55",
+   "reported": "2026-12-25",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45177#issuecomment-8062871123"
   }
  ],
- "scanned_to": "2026-12-25T05:36:33Z",
- "updated": "2026-12-25T05:39:47Z",
+ "scanned_to": "2026-12-25T09:57:05Z",
+ "updated": "2026-12-25T10:00:52Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
