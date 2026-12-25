@@ -583,3 +583,21 @@ status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
 cited_for = ["0.34"]
+
+[[source]]
+id = "kollar-2015"
+authors = "János Kollár"
+title = "Variants of normality for Noetherian schemes"
+year = 2015
+arxiv = "1506.08738v2"
+locator_scheme = "theorem"
+locator = "Propositions 5, 11 and 38"
+url = "https://arxiv.org/abs/1506.08738v2"
+fetched_from = "https://arxiv.org/pdf/1506.08738v2"
+fetched_at = "2026-12-25T03:11:04Z"
+sha256 = "e28633167fe0a29085ccd925186356d344dfa5bb202321d82e39ef819a5781af"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "arXiv v2"
+cited_for = ["0.34"]

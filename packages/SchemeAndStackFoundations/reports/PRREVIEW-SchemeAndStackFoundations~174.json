@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~174",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 104 changed lines since b25317f. Checked: the supplier addition of §§0.32-0.34 (statements, routes and Checks recomputed; Stacks 07QR, 0EUL, 0EUS and AGLR §2.2 read at their locators; Kollár arXiv:1506.08738 read for the ascent step of §0.34 (v), which the cited AGLR proof carries only for rings with finite normalization: one small correction), the added Downstream-consumers sentence and AGLR reference line, the Mathlib and Tau Ceti names at the pins, the consumer citations in DiamondsAndVStacksPartII, overlap with open pull requests (same ids added by four others; absolutely weakly normal rings also in the open CommRingFactorizationSystems), all automatic checks (pass), depcheck 0 problems, section check 0 findings, elaboration (66 sorry warnings only). The seeded sample has no target in changed text. Fingerprint kinds not checked (no report). Manaresi 1980 not readable.",
+  "text": "a8b4c1b27720835c",
+  "supplier_gaps": "add"
+ }
+}
