@@ -26,7 +26,8 @@ ind-constructible sheaves on their stacks. The theorems the roadmap proves about
   less than two, up to cyclic equivalence, and whose quiver has no loops or whose field has
   characteristic other than `2`, is right-equivalent to the direct sum of a trivial and a reduced
   quiver with potential on the same vertices, and both summands are unique up to
-  right-equivalence; this is what makes the reduced part, and with it mutation, well defined;
+  right-equivalence; this is what makes the reduced part well defined, and with it, for quivers
+  without loops, mutation;
 - for a potential `f` of order at least two in `d` loops, the corank `d − rank(C + Cᵀ)`, where `C`
   is the coefficient matrix of the quadratic part, is the number of loops of every reduced summand
   of `f` and the dimension of `𝔪/𝔪²` for the maximal ideal `𝔪` of the Jacobian algebra.
@@ -225,8 +226,8 @@ definition and the facts below hold for every finite Coxeter group with equal pa
 - `Σ_E D_E dim E = P_W(t)`, evaluating the previous identity at `1`.
 - `D_E` is regular at `v = 1` with value `dim E`, because `s_{E_v}(1) dim E = |W|` (Lus03,
   §20.4 (a)) and `P_W(1) = |W|` (`TauCeti.eval_one_poincarePolynomial`).
-- `D_E = c_E v^{2a} + (higher powers of v)` with `c_E ≠ 0` and `a = a(E)` of §1.4 (Lus03,
-  Corollary 20.7, cited).
+- The lowest term of `D_E` in `v` is `c_E v^{2a}` with `c_E ≠ 0` and `a ≥ 0` an integer, so the
+  order of `D_E` in `v` is even (Lus03, Proposition 20.6 (a) and Corollary 20.7, cited).
 
 **Checks.**
 
@@ -400,8 +401,9 @@ an embedding of the roots of unity of `k^×` into `ℂ^×` (cited: Spa25, (2.6);
 to the character theory of finite groups of Lie type*, §§5.3–5.4). Write `R_{T*}^G(s)` for
 `R_T^G(θ)` when `(T, θ)` corresponds to `(T*, s)`.
 
-- `ε_G = ε_{G*}`: the transpose of the finite-order part of `F` on `X(T₀) ⊗ ℝ` has a fixed space of
-  the same dimension.
+- `ε_G = ε_{G*}`: taking `T₀` maximally split (in an `F`-stable Borel subgroup), as one may,
+  `T₀*` lies in an `F*`-stable Borel subgroup, and the transpose of the finite-order part of `F` on
+  `X(T₀) ⊗ ℝ` has a fixed space of the same dimension, the common `𝔽_q`-rank.
 - Duality is symmetric, and dual pairs of products are products of dual pairs.
 
 **Checks.**
@@ -852,10 +854,13 @@ centre `{±1}`, and `≥_c` forces `Ω` to match these with each other, through 
 
 ### Dependencies
 
-§3.1 needs RepresentationTheory/InductionRestriction §§7.2 and 7.5; §3.2 needs §3.1; §3.3 needs
-§3.2 and RepresentationTheory/ModularCharactersAndBlocks §§4.2, 6.2 and 7.1; §3.4 needs
-ModularCharactersAndBlocksPartII §§6.3 and 6.4; §3.5 needs §§3.2 and 3.4 and
-ModularCharactersAndBlocksPartII Layer 1; §§3.6 and 3.7 need §§3.3 and 3.4,
+§3.1 needs RepresentationTheory/InductionRestriction §§7.2 and 7.5; §3.2 needs §3.1 and
+RepresentationTheory/InductionRestriction §7.5; §3.3 needs §3.2 and
+RepresentationTheory/ModularCharactersAndBlocks §§4.2, 6.2 and 7.1; §3.4 needs
+ModularCharactersAndBlocksPartII §§6.3 and 6.4; §3.5 needs §§3.2 and 3.4,
+ModularCharactersAndBlocksPartII §1.1 and ModularCharactersAndBlocksPartII Layer 1; §3.6 needs
+§§3.3 and 3.4, ModularCharactersAndBlocksPartII §§1.1, 6.3, 6.4 and 9.2 and
+RepresentationTheory/ModularCharactersAndBlocks §§4.2, 6.2 and 7.1; §3.7 needs §§3.3, 3.4 and 3.6,
 ModularCharactersAndBlocksPartII §§6.3, 6.4 and 9.2 and FiniteGroupInvariants §1.5.
 
 ## Layer 4: Rational Cherednik algebras
@@ -1260,14 +1265,17 @@ cyclic-equivalence class so that no cycle in it starts or ends at `k` (DWZ08, (5
 `k`, replaces each such `a` and `b` by reversed arrows `a*` and `b*`, substitutes `[ba]` for each
 factor `ba` of `W` and adds `Σ_{a,b} [ba] a* b*` (DWZ08, (5.3)–(5.9)); the **mutation**
 `μ_k(Q, W)` is the reduced part of the premutation (DWZ08, Definition 5.5). When `Q` has loops, the
-reduced part is taken in characteristic `≠ 2` (§5.7).
+reduced part is taken in characteristic `≠ 2` (§5.7), and `μ_k(Q, W)` is the reduced part of the
+premutation of the representative `W` chosen: this section states its independence of that choice
+only for quivers without loops, the setting of DWZ08 (Definition 4.1, condition (4.1)).
 
 - The premutation creates no loop: a pair `a : i → k`, `b : k → i` would be an oriented 2-cycle
   through `k`.
-- The right-equivalence class of `μ_k(Q, W)` depends only on that of `(Q, W)` (cited: DWZ08,
-  Theorem 5.2 and Corollary 5.4).
-- When `μ_k(Q, W)` is 2-acyclic, its quiver is the Fomin–Zelevinsky mutation of the quiver of
-  `(Q, W)` at `k` (DWZ08, §7, (7.4)), the mutation of ClusterAlgebras §1.1 and Tau Ceti's
+- For `Q` without loops, the right-equivalence class of `μ_k(Q, W)` depends only on that of
+  `(Q, W)` (cited: DWZ08, Theorem 5.2 and Corollary 5.4).
+- For `Q` without loops and without oriented 2-cycles (so that `(Q, W)` is reduced), when
+  `μ_k(Q, W)` is 2-acyclic, its quiver is the Fomin–Zelevinsky mutation of `Q` at `k` (DWZ08,
+  Proposition 7.1, (7.4)), the mutation of ClusterAlgebras §1.1 and Tau Ceti's
   `TauCeti.IceQuiver.mutation`.
 
 **Checks.**
@@ -1315,8 +1323,8 @@ Definition 6.10 and (8.1)).
 - A rigid reduced quiver with potential without loops is 2-acyclic: for a 2-cycle `ab`, the cyclic
   part of `J(W)` lies in `𝔪³` and `ab` is not cyclically equivalent to an element of it (DWZ08,
   Proposition 8.1).
-- Rigidity is invariant under right-equivalence (DWZ08, Proposition 3.7) and under mutation of
-  reduced quivers with potential (cited: DWZ08, Corollary 6.11).
+- Rigidity is invariant under right-equivalence (DWZ08, Proposition 3.7) and, for quivers without
+  loops, under mutation of reduced quivers with potential (cited: DWZ08, Corollary 6.11).
 
 **Checks.**
 
@@ -1326,7 +1334,7 @@ Definition 6.10 and (8.1)).
 - The oriented 3-cycle with `W = (abc)²` is not rigid in characteristic `0`: its deformation space
   has dimension `1`, spanned by the class of `abc` (DWZ08, Example 8.5).
 
-*Needs:* §§5.1, 5.3, 5.6.
+*Needs:* §§5.1, 5.3, 5.4, 5.6, 5.8.
 
 ### 5.11 The Hessian corank of a commutative power series
 
@@ -1382,8 +1390,9 @@ but neither rigid nor nondegenerate (DWZ08, Example 8.5).
 
 ### Dependencies
 
-All sections use RepresentationTheory/QuiverRepresentations Layer 0 (its section on the completed
-path algebra). §5.1 uses Tau Ceti's cyclic quotient and graded completion;
+§§5.1, 5.3, 5.4, 5.6 and 5.7 use RepresentationTheory/QuiverRepresentations Layer 0 (its section on
+the completed path algebra). §§5.2, 5.5, 5.8–5.10 and 5.12 use it through them, and §5.11 does
+not use it. §5.1 uses Tau Ceti's cyclic quotient and graded completion;
 §5.2 Tau Ceti's cyclic derivative and ZigzagPreprojective §6.1; §5.3 DonaldsonThomasTheoryDictionary
 §4.2 for a comparison; §5.8 ClusterAlgebras §1.1 and Tau Ceti's ice-quiver mutation; §5.11 Mathlib's
 power series. Within the layer the sections are in build order.
@@ -1885,7 +1894,8 @@ E5:presentability.2; AutomorphicGaloisRepresentationsPartII AG2.6.13.
 
 ### 7.7 The Whittaker coefficient functor
 
-Let `char k = 0`, fix a square root `Ω^{1/2}` of the canonical bundle of `X` and
+Let `k` be a field of characteristic `0`, algebraically closed as the de Rham context of §6.1
+requires (`e = k`), fix a square root `Ω^{1/2}` of the canonical bundle of `X` and
 `ρ̌(Ω) = (2ρ̌)(Ω^{1/2})`, a `T`-bundle, for a Borel `B = TN`. Let `Bun_N^Ω = Bun_B ×_{Bun_T} Spec k`
 over the point `ρ̌(Ω)`, with `p : Bun_N^Ω → Bun_G` and the **Whittaker character**
 `ψ : Bun_N^Ω → 𝔾_a`: for each simple root `α_i`, the two-dimensional `B`-module extending the
@@ -1986,16 +1996,17 @@ ReductiveGroupsPartII §RG2.5.1.
 
 ### 7.10 The stack of de Rham local systems
 
-Let `char k = 0`, `e = k`, `X` a scheme of finite type over `k` and `H` an affine algebraic group over
-`k`. The **stack of de Rham local systems** `LS_H(X)` is the prestack on derived affine schemes over
-`k` (QuasicoherentSheavesOnPrestacks §2.1) whose value on `S` is the space of maps `S × X_dR → pt/H`,
+Let `k` be a field of characteristic `0`, algebraically closed as the de Rham context of §6.1
+requires, `e = k`, `X` a scheme of finite type over `k` and `H` an affine algebraic group over `k`.
+The **stack of de Rham local systems** `LS_H(X)` is the prestack on derived affine schemes over `k`
+(QuasicoherentSheavesOnPrestacks §2.1) whose value on `S` is the space of maps `S × X_dR → pt/H`,
 `X_dR` the de Rham prestack of `X` (Arinkin and Gaitsgory, *Singular support of coherent sheaves and
 the geometric Langlands conjecture*, §10.1.1); equivalently, by Tannaka duality, the space of right
 t-exact symmetric monoidal functors `Rep(H) → QCoh(S) ⊗ D(X)`, with `D(X)` the category of §6.1
 (AG15, §10.2; AGKRRV, §4.1.1). For `X` smooth, its points over a classical affine `S` are the
 `H`-bundles on `S × X` with a flat connection along `X`, the **de Rham local systems** of `X` in
-families over `S` (AG15, Lemma 10.1.6 and §10.2.5). For the curve `X` of this layer and `H = Ǧ` it is
-written `LS_Ǧ`.
+families over `S` (AG15, Lemma 10.1.6 and §10.2.5). For the curve `X` of this layer and `H = Ǧ` it
+is written `LS_Ǧ`.
 
 - `LS_H(X)` is locally almost of finite type (cited: AG15, Proposition 10.3.8 (b)); for `X` a smooth
   complete connected curve it is a quasi-compact algebraic stack and quasi-smooth in the sense of
@@ -2087,7 +2098,8 @@ and tempered parts (Layer 7).
 Apart from the splitting theorem of §5.7, it owns no research theorem. The existence of
 Jordan decompositions, the classification of unipotent
 characters, the reduction theorems for the McKay and Alperin–McKay conjectures, the PBW theorem for
-Cherednik algebras, the well-definedness of mutation, the geometric and derived Satake equivalences,
+Cherednik algebras, the well-definedness of mutation of quivers with potential without loops, the
+geometric and derived Satake equivalences,
 the existence of spectral actions, the independence of the tempered part from the point and the
 geometric Langlands equivalence are cited where a definition needs them. The splitting theorem is a
 target of §5.7 in both of its settings, proved by the route of DWZ08 above: without loops over any
