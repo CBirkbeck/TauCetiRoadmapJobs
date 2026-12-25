@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KnottedSurfaceMovies~16",
+  "head": "5df2edb7d3988d10a0e04b700f6040ca8f16dc85",
+  "pr": 7229,
+  "folder": "KnottedSurfaceMovies",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 487996a; the title and description were read against the folder's change from the merge base and against this head (no sentence about this folder contradicted, the added LinkDiagrams supplier is stated); every LinkDiagrams, KhovanovHomology and DifferentialGeometry citation of the README resolved at this head; the 30 fingerprint units are editorial; the automatic checks all passed, the dependency check and the section check were rerun with 0 problems, and Suggested.lean elaborates with no error or warning; no source locator fell in changed text",
+  "text": "260b497a8b91be9e",
+  "supplier_gaps": "add"
+ }
+}
