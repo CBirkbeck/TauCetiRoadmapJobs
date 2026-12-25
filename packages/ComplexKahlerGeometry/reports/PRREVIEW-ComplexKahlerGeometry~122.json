@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ComplexKahlerGeometry~122",
+  "head": "4113bcab4ddfb0029d8ed1cca4b87b28a0a3ad77",
+  "pr": 9035,
+  "folder": "ComplexKahlerGeometry",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 36 changed lines since 2115292. Checked the added section 1.5 (two definitions, two statements, three Checks computed) from the seeded sample, its citation of SmoothBundlesConnections B1.5, the consumer's use in RicciFlatManifoldsAndSpecialHolonomyDictionary 9.3, and duplication against every roadmap: the fibre-diffeomorphism statement restates ComplexComparisonPartII C5.2's holomorphic Ehresmann theorem, which this roadmap cannot cite (R01). Also checked: the record (8 layers kept, one heading added, no Lean change); the dependency check (0 problems) and the section check (0 findings); elaboration (27 sorry warnings only); the worker's automatic checks (all passed); and the pull request's text.",
+  "text": "4b870fa20ac65122",
+  "supplier_gaps": "add"
+ }
+}
