@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CrystalsAndSyntomicWindowsPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: WeakCompletion (WeakUniversality with class WeakUniversality, WeakUniversalityProof, Defs, Probe, Relation, Discrepancy, H1, Noetherian, H1Descend, Split, Unique, ChartGAGA, ProjectiveComparison, AffineRule, Regions, ReadRule, CechLow, DaggerBox, LowMonomial, TwistAcyclic), CrystallineCohomology (MilnorLocal, MilnorAffine, MilnorNear, Milnor, MilnorPt, Tiny, TinyExact, Faint, First, FirstD, CoordMake, ModelCoord, Model, TanOver, HasLog, Moment, Point, Arc, Interpolate, LogCoord, LogJet), InfinitesimalLifting (UVE, FFree), Assembly/BirchSwinnertonDyer.lean (closed term WeakUniversality.functionBSD); lean/OAI/NumberTheory/Transcendence: PeriodRelations/LocalMotives/Pair/AffineLift, PeriodRelations/MonskyWashnitzer (WeakRing, Scaling/Monomials, Scaling/Resolution), Geo/Proj/BaseChange, Geo/Cx/Basic, Geo/Point/Yoneda"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/WeakUniversality.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/WeakUniversality.lean"
+fetched_at = "2026-12-25T18:01:05Z"
+sha256 = "a57850e58e4fb3503940d66ee6753609c3e3e67b2be17049ad15f9ef192e57de"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by WeakCompletion/WeakUniversality.lean; the other 50 files of the locator were read at the same commit. Same key as the family's other manifests (AbelianDualityAndLiftingPartII)."
+cited_for = ["1.1", "1.2", "1.3", "2.4"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "section"
+locator = "§13.3.1 (Curves in formal groups), Definition 13.10, p. 68: the one contact of this part, a different object (curves in a smooth commutative formal group over a finite field); provenance only"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T18:01:12Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers; same key as the family's other manifests"
+cited_for = ["2.4"]
