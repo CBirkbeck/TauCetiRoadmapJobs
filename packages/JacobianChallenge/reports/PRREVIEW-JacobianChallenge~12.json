@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JacobianChallenge~12",
+  "head": "b25a4d0091dba6c4e9cf8eb94053806ce961478b",
+  "pr": 8015,
+  "folder": "JacobianChallenge",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 59 changed lines since d6212b7. Checked E.8 (statement, route including the new Bertini passage, both Checks), its three SchemeAndStackFoundations citations (2.6, 2.20, 4.13) against that roadmap, the OAI26TCD locator (Proposition 13.2, p. 62) against the text, the three added list lines, and the repairs of the previous review (R01, C01-C03, N01 repaired; C04, C05 deferred as D01, D02, both stand; C06 untouched text, repeated as C01). Adversarial table with computed values (g = 1, g = 2, negative control, Koszul g = 3, projection from a point of a plane cubic). Dependency check 0 problems, section check 0 findings, sign check 0 problems, Suggested.lean elaborates with sorry warnings only. Seeded sample (C.2, D.8) lies in untouched text and was not read again. Milne JV pages uncertified.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C04: the classification belongs in a new file under `goals/fingerprint-changes/`, outside the files this round may edit.",
+    "where": "a goals/fingerprint-changes/ record file in this pull request",
+    "raised": "PRREVIEW-JacobianChallenge~11"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C05: the clash is in `TauCetiRoadmap/SchemeAndStackFoundations/README.md`, outside this folder.",
+    "where": "SchemeAndStackFoundations README, §2.26 renumbered by the second pull request to merge",
+    "raised": "PRREVIEW-JacobianChallenge~11"
+   }
+  ],
+  "text": "4069422c454254b1",
+  "supplier_gaps": "add"
+ }
+}
