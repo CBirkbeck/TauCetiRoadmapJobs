@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CrystalsAndSyntomicWindowsPartVII"
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "section"
+locator = "Section 13.2.2, proof of Lemma 13.7 (p. 67): Lang's theorem, the manuscript's reference [45, Theorem 1], applied to connected groups over a finite field; the only contact of this part, provenance for the remark on Lang's theorem in 2.3"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T19:09:02Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers; same key as the family's other manifests"
+cited_for = ["2.3"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: GlobalFunctionFields (Chart, Lift, LineLocal), SelmerFiltrations (Point, Pair, Cell, Defs, Complete, Matches, Finer, Hensel, Realize, Cauchy, Absorb, Grid, Depth, Periodic, Disk), CoherentSheaves/CutPush, SelmerComplexes/Fixed, OverconvergentLifts (Ocean, Array, Fleet, Fast, Tube, Kiss, Germ, Lift, Gather, Row, Waves, Picture, Reindex, Error, Launch, Coherence, Collar, Exact, Return, Enter, ExactResolution with the instance of TailPackage, Package with the class TailPackage), LaurentSeries/Bound, SyntomicCohomology/Tail.lean (Part VI's Tail, read for G1), Assembly/BirchSwinnertonDyer.lean (closed term Depth.TailPackage.functionBSD)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/OverconvergentLifts/Package.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/OverconvergentLifts/Package.lean"
+fetched_at = "2026-12-25T19:09:14Z"
+sha256 = "62961fd3ddfee6fd6cee42c02d81f4ff64fc36b29e768aedf4bafd511ccffbe9"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by OverconvergentLifts/Package.lean (the class TailPackage); the other 44 files of the locator were read at the same commit through the sources service. Same key as the family's other manifests."
+cited_for = ["1.1", "2.2", "2.3", "3.4", "3.5", "3.6", "3.7"]
