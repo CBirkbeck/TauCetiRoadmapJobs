@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~180",
+  "head": "ba2c7a7a353b89d04d525972eff53721a97abc58",
+  "pr": 7710,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 49 changed lines since 8de18a3: previous R01 (power-series freeness of 0.32 now cited to Tau Ceti) and N01 (Stacks tags in 2.26) repaired; the four newly cited Tau Ceti declarations opened at the pin; Stacks tags 0956 and 0AM0 read; adversarial rows computed for 0.32 (i), (iv) and the 2.26 step; none of the seeded sample falls in the changed passages; dependency check 0 problems, section check 0 findings, all automatic checks passed; Suggested.lean elaborates with sorry as the only warning; D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The collision is real.",
+    "where": "renumbering when this pull request is rebased after RankGapsOnThickCrosses merges",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~169"
+   }
+  ],
+  "text": "6ce75c4bdd92a270",
+  "supplier_gaps": "add"
+ }
+}
