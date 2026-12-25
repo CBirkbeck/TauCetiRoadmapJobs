@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicVectorBundles~25",
+  "head": "ebd44f1b2aad5879fa7d4d0ffc26115e45a2cb5d",
+  "pr": 7915,
+  "folder": "AlgebraicVectorBundles",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 60 changed lines since 8894460; checked the supplier addition 4.3 (statements (a)-(c), route, four Checks) by computation, 14 library declarations at the pins, the consumer's citations of 4.3, placement and numbering; sampled targets 1.1-4.2 are untouched, 4.3 cites no source; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; two small corrections (Needs line of 4.3; points of (c) over one K-point), one format note",
+  "text": "07b0e459955e2128",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ebd44f1b2aad5879fa7d4d0ffc26115e45a2cb5d",
+   "head": "c6a7d8772ab5f17210341dec26fe126396d82d50",
+   "findings": 2,
+   "lines": 21,
+   "folders": [
+    "AlgebraicVectorBundles"
+   ],
+   "corrections": true
+  }
+ }
+}
