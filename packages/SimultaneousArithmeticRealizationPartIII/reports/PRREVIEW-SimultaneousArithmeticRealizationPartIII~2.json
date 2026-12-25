@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SimultaneousArithmeticRealizationPartIII~2",
+  "head": "30682b6d46d183982f9539b06dd6daa0caf8f91a",
+  "pr": 8995,
+  "folder": "SimultaneousArithmeticRealizationPartIII",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Earlier findings: R01 deferred (D01, stands for SimultaneousArithmeticRealization), C01, C02, N01 repaired. New R01 (P2): ActivationOfProjectedProducts is now an open pull request with every cited section, so its 35 citations can go on eight Needs lines; a probe copy with them passes the section check (0 findings) and the dependency check (0 problems), and a false citation in a Dependencies paragraph is not reported by the section check. C01/C02: description out of date (the supplier is now open; the dependency check does read Dependencies paragraphs, shown by a probe). C03: manifest_c is written M_c in the supplier. Seeded sample of 15 sections and the three headlines read against 27 files of openai/math at 25d68c0: all agree; 10 manuscript locators of 3.17 on their printed pages. 133 Needs-line citations resolved at six open heads and main. Dependency check 0 problems (134 roadmaps, 646 edges), section check 0 findings; Suggested.lean elaborates with no message and declares nothing. Filed text: 24 sections, no departure. Scope third form (decision 1).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Layer 3, the dye property and two headlines rest on SimultaneousArithmeticRealization, which this roadmap cannot yet consume, and the citations sit where no check reads them",
+    "where": "pull requests adding ActivationOfProjectedProducts and SimultaneousArithmeticRealization",
+    "raised": "PRREVIEW-SimultaneousArithmeticRealizationPartIII~1"
+   }
+  ],
+  "text": "627c8ccc3debc9a0",
+  "supplier_gaps": "add"
+ }
+}
