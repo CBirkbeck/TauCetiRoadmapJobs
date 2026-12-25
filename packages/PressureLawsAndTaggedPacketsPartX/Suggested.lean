@@ -33,12 +33,14 @@ Not statable at the pins:
   every setup `P` over it with the pressure laws, and all four premises hold, with
   `C = 10⁶·e^(2·10⁶)` for the grid chip system. It lacks setups, desks, the pressure laws `Laws`
   and engines (PressureLawsAndTaggedPackets §§1.9, 2.5 and 2.10), the prism statement
-  (PressureLawsAndTaggedPacketsPartIII §3.7), the layer structures of Local (its §4.10), scenes
+  (PressureLawsAndTaggedPacketsPartIII §3.7), the layer structures of Local
+  (PressureLawsAndTaggedPacketsPartIII §4.10), scenes
   with tripods (PressureLawsAndTaggedPacketsPartV §2.3) and the premises named above.
 * *Tests read the world* (README 1.3(d) and 1.4(d)): a signal is paid at depth `d` exactly when
   every coordinate of it hits at depth `d` on every label of the world, and a map is frozen for the
   hue of a decoder exactly when it is quiet. They lack worlds with `Hit` and `Quiet`
-  (PressureLawsAndTaggedPackets §1.5), the ring of two-sided ghost sequences (its §1.4), radios and
+  (PressureLawsAndTaggedPackets §1.5), the ring of two-sided ghost sequences
+  (PressureLawsAndTaggedPackets §1.4), radios and
   their germ stages with ports, points and hues (PressureLawsAndTaggedPacketsPartV §§2.3, 2.5 and
   3.6), and the layer structures of PressureLawsAndTaggedPacketsPartIII §4.10.
 * The theorems of Layer 2 (the console supply 2.7(g), the seed gate 2.8(a) and the perturbation
