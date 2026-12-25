@@ -1,0 +1,959 @@
+{
+ "roadmap": "HyperfiniteLengthCategoriesPartVI",
+ "title": "Hyperfinite length categories, part VI",
+ "parent": "HyperfiniteLengthCategories",
+ "summary": "Supplier roadmap for ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness, reached through the sampling theorem of SamplingFromExpandingNetsPartII (prepared by SamplingFromExpandingNets), whose metric on flags is the arena of views built here. It defines pair-law cones over an ordered field with square roots and proves their metric, four-point, CAT(0), sorting and hinge geometry (Layer 0); arenas at a scale, covered families and the a.e. filter of a residue integral (Layer 1); the geometry of an arena with a mean value principle in R_g and domination by owe (Layer 2); the arena of views of a length category, the family's second headline (Layer 3); and the geometry of flags: hyperproducts, integral flags, midpoints and quadrilateral gaps, sectors, gradings with their loss, and shifted meshes (Layer 4).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Pair-law cones over an ordered field",
+   "targets": [
+    {
+     "id": "0.17",
+     "kind": "definition",
+     "name": "HyperfiniteLengthCategoriesPartVI.PairLawCone",
+     "statement": "Over a linearly ordered field K with a map sqrt (sqrt x >= 0, (sqrt x)^2 = max(x,0)): a joint law of (m, c, pi, X, Y) on a lattice P with an addition and a K-action (relations Rep, Int, AE with (i) AE closed under truth and modus ponens, (ii) X, Y, c(t), meets, joins, sums and t.Z represented by x, y, t, min, max, f+k, max(t,0) f, and Z <= U iff AE(f <= k), (iii) pi(Z,U) the integral of f k, m of 1, additivity, homogeneity, monotonicity and strictness); a pair-law cone (P, m, c, pi) with (J) joint laws of any two elements, (A) monotone +, (S) superadditive pairing, (O) pairing increases under sorting; the derived operations 0, tr, box, shift, clip, seg (clamped parameter), d, norm, owe, tail, d1; the joint calculus (b) (AE laws, representations of 0, shift, clip, seg, integrals of tr, d^2, norm^2, owe, tail^2, d1) and strictness (c).",
+     "hypotheses": [
+      "K a linearly ordered field with a square-root map",
+      "P a lattice with an addition and an action of K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Arena.lean (Arena.Joint, derived operations) and RC/Flags/Joint.lean (rep_*, stat_*), read over K"
+     },
+     "prerequisites": [
+      "mathlib:LinearOrder",
+      "mathlib:Field",
+      "mathlib:IsStrictOrderedRing",
+      "mathlib:Lattice"
+     ],
+     "api": [
+      {
+       "name": "PairLawCone.joint",
+       "role": "axiom",
+       "statement": "(J) every two elements have a joint law"
+      },
+      {
+       "name": "PairLawCone.add_mono",
+       "role": "axiom",
+       "statement": "(A)"
+      },
+      {
+       "name": "PairLawCone.superadd",
+       "role": "axiom",
+       "statement": "(S)"
+      },
+      {
+       "name": "PairLawCone.sort_mono",
+       "role": "axiom",
+       "statement": "(O)"
+      },
+      {
+       "name": "JointLaw.rep_eq",
+       "role": "lemma",
+       "statement": "Z = U iff AE(f = k)"
+      },
+      {
+       "name": "JointLaw.int_dist_sq",
+       "role": "lemma",
+       "statement": "d(Z,U)^2 is the integral of (f-k)^2"
+      },
+      {
+       "name": "JointLaw.int_owe",
+       "role": "lemma",
+       "statement": "owe(Z,U,a) is the integral of max(f-k+a,0)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "weightedModel",
+       "kind": "computation",
+       "statement": "P = K^A with weights w > 0, pointwise operations, t.f = max(t,0) f, pi = sum w f k is a pair-law cone; (S) holds with equality, (O) by xy+zu <= min min + max max."
+      },
+      {
+       "name": "oweDirection",
+       "kind": "computation",
+       "statement": "A = {1,2}, w = (1,2), X = (1,0), Y = (0,3): owe(X,Y,1) = 2, owe(X,Y,0) = 1, d1 = 7, d^2 = 19; the reversed convention gives 0 at a = 1."
+      },
+      {
+       "name": "truncatedAction",
+       "kind": "non-example",
+       "statement": "(-1).c(b) = 0 != c(-b) for b != 0: P is not a K-module."
+      },
+      {
+       "name": "sqrtForced",
+       "kind": "degenerate",
+       "statement": "sqrt(-1) = 0; Q carries no square-root map."
+      }
+     ]
+    },
+    {
+     "id": "0.18",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.PairLawCone.identities",
+     "statement": "In a pair-law cone over K: (a) m >= 0, c(0) = 0, nonnegativity and symmetry of d, d1, pi, d = 0 iff X = Y iff d1 = 0, d^2 = norm^2 + norm^2 - 2 pi; (b) + commutative with neutral 0, action and shift laws, seg laws; (c) trace and pairing identities, tr modular; (d) owe = 0 iff shift(X,a) <= Y iff tail = 0, owe(X,X,a) = max(a,0) m, owe(X,Y,a) - owe(Y,X,-a) = tr X - tr Y + a m, shift rules, tail(X,Y,a)^2 + tail(Y,X,-a)^2 = d(shift(X,a),Y)^2; (e) order and box clauses, d^2 <= (a+b) d1, tail = 0 when a+b+t <= 0; (f) m = 0 gives exactly one element.",
+     "hypotheses": [
+      "P a pair-law cone over K (0.17)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Planes.lean (Pt.* lemmas), read over K"
+     },
+     "prerequisites": [
+      "target:0.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneElement",
+       "kind": "degenerate",
+       "statement": "The weighted model over the empty set has P = {0}, m = 0."
+      },
+      {
+       "name": "oweVanishesBelow",
+       "kind": "computation",
+       "statement": "owe(X,Y,-1) = 0 and shift(X,-1) <= Y in the 0.17 witness; owe(X,Y,1) - owe(Y,X,-1) = -2 = 1 - 6 + 3."
+      },
+      {
+       "name": "boxTailSharp",
+       "kind": "computation",
+       "statement": "One atom, X = 1, Y = -1: tail(X,Y,-2) = 0, tail(X,Y,-2+e) = e."
+      }
+     ]
+    },
+    {
+     "id": "0.19",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.PairLawCone.cat0_four_point_sort",
+     "statement": "In a pair-law cone over K: (a) shift, scaling, norm-of-sum identities and the bound on d(X+Z,Y+W)^2; (b) four-point estimate |pi(X,Z)+pi(Y,W)-pi(X,W)-pi(Y,Z)| <= d(X,Y) d(Z,W), equivalently Reshetnyak's form; (c) d is a K-valued metric with the Lipschitz bounds; (d) for 0 <= t <= 1 the concavity of pi along seg, the norm of a segment, the CAT(0) inequality, the diagonal (Busemann) bound, distances along a segment and the gap form; (e) sorting d(X meet Y, Z meet W)^2 + d(X join Y, Z join W)^2 <= d(X,Z)^2 + d(Y,W)^2 and its consequences.",
+     "hypotheses": [
+      "P a pair-law cone over K (0.17)",
+      "0 <= t <= 1 in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Curvature.lean (Pt.d_quad, d_triangle, d_seg_sq, d_seg_diag_sq_gap, d_sort, ...), read over K"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "target:0.18",
+      "gap:ordered-field-reshetnyak-quadrilateral"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fourPointSharp",
+       "kind": "computation",
+       "statement": "One atom: |(x-y)(z-w)| = d(X,Y) d(Z,W)."
+      },
+      {
+       "name": "sortStrict",
+       "kind": "computation",
+       "statement": "One atom X=0,Y=1,Z=1,W=0: 0 < 2."
+      },
+      {
+       "name": "cat0EqualityWeighted",
+       "kind": "computation",
+       "statement": "Weighted model: CAT(0) is an equality; X=0,Y=2,Z=1,t=1/2 gives 0 = 0."
+      },
+      {
+       "name": "clampParameter",
+       "kind": "non-example",
+       "statement": "seg(0,1,2) = 1 while the unclamped (1-2).0 + 2.1 = 2."
+      }
+     ]
+    },
+    {
+     "id": "0.20",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.PairLawCone.hinge",
+     "statement": "In a pair-law cone over K: (a) bounds, sums, scalings, segments, sorting, monotonicity, shift rules and triangle inequalities of owe and tail; (b) the d1 triangle, sorting, sum, segment and clip bounds; (c) tail(.,.,0) <= d, owe(.,.,0) <= d1, owe <= tail sqrt m, d1 <= d sqrt m, |tr X - tr Y| <= d1, Lipschitz bounds, and for a <= 0 contraction under join, meet and clip; (e) tail(X,Y,a)^2 + 2(b-a) owe(X,Y,a) <= tail(X,Y,b)^2 <= tail(X,Y,a)^2 + 2(b-a) owe(X,Y,a) + (b-a)^2 m.",
+     "hypotheses": [
+      "P a pair-law cone over K (0.17)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Hinge.lean (Pt.owe_*, tail_*, d1_*) and RC/Flags/MeanValue.lean (Pt.tail_sq_lower, tail_sq_upper), read over K"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "target:0.18",
+      "target:0.19"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "aNonposNeeded",
+       "kind": "non-example",
+       "statement": "One atom X=0,Y=1,Z=2,a=1: owe(X join Z, Y join Z, 1) = 1 > 0 = owe(X,Y,1)."
+      },
+      {
+       "name": "tailSqSharp",
+       "kind": "computation",
+       "statement": "x-y = 1/2, a=0, b=1: 5/4 <= 9/4 = 9/4."
+      },
+      {
+       "name": "rankDistance",
+       "kind": "compatibility",
+       "statement": "owe(X,Y,0) = tr(X join Y) - tr Y and d1 = tr(join) - tr(meet) in the 0.17 witness: 1 and 7."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Arenas, covered families and the a.e. filter",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "HyperfiniteLengthCategoriesPartVI.Arena",
+     "statement": "Joint laws at g are those of 0.17 with K = R_g. An arena at g: objects, points Pt(V) with laws in two spaces, all legal; on each Pt(V) a lattice, addition and R_g-action; weight m(V), constants c_V, pairing pi, all operations legal; axioms (J), (A), (S), (O), (B) uniform box over probes for legal families, (R) rich space with the closure clauses (x rich gives v petit; petit v, x give x rich; rich closed under +, meet, join, petit scalars; pairing two-way). Each Pt(V) is a pair-law cone over R_g.",
+     "hypotheses": [
+      "g a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Arena.lean (Arena.Joint, Arena)"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "weightNonneg",
+       "kind": "characterisation",
+       "statement": "m(V) is the integral of 1, so m(V) >= 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Arena.jointCalculus",
+     "statement": "Derived operations of 0.17 on each Pt(V), all legal; (a) (B) on every testable index type and a box b >= 0 for every point; (b), (c) the joint calculus and strictness of 0.17 for Pt(V).",
+     "hypotheses": [
+      "an arena at g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Arena.lean (Pt.bounded, Pt.exists_box); RC/Flags/Joint.lean"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Covered",
+     "statement": "Covered families (a nonempty probe surjecting legally onto every alpha_i): nonempty, legal sections, closure under pullback, images, products, testable reduction, constant and interval families; (b) a G-tiny x > 0 (cited, Part II §3.8(a)); (c) legal minima, maxima and zeros over covered families for testable I; (d) legal preimages into detectable families.",
+     "hypotheses": [
+      "I an internal type; testable I in (c), (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Covered.lean (Covered and its lemmas, exists_tiny_pos, min, max, zeros, Detectable, lift); RC/Flags/MeanValue.lean (Scale.covered_Icc)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Scale.ae",
+     "statement": "For testable I and mu of G-moderate mass, the G-a.e. filter (sets containing a legal q with residue integral of 1_(not q) <= 0): (a) bound of the residue integral by res(mass) f(i) at a point where p holds, or res(mass) = 0 and integral 0; (b) three characterisations, support a.e., proper iff res(mass) > 0; (c) Markov; (d) integral 0 iff f = 0 a.e., equality from <= a.e. and reversed integrals; (e) G-a.e. implies g-a.e. for g <= G.",
+     "hypotheses": [
+      "I testable",
+      "mu internal finite-support of G-moderate mass"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/AE.lean (Scale.ae, ae_neBot_iff, ae_tiny_of_nonneg, reval_eq_zero_iff, ae_eq_of_reval_ge, ae_iff_tiny, ae_mono)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "mathlib:Filter"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zeroMeasure",
+       "kind": "degenerate",
+       "statement": "mu = 0: first alternative of (a), improper filter."
+      },
+      {
+       "name": "dirac",
+       "kind": "computation",
+       "statement": "Dirac at i0: p a.e. iff p(i0)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The geometry of an arena",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Arena.identities",
+     "statement": "0.18(a)-(f) for points of one object V of an arena at g, K = R_g, m = m(V); (f): m(V) = 0 gives exactly one point.",
+     "hypotheses": [
+      "an arena at g",
+      "V an object"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Planes.lean"
+     },
+     "prerequisites": [
+      "target:0.18",
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Arena.metricGeometry",
+     "statement": "0.19(a)-(e) for points of one object of an arena at g: four-point estimate, metric, CAT(0) inequality, Busemann bound and gap form, sorting.",
+     "hypotheses": [
+      "an arena at g",
+      "V an object"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Curvature.lean"
+     },
+     "prerequisites": [
+      "target:0.19",
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Arena.hinge",
+     "statement": "0.20(a)-(c), (e) for points of one object of an arena at g; (d) mean value in R_g for legal f: the lower left slope criterion and its squared-increment form give f(b) <= f(a); (f) for points Z, W of an object of a second arena at g, owe domination on a window gives tail^2 increment domination, on t <= b gives tail domination, and two-sided on t <= 0 gives d(X,Y) <= d(Z,W).",
+     "hypotheses": [
+      "an arena at g",
+      "f legal in (d)",
+      "a second arena at g in (f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Hinge.lean; RC/Flags/MeanValue.lean (Scale.mean_value, mean_value_sq, Pt.tail_change_le, tail_le_of_owe_le, d_le_of_owe_le)"
+     },
+     "prerequisites": [
+      "target:0.20",
+      "target:1.1",
+      "target:1.2",
+      "target:2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "legalityNeeded",
+       "kind": "non-example",
+       "statement": "Indicator of unbounded elements on [0,b] in a non-archimedean field satisfies the slope hypothesis but f(b) = 1 > 0 = f(0)."
+      },
+      {
+       "name": "signOfCriterion",
+       "kind": "computation",
+       "statement": "f(x) = -x satisfies the hypothesis; the identity fails it."
+      },
+      {
+       "name": "twoPairsOfConstants",
+       "kind": "computation",
+       "statement": "Objects of weight 1 of two arenas, X = c(1), Y = c(0), Z = c(2), W = c(0): owe(X,Y,t) = max(1+t,0) <= max(2+t,0) = owe(Z,W,t) for all t and owe(Y,X,t) = 0 = owe(W,Z,t) for t <= 0; conclusions max(1+b,0) <= max(2+b,0), window [-1,0]: 1 <= 3, d = 1 <= 2; with the pairs exchanged the hypothesis fails at t = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The arena of views",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Chart.Receipt",
+     "statement": "Receipts of (V, F): internal measures on atoms of g-moderate mass with read(sum res_G(f(i)) mass(i)) = residue integral at g of res_g f; every (V,F) has one. Displays: laws for constants, +, meet, join, scalars; pairing is the residue integral of f k; order is f <= k g-a.e.; the displays give a joint law of two points; any two points are displayed on one frame.",
+     "hypotheses": [
+      "C a length category at G",
+      "V a chart of C at g",
+      "F a frame of its carrier"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Receipt.lean (Receipt, Displays and its lemmas, displays_pair, jointPoint)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "receiptMass",
+       "kind": "compatibility",
+       "statement": "f = 1: res_g(mass mu) = read(dim V), the weight of 3.9."
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.views",
+     "statement": "Headline: for every length category C at G and scale g, the charts of C at g with their points form an arena at g (weight read(dim carrier), constants and pairing of Part IV §4.13); projection X -> <X> is legal and onto, lifts legal and rich families, and satisfies (b) order, equality, pairing, trace, owe at 0 and d1 through read, (c) commutation with the cone operations and boxes, (d) fine and probability views. Status: T1 relative to Part IV §4.13(c) and Part V §4.17(a)-(b), T2 there.",
+     "hypotheses": [
+      "C a length category at G",
+      "g a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/View.lean (HX.views, Arena.Obj.project and its lemmas, HX.Obj.fine, HX.Obj.prob)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.5",
+      "target:3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartV §4.17"
+     ],
+     "api": [
+      {
+       "name": "views.project",
+       "role": "construction",
+       "statement": "project(X) = <X> for X fitting g"
+      },
+      {
+       "name": "views.project_le",
+       "role": "lemma",
+       "statement": "project X <= project Y iff over(X,Y) chart-tiny"
+      },
+      {
+       "name": "views.pair_project",
+       "role": "lemma",
+       "statement": "pairing of projections = read(pair(X,Y))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "dimZeroCarrier",
+       "kind": "degenerate",
+       "statement": "dim carrier = 0: weight 0, one point (2.5(f))."
+      },
+      {
+       "name": "fineViewExact",
+       "kind": "compatibility",
+       "statement": "At the fine view project X = project Y iff d1(X,Y) = 0, and the pairing is pair(X,Y)."
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.volumeView",
+     "statement": "Volume unit max(dim V, res_G(1/v(G))) > 0; volume and unit views; fine and unit points of flags with d, owe, tail, norm and the normalised nd, nd1, npair, nowe, ntail, nnorm, ntr; (a) monotone and compatible with the operations; (b) tr, pair, d1 of fine points are those of flags, d^2 = pair + pair - 2 pair, owe at 0 = over, owe at res a = over of a shift, tail formula; (c) normalised quantities are the fine ones over the volume unit.",
+     "hypotheses": [
+      "V an object of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/VolView.lean (volumeUnit, volView); RC/SQ/RawPts.lean (unitView, finePt, unitPt and their lemmas)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "largeObject",
+       "kind": "computation",
+       "statement": "dim V >= res_G(1/v(G)): unit view weight 1, nd^2 = d^2/dim V."
+      },
+      {
+       "name": "zeroObject",
+       "kind": "degenerate",
+       "statement": "dim V = 0: unit view weight 0, nd = 0, no division by 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The geometry of flags",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Flag.pi",
+     "statement": "Gathered grain; pi(x) of a legal family of flags over a G-small I on Pi_i A_i, legal, on s, within [a,b]; (a) over, lift (for h additive over products), tr, moment, pair of pi are residue sums; (b) d^2 and tail^2 additive, pi(const_a) = const_a, pi(0) = 0, shift and join commute with pi.",
+     "hypotheses": [
+      "I G-small",
+      "A a legal family of objects",
+      "x, y legal families of flags"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Pi.lean (Grain.gather, Flag.pi, over_pi, lift_pi, tr_pi, moment_pi, pair_pi); XTR/Grade/Pack.lean (d_sq_pi, pi_const, shift_pi, sup_pi, tail_sq_pi)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10",
+      "mathlib:Finset.card_biUnion_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "singletonIndex",
+       "kind": "degenerate",
+       "statement": "I = {i0}: single-term sums."
+      },
+      {
+       "name": "emptyIndex",
+       "kind": "degenerate",
+       "statement": "I empty: product of dimension 0, all quantities 0."
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Flag.Integral",
+     "statement": "ZSeg(a,b) of cardinality max(b+1-a,0); integral flags, flags on [a,b], step families; (a) step families and integral flags correspond; (b) sums of integral flags and the join formula (X+Y)_z = join over i in ZSeg(a,b) of X_i meet Y_(z-i); (c) floor = rescore by floor, integral, coded by floor of codes; (d) coded distance formula and the bounds d^2 <= res(b)^2 dim V, d(floor X, X)^2 <= dim V.",
+     "hypotheses": [
+      "a, b hyperintegers, G-moderate where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "XTR/Whole.lean (ZSeg, Integral, ZOn, StepCuts, ZOn.add_cut, zfloor); XTR/Metric.lean (Frame.Code.d_sq, d_sq_bound, Flag.zfloor_bound)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zsegCard",
+       "kind": "computation",
+       "statement": "ZSeg(a,a) has 1 element, ZSeg(a,a-1) none."
+      },
+      {
+       "name": "floorConst",
+       "kind": "computation",
+       "statement": "floor(const_a) = const_floor(a), at distance <= sqrt(dim V)."
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Flag.mid",
+     "statement": "(a) d on flags is a pseudometric with the four-point estimate, not a metric (const_0 vs const_eps), with the sum, scale and shift laws; (b) mid(X,Y) = scale(X+Y,1/2): fine point seg(.,.,1/2), CN inequality, diagonal bound, pairing concavity; (c) quadGap >= 0 via d(mid(X,Z),mid(Y,W))^2 <= quadGap/4, additive over products; (d) excess, additive over products; Rect and flatness at T against m; (e) bits, packets, tapes, lanes, menus, sew, align, relay, preservation and purity, himage.",
+     "hypotheses": [
+      "V an object of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "XTR/Metric.lean (mid, quadGap, d_mid_quad, quadGap_nonneg); XTR/Cube.lean (excess, Rect, Flat); XTR/Tape.lean; XTR/Grade/Pack.lean (excess_pi, quadGap_pi)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.6",
+      "target:3.10",
+      "target:4.11",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "gap:ordered-field-reshetnyak-quadrilateral"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "threeLinesStrictCN",
+       "kind": "computation",
+       "statement": "Three lines in a plane (OAI26TSF Example 3.8, p. 45, there with a plane of length one): pair(1_l1,1_l3)+pair(1_l2,1_l3) = 0 < 1 = pair(const_1, 1_l3); d(mid,Z)^2 = 1/2 < 3/2."
+      },
+      {
+       "name": "quadGapValue",
+       "kind": "computation",
+       "statement": "quadGap(X,Z,Y,Z) = 6 >= 4 d(mid(X,Y),Z)^2 = 2."
+      },
+      {
+       "name": "notMetric",
+       "kind": "non-example",
+       "statement": "const_0 != const_eps with d1 = 0."
+      },
+      {
+       "name": "rect",
+       "kind": "computation",
+       "statement": "Rect({u},{v},{v},{u}) holds; Rect(a,b,a,b) fails."
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Sector",
+     "statement": "Sectors lo <= hi, obj = hi/lo, up, down, composite, through: (a) lattice and dimension laws, D(down A, down B) <= D(A,B); (b) induced flags see_s: cut map laws, tr see = moment(hi) - moment(lo), over contracts, mid comparisons for lo = bottom and hi = top; (c) tr mid, fat >= 0 with fat(bottom) = fat(top) = 0, trace defect and d1 bound by fat; (d) excess >= 0, norm of mid, the Huber bound, excess of mid, gain bound for r >= 0.",
+     "hypotheses": [
+      "V an object of C",
+      "s a sector of V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "XTR/Sector.lean; XTR/Grade/See.lean; XTR/Grade/Square.lean"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fatPositive",
+       "kind": "computation",
+       "statement": "fat(1_l1,1_l2,l3) = 1/2, fat at l1 = 0."
+      },
+      {
+       "name": "sectorBottom",
+       "kind": "computation",
+       "statement": "(bottom,l3): see X = see Y = 0, see(mid) = const_1/2, d1 bound attained 1/2, gain = -1/4."
+      },
+      {
+       "name": "sectorTop",
+       "kind": "computation",
+       "statement": "(l3,top): see X = see Y = const_1, gain = 3/4."
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Slices.loss",
+     "statement": "Slicings of length n with G-small [n]: (a) telescoping of dims and traces; (b) page, print, issue = pi(see_i X), contraction of over, owe, excess and d^2, norm^2 additive; (c) loss >= 0, quadGap identity, loss <= quadGap + loss + loss, loss = 4 sum gain; (d) loss <= 16 r sum fat(lo_i) + 2 sum charges for nondecreasing G-moderate c and r >= 0, and with c = 0 the excess form.",
+     "hypotheses": [
+      "V an object of C",
+      "U a slicing with [n] G-small",
+      "r >= 0 in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "XTR/Grade/Slices.lean; XTR/Grade/Loss.lean (loss, sum_quadGap, loss_edge, sum_gain, loss_bound, loss_bound_zero)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:3.9",
+      "target:3.10",
+      "target:4.11",
+      "target:4.13",
+      "target:4.14",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wholeLoss",
+       "kind": "computation",
+       "statement": "Three lines, slicing top >= l3 >= bottom (OAI26TSF Example 7.23, p. 141, there d^2 = 1 with a plane of length one): loss = 2 = 4(3/4 - 1/4)."
+      },
+      {
+       "name": "lossBoundZeroC",
+       "kind": "computation",
+       "statement": "2 <= 8r + 4 max(1-r,0)^2, least value 4 at r = 0."
+      },
+      {
+       "name": "compatibleChain",
+       "kind": "degenerate",
+       "statement": "Slicing top >= l1 >= bottom: loss = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "HyperfiniteLengthCategoriesPartVI.Bins",
+     "statement": "Bins (n,k,a,h G-moderate, k > 0, h >= 0), rows and shifts, line, post, part, trim: (a) trimmed induced flags lie within [center(i)-h, center(i)+h]; (b) average identity and quadrature; (c) wiggle, its range, the cell estimate and the moment estimate with error err d1(X,0); (d) indicator formulas and the incidence estimates, with the leakage bound over(X,Y) + 2 err dim V.",
+     "hypotheses": [
+      "G-moderate bins",
+      "V an object of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "XTR/Grade/Bins.lean; XTR/Grade/Tick.lean (quadrature); XTR/Grade/Moment.lean (wiggle, moments); XTR/Grade/Incidence.lean"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:4.14",
+      "target:4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nZero",
+       "kind": "degenerate",
+       "statement": "n = 0: b = a, single slice (bottom, top), both moment terms 0."
+      },
+      {
+       "name": "oneShift",
+       "kind": "degenerate",
+       "statement": "k = 1: err = ht, left-endpoint Riemann sum of step h."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "transfer, internal maps and finiteness, idx, testable types, probes and retracts, spaces, laws, plots, legality and closure rules (filed §§5-12)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§4.10",
+    "§4.11",
+    "§4.12",
+    "§4.13",
+    "§5.14"
+   ],
+   "what": "growth relations, scales, R_g with val, res and sqrt, legal residue families, the tiny positive element, extrema, meshes and maxima on intervals, measures, residue integrals, residue sums, telescoping, internal permutations (filed §§1-2, 6-14)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§3.9",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "objects, subobjects, dim, D, hulls, subquotients, leakage inequalities, products, joins, additivity over products (filed §§9, 14-17)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§3.10",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "grains, flags, cut maps, cone operations, layer integrals, lift, tr, over, d1, frames, codes, joint frame, moment, pair, charts and their points (filed §§1-10, 12-13)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§2.5",
+    "§3.11",
+    "§3.12",
+    "§3.14",
+    "§4.17"
+   ],
+   "what": "two-way, petit and rich families, rich spaces, wealth, rich chart points (filed §§5(c), 11(a), 12(a), 14, 17)"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "Layer 1"
+   ],
+   "what": "the section the package adds on metrics with values in an ordered field: (i) quadrilateral bound between CN points, (ii) Reshetnyak's inequality, (iii) the gap form"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "what": "3.10, 3.10(b), 4.12, 4.13; through SamplingFromExpandingNetsPartII the sampling theorem"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "1.1, 1.2(b), 2.5(d), 2.7(a), 3.9(d), 3.10(a)-(b), 4.11(b), 4.12(d), 4.13(d), 4.14"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartII",
+   "what": "2.6(d), 4.12(a)-(d), 4.13(a)-(c), 4.14(a)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIII",
+   "what": "4.11, 4.13(a)-(e)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIV",
+   "what": "2.5(d), 2.7(a), 3.10(a)-(b), 4.11, 4.13(b)-(d), 4.14(a), (c), (d), 4.15(a)-(d), 4.16(a), (c)"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "what": "4.14, 4.14(a) (also Parts II and III)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "1.1-1.3, 2.5-2.7, 3.9(a)-(c)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+   "what": "4.13(e)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartV",
+   "what": "4.14, 4.14(a) (also Parts VII and VIII)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "ordered-field-reshetnyak-quadrilateral",
+   "title": "Metrics with values in an ordered field",
+   "neededBy": [
+    "0.19",
+    "2.6",
+    "4.13"
+   ],
+   "detail": "For a pseudometric d with values in a linearly ordered field K: (i) CN points m of (w,y) and m' of (x,z) satisfy d(m,m')^2 <= (d(w,x)^2+d(x,y)^2+d(y,z)^2+d(z,w)^2-d(w,y)^2-d(x,z)^2)/4, so the quadrilateral inequality holds where CN points exist; (ii) if every x, y, t in [0,1] have p with d(z,p)^2 <= (1-t)d(z,x)^2 + t d(z,y)^2 - t(1-t)d(x,y)^2 for all z, Reshetnyak's inequality holds; (iii) such p, q at one t satisfy the gap form. Routes: (i) three CN inequalities added; (ii) the route of CATZeroSpaces §1.3 with eta = d12/(d12+d34), triangle inequality and field arithmetic only; (iii) the inequality of p at q, of q at x and y, and t(1-t) times (ii). The accepted ids at the end of Layer 1 are 1.4 and 1.5; an open revision of CATZeroSpaces adds a section 1.4 (the averaged quadrilateral inequality), so this section is 1.5.",
+   "needs": "CATZeroSpaces states Reshetnyak's and the quadrilateral inequality, and the gap form, only for real-valued pseudometrics.",
+   "supplier": "CATZeroSpaces",
+   "section": "Layer 1: three definitions of CAT(0)"
+  },
+  {
+   "slug": "stop-loss-half-line-window",
+   "title": "Stop-loss comparison on a half-line or a window",
+   "neededBy": [],
+   "detail": "For finite measures mu, nu on R of any masses with finite first moments and S_mu(t) = integral of max(x-t,0): (i) S_mu <= S_nu on [t0, infinity) gives integral phi dmu <= integral phi dnu in [0, infinity] for every convex phi >= 0 vanishing on (-infinity, t0]; (ii) S_mu <= S_nu on [t0, t1] gives the inequality for max(x-t0,0)^2 - max(x-t1,0)^2. Routes: the Stieltjes measure of the right derivative of phi and Tonelli; 2 times the integral of max(x-t,0) over [t0,t1]. Filed with this roadmap as an addition written for the library; 2.7(f) is its counterpart for the joint laws of two arenas and names it in its comparison only, so it is on no Needs line. The accepted id at the end of Layer 4 is 4.6.",
+   "needs": "StochasticOrders §4.1 states the stop-loss comparison only for probability laws with all thresholds.",
+   "supplier": "StochasticOrders",
+   "section": "Layer 4: Convex-type orders and martingale couplings"
+  }
+ ]
+}
