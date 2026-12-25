@@ -34,3 +34,20 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-18"
 cited_for = ["0.6", "1.4", "2.3", "2.5"]
+
+[[source]]
+id = "Tate1976"
+authors = ["John Tate"]
+title = "Relations between K2 and Galois cohomology"
+year = 1976
+version_note = "Inventiones Mathematicae 36 (1976), 257-274; read in the GDZ scan of the published article"
+locator_scheme = "theorem"
+locator = "Theorem (3.1), Proposition (4.5) and Theorem (5.1)"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0036/LOG_0020.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0036/LOG_0020.pdf"
+fetched_at = "2026-12-25T22:30:33Z"
+sha256 = "5d1ee68e3f9cc49ba6cac8269e1c9ca510411c6a154f36b559290849a72db7b7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["1.2", "1.6"]
