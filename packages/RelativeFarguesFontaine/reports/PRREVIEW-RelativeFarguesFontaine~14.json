@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontaine~14",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "RelativeFarguesFontaine",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since 279a23c: the two retitled citations of AInfCohomology §AI.2.3 in 6.14a and 6.15 opened at this head and found to state what is used (previous C01 repaired); metadata core = true equals main; scope check made in full (mainstream); no seeded-sample target lies in a changed passage; dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with 14 sorry warnings only; two small corrections on untouched text (undeclared supplier names in 6.5, 6.15, 6.16 and one contract; a misnamed Tau Ceti declaration in 6.10); fingerprint-record kinds not verifiable.",
+  "text": "a8b4c1b27720835c",
+  "supplier_gaps": "add"
+ }
+}
