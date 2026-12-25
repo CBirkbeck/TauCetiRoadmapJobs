@@ -1,0 +1,52 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CrystalsAndSyntomicWindowsPartVI"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: SelmerComplexes (Frame, FrameAPI, FrameSingle, Cospan, Pocket, AGp, Condition, Selmer, Low, CospanLow, CospanComp, PocketComp, Locus, Seal), SyntomicCohomology (Probe, EulerLift, EulerLa, Probes, MV, LiftExist, Qbar, Square, QSquare, ProbeMod, ProbeExact, ProbeResolution, Coeff, CoeffOps, Dossier, DossierOps, Modules, ModuleWindow, PointCoeff, Tail, Span, SpanExact, ComplexCalc, ComparisonStatement with class Comparison, Comparison with its instance), EtaleCohomology (EtPre, EtPreRing, EtPreOK, QC), Gerbes (StrictFiber, Closed, PassRings), CrystallineCohomology (Point, Scalar), LaurentSeries (Window, Bound, WDefs), DworkTrace/WinCmp, Assembly/BirchSwinnertonDyer.lean (closed term Syn.Comparison.functionBSD); lean/OAI/NumberTheory/Transcendence: Geo/Cx/Basic, Geo/Cx/Fiber, Geo/Topos/GodExact, PeriodRelations/Crystalline/LogAxes, Deep/Et/LocalSpec"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/ComparisonStatement.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/ComparisonStatement.lean"
+fetched_at = "2026-12-25T19:05:15Z"
+sha256 = "0b9393db201e936caaf5a4b3586897fd1af2659f602a079559bc5daf5406a07a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by SyntomicCohomology/ComparisonStatement.lean; the other 57 files of the locator were read at the same commit through the sources service. Same key as the family's other manifests (AbelianDualityAndLiftingPartII, CrystalsAndSyntomicWindowsPartIII)."
+cited_for = ["1.1", "2.2", "2.3", "2.4", "3.5", "3.6", "3.7"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "section"
+locator = "§1.1, p. 2 (the citation of Kato–Trihan); §13.2, p. 63; Definition 13.6, p. 65; §13.3.1, pp. 68–69 (after Definition 13.10); §13.4, pp. 69–70 (equation (13.4)); reference [39], p. 77; printed page numbers; provenance and comparison only"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T19:04:35Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers (they equal the PDF page positions in this file); the filed text's line numbers of the PDF text are not used; same key as the family's other manifests"
+cited_for = ["1.1", "3.7"]
+
+[[source]]
+id = "KT03"
+authors = "Kazuya Kato, Fabien Trihan"
+title = "On the conjectures of Birch and Swinnerton-Dyer in characteristic p > 0"
+year = 2003
+venue = "Inventiones Mathematicae 153 (2003), 537–592"
+doi = "10.1007/s00222-003-0299-2"
+locator_scheme = "page"
+locator = "the main theorem of Chapter I, stated in the introduction (p. 541)"
+url = "https://doi.org/10.1007/s00222-003-0299-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the locator is the one OAI26TCD gives (p. 541); same key as DivisorClassesOnSurfacesOverFiniteFields (PR #8015); provenance only (the formal library's instance replaces the syntomic comparison part of this work)"
+cited_for = ["3.7"]
