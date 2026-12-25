@@ -347,3 +347,20 @@ status = "certified"
 accessed = "2026-12-24"
 version_note = "arXiv v1"
 cited_for = ["Exact supplier contracts, Subfactors §2.7 (composite weights of the supplier addition)"]
+
+[[source]]
+id = "BDH88"
+authors = "Michel Baillet, Yves Denizeau, Jean-François Havet"
+title = "Indice d'une espérance conditionnelle"
+year = 1988
+venue = "Compositio Math. 66, no. 2 (1988), 199-236"
+locator_scheme = "theorem"
+locator = "Remarque 3.8; Propositions 3.22 and 3.28"
+url = "http://www.numdam.org/item/CM_1988__66_2_199_0/"
+fetched_from = "https://www.numdam.org/item/CM_1988__66_2_199_0.pdf"
+fetched_at = "2026-12-25T00:19:39Z"
+sha256 = "b7fea89fa6382f9526c71592b6809f68c1fee723900848a04f7d336b7ecdfb31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["§4.5 (agreement of the Pimsner–Popa and Kosaki indices)", "§4.9 (the μ-index)"]
