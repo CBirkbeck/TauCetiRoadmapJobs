@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~177",
+  "head": "0eaa5754a7fa7d752c8b47169a46f9e0c9eb91d8",
+  "pr": 7685,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 21 changed lines since 2ce376f: the four changed passages (the comparison of §0.32's dualising module with §2.20, the Godement cofaces and non-abelian cocycle and coboundary formulas of §2.27, the point-system sentence, §2.29(b) without the dimension bound) recomputed on instances; previous corrections C02-C05 repaired, C01 partly, N01-N02 not; title and description read against the head and the heads of eight colliding pull requests; dependency check and section check rerun with 0 problems, Suggested.lean elaborates with sorry warnings only; no seeded-sample target lies in the changed passages",
+  "text": "72c7910b5f67cc2e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0eaa5754a7fa7d752c8b47169a46f9e0c9eb91d8",
+   "head": "0eaa5754a7fa7d752c8b47169a46f9e0c9eb91d8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
