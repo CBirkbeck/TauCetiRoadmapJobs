@@ -35,4 +35,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/Apex/Bank/API.lean; every other file named in the locator (and in the README's locators) was read at the same commit through the same service. Consulted as text for definitions and routes, not built; cited by path and declaration name only. Same key as in the manifests of ActivationOfProjectedProducts and PressureLawsAndTaggedPacketsPartIII."
-cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "2.7", "2.8", "3.9", "3.10", "3.11", "3.12", "3.13", "4.14", "4.15", "4.16", "4.17", "4.18", "1.19", "Suggested.lean"]
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "2.7", "2.8", "3.9", "3.10", "3.11", "3.12", "3.13", "4.14", "4.15", "4.16", "4.17", "4.18", "1.19", "1.20", "Suggested.lean"]

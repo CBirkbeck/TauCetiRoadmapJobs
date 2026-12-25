@@ -31,7 +31,7 @@ library has:
   over a normed field (README 1.19, after PressureLawsAndTaggedPacketsPartIII §§1.2 and 1.3),
   fleets with the condition Wet and their
   payoffs, cages and hydro engines (ActivationOfProjectedProductsPartIII §§2.18 and 3.15), and the
-  stencils, desks, readouts and local worlds of the README built on them.
+  stencils, desks, readouts and local worlds (README 1.20) of the README built on them.
 * *Banks from scenes* (README 2.8(b), (c)): for a scene with modular prices and a number field
   `K`, costs over the scene and `K` with an arena that is a bank at every ring map `K → ℂ_[p]`. It
   needs, besides the carriers above, costs over a scene, means, formulas and the engines `E_r`
