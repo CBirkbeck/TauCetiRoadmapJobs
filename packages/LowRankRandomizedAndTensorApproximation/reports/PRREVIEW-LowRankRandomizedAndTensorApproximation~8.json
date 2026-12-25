@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LowRankRandomizedAndTensorApproximation~8",
+  "head": "3406cbfff23a13eca1be5cd8bf53a55f0b0b8ffa",
+  "pr": 8422,
+  "folder": "LowRankRandomizedAndTensorApproximation",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 54 changed lines since 5006ff2. Checked the supplier addition 3.6 (statement, route, both Checks, the paragraph on other inner product spaces) on seven computed instances, its Lean signature against the README, seven Mathlib declarations at the pin, duplication by object in Mathlib, Tau Ceti and the open and main roadmaps, the consumer's citation in PressureLawsAndTaggedPacketsPartIV 5.10(e), and the description against the head. Elaboration: 43 sorry warnings, nothing else. Dependency check 0 problems, section check 0 findings, text checks pass. Seeded sample: only 3.6 falls in the change; it cites no source.",
+  "text": "93ff5e6858a9de3d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3406cbfff23a13eca1be5cd8bf53a55f0b0b8ffa",
+   "head": "6239687d889488bdb61522e3b4ed13947ad42c37",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "LowRankRandomizedAndTensorApproximation"
+   ],
+   "corrections": true,
+   "onto": "80c867c231b28f53e86e7a51cfa5422c7d510cd3"
+  }
+ }
+}
