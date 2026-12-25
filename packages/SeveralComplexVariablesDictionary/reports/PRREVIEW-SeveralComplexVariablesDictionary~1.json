@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SeveralComplexVariablesDictionary~1",
+  "head": "9f9093ea13187134f3e43c9037169d4f5f490278",
+  "pr": 8696,
+  "folder": "SeveralComplexVariablesDictionary",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample (1.4, 1.5, 1.6, 1.7, 2.4, 2.6, 2.8, 3.1, 3.2, 3.3, 3.5, 3.6, 3.7, 4.4, 4.5) checked against the cached texts, about 70 locators in 17 sources; SKK73, BG77, GR84 uncertified and not opened. Automatic checks all passed at this head; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 8 sorry warnings only; one-tactic probe closes none of the 8 theorems. Two probe statements of Milnor's fibration (Milnor's form on the unit sphere; open-ball tube form) elaborate at the pins, so the docstring's not-statable reason for README 4.4 fails (R01, P2). C01: S_{p,q,0} = boundary of A(D_{p,q}) shown in one direction only. Supplier additions ComplexComparisonPartII C-1.6, C0.8, C1.10 reviewed; 44 supplier citations resolved; filed text 29 sections, no departures.",
+  "text": "35cf55eda8b088eb",
+  "supplier_gaps": "add"
+ }
+}
