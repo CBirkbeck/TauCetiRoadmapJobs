@@ -286,8 +286,8 @@ because β has finite cokernel. So `𝒳(Σ)` is the toric stack of 1.1 of the n
 
 *Needs:* 1.1; ConeComplexesAndSubdivisions Layer 2 (its section on stacky fans);
 ConeComplexesAndSubdivisions §2.4; SchemeAndStackFoundations §§1.21 and 1.23; WeightedBlowUps
-§0.3 (coarse spaces of quotients by finite diagonalizable groups); GroupSchemesOverABase §1.4;
-WeilConjectures §6.2.
+§0.3 (coarse spaces of quotients by finite diagonalizable groups); WeightedBlowUps §7.1 (a Check);
+GroupSchemesOverABase §1.4; WeilConjectures §6.2.
 
 ### Examples
 
@@ -298,12 +298,11 @@ weights `(6, 4)` and generic stabilizer `μ₂`, and the multi-weighted blow-ups
 
 ### Dependencies
 
-§1.1 needs ConeComplexesAndSubdivisions Layer 2 (its section on stacky fans), WeilConjectures §6.2,
-GroupSchemesOverABase §§1.1 and 1.4 and SchemeAndStackFoundations §1.21. §1.2 needs 1.1 and
-AnalyticToricGeometryPartII §1.3. §1.3 needs 1.1, ConeComplexesAndSubdivisions Layer 2 (its
-section on stacky fans), ConeComplexesAndSubdivisions §2.4, SchemeAndStackFoundations §§1.21 and
-1.23, WeightedBlowUps §0.3, GroupSchemesOverABase §1.4 and WeilConjectures §6.2. Within the layer:
-1.1 → 1.2, 1.1 → 1.3.
+§1.1 needs ConeComplexesAndSubdivisions §2.5, WeilConjectures §6.2, GroupSchemesOverABase §§1.1
+and 1.4 and SchemeAndStackFoundations §1.21. §1.2 needs 1.1, AnalyticToricGeometryPartII §1.3 and
+ConeComplexesAndSubdivisions §2.5. §1.3 needs 1.1, ConeComplexesAndSubdivisions §§2.4 and 2.5,
+SchemeAndStackFoundations §§1.21 and 1.23, WeightedBlowUps §0.3, WeightedBlowUps §7.1 (a Check),
+GroupSchemesOverABase §1.4 and WeilConjectures §6.2. Within the layer: 1.1 → 1.2, 1.1 → 1.3.
 
 ## Layer 2: Cox presentations and virtual resolutions
 
@@ -365,8 +364,8 @@ Theorem 2.9) and of Hanlon–Hicks–Lazarev (Corollary C).
   Proposition 1.1). This is the comparison with MinimalModelProgramDictionary §5.1's Cox ring for
   normal varieties with finitely generated class group.
 
-*Needs:* 1.1; 1.3; WeightedBlowUps §§0.2 and 0.3; SchemeAndStackFoundations §1.22; GroebnerGeometry
-§4.10; MinimalModelProgramDictionary §5.1.
+*Needs:* 1.1; 1.3; WeightedBlowUps §§0.2 and 0.3; WeightedBlowUps §7.1 (a comparison);
+SchemeAndStackFoundations §1.22; GroebnerGeometry §4.10; MinimalModelProgramDictionary §5.1.
 
 ### 2.2 Virtual resolutions
 
@@ -376,8 +375,8 @@ graded free S-modules, `F_i = ⊕_j S(−a_ij)`, together with an isomorphism `H
 the complex of vector bundles `F̃` is a locally free resolution of `M̃`. Equivalently, `H_i(F)` is
 B-torsion for every `i > 0`, and `H₀(F)` agrees with M up to B-torsion, in the sense that
 `H₀(F)~ ≅ M̃` (Berkesch–Erman–Smith, Definition 1.1, for smooth projective toric varieties;
-Hanlon–Hicks–Lazarev, §1, Corollary C and the paragraph before it, for smooth toric varieties and
-stacks). Its length is the largest i with `F_i ≠ 0`.
+Hanlon–Hicks–Lazarev, §1, the paragraph before Corollary C, for toric varieties, and Corollary C,
+for smooth projective toric varieties). Its length is the largest i with `F_i ≠ 0`.
 
 - The two descriptions agree: `F̃` is exact in positive degrees exactly when every `H_i(F)`,
   `i > 0`, is B-torsion, because sheafification is exact and a finitely generated module has zero
@@ -408,8 +407,9 @@ resolutions; the irrelevant ideal `(x_i y_j)` of `ℙ¹ × ℙ¹`.
 
 ### Dependencies
 
-§2.1 needs 1.1, 1.3, WeightedBlowUps §§0.2 and 0.3, SchemeAndStackFoundations §1.22, GroebnerGeometry
-§4.10 (a Check) and MinimalModelProgramDictionary §5.1 (a Check). §2.2 needs 2.1.
+§2.1 needs 1.1, 1.3, WeightedBlowUps §§0.2 and 0.3, WeightedBlowUps §7.1 (a comparison),
+SchemeAndStackFoundations §1.22, GroebnerGeometry §4.10 (a Check) and MinimalModelProgramDictionary
+§5.1 (a Check). §2.2 needs 2.1.
 
 ## Layer 3: Fan rings and integral tropical manifolds
 
@@ -421,9 +421,9 @@ strictly convex: a localized fan `τ^(−1)Σ_v` of 4.1 has every cone containin
 complexes, in which meeting cells share one lineality space). For a ring R, the *monoid ring of the
 fan* `R[Σ]` is the free R-module on symbols `z^p`, `p ∈ |Σ| ∩ M`, with `z^p z^q = z^(p+q)` if p and
 q lie in a common cone of Σ and `z^p z^q = 0` otherwise (Gross–Siebert, *From real affine geometry to
-complex geometry*, the paragraph before Construction 1.17; Chan–Leung–Ma, §2.3). `Spec R[Σ]` is the
-union of the affine toric schemes `Spec R[σ ∩ M]`, σ maximal, glued along toric strata. Over ℂ the
-papers use its analytification `Spec_an ℂ[Σ]`.
+complex geometry*, the paragraph before Construction 1.17, there for a fan with convex support;
+Chan–Leung–Ma, §2.3). `Spec R[Σ]` is the union of the affine toric schemes `Spec R[σ ∩ M]`, σ
+maximal, glued along toric strata. Over ℂ the papers use its analytification `Spec_an ℂ[Σ]`.
 
 The same ring has a presentation, which is the form `Suggested.lean` uses: `fanRing` is the quotient
 of the polynomial ring over R in variables `z^p`, one for every `p ∈ M`, by the relations
@@ -492,8 +492,12 @@ where the vertex is required). When B is Hausdorff and the cells embed in B as a
 family any two of which meet in the empty set or in a single common face, P is a
 *PolyhedralGluing* of ScatteringDiagrams §1.5 whose cells are integral. The condition of at most
 one morphism is weaker: in the circle made of two segments (4.2, Checks) the two edges meet in both
-vertices. For a cell τ, `U_τ` is the open star, the union of the interiors of the cells containing
-τ, and `Λ_τ` is the lattice of integral tangent vectors of τ.
+vertices. When P has finitely many cells, all bounded, and every face of a cell is the image of
+exactly one cell, P is a lattice polytopal complex of ConeComplexesAndSubdivisions §9.1, each cell
+with the lattice of integral points of its affine span; the circle of two segments is that
+section's example of one without the intersection property. For a cell τ, `U_τ` is the open
+star, the union of the interiors of the cells containing τ, and `Λ_τ` is the lattice of integral
+tangent vectors of τ.
 
 - A *fan structure along τ* is a continuous map `S_τ : U_τ → ℝ^k` such that the cones
   `ℝ_(≥0) S_τ(σ ∩ U_τ)`, over the cells `σ ⊇ τ`, form a finite fan `Σ_τ`, the zero set of `S_τ` is
@@ -806,7 +810,9 @@ vertex `v ∈ τ`, put `D(μ, ρ, v) = μ_σ(m)/μ_(σ′)(m′)`. Here `m ∈ �
 after GS I, Definition 3.25, a quotient of the same kind; Chan–Leung–Ma, Definition 2.15). The
 *lifting condition* imposes compatibility with the monodromy:
 `D(s_vτ, ρ, v) = D(s_v′τ, ρ, v′)` whenever `m^ρ_(vv′) = 0`, for all vertices `v, v′ ∈ τ ⊆ ρ`
-(Chan–Leung–Ma, Condition 2.16, from GS I, Proposition 4.25).
+(Chan–Leung–Ma, Condition 2.16, from Condition (LC) of GS I, Proposition 4.25, where k is
+algebraically closed and, for positive `(B, P)`, the condition is equivalent to the existence of a
+normalized section of the sheaf `LS⁺_pre` of 4.3).
 
 - Cohomology classes of open gluing data form a group under multiplication.
 - `D(μ, ρ, v)` does not depend on the choice of m: changing m by `a ∈ Λ_ρ` changes `m′` by a, and
@@ -874,47 +880,87 @@ GS I §§3–4). On a chart `V(v)` it is trivialised as `⊕_(ρ ∋ v) O_(V_ρ(
 functions `(f_vρ)` on the charts `V(v)` obeying the change-of-vertex formula
 `D(s_v′τ, ρ, v′)^(−1) s_v′τ^(−1)(f_v′ρ) = z^(−m^ρ_(vv′)) D(s_vτ, ρ, v)^(−1) s_vτ^(−1)(f_vρ)`
 (Chan–Leung–Ma, (2.9)). It is *normalized* if `f_vρ = 1` at the zero-dimensional toric stratum of v.
-Let Z be its zero locus in the singular locus of `X₀`. A normalized section that also satisfies the
-multiplicative condition around codimension-two cells (Chan–Leung–Ma, (2.10): for τ of codimension
-two and the cyclically ordered `ρ₁, …, ρ_l ⊇ τ`, `∏ ď_(ρ_i) ⊗ f_vρ_i = 0 ⊗ 1` in
-`Λ_v^* ⊗ Γ(V_τ(v) ∖ Z, O^×)`) determines a log structure on `X₀ ∖ Z`, log smooth over the standard
-log point. It is described through the local models of 4.4 (Chan–Leung–Ma, §2.4, (2.11)–(2.13),
-after GS I §§3–5). The `f_vρ` are then the
-*slab functions*. That such a section exists and is unique for compact, positive and simple
-`(B, P)` is a cited statement (Chan–Leung–Ma, Theorem 2.20, from GS I, Theorem 5.2).
+Let Z be its zero locus in the singular locus of `X₀`. The *slab functions* are the `f_vρ` of a
+normalized section that also satisfies the multiplicative condition around codimension-two cells
+(Chan–Leung–Ma, (2.10): for τ of codimension two and the cyclically ordered `ρ₁, …, ρ_l ⊇ τ`,
+`∏ ď_(ρ_i) ⊗ f_vρ_i = 0 ⊗ 1` in `Λ_v^* ⊗ Γ(V_τ(v) ∖ Z, O^×)`). The log structure on `X₀ ∖ Z`, log
+smooth over the standard log point, that such a section determines together with a polarization φ
+of `(B, P)` (3.4) is constructed in 4.4 from the local models of φ, for k algebraically closed
+(Chan–Leung–Ma, §2.4, (2.11)–(2.13), after GS I §§3–5). That such a section exists and is unique
+for k algebraically closed and compact, positive and simple `(B, P)` is a cited statement
+(Chan–Leung–Ma, Theorem 2.20, over ℂ, from GS I, Theorem 5.2, over an algebraically closed field).
 
 **Checks.**
 
 - If B has no monodromy, every `Δ(ρ)` is a point, `r_ρ = 0`, `N_ρ` is trivial and `f_vρ = 1` is the
-  normalized section. The log structure is that of a toric degeneration, given by the local models
-  `Spec k[P_v] → Spec k[q]` of 4.4 with no twist.
+  normalized section. It satisfies the multiplicative condition, each factor being
+  `ď_(ρ_i) ⊗ 1 = 0 ⊗ 1`, and Z is empty. The log structure it determines is that of a toric
+  degeneration: in the construction of 4.4 all `h_m` may be taken equal to 1, so that there is no
+  twist and the local models `Spec k[P_v] → Spec k[q]` give it directly (4.4, Checks).
 - The local model `xy = t(1 + w)`, ScatteringDiagrams §4.4's slab algebra
   `S[w^(±1)][X, Y]/(XY − q)` with `q = t(1 + w)` (its §6.3 is the focus-focus case). The singular
-  locus is `x = y = 0`, the slab function is `1 + w`, normalized because it is 1 at the vertex point
-  `w = 0`, and `Z = {w = −1}`.
+  locus is `x = y = 0` and the slab function is `1 + w`. In that algebra w is a unit, the coordinate
+  of the open orbit of the stratum `X_ρ`. On the chart `V(v)` of a vertex v of ρ, w extends to the
+  coordinate of the line `V_ρ(v) = Spec k[w]`, `w = z^m` with m the primitive tangent vector of ρ
+  at v pointing into ρ, and the vertex point is `w = 0`. So `1 + w` is normalized, and
+  `Z = {w = −1}`.
 - Multiplying all `f_vρ` by a constant c destroys normalization unless `c = 1`: the value at the
   vertex point becomes c.
 
-*Needs:* 3.6; 3.7; 4.1; 4.2; CrystallineCohomology §CR.5:log-algebra.1; ScatteringDiagrams §4.4.
+*Needs:* 3.4; 3.6; 3.7; 4.1; 4.2; CrystallineCohomology §CR.5:log-algebra.1; ScatteringDiagrams
+§4.4; ScatteringDiagrams §6.3 (a Check).
 
 ### 4.4 Local models of toric degenerations
 
-Let `(B, P, φ)` be a polarized integral tropical manifold with central fibre `X₀†`, the space of 4.2
-with the log structure of 4.3. At a vertex v, let `φ_v` be a strictly convex local representative of
-φ, `C_v = {(m, h) : m ∈ |Σ_v|, h ≥ φ_v(m)} ⊆ Λ_(v,ℝ) ⊕ ℝ` the cone over its graph, and
-`P_v = C_v ∩ (Λ_v ⊕ ℤ)`. The local model at a point of `X₀ ∖ Z` in the chart `V(v)` is the toric
+Let `(B, P, φ)` be a polarized integral tropical manifold. At a vertex v, let `φ_v` be a strictly
+convex local representative of φ, `C_v = {(m, h) : m ∈ |Σ_v|, h ≥ φ_v(m)} ⊆ Λ_(v,ℝ) ⊕ ℝ` the cone
+over its graph, and `P_v = C_v ∩ (Λ_v ⊕ ℤ)`. The local model of the chart `V(v)` is the toric
 morphism `Spec k[P_v] → Spec k[q]`, `q = z^((0,1))`. Its central fibre is
 `Spec k[P_v]/(q) ≅ V(v) = Spec k[Σ_v]` (GS-F, the paragraph before Construction 1.17;
-Chan–Leung–Ma, §2.4).
+Chan–Leung–Ma, §2.4). It is the model at the points of `V(v)` off the zero locus Z of the slab
+functions; at the points of Z the model is the one below.
+
+*The log structure of the central fibre.* Now let k be algebraically closed, `(B, P)` compact,
+positive and simple, s open gluing data satisfying the lifting condition (4.1), `X₀ = X₀(B, P, s)`,
+`(f_vρ)` its slab functions (4.3) and Z their zero locus. For a cell `σ ∋ v`, write `K_vσ` for its
+cone in `Σ_v` and `V_σ(v) = Spec k[K_vσ ∩ Λ_v]` for the closed stratum of `V(v)` it gives. The chart
+`P_v → k[P_v]`, `p ↦ z^p`, gives `Spec k[P_v]` its toric log structure (ToroidalEmbeddings §1.1),
+which restricts to the divisor `V(v) = {q = 0}`. For a lattice point m of `|Σ_v|`, let `V(v)_m` be
+the closure of the locus where `z^m` does not vanish: the union of the components `V_σ(v)`, σ
+maximal, with `m ∈ K_vσ`. Near a point of `V(v) ∖ Z`, on a Zariski open neighbourhood V in
+`V(v) ∖ Z`, choose invertible functions `h_m` on `V ∩ V(v)_m` such that `h_m h_(m′) = h_(m+m′)` on
+`V ∩ V(v)_(m+m′)` whenever m and `m′` lie in a common cone of `Σ_v`, and such that for every
+codimension-one cell `ρ ∋ v` between maximal cells `σ₊` and `σ₋`
+
+    f_vρ = h_(m₀)² / (h_(m₀−m₊) · h_(m₀+m₊))   on V_ρ(v) ∩ V,
+
+where `m₊ ∈ K_vσ₊ ∩ Λ_v` maps to a generator of `Λ_v/Λ_ρ ≅ ℤ` and `m₀ ∈ K_vρ ∩ Λ_v` has
+`m₀ − m₊ ∈ K_vσ₋`; the right side does not depend on these choices. The *twisted inclusion*
+`V → V(v)` is given by `z^m ↦ h_m z^m`, read as 0 off `V(v)_m`, and the log structure of `X₀†` on V
+is the pull-back of the toric log structure of `Spec k[P_v]` along the twisted inclusion followed by
+`V(v) ⊆ Spec k[P_v]` (Chan–Leung–Ma, §2.4, (2.11)–(2.13), over ℂ; GS I, Definition 4.23, for the
+domains `V(v)_m`). Such `h_m` exist near every point of `X₀ ∖ Z`, two choices for the same slab
+functions differ, after shrinking V, by a homomorphism `Λ_v → Γ(V, O^×)` and give isomorphic log
+structures, and these log structures glue to a log structure on `X₀ ∖ Z`, log smooth over the
+standard log point `Spec(ℕ → k)`, `1 ↦ 0`. These are cited statements (GS I, Theorem 3.22 and its
+proof, Theorem 3.27 and Definition 4.24, over an algebraically closed field; Chan–Leung–Ma, §2.4,
+which cites GS I, Theorem 3.22, for (2.13)). `X₀†` is `X₀ ∖ Z` with this log structure, the log
+structure that the slab functions determine (4.3).
 
 At a point x of Z in the stratum of a cell τ of dimension l, the model is
 `Spec k[P_(τ,x)] → Spec k[q]` with `P_(τ,x) = {(m, a₀, …, a_l) ∈ Q_τ ⊕ ℤ^(l+1) : a_i ≥ ψ_(x,i)(m)}`
 and `q = z^((0,1,0,…,0))` (Chan–Leung–Ma, (2.16)–(2.17)). Here `ψ_(x,0)` is the local
-representative of φ on the normal space `Q_τ`. For `1 ≤ i ≤ r`, with `x ∈ Z_(τ,1) ∩ ⋯ ∩ Z_(τ,r)`,
-`ψ_(x,i)(m) = −inf{⟨m, n⟩ : n ∈ Ď_i(τ)}` is built from the dual monodromy polytopes, and
-`ψ_(x,i) = 0` for `i > r`. The k-th order thickening is the base change to `k[q]/(q^(k+1))` with its
-divisorial log structure: the log structure of the chart `P_v → k[P_v]` (resp. `P_(τ,x)`), which is
-the toric log structure of ToroidalEmbeddings §1.1, over `ℕ → k[q]/(q^(k+1))`, `1 ↦ q`.
+representative of φ on the normal space `Q_τ`. Write the slab section as `(f_ρ)_ρ`, `f_ρ` a section
+of `N_ρ` on `X_ρ` with zero locus `Z_ρ`, so that `Z = ⋃_ρ Z_ρ`, and let `Ω_i, R_i`, `1 ≤ i ≤ p`, be
+the data of simplicity (3.7) at τ. For `ρ, ρ′ ∈ R_i` the sets `Z_ρ ∩ X_τ` and `Z_(ρ′) ∩ X_τ` agree;
+call this set `Z_(τ,i)` (Chan–Leung–Ma, §2.4, the paragraph before (2.16), from the proof of GS I,
+Theorem 5.2). Number the i so that x lies in `Z_(τ,1), …, Z_(τ,r)` and in no other `Z_(τ,i)`. For
+`1 ≤ i ≤ r`, `ψ_(x,i)(m) = −inf{⟨m, n⟩ : n ∈ Ď_i(τ)}` is built from the dual monodromy polytopes,
+and `ψ_(x,i) = 0` for `r < i ≤ l`. The k-th order thickening is the base change to
+`k[q]/(q^(k+1))` with its divisorial log structure: the log structure of the chart `P_v → k[P_v]`
+(resp. `P_(τ,x)`), which is the toric log structure of ToroidalEmbeddings §1.1, over
+`ℕ → k[q]/(q^(k+1))`, `1 ↦ q`. Near a point of `V(v) ∖ Z`, the pull-back of the 0-th order one
+along the twisted inclusion is the log structure of `X₀†` (Chan–Leung–Ma, (2.14)).
 
 - `k[P_v]/(q) ≅ k[Σ_v]`, by the map sending `z^((m, h))` to `z^m` when `h = φ_v(m)` and to 0 when
   `h > φ_v(m)`. A monomial `z^((m, φ_v(m)))` times `z^((m′, φ_v(m′)))` is nonzero modulo q exactly
@@ -940,11 +986,21 @@ the toric log structure of ToroidalEmbeddings §1.1, over `ℕ → k[q]/(q^(k+1)
 - Over `q ≠ 0`, the model at a vertex not on `∂B` is an algebraic torus. `(0, 1)` lies in the
   interior of `C_v` because `φ_v(0) = 0 < 1`, so inverting q inverts all of `P_v`, and the fibre over
   `q = c ≠ 0` is `Spec k[Λ_v] ≅ 𝔾_mⁿ`. So the generic fibre is smooth there.
-- The 0-th order thickening is the chart `V(v)` (resp. its analogue at τ) of `X₀` with its log
-  structure.
+- The 0-th order thickening at v is the chart `V(v)` of `X₀` with the restriction of the toric log
+  structure of `Spec k[P_v]`. Near a point of `V(v) ∖ Z`, the log structure of `X₀†` is its
+  pull-back along the twisted inclusion, and the two agree where all `h_m` can be taken equal to 1.
+  At a point x of Z its analogue is `Spec k[P_(τ,x)]/(q)`, to which a neighbourhood of x in `X₀`
+  maps by a map twisted in the same way (Chan–Leung–Ma, (2.18)–(2.19)).
+- The twist records the slab functions. If B has no monodromy, the slab functions are all 1 (4.3,
+  Checks) and `h_m = 1` for all m satisfies the conditions, so `X₀†` is `X₀` with the restrictions of
+  the toric log structures of the `Spec k[P_v]`, the log structure of a toric degeneration. If
+  `f_vρ = 1 + w` on `V_ρ(v) = Spec k[w]` (4.3, Checks), the conditions force
+  `h_(m₀)² = (1 + w) h_(m₀−m₊) h_(m₀+m₊)` on `V_ρ(v) ∩ V`. Since `1 + w` is constant on no nonempty
+  open subset of the line, near no point of `V_ρ(v) ∖ Z` can the `h_m` all be 1.
 
-*Needs:* 3.1; 3.4; 3.7; 4.2; 4.3; ToroidalEmbeddings §1.1; CrystallineCohomology
-§CR.5:log-algebra.1; CrystallineCohomology §CR.5:log-algebra.4.
+*Needs:* 3.1; 3.4; 3.7; 4.1; 4.2; 4.3; ToroidalEmbeddings §1.1; CrystallineCohomology
+§CR.5:log-algebra.1; CrystallineCohomology §CR.5:log-algebra.3; CrystallineCohomology
+§CR.5:log-algebra.4.
 
 ### Examples
 
@@ -954,9 +1010,10 @@ smoothing `xy = q` as the local model of `max(0, m)`.
 
 ### Dependencies
 
-§4.1 needs 3.1, 3.2 and 3.3. §4.2 needs 3.1, 3.2, 4.1 and Mathlib's scheme gluing. §4.3 needs 3.6,
-3.7, 4.1, 4.2, CrystallineCohomology §CR.5:log-algebra.1 and ScatteringDiagrams §4.4. §4.4 needs
-3.1, 3.4, 3.7, 4.2, 4.3, ToroidalEmbeddings §1.1, CrystallineCohomology §CR.5:log-algebra.1 and
+§4.1 needs 3.1, 3.2 and 3.3. §4.2 needs 3.1, 3.2, 4.1 and Mathlib's scheme gluing. §4.3 needs 3.4,
+3.6, 3.7, 4.1, 4.2, CrystallineCohomology §CR.5:log-algebra.1, ScatteringDiagrams §4.4 and
+ScatteringDiagrams §6.3 (a Check). §4.4 needs 3.1, 3.4, 3.7, 4.1, 4.2, 4.3, ToroidalEmbeddings §1.1,
+CrystallineCohomology §CR.5:log-algebra.1, CrystallineCohomology §CR.5:log-algebra.3 and
 CrystallineCohomology §CR.5:log-algebra.4.
 
 ## Layer 5: Logarithmic stacks, log curves and tropicalization
@@ -1066,11 +1123,11 @@ is *stable* when the underlying marked curve is stable.
 
 - *Local structure* (F. Kato's theorem, as stated in GS13, Theorem 1.1 and Remark 1.2). Étale
   locally near a geometric point over `w ∈ W`, with `Q = M̄_(W,w)`, C is one of three models over
-  `W = Spec A` with chart `Q → A`.
+  `W = Spec A` with chart `σ : Q → A`.
   (i) `Spec A[z]` with chart Q.
   (ii) `Spec A[z]` with chart `Q ⊕ ℕ`, `(q, a) ↦ z^a σ(q)`: a marked point.
   (iii) `Spec A[z, w]/(zw − t)` with chart `Q ⊕_ℕ ℕ²`, where `ℕ → ℕ²` is the diagonal and
-  `ℕ → Q`, `1 ↦ ρ_q`, with `ρ_q ≠ 0`: a node.
+  `ℕ → Q`, `1 ↦ ρ_q`, with `ρ_q ≠ 0` and `t = σ(ρ_q)`: a node.
   So `M̄_C` has stalks Q, `Q ⊕ ℕ` and `Q ⊕_ℕ ℕ²` (GS13, Definition 1.5).
 - The underlying morphism is flat with nodal fibres (GS13, Remark 1.4 (1)). So the underlying
   marked curve is an n-pointed prestable family in the sense of Tau Ceti
@@ -1105,15 +1162,22 @@ This section states the general notion, F. Kato's, over an arbitrary fs log sche
 ### 5.4 The tropicalization of an fs log scheme or stack
 
 Let X be a fine log algebraic stack (5.1). Its *tropicalization* `Σ(X)` is the generalized cone
-complex given, as in ConeComplexesAndSubdivisions §6.1, by a diagram of cones indexed by the *log
-strata* of X, the maximal connected locally closed subsets on which `M̄_X` is locally constant. For
-a log stratum Z with a chosen geometric point `x_Z`, the diagram has the cone
+complex given by a diagram of cones with face morphisms, as in ConeComplexesAndSubdivisions §6.1,
+indexed by the *log strata* of X, the maximal connected locally closed subsets on which `M̄_X` is
+locally constant. For a log stratum Z with a chosen geometric point `x_Z`, the diagram has the cone
 `σ_Z = Hom(M̄_(X,x_Z), ℝ_(≥0))` with all its faces. Its arrows are the face inclusions and the maps
 induced by the generization maps `M̄_(X,x̄) → M̄_(X,ȳ)`, for ȳ a generization of x̄, together with
 the inverses of those arrows that are isomorphisms. The integral points `Σ(X)(ℤ)` are the images of
 the integral points of the cones (Abramovich–Chen–Gross–Siebert (ACGS below), §2.2.1, (2.5), and
-Appendix C; Gross–Siebert, *Intrinsic mirror symmetry*, Basic Setup 1.3 and §2.2.4). A morphism of
-fine log stacks induces a morphism of generalized cone complexes, and `X ↦ Σ(X)` is a functor.
+Appendix C, Definitions C.2 and C.7; Gross–Siebert, *Intrinsic mirror symmetry*, Basic Setup 1.3
+and §2.2.4). The diagram need not be finite: ACGS, Appendix C, impose no finiteness condition on
+generalized cone complexes, so as to admit infinitely many log strata. Each cone has finitely many
+faces and, between two cones, finitely many face morphisms, since a face morphism is determined by
+where it sends the rays. So the diagram is finite, and `Σ(X)` is a generalized cone complex of
+ConeComplexesAndSubdivisions §6.1, exactly when X has finitely many log strata. A morphism of fine
+log stacks induces a morphism of generalized cone complexes, a continuous map of supports that
+lifts locally to a morphism of the diagrams, and `X ↦ Σ(X)` is a functor (ACGS, Propositions C.4
+and C.9).
 
 - Monodromy can produce arrows `σ → σ` in `Σ(X)`. The automorphism group of a cone permutes its rays,
   so it is finite (ACGS, §2.2.1).
@@ -1123,7 +1187,9 @@ fine log stacks induces a morphism of generalized cone complexes, and `X ↦ Σ(
 **Checks.**
 
 - `(𝔸¹, 0)` and the standard log point both have `Σ = ℝ_(≥0)`. A scheme with the trivial log
-  structure has one zero cone for each connected component.
+  structure has one zero cone for each connected component. For the disjoint union of countably
+  many copies of `Spec k`, this is an infinite diagram of zero cones: a generalized cone complex in
+  the sense of ACGS, Appendix C, and not one of ConeComplexesAndSubdivisions §6.1.
 - The plane with the divisorial log structure of a nodal cubic. The node is a stratum with cone the
   quadrant, and the cubic minus the node is a stratum with cone a ray. The two arrows from the ray
   onto the two boundary rays of the quadrant make `|Σ(X)|` a cone over a circle (ToroidalEmbeddings
@@ -1134,9 +1200,10 @@ fine log stacks induces a morphism of generalized cone complexes, and `X ↦ Σ(
 
 ### 5.5 Families of tropical maps and their types
 
-Let Σ be a generalized cone complex (ConeComplexesAndSubdivisions §6.1), in practice `Σ(X)`, and ω a
-rational polyhedral cone. A *family of tropical maps to Σ over ω* consists of the following data
-(ACGS, Definitions 2.22 and 2.24).
+Let Σ be a generalized cone complex, given by a diagram of cones as in ConeComplexesAndSubdivisions
+§6.1 that need not be finite (5.4), in practice `Σ(X)`, and ω a rational polyhedral cone. A family
+uses only the cones and arrows of the diagram. A *family of tropical maps to Σ over ω* consists of
+the following data (ACGS, Definitions 2.22 and 2.24).
 
 - A finite connected graph G with vertex genera `g : V(G) → ℕ`, edges and legs. The legs are
   infinite (marked) or finite (punctured).
@@ -1245,8 +1312,9 @@ which allows negative marking components only when their base part maps to zero 
 map. The punctured map is *pre-stable* when `M_(C°)` is generated by `M_C` and `f^♭(f^*M_X)` (ACGS,
 Definitions 2.6 and 2.15, with Proposition 2.5). It is *stable* when, in addition, its underlying
 marked map is stable, that is, a stable map of Tau Ceti `TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap`
-on the underlying pointed prestable family (ACGS, Definition 2.15). Its signed contact orders (6.3)
-and its puncture evaluation, the composite of the punctured sections with f, are recorded with it.
+on the underlying pointed prestable family (ACGS, Definition 2.15). Its signed contact orders, which
+6.3 defines from `f̄^♭`, and its puncture evaluation, the composite of the punctured sections with
+f, are invariants of the map, not further data.
 The pull-back of a punctured map along `T → W` is formed from the pulled-back punctured curve
 (ACGS, Definition 2.14).
 
@@ -1874,7 +1942,8 @@ The statements that a definition rests on are cited with their locators, not sta
 
 - that toric Deligne–Mumford stacks over ℂ are Deligne–Mumford;
 - that `X₀(B, P, s)` exists and depends only on the class of s;
-- that a slab function exists and is unique;
+- that a slab function exists and is unique, over an algebraically closed field, and that the slab
+  functions determine a log structure on `X₀ ∖ Z`, log smooth over the standard log point;
 - that the moduli stacks of punctured maps are algebraic;
 - that the integral of a δ-form is independent of the charts;
 - that the Kontsevich–Soibelman skeleton and the essential skeleton are birational invariants.
@@ -1925,7 +1994,9 @@ asymptotic to Reeb orbits, which are not the punctured log maps of Layer 6.
 
 - §§1.1, 2.4, 4.1, 6.1, 7.1, 7.3 and 9.1: cone complexes, lattice alterations, convex piecewise
   linear functions and strict convexity, generalized cone complexes, normal fans, the polytope of a
-  strictly convex function, and lattice polytopal complexes.
+  strictly convex function, and lattice polytopal complexes. The generalized cone complexes of §6.1
+  are finite diagrams; 5.4 and 5.5 use diagrams of the same cones and face morphisms that may be
+  infinite, which are those of §6.1 when finite.
 - §2.5, stacky fans (1.1–1.3): a stacky fan is a pair `(Σ, β)` of a fan Σ on a lattice L (Tau Ceti
   `TauCeti.Toric.Fan`) and a homomorphism `β : L → N` to a finitely generated abelian group, a
   non-strict stacky fan in the sense of Geraschenko–Satriano, Definition 2.15; it is strict, a
@@ -1968,7 +2039,8 @@ asymptotic to Reeb orbits, which are not the punctured log maps of Layer 6.
 
 - §0.2: gradings and actions of diagonalizable groups on relative spectra. §0.3: quasi-coherent
   sheaves on `[Spec A/D(M)]` as graded modules, and coarse spaces of quotients by finite
-  diagonalizable groups (1.3, 2.1). §7.1: the multi-weighted blow-up, compared in 1.3, Checks.
+  diagonalizable groups (1.3, 2.1). §7.1: the multi-weighted blow-up, compared in 1.3, Checks, and
+  its ideal `J_Σ`, compared in 2.1.
 
 ### From TauCetiRoadmap.GroebnerGeometry
 
@@ -1990,10 +2062,11 @@ asymptotic to Reeb orbits, which are not the punctured log maps of Layer 6.
 
 ### From TauCetiRoadmap.CrystallineCohomology
 
-- §CR.5:log-algebra.1: étale log structures, associated log structures, characteristic monoids, fine
-  and saturated monoids and log charts (4.3, 4.4, 5.1, 5.3, 6.1). §CR.5:log-algebra.2: strict
-  morphisms and fs fibre products (5.1, 5.3). §CR.5:log-algebra.3: log smooth morphisms (5.2, 5.3).
-  §CR.5:log-algebra.4: divisorial log structures and log regular schemes (4.4).
+- §CR.5:log-algebra.1: étale log structures, associated and inverse image log structures (the
+  pull-backs of 4.4), characteristic monoids, fine and saturated monoids and log charts (4.3, 4.4,
+  5.1, 5.3, 6.1). §CR.5:log-algebra.2: strict morphisms and fs fibre products (5.1, 5.3).
+  §CR.5:log-algebra.3: log smooth morphisms (4.4, 5.2, 5.3). §CR.5:log-algebra.4: divisorial log
+  structures and log regular schemes (4.4).
 
 ### From TauCetiRoadmap.ToroidalEmbeddings
 
