@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SlotBundlesOfStations"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "§16.1.3 'Sections and their restriction spaces' (p. 438, the degree formula of the canonical bundle); §20.1 'The arithmetic square over a fixed number field' (from p. 500), with Construction 20.1 (p. 500), Lemma 20.2 'The real basic square' and display (20.1) (p. 501), and the paragraphs of its proof on pp. 501–502"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T13:13:27Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 438, 439, 500, 501, 502). Cited by printed number and page, never by build/main.tex line. Comparisons only."
+cited_for = ["13", "15", "24"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Square/STA/{Swatch, Index, Fit, Straight, Section, Ticket, Deck, Ascend, Rent, Plateau, Slot, Paint, Width, Restrict, Twist, Transfer, MaskPole, Dyad, Branch}.lean, RankCircuits/Rectangle/{Rates, Cinders, ResSlice, SlicePower, LensOn}.lean, RankCircuits/NSA/Transport.lean, EllipticRank/Down/{SlotCode, Booking}.lean; located: RankCircuits/Square/WC/{Budget, BudgetShrink}.lean, RankCircuits/Square/{Curve, Station}.lean, RankCircuits/Rectangle/{Port, Solvent}.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Square/STA/Slot.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Square/STA/Slot.lean"
+fetched_at = "2026-12-25T13:14:16Z"
+sha256 = "9b85e06e14dd3325a34ac068d0974be2ed45a2ca9ca54cefe814423017d5ad22"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Square/STA/Slot.lean; the other files of the locator were read at the same commit through the sources service. Read as text, nothing built; cited by file path and declaration name."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24"]
