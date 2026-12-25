@@ -1,0 +1,70 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CrystalsAndSyntomicWindowsPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology (sections 1-4), Biextensions (section 5)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/CartierSpec.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/CartierSpec.lean"
+fetched_at = "2026-12-25T17:59:37Z"
+sha256 = "d60b895eaa9cfd1f0f52c16c54d50f5845ce4dc3c1047cdf366a28779b580e74"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["1.1", "1.2", "2.3", "2.4", "3.5"]
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by SyntomicCohomology/CartierSpec.lean; 54 other files read at the same commit. Same key as the family manifests."
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+locator_scheme = "section"
+locator = "Section 13.2.1 (p. 64); Section 13.2.2 and Lemma 13.7 (pp. 64-65)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T17:59:46Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["2.3", "3.5"]
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0), December 19, 2026 edition, not peer reviewed; printed page numbers; contacts only; same key as the family manifests."
+
+[[source]]
+id = "MilneADT"
+authors = "J. S. Milne"
+title = "Arithmetic Duality Theorems"
+year = 2006
+locator_scheme = "theorem"
+locator = "Chapter III, Theorem 5.6 (p. 268), Lemma 5.8 (p. 269), Example 5.9 (p. 270); Appendix B, Proposition B.4 and Corollary B.5 (pp. 314-315)"
+url = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_at = "2026-12-25T18:00:08Z"
+sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["2.3", "2.4"]
+version_note = "Second edition (BookSurge 2006), author-hosted electronic version; printed page numbers; same key as DivisorClassesOnSurfacesOverFiniteFieldsPartIII."
+
+[[source]]
+id = "SGA3-VIIA"
+authors = "P. Gabriel; Michel Demazure, Alexander Grothendieck (eds.); re-edition by Philippe Gille, Patrick Polo"
+title = "Schemas en groupes (SGA 3), Tome I, Expose VII_A: Etude infinitesimale des schemas en groupes"
+year = 2011
+locator_scheme = "section"
+locator = "Expose VII_A, 4.3 (Verschiebung, p. 471) and 6.1 (the p-Lie algebra of a group scheme, p. 482)"
+url = "https://webusers.imj-prg.fr/~patrick.polo/SGA3/Exp7A-13oct24.pdf"
+fetched_from = "https://webusers.imj-prg.fr/~patrick.polo/SGA3/Exp7A-13oct24.pdf"
+fetched_at = "2026-12-25T18:00:15Z"
+sha256 = "d46db8c79d0385643b6eed4b96900613248375f9b73b4202478a4f57fd3e8522"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["G2"]
+version_note = "Re-edition (Documents Mathematiques 7, SMF), file of 13 October 2024 from the re-edition editors' page, as for sga3-vi-a of StackPointsAndResidualGerbes; printed page numbers."
