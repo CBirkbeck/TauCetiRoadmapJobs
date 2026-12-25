@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanarMaps~11",
+  "head": "717f7e578a206c80e63913b578a1b6da0f710466",
+  "pr": 7944,
+  "folder": "PlanarMaps",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 118 changed lines since 43e69c7: the nine restated BienaymeGaltonWatsonTrees definitions and the Tau Ceti carriers (PlaneTree, LocallyFiniteTree, prune, offspringMean) compared with the supplier originals and the pin, values computed on a four-vertex tree; four Tau Ceti lemma names of 1.2 opened at the pin; Suggested.lean elaborated (sorry the only warning); dependency check 0 problems, section check 0 findings; 36 fingerprint changes read as editorial; title and description checked against the head and against the open pull request 7229; previous C02 and N02 repaired, C01 deferred (D01), N01 written again; one small correction on untouched text (unsigned supplier lists on fourteen Needs lines).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: once #7764 merges, this branch is rebased onto it.",
+    "where": "the rebase onto EdgeSeparatorsOfMinorSparseGraphs (#7764) once merged; NoPatchRuleByDiagonalizationPartII citations",
+    "raised": "PRREVIEW-PlanarMaps~10"
+   }
+  ],
+  "text": "9b6c37389eb2fbc2",
+  "supplier_gaps": "add"
+ }
+}
