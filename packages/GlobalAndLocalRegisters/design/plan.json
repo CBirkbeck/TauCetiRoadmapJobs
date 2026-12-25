@@ -723,7 +723,7 @@
       {
        "name": "illegal condition",
        "kind": "non-example",
-       "statement": "'p standard' gives illegal constants"
+       "statement": "for V with ⊤ ≠ ⊥, the selector of const ⊤ and const ⊥ along 'p standard' on ℕˢ is not legal (dimension dim V > 0 exactly at the standard p, against overspill), hence not a program; for V with ⊤ = ⊥ every map into Sub V is the program ⊥"
       }
      ]
     },
@@ -955,7 +955,7 @@
       {
        "name": "zooms go up",
        "kind": "non-example",
-       "statement": "for G′ < G a register of volume ≈ v(G) is not moderate at G′"
+       "statement": "for G′ < G and a colour of positive mass m moderate at G, the register with ⌈v(G)/m⌉ slots of that colour has volume in [v(G), v(G) + m), not moderate at G′; if every colour of positive mass is not moderate at G, every register has volume 0 and up does not fail"
       },
       {
        "name": "empty family",
@@ -1031,7 +1031,7 @@
     "§1.6",
     "§1.7"
    ],
-   "what": "shapes, contexts, queries, tables; tokens and offer; reindexing and Invariant; bundles and prices; scales; coupons and palettes; the inventory contract (filed SFP §§1–7); board design"
+   "what": "shapes, contexts, queries, tables; tokens and offer; reindexing and Invariant; bundles and prices; scales; coupons and palettes; the inventory contract (filed SFP §§1–7); open pull request"
   },
   {
    "roadmap": "PressureLawsAndTaggedPackets",
@@ -1122,7 +1122,7 @@
    "neededBy": [
     "1.1"
    ],
-   "detail": "DeligneWeightsAndPurity, new section at the end of Layer DWP.0 (after §0.19; the worker's accepted ids are 0.20, 0.21, 0.22, and no roadmap or open pull request uses DeligneWeightsAndPurity §0.20), whose clauses continue the labels (i)–(iv) of §0.5, as filed. (v) If Y is a first-countable Hausdorff space and D ⊆ Y dense, #Y ≤ (#D)^ℵ₀; hence a metric space with a dense subset of at most 𝔠 points has at most 𝔠 points, and #ℂ_p = 𝔠 for every prime p. Route: sequences from D (Mathlib mem_closure_iff_seq_limit, FirstCountableTopology.frechetUrysohnSpace) with unique limits (tendsto_nhds_unique) inject Y into ℕ → D; Cardinal.mk_arrow, Cardinal.continuum_power_aleph0; ℂ_p = PadicComplex is the completion of ℚ̄_p (UniformSpace.Completion.denseRange_coe), #ℚ̄_p = 𝔠 by §0.5(iii) (Tau Ceti TauCeti.Padic.cardinalMk_eq_continuum_of_isAlgebraic), and continuum_le_cardinal_of_nontriviallyNormedField; [ECD] Remark 4.3. (vi) For an integral domain K, algebraically closed fields L, M and injective i : K → L, j : K → M, a field isomorphism g with g∘i = j exists iff trdeg_K L = trdeg_K M (Tau Ceti TauCeti.IsAlgClosed.nonempty_algEquiv_of_lift_trdeg_eq, Mathlib AlgEquiv.lift_trdeg_eq, faithfulSMul_iff_algebraMap_injective); it holds when #L = #M = κ > max(#K, ℵ₀), as a nonempty transcendence basis s has #L = max(#K, #s, ℵ₀) (IsTranscendenceBasis.lift_cardinalMk_eq_max_lift) and an empty one would give #L ≤ max(#K, ℵ₀) (Algebra.IsAlgebraic.cardinalMk_le_max); countable K is TauCeti.IsAlgClosed.exists_ringEquiv_extend; [Stacks] Tags 030F, 09GU, 09GV. (vii) For L algebraically closed of characteristic exponent p and k ⊆ L, z is fixed by Aut(L/k) iff z^q ∈ k for a power q of p; the fixed field is k iff k is perfect. Route: injectivity of x ↦ x^q; Transcendental.exists_algEquiv_apply_eq_add_one for transcendental z; for algebraic z, a second root of the minimal polynomial and (vi), or AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed with TauCeti.IntermediateField.isPurelyInseparable_fixedField_top ([Stacks] Tag 030M); perfect k is TauCeti.IsAlgClosed.mem_range_algebraMap_iff_fixed. Checks: ℚ̄ and an algebraic closure of ℚ(x) (countable, degrees 0 and 1); t^(1/p) over 𝔽_p(t); ℝ ⊇ ℚ attains (v); an indiscrete space needs Hausdorff. Consumers: this roadmap 1.1(c), (f) through (v); EllipticCurveEnvironments and LocalDifferentsThroughEmbeddings cite (v)–(vii).",
+   "detail": "DeligneWeightsAndPurity, new section at the end of Layer DWP.0 (after §0.19; the worker's accepted ids are 0.20, 0.21, 0.22, and no roadmap or open pull request uses DeligneWeightsAndPurity §0.20), whose clauses continue the labels (i)–(iv) of §0.5, as filed. (v) If Y is a first-countable Hausdorff space and D ⊆ Y dense, #Y ≤ (#D)^ℵ₀; in particular #Y ≤ (#D)^ℵ₀ for every metric space Y with a dense subset D (a metric space is first countable and Hausdorff), so #Y ≤ 𝔠 when #D ≤ 𝔠, and #ℂ_p = 𝔠 for every prime p. Route: sequences from D (Mathlib mem_closure_iff_seq_limit, FirstCountableTopology.frechetUrysohnSpace) with unique limits (tendsto_nhds_unique) inject Y into ℕ → D; Cardinal.mk_arrow, Cardinal.continuum_power_aleph0; ℂ_p = PadicComplex is the completion of ℚ̄_p (UniformSpace.Completion.denseRange_coe), #ℚ̄_p = 𝔠 by §0.5(iii) (Tau Ceti TauCeti.Padic.cardinalMk_eq_continuum_of_isAlgebraic), and continuum_le_cardinal_of_nontriviallyNormedField; [ECD] Remark 4.3. (vi) For an integral domain K, algebraically closed fields L, M and injective i : K → L, j : K → M, a field isomorphism g with g∘i = j exists iff trdeg_K L = trdeg_K M (Tau Ceti TauCeti.IsAlgClosed.nonempty_algEquiv_of_lift_trdeg_eq, Mathlib AlgEquiv.lift_trdeg_eq, faithfulSMul_iff_algebraMap_injective); it holds when #L = #M = κ > max(#K, ℵ₀), as a nonempty transcendence basis s has #L = max(#K, #s, ℵ₀) (IsTranscendenceBasis.lift_cardinalMk_eq_max_lift) and an empty one would give #L ≤ max(#K, ℵ₀) (Algebra.IsAlgebraic.cardinalMk_le_max); countable K is TauCeti.IsAlgClosed.exists_ringEquiv_extend; [Stacks] Tags 030F, 09GU, 09GV. (vii) For L algebraically closed of characteristic exponent p and k ⊆ L, z is fixed by Aut(L/k) iff z^q ∈ k for a power q of p; the fixed field is k iff k is perfect. Route: injectivity of x ↦ x^q; Transcendental.exists_algEquiv_apply_eq_add_one for transcendental z; for algebraic z, a second root of the minimal polynomial and (vi), or AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed with TauCeti.IntermediateField.isPurelyInseparable_fixedField_top ([Stacks] Tag 030M); perfect k is TauCeti.IsAlgClosed.mem_range_algebraMap_iff_fixed. Checks: ℚ̄ and an algebraic closure of ℚ(x) (countable, degrees 0 and 1); t^(1/p) over 𝔽_p(t); ℝ ⊇ ℚ attains (v); an indiscrete space needs Hausdorff. Consumers: this roadmap 1.1(c), (f) through (v); EllipticCurveEnvironments and LocalDifferentsThroughEmbeddings cite (v)–(vii).",
    "needs": "A section of DeligneWeightsAndPurity stating the cardinality bound #Y ≤ (#D)^ℵ₀ for a dense subset of a first-countable Hausdorff space with #ℂ_p = 𝔠, the cardinal clause of the isomorphism of algebraically closed fields extending two embeddings of an integral domain, and the fixed field of the automorphisms of an algebraically closed field over any subfield.",
    "supplier": "DeligneWeightsAndPurity",
    "section": "Layer DWP.0: Eigenvalue weights and functorial linear algebra"
