@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 436, 439, 440 and 441). Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the manifest of RestrictionSpacesOfStations (Part I) and the other packages of this family. A comparison and locator only, never a route input."
-cited_for = ["Scope", "6", "12", "13", "14", "19", "21"]
+cited_for = ["Summary", "1.6", "3.12", "3.13", "3.14", "4.19", "Provenance"]
 
 [[source]]
 id = "OAI26BSD"
@@ -35,7 +35,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 52, 53, 104 and 105). Cited by the PDF's own numbers and printed pages; build/main.tex is not cited. Same key and file as in the RestrictionSpacesOfStations (Part I) manifest. A comparison and locator only, never a route input."
-cited_for = ["Scope", "14", "19", "21"]
+cited_for = ["Summary", "3.14", "4.19", "Provenance"]
 
 [[source]]
 id = "OAI26lib"
@@ -51,5 +51,5 @@ sha256 = "243b4aa1523c2384529084a599d51bea9fc053bcfaa0b7332196e8a9324dd393"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Rectangle/Engine/Volume.lean (the same work and key as in the RestrictionSpacesOfStations (Part I) manifest, which keys it by RankCircuits/Square/Station.lean). Thirty further files (at least one restated file for each of §§1–20, Basin.lean among them, and the located Probe/{Active, Clip, Depth}) were read at the same commit through the same service, and the filed line ranges in them enclose the declarations they name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line."
-cited_for = ["1", "2", "3", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Rectangle/Engine/Volume.lean (the same work and key as in the RestrictionSpacesOfStations (Part I) manifest, which keys it by RankCircuits/Square/Station.lean). Forty-six further files (every restated file of R/Engine, R/Deck, R/Dock, R/Lens and R/Compass/Trim, the located R/Probe/{Mesh, Active, Depth, Clip, Crate}, and B/Basin.lean) were read at the same commit through the same service; none contains sorry, an axiom or native_decide, and the README cites each by path and declaration name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line."
+cited_for = ["0.22", "0.23", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.7", "2.8", "2.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "3.16", "4.17", "4.18", "4.19", "4.20", "Provenance"]
