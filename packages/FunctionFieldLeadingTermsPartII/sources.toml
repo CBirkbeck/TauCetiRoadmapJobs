@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FunctionFieldLeadingTermsPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by SelmerComplexes/Package.lean (the package); the other files of the locator were read at the same commit through the sources service. Same key as the family's other manifests."
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: SelmerComplexes/{Package (the package), Arithmetic (the class of the arithmetic package), Sequence, ConditionMap, Compact, Setup, Periodic, UnitLang, UnitSound, Calibration, Sha, Assembler, Proof (its instance)}, Heights/{NearZero, Rat, CalibrationSpec (the height calibration class)}, SelmerFiltrations/{Package (the depth package), Index, Volume, Sound, Global, MVCut, Euler, SelmerFiltrations (its instance)}, LaurentSeries/Tensor, TateShafarevich/Spec, Biextensions/Construct, Assembly/BirchSwinnertonDyer.lean (closed terms HeightCalibration.functionBSD, Sel.Arithmetic.functionBSD, Depth.Package.functionBSD, ShaOpen.functionBSD, Flat.Theory.functionBSD, Neron.functionBSD, RigidTheory.functionBSD)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SelmerComplexes/Package.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SelmerComplexes/Package.lean"
+fetched_at = "2026-12-25T20:23:19Z"
+sha256 = "22e721e68a10d368fbc26b8f1ef4419ba5a0444fb38ceba0ed56951af6250aeb"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["Final targets", "Scope"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers, read from the running heads; same key as the family's other manifests"
+locator_scheme = "section"
+locator = "Section 1.2 with the formula (1.1) (p. 2); Section 13.1 (p. 62); Section 13.2 (p. 63) with Definition 13.3 (p. 63), Section 13.2.1 (p. 64), Definition 13.5 (p. 64), Definition 13.6 and Lemma 13.7 (p. 65) and the proof of Lemma 13.7 (pp. 65-67); Sections 13.3 (pp. 67-69) and 13.4 (pp. 69-70); comparison and provenance only"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T20:24:57Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["Final targets", "Scope"]
+
+[[source]]
+id = "MilneADT"
+authors = "J. S. Milne"
+title = "Arithmetic Duality Theorems"
+year = 2006
+venue = "Second edition, BookSurge, 2006; electronic version on the author's page"
+version_note = "second edition as posted by the author; page numbers are the printed ones of that edition (the PDF has eight front pages, so PDF page = printed page + 8); same key as the family's other manifests; cited for the residual addition at NeronModelsAndSemistableAbelianVarieties Layer 6"
+locator_scheme = "theorem"
+locator = "I, Proposition 3.8 (p. 46); II, Lemma 5.5 and (5.5.1) (pp. 201-202); III, Proposition 9.2 with its proof (pp. 295-296)"
+url = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_at = "2026-12-25T20:28:32Z"
+sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["Suppliers"]
