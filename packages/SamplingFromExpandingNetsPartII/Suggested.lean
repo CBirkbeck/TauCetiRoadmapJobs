@@ -14,7 +14,7 @@ carriers it is written in exists in the pinned Mathlib or the pinned Tau Ceti:
 
 * the collection's universe: internal types and internal maps, transfer, internally finite types
   with their internal cardinality, testable types and legality
-  (HyperfiniteLengthCategories §§2.5, 3.6–3.8 and 4.9–4.12);
+  (HyperfiniteLengthCategories §§2.4, 2.5, 3.6–3.8 and 4.9–4.12);
 * scales G, the comparison relations `≼_g`, `≺_g`, `≤ₐ_g`, the residue field `R_G` with its
   residue map, G-small types, internal laws, residue expectations, sums and averages
   (HyperfiniteLengthCategoriesPartII §§1.1, 1.2, 2.6, 2.7 and 4.10–4.13);
