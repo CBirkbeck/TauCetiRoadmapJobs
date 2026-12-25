@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwoStepNilpotentGaloisGroups~3",
+  "head": "b41e6ac69063509ffcbfc675469e136e078b3d3c",
+  "pr": 7666,
+  "folder": "TwoStepNilpotentGaloisGroups",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 77 changed lines since 01adbd3. The previous small correction (C01) and three format notes (N01-N03) are repaired and the page-number question is settled (KP cited by section and statement numbers only). New locators read in the texts: KP arXiv:2301.10342v1 §1.3, §1.5, Conjs. 1.6-1.7, the passage of §6 between Prop. 6.4 and Cor. 6.5; Shimizu arXiv:2303.02931 v2 Thm. 7.11, Conj. 7.12, Rem. 7.15 (i), (iii) and v1 Cor. 7.11, Rem. 7.15. The Hausdorff universal property of 0.1 and the deduction of K ≅ L from Shimizu's relative theorem were checked by hand; adversarial table of 8 rows with computed values. Sampled target touched by the change: 1.5. Suggested.lean unchanged; it elaborates with 14 sorry warnings only. Automatic checks all passed; dependency check 0 problems; section check 0 findings. Pull request text read against the head: consistent. Not verifiable: the printed Math. Z. numbering, Miyake-Opolka, NSW.",
+  "text": "828bd5dc038beb67",
+  "supplier_gaps": "add"
+ }
+}
