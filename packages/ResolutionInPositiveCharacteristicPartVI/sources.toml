@@ -24,7 +24,7 @@ authors = "The Stacks Project Authors"
 title = "The Stacks Project, chapter Commutative Algebra"
 year = 2026
 locator_scheme = "tag"
-locator = "Section 10.48 (05DV), Lemmas 10.48.2 (037S) and 10.48.6 (037W)"
+locator = "Section 10.48 (05DV), Definition 10.48.3 (037T), Lemmas 10.48.2 (037S) and 10.48.6 (037W)"
 url = "https://stacks.math.columbia.edu/tag/05DV"
 fetched_from = "https://stacks.math.columbia.edu/download/algebra.pdf#nameddest=05DV"
 fetched_at = "2026-12-21T21:56:08Z"
@@ -32,4 +32,4 @@ sha256 = "856da50cae9411e01c683df56750faea38b462d72af89293b720aa428459989e"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["A-SSF, the supplier addition on idempotents of S ⊗_K T and geometric connectedness (filed §2(iv), first clause)"]
+cited_for = ["SchemeAndStackFoundations §0.35, the section this roadmap adds on idempotents of tensor products over a field and geometric connectedness (definition and comparison)"]
