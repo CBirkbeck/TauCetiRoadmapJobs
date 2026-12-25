@@ -504,6 +504,7 @@ ToroidalEmbeddings
 ToroidalSemistableReduction
 NormalizedLinksAndModelFunctions
 WeightedBlowUps
+ToricLogarithmicAndTropicalGeometryDictionary
 WeightedResolutionCharacteristicZero
 ToricWeakFactorization
 WeakFactorizationOfBirationalMaps
