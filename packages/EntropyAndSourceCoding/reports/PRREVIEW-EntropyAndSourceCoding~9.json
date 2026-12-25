@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyAndSourceCoding~9",
+  "head": "89e6608cd57f09615e23e5c28b00fbe44f8296c3",
+  "pr": 8425,
+  "folder": "EntropyAndSourceCoding",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 91 changed lines since 5006ff2. Checked the added section 1.4 (two statements, routes, three Checks, two Lean declarations) by hand and numerically on S3 for the identity, sign and trivial homomorphisms; the Tao locator (Theorem 1.10, (16), p. 5) read in the arXiv v5 text; needs citations of ProbabilisticAndMetricNumberTheory 5.1a and 5.2 resolved on main; no duplicate in pinned Mathlib or Tau Ceti; elaboration gives 17 sorry warnings only; one-tactic probe closes neither new declaration; automatic checks all passed; dependency check 0 problems; section check 0 findings. Seeded sample: only 1.4 lies in changed text.",
+  "text": "b73de40aeb5689ee",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "89e6608cd57f09615e23e5c28b00fbe44f8296c3",
+   "head": "89e6608cd57f09615e23e5c28b00fbe44f8296c3",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
