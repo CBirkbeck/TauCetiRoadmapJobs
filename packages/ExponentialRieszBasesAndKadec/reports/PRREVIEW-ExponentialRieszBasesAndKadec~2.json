@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExponentialRieszBasesAndKadec~2",
+  "head": "14d784804249be6350e6eca81c8205ea19890eaf",
+  "pr": 3378,
+  "folder": "ExponentialRieszBasesAndKadec",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 75 changed lines since 339fbfe: the added credits to six outside Lean developments were checked against the named files and declarations of PaperLib, formal-papers-2024, lean-CKMA and hgt (10 files, 11 declarations, constants recomputed); core key checked; scope check made in full with venues verified in Crossref; previous C01 and N01 not repaired and carried; Suggested.lean unchanged and elaborates with nine sorry warnings only; automatic checks all passed, dependency check 0 problems, section check 0 findings; pull request text agrees with the head.",
+  "text": "613bb6e47d5b1c4e",
+  "supplier_gaps": "add"
+ }
+}
