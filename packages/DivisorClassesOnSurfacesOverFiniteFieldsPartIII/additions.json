@@ -1,0 +1,9 @@
+{"additions": [
+ {"slug": "split-low-degree-leray", "supplier": "SchemeAndStackFoundations", "layer": "Layer 2: sites and scheme cohomology", "id": "2.26", "title": "The split low-degree Leray sequence"},
+ {"slug": "henselian-local-cohomology-all-coefficients", "supplier": "SchemeAndStackFoundations", "layer": "Layer 2: sites and scheme cohomology", "id": "2.27", "title": "Cohomology of henselian local rings with arbitrary coefficients"},
+ {"slug": "torsion-above-non-torsion-locus", "supplier": "SchemeAndStackFoundations", "layer": "Layer 2: sites and scheme cohomology", "id": "2.28", "title": "Torsion of cohomology above the non-torsion locus"},
+ {"slug": "pic-onto-flat-monomorphism", "supplier": "SchemeAndStackFoundations", "layer": "Layer 3: curves, divisors and Picard objects", "id": "3.9", "title": "Surjectivity of Pic along flat monomorphisms"},
+ {"slug": "localization-sha-dedekind-finite-type", "supplier": "NeronModelsAndSemistableAbelianVarieties", "layer": "Layer 6: interfaces for modularity and finiteness", "id": "6.16", "title": "The localization description over a Dedekind scheme of finite type over `ℤ`"},
+ {"slug": "frobenius-fibre-sequence-and-rational-picard-descent", "supplier": "GaloisActionOnEtaleCohomology", "layer": "Layer 2: Discreteness, the dictionary and Hochschild–Serre", "id": "2.7", "title": "The Frobenius fibre sequence over a finite field and rational descent of Picard groups"},
+ {"slug": "brauer-finite-from-arithmetic-surjectivity", "supplier": "MotivesAndAlgebraicCycles", "layer": "Layer 7: Cycle conjectures and arithmetic applications", "id": "7.28", "title": "Finite ℓ-primary Brauer groups from arithmetic surjectivity"}
+]}
