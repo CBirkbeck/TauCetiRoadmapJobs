@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AbelianTorsorPointsPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaAV: Seed/Small/{API, FourthPower, Ordinary, Descent, MixedFormula, MixedLine, Mixed, Proof}, Seed/Trap/{Frame, Graph, Approx, Continue, Transfer, Different, Sharp, Segre, Prepared, Tests, Construction, API, Main}, Seed/Auxiliary/{PrepField, Interface, Main}; located only: Polar/Proof, Twist/Bounds, Line/{ShiftProof, ShiftMetric}, ShaFiniteness/Pad/Global, RankCircuits/Place/Complete. Each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Seed/Small/API.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Seed/Small/API.lean"
+fetched_at = "2026-12-25T15:56:24Z"
+sha256 = "5d79634a340e3085fe1050454cd0f8987c62185c7455c830ecaed0b2c011c2c6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by Seed/Small/API.lean; 29 other files read at the same commit. Cited by file and declaration, never by line. Same key as the family's other manifests."
+cited_for = ["Conventions", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§2.3 (from p. 23): the choice of multipliers and Lemma 2.11 with the cube step of its proof (p. 23), the models of its proof (pp. 23–24); §2.4, Lemma 2.13 (p. 28) and its proof: the prime by Chebotarev (p. 28), translated theta divisors (p. 29), roots of unity of a fixed odd prime (p. 30), the Jacobian bound (p. 31)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T15:57:13Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 22, 23, 24, 28, 29, 30, 31 checked). Comparison only (filed §22). Same key and file as the family's other manifests."
+cited_for = ["22"]
