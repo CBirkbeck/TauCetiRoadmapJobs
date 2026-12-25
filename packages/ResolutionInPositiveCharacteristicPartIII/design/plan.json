@@ -2,7 +2,7 @@
   "roadmap": "ResolutionInPositiveCharacteristicPartIII",
   "title": "Resolution in positive characteristic, part III",
   "parent": "ResolutionInPositiveCharacteristic",
-  "summary": "Supplier roadmap for the end goals of DivisorClassesOnSurfacesOverFiniteFields (line-bundle classes spanning the Frobenius-fixed part of l-adic H2(1) for smooth projective schemes of dimension at most two over finite fields; finite Tate-Shafarevich groups and the rank and leading-coefficient formula for abelian varieties over global function fields), through ResolutionInPositiveCharacteristicPartII, which takes simultaneous refinement as its first named input, and ResolutionInPositiveCharacteristic. Over a perfect field of prime characteristic, a family of log valuations of a function field with values in the hyperreals, indexed by any set and contracted by finitely many algebraic Hasse-Schmidt motions with cutoffs, is raised to valuations agreeing on finitely many marks, contracted at the same costs, with common-maximum formulas, each with an orthogonal Cartier frame from one finite set; given the named statement (AC)_k (Abhyankar equality from the coarsening), defined here and never asserted. Route: a finite orthogonality test (contraction by finitely many capped motions yields an orthogonal frame, via ultralimits and a rank induction), and rounds of adjusted costs and orbit valuations bounded by a symbol height. Also: Abhyankar valuations are those with an orthogonal p-basis. The vocabulary filed with Part II (log valuations, Cartier frames, tropical bound pairs, formal motions, extension data) is stated here. Additions: the graded ring of a valuation and Gauss valuations (LocalFieldsRamificationPartII 5.7), p-bases of fields: Jacobians, Hasse-Schmidt lifts and transcendence bases (DerivedDeRhamCohomology 0.28), valuation p-bases of function fields (DefectOfValuedFields 8.5).",
+  "summary": "Supplier roadmap for the end goals of DivisorClassesOnSurfacesOverFiniteFields (line-bundle classes spanning the Frobenius-fixed part of l-adic H2(1) for smooth projective schemes of dimension at most two over finite fields; finite Tate-Shafarevich groups and the rank and leading-coefficient formula for abelian varieties over global function fields), through ResolutionInPositiveCharacteristicPartII, which takes simultaneous refinement as its first named input, and ResolutionInPositiveCharacteristic. Over a perfect field of prime characteristic, a family of log valuations of a function field with values in the hyperreals, indexed by any set and contracted by finitely many algebraic Hasse-Schmidt motions with cutoffs, is raised to valuations agreeing on finitely many marks, contracted at the same costs, with common-maximum formulas, each with an orthogonal Cartier frame from one finite set; given the named statement (AC)_k (Abhyankar equality from the coarsening), defined here and never asserted. Route: a finite orthogonality test (contraction by finitely many capped motions yields an orthogonal frame, via ultralimits and a rank induction), and rounds of adjusted costs and orbit valuations bounded by a symbol height. Also: Abhyankar valuations are those with an orthogonal p-basis. The vocabulary filed with Part II is stated here for log valuations, formal motions and extension data; Cartier coefficients and frames (ResolutionInPositiveCharacteristicPartV 2.1) and tropical bound pairs with common-maximum formulas (ResolutionInPositiveCharacteristicPartV 2.2) are cited. Additions: the graded ring of a valuation and Gauss valuations (LocalFieldsRamificationPartII, end of Layer 5), p-bases of fields: Jacobians, Hasse-Schmidt lifts and transcendence bases (DerivedDeRhamCohomology 0.28), valuation p-bases of function fields (DefectOfValuedFields 8.5).",
   "baseline": {
     "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
     "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -72,7 +72,7 @@
           "api": [
             "sym multiplicative",
             "sym additive on equal values without cancellation",
-            "sym(x) = sym(y) iff v(x - y) < v(x)"
+            "sym(x) = sym(y) iff v(x - y) < v(x), for v(x), v(y) != -inf"
           ],
           "tests": [
             {
@@ -149,8 +149,8 @@
           },
           "prerequisites": [
             "target:1.1",
-            "mathlib:ArchimedeanClass.closedBall",
-            "mathlib:ArchimedeanClass.ball",
+            "mathlib:FiniteArchimedeanClass.closedBall",
+            "mathlib:FiniteArchimedeanClass.ball",
             "mathlib:ArchimedeanClass.stdPart",
             "mathlib:Submodule.exists_isCompl"
           ],
@@ -181,7 +181,7 @@
           "id": "1.5",
           "kind": "definition",
           "name": "TropicalBounds",
-          "statement": "PL functions in a parameter set P on s (least set with 0, P, sums, maxima, rational multiples, closed under agreement on s; finitely many parameters each); P_K the maps v -> value_v(f). Tropical bound pairs TB on s for P and entry pairs (m_h, g_h): least relation with (0,0), (q,q) for q in P, the entries, closed under sums and maxima of pairs, nonnegative rational multiples, (-f,-f) from (f,f), and weakening (h, h') from (f, f') when h <= f and f' <= h' on s; a common-maximum formula is TB(f, f); entries of (m, g) on A are (x -> value_{m_x}(h), x -> value_{g_x}(h)). (a) PL c in P_K commutes with order-preserving additive phi: c(phi o v) = phi(c(v)); (b) PL in values on A implies PL in values on Frac A; (c) PL functions are common-maximum formulas, closed under sums, maxima, minima, rational multiples; (d) m_h <= g_h on s gives f <= f' for every pair; (e) substitution of parameters and entries.",
+          "statement": "PL functions in a parameter set P on s (least set with 0, P, sums, maxima, rational multiples, closed under agreement on s; finitely many parameters each); P_K the maps v -> value_v(f). Tropical bound pairs TB on s for P and entry pairs (m_h, g_h), and common-maximum formulas TB(f, f), are those of ResolutionInPositiveCharacteristicPartV 2.2 with values in the hyperreals and Y = s; entries of (m, g) on A are (x -> value_{m_x}(h), x -> value_{g_x}(h)). (a) PL c in P_K commutes with order-preserving additive phi: c(phi o v) = phi(c(v)); (b) PL in values on A implies PL in values on Frac A; (c) PL functions are common-maximum formulas, and common-maximum formulas are closed under minima; (d) substitution of parameters and entries. The induction principle and the bound f <= f' when m_h <= g_h on s are clauses (a), (b) of ResolutionInPositiveCharacteristicPartV 2.2.",
           "hypotheses": [
             "X a set, s a subset, P a set of functions X -> hyperreals; for (a) K a field; for (b) A with fraction field K"
           ],
@@ -190,12 +190,11 @@
             "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/PiecewiseLinear.lean: PiecewiseLinear; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CommonMax.lean: TropicalBounds, CommonMax, rebase; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/FieldValues.lean: valuationFunctions, piecewiseLinear_of_valueOn, PiecewiseLinear.valuationFunctions_map"
           },
           "prerequisites": [
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.2",
             "mathlib:Hyperreal",
-            "mathlib:Set.EqOn",
-            "gap:log-valuation-vocabulary"
+            "mathlib:Set.EqOn"
           ],
           "api": [
-            "induction principle for tropical bound pairs",
             "restriction to subsets, larger parameter sets, pullbacks",
             "finite sums and nonempty finite maxima"
           ],
@@ -203,7 +202,7 @@
             {
               "name": "negation",
               "kind": "non-example",
-              "statement": "Negating a non-coincident pair (m, g) with m < g would give (-m, -g) with -m > -g, contradicting (d)."
+              "statement": "Negating a non-coincident pair (m, g) with m < g would give (-m, -g) with -m > -g, contradicting the bound of ResolutionInPositiveCharacteristicPartV 2.2(b)."
             },
             {
               "name": "minimum",
@@ -263,9 +262,9 @@
           "id": "2.1",
           "kind": "definition",
           "name": "OrthogonalPMonomials",
-          "statement": "For a prime p and a ring B with p = 0: a finite p-basis x (every b uniquely sum_e c_e^p x^e, 0 <= e_i < p), Cartier coefficients C_e(b) = c_e, and orthogonal p-monomials for a log valuation v: v(c_e^p x^e) <= v(sum c_e'^p x^e') for every family and every e. For a p-basis of a field K of characteristic p: (a) C_e additive, C_e(a^p f) = a C_e(f), C_e(x^e') = delta; (b) orthogonal iff v(C_e(f)^p x^e) <= v(f) for all f, e, iff v(f) = max_e(p v(C_e f) + v(x^e)); (c) orthogonality survives x_i -> a_i^p x_i and coarsening.",
+          "statement": "For a prime p and a field K of characteristic p: finite p-bases (DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis) and their Cartier coefficients C_e are those of ResolutionInPositiveCharacteristicPartV 2.1 (its clause (a): additivity, C_e(a^p f) = a C_e(f), C_e(x^e') = delta); for commutative rings with p = 0 those of the section ResolutionInPositiveCharacteristicPartV adds at the end of DerivedDeRhamCohomology Layer 0. A finite family x of K has orthogonal p-monomials for a log valuation v when v(c_e^p x^e) <= v(sum c_e'^p x^e') for every family and every e (for the p-basis of a Cartier frame, the orthogonality of ResolutionInPositiveCharacteristicPartV 2.1). For a finite p-basis x of K: (a) orthogonal iff v(C_e(f)^p x^e) <= v(f) for all f, e, iff v(f) = max_e(p v(C_e f) + v(x^e)) (for frames, ResolutionInPositiveCharacteristicPartV 2.1(c)); (b) orthogonality survives x_i -> a_i^p x_i and coarsening.",
           "hypotheses": [
-            "p prime; B a commutative ring with p = 0; for (a)-(c) K a field of characteristic p, x a finite p-basis, v a log valuation of K"
+            "p prime; K a field of characteristic p; x a finite family (a finite p-basis in (a), (b)); v a log valuation of K with values in any linearly ordered abelian group"
           ],
           "locator": {
             "source": "OAI26lib",
@@ -273,11 +272,11 @@
           },
           "prerequisites": [
             "roadmap:DerivedDeRhamCohomology §0.23",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.1",
             "tauceti:TauCeti.IsPBasis",
             "tauceti:TauCeti.IsPBasis.fintypeBasis"
           ],
           "api": [
-            "C_e(c^p) = c at e = 0 and 0 otherwise",
             "members of a p-basis are nonzero"
           ],
           "tests": [
@@ -297,7 +296,7 @@
           "id": "2.2",
           "kind": "definition",
           "name": "CartierFrame",
-          "statement": "With p = ringChar k prime: a denominator for (A, x) is d in K with d C_e(f) in A for f in A and all e; a Cartier frame of A is a p-basis x_1..x_n of K of length exactly n = trdeg(K/k) (0 if infinite) with all x_i in A and a nonzero denominator d_F in A; F is orthogonal for g if its p-basis has orthogonal p-monomials for g, adapted to (m, g) if moreover m(d_F) = g(d_F). (i) As filed: for k perfect and A finitely generated with fraction field K, every finite p-basis has a nonzero denominator in A. (ii) Multiples by elements of A of denominators are denominators.",
+          "statement": "With p = ringChar k prime: a denominator for (A, x), x a finite p-basis of K, is d in K with d C_e(f) in A for f in A and all e. Cartier frames of A (a p-basis x_1..x_n in A of K with n = trdeg(K/k) and a nonzero denominator d_F in A), their orthogonality and adapted pairs are those of ResolutionInPositiveCharacteristicPartV 2.1, read for every k-subalgebra A (that roadmap fixes A with fraction field K; its definition does not use it); no frame when trdeg(K/k) is infinite. (i) For k perfect and A finitely generated with fraction field K, every finite p-basis has a nonzero denominator in A. (ii) Multiples by elements of A of denominators are denominators (for frames, an API bullet of ResolutionInPositiveCharacteristicPartV 2.1).",
           "hypotheses": [
             "k a field with ringChar k prime; K a field over k; A a k-subalgebra; for (i) k perfect, A finitely generated with fraction field K"
           ],
@@ -307,10 +306,10 @@
           },
           "prerequisites": [
             "target:2.1",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.1",
             "mathlib:PerfectField",
             "mathlib:IsFractionRing",
-            "mathlib:Algebra.FiniteType",
-            "gap:cartier-frame-vocabulary"
+            "mathlib:Algebra.FiniteType"
           ],
           "api": [
             "generators of A p-span A over A^p when k is perfect"
@@ -350,7 +349,8 @@
             "target:2.1",
             "target:2.2",
             "gap:valuation-p-bases-of-function-fields",
-            "roadmap:DefectOfValuedFields §8.1"
+            "roadmap:DefectOfValuedFields §8.1",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.1"
           ],
           "api": [
             "orthogonal p-basis of length n inside A"
@@ -391,7 +391,8 @@
             "tauceti:TauCeti.IsPBasis.coordDerivation",
             "tauceti:TauCeti.IsPBasis.derivationEquiv",
             "mathlib:Matrix.det",
-            "mathlib:Derivation"
+            "mathlib:Derivation",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.1"
           ],
           "api": [
             "d_i(x^e) = e_i x^{e - 1_i}",
@@ -546,7 +547,8 @@
           "prerequisites": [
             "target:1.5",
             "target:3.1",
-            "gap:formal-motion-vocabulary"
+            "gap:formal-motion-vocabulary",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.2"
           ],
           "api": [
             "weightedValue_le_of_contracts",
@@ -671,7 +673,8 @@
             "gap:graded-ring-of-a-valuation",
             "gap:p-bases-jacobians-and-lifts",
             "mathlib:IsNoetherianRing",
-            "mathlib:Algebra.FiniteType.isNoetherianRing"
+            "mathlib:Algebra.FiniteType.isNoetherianRing",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.1"
           ],
           "api": [
             "J(D) = pD + DN(p - 1)",
@@ -779,7 +782,8 @@
             "target:2.4",
             "target:3.3",
             "target:4.1",
-            "target:4.3"
+            "target:4.3",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.1"
           ],
           "api": [
             "ultralimit step (a) and compactness step (b)"
@@ -821,7 +825,8 @@
             "target:3.4",
             "target:3.6",
             "mathlib:TensorProduct",
-            "mathlib:Algebra.FiniteType"
+            "mathlib:Algebra.FiniteType",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.2"
           ],
           "api": [
             "respects (M, D)",
@@ -857,7 +862,8 @@
             "target:2.2",
             "target:2.4",
             "target:3.1",
-            "target:3.4"
+            "target:3.4",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.1"
           ],
           "api": [
             "derivations d^p d_j preserve A"
@@ -891,7 +897,8 @@
             "target:1.1",
             "target:1.5",
             "target:3.1",
-            "gap:extension-data-vocabulary"
+            "gap:extension-data-vocabulary",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.2"
           ],
           "api": [
             "refinement by substitution"
@@ -926,7 +933,9 @@
             "target:4.4",
             "target:5.1",
             "target:5.2",
-            "target:5.3"
+            "target:5.3",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.1",
+            "roadmap:ResolutionInPositiveCharacteristicPartV §2.2"
           ],
           "api": [
             "one round: new letters from 4.4, adjusted costs from 5.1(ii)",
@@ -958,11 +967,10 @@
       "roadmap": "LocalFieldsRamificationPartII",
       "sections": [
         "§5.3",
-        "§5.7",
         "§5.1",
         "§5.2"
       ],
-      "what": "the Abhyankar inequality over a trivially valued base (1.3); planned addition §5.7, the graded ring of a valuation and Gauss valuations (1.2, 3.5, 3.6, 4.1); §§5.1-5.2 coarsenings by convex subgroups, compared in 1.4, not used."
+      "what": "the Abhyankar inequality over a trivially valued base (1.3); planned addition at the end of Layer 5, the graded ring of a valuation and Gauss valuations (1.2, 3.5, 3.6, 4.1); §§5.1-5.2 coarsenings by convex subgroups, compared in 1.4, not used."
     },
     {
       "roadmap": "DerivedDeRhamCohomology",
@@ -1016,20 +1024,25 @@
         "§1.2"
       ],
       "what": "spectrality of the valuation spectrum, compared in 1.6, not used."
+    },
+    {
+      "roadmap": "ResolutionInPositiveCharacteristicPartV",
+      "sections": [
+        "§2.1",
+        "§2.2",
+        "§3.1"
+      ],
+      "what": "§2.1 Cartier coefficients, Cartier frames, orthogonality and adapted pairs (2.1, 2.2, 2.3, 2.4, 4.1, 4.4, 5.2, 5.4); §2.2 tropical bound pairs and common-maximum formulas (1.5, 3.4, 5.1, 5.3, 5.4); §3.1(c) the C_e-stable subspace, compared in 4.1(i), not used. Open pull request adding a new roadmap folder; placed in the merge order before this roadmap."
     }
   ],
   "consumers": [
     {
       "roadmap": "ResolutionInPositiveCharacteristicPartII",
-      "what": "planned: 5.4 is its first named input; its filing states cases of 3.2, 3.3(ii), 3.4(i)-(iv), 3.3(iii) with 2.4(iii), 3.6(ii) and 5.2; its vocabulary is that of Layers 1-3 and 5.3."
+      "what": "planned: 5.4 is its first named input; its filed text states cases of 3.2, 3.3(ii), 3.4(i)-(iv), 3.3(iii) with 2.4(iii), 3.6(ii) and 5.2; its vocabulary of log valuations, formal motions and extension data is that of 1.1, 3.1 and 5.3."
     },
     {
       "roadmap": "ResolutionInPositiveCharacteristicPartIV",
       "what": "planned: states (AC)_k of 4.2 again and begins its route; uses 1.1, 1.4, 2.2 and 4.1."
-    },
-    {
-      "roadmap": "ResolutionInPositiveCharacteristicPartV",
-      "what": "planned: states Cartier frames (2.2) and common-maximum formulas (1.5) for its own use; the same objects."
     },
     {
       "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
@@ -1046,7 +1059,7 @@
         "3.6",
         "4.1"
       ],
-      "detail": "For a valuation v of a k-algebra B trivial on k: gr_v B, initial forms and principal symbols; (a) gr_v B is a graded domain and sym is multiplicative; (b) independent symbols lift to independent elements, so trdeg_k gr_v B <= trdeg_k B; (c) for a field, trdeg_k gr_v K = rr(Gamma_v) + trdeg_k kappa_v; (d) for a field, coarsening does not lower trdeg_k gr, and maps injective on the value group regrade; (e) Gauss valuations u_t(sum a_j X^j) = max(u(a_j) + j t) on K[X] and K(X), value group Gamma_u + Z t, residue field kappa_u(X) at t = 0. Filed as clauses (a)-(c) of an addition to LocalFieldsRamificationPartII §5.3 written in ResolutionInPositiveCharacteristicPartII's filing; a new section keeps §5.3 as it stands; Layer 5 uses the ids 5.1-5.6 (5.2, 5.5, 5.6 are sub-sections), so the new section is §5.7.",
+      "detail": "For a valuation v of a commutative ring B (Mathlib Valuation, values in a linearly ordered commutative group with zero, written multiplicatively as in the supplier's Conventions): gr_v B, initial forms and principal symbols; (a) gr_v B is a graded domain, sym is multiplicative, and gr_v B is a graded k-algebra when B is a k-algebra and v is trivial on k; for v trivial on a field k: (b) independent symbols lift to independent elements, so trdeg_k gr_v B <= trdeg_k B; (c) for a field, trdeg_k gr_v K = rr(Gamma_v) + trdeg_k kappa_v; (d) for a field, coarsening does not lower trdeg_k gr, and maps injective on the value group regrade; (e) Gauss valuations u_t(sum a_j X^j) = max u(a_j) t^j on K[X] and K(X), value group generated by Gamma_u and t, residue field kappa_u(X) at t = 1. Filed as clauses (a)-(c) of an addition to LocalFieldsRamificationPartII §5.3 written in ResolutionInPositiveCharacteristicPartII's filing; a new section keeps §5.3 as it stands. Its id is the next free one at the end of Layer 5 (5.7 on main, where 5.5 and 5.6 are bold sub-sections; an open revision of that roadmap also adds a 5.7, and the second to merge renumbers), so the README cites it by layer and title.",
       "needs": "LocalFieldsRamificationPartII §§5.1, 5.3; Mathlib Valuation, Algebra.trdeg, AlgebraicIndependent, Polynomial.",
       "supplier": "LocalFieldsRamificationPartII",
       "section": "Layer 5: composition and finite height"
@@ -1077,26 +1090,14 @@
     },
     {
       "slug": "log-valuation-vocabulary",
-      "title": "Log valuations in the hyperreals and tropical bound pairs",
+      "title": "Log valuations in the hyperreals",
       "neededBy": [
-        "1.1",
-        "1.5"
+        "1.1"
       ],
-      "detail": "The vocabulary that ResolutionInPositiveCharacteristicPartII's filing names (log valuations with values in one ultrapower of the reals; tropical bound pairs and common-maximum formulas, its §3(d)). That roadmap is not in the merge order, so the notions are stated here, in 1.1 and 1.5, and that roadmap cites them.",
+      "detail": "The vocabulary of log valuations with values in one ultrapower of the reals that ResolutionInPositiveCharacteristicPartII's filed text names. That roadmap is not in the merge order, so the notion is stated here, in 1.1, and that roadmap cites it. Its tropical bound pairs and common-maximum formulas (its §3(d)) are those of ResolutionInPositiveCharacteristicPartV §2.2, cited in 1.5.",
       "needs": "Mathlib Valuation, Hyperreal.",
       "supplier": "ResolutionInPositiveCharacteristicPartIII",
       "section": "Layer 1: Log valuations with values in the hyperreals"
-    },
-    {
-      "slug": "cartier-frame-vocabulary",
-      "title": "Cartier frames, denominators and adapted pairs",
-      "neededBy": [
-        "2.2"
-      ],
-      "detail": "Cartier frames of a model A (a p-basis of length n in A with a nonzero denominator), orthogonality and adapted pairs, named in ResolutionInPositiveCharacteristicPartII's filing and stated also in the design of ResolutionInPositiveCharacteristicPartV (its 2.1). Neither is in the merge order; the notion is stated here in 2.2, and whichever of this roadmap and ResolutionInPositiveCharacteristicPartV is placed first owns it.",
-      "needs": "DerivedDeRhamCohomology §0.23; Tau Ceti TauCeti.IsPBasis.",
-      "supplier": "ResolutionInPositiveCharacteristicPartIII",
-      "section": "Layer 2: p-bases, Cartier frames and log volume"
     },
     {
       "slug": "formal-motion-vocabulary",
