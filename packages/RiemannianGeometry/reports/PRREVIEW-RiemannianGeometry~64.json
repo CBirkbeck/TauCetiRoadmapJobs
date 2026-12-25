@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiemannianGeometry~64",
+  "head": "4113bcab4ddfb0029d8ed1cca4b87b28a0a3ad77",
+  "pr": 9035,
+  "folder": "RiemannianGeometry",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 55 changed lines since 2115292. The supplier addition §1.4 (Riemannian holonomy group and holonomy principle) was reviewed in full: the definition against the SmoothBundlesConnections B5.2 holonomy convention; base-point, frame, naturality and scaling laws and both directions of the holonomy principle with computed instances (S², RP², flat cones, scaled spheres); its three Checks recomputed. Its 3 SmoothBundlesConnections citations (B3.3, B5.0, B5.2) were resolved on main and at the open heads that change that roadmap. Duplication was searched on main, at the open heads and in the pinned Mathlib and Tau Ceti (no other owner). Record kept: 0 lines removed, no layer or heading removed or retitled. The seeded sample meets the change only at §1.4, which carries no locator; Nicolaescu §3.3.2 (3.3.7), behind §1.2, was verified. Dependency check 0 problems; section check 0 findings; automatic checks all passed, none set aside; Suggested.lean unchanged and elaborates with 30 sorry warnings only. Filed text: none found.",
+  "text": "1f2321da3e59087f",
+  "supplier_gaps": "add"
+ }
+}
