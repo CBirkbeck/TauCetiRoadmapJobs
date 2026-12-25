@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SeveriBrauerVarietiesAndMerkurjevSuslin~4",
+  "head": "5a4b33030edb62ee59ed422d45b70ec06264c3ea",
+  "pr": 7211,
+  "folder": "SeveriBrauerVarietiesAndMerkurjevSuslin",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 96c6482; the pull request's title and description were read against the head sentence by sentence for this roadmap and against the citing READMEs of its five consumers (all agree); the previous report had no finding to re-verify; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with three sorry warnings only; all automatic checks passed; no change outside the pull request's folders; one small correction (metadata.toml lacks core = true); Gille-Szamuely not read.",
+  "text": "2f896ebf6b1b62d7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5a4b33030edb62ee59ed422d45b70ec06264c3ea",
+   "head": "5a4b33030edb62ee59ed422d45b70ec06264c3ea",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the correction is right, but the only file that can settle it, `TauCetiRoadmap/SeveriBrauerVarietiesAndMerkurjevSuslin/metadata.toml`, is not one of the two files this round may edit.",
+    "where": "`core = true` in this roadmap's metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-SeveriBrauerVarietiesAndMerkurjevSuslin~4"
+   }
+  ]
+ }
+}
