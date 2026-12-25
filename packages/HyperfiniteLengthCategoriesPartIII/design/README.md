@@ -19,7 +19,7 @@ Below, Layer 0 reads the relative-rank laws with values in an ordered abelian gr
 
 ## Conventions
 
-- **Numbering.** The other parts of the family, and the planned roadmaps that use length categories, cite this roadmap by the short references §1–§20 of its filed text, with clause letters. Section k of that numbering is section L.k here, L being its layer, and the clause letters are kept: §7(c) is §2.7(c), §17(d) is §4.17(d).
+- **Numbering.** The other parts of the family, and the planned roadmaps that use length categories, cite this roadmap by short references §1–§20, with clause letters. Section k of that numbering is section L.k here, L being its layer, and the clause letters are kept: §7(c) is §2.7(c), §17(d) is §4.17(d).
 
   | Cited as | Here | Subject |
   | --- | --- | --- |
@@ -31,7 +31,7 @@ Below, Layer 0 reads the relative-rank laws with values in an ordered abelian gr
   | — | 0.21, 2.22, 3.23 | relative ranks in an ordered abelian group; algebraic length categories; their calculus |
 
   "The addition to ContinuousRankLatticesAndFiltrationsPartIII written in §8", as the family cites it, is 0.21.
-- **The first two parts.** HyperfiniteLengthCategories and HyperfiniteLengthCategoriesPartII are cited in the same form: their short reference §k(x) is their section L.k(x), L being the layer that holds their filed section k. For HyperfiniteLengthCategories, Layer 1 holds §§1–3, Layer 2 §§4–5, Layer 3 §§6–8 and Layer 4 §§9–13. For HyperfiniteLengthCategoriesPartII, Layer 1 holds §§1–4, Layer 2 §§5–7, Layer 3 §§8–9, Layer 4 §§10–13 and Layer 5 §14. So telescoping over internal predicates, §13(c) of the second part, is HyperfiniteLengthCategoriesPartII §4.13(c).
+- **The first two parts.** HyperfiniteLengthCategories and HyperfiniteLengthCategoriesPartII are cited in the same form: a citation L.k(x) of either means its short reference §k(x), the numbering the family uses for it, L being the layer this roadmap expects to hold section k. For HyperfiniteLengthCategories, Layer 1 holds §§1–3, Layer 2 §§4–5, Layer 3 §§6–8 and Layer 4 §§9–13. For HyperfiniteLengthCategoriesPartII, Layer 1 holds §§1–4, Layer 2 §§5–7, Layer 3 §§8–9, Layer 4 §§10–13 and Layer 5 §14. So telescoping over internal predicates, §13(c) of the second part, is cited as HyperfiniteLengthCategoriesPartII §4.13(c). Those two roadmaps fix their own ids: where they number section k otherwise, a citation L.k(x) here means their section k, read from the second number of the id, and follows the id that section takes there.
 - **Sources and statuses.** OAI26TSF is the manuscript, cited by printed numbers and pages. OAI26lib is its formal library at commit 25d68c0. Its locators are paths with RC/HX = lean/OAI/NumberTheory/RankCircuits/HX and ER/HX = lean/OAI/NumberTheory/EllipticRank/HX, followed by declaration names in plain type, relative to the namespace OAI.NumberTheory.RankCircuits.HX, or to OAI.NumberTheory.RankCircuits for the names that begin with NSA; they are the library's names, not Lean names of this roadmap. The library calls a length category HX, a precision Obs, an object Obj, a subobject Sub and the leakage leak. Both texts are machine-written and unrefereed.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections and earlier sections. *T2*: the statement is exact; the route names the library's steps in order with what each takes, and the detailed proof is the collection's at the files named. A section that only defines has status *definitions*.
   - Every statement of 1.1–5.20 has a declaration with a closed term at its locator and is proved in the collection's Lean development; nothing is built here. The Checks, the remark that closes 2.7, and the sections 0.21, 2.22 and 3.23 are written here and are not the collection's.
@@ -39,7 +39,7 @@ Below, Layer 0 reads the relative-rank laws with values in an ordered abelian gr
 - **Legality.** Statements carry the library's legality hypotheses ("for legal W", HyperfiniteLengthCategories §4.9(b)). In routes, a family obtained by composing legal operations (those of 1.2, 2.4 and the legality clauses below) with legal families is legal (HyperfiniteLengthCategories §4.9(d): a legal function sends legal arguments to legal values and plots to plots). So is a family defined by cases whose condition and branches are legal, such as i ↦ (U_i if i ∈ p, else ⊥) for an internal predicate p (HyperfiniteLengthCategories §4.11(b)). The routes do not repeat this.
 - **Junk values.** Several constructions are total, with a fixed value outside the case that matters. The product zone ΠU is ⊥ unless W and U are legal (4.15(a)). The product object Π_i X_i has num = den unless X is legal (4.15(b)). Πf is 0 unless A and f are legal (4.15(c)). The join ⋁U is ⊤ unless U is legal (4.16(d)). The element pi(x) is 0 when no element has the evaluations x (4.15(b)). In the ordinary signature, subtotal_p is 0 on internally infinite index types, and eval_i, single_i are 0 where the types disagree (1.3). A statement that needs legality says so.
 - **Terminology.** "Length category at a scale" is the collection's term for the structure of 2.4, which is not assumed abelian; it is not the abelian finite-length category of VectorBundlesAndIsocrystals Layer 4. A valuation here is a valuation on a lattice in the sense of the Conventions of ContinuousRankLatticesAndFiltrationsPartIII, never a valuation of a field; the leakage D is the relative rank rel of that roadmap. "Vanishes at s" is the convention of 1.1(a), pinned by the Checks there.
-- **Formal statements.** The companion Lean file states the headline theorems against the pinned Mathlib and Tau Ceti and the companion files of HyperfiniteLengthCategories and HyperfiniteLengthCategoriesPartII. The signature is an explicit parameter there, with no default. No definition rests on a proof left open: the ordinary signature (1.3), the product object (4.15(b)), the map of a descending wire map (3.12(a)) and the codiagonal map (4.16(b)) need theorems, so subobject constructions use the hull of 3.9(d), and 3.13(b) and 5.20(a) stay existence statements. The stated sections are 2.7(c)–(d), 3.12(c)–(d), 3.23 (for algebraic length categories, against Mathlib alone), 4.16(a), 4.17(b) and (d), 5.19(c)–(d) and 5.20(a) and (c).
+- **Formal statements.** The companion Lean file imports only modules of the pinned Mathlib and Tau Ceti. It states the general form 3.23 against Mathlib alone, for the algebraic length categories of 2.22(a), where 2.7(c)–(d) and 3.12(c)–(d) are rank–nullity, modularity and the leakage identity in every algebraic length category. Its module docstring names as not statable at the pins the forms at a scale of 2.7(c)–(d) and 3.12(c)–(d), and 4.16(a), 4.17(b) and (d), 5.19(c)–(d) and 5.20(a) and (c): they need the internal types, transfer and legality that HyperfiniteLengthCategories plans and the scales and residue fields R_G that HyperfiniteLengthCategoriesPartII plans, carriers neither pinned library has. In a formalisation of the sections at a scale, the signature is an explicit parameter, with no default, and no definition rests on a proof left open: the ordinary signature (1.3), the product object (4.15(b)), the map of a descending wire map (3.12(a)) and the codiagonal map (4.16(b)) need theorems, so subobject constructions use the hull of 3.9(d), and 3.13(b) and 5.20(a) stay existence statements.
 
 ## Layer 0: Relative ranks in an ordered abelian group
 
@@ -66,7 +66,7 @@ Route (T1). The routes written in ContinuousRankLatticesAndFiltrationsPartIII §
 
 *Needs:* ContinuousRankLatticesAndFiltrationsPartIII §§2.1, 2.2, 2.3, 3.1 and 3.2; Mathlib `Lattice`, `LinearOrder`, `IsOrderedAddMonoid`.
 
-Locators: the filed text of §8 writes this reading as an addition to the Conventions of ContinuousRankLatticesAndFiltrationsPartIII, with the route above. OAI26lib RC/HX/Leak.lean proves the consequences 2.8(a)–(b) for zones directly.
+Locators: written here, as the reading in Γ of the Conventions of ContinuousRankLatticesAndFiltrationsPartIII, with the route above. OAI26lib RC/HX/Leak.lean proves the consequences 2.8(a)–(b) for zones directly.
 
 *Status:* T1.
 
@@ -108,7 +108,7 @@ Locators: OAI26lib RC/HX/Obs.lean (Obs, Obs.Vanish, Obs.vanish_iff, vanish_top, 
 
 **Checks.**
 
-- *Zero vanishes everywhere: the direction of ≺.* val 0 = 0 ≺_g val s.u for every g, because s.u > 0. So 0 vanishes at every precision, which axiom (D) of 2.4 requires at U = V. With the relation reversed, val s.u ≺ val x, no element would vanish at any precision, 0 included, and (D) would fail at U = V.
+- *Zero vanishes everywhere: the direction of ≺.* val 0 = 0 ≺_g val s.u for every g, because s.u > 0. So 0 vanishes at every precision, which axiom (D) of 2.4 below requires at U = V. With the relation reversed, val s.u ≺ val x, the element 0 would vanish at no precision, since 0 > v(s.q)^n·val s.u fails for every standard n, and (D) would fail at U = V.
 - *One does not vanish at ⊤.* val 1 = 1 is not G-tiny, as 1 > v(G)^(−1) with v(G) ≥ 2. So 1 does not vanish at ⊤, in accordance with (a).
 - *Two extreme precision orders.* On any partial order, ⊆[s] = ≤ for every s is a precision order. So is ⊆[⊤] = ≤ together with ⊆[s] = all pairs for s ≠ ⊤ (the precision (G, 2) differs from ⊤). In the second, ≡[s] identifies every two elements at s ≠ ⊤; so ≡[s] need not be equality away from ⊤, and the laws do not force ⊆[s] to be ≤.
 
@@ -144,7 +144,7 @@ Locators: OAI26lib RC/HX/Signature.lean (Knobs, Knobs.Ar, Knobs.Coherent, Knobs.
 **Checks.**
 
 - *The zero knobs.* Take one wire 0 with Arr(0, 0) = 0, 0 × 0 = 0 and ΠW = 0 for every I. Every identity of (b) reads 0 = 0, so coherence holds and forces no wire to be nonzero.
-- *subtotal, and a plausible wrong rule.* In the ordinary knobs (1.3) take I = [2] and A the ordinary wire of ℤ. For p the predicate {0}, subtotal_p(x_0, x_1) = x_0 and codiag(x_0, x_1) = x_0 + x_1, and subtotal_(p+1) = eval_1 + subtotal_p reads x_0 + x_1 = x_1 + x_0. The rule subtotal_(p+i) = subtotal_p would give codiag = subtotal_∅ = 0, contradicting codiag∘single_0 = id.
+- *subtotal, and a plausible wrong rule.* Take knobs whose wires are abelian groups and whose arrows are homomorphisms, with A = ℤ, I = [2], Π_I A = ℤ², eval_i and single_i the coordinate projections and injections, and subtotal_p(x) = Σ_(j∈p) x_j. For p the predicate {0}, subtotal_p(x_0, x_1) = x_0 and codiag(x_0, x_1) = x_0 + x_1, and subtotal_(p+1) = eval_1 + subtotal_p reads x_0 + x_1 = x_1 + x_0. The rule subtotal_(p+i) = subtotal_p would give codiag = subtotal_∅ = 0, contradicting codiag∘single_0 = id.
 
 ### 1.3 The ordinary signature
 
@@ -210,14 +210,14 @@ No map between pins at different precisions is given. No statement of this roadm
 
 Locators: OAI26lib RC/HX/Basic.lean, the structure HX: its fields ext (E), length_mono (M), detect (D), botZone, imageZone, cutZone, prodZone with repr_bot, repr_image, repr_cut, repr_prod (Z), rank_length (RN), pinSpace, zoneSpace, the laws and the legal_ fields (L), lift_image (LI), tuple, piZone, tuple_eval, tuple_ext, repr_pi (T), and rplot (O). OAI26TSF Definition 7.10 (p. 132) and §7.3.5 with Definitions 7.13, 7.15 and Lemma 7.16 (pp. 136–137) differ as follows. The manuscript takes a small abelian category with a nonnegative length additive on short exact sequences; the library takes wires, pins and zones with (RN), and derives the abelian structure of subquotients (Layer 3). The manuscript takes legal families as an exact abelian subcategory of the product; the library takes laws into spaces of plots with (LI). The manuscript takes the length of a sum over short fibres as an axiom; the library takes only (T), the length of a product being 4.17. The manuscript makes length strict by a Serre quotient (Definition 7.15, and Lemma 7.16, which the manuscript states); the library has no quotient category and tests at every precision by (D). The pseudofunctor form after Definition 7.10 is the manuscript's only.
 
-*Needs:* 1.1; 1.2; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; Mathlib `AddCommGroup`, `AddSubgroup`.
+*Needs:* 1.1; 1.2; 1.3 (for the default signature only); HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; Mathlib `AddCommGroup`, `AddSubgroup`.
 
 *Status:* definitions (T1).
 
 **Checks.**
 
 - *Strict length at ⊤.* (D) at s = ⊤ with 1.1(a): if U ⊆ V at ⊤ and len U = len V, then V ⊆ U at ⊤, and U = V by (E).
-- *(D) does not follow from (E), (M), (Z) and (RN).* The subspaces of K², with len ≡ 0 and one precision, satisfy (E), (M), (Z) and (RN) (0 + 0 = 0). But (D) fails for U = 0 ⊆ V = K²: len V − len U = 0 vanishes at ⊤ while V ⊄ U. With len the dimension, (D) holds (2.22(c)).
+- *(D) does not follow from (E), (M), (Z) and (RN).* For a field K, take the finite-dimensional K-vector spaces as wires, the linear maps as arrows, the product as A × B, one precision ⊤ with the vectors as pins, and the subspaces as zones with their vectors as elements, but with len ≡ 0. Zero, images, kernels and products of subspaces are subspaces, so (E), (M), (Z) and (RN) (0 + 0 = 0) hold. But (D) fails for the zones U = 0 ⊆ V = K² of the wire K²: len V − len U = 0 vanishes at ⊤ while V ⊄ U. With len the dimension, (D) holds, a subspace of V of the dimension of V being V; that is the instance 2.22(c) below.
 
 ### 2.5 Pins
 
@@ -264,7 +264,7 @@ For zones U, V of A and an arrow f : A → B:
 
 Route (T1). The memberships of (Z) and 2.5(b) give (b), (d) and (e): the pins of A × A are determined by fst and snd, so ker(U × V, sub) consists of the pairs (x, x) with x in both. For (a): if U ⊆ V at ⊤, then U ⊓ V and U have the same elements at ⊤ by (b), so U ⊓ V = U by (E), and the elements of U at every s are elements of V. Antisymmetry is (E).
 
-*Needs:* 1.1; 2.4; 2.5; Mathlib `Lattice`.
+*Needs:* 1.1; 2.4; 2.5; 2.22 (for the second Check only); Mathlib `Lattice`.
 
 Locators: OAI26lib RC/HX/Zone.lean (Zone.contains, Zone.ext, the PartialOrder and Lattice instances, Zone.mem_bot, Zone.image, Zone.ker, Zone.prod, Zone.mem_image, Zone.mem_ker, Zone.mem_prod, Zone.mem_inf, Zone.mem_sup, Zone.le_iff, the ObsOrder instance, Zone.leAt_iff, Zone.eqAt_iff, Zone.dim, Zone.whereIn, Zone.mem_whereIn); RC/HX/ZoneDim.lean (Zone.image_bot, Zone.ker_bot, Zone.image_le_iff, Zone.image_mono, Zone.prod_image_fst, Zone.prod_image_snd).
 
@@ -298,7 +298,7 @@ Route (T1).
 
 By (b) and (d), dim is a strictly increasing modular function with values in R on the zones of A: a positive valuation in the sense of the Conventions of ContinuousRankLatticesAndFiltrationsPartIII, read in R by 0.21, with relative rank D.
 
-*Needs:* 0.21; 1.1; 2.4; 2.6; Mathlib `IsModularLattice`.
+*Needs:* 0.21; 1.1; 2.4; 2.6; 2.22 (for the Checks only); Mathlib `IsModularLattice`.
 
 Locators: OAI26lib RC/HX/ZoneDim.lean (Zone.leak, Zone.leAt_iff_vanish, Zone.leak_eq_zero, Zone.dim_mono, Zone.eq_of_le_of_dim_ge, Zone.leak_nonneg, Zone.dim_ker_add_image, Zone.dim_bot, Zone.dim_nonneg, Zone.dim_eq_zero, Zone.dim_image_le, Zone.dim_image_of_inj, Zone.dim_prod, Zone.dim_inf_add_sup, Zone.leak_eq, the IsModularLattice instance, Zone.dim_whereIn). OAI26TSF Definition 5.1 (p. 73) defines the leakage as the length of the image of U in A/V, the same quantity since length is modular.
 
@@ -373,7 +373,7 @@ Locators: written here. It keeps the fields ext, length_mono, detect, botZone, i
 
 **Checks.**
 
-- *A coarse precision.* In (d), take the wire (0, K) and its zones U = (0, K) and ⊥. Then D(U, ⊥) = len U − len ⊥ = (0, 1) ∈ N_c, so U ⊆[c] ⊥ and U ≡[c] ⊥, while U ≠ ⊥. So ≡[c] is not equality, as 1.1(c) allows away from ⊤.
+- *A coarse precision.* In (d), take the wire (0, K) and its zones U = (0, K) and ⊥. Then ⊥ ⊆ U at ⊤ and len U − len ⊥ = (0, 1) ∈ N_c, so by (D) U ⊆ ⊥ at c: U and ⊥ have the same elements at c (only 0), while U ≠ ⊥. So inclusion of elements at c identifies two distinct zones, as 1.1(c) allows a precision order to do away from ⊤.
 - *Lengths that are not archimedean.* In (d), the zone (K, 0) of (K, 0) has length (1, 0), larger than the length (0, n) of the zone (0, Kⁿ) of (0, Kⁿ) for every n. Γ need not be archimedean, and no axiom asks it to be.
 
 ### Examples
@@ -382,7 +382,7 @@ The finite-dimensional vector spaces and the graded pairs of 2.22. In every leng
 
 ### Dependencies
 
-2.4 uses 1.1 and 1.2, with HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12. 2.5 uses 1.1, 1.2 and 2.4, with HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.11. 2.6 uses 1.1, 2.4 and 2.5. 2.7 uses 0.21, 1.1, 2.4 and 2.6. 2.8 uses 0.21, 2.6 and 2.7, with ContinuousRankLatticesAndFiltrationsPartIII §§2.1 and 2.3. 2.22 uses 1.1, 1.2 and 2.4.
+2.4 uses 1.1 and 1.2, and 1.3 for its default signature, with HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12. 2.5 uses 1.1, 1.2 and 2.4, with HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.11. 2.6 uses 1.1, 2.4 and 2.5, and 2.22 for its second Check. 2.7 uses 0.21, 1.1, 2.4 and 2.6, and 2.22 for its Checks. 2.8 uses 0.21, 2.6 and 2.7, with ContinuousRankLatticesAndFiltrationsPartIII §§2.1 and 2.3. 2.22 uses 1.1, 1.2 and 2.4.
 
 ## Layer 3: Objects and maps
 
@@ -400,7 +400,7 @@ This layer builds objects as subquotients of wires, with their elements and subo
 
 Route (T1). U ↦ the zone of U is an order embedding of the subobjects onto the interval [den, num] of the zones, with dim shifted by dim den; so (b) and (c) follow from 2.6 and 2.7, D being unchanged by the shift, and the modular law holds elementwise as in 2.7. If view p = view q with q ∈_s U, then p − q ∈_s den ⊆ U, so p ∈_s U. The law of elements is a presented law with pins as witnesses (HyperfiniteLengthCategories §4.12(d)), which gives the plots of (a).
 
-*Needs:* 1.1; 2.4; 2.5; 2.6; 2.7; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.12; Mathlib `QuotientAddGroup.mk`, `BoundedOrder`, `IsModularLattice`.
+*Needs:* 1.1; 2.4; 2.5; 2.6; 2.7; 2.22 (for the Checks only); HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.12; Mathlib `QuotientAddGroup.mk`, `BoundedOrder`, `IsModularLattice`.
 
 Locators: OAI26lib RC/HX/Object.lean (Obj, the law of objects, Obj.El, Obj.view, Obj.view_eq, Obj.add_view, Obj.exists_view, the law of elements, Obj.plot_el); RC/HX/Sub.lean (Obj.Sub, Obj.Sub.zone_injective, Obj.Sub.view_mem, Obj.Sub.ext, Obj.Sub.le_iff, Obj.Sub.mem_inf, Obj.Sub.mem_sup, the Lattice, BoundedOrder and ObsOrder instances, Obj.Sub.leAt_zone, Obj.Sub.dim, Obj.Sub.leak, Obj.Sub.leak_zone, Obj.Sub.leAt_iff_vanish, Obj.Sub.leak_eq_zero, Obj.Sub.eq_of_le_of_dim_ge, Obj.Sub.dim_inf_add_sup, Obj.Sub.leak_eq, the IsModularLattice instance, Obj.dim, Obj.hull, Obj.mem_hull).
 
@@ -449,7 +449,7 @@ Route (T1).
 - (c) (LI) through a retraction of a probe onto I (HyperfiniteLengthCategories §3.8(d)). The law of elements is a presented law with pins as witnesses, so a legal family of elements over a testable index is the view of a legal family of pins (HyperfiniteLengthCategories §4.12(d)). For dom R: lift x to pins, apply the first claim to the zones of the R_i and the arrow fst (dom R has zone fst(R), by (b)), and take snd of the views of the lifted pins.
 - (d) Single-valuedness holds if and only if (0, y) ∈ R forces y = 0, by subtraction. At ⊤, ⊆[⊤] is ≤, which gives ⊆[s] (1.1(c)). run is additive by uniqueness, and legal by (c).
 
-*Needs:* 1.1; 2.4; 2.6; 2.7; 3.9; 3.10; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.12.
+*Needs:* 1.1; 2.4; 2.6; 2.7; 2.22 (for the Checks only); 3.9; 3.10; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.12.
 
 Locators: OAI26lib RC/HX/Rel.lean (Obj.Sub.dom, Obj.Sub.range, Obj.Sub.inv, Obj.Sub.vert, Obj.Sub.ker, Obj.Sub.relImage, Obj.Sub.relPreimage, Obj.Sub.after, Obj.Sub.pair and their membership lemmas, Obj.Sub.dim_vert_add_dom, Obj.Sub.dim_ker_add_range, Obj.Sub.zone_dom, Zone.lift_image, Obj.lift_view, Obj.Sub.lift_dom); RC/HX/Graph.lean (Obj.Sub.IsGraph, Obj.Sub.isGraph_iff, Obj.Sub.IsGraph.atObs, Obj.Sub.IsGraph.run, Obj.Sub.IsGraph.run_add).
 
@@ -484,7 +484,7 @@ Route (T1).
 
 *Needs:* 1.1; 3.9; 3.10; 3.11; Mathlib `GaloisConnection`, `AddCommGroup`.
 
-Locators: OAI26lib RC/HX/Hom.lean (maps, their graphs, composition and the group of maps); RC/HX/Image.lean (Hom.image, Hom.preimage, Hom.ker, Hom.range, Hom.rank, Hom.mem_image, Hom.mem_preimage, Hom.image_leAt, Hom.image_le, Hom.gc, Hom.image_sup, Hom.preimage_inf, Hom.image_inf_preimage, Hom.preimage_sup_image, Hom.image_preimage, Hom.preimage_image, Hom.image_comp, Hom.preimage_comp, Hom.dim_inf_ker_add_image, Hom.dim_ker_add_range, Hom.dim_image_le, Hom.leak_image, Hom.dim_graph, Hom.rank_le_left, Hom.rank_le_right, Hom.rank_nonneg, Descends.push_eq_image, Descends.pull_eq_preimage, Hom.lift_image, Hom.lift_range).
+Locators: OAI26lib RC/HX/Hom.lean (Hom with its graph, Hom.graph_inj, Hom.apply, Hom.ext, Obj.Sub.toHom, Hom.comp, Hom.pair, Descends.hom, Descends.hom_view, Hom.id, Hom.fst, Hom.snd, Hom.inl, Hom.inr, Hom.swap, Hom.plus, the AddCommGroup instance, Hom.prod, Hom.copair, Hom.id_comp, Hom.comp_id, Hom.comp_assoc); RC/HX/Image.lean (Hom.image, Hom.preimage, Hom.ker, Hom.range, Hom.rank, Hom.mem_image, Hom.mem_preimage, Hom.image_leAt, Hom.image_le, Hom.gc, Hom.image_sup, Hom.preimage_inf, Hom.image_inf_preimage, Hom.preimage_sup_image, Hom.image_preimage, Hom.preimage_image, Hom.image_comp, Hom.preimage_comp, Hom.dim_inf_ker_add_image, Hom.dim_ker_add_range, Hom.dim_image_le, Hom.leak_image, Hom.dim_graph, Hom.rank_le_left, Hom.rank_le_right, Hom.rank_nonneg, Descends.push_eq_image, Descends.pull_eq_preimage, Hom.lift_image, Hom.lift_range).
 
 Comparison: DimensionModulesAndDefinableSubspaces §§3.4(d) and 4.6(b) state the Galois connection and rank–nullity, with the contraction of its distance under images, for strict calculi.
 
@@ -508,7 +508,7 @@ Route (T1).
 - (b) The graphs (graph f)⁻¹∘graph g and graph g∘(graph f)⁻¹, single-valued by injectivity, respectively by ker f ≤ ker g.
 - (c) (a), (b) and 3.12.
 
-*Needs:* 3.9; 3.11; 3.12; Mathlib `OrderIso`, `Group`, `MulAction`, `Ring`, `Units`.
+*Needs:* 2.22 (for the Checks only); 3.9; 3.11; 3.12; Mathlib `OrderIso`, `Group`, `MulAction`, `Ring`, `Units`.
 
 Locators: OAI26lib RC/HX/Factor.lean (Hom.Injective, Hom.Surjective, Hom.Bijective, Hom.ker_eq_bot_iff, Hom.range_eq_top_iff, Hom.injective_iff, Hom.surjective_iff, Hom.Injective.preimage_image, Hom.Surjective.image_preimage, Hom.Injective.dim_image, Hom.injective_iff_dim_le_rank, Hom.surjective_iff_dim_le_rank, Hom.Injective.bijective, Hom.Surjective.bijective, Hom.Bijective.dim_eq, Hom.monoLift, Hom.epiDesc, Hom.inv, Hom.bijective_of_inverse); RC/HX/Iso.lean (Obj.Iso, Obj.Aut, Obj.End, Obj.Iso.refl, Obj.Iso.symm, Obj.Iso.trans, Obj.Iso.orderIso, the Group, MulAction and Ring instances, unitsEquiv, Hom.isUnit_iff).
 
@@ -571,7 +571,7 @@ In every length category: the objects (A, Y, ⊥) of zones; X × Y; the graph of
 
 ### Dependencies
 
-3.9 uses 1.1 and 2.4–2.7, with HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.12. 3.10 uses 2.4–2.7 and 3.9. 3.11 uses 1.1, 2.4, 2.6, 2.7, 3.9 and 3.10, with HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.12. 3.12 uses 1.1 and 3.9–3.11. 3.13 uses 3.9, 3.11 and 3.12. 3.14 uses 2.8 and 3.9–3.13. 3.23 uses 0.21, 1.2, 2.5–2.8, 2.22 and 3.9–3.14, with ContinuousRankLatticesAndFiltrationsPartIII §§2.1 and 2.3.
+3.9 uses 1.1 and 2.4–2.7, with HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.12. 3.10 uses 2.4–2.7 and 3.9. 3.11 uses 1.1, 2.4, 2.6, 2.7, 3.9 and 3.10, with HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.12. 3.12 uses 1.1 and 3.9–3.11. 3.13 uses 3.9, 3.11 and 3.12. 3.14 uses 2.8 and 3.9–3.13. 3.23 uses 0.21, 1.2, 2.5–2.8, 2.22 and 3.9–3.14, with ContinuousRankLatticesAndFiltrationsPartIII §§2.1 and 2.3. The Checks of 3.9, 3.11 and 3.13 use 2.22.
 
 ## Layer 4: Hyperfinite constructions
 
@@ -638,7 +638,7 @@ Locators: OAI26lib RC/HX/Codiag.lean (Zone.image_codiag_le, Zone.sum_mem); RC/HX
 
 **Checks.**
 
-- *The empty join and a one-point join.* For I empty, ⋁U = codiag of the zero object's only subobject, which is ⊥, in accordance with ⋁⊥ = ⊥ and with the empty residue sum in 4.17(e). For I = {i}, Σ x = x_i, so ⋁U = U_i.
+- *The empty join and a one-point join.* For I empty, ⋁U = codiag of the zero object's only subobject, which is ⊥, in accordance with ⋁⊥ = ⊥ and with the empty residue sum in 4.17(e) below. For I = {i}, Σ x = x_i, so ⋁U = U_i.
 - *The junk value of the join.* For a family U that is not legal, ⋁U = ⊤; so U_i ≤ ⋁U holds for every family, while "⋁U ≤ W if and only if U_i ≤ W for every i" needs legality.
 
 ### 4.17 Weights and the dimension of a hyperfinite product
