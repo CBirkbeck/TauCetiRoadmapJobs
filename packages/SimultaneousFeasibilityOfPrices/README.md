@@ -8,7 +8,7 @@ The headline theorems:
 - *Reduction to books.* For every palette P and extra E, if every book of P is solved, the contract of (P, E) holds.
 - *The threat of an unsolved book.* If a book is not solved, some multiset of between T and 2T of its trades has total payoff exceeding its total height debt by at least its bulk divided by G², for every table that quotes the book and every capped height function.
 - *Discrepancy through an execution.* If Execution(w, a, b, k, i, w′, alt, s) holds for wallets w, w′, alt and a stamp s, the discrepancy of the minted port against k ⊔ i at w′ is at most that of a against b at w, plus the risk of (b, k, i) at w, less twice the projection price of b at alt, plus G² times the errors of a, b, k, i and the fee of the volume of K × I.
-- *Counting.* An injective homomorphism of shapes has, colour by colour, at least as many slots in its target as in its source; more generally, when the signals of each colour take values in a finite abelian group with at least two elements, every injective map of signals that commutes with the colour projections (keeping the coordinates of one colour and setting the others to zero) does.
+- *Counting.* An injective homomorphism of shapes has, colour by colour, at least as many slots in its target as in its source; more generally, when the signals of each colour take values in a finite set with a marked element 0 and at least two elements, every injective map of signals that commutes with the colour projections (keeping the coordinates of one colour and setting the others to zero) does.
 
 PressureLawsAndTaggedPackets supplies reads, tests and the order on tests, and PressureLawsAndTaggedPacketsPartIV the calculus of that order. ConvexAnalysisAndDuality receives from this roadmap the alternatives for convex sets (a convex set avoiding the open negative orthant is separated from it by a probability vector), which carry the threat of an unsolved book. SimultaneousFeasibilityOfPricesPartII seals the wallet bank against every threat and so proves the inventory theorem.
 
@@ -22,7 +22,7 @@ Layer 1 states the vocabulary and the inventory contract, with the stitching of 
   - OAI26TSF is the manuscript on Tate–Shafarevich groups, cited by printed numbers. OAI26lib is the collection's formal library at commit 25d68c0; its locators are paths and declaration names in plain type, abbreviated ER = lean/OAI/NumberTheory/EllipticRank, GM = ER/Gems, IV = ER/Inv, AP = IV/API, PR = IV/Price, GA = IV/Game and QU = IV/Quote. They are the library's names, not Lean names of this roadmap. Both texts are machine-written and unrefereed.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections and earlier sections. *T2*: the statement is exact and the route an outline. *definitions*: the section only defines. "Proved in the collection's Lean development" means that OAI26lib has a declaration with a closed term for the statement; nothing is built here. The library closes inequalities among the numbers of a scale by a tactic that displays none; every such inequality a route below uses is written out.
 - **Formal statements.** `Suggested.lean` states the counting of slots by colour, 1.1(b) and 1.1(f), with the shapes and colour projections they need (1.1). The other headline theorems, the reduction to books (4.14(d)), the threat of an unsolved book (4.17(d)) and discrepancy through an execution (5.20(d)), are statements about tables, whose queries carry the tests of PressureLawsAndTaggedPackets §1.6; neither pinned library has those tests, and the module docstring of `Suggested.lean` names what each statement lacks. The separation of 4.16 is stated with the signatures of ConvexAnalysisAndDuality, in the section this roadmap adds there.
-- **Numbering.** The family and the consumers of this roadmap number its sections §1–§20, and here the minor id is that number; SimultaneousFeasibilityOfPricesPartII states the same sections, 3.13 and 4.16 excepted, again in its Layer 0 as 0.N, N the minor id here (0.21 for 1.21; Scope and ownership, below):
+- **Numbering.** The family and the consumers of this roadmap number its sections §1–§20, and here the minor id is that number; SimultaneousFeasibilityOfPricesPartII refers to the sections here that it uses by the ids 0.N of its Layer 0, N the minor id here (0.21 for 1.21; Scope and ownership, below):
 
   | Cited as | Here | Subject |
   | --- | --- | --- |
@@ -67,7 +67,7 @@ Lean: `Shape`, a shape over a type of colours C and a modulus m; only the colour
 
 (e) *Catalogs.* A *catalog* over a grid consists of a type of *keys* with a shape shape(k) for each key k, and a type of *auxiliaries* a, each with a finite nonempty alphabet. Its slots are key(k), with alphabet Label(shape k), and aux(a), with the alphabet of a. For a slot list l of keys, the *bundle shape* of l is Π_i shape(l(i)), and the *lot* of l is the context with slots key(l(i)) and symbols the labels of the bundle shape, the i-th symbol of x being r ↦ x(r)(i).
 
-(f) *Counting with a finite alphabet for each colour.* Let C be a set of colours and, for each colour c, A_c a finite abelian group with at least two elements. For a finite set S with a colouring put Sig_A(S) = Π_(s ∈ S) A_(colour s), and let e_c : Sig_A(S) → Sig_A(S) keep the coordinates of colour c and set the others to 0. If F : Sig_A(S) → Sig_A(S′) is injective and F∘e_c = e_c∘F for every colour c (no additivity is asked), then S has at most as many elements of colour c as S′, for every c. If F is bijective, S and S′ have a colour-preserving bijection, and hence equal volumes for every choice of masses. Statement (b) is the case A_c = R for every c: for f ∈ Hom(α, β), read through coord, the indicator of c in 𝕜 acts as e_c, so 𝕜-linearity gives f∘e_c = e_c∘f. Lean: `colourProj` (the projection e_c) and `card_colour_le_of_injective`, for any type of colours.
+(f) *Counting with a finite alphabet for each colour.* Let C be a set of colours and, for each colour c, A_c a finite set with a marked element 0 and at least two elements (a finite abelian group with at least two elements, for instance; no operation on A_c is used). For a finite set S with a colouring put Sig_A(S) = Π_(s ∈ S) A_(colour s), and let e_c : Sig_A(S) → Sig_A(S) keep the coordinates of colour c and set the others to 0. If F : Sig_A(S) → Sig_A(S′) is injective and F∘e_c = e_c∘F for every colour c (F is any map), then S has at most as many elements of colour c as S′, for every c. If F is bijective, S and S′ have a colour-preserving bijection, and hence equal volumes for every choice of masses. Statement (b) is the case A_c = R for every c: for f ∈ Hom(α, β), read through coord, the indicator of c in 𝕜 acts as e_c, so 𝕜-linearity gives f∘e_c = e_c∘f. Lean: `colourProj` (the projection e_c) and `card_colour_le_of_injective`, for any type of colours.
 
 Comparison. A context of a flow in PressureLawsAndTaggedPackets §1.7 is the case where W is the set of desks of the flow and α(w) the symbol set of the desk w, and reveals is then that section's reveals; with a table in the role of the cost of a flow, ent_p is that section's ent. A table is not asked to satisfy the flow laws of PressureLawsAndTaggedPackets §1.8: the laws this roadmap puts on tables are those of 1.3.
 
@@ -84,7 +84,7 @@ Locators: OAI26lib GM/Shape.lean (Grid, Shape, Shape.Label, Shape.Hom, Shape.Iso
 
 **Checks.**
 - *Two slots into one.* α with two slots of colour c and β with one: Sig(α) has m² elements and Sig(β) has m, and m² > m for m > 1, so no f ∈ Hom(α, β) is injective; the flip of the two slots of α is an isomorphism α → α of the same volume.
-- *(f) needs two elements.* With A_c the trivial group, S two elements of colour c and S′ one, the unique map Sig_A(S) → Sig_A(S′) is injective and commutes with e_c, yet 2 > 1.
+- *(f) needs two elements.* With A_c = {0}, S two elements of colour c and S′ one, the unique map Sig_A(S) → Sig_A(S′) is injective and commutes with e_c, yet 2 > 1.
 - *(f) needs the colour projections.* With A_c = A_c′ = ℤ/2, S one element of colour c and S′ one element of colour c′ ≠ c, the identity of ℤ/2 is a bijection Sig_A(S) → Sig_A(S′), but S has one element of colour c and S′ none; it does not commute with e_c, which is the identity on Sig_A(S) and 0 on Sig_A(S′).
 - *Volume of a code.* With mass(c) = 1 and mass(c′) = 2, the code (2, (c, c′)) has volume 3, as has every shape with one slot of each colour.
 - *(b) needs m > 1.* Outside a grid, for m = 1, every signal group is trivial, so the zero map from a shape with two slots of colour c to the empty shape is injective, and 2 > 0.
@@ -177,7 +177,7 @@ Locators: OAI26lib IV/Block.lean (Block, Db.cost, Block.map, Block.prod, Block.p
 *Status:* definitions.
 
 **Checks.**
-- *Two occurrences in diff.* The context of diff(x, x) has 2·size(x.l) slots, and its read is the difference of the labels of two separate copies. The one-occurrence variant reads u − u = 0, a constant map, whose cost is 0 for an Invariant table with the zero law (2.9(d)); at a sound wallet 5.19(b) gives diff(x, y) ≥ wr(y) − we(y), which that variant violates as soon as the rate of y exceeds its error.
+- *Two occurrences in diff.* The context of diff(x, x) has 2·size(x.l) slots, and its read is the difference of the labels of two separate copies. The one-occurrence variant reads u − u = 0, a constant map, whose cost is 0 for an Invariant table with the zero law (2.9(d), used by this Check only); at a sound wallet 5.19(b) (used by this Check only) gives diff(x, y) ≥ wr(y) − we(y), which that variant violates as soon as the rate of y exceeds its error.
 
 ### 1.5 The tower of scales
 
@@ -213,7 +213,7 @@ Locators: OAI26lib IV/Palette.lean (Roll, Coupon, Coupon.pi, Coupon.pad, Coupon.
 
 **Checks.**
 - *Fairness:* the witness of the Conventions.
-- *Padding.* For pad(α) and every t, test_t is the identity of α half the time on average and 0 otherwise: by fairness, E_t of an expression in β(t) is the mean of its values at 0 and 1; with S = 0 the padding coupon carries no cash value.
+- *Padding.* For pad(α), test_t is the first projection α × (empty shape) → α when β(t) = 1 and 0 when β(t) = 0; by fairness, 2·E_t g(test_t) = g(first projection) + g(0) for every real function g of the map, so on average the two maps have weight 1/2 each; with S = 0 the padding coupon carries no cash value.
 
 ### 1.7 The inventory contract
 
@@ -269,14 +269,14 @@ The calculus of slot lists, bags and finite sums, of reindexings, Same blocks an
 
 Route (T1). (a)–(c) unfold to finite sums and multisets. (d) A good token has volume at most M by 1.2(b), so a good lot has Σ vol ≤ size·M ≤ M·M; a block of a joint has at most as many slots as their product.
 
-*Needs:* §§1.1, 1.2 and 1.7; Mathlib `Multiset`, `Finset.sum_le_card_nsmul`, `Finset.abs_sum_le_sum_abs`.
+*Needs:* §§1.1, 1.2, 1.5, 1.6 and 1.7; Mathlib `Multiset`, `Finset.sum_le_card_nsmul`, `Finset.abs_sum_le_sum_abs`.
 
 Locators: OAI26lib AP/Slots.lean (SlotList.size_prod, SlotList.total_prod, SlotList.bag, SlotList.bag_eq_iff, SlotList.ofBag, SlotList.total_bound); AP/Spine.lean; AP/Dot.lean (dot, dot_add, dot_const, dot_bag, dot_le, dot_nn, dot_mono); AP/Sums.lean (sum_bound, abs_sum_bound, sum_err, sum_add_err, abs_total_bound, total_err); AP/Good.lean (good_seed, good_child, GoodFork.n, GoodFork.vol, GoodLot.vol, Trade.in_good, Trade.out_good, Trade.vol_le, Trade.idle); proved in the collection's Lean development.
 
 *Status:* T1.
 
 **Checks.**
-- *The volume bound is attained.* A good lot of M seeds whose shapes have volume M each has Σ vol = M^2.
+- *The volume bound is attained when some shape has volume M.* A good lot of M seeds whose shapes have volume M each has Σ vol = M^2. Such seeds exist when, for instance, a colour has mass 1: the standard shape on M slots of that colour has volume M, and some key has a shape isomorphic to it (1.6(c)), of the same volume. With every mass 0 every volume is 0, and the bound is not attained.
 
 ### 2.9 Same blocks, piles and reindexings
 
@@ -340,7 +340,7 @@ A good lot of M seeds of volume M (2.8); the blocks ex(1, sym) and ex(2, sym) on
 
 ### Dependencies
 
-2.8 needs 1.1, 1.2 and 1.7. 2.9 needs 1.1, 1.3, 1.4 and 2.8, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 2.10 needs 1.21, 1.3, 1.4, 1.7 and 2.9, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1.
+2.8 needs 1.1, 1.2, 1.5, 1.6 and 1.7. 2.9 needs 1.1, 1.3, 1.4 and 2.8, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 2.10 needs 1.21, 1.3, 1.4, 1.7 and 2.9, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1.
 
 ## Layer 3: wallets and wallet banks
 
@@ -358,7 +358,7 @@ Fix a palette P. This layer states the wallets on which the inventory theorem is
 
 Route (T1). Counting occurrences: needs(l ⊔ l′, k) = needs(l, k) + needs(l′, k) by 2.8(a); a native port is a supplier, which has a source and is not a hero; after a move, shelf′(k) ≥ shelf(k) − needs(l, k) ≥ needs(l′, k).
 
-*Needs:* §§1.4, 1.6, 1.7 and 2.8.
+*Needs:* §§1.2, 1.4, 1.5, 1.6, 1.7 and 2.8.
 
 Locators: OAI26lib IV/Wallet.lean (Palette.Stamp, Palette.Port, Palette.W, Palette.supplier, Palette.supply, Palette.Port.Native, Palette.wrate, Palette.werr, Palette.toll, Palette.Lot.bill, Palette.wr, Palette.we, Palette.Stamp.one, Palette.Mask, Palette.Mask.play, Palette.Mask.portfolio, Palette.Wallet, Palette.Bill, Palette.Bill.fee, Palette.Wallet.needs, Palette.Wallet.Has, Palette.Wallet.cold, Palette.Wallet.Move, Palette.Wallet.Mint, Palette.Wallet.back, Palette.Wallet.quotes); AP/WalletSlots.lean (needs_prod, needs_pi, needs_count, needs_le_size, Has.sub, Has.of_bag, Has.left, Has.right, Has.swap, Has.combine, has_native, Has.fresh, Has.slot, Move.survive, Port.Native.hero, Port.not_native_of_source, Mask.port_seed); proved in the collection's Lean development.
 
@@ -399,7 +399,7 @@ diff_q′(one(s, K × I), k ⊔ i) ≤ diff_q(a, b) + (minusK_q(b, k) − wr(b))
 - *produce*: for good w, x on K × I, img and n ≥ 2 with vol(K × I) ≤ M, no hero port in x and copies(blueprint(x, img), n + 2) available, some good w′ and stamp s have Production(w, x, img, n, w′, s);
 - *execute*: for good w and a, b, k, i with vol(K × I) ≤ H/4 and (a ⊔ (k ⊔ i)) ⊔ b available, some good wallets w′, alt and a stamp s have Execution(w, a, b, k, i, w′, alt, s).
 
-*Needs:* §§1.4, 1.6, 1.7 and 3.11.
+*Needs:* §§1.3, 1.4, 1.5, 1.6, 1.7 and 3.11.
 
 Locators: OAI26lib IV/Bank.lean (Palette.Wallet.blueprint, Palette.Wallet.loss, Palette.Wallet.fines, Palette.Wallet.Production, Palette.Wallet.Execution, Palette.Wallet.Sound, Palette.Bank). OAI26TSF has no wallet and no bank in this sense; peel corresponds to the lower bound of (9.1) (Definition 9.20, p. 246), the rate law to Definition 9.21 (p. 246), diag to the bound of Q6 on the entropy of a difference of two copies (p. 239), and cash to the score bound for several demands on one input (p. 241).
 
@@ -434,7 +434,7 @@ Supplier ports, always available, and a shared non-native port, which is not (3.
 
 ### Dependencies
 
-3.11 needs 1.4, 1.6, 1.7 and 2.8. 3.12 needs 1.4, 1.6, 1.7 and 3.11. 3.13 needs 1.7 and 3.12.
+3.11 needs 1.2, 1.4, 1.5, 1.6, 1.7 and 2.8. 3.12 needs 1.3, 1.4, 1.5, 1.6, 1.7 and 3.11. 3.13 needs 1.7 and 3.12.
 
 ## Layer 4: books and threats
 
@@ -455,7 +455,7 @@ Route (T1).
 - (c) Induction on tokens. A seed: the set {seed}. For child(f, b) of depth at most d + 1: the union of the sets for the n ≤ M arguments, each of depth at most d, with both children of f, has at most n·(M^2)^d + 2 ≤ (M^2)^(d+1) elements, as M·X + 2 ≤ M^2·X for X ≥ 1 and M ≥ 2; it is closed downward because a child equal to child(f, b) has fork f (1.2(a)). For at most T good tokens, each of depth at most J: at most T·(M^2)^J = T·T^2 = T^3 tokens.
 - (d) For each ticket choose at most M^5 good tokens whose presence in a cabinet licenses it: the tokens of a menu (at most M), f.k for a cut, the tokens of the input and output of a trade (at most M + M), the token keys of the blocks of a joint (at most M^5). For a set s of at most M tickets the union has at most M·M^5 = M^6 ≤ T tokens; take a cabinet containing it (c), the joints of s, and the trades of s together with the idle trade (at most M + 1 ≤ M^2 trades, a nonempty set). A solution of this book gives Blanket, Cap and every ticket of s.
 
-*Needs:* §§1.2, 1.7 and 2.8; Mathlib `Finset.card_biUnion_le`.
+*Needs:* §§1.2, 1.5, 1.7 and 2.8; Mathlib `Finset.card_biUnion_le`.
 
 Locators: OAI26lib IV/Book.lean (Palette.Cabinet, Palette.Book, Palette.Cabinet.Knows, Palette.Cabinet.Visible, Palette.Cabinet.Fits, Palette.Book.split, Palette.Book.Quoted, Palette.Book.Solved); IV/Filing.lean (Filing.Closed, Filing.one, Filing.cabinet); IV/BookReduction.lean (Filing.Licensed, Palette.of_books); proved in the collection's Lean development.
 
@@ -475,7 +475,7 @@ Fix a cabinet.
 
 Route (T1). #trades + #joints·M ≤ M^2 + M·M ≤ M^3. The atom of a reset has at most 2M ≤ M^5 slots and is clamped by 1 ≤ M (2.10(f)); that of a split has at most M slots, start 0 and depth B ≤ l ≤ M.
 
-*Needs:* §§1.7, 2.8, 2.9, 2.10 and 4.14.
+*Needs:* §§1.5, 1.7, 2.8, 2.9, 2.10 and 4.14.
 
 Locators: OAI26lib IV/Probe.lean (Palette.Small, Palette.Probe, Small.sub, small_of_menu, small_single, Knows.small, visible_offer, fits_nil, fits_pi, Book.probe, Book.small); IV/Atom.lean (Trade.atom, Joint.part, atoms, atoms_card, trade_atom, joint_atom, trade_probe, pi_fits, pi_size); proved in the collection's Lean development.
 
@@ -492,7 +492,7 @@ This is statement (1) of ConvexAnalysisAndDuality §1.5, *Alternatives for conve
 
 Route (T1). Statement (1) of ConvexAnalysisAndDuality §1.5, whose route is from Mathlib `geometric_hahn_banach_open`.
 
-*Needs:* ConvexAnalysisAndDuality Layer 1 (its section on alternatives for convex sets, which this roadmap adds).
+*Needs:* ConvexAnalysisAndDuality Layer 1 (its section 1.5 on alternatives for convex sets, which this roadmap adds at the end of that layer).
 
 Locators: OAI26lib GA/Sep.lean (Palette.frequencies); proved in the collection's Lean development. OAI26TSF uses at this point a minimax theorem and Farkas' lemma (Definitions 9.17–9.18, pp. 242–243; see 4.17).
 
@@ -525,7 +525,7 @@ Route (T1).
 - (d)(ii) Put m_t = ⌈T·w_t⌉ (Mathlib `Nat.ceil`) and b = Σ_t m_t·{t}. Then T ≤ Σ_t m_t ≤ T + #trades ≤ T + M^2 ≤ 2T. For each t, T·w_t·excess_t ≤ m_t·excess_t + M^30, since 0 ≤ m_t − T·w_t < 1 (Mathlib `Nat.ceil_lt_add_one`) and excess_t ≥ −M^30; summing, 0 ≤ T·Σ_t w_t·excess_t ≤ Σ_(t ∈ b) excess_t + M^2·M^30.
 - (d)(iii) Take a basket with multiset b (c). Then Σ_(t ∈ b) excess = earnings − debts − (count/M + total(vol)/G), so earnings − debts ≥ count/M + total(vol)/G − M^32 ≥ bulk/G^2, because total(vol) ≥ 0, G ≥ 1, and (count/M)·(1 − 1/G^2) ≥ T/(2M) = M^(J−1)/2 ≥ M^32.
 
-*Needs:* §§1.7, 2.8, 4.14, 4.15 and 4.16; Mathlib `Finset.expect`, `Finset.abs_expect_le`, `Finset.expect_product`, `Finset.sum_range_sub`, `convexHull`, `Convex.sum_mem`, `Nat.ceil`, `Nat.ceil_lt_add_one`.
+*Needs:* §§1.5, 1.7, 2.8, 4.14, 4.15 and 4.16; Mathlib `Finset.expect`, `Finset.abs_expect_le`, `Finset.expect_product`, `Finset.sum_range_sub`, `convexHull`, `Convex.sum_mem`, `Nat.ceil`, `Nat.ceil_lt_add_one`.
 
 Locators: OAI26lib GA/Excess.lean (Palette.weighted_bound, Blanket.ent, Blanket.rkey, Blanket.rate, Blanket.diff, Blanket.ask, Blanket.rebate, Blanket.payoff, Cap.bound, Trade.excess, Trade.honest, Trade.payout_nn, Trade.excess_low, Trade.excess_blend); QU/Mix.lean (Blend); QU/Convex.lean (Blanket.blend, local_blend, Prices.blend, Cut.blend, Joint.Adds.blend, Cap.blend, Book.Quoted.blend, Trade.payoff_blend); QU/Expect.lean (abs_expect_bound, expect_prod, expect_update, expect_delta, expect_mem); GA/Basket.lean (Book.Job, Book.Sale, Book.Basket, Basket.partition, Basket.count, Basket.total, Basket.bulk); GA/Play.lean (Trade.debt, Book.Play, Play.bulk_low, Play.bulk_one, Play.bulk_high, Play.debts, Play.earnings, Play.Threat); GA/Draft.lean (Book.dual, Book.round_dual, Book.excess_eq, Book.threat); proved in the collection's Lean development. OAI26TSF: Definitions 9.17–9.18 (pp. 242–243), where a minimax theorem over balanced weights and then Farkas' lemma eliminate the heights; here the excess vectors of prices and heights are separated jointly (4.16) and the weights rounded to a play.
 
@@ -542,7 +542,7 @@ The closed set of a child of a fork of seeds (4.14); the single cash trade and i
 
 ### Dependencies
 
-4.14 needs 1.2, 1.7 and 2.8. 4.15 needs 1.7, 2.8, 2.9, 2.10 and 4.14. 4.16 needs ConvexAnalysisAndDuality §1.5. 4.17 needs 1.7, 2.8, 4.14, 4.15 and 4.16.
+4.14 needs 1.2, 1.5, 1.7 and 2.8. 4.15 needs 1.5, 1.7, 2.8, 2.9, 2.10 and 4.14. 4.16 needs ConvexAnalysisAndDuality §1.5. 4.17 needs 1.5, 1.7, 2.8, 4.14, 4.15 and 4.16.
 
 ## Layer 5: price lemmas at a sound wallet
 
@@ -570,7 +570,7 @@ Route (T1).
 - (e) Upper: step(0) and the cold step(a) stitch to step(a) ≥ scene(B); lower: scene(step(−a)) ≤ scene(B), and step(−a), step(a) stitch to step(0). In both, stitch with the scene of A and 0 (2.10(a)), drop the zeros, and use fare(none, step a) ≤ a·(Σ wrate + Σ werr).
 - (f) Stamps have err ≥ 0, dust ≥ 0, and the primitive costs lie in [0, M^4] (1.6(c)); sums over slot lists (2.8).
 
-*Needs:* §§2.8, 2.9, 2.10, 3.11 and 3.12.
+*Needs:* §§1.5, 1.6, 2.8, 2.9, 2.10, 3.11 and 3.12.
 
 Locators: OAI26lib PR/Bounds.lean (zero_right, zero_left, cost_nil, cold_nil, cold_same, cold_sub, sum_compare, sum_lower, cold_pi); PR/Blank.lean (blank_bound, step_unit, step_upper, step_range, tap_nn, tap_cool, tap_upper, ent_nn, ent_upper, ent_full, full_range, rate_range, rate_nn); PR/Marginal.lean (marginal, bound); PR/Rate.lean (werr_nn, toll_nn, toll_le, Lot.bill_nn, Lot.bill_le, we_nn, wr_turn, wr_one, wr_prod, wr_pi, wr_nil, we_turn, we_one, we_prod, we_pi, we_nil); proved in the collection's Lean development. OAI26TSF: (b) corresponds to the upper bound of (9.1) (p. 246), (c) to Definitions 9.21–9.22 (pp. 246–247).
 
@@ -597,7 +597,7 @@ Route (T1).
 - (c) (a) with c = x.ctx ⊔ d, z = f, a = 1, the read on (x.ctx ⊔ d) ⊔ y.ctx of f(u_y, u_d), and g = Δ(u_x, u_y); reindexings (2.9) identify the costs with ent(y.ctx ⊔ d, f) and diff(x, y).
 - (d) For each t of the roll, (c) with d the supplied noise context (native, so available) and f = test_t, whose additivity gives the condition; then average. Products: for each t the read of Π_i d_i is ~ Π_i of the reads; 5.18(b); average.
 
-*Needs:* §§2.9, 2.10 and 5.18.
+*Needs:* §§1.6, 2.9, 2.10, 3.11, 3.12 and 5.18.
 
 Locators: OAI26lib PR/Exchange.lean (Sound.tap_const, Sound.ent_diff, Sound.exchange, Sound.contaminate, Sound.diff_lower); PR/Fog.lean (Sound.fog, Coupon.ask_eq, Sound.ask); PR/BatchAsk.lean (Coupon.saw_pi, Sound.ask_pi); PR/Discrepancy.lean (Sound.proj_exchange); proved in the collection's Lean development. OAI26TSF: the comparison after Definition 9.23 and the projection bound after the proof of (9.2) (p. 248).
 
@@ -624,7 +624,7 @@ Route (T1).
 
 Comparison with Shannon entropy, used by no statement here. OAI26TSF Definition 9.23 (p. 248) puts D(x, y) = 2e(x − y) − r_x − r_y, twice the Ruzsa distance H(X − Y) − H(X)/2 − H(Y)/2 of independent random variables (Tao10, (12), p. 4), which is nonnegative (Tao10, Lemma 2.1, p. 8) and satisfies a triangle inequality (Tao10, Theorem 1.10, (16), p. 5, proved in its Section 2); delta adds error buffers, and (b)–(d) are proved from the wallet laws, with no triangle inequality for delta; the library's counterpart of that triangle inequality is stated in SimultaneousFeasibilityOfPricesPartIII, clauses (c)–(d) of the section the family numbers 13. For independent random variables X, Y with finitely many values in an abelian group and a homomorphism φ, H(φ(X)) + H(Y) ≤ H(φ(Y)) + H(X − Y), the counterpart of 5.19(b); and H(X − Y) ≥ max(H(X), H(Y)), so 2H(X − Y) − H(X) − H(Y) ≥ 0, the counterpart of delta ≥ 0. Route: H(X − Y) ≥ H(X − Y | φ(Y)) = H(φ(X)) + H(X − Y | φ(X), φ(Y)), since φ(X) = φ(X − Y) + φ(Y) and φ(X) is independent of φ(Y); given (φ(X), φ(Y)) the variables X and −Y are conditionally independent, so H(X − Y | φ(X), φ(Y)) ≥ H(Y | φ(X), φ(Y)) = H(Y) − H(φ(Y)) (Tao10, Lemma 2.1, conditional form; conditional entropy and the chain rule as in EntropyAndSourceCoding §1.1). φ = id and φ = 0 give the two halves of the maximum.
 
-*Needs:* §§2.9, 3.12, 5.18 and 5.19.
+*Needs:* §§1.5, 2.9, 3.11, 3.12, 5.18 and 5.19.
 
 Locators: OAI26lib PR/Discrepancy.lean (Wallet.delta, Sound.delta_nn, Sound.delta_ge, Sound.delta_comm, Sound.proj_exchange, Sound.rebate_nn, Sound.rebate_exchange); PR/Risk.lean (Wallet.risk, Execution.delta, Sound.proj_empty, Sound.risk_stub, Sound.delta_pi, Sound.risk_pi); proved in the collection's Lean development.
 
@@ -641,18 +641,18 @@ The one-slot bounds of 5.18(c); the supplier bounds on diff (5.19); the coeffici
 
 ### Dependencies
 
-5.18 needs 2.8, 2.9, 2.10, 3.11 and 3.12. 5.19 needs 2.9, 2.10 and 5.18. 5.20 needs 2.9, 3.12, 5.18 and 5.19.
+5.18 needs 1.5, 1.6, 2.8, 2.9, 2.10, 3.11 and 3.12. 5.19 needs 1.6, 2.9, 2.10, 3.11, 3.12 and 5.18. 5.20 needs 1.5, 2.9, 3.11, 3.12, 5.18 and 5.19.
 
 ## Downstream consumers
 
-- *The family.* SimultaneousFeasibilityOfPricesPartII proves the inventory theorem through the sections its Layer 0 states with the ids of 1.7, 3.12, 4.14 and 4.17 and of the price lemmas of Layer 5 (its 0.7, 0.12, 0.14, 0.17 and 0.18–0.20), and uses the working scales of 1.5 (its 0.5); SimultaneousFeasibilityOfPricesPartIII states expeditions, their stages and laws on the vocabulary of Layers 1–3; SimultaneousFeasibilityOfPricesPartIV builds the wallet bank of a ready expedition (1.4, 1.5, 3.11, 3.12).
+- *The family.* SimultaneousFeasibilityOfPricesPartII proves the inventory theorem from 1.7, 3.12, 4.14, 4.17 and the price lemmas of Layer 5, and uses the working scales of 1.5 (it refers to the section with minor id N here as its 0.N); SimultaneousFeasibilityOfPricesPartIII states expeditions, their stages and laws on the vocabulary of Layers 1–3; SimultaneousFeasibilityOfPricesPartIV builds the wallet bank of a ready expedition (1.4, 1.5, 3.11, 3.12).
 - *Realization.* SimultaneousArithmeticRealization and its Parts II–V use shapes, tokens, scales, coupons, palettes and the contract (1.1–1.7), and its Part V applies the inventory theorem to the wallet bank of a ready expedition.
 - *Registers, retained places and flux.* GlobalAndLocalRegisters and its Parts III–V, InterpolationAtRetainedPlaces and its Parts II and III, and VerticalFluxReductionPartII use the vocabulary of Layers 1–2 and Same blocks.
 - *Separation.* SimultaneousNearMinimizers uses the strict form, statement (2), of the alternatives for convex sets of ConvexAnalysisAndDuality §1.5, the section this roadmap adds to that roadmap.
 
 ## Scope and ownership
 
-This roadmap owns: grids and shapes with the counting of slots by colour, for one modulus and for a finite alphabet for each colour (1.1); slot lists, contexts over arbitrary alphabets, clocks, queries and tables (1.1); catalogs, tokens, forks and the token catalog (1.2); the stitching of tests (1.21); the laws Invariant, LocalCore and Local on tables (1.3); blocks, bundles and the prices full, diff, proj, rebate, minusK and minusI (1.4); scales (1.5); rolls, coupons, ask and palettes (1.6); the inventory contract (1.7); the bookkeeping of Layer 2; stamps, ports, wallets, availability, moves, production, execution, the wallet laws and wallet banks (3.11–3.12); cabinets, books, the reduction to books, probes, atoms, excess, blending, baskets, plays and threats (4.14–4.15, 4.17); and the price lemmas of Layer 5. SimultaneousFeasibilityOfPricesPartII states the sections 1.1–1.7, 1.21, 2.8–2.10, 3.11, 3.12, 4.14, 4.15, 4.17 and 5.18–5.20 again in its Layer 0, under the same minor ids, each as a section that belongs here; they are owned here, and the sections of that Layer 0 stand for citations of them. Of 1.1 that Layer 0 states clauses (a), (c), (d) and (e), lettered (a)–(d) there, and the consequence of 1.1(b) for isomorphisms; 1.1(b) for injective homomorphisms and 1.1(f) are stated here only.
+This roadmap owns: grids and shapes with the counting of slots by colour, for one modulus and for a finite alphabet for each colour (1.1); slot lists, contexts over arbitrary alphabets, clocks, queries and tables (1.1); catalogs, tokens, forks and the token catalog (1.2); the stitching of tests (1.21); the laws Invariant, LocalCore and Local on tables (1.3); blocks, bundles and the prices full, diff, proj, rebate, minusK and minusI (1.4); scales (1.5); rolls, coupons, ask and palettes (1.6); the inventory contract (1.7); the bookkeeping of Layer 2; stamps, ports, wallets, availability, moves, production, execution, the wallet laws and wallet banks (3.11–3.12); cabinets, books, the reduction to books, probes, atoms, excess, blending, baskets, plays and threats (4.14–4.15, 4.17); and the price lemmas of Layer 5. SimultaneousFeasibilityOfPricesPartII refers to the sections 1.1–1.7, 1.21, 2.8–2.10, 3.11, 3.12, 4.14, 4.15, 4.17 and 5.18–5.20 by the ids 0.N of its Layer 0, N the minor id here; these sections are owned here, and those ids stand for citations of them.
 
 It leaves to named roadmaps:
 - reads, tests, Can, determination and the order on tests to PressureLawsAndTaggedPackets §1.6, and the calculus of the order (transitivity, the sum rule, 0 ≤ T, shifts, ex(d, f) ≤ T exactly when T determines f at depth d) to PressureLawsAndTaggedPacketsPartIV §1.1(o);

@@ -13,8 +13,8 @@ and Tau Ceti and each with `sorry`, the headline theorems of the README that are
 pins, with the few definitions they need.
 
 Stated here: the counting of slots by colour, for shapes over `ZMod m` (README 1.1(b),
-`Shape.card_cell_le_of_injective`) and for a finite abelian alphabet of at least two elements for
-each colour (README 1.1(f), `card_colour_le_of_injective`), with the shapes and colour projections
+`Shape.card_cell_le_of_injective`) and for a finite alphabet with a zero and at least two elements
+for each colour (README 1.1(f), `card_colour_le_of_injective`), with the shapes and colour projections
 these statements need (`Shape`, `colourProj`).
 
 Not statable at the pins. Every other headline theorem of the README is a statement about tables:
@@ -94,13 +94,14 @@ def colourProj {C S : Type*} [DecidableEq C] (col : S → C) (A : C → Type*) [
     (c : C) (x : (s : S) → A (col s)) : (s : S) → A (col s) :=
   fun s => if col s = c then x s else 0
 
-/-- README 1.1(f), counting with a finite alphabet for each colour: let `A c` be a finite abelian
-group with at least two elements for every colour `c`, and `S`, `S'` finite coloured sets. If a
-map `F` from the signals of `S` to those of `S'` is injective and commutes with every colour
-projection (no additivity is asked), then for every colour `c`, `S` has at most as many elements
-of colour `c` as `S'`. -/
+/-- README 1.1(f), counting with a finite alphabet for each colour: let `A c` be a finite type
+with a zero and at least two elements for every colour `c` (a finite abelian group with at least
+two elements, for instance; only the zero is used), and `S`, `S'` finite coloured sets. If a map
+`F` from the signals of `S` to those of `S'` is injective and commutes with every colour
+projection (`F` is any map), then for every colour `c`, `S` has at most as many elements of
+colour `c` as `S'`. -/
 theorem card_colour_le_of_injective {C S S' : Type*} [DecidableEq C] [Finite S] [Finite S']
-    (col : S → C) (col' : S' → C) (A : C → Type*) [∀ c, AddCommGroup (A c)] [∀ c, Finite (A c)]
+    (col : S → C) (col' : S' → C) (A : C → Type*) [∀ c, Zero (A c)] [∀ c, Finite (A c)]
     [∀ c, Nontrivial (A c)] (F : ((s : S) → A (col s)) → ((s' : S') → A (col' s')))
     (hF : Function.Injective F)
     (hcomm : ∀ c x, F (colourProj col A c x) = colourProj col' A c (F x)) (c : C) :
