@@ -1,0 +1,103 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TransferToTheTorus"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: DualAbelianFamily.lean; LFunctions/Defs.lean, L.lean, KT.lean (PolyFrac, traceSum, IsL, Family.leading, Family.KT, GmKT, SpreadKT); NeronModels/VolumeTransfer.lean, VolumeProof.lean and NeronModels/BaseChange/Lie.lean, Local.lean, Split.lean, Euler.lean, Fiber.lean; WeilRestriction/Definition.lean, Spec.lean (WeilTheory), Weak.lean, Sheets.lean, Split.lean, Smooth.lean, Abelian.lean, Neron.lean, Generic.lean, Norm.lean, Transfer.lean (the instance of SpreadKT); TateShafarevich/Spec.lean (ShaOpen); GlobalFunctionFields/Spec.lean (BaseTools); Heights/Reg.lean, Variants.lean, Extension.lean; Assembly/BirchSwinnertonDyer.lean (closed terms GmKT.functionBSD, VolumeTransfer.functionBSD, SpreadKT.functionBSD, ShaOpen.functionBSD, WeilTheory.functionBSD)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeilRestriction/Transfer.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeilRestriction/Transfer.lean"
+fetched_at = "2026-12-25T17:50:08Z"
+sha256 = "7c7bb39564ca12b3ba40bbc72f9a0d7b2af23f9cbc638099279ab83e588fe5b8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by WeilRestriction/Transfer.lean; the other files named in the locator were read at the same commit, except WeilRestriction/Smooth.lean, which the host did not serve during the triage. Same key as the family's other manifests."
+cited_for = ["1", "2", "3"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "page"
+locator = "Definition 3.7 and the paragraph after it (p. 20): its only mention of restriction of scalars, which concerns invariants of a finite diagonalizable group along a finite free algebra"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T17:50:16Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers; same key as the family's other manifests"
+cited_for = ["Provenance"]
+
+[[source]]
+id = "Mil72"
+authors = "J. S. Milne"
+title = "On the arithmetic of abelian varieties"
+year = 1972
+venue = "Inventiones mathematicae 17, 177-190"
+doi = "10.1007/BF01425446"
+locator_scheme = "theorem"
+locator = "Section 1: (a) Points (p. 178) and the remark on purely inseparable extensions (p. 178); Proposition 2 (p. 180: the local Neron model of the restriction is the restriction of the local Neron model, and the local factors agree, also in the totally ramified case); Proposition 3 (p. 181: the L-functions agree); Proposition 5 with its Corollary (pp. 181-182: heights and regulators); the Lemma and Theorem 1 (p. 182: the conjecture of Birch and Swinnerton-Dyer holds for A over L if and only if it holds for its restriction of scalars to K, L/K finite separable); Corollary (p. 183)"
+url = "https://www.jmilne.org/math/articles/1972a.pdf"
+fetched_from = "https://www.jmilne.org/math/articles/1972a.pdf"
+fetched_at = "2026-12-25T17:52:33Z"
+sha256 = "5b2067bc08571dc340c96dca9152232696266af1b310dac8088f6ed9d68af5fa"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "scan of the published article on the author's page, read through OCR; printed page numbers of the journal"
+cited_for = ["2", "3"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project, Chapter 41: Etale Morphisms of Schemes"
+year = 2026
+locator_scheme = "tag"
+locator = "04HN (a finite etale morphism is, etale locally on the base, a finite disjoint union of isomorphisms)"
+url = "https://stacks.math.columbia.edu/tag/04HN"
+fetched_from = "https://stacks.math.columbia.edu/download/etale.pdf#nameddest=04HN"
+fetched_at = "2026-12-25T17:52:37Z"
+sha256 = "7392f9c89829a0066ef4b9eb5f0c2f7a7c48ee263100d024c92166b52d4cdce3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "cited by tag"
+cited_for = ["3"]
+
+[[source]]
+id = "BLR90"
+authors = "Siegfried Bosch, Werner Lütkebohmert, Michel Raynaud"
+title = "Néron Models"
+year = 1990
+venue = "Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 21, Springer"
+doi = "10.1007/978-3-642-51438-8"
+locator_scheme = "section"
+locator = "Section 7.6 (Weil restriction): Theorem 4 (representability), Proposition 5 (smoothness and the other properties preserved), Proposition 6 (Neron models under Weil restriction)"
+url = "https://doi.org/10.1007/978-3-642-51438-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text. Theorem 4 and Proposition 5 are the numbers under which AbelianSchemesAndArithmeticModuli A6.30 and Tau Ceti (RingTheory/WeilRestriction/Etale.lean) cite this section; the number of Proposition 6 was not checked against the text"
+cited_for = ["2", "3"]
+
+[[source]]
+id = "Jou73"
+authors = "J.-P. Jouanolou"
+title = "Une suite exacte de Mayer-Vietoris en K-théorie algébrique"
+year = 1973
+venue = "Algebraic K-theory I, Lecture Notes in Mathematics 341, Springer"
+doi = "10.1007/bfb0067063"
+locator_scheme = "theorem"
+locator = "Lemme 1.5 (an affine torsor under a vector bundle over a quasi-projective scheme)"
+url = "https://doi.org/10.1007/bfb0067063"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2"]
