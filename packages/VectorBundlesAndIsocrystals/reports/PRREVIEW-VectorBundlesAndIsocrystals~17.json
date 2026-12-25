@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystals~17",
+  "head": "4032e91ff88bfe417e14f84ee6c51375d7483f9a",
+  "pr": 9029,
+  "folder": "VectorBundlesAndIsocrystals",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 3 changed lines since 333c0ed. Checked the corrected section ring of the relative annuli (line 65) and the new Check (line 73) by computation, including the distance bound via degree-one Witt sum monomials and a negative control. Checked them against KL Definition 5.1.1 (printed pp. 113-114) and FS section II.1 pp. 47-50, and checked the affected untouched text (first Check vs AdicSpaces section 6.3, the Robba presentation at line 376) and the consumers RelativeFarguesFontaine sections 1.1-1.2 and RelativeFarguesFontainePartII sections 0.1-0.2. Resolved the 6 suppliers of the changed section. The fingerprint record (Layer0 strengthened) is right. Automatic checks: all passed; dependency check 0 problems; section check 0 findings; Suggested.lean unchanged and elaborates with one sorry warning. One small correction: the Check assumes the norm on R is normalised at the pseudouniformizer. The seeded API sample was checked where it touches the changed passage (the annuli API paragraph, the tilted Robba ring API).",
+  "text": "362fe90b3b6f79d9",
+  "supplier_gaps": "add"
+ }
+}
