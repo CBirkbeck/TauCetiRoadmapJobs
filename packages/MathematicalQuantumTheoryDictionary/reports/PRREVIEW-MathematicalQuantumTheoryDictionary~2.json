@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MathematicalQuantumTheoryDictionary~2",
+  "head": "f80640e935348ff2e44f858d4f759e9e8c37ec86",
+  "pr": 8629,
+  "folder": "MathematicalQuantumTheoryDictionary",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review; the folder is unchanged since the previous review's head (only the QuantumFoundations supplier README changed). Earlier remarks: C01-C03 and N01 not repaired, C04 partly, N02 repaired. Sample: the 15 seeded targets (1.1, 1.2, 2.1, 2.2, 2.4, 3.4, 4.1, 4.2, 4.4, 4.7, 4.8, 5.2, 5.3, 6.3, 7.2) and further locators read in 15 sources; every Check recomputed; 51 supplier citations resolved (one to a roadmap still in pull request #3282); 24 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with five sorry warnings only; one-tactic probe closes none of the five theorems. Filed text: 21 sections compared, no departure. Scope: mainstream mathematics.",
+  "text": "c5c3ae76d0666885",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f80640e935348ff2e44f858d4f759e9e8c37ec86",
+   "head": "9554a5933981e6e74048a28fbb2faf22313090f7",
+   "findings": 6,
+   "lines": 43,
+   "folders": [
+    "MathematicalQuantumTheoryDictionary"
+   ],
+   "corrections": true,
+   "onto": "67bd1fc88f1e8ee01b64a378ba1c067f811229b5"
+  }
+ }
+}
