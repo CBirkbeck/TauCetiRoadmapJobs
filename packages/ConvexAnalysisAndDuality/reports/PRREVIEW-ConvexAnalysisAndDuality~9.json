@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvexAnalysisAndDuality~9",
+  "head": "4f70ccd77b49f71a0805686ee376ba8d669df161",
+  "pr": 8975,
+  "folder": "ConvexAnalysisAndDuality",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 73 changed lines since eb438f8. Checked the supplier addition §1.5 (alternatives for convex sets, end of Layer 1) and its two theorems exists_simplex_dotProduct_nonneg and exists_simplex_dotProduct_pos. Both statements recomputed on degenerate and boundary instances (empty set, one-point and empty index type, subspace, boundary point). Both routes checked step by step against Mathlib geometric_hahn_banach_open and geometric_hahn_banach_compact_closed at the pin, with instances and orthant openness/closedness checked in Lean. All five Checks recomputed, three of them in Lean. Elaborated types compared with the prose. Both statements are special cases of Boyd-Vandenberghe §5.8.2 pp. 260-261 (authors' copy). Placement and id follow the rule; no list line, record line or hidden text added; no fingerprint change. Searched Mathlib, Tau Ceti, main and open roadmaps; no duplicate except #8496's §1.5, which states the same theorems (C01, with #8982's different §1.5). The consumer SimultaneousFeasibilityOfPrices 4.16/4.17(d)(i) is covered by the hypotheses. Seeded sample: only §1.5 falls in changed text, with no locator. Suggested.lean: 0 errors, 50 warnings, all sorry; the one-tactic probe closes neither new theorem. Dependency check 0 problems, section check 0 findings, supplier-gap check no gap, worker's checks all passed; my full-gate outside-folder hits are the PR's own roadmap folder. Scope first form.",
+  "text": "048c070431230bc1",
+  "supplier_gaps": "add"
+ }
+}
