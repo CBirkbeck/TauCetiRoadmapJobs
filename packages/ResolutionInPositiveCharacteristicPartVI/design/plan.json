@@ -2,7 +2,7 @@
  "roadmap": "ResolutionInPositiveCharacteristicPartVI",
  "title": "Resolution in positive characteristic, part VI: frame ratios, additive substitutions and the frame ratio criterion",
  "parent": "ResolutionInPositiveCharacteristic",
- "summary": "Supplier part of the resolution family serving the end goals of DivisorClassesOnSurfacesOverFiniteFields through ResolutionInPositiveCharacteristicPartVII: ratios of frames under pairs of embeddings (branch distances, perturbation bounds, frame gaps, confinement, algebraic frames), additive substitutions with decimation and jet cancellation, the factorisation of a transported frame, the Newton step for formal squares of Cartier data, the wound reduction of Cartier data and the frame ratio criterion; five general sections added to ProfiniteCohomologyPartII, AdicSpacesPartII, TropicalAndBerkovichArithmetic, SchemeAndStackFoundations and DefectOfValuedFields.",
+ "summary": "Supplier part of the resolution family serving the end goals of DivisorClassesOnSurfacesOverFiniteFields through ResolutionInPositiveCharacteristicPartVII: ratios of frames under pairs of embeddings (branch distances, perturbation bounds, frame gaps, confinement, algebraic frames), additive substitutions with decimation and jet cancellation, the factorisation of a transported frame, the Newton step for formal squares of Cartier data, the wound reduction of Cartier data and the frame ratio criterion; six general sections added to ProfiniteCohomologyPartII, AdicSpacesPartII, TropicalAndBerkovichArithmetic, SchemeAndStackFoundations, DefectOfValuedFields and DerivedDeRhamCohomology.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -25,7 +25,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "UT/Superdiagonal.lean: EntriesIn, EntriesThrough (lines 28-33, 77-110, as filed)"
+      "where": "UT/Superdiagonal.lean: EntriesIn, EntriesThrough, EntriesThrough.mul_sub, EntriesThrough.mul, EntriesThrough.inv"
      },
      "prerequisites": [
       "roadmap:ResolutionInPositiveCharacteristicPartIV §1.1",
@@ -69,7 +69,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "UT/Superdiagonal.lean: IntegralThrough, exists_integral_ratio_of_entries (lines 122, 157-216, as filed)"
+      "where": "UT/Superdiagonal.lean: IntegralThrough, exists_integral_ratio_of_entries"
      },
      "prerequisites": [
       "target:1.1",
@@ -101,15 +101,15 @@
      "name": "spectrum_points_algClosed",
      "statement": "(a) For a in R some contractive map into an ultrametric normed field has |f(a)| = inf_n ||a^n||^(1/n). (b) Every point of M(R) is the point of a contractive map into a complete algebraically closed ultrametric normed field.",
      "hypotheses": [
-      "R an ultrametric normed commutative ring with ||1|| = 1"
+      "R an ultrametric seminormed commutative ring (submultiplicative seminorm) with ||1|| = 1; no completeness or separation"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "NA/BerkovichSpectrum/{Basic, SpectralRadius}.lean; NA/Amalgamation.lean; RT/CompletedClosure.lean; AR/BranchDistance.lean: exists_hom_of_spectrumPoint"
+      "where": "NA/BerkovichSpectrum/{Basic, SpectralRadius}.lean: exists_hom_attaining_spectralRadius; NA/Amalgamation.lean; RT/CompletedClosure.lean; AR/BranchDistance.lean: exists_hom_of_spectrumPoint"
      },
      "prerequisites": [
       "roadmap:TropicalAndBerkovichArithmetic §0.1",
-      "roadmap:TropicalAndBerkovichArithmetic §0.7",
+      "roadmap:TropicalAndBerkovichArithmetic §0.12",
       "roadmap:TropicalAndBerkovichArithmetic §0.13",
       "roadmap:TropicalAndBerkovichArithmetic §0.14",
       "roadmap:TropicalAndBerkovichArithmetic §0.15",
@@ -120,6 +120,11 @@
      ],
      "api": [],
      "tests": [
+      {
+       "name": "seminormed tensor product",
+       "kind": "non-example",
+       "statement": "K = Q in M = Q_p: z = a(x)1 - 1(x)a is nonzero with product seminorm 0, so M (x)_K M is seminormed, not normed; every point vanishes at z and multiplication M (x)_K M -> Q_p realises one"
+      },
       {
        "name": "p-adic integers",
        "kind": "computation",
@@ -401,7 +406,8 @@
       "roadmap:ResolutionInPositiveCharacteristicPartIV §1.2",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §5.2",
-      "gap:tba-nonarchimedean-pushouts"
+      "gap:tba-nonarchimedean-pushouts",
+      "gap:ddr-pbasis-lifting-prank"
      ],
      "api": [],
      "tests": [
@@ -442,7 +448,8 @@
       "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §5.2",
-      "gap:tba-nonarchimedean-pushouts"
+      "gap:tba-nonarchimedean-pushouts",
+      "gap:ddr-pbasis-lifting-prank"
      ],
      "api": [],
      "tests": [
@@ -590,7 +597,8 @@
       "tauceti:TauCeti.IsPBasis.finrank_fieldRange_frobenius",
       "mathlib:algebraicClosure",
       "mathlib:Module.finrank_mul_finrank",
-      "mathlib:frobenius"
+      "mathlib:frobenius",
+      "gap:ddr-pbasis-lifting-prank"
      ],
      "api": [],
      "tests": [
@@ -1094,22 +1102,19 @@
      "id": "9.1",
      "kind": "theorem",
      "name": "ImprovesFiltration.dist_lt_one_and_mem",
-     "statement": "dist(beta, iota_*) < 1, beta(P) <= Q, Y_j in Q and ||Y_j - C(Y_j(0))|| < 1.",
+     "statement": "(a) Newton step: dist(beta, iota_*) < 1, beta(P) <= Q, Y_j in Q and ||Y_j - C(Y_j(0))|| < 1. (b) For K ultrametric of characteristic p with a finite orthonormal p-basis and A integral over K, T_A is a Tate subring at p.",
      "hypotheses": [
-      "L of characteristic p",
-      "iota : D -> L contractive",
-      "beta(T) = T, beta(C(x)) of constant term iota(x), beta preserving scales",
-      "P, Q Tate subrings at p with iota_*(P) <= Q",
-      "dist(beta, iota_*) <= dist(beta o C, C o iota)",
-      "Y integral, (beta, Y) improving along P at r in (0, 1)"
+      "(a) L of characteristic p; iota : D -> L contractive; beta(T) = T, beta(C(x)) of constant term iota(x), beta preserving scales; P, Q Tate subrings at p with iota_*(P) <= Q; dist(beta, iota_*) <= dist(beta o C, C o iota); Y integral, (beta, Y) improving along P at r in (0, 1)",
+      "(b) K an ultrametric normed field of characteristic p with a finite orthonormal p-basis; A an integral additive substitution over K"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "NA/BoundedSeries/Filtration.lean: FiltrationStep, IsTateSubring, PreservesScales, ImprovesFiltration.dist_lt_one_and_mem (line 428)"
+      "where": "NA/BoundedSeries/Filtration.lean: FiltrationStep, IsTateSubring, PreservesScales, ImprovesFiltration.dist_lt_one_and_mem; AS/Projection.lean: IsProjection, exists_projection, tateSubring_eq_closure, ball_induction; AR/FrameRatioCriterion.lean: isTateSubring_of_basis"
      },
      "prerequisites": [
       "target:6.2",
-      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1"
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1"
      ],
      "api": [
       {
@@ -1135,9 +1140,14 @@
      ],
      "tests": [
       {
-       "name": "Tate rings",
-       "kind": "compatibility",
-       "statement": "T_A is a Tate subring at p; T_id is the Tate series"
+       "name": "p-th powers needed",
+       "kind": "non-example",
+       "statement": "K perfect (empty orthonormal p-basis), A = (0, X + X^p): y_A = sum (-1)^i T^(p^i) is integral in T_A but not Tate, so not in the closed subring generated by T and integral constants; y_A = T - y_A^p is in every closed subring also holding y_A^p"
+      },
+      {
+       "name": "Tate series",
+       "kind": "degenerate",
+       "statement": "A the identity: T_A is the Tate series, integral ones limits of their truncations"
       },
       {
        "name": "coefficient map",
@@ -1169,7 +1179,8 @@
       "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §8.1",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §8.3",
-      "mathlib:Matrix.cramer"
+      "mathlib:Matrix.cramer",
+      "gap:ddr-pbasis-lifting-prank"
      ],
      "api": [
       {
@@ -1419,6 +1430,7 @@
     "§0.7",
     "§0.8",
     "§0.11",
+    "§0.12",
     "§0.13",
     "§0.14",
     "§0.15",
@@ -1427,21 +1439,21 @@
     "§0.25",
     "§0.33 (added)"
    ],
-   "what": "Berkovich spectra, spectral points, residue fields, amalgamation, pushouts, idempotents of clopen sets"
+   "what": "Berkovich spectra of seminormed rings, spectral points, residue fields, amalgamation, pushouts, idempotents of clopen sets"
   },
   {
    "roadmap": "AdicSpacesPartII",
    "sections": [
     "§R0.5",
     "§R0.18",
-    "§R0.24 (added)"
+    "§R0.23 (added)"
    ],
    "what": "the product seminorm and its cross norm"
   },
   {
    "roadmap": "SchemeAndStackFoundations",
    "sections": [
-    "§0.35 (added)"
+    "§0.32 (added)"
    ],
    "what": "idempotents of tensor products over a field"
   },
@@ -1506,9 +1518,10 @@
   {
    "roadmap": "DerivedDeRhamCohomology",
    "sections": [
-    "§0.23"
+    "§0.23",
+    "§0.27 (added)"
    ],
-   "what": "p-bases of fields"
+   "what": "p-bases of fields; their lifting property and the p-rank in algebraic extensions (added)"
   }
  ],
  "consumers": [
@@ -1543,7 +1556,7 @@
    "needs": "AdicSpacesPartII §R0.18 proves the cross norm and separation of the product seminorm only over a complete nontrivially valued field and for complete spaces, without the projection lemma or the isometry of tensor products of isometric injections.",
    "supplier": "AdicSpacesPartII",
    "section": "Layer R0: morphisms and admissible affinoid products",
-   "detail": "Planned as §R0.24 at the end of Layer R0 (main ends at §R0.22; an open revision adds §R0.23). **Addition: §R0.24, the product seminorm over an arbitrary nonarchimedean field.** A new section\n  at the end of Layer R0, after §R0.22 and the §R0.23 that an open revision adds. Let `K` be a field\n  with a nonarchimedean absolute value, possibly trivial and not necessarily complete, and `V`, `W`\n  ultrametric seminormed `K`-spaces with `‖av‖ = |a|·‖v‖`. Prove, for the product seminorm `|·|_π` of\n  §R0.5 on `V ⊗_K W`:\n\n  - (a) *Projection lemma.* For a subspace `E ⊆ V` and finitely many `v_1, …, v_k ∈ V` there is a\n    `K`-linear projection `π` of `V` onto `E` with `‖π(v_i)‖ ≤ ‖v_i‖` for every `i`.\n  - (b) `|·|_π` is ultrametric and a cross norm: `|v ⊗ w|_π = ‖v‖·‖w‖`.\n  - (c) For isometric `K`-linear injections `f : V → V′` and `g : W → W′`, `f ⊗ g` is isometric for\n    the product seminorms.\n  - (d) If `K` is complete (trivially normed allowed) and `V`, `W` are normed, `|·|_π` is a norm on\n    `V ⊗_K W`.\n\n  Route: (a) induction on `k`. If some `v_i ∉ E`, take a linear form `λ` vanishing on `E` and not at\n  that `v_i`, and `j` minimising `‖v_i‖/|λ(v_i)|` among the `i` with `λ(v_i) ≠ 0`; the map\n  `u ↦ u − λ(u)λ(v_j)⁻¹v_j` fixes `E`, kills `v_j` and increases no `‖v_i‖`; compose with the\n  projection that induction gives for the other images. (b) For `v ≠ 0` and `v ⊗ w = Σ_i v_i ⊗ w_i`\n  with every `‖v_i‖·‖w_i‖ < r`, project onto `Kv` by (a): `π(v_i) = c_i v` with\n  `|c_i|·‖v‖ ≤ ‖v_i‖`, and `w = Σ_i c_i w_i`, so `‖v‖·‖w‖ < r`. (c) project the factors of a\n  decomposition of `(f ⊗ g)(z)` onto the images by (a). (d) By (c) reduce to finite-dimensional\n  subspaces; over a complete `K` they have `t`-orthogonal bases for every `t < 1` (Tau Ceti\n  `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`), and the coefficients of `z` in the product\n  basis are bounded by `t⁻²·|z|_π` after weighting.\n\n  **Checks.**\n\n  - *Completeness is needed in (d).* For `K = ℚ` with the `p`-adic absolute value and `V = W = ℚ_p`,\n    take `a ∈ ℚ_p ∖ ℚ`: `z = a ⊗ 1 − 1 ⊗ a ≠ 0`, as `1` and `a` are independent over `ℚ`, but\n    `z = (a − a_m) ⊗ 1 − 1 ⊗ (a − a_m)` for rationals `a_m → a` gives `|z|_π ≤ |a − a_m|_p → 0`.\n  - *A trivially normed field.* Over `𝔽_p` trivially normed, with `V = W = 𝔽_p` normed by `‖x‖ = 2`\n    for `x ≠ 0`, `|1 ⊗ 1|_π = 4 = ‖1‖·‖1‖`.\n\n  *Needs* of the added section: §R0.5; Tau Ceti `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`;\n  Mathlib `TensorProduct`, `Module.Dual`. It extends §R0.18(a) and Tau Ceti's\n  `TauCeti.Huber.BanachModule.productSeminorm_tmul` and `productSeminorm_eq_zero_iff`, which ask for\n  a complete nontrivially normed `K`; TropicalAndBerkovichArithmetic §0.17a's separation over a\n  trivially valued base for a field-extension factor is a case of (d). Used in 2.3 and 5.3. OAI26lib:\n  NA/Tensor/Seminorm.lean, NA/NormedSpace/HahnBanach.lean, NA/Tensor/Rank.lean."
+   "detail": "Planned as §R0.23 at the end of Layer R0, whose last section on main is §R0.22. **Addition: §R0.23, the product seminorm over an arbitrary nonarchimedean field.** A new section\n  at the end of Layer R0, after §R0.22. Let `K` be a field\n  with a nonarchimedean absolute value, possibly trivial and not necessarily complete, and `V`, `W`\n  ultrametric seminormed `K`-spaces with `‖av‖ = |a|·‖v‖`. Prove, for the product seminorm `|·|_π` of\n  §R0.5 on `V ⊗_K W`:\n\n  - (a) *Projection lemma.* For a subspace `E ⊆ V` and finitely many `v_1, …, v_k ∈ V` there is a\n    `K`-linear projection `π` of `V` onto `E` with `‖π(v_i)‖ ≤ ‖v_i‖` for every `i`.\n  - (b) `|·|_π` is ultrametric and a cross norm: `|v ⊗ w|_π = ‖v‖·‖w‖`.\n  - (c) For isometric `K`-linear injections `f : V → V′` and `g : W → W′`, `f ⊗ g` is isometric for\n    the product seminorms.\n  - (d) If `K` is complete (trivially normed allowed) and `V`, `W` are normed, `|·|_π` is a norm on\n    `V ⊗_K W`.\n\n  Route: (a) induction on `k`. If some `v_i ∉ E`, take a linear form `λ` vanishing on `E` and not at\n  that `v_i`, and `j` minimising `‖v_i‖/|λ(v_i)|` among the `i` with `λ(v_i) ≠ 0`; the map\n  `u ↦ u − λ(u)λ(v_j)⁻¹v_j` fixes `E`, kills `v_j` and increases no `‖v_i‖`; compose with the\n  projection that induction gives for the other images. (b) For `v ≠ 0` and `v ⊗ w = Σ_i v_i ⊗ w_i`\n  with every `‖v_i‖·‖w_i‖ < r`, project onto `Kv` by (a): `π(v_i) = c_i v` with\n  `|c_i|·‖v‖ ≤ ‖v_i‖`, and `w = Σ_i c_i w_i`, so `‖v‖·‖w‖ < r`. (c) project the factors of a\n  decomposition of `(f ⊗ g)(z)` onto the images by (a). (d) By (c) reduce to finite-dimensional\n  subspaces; over a complete `K` they have `t`-orthogonal bases for every `t < 1` (Tau Ceti\n  `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`), and the coefficients of `z` in the product\n  basis are bounded by `t⁻²·|z|_π` after weighting.\n\n  **Checks.**\n\n  - *Completeness is needed in (d).* For `K = ℚ` with the `p`-adic absolute value and `V = W = ℚ_p`,\n    take `a ∈ ℚ_p ∖ ℚ`: `z = a ⊗ 1 − 1 ⊗ a ≠ 0`, as `1` and `a` are independent over `ℚ`, but\n    `z = (a − a_m) ⊗ 1 − 1 ⊗ (a − a_m)` for rationals `a_m → a` gives `|z|_π ≤ |a − a_m|_p → 0`.\n  - *A trivially normed field.* Over `𝔽_p` trivially normed, with `V = W = 𝔽_p` normed by `‖x‖ = 2`\n    for `x ≠ 0`, `|1 ⊗ 1|_π = 4 = ‖1‖·‖1‖`.\n\n  *Needs* of the added section: §R0.5; Tau Ceti `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`;\n  Mathlib `TensorProduct`, `Module.Dual`. It extends §R0.18(a) and Tau Ceti's\n  `TauCeti.Huber.BanachModule.productSeminorm_tmul` and `productSeminorm_eq_zero_iff`, which ask for\n  a complete nontrivially normed `K`; TropicalAndBerkovichArithmetic §0.17a's separation over a\n  trivially valued base for a field-extension factor is a case of (d). Used in 2.3 and 5.3. OAI26lib:\n  NA/Tensor/Seminorm.lean, NA/NormedSpace/HahnBanach.lean, NA/Tensor/Rank.lean."
   },
   {
    "slug": "tba-nonarchimedean-pushouts",
@@ -1568,7 +1581,7 @@
    "needs": "No roadmap on main states that every idempotent of S tensor_K T lies in S_s tensor_K T for arbitrary algebras over an arbitrary field, nor the resulting geometric connectedness when K is separably closed in S.",
    "supplier": "SchemeAndStackFoundations",
    "section": "Layer 0: schemes and morphisms",
-   "detail": "Planned as §0.35 at the end of Layer 0 (main ends at §0.31; open revisions add §§0.32-0.34). **Addition: §0.35, idempotents of tensor products over a field and geometric connectedness.** A new\n  section at the end of Layer 0, after §0.31 and the §§0.32–0.34 that open revisions add. For a field\n  `K` and commutative `K`-algebras `S` and `T`, let `S_s` be the set of elements of `S` separable over\n  `K` (algebraic with separable minimal polynomial). Prove:\n\n  - (a) `S_s` is a `K`-subalgebra of `S`.\n  - (b) Every idempotent of `S ⊗_K T` lies in `S_s ⊗_K T`.\n  - (c) If `S ≠ 0` and `S_s = K` (`K` is separably closed in `S`), the idempotents of `S ⊗_K T` are\n    the `1 ⊗ t`, `t` an idempotent of `T`, and `S` is geometrically connected over `K` (Stacks,\n    Definition 10.48.3): `S ⊗_K Ω` has no idempotent but `0` and `1` for every field `Ω ⊇ K`.\n\n  Route: (a) for separable `x` and `y`, `K[x, y]` is a quotient of the étale `K[x] ⊗_K K[y]`. (c)\n  First, for `L/K` finite Galois, the conjugates of an idempotent of `S ⊗_K L` generate a\n  Galois-stable `L`-subalgebra spanned by orthogonal idempotents, which descends to an étale\n  `K`-subalgebra of `S`, inside `S_s = K`: the idempotent is `0` or `1`. For `κ/K` finite, an\n  idempotent of `S ⊗_K κ` equals its `q`-th power for `q` a power of the characteristic exponent,\n  which lies in `S ⊗_K κ′`, `κ′` the separable closure of `K` in `κ`, inside some finite Galois `L`.\n  For a field `Ω ⊇ K`, an idempotent `e` of `S ⊗_K Ω` lies in `S ⊗_K R` for a finitely generated\n  `K`-algebra `R ⊆ Ω`, a domain; `Spec(S ⊗_K R) → Spec R` is open (Mathlib\n  `PrimeSpectrum.isOpenMap_comap_algebraMap_tensorProduct_of_field`), and were `e ≠ 0, 1` the images\n  of `D(e)` and `D(1 − e)`, nonempty and open in the irreducible `Spec R`, would share a closed point\n  `m` (`R` is Jacobson, Mathlib `IsJacobsonRing`), making `e` nontrivial in `S ⊗_K R/m` with `R/m`\n  finite over `K`. So `S` is geometrically connected; `Spec(S ⊗_K T) → Spec T` is open and onto with\n  connected fibres, so its clopen subsets are preimages, which gives the idempotents. (b) An\n  idempotent lies in `S′ ⊗_K T` for a finitely generated subalgebra `S′`, whose separable elements\n  form a finite product of finite separable field extensions `K_i` of `K`; `S′` is the product of\n  algebras `S′_i` with `K_i` separably closed in them, and `S′ ⊗_K T` is the product of the\n  `S′_i ⊗_(K_i) (K_i ⊗_K T)`, to which (c) applies.\n\n  **Checks.**\n\n  - *Separable closedness is needed in (c).* For `K = ℚ` and `S = T = ℚ(i)`,\n    `e = (1 ⊗ 1 − i ⊗ i)/2` satisfies `e² = (1 ⊗ 1 − 2 i ⊗ i + 1 ⊗ 1)/4 = e` and is not a `1 ⊗ t`;\n    it lies in `S_s ⊗ T`, `S_s = S`.\n  - *Nilpotents and inseparable elements are invisible.* For `S = K[x]/(x²)`, and for\n    `K = 𝔽_p(t)`, `S = K(t^(1/p))`, `S_s = K` and `S` is geometrically connected.\n  - *`S ≠ 0` is needed.* For `S = 0`, `S ⊗_K T = 0` has only the idempotent `0 = 1 ⊗ 0`, but\n    `Spec 0` is empty, which is not connected.\n\n  Comparisons: Stacks Lemmas 10.48.2 (geometric connectedness is tested on finite separable\n  extensions) and 10.48.6 (a geometrically connected algebra induces a bijection on idempotents);\n  GroupSchemesOverABase §4.7 (`π₀` of a scheme of finite type through its largest étale\n  subalgebra); Tau Ceti `IsIdempotentElem.exists_isIdempotentElem_eq_tmul_one` (`K` algebraically\n  closed). *Needs* of the added section: Mathlib\n  `PrimeSpectrum.isOpenMap_comap_algebraMap_tensorProduct_of_field`, `IsJacobsonRing`,\n  `Algebra.Etale`, `IsGalois`, `TensorProduct`, `IsIdempotentElem`. Used in 2.2 and, through it, in\n  3.3. OAI26lib: NA/Tensor/Idempotent.lean, in characteristic `p`."
+   "detail": "Planned as §0.32 at the end of Layer 0, whose last section on main is §0.31. **Addition: §0.32, idempotents of tensor products over a field and geometric connectedness.** A new\n  section at the end of Layer 0, after §0.31. For a field\n  `K` and commutative `K`-algebras `S` and `T`, let `S_s` be the set of elements of `S` separable over\n  `K` (algebraic with separable minimal polynomial). Prove:\n\n  - (a) `S_s` is a `K`-subalgebra of `S`.\n  - (b) Every idempotent of `S ⊗_K T` lies in `S_s ⊗_K T`.\n  - (c) If `S ≠ 0` and `S_s = K` (`K` is separably closed in `S`), the idempotents of `S ⊗_K T` are\n    the `1 ⊗ t`, `t` an idempotent of `T`, and `S` is geometrically connected over `K`: the morphism\n    `Spec S → Spec K` is geometrically connected (Mathlib `AlgebraicGeometry.GeometricallyConnected`;\n    Stacks, Definition 10.48.3), that is `S ⊗_K Ω` is nonzero with no idempotent but `0` and `1` for\n    every field `Ω ⊇ K`.\n\n  Route: (a) for separable `x` and `y`, `K[x, y]` is a quotient of the étale `K[x] ⊗_K K[y]`. (c)\n  First, for `L/K` finite Galois, the conjugates of an idempotent of `S ⊗_K L` generate a\n  Galois-stable `L`-subalgebra spanned by orthogonal idempotents, which descends to an étale\n  `K`-subalgebra of `S`, inside `S_s = K`: the idempotent is `0` or `1`. For `κ/K` finite, an\n  idempotent of `S ⊗_K κ` equals its `q`-th power for `q` a power of the characteristic exponent,\n  which lies in `S ⊗_K κ′`, `κ′` the separable closure of `K` in `κ`, inside some finite Galois `L`.\n  For a field `Ω ⊇ K`, an idempotent `e` of `S ⊗_K Ω` lies in `S ⊗_K R` for a finitely generated\n  `K`-algebra `R ⊆ Ω`, a domain; `Spec(S ⊗_K R) → Spec R` is open (Mathlib\n  `PrimeSpectrum.isOpenMap_comap_algebraMap_tensorProduct_of_field`), and were `e ≠ 0, 1` the images\n  of `D(e)` and `D(1 − e)`, nonempty and open in the irreducible `Spec R`, would share a closed point\n  `m` (`R` is Jacobson, Mathlib `IsJacobsonRing`), making `e` nontrivial in `S ⊗_K R/m` with `R/m`\n  finite over `K`. So `S` is geometrically connected; `Spec(S ⊗_K T) → Spec T` is open and onto with\n  connected fibres, so its clopen subsets are preimages, which gives the idempotents. (b) An\n  idempotent lies in `S′ ⊗_K T` for a finitely generated subalgebra `S′`, whose separable elements\n  form a finite product of finite separable field extensions `K_i` of `K`; `S′` is the product of\n  algebras `S′_i` with `K_i` separably closed in them, and `S′ ⊗_K T` is the product of the\n  `S′_i ⊗_(K_i) (K_i ⊗_K T)`, to which (c) applies.\n\n  **Checks.**\n\n  - *Separable closedness is needed in (c).* For `K = ℚ` and `S = T = ℚ(i)`,\n    `e = (1 ⊗ 1 − i ⊗ i)/2` satisfies `e² = (1 ⊗ 1 − 2 i ⊗ i + 1 ⊗ 1)/4 = e` and is not a `1 ⊗ t`;\n    it lies in `S_s ⊗ T`, `S_s = S`.\n  - *Nilpotents and inseparable elements are invisible.* For `S = K[x]/(x²)`, and for\n    `K = 𝔽_p(t)`, `S = K(t^(1/p))`, `S_s = K` and `S` is geometrically connected.\n  - *`S ≠ 0` is needed.* For `S = 0`, `S ⊗_K T = 0` has only the idempotent `0 = 1 ⊗ 0`, but\n    `Spec 0` is empty, which is not connected.\n\n  Comparisons: Stacks Lemmas 10.48.2 (geometric connectedness is tested on finite separable\n  extensions) and 10.48.6 (a geometrically connected algebra induces a bijection on idempotents);\n  GroupSchemesOverABase §4.7 (`π₀` of a scheme of finite type through its largest étale\n  subalgebra); Tau Ceti `IsIdempotentElem.exists_isIdempotentElem_eq_tmul_one` (`K` algebraically\n  closed). *Needs* of the added section: Mathlib\n  `PrimeSpectrum.isOpenMap_comap_algebraMap_tensorProduct_of_field`, `IsJacobsonRing`,\n  `Algebra.Etale`, `IsGalois`, `TensorProduct`, `IsIdempotentElem`,\n  `AlgebraicGeometry.GeometricallyConnected`. Used in 2.2 and, through it, in 3.3. OAI26lib:\n  NA/Tensor/Idempotent.lean, in characteristic `p`."
   },
   {
    "slug": "dvf-separably-closed-subfields",
@@ -1580,6 +1593,20 @@
    "supplier": "DefectOfValuedFields",
    "section": "Layer 4: completions of valued fields of arbitrary height",
    "detail": "Planned as §4.2 at the end of Layer 4, whose only section is §4.1. **Addition: §4.2, relatively separably closed subfields of henselian fields.** A new section at the\n  end of Layer 4, after §4.1. Let `(M, W)` be a henselian valued field of any height (for instance\n  complete of height one) and `K ⊆ M` a subfield separably closed in `M`: every element of `M`\n  separable algebraic over `K` lies in `K` (for instance `K` relatively algebraically closed in `M`).\n  Prove: `K` and its closure `K̄` in `M` are henselian, and `K̄` is separably closed in `M`. With\n  `M = K̂` in height one this is the converse of the fourth bullet of §4.1: a field separably closed\n  in its henselian completion is henselian.\n\n  Route: a simple root in `M` of a monic polynomial over the valuation ring of `K` with a simple\n  residue root is separable over `K`, so lies in `K`: `K` is henselian. For a monic `f` over the\n  valuation ring of `K̄` with a simple residue root, the roots in `K` of monic polynomials over `K`\n  approaching `f` converge to the root of `f` in `M` (continuity of roots, §4.1), which thus lies in\n  `K̄`. For `x ∈ M` separable over `K̄` with minimal polynomial `f`, a monic `g` over `K` of the same\n  degree close to `f` is separable and has a root `β` close to `x`; Krasner's lemma over the\n  henselian `K̄` gives `x ∈ K̄(β)`, the degrees give `β ∈ K̄(x) ⊆ M`, so `β ∈ K` and `x ∈ K̄`.\n\n  **Checks.**\n\n  - For `M = ℚ_p` and `K = ℚ_p ∩ ℚ̄`, relatively algebraically closed, `K` is henselian and `K̄ = ℚ_p`.\n  - *The hypothesis is needed.* For `p` odd, `ℚ ⊆ ℚ_p` is not separably closed in `ℚ_p`:\n    `√(1 + p) ∈ ℚ_p ∖ ℚ`; and `ℚ` is not henselian.\n  - *Henselian, not complete.* `ℚ((t))` with the composite valuation of §4.1, Checks, is complete and\n    not henselian, so it is not an admissible `M`.\n\n  *Needs* of the added section: §4.1; LocalFieldsRamificationPartII §4.1; Mathlib\n  `HenselianLocalRing`. Used in 5.4. OAI26lib: RT/CompletedClosure.lean, for `K` relatively\n  algebraically closed in a field complete for a nontrivial real absolute value."
+  },
+  {
+   "slug": "ddr-pbasis-lifting-prank",
+   "title": "Lifting along a p-basis and the p-rank in algebraic extensions",
+   "neededBy": [
+    "4.2",
+    "4.3",
+    "5.4",
+    "9.2"
+   ],
+   "needs": "DerivedDeRhamCohomology §0.23 treats p-bases of fields and the dimension of differentials, but not the lifting of ring maps along a p-basis through a surjection with Frobenius-killed, nilpotent or complete kernel (in particular into power series), nor the invariance of [K : K^p] under finite extensions and the behaviour of p-bases in algebraic extensions.",
+   "supplier": "DerivedDeRhamCohomology",
+   "section": "Layer 0: André–Quillen criteria and local differential algebra",
+   "detail": "Planned as §0.27 at the end of Layer 0, whose last section on main is §0.26. **Addition: §0.27, lifting along a p-basis and the p-rank in algebraic extensions.** A new section\n  at the end of Layer 0, after §0.26. Let `K` be a field of characteristic `p` and\n  `x = (x_i)_(i∈I)` a p-basis of `K` (§0.23; `I` may be infinite). Prove:\n\n  - (a) *Lifting.* Let `σ : S → T` be a surjective map of commutative rings with `p = 0` in `S`,\n    whose kernel `J` is killed by Frobenius (`j^p = 0` for every `j ∈ J`), or nilpotent, or such that\n    `S` is `J`-adically complete and separated. For every ring map `f : K → T` and all `y_i ∈ S` with\n    `σ(y_i) = f(x_i)` there is exactly one ring map `g : K → S` with `σ∘g = f` and `g(x_i) = y_i` for\n    every `i`. In particular, for a ring map `f : K → A` with `p = 0` in `A` and power series\n    `y_i ∈ A[[T_1, …, T_s]]` with constant terms `f(x_i)`, exactly one ring map\n    `K → A[[T_1, …, T_s]]` has constant term `f` and sends every `x_i` to `y_i`.\n  - (b) *Finite extensions.* For a finite extension `L/K`, `[L : L^p] = [K : K^p]`, the two being\n    finite or infinite together.\n  - (c) *Algebraic extensions.* Let `L/K` be algebraic and `[K : K^p] = p^r` finite. Every\n    p-independent family of `L` has at most `r` members, and a finite p-basis of `K` that is\n    p-independent in `L` is a p-basis of `L`.\n\n  Route: (a) When `J` is killed by Frobenius, the `p`-th power of a lift to `S` of an element of `T`\n  does not depend on the lift. Put `g(Σ_e c_e^p x^e) = Σ_e ĉ_e^p·y^e`, with `ĉ_e` a lift of\n  `f(c_e)`: it is additive, as the coefficients `c_e` are, and multiplicative, since a product of\n  p-monomials is rewritten with the `x_i^p` and `y_i^p` is the `p`-th power of a lift of `f(x_i)`;\n  `σ∘g = f`, and a second such map agrees with `g` on the `p`-th powers, the `p`-th powers of two\n  lifts being equal, and on `x`. A nilpotent `J` is handled along the tower\n  `S/J^(p^(k+1)) → S/J^(p^k)`, whose kernels are killed by Frobenius, and a complete `J` by the limit\n  of that tower; power series are the case `J = (T_1, …, T_s)`. (b) Frobenius is an isomorphism\n  `L → L^p` carrying `K` onto `K^p`, so `[L^p : K^p] = [L : K]`, and the tower law for\n  `K^p ⊆ L^p ⊆ L` and `K^p ⊆ K ⊆ L` gives `[L : L^p]·[L : K] = [L : K]·[K : K^p]`. (c) A\n  p-independent `y_1, …, y_m` of `L` stays p-independent in `L′ = K(y)`, as `L′^p ⊆ L^p`; its `p^m`\n  p-monomials are independent over `L′^p`, and `m ≤ r` by (b). For `u ∈ L` and `L′ = K(u)`, the\n  `p^r` p-monomials of the p-basis are independent over `L′^p` and `[L′ : L′^p] = p^r` by (b), so\n  they span `L′`, and `u ∈ L^p(x)`.\n\n  **Checks.**\n\n  - *A value.* For `K = 𝔽_p(t)`, `x = (t)`, `S = K[ε]/(ε²)`, `σ` the reduction modulo `ε` and\n    `y = t + ε`, the lift of the identity is `c ↦ c + (dc/dt)·ε`: a ring map, `d/dt` being a\n    derivation, which fixes `K^p`, where `d/dt` vanishes, and sends `t` to `t + ε`.\n  - *The hypothesis on the kernel is needed in (a).* For `S = K × K`, `T = K`, `σ` the first\n    projection (kernel `J = 0 × K` with `J² = J`: not nilpotent, not killed by Frobenius, and `S` not\n    separated for it), `f` the identity and the lift `(t, 0)` of `t`, no `g` exists: its second\n    component would be a ring map of the field `K` killing `t ≠ 0`.\n  - *p-independence in `L` is needed in (c).* For `K = 𝔽_p(t)` and `L = K(t^(1/p))`,\n    `[L : L^p] = p = [K : K^p]`, as (b) says, but `t = (t^(1/p))^p` lies in `L^p`, so `(t)` is not\n    p-independent in `L` and not a p-basis of `L`; `(t^(1/p))` is one.\n\n  *Needs* of the added section: §0.23; Tau Ceti `TauCeti.IsPBasis`,\n  `TauCeti.IsPBasis.finrank_fieldRange_frobenius`; Mathlib `frobenius`, `Module.finrank_mul_finrank`,\n  `rank_mul_rank`, `IsAdicComplete`, `MvPowerSeries`. Used in 4.2, 4.3, 5.4 and 9.2. OAI26lib:\n  AR/FrameRatios.lean (the uniqueness of lifts into power series, in the proof of perturb)."
   }
  ]
 }
