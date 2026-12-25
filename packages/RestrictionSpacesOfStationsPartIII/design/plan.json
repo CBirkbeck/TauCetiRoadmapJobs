@@ -1,0 +1,1587 @@
+{
+ "roadmap": "RestrictionSpacesOfStationsPartIII",
+ "title": "Restriction spaces of stations, part III: consequences of the pages and the contracts of rebasing",
+ "parent": "RestrictionSpacesOfStations",
+ "summary": "Part III of the RestrictionSpacesOfStations family, serving the rank identity of RankAndOrderOfVanishing through RestrictionSpacesOfStationsPartVI, InterpolationAtRetainedPlaces and RestrictionToSynchronizedIntervals. Layer 0 states inertia at an embedding into C_p and the local differents for every number field; Layer 1 derives the consequences of the pages for arbitrary station plates (scalars and clearing, integrality and coherence at a prime, section maps, branch actions, evaluation below and above the critical width, flights, tolls and gap bills); Layer 2 states the contracts of rebasing field by field.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Ramification at an embedding into ℂ_p",
+   "targets": [
+    {
+     "id": "0.14",
+     "kind": "definition",
+     "name": "IsInertialAt",
+     "statement": "For a field K, a prime p and a ring map v : K → ℂ_p, an automorphism σ of K is inertial at v if |v(σx) − v(x)| < 1 for every x ∈ K with |v(x)| ≤ 1.",
+     "hypotheses": [
+      "K a field (a number field in every use)",
+      "p prime",
+      "v : K →+* ℂ_[p]"
+     ],
+     "locator": {
+      "source": "Mil20",
+      "where": "§7 'Ramification groups', the definition of G_0 (p. 130)"
+     },
+     "prerequisites": [
+      "mathlib:PadicComplex"
+     ],
+     "tests": [
+      {
+       "name": "conjugation-inertial-at-2",
+       "kind": "computation",
+       "statement": "For ℚ(i) and p = 2 complex conjugation is inertial at every v: x = a + bi with |v(x)| ≤ 1 has a, b ∈ ℤ_2 and |v(cx) − v(x)| = |2b| ≤ 1/2."
+      },
+      {
+       "name": "decomposition-not-inertia",
+       "kind": "non-example",
+       "statement": "At p = 3 in ℚ(i) conjugation preserves |v(·)| but c(i) − i = −2i has |v(−2i)| = 1: preserving the absolute value (the decomposition group) is a different condition."
+      }
+     ]
+    },
+    {
+     "id": "0.14.a",
+     "kind": "theorem",
+     "name": "inertialAt_iff_mem_inertia",
+     "statement": "For K Galois over ℚ, p prime and v : K → ℂ_p: (i) σ is inertial at v iff σ lies in the inertia group of 𝔭_v = {x ∈ O_K : |v(x)| < 1}; (ii) that group has order e_p; (iii) p ∤ disc K iff the identity is the only element of Gal(K/ℚ) inertial at v.",
+     "hypotheses": [
+      "K a number field, Galois over ℚ",
+      "p prime",
+      "v : K →+* ℂ_[p]"
+     ],
+     "locator": {
+      "source": "Mil20",
+      "where": "Theorem 7.58 (pp. 130–131), Proposition 8.10 and the diagram after it (pp. 139–140), Theorem 3.35 (p. 60); OAI26lib Place/Inertia.lean mem_padInertia, card_padInertia, unram_iff_inertia"
+     },
+     "prerequisites": [
+      "target:0.14",
+      "roadmap:IdelicReciprocityCountsAndCyclotomicClassGroups §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.6",
+      "mathlib:Ideal.inertia",
+      "mathlib:Ideal.mem_inertia",
+      "mathlib:Ideal.card_inertia_eq_ramificationIdxIn",
+      "mathlib:Ideal.ramificationIdxIn"
+     ],
+     "tests": [
+      {
+       "name": "qi-at-2-and-5",
+       "kind": "computation",
+       "statement": "ℚ(i): the inertia group at 2 has two elements = e_2 and 2 | disc = −4; at 5 only the identity is inertial and 5 ∤ 4."
+      },
+      {
+       "name": "galois-needed",
+       "kind": "non-example",
+       "statement": "ℚ(α), α³ = α + 1: disc −23, 23 ramifies, but Aut is trivial, so (iii) fails for a non-Galois field."
+      }
+     ]
+    },
+    {
+     "id": "0.14.b",
+     "kind": "theorem",
+     "name": "diffLog_nonneg_and_sum",
+     "statement": "For every number field K and prime p: diffLog(K, p) ≥ 0, diffLog(K, p) = 0 if p ∤ disc K, and R_K = Σ_(p∈s) diffLog(K, p) for every finite set s of primes containing every prime divisor of disc K.",
+     "hypotheses": [
+      "K a number field",
+      "s a finite set of primes containing the prime divisors of disc K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Place/API.lean diffLog_nonneg, Unram.diffLog_eq, cofinite_unram, rdLog_sum; Place/Product.lean rat_product_formula"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.6",
+      "roadmap:PressureLawsAndTaggedPackets Conventions",
+      "mathlib:NumberField.discr",
+      "mathlib:NumberField.discr_ne_zero",
+      "mathlib:Nat.prod_factorization_pow_eq_self",
+      "mathlib:padicValInt",
+      "mathlib:Real.log"
+     ],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "ℚ(i): diffLog(·, 2) = log 2 = R_K; ℚ(√−3): diffLog(·, 3) = (log 3)/2 = R_K; ℚ: all zero, R = 0."
+      },
+      {
+       "name": "missing-prime",
+       "kind": "non-example",
+       "statement": "For ℚ(i) and s = {3, 5} the sum is 0 ≠ log 2: s must contain the primes of the discriminant."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Consequences of the pages for arbitrary plates",
+   "targets": [
+    {
+     "id": "1.1.a",
+     "kind": "theorem",
+     "name": "scalar_laws",
+     "statement": "scalar is a ring map K → mat, central (scalar(x)·A = x·A = A·scalar(x)), Full for x ≠ 0, vert(scalar(x))·A = x·A = A·vert(scalar(x)) for branch families; OK(scalar(x)) iff x is integral; ht(scalar(x)) = home(x)/n; home(x) ≥ 0.",
+     "hypotheses": [
+      "z station parameters",
+      "x, y ∈ K",
+      "A ∈ mat or a branch family"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Scalar.lean scalar_one … scalar_commB, ok_scalar_iff, ht_scalar_eq, home_nonneg"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §1",
+      "roadmap:RestrictionSpacesOfStations §5",
+      "roadmap:RestrictionSpacesOfStations §7",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "tests": [
+      {
+       "name": "house-capped",
+       "kind": "degenerate",
+       "statement": "ht(scalar(1/2)) = log⁺(1/2)/n = 0 = home(1/2)/n in ℚ(i); the uncapped logarithm would give −(log 2)/n."
+      }
+     ]
+    },
+    {
+     "id": "1.1.b",
+     "kind": "theorem",
+     "name": "clear_at_price_add",
+     "statement": "Some integral b ≠ 0 clears a branch family A at priceB(A) + 1/n (OkB(bA), home(b)/n and htB(bA) at most that), a matrix A at price(A) + 1/n, and x ∈ K at price(scalar(x)) + 1/n.",
+     "hypotheses": [
+      "z station parameters"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Scalar.lean clearB, clear, clear_scalar"
+     },
+     "prerequisites": [
+      "target:1.1.b_prime"
+     ],
+     "tests": [
+      {
+       "name": "clearing-one-half",
+       "kind": "computation",
+       "statement": "ℚ(i), x = 1/2: price(scalar(1/2)) = (log 2)/n, attained by b = 2."
+      }
+     ]
+    },
+    {
+     "id": "1.1.b_prime",
+     "kind": "theorem",
+     "name": "clear_at_bound",
+     "statement": "For every r ∈ ℝˢ above priceB(A) (resp. price(A), price(scalar(x))) some integral b ≠ 0 has OkB(bA), home(b)/n ≤ r and htB(bA) ≤ r (resp. OK(bA), home(b)/n ≤ r, ht(bA) ≤ r; bx integral, home(b)/n ≤ r, home(bx)/n ≤ r).",
+     "hypotheses": [
+      "z station parameters",
+      "r ∈ ℝˢ strictly above the price"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Scalar.lean clearB (the case r = priceB(A) + 1/n)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "roadmap:RestrictionSpacesOfStations §2",
+      "roadmap:RestrictionSpacesOfStations §5",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.2.a",
+     "kind": "theorem",
+     "name": "okLocal_atPrime_iff",
+     "statement": "OkLocal(atPrime(p, A)) iff IntegralAt(p, A_σ) for all σ; OkLocal(vertical(p, A)) iff IntegralAt(p, A); OK gives IntegralAt, OkB gives OkLocal(atPrime); atPrime and vertical are ring maps; 1 is a two-sided unit on local families; vertical scalars are central.",
+     "hypotheses": [
+      "z station parameters",
+      "p an internal prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Permit.lean okLocal_atPrime, okLocal_vertical, OK.integralAt, OkB.okLocal, vertical_*, atPrime_*, one_mulL, mul_oneL, scalar_commL, powComm"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "roadmap:RestrictionSpacesOfStations §5",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.2.b",
+     "kind": "theorem",
+     "name": "coherent_vertical",
+     "statement": "vertical(p, A) is coherent.",
+     "hypotheses": [
+      "z station parameters"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Permit.lean coherent_vertical"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §10"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.2.c",
+     "kind": "theorem",
+     "name": "coherent_of_not_ram_of_inertiaCriterion",
+     "statement": "Given the inertia criterion (for every Galois number field, prime and embedding into ℂ_p, unramified iff only the identity is inertial), every local family at an internal prime p with not Ram(p) is coherent.",
+     "hypotheses": [
+      "z station parameters",
+      "the inertia criterion (the clause unram_iff of PlaceAPI)",
+      "not Ram(p)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Permit.lean coherent_unram (instance argument PlaceAPI)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §5",
+      "roadmap:RestrictionSpacesOfStationsPartII §10",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.2.c_prime",
+     "kind": "theorem",
+     "name": "coherent_of_not_ram",
+     "statement": "If not Ram(p), every local family at p is coherent.",
+     "hypotheses": [
+      "z station parameters",
+      "not Ram(p)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Permit.lean coherent_unram with Place/Complete.lean placeAPI"
+     },
+     "prerequisites": [
+      "target:0.14.a",
+      "target:1.2.c"
+     ],
+     "tests": [
+      {
+       "name": "ramified-incoherent",
+       "kind": "non-example",
+       "statement": "ℚ(i), p = 2: the family equal to 1 at the identity and 0 at conjugation is not coherent; at p = 5 it is."
+      }
+     ]
+    },
+    {
+     "id": "1.2.d",
+     "kind": "theorem",
+     "name": "diff_sum_rd",
+     "statement": "diff(p) ≥ 0 with diff(p) = 0 if not Ram(p); the hyperfinite sum of diff over the menu is rd; diff(p) ≤ rd; rd and diff(p) are moderate at u; Σ_(p in the menu) res diff(p) = res rd.",
+     "hypotheses": [
+      "z station parameters",
+      "p an internal prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Diff.lean diff_nonneg, diff_zero, sum_diff, diff_le, mod_rd, mod_diff, sum_res_diff"
+     },
+     "prerequisites": [
+      "target:0.14.b",
+      "roadmap:RestrictionSpacesOfStations §5",
+      "roadmap:RestrictionSpacesOfStations §7",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:PressureLawsAndTaggedPackets Conventions"
+     ],
+     "tests": [
+      {
+       "name": "qi-menu",
+       "kind": "computation",
+       "statement": "ℚ(i): Σ over the menu of diff = log 2 = rd."
+      }
+     ]
+    },
+    {
+     "id": "1.3.a",
+     "kind": "theorem",
+     "name": "vx_descends",
+     "statement": "Pass(x, y, A) makes track(A) descend from V(x) to V(y) with map vx(x, y, A); likewise vy₂(p, x, y, A).",
+     "hypotheses": [
+      "z plates with SectionPage",
+      "p in the menu"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Routing.lean vx_descent, vx_view, vy₂_descent, vy₂_view"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.3.b",
+     "kind": "theorem",
+     "name": "vx_laws",
+     "statement": "The five laws (identity, composition, sum, negation, zero) for vx, vy₂ and vy under Pass.",
+     "hypotheses": [
+      "z plates with SectionPage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Routing.lean vx_one … vx_zero, vy₂_one … vy₂_zero; Rect/Slice.lean vy_one … vy_zero"
+     },
+     "prerequisites": [
+      "target:1.3.a",
+      "target:1.3.d",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §4",
+      "roadmap:RestrictionSpacesOfStationsPartII §5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "tests": [
+      {
+       "name": "composite-order",
+       "kind": "characterisation",
+       "statement": "vx(x, y′, AA′) = vx(y, y′, A)∘vx(x, y, A′): A′ acts first."
+      }
+     ]
+    },
+    {
+     "id": "1.3.c",
+     "kind": "theorem",
+     "name": "v_mono",
+     "statement": "For widths x ≲_G y gives v(x) ≤ v(y), x ≈_G y gives v(x) = v(y); Pass(x, y, 1) makes vx(x, y, 1) injective.",
+     "hypotheses": [
+      "z plates with SectionPage",
+      "x, y widths"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Routing.lean v_mono, v_eq, vx_inc_inj"
+     },
+     "prerequisites": [
+      "target:1.3.a",
+      "roadmap:RestrictionSpacesOfStationsPartII §8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.3.d",
+     "kind": "theorem",
+     "name": "free_V₂_Vy",
+     "statement": "V₂(x, p) is free of bar 2B and mass unit·res x, Vy(x, p) of bar B and mass unit·res x; vy = crop(vy₂, B/2, B).",
+     "hypotheses": [
+      "z plates with SectionPage",
+      "x a width",
+      "p in the menu"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Slice.lean free_V₂_mass, free_Vy_mass, vy_crop"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §4",
+      "roadmap:RestrictionSpacesOfStationsPartII §5",
+      "roadmap:RestrictionSpacesOfStationsPartII §8"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.3.e",
+     "kind": "theorem",
+     "name": "vx_natMat_injective",
+     "statement": "m > 0 and x + logSize(m) ≲ y make vx(x, y, natMat(m)) injective; injectivity of vx passes to vy₂ and vy.",
+     "hypotheses": [
+      "z plates with SectionPage",
+      "x, y widths",
+      "p in the menu"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Slice.lean vx_nat_inj, vy₂_inj, vy_inj"
+     },
+     "prerequisites": [
+      "target:1.3.b",
+      "target:1.3.c",
+      "target:1.3.d",
+      "roadmap:RestrictionSpacesOfStations §18",
+      "roadmap:RestrictionSpacesOfStations §19",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "tests": [
+      {
+       "name": "m-equals-one",
+       "kind": "compatibility",
+       "statement": "At m = 1, logSize(1) = 0 and (e) is the injectivity clause of (c)."
+      }
+     ]
+    },
+    {
+     "id": "1.3.f",
+     "kind": "theorem",
+     "name": "vx_zone_map",
+     "statement": "For plain plates dim v(x) = unit·res x and vx(x, y, A) is the map of zone objects given by track(A); likewise vy₂ on reductions.",
+     "hypotheses": [
+      "z plates, plain, with SectionPage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Routing.lean dim_v_mass, vx_wire, vx_val, vy₂_wire, vy₂_val"
+     },
+     "prerequisites": [
+      "target:1.3.a",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.4.a",
+     "kind": "theorem",
+     "name": "ver_ring_laws",
+     "statement": "br(s, 0) = 0, br(s, −A) = −br(s, A) for CheapB A; ver(s, ·) is a ring map on Cheap matrices, bijective on Cheap Full ones, commuting with rad(s)(a) and with resX(s, t).",
+     "hypotheses": [
+      "z plates with ColdPage",
+      "s live, t ≤ s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vertical.lean br_zero, br_neg, ver_zero … ver_full, rad_ver, res_ver"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §7",
+      "roadmap:RestrictionSpacesOfStationsPartII §9"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.4.b",
+     "kind": "theorem",
+     "name": "br_scalar",
+     "statement": "For Cheap scalar(b): br(s, b·A) = ver(s, scalar b)∘br(s, A), ver(s, scalar b) commutes with br(s, A) and ver(s, A), and is bijective for b ≠ 0.",
+     "hypotheses": [
+      "z plates with ColdPage",
+      "s live",
+      "scalar(b) Cheap"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vertical.lean br_smul, ver_smul, br_scalar_comm, ver_scalar_comm, ver_scalar_bijective"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.4.a",
+      "roadmap:RestrictionSpacesOfStationsPartII §9"
+     ],
+     "tests": [
+      {
+       "name": "scalar-two",
+       "kind": "computation",
+       "statement": "scalar(2) has price ≤ (log 2)/n, so ver(s, scalar 2) is bijective."
+      }
+     ]
+    },
+    {
+     "id": "1.5.a",
+     "kind": "theorem",
+     "name": "ev_small_large",
+     "statement": "x ≲ μ_s gives ev(s, x) = vx(x, μ_s, 1); μ_s ≲ x gives ev(s, x)∘vx(μ_s, x, 1) = id, so ev(s, x) is surjective.",
+     "hypotheses": [
+      "z plates with ColdPage",
+      "s live",
+      "x a width"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Eval.lean ev_small, ev_large, ev_surj_large"
+     },
+     "prerequisites": [
+      "target:1.4.a",
+      "roadmap:RestrictionSpacesOfStationsPartII §1",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §9"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.5.b",
+     "kind": "theorem",
+     "name": "resX_laws",
+     "statement": "resX(s, t) = ev(t, μ_s), resX(s, s) = id, resX(t, t′)∘resX(s, t) = resX(s, t′), resX(s, t) surjective.",
+     "hypotheses": [
+      "z plates with ColdPage",
+      "t′ ≤ t ≤ s, s live"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Eval.lean res_eq, res_comp, res_surj"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §9"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.5.c",
+     "kind": "theorem",
+     "name": "ev_pair_rank",
+     "statement": "For apart live s, t and a width x, rank ⟨ev(s, x), ev(t, x)⟩ = unit·min(res x, res μ_s + res μ_t).",
+     "hypotheses": [
+      "z plates with ColdPage",
+      "s, t live and apart",
+      "x a width"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Eval.lean ev_pair_dim_mass"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "tests": [
+      {
+       "name": "apartness-needed",
+       "kind": "non-example",
+       "statement": "For t = s the rank is unit·min(res x, res μ_s), not unit·min(res x, 2 res μ_s)."
+      },
+      {
+       "name": "critical-width",
+       "kind": "computation",
+       "statement": "res μ_s = res μ_t = 1, res x = 3: rank 2·unit < dim V(x) = 3·unit, surjective, not injective."
+      }
+     ]
+    },
+    {
+     "id": "1.5.d",
+     "kind": "theorem",
+     "name": "dim_X_ev_inj",
+     "statement": "Under SectionPage dim X(s) = unit·res μ_s; under both pages x ≲ μ_s makes ev(s, x) injective.",
+     "hypotheses": [
+      "z plates",
+      "s live",
+      "x a width"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Eval.lean dim_X_mass, ev_inj_small"
+     },
+     "prerequisites": [
+      "target:1.3.c",
+      "target:1.5.a",
+      "roadmap:RestrictionSpacesOfStationsPartII §8"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.5.e",
+     "kind": "theorem",
+     "name": "ev_pi_inj_surj",
+     "statement": "For a G-small I and a legal family of pairwise apart live slots: Π_i ev(s_i, x) is injective if res x ≤ Σ_i res μ_(s_i) and surjective if Σ_i res μ_(s_i) ≤ res x.",
+     "hypotheses": [
+      "z plates with SectionPage and ColdPage",
+      "I G-small of the lowest universe",
+      "(s_i) legal, live, pairwise apart",
+      "x a width"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Eval.lean ev_pi_inj, ev_pi_surj"
+     },
+     "prerequisites": [
+      "target:1.5.d",
+      "roadmap:RestrictionSpacesOfStationsPartII §8",
+      "roadmap:RestrictionSpacesOfStationsPartII §9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "tests": [
+      {
+       "name": "one-slot",
+       "kind": "compatibility",
+       "statement": "For a one-point I, (e) is (g) read through res."
+      }
+     ]
+    },
+    {
+     "id": "1.5.f",
+     "kind": "theorem",
+     "name": "ev_pair_inj_surj",
+     "statement": "For apart s, t: x ≲_G μ_s + μ_t makes ⟨ev(s, x), ev(t, x)⟩ injective, μ_s + μ_t ≲_G x surjective.",
+     "hypotheses": [
+      "z plates with both pages",
+      "s, t live and apart",
+      "x a width"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Eval.lean ev_pair_inj, ev_pair_surj"
+     },
+     "prerequisites": [
+      "target:1.5.c",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.5.g",
+     "kind": "theorem",
+     "name": "ev_inj_surj",
+     "statement": "x ≲_G μ_s makes ev(s, x) injective; μ_s ≲_G x makes it surjective.",
+     "hypotheses": [
+      "z plates with both pages",
+      "s live",
+      "x a width"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Eval.lean ev_inj, ev_surj"
+     },
+     "prerequisites": [
+      "target:1.5.a",
+      "target:1.5.d",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.6.a",
+     "kind": "theorem",
+     "name": "fliesV_iff_integralAt",
+     "statement": "FliesV(s, p, m, m, A) iff IntegralAt(p, A); OK and p-powers fly; Sub is reflexive and composes with flights on both sides.",
+     "hypotheses": [
+      "z plates with FlightPage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Permit.lean fliesV, OK.flies, flies_pow, fliesV_iff, sub_refl, flies_to_sub, flies_from_sub, Sub.trans"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "target:1.2.b",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §10"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.6.b",
+     "kind": "theorem",
+     "name": "twist_flies",
+     "statement": "FliesV(s, p, twist(m, e), m, powMat(p, −e)); flights and Sub are preserved by twisting both modes.",
+     "hypotheses": [
+      "z plates with FlightPage",
+      "e ∈ ℤˢ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Permit.lean flies_twist_neg, twist_flies, Sub.twist"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §6",
+      "roadmap:RestrictionSpacesOfStationsPartII §10"
+     ],
+     "tests": [
+      {
+       "name": "twist-direction",
+       "kind": "non-example",
+       "statement": "powMat(p, −1) flies from twist(m, 1) to m but not from m to m, scalar(1/p) not being integral at p."
+      }
+     ]
+    },
+    {
+     "id": "1.6.c",
+     "kind": "theorem",
+     "name": "fliesB_ring",
+     "statement": "FliesB and FliesV are closed under sums, negatives and products (with composition of modes).",
+     "hypotheses": [
+      "z plates with FlightPage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Permit.lean fliesB_add, fliesB_mul, fliesB_neg, fliesV_add, fliesV_mul, fliesV_neg"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "roadmap:RestrictionSpacesOfStationsPartII §10"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.6.d",
+     "kind": "theorem",
+     "name": "toll_le",
+     "statement": "s.t ≤ ord(s)/n ≤ s.t + 1/n; fare(p, sepBill) ≤ 2(s.t + 1/n)(diff(p) + log p); s.t ≤ ratioBill/n ≤ s.t + 1/n; for p in the menu toll(s, p) ≲_G s.t·(2·diff(p) + 3·log p).",
+     "hypotheses": [
+      "z station parameters",
+      "s a slot",
+      "p an internal prime (in the menu for the last claim)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Gap.lean sepBill_le, ratioBill_load, toll, toll_le"
+     },
+     "prerequisites": [
+      "target:1.2.d",
+      "roadmap:RestrictionSpacesOfStations §5",
+      "roadmap:RestrictionSpacesOfStations §6",
+      "roadmap:RestrictionSpacesOfStations §7",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "tests": [
+      {
+       "name": "toll-value",
+       "kind": "computation",
+       "statement": "n = 10, s.t = 1/4, p = 2 in ℚ(i): toll ≈ 0.623832 ≤ 1.213008."
+      },
+      {
+       "name": "coefficients",
+       "kind": "non-example",
+       "statement": "With n·s.t integral the toll is 3·s.t·log 2 > s.t·(diff + log p) = 2·s.t·log 2."
+      }
+     ]
+    },
+    {
+     "id": "1.6.e",
+     "kind": "theorem",
+     "name": "gapBill_fare",
+     "statement": "gapBill = step(p, X) ≥ 0 with X ≤ fare(p, gapBill) ≤ max(X, 0) + log p/n; its load is d-moderate for live s, p in the menu and valid modes.",
+     "hypotheses": [
+      "z station parameters"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Gap.lean gapBill, gapBill_fare, mod_gapBill"
+     },
+     "prerequisites": [
+      "target:1.6.d",
+      "roadmap:RestrictionSpacesOfStations §5",
+      "roadmap:RestrictionSpacesOfStationsPartII §1",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §6"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.6.f",
+     "kind": "theorem",
+     "name": "sub_gapBill",
+     "statement": "toll + fare(shift m′) ≤ fare(shift m) gives Sub(s, p, m, m′); Sub(s, p, twist(m, gapBill(s, p, m, m′)), m′) for all modes.",
+     "hypotheses": [
+      "z plates with FlightPage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Gap.lean sub_toll, sub_gapBill"
+     },
+     "prerequisites": [
+      "target:1.6.a",
+      "target:1.6.b",
+      "target:1.6.e",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §6",
+      "roadmap:RestrictionSpacesOfStationsPartII §10"
+     ],
+     "tests": [
+      {
+       "name": "easy-pair",
+       "kind": "degenerate",
+       "statement": "If fare(shift m) ≥ toll + fare(shift m′), the gap bill is 0 and the second claim is the first."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The contracts of rebasing",
+   "targets": [
+    {
+     "id": "2.7.a",
+     "kind": "definition",
+     "name": "realGrid",
+     "statement": "The real and integer grids on coords × coords with transferred operations; gloss; κ-scoped = κ-guarded; M represents A when A is OK and M·coord_L(x) = coord_L(act(A)x) for all x.",
+     "hypotheses": [
+      "z station parameters with its kit"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Dense/Grid.lean realGrid, intGrid, Scoped, gloss, Represents"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §3",
+      "roadmap:RestrictionSpacesOfStations §4",
+      "roadmap:RestrictionSpacesOfStationsPartII §3",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.7"
+     ],
+     "tests": [
+      {
+       "name": "identity-scoped",
+       "kind": "characterisation",
+       "statement": "The identity matrix is κ-scoped exactly for κ ≥ 0."
+      }
+     ]
+    },
+    {
+     "id": "2.7.b",
+     "kind": "definition",
+     "name": "GridMotor",
+     "statement": "A legal strut from the integer grid to arrows w → w, unital, additive, multiplicative, equal to track(A) when M represents A.",
+     "hypotheses": [
+      "z a chassis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Dense/Grid.lean GridMotor"
+     },
+     "prerequisites": [
+      "target:2.7.a",
+      "roadmap:RestrictionSpacesOfStationsPartII §4",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4"
+     ],
+     "tests": [
+      {
+       "name": "strut-zero",
+       "kind": "degenerate",
+       "statement": "strut(0) = 0 from additivity."
+      }
+     ]
+    },
+    {
+     "id": "2.7.c",
+     "kind": "definition",
+     "name": "GridAction",
+     "statement": "A grid motor with strut(M)(den) ≤ den and strut(M)(v(x)) ≤ v(y) when gloss(M) is κ-scoped and x + κ/n ≲ y for widths x, y.",
+     "hypotheses": [
+      "z sheets"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Dense/Grid.lean GridAction"
+     },
+     "prerequisites": [
+      "target:2.7.b",
+      "roadmap:RestrictionSpacesOfStationsPartII §4"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "emitCols",
+     "statement": "emitCols(s, x, y, c) = copair(−copi_i(br(s, c_i)∘ev(s, x)), ev(s, y)); maskCols the preimage of U; bill the height of its zone; all legal.",
+     "hypotheses": [
+      "z plates",
+      "I G-small of the lowest universe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Dense/Bill.lean emitCols, maskCols, bill"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §4",
+      "roadmap:RestrictionSpacesOfStationsPartII §7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
+     ],
+     "tests": [
+      {
+       "name": "no-columns",
+       "kind": "degenerate",
+       "statement": "For I empty maskCols(⊥) is Π_∅ V(x) × ker ev(s, y)."
+      },
+      {
+       "name": "one-column",
+       "kind": "compatibility",
+       "statement": "For one column A the kernel of emitCols is the relation of MM(s, x, y, A)."
+      }
+     ]
+    },
+    {
+     "id": "2.9.a",
+     "kind": "definition",
+     "name": "Quota",
+     "statement": "Quota = [2^(Ejbits_14)]; quoteMesh = Slack_590000000; quotes are internal triples (slot, x, y); floor(c) = (c.y − μ)·ν.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Offer.lean Quota, quoteMesh, QuoteData, Quote, Quote.floor"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.9.b",
+     "kind": "definition",
+     "name": "Client",
+     "statement": "Clients, bought families, target, cashBound, carts, filled carts and replace, with the constants of the Conventions.",
+     "hypotheses": [
+      "z station parameters"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Offer.lean Client, Buys, target, cashBound, Cart, Filled, replace"
+     },
+     "prerequisites": [
+      "target:2.9.a",
+      "roadmap:RestrictionSpacesOfStationsPartII §1",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §13"
+     ],
+     "tests": [
+      {
+       "name": "clients-exist",
+       "kind": "degenerate",
+       "statement": "The slot with band (1, 2) and thickness 1 at c.x = c.y = floorWide is a client."
+      }
+     ]
+    },
+    {
+     "id": "2.9.c",
+     "kind": "definition",
+     "name": "Sale",
+     "statement": "costCart(c, f, U) = bill(c.s, c.x, c.y, f, hull of U); the raw sale costCart(c, f, ⊥) ≤ res(cashBound c)·unit for clients and filled carts; saturated carts.",
+     "hypotheses": [
+      "z plates, plain",
+      "Quota G-small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Offer.lean costCart, Sale, Saturated"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9.b",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.9.d",
+     "kind": "definition",
+     "name": "QuoteSheet",
+     "statement": "Quote sheets (J hyperfinite nonempty, ask, |J|ₕ ≤ Slack_580000000); quoted; nets within 1/quoteMesh preserving dyadic slots.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Offer.lean QuoteSheet, Quoted, Net"
+     },
+     "prerequisites": [
+      "target:2.9.b",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.9.e",
+     "kind": "theorem",
+     "name": "client_facts",
+     "statement": "For a client c: c.s live; roomy gives c.x, c.y wide; a family bought at c is OkB, has htB ≤ c.y, and is CheapB when c.y is wide.",
+     "hypotheses": [
+      "z station parameters",
+      "c a client"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Budget.lean Client.live, Client.wide, Buys.ok, Buys.ht, Buys.cheap"
+     },
+     "prerequisites": [
+      "target:2.9.b",
+      "roadmap:RestrictionSpacesOfStationsPartII §1",
+      "roadmap:RestrictionSpacesOfStationsPartII §2",
+      "roadmap:RestrictionSpacesOfStationsPartII §13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.4"
+     ],
+     "tests": [
+      {
+       "name": "empty-purchase",
+       "kind": "degenerate",
+       "statement": "A = 0 is bought at every quote, with htB(0) = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "definition",
+     "name": "Sync",
+     "statement": "restrict(U, x) = hull of U in V(x), mass(U) = dim restrict(U, 1); Sync(z, U) by the six clauses; RadixSync(g, W, U) adds dim U = res W·mass(U) and strut-stability.",
+     "hypotheses": [
+      "z plates, plain"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Sync.lean restrict, mass, Sync, RadixSync"
+     },
+     "prerequisites": [
+      "target:2.7.c",
+      "roadmap:RestrictionSpacesOfStationsPartII §4",
+      "roadmap:RestrictionSpacesOfStationsPartII §7",
+      "roadmap:RestrictionSpacesOfStationsPartII §19",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "tests": [
+      {
+       "name": "zero-cut",
+       "kind": "degenerate",
+       "statement": "⊥ satisfies clauses (2)–(6) with mass 0, and is synchronised iff height(⊥) = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.11.a",
+     "kind": "definition",
+     "name": "GoodCut",
+     "statement": "The eight clauses of a good cut (den ≤ U, height 0, track and strut stable, dimension, evaluation, branch actions, hot image dimension).",
+     "hypotheses": [
+      "z plates",
+      "g a grid action"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Result.lean GoodCut"
+     },
+     "prerequisites": [
+      "target:2.7.c",
+      "target:2.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §19"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.11.b",
+     "kind": "definition",
+     "name": "Total",
+     "statement": "The four clauses of totality (ey₂ at floorWide, pour at 0, lo surjective; |cost| ≤ unit·B²).",
+     "hypotheses": [
+      "z plates"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Result.lean Total"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §7"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.11.c",
+     "kind": "definition",
+     "name": "Bounded",
+     "statement": "Bounded(z, g, W, top): the six clauses, with dim top − dim den = unit·res W.",
+     "hypotheses": [
+      "z plates",
+      "g a grid action"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Result.lean Bounded"
+     },
+     "prerequisites": [
+      "target:2.7.c",
+      "roadmap:RestrictionSpacesOfStationsPartII §4"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.11.d",
+     "kind": "definition",
+     "name": "MeshSale",
+     "statement": "limit(c) = c.y·ν + K0·self; MeshSale(z, Ψ): for wide quotes of the sheet, val(height(MM)/unit) ≤ₐ at Slack_600000000 limit(c) for every bought A.",
+     "hypotheses": [
+      "z plates"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Result.lean limit, MeshSale"
+     },
+     "prerequisites": [
+      "target:2.9.b",
+      "target:2.9.d",
+      "roadmap:RestrictionSpacesOfStationsPartII §13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "tests": [
+      {
+       "name": "unit-zero",
+       "kind": "degenerate",
+       "statement": "For unit = 0 MeshSale holds for every sheet, limit(c) being positive."
+      }
+     ]
+    },
+    {
+     "id": "2.12.a",
+     "kind": "definition",
+     "name": "MeshParameters",
+     "statement": "10^9 ≤ K0 and bar moderate at SlackS_600000000.",
+     "hypotheses": [
+      "z station parameters"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean MeshParameters"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.12.b",
+     "kind": "definition",
+     "name": "Rooted",
+     "statement": "The class Rooted: Pages, PlusPage and the ten clauses (1)–(10).",
+     "hypotheses": [
+      "z plates, plain"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean Rooted"
+     },
+     "prerequisites": [
+      "target:2.12.a",
+      "target:2.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §16",
+      "roadmap:RestrictionSpacesOfStationsPartII §19",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "tests": [
+      {
+       "name": "clause-8-redundant",
+       "kind": "characterisation",
+       "statement": "(8) follows from (5): EjS_17 < EjS_54."
+      }
+     ]
+    },
+    {
+     "id": "2.12.c",
+     "kind": "definition",
+     "name": "Watered",
+     "statement": "Rooted, unit = res(Ej_12), val(rate) ≺ at Ej_12 1, and Sale(z).",
+     "hypotheses": [
+      "z plates, plain",
+      "Quota G-small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean Watered"
+     },
+     "prerequisites": [
+      "target:2.12.b",
+      "target:2.9.c",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "tests": [
+      {
+       "name": "unit-positive",
+       "kind": "computation",
+       "statement": "For rooted z, res(Ej_12) > 0."
+      }
+     ]
+    },
+    {
+     "id": "2.12.d",
+     "kind": "definition",
+     "name": "Span",
+     "statement": "Spans b = (U₀ ≤ U₁) of synchronised cuts; amount; g-stability; gain; paying; minting.",
+     "hypotheses": [
+      "z plates, plain"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean Span, Span.amount, Span.Grid, Span.gain, Span.Paid, Span.Mint"
+     },
+     "prerequisites": [
+      "target:2.10",
+      "target:2.9.c",
+      "target:2.9.d",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "tests": [
+      {
+       "name": "trivial-span",
+       "kind": "degenerate",
+       "statement": "b = (U, U) has amount 0 and gain 0 and mints nothing."
+      }
+     ]
+    },
+    {
+     "id": "2.12.e",
+     "kind": "definition",
+     "name": "Span.sheets",
+     "statement": "The rebased sheets of a span of rooted plates: settings with roomy = false and sharp = EjS_54, unit = amount(b), liner v′(x) = (U₁ ⊓ v(min(ledge, max(0, x)))) ⊔ U₀, den = U₀.",
+     "hypotheses": [
+      "z rooted",
+      "b a span"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean Span.sheets"
+     },
+     "prerequisites": [
+      "target:2.12.b",
+      "target:2.12.d",
+      "roadmap:RestrictionSpacesOfStationsPartII §4"
+     ],
+     "tests": [
+      {
+       "name": "liner-den",
+       "kind": "characterisation",
+       "statement": "v′(x) ≥ U₀ = den for every x, and v′ is constant outside [0, ledge]."
+      }
+     ]
+    },
+    {
+     "id": "2.12.f",
+     "kind": "theorem",
+     "name": "quota_small_of_rooted",
+     "statement": "For rooted z, Quota is G-small.",
+     "hypotheses": [
+      "z rooted"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean Rooted (G = EjS_17) with Rebase/Offer.lean Quota"
+     },
+     "prerequisites": [
+      "target:2.12.b",
+      "target:2.9.a",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.13.a",
+     "kind": "definition",
+     "name": "Rolling",
+     "statement": "A rolling family Φ for rooted z: printings, Pages and Total of the rebased plates of every span, and grid actions g_b with the strut of g for g-stable spans; trial(Φ, b).",
+     "hypotheses": [
+      "z rooted"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean Rolling, Rolling.trial"
+     },
+     "prerequisites": [
+      "target:2.12.e",
+      "target:2.11.b",
+      "roadmap:RestrictionSpacesOfStationsPartII §7",
+      "roadmap:RestrictionSpacesOfStationsPartII §16"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.13.b",
+     "kind": "definition",
+     "name": "Rolling.Sound",
+     "statement": "Soundness: the bounded, cuts and price clauses.",
+     "hypotheses": [
+      "z rooted"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean Rolling.Sound"
+     },
+     "prerequisites": [
+      "target:2.13.a",
+      "target:2.10",
+      "target:2.11.a",
+      "target:2.11.c",
+      "target:2.11.d",
+      "target:2.12.c",
+      "target:2.12.d"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.13.c",
+     "kind": "definition",
+     "name": "GainLaw",
+     "statement": "The gain law: 0 ≤ₐ at Ej_12 val gain(c, f) for every span, client and filled cart.",
+     "hypotheses": [
+      "z plates, plain",
+      "Quota G-small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean GainLaw"
+     },
+     "prerequisites": [
+      "target:2.12.d",
+      "target:2.9.b"
+     ],
+     "tests": [
+      {
+       "name": "gain-trivial-span",
+       "kind": "degenerate",
+       "statement": "At b = (U, U) the gain is 0."
+      }
+     ]
+    },
+    {
+     "id": "2.13.d",
+     "kind": "definition",
+     "name": "MeshLaw",
+     "statement": "The mesh law (1)–(6) for station parameters.",
+     "hypotheses": [
+      "z station parameters"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean MeshLaw"
+     },
+     "prerequisites": [
+      "target:2.9.b",
+      "target:2.9.d"
+     ],
+     "tests": [
+      {
+       "name": "clause-3",
+       "kind": "computation",
+       "statement": "cashBound − floor = μν + target/10^6, so (3) says μν ≤ 99·target/10^6."
+      }
+     ]
+    },
+    {
+     "id": "2.13.e",
+     "kind": "definition",
+     "name": "Upgrade",
+     "statement": "The upgrade: a net Ψ with MeshSale(z, Ψ) gives PricePage(z).",
+     "hypotheses": [
+      "z plates, plain"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Contract.lean Upgrade"
+     },
+     "prerequisites": [
+      "target:2.9.d",
+      "target:2.11.d",
+      "roadmap:RestrictionSpacesOfStationsPartII §13"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.13.f",
+     "kind": "theorem",
+     "name": "meshLaw_five_six",
+     "statement": "Every station parameters satisfy clauses (5) and (6) of the mesh law.",
+     "hypotheses": [
+      "z station parameters"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rebase/Budget.lean Client.wide, Buys.cheap"
+     },
+     "prerequisites": [
+      "target:2.9.e",
+      "target:2.13.d"
+     ],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1",
+    "§2",
+    "§3",
+    "§4",
+    "§5",
+    "§6",
+    "§7",
+    "§18",
+    "§19"
+   ],
+   "what": "row heights, clearing, guards, kits, station fields, internal primes, slots, station parameters, reductions (short references §n = section k.n)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1",
+    "§2",
+    "§3",
+    "§4",
+    "§5",
+    "§6",
+    "§7",
+    "§8",
+    "§9",
+    "§10",
+    "§13",
+    "§16",
+    "§19"
+   ],
+   "what": "widths, matrices at a station, coordinates, motors and sheets, crops, modes, printings, the pages, Pages, trials, plus slots and air (short references §n)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§4.9"
+   ],
+   "what": "internal types, transfer, internal finiteness, hyper arithmetic, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§2.6",
+    "§2.7",
+    "§4.10",
+    "§4.12",
+    "§5.14"
+   ],
+   "what": "orders of magnitude, scales, mid, residue field, small types, hyperfinite and residue sums, Slack and Ej"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.4",
+    "§2.7",
+    "§3.9",
+    "§3.10",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "length categories, zones, objects, maps, rank-nullity, products, copi, dimension of products"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "Conventions"
+   ],
+   "what": "R_K = log|d_K|/n_K"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "Conventions",
+    "§3.6"
+   ],
+   "what": "Unram, diffLog; Unram iff e_p = 1"
+  },
+  {
+   "roadmap": "IdelicReciprocityCountsAndCyclotomicClassGroups",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "the prime of an embedding into a p-adic normed field and its valuation ring"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartV",
+   "what": "1.2(a), 1.2(d), 1.6(d)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartVI",
+   "what": "1.3(a), 1.3(d), 1.5(a), 1.5(d)"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "what": "1.2(d), 1.6(d), 2.7, 2.9"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "what": "2.7–2.9, 2.12"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIV",
+   "what": "2.7–2.9"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "what": "2.10, 2.12"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "2.7, 2.9–2.11"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+   "what": "1.2, 0.14(a), 2.7, 2.12, 2.13"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+   "what": "1.3(c), 2.7, 2.10"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIV",
+   "what": "1.1, 1.3–1.5, 2.7–2.10"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartV",
+   "what": "1.5, 2.10, 2.12"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVI",
+   "what": "1.2–1.4, 1.6, 2.10, 2.12"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVII",
+   "what": "1.1, 1.4–1.6, 2.7–2.13; proves the contracts of 2.12–2.13"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "1.3–1.6, 2.7–2.13"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddings",
+   "what": "0.14(a)(iii), 0.14(b), 1.2(c)"
+  }
+ ],
+ "gaps": []
+}
