@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SmallSectionsOnAmbientAbelianVarietiesPartIV"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaAV/Seed: Sec, SecBasic, SecLine, SecHeight, SecPower, SecDim, SecCI, SecRound, SecCRT, Trace, SpanAPI, SpanPlain, Volume/{API, Setup, Factor, DetEstimate, Bound, Avoid, Probe, Arith, Height, Cost, Theory}; ShaAV/Twist/{Action, Basic, Field, AV}; ShaAV/Torus/Division; ShaFiniteness/Adelic/Sections; RankCircuits/Place/Complete. Each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Seed/Volume/Theory.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Seed/Volume/Theory.lean"
+fetched_at = "2026-12-25T15:43:55Z"
+sha256 = "6ff1f6f679f9d12f2c57f98fe64612476c9c54689960c3cc16e743dc9c25e31a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0 (the repository head on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by Seed/Volume/Theory.lean; 29 other files read at the same commit. Cited by file and declaration, never by line. Same key as the family's other manifests."
+cited_for = ["Conventions", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§2.2 (pp. 20–22: Definition 2.7 p. 20; Definition 2.8 and (2.2) p. 21; Definitions 2.9 and 2.10 and the mean height bound p. 22); Lemma 2.13 (p. 28) and its proof (pp. 29–31); §2.6 (p. 33) with Definition 2.15 and Lemma 2.16 (p. 34); §2.7 (pp. 35–36)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T15:44:55Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 21, 35 read). Comparison only (filed §19). Same key and checksum as the family's other manifests."
+cited_for = ["19"]
