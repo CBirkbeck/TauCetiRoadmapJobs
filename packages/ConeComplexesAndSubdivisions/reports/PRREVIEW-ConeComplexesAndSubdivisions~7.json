@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConeComplexesAndSubdivisions~7",
+  "head": "11dfe3440e6791a55b7b04c786f69e3ff82d29cf",
+  "pr": 9040,
+  "folder": "ConeComplexesAndSubdivisions",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since d2650db; checked: the folder is unchanged; the previous report had no finding and its four format notes still hold; the pull request's title and description read against the folder's change (one added section, 2.5) and the head, giving two small corrections; the consumer's changed Summary and its citations of this roadmap; one adversarial row recomputed for 2.5; dependency check (0 problems), section check (0 findings), supplier gaps 0, all automatic checks passed; Suggested.lean elaborates with sorry the only warning.",
+  "text": "2a71337f6c1454e3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "11dfe3440e6791a55b7b04c786f69e3ff82d29cf",
+   "head": "11dfe3440e6791a55b7b04c786f69e3ff82d29cf",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "21adb9c93eef93cd",
+   "to": "2a71337f6c1454e3"
+  }
+ }
+}
