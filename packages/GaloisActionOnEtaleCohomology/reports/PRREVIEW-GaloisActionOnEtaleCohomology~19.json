@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisActionOnEtaleCohomology~19",
+  "head": "7eb372a633d6e33a6e278fa0b509cf0ff32ff17c",
+  "pr": 8864,
+  "folder": "GaloisActionOnEtaleCohomology",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 38 changed lines since 9b8bfb4, all the supplier addition §2.7 (Frobenius fibre sequence over a finite field; rational descent of Picard groups). Checked: statements (a) and (b) and their four Checks computed on Spec F_q, Spec F_{q^2}, mu_m, Z, the pointless real conic and the real circle; supplier citations SchemeAndStackFoundations §§2.5, 2.11, 3.6 resolved at this head; route inputs located in the pinned Tau Ceti (galoisGroupEquivZHat, zHat.h1AddEquivCoinvariants, cd(Zhat)=1, torsion of continuous cohomology); duplication by object on main and open heads (none); placement and numbering of §2.7; record against the merge base (nothing removed). Automatic checks all passed; dependency check 0 problems; section check 0 findings against the merge base; Suggested.lean unchanged, elaborates with one sorry warning. The seeded sample falls in untouched text and was not rechecked. Remarks: C01 unneeded §3.6 edge on the Needs line, C02 uncited Tau Ceti route inputs, C03 Layer 2 Dependencies and contracts not updated, N01 milneLEC §14 locator for (a); one question on the derived composite form.",
+  "text": "f6179a53fbb22a4d",
+  "supplier_gaps": "add"
+ }
+}
