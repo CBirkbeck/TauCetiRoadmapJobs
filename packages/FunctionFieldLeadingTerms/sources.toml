@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FunctionFieldLeadingTerms"
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "page"
+locator = "§1.2 and Theorem 1.2 (p. 2); Definition 13.5 (p. 64); Lemma 13.12 with its proof (p. 70)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T20:02:57Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); cited by printed theorem numbers and printed page numbers (the running heads); the filing's 'MS l.n' line numbers are not printed in the PDF and are not cited; same key as the family's other manifests"
+cited_for = ["5", "Provenance"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: LFunctions/{Defs, Ghost, Det, Lead, Padic, Descend, Special}.lean; CompactSupportCohomology/{ZTrace, Obs, CellTrace, Bounds, Bridge}.lean; IntegralCellularCohomology/{FixEquiv, Lattice, ShLattice, Moment, Square, Kummer, Fiber, Rational, Compact, Twist}.lean; LeadingCoefficient/{DetSquare, Tests, TwistTheory}.lean; SelmerComplexes/{FrameOps, Wide}.lean; Assembly/BirchSwinnertonDyer.lean (closed terms GmRational, GmSign, CellTheory, TwistTheory, BridgeTheory, BoundsTheory, FFPoly.Available); and lean/OAI/LinearAlgebra/DeterminantDerivative.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Rational.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Rational.lean"
+fetched_at = "2026-12-25T20:03:38Z"
+sha256 = "1a3f65cd9c9b66e99d288de27b7595749c9844d322eaca6fb2b919db306f0a88"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by IntegralCellularCohomology/Rational.lean; the other 28 files named in the locator were read at the same commit through the sources service, and every declaration locator of the filing was checked there. Same key as the family's other manifests."
+cited_for = ["1", "2", "3", "4", "5"]
