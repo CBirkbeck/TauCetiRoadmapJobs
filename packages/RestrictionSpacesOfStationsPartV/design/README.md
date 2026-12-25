@@ -102,7 +102,7 @@ Let δ > 0 and pt(z) = e^(zδ) for z ∈ ℤ, the points of a geometric mesh of 
 
 In particular log(β/α) − δ·#S(α, β) ∈ [0, 2δ] (f = log, e = δ), and (1/α − 1/β) − Σ_(z ∈ S(α, β)) (1/pt(z) − 1/pt(z + 1)) ∈ [0, 2(e^δ − 1)/α] (f(x) = −1/x, e = (e^δ − 1)/α).
 
-Route (T1). Let z_α be the least z with pt(z) > α and z_β the greatest z with pt(z) < β; pt(z_α − 1) ≤ α and β ≤ pt(z_β + 1), so z_β ≥ z_α − 1. If z_β ≥ z_α, S(α, β) = {z_α, …, z_β − 1}, the sum telescopes to f(pt(z_β)) − f(pt(z_α)) (Mathlib `Finset.sum_range_sub`, after shifting the index by z_α), and the difference is (f(pt(z_α)) − f(α)) + (f(β) − f(pt(z_β))); each term is ≥ 0 by monotonicity and at most an increment f(pt(z + 1)) − f(pt(z)) with pt(z + 1) ≥ α (z = z_α − 1 and z = z_β), so at most e. If z_β = z_α − 1, the sum is empty and f(β) − f(α) ≤ f(pt(z_α)) − f(pt(z_α − 1)) ≤ e. For f(x) = −1/x: 1/pt(z) − 1/pt(z + 1) = (e^δ − 1)/pt(z + 1) ≤ (e^δ − 1)/α when pt(z + 1) ≥ α.
+Route (T1). Let z_α be the least z with pt(z) > α and z_β the greatest z with pt(z) < β; pt(z_α − 1) ≤ α ≤ β ≤ pt(z_β + 1), so z_β ≥ z_α − 2, with equality exactly when α = β is a mesh point. If z_β ≥ z_α, S(α, β) = {z_α, …, z_β − 1}, the sum telescopes to f(pt(z_β)) − f(pt(z_α)) (Mathlib `Finset.sum_range_sub`, after shifting the index by z_α), and the difference is (f(pt(z_α)) − f(α)) + (f(β) − f(pt(z_β))); each term is ≥ 0 by monotonicity and at most an increment f(pt(z + 1)) − f(pt(z)) with pt(z + 1) ≥ α (z = z_α − 1 and z = z_β), so at most e. If z_β < z_α, the sum is empty, and pt(z_α − 1) ≤ α ≤ β ≤ pt(z_β + 1) ≤ pt(z_α) gives 0 ≤ f(β) − f(α) ≤ f(pt(z_α)) − f(pt(z_α − 1)) ≤ e, the increment at z = z_α − 1 being nonnegative, so that e ≥ 0 and e ≤ 2e. For f(x) = −1/x: 1/pt(z) − 1/pt(z + 1) = (e^δ − 1)/pt(z + 1) ≤ (e^δ − 1)/α when pt(z + 1) ≥ α.
 
 *Needs:* Mathlib `Real.exp`, `Real.log`, `Finset.sum_range_sub`.
 
@@ -114,6 +114,7 @@ Locators: OAI26lib R/Probe/Clip.lean (cutpoints, telescopes, clip, clip_ell, cli
 
 - *A computed band.* δ = (log 2)/10 ≈ 0.069315 (the mesh of 1.1 for p = 2 and N = 10) and (α, β) = (1.05, 1.9): the points 2^(z/10) inside are z = 1, …, 9, so S = {1, …, 8}, and log(1.9/1.05) − 8δ ≈ 0.593064 − 0.554518 = 0.038546 ∈ [0, 0.138629]; for −1/x the difference is ≈ 0.426065 − 0.397146 = 0.028919 ≤ 2(2^(1/10) − 1)/1.05 ≈ 0.136711.
 - *Monotonicity is needed.* For f = −log the difference is −(log(β/α) − δ·#S) ≈ −0.038546 < 0 at the same band.
+- *Both ends at one mesh point.* For the same δ and α = β = pt(3) = 2^(3/10) ≈ 1.231144, the extreme indices are z_α = 4 and z_β = 2, two apart, so the case z_β < z_α of the route applies: S is empty and the difference is 0. For α = β = 1.3, not a mesh point, z_α = 4 and z_β = 3, as pt(3) < 1.3 < pt(4) = 2^(2/5) ≈ 1.319508.
 
 ### Examples
 
@@ -310,7 +311,7 @@ X and Y are *linked*, X ⇄ Y, if [Y_c : X_c ∩ Y_c] and [X_c : X_c ∩ Y_c] ar
 (i) tab(req(X, Y)) = vol(X, Y).
 
 Route (T1).
-- (a)–(c), (e): at the atlas, vol is the weighted length of 0.22 over the chips, with M_c = (F_c)^I and w_c = (1/a_i − 1/b_i)·μ_c/([k:ℚ]·area·log q_c) ≥ 0; then 0.22(a)–(d), transferred. Legality: vol is the ★ of an expression in the atlas (HyperfiniteLengthCategories §4.10).
+- (a)–(c), (e): at the atlas, vol is the weighted length of 0.22 over the chips, with M_c = (F_c)^I and w_c = (1/a_i − 1/b_i)·μ_c/([k:ℚ]·area·log q_c) ≥ 0; then 0.22(a)–(d), transferred. At each chip the terms of (a)–(c) are the laws of lengths of RestrictionSpacesOfStationsPartIV §1.1(a) and (c), of which 0.22 is the weighted sum. Legality: vol is the ★ of an expression in the atlas (HyperfiniteLengthCategories §4.10).
 - (d) [O_c : C(j, d)] = q_c^(j·d·[k:ℚ]) is finite (RestrictionSpacesOfStationsPartIV §2.9(b)), hence so is its power for the lanes of the finite I; and [Y : X] ≤ [X ⊔ O^I : X] = [O^I : X ∩ O^I] ≤ [O^I : Fl] chipwise. Then (c) and (b): vol(X, Y) = vol(X, X ⊔ Y) ≤ vol(X ⊓ O^I, O^I) ≤ vol(Fl, O^I).
 - (f) len(C(K_p, 8·beat(c))^I, O_c^I) = #I·K_p·8·beat(c)·[k:ℚ]·μ_c (RestrictionSpacesOfStationsPartIV §§1.1(c) and 2.9(b)); divided by freq_c·[k:ℚ]·#L·n² this is multiple(I)·(K_p/n)·(8·beat(c)·tick_c/(freq_c·n)).
 - (g) 1.4(a) and (b): ∫density ≈ ∫a = mass·a, and (mass − log p)·a is tiny.
@@ -325,7 +326,7 @@ Locators: OAI26lib R/Engine/Mass.lean (Atlas.len, density, vol, multiple, multip
 
 **Checks.**
 
-- *Linking is needed in (a).* At a chip with K = ℚ and I a point, 0 ≤ C(1, 1) ≤ O: vol(0, C(1, 1)) = 0 (infinite index), vol(C(1, 1), O) is (1/a_i − 1/b_i)·μ/area > 0 (index q), and vol(0, O) = 0.
+- *Linking is needed in (a).* At a chip c = (v, i) and I a point, 0 ≤ C(1, 1) ≤ O: vol(0, C(1, 1)) = 0 (infinite index), vol(C(1, 1), O) is (1/a_i − 1/b_i)·μ_c/area > 0 (index q_c^[k:ℚ], so length [k:ℚ]·μ_c, RestrictionSpacesOfStationsPartIV §2.9(b), and the factor [k:ℚ] cancels), and vol(0, O) = 0.
 - *The floor on the lanes and on the twin.* multiple(L) = 1, so vol(Fl, O^L) ≈ 2·bar³; on the twin of 2.9(d), multiple = 2 and vol ≈ 4·bar³.
 - *The density of the floor.* By (f) and 1.5(c), density(Fl, O^I)(c) ≈ multiple(I)·(bar²/log p)·2·bar, the same at every chip: the floor is chosen so that its density does not depend on the chip.
 
@@ -365,7 +366,7 @@ Locators: OAI26lib R/Engine/Rod.lean (Rod, hit, pull, send, comp, id, zero, add,
 
 **Checks.**
 
-- *The volume clause on a computed pair.* At one chip c = (v, i) with K = ℚ and I a point, let r = time(1) (multiplication by U) and take a cabin (j, 1) of P_c, X_c = lat(X_j) and Y_c = U²·lat(X_j). Then r^*(Y)_c = U·lat(X_j) = r_*(X)_c, and the terms of c in both sides of (b) are (1/a_i − 1/b_i)·μ_c/area, the length μ_c of a pair of index q_c: [lat(X_j) : U·lat(X_j)] = q_c, U acting on lat(X_j) with step μ_c (Conventions), and [U·lat(X_j) : U²·lat(X_j)] = q_c, multiplication by U being injective. With O in place of lat(X_j) both terms are 0: [O : U·O] is infinite, as U·O ⊆ C(k, 1) and [O : C(k, 1)] = q_c^k for every k (RestrictionSpacesOfStationsPartIV §2.9(b)).
+- *The volume clause on a computed pair.* At one chip c = (v, i) and I a point, let r = time(1) (multiplication by U) and take a cabin (j, 1) of P_c, X_c = lat(X_j) and Y_c = U²·lat(X_j). Then r^*(Y)_c = U·lat(X_j) = r_*(X)_c, and the terms of c in both sides of (b) are (1/a_i − 1/b_i)·[k:ℚ]·μ_c/([k:ℚ]·area) = (1/a_i − 1/b_i)·μ_c/area, [k:ℚ]·μ_c being the length of a pair of index q_c^[k:ℚ]: [lat(X_j) : U·lat(X_j)] = q_c^[k:ℚ], U acting on lat(X_j) with step [k:ℚ]·μ_c (RestrictionSpacesOfStationsPartIV §4.16(d); μ_c for K = ℚ, Conventions), and [U·lat(X_j) : U²·lat(X_j)] is the same index, multiplication by U being injective. With O in place of lat(X_j) both terms are 0: [O : U·O] is infinite, as U·O ⊆ C(e, 1) and [O : C(e, 1)] = q_c^(e·[k:ℚ]) for every natural e (RestrictionSpacesOfStationsPartIV §2.9(b)).
 - *Images need not commute with meets.* For I = {1, 2}, J a point and the rod r(x₁, x₂) = x₁ + x₂, the lands X = O × 0 and X′ = 0 × O have X ⊓ X′ = 0, so r_*(X ⊓ X′) = 0, while r_*(X) ⊓ r_*(X′) = O: (b) states the join for r_* and the meet for r^*, the two laws that hold for every rod.
 
 ### 2.8 Winds: gusts, ballasts, strokes, jibs and nibs
@@ -431,7 +432,7 @@ Locators: OAI26lib R/Deck/Planes.lean (crates_formula, sea_formula, send_apply, 
 
 ### Examples
 
-Multiplication by U at one chip over ℚ and its volume law; the walls and the raise at a chip; the bows of the bands (1.05, 1.9) and (1.9, 3.8), which overlap.
+Multiplication by U at one chip and its volume law; the walls and the raise at a chip; the bows of the bands (1.05, 1.9) and (1.9, 3.8), which overlap.
 
 ### Dependencies
 
@@ -518,7 +519,7 @@ Locators: OAI26lib R/Dock/Totals.lean (gap_lanes, link_room, link_berth, link_gu
 
 **Checks.**
 
-- *The sign of Δ.* For k = ℚ, a lit chip and m = 1, gap(U·lat(X_j), lat(X_j)) = μ_c (Conventions), so Δ(U·plain(s), plain(s))(c) = μ_c·#L/(b_i·#L·n²) = height_c(1)·runs(1) > 0, while Δ(plain(s), U·plain(s))(c) is its negative: the smaller land comes first.
+- *The sign of Δ.* At a lit chip with m = 1, gap(U·lat(X_j), lat(X_j)) = [k:ℚ]·μ_c (RestrictionSpacesOfStationsPartIV §4.16(d); μ_c for K = ℚ, Conventions), so Δ(U·plain(s), plain(s))(c) = [k:ℚ]·μ_c·#L/(b_i·[k:ℚ]·#L·n²) = height_c(1)·runs(1) > 0, while Δ(plain(s), U·plain(s))(c) is its negative: the smaller land comes first.
 - *The altitude at a computed band.* At p = 2 and N = 10 the band (3, 3.8) lights the cells 6, 7, 8 at lap 1, and ∫alt = (1/2)·(1/a_6 − 1/b_8) ≈ 0.061934, against 1/3 − 1/3.8 ≈ 0.070175: the difference 0.008242 lies in [0, 2·err/3 ≈ 0.047849].
 - *A unit-free check of the three volumes.* For a band (a, b) and thickness t the three limits are h·t·log(b/a), fare·t·(1/a − 1/b) and (diff/2)·t²·(1/a − 1/b), the integrals of h·t, fare·t/x and (diff/2)·t²/x against dx/x over (a, b): the altitude 1/pitch plays the part of 1/x.
 
@@ -741,7 +742,7 @@ Route (T1).
 - (e) [lat ∩ lat′ : lock] = [lat′ : p^m·lat′] at lit chips (the fourth clause of RestrictionSpacesOfStationsPartIV §5.18(c), m the order of the room of s), and both lengths are 0 at unlit chips. Then vol(p^(m_s(n))·plain(t), plain(t)) = debt(p^(m_s(n))·plain(t), plain(t)) ≈ fare(p, m_s(n))·ν_t by 3.12(c) at t (load(m_s(n)) = runs(m_s(n)) ≈ s.t is moderate), and fare(p, m_s(n)) = ask(p, s) ≈ s.t·log p with ν_t moderate (F5).
 - (f) With "small" as in the route of 3.14(f), s and t being live. O^L ≤ joint(s, t) (4.17(b)), and (b) with g = K_p and rhythm(8): at lit chips, with heights ≤ 2·bar + 8/n², pitch_t < t.b and 8·t.b/n² ≤ 1, height·pitch_t + ask(p, s) + ask(p, t) ≤ 2·bar·t.b + (s.t + t.t)·log p + 2 ≤ bar·(2·t.b + (s.t + t.t)·log p + 2) < bar² ≤ fare(p, K_p); so Fl ≤ U^(8)·joint(s, t) ≤ U^(i)·joint(s, t). (c) with rhythm(1): ask(p, s) + ask(p, t) ≤ (s.t + t.t)·log p + 1 ≤ bar·t.a/4 ≤ height·pitch_t, as 4·((s.t + t.t)·log p + 1)/t.a is small and pitch_t > t.a. Then U^(1)·freejoint(s, t) ≤ U^(1)·joint(s, t) ⊔ polaris(s, t)_*(U^(1)·plain(s)) ≤ joint(s, t) ⊔ polaris(s, t)_*(slit(s, t)) ≤ joint(s, t) (2.8(a), 4.18), and U^(2)·freejoint(s, t) ≤ U^(1)·freejoint(s, t) ≤ joint(s, t) ≤ U^(2)·joint(s, t) ⊔ O^L (4.17(c)). Last clause: h = (x − (s.t + t.t)·log p)/t.b is moderate with res h > 0 (t.b is moderate, so 1/t.b is not tiny), and h·t.b ≈ y = fare(p, j) − (ask(p, s) + ask(p, t)) (Digits, 3.14(a)); 1.5(e) at y/t.b gives d playing res h with height ≤ y/t.b at every chip, so height·pitch_t ≤ y at lit chips: (b), with a = res h.
 
-*Needs:* 1.1; 1.5; 2.8; 2.9; 3.10; 3.12; 3.14; 4.17; 4.18; PressureLawsAndTaggedPacketsPartIII §3.7; RestrictionSpacesOfStationsPartII 1.1; RestrictionSpacesOfStationsPartII 1.2; RestrictionSpacesOfStationsPartII 2.7; RestrictionSpacesOfStationsPartIV 1.3; RestrictionSpacesOfStationsPartIV 5.18; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 2.6.
+*Needs:* 1.1; 1.5; 2.8; 2.9; 3.10; 3.12; 3.13; 3.14; 4.17; 4.18; PressureLawsAndTaggedPacketsPartIII §3.7; RestrictionSpacesOfStationsPartII 1.1; RestrictionSpacesOfStationsPartII 1.2; RestrictionSpacesOfStationsPartII 2.7; RestrictionSpacesOfStationsPartIV 1.3; RestrictionSpacesOfStationsPartIV 5.18; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 2.6.
 
 Locators: OAI26lib R/Lens/Rule.lean (Lit.score_cross, off_joint, joint_vs, slits_u, slit_u, slit_layer), R/Lens/Columns.lean (slab_count, fare_add_nat, sub_le_fare_nat, slit_high_above, slit_high_below), R/Lens/Measure.lean (LensMatch.len, vol_joint_exact, vol_joint), R/Lens/Depth.lean (joint_sea, joint_extra, stroke_slits, stroke_free, stroke_roof).
 
@@ -777,7 +778,7 @@ The lens match of the bands (1.05, 1.9) and (2.1, 3.8) at p = 2; the focus that 
 
 ### Dependencies
 
-4.17 needs 1.3, 2.8, 3.10, RestrictionSpacesOfStationsPartII 2.7, RestrictionSpacesOfStationsPartIV 2.6, RestrictionSpacesOfStationsPartIV 2.7, RestrictionSpacesOfStationsPartIV 2.8 and RestrictionSpacesOfStationsPartIV 5.18. 4.18 needs 2.7, 2.8, 3.10, 4.17, RestrictionSpacesOfStationsPartIV 2.7, RestrictionSpacesOfStationsPartIV 2.8 and RestrictionSpacesOfStationsPartIV 5.18. 4.19 needs 1.1, 1.5, 2.8, 2.9, 3.10, 3.12, 3.14, 4.17, 4.18, PressureLawsAndTaggedPacketsPartIII §3.7, RestrictionSpacesOfStationsPartII 1.1, RestrictionSpacesOfStationsPartII 1.2, RestrictionSpacesOfStationsPartII 2.7, RestrictionSpacesOfStationsPartIV 1.3, RestrictionSpacesOfStationsPartIV 5.18, HyperfiniteLengthCategoriesPartII 1.1 and HyperfiniteLengthCategoriesPartII 2.6. 4.20 needs 3.10, 3.16, PressureLawsAndTaggedPacketsPartIII §3.7, RestrictionSpacesOfStationsPartII 1.6, RestrictionSpacesOfStationsPartII 4.18 and RestrictionSpacesOfStationsPartIV 5.21.
+4.17 needs 1.3, 2.8, 3.10, RestrictionSpacesOfStationsPartII 2.7, RestrictionSpacesOfStationsPartIV 2.6, RestrictionSpacesOfStationsPartIV 2.7, RestrictionSpacesOfStationsPartIV 2.8 and RestrictionSpacesOfStationsPartIV 5.18. 4.18 needs 2.7, 2.8, 3.10, 4.17, RestrictionSpacesOfStationsPartIV 2.7, RestrictionSpacesOfStationsPartIV 2.8 and RestrictionSpacesOfStationsPartIV 5.18. 4.19 needs 1.1, 1.5, 2.8, 2.9, 3.10, 3.12, 3.13, 3.14, 4.17, 4.18, PressureLawsAndTaggedPacketsPartIII §3.7, RestrictionSpacesOfStationsPartII 1.1, RestrictionSpacesOfStationsPartII 1.2, RestrictionSpacesOfStationsPartII 2.7, RestrictionSpacesOfStationsPartIV 1.3, RestrictionSpacesOfStationsPartIV 5.18, HyperfiniteLengthCategoriesPartII 1.1 and HyperfiniteLengthCategoriesPartII 2.6. 4.20 needs 3.10, 3.16, PressureLawsAndTaggedPacketsPartIII §3.7, RestrictionSpacesOfStationsPartII 1.6, RestrictionSpacesOfStationsPartII 4.18 and RestrictionSpacesOfStationsPartIV 5.21.
 
 ## Downstream consumers
 

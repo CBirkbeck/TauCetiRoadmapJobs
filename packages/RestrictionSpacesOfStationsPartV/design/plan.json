@@ -102,6 +102,11 @@
        "name": "monotonicity needed",
        "kind": "non-example",
        "statement": "f = −log gives ≈ −0.038546 < 0"
+      },
+      {
+       "name": "both ends at a mesh point",
+       "kind": "computation",
+       "statement": "α = β = pt(3) = 2^(3/10): z_α = 4, z_β = 2 = z_α − 2, S empty, difference 0; α = β = 1.3: z_α = 4, z_β = 3"
       }
      ]
     }
@@ -402,7 +407,7 @@
       {
        "name": "volume of U",
        "kind": "computation",
-       "statement": "r = time(1), cabin (j, 1) over ℚ, X = lat(X_j), Y = U²·lat(X_j): both sides have index q_c; with X = O both are 0, [O : U·O] being infinite"
+       "statement": "r = time(1), cabin (j, 1), X = lat(X_j), Y = U²·lat(X_j): both sides have index q_c^[k:ℚ], term (1/a_i − 1/b_i)·μ_c/area; with X = O both are 0, [O : U·O] being infinite"
       },
       {
        "name": "images and meets",
@@ -603,7 +608,7 @@
       {
        "name": "sign of Δ",
        "kind": "computation",
-       "statement": "K = ℚ, m = 1: Δ(U plain, plain) = height(1)·runs(1) > 0"
+       "statement": "m = 1 at a lit chip: gap [k:ℚ]·μ_c, Δ(U plain, plain) = height(1)·runs(1) > 0, the factor [k:ℚ] cancelling"
       },
       {
        "name": "altitude",
@@ -940,6 +945,7 @@
       "target:2.9",
       "target:3.10",
       "target:3.12",
+      "target:3.13",
       "target:3.14",
       "target:4.17",
       "target:4.18",
