@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RicciFlatManifoldsAndSpecialHolonomyDictionary~2",
+  "head": "4113bcab4ddfb0029d8ed1cca4b87b28a0a3ad77",
+  "pr": 9035,
+  "folder": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full second review at an unchanged head. Recomputed the Conventions, the four headline statements and every Check of the 15 sampled sections (2.1, 2.2, 2.3, 3.3, 4.1, 5.2, 6.1, 7.1, 7.2, 8.2, 8.4, 9.2, 9.4, 9.6, 9.7); about 95 source locators read in 15 cached sources; 60 cross-roadmap citation rows resolved on main and at the open heads of the three open suppliers; the four supplier additions reviewed as statements; pinned libraries searched by object. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, one-tactic probes fail on all six theorems. Filed text: 22 sections compared, no departure. Scope: mainstream mathematics. The previous review's three small corrections are unrepaired and restated; one format note added. CdlO90 not read (uncertified).",
+  "text": "4b870fa20ac65122",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4113bcab4ddfb0029d8ed1cca4b87b28a0a3ad77",
+   "head": "b3580306e32692e966706c551003aa3676f58537",
+   "findings": 3,
+   "lines": 26,
+   "folders": [
+    "RicciFlatManifoldsAndSpecialHolonomyDictionary"
+   ],
+   "corrections": true,
+   "onto": "28b6e0070597d2f5c4fbd4710bd502ae935625c9"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: when the other §C-1.6 merges first, this pull request's addition must be renumbered in `TauCetiRoadmap/ComplexComparisonPartII/README.md`, from `### C-1.6 Normal complex spaces` to `### C-1.7`.",
+    "where": "ComplexComparisonPartII Layer C-1, when rebased onto whichever §C-1.6 addition merges first",
+    "raised": "PRREVIEW-RicciFlatManifoldsAndSpecialHolonomyDictionary~2"
+   }
+  ]
+ }
+}
