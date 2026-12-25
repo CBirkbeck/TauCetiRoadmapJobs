@@ -1,0 +1,1049 @@
+{
+ "roadmap": "RestrictionSpacesOfStationsPartIV",
+ "title": "Restriction spaces of stations, part IV",
+ "parent": "RestrictionSpacesOfStations",
+ "summary": "Fourth of six parts restating the formal library behind the local data of two machine-written manuscripts; it serves, through RestrictionSpacesOfStationsPartV and RestrictionSpacesOfStationsPartVI (nine pages of laws on a fair boat), the three end goals ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. It states relative indices, lengths and gaps of submodules and counts of two-element quotients for every module and commutative ring, their values at a prism of PressureLawsAndTaggedPacketsPartIII (which force K Galois), the localisation F = T[1/(πU)] with canonical, cut, relaxed lattices and crates, branch powers, interpolation at nodes, the separated lattice with its conductor bound and exact gap and the ratio lattice, cabins with lattice options, power lattices and realisations, two shifts with node cuts, one realisation at two shifts, cables, lifted units and the boost.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Relative indices, counts and the localised ring",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Submodule.relIndex_transfer",
+     "statement": "Relative indices ind(X,Y) = [Y : X ∩ Y] of submodules of a module over a ring, commensurability, lanes X^Λ, lengths len(X,Y) = μ·log ind(X,Y)/log q (μ > 0, q > 1) and gaps gap(X,Y) = len(X,Y) − len(Y,X). (a) Mathlib's tower, containment, injective-map, intersection/sum and monotonicity clauses, cited; ind(X^Λ,Y^Λ) = ind(X,Y)^#Λ for Λ finite; transfer: if f is linear, y ∈ X ⟺ f(y) ∈ X′ for y ∈ Y, f(Y) ⊆ Y′ and Y′ ⊆ f(Y) + X′, then ind(X,Y) = ind(X′,Y′). (b) commensurability an equivalence (cited), kept by injective maps and lanes, X ≤ Y with ind ≠ 0 commensurable, intermediate submodules commensurable. (c) len ≥ 0, len = 0 if Y ≤ X, ind = q^n ⇒ len = nμ, additivity along X ≤ Y ≤ Z with ind(X,Z) ≠ 0, monotonicity, len(X^Λ,Y^Λ) = #Λ·len(X,Y). (d) gap = len for X ≤ Y, antisymmetric, kept by injective maps, additive along commensurable pairs.",
+     "hypotheses": [
+      "M an A-module",
+      "μ > 0, q > 1 for len and gap",
+      "Λ finite for the lanes index and length clauses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Rix.lean (rix, rix_comap, rix_map, rix_via, rix_lanes, rix_ne_zero, rix_le); RL/Gap.lean (Linked, Linked.map, Linked.sub, len, len_add, len_le, len_lanes, gap, gap_map, gap_add); RR/Probe/Crate.lean (Linked.lanes)"
+     },
+     "prerequisites": [
+      "mathlib:AddSubgroup.relIndex",
+      "mathlib:AddSubgroup.relIndex_mul_relIndex",
+      "mathlib:AddSubgroup.relIndex_eq_one",
+      "mathlib:AddSubgroup.relIndex_map_map_of_injective",
+      "mathlib:AddSubgroup.relIndex_comap",
+      "mathlib:AddSubgroup.inf_relIndex_right",
+      "mathlib:AddSubgroup.relIndex_sup_left",
+      "mathlib:AddSubgroup.relIndex_le_of_le_left",
+      "mathlib:AddSubgroup.relIndex_le_of_le_right",
+      "mathlib:AddSubgroup.relIndex_ne_zero_trans",
+      "mathlib:AddSubgroup.Commensurable",
+      "mathlib:AddSubgroup.Commensurable.equivalence",
+      "mathlib:Submodule.pi",
+      "mathlib:Real.log"
+     ],
+     "api": [
+      {
+       "name": "Submodule.relIndexLen",
+       "role": "definition",
+       "statement": "len(X,Y) = μ·log ind(X,Y)/log q"
+      },
+      {
+       "name": "Submodule.relIndexGap",
+       "role": "definition",
+       "statement": "gap(X,Y) = len(X,Y) − len(Y,X)"
+      },
+      {
+       "name": "Submodule.lanes",
+       "role": "definition",
+       "statement": "X^Λ = Submodule.pi univ (fun _ => X)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gaps 2ℤ, 3ℤ, 5ℤ",
+       "kind": "computation",
+       "statement": "gap(2ℤ,3ℤ) + gap(3ℤ,5ℤ) = log(2/3) + log(3/5) = log(2/5) = gap(2ℤ,5ℤ) with μ/log q = 1"
+      },
+      {
+       "name": "0, ℤ, 2ℤ",
+       "kind": "non-example",
+       "statement": "gap(0,ℤ) + gap(ℤ,2ℤ) = −log 2 ≠ 0 = gap(0,2ℤ): commensurability is needed in (d)"
+      },
+      {
+       "name": "empty Λ",
+       "kind": "degenerate",
+       "statement": "X^∅ ⊆ Y^∅ always; ind(X^∅,Y^∅) = 1 = ind^0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "biRegular_pairCount_mul",
+     "statement": "In a commutative ring: (x,y) = Ideal.span {x,y}; N(x,y) = Nat.card (A/(x,y)); bi-regular pairs (x, y nonzerodivisors, x | yz ⇒ x | z); z coats (x,y) with defect m if z^k ∈ (x^n,y) whenever n + m ≤ k + 1. (a) symmetry, xy | z, the cancellation yz ∈ (x,ya) ⟺ z ∈ (x,a), the closure clauses (primes, (x,1), products, powers, finite products). (b) N symmetric, N(x,1) = 1, N(x,yz) = N(x,y)N(x,z) for (x,y) bi-regular, powers and finite products. (c) z ∈ (x,y), n + m ≤ k + 1 ⇒ z^k ∈ (x^n,y^m); coats of products; ab ∈ (x,yz); units clause; equal nonzero counts give equal ideals.",
+     "hypotheses": [
+      "A commutative ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Box.lean (box, Bi, Bi.symm, Bi.dvd, Bi.box_cancel, bi_prime, bi_one, Bi.mul, Bi.powers, bi_prod, mult, Bi.mult_mul, Bi.mult_powers, mult_prod); RL/Coat.lean (Coat, coat_prod, box_pow, box_mul, box_prod, box_eq); RL/Split.lean (box_ext)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Ideal.span",
+      "mathlib:Nat.card",
+      "mathlib:Ideal.mulQuot_injective",
+      "mathlib:Ideal.exact_mulQuot_quotOfMul",
+      "mathlib:Ideal.quotOfMul_surjective",
+      "mathlib:RingTheory.Sequence.IsWeaklyRegular",
+      "tauceti:TauCeti.length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors"
+     ],
+     "api": [
+      {
+       "name": "IsBiRegular",
+       "role": "definition",
+       "statement": "x, y nonzerodivisors and x ∣ y*z → x ∣ z"
+      },
+      {
+       "name": "pairCount",
+       "role": "definition",
+       "statement": "Nat.card (A ⧸ Ideal.span {x, y})"
+      },
+      {
+       "name": "Coats",
+       "role": "definition",
+       "statement": "∀ n k, n + m ≤ k + 1 → z^k ∈ Ideal.span {x^n, y}"
+      },
+      {
+       "name": "isBiRegular_iff_isWeaklyRegular",
+       "role": "compatibility",
+       "statement": "for x, y nonzerodivisors, bi-regular ⟺ IsWeaklyRegular A [x, y]"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℤ[t] counts",
+       "kind": "computation",
+       "statement": "N(2,t(t²+t+1)) = 8 = 2·4; N(4,t³) = 64 = N(2,t)^6"
+      },
+      {
+       "name": "(2,2) in ℤ",
+       "kind": "non-example",
+       "statement": "not bi-regular; N(2,4) = 2 ≠ 4 = N(2,2)²"
+      },
+      {
+       "name": "(x+y)^k",
+       "kind": "characterisation",
+       "statement": "(x+y)^k ∈ (x^n,y^m) in ℤ[x,y] iff n + m ≤ k + 1"
+      },
+      {
+       "name": "zero counts",
+       "kind": "non-example",
+       "statement": "x = 0, y = t², z = t in ℤ[t]: N = 0 = 0 but (t²) ≠ (t)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Prism.counts",
+     "statement": "For a prism at (v,J): (a) (p,u) bi-regular in R with N(p,u) = q; (π,U), (β(i),π), (β(i),U), (X_j,π), (X_j,U), (β(i),β(k)) (i ≠ k), (β(i),X_k) (shift(i) ≠ k), (X_j,X_k) (j ≠ k) bi-regular; X_j = Πβ(j,σ) = πa − U^(e_j)b. (b) (x,π) = (x,U^(e_j)) for x | X_j; (β(i),β(k)) = (β(i),U^c(i,k)). (c) N(β(i),U) = q, N(β(i),π) = q^(e_shift(i)), N(β(i),β(k)) = q^c(i,k), N(β(i),X_k) = q^(e_max(shift i,k)). (d) e_j = p^n e_(j+n). (e) K Galois: N(X_j,U) = q^(n_K), N(X_j,π) = q^(n_K e_j), and for j < k N(X_j,X_k) = q^(n_K e_k), (X_j,X_k) = (X_j,U^(e_k)), (X_k^N,X_j) = (X_k^N,π) if e_k N ≤ e_j. (f) e_j m + b ≤ e_j a ⇒ π^a ∈ (X_j^m,U^b); e_j(m+a) ≤ b ⇒ U^b ∈ (X_j^m,π^a).",
+     "hypotheses": [
+      "P a prism at (v,J) (PressureLawsAndTaggedPacketsPartIII §3.7)",
+      "K Galois in (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Axes.lean (axes, beta_pi, beta_U, beta_beta, X_eq, box_switch, box_beta, mult_beta_U, mult_beta_pi, mult_beta_beta, X_pi, X_U, beta_X, X_X, mult_X_U, mult_X_pi); RL/Split.lean (X_in, pi_in, U_in, e_scale, e_anti, mult_beta_X, mult_X_X, box_lo, box_hi); RL/Squeeze.lean (pi_box, U_box)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "mathlib:Algebra.TensorProduct.basis",
+      "mathlib:NumberField.RingOfIntegers.basis"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℤ_p[[u]] model",
+       "kind": "computation",
+       "statement": "N(p − u^e, p − u^f) = p^min(e,f); at p = 3, e_0 = 162, e_1 = 54 the count is 3^54 (e_max), not 3^162 (e_min variant)"
+      },
+      {
+       "name": "rationals",
+       "kind": "degenerate",
+       "statement": "K = ℚ: N(X_j,U) = q, N(X_j,π) = q^(e_j)"
+      }
+     ]
+    },
+    {
+     "id": "1.3g",
+     "kind": "theorem",
+     "name": "Prism.isGalois",
+     "statement": "For every number field K and every prism at (v,J), Nat.card Gal(K/ℚ) = n_K; hence K is Galois over ℚ. (e′): the conclusions of 1.3(e) hold for every prism.",
+     "hypotheses": [
+      "P a prism at (v,J)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Prism.lean (WPrism.prod_beta, WPrism.beta_card, WPrism.q_gt), from which it follows; Rectangle/Local/Axes.lean (mult_X_U, stated there under IsGalois)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "mathlib:IsGalois.of_card_aut_eq_finrank",
+      "mathlib:Algebra.TensorProduct.basis"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ(∛2)",
+       "kind": "non-example",
+       "statement": "#Aut = 1 < 3 = n_K, so q^1 = q^3 is impossible: no prism over ℚ(∛2)"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Prism.locRing",
+     "statement": "F = T[1/(πU)] (Localization.Away), ι : T → F, lattices = T-submodules of F, u acts on L with step t if u·L, L commensurable and gap(u·L,L) = t. (a) πU nonzerodivisor, ι injective, π, U and nonzero integers units of F, unique κ : K →+* F with κ(a) = ι(1 ⊗ a). (b) moving by a unit preserves order, meets, sums, suprema, ind, len, gap; a(L+M) = aL + aM; ι(t)L ⊆ L. (c) steps pass to commensurable lattices; 1 has step 0; steps add, negate, multiply by n ∈ ℤ.",
+     "hypotheses": [
+      "P a prism at (v,J)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Fraction.lean (localization, inject, pi_unit, U_unit, int_unit_F, κ, κ_of); RL/Move.lean (Lattice, scale, move, shift_inf, scale_sup, scale_iSup, rix_shift, len_shift, gap_shift, StepCost and its laws)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "mathlib:Localization.Away",
+      "mathlib:IsLocalization.Away",
+      "mathlib:IsLocalization.lift"
+     ],
+     "api": [
+      {
+       "name": "Prism.locRing",
+       "role": "definition",
+       "statement": "Localization.Away (π * U)"
+      },
+      {
+       "name": "Prism.kappa",
+       "role": "construction",
+       "statement": "κ : K →+* F extending a ↦ ι(1 ⊗ a)"
+      },
+      {
+       "name": "Prism.ActsWithStep",
+       "role": "definition",
+       "statement": "Commensurable (u • L) L ∧ gap (u • L) L = t"
+      }
+     ],
+     "tests": [
+      {
+       "name": "κ(1/p) ∉ ι(T)",
+       "kind": "non-example",
+       "statement": "π ∈ m_R·T is not a unit of T, so κ needs F"
+      },
+      {
+       "name": "steps of U^n",
+       "kind": "computation",
+       "statement": "K = ℚ: U step μ, U² step 2μ, U^(−1) step −μ, p·U^(−e_j) step 0"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "Prism.congr",
+     "statement": "a ≡ b mod x iff ι(x) | a − b; x clean iff (πU,x) bi-regular; I(x) = ι(x)F. (a) ring congruence, coarsening along divisibility. (b) 1, β(i), X_j clean; products, powers. (c) x clean: ι(y) ≡ ι(z) mod x ⟺ x | y − z. (d) I(x) = {a ≡ 0}; I(y) ⊆ I(x) for x | y; u·I(x) = I(x); a ∈ L + I(x) ⟺ a ≡ b mod x for some b ∈ L. (e) for L ⊇ I(x): u·L ⊇ I(x); congruent elements and multipliers; a ∈ (x,b), ι(b) unit ⇒ ι(a)L ⊆ ι(b)L.",
+     "hypotheses": [
+      "P a prism at (v,J)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Principal.lean (atX, atX_eq, atX_mono, Clean, clean_beta, clean_X, atX_ι); RL/On.lean (I, On, mem_I, I_mono, I_shift, mem_pad, On.of_eq, On.scale_le, On.scale_box)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4"
+     ],
+     "api": [
+      {
+       "name": "Prism.IsClean",
+       "role": "definition",
+       "statement": "IsBiRegular (π * U) x"
+      },
+      {
+       "name": "Prism.ideal",
+       "role": "definition",
+       "statement": "I(x) = ι(x)·F as a T-submodule"
+      }
+     ],
+     "tests": [
+      {
+       "name": "π not clean",
+       "kind": "non-example",
+       "statement": "ι(π) is a unit: ι(1) ≡ ι(0) mod π but π ∤ 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Canonical, cut and relaxed lattices",
+   "targets": [
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Prism.canonLattice_cut",
+     "statement": "O = ι(T), lat(x) = O + I(x), cut(x,y) = ι(y)O + I(x). (a) membership, lat(1) = F, closed under products, lat(y) + I(x) = lat(x) for x | y, multipliers. (b) membership of cut, ι(y)lat(x) ⊆ cut(x,y) ⊆ lat(x), cut = u·lat(x) for u = ι(y) a unit, cut(x,y) ⊆ L for L ⊇ I(x) ∋ ι(y), monotone in y modulo x. (c) x clean: ι(z) ∈ cut(x,y) ⟺ z ∈ (x,y); ind(cut(x,y),lat(x)) = N(x,y); u = ι(y) unit with N(x,y) = q^n acts on lat(x) with step nμ.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "x clean in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Canon.lean (O, lat, cut, mem_lat, lat_one, lat_pad, lat_mul, mem_cut, cut_lat, cut_shift, cut_le, cut_order, ι_cut, rix_cut, step_of_mult)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5"
+     ],
+     "api": [
+      {
+       "name": "Prism.canonLattice",
+       "role": "definition",
+       "statement": "lat(x) = ι(T) ⊔ I(x)"
+      },
+      {
+       "name": "Prism.cutLattice",
+       "role": "definition",
+       "statement": "cut(x,y) = ι(y)·ι(T) ⊔ I(x)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cut(x,x) = I(x)",
+       "kind": "computation",
+       "statement": "ind(I(x),lat(x)) = N(x,x) = #T/(x), 0 when infinite"
+      },
+      {
+       "name": "step of U",
+       "kind": "computation",
+       "statement": "K = ℚ, x = Ξ_j: U acts on lat(Ξ_j) with step μ"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Prism.fork_crt",
+     "statement": "x, y fork if clean and ι(x), ι(y) coprime in F; focus f(x,y) chosen with f ≡ 1 mod x, f ≡ 0 mod y. (a) symmetric, products, powers, finite products. (b) focus congruences, gluing, combining congruences modulo xy. (c) β(i), β(k) fork for i ≠ k; X_j, X_k fork for j ≠ k.",
+     "hypotheses": [
+      "P a prism at (v,J)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/CRT.lean (Fork, Fork.mul, Fork.powers, Fork.combine, focusOn, Fork.focus, Fork.glue, fork_prod, fork_beta, fork_X)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "mathlib:IsCoprime.mul_dvd",
+      "mathlib:Ideal.quotientInfRingEquivPiQuotient"
+     ],
+     "api": [
+      {
+       "name": "Prism.Forks",
+       "role": "definition",
+       "statement": "IsClean x ∧ IsClean y ∧ IsCoprime (ι x) (ι y)"
+      },
+      {
+       "name": "Prism.focus",
+       "role": "construction",
+       "statement": "chosen element ≡ 1 mod x, ≡ 0 mod y"
+      }
+     ],
+     "tests": [
+      {
+       "name": "β(i), β(i)",
+       "kind": "non-example",
+       "statement": "β(i) does not fork itself; β(i), 1 fork with focus 1"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "Prism.relIndex_double",
+     "statement": "double(x,y) = lat(x) ∩ lat(y) ⊇ lat(xy). For x, y forking: (a) f(x,y)a ∈ double for a ∈ lat(x); f(x,y)a ∈ lat(xy) ⟺ a ∈ cut(x,y); double = f(x,y)·lat(x) + lat(xy). (b) ind(lat(xy),double(x,y)) = N(x,y). (c) joint lifts. (d) lat(y) ⊆ L ⇒ ind(lat(xy), lat(x) ∩ L) = N(x,y)·ind(lat(y),L).",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "x, y fork"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Double.lean (double, lat_double, goes, lands, onto, rix_double, joint, rix_relax)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5",
+      "target:2.6",
+      "target:2.7",
+      "tauceti:Submodule.shortExact_quotientInfSupShortComplex",
+      "mathlib:Ideal.quotientInfToPiQuotient"
+     ],
+     "api": [
+      {
+       "name": "Prism.doubleLattice",
+       "role": "definition",
+       "statement": "lat(x) ⊓ lat(y)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "y = 1",
+       "kind": "degenerate",
+       "statement": "double(x,1) = lat(x) = lat(x·1), index 1 = N(x,1)"
+      },
+      {
+       "name": "rationals",
+       "kind": "computation",
+       "statement": "K = ℚ, Ξ_j, Ξ_k (j < k): index q^(e_k)"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "Prism.crate",
+     "statement": "C(k,d) = p^k O + U^d O. (a) C ⊆ O; ι(x) ∈ C(k,d) ⟺ x ∈ (π^k,U^d). (b) ind(C(k,d),O) = q^(k d n_K); commensurable; len = k d n_K μ. (c) C(k,d+e) ∩ U^d O = U^d C(k,e). (d) traces: preimage under ι^Λ; range O^Λ; ind(trace X,T^Λ) = ind(X,O^Λ); trace of C(k,d)^Λ is (π^k,U^d)^Λ.",
+     "hypotheses": [
+      "P a prism at (v,J)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RR/Probe/Crate.lean (crate, crate_O, crate_ι, push, trace, push_range, rix_trace, trace_crate, rix_crate, crate_link, length_crate); RR/Probe/Flat.lean (flat, flat_plinth); RL/Annex.lean (Pane); RL/Cross.lean (crate_cross)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:2.6"
+     ],
+     "api": [
+      {
+       "name": "Prism.crate",
+       "role": "definition",
+       "statement": "p^k·ι(T) ⊔ U^d·ι(T)"
+      },
+      {
+       "name": "Prism.trace",
+       "role": "definition",
+       "statement": "comap of ι^Λ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "C(0,d)",
+       "kind": "degenerate",
+       "statement": "C(0,d) = O, index 1"
+      },
+      {
+       "name": "C(1,1), K = ℚ",
+       "kind": "computation",
+       "statement": "index q, length μ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Branch powers, interpolation, separation and the ratio lattice",
+   "targets": [
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Prism.stitch",
+     "statement": "B_σ = β(j,σ)^m, O_σ = Π_(τ≠σ) B_τ, e_σ = f(B_σ,O_σ), st(a) = Σ e_σ a_σ. Π B_σ = B_σ O_σ = X_j^m; B_σ clean, forks O_σ and products over sets avoiding σ; congruence modulo every B_σ gives congruence modulo X_j^m; st(a) ≡ a_σ mod B_σ.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "j a shift, m ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Colors.lean (B, prod_B, clean_B, fork_B, combine_B, other, projector, stitch, stitch_eq, stitch_at)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "target:2.7"
+     ],
+     "api": [
+      {
+       "name": "Prism.stitch",
+       "role": "construction",
+       "statement": "F-linear map F^Gal → F, a ↦ Σ e_σ a_σ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one colour",
+       "kind": "degenerate",
+       "statement": "K = ℚ: O_σ = 1, st(a) ≡ a mod X_j^m; m = 0 trivial"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "Prism.interpolate",
+     "statement": "(a) c(i,k) = 0, i ≠ k ⇒ β(i), β(k) coprime in T; |eval_i(t)| = 1 ⇒ β(i), t coprime. (b) under PrismAPI: x integral at i ⇒ some a, b ∈ T with β(i), a coprime, ι(a)κ(x) = ι(b). (c) under PrismAPI: injective g : s → nodes, y_t integral at g(t), coherent, m_t ∈ ℕ ⇒ some r ∈ T with ι(r) ≡ κ(y_t) mod β(g t)^(m_t).",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "PrismAPI in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Interpolate.lean (cop_beta, cop_beta_unit, IntegralNode, node_den, interpolate)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coherence needed",
+       "kind": "non-example",
+       "statement": "K = ℚ, j ≠ k: c(j,k) = e_max > 0 and (Ξ_j,Ξ_k) ⊆ (p,u)⊗1 is proper"
+      }
+     ]
+    },
+    {
+     "id": "3.11u",
+     "kind": "theorem",
+     "name": "Prism.interpolate_uncond",
+     "statement": "(b′), (c′): the conclusions of 3.11(b) and 3.11(c) hold for every prism without the hypothesis PrismAPI.",
+     "hypotheses": [
+      "P a prism at (v,J)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Interpolate.lean (node_den, interpolate, under the instance PrismAPI); RankCircuits/Prism.lean (PrismAPI.local_frac)"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "Prism.sepLattice",
+     "statement": "sep(j,m) = ⋂_σ lat(B_σ); a represents y : Gal → K if a ≡ κ(y σ) mod B_σ; portrait st(κ∘y). (a) membership via stitching, lat(X_j^m) ⊆ sep, st maps lat(B_σ)-families into sep, closed under multiplication by its elements, paddings. (b) portraits represent. (c) under PrismAPI: κ(x) ∈ lat(β(i)^m) for x integral at i; representatives of integral y lie in sep; coherent y gives lat(X_j^m). (c′) the same without PrismAPI.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "PrismAPI in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Sep.lean (sep, mem_sep, lat_sep, stitch_sep, sep_iff, sep_scale, sep_pad, Represents, portray, represents_portray, κ_lat_beta, Represents.mem_sep, Represents.mem_lat)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.6",
+      "target:3.10",
+      "target:3.11",
+      "target:3.11u"
+     ],
+     "api": [
+      {
+       "name": "Prism.sepLattice",
+       "role": "definition",
+       "statement": "⨅ σ, lat(β(j,σ)^m)"
+      },
+      {
+       "name": "Prism.Represents",
+       "role": "definition",
+       "statement": "∀ σ, a ≡ κ(y σ) mod β(j,σ)^m"
+      },
+      {
+       "name": "Prism.portrait",
+       "role": "construction",
+       "statement": "stitch (κ ∘ y)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one colour",
+       "kind": "degenerate",
+       "statement": "K = ℚ: sep(j,m) = lat(X_j^m); m = 0: sep = F"
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "Prism.gap_sep",
+     "statement": "cl(K,p) = ⌈diffLog(K,p)/log p⌉, contact(s) = Σ_(σ,τ∈s) c((j,σ),(j,τ)). (a) Σ_τ c((j,σ),(j,τ)) ≤ e_j cl. (b) π^cl ∈ (β(j,σ),O_σ(1)), π^(2m cl) ∈ (β(j,σ)^m,O_σ(m)). (c) p^(2m cl) sep(j,m) ⊆ lat(X_j^m). (d) ind(lat(X_j^m),sep(j,m))² = q^(m² contact(Gal)); commensurable. (e) K Galois: contact·μ = n_K p^(−j) diffLog and gap(lat(X_j^m),sep(j,m)) = m² n_K p^(−j) diffLog/2. (e′) (e) for every prism.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "K Galois in (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Conduct.lean (clearance, conduct_c, conduct_single, conduct_many, conduct); RL/SepGap.lean (contact, contact_insert, mult_rest, sep_sq, linked_sep, contact_mass, gap_sep)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.3g",
+      "target:2.6",
+      "target:2.8",
+      "target:3.10",
+      "target:3.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "mathlib:Nat.ceil"
+     ],
+     "api": [
+      {
+       "name": "Prism.conductor",
+       "role": "definition",
+       "statement": "Nat.ceil (diffLog K p / Real.log p)"
+      },
+      {
+       "name": "Prism.contact",
+       "role": "definition",
+       "statement": "Σ σ ∈ s, Σ τ ∈ s, c (j,σ) (j,τ)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℚ(i) at 2",
+       "kind": "computation",
+       "statement": "diffLog = log 2, cl = 1, contact = 2e_j, gap = m²·2^(−j)·log 2 (0.693147, 2.772589, 6.238325 at j = 0, m = 1, 2, 3)"
+      },
+      {
+       "name": "ℚ(√−3) at 3",
+       "kind": "non-example",
+       "statement": "Σc = e_j/2; ceiling cl = 1 works, floor 0 makes (a) false"
+      },
+      {
+       "name": "unramified p",
+       "kind": "degenerate",
+       "statement": "diffLog = 0, cl = 0, sep = lat"
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "Prism.ratioLattice",
+     "statement": "ρ_j = p U^(−e_j), ratio(j,m) = Σ_(k∈ℤ) ρ_j^k sep(j,m). (a) L ⊇ I(X_j^m), e_j m ≤ e_j a + b ⇒ p^a U^b L ⊆ L. (b) sep ⊆ ratio; ρ_j^k ratio ⊆ ratio; p^m ratio ⊆ sep; multipliers from sep; paddings; 0 ≤ e_j a + b ⇒ p^a U^b ratio ⊆ ratio.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "a, b ∈ ℤ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Squeeze.lean (pp_uu); RL/Ratio.lean (rat, ratio, sep_ratio, ratio_rat, ratio_clear, ratio_scale, ratio_pad, ratio_pp_uu)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:3.12"
+     ],
+     "api": [
+      {
+       "name": "Prism.ratioLattice",
+       "role": "definition",
+       "statement": "⨆ k : ℤ, ρ_j^k • sep(j,m)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "boundary exchanges",
+       "kind": "computation",
+       "statement": "a = m+1, b = −e_j: ρ_j p^m L ⊆ L; m = 0: ratio = F"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Matrix maps on lanes, cabins and letters",
+   "targets": [
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "Prism.matrixMap",
+     "statement": "Λ finite; A· = Matrix.mulVec A, κ(A) entrywise, masts M(ℓ,e) = κ(ℓ^e). (a) lanes: inclusion (Λ nonempty), sums, meets, moving by units, preimages. (b) A· maps X^Λ into Y^Λ ⟺ A_rs X ⊆ Y; A ↦ A· a unital F-algebra map; κ multiplicative, unital. (c) masts: κ(ℓ^e·1) = M(ℓ,e)·1, additive in e, M(ℓ,e) = u^e for u = ℓ, M(p,e) = p^e, M(ℓ,e)L = L for ℓ ≠ p.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "Λ finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RL/Rack.lean (lanes_le, lanes_sup, lanes_inf, lanes_shift, lanes_unshift, penNib, penNib_le); RL/Stylus.lean (penNib_mul, penNib_add, penNib_sub, penNib_smul, penNib_one, float, float_mul, float_one, mast, mast_add, mast_as, mast_p, mast_off)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "mathlib:Matrix.mulVec"
+     ],
+     "api": [
+      {
+       "name": "Prism.mast",
+       "role": "definition",
+       "statement": "κ(ℓ^e) as a unit of F"
+      }
+     ],
+     "tests": [
+      {
+       "name": "M(p,1)",
+       "kind": "non-example",
+       "statement": "M(p,1)·O = p·O ≠ O: ℓ ≠ p needed"
+      },
+      {
+       "name": "empty Λ",
+       "kind": "degenerate",
+       "statement": "lanes inclusion fails"
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "Prism.cabin_powerLattice",
+     "statement": "Cabin X = (j,m): code X_j^m, branch powers, ghost lattice g_X = I(c_X), options r_X(0) = lat(c_X), r_X(1) = sep(j,m), r_X(2) = ratio(j,m); power lattice P_X(a) = p^(shift a) r_X(shape a) for a lattice mode a; X divides Y if m_X = 0 or j_X = j_Y, m_X ≤ m_Y. (a) options increase, contain g_X, u g_X = g_X, P_X(i,s+e) = p^e P_X(i,s), multipliers from sep. (b) m_X = 0: everything F. (c) division: code, branch powers, ghost lattices, paddings of options and power lattices. (d) c_X clean; K Galois: U step m n_K μ, p step m n_K p^(−j) log p on lat(c_X); lat(c_X) commensurable with all options and power lattices. (d′) (d) for every prism.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "K Galois in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RR/Dock/Cabin.lean (Cabin, code, beta, ghost, lat, sep, ratio, rack, berth, rack_mono, on_berth, ghost_shift, berth_twist, scale_sep, ghost_off, top_off, Part, Part.code, Part.beta, Part.ghost, Part.rack, Part.berth); RR/Dock/Fees.lean (clean, fee_U, fee_P, link_rack, link)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.3g",
+      "target:1.4",
+      "target:1.5",
+      "target:2.6",
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6"
+     ],
+     "api": [
+      {
+       "name": "Prism.Cabin",
+       "role": "definition",
+       "statement": "structure: shift j, order m"
+      },
+      {
+       "name": "Prism.Cabin.option",
+       "role": "definition",
+       "statement": "r_X : Fin 3 → lattices"
+      },
+      {
+       "name": "Prism.Cabin.powerLattice",
+       "role": "definition",
+       "statement": "p^(shift a) • r_X (shape a)"
+      },
+      {
+       "name": "Prism.Cabin.Divides",
+       "role": "definition",
+       "statement": "m_X = 0 ∨ (j_X = j_Y ∧ m_X ≤ m_Y)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "order zero",
+       "kind": "degenerate",
+       "statement": "m_X = 0: options F, steps 0"
+      },
+      {
+       "name": "ρ_j balance",
+       "kind": "computation",
+       "statement": "step of ρ_j on lat(c_X) is m n_K e_j μ − e_j m n_K μ = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "Prism.Realises",
+     "statement": "r realises M : Gal → K^(Λ×Λ) at X if r = A· with A_rs representing σ ↦ M(σ)_rs at (j_X,m_X); portrait map. (a) portrait map, 0, constants κ(A)·. (b) sums, differences, composites (colourwise). (c) division of cabins. (d) two realisations differ into g_X^Λ. (e) under PrismAPI: integral M, shape(a) ≥ 1 or M inertia-coherent ⇒ r maps P_X(a)^Λ into itself. (e′) the same without PrismAPI.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "Λ finite",
+      "PrismAPI in (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RR/Dock/Letter.lean (Letter, poem, letter_poem, letter_zero, letter_float, add, sub, mul, mono, agree, stable)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.6",
+      "target:3.10",
+      "target:3.12",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8"
+     ],
+     "api": [
+      {
+       "name": "Prism.Realises",
+       "role": "definition",
+       "statement": "∃ A, r = A· ∧ ∀ r s, Represents (A r s) (fun σ => M σ r s)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "order zero",
+       "kind": "degenerate",
+       "statement": "m_X = 0: every map realises every message; g_X^Λ = F^Λ"
+      },
+      {
+       "name": "one colour products",
+       "kind": "computation",
+       "statement": "A ≡ κ(M), B ≡ κ(N) ⇒ AB ≡ κ(MN)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Two shifts and the lift of units",
+   "targets": [
+    {
+     "id": "5.18",
+     "kind": "theorem",
+     "name": "Prism.lock_slit",
+     "statement": "lock(X,Y) = lat(c_X c_Y), slit(X,Y) = cut(c_X,c_Y) (node quotient lat(c_X)/slit ≅ T/(c_X,c_Y)), polar f(c_X,c_Y), split if c_X, c_Y fork; e = e_(j_Y). (a) symmetry, order-0 cases, j_X < j_Y split. (b) j_X < j_Y, d + e(m_X+m_Y) ≤ e g ⇒ p^g lock ⊆ U^d lock. (c) K Galois, j_X < j_Y: U^d lat(c_X) ⊆ slit(X,Y) and U^d lat(c_Y) ⊆ slit(Y,X) if e(m_X+m_Y) ≤ d; c_Y ∈ (c_X,U^d) and slit(X,Y) ⊆ U^d lat(c_X) if d + e m_X ≤ e m_Y; the clause on Z; ind(lock, lat(c_X) ∩ lat(c_Y)) = ind(p^(m_X) lat(c_Y), lat(c_Y)); p^(m_X+n) lat(c_Y) ⊆ slit(Y,X) ⊆ p^(m_X−n) lat(c_Y) if e f ≤ e_(j_X), m_Y ≤ f n. (c′) (c) for every prism.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "X, Y cabins",
+      "K Galois and j_X < j_Y in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RR/Lens/Side.lean (lock, slit, polar, SplitJoint, lock_swap, lock_off, slit_off, split_off, split_of, lock_vol, slits_u, room_left, box_below, slit_lo, slit_layer); RR/Lens/Lock.lean (lock_coat, slit_upper, slit_lower)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.3g",
+      "target:1.5",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "target:4.16"
+     ],
+     "api": [
+      {
+       "name": "Prism.lockLattice",
+       "role": "definition",
+       "statement": "lat(c_X * c_Y)"
+      },
+      {
+       "name": "Prism.slitLattice",
+       "role": "definition",
+       "statement": "cut(c_X, c_Y)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "room",
+       "kind": "computation",
+       "statement": "e = 2, d = 3, m = 1, n = 3, k = 2"
+      },
+      {
+       "name": "index over ℚ",
+       "kind": "computation",
+       "statement": "X = (j,1), Y = (k,1), j < k: both sides q^(e_k)"
+      }
+     ]
+    },
+    {
+     "id": "5.19",
+     "kind": "theorem",
+     "name": "Prism.common_realisation",
+     "statement": "K Galois. (a) |v(Frob_v^k x) − v(x)^(p^k)| < 1 for |v(x)| ≤ 1. (b) shift(i′) = shift(i) + k, c(i,i′) > 0, b inertia-coherent, a(σ) = b(Frob_v^k σ) ⇒ a(colour i) = b(colour i′). (c) under PrismAPI: cabins X, Y with m_X = m_Y = 0 or j_X ≠ j_Y, j_Y = j_X + k; a, b inertia-coherent, integral, a(σ) = b(Frob_v^k σ) ⇒ some T-linear φ realises a at X and b at Y and maps O^Λ into itself. (c′) the same without PrismAPI.",
+     "hypotheses": [
+      "K Galois",
+      "P a prism at (v,J)",
+      "PrismAPI in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RR/Lens/Common.lean (frob_power, collide_val, common); RankCircuits/Place/Inertia.lean (pad_frob_iter, padAV_smul_pow)"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "target:3.11u",
+      "target:4.15",
+      "target:4.17",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "tauceti:IsArithFrobAt.mk_pow_smul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ(i) at 3 and 5",
+       "kind": "computation",
+       "statement": "conj(i) = −i = i³ at 3; i^(5^k) = i at 5"
+      }
+     ]
+    },
+    {
+     "id": "5.20",
+     "kind": "theorem",
+     "name": "Prism.cable_liftedUnit",
+     "statement": "Cable at j: f : Gal → K with some r ∈ T, eval_(j,σ)(r) = v(σ(f σ)); lifted unit w chosen. (a) eval_i(r) = v(colour(i)x) ⟺ ι(r) ≡ κ(x) mod β(i). (b) |eval_(j,σ)(r)| = 1 ∀σ ⇒ r unit. (c) the cable is a subring. (d) under PrismAPI tensor lifts lie in the cable. (e) under PrismAPI ι(w) ≡ κ(f σ) mod β(j,σ) for tensor units f. (d′), (e′) without PrismAPI.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "PrismAPI in (d), (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RR/Compass/Signal.lean (eval_iff, unit_of_code, cable, cable_lift, liftUnit, lift_at)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:3.11",
+      "target:3.11u",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.18"
+     ],
+     "api": [
+      {
+       "name": "Prism.cable",
+       "role": "definition",
+       "statement": "Subring of Gal(K/ℚ) → K"
+      },
+      {
+       "name": "Prism.liftedUnit",
+       "role": "construction",
+       "statement": "chosen unit of T with prescribed evaluations"
+      }
+     ],
+     "tests": [
+      {
+       "name": "non-units",
+       "kind": "non-example",
+       "statement": "|eval(π)| = 1/p, |eval(U)| = e^(−p^j μ) < 1"
+      }
+     ]
+    },
+    {
+     "id": "5.21",
+     "kind": "theorem",
+     "name": "Prism.boost",
+     "statement": "Trim D_k = diag(ι(w_(ℓ s))^(−k_s)), whirl W(σ) = diag(f(ℓ s)(σ)^(k_s)), spring of order h = I(X_(j_X)^min(m_X,max(h,1))). (a) D_k∘D_(−k) = id, D_k preserves L^Λ. (b) tensor units: whirls integral at every embedding; under PrismAPI D_k κ(W σ) = diag(ξ^k) with ξ_a ≡ 1 mod β(j_X,σ). (c) universal order of exponent h: ρ | ξ_a − 1 ⇒ ρ^h | entries of A diag(ξ^k) B; under PrismAPI ι(X_(j_X))^min(h,m_X) | entries of A D_k V B; A∘D_k∘r∘B maps springs of order n into springs of order n + h. (b′), (c′) without PrismAPI.",
+     "hypotheses": [
+      "P a prism at (v,J)",
+      "X a cabin",
+      "Λ finite",
+      "f(a) tensor units in (b), (c)",
+      "PrismAPI in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RR/Compass/Outer.lean (outer, whirl, trimNib, trim_cancel, trim_preserves, whirl_ok, outer_ratio); RR/Compass/Boost.lean (order_here, boost, spring, boost_ghost)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:4.15",
+      "target:4.17",
+      "target:5.20",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.18"
+     ],
+     "api": [
+      {
+       "name": "Prism.trimMatrix",
+       "role": "definition",
+       "statement": "diagonal matrix of ι(w)^(−k)"
+      },
+      {
+       "name": "Prism.spring",
+       "role": "definition",
+       "statement": "I(X_(j_X)^min(m_X, max(h,1)))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exponent inequality",
+       "kind": "computation",
+       "statement": "holds for all m, h, n ≤ 14; m = 2, h = 3, n = 0: 2 ≤ 3"
+      },
+      {
+       "name": "exponent 0",
+       "kind": "degenerate",
+       "statement": "universal order of exponent 0 always; springs map into themselves"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "Conventions",
+    "§3.6",
+    "§3.7",
+    "§3.8"
+   ],
+   "what": "Frobenius elements at v, Frob_v and diffLog; existence of a Frobenius for K Galois (3.6(a)); prisms at (v,J) with their conditions and consequences and the statement PrismAPI (3.7); PrismAPI holds, local fractions used only (3.8)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.6",
+    "§4.18"
+   ],
+   "what": "lattice modes (shape, shift) (filed §6(a)); tensor lifts, tensor units at p and universal orders of pairs of integer matrices (filed §18(a)); a board target cited in the bare form on Needs lines, to precede this roadmap in the merge order"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartV",
+   "what": "1.1, 1.4–1.5, 2.6–2.9, 3.13(c),(e), 3.14, 4.15(b)–(c), 4.16(a),(c),(d), 4.17, 5.18, 5.21"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartVI",
+   "what": "2.7 (polar), 5.19(c), 5.21 through Part V"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "its Part I: 1.1 (transfer), 1.4, 1.5, 2.6, 2.7, 2.9, 3.10, 3.12, 4.15, 4.16, 4.17"
+  }
+ ],
+ "gaps": []
+}
