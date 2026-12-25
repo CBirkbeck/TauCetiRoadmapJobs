@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~193",
+  "head": "a2ea18bca3129a6694d5e0f296e6cc7eee6df957",
+  "pr": 7915,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 35 changed lines since ebd44f1: the repairs of the previous C01-C04 checked (all repaired; N01 written again); Stacks Lemmas 33.48.1-33.48.3 read at their tags; four Tau Ceti declarations opened at the pin; own sections 0.8, 2.6, 4.13 read for what the new Needs line uses; title and description read against the head; automatic checks all passed (dependency check 0 problems, section check 0 findings, sign check 0 problems); Suggested.lean elaborates with sorry as the only warning (66).",
+  "text": "f130bc32d73c2b6b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a2ea18bca3129a6694d5e0f296e6cc7eee6df957",
+   "head": "4fb3f957c8426f0dda639bc8b7e2a3268297c3f9",
+   "findings": 1,
+   "lines": 15,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "a3bf2d73aac67de81f0f0aae997ddae06c956bb0"
+  }
+ }
+}
