@@ -1,0 +1,941 @@
+{
+ "roadmap": "HyperfiniteLengthCategoriesPartV",
+ "title": "Hyperfinite length categories, part V — the selection oracle and rich families",
+ "parent": "HyperfiniteLengthCategories",
+ "summary": "Part V of HyperfiniteLengthCategories, serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through the arena of views of HyperfiniteLengthCategoriesPartVI. It builds the selection oracle on readers of worlds (observers realised locally by internal positive normalised forms, the specification, its existence without hypothesis, the evaluation calculus), rewards, penalties, two-way and global families with values in R_G and exact maxima attained by internal selectors, petit and rich families over internal index types that need not be testable, token racks with optimisation over stocked families, the classes wealth and full stock of a length category, and the richness of the operations on zones, subobjects, relations, maps, flags and chart points. Everything is stated for a parameter triple (nu, rho, gamma) with rho >= 2, gamma >= 2 rho and any observer satisfying the specification; the collection's triple and master oracle are the instance.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The selection oracle",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Oracle.Supports",
+     "statement": "Tickets are elements of Alphabet_32; worlds are finite sets of tickets, readers maps worlds -> R, forms R-linear maps readers -> R. A form is supported on P if it is normalised and nonnegative on bounded readers nonnegative on the P-worlds; support is monotone in P. Internal readers Read = Worlds ->i R*, menus are internal predicates on Read, an internal finite set fits if |s| <=_H 1. A parameter triple (nu, rho, gamma) has rho >= 2 and gamma >= 2 rho; at it: low scales (rho exceeds every standard power of v(G)), thin and guarded elements, the window (rho - gamma, rho - 1), Wins(x, y) iff rho - x <= (1 + rho^-2)(rho - y). The collection's triple (width, precision, ceiling) is a parameter triple; empty sets and singletons fit, unions of two fitting sets fit, ranges of internal maps on testable types fit.",
+     "hypotheses": [
+      "rho >= 2 and gamma >= 2 rho for a parameter triple",
+      "I testable for the range clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Oracle/Spec.lean: Ticket, Supports, Supports.mono, width, precision, ceiling, Low, Thin, Fits, Box, Wins, fits_empty, fits_singleton, Fits.union, fits_range"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §1.1",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2",
+      "mathlib:Real.add_one_le_exp",
+      "mathlib:Real.exp",
+      "mathlib:Real.log",
+      "mathlib:Finset.card_union_le",
+      "mathlib:Finset.card_image_le"
+     ],
+     "api": [
+      {
+       "name": "Supports.mono",
+       "role": "monotonicity",
+       "statement": "A form supported on P is supported on every Q implied by P."
+      },
+      {
+       "name": "Fits.union",
+       "role": "closure",
+       "statement": "The internal union of two fitting sets fits."
+      },
+      {
+       "name": "fits_range",
+       "role": "construction",
+       "statement": "For testable I and internal f : I ->i alpha*, some fitting s has exactly the values of f as elements."
+      }
+     ],
+     "tests": [
+      {
+       "name": "support_at_one_world",
+       "kind": "characterisation",
+       "statement": "Evaluation at a world w0 is supported on P exactly when P(w0)."
+      },
+      {
+       "name": "normalised_not_supported",
+       "kind": "non-example",
+       "statement": "sigma(f) = 2 f(w0) - f(w1) is linear and normalised but has value -1 at the indicator of w1."
+      },
+      {
+       "name": "window_computed",
+       "kind": "computation",
+       "statement": "For rho = 10, gamma = 100 the window is (-90, 9): 5 in it, 9.5 and -95 not."
+      },
+      {
+       "name": "wins_direction",
+       "kind": "computation",
+       "statement": "For rho = 10, Wins(9, 5) holds and Wins(5, 9) fails."
+      },
+      {
+       "name": "parameters_computed",
+       "kind": "computation",
+       "statement": "At precision = 2, ceiling = e^2 ~ 7.389 >= 4."
+      },
+      {
+       "name": "not_fitting",
+       "kind": "non-example",
+       "statement": "The internal set of naturals below H^H does not fit; the naturals below H fit."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "Oracle.Observer",
+     "statement": "An observer with fullness full is eval : Read -> R* such that for every fitting internal finite set s of readers and fitting world t, some internal form is internally supported on all worlds, is supported (if full) on the worlds of at most nu tickets containing t, and agrees with eval on s. Nearness: the properties holding at every observer agreeing with omega on some fitting s form a filter; what holds near omega holds at omega; agreement near omega on one reader and on a testable internal family. The specification: for every fitting internal finite set of menus that near omega have members with values in the window, one internal selector p has p(m) in m and Wins(omega.eval p(m), omega.eval f). Ready: some observer with fullness True satisfies the specification.",
+     "hypotheses": [
+      "full a proposition",
+      "I testable for agreement on a family"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Oracle/Spec.lean: Observer, Observer.around, Observer.of_around, Observer.agree, Observer.agreeAll, Spec, Ready"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "mathlib:Filter"
+     ],
+     "api": [
+      {
+       "name": "Observer.around",
+       "role": "filter",
+       "statement": "The neighbourhood filter of an observer, generated by agreement on fitting sets of readers."
+      },
+      {
+       "name": "Observer.of_around",
+       "role": "eventually_self",
+       "statement": "What holds near omega holds at omega."
+      }
+     ],
+     "tests": [
+      {
+       "name": "point_evaluation_observer",
+       "kind": "non-example",
+       "statement": "Evaluation at one internal world is an observer with fullness False and never with fullness True (ticket outside w0, reader -1 at w0)."
+      },
+      {
+       "name": "empty_menu_list",
+       "kind": "degenerate",
+       "statement": "For s empty the specification asks nothing."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Oracle.has",
+     "statement": "(a) Near-maxima of a real function bounded above on a nonempty predicate, for every eps > 0. (b) For every eps > 0 in R*, one internal p : Menu ->i Read picks, in every menu with a member and bounded above at blank, a member within eps of the supremum at blank. (c) If ready fails, evaluation at the empty world is an observer with fullness ready satisfying the specification. (d) Some observer with fullness ready satisfies the specification; the master oracle is one, fixed by choice; sites for an observer omega are the properties holding near omega, closed under 'all' and intersection.",
+     "hypotheses": [
+      "eps > 0",
+      "p has an element and f is bounded above on p (a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Oracle/Fallback.lean: approx_exists, blank, optimizeBlank, fallback, has"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "mathlib:exists_lt_of_lt_csSup",
+      "mathlib:le_csSup",
+      "mathlib:LinearMap.proj"
+     ],
+     "api": [
+      {
+       "name": "master",
+       "role": "choice",
+       "statement": "The master oracle, an observer with fullness ready satisfying the specification."
+      },
+      {
+       "name": "Site",
+       "role": "definition",
+       "statement": "Properties of observers holding near omega; 'all' and intersections are sites."
+      }
+     ],
+     "tests": [
+      {
+       "name": "eps_zero_fails",
+       "kind": "non-example",
+       "statement": "f(x) = x on {x < 1} has no maximum: eps = 0 fails in (a)."
+      },
+      {
+       "name": "fallback_computed",
+       "kind": "computation",
+       "statement": "rho = 10: menu with blank values 0 and 5; the selector picks 5; Wins(0, 5) fails."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Oracle.Observer.eval_blend",
+     "statement": "Realisations of omega on fitting pairs form a proper filter; omega.eval is legal; R*-linear with eval(constant x) = x; nonnegative and monotone on bounded readers with |omega.eval f| <= b when |f| <= b; with full and fitting t, nonnegative on bounded readers nonnegative at the worlds of at most nu tickets containing t; for slim internal finite-support measures, omega.eval blend(mu, r) = integral of omega.eval r(i) d mu.",
+     "hypotheses": [
+      "omega an observer with fullness full",
+      "full and t fitting for (d)",
+      "mu slim for (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Oracle/Eval.lean: Observer.eval_const, Observer.eval_add, Observer.eval_smul, Bounded, Observer.eval_nonneg, Observer.eval_mono, Observer.abs_eval_le, Good, Observer.eval_nonneg_on, Observer.eval_mono_on"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §10",
+      "mathlib:Filter",
+      "mathlib:Filter.NeBot"
+     ],
+     "api": [
+      {
+       "name": "Observer.realizations",
+       "role": "filter",
+       "statement": "The proper filter of realisations."
+      },
+      {
+       "name": "Observer.legal_eval",
+       "role": "legality",
+       "statement": "omega.eval is legal."
+      },
+      {
+       "name": "Observer.functional",
+       "role": "linear_map",
+       "statement": "omega.eval as an R*-linear functional on Read."
+      },
+      {
+       "name": "blend",
+       "role": "construction",
+       "statement": "blend(mu, r)(w) = integral of r(i)(w) d mu(i)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "blend_computed",
+       "kind": "computation",
+       "statement": "mu = (delta_a + delta_b)/2, r constant 2 and 4: blend constant 3, value 3."
+      },
+      {
+       "name": "bound_attained",
+       "kind": "degenerate",
+       "statement": "For f the constant b, |omega.eval f| = b."
+      },
+      {
+       "name": "full_needed",
+       "kind": "non-example",
+       "statement": "Evaluation at blank, an observer with fullness False, has value -1 at the reader -1 at blank, nonnegative at worlds containing a nonempty t."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Rewards",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "Reward",
+     "statement": "Relative to an observer omega satisfying the specification, a site S and a scale G: safe readers (guarded at every observer of S when G is low, omega.eval f = f(w) for all worlds otherwise); menus offering x in R_G; rewards (some site and internal menus offering f(i)), penalties, two-way and global families (an internal r with r(i) =a val f(i)); viable menus and winners. Offers pass to smaller sites.",
+     "hypotheses": [
+      "omega an observer satisfying the specification",
+      "S a site for omega"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Oracle/Defs.lean: Safe, Offers, Offers.shrink, Reward, Global"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §6"
+     ],
+     "api": [
+      {
+       "name": "Offers.shrink",
+       "role": "monotonicity",
+       "statement": "An offer at S is an offer at every site T contained in S."
+      }
+     ],
+     "tests": [
+      {
+       "name": "safe_not_low_constant",
+       "kind": "characterisation",
+       "statement": "At a scale that is not low, safe readers are constant."
+      },
+      {
+       "name": "empty_menu",
+       "kind": "degenerate",
+       "statement": "A menu without members offers nothing."
+      },
+      {
+       "name": "standard_indicator",
+       "kind": "non-example",
+       "statement": "On the naturals below idx, the R_G-family 1 at standard elements and 0 elsewhere is neither global nor a reward (overspill)."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Oracle.select",
+     "statement": "(a) At a low scale moderate elements are thin and guarded; guarded elements lie in the window; Wins(x, y) with y moderate gives y <=a x. (b) Offering menus are viable and their winners attain; the winner criterion. (c) One internal selector wins every viable menu whose members are evaluated at blank, at every scale. (d) For testable I, one internal selector wins every viable m(i). (e) Simultaneous internal attainment of offers on testable index types.",
+     "hypotheses": [
+      "G low where stated",
+      "I testable in (d)-(e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Oracle/Select.lean: Low.thin, Wins.res, Offers.viable, Winner.attains, Viable.winner, Low.guarded, Guarded.box, select_blank, select, attain"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §6"
+     ],
+     "api": [
+      {
+       "name": "select",
+       "role": "selector",
+       "statement": "Internal winner selection over a testable family of viable menus."
+      }
+     ],
+     "tests": [
+      {
+       "name": "moderate_guarded",
+       "kind": "computation",
+       "statement": "At a low G, x = v^3 is thin, guarded and in the window."
+      },
+      {
+       "name": "wins_needs_moderate",
+       "kind": "non-example",
+       "statement": "y = -rho^4, x = -rho^4 - rho^2: Wins(x, y) holds but y <=a x fails."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Global.reward",
+     "statement": "Global families: legal on testable types iff global, closed under pullback, field operations where defined, square roots, cases. Rewards: pullback, cases, legal, global on testable types or when evaluated at blank (in particular when G is not low); global families are rewards; legal families on testable types are rewards. Singleton menus and rewards from guarded evaluations.",
+     "hypotheses": [
+      "omega an observer satisfying the specification"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Oracle/Base.lean: Reward.pull, Reward.ite, Reward.global, Reward.legal, Reward.global_of_blank, Reward.global_of_high, single, Reward.of_eval, Global.reward, Legal.reward"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §7"
+     ],
+     "api": [
+      {
+       "name": "Global.pull",
+       "role": "pullback",
+       "statement": "Global families pull back along internal maps."
+      },
+      {
+       "name": "Reward.legal",
+       "role": "legality",
+       "statement": "Rewards are legal."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "On the empty index every family is global and a reward."
+      },
+      {
+       "name": "no_low_scale",
+       "kind": "degenerate",
+       "statement": "For the triple (1, 2, 4) no scale is low and every reward is global."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "Reward.coarsen",
+     "statement": "Arithmetic of menus (sums, nonnegative multiples, unions) and of rewards, penalties, two-way and global families with the sign rules; coarsening of global families and rewards from G' to G <= G'; refinement: every low scale has a low scale above it, viable menus offer and stay viable at larger low scales, offers at G and G' agree at G, and rewards lift to larger low scales.",
+     "hypotheses": [
+      "G <= G' in (c)-(d)",
+      "G' low in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Oracle/Ops.lean: Safe.add, Safe.smul, Offers.plus, Offers.times, Offers.either, Reward.add, Reward.sub, Reward.max, Global.coarsen, Reward.coarsen"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §6"
+     ],
+     "api": [
+      {
+       "name": "Reward.refined",
+       "role": "refinement",
+       "statement": "A reward at G lifts to a reward at a low G' >= G agreeing at G."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sign_rule",
+       "kind": "non-example",
+       "statement": "g = -1: g f = -f is a penalty; a rule keeping rewards would make every reward two-way."
+      },
+      {
+       "name": "coarsen_bottom",
+       "kind": "degenerate",
+       "statement": "At the scale bottom, (c) passes finite-valued rewards to their standard parts."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "Reward.reval",
+     "statement": "Blends of safe readers against slim measures of moderate mass are safe; the mixed menu offers the residue integral of offered values; residue integrals, expectations and sums of global families and rewards over internal families of slim measures, light sets and G-small types are global, respectively rewards.",
+     "hypotheses": [
+      "mu slim of moderate mass"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Oracle/Blend.lean: safe_blend, mix, offers_mix"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §12"
+     ],
+     "api": [
+      {
+       "name": "mix",
+       "role": "construction",
+       "statement": "The internal menu of blends of members."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dirac",
+       "kind": "computation",
+       "statement": "mix(delta_a, m) = m(a)."
+      },
+      {
+       "name": "mass_zero",
+       "kind": "degenerate",
+       "statement": "mix(0, m) = {0} offers 0."
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "Reward.maximize",
+     "statement": "(a) For a reward f, testable J and an internal relation with nonempty fibres, an internal g picks maximisers in every fibre. (b) Rewards attain maxima on nonempty internal predicates and are bounded above. (c) For global f, (a) for every internal J. (d) Fibrewise maxima of rewards (global families) are rewards (global). (e) Joint rewards: internal maximisers over testable I; attained suprema are rewards. (f) Tangent rule: phi o f is a reward under a tangent inequality with legal phi, s on the mesh; powers of nonnegative rewards, even powers of two-way families. (g) -sqrt(-f) for rewards f <= 0, sqrt f for penalties f >= 0.",
+     "hypotheses": [
+      "J testable in (a)",
+      "every fibre nonempty",
+      "tangent inequality and legality on the mesh in (f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Oracle/Maximize.lean: Reward.maximize, Reward.exists_maxOn, Reward.exists_max, Global.maximize, Reward.of_max, Global.of_max"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §9",
+      "mathlib:pow_add_mul_le_add_pow"
+     ],
+     "api": [
+      {
+       "name": "Reward.which_max",
+       "role": "selector",
+       "statement": "Internal maximisers of a joint reward over a testable index."
+      },
+      {
+       "name": "pool",
+       "role": "construction",
+       "statement": "The internal union of menus over an internal predicate."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tangent_square",
+       "kind": "computation",
+       "statement": "phi = x^2, s = 2x: tangent inequality is (y - x)^2 >= 0; slope s = x fails at x = 2, y = 1."
+      },
+      {
+       "name": "sqrt_tangent",
+       "kind": "computation",
+       "statement": "x = -4, y = -1: -2 + 3/4 = -1.25 <= -1."
+      },
+      {
+       "name": "empty_fibre",
+       "kind": "non-example",
+       "statement": "An empty fibre admits no selector."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Petit and rich families",
+   "targets": [
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "Petit.split",
+     "statement": "Relations on a kernel; knotted and petit families with their closure, factoring through a probe and splitting along internal predicates (also for legality, internality, boxedness, predicates, global families, rewards, penalties, two-way); petit predicates are internal predicates. Boxed families and sections; contexts Extend(D), packing, connectives and quantifiers; gluing; integrals over varying domains of boxed and petit measure families; masks.",
+     "hypotheses": [
+      "index types internal, not necessarily testable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Rich/Petit.lean: OnKernel, Petit, OnKernel.factor, Legal.petit, Petit.pull, Petit.factor, Petit.internal"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §12"
+     ],
+     "api": [
+      {
+       "name": "OnKernel.factor",
+       "role": "factorisation",
+       "statement": "A relation on a kernel factors through a probe."
+      },
+      {
+       "name": "Extend",
+       "role": "construction",
+       "statement": "The internal type of internal dependent pairs over an internal family."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_not_knotted",
+       "kind": "non-example",
+       "statement": "The identity of the naturals below H^H is internal but not knotted."
+      },
+      {
+       "name": "mask_dirac",
+       "kind": "computation",
+       "statement": "For delta_a the residue integral is f(a)."
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "definition",
+     "name": "RSpace",
+     "statement": "Rich spaces (liveness stable under internal pullback and splitting along internal predicates), rich laws, rich families (legal and live); products, subtypes, the tuple space over internal domains; families of maps sending rich to rich.",
+     "hypotheses": [
+      "index types of the probes' level"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Rich/Space.lean: RSpace, RLaw, Richly, Richly.pull, Richly.split"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "roadmap:HyperfiniteLengthCategories §4.9"
+     ],
+     "api": [
+      {
+       "name": "Richly.pull",
+       "role": "pullback",
+       "statement": "Rich families pull back along internal maps."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_space",
+       "kind": "characterisation",
+       "statement": "In the one-point rich space, rich = legal; 'constant' liveness violates splitting."
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "Stocked.max",
+     "statement": "Token racks and mints, stocked and minted families with pullback, images, retracts and products; reward-like and penalty-like payoffs; for testable I, stocked alpha and reward-like f, a legal maximiser x(i) in alpha(i); maxima over stocked families are rewards.",
+     "hypotheses": [
+      "I testable in (c)",
+      "I of the probes' level in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Rich/Optimization.lean: RewardOn, PenaltyOn, Stocked.max, Stocked.min, Stocked.reward, Stocked.penalty"
+     },
+     "prerequisites": [
+      "target:2.10",
+      "target:3.11",
+      "target:3.12",
+      "roadmap:HyperfiniteLengthCategories §3.8"
+     ],
+     "api": [
+      {
+       "name": "TokenRack",
+       "role": "structure",
+       "statement": "A nonempty internal type of tokens with rich surjections onto alpha(i)."
+      },
+      {
+       "name": "Minted.of_probe",
+       "role": "locality",
+       "statement": "Minted on testable I if minted along every probe."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_not_stocked",
+       "kind": "non-example",
+       "statement": "A family with an empty alpha(i) is not stocked."
+      },
+      {
+       "name": "identity_rack",
+       "kind": "characterisation",
+       "statement": "For a nonempty index type and one nonempty internal type A with the trivial rich law, the identity rack is a mint iff legal families into A are internal; for A empty it is no rack, for an empty index every rack is a mint."
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "definition",
+     "name": "HX.Wealth",
+     "statement": "Wealth of a length category (pull, split, probe, length, prod, image and kernel, product axioms on the predicate O); the zone space and richness of zones and subobjects under wealth; full stock and minted subobject families over testable index types.",
+     "hypotheses": [
+      "C a length category at G with predicate O"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Rich/Wealth.lean: Wealth, rzoneSpace, rich_zone_iff, rich_sub_iff, FullStock, minted_sub, stocked_sub"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:3.11",
+      "target:3.12",
+      "target:3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4"
+     ],
+     "api": [
+      {
+       "name": "rich_zone_iff",
+       "role": "characterisation",
+       "statement": "Under wealth, rich zones = petit wires and O."
+      }
+     ],
+     "tests": [
+      {
+       "name": "default_predicate",
+       "kind": "characterisation",
+       "statement": "With O the default predicate, (probe) asks every zone family of legal wires over a probe to be legal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Richness of the operations",
+   "targets": [
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "rich_zone_ops",
+     "statement": "Under wealth: petit zone families are rich, dimensions of rich zones are two-way, products, images, kernels, meets, joins and where of rich zones are rich; richness of subobjects (with and without wealth), hulls, leakage two-way; relations and maps (push, pull, domain, range, inverse, vertical part, kernel, images, preimages, composites, pairing; maps with rich graphs; rank two-way); hyperfinite products, meets and joins over G-small index types.",
+     "hypotheses": [
+      "C has wealth (except the two marked clauses of (b))",
+      "petit wires, objects and arrows"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Rich/Zone.lean: the closure lemmas of the file"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.11",
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_arrow",
+       "kind": "degenerate",
+       "statement": "For zero arrows f(U) = bottom and ker(U, f) = U, both rich."
+      },
+      {
+       "name": "leakage_self",
+       "kind": "computation",
+       "statement": "The leakage of U at U is 0."
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "twoway_pair",
+     "statement": "The flag space; rich flags: cuts at petit thresholds, common grains and boxes; zips, cut maps, box maps, meets, joins, indicators, spans, combinations, sums, rescorings, shifts, scalings, segments, clamps and clips of rich flags are rich; two-flag lifts and lifts of reward-like payoffs are rewards; trace, over, d1, leak, moment and pairing of rich flags are two-way.",
+     "hypotheses": [
+      "C (and the target category) with wealth where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Rich/Pair.lean: twoway_tr, twoway_over, twoway_d₁, twoway_leak, twoway_moment, twoway_pair"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "target:3.11",
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "target:4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartII §8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §5",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §6",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §10"
+     ],
+     "api": [
+      {
+       "name": "reward_cross",
+       "role": "lift",
+       "statement": "The two-flag layer lift of a reward-like function is a reward."
+      }
+     ],
+     "tests": [
+      {
+       "name": "d1_self",
+       "kind": "computation",
+       "statement": "d1(x, x) = 0, two-way."
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "rich_showFlag",
+     "statement": "Lively families of chart points; the chart space; under wealth, points shown by rich fitting flags are rich and conversely; petit points are rich; closure under +, join, meet, scalar multiplication; the pairing is two-way; division by units and reading at g preserve rewards, penalties and two-way families; petit residue families have petit moderate representatives.",
+     "hypotheses": [
+      "charts at g <= G petit",
+      "x(i) small for v(i) for read"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Rich/Chart.lean: Petit.represent, Lively, rspace, rich_showFlag"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.11",
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartII §7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit_one",
+       "kind": "degenerate",
+       "statement": "With unit 1, (c) is coarsening from G to g."
+      },
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "On the empty index every family of points is lively."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§1.1",
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "the bounded universe: alphabets, standard internal types, transfer and quotation, internal maps, predicates, subtypes, Dyn and box, exp and log on R*, testable types and probes, spaces, laws, plots, legality, closure rules, packing and sections"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1",
+    "§2",
+    "§4",
+    "§6",
+    "§7",
+    "§8",
+    "§9",
+    "§10",
+    "§11",
+    "§12"
+   ],
+   "what": "orders of magnitude, the horizon and scales, density of scales, R_G with val and res, legal residue families and small types, extrema, meshes, internal measures, residue integrals and sums (filed section numbers)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§4",
+    "§6",
+    "§9",
+    "§10",
+    "§11",
+    "§12",
+    "§13",
+    "§14",
+    "§15",
+    "§16"
+   ],
+   "what": "length categories at a scale with the predicate (O), zones and their lattice, objects, subobjects, wire maps, relations, maps, hyperfinite products, meets and joins (filed section numbers)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§1",
+    "§2",
+    "§3",
+    "§4",
+    "§5",
+    "§6",
+    "§7",
+    "§10",
+    "§12",
+    "§13"
+   ],
+   "what": "grains, flags, cutwise and cone operations, the mesh measure and the line measures line(a, b), layer lifts, trace, distances, leakage, moments and pairing, charts and their points (filed section numbers)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "what": "§§4.17(a)-(b) as the axiom (R) of the arena of views; §§2.5(c), 3.11(a), 3.12(a)"
+  },
+  {
+   "roadmap": "SimultaneousNearMinimizers",
+   "what": "1.1-1.2 (observers, the specification, ready); proves ready"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "what": "Layer 1 and §3.11(b) (Parts I, III-V)"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "§1.2(d); Part II also 1.1-1.2"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "1.1, 1.3, 1.4"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "§1.1(c), §1.2(d), 2.5, 2.7, 2.8, 3.11-3.14, 4.16 (Parts I, IV, VIII)"
+  },
+  {
+   "roadmap": "InternalWeakCurves",
+   "what": "2.5, §2.8(b), 3.11-4.15 (Parts I-II)"
+  }
+ ],
+ "gaps": []
+}

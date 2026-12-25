@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 131 and 132). Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as the manifests of HyperfiniteLengthCategories Parts I and II and the other families of this collection. Cited as M2 for comparisons only."
-cited_for = ["Scope", "2", "3", "5", "10", "11", "12"]
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 131 and 132). Cited by printed numbers and pages only. Same key and file as the manifests of HyperfiniteLengthCategories Parts I and II and the other families of this collection. Cited as M2 for comparisons only."
+cited_for = ["Conventions", "1.2", "1.3", "2.5", "2.10", "3.12"]
 
 [[source]]
 id = "OAI26lib"
@@ -35,4 +35,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/Oracle/Spec.lean (tickets, worlds, readers, observers, the specification, Ready); the other 45 restated or located files were read at the same commit through the same service, and every filed declaration locator agrees with them. Consulted as text, nothing built; the roadmap cites the library by file path and declaration name. Same work as the key OAI26lib of the other manifests of this family."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
+cited_for = ["Conventions", "1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "3.11", "3.12", "3.13", "3.14", "4.15", "4.16", "4.17", "Scope and ownership"]
