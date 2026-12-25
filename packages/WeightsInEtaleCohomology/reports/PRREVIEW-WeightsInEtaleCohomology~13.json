@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightsInEtaleCohomology~13",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "WeightsInEtaleCohomology",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 1 changed lines since 279a23c: the line is core = true in metadata.toml, from the merge of main and equal to main's; README.md and Suggested.lean unchanged since 279a23c. Checked: the three EllipticCurves §3.4 citations still resolve at this head after that README changed; two adversarial rows recomputed (Hasse on y^2 = x^3 + x + 1 over F_5; Ramanujan for Delta at p = 3); dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning; all automatic checks passed; scope check made in full (venues read on Numdam and arXiv pages); pull request text consistent with the head. No sampled target lies in a changed passage. The fingerprint kinds were not verifiable (no fingerprint report). One format note on untouched text carried over.",
+  "text": "06aec8e0ec5de693",
+  "supplier_gaps": "add"
+ }
+}
