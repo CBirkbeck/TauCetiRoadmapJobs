@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SieveMethodsAndPrimePatterns~18",
+  "head": "9924448b067221c7a3277b434113d33e7a18abaa",
+  "pr": 8422,
+  "folder": "SieveMethodsAndPrimePatterns",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 22 changed lines since 3406cbf: the previous small corrections C01-C03 of section 0.12 are repaired (Check wording with sqrt 5 recomputed, ZSpan.norm_fract_le and ZSpan.fract_eq_self opened at the pin, covering bound proved in scratch at the pins without measurability of T); format notes N01 and N02 carried; title and description checked against the head; seeded sample has no target in the changed text; all automatic checks passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning (45).",
+  "text": "822d72e1aaf64b01",
+  "supplier_gaps": "add"
+ }
+}
