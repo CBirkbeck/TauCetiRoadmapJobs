@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SimultaneousArithmeticRealizationPartIV~1",
+  "head": "b5c0a8c8a4cbcfe845b2e4186a638afa02e213fd",
+  "pr": 8832,
+  "folder": "SimultaneousArithmeticRealizationPartIV",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Sample: all 13 sections checked against OAI26lib at commit 25d68c0 (233 declaration names in the 28 Gate files plus LEX and DeskTheory files, all present; headline declarations Receipt.Series.tensor, Supplier.ledger, Pile.cap and Theater.Rolling read beside the README) and against OAI26TSF Section 9.1 and Theorem 9.27 (pp. 227-233, 260). Adversarial table of 25 rows with computed values. 161 Needs citations resolved: 38 at open heads hold, 46 to accepted board designs, 77 to four roadmaps absent from main, the open pull requests and the merge order (R01, P1, re-raised). Automatic checks all passed; depcheck 127 roadmaps 596 edges 0 problems; section check 0 findings, 123 UNRESOLVED when the bare citations are signed. Suggested.lean elaborates with no message (it declares nothing). Filed text: 21 sections compared, no departures.",
+  "text": "2fe3419c032c9f78",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Twelve of the thirteen sections rest on four roadmaps that are not on main, in no open pull request and not in the merge order, so 77 Needs citations point at text the repository does not have",
+    "where": "the merge order and the four supplier designs, which must precede this roadmap",
+    "raised": "PRREVIEW-SimultaneousArithmeticRealizationPartIV~1"
+   }
+  ]
+ }
+}
