@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SimultaneousFeasibilityOfPricesPartIV~1",
+  "head": "9e15a1be1ff36abbad407def8383b14793669e63",
+  "pr": 8871,
+  "folder": "SimultaneousFeasibilityOfPricesPartIV",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 sections checked against OAI26lib (19 IPC files at 25d68c0, every named declaration and its hypotheses) and 14 OAI26TSF locators at printed pages; all automatic checks passed (targeted build, dependency check 0 problems, section check 0 findings); Suggested.lean elaborates with no message and declares nothing. Probe: with SimultaneousFeasibilityOfPrices and ActivationOfProjectedProducts on 5.20's Needs line the section check reports 3 unresolved citations. One P1 (R01: the two suppliers have no text in the repository and are kept off the Needs lines; re-raises design F01), two small corrections (description sentence on consumers; Summary's bank headline wording). Filed text: 21 sections, no departure. Scope flagged for 2.4(c).",
+  "text": "785df33e8b10fbdf",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Every section rests on SimultaneousFeasibilityOfPrices and ActivationOfProjectedProducts, which have no text in the roadmap repository, and the Needs lines are written so that no tool sees them",
+    "where": "SimultaneousFeasibilityOfPrices and ActivationOfProjectedProducts filed as roadmap pull requests merging first",
+    "raised": "PRREVIEW-SimultaneousFeasibilityOfPricesPartIV~1"
+   }
+  ]
+ }
+}
