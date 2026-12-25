@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~38",
+  "head": "3e76491a1fb748fb1185a30c276e32a17de46521",
+  "pr": 7833,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 43 changed lines since 8ad636a. Checked: the added 11.4 (both implications, both Checks, the Lean definition against the README with computed values), the added Dependencies sentence and consumer line, the OAI26lib locator of 11.4, the fingerprint kinds, overlaps and the pull request's text. Elaboration: ten sorry warnings only. Section check: 0 findings. Dependency check: one real UPWARD edge to SpectralPointsOfPlacedTensors, inherited from main (R01). The seeded sample falls in no changed passage.",
+  "text": "dbf9f3ef37b9cc7b",
+  "supplier_gaps": "add"
+ }
+}
