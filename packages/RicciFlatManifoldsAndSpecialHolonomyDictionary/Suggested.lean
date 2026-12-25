@@ -1,7 +1,9 @@
 module
 
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Topology.Algebra.Module.Alternating.Topology
+import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Specializations
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 
 /-!
@@ -13,12 +15,13 @@ with the few definitions they need.
 
 The headline theorems of the roadmap are the four statements of its Summary.
 
-* **Linear G₂** (Layer 1, §§1.1–1.2): the stabiliser `G₂` of the standard 3-form φ₀ in
-  `GL(7, ℝ)` lies in `SO(7)` (so that the metric and orientation a G₂-form determines are well
-  defined: two isomorphisms carrying a G₂-form to φ₀ differ by an element of `G₂ ⊆ SO(7)`), it is
-  compact, its Lie algebra `{a : a · φ₀ = 0}` has dimension 14, and the `GL(7, ℝ)`-orbit of φ₀ is
-  open. These are stated below. The formula `(ι_u φ) ∧ (ι_v φ) ∧ φ = 6 g(u, v) vol` that names the
-  metric is a finite computation on φ₀, a Check of the README.
+* **Linear G₂** (Layer 1, §§1.1–1.2): a G₂-form `φ = h* φ₀` on `ℝ⁷` determines exactly one
+  inner product `g` and one orientation with `(ι_u φ) ∧ (ι_v φ) ∧ φ = 6 g(u, v) vol`, namely
+  `g(u, v) = ⟨h u, h v⟩` and `vol = det(h) e¹²³⁴⁵⁶⁷`; the stabiliser `G₂` of the standard 3-form φ₀
+  in `GL(7, ℝ)` lies in `SO(7)` (so that the metric and orientation do not depend on the choice of
+  `h`: two matrices carrying a G₂-form to φ₀ differ by an element of `G₂ ⊆ SO(7)`), it is compact,
+  its Lie algebra `{a : a · φ₀ = 0}` has dimension 14, and the `GL(7, ℝ)`-orbit of φ₀ is open.
+  These are stated below.
 * **Hypersymplectic structures** (Layer 7): not statable at the pins. The statement is about the
   metric `g_φ` of a G₂-structure on a seven-manifold as a smooth Riemannian metric, and about the
   Hodge star of that metric; the construction of `g_φ` from φ is a target of the README (§5.1),
@@ -64,6 +67,25 @@ noncomputable def pullbackThreeForm (h : GL (Fin 7) ℝ) (φ : (Fin 7 → ℝ) [
     (Fin 7 → ℝ) [⋀^Fin 3]→L[ℝ] ℝ :=
   φ.compContinuousLinearMap
     (LinearMap.toContinuousLinearMap (Matrix.toLin' (h : Matrix (Fin 7) (Fin 7) ℝ)))
+
+/-- **The metric and the orientation of a G₂-form** (README §1.1; Corti–Haskins–Nordström–Pacini,
+eq. (2.3)). Let `φ = h* φ₀` for `h ∈ GL(7, ℝ)`. A `7 × 7` matrix `G` stands for the bilinear form
+`(u, v) ↦ uᵀ G v` and a real number `c` for the 7-form `c e¹²³⁴⁵⁶⁷`; for `G` positive definite,
+`c² = det G` says that this 7-form is a unit volume form of the inner product `G`, the sign of `c`
+giving its orientation. Then `(ι_u φ ∧ ι_v φ ∧ φ)(e₁, …, e₇) = 6 (uᵀ G v) c` for all `u, v` exactly
+when `G = hᵀ h` and `c = det h`: the G₂-form φ determines exactly one inner product
+`g_φ(u, v) = ⟨h u, h v⟩` and one orientation, with volume form `vol_φ = det(h) e¹²³⁴⁵⁶⁷`, such that
+`(ι_u φ) ∧ (ι_v φ) ∧ φ = 6 g_φ(u, v) vol_φ`. For `h = 1` they are the Euclidean metric and the
+orientation `e¹²³⁴⁵⁶⁷`. Interior products are `curryLeft`, the wedge is Tau Ceti's, with the
+determinant normalisation, and `Pi.single i 1` is the standard basis vector `e_(i+1)`. -/
+theorem wedge_curryLeft_pullbackThreeForm_eq_iff (h : GL (Fin 7) ℝ)
+    (φ : (Fin 7 → ℝ) [⋀^Fin 3]→L[ℝ] ℝ) (hφ : pullbackThreeForm h standardThreeForm = φ)
+    (G : Matrix (Fin 7) (Fin 7) ℝ) (c : ℝ) (hc : c ^ 2 = G.det) :
+    (∀ u v : Fin 7 → ℝ,
+      ((φ.curryLeft u).wedge (φ.curryLeft v)).wedge φ (fun i : Fin 7 => Pi.single i 1) =
+        6 * (u ⬝ᵥ (G *ᵥ v)) * c) ↔
+      G = (h : Matrix (Fin 7) (Fin 7) ℝ)ᵀ * h ∧ c = (h : Matrix (Fin 7) (Fin 7) ℝ).det := by
+  sorry
 
 /-- The group `G₂ = {h ∈ GL(7, ℝ) : h* φ₀ = φ₀}`, the stabiliser of the standard 3-form (README
 §1.2; Bryant, Definition 1). -/

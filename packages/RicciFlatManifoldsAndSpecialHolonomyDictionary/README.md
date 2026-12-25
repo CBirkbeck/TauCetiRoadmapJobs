@@ -150,10 +150,16 @@ Definition 2.12). Prove:
 - **The metric and the orientation.** For a G₂-form φ there are exactly one inner product g_φ and one
   orientation such that `B_φ = g_φ ⊗ vol_φ`, with vol_φ the unit volume form of g_φ, positive for that
   orientation (CHNP15, eq. (2.3b)); equivalently `(ι_u φ) ∧ (ι_v φ) ∧ φ = 6 g_φ(u, v) vol_φ`. For φ₀
-  these are the Euclidean metric and `e¹²³⁴⁵⁶⁷`. Route: a finite computation gives
+  these are the Euclidean metric and `e¹²³⁴⁵⁶⁷`. On ℝ⁷, for `φ = h*φ₀` with h ∈ GL(7, ℝ), they are
+  `g_φ(u, v) = ⟨hu, hv⟩` and `vol_φ = det(h) e¹²³⁴⁵⁶⁷`. In coordinates: a 7 × 7 matrix G stands for
+  the bilinear form `uᵀGv` and a real number c for the 7-form `c e¹²³⁴⁵⁶⁷`, which for G positive
+  definite is a unit volume form of G exactly when `c² = det G`, the sign of c giving the
+  orientation; for every G and c with `c² = det G`, the identity
+  `(ι_u φ ∧ ι_v φ ∧ φ)(e₁, …, e₇) = 6 (uᵀGv) c` holds for all u, v exactly when `G = hᵀh` and
+  `c = det h` (`wedge_curryLeft_pullbackThreeForm_eq_iff`). Route: a finite computation gives
   `B_(φ₀)(e_i, e_j) = δ_ij e¹²³⁴⁵⁶⁷`; naturality transports it to `u*φ₀`; if `g ⊗ vol = g′ ⊗ vol′`
-  then `vol′ = c vol` and `g′ = g/c`, the unit volume form of `g/c` is `|c|^(−7/2)` times that of g,
-  so `|c| = 1`, and positivity of g′ forces `c = 1`.
+  then `vol′ = a vol` and `g′ = g/a`, the unit volume form of `g/a` is `|a|^(−7/2)` times that of g,
+  so `|a| = 1`, and positivity of g′ forces `a = 1`.
 - **Equivariance and scaling.** `g_(h*φ) = h* g_φ` and `vol_(h*φ) = h* vol_φ`; for c > 0,
   `g_(cφ) = c^(2/3) g_φ` and `vol_(cφ) = c^(7/3) vol_φ`, since `B_(cφ) = c³ B_φ`; `−φ` has the metric of φ
   and the opposite orientation. A G₂-form is positive for an orientation exactly when vol_φ is
@@ -179,6 +185,10 @@ sense of CalibratedGeometry §1.1, attained at `(e₁, e₂, e₃)`.
 - `−φ₀ = (−Id)*φ₀` is a G₂-form with `B_(−φ₀) = −B_(φ₀)`: the Euclidean metric with the orientation
   `−e¹²³⁴⁵⁶⁷`. It is not positive for the standard orientation.
 - `8φ₀ = (2 Id)*φ₀` has metric `4 g₀ = 8^(2/3) g₀` and volume form `2⁷ e¹²³⁴⁵⁶⁷ = 8^(7/3) e¹²³⁴⁵⁶⁷`.
+- The unit-volume condition `c² = det G` is what fixes the metric: for φ₀ every pair `(λ Id, λ⁻¹)`
+  with λ ≠ 0 satisfies `(ι_u φ₀ ∧ ι_v φ₀ ∧ φ₀)(e₁, …, e₇) = 6 (uᵀ(λ Id)v) λ⁻¹`, and
+  `λ⁻² = det(λ Id) = λ⁷` holds only for λ = 1; for `h = 2 Id` the pair is `(4 Id, 2⁷)`, and
+  `(2⁷)² = 4⁷`.
 
 ### 1.2 The compact group G₂
 
@@ -668,7 +678,7 @@ sections of the rank-8 real spinor bundle up to sign, G₂ being the stabiliser 
 spinor (CHNP15, Remark 2.30; CGN25, Section 1.1). Spin structures and spinor bundles are SpinGeometry
 §§4.2 and 5.0.
 
-*Needs:* §§1.1–1.2; SmoothBundlesConnections §B2.5; DifferentialGeometry Layer 0; Tau Ceti
+*Needs:* §§1.1–1.2; SmoothBundlesConnections §B2.5; DifferentialGeometry §§0.3 and 0.4; Tau Ceti
 `TauCeti.SmoothForm`.
 
 **Checks.**
@@ -698,7 +708,7 @@ Cited facts, not targets (theorems, not part of the definition): φ is torsion-f
 Proposition 2 and Remark 6); a torsion-free φ has `Ric(g_φ) = 0` (CHNP15, after Definition 2.32). That
 its holonomy lies in G₂ is §6.1.
 
-*Needs:* §§1.1, 1.3, 2.1 and 5.1; DifferentialGeometry Layers 0 and 1; Mathlib
+*Needs:* §§1.1, 1.3, 2.1 and 5.1; DifferentialGeometry §§0.4 and 1.1; Mathlib
 `CovariantDerivative.leviCivitaConnection`.
 
 **Checks.**
@@ -748,8 +758,8 @@ on spin diffeomorphisms); Tau Ceti `TauCeti.Diff`, `TauCeti.Diffeotopy`.
 
 ### Dependencies
 
-§5.1 uses §§1.1–1.2, SmoothBundlesConnections §B2.5 and DifferentialGeometry Layer 0; §5.2 uses §§1.1,
-1.3, 2.1 and 5.1 and DifferentialGeometry Layers 0 and 1; §5.3 uses
+§5.1 uses §§1.1–1.2, SmoothBundlesConnections §B2.5 and DifferentialGeometry §§0.3 and 0.4; §5.2 uses
+§§1.1, 1.3, 2.1 and 5.1 and DifferentialGeometry §§0.4 and 1.1; §5.3 uses
 §5.1, ComplexKahlerGeometry §5.3, GeometricTopology §3.1 and, for the spin variant, the section on
 spin diffeomorphisms at the end of SpinGeometry Layer 4.
 
@@ -982,8 +992,9 @@ With full holonomy SU(3), N lies in `H^(1,1)(Σ)` and is non-degenerate of signa
 (CGN25, discussion after Definition 2.2); for a building block, N is primitive by hypothesis (CHNP15,
 Definition 3.5 (iii)).
 
-*Needs:* §§4.2 and 8.1; K3Surfaces §2.1; IntegralLattices Layer 0; IntegralLattices Layer 5; Tau Ceti
-`TauCeti.IntegralLattice.k3Lattice`, `TauCeti.IntegralLattice.IsPrimitiveEmbedding`.
+*Needs:* §§4.2 and 8.1; K3Surfaces §2.1; Completed/IntegralLattices Layer 1;
+IntegralLattices Layers 0 and 5; Tau Ceti `TauCeti.IntegralLattice.k3Lattice`,
+`TauCeti.IntegralLattice.IsPrimitiveEmbedding`.
 
 **Checks.**
 
@@ -1097,7 +1108,8 @@ extra-twisted sums with `k± ≤ 2` (Nor23); the flat π/2-rotation of §8.3's l
 
 §8.1 uses ComplexComparisonPartII §§C-1.1 and C5.4, ComplexKahlerGeometry §4.1, GeometricTopology §1.5
 and K3Surfaces §2.1;
-§8.2 uses §§4.2 and 8.1, K3Surfaces §2.1 and IntegralLattices; §8.3 uses §4.2 and
+§8.2 uses §§4.2 and 8.1, K3Surfaces §2.1, Completed/IntegralLattices Layer 1 and IntegralLattices
+Layers 0 and 5; §8.3 uses §4.2 and
 HyperkahlerAndQuaternionKahlerGeometryDictionary §§0.2 and 1.3; §8.4 uses §§1.2, 4.2, 5.1, 5.2 and
 8.3, GeometricTopology §1.3 and K3Surfaces §5.2.
 
@@ -1124,7 +1136,7 @@ Cited fact, not a target: with a Ricci-flat Kähler metric, an IHS manifold is a
 hyperkähler manifold with holonomy Sp(n) (Huy99, 1.2–1.3), a hyperkähler manifold in the sense of
 HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1.
 
-*Needs:* ComplexKahlerGeometry §§2.5 and 6.1; AlgebraicTopology Layer 6; Mathlib
+*Needs:* ComplexKahlerGeometry §§2.5 and 6.1; AlgebraicTopology §§6.1 and 6.2; Mathlib
 `SimplyConnectedSpace`.
 
 **Checks.**
@@ -1158,7 +1170,7 @@ Cited facts, not targets: f is a positive real multiple of an integral form of s
 `(3, b₂(X) − 3)`, positive on Kähler classes, and of a form on which the decomposition of `H²(X; ℝ)` along
 a Kähler class is orthogonal (Huy99, 1.9, after Beauville and Fujiki).
 
-*Needs:* §9.1; ComplexKahlerGeometry §5.5; AlgebraicTopology Layer 6; K3Surfaces §2.1; Mathlib
+*Needs:* §9.1; ComplexKahlerGeometry §5.5; AlgebraicTopology §§6.1 and 6.2; K3Surfaces §2.1; Mathlib
 `QuadraticForm`.
 
 **Checks.**
@@ -1184,7 +1196,8 @@ it is an equivalence relation and that deformation equivalent manifolds are diff
 their dimensions and Betti numbers agree. For n ≥ 1, an IHS manifold X is *of K3^[n]-type* when it
 is deformation equivalent to the analytification of the Hilbert scheme `S^[n] = Hilb^n(S)` of
 length-n subschemes of a projective K3 surface S (SchemeAndStackFoundations §4.14;
-ComplexComparisonPartII §C-1.1) (MSYZ25, Section 1 and footnote 1; Cha16, Theorem 2.4 (i)).
+ComplexComparisonPartII §C-1.1) (MSYZ25, Section 0, after Conjecture 0.1, and footnote 1 of Section 1;
+Cha16, Theorem 2.4 (i)).
 Prove: a manifold of K3^[1]-type is a K3 surface, a compact connected
 complex surface with trivial canonical bundle and `H¹(O) = 0` (K3Surfaces §1.1): σ trivialises the
 canonical bundle, and `h^(0,1) = 0` since `b₁ = 0` and `b₁ = h^(1,0) + h^(0,1)` on a compact Kähler
@@ -1375,8 +1388,8 @@ surfaces (cited); elliptic K3 surfaces and their Hilbert schemes as Lagrangian f
 
 ### Dependencies
 
-§9.1 uses ComplexKahlerGeometry §§2.5 and 6.1 and AlgebraicTopology Layer 6; §9.2 uses §9.1,
-ComplexKahlerGeometry §5.5, AlgebraicTopology Layer 6 and K3Surfaces §2.1; §9.3 uses §9.1, the
+§9.1 uses ComplexKahlerGeometry §§2.5 and 6.1 and AlgebraicTopology §§6.1 and 6.2; §9.2 uses §9.1,
+ComplexKahlerGeometry §5.5, AlgebraicTopology §§6.1 and 6.2 and K3Surfaces §2.1; §9.3 uses §9.1, the
 section on deformation equivalence at the end of ComplexKahlerGeometry Layer 1, ComplexKahlerGeometry
 §§6.3 and 7.3, SchemeAndStackFoundations §4.14, ComplexComparisonPartII §C-1.1 and K3Surfaces §§1.1,
 2.1 and 3.1; §9.4 uses §9.2 (its third Check refers to the K3^[n]-type of §9.3);
@@ -1450,7 +1463,7 @@ HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1, which they consume direc
 - Analytic K3 surfaces, hyperkähler K3 surfaces and their simple connectivity, the K3 lattice,
   families and twistor families: K3Surfaces §§1.1, 2.1, 3.1 and 5.2, and the deformations joining
   every K3 surface to the quartic behind a cited fact of §9.3: its §6.1; lattices and primitive
-  embeddings: IntegralLattices Layers 0 and 5 with Tau Ceti.
+  embeddings: Completed/IntegralLattices Layer 1 and IntegralLattices Layers 0 and 5, with Tau Ceti.
 - The resolved conifold: MinimalModelProgramDictionary §6.2.
 - Hilbert schemes and the algebraic Riemann–Roch theorem: SchemeAndStackFoundations §§4.14 and 5.8;
   analytification, normal complex spaces, Chern classes of line bundles and the Artin comparison:
@@ -1568,12 +1581,14 @@ variety in MinimalModelProgramDictionary.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
-- Layer 0 (forms and the wedge), Layer 1 (the exterior derivative): 5.1, 5.2, 7.1.
+- §0.3 (rough forms and their pullback): 5.1. §0.4 (smooth forms and their wedge products): 5.1, 5.2.
+  §1.1 (the exterior derivative): 5.2. Layer 1 (the exterior derivative, its naturality, `d² = 0` and
+  the Leibniz rule): 7.1.
 
 ### From completed roadmaps
 
-- IntegralLattices, Layer 1 (lattices with forms, evenness, signature): 8.2, beside the active
-  IntegralLattices of the next subsection.
+- Completed/IntegralLattices, Layer 1 (lattices with forms, evenness, signature): 8.2, beside
+  IntegralLattices Layers 0 and 5 of the next subsection, the active roadmap of the same name.
 - HopfRinow, Layer 3 (completeness of the Riemannian distance; closed bounded sets are compact): 3.1,
   3.2.
 
@@ -1589,7 +1604,9 @@ variety in MinimalModelProgramDictionary.
 - GeometricTopology §1.3 (gluing along the boundary), §1.5 (tubular neighbourhoods, through Tau Ceti's
   `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`), §3.1 (Diff(M)): 5.3, 6.2, 8.1,
   8.4.
-- IntegralLattices Layers 0 and 5 (lattices, primitive embeddings): 8.2.
+- IntegralLattices Layers 0 and 5, of the active roadmap of that name (its Layer 0 is Tau Ceti's
+  lattice carrier with evenness, signature and the isometry group, the foundation built by
+  Completed/IntegralLattices; its Layer 5 discriminant forms and primitive embeddings): 8.2.
 - SchemeAndStackFoundations §4.14 (Hilbert schemes): 9.3; §5.8 (Riemann–Roch, algebraic case): the
   comparison in 9.5.
 - IndexTheory §7.3 (Hirzebruch–Riemann–Roch on compact complex manifolds): 9.5.
@@ -1599,7 +1616,8 @@ variety in MinimalModelProgramDictionary.
   of separably closed fields), §F.4.2 (adic realization), §F.6 (smooth purity and its trace map,
   compatible with base change, with its adic realizations): 9.6.
 - ComplexTori §1.1 (complex tori as translation quotients): cited facts of 9.7.
-- AlgebraicTopology Layer 6 (singular cohomology and cup products): 9.1, 9.2.
+- AlgebraicTopology §6.1 (singular cochains and cohomology, with the universal coefficient sequence)
+  and §6.2 (cup products): 9.1, 9.2.
 - ExceptionalThetaCorrespondencesForG2 §0.1: comparison in 1.2.
 - RepresentationTheory/SpinRepresentations, Layer 4 (the spin representations): the representation
   behind the cited spinor comparisons of 5.1, 5.3 and 6.1.
