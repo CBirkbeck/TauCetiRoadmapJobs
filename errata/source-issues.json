@@ -257669,10 +257669,26 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44756#issuecomment-8046536003"
+  },
+  {
+   "kind": "error",
+   "source": "FY17",
+   "locator": "Lemma 2.2",
+   "says": "the 3-form on X × T³ is a G₂-structure whenever the triple spans a maximal definite subspace",
+   "should": "also ask positive determinant against an oriented hyperkähler frame, as (ω_I, ω_J, −ω_K) gives signature (3, 4)",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+   "job": "REV-DESIGN-RicciFlatManifoldsAndSpecialHolonomyDictionary~5",
+   "board_pr": 43627,
+   "head": "756d482",
+   "reported": "2026-12-25",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43627#issuecomment-8057314962"
   }
  ],
- "scanned_to": "2026-12-24T22:49:23Z",
- "updated": "2026-12-24T23:01:22Z",
+ "scanned_to": "2026-12-25T05:36:33Z",
+ "updated": "2026-12-25T05:39:47Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
