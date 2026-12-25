@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SimultaneousFeasibilityOfPricesPartIII~3",
+  "head": "cd8f9a2783502c9083de2e2ff9c9e794b40b2d72",
+  "pr": 8736,
+  "folder": "SimultaneousFeasibilityOfPricesPartIII",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review at a head unchanged since the previous review; its finding and two small corrections are not repaired. One P2 (re-raised): 107 Needs citations of ActivationOfProjectedProducts and SimultaneousFeasibilityOfPrices (not on main, in no open pull request, not in the merge order) are written without the section sign; section check 0 findings as written, 107 UNRESOLVED on a copy with the sign restored. Sample: all 15 sections; 16 of 40 cited OAI26lib files opened at 25d68c0 and compared as statements, OAI26TSF pp. 238-249 and Tao10 Thm 1.10 (16) read; Checks recomputed; 119 supplier citations tabulated (12 resolved at the PressureLaws open heads). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates (no declarations).",
+  "text": "51d3423d694cd417",
+  "supplier_gaps": "add"
+ }
+}
