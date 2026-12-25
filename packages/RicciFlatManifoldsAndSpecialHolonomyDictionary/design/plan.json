@@ -1,0 +1,1870 @@
+{
+  "roadmap": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+  "title": "Ricci-flat manifolds and special holonomy, a dictionary",
+  "parent": null,
+  "summary": "A dictionary of Ricci-flat and special-holonomy geometry: G₂-forms and the compact G₂; Calabi–Yau manifolds, cones, AC and ACyl metrics and the Candelas–de la Ossa metrics; G₂-structures, torsion-freeness, homotopy, holonomy G₂ and moduli; hypersymplectic four-manifolds; building blocks, polarising lattices, ϑ-hyperkähler rotations and twisted connected sums; compact IHS manifolds with the Beauville–Bogomolov–Fujiki form and its ℓ-adic transport, the Fujiki constant, the Riemann–Roch polynomial, K3^[n]-type and Lagrangian fibrations. Existence, gluing, deformation and classification theorems are cited, not stated.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Linear G₂-structures",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "TauCeti.G2.IsG2Form",
+          "statement": "A 3-form φ on a 7-dimensional real vector space V is a G₂-form when some linear isomorphism u : V → ℝ⁷ has u*φ₀ = φ, φ₀ = e¹²³ + e¹⁴⁵ + e¹⁶⁷ + e²⁴⁶ − e²⁵⁷ − e³⁴⁷ − e³⁵⁶; positive for an orientation when u can be orientation-preserving. B_φ(u,v) = (1/6) ι_uφ ∧ ι_vφ ∧ φ. A G₂-form determines a unique inner product g_φ and orientation with B_φ = g_φ ⊗ vol_φ, i.e. (ι_uφ)∧(ι_vφ)∧φ = 6 g_φ(u,v) vol_φ.",
+          "hypotheses": [
+            "V real vector space of dimension 7"
+          ],
+          "locator": {
+            "source": "CHNP15",
+            "where": "eqs. (2.2)–(2.3), Definitions 2.11–2.12"
+          },
+          "prerequisites": [
+            "mathlib:ContinuousAlternatingMap",
+            "mathlib:ContinuousAlternatingMap.curryLeft",
+            "tauceti:ContinuousAlternatingMap.wedge",
+            "tauceti:Orientation.hodgeStar"
+          ],
+          "api": [
+            {
+              "name": "naturality",
+              "role": "lemma",
+              "statement": "B_{h*φ} = h*B_φ"
+            },
+            {
+              "name": "metric",
+              "role": "construction",
+              "statement": "unique g_φ, vol_φ with B_φ = g_φ ⊗ vol_φ; Euclidean and e¹²³⁴⁵⁶⁷ for φ₀"
+            },
+            {
+              "name": "equivariance",
+              "role": "lemma",
+              "statement": "g_{h*φ} = h*g_φ; g_{cφ} = c^{2/3} g_φ, vol_{cφ} = c^{7/3} vol_φ for c > 0; −φ reverses the orientation"
+            },
+            {
+              "name": "dual",
+              "role": "lemma",
+              "statement": "∗_{φ₀}φ₀ = ψ₀ and ∗_{h*φ}(h*φ) = h*(∗_φ φ)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "B_e1",
+              "kind": "computation",
+              "statement": "(ι_{e₁}φ₀)²∧φ₀ = 6e¹²³⁴⁵⁶⁷"
+            },
+            {
+              "name": "decomposable",
+              "kind": "non-example",
+              "statement": "e¹²³ has B ≡ 0, not a G₂-form"
+            },
+            {
+              "name": "minus",
+              "kind": "computation",
+              "statement": "−φ₀ = (−Id)*φ₀ has the Euclidean metric and orientation −e¹²³⁴⁵⁶⁷"
+            },
+            {
+              "name": "scale8",
+              "kind": "computation",
+              "statement": "8φ₀ has metric 4g₀ and volume 2⁷e¹²³⁴⁵⁶⁷"
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "TauCeti.G2.group",
+          "statement": "G₂ = {h ∈ GL(7,ℝ) : h*φ₀ = φ₀} is a closed subgroup of SO(7), a compact Lie group with Lie algebra of dimension 14 (the kernel of a ↦ (Σ ε_ijk a_jk)_i on 𝔰𝔬(7)); the GL(7,ℝ)-orbit of φ₀ is open and equals GL(7,ℝ)/G₂, φ ↦ g_φ, vol_φ, ∗_φφ are smooth on it, and G₂-forms are uniformly open: |φ′ − φ|_{g_φ} < ε₀ implies φ′ is a G₂-form.",
+          "hypotheses": [],
+          "locator": {
+            "source": "Bry05",
+            "where": "Definition 1, Sections 2.4–2.5; CHNP15 Proposition 2.4"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "mathlib:Matrix.GeneralLinearGroup",
+            "mathlib:Matrix.specialOrthogonalGroup"
+          ],
+          "api": [
+            {
+              "name": "compact",
+              "role": "theorem",
+              "statement": "G₂ ⊂ SO(7) closed"
+            },
+            {
+              "name": "dim",
+              "role": "theorem",
+              "statement": "dim 𝔤₂ = 14"
+            },
+            {
+              "name": "openOrbit",
+              "role": "theorem",
+              "statement": "the orbit of φ₀ is open"
+            },
+            {
+              "name": "uniformOpen",
+              "role": "theorem",
+              "statement": "ε₀ independent of φ"
+            }
+          ],
+          "tests": [
+            {
+              "name": "count",
+              "kind": "computation",
+              "statement": "49 − 35 = 14"
+            },
+            {
+              "name": "minusId",
+              "kind": "non-example",
+              "statement": "−Id ∉ G₂ but fixes ψ₀"
+            },
+            {
+              "name": "su3",
+              "kind": "computation",
+              "statement": "diag(e^{iα_j}) on ℂ³ with Σα_j = 0 lies in G₂; α = (π,0,0) does not"
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "theorem",
+          "name": "TauCeti.G2.isG2Form_of_su3",
+          "statement": "For an SU(3)-structure (ω, Ω) on a 6-dimensional space (Ω normalised on unitary frames) and a unit covector dt, dt∧ω + Re Ω is a G₂-form with metric dt² + g, orientation dt∧ω³/6, dual ω²/2 − dt∧Im Ω.",
+          "hypotheses": [
+            "(V₆, J, g) with Ω complex-linear of modulus 1 on unitary frames"
+          ],
+          "locator": {
+            "source": "CHNP15",
+            "where": "eqs. (2.16)–(2.18)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:CalibratedGeometry §5.3"
+          ],
+          "api": [
+            {
+              "name": "su3Form",
+              "role": "construction",
+              "statement": "the G₂-form dt∧ω + Re Ω of an SU(3)-structure"
+            }
+          ],
+          "tests": [
+            {
+              "name": "split",
+              "kind": "computation",
+              "statement": "dx¹∧ω₀ + Re Ω₀ = φ₀ term by term"
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "definition",
+          "name": "TauCeti.G2.DefiniteTriple.IsPositive",
+          "statement": "A definite triple ω on an oriented 4-space is positive when β_ω(v,v) = (1/6)Σε_abc ι_vω_a∧ι_vω_b∧ω_c is positive for v ≠ 0; β_{Aθ} = det(A)β_θ; positive iff ω = Aθ with det A > 0 for an oriented hyperkähler triple θ; exactly one of ω, −ω is positive; for positive ω, φ_ω = dt¹²³ − Σ dtᵃ∧ω_a is a G₂-form with metric g_ω ⊕ Σ Q_ab dtᵃdtᵇ and volume dt¹²³∧μ_ω. Belongs in HyperkahlerAndQuaternionKahlerGeometryDictionary Layer 0, beside §0.2; stated here.",
+          "hypotheses": [
+            "ω definite triple on an oriented 4-dimensional space"
+          ],
+          "locator": {
+            "source": "FY17",
+            "where": "eqs. (5)–(6), Lemmas 2.2 and 2.5"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2",
+            "gap:positive-definite-triples"
+          ],
+          "api": [
+            {
+              "name": "beta",
+              "role": "definition",
+              "statement": "β_ω and positivity of definite triples"
+            },
+            {
+              "name": "phi_omega",
+              "role": "construction",
+              "statement": "the G₂-form φ_ω of a positive triple"
+            }
+          ],
+          "tests": [
+            {
+              "name": "positive",
+              "kind": "computation",
+              "statement": "β_θ(∂₀,∂₀) = dx⁰¹²³ for (ω_I,ω_J,ω_K); −dx⁰¹²³ for (ω_I,ω_J,−ω_K)"
+            },
+            {
+              "name": "B_values",
+              "kind": "computation",
+              "statement": "B_{φ_θ}(∂_{t¹},∂_{t¹}) = B(∂_{x⁰},∂_{x⁰}) = dt¹²³∧dx⁰¹²³"
+            },
+            {
+              "name": "notPositive",
+              "kind": "non-example",
+              "statement": "for (ω_I, ω_J, −ω_K), dt¹²³ − dt¹∧ω_I − dt²∧ω_J + dt³∧ω_K has B of signature (3,4): a G₂-form for neither orientation"
+            },
+            {
+              "name": "twoTheta",
+              "kind": "computation",
+              "statement": "ω = 2θ: Q = Id, μ = 4dx⁰¹²³, φ_ω pullback of φ_θ by Id ⊕ √2 Id"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Calabi–Yau manifolds and cones",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "TauCeti.IsCalabiYau",
+          "statement": "A Calabi–Yau manifold (M,g,J,Ω) of complex dimension n is a complex manifold with a Kähler metric g and a holomorphic n-form Ω with |Ω(u)| = 1 on unitary frames; Ω is parallel and nowhere zero, K_M is trivial and g is Ricci-flat; e^{iθ}Ω and (c²g, cⁿΩ) are again Calabi–Yau. The CH24 normalisation ωⁿ = i^{n²}Ω∧Ω̄ is (n!/2ⁿ)^{1/2}Ω.",
+          "hypotheses": [
+            "(M,J) complex manifold of complex dimension n"
+          ],
+          "locator": {
+            "source": "CH24",
+            "where": "Definitions 1.3–1.4"
+          },
+          "prerequisites": [
+            "roadmap:CalibratedGeometry §4.3",
+            "roadmap:CalibratedGeometry §5.3",
+            "roadmap:ComplexKahlerGeometry §6.1",
+            "roadmap:RiemannianGeometry §1.1",
+            "tauceti:CovariantDerivative.ricciTensor",
+            "tauceti:TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm"
+          ],
+          "api": [
+            {
+              "name": "ricciFlat",
+              "role": "theorem",
+              "statement": "Ric(g) = 0"
+            },
+            {
+              "name": "phase",
+              "role": "lemma",
+              "statement": "e^{iθ}Ω and scaling"
+            }
+          ],
+          "tests": [
+            {
+              "name": "flat",
+              "kind": "computation",
+              "statement": "ℂⁿ with dz₁∧⋯∧dzₙ"
+            },
+            {
+              "name": "exp",
+              "kind": "non-example",
+              "statement": "e^{z₁}dz₁∧dz₂ is not normalised"
+            },
+            {
+              "name": "hk",
+              "kind": "compatibility",
+              "statement": "ω_J + iω_K normalised on a hyperkähler 4-manifold"
+            },
+            {
+              "name": "constant",
+              "kind": "computation",
+              "statement": "(n!/2ⁿ)^{1/2} = 2^{−1/2} for n = 1, 2 and (3/4)^{1/2} for n = 3"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "definition",
+          "name": "TauCeti.IsKahlerCone",
+          "statement": "The Riemannian cone over a closed connected (L,g_L) of dimension m−1 ≥ 1 is ℝ_{>0}×L with g₀ = dr² + r²g_L; δ_λ*g₀ = λ²g₀, ∇(r∂_r) = Id, Ric(g₀) = 0 iff Ric(g_L) = (m−2)g_L, and its distance extends to the Euclidean cone over (L,d_L) with r the distance to the apex. A Kähler cone has a parallel orthogonal J₀; r∂_r is real holomorphic, ξ = J₀(r∂_r) Killing, ω₀ = (i/2)∂∂̄r².",
+          "hypotheses": [
+            "L closed connected"
+          ],
+          "locator": {
+            "source": "CH24",
+            "where": "Definitions 1.1–1.2; CH13 Definitions 1.5, 1.7"
+          },
+          "prerequisites": [
+            "roadmap:RiemannianGeometry §1.3",
+            "roadmap:LengthSpacesAndPointedLimitsDictionary §3.1",
+            "roadmap:ComplexKahlerGeometry §6.1",
+            "mathlib:CovariantDerivative.leviCivitaConnection"
+          ],
+          "api": [
+            {
+              "name": "cone",
+              "role": "definition",
+              "statement": "Riemannian cone"
+            },
+            {
+              "name": "kahlerCone",
+              "role": "definition",
+              "statement": "Kähler cone"
+            },
+            {
+              "name": "potential",
+              "role": "theorem",
+              "statement": "ω₀ = (i/2)∂∂̄r²"
+            }
+          ],
+          "tests": [
+            {
+              "name": "flat",
+              "kind": "computation",
+              "statement": "ℂⁿ∖0 with Reeb flow z ↦ e^{it}z"
+            },
+            {
+              "name": "radius2",
+              "kind": "non-example",
+              "statement": "cone over S²(2) is not Ricci-flat"
+            },
+            {
+              "name": "circle",
+              "kind": "degenerate",
+              "statement": "cone over a circle of length 2πβ is a flat Kähler cone"
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "definition",
+          "name": "TauCeti.IsCalabiYauCone",
+          "statement": "A Calabi–Yau cone (C,g₀,J₀,Ω₀) is a Ricci-flat Kähler cone of complex dimension n with a parallel holomorphic volume form Ω₀ (so K_C trivial), homogeneous of degree n under r∂_r and normalised against ω₀; the homogeneity and Ricci-flatness follow from the other conditions, and J₀ is determined by Ω₀.",
+          "hypotheses": [
+            "(C,g₀,J₀) Kähler cone"
+          ],
+          "locator": {
+            "source": "CH24",
+            "where": "Definition 1.3; CH13 Definition 1.9"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.2",
+            "roadmap:CalibratedGeometry §5.3"
+          ],
+          "api": [
+            {
+              "name": "homogeneity",
+              "role": "theorem",
+              "statement": "L_{r∂_r}Ω₀ = nΩ₀ from ∇(r∂_r) = Id"
+            }
+          ],
+          "tests": [
+            {
+              "name": "flat",
+              "kind": "computation",
+              "statement": "ℂⁿ: dilation multiplies Ω₀ by e^{nt}"
+            },
+            {
+              "name": "RP7",
+              "kind": "computation",
+              "statement": "ℂ⁴/{±Id} is a CY cone; ℂ³/{±Id} is not"
+            },
+            {
+              "name": "conifold",
+              "kind": "computation",
+              "statement": "r ∝ |z|^{2/3}, residue form of degree 2 in z and 3 in r"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Asymptotically conical metrics",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "definition",
+          "name": "TauCeti.IsAsymptoticallyConical",
+          "statement": "A complete (M,g) is AC with cone (C,g₀) and rate λ > 0 if there are compact K, R > 0, a diffeomorphism Φ : {r > R} → M∖K and constants C_j with |∇^j_{g₀}(Φ*g − g₀)|_{g₀} ≤ C_j r^{−λ−j} on the whole of {r > R}, for all j ≥ 0. Then M∖Φ({r > R′}) is compact for every R′ > R and M has one end. Invariant under scaling; with flat cone ℝᵐ, m ≥ 3, M connected, Φ is an AE end of PositiveMass §0.1 and M is finite-ended with it.",
+          "hypotheses": [
+            "(M,g) complete",
+            "(C,g₀) Riemannian cone"
+          ],
+          "locator": {
+            "source": "CH13",
+            "where": "Definition 1.11; LZ26 Definition 2.5"
+          },
+          "prerequisites": [
+            "target:2.2",
+            "roadmap:PositiveMass §0.1",
+            "roadmap:HopfRinow Layer 3",
+            "tauceti:CovariantDerivative.iteratedCovariantDerivative",
+            "tauceti:CovariantDerivative.continuousMultilinearMap",
+            "mathlib:IsRiemannianManifold"
+          ],
+          "api": [
+            {
+              "name": "scaling",
+              "role": "lemma",
+              "statement": "(M,c²g) AC with the same cone and rate"
+            },
+            {
+              "name": "oneEnd",
+              "role": "lemma",
+              "statement": "M∖Φ({r > R′}) compact for R′ > R; M has one end"
+            },
+            {
+              "name": "AE",
+              "role": "compatibility",
+              "statement": "flat cone ℝᵐ, m ≥ 3, M connected: Φ is an AE end and M is finite-ended"
+            }
+          ],
+          "tests": [
+            {
+              "name": "wholeDomain",
+              "kind": "non-example",
+              "statement": "a doubled cone with Φ the identity off a compact set satisfies the bound only as r → ∞; with the bound on the whole domain it is AC for no Φ, having two ends"
+            },
+            {
+              "name": "AEnotAC",
+              "kind": "non-example",
+              "statement": "(1 + |x|^{−λ−2} sin|x|)g_E is AE of order λ and AC of no rate for any chart: |∇^j Rm| ~ |x|^{−λ−2} against O(d^{−2−j})"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "definition",
+          "name": "TauCeti.IsACKahler",
+          "statement": "A complete Kähler (W,g,J) is AC with Kähler cone (C,g₀,J₀) if Φ : {r > R} → W∖K has |∇^j(Φ*g − g₀)| = O(r^{−λ−j}) and |∇^j(Φ*J − J₀)| = O(r^{−λ′−j}) for all j, rates λ, λ′ > 0; Φ need not be holomorphic.",
+          "hypotheses": [
+            "(W,g,J) complete Kähler",
+            "(C,g₀,J₀) Kähler cone"
+          ],
+          "locator": {
+            "source": "LZ26",
+            "where": "Definition 2.5"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "target:2.2",
+            "roadmap:ComplexKahlerGeometry §6.1",
+            "roadmap:PositiveMass §0.1",
+            "roadmap:HopfRinow Layer 3"
+          ],
+          "api": [
+            {
+              "name": "riemannian",
+              "role": "lemma",
+              "statement": "AC Kähler implies AC Riemannian with the same Φ"
+            }
+          ],
+          "tests": [
+            {
+              "name": "EH",
+              "kind": "computation",
+              "statement": "Eguchi–Hanson on T*ℂP¹ is AC with cone ℂ²/{±1} and rate 4"
+            },
+            {
+              "name": "scaling",
+              "kind": "compatibility",
+              "statement": "(W,c²g,J) AC with cone (C,c²g₀,J₀) ≅ (C,g₀,J₀)"
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "definition",
+          "name": "TauCeti.IsACCalabiYau",
+          "statement": "A complete Calabi–Yau (M,g,J,Ω) is AC with tangent cone a Calabi–Yau cone (C,g₀,J₀,Ω₀) if Φ : {r > R} → M∖K has, for all j, |∇^j(Φ*g − g₀)| = O(r^{λ₁−j}), |∇^j(Φ*J − J₀)| = O(r^{λ₂−j}) and |∇^j(Φ*Ω − Ω₀)| = O(r^{λ₂−j}) with λ₁, λ₂ < 0; Φ need not be holomorphic.",
+          "hypotheses": [
+            "(M,g,J,Ω) complete Calabi–Yau",
+            "(C,g₀,J₀,Ω₀) Calabi–Yau cone"
+          ],
+          "locator": {
+            "source": "CH24",
+            "where": "Definition 1.4, Remark 1.5"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.3",
+            "target:3.2",
+            "roadmap:CalibratedGeometry §5.3"
+          ],
+          "api": [
+            {
+              "name": "kahler",
+              "role": "lemma",
+              "statement": "AC Kähler with λ = −λ₁, λ′ = −λ₂"
+            },
+            {
+              "name": "normalisation",
+              "role": "lemma",
+              "statement": "invariant under a common constant on Ω, Ω₀"
+            },
+            {
+              "name": "phase",
+              "role": "lemma",
+              "statement": "e^{iθ}Ω with e^{iθ}Ω₀"
+            }
+          ],
+          "tests": [
+            {
+              "name": "EH",
+              "kind": "computation",
+              "statement": "Eguchi–Hanson with Ω = ω_J + iω_K, cone ℂ²/{±1}, rates −4"
+            },
+            {
+              "name": "phaseData",
+              "kind": "non-example",
+              "statement": "e^{iθ}Ω with fixed Ω₀: Φ*Ω − Ω₀ → (e^{iθ} − 1)Ω₀"
+            },
+            {
+              "name": "cone",
+              "kind": "non-example",
+              "statement": "a CY cone is incomplete"
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "definition",
+          "name": "TauCeti.IsCandelasDeLaOssaMetric",
+          "statement": "On the resolved conifold Y = Tot(O(−1)⊕²) → {xy = zw} (MinimalModelProgramDictionary §6.2), a Candelas–de la Ossa metric of size a > 0 is a complete SU(2)×SU(2)-invariant Ricci-flat Kähler metric with ∫_E ω = a on the zero section E that makes Y an AC Calabi–Yau manifold with the conifold's Calabi–Yau cone. Existence, the explicit radial potential, rate −2 and uniqueness up to scaling are cited.",
+          "hypotheses": [
+            "a > 0"
+          ],
+          "locator": {
+            "source": "CH13",
+            "where": "Example 4.4; CH24 Theorem C (1); CdlO90 pp. 246–268"
+          },
+          "prerequisites": [
+            "target:2.3",
+            "target:3.3",
+            "roadmap:MinimalModelProgramDictionary §6.2",
+            "roadmap:CalibratedGeometry §4.3",
+            "roadmap:ComplexComparisonPartII §C-1.1"
+          ],
+          "api": [
+            {
+              "name": "action",
+              "role": "lemma",
+              "statement": "SU(2)×SU(2) acts on Y preserving E, transitively on E through one factor"
+            },
+            {
+              "name": "calibrated",
+              "role": "lemma",
+              "statement": "E is calibrated and area-minimising"
+            },
+            {
+              "name": "dilation",
+              "role": "lemma",
+              "statement": "λ^{−4/3}δ_λ*g has size λ^{−4/3}a"
+            }
+          ],
+          "tests": [
+            {
+              "name": "homothety",
+              "kind": "characterisation",
+              "statement": "the family is one metric up to scale"
+            },
+            {
+              "name": "AC",
+              "kind": "compatibility",
+              "statement": "AC Calabi–Yau by definition, E calibrated"
+            },
+            {
+              "name": "SU2",
+              "kind": "computation",
+              "statement": "point ↦ rank-one matrix (a,b)ᵀ(s,t)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Asymptotically cylindrical metrics",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "definition",
+          "name": "TauCeti.IsAsymptoticallyCylindrical",
+          "statement": "For a closed (X,h), not necessarily connected, and g_∞ = dt² + h on [0,∞)×X, a complete (M,g) is ACyl with cross-section X if there are a bounded open U and a diffeomorphism Φ : [0,∞)×X → M∖U with |∇^k(Φ*g − g_∞)| = O(e^{−δt}) in g_∞, some δ > 0, all k.",
+          "hypotheses": [
+            "(M,g) complete"
+          ],
+          "locator": {
+            "source": "HHN15",
+            "where": "Definition 1.1"
+          },
+          "prerequisites": [
+            "tauceti:CovariantDerivative.iteratedCovariantDerivative",
+            "mathlib:IsRiemannianManifold"
+          ],
+          "api": [
+            {
+              "name": "scaling",
+              "role": "lemma",
+              "statement": "(M,c²g) ACyl with (X,c²h), rate δ/c"
+            }
+          ],
+          "tests": [
+            {
+              "name": "exp",
+              "kind": "computation",
+              "statement": "dt² + (1+e^{−t})h ACyl; dt² + (1+t^{−1})h not for the product chart, and for flat h for no chart (curvature of order t^{−3})"
+            },
+            {
+              "name": "product",
+              "kind": "degenerate",
+              "statement": "ℝ×X ACyl with cross-section X ⊔ X"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "definition",
+          "name": "TauCeti.IsACylCalabiYauThreefold",
+          "statement": "The Calabi–Yau cylinder over a hyperkähler K3 surface Σ is ℝ_{>0}×S¹_ζ×Σ with ω_∞ = dt∧du + ω_I, Ω_∞ = (du − i dt)∧(ω_J + iω_K). A complete Calabi–Yau threefold (V,ω,Ω) is ACyl if there are compact K, Σ and a diffeomorphism Ψ : ℝ_{>0}×S¹×Σ → V∖K (part of the data) such that V∖Ψ((1,∞)×S¹×Σ) is compact, with Ψ*ω = ω_∞ + dα, Ψ*Ω = Ω_∞ + dβ, α, β and all derivatives O(e^{−λt}) in dt² + du² + g_Σ as t → ∞. The truncations V_T = V∖Ψ((T,∞)×S¹×Σ) are compact manifolds with boundary, V has one end, and (V,g) is ACyl in the sense of 4.1.",
+          "hypotheses": [
+            "(V,ω,Ω) complete Calabi–Yau threefold",
+            "Σ hyperkähler K3 surface",
+            "V∖Ψ((1,∞)×S¹×Σ) compact"
+          ],
+          "locator": {
+            "source": "CHNP15",
+            "where": "Definitions 3.1, 3.3; CGN25 eq. (7); HHN15 Definition 1.1 (bounded complement)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:4.1",
+            "roadmap:K3Surfaces §2.1",
+            "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §1.2",
+            "roadmap:CalibratedGeometry §5.3"
+          ],
+          "api": [
+            {
+              "name": "cylinderCY",
+              "role": "lemma",
+              "statement": "the cylinder is a Calabi–Yau threefold"
+            },
+            {
+              "name": "metricDecay",
+              "role": "lemma",
+              "statement": "Ψ*g − g_∞, Ψ*J − J_∞ decay exponentially"
+            },
+            {
+              "name": "truncation",
+              "role": "lemma",
+              "statement": "V_T = V∖Ψ((T,∞)×S¹×Σ) is a compact manifold with boundary Ψ({T}×S¹×Σ); V has one end; (V,g) is ACyl (4.1) with cross-section S¹×Σ"
+            },
+            {
+              "name": "phase",
+              "role": "lemma",
+              "statement": "phase rotation of ω_J + iω_K"
+            }
+          ],
+          "tests": [
+            {
+              "name": "normalisation",
+              "kind": "computation",
+              "statement": "ω_∞³/6 = (i/8)Ω_∞∧Ω̄_∞ = dt∧du∧vol_Σ"
+            },
+            {
+              "name": "closed",
+              "kind": "computation",
+              "statement": "ω_∞, Ω_∞ closed"
+            },
+            {
+              "name": "type",
+              "kind": "non-example",
+              "statement": "dt − i du is of type (0,1)"
+            },
+            {
+              "name": "fullCylinder",
+              "kind": "non-example",
+              "statement": "ℝ×S¹×Σ with Ψ = (ψ(t),u,x), ψ : (0,∞) ≅ ℝ the identity on [2,∞): primitives (ψ − t)du, −i(ψ − t)(ω_J + iω_K) vanish for t ≥ 2, but V∖Ψ((1,∞)×S¹×Σ) = (−∞,ψ(1)]×S¹×Σ is not compact; two ends"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "G₂-structures on seven-manifolds",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "definition",
+          "name": "TauCeti.G2Structure",
+          "statement": "A G₂-structure on a 7-manifold is a smooth 3-form that is a G₂-form at every point; it determines a smooth metric g_φ, an orientation and ψ = ∗_φφ, corresponds to reductions of the frame bundle to G₂, and is preserved by pullback and small perturbations. The spinor correspondence and the existence criterion (orientable and spin) are cited.",
+          "hypotheses": [
+            "M smooth 7-manifold"
+          ],
+          "locator": {
+            "source": "CHNP15",
+            "where": "Definition 2.29, Remark 2.30; Bry05 Definition 2"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:SmoothBundlesConnections §B2.5",
+            "roadmap:DifferentialGeometry Layer 0",
+            "tauceti:TauCeti.SmoothForm"
+          ],
+          "api": [
+            {
+              "name": "metric",
+              "role": "construction",
+              "statement": "g_φ, vol_φ, ψ smooth"
+            },
+            {
+              "name": "reduction",
+              "role": "theorem",
+              "statement": "G₂-structures ↔ G₂-reductions"
+            }
+          ],
+          "tests": [
+            {
+              "name": "torus",
+              "kind": "computation",
+              "statement": "φ₀ on ℝ⁷ and T⁷"
+            },
+            {
+              "name": "x1phi",
+              "kind": "non-example",
+              "statement": "x₁φ₀ fails on {x₁ = 0}, orientations differ on the halves"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "definition",
+          "name": "TauCeti.G2Structure.IsTorsionFree",
+          "statement": "φ is torsion-free when ∇^{g_φ}φ = 0; then dφ = 0 and d∗_φφ = 0; λ³φ is torsion-free iff φ is; for a Calabi–Yau threefold V, dθ∧ω + Re Ω on S¹×V is torsion-free with the product metric. Fernández–Gray and Ricci-flatness are cited.",
+          "hypotheses": [
+            "φ G₂-structure"
+          ],
+          "locator": {
+            "source": "CHNP15",
+            "where": "Definition 2.31, Theorem 2.35, eq. (2.17); CGN25 eq. (8)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3",
+            "target:2.1",
+            "target:5.1",
+            "roadmap:DifferentialGeometry Layer 0",
+            "roadmap:DifferentialGeometry Layer 1",
+            "mathlib:CovariantDerivative.leviCivitaConnection"
+          ],
+          "api": [
+            {
+              "name": "closedCoclosed",
+              "role": "theorem",
+              "statement": "torsion-free implies closed and coclosed"
+            },
+            {
+              "name": "cy",
+              "role": "theorem",
+              "statement": "dθ∧ω + Re Ω torsion-free"
+            }
+          ],
+          "tests": [
+            {
+              "name": "flat",
+              "kind": "computation",
+              "statement": "φ₀ torsion-free, Euclidean; stabiliser G₂"
+            },
+            {
+              "name": "cyProduct",
+              "kind": "computation",
+              "statement": "dθ∧ω + Re Ω is φ₀ in a unitary frame"
+            },
+            {
+              "name": "scale",
+              "kind": "computation",
+              "statement": "λ³φ scales g by λ²"
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "definition",
+          "name": "TauCeti.G2Structure.Homotopic",
+          "statement": "G₂-structures φ, φ′ are homotopic if joined by a continuous path of G₂-structures (C^∞ topology), with no torsion condition; homotopic up to diffeomorphism if φ′ is homotopic to f*φ; the spin variant uses spin diffeomorphisms. Homotopic structures induce the same orientation; isotopic diffeomorphisms act trivially. The spinor comparison is cited.",
+          "hypotheses": [
+            "M 7-manifold"
+          ],
+          "locator": {
+            "source": "CGN25",
+            "where": "Introduction (after questions (i)–(iii)) and Section 1.1"
+          },
+          "prerequisites": [
+            "target:5.1",
+            "roadmap:ComplexKahlerGeometry §5.3",
+            "roadmap:GeometricTopology §3.1",
+            "tauceti:TauCeti.Diff",
+            "gap:spin-diffeomorphism"
+          ],
+          "api": [
+            {
+              "name": "equivalence",
+              "role": "lemma",
+              "statement": "equivalence relations"
+            },
+            {
+              "name": "orientation",
+              "role": "lemma",
+              "statement": "orientation constant along homotopies"
+            }
+          ],
+          "tests": [
+            {
+              "name": "scaling",
+              "kind": "computation",
+              "statement": "φ ~ cφ via ((1−s)+sc)φ"
+            },
+            {
+              "name": "minus",
+              "kind": "non-example",
+              "statement": "φ₀ and −φ₀ not homotopic on ℝ⁷"
+            },
+            {
+              "name": "isotopy",
+              "kind": "degenerate",
+              "statement": "translations of T⁷"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Holonomy G₂ and moduli",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "definition",
+          "name": "TauCeti.HasHolonomyG2",
+          "statement": "A connected Riemannian 7-manifold has holonomy contained in (equal to) G₂ when u⁻¹Hol_x(g)u ⊆ G₂ (= G₂) for some linear isometry u : ℝ⁷ → T_xM. Hol ⊆ G₂ iff g = g_φ for a torsion-free G₂-structure φ. Parallel-spinor and π₁-finite criteria are cited.",
+          "hypotheses": [
+            "(M,g) connected Riemannian 7-manifold"
+          ],
+          "locator": {
+            "source": "CHNP15",
+            "where": "Definition 2.32 and the remark before it; Proposition 2.33"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:5.1",
+            "target:5.2",
+            "roadmap:SmoothBundlesConnections §B3.3",
+            "roadmap:SmoothBundlesConnections §B5.2",
+            "gap:riemannian-holonomy"
+          ],
+          "api": [
+            {
+              "name": "criterion",
+              "role": "theorem",
+              "statement": "Hol ⊆ G₂ iff torsion-free φ with g = g_φ"
+            },
+            {
+              "name": "invariance",
+              "role": "lemma",
+              "statement": "Hol(f*g), Hol(c²g)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "T7",
+              "kind": "degenerate",
+              "statement": "T⁷ has trivial holonomy"
+            },
+            {
+              "name": "principle",
+              "kind": "characterisation",
+              "statement": "parallel φ fixed by holonomy"
+            },
+            {
+              "name": "SU3",
+              "kind": "computation",
+              "statement": "S¹×V has holonomy in SU(3)"
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "definition",
+          "name": "TauCeti.g2ModuliSpace",
+          "statement": "For a closed 7-manifold, the moduli space of G₂-metrics is the set of metrics with holonomy G₂ (or contained in G₂) with the C^∞ topology modulo pullback by Diff(M); variants fix a homotopy class 𝔥 of G₂-structures and divide by its stabiliser, or divide by spin diffeomorphisms or Diff₀(M). Joyce's theorem is not part of the definition.",
+          "hypotheses": [
+            "M closed 7-manifold"
+          ],
+          "locator": {
+            "source": "CGN25",
+            "where": "Introduction, questions (i)–(iii) and the paragraph after them"
+          },
+          "prerequisites": [
+            "target:5.3",
+            "target:6.1",
+            "roadmap:ComplexKahlerGeometry §5.3",
+            "roadmap:GeometricTopology §3.1",
+            "tauceti:TauCeti.Diff",
+            "gap:spin-diffeomorphism",
+            "gap:riemannian-holonomy"
+          ],
+          "api": [
+            {
+              "name": "actions",
+              "role": "lemma",
+              "statement": "actions well defined and continuous; f*g_φ = g_{f*φ}"
+            },
+            {
+              "name": "surjections",
+              "role": "lemma",
+              "statement": "Diff₀ ⊆ spin ⊆ Diff quotients map onto one another"
+            }
+          ],
+          "tests": [
+            {
+              "name": "scaling",
+              "kind": "computation",
+              "statement": "ℝ_{>0} acts"
+            },
+            {
+              "name": "spin",
+              "kind": "compatibility",
+              "statement": "isotopic diffeomorphisms are spin"
+            },
+            {
+              "name": "T7",
+              "kind": "non-example",
+              "statement": "T⁷ only in the contained variant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Hypersymplectic four-manifolds",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "definition",
+          "name": "TauCeti.IsHypersymplectic",
+          "statement": "A hypersymplectic structure on an oriented 4-manifold X is a triple of closed 2-forms that is definite at every point. Each ω_a is symplectic; g_ω, μ_ω, Q are smooth; hyperkähler triples are examples; dt¹²³ ± Σdtᵃ∧ω_a are closed; for positive ω, φ_ω = dt¹²³ − Σdtᵃ∧ω_a is a closed G₂-structure on X×T³ with metric g_ω ⊕ Σ Q_ab dtᵃdtᵇ.",
+          "hypotheses": [
+            "X oriented 4-manifold"
+          ],
+          "locator": {
+            "source": "FY17",
+            "where": "Section 1, eq. (2), Lemmas 2.2 and 2.5; Liu24 Definition 2.1"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "target:5.1",
+            "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2",
+            "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §1.2",
+            "roadmap:K3Surfaces §2.1",
+            "tauceti:TauCeti.SmoothForm.IsClosed",
+            "roadmap:DifferentialGeometry Layer 1",
+            "gap:positive-definite-triples"
+          ],
+          "api": [
+            {
+              "name": "symplectic",
+              "role": "lemma",
+              "statement": "each ω_a symplectic"
+            },
+            {
+              "name": "phi",
+              "role": "theorem",
+              "statement": "φ_ω closed G₂ for positive ω"
+            }
+          ],
+          "tests": [
+            {
+              "name": "symplectic",
+              "kind": "computation",
+              "statement": "ω_a∧ω_a = 2q_aa μ₀"
+            },
+            {
+              "name": "k3",
+              "kind": "compatibility",
+              "statement": "K3 triples are hypersymplectic"
+            },
+            {
+              "name": "phi0",
+              "kind": "computation",
+              "statement": "dt¹²³ + dt¹∧ω_I + dt²∧ω_J − dt³∧ω_K = φ₀"
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "definition",
+          "name": "TauCeti.IsHypersymplectic.IsTorsionFree",
+          "statement": "With ω_a∧ω_b = q_ab μ and Q = q/det(q)^{1/3}, ω is torsion-free if d(Σ_b Q^{ab}ω_b) = 0 for each a; equivalently, for ω positive at every point (§1.4), dt¹∧dt²∧dt³ − Σω_a∧dtᵃ on X×T³ is a torsion-free G₂-structure (a lemma). For positive ω, ∗φ_ω = μ_ω − Σ_cyclic dtᵇ∧dtᶜ∧(Q⁻¹ω)_a, so φ_ω is coclosed iff ω is torsion-free. Without positivity the 3-form is not a G₂-structure.",
+          "hypotheses": [
+            "ω hypersymplectic"
+          ],
+          "locator": {
+            "source": "Liu24",
+            "where": "Definition 2.1, eq. (1), Section 5.1 eq. (45)"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "target:5.2",
+            "target:7.1",
+            "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2",
+            "gap:positive-definite-triples"
+          ],
+          "api": [
+            {
+              "name": "Qindependent",
+              "role": "lemma",
+              "statement": "Q independent of μ"
+            },
+            {
+              "name": "dualForm",
+              "role": "theorem",
+              "statement": "formula for ∗φ_ω"
+            }
+          ],
+          "tests": [
+            {
+              "name": "hk",
+              "kind": "degenerate",
+              "statement": "hyperkähler triples: Q = Id"
+            },
+            {
+              "name": "rescale",
+              "kind": "computation",
+              "statement": "μ ↦ fμ leaves Q unchanged"
+            },
+            {
+              "name": "closed",
+              "kind": "computation",
+              "statement": "φ_ω closed; for positive ω torsion-freeness is d∗φ = 0"
+            },
+            {
+              "name": "notPositive",
+              "kind": "non-example",
+              "statement": "constant (ω_I, ω_J, −ω_K) on T⁴ is torsion-free and not positive; its 3-form is a G₂-form nowhere"
+            },
+            {
+              "name": "notTF",
+              "kind": "non-example",
+              "statement": "(ω_I, ω_J, (1 + ½ sin x⁰)dx⁰³ + dx¹²) is not torsion-free"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "8",
+      "title": "Twisted connected sums",
+      "targets": [
+        {
+          "id": "8.1",
+          "kind": "definition",
+          "name": "TauCeti.IsBuildingBlock",
+          "statement": "A building block is a nonsingular projective threefold Z with f : Z → ℙ¹ such that −K_Z is primitive, S = f⁻¹(∞) is a smooth K3 with f*O(1) ≅ −K_Z, the image N of H²(Z) → H²(S) is primitive, and H³(Z) is torsion-free; Z∖S has a cylindrical end. ACyl Calabi–Yau structures on Z∖S are cited.",
+          "hypotheses": [],
+          "locator": {
+            "source": "CHNP15",
+            "where": "Definition 3.5, Lemma 3.6, Theorem 3.4"
+          },
+          "prerequisites": [
+            "roadmap:ComplexComparisonPartII §C-1.1",
+            "roadmap:ComplexComparisonPartII §C5.4",
+            "roadmap:ComplexKahlerGeometry §4.1",
+            "roadmap:GeometricTopology §1.5",
+            "roadmap:K3Surfaces §2.1",
+            "mathlib:IsManifold"
+          ],
+          "api": [
+            {
+              "name": "end",
+              "role": "lemma",
+              "statement": "cylindrical end of Z∖S"
+            }
+          ],
+          "tests": [
+            {
+              "name": "P3",
+              "kind": "computation",
+              "statement": "blow-up of ℙ³ along the base curve of a general quartic pencil (C and S smooth); singular C gives a singular blow-up"
+            },
+            {
+              "name": "normal",
+              "kind": "computation",
+              "statement": "S has trivial normal bundle"
+            }
+          ]
+        },
+        {
+          "id": "8.2",
+          "kind": "definition",
+          "name": "TauCeti.polarisingLattice",
+          "statement": "For an ACyl Calabi–Yau threefold V with cross-section S¹×Σ, the polarising lattice is the image N of H²(V;ℤ) → H²(Σ;ℤ) with the intersection form, a sublattice of the K3 lattice up to O(Λ); for a building block the image of H²(Z;ℤ) → H²(S;ℤ). A configuration is a pair of embeddings of N₊, N₋ into Λ up to O(Λ).",
+          "hypotheses": [],
+          "locator": {
+            "source": "CGN25",
+            "where": "Definitions 2.2–2.3; CHNP15 Definition 3.5"
+          },
+          "prerequisites": [
+            "target:4.2",
+            "target:8.1",
+            "roadmap:K3Surfaces §2.1",
+            "roadmap:IntegralLattices Layer 0",
+            "roadmap:IntegralLattices Layer 5",
+            "tauceti:TauCeti.IntegralLattice.k3Lattice",
+            "tauceti:TauCeti.IntegralLattice.IsPrimitiveEmbedding"
+          ],
+          "api": [
+            {
+              "name": "even",
+              "role": "lemma",
+              "statement": "N even, independent of base point"
+            },
+            {
+              "name": "configuration",
+              "role": "construction",
+              "statement": "configuration of r"
+            }
+          ],
+          "tests": [
+            {
+              "name": "even",
+              "kind": "computation",
+              "statement": "N ⊂ U³ ⊕ E₈(−1)² even"
+            },
+            {
+              "name": "P3",
+              "kind": "computation",
+              "statement": "N = ⟨4⟩ for the ℙ³ block"
+            },
+            {
+              "name": "primitive",
+              "kind": "non-example",
+              "statement": "2ℤ ⊂ ℤ"
+            }
+          ]
+        },
+        {
+          "id": "8.3",
+          "kind": "definition",
+          "name": "TauCeti.IsThetaHyperkahlerRotation",
+          "statement": "r : Σ₊ → Σ₋ is a ϑ-hyperkähler rotation if r*ω^K₋ = −ω^K₊ and r*(ω^I₋ + iω^J₋) = e^{iϑ}(ω^I₊ − iω^J₊); for ϑ = π/2 this is CHNP15's hyperkähler rotation. r pulls back the triple by A_ϑ ∈ SO(3), so it is an isometry and an isomorphism with a hyperkähler rotation of Σ₊; r⁻¹ is one too.",
+          "hypotheses": [
+            "Σ± hyperkähler K3 surfaces"
+          ],
+          "locator": {
+            "source": "Nor23",
+            "where": "eq. (1.7), Definition 1.8; CHNP15 Definition 3.9; CGN25 eq. (10)"
+          },
+          "prerequisites": [
+            "target:4.2",
+            "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2",
+            "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §1.3"
+          ],
+          "api": [
+            {
+              "name": "isometry",
+              "role": "theorem",
+              "statement": "A_ϑ ∈ SO(3), r isometry"
+            },
+            {
+              "name": "inverse",
+              "role": "lemma",
+              "statement": "r⁻¹ is a ϑ-rotation"
+            }
+          ],
+          "tests": [
+            {
+              "name": "halfpi",
+              "kind": "computation",
+              "statement": "ϑ = π/2 gives CHNP15's relations"
+            },
+            {
+              "name": "identity",
+              "kind": "non-example",
+              "statement": "identity is none"
+            },
+            {
+              "name": "flat",
+              "kind": "computation",
+              "statement": "x¹ ↔ x², x³ ↦ −x³ on ℝ⁴/ℤ⁴"
+            }
+          ]
+        },
+        {
+          "id": "8.4",
+          "kind": "construction",
+          "name": "TauCeti.twistedConnectedSum",
+          "statement": "Given ACyl Calabi–Yau threefolds V± with internal circles S¹_{ζ±} and a hyperkähler rotation r, give V± the external circle S¹_{ζ∓} of the length of the other side's internal circle; the twisted connected sum glues the compact truncations S¹_{ζ∓}×V±,(T+1) of 4.2 along their boundaries S¹_{ζ∓}×S¹_{ζ±}×Σ± by (θ,t,u,x) ↦ (u, 2T + 2 − t, θ, r(x)) on the collars T < t < T + 2; φ_T is a closed G₂-structure for T large with d∗φ_T = O(e^{−λT}) in every C^k. The ϑ-twisted version, with the external lengths ξ± as data, divides by cyclic groups and glues by (−Id)×t×r with t(z) = e^{iϑ}z̄ an isometry of the tori (S¹_{ζ±}×S¹_{ξ±})/Γ±; its asymptotic G₂-structures match iff r is a ϑ-hyperkähler rotation; ϑ = π/2 with trivial groups is rectangular, t then existing exactly when ξ± = ζ∓. Kovalev's theorem is cited.",
+          "hypotheses": [
+            "V± ACyl Calabi–Yau threefolds with internal circles S¹_{ζ±}",
+            "r a (ϑ-)hyperkähler rotation",
+            "external circle of V± of length ζ∓ (rectangular) or ξ± with an isometry t of the tori (extra-twisted)"
+          ],
+          "locator": {
+            "source": "CHNP15",
+            "where": "eqs. (3.7)–(3.11); Nor23 eqs. (1.3)–(1.7), Construction 1.10; CGN25 Section 2.2"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:4.2",
+            "target:5.1",
+            "target:5.2",
+            "target:8.3",
+            "roadmap:GeometricTopology §1.3",
+            "roadmap:K3Surfaces §5.2"
+          ],
+          "api": [
+            {
+              "name": "closedG2",
+              "role": "theorem",
+              "statement": "φ_T closed G₂ with exponentially small torsion"
+            },
+            {
+              "name": "matching",
+              "role": "theorem",
+              "statement": "matching iff ϑ-hyperkähler rotation"
+            }
+          ],
+          "tests": [
+            {
+              "name": "pullback",
+              "kind": "computation",
+              "statement": "on S¹_{ζ∓}×ℝ×S¹_{ζ±}×Σ±, (θ,t,u,x) ↦ (u,c−t,θ,r(x)) pulls φ₋ back to φ₊ iff r is a hyperkähler rotation"
+            },
+            {
+              "name": "rectangular",
+              "kind": "degenerate",
+              "statement": "ϑ = π/2, trivial groups; the isometry t exists iff ξ± = ζ∓"
+            },
+            {
+              "name": "untwisted",
+              "kind": "non-example",
+              "statement": "ϑ = 0 excluded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "9",
+      "title": "Compact irreducible holomorphic symplectic manifolds",
+      "targets": [
+        {
+          "id": "9.1",
+          "kind": "definition",
+          "name": "TauCeti.IsIrreducibleHolomorphicSymplectic",
+          "statement": "A holomorphic symplectic manifold is a complex manifold with a closed holomorphic nondegenerate 2-form σ. X is IHS if compact, Kähler, simply connected, and H⁰(Ω²) is spanned by a nondegenerate form; then h^{2,0} = 1, K_X trivial, H²(X;ℤ) torsion-free, σ unique up to scalar, ∫(σσ̄)ⁿ > 0.",
+          "hypotheses": [
+            "X compact complex manifold"
+          ],
+          "locator": {
+            "source": "Huy99",
+            "where": "1.1; Mat99 Definition 1"
+          },
+          "prerequisites": [
+            "roadmap:ComplexKahlerGeometry §2.5",
+            "roadmap:ComplexKahlerGeometry §6.1",
+            "roadmap:AlgebraicTopology Layer 6",
+            "mathlib:SimplyConnectedSpace"
+          ],
+          "api": [
+            {
+              "name": "basic",
+              "role": "lemma",
+              "statement": "h^{2,0} = 1, K trivial, H² torsion-free, normalisation of σ"
+            }
+          ],
+          "tests": [
+            {
+              "name": "K3",
+              "kind": "computation",
+              "statement": "σ∧σ̄ = 4 vol for σ = dz₁∧dz₂"
+            },
+            {
+              "name": "torus",
+              "kind": "non-example",
+              "statement": "2-dimensional torus not simply connected"
+            },
+            {
+              "name": "product",
+              "kind": "non-example",
+              "statement": "S₁×S₂ has two holomorphic 2-forms"
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "kind": "definition",
+          "name": "TauCeti.beauvilleBogomolovFujikiForm",
+          "statement": "For X IHS of dimension 2n and ∫(σσ̄)ⁿ = 1, f(α) = (n/2)∫α²(σσ̄)^{n−1} + (1−n)(∫ασ^{n−1}σ̄ⁿ)(∫ασⁿσ̄^{n−1}); q_X is the positive multiple of f whose symmetric bilinear form q_X(α,β) = ½(q_X(α+β) − q_X(α) − q_X(β)) is integral and primitive on H²(X;ℤ); positive on Kähler classes. f is independent of σ and given by (n/2)∫(σσ̄)^{n−1}β² + λλ̄ on the Hodge decomposition; the normalising constant exists and is unique.",
+          "hypotheses": [
+            "X IHS"
+          ],
+          "locator": {
+            "source": "Huy99",
+            "where": "1.9; DHMV24 Section 2.1"
+          },
+          "prerequisites": [
+            "target:9.1",
+            "roadmap:ComplexKahlerGeometry §5.5",
+            "roadmap:AlgebraicTopology Layer 6",
+            "roadmap:K3Surfaces §2.1",
+            "mathlib:QuadraticForm"
+          ],
+          "api": [
+            {
+              "name": "hodge",
+              "role": "lemma",
+              "statement": "Hodge-decomposition formula, f(σ) = 0, f(σ + σ̄) = 1"
+            }
+          ],
+          "tests": [
+            {
+              "name": "K3",
+              "kind": "computation",
+              "statement": "n = 1: f = ½∫α², q = ∫α² with bilinear form ∫αβ; integrality of the quadratic values would keep ½∫α² (Fujiki constant 2)"
+            },
+            {
+              "name": "phase",
+              "kind": "computation",
+              "statement": "e^{iθ}σ leaves f unchanged"
+            },
+            {
+              "name": "normalisation",
+              "kind": "non-example",
+              "statement": "2σ changes the formula for n ≥ 2"
+            }
+          ]
+        },
+        {
+          "id": "9.3",
+          "kind": "definition",
+          "name": "TauCeti.IsK3nType",
+          "statement": "Compact complex manifolds are deformation equivalent when a finite chain of proper holomorphic submersions over connected bases joins them; an IHS X is of K3^[n]-type when deformation equivalent to (S^[n])^an for a projective K3 surface S. Deformation equivalent manifolds are diffeomorphic; a manifold of K3^[1]-type is a K3 surface (h^{0,1} = 0 from b₁ = 0 by the Hodge decomposition) and every projective K3 surface is of K3^[1]-type, being IHS (compact Kähler as a projective manifold, simply connected by K3Surfaces §2.1, holomorphic 2-forms spanned by a trivialising section of the canonical bundle); that every K3 surface is of K3^[1]-type is cited from Huy99 2.1 and K3Surfaces §6.1.",
+          "hypotheses": [
+            "n ≥ 1"
+          ],
+          "locator": {
+            "source": "MSYZ25",
+            "where": "Section 1 and footnote 1; Cha16 Theorem 2.4 (i)"
+          },
+          "prerequisites": [
+            "target:9.1",
+            "roadmap:SchemeAndStackFoundations §4.14",
+            "roadmap:ComplexComparisonPartII §C-1.1",
+            "roadmap:SmoothBundlesConnections §B1.5",
+            "roadmap:K3Surfaces §3.1",
+            "roadmap:ComplexKahlerGeometry §6.3",
+            "roadmap:ComplexKahlerGeometry §7.3",
+            "roadmap:K3Surfaces §1.1",
+            "roadmap:K3Surfaces §2.1",
+            "gap:deformation-equivalence"
+          ],
+          "api": [
+            {
+              "name": "equivalence",
+              "role": "lemma",
+              "statement": "equivalence relation, diffeomorphism invariance"
+            }
+          ],
+          "tests": [
+            {
+              "name": "hilb",
+              "kind": "degenerate",
+              "statement": "S^[n] of K3^[n]-type for projective S; n = 1: every projective K3 surface, and every K3 surface by the cited fact"
+            },
+            {
+              "name": "dimension",
+              "kind": "characterisation",
+              "statement": "dimension 2n; no two types"
+            },
+            {
+              "name": "torusK3",
+              "kind": "non-example",
+              "statement": "K3 surface and 2-torus not deformation equivalent (b₂ = 22 vs 6)"
+            }
+          ]
+        },
+        {
+          "id": "9.4",
+          "kind": "definition",
+          "name": "TauCeti.fujikiConstant",
+          "statement": "For X IHS with q_X primitive, c > 0 is the Fujiki constant c_X when ∫α^{2n} = c q_X(α)ⁿ for all α ∈ H²(X;ℝ); at most one such c, and it is rational (existence: Fujiki's relation, a cited input). For q_X(α) = 0, (2n choose n)∫αⁿβⁿ = 2ⁿ c_X q_X(α,β)ⁿ.",
+          "hypotheses": [
+            "X IHS"
+          ],
+          "locator": {
+            "source": "DHMV24",
+            "where": "Section 2.1, eqs. (3)–(4); Huy99 1.11"
+          },
+          "prerequisites": [
+            "target:9.2"
+          ],
+          "api": [
+            {
+              "name": "unique",
+              "role": "lemma",
+              "statement": "uniqueness and rationality"
+            },
+            {
+              "name": "polarisation",
+              "role": "lemma",
+              "statement": "eq. (4)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "K3",
+              "kind": "computation",
+              "statement": "c = 1"
+            },
+            {
+              "name": "rescale",
+              "kind": "computation",
+              "statement": "q ↦ λq gives c ↦ λ^{−n}c"
+            },
+            {
+              "name": "K3n",
+              "kind": "compatibility",
+              "statement": "Cha16 eq. (2.1) gives c = (2n)!/(n!2ⁿ), 3 for n = 2"
+            }
+          ]
+        },
+        {
+          "id": "9.5",
+          "kind": "definition",
+          "name": "TauCeti.riemannRochPolynomial",
+          "statement": "P_X(t) = Σ a_i tⁱ ∈ ℚ[t] is a Riemann–Roch polynomial of X when ∫α^{2i} td_{2n−2i}(X) = (2i)! a_i q_X(α)ⁱ for all α and i (the a_i are then unique; existence by Fujiki's relation, cited); then χ(X,L) = P_X(q_X(c₁L)) by Hirzebruch–Riemann–Roch, a_n = c_X/(2n)!, a₀ = χ(O_X) (= n + 1, cited).",
+          "hypotheses": [
+            "X IHS of dimension 2n"
+          ],
+          "locator": {
+            "source": "DHMV24",
+            "where": "Section 2.2, eq. (6), properties (a)–(b); Huy99 1.11"
+          },
+          "prerequisites": [
+            "target:9.2",
+            "target:9.4",
+            "roadmap:IndexTheory §7.3",
+            "roadmap:CharacteristicClasses §3.2",
+            "roadmap:CharacteristicClasses §6.1"
+          ],
+          "api": [
+            {
+              "name": "RR",
+              "role": "theorem",
+              "statement": "χ(X,L) = P_X(q_X(c₁L))"
+            },
+            {
+              "name": "top",
+              "role": "lemma",
+              "statement": "a_n = c_X/(2n)!"
+            }
+          ],
+          "tests": [
+            {
+              "name": "K3",
+              "kind": "computation",
+              "statement": "t/2 + 2"
+            },
+            {
+              "name": "constant",
+              "kind": "computation",
+              "statement": "P(0) = n + 1"
+            },
+            {
+              "name": "K3_2",
+              "kind": "computation",
+              "statement": "(t+6)(t+4)/8 for K3^[2]-type (DHMV24 Thm 1.7, its hypothesis ∫l⁴ = 0, ∫l²m² = 2 from eq. (5) on a hyperbolic plane)"
+            },
+            {
+              "name": "leading",
+              "kind": "computation",
+              "statement": "a_n = c_X/(2n)!"
+            }
+          ]
+        },
+        {
+          "id": "9.6",
+          "kind": "construction",
+          "name": "TauCeti.ellAdicBBFForm",
+          "statement": "For X smooth projective over k, ℓ invertible, a complex lifting datum (R henselian DVR with residue field k and fraction field K, 𝔛 smooth proper over R with special fibre X, a separable closure K̄ of K with k̄ identified with the residue field of the integral closure of R in K̄, ι : K̄ → ℂ with 𝔛_ℂ^an IHS) transports q_X to H²_ét(X_k̄, ℤ_ℓ(1)) through the cospecialisation map (an isomorphism by proper and smooth base change), change of separably closed field and Artin comparison; the data are explicit, no independence is asserted; with ∫ the trace H^{4n}_ét(X_k̄, ℤ_ℓ(2n)) → ℤ_ℓ of smooth purity (EtaleCohomologyFoundations §F.6), compatible with base change and carried by the Artin comparison to the complex degree, the transported form satisfies the Fujiki relation with the Fujiki constant of the complex fibre. Instance: moduli spaces M_H(v) of sheaves on K3 surfaces (Cha16 Theorem 2.4, cited); for a datum whose complex fibre is of K3^[n]-type (§9.3), such as the relative moduli space over a lift of X with H and c₁(v) (Cha16 Proposition 1.5 and the proof of Theorem 2.4), the constant is (2n)!/(n! 2ⁿ), Charles's relation (2.1).",
+          "hypotheses": [
+            "ℓ invertible in k",
+            "complex lifting datum"
+          ],
+          "locator": {
+            "source": "Cha16",
+            "where": "Theorem 2.4 (i)–(iii), eq. (2.1), and its proof; Proposition 1.5"
+          },
+          "prerequisites": [
+            "target:9.2",
+            "target:9.3",
+            "target:9.4",
+            "roadmap:EtaleCohomologyFoundations §F.2.1",
+            "roadmap:EtaleCohomologyFoundations §F.2.2",
+            "roadmap:EtaleCohomologyFoundations §F.2.3",
+            "roadmap:EtaleCohomologyFoundations §F.4.2",
+            "roadmap:EtaleCohomologyFoundations §F.6",
+            "roadmap:ComplexComparisonPartII §C6.6",
+            "roadmap:ComplexComparisonPartII §C-1.1"
+          ],
+          "api": [
+            {
+              "name": "fujiki",
+              "role": "theorem",
+              "statement": "the transported form satisfies the Fujiki relation"
+            }
+          ],
+          "tests": [
+            {
+              "name": "K3",
+              "kind": "computation",
+              "statement": "n = 1: ℓ-adic cup product followed by the trace of §F.6, independent of the datum"
+            },
+            {
+              "name": "abelian",
+              "kind": "non-example",
+              "statement": "a lifting with torus fibre is not a datum"
+            }
+          ]
+        },
+        {
+          "id": "9.7",
+          "kind": "definition",
+          "name": "TauCeti.IsLagrangianFibration",
+          "statement": "For a holomorphic symplectic (X,σ) of dimension 2n, a Lagrangian fibration is a proper surjective holomorphic map f : X → B with connected fibres onto a normal complex space of dimension n whose smooth fibres are Lagrangian. Smooth fibres being complex tori and Matsushita's theorems are cited.",
+          "hypotheses": [
+            "(X,σ) holomorphic symplectic of dimension 2n"
+          ],
+          "locator": {
+            "source": "DHMV24",
+            "where": "Section 3, opening; Mat99 Definition 2, Theorem 2; Mat01 Theorem 1; Mat00 Theorem 1"
+          },
+          "prerequisites": [
+            "target:9.1",
+            "roadmap:ComplexComparisonPartII Layer C-1",
+            "roadmap:ComplexTori §1.1",
+            "tauceti:TauCeti.ComplexAnalyticSpace",
+            "gap:normal-complex-space"
+          ],
+          "api": [
+            {
+              "name": "smoothFibres",
+              "role": "lemma",
+              "statement": "smooth fibres have dimension n and lie over an open set"
+            }
+          ],
+          "tests": [
+            {
+              "name": "elliptic",
+              "kind": "computation",
+              "statement": "elliptic K3 over ℙ¹"
+            },
+            {
+              "name": "hilb",
+              "kind": "computation",
+              "statement": "S^[n] → ℙⁿ"
+            },
+            {
+              "name": "product",
+              "kind": "non-example",
+              "statement": "S₁×S₂ → S₁"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "HyperkahlerAndQuaternionKahlerGeometryDictionary",
+      "sections": [
+        "§0.2",
+        "§1.1",
+        "§1.2",
+        "§1.3",
+        "§2.2"
+      ],
+      "what": "definite triples, hyperkähler structures and triples, twistor sphere and rotations, Eguchi–Hanson"
+    },
+    {
+      "roadmap": "CalibratedGeometry",
+      "sections": [
+        "§1.1",
+        "§4.3",
+        "§5.3"
+      ],
+      "what": "comass (comparison), Kähler metrics, complex submanifolds calibrated, normalised holomorphic volume forms"
+    },
+    {
+      "roadmap": "ComplexKahlerGeometry",
+      "sections": [
+        "§2.5",
+        "§4.1",
+        "§5.3",
+        "§5.5",
+        "§6.1",
+        "§6.3",
+        "§7.3",
+        "Layer 1 (addition)"
+      ],
+      "what": "holomorphic forms and bundles, Fréchet topology, de Rham cohomology, Kähler metrics, Hodge decomposition, Kählerness of projective manifolds; deformation equivalence (addition)"
+    },
+    {
+      "roadmap": "RiemannianGeometry",
+      "sections": [
+        "§1.1",
+        "§1.3",
+        "Layer 1 (addition)"
+      ],
+      "what": "curvature identities, warped products; Riemannian holonomy (addition)"
+    },
+    {
+      "roadmap": "SmoothBundlesConnections",
+      "sections": [
+        "§B1.5",
+        "§B2.5",
+        "§B3.3",
+        "§B5.2"
+      ],
+      "what": "Ehresmann, frame bundles and reductions, induced connections, holonomy"
+    },
+    {
+      "roadmap": "SpinGeometry",
+      "sections": [
+        "§4.2",
+        "§5.0",
+        "Layer 4 (addition)"
+      ],
+      "what": "spin structures, spinor bundles (cited comparisons); spin diffeomorphisms (addition)"
+    },
+    {
+      "roadmap": "LengthSpacesAndPointedLimitsDictionary",
+      "sections": [
+        "§3.1"
+      ],
+      "what": "Euclidean cone over a metric space"
+    },
+    {
+      "roadmap": "PositiveMass",
+      "sections": [
+        "§0.1"
+      ],
+      "what": "asymptotically Euclidean ends"
+    },
+    {
+      "roadmap": "HopfRinow",
+      "sections": [
+        "Layer 3"
+      ],
+      "what": "completeness and compactness of closed bounded sets (completed roadmap)"
+    },
+    {
+      "roadmap": "DifferentialGeometry",
+      "sections": [
+        "Layer 0",
+        "Layer 1"
+      ],
+      "what": "forms, wedge, exterior derivative"
+    },
+    {
+      "roadmap": "MinimalModelProgramDictionary",
+      "sections": [
+        "§6.2"
+      ],
+      "what": "the resolved conifold"
+    },
+    {
+      "roadmap": "K3Surfaces",
+      "sections": [
+        "§1.1",
+        "§2.1",
+        "§3.1",
+        "§5.2",
+        "§6.1"
+      ],
+      "what": "analytic K3 surfaces, hyperkähler K3 surfaces, their simple connectivity, K3 lattice, families, twistor families; deformations to the quartic (cited fact)"
+    },
+    {
+      "roadmap": "GeometricTopology",
+      "sections": [
+        "§1.3",
+        "§1.5",
+        "§3.1"
+      ],
+      "what": "gluing along boundaries, tubular neighbourhoods, Diff(M)"
+    },
+    {
+      "roadmap": "IntegralLattices",
+      "sections": [
+        "Layer 0",
+        "Layer 5"
+      ],
+      "what": "lattices, primitive embeddings"
+    },
+    {
+      "roadmap": "SchemeAndStackFoundations",
+      "sections": [
+        "§4.14",
+        "§5.8"
+      ],
+      "what": "Hilbert schemes; algebraic Riemann–Roch (comparison)"
+    },
+    {
+      "roadmap": "ComplexComparisonPartII",
+      "sections": [
+        "§C-1.1",
+        "§C5.4",
+        "§C6.6",
+        "Layer C-1 (addition)"
+      ],
+      "what": "analytification, Chern classes of line bundles, Artin comparison; normal complex spaces (addition)"
+    },
+    {
+      "roadmap": "IndexTheory",
+      "sections": [
+        "§7.3"
+      ],
+      "what": "Hirzebruch–Riemann–Roch on compact complex manifolds"
+    },
+    {
+      "roadmap": "CharacteristicClasses",
+      "sections": [
+        "§3.2",
+        "§6.1"
+      ],
+      "what": "Chern and Todd classes"
+    },
+    {
+      "roadmap": "EtaleCohomologyFoundations",
+      "sections": [
+        "§F.2.1",
+        "§F.2.2",
+        "§F.2.3",
+        "§F.4.2",
+        "§F.6"
+      ],
+      "what": "base change, cospecialisation, adic realization, trace of smooth purity"
+    },
+    {
+      "roadmap": "ComplexTori",
+      "sections": [
+        "§1.1"
+      ],
+      "what": "complex tori"
+    },
+    {
+      "roadmap": "AlgebraicTopology",
+      "sections": [
+        "Layer 6"
+      ],
+      "what": "singular cohomology and cup products"
+    },
+    {
+      "roadmap": "ExceptionalThetaCorrespondencesForG2",
+      "sections": [
+        "§0.1"
+      ],
+      "what": "comparison with the split G₂"
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "a later roadmap on CGN25, Theorems 1, 4, 5",
+      "what": "§§5.1–5.3, 6.1–6.2, 8.2–8.4"
+    },
+    {
+      "roadmap": "a later roadmap on CH24, Theorems A–C",
+      "what": "§§2.1–2.3, 3.3–3.4"
+    },
+    {
+      "roadmap": "a later roadmap on LZ26",
+      "what": "§§2.2, 3.2"
+    },
+    {
+      "roadmap": "a later roadmap on Liu24",
+      "what": "§§7.1–7.2"
+    },
+    {
+      "roadmap": "a later roadmap on DHMV24",
+      "what": "§§9.1–9.5, 9.7"
+    },
+    {
+      "roadmap": "a later roadmap on MSYZ25",
+      "what": "§§9.2–9.3"
+    },
+    {
+      "roadmap": "a later roadmap on Cha16, Section 3",
+      "what": "§§9.2–9.4, 9.6"
+    }
+  ],
+  "gaps": [
+    {
+      "slug": "riemannian-holonomy",
+      "title": "The Riemannian holonomy group and the holonomy principle",
+      "neededBy": [
+        "6.1",
+        "6.2"
+      ],
+      "detail": "Hol_x(g) ⊂ O(T_xM) of a connected Riemannian manifold as the holonomy of SmoothBundlesConnections §B5.2 for the Levi-Civita connection on the orthonormal frame bundle (§B3.3); conjugation under change of base point; Hol(f*g) conjugate to Hol(g), Hol(c²g) = Hol(g); a tensor at x extends to a parallel tensor field exactly when Hol_x(g) fixes it.",
+      "needs": "No roadmap on main states the Riemannian holonomy group of a metric and the holonomy principle for tensors.",
+      "supplier": "RiemannianGeometry",
+      "section": "Layer 1: curvature and connection algebra"
+    },
+    {
+      "slug": "spin-diffeomorphism",
+      "title": "Spin diffeomorphisms",
+      "neededBy": [
+        "5.3",
+        "6.2"
+      ],
+      "detail": "For an oriented Riemannian manifold with a spin structure P, a spin diffeomorphism is an orientation-preserving diffeomorphism with an isomorphism of P with its transport by df; those admitting one form a subgroup containing the identity component; the lifts of one diffeomorphism form a torsor under H⁰(M; ℤ/2), two on a connected manifold.",
+      "needs": "SpinGeometry states spin structures and their torsor of lifts but not the diffeomorphisms preserving a spin structure.",
+      "supplier": "SpinGeometry",
+      "section": "Layer 4: Spin lifts, obstruction and classification"
+    },
+    {
+      "slug": "deformation-equivalence",
+      "title": "Deformation equivalence of compact complex manifolds",
+      "neededBy": [
+        "9.3"
+      ],
+      "detail": "Compact complex manifolds are deformation equivalent when a finite chain of proper holomorphic submersions onto connected complex manifolds joins them through isomorphic fibres; an equivalence relation; deformation equivalent manifolds are diffeomorphic (SmoothBundlesConnections §B1.5).",
+      "needs": "No roadmap on main defines deformation equivalence of compact complex manifolds through families with non-projective fibres.",
+      "supplier": "ComplexKahlerGeometry",
+      "section": "Layer 1: complex structures and type calculus (K1)"
+    },
+    {
+      "slug": "normal-complex-space",
+      "title": "Normal complex spaces",
+      "neededBy": [
+        "9.7"
+      ],
+      "detail": "A complex analytic space (TauCeti.ComplexAnalyticSpace) is normal when its local rings are integral domains integrally closed in their fraction fields; complex manifolds are normal.",
+      "needs": "ComplexComparisonPartII has complex analytic spaces but no section defining normal ones.",
+      "supplier": "ComplexComparisonPartII",
+      "section": "Layer C-1: Analytic local foundations"
+    },
+    {
+      "slug": "positive-definite-triples",
+      "title": "Positivity of definite triples",
+      "neededBy": [
+        "7.1",
+        "7.2"
+      ],
+      "detail": "The sign of β_ω for a definite triple on an oriented 4-space, β_{Aθ} = det(A)β_θ, and the G₂-form φ_ω of a positive triple. It belongs with HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2 (its Layer 0), which is not on main, and is stated here in §1.4.",
+      "needs": "The definite triples of HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2 carry no orientation sign, which the T³ construction needs.",
+      "supplier": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+      "section": "Layer 1: linear G₂-structures (§1.4), belonging with HyperkahlerAndQuaternionKahlerGeometryDictionary Layer 0 (§0.2)"
+    }
+  ]
+}
