@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~179",
+  "head": "82de2f51487718f6ea6a9c7e9809a196dfd729bb",
+  "pr": 8015,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 57 changed lines since d6212b7. Checked the added section 2.26 against the previous review (R01, C01, C02, N01 repaired; C03 deferred as D01), the pinned Tau Ceti and Mathlib declarations it names (6 opened), its Needs sections 2.1, 2.2, 2.5 and the consumer's use; adversarial table with 9 computed rows. Dependency check 0 problems, section check 0 findings, signs 0 problems; the worker's automatic checks and targeted build passed; Suggested.lean unchanged and not re-elaborated. Seeded sample lies in untouched text and was not re-checked.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: The collision is real.",
+    "where": "renumbering by whichever pull request adding §2.26 merges second",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~176"
+   }
+  ],
+  "text": "4069422c454254b1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "82de2f51487718f6ea6a9c7e9809a196dfd729bb",
+   "head": "a9f7fc6deba17aa3f88c524df901167d4a2a3f06",
+   "findings": 1,
+   "lines": 13,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "6ef39603cf8a8df80e2c6bf0c32ddcfddbef6025"
+  }
+ }
+}
