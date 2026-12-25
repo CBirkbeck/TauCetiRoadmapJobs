@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BarnesWallLattices~2",
+  "head": "4bd02d298e0703a5d2d8e2ec2d33667b8de09fae",
+  "pr": 3380,
+  "folder": "BarnesWallLattices",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 87 changed lines since 4c04b14. The diff changes no statement and no Lean: it credits three further public Lean developments, adds a sentence of credit to 1.1, 1.3, 1.4, 1.5, and sets core = true. Checked: every new sentence against 9 files of the four repositories at the commits the description gives (declaration names, statements, no sorry); the model comparisons recomputed (indexing at n = 1, scaling by phi^-n, Hermitian versus real dual with its sign, parity l = n + 1 at n = 2); scope check made in full with both venues verified in Crossref; the previous format note (partly repaired); the pull request's text against the head; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; no other roadmap mentions Barnes-Wall lattices. One small correction (the README names no commit for its claims about the repositories), one format note.",
+  "text": "1baadbd3f668253f",
+  "supplier_gaps": "add"
+ }
+}
