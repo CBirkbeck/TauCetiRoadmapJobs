@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~155",
+  "head": "f96367e5b4689b423d35f13a64aadbc3d9af4d1a",
+  "pr": 3784,
+  "folder": "GeometricTopology",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since d6212b7. Checked the new paragraph of 8.5.2 against GeometricTopologyPartII 8.4 and 9.1 at this head and against 5.4 and 8.6; the Needs list is identical to main's; fingerprint kind editorial confirmed (D01 resolved); no seeded-sample target falls in the change; dependency check and section check run with 0 problems; Suggested.lean elaborates with sorry warnings only; all automatic checks passed. Two small corrections: the description is out of date about DehnSurgeryIntersectionGraphs, and an untouched page locator in 8.5.1.",
+  "text": "0f5bee73c0c37705",
+  "carried": {
+   "from": "f96367e5b4689b423d35f13a64aadbc3d9af4d1a",
+   "head": "f96367e5b4689b423d35f13a64aadbc3d9af4d1a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
