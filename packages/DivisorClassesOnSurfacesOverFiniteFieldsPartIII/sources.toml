@@ -52,7 +52,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "second edition as posted by the author; page numbers are the printed ones of that edition (the PDF has eight front pages, so PDF page = printed page + 8)"
-cited_for = ["2.1", "NeronModelsAndSemistableAbelianVarieties §6.16"]
+cited_for = ["2.1", "2.3", "NeronModelsAndSemistableAbelianVarieties §6.16"]
 
 [[source]]
 id = "Stacks"

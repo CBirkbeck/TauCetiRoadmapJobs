@@ -33,15 +33,17 @@ None of them is statable at the pins, so this file states no theorem:
 
 * `Ш(A/K)` (README 1.2), which the first and third statements take as conclusion, is the intersection
   of the kernels of the restriction maps `H¹(Spec K, A_K) → H¹(Spec K_v, A_(K_v))` in étale
-  cohomology (`CategoryTheory.Sheaf.H` on the small étale site). It needs three things the pins lack:
+  cohomology (`CategoryTheory.Sheaf.H` on the small étale site). It needs two things the pins lack:
   the étale sheaf of abelian groups of a commutative group scheme (Tau Ceti has the sheaf of points of
   a group object as a sheaf of groups on a subcanonical site, commutative for a commutative group
   object, `CategoryTheory.GrothendieckTopology.isMulCommutative_uliftYonedaGrp_obj_obj`, but no
-  `AddCommGrpCat`-valued sheaf on `AlgebraicGeometry.Scheme.smallEtaleTopology`); the completions
-  `K_v` of the function field at the closed points of `B`, as schemes over `Spec K`; and the
+  `AddCommGrpCat`-valued sheaf on `AlgebraicGeometry.Scheme.smallEtaleTopology`); and the
   restriction maps, built from the pullback of cohomology along `Spec K_v → Spec K` and the map of
   sheaves `A_K → A_(K_v)` over it. That is a construction with its own proof obligations, not a few
-  simple definitions. The other carriers of the first statement exist: `H²(X, 𝔾_m)` is
+  simple definitions. The completions `K_v` themselves are definable at the pins: README 1.1(b) takes
+  the fraction field of Mathlib's `AdicCompletion` of the local ring at its maximal ideal, and Tau
+  Ceti has the completion at a place of a function field, `TauCeti.Place.Completion`. The other
+  carriers of the first statement exist: `H²(X, 𝔾_m)` is
   `CategoryTheory.Sheaf.H` of `AlgebraicGeometry.Scheme.GmEtale X`, `R¹g_*𝔾_m` is
   `CategoryTheory.Functor.sheafHigherDirectImage` along the base change of étale schemes, and the
   primary part is Mathlib's `CommGroup.primaryComponent` in its additive form.

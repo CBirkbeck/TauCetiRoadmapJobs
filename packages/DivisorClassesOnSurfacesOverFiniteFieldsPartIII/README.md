@@ -91,10 +91,11 @@ Layer 4 lifts `ℓ`-primary classes and proves the ℓ-primary implication. Laye
   its own text. TwistedBundlesAndHermitianPencils §5.2 derives it from the exclusion statement Excl(p)
   of TwistedBundlesAndHermitianPencils §4.5.
 - **Jacobian retracts.** For a field `K`, JR(K) is the assertion that for every abelian variety `A` over
-  `K` there are a projective, smooth, geometrically connected curve `C` over `K` with a `K`-point and an
-  integer `n ≠ 0` such that `(C, A, n)` is a Jacobian witness (3.5(b)). For infinite `K` it is the
-  conclusion of the Jacobian retracts of DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8(a); here it
-  is a named hypothesis, used only in 5.2(c) and stated there.
+  `K` there are a projective, smooth, geometrically connected curve `C` over `K` with a `K`-point and a
+  natural number `n ≠ 0` such that `(C, A, n)` is a Jacobian witness (3.5(b)). For infinite `K` it is the
+  conclusion of the Jacobian retracts of DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8(a), whose
+  integer `n ≠ 0` becomes `|n|` when `b` is replaced by `−b`; here it is a named hypothesis, used only in
+  5.2(c) and stated there.
 
 **Checks.**
 
@@ -204,8 +205,8 @@ The formal library works on its own étale site, with sheaves given by stalks an
 cohomology, and its file StatementComparison/EtalePullback.lean transports its sheaves and cohomology to
 Mathlib's site; this roadmap states everything on Mathlib's site, so no such transport enters.
 
-*Needs:* §1.1; SchemeAndStackFoundations §§0.14, 2.1 and 2.15; DivisorClassesOnSurfacesOverFiniteFields
-§§4.2 and 10.4; Tau Ceti `AlgebraicGeometry.Scheme.restrictSmallEtale`,
+*Needs:* §1.1; SchemeAndStackFoundations §§0.14, 2.1, 2.11 and 2.15;
+DivisorClassesOnSurfacesOverFiniteFields §§4.2 and 10.4; Tau Ceti `AlgebraicGeometry.Scheme.restrictSmallEtale`,
 `TauCeti.StrictHenselization.neighbourhoodLimitConeIsLimit`,
 `TauCeti.AlgebraicGeometry.Scheme.galoisStalkMap`; Mathlib `CategoryTheory.GrpObj`,
 `CategoryTheory.IsCommMonObj`, `CategoryTheory.Sheaf.H`.
@@ -250,8 +251,9 @@ library's own terms (5.2).
 
 1.1 uses DivisorClassesOnSurfacesOverFiniteFields §10.4, Mathlib's flat monomorphisms and adic
 completions and Tau Ceti's projective and smooth morphisms. 1.2 uses 1.1,
-SchemeAndStackFoundations §§0.14, 2.1 and 2.15, DivisorClassesOnSurfacesOverFiniteFields §§4.2 and 10.4
-and Tau Ceti's strict henselizations and Galois actions on stalks. 1.3 uses 1.1, 1.2 and
+SchemeAndStackFoundations §§0.14, 2.1, 2.11 and 2.15 (the third in a Check),
+DivisorClassesOnSurfacesOverFiniteFields §§4.2 and 10.4 and Tau Ceti's strict henselizations and Galois
+actions on stalks. 1.3 uses 1.1, 1.2 and
 DivisorClassesOnSurfacesOverFiniteFields §§10.4 and 10.7.
 
 ## Layer 2: Classes trivial at the closed points
@@ -282,8 +284,9 @@ its pullback along `t`, which is zero. (c) `Spec K_v → Spec Ô_v` and `η` for
 the pullback of `y` along `Spec Ô_v → B`, which is zero by (b). (d) Apply the localization description
 over a Dedekind scheme of finite type over `ℤ` (NeronModelsAndSemistableAbelianVarieties §6.16) to `B`
 and `A`, with `F ≅ η_*A_K`.
-Compare Milne, *Arithmetic Duality Theorems*, II, Lemma 5.5 and (5.5.1), pp. 201–202, over number rings,
-and III, Proposition 9.2, pp. 295–296, over curves over finite fields; over number rings and for abelian
+Compare Milne, *Arithmetic Duality Theorems*, II, Lemma 5.5 and (5.5.1), pp. 201–202, for an abelian
+scheme over an open subscheme, over number fields and function fields alike, and III, Proposition 9.2,
+pp. 295–296, over curves over finite fields; over number rings and for abelian
 varieties, NeronModelsAndSemistableAbelianVarieties §6.4b gives the description through connected Néron
 models. Locator: OAI26lib,
 FunctionFieldBSD/TateShafarevich/Nis.lean (exists_cres_section, arc_vanishes, nis, nis_sha, sha_lift,
@@ -355,7 +358,9 @@ valuative criterion for the proper `G` over the regular one-dimensional `V` (Mat
 `AlgebraicGeometry.IsProper.eq_valuativeCriterion`), so the map from `G_U` to `A_K` over the generic point
 identifies `G_U` with the direct image of `A_K`. The localization description of
 NeronModelsAndSemistableAbelianVarieties §6.16, applied to `U`, gives the injectivity and identifies
-the classes trivial at every `Spec κ(v)`, `v ∈ U`, with those trivial over every `K_v`, `v ∈ U`. Every
+the classes trivial at every `Spec κ(v)`, `v ∈ U`, with those trivial over every `K_v`, `v ∈ U` (compare
+Milne, *Arithmetic Duality Theorems*, II, Lemma 5.5 and (5.5.1), pp. 201–202, for an abelian scheme over
+an open subscheme, with henselian local fields, and I, Remark 3.10, p. 47, for their completions). Every
 class is trivial at `Spec κ(v)`: by the henselian cohomology of SchemeAndStackFoundations §2.27 it is
 the restriction of a class on `Spec O^h_v`, the class of a torsor under the smooth group `G`
 (SchemeAndStackFoundations §§1.15 and 2.3), which is trivial because its closed fibre is trivial by
@@ -372,8 +377,8 @@ FunctionFieldBSD/TateShafarevich/Spec.lean (class ShaOpen: torsion, ends, transf
 *Needs:* §§1.1, 1.2 and 2.1; SchemeAndStackFoundations §§0.14, 0.31, 1.15, 2.3 and 2.11;
 SchemeAndStackFoundations Layer 2 (its section on cohomology of henselian local rings with arbitrary
 coefficients); NeronModelsAndSemistableAbelianVarieties Layer 6 (its section on the localization
-description over a Dedekind scheme of finite type over `ℤ`); ReductiveGroupsPartII §RG2.3.7; Mathlib
-`AlgebraicGeometry.IsProper.eq_valuativeCriterion`.
+description over a Dedekind scheme of finite type over `ℤ`); ReductiveGroupsPartII §RG2.3.7;
+DivisorClassesOnSurfacesOverFiniteFields §4.2; Mathlib `AlgebraicGeometry.IsProper.eq_valuativeCriterion`.
 
 **Checks.**
 
@@ -391,7 +396,8 @@ description over a Dedekind scheme of finite type over `ℤ`); ReductiveGroupsPa
 with arbitrary coefficients) and NeronModelsAndSemistableAbelianVarieties §6.16 (the localization
 description over a Dedekind scheme of finite type over `ℤ`). 2.2 uses SchemeAndStackFoundations §§2.5
 and 2.11. 2.3 uses 1.1, 1.2, 2.1, SchemeAndStackFoundations §§0.14, 0.31, 1.15, 2.3, 2.11 and 2.27,
-NeronModelsAndSemistableAbelianVarieties §6.16 and ReductiveGroupsPartII §RG2.3.7.
+NeronModelsAndSemistableAbelianVarieties §6.16 and ReductiveGroupsPartII §RG2.3.7, and
+DivisorClassesOnSurfacesOverFiniteFields §4.2 in a Check.
 
 ## Layer 3: Strict localisations and the relative Picard sheaf
 
@@ -472,8 +478,13 @@ library takes (c) as its class EtLocalBC.
   minimal primes of the branches `y = ±x√(x + 1)`, and the pullback of the generic point is the spectrum
   of a product of two fields, not of a field.
 - For `f : ℙ¹ × S → S` the stalk formula of (c) gives `Pic(ℙ¹ over O^sh_(S,s̄)) = ℤ` at every geometric
-  point, the Picard group of a local ring being zero, so `R¹f_*𝔾_m` is the constant sheaf `ℤ` and the
-  base change isomorphism of (c) holds for every `i`.
+  point, the Picard group of a local ring being zero, so `R¹f_*𝔾_m` is the constant sheaf `ℤ`, generated
+  by the class of `O(1)`, and so is `R¹f′_*𝔾_(m,X′)` for every base change `f′ : X′ = ℙ¹ × S′ → S′`;
+  pullback of line bundles, the map `res` of 3.2, therefore identifies `i⁻¹R¹f_*𝔾_m` with
+  `R¹f′_*𝔾_(m,X′)` for every `i : S′ → S`. This is not the base change map of (c), whose target is
+  `R¹f′_*(j⁻¹𝔾_(m,X))`: for `S` a base and `i` the inclusion of a closed point, the stalks of
+  `j⁻¹𝔾_(m,X)` are the units of strict henselizations of the surface `X`, each of dimension one more
+  than the corresponding one of the curve `X′`.
 
 ### 3.2 The relative Picard sheaf of a pointed morphism
 
@@ -502,7 +513,9 @@ units over `i` and over `j`, which is of the same kind by 3.1(a), identify inver
 retraction given by pullback of units along the section `s`: the composite of the map of units from
 `𝔾_(m,S)` to `𝔾_(m,X)` over `f` and the map of units from `𝔾_(m,X)` to `𝔾_(m,S)` over `s` is the identity,
 `f ∘ s` being the identity. (d) The kernel of `edge_f` is the image of
-`H¹(S, f_*𝔾_m) = H¹(S, 𝔾_m) = 0` (SchemeAndStackFoundations §2.26(a)). (e) By (a) the composite of the map on `H⁰` with
+`H¹(S, f_*𝔾_m) = H¹(S, 𝔾_m) = 0`, by the five-term sequence of the Leray spectral sequence
+(SchemeAndStackFoundations §2.2), whose exactness SchemeAndStackFoundations §2.26 recalls from Tau Ceti
+(`CategoryTheory.Sheaf.H.exact_lerayEdge_one_lerayFiveTermMap`). (e) By (a) the composite of the map on `H⁰` with
 `edge_f` is `edge_g ∘ j^*`, which is onto by (c) for `g` and the hypothesis. This is the step of the
 Leray argument of Tate and Artin for `𝔾_m` on a fibred surface with a section (Tate, Séminaire Bourbaki
 306, §3, Theorem 3.1, p. 424, and the remark after it, p. 425); compare AlgebraicModuliForArithmeticGeometry
@@ -513,7 +526,8 @@ res, res_edge, res_comp, Pointed, isPull_unitsMap, Pointed.bc, isPull_res, Point
 Pointed.edge_bijective, surj_zero) and Low.lean.
 
 *Needs:* §3.1; SchemeAndStackFoundations §§2.1, 2.2 and 2.11; SchemeAndStackFoundations Layer 2 (its
-section on the split low-degree Leray sequence).
+section on the split low-degree Leray sequence); Tau Ceti
+`CategoryTheory.Sheaf.H.exact_lerayEdge_one_lerayFiveTermMap`.
 
 **Checks.**
 
@@ -600,7 +614,8 @@ Prove:
   with `a(σx) = σ^*a(x)` and `b(σ^*L) = σb(L)` for every ring endomorphism `σ` of `K′` with `σ ∘ i = i`
   (`σ^*` the pullback along the base change of `Spec σ`, `σx` the transport of points), and
   `b(a(x)) = n·x`. This is the conclusion of the Jacobian retracts of
-  DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8(a);
+  DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8(a), with `b` replaced by `−b` when the integer
+  there is negative;
 - (c) if `C → Spec k` is pointed and `(C, A, n)` is a Jacobian witness, there are maps of sheaves
   `a : A_k → R(C → Spec k)` and `b : R(C → Spec k) → A_k` on `Spec k` with `b ∘ a = n`.
 
@@ -611,12 +626,15 @@ Route. (a) `Spec O^sh_(S,x̄)` is strictly local, so `H¹(Spec O^sh, 𝔾_m) = 0
 `res` (3.2(a)). (c) The strict localisation of `Spec k` at the geometric point given by an algebraic
 closure is `Spec k^s`; (a) and the witness at `K′ = k^s` give `Gal(k^s/k)`-equivariant maps between the
 stalks `A(k^s)` (1.2(a)) and `Pic C_(k^s)` with composite `n`, and equivariant maps of stalks are maps of
-sheaves on `Spec k` (SchemeAndStackFoundations §2.15, `etale_galois_comparison`). This is why the
-witness asks for every field `K′` and every field endomorphism. Locator: OAI26lib,
+sheaves on `Spec k` (SchemeAndStackFoundations §2.15, `etale_galois_comparison`). (c) uses the witness
+only at `K′ = k^s` and for automorphisms of `k^s` over `k`; the definition keeps the quantification over
+every field and every endomorphism of the formal library's `Witness` and of
+DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8(a), so that the conclusion of that section is a
+witness as it stands. Locator: OAI26lib,
 FunctionFieldBSD/TateShafarevich/Retract.lean (strict_stalk, Witness, Witness.retract).
 
-*Needs:* §§1.2, 3.1 and 3.2; SchemeAndStackFoundations §2.15; Tau Ceti
-`CommRingCat.isZero_rightDerived_sheafSections_localClosedPoint_succ`,
+*Needs:* §§1.2, 3.1 and 3.2; SchemeAndStackFoundations §2.15; JacobianChallenge §D.8 (the Jacobian of
+the second Check); Tau Ceti `CommRingCat.isZero_rightDerived_sheafSections_localClosedPoint_succ`,
 `CommRingCat.localClosedPointSheafFiberIso`.
 
 **Checks.**
@@ -637,10 +655,11 @@ FunctionFieldBSD/TateShafarevich/Retract.lean (strict_stalk, Witness, Witness.re
 ### Dependencies
 
 3.1 uses 1.1, 1.2, SchemeAndStackFoundations §§2.1 and 2.15 and Tau Ceti's strict henselizations. 3.2
-uses 3.1 and SchemeAndStackFoundations §§2.1, 2.2, 2.11 and 2.26 (the split low-degree Leray sequence).
+uses 3.1, SchemeAndStackFoundations §§2.1, 2.2, 2.11 and 2.26 (the split low-degree Leray sequence) and
+Tau Ceti's five-term exactness.
 3.3 uses 3.1. 3.4 uses 3.1–3.3, AlgebraicModuliForArithmeticGeometry §7.2, PurityForFlatCohomology §7.4
 and SchemeAndStackFoundations §3.9 (surjectivity of Pic along flat monomorphisms). 3.5 uses 1.2, 3.1, 3.2
-and SchemeAndStackFoundations §2.15.
+and SchemeAndStackFoundations §2.15, and JacobianChallenge §D.8 in a Check.
 
 ## Layer 4: The ℓ-primary lift to Ш
 
@@ -699,8 +718,10 @@ extensions agreeing by separatedness. `η` induces isomorphisms of strict locali
 pointed (3.4(a)) and so is `g` (3.2(b)). `H¹(B, R(f))` embeds in `br X` (3.2(c)). Take `P = R(g)`,
 `P′ = η_*R(g)` with the counit, and `d : R(f) → η_*R(g)` the adjunct of `res`; `d` is onto on stalks
 (3.4(b)) and `res` identifies `η⁻¹R(f)` with `R(g)` (3.2(b)). 4.1 concludes. (b) is (a) for prime `ℓ`;
-for the Jacobian, the stalk of `R(g)` at `Spec K^s` is `Pic C_(K^s) = J(K^s) ⊕ ℤ` by 3.5(a), split by the
-degree at the `K`-point, which gives `a` and `b` with `b ∘ a = 1` (3.5(c) and its second Check). (c) is
+for the Jacobian `J` of JacobianChallenge §D.8, whose points over every field `K′ ⊇ K` are the
+degree-zero classes of `C_(K′)`, `C` having a `K`-point, the stalk of `R(g)` at `Spec K^s` is
+`Pic C_(K^s) = J(K^s) ⊕ ℤ` by 3.5(a), split by the degree at the `K`-point, which gives `a` and `b` with
+`b ∘ a = 1` (3.5(c) and its second Check). (c) is
 3.5(c) and the cited model. Locator: OAI26lib, FunctionFieldBSD/TateShafarevich/PrimaryFiniteness.lean
 (the private lemma finite_primary, which takes its model instead from the models over a curve of
 ResolutionInPositiveCharacteristic §9.2(c), given (R₀)_k of ResolutionInPositiveCharacteristic §8.1).
@@ -712,8 +733,8 @@ Theorem 3.1, p. 424); the route here needs neither the isomorphism nor `A = J`. 
 (a) is the `ℓ`-primary direction from the Brauer group to `Ш`, for every commutative group scheme with a
 retract.
 
-*Needs:* §§3.1, 3.2, 3.4, 3.5 and 4.1; DivisorClassesOnSurfacesOverFiniteFields §5.1; Mathlib
-`AlgebraicGeometry.IsProper.eq_valuativeCriterion`.
+*Needs:* §§3.1, 3.2, 3.4, 3.5 and 4.1; DivisorClassesOnSurfacesOverFiniteFields §5.1; JacobianChallenge
+§D.8; Mathlib `AlgebraicGeometry.IsProper.eq_valuativeCriterion`.
 
 **Checks.**
 
@@ -732,7 +753,8 @@ retract.
 ### Dependencies
 
 4.1 uses 1.1, 1.2, 2.1, 2.2 and SchemeAndStackFoundations §§2.1 and 2.15. 4.2 uses 3.1,
-3.2, 3.4, 3.5, 4.1 and DivisorClassesOnSurfacesOverFiniteFields §5.1.
+3.2, 3.4, 3.5, 4.1, DivisorClassesOnSurfacesOverFiniteFields §5.1 and JacobianChallenge §D.8 (the
+Jacobian in (b)).
 
 ## Layer 5: Brauer groups of surfaces and the minimal finiteness statement
 
@@ -1005,12 +1027,13 @@ classes and `H¹`), §2.5 (`cohomology_filtered_colimits`), §2.11 (`hilbert90`,
 stated there, and:
 
 - §2.26, the split low-degree Leray sequence: for a morphism of sites `f` with exact inverse image and
-  an abelian sheaf `A` on its source, the five-term sequence
-  `0 → H¹(D, f_*A) → H¹(C, A) → H⁰(D, R¹f_*A) → H²(D, f_*A) → H²(C, A)` is exact; given moreover a
-  morphism of sites `s` with `f ∘ s` the identity, an abelian sheaf `B` on the target with `B ≅ f_*A` and a
-  map from `A` to `B` over `s` retracting the map from `B` to `A` over `f`, every edge map is split
-  injective, `H¹(C, A) → H⁰(D, R¹f_*A)` is onto and there is an injective homomorphism
-  `H¹(D, R¹f_*A) → H²(C, A)`. Used in 3.2(c), (d) with `A = 𝔾_m`.
+  an abelian sheaf `A` on its source, it recalls the exactness of the five-term sequence
+  `0 → H¹(D, f_*A) → H¹(C, A) → H⁰(D, R¹f_*A) → H²(D, f_*A) → H²(C, A)` from Tau Ceti (above), and states:
+  given moreover a morphism of sites `s` with `f ∘ s` the identity, an abelian sheaf `B` on the target
+  with `B ≅ f_*A` and a map from `A` to `B` over `s` retracting the map from `B` to `A` over `f`, every
+  edge map `H^q(D, f_*A) → H^q(C, A)` is split injective, the edge map `H¹(C, A) → H⁰(D, R¹f_*A)` is onto
+  and there is an injective homomorphism `H¹(D, R¹f_*A) → H²(C, A)`. Used in 3.2(c) with `A = 𝔾_m`;
+  3.2(d) uses the recalled sequence.
 - §2.27, cohomology of henselian local rings with arbitrary coefficients: for a henselian local ring `R`
   with residue field `κ` and `i : Spec κ → Spec R`, restriction `H^q(Spec R, K) → H^q(Spec κ, i⁻¹K)` is an
   isomorphism for every bounded-below complex `K` of abelian étale sheaves and every `q`. Used in 2.1(b)
@@ -1075,8 +1098,8 @@ are Weil numbers of weight one.
 
 ### From TauCetiRoadmap.JacobianChallenge
 
-§E.2 (abelian varieties are projective, smooth and geometrically connected) and §D.8 (the Jacobian of a
-curve over any field), in Conventions and Checks.
+§E.2 (abelian varieties are projective, smooth and geometrically connected; in Conventions) and §D.8
+(the Jacobian of a curve over any field; in the second Check of 3.5 and in 4.2(b)).
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
