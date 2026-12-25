@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartX~1",
+  "head": "95d364448ea5f51aa1cb21db672e163d70189be9",
+  "pr": 8814,
+  "folder": "PressureLawsAndTaggedPacketsPartX",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1-1.6, 2.7, 2.8, 3.9, 3.10, 4.11 checked against OAI26lib (47 files at 25d68c0) and OAI26RHE (pp. 244-279); every automatic check passed at this head; dependency check and section check re-run clean; Suggested.lean elaborates with sorry only and the one-tactic probe fails on all three theorems; 101 supplier citations resolved at their heads; filed text: 11 sections, no departure. Finding: Layer 3 presents Layouts as proved for every number field, false over Q (designs need an even number of embeddings; library uses IsTotallyComplex).",
+  "text": "63840c6c9e10c5f1",
+  "supplier_gaps": "add"
+ }
+}
