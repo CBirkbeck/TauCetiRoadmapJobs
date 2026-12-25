@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~26",
+  "head": "8fbc1323ba81372792f9ff594c13585edc204ecf",
+  "pr": 8224,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 15 changed lines since aac8359. Checked: the previous review's two findings (both repaired at this head), the supplier addition 2.30 clause by clause with computed instances (splitting-gerbe convention, weight of the tautological module, band-preserving map and class, four Checks), the two added list sentences against the six cited supplier sections on main, the dependency check (0 problems), the section check (0 findings), the sign check (2 hits, untouched lines), elaboration of Suggested.lean (7 sorry warnings only). None of the seeded sample falls in the changed passages. The fingerprint script run by hand shows 229 unclassified units and no record file (a small correction).",
+  "text": "4fd8b78a46d360ab",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8fbc1323ba81372792f9ff594c13585edc204ecf",
+   "head": "8fbc1323ba81372792f9ff594c13585edc204ecf",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the pull request needs a new file under `goals/fingerprint-changes/` (for example `HeightsRationalPointsAndObstructions-0c5bf9eb.toml`) with one `[[roadmap]]` entry for the 229 transitions of thi",
+    "where": "a new goals/fingerprint-changes record file in this pull request",
+    "raised": "PRREVIEW-HeightsRationalPointsAndObstructions~26"
+   }
+  ]
+ }
+}
