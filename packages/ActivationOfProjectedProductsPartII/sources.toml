@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (no front matter; checked against the running heads of pp. 186, 187, 189, 203, 222 and 387). Cited by printed number and page only, never by lines of build/main.tex, which the filing used. The same work is keyed OAI26TSF in other packages of the board."
-cited_for = ["3", "5", "12", "13", "14", "15", "17"]
+version_note = "openai/math at commit 25d68c0, paper.pdf of the December 19, 2026 edition; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads checked)."
+cited_for = ["1.3", "1.5", "2.8", "2.9", "3.11", "3.12", "3.13", "4.14", "4.15", "4.17"]
 
 [[source]]
 id = "OAI26lib"
@@ -34,5 +34,20 @@ sha256 = "b828b9cd7425390cf670b8a50e34e09843230a6299263189e0417079770602d2"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/Apex/Spirit.lean (Problem.slot, Drum.output, Drum.xCap, Drum.yCap, Drum.Ready, Drum.val, Spirit). ANG/Projection.lean, ANG/Raw/Pivot.lean, ANG/Raw/Type.lean, ANG/Raw/Copy.lean, ANG/Studio.lean, ANG/Realm.lean, ANG/May.lean, ANG/Slice.lean, ANG/Polyhedron.lean, ANG/Balance.lean, Apex/ACT/Cert.lean and Apex/ACT/Knot.lean were read at the same commit through the sources service. Consulted as text, not built."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
+version_note = "Commit 25d68c0, Apache-2.0; keyed by EllipticRank/Apex/Spirit.lean; the other files of the locator were read at the same commit. Machine-written; consulted as text, not built."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.18", "2.6", "2.7", "2.8", "2.9", "3.10", "3.11", "3.12", "3.13", "4.14", "4.15", "4.16"]
+
+[[source]]
+id = "Zie95"
+authors = "Günter M. Ziegler"
+title = "Lectures on Polytopes"
+year = 1995
+venue = "Graduate Texts in Mathematics 152, Springer"
+doi = "10.1007/978-1-4613-8431-1"
+locator_scheme = "section"
+locator = "Lecture 1 (Polytopes, Polyhedra, and Cones), Fourier–Motzkin elimination"
+url = "https://doi.org/10.1007/978-1-4613-8431-1"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text, the chapter that ScatteringDiagrams also cites for Fourier–Motzkin elimination"
+cited_for = ["3.10", "ConvexAnalysisAndDuality Layer 1 (planned addition on Fourier–Motzkin elimination)"]
