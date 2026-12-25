@@ -1,0 +1,973 @@
+{
+ "roadmap": "HyperfiniteLengthCategoriesPartIV",
+ "title": "Hyperfinite length categories, part IV",
+ "parent": "HyperfiniteLengthCategories",
+ "summary": "Flags of an object V of a length category at a scale G, in the collection's own form: legal decreasing families of subobjects indexed by the hyperreals, constant between the points of a grain, with lengths, integrals and distances in the residue field R_G. Layer 1: grains, flags, the modular lattice of flags, combine and the cone operations; Layer 2: pieces and layer integrals (lifts, trace, overlap, d₁, leakage); Layer 3: frames and codes, the joint frame of two flags, supermodular lifts, moments and the pairing, cone identities and filtered maps, and the general calculus of two finite chains in a modular lattice; Layer 4: charts at a coarser scale and their points. A supplier roadmap: through HyperfiniteLengthCategoriesPartVI (arena of views) and SamplingFromExpandingNetsPartII (sampling theorem) it serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Flags, their lattice and the cone operations",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Grain",
+     "statement": "A grain at G is a nonempty G-light internal finite set of G-moderate hyperreals, with lo, hi, card and ceil_s x (x ≤ hi s); singletons, unions, image grains of maps on nonempty G-small types (through packing), φ(s) and s + r are grains. (a) lo s, hi s ∈ s bound s, and ceil_s x is the least element of s that is ≥ x, equal to x on s. (b) The constructions have the elements written (images: for legal f on testable I); the image grain of any f on internally finite I has internal cardinality at most that of I. (c) All are legal.",
+     "hypotheses": [
+      "G a scale",
+      "elements G-moderate",
+      "f with G-moderate values on a nonempty G-small type",
+      "φ legal and G-moderate on s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Grain.lean (Grain, lo, hi, ceil, imagePoints, card_imagePoints, mem_imagePoints, image, map, mem_add)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "mathlib:Finset.min'",
+      "mathlib:Finset.max'",
+      "mathlib:Finset.card_image_le"
+     ],
+     "api": [
+      {
+       "name": "lo, hi, ceil",
+       "role": "evaluation",
+       "statement": "lo s ≤ x ≤ hi s for x ∈ s; x ≤ ceil_s x ≤ y for y ∈ s with x ≤ y; ceil_s x = x on s"
+      },
+      {
+       "name": "image grain",
+       "role": "constructor",
+       "statement": "card {f(i)} ≤ card I for every f; elements f(i) for legal f on testable I"
+      }
+     ],
+     "tests": [
+      {
+       "name": "singleton",
+       "kind": "degenerate",
+       "statement": "s = {x}: lo s = hi s = x and ceil_s t = x for t ≤ x"
+      },
+      {
+       "name": "constant map",
+       "kind": "computation",
+       "statement": "the image grain of the constant map 5 on [3] is {5}, of cardinality 1 ≤ 3"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "Flag",
+     "statement": "A map f : ℝˢ → Sub V is grained by s if it is constant according to the points of s ≥ t, ⊤ up to lo s and ⊥ above hi s; a flag is a legal map grained by some grain; within [a, b], box b, the levelwise order and const_a. (a) Flags are antitone; on s they lie on every larger grain, are within [lo s, hi s], satisfy X_t = X_(ceil_s t) and are compared on s; every flag has a G-moderate box b ≥ 0 and two flags lie on a common grain. (b) The presented law of (grain, cut map); a family over a testable type is legal iff its cut maps are and some legal family of grains carries it; a legal family has a common box. (c) const_a lies on grains containing a, is monotone in a, and X is within [a, b] iff const_a ≤ X ≤ const_b.",
+     "hypotheses": [
+      "G a scale, V an object of a length category at G",
+      "grains as in 1.1",
+      "a, b G-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Flag.lean (Grained, Flag, Within, box, On, antitone, On.ceil, On.le_of, exists_box, common, Rep, legal_iff, const, within_iff)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "api": [
+      {
+       "name": "antitone",
+       "role": "structure",
+       "statement": "t ≤ u gives X_u ≤ X_t"
+      },
+      {
+       "name": "exists_box",
+       "role": "structure",
+       "statement": "every flag has a G-moderate box b ≥ 0"
+      },
+      {
+       "name": "within_iff",
+       "role": "characterisation",
+       "statement": "X within [a, b] iff const_a ≤ X ≤ const_b"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial lattice",
+       "kind": "degenerate",
+       "statement": "⊤ = ⊥ in Sub V gives exactly one flag"
+      },
+      {
+       "name": "left-continuity",
+       "kind": "characterisation",
+       "statement": "1_u has cut ⊤ at 0, u at 1/2 and 1, ⊥ at 3/2"
+      },
+      {
+       "name": "box needs both ends",
+       "kind": "non-example",
+       "statement": "on s = {−3, 1} with X_1 ≠ ⊤, hi s = 1 is not a box (X_(−2) = X_1)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "construction",
+     "name": "Flag.zip",
+     "statement": "(a) For legal f monotone in both arguments with f(⊥, ⊥) = ⊥ and f(⊤, ⊤) = ⊤, zip(X, Y, f)_t = f(X_t, Y_t) is a flag keeping grains and 'within'; ⊓ and ⊔ make the flags a modular lattice; cut maps φ (monotone, legal, φ(⊥) = ⊥, φ(⊤) = ⊤) act levelwise, keep grains and 'within', fix const_a and 0, functorially. (b) box(X, f, a, b): ⊥ for t > b, ⊤ for t ≤ a with t ≤ b, f(X_t) otherwise, a flag on s if a, b ∈ s, within [a, b] if a ≤ b. (c) Indicators 1_u: ⊤, u on (0, 1], ⊥; 1_u ≤ 1_w iff u ≤ w; 1_⊥ = 0, 1_⊤ = const_1. (d) All legal.",
+     "hypotheses": [
+      "f, φ legal and monotone with the stated values at ⊥ and ⊤",
+      "a, b G-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Zip.lean (CutMap, ZipOK, zip, the Lattice and IsModularLattice instances, map, boxCuts, boxMap, flag, flag_le_flag)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "mathlib:IsModularLattice"
+     ],
+     "api": [
+      {
+       "name": "lattice",
+       "role": "structure",
+       "statement": "levelwise ⊓, ⊔ give a modular lattice of flags"
+      },
+      {
+       "name": "cut map action",
+       "role": "functoriality",
+       "statement": "identity and composites act as such"
+      }
+     ],
+     "tests": [
+      {
+       "name": "indicators",
+       "kind": "computation",
+       "statement": "for two lines u ≠ w of a plane, 1_u ⊓ 1_w = 0 and 1_u ⊔ 1_w = const_1"
+      },
+      {
+       "name": "case order of box maps",
+       "kind": "characterisation",
+       "statement": "for a > b, box(X, f, a, b) = const_b"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "construction",
+     "name": "Flag.combine",
+     "statement": "(a) span(w, u) for G-small I, legal moderate weights and ⋁ u_i = ⊤, with its cut criterion and order criterion. (b) For combinable f, combine(X, Y, f) is independent of grains and characterised by combine(X, Y, f)_t ≤ c iff X_a ⊓ Y_b ≤ c whenever t ≤ f(a, b); monotone, grains, 'within [f(a, c), f(b, d)]'. (c) rescore(X, p) with its cut criterion, back_s, grains, 'within', commuting with cut maps. (d) X + Y, shift, scale (0 for a ≤ 0), seg, clamp, clip with their cut formulas, grains, 'within' and boxes, the clamped grain, and commutation with cut maps. (e) Moves along isomorphisms: functorial order isomorphisms commuting with ⊓, ⊔, +, seg, shift, scale, fixing 0 and constants; the automorphism group acts. (f) All legal.",
+     "hypotheses": [
+      "f combinable: monotone in both arguments, legal, moderate at moderate arguments",
+      "p monotone legal preserving moderate elements",
+      "a, b, t G-moderate",
+      "u an isomorphism"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Combine.lean (span, CanCombine, combine, cut_combine_le, le_cut_combine, combine_eq, rescore, back, On.cut_rescore), F/Cone.lean (shift, scale, seg, clamp, clip, cut_add_le, cut_shift, cut_scale, scale_of_nonpos, cut_clamp, On.trim), F/Move.lean (cutMap, move, move_add, move_inf, move_sup)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
+     ],
+     "api": [
+      {
+       "name": "combine characterisation",
+       "role": "characterisation",
+       "statement": "combine(X, Y, f)_t ≤ c iff X_a ⊓ Y_b ≤ c for all a, b with t ≤ f(a, b)"
+      },
+      {
+       "name": "cut formulas",
+       "role": "evaluation",
+       "statement": "shift(X, a)_t = X_(t−a); scale(X, a)_t = X_(t/a) for a > 0 and scale(X, a) = 0 for a ≤ 0"
+      },
+      {
+       "name": "moves",
+       "role": "functoriality",
+       "statement": "move_u is an order isomorphism with inverse move_(u⁻¹), commuting with the operations"
+      }
+     ],
+     "tests": [
+      {
+       "name": "non-associativity",
+       "kind": "non-example",
+       "statement": "three lines u, v, w of a plane: (1_u + 1_v) + 1_w has cut w on (1, 2], 1_u + (1_v + 1_w) has cut u"
+      },
+      {
+       "name": "scale by −1",
+       "kind": "degenerate",
+       "statement": "scale(1_u, −1) = 0"
+      },
+      {
+       "name": "rescoring",
+       "kind": "computation",
+       "statement": "rescore(1_u, 2x) has cut u on (0, 2], back_s(3/2) = 1"
+      },
+      {
+       "name": "clamp",
+       "kind": "computation",
+       "statement": "clamp(1_u, 1/2, 2) has cuts ⊤ up to 1/2, u on (1/2, 1], ⊥ after"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Layer integrals",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "construction",
+     "name": "Flag.Piece.integral",
+     "statement": "(a) The mesh measure of step e on (a, b] over ℝ: support in (a, b], |mass − max(b − a, 0)| ≤ e, restriction, mean of t within e of (a + b)/2. (b) line(a, b), its transfer with e = 1/H: G-tiny step, mass =ₐ max(b − a, 0) with residue max(res b − res a, 0), testable support, restriction, constants, ∫ᴿ res d line(a, b) = max(res b − res a, 0)(res a + res b)/2. (c) Pieces (legal, vanishing outside a moderate (−b, b]) with their presented law and integral, independent of b, legal, monotone and R_G-linear, vanishing off moderate t. (d) mix over internal measures of moderate mass with testable support, and exchange. (e) pulse and stair with ∫pulse = max(res b − res a, 0)·y and ∫stair(b, y) = res(b)·y. (f) Levelwise comparison: F(t) ≤ H(t), or F(t) ≤ₐ_s H(t) with t ≼_val(s) 1, at every t gives ∫F ≤ₐ_s ∫H; hence ≤, =, ≤ₐ_s, =ₐ_s pass from levels to integrals.",
+     "hypotheses": [
+      "e > 0 real (a)",
+      "a, b G-moderate (b)–(e)",
+      "μ internal of moderate mass with testable support (d)",
+      "s ∈ R_G (f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Line.lean (mesh, measure_mass, measure_restrict, measure_id, line, line_mass_approx, res_line_mass), F/Piece.lean (Piece, integral, integral_eq, integral_le, mix, integral_mix), F/Layer.lean (pulse, stair, integral_pulse, integral_stair, integral_ale)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "mathlib:Int.floor",
+      "mathlib:Int.floor_le",
+      "mathlib:Int.lt_floor_add_one"
+     ],
+     "api": [
+      {
+       "name": "integral",
+       "role": "evaluation",
+       "statement": "∫F = ∫ᴿ F d line(a, b) for F on (a, b]"
+      },
+      {
+       "name": "linearity",
+       "role": "structure",
+       "statement": "∫ is monotone and R_G-linear"
+      },
+      {
+       "name": "levelwise comparison",
+       "role": "characterisation",
+       "statement": "relations between densities at every moderate level pass to integrals"
+      }
+     ],
+     "tests": [
+      {
+       "name": "computed mesh",
+       "kind": "computation",
+       "statement": "e = 3/10 on (−7/10, 11/10]: 6 points, mass 9/5, mean 3/20"
+      },
+      {
+       "name": "empty interval",
+       "kind": "degenerate",
+       "statement": "a ≥ b: mass 0 and ∫pulse(a, b, y) = 0"
+      },
+      {
+       "name": "stair sign",
+       "kind": "computation",
+       "statement": "∫stair(−2, y) = −2y"
+      },
+      {
+       "name": "moderate levels needed",
+       "kind": "non-example",
+       "statement": "F = d·1_(c,2c], c infinite, d = 1/√(res c): levelwise ≤ₐ_2 but ∫F = √(res c) infinite"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "construction",
+     "name": "Flag.lift",
+     "statement": "For flags X on V, Y on W and legal h : Sub V × Sub W → R_G, cross(X, Y, h) is the integral of the piece h(X_t, Y_t) − h(0_t, 0_t) (0 for illegal h), and lift(X, h) = ∫(h(X_t) − h(0_t)). (a) For X, Y within [a, b], cross = res(a)h(⊤, ⊤) − res(b)h(⊥, ⊥) + ∫_(a,b] h(X_t, Y_t). (b) Constants, lift(0, h) = 0, R_G-linearity, exchange with mix. (c) lift(X, lift(Y, h(a, ·))) = lift(Y, lift(X, h(·, b))). (d) Legal.",
+     "hypotheses": [
+      "h legal",
+      "a ≤ b G-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Lift.lean (crossDensity, cross, lift, lift_const, lift_zero, lift_add, lift_mix, Within.cross, Within.lift, lift_comm)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11"
+     ],
+     "api": [
+      {
+       "name": "formula on [a, b]",
+       "role": "evaluation",
+       "statement": "cross(X, Y, h) = res(a)h(⊤, ⊤) − res(b)h(⊥, ⊥) + ∫_(a,b] h(X_t, Y_t)"
+      },
+      {
+       "name": "linearity",
+       "role": "structure",
+       "statement": "lift(X, ·) is R_G-linear on legal functions"
+      }
+     ],
+     "tests": [
+      {
+       "name": "indicator",
+       "kind": "computation",
+       "statement": "lift(1_u, h) = h(u) − h(⊥)"
+      },
+      {
+       "name": "negative constant",
+       "kind": "computation",
+       "statement": "lift(const_(−1), h) = −(h(⊤) − h(⊥))"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Flag.d₁_triangle",
+     "statement": "tr X = lift(X, dim), over(X, Y) = ∫D(X_t, Y_t), d₁ = over(X, Y) + over(Y, X), leak_f(X, Z) = ∫D(f(X_t), Z_t). (a) tr is a valuation with tr const_a = res(a) dim V; over = tr(X ⊔ Y) − tr Y = tr X − tr(X ⊓ Y), over ≥ 0 with the triangle inequality; d₁ is a pseudometric; monotonicity facts. (b) In Sub V: the meet inequality dim(x ⊓ y) + dim(z ⊓ w) ≤ dim(x ⊓ z ⊓ y ⊓ w) + dim((x ⊔ z) ⊓ (y ⊔ w)), the sorting inequality for D (also with images), D along composites and sums of maps. (c) Integrated forms for over and leak_f, and the calculus of leak_f in f. (d) Bounds within [a, b] by max(res b − res a, 0)·rank f and ·dim V; the Lipschitz bound lift(X, h) − lift(Y, h) ≤ k·d₁(X, Y). (e) Invariance under moves. (f) Legal.",
+     "hypotheses": [
+      "f : V → W, g : W → U maps",
+      "a, b G-moderate",
+      "|h(y) − h(x)| ≤ k(dim y − dim x) for x ≤ y (d)",
+      "u an isomorphism (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Leakage.lean (tr, over, d₁, leak, tr_const, tr_sort, over_eq, over_triangle, d₁_triangle, dim_sort, cut_leak_sort, leak_comp, leak_triangle, Within.leak_le_rank, lift_sub_le), F/Move.lean (tr_move, over_move, d₁_move, leak_move)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1"
+     ],
+     "api": [
+      {
+       "name": "valuation",
+       "role": "structure",
+       "statement": "tr(X ⊓ Y) + tr(X ⊔ Y) = tr X + tr Y"
+      },
+      {
+       "name": "pseudometric",
+       "role": "structure",
+       "statement": "d₁ is nonnegative, symmetric, 0 on the diagonal, triangle"
+      },
+      {
+       "name": "leakage calculus",
+       "role": "structure",
+       "statement": "leak_(g∘f)(X, T) ≤ leak_f(X, Z) + leak_g(Z, T); leak_(f+g) ≤ leak_f + leak_g"
+      }
+     ],
+     "tests": [
+      {
+       "name": "indicators",
+       "kind": "computation",
+       "statement": "over(1_u, 0) = dim u; d₁(1_u, 1_w) = dim u + dim w − 2 dim(u ⊓ w) = 2 for two lines"
+      },
+      {
+       "name": "negative trace",
+       "kind": "computation",
+       "statement": "tr const_(−1) = −dim V"
+      },
+      {
+       "name": "meet inequality strict",
+       "kind": "computation",
+       "statement": "x = y = ℓ₁, z = ℓ₂, w = ℓ₃ in a plane: 1 < 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Frames and the cone",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "definition",
+     "name": "Frame",
+     "statement": "A frame of V: a G-small I with legal pre, post, low, high, pre ⊔ low = post, post ⊓ high = pre, telescoping Σ_i (φ(post_i) − φ(pre_i)) = φ(⊤) − φ(⊥) for every legal φ; step_φ, mass, gap_φ, defect_φ, marks; codes (low_i ≤ X_(x_i), X_t ≤ high_i for t > x_i) and ordered codes (post_i ≤ X_(x_i)). (a) Basic inequalities, Σ mass = dim V, defect_dim = 0. (b) Marks of ⊤, ⊥, ⊓, ⊔; φ(a) − φ(⊥) + defect_φ(a) = Σ_(P) step_φ; dim a = Σ_(P) mass; the order criterion. (c) X_t marked by {t ≤ x_i}; order, equality, 'within' and box by codes at positive mass. (d) Codes of the operations and their residues; rescore, shift, scale keep ordered codes. (e) lift(X, φ) + lift(X, defect_φ) = Σ res(x_i) step_φ(i), = without defect for ordered x; lift(X + Y, φ) for x + y ordered; tr X = Σ res(x_i) mass(i).",
+     "hypotheses": [
+      "I G-small",
+      "families legal",
+      "φ legal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Frame.lean (Frame, gap, step, mass, defect, sum_mass, post_eq_pre, defect_dim, Marks, Marks.formula, Marks.dim, Marks.le_iff), F/Code.lean (Code, marks, le_iff, eq_iff, within_iff, Ordered, lift_eq, lift_defect, Ordered.lift, lift_add, tr)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "api": [
+      {
+       "name": "marks",
+       "role": "characterisation",
+       "statement": "a marked by P: dim a = Σ_(P(i)) mass(i); a ≤ b iff P ⇒ Q at positive mass"
+      },
+      {
+       "name": "summation formula",
+       "role": "evaluation",
+       "statement": "lift(X, φ) + lift(X, defect_φ) = Σ_i res(x_i)·step_φ(i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one atom",
+       "kind": "degenerate",
+       "statement": "pre = ⊥, post = low = ⊤, high = ⊥ is a frame; tr const_a = res(a) dim V"
+      },
+      {
+       "name": "both identities needed",
+       "kind": "non-example",
+       "statement": "high = ⊤ instead: telescoping holds but post ⊓ high ≠ pre and the order criterion fails"
+      },
+      {
+       "name": "defect needed",
+       "kind": "computation",
+       "statement": "two lines, φ = −dim²: Σ y·step = −3, lift(1_v, φ) = −1, lift(1_v, defect_φ) = −2"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Flag.jointFrame",
+     "statement": "For X on s and Y on r, on the grid s × r ordered by total score and then first score, lo_p = X_(x_p) ⊓ Y_(y_p), high_p = X_(>x_p) ⊔ Y_(>y_p), pre_p = ⋁_(q≻p) lo_q, post_p = pre_p ⊔ lo_p form a frame in which x, y are codes and x + y is an ordered code of X + Y. (a) Any two flags have a frame with codes x, y with x + y ordered, with atoms of internal cardinality card s · card r. (b) X + 0 = X, and every flag has a frame with an ordered code.",
+     "hypotheses": [
+      "X on s, Y on r",
+      "Sub V modular (HyperfiniteLengthCategoriesPartIII §3.9(b))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Apartment.lean (above, after, high, total, before, pre, post, corner, telescope, frame, ordered, plus_zero, ordered_frame)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:3.8",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "mathlib:IsModularLattice",
+      "mathlib:sup_inf_assoc_of_le"
+     ],
+     "api": [
+      {
+       "name": "X_(>t)",
+       "role": "evaluation",
+       "statement": "X_(>t) ≤ c iff X_a ≤ c for all a > t; X_(>t) = X_a for some a > t"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two lines",
+       "kind": "computation",
+       "statement": "1_u, 1_v: masses 0, 1, 1, 0; tr = 1, pair = 0, d₁ = 2"
+      },
+      {
+       "name": "total order needed",
+       "kind": "non-example",
+       "statement": "without the tie-break the sum of steps is φ(u) + φ(v) − 2φ(⊥) ≠ φ(⊤) − φ(⊥)"
+      },
+      {
+       "name": "modularity needed",
+       "kind": "non-example",
+       "statement": "pentagon, X = 1_b, Y = (1, c, a): post ⊓ high = c ≠ a = pre at p = (1, 0)"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Flag.lift_add_le",
+     "statement": "(a) lift(X, h) ≥ 0 for h ≥ 0 vanishing at ⊥, ⊤; lift and tr under scale and shift; tr(X + Y) = tr X + tr Y. (b) For legal supermodular h: X ↦ lift(X, h) is supermodular, defect_h ≥ 0, lift(X, h) + lift(Y, h) ≤ lift(X + Y, h), and (1 − res t) lift(X, h) + res(t) lift(Y, h) ≤ lift(seg(X, Y, t), h) for 0 ≤ t ≤ 1; reversed for submodular h. (c) moment(X, a) = lift(X, dim(a ⊓ ·)) and pair(X, Y) = lift(X, moment(Y, ·)): symmetry, supermodularity of moment, superadditivity and supermodularity of pair, constants, scale and shift, slopes, and the box bounds |pair(X, Z) − pair(Y, Z)| ≤ res(b) d₁(X, Y). (d) Frame formulas for moment, pair, over, d₁. (e) Invariance under moves. (f) moment and pair are legal.",
+     "hypotheses": [
+      "h legal; supermodular or submodular (TauCeti.IsSubmodular of −h or of h)",
+      "a, b, t G-moderate",
+      "Z with G-moderate box b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Supermodular.lean (Supermodular, Submodular, lift_scale, lift_shift, tr_add, Supermodular.lift_add, Supermodular.lift_seg), F/Pair.lean (moment, pair, pair_comm, supermodular_moment, pair_superadd, pair_sort, box.pair_lip), F/Via.lean (moment_move, pair_move)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:3.8",
+      "target:3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:GraphConnectivityAndFlows §4.1",
+      "tauceti:TauCeti.IsSubmodular",
+      "gap:lovasz-extension-along-chains"
+     ],
+     "api": [
+      {
+       "name": "superadditivity",
+       "role": "characterisation",
+       "statement": "lift(X, h) + lift(Y, h) ≤ lift(X + Y, h) for supermodular h"
+      },
+      {
+       "name": "pair",
+       "role": "structure",
+       "statement": "pair is symmetric, superadditive and supermodular; pair(const_a, X) = res(a) tr X"
+      },
+      {
+       "name": "frame formula",
+       "role": "evaluation",
+       "statement": "pair(X, Y) = Σ_i res(x_i) res(y_i) mass(i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "indicators",
+       "kind": "computation",
+       "statement": "pair(1_u, 1_w) = dim(u ⊓ w), 0 for two lines"
+      },
+      {
+       "name": "supermodularity needed",
+       "kind": "non-example",
+       "statement": "h = −dim² on two lines: −2 > −4"
+      },
+      {
+       "name": "modular h",
+       "kind": "degenerate",
+       "statement": "h = dim gives equality: tr is additive"
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "pair(const_(−1), const_(−1)) = dim V while tr const_(−1) = −dim V"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "Flag.d₁_le_of_bracket",
+     "statement": "(a) Cone identities: commutativity of +, 0 neutral, X + const_a = shift(X, a), shifts compose, scale distributes over +, seg at 0, 1, on the diagonal and under t ↦ 1 − t, scale and shift commute with ⊔, shift with ⊓. (b) over and d₁ under scaling and shifting both flags, on constants, and subadditive under +, ⊓, ⊔. (c) Bracket bounds: X ≤ shift(Y, a) gives over ≤ max(res a, 0) dim V; shift(X, −a) ≤ Y ≤ shift(X, a) gives d₁ ≤ max(res a, 0) dim V; box bounds; |tr Z − tr T| ≤ d₁; |pair(X, Y)| ≤ res(c)² dim V for box c ≥ 0; d₁(scale(X, a), scale(X, b)) ≤ |res a − res b| res(c) dim V. (d) Passing through a map and feed(X, f, Y)_t = f(X_t) ⊔ Y_t: the order criterion, composition, combine and +, leak_f = tr feed − tr Y = d₁(Y, feed), subadditivity, shift, scale, seg, clamp and clip; feed legal.",
+     "hypotheses": [
+      "a, b, c G-moderate",
+      "f : V → W, g a map"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Score.lean (plus_comm, plus_const, scale_add, seg_comm, over_add_add, d₁_le_of_bracket, abs_tr_sub_le, box.pair_bound, box.d₁_scale_le), F/Via.lean (Via, feed, feed_le, Via.comp, Via.combine, leak_tr, leak_d₁, leak_add_add, leak_seg, leak_clamp)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.7",
+      "target:3.8",
+      "target:3.9",
+      "target:3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "api": [
+      {
+       "name": "identities",
+       "role": "structure",
+       "statement": "the cone identities of (a)"
+      },
+      {
+       "name": "feed",
+       "role": "constructor",
+       "statement": "feed(X, f, Y) ≤ T iff X passes through f to T and Y ≤ T"
+      }
+     ],
+     "tests": [
+      {
+       "name": "bracket bound attained",
+       "kind": "computation",
+       "statement": "const_0 and const_(1/2): d₁ = dim V/2, not dim V"
+      },
+      {
+       "name": "pairing bound attained",
+       "kind": "computation",
+       "statement": "pair(const_c, const_c) = res(c)² dim V"
+      },
+      {
+       "name": "zero map",
+       "kind": "degenerate",
+       "statement": "feed(X, 0, Y) = Y and leak_0 = 0"
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "TwoChains.post_inf_hi",
+     "statement": "For a modular lattice L with ⊥, ⊤, a linearly ordered field K and finite-step decreasing X, Y : K → L with jump sets S, T, on S × T ordered by total score and then first score, with lo, hi, pre, post: (i) post ⊓ hi = pre and every φ into an abelian group telescopes; (ii) marks: X(t), Y(t), meets, joins and step maps of monotone f are marked; a marked element is ⋁_(P) lo; the marked elements are the sublattice generated by the values; the order criterion; with ContinuousRankLatticesAndFiltrations §2.2 they form a distributive sublattice, so two chains of a modular lattice generate a distributive sublattice; (iii) sums of a modular increasing v over marks and the order criterion for strictly increasing v; (iv) ∫(φ(Z) − φ(0)) = Σ z_p step_φ(p) − ∫D_φ(Z), D_φ = 0 for modular, ≥ 0 for supermodular φ, 0 for ordered Z; Λ_φ(X + Y) − Λ_φ(X) − Λ_φ(Y) = ∫D_φ(X) + ∫D_φ(Y); Σ a_p m(p), the pairing Σ a_p b_p m(p) and Σ |a_p − b_p| m(p).",
+     "hypotheses": [
+      "L a modular lattice with ⊥ and ⊤",
+      "K a linearly ordered field",
+      "S, T finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Apartment.lean (frame, corner, telescope) for the hyperfinite form; Cor18 Section 2.1.2 and Gra11 Theorem 363 for the distributive sublattice"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §2.2",
+      "mathlib:IsModularLattice",
+      "mathlib:sup_inf_assoc_of_le",
+      "mathlib:Finset.sum_range_sub",
+      "gap:two-finite-chains-modular-lattice"
+     ],
+     "api": [
+      {
+       "name": "marks",
+       "role": "characterisation",
+       "statement": "c marked by P is ⋁_(p∈P) lo(p)"
+      },
+      {
+       "name": "integral identity",
+       "role": "evaluation",
+       "statement": "Λ_φ(Z) = Σ_p z_p step_φ(p) − ∫D_φ(Z)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two lines",
+       "kind": "computation",
+       "statement": "Σ a m = 1, Σ a b m = 0, Σ |a − b| m = 2"
+      },
+      {
+       "name": "modularity needed",
+       "kind": "non-example",
+       "statement": "pentagon: post ⊓ hi = c ≠ a = pre"
+      },
+      {
+       "name": "chains in the pentagon",
+       "kind": "non-example",
+       "statement": "the chains 1 > c > a > 0 and 1 > b > 0 generate the non-distributive pentagon"
+      },
+      {
+       "name": "defect identity",
+       "kind": "computation",
+       "statement": "φ = −dim², two lines: −4 − (−1) − (−1) = 0 + (−2)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Charts and points",
+   "targets": [
+    {
+     "id": "4.12",
+     "kind": "definition",
+     "name": "Chart",
+     "statement": "X fits g if it has a g-moderate box. (a) Fitting: every flag fits G; monotone in g; common g-moderate boxes; kept by cut maps, ⊓, ⊔, +, seg, shift and scale by g-moderate a, feed, constants and clips. (b) A chart of C at g ≤ G: an object V with u ∈ R_G, u > 0 and val(dim V/u) g-moderate; rel(x) = x/u, chart-small and chart-tiny, read(x) = res_g(val(rel x)) ∈ R_g. (c) read is additive, subtractive, monotone on chart-small elements, read x = 0 iff x is chart-tiny; pair, d₁, over, tr of fitting flags are chart-small. (d) Legal.",
+     "hypotheses": [
+      "g ≤ G scales",
+      "u > 0 in R_G",
+      "val(dim V/u) g-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Chart.lean (Fits, Fits.up, Fits.both, Fits.add, Chart, rel, read, read_add, read_eq_zero, small_pair, small_d₁, small_over, small_tr)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:2.7",
+      "target:3.10",
+      "target:3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.1"
+     ],
+     "api": [
+      {
+       "name": "read",
+       "role": "evaluation",
+       "statement": "read x = res_g(val(x/u)); additive and monotone on chart-small x"
+      },
+      {
+       "name": "small_pair",
+       "role": "structure",
+       "statement": "pair of fitting flags is chart-small"
+      }
+     ],
+     "tests": [
+      {
+       "name": "chart of the scale",
+       "kind": "degenerate",
+       "statement": "g = G, u = 1: read x = x"
+      },
+      {
+       "name": "coarser chart",
+       "kind": "computation",
+       "statement": "g < G, u = 1: read(res(1/v(G))) = 0 although res(1/v(G)) ≠ 0"
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "definition",
+     "name": "Chart.Point",
+     "statement": "⟨X⟩ = {Z : over(Z, X) chart-tiny} for X fitting g; the points ordered by inclusion: ⟨X⟩ ≤ ⟨Y⟩ iff over(X, Y) chart-tiny, ⟨X⟩ = ⟨Y⟩ iff d₁(X, Y) chart-tiny; presented law. (a) ⊓, ⊔, + through representatives, a lattice, monotone sum, constants and scalar multiplication by R_g. (b) weight, pairing = read(pair), superadditive and supermodular, the box clause. (c) Over a probe, a legal family of points of legal charts at g is bounded by constant(±a) for one a ≥ 0 in R_g (T2). (d) Legal. (e) The same over every testable index type (T2).",
+     "hypotheses": [
+      "V a chart at g",
+      "X fitting g",
+      "I a probe (c), J testable (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Show.lean (Point, showFlag, show_le, show_eq), F/ShowOps.lean (show_inf, show_sup, show_add, constant, show_scale), F/ShowPair.lean (weight, pairing, pairing_superadd, pairing_sort, show_box, boundedPoint)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:2.7",
+      "target:3.10",
+      "target:3.11",
+      "target:4.12",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.9"
+     ],
+     "api": [
+      {
+       "name": "order",
+       "role": "characterisation",
+       "statement": "⟨X⟩ ≤ ⟨Y⟩ iff over(X, Y) is chart-tiny"
+      },
+      {
+       "name": "pairing",
+       "role": "structure",
+       "statement": "superadditive and supermodular in R_g"
+      },
+      {
+       "name": "uniform bound",
+       "role": "structure",
+       "statement": "legal families of points over a testable type are bounded by constants"
+      }
+     ],
+     "tests": [
+      {
+       "name": "down-closed",
+       "kind": "non-example",
+       "statement": "every Z ≤ X lies in ⟨X⟩; a d₁-based definition would make the order trivial"
+      },
+      {
+       "name": "tiny shifts",
+       "kind": "degenerate",
+       "statement": "⟨const_0⟩ = ⟨const_ε⟩ for G-tiny ε"
+      },
+      {
+       "name": "box clause",
+       "kind": "computation",
+       "statement": "constant(−1) ≤ ⟨1_u⟩ ≤ constant(1); pairing(⟨1_u⟩, ⟨1_w⟩) = read(dim(u ⊓ w))"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "universe, transfer, internal maps and finiteness, ℝˢ, testable types, probes and retracts, laws and legality, closure rules, packing and presented families (cited at minor id = the family's section number)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§4.10",
+    "§4.11",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "growth relations, scales, moderate and tiny elements, R_G with res and val, legality on R_G, moderate bounds and legal extrema, the testable mesh, internal measures, residue integrals and sums, telescoping"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.4",
+    "§2.8",
+    "§3.9",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.16"
+   ],
+   "what": "precisions, length categories, Sub V with dim and D, leakage of zones, maps, images, preimages, isomorphisms, hyperfinite joins"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§2.2"
+   ],
+   "what": "meets of joins of two chains: the homomorphism from upper sets of the grid and its distributive image (for 3.14(ii))"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "relative-rank inequalities of an isotone valuation (for 2.7(b))"
+  },
+  {
+   "roadmap": "GraphConnectivityAndFlows",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "submodular functions on a lattice, TauCeti.IsSubmodular (for 3.10)"
+  },
+  {
+   "roadmap": "MatroidOptimization",
+   "sections": [
+    "§4.2",
+    "§4.4"
+   ],
+   "what": "the Lovász extension and Lovász's theorem, cited by the section this roadmap adds at the end of its Layer 4"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "what": "1.1–1.4, 2.5(b), 2.6(a), 2.7, 3.10(c), 4.12, 4.12(d), 4.13 with (a)–(d): rich flags and chart points"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "what": "the arena of views on the points of 4.13 (opening, (a), (b), (d) at T1; (c) at T2), and 1.2–1.4, 2.5, 2.7(a), 3.8–3.10, 4.12(a), (c) for flag geometry"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "what": "1.2, 1.4(a), (d), 2.6, 3.8(c), 3.9, 3.10, 3.11(d)"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNetsPartII",
+   "what": "3.10 and the Lovász extension along chains added to MatroidOptimization"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "1.1–2.7, 3.8–3.10 (with 3.10(e))"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartII",
+   "what": "1.4(d), 3.8(d), 3.9, 3.11(a)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIII",
+   "what": "1.2–1.4"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIV",
+   "what": "1.2–1.4, 2.5, 3.9, 3.10(c), (d)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "1.1, 1.2(a), 1.4(a), 2.5–2.7, 4.12"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "lovasz-extension-along-chains",
+   "title": "The Lovász extension along chains of a lattice",
+   "neededBy": [
+    "3.10"
+   ],
+   "detail": "Filed addition (written in the filing's §10) to MatroidOptimization, after its §4.4; Layer 4 ends at §4.6, so it is §4.7, with its own setting (an arbitrary lattice with ⊥, ⊤ and a linearly ordered field, unlike the layer's finite-type, real-valued setting). It states Λ_h on step maps with the four identities, superadditivity iff h is supermodular, concavity on segments, the reverse for submodular h, the independence of X + Y from the jump sets, and the reduction to §§4.2 and 4.4 on the subsets of a finite set. It is the general form of 3.10(a)–(b), with which 3.10 compares (3.10's route goes through the joint frame and the modular law). No roadmap on main, open pull request or pinned library states it in this generality.",
+   "needs": "Superadditivity of the step integral of h along chains of an arbitrary lattice holds exactly for supermodular h, with concavity on segments and the reduction to the Lovász extension on subsets.",
+   "supplier": "MatroidOptimization",
+   "section": "Layer 4: submodular set functions and the Lovász extension (new §4.7 at its end)"
+  },
+  {
+   "slug": "two-finite-chains-modular-lattice",
+   "title": "Two finite chains in a modular lattice",
+   "neededBy": [
+    "3.14"
+   ],
+   "detail": "Filed addition (written in the filing's §9) to ContinuousRankLatticesAndFiltrationsPartIII, a section after its §3.3. That roadmap is an open pull request, not on main, so the statement is planned here as 3.14, a section of its own that says it belongs in ContinuousRankLatticesAndFiltrationsPartIII Layer 3. The homomorphism from upper sets and the distributivity of its image are ContinuousRankLatticesAndFiltrations §2.2 and are cited, not restated; the section states the frame identities, marks, the order criterion, sums of modular increasing functions and the integral identities with the defect. It is the general form of 3.9.",
+   "needs": "For two finite chains of a modular lattice the grid ordered by total score gives a frame with marks, order criterion and the integral identities with the defect.",
+   "supplier": "HyperfiniteLengthCategoriesPartIV",
+   "section": "3.14 (a section of its own; it belongs in ContinuousRankLatticesAndFiltrationsPartIII Layer 3, after §3.3)"
+  }
+ ]
+}
