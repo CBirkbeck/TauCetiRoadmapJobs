@@ -1,0 +1,70 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FunctionFieldLeadingTermsPartIV"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+version_note = "Commit 25d68c0 of github.com/openai/math, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by LFunctions/BirchSwinnertonDyer.lean; the other files of the locator were read at the same commit. Same key as the family's other manifests."
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: BirchSwinnertonDyer.lean (atShift, lValue, Continuation, Leading, FiniteCoh, LocalPolynomials, rank, Regulator, formula, Heights, Finiteness, Claim, Covers, TheoremA); LFunctions/{KatoTrihan, Count, Closed, Euler, Analytic, Continue, Sign, Special, NonProper, MainTerms, Arith, Correction, KT, BirchSwinnertonDyer (the KatoTrihan instance and theoremA)}; KummerCohomology/{Weil, PicTate}; StatementComparison/BirchSwinnertonDyer.lean (birch); Assembly/BirchSwinnertonDyer.lean (closed terms GmSign.functionBSD, KatoTrihan.functionBSD, TheoremA.functionBSD); lean/OAI/ArithmeticGeometry/FunctionField/BirchSwinnertonDyerTheorem.lean (birch_swinnerton_dyer); lean/OAI/NumberTheory/Transcendence/MixedTate/AV/CoverageProper.lean (covered)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LFunctions/BirchSwinnertonDyer.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LFunctions/BirchSwinnertonDyer.lean"
+fetched_at = "2026-12-25T21:04:33Z"
+sha256 = "9470b56a3f16ab104befc2b6dd200855a170fee068b48957fbc3d4b7b7c941b1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["Final targets", "Scope"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers, read from the running heads; same key as the family's other manifests"
+locator_scheme = "section"
+locator = "Theorem 1.2 and the reference to [39] (p. 2); Section 13.2 (p. 63); Section 13.4 (p. 70); Section 13.5 (p. 74); comparison and provenance only"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T21:10:18Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["Final targets", "Scope"]
+
+[[source]]
+id = "MilneADT"
+authors = "J. S. Milne"
+title = "Arithmetic Duality Theorems"
+year = 2006
+venue = "Second edition, BookSurge, 2006; electronic version on the author's page"
+version_note = "second edition as posted by the author; page numbers are the printed ones of that edition (PDF page = printed page + 8); same key as the family's other manifests"
+locator_scheme = "theorem"
+locator = "III, Corollary 9.7 (p. 298), with the hypotheses of the subsection before Proposition 9.6 (p. 297)"
+url = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_at = "2026-12-25T21:10:57Z"
+sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["2"]
+
+[[source]]
+id = "KT03"
+authors = "Kazuya Kato, Fabien Trihan"
+title = "On the conjectures of Birch and Swinnerton-Dyer in characteristic p > 0"
+year = 2003
+venue = "Inventiones Mathematicae 153 (2003), 537-592"
+doi = "10.1007/s00222-003-0299-2"
+locator_scheme = "page"
+locator = "the main theorem of Chapter I, stated in the introduction (p. 541)"
+url = "https://doi.org/10.1007/s00222-003-0299-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text, as DivisorClassesOnSurfacesOverFiniteFields §5.3 cites it (same key)"
+cited_for = ["2"]
