@@ -8,25 +8,28 @@ import Mathlib.Topology.MetricSpace.Pseudo.Defs
 /-!
 # Activation of projected products, part IV: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`. This file is its acceptance test: it
-states, against the pinned Mathlib and Tau Ceti, the headline theorems of the roadmap that are
-statable there, each with `sorry`. The README's API, Checks and worked examples are not restated.
+**This file is not the roadmap.** The roadmap is `README.md`. This file is its acceptance test
+against the pinned Mathlib and Tau Ceti. None of the roadmap's headline theorems is statable at the
+pins (the list below says what each lacks); the file states, with `sorry`, the one step of their
+proofs that is statable there. The README's API, Checks and worked examples are not restated.
 
-Stated here:
+Stated here, a step of the shine theorem and not one of the headline theorems:
 
 * the separation of compact sets of lexicographically positive vectors by a linear form, in every
-  dimension (README 3.12(c)): `exists_one_le_linearMap_of_isCompact_lexPos`. It is the step of the
-  shine theorem that turns the lexicographic scores of a dilated prism into the real scores of a
-  stencil (README 3.12(b), (d) and 3.13).
+  dimension (README 3.12(c)): `exists_one_le_linearMap_of_isCompact_lexPos`. It turns the
+  lexicographic scores of a dilated prism into the real scores of a stencil (README 3.12(b), (d)
+  and 3.13).
 
-Not statable at the pins. Each of these needs carriers that neither pinned library has:
+The headline theorems, not statable at the pins. Each of these needs carriers that neither pinned
+library has:
 
 * *The bank inequality at one engine* (README 2.7(f)): for a hydro engine, a good stencil fitting a
   desk and held symbols of size at most `1`, the quote of the full readout plus the credit is at
   most the quote of the quadratic readout plus the cap. It needs scenes, frames, cells and the
   momentum measure `Λ` (PressureLawsAndTaggedPackets §§1.1 and 1.2), configurations, tapes and
-  engines (PressureLawsAndTaggedPacketsPartII §§1.2 and 1.5), tests, quotes and pools
-  (PressureLawsAndTaggedPacketsPartIII §§1.2 and 1.3), fleets with the condition Wet and their
+  engines (PressureLawsAndTaggedPacketsPartII §§1.2 and 1.5), tests, implementing tapes and quotes
+  over a normed field (README 1.19, after PressureLawsAndTaggedPacketsPartIII §§1.2 and 1.3),
+  fleets with the condition Wet and their
   payoffs, cages and hydro engines (ActivationOfProjectedProductsPartIII §§2.18 and 3.15), and the
   stencils, desks, readouts and local worlds of the README built on them.
 * *Banks from scenes* (README 2.8(b), (c)): for a scene with modular prices and a number field
