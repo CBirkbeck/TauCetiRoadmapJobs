@@ -16,11 +16,11 @@ carriers it is written in exists in the pinned Mathlib or the pinned Tau Ceti:
   with their internal cardinality, testable types and legality
   (HyperfiniteLengthCategories §§2.5, 3.6–3.8 and 4.9–4.12);
 * scales G, the comparison relations `≼_g`, `≺_g`, `≤ₐ_g`, the residue field `R_G` with its
-  residue map, G-small types, residue expectations, sums and averages
-  (HyperfiniteLengthCategoriesPartII §§1.1, 2.6, 2.7 and 4.11–4.13);
-* length categories at a scale, their subobject lattices with `dim`, maps, kernels and images,
-  hyperfinite products and joins (HyperfiniteLengthCategoriesPartIII §§2.4, 3.9, 3.12 and
-  4.15–4.17);
+  residue map, G-small types, internal laws, residue expectations, sums and averages
+  (HyperfiniteLengthCategoriesPartII §§1.1, 1.2, 2.6, 2.7 and 4.10–4.13);
+* signatures and length categories at a scale, their subobject lattices with `dim`, maps,
+  kernels and images, hyperfinite products and joins (HyperfiniteLengthCategoriesPartIII §§1.2,
+  2.4, 3.9, 3.12 and 4.15–4.17);
 * flags with their sum, shifts, trace, moments, pairing and leakage
   (HyperfiniteLengthCategoriesPartIV §§1.1–1.4, 2.5–2.7 and 3.8–3.11), and the distance and
   midpoints of flags (HyperfiniteLengthCategoriesPartVI §§3.10, 4.11 and 4.13);
