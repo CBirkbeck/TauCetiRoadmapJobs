@@ -405,9 +405,9 @@
        "statement": "f(x) = -x satisfies the hypothesis; the identity fails it."
       },
       {
-       "name": "oneArena",
-       "kind": "degenerate",
-       "statement": "U = V, Z = X, W = Y: hypotheses and conclusions are equalities."
+       "name": "twoPairsOfConstants",
+       "kind": "computation",
+       "statement": "Objects of weight 1 of two arenas, X = c(1), Y = c(0), Z = c(2), W = c(0): owe(X,Y,t) = max(1+t,0) <= max(2+t,0) = owe(Z,W,t) for all t and owe(Y,X,t) = 0 = owe(W,Z,t) for t <= 0; conclusions max(1+b,0) <= max(2+b,0), window [-1,0]: 1 <= 3, d = 1 <= 2; with the pairs exchanged the hypothesis fails at t = 0."
       }
      ]
     }
@@ -660,7 +660,7 @@
       {
        "name": "threeLinesStrictCN",
        "kind": "computation",
-       "statement": "Three lines in a plane: pair(1_l1,1_l3)+pair(1_l2,1_l3) = 0 < 1 = pair(const_1, 1_l3); d(mid,Z)^2 = 1/2 < 3/2."
+       "statement": "Three lines in a plane (OAI26TSF Example 3.8, p. 45, there with a plane of length one): pair(1_l1,1_l3)+pair(1_l2,1_l3) = 0 < 1 = pair(const_1, 1_l3); d(mid,Z)^2 = 1/2 < 3/2."
       },
       {
        "name": "quadGapValue",
@@ -757,7 +757,7 @@
       {
        "name": "wholeLoss",
        "kind": "computation",
-       "statement": "Three lines, slicing top >= l3 >= bottom: loss = 2 = 4(3/4 - 1/4)."
+       "statement": "Three lines, slicing top >= l3 >= bottom (OAI26TSF Example 7.23, p. 141, there d^2 = 1 with a plane of length one): loss = 2 = 4(3/4 - 1/4)."
       },
       {
        "name": "lossBoundZeroC",
@@ -949,9 +949,7 @@
   {
    "slug": "stop-loss-half-line-window",
    "title": "Stop-loss comparison on a half-line or a window",
-   "neededBy": [
-    "2.7"
-   ],
+   "neededBy": [],
    "detail": "For finite measures mu, nu on R of any masses with finite first moments and S_mu(t) = integral of max(x-t,0): (i) S_mu <= S_nu on [t0, infinity) gives integral phi dmu <= integral phi dnu in [0, infinity] for every convex phi >= 0 vanishing on (-infinity, t0]; (ii) S_mu <= S_nu on [t0, t1] gives the inequality for max(x-t0,0)^2 - max(x-t1,0)^2. Routes: the Stieltjes measure of the right derivative of phi and Tonelli; 2 times the integral of max(x-t,0) over [t0,t1]. Filed with this roadmap as an addition written for the library; 2.7(f) is its counterpart for the joint laws of two arenas and names it in its comparison only, so it is on no Needs line. The accepted id at the end of Layer 4 is 4.6.",
    "needs": "StochasticOrders §4.1 states the stop-loss comparison only for probability laws with all thresholds.",
    "supplier": "StochasticOrders",
