@@ -387,7 +387,7 @@
      "id": "3.5",
      "kind": "theorem",
      "name": "perturbation",
-     "statement": "E normed field of characteristic p with a finite p-basis x of distortion <= a, A ultrametric normed commutative ring. (a) contractive f, g with a dist(g,f) < 1 and ||g(x_i) - f(x_i)|| <= r ||x_i|| give dist(g,f) <= a r; (b) if they agree on x, g = f; (c) A complete, ||Y_i - f(x_i)|| <= r ||x_i||, a^2 r < 1: some contractive g has g(x_i) = Y_i, dist(g,f) <= a r, and e o g = e o f for a contractive e with e(Y_i) = e(f(x_i)); for a = 1, ||Y_i - f(x_i)|| < ||x_i|| suffices; (d) distortion 1: Y_i in B(A) with constant term f(x_i) and ||Y_i|| <= ||x_i|| determine exactly one ring map E -> A[[T]] with constant term f, contractive into B(A); maps into B(A) agreeing on a p-spanning family with the same constant term are equal; (e) Tate motions: perturbation within the Tate subring.",
+     "statement": "E normed field of characteristic p with a finite p-basis x of distortion <= a, A ultrametric normed commutative ring. (a) contractive f, g with a dist(g,f) < 1 and ||g(x_i) - f(x_i)|| <= r ||x_i|| give dist(g,f) <= a r; (b) if they agree on x, g = f; (c) A complete, ||Y_i - f(x_i)|| <= r ||x_i||, a^2 r < 1: some contractive g has g(x_i) = Y_i, dist(g,f) <= a r, and e o g = e o f for a contractive e with e(Y_i) = e(f(x_i)); for a = 1, ||Y_i - f(x_i)|| < ||x_i|| suffices; (d) distortion 1: Y_i in B(A) with constant term f(x_i) and ||Y_i|| <= ||x_i|| determine exactly one ring map E -> A[[T]] with constant term f, contractive into B(A); more generally, for a commutative ring S of characteristic p and a finite p-spanning family z of S (every element a p-sum sum_e c_e^p z^e, c_e in S), ring maps S -> B(A) with the same constant term agreeing on z are equal; (e) Tate motions: perturbation within the Tate subring.",
      "hypotheses": [
       "E normed field of characteristic p, x finite p-basis of distortion <= a",
       "A ultrametric normed commutative ring; complete in (c), (e)"
@@ -653,7 +653,7 @@
      "id": "5.2",
      "kind": "definition",
      "name": "WoundStabilizer",
-     "statement": "x has wound stabiliser if every based path g in U_n(R[X]) fixing x is 1; wound reduction if x integral and x-bar has wound stabiliser. (a) Passes to g x, descends along injective maps; (b) wound reduction passes to g x for integral g, descends along isometric contractive maps; (c) equivalently with polynomial power-series paths. Property (W) of APW 5.1 for the stabiliser functor.",
+     "statement": "x has wound stabiliser if every based path g in U_n(R[X]) fixing x is 1; wound reduction if x integral and x-bar has wound stabiliser. (a) Passes to g x, descends along injective maps; (b) wound reduction passes to g x for integral g, descends along isometric contractive maps; (c) check of the definition: equivalently with polynomial power-series paths. Property (W) of APW 5.1 for the stabiliser functor.",
      "hypotheses": [
       "a frame action"
      ],
@@ -778,7 +778,7 @@
      "id": "5.6",
      "kind": "theorem",
      "name": "WoundReduction.exists_integral_ratio",
-     "statement": "K subfield of an ultrametric M is closed under additive roots modulo the unit ball if anisotropic-after-reduction additive sums within 1 of K force inputs within 1 of K. (a) M is closed in M. (b) M of characteristic p, K closed with kappa_K infinite, x in K^iota, g in U_n(M) with g x of wound reduction: if for every eps > 1 some frame a over K has ||a/g|| <= eps, some has ||a/g|| <= 1.",
+     "statement": "K subfield of an ultrametric M is closed under additive roots modulo the unit ball if anisotropic-after-reduction additive sums within 1 of K force inputs within 1 of K. (a) check of the definition: M is closed in M, so K = M meets the hypothesis of (b). (b) M of characteristic p, K closed with kappa_K infinite, x in K^iota, g in U_n(M) with g x of wound reduction: if for every eps > 1 some frame a over K has ||a/g|| <= eps, some has ||a/g|| <= 1.",
      "hypotheses": [
       "M ultrametric of characteristic p",
       "K closed under additive roots, kappa_K infinite"
@@ -926,7 +926,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/Analysis/Nonarchimedean/Saturation/Ultrapower.lean (exists_metricUltrapower); lean/OAI/Analysis/Nonarchimedean/Saturation/Diagonal.lean (diagonal filter)"
+      "where": "lean/OAI/Analysis/Nonarchimedean/Saturation/Ultrapower.lean (exists_metricUltrapower); lean/OAI/Analysis/Nonarchimedean/Saturation/Diagonal.lean (Saturation.Ultrapower.exists_diagonalStable_internal, Saturation.Ultrapower.exists_diagonalStable; diagonalFilter, ultrapowerDiagonal)"
      },
      "prerequisites": [
       "target:6.2",
@@ -1000,13 +1000,13 @@
      "id": "7.2",
      "kind": "theorem",
      "name": "defect_iff_not_inseparablyDefectless",
-     "statement": "For a defect field in Z of characteristic p (more generally any ultrametric F of characteristic p with all radii and a p-basis of length n): [F : F^p] = p^n, (Gamma : p Gamma) = 1, and (defect) holds iff F, valued by -log||.||, is not inseparably defectless (DVF 2.1).",
+     "statement": "For a defect field in Z of characteristic p (more generally any ultrametric F of characteristic p with all radii and a p-basis of length n): [F : F^p] = p^n, (Gamma : p Gamma) = 1, and (defect) holds iff F, valued by its norm (NormedField.valuation, multiplicative, values in R>=0), is not inseparably defectless (DVF 2.1).",
      "hypotheses": [
       "Z of characteristic p"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/DefectField.lean (DefectField.defect, the residue p-rank defect); comparison with inseparable defect written here"
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/DefectField.lean (the structure field DefectField.defect; fullResidueRank_iff); comparison with inseparable defect written here"
      },
      "prerequisites": [
       "target:7.1",
@@ -1113,7 +1113,7 @@
      "id": "8.2",
      "kind": "definition",
      "name": "MonomialGrid",
-     "statement": "Monomial grid on a p-basis r of L over D (sides 0 or p^k, parameters q_i with r_i^(s_i) = q_i p-spanning D), windows W_R(N), grid polynomials. (i) reduced monomials are linearly independent and span windows; (ii) Cartier coefficients of r map W_D(pN) into W_D(N); (iii) a common denominator J for the Cartier coefficients of a grid-polynomial p-basis; (iv) D-linear relations among grid polynomials over R are spanned by R-relations; (v) D spherically complete, R with unit scalars of every norm: Y = g y with g unitriangular over D, Y orthonormal, W_R(N) = R-span of y, W_D(N) = D-span of Y.",
+     "statement": "Monomial grid on a p-basis r of L over D (sides 0 or p^k, parameters q_i with r_i^(s_i) = q_i p-spanning D), windows W_R(N), grid polynomials. (i) reduced monomials are linearly independent and span windows; (ii) the Cartier coefficients C_e of r (RPC Part V 2.1: p-th roots of the coordinates over L^p, y = sum_e C_e(y)^p r^e) map W_D(pN) into W_D(N); (iii) a common denominator J for the Cartier coefficients of a grid-polynomial p-basis; (iv) D-linear relations among grid polynomials over R are spanned by R-relations; (v) D spherically complete, R with unit scalars of every norm: Y = g y with g unitriangular over D, Y orthonormal, W_R(N) = R-span of y, W_D(N) = D-span of Y.",
      "hypotheses": [
       "D <= L fields of characteristic p, r a p-basis of L",
       "(v): D, L ultrametric, D spherically complete, L a normed D-algebra"
@@ -1125,6 +1125,7 @@
      "prerequisites": [
       "target:1.1",
       "target:3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartV §2.1",
       "gap:shear-orthogonalisation",
       "tauceti:TauCeti.IsPBasis",
       "mathlib:Matrix.det",
@@ -1149,20 +1150,21 @@
      "id": "8.3",
      "kind": "theorem",
      "name": "CartierData.exists_cover_of_finite",
-     "statement": "Cartier data of (X; D) for a defect field (m, d >= np + p + 1, r, g, original vectors in k[t], Y = g y orthonormal with span V, Plücker data u with entries in k[X], orthonormal p-basis a of D-hat in V, Cartier presentations). For Z complete of characteristic p and a complete coordinate basis: (i) for every finite T <= k[t] Cartier data exist whose original vectors cover T; (ii) integral x in V have integral coordinates in Y.",
+     "statement": "Cartier data of (X; D) for a defect field (m, d >= np + p + 1, r, g, original vectors in k[t], Y = g y orthonormal with span V, Plücker data u with entries in k[X], orthonormal p-basis a of D-hat in V, Cartier presentations); not the Cartier frames of an algebra of RPC Part V 2.1. For Z complete of characteristic p and a complete coordinate basis: (i) for every finite T <= k[t] Cartier data exist whose original vectors cover T; (ii) integral x in V have integral coordinates in Y.",
      "hypotheses": [
       "Z complete of characteristic p",
       "(X; D) a complete coordinate basis of a defect field"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/CartierFrame.lean (CartierFrame, exists_cover_of_finite), at the lines the filing gives (file not readable through the sources service)"
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/CartierFrame.lean (CartierFrame.InSpan, CartierFrame, CartierFrame.exists_cover_of_finite, CartierFrame.nonempty, CartierFrame.exists_integral_coordinates)"
      },
      "prerequisites": [
       "target:3.4",
       "target:7.1",
       "target:8.1",
-      "target:8.2"
+      "target:8.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartV §2.1"
      ],
      "api": [],
      "tests": [
@@ -1314,11 +1316,18 @@
    "what": "Hasse–Schmidt derivations"
   },
   {
+   "roadmap": "ResolutionInPositiveCharacteristicPartV",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "Cartier coefficients of a finite p-basis of a field (8.2, 8.3)"
+  },
+  {
    "roadmap": "PadicFunctionalAnalysis",
    "sections": [
-    "§1.5"
+    "Layer 1"
    ],
-   "what": "shear form of orthogonalisation (added by this roadmap)"
+   "what": "shear form of orthogonalisation, a new section this roadmap adds at the end of Layer 1"
   }
  ],
  "consumers": [
@@ -1340,8 +1349,8 @@
    ],
    "needs": "PadicFunctionalAnalysis states orthogonal bases of finite-dimensional spaces over complete discretely valued fields (§1.3) but not the shear form, over a complete or spherically complete field, that keeps a given initial segment.",
    "supplier": "PadicFunctionalAnalysis",
-   "section": "Layer 1: Bounded operators and finite modules (new section §1.5)",
-   "detail": "Planned addition PadicFunctionalAnalysis §1.5, a new section at the end of Layer 1 after §1.4 (the next free id there; no open pull request changes PadicFunctionalAnalysis). Cited from 8.2 (README: Needs line in the layer form, the id in the route, Dependencies and contracts). Unit, as the package writes it into the supplier:\n### 1.5 Shear form of orthogonalisation\n\nLet `K` be a complete ultrametric normed field and `E` an ultrametric seminormed `K`-space. For\n`C ≥ 1`, a finite family `b` of `E` is `C`-orthogonal if `‖a_i‖·‖b_i‖ ≤ C·‖Σ_j a_jb_j‖` for all\nscalars `a` and every `i`, that is `TauCeti.IsTOrthogonalFamily K (1/C) b`. A shear of a finite\nfamily `x = (x_1, …, x_m)` is a family `y` with each `y_i − x_i` in the span of the `x_j`, `j < i`.\n\nTarget: (a) for every `C > 1`, every finite family of `E` has a `C`-orthogonal shear, and an initial\nsegment that is `C′`-orthogonal for some `C′ < C` can be kept unchanged; (b) if `K` is spherically\ncomplete (`TauCeti.SphericallyCompleteSpace`), `C = 1` is allowed, an initial segment that is\n`1`-orthogonal being kept; (c) a shear of a basis is a basis, with a unitriangular change of basis\nand the same initial spans. This extends the orthogonal bases of §1.3 to the form in which a given\nfamily is changed by a unitriangular matrix, and to spherically complete fields.\n\nRoute: induction on the length, choosing at each step a near-best approximation of the next vector\nin the span of the previous ones and subtracting it; the constants stay below `C` along the\nfinitely many steps. Over a spherically complete field the distance is attained\n(`Submodule.exists_infDist_eq_dist_of_sphericallyComplete`) and\n`TauCeti.IsTOrthogonalFamily.finCons` keeps the constant `1`. For `C > 1` without a kept segment,\n`TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq` gives a family with the same initial spans,\nwhich rescaling makes a shear.\n\n*Needs:* Tau Ceti `TauCeti.IsTOrthogonalFamily`, `TauCeti.IsTOrthogonalFamily.finCons`,\n`Submodule.exists_infDist_eq_dist_of_sphericallyComplete`,\n`TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`, `TauCeti.SphericallyCompleteSpace`.\n\n**Checks.**\n\n- Over `ℚ_p`, with the max norm on `ℚ_p²`, `x = ((1, 1), (1, 1 + p))` is not `1`-orthogonal, as\n  `‖x_2 − x_1‖ = ‖p‖ < 1`; its shear `((1, 1), (0, p))` is, since\n  `max(‖a_1‖, ‖a_1 + a_2p‖) ≥ max(‖a_1‖, ‖a_2p‖)`.\n- A `1`-orthogonal family is its own shear for every `C ≥ 1`.\n"
+   "section": "Layer 1: Bounded operators and finite modules (new section at the end of the layer)",
+   "detail": "Planned addition at the end of PadicFunctionalAnalysis Layer 1, after §1.4 on main. §1.5 is the next free id on main, but the open pull requests #7833 (ArithmeticTensorProductFormulaPartIII, '1.5 Descent of max-norm distances') and #8480 (ActivationOfProjectedProductsPartIII, '1.5 Distances for weighted max-norms') each add a §1.5 to the same layer; the second to merge renumbers, so the package gives the unit the next free id when it writes it. The README cites it by layer and title everywhere (8.2 Needs, route and Dependencies; Conventions; Scope; contracts). Unit, with the id expected on main today: Unit, as the package writes it into the supplier:\n### 1.5 Shear form of orthogonalisation\n\nLet `K` be a complete ultrametric normed field and `E` an ultrametric seminormed `K`-space. For\n`C ≥ 1`, a finite family `b` of `E` is `C`-orthogonal if `‖a_i‖·‖b_i‖ ≤ C·‖Σ_j a_jb_j‖` for all\nscalars `a` and every `i`, that is `TauCeti.IsTOrthogonalFamily K (1/C) b`. A shear of a finite\nfamily `x = (x_1, …, x_m)` is a family `y` with each `y_i − x_i` in the span of the `x_j`, `j < i`.\n\nTarget: (a) for every `C > 1`, every finite family of `E` has a `C`-orthogonal shear, and an initial\nsegment that is `C′`-orthogonal for some `C′ < C` can be kept unchanged; (b) if `K` is spherically\ncomplete (`TauCeti.SphericallyCompleteSpace`), `C = 1` is allowed, an initial segment that is\n`1`-orthogonal being kept; (c) a shear of a basis is a basis, with a unitriangular change of basis\nand the same initial spans. This extends the orthogonal bases of §1.3 to the form in which a given\nfamily is changed by a unitriangular matrix, and to spherically complete fields.\n\nRoute: induction on the length, choosing at each step a near-best approximation of the next vector\nin the span of the previous ones and subtracting it; the constants stay below `C` along the\nfinitely many steps. Over a spherically complete field the distance is attained\n(`Submodule.exists_infDist_eq_dist_of_sphericallyComplete`) and\n`TauCeti.IsTOrthogonalFamily.finCons` keeps the constant `1`. For `C > 1` without a kept segment,\n`TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq` gives a family with the same initial spans,\nwhich rescaling makes a shear.\n\n*Needs:* Tau Ceti `TauCeti.IsTOrthogonalFamily`, `TauCeti.IsTOrthogonalFamily.finCons`,\n`Submodule.exists_infDist_eq_dist_of_sphericallyComplete`,\n`TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`, `TauCeti.SphericallyCompleteSpace`.\n\n**Checks.**\n\n- Over `ℚ_p`, with the max norm on `ℚ_p²`, `x = ((1, 1), (1, 1 + p))` is not `1`-orthogonal, as\n  `‖x_2 − x_1‖ = ‖p‖ < 1`; its shear `((1, 1), (0, p))` is, since\n  `max(‖a_1‖, ‖a_1 + a_2p‖) ≥ max(‖a_1‖, ‖a_2p‖)`.\n- A `1`-orthogonal family is its own shear for every `C ≥ 1`.\n"
   },
   {
    "slug": "distortion-of-finite-families",
