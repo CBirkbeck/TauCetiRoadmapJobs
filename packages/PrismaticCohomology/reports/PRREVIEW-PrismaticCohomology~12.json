@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrismaticCohomology~12",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "PrismaticCohomology",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 80 changed lines since 84083f4. The pull request's own change in the folder is two citation strings (README lines 2526 and 2797), which repair the previous C01 by citing the two units of AInfCohomology §AI.7.2 by title; the remaining lines came with a merge of main. Checked: the 7 supplier citations of §2.24 at this head; the previous C02 (untouched text, carried as C01); the pull request's description against the diff (91 READMEs, 15 Suggested.lean, 1 record); the dependency check (0 problems), the section check (0 findings), elaboration of Suggested.lean (four sorry warnings only). All automatic checks passed. The seeded sample does not fall in the changed lines. The fingerprint-change kinds could not be verified (no fingerprint report).",
+  "text": "a8b4c1b27720835c",
+  "supplier_gaps": "add"
+ }
+}
