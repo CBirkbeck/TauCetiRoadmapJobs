@@ -121,7 +121,8 @@ theorem digitizes_wide {𝒞 : Type*} [Fintype 𝒞] {bucket : ℝ → ℂ → �
 such that every number field `K` digitizes at `(H, D)` in every focus mode and at some `(H, D′)`
 with `D′ ≥ 1` in the wide mode. This is DigitSupply of PressureLawsAndTaggedPacketsPartV §4.8(b),
 which asks it only of the fields Galois over `ℚ` and totally complex; one may take
-`D = charge H (4·#𝒞)` for any chip system. -/
+`D = charge H (4·#𝒞)` for any chip system. As in DigitSupply, the number fields range over
+`K : Type`; every number field has a model there. -/
 theorem digitSupply :
     ∀ H : ℝ, 1 ≤ H → ∃ D : ℝ, 1 ≤ D ∧ ∀ (K : Type) [Field K] [NumberField K],
       (∀ σ : K →+* ℂ, Digitizes (Mode.focus σ) H D) ∧
