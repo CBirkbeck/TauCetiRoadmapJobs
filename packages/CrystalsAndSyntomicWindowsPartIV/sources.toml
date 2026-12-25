@@ -1,0 +1,57 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CrystalsAndSyntomicWindowsPartIV"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: CrystallineCohomology (Arrow, ArrowJet, Shell, LinearBasics, Response, Tangent, MatrixLift, Q; LiftQuot, LiftShell, LiftProblem, LiftSolution, LiftLinear, LiftArc, LiftInitial, Faint, HasLog, Arc; Summand, SummandPoints, SummandShell, SummandInitial, Model, ModelInitial; FAction, Theta, Display, Point, Package, Theory, TheoryProof; Scalar, Coord), WeakCompletion/WeakUniversality.lean (class WeakUniversality), Assembly/BirchSwinnertonDyer.lean (closed terms WeakUniversality.functionBSD and Crystal.Theory.functionBSD)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CrystallineCohomology/Theory.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CrystallineCohomology/Theory.lean"
+fetched_at = "2026-12-25T18:46:47Z"
+sha256 = "2614d134215222999a90e1dab02c50a3ff45a7b85ff90afc65152186e34edefe"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by CrystallineCohomology/Theory.lean; the other 34 files of the locator were read at the same commit. Same key as the family's other manifests."
+cited_for = ["1.1", "2.2", "2.3", "3.4"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "section"
+locator = "§13.3.1 (Curves in formal groups), Definition 13.10, p. 68; (13.2) and (13.4), p. 69: the one contact of this part, a different object (curves in a smooth commutative formal group over a finite field); provenance only"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T18:46:55Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers; same key as the family's other manifests"
+cited_for = ["3.4"]
+
+[[source]]
+id = "Lau14"
+authors = "Eike Lau"
+title = "Relations between Dieudonné displays and crystalline Dieudonné theory"
+year = 2014
+venue = "Algebra Number Theory 8 (2014) 2201-2262"
+doi = "10.2140/ant.2014.8.2201"
+arxiv = "1006.2720v4"
+locator_scheme = "section"
+locator = "§2A (arXiv v4: §2.1), frames, F-windows and normal representations; Lemma 2.3 (V♯ = (1 ⊕ θ)(Ψ♯)⁻¹)"
+url = "https://arxiv.org/abs/1006.2720v4"
+fetched_from = "https://arxiv.org/pdf/1006.2720v4"
+fetched_at = "2026-12-25T18:47:05Z"
+sha256 = "24859eef7e62f6caf4ebb946e791f35b8b06468bbc4c160bb825423f5b48eb6e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Read as arXiv v4 (15 Jan 2015). Its subsections are numbered 2.1, 2.2 where the published version (Algebra Number Theory 8 (2014)) has 2A, 2B; lemma numbers agree (Lemma 2.3). Cited by section and lemma only; the key Lau14 is the one FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII uses."
+cited_for = ["3.4"]
