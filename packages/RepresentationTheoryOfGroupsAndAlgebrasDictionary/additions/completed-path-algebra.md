@@ -26,8 +26,8 @@ is one (Derksen–Weyman–Zelevinsky, §2 and Proposition 2.4).
 
 - One loop x gives k[[x]], the commutative power series ring `PowerSeries k`, and the substitution
   x ↦ x + x² is an automorphism with linear part the identity. The assignment x ↦ 1 + x defines an
-  endomorphism of kQ = k[x] but none of k[[x]]: the series Σ_n xⁿ would go to Σ_n (1 + x)ⁿ, whose
-  constant term diverges.
+  endomorphism of kQ = k[x] but none of k[[x]]: 1 − x is a unit of k[[x]], and its image would be
+  −x, which is not.
 - An acyclic quiver has finitely many paths, so f_d = 0 for d large in every series and
   k⟨⟨Q⟩⟩ = kQ.
 - Two loops x and y give the noncommutative power series k⟨⟨x, y⟩⟩, in which xy ≠ yx, and

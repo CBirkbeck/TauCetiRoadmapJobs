@@ -45,6 +45,8 @@ Not statable at the pins:
   extension, the closure of a two-sided ideal in it and the cotangent space `𝔪/𝔪²` of the
   noncommutative quotient, a long encoding that this file does not attempt.
 
+The facts of README §1.1 on Schur elements of a split semisimple algebra with a symmetrizing trace
+are standard facts that the later sections use, not headline theorems, and stay in the README.
 The other layers of the README define objects and record their basic facts as Checks, citing the
 theorems the definitions rest on (Lusztig's Jordan decomposition, Brauer's first main theorem, the
 PBW theorem, the derived Satake equivalence, the existence of spectral actions); they have no
@@ -115,8 +117,8 @@ def IsCyclicallyEquivalent {k : Type w} [Field k] {Q : Type u} [Quiver.{v} Q] [F
 
 /-- Right-equivalence of `(ArrowQuiver V A, W)` and `(ArrowQuiver V B, W′)`: a `k`-algebra
 isomorphism `φ` of the completed path algebras fixing every vertex idempotent, with `φ(W)`
-cyclically equivalent to `W′` (README §5.4; Derksen, Weyman and Zelevinsky, Definition 4.2). Such
-a `φ` is automatically continuous. -/
+cyclically equivalent to `W′` (README §5.4; Derksen, Weyman and Zelevinsky, Definition 4.2). For
+finite arrow sets, such a `φ` is automatically continuous. -/
 def IsRightEquivalent {k : Type w} [Field k] {V : Type u} [Finite V] {A : V → V → Type v}
     {B : V → V → Type v'} (W : completedPathAlgebra k (ArrowQuiver V A))
     (W' : completedPathAlgebra k (ArrowQuiver V B)) : Prop :=
