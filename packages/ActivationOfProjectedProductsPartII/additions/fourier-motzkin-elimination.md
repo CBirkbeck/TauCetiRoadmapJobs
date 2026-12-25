@@ -20,8 +20,11 @@ with `Fᵢ (0, b) < 0 < Fⱼ (0, b)`, the form `Fⱼ (0, b) • Fᵢ - Fᵢ (0, 
 coefficients `≥ 0` and vanishes at `(0, b)`: the row `Fᵢ (x + t • b) ≤ 0` is a lower bound on `t`
 when `Fᵢ (0, b) < 0` and an upper bound when `Fᵢ (0, b) > 0`, and a `t` exists exactly when every
 lower bound is at most every upper bound. This is two eliminations of a nonnegative parameter,
-along `b` and along `-b`, each the explicit step of Tau Ceti's
-`TauCeti.setOf_exists_nonneg_add_smul_forall_le_eq`, whose rows are linear when the `Fᵢ` are. The
+along `b` and along `-b`, each Tau Ceti's scalar step `TauCeti.exists_nonneg_mul_le_iff` applied
+at each point `z` to the rows `aᵢ * t ≤ dᵢ`, where `aᵢ` is the value of the `i`-th form at
+`(0, b)`, respectively at `(0, -b)`, and `dᵢ` is minus its value at `z`; it asks for no topology
+on `A`. For continuous rows on a topological vector space the same step is the
+explicit presentation `TauCeti.setOf_exists_nonneg_add_smul_forall_le_eq`. The
 forms kept at a later step are combinations of those of an earlier one, so they still vanish at
 the earlier basis vectors, and at the end on `{0} × B`. Images: the image of `C` under `L` is the
 projection of `{(y, x) | x ∈ C, y - L x = 0}` along the `x`-factor; sums: `C + D` is the
@@ -32,7 +35,7 @@ dimension the images and sums also follow from Tau Ceti's Minkowski–Weyl theor
 `PointedCone.fg_iff_dualFG`, with Mathlib's `Submodule.FG.map`; the headline holds for a factor
 `A` of any dimension and gives the combinations explicitly.
 
-*Needs:* Mathlib `Module.finBasis`; Tau Ceti `TauCeti.setOf_exists_nonneg_add_smul_forall_le_eq`.
+*Needs:* Mathlib `Module.finBasis`; Tau Ceti `TauCeti.exists_nonneg_mul_le_iff`.
 
 **Checks.**
 

@@ -8,7 +8,7 @@
   `εᵢ = -1`.
 - Distinct `P_ε` have disjoint interiors; each `P_ε` lies in a closed half-space of every
   hyperplane `{gᵢ = 0}`; and when `P` is a convex polyhedron in the sense of Tau Ceti's
-  `IsConvexPolyhedron`, so is every `P_ε`.
+  `TauCeti.IsConvexPolyhedron`, so is every `P_ε`.
 
 *Proof route.* An open subset of `{εᵢ * gᵢ ≤ 0}` lies in `{εᵢ * gᵢ < 0}`, since a nonconstant
 affine function takes values of both signs near each of its zeros; this gives the interiors, and
@@ -24,7 +24,7 @@ are the sign cells with no zero sign of Tau Ceti's `TauCeti.Convex.signCell`, wh
 `TauCeti.Convex.iUnion_signCell` and `TauCeti.Convex.signCell_disjoint` describe.
 
 *Needs:* Mathlib `Convex.closure_interior_eq_closure_of_nonempty_interior`; Tau Ceti
-`IsConvexPolyhedron`.
+`TauCeti.IsConvexPolyhedron`.
 
 **Checks.**
 
