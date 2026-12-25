@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~16",
+  "head": "0fcf12c489ea80e8e31376fadf9d2bbe0ee3fd49",
+  "pr": 7897,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 117 changed lines since 53d7dd4. Supplier addition §0.27 (p-bases of rings, formal smoothness over a perfect base, regularity criterion) with seven Lean declarations: statements, route and four Checks recomputed on instances; cited Mathlib and Tau Ceti declarations opened at the pins; Suggested.lean elaborates with sorry as the only warning and the new theorems compose as the consumer uses them; dependency check 0 problems, section check 0 findings; no automatic check failed. The seeded sample lies outside the changed passages. Folder unchanged since the previous review; its three small corrections and two format notes are carried.",
+  "text": "69a376d06b7fb788",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0fcf12c489ea80e8e31376fadf9d2bbe0ee3fd49",
+   "head": "69d23f741605a8dea6ebe0cd29ddc1d964be7810",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "DerivedDeRhamCohomology"
+   ],
+   "corrections": true
+  }
+ }
+}
