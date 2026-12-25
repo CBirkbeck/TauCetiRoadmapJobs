@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 436 and 443). Same key as the manifests of HyperfiniteLengthCategoriesPartVI, SimultaneousArithmeticRealization and the other packages of this family. Cited as M2, for comparisons only."
-cited_for = ["3", "5", "6", "7", "10", "12", "13"]
+cited_for = ["1.3", "1.5", "1.6", "2.7", "2.10", "2.12", "2.13"]
 
 [[source]]
 id = "OAI26BSD"
@@ -35,7 +35,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 50 and 52). Same key as in the other packages of this family. Cited as M1, for comparisons only."
-cited_for = ["3", "5"]
+cited_for = ["1.3", "1.5"]
 
 [[source]]
 id = "OAI26lib"
@@ -44,7 +44,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/RankCircuits/Rectangle/{Scalar, Permit, Diff, Routing, Slice, Vertical, Eval, Gap}.lean; RankCircuits/Place/{API, Inertia, Product, Complete}.lean; EllipticRank/Dense/{Grid, Bill}.lean; EllipticRank/Rebase/{Offer, Budget, Sync, Result, Contract}.lean; EllipticRank/Desk/{Finale, Exit}.lean; each section names its files, lines and declarations"
+locator = "lean/OAI/NumberTheory/RankCircuits/Rectangle/{Scalar, Permit, Diff, Routing, Slice, Vertical, Eval, Gap}.lean; RankCircuits/Place/{API, Inertia, Product, Complete}.lean; EllipticRank/Dense/{Grid, Bill}.lean; EllipticRank/Rebase/{Offer, Budget, Sync, Result, Contract}.lean; EllipticRank/Desk/{Finale, Exit}.lean; each section names its files and declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Rectangle/Scalar.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Rectangle/Scalar.lean"
 fetched_at = "2026-12-22T14:38:42Z"
@@ -52,5 +52,23 @@ sha256 = "6099ac97fab1c5c360db60ec997829dc2854f671d96a96b8e35c6cfc085c514f"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE). Keyed by RankCircuits/Rectangle/Scalar.lean (§1); the other 20 files of the locator were read at the same commit through the same service. Consulted as text, not built; cited by path, line and declaration name. Same work as the key OAI26lib of the other manifests of this family."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE). Keyed by RankCircuits/Rectangle/Scalar.lean (1.1); the other 20 files of the locator were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name. Same work as the key OAI26lib of the other manifests of this family."
+cited_for = ["0.14", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "2.13"]
+
+[[source]]
+id = "Mil20"
+authors = "James S. Milne"
+title = "Algebraic Number Theory"
+year = 2020
+venue = "Course notes, version 3.08 (July 19, 2020), on the author's page"
+locator_scheme = "theorem"
+locator = "Theorem 3.35 (p. 60); §7 'Ramification groups' with Theorem 7.58 (pp. 130–131); Proposition 8.10 with the decomposition and inertia groups after it (pp. 139–140)"
+url = "https://www.jmilne.org/math/CourseNotes/ANT.pdf"
+fetched_from = "https://www.jmilne.org/math/CourseNotes/ANT.pdf"
+fetched_at = "2026-12-25T03:01:29Z"
+sha256 = "24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Version 3.08; printed page numbers are read from the running heads (p. 60, pp. 130-131, pp. 139-140). Cited for the classical facts of 0.14: the local inertia group defined by |σα − α| < 1 and its fixed field (Theorem 7.58), its global reading at a prime of a Galois extension, and Dedekind's theorem that a prime ramifies exactly when it divides the discriminant (Theorem 3.35)."
+cited_for = ["0.14"]
