@@ -2,7 +2,7 @@
   "roadmap": "ResolutionInPositiveCharacteristicPartIII",
   "title": "Resolution in positive characteristic, part III",
   "parent": "ResolutionInPositiveCharacteristic",
-  "summary": "Supplier roadmap for the end goals of DivisorClassesOnSurfacesOverFiniteFields (line-bundle classes spanning the Frobenius-fixed part of l-adic H2(1) for smooth projective schemes of dimension at most two over finite fields; finite Tate-Shafarevich groups and the rank and leading-coefficient formula for abelian varieties over global function fields), through ResolutionInPositiveCharacteristicPartII, which takes simultaneous refinement as its first named input, and ResolutionInPositiveCharacteristic. Over a perfect field of prime characteristic, a family of log valuations of a function field with values in the hyperreals, indexed by any set and contracted by finitely many algebraic Hasse-Schmidt motions with cutoffs, is raised to valuations agreeing on finitely many marks, contracted at the same costs, with common-maximum formulas, each with an orthogonal Cartier frame from one finite set; given the named statement (AC)_k (Abhyankar equality from the coarsening), defined here and never asserted. Route: a finite orthogonality test (contraction by finitely many capped motions yields an orthogonal frame, via ultralimits and a rank induction), and rounds of adjusted costs and orbit valuations bounded by a symbol height. Also: Abhyankar valuations are those with an orthogonal p-basis. The vocabulary filed with Part II is stated here for log valuations, formal motions and extension data; Cartier coefficients and frames (ResolutionInPositiveCharacteristicPartV 2.1) and tropical bound pairs with common-maximum formulas (ResolutionInPositiveCharacteristicPartV 2.2) are cited. Additions: the graded ring of a valuation and Gauss valuations (LocalFieldsRamificationPartII, end of Layer 5), p-bases of fields: Jacobians, Hasse-Schmidt lifts and transcendence bases (DerivedDeRhamCohomology 0.28), valuation p-bases of function fields (DefectOfValuedFields 8.5).",
+  "summary": "Supplier roadmap for the end goals of DivisorClassesOnSurfacesOverFiniteFields (line-bundle classes spanning the Frobenius-fixed part of l-adic H2(1) for smooth projective schemes of dimension at most two over finite fields; finite Tate-Shafarevich groups and the rank and leading-coefficient formula for abelian varieties over global function fields), through ResolutionInPositiveCharacteristicPartII, which takes simultaneous refinement as its first named input, and ResolutionInPositiveCharacteristic. Over a perfect field of prime characteristic, a family of log valuations of a function field with values in the hyperreals, indexed by any set and contracted by finitely many algebraic Hasse-Schmidt motions with cutoffs, is raised to valuations agreeing on finitely many marks, contracted at the same costs, with common-maximum formulas, each with an orthogonal Cartier frame from one finite set; given the named statement (AC)_k (Abhyankar equality from the coarsening), defined here and never asserted. Route: a finite orthogonality test (contraction by finitely many capped motions yields an orthogonal frame, via ultralimits and a rank induction), and rounds of adjusted costs and orbit valuations bounded by a symbol height. Also: Abhyankar valuations are those with an orthogonal p-basis. The vocabulary filed with Part II is stated here for log valuations, formal motions and extension data; the infinitesimal realisation of valuation rings (the case R = O of domination, ResolutionInPositiveCharacteristicPartV 1.3), Cartier coefficients and frames (ResolutionInPositiveCharacteristicPartV 2.1) and tropical bound pairs with common-maximum formulas (ResolutionInPositiveCharacteristicPartV 2.2) are cited. Additions: the graded ring of a valuation and Gauss valuations (LocalFieldsRamificationPartII, end of Layer 5), p-bases of fields: Jacobians, Hasse-Schmidt lifts and transcendence bases (DerivedDeRhamCohomology 0.28), valuation p-bases of function fields (DefectOfValuedFields 8.5).",
   "baseline": {
     "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
     "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -96,9 +96,9 @@
           "id": "1.3",
           "kind": "theorem",
           "name": "LogValuation.exists_infinitesimal_of_subring",
-          "statement": "(a) Every linearly ordered abelian group of finite rational rank has an injective order-preserving additive map into the hyperreals with infinitesimal nonzero values. (b) As filed: if n = trdeg(K/k) is finite and O is a valuation ring of K containing k, there is a log valuation v : K -> hyperreals trivial on k with O_v = O, all of whose values are infinitesimal.",
+          "statement": "As filed: if n = trdeg(K/k) is finite and O is a valuation ring of K containing k, there is a log valuation v : K -> hyperreals trivial on k with O_v = O, whose values at nonzero elements are infinitesimal. This is the case R = O of the domination theorem, clause (c) of ResolutionInPositiveCharacteristicPartV §1.3, stated and proved there for every local k-subalgebra R; derived here: v <= 0 on O gives O in O_v and v trivial on k, and for f in O_v outside O, f^-1 in O has value 0, so the second condition of domination puts f in O.",
           "hypotheses": [
-            "k a subfield of a field K with trdeg(K/k) finite",
+            "k a subfield of a field K with trdeg(K/k) finite (for K over k, the image of k in K)",
             "O a valuation ring of K containing k"
           ],
           "locator": {
@@ -107,17 +107,20 @@
           },
           "prerequisites": [
             "target:1.1",
-            "roadmap:LocalFieldsRamificationPartII §5.3",
-            "mathlib:hahnEmbedding_isOrderedAddMonoid",
-            "mathlib:FiniteArchimedeanClass",
-            "mathlib:Hyperreal.epsilon",
-            "mathlib:Hyperreal.archimedeanClassMk_epsilon_pos"
+            "roadmap:ResolutionInPositiveCharacteristicPartV §1.3",
+            "mathlib:ValuationSubring"
           ],
           "api": [
-            "finitely many Archimedean classes at finite rational rank",
-            "the map sum a_i t^{c_i} -> sum a_i eps^i is strictly monotone"
+            "O is contained in O_v, as v <= 0 on O",
+            "v is trivial on k, as k^x consists of units of O",
+            "O_v is contained in O, by the second condition of domination applied to f^-1"
           ],
           "tests": [
+            {
+              "name": "domination carries the equality",
+              "kind": "non-example",
+              "statement": "The valuation 0 on K^x is <= 0 on O = k[t]_(t) in K = k(t), but its ring is K; it fails the second condition of domination at f = t (value 0, t^-1 not in O)."
+            },
             {
               "name": "curve",
               "kind": "example",
@@ -711,7 +714,7 @@
             "target:4.1"
           ],
           "api": [
-            "stated again in ResolutionInPositiveCharacteristicPartIV, whose route the later parts of the family complete"
+            "to be stated again in the planned ResolutionInPositiveCharacteristicPartIV, whose route the later parts of the family complete"
           ],
           "tests": [
             {
@@ -970,7 +973,7 @@
         "§5.1",
         "§5.2"
       ],
-      "what": "the Abhyankar inequality over a trivially valued base (1.3); planned addition at the end of Layer 5, the graded ring of a valuation and Gauss valuations (1.2, 3.5, 3.6, 4.1); §§5.1-5.2 coarsenings by convex subgroups, compared in 1.4, not used."
+      "what": "the Abhyankar inequality over a trivially valued base, in the routes of the planned additions to its Layer 5 and to DefectOfValuedFields and in that of ResolutionInPositiveCharacteristicPartV §1.3 (cited in 1.3); planned addition at the end of Layer 5, the graded ring of a valuation and Gauss valuations (1.2, 3.5, 3.6, 4.1); §§5.1-5.2 coarsenings by convex subgroups, compared in 1.4, not used."
     },
     {
       "roadmap": "DerivedDeRhamCohomology",
@@ -1002,7 +1005,7 @@
         "§0.4",
         "§3.2"
       ],
-      "what": "aleph_1-saturation and divisible ordered abelian groups, a second route to 1.3(a), compared, not used."
+      "what": "aleph_1-saturation and divisible ordered abelian groups, a second route to the embedding behind ResolutionInPositiveCharacteristicPartV §1.3 and 1.3, compared, not used."
     },
     {
       "roadmap": "LocalUniformization",
@@ -1028,11 +1031,12 @@
     {
       "roadmap": "ResolutionInPositiveCharacteristicPartV",
       "sections": [
+        "§1.3",
         "§2.1",
         "§2.2",
         "§3.1"
       ],
-      "what": "§2.1 Cartier coefficients, Cartier frames, orthogonality and adapted pairs (2.1, 2.2, 2.3, 2.4, 4.1, 4.4, 5.2, 5.4); §2.2 tropical bound pairs and common-maximum formulas (1.5, 3.4, 5.1, 5.3, 5.4); §3.1(c) the C_e-stable subspace, compared in 4.1(i), not used. Open pull request adding a new roadmap folder; placed in the merge order before this roadmap."
+      "what": "§1.3(c) domination of local subalgebras by valuations with infinitesimal hyperreal values, whose case R = O is 1.3 (used in 1.3 and, through it, 1.6); §2.1 Cartier coefficients, Cartier frames, orthogonality and adapted pairs (2.1, 2.2, 2.3, 2.4, 4.1, 4.4, 5.2, 5.4); §2.2 tropical bound pairs and common-maximum formulas (1.5, 3.4, 5.1, 5.3, 5.4); §3.1(c) the C_e-stable subspace, compared in 4.1(i), not used. Open pull request adding a new roadmap folder; placed in the merge order before this roadmap."
     }
   ],
   "consumers": [
@@ -1042,7 +1046,7 @@
     },
     {
       "roadmap": "ResolutionInPositiveCharacteristicPartIV",
-      "what": "planned: states (AC)_k of 4.2 again and begins its route; uses 1.1, 1.4, 2.2 and 4.1."
+      "what": "planned part of the family: is to state (AC)_k of 4.2 again and begin its route; is to use 1.1, 1.4, 2.2 and 4.1."
     },
     {
       "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",

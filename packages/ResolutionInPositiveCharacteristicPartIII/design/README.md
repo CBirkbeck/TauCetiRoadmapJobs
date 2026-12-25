@@ -4,7 +4,7 @@
 
 Simultaneous refinement is proved here given one named statement of this roadmap's own, which is stated and never asserted.
 
-Throughout, k is a perfect field of characteristic p > 0 and K is a field over k. A ⊆ K is a finitely generated k-subalgebra with fraction field K, and n = trdeg(K/k). Valuations are written as *log valuations*, the negatives of Krull valuations, with values in Mathlib's hyperreal field ℝ*.
+In the headline theorems, K is a field over a field k, and valuations are written as *log valuations*, the negatives of Krull valuations, trivial on k and with values in Mathlib's hyperreal field ℝ*. In the first three, k is perfect of characteristic p > 0, A ⊆ K is a finitely generated k-subalgebra with fraction field K, and n = trdeg(K/k).
 
 The headline theorems are four:
 
@@ -17,7 +17,7 @@ The headline theorems are four:
 - **Abhyankar valuations are those with an orthogonal p-basis.** A log valuation of K trivial on k is Abhyankar exactly when some p-basis of K has valuation-orthogonal p-monomials. Such a p-basis can then be found in A, with n elements.
 - **Ultralimits.** Log valuations of a field essentially of finite type over k have ultralimits along every ultrafilter. Every comparison of piecewise-linear expressions in their values transfers to the limit.
 
-The named statement is *Abhyankar equality from the coarsening* (4.2). It is defined here and never asserted. ResolutionInPositiveCharacteristicPartIV and its successors hold its route.
+The named statement is *Abhyankar equality from the coarsening* (4.2). It is defined here and never asserted. Its route belongs to the planned ResolutionInPositiveCharacteristicPartIV and the later parts of the family.
 
 The roadmap stands on five suppliers:
 
@@ -25,7 +25,7 @@ The roadmap stands on five suppliers:
 - DerivedDeRhamCohomology and Tau Ceti give p-bases of fields. DerivedDeRhamCohomology receives a section on Jacobians, Hasse–Schmidt lifts and transcendence bases.
 - DefectOfValuedFields gives valuation bases and function fields without transcendence defect. It receives a section on valuation p-bases.
 - JetSchemesAndArcSpaces gives the Hasse–Schmidt derivations that formal motions are.
-- ResolutionInPositiveCharacteristicPartV gives Cartier coefficients and Cartier frames, and tropical bound pairs with their common-maximum formulas.
+- ResolutionInPositiveCharacteristicPartV gives the domination of local subalgebras by valuations with infinitesimal values, Cartier coefficients and Cartier frames, and tropical bound pairs with their common-maximum formulas.
 
 ## How to read the build
 
@@ -166,25 +166,23 @@ Route:
 
 ### 1.3 Infinitesimal realisation of valuation rings
 
-Prove:
+Prove: let k ⊆ K be fields with n = trdeg(K/k) finite, and O ⊆ K a valuation ring containing k. There is a log valuation v : K → 𝕍, trivial on k, with O_v = O and whose values at nonzero elements are infinitesimal.
 
-- (a) Every linearly ordered abelian group Γ of finite rational rank has an injective order-preserving additive map ψ : Γ → 𝕍 whose nonzero values are infinitesimal.
-- (b) Let k ⊆ K be fields with n = trdeg(K/k) finite, and O ⊆ K a valuation ring containing k. There is a log valuation v : K → 𝕍, trivial on k, with O_v = O and all of whose values are infinitesimal.
+This is the case R = O of the domination theorem, clause (c) of ResolutionInPositiveCharacteristicPartV §1.3, which states and proves it for every local k-subalgebra R of K; this section derives the case. (OAI26lib, LV/Center.lean: exists_infinitesimal_of_subring, exists_infinitesimal_with_center; VF/Ultrapower.lean: UltrapowerSpec.)
 
-(OAI26lib, LV/Center.lean: exists_infinitesimal_of_subring, exists_infinitesimal_with_center; VF/Ultrapower.lean: UltrapowerSpec.)
-
-*Needs:* §1.1; LocalFieldsRamificationPartII §5.3 (the Abhyankar inequality); Mathlib `hahnEmbedding_isOrderedAddMonoid`, `FiniteArchimedeanClass`, `Hyperreal.epsilon`, `Hyperreal.archimedeanClassMk_epsilon_pos`.
+*Needs:* §1.1; ResolutionInPositiveCharacteristicPartV §1.3; Mathlib `ValuationSubring`.
 
 Route:
 
-1. *(a), finitely many classes.* Nonzero elements of Γ in distinct Archimedean classes are ℤ-linearly independent, because in a relation the term of the largest class dominates. So Γ has finitely many classes c₁ < ⋯ < c_s of nonzero elements, with s ≤ rr(Γ).
-2. *(a), the embedding.* Mathlib's Hahn embedding sends Γ injectively, additively and monotonically into lexicographic Hahn series with real coefficients on these classes. In Mathlib's order on classes a smaller class holds larger elements, so the coefficient at the least class leads. The map Σ_i a_i·t^{c_i} ↦ Σ_i a_i·ε^i into 𝕍 is additive and strictly monotone, because ε^{i+1}/ε^i = ε is infinitesimal. Its nonzero values are infinitesimal.
-3. *(b)* By LocalFieldsRamificationPartII §5.3 over the trivially valued k, the value group of O has rational rank ≤ n. Let v be the valuation of O in the log convention followed by ψ from (a). Then O_v = O. Moreover v is trivial on k, because k^× consists of units of O.
+1. *Domination.* O is a local k-subalgebra of K. Clause (c) of ResolutionInPositiveCharacteristicPartV §1.3 for R = O gives a log valuation v : K → 𝕍 whose values at nonzero elements are infinitesimal, with v ≤ 0 on O and f⁻¹ ∈ O whenever f ∈ O and v(f) = 0. For a field K over k, as in 1.6, it is applied to the image of k in K, which has the same transcendence degree.
+2. *Trivial on k.* For c ∈ k nonzero, c and c⁻¹ lie in O, so v(c) ≤ 0 and −v(c) = v(c⁻¹) ≤ 0.
+3. *O_v = O.* O ⊆ O_v, since v ≤ 0 on O. If some f ∈ O_v lay outside O, then f ≠ 0 and f⁻¹ ∈ O, as O is a valuation ring. So 0 ≤ −v(f) = v(f⁻¹) ≤ 0, and the second condition, applied to f⁻¹, puts f in O: a contradiction.
 
-The same embedding of the countable value group also follows from the ℵ₁-saturation of ℝ* (SaturationAndQuantifierElimination §0.4) and the completeness of the theory of divisible ordered abelian groups (SaturationAndQuantifierElimination §3.2). The Hahn route needs neither.
+ResolutionInPositiveCharacteristicPartV builds v from Mathlib's Hahn embedding of the value group of a valuation ring dominating R, whose rational rank is at most n by LocalFieldsRamificationPartII §5.3. The embedding of that countable group into the infinitesimals of ℝ* also follows from the ℵ₁-saturation of ℝ* (SaturationAndQuantifierElimination §0.4) and the completeness of the theory of divisible ordered abelian groups (SaturationAndQuantifierElimination §3.2). The Hahn route needs neither.
 
 **Checks.**
 
+- *Domination carries the equality.* The valuation 0 on K^× is ≤ 0 on every O, but for K = k(t) and O = k[t]_(t) its ring is K ≠ O. It fails the second condition of domination at f = t, which has value 0 while t⁻¹ ∉ O. So the step O_v ⊆ O uses that condition.
 - *A curve.* For K = k(t) and O = k[t]_(t), v = −ε·ord_t realises O. Its values are infinitesimal.
 - *Rank two needs two infinitesimal scales.* Take K = k(s, t) and the lexicographic valuation ring O with Krull values (1, 0) at s and (0, 1) at t.
   - One realisation is v(s) = −ε and v(t) = −ε².
@@ -293,7 +291,7 @@ Prove: there is a log valuation w : K → 𝕍, trivial on k, with this property
 Route:
 
 1. *The limit ring.* O = {x : x ∈ O_{v_i} for U-almost all i} is a valuation ring containing k: for each i, x or 1/x lies in O_{v_i}, and U is an ultrafilter. It is the limit along U of the O_{v_i} in the constructible topology of the valuation spectrum, whose compactness is AdicSpaces §1.2; here it is written directly, and AdicSpaces §1.2 is a comparison.
-2. *The limit valuation.* n is finite, as K is essentially of finite type. 1.3(b) gives w with O_w = O.
+2. *The limit valuation.* n is finite, as K is essentially of finite type. 1.3 gives w with O_w = O.
 3. *Almost all.* Say "F-almost all u" for "u = w, and u = v_i for U-almost all i". For every x, membership of x in O_u holds for F-almost all u, or fails for F-almost all u.
 4. *Representation.* By induction on the formula, every PL a has m·a(u) = value_u(x) for F-almost all u, with m ≥ 1 and x ≠ 0:
    - the value of f ≠ 0: x = f and m = 1;
@@ -318,7 +316,7 @@ The line k(t) with v = −ε·ord_t: Abhyankar (1.2), realised with infinitesima
 
 ### Dependencies
 
-1.1 needs Mathlib only. 1.2 needs 1.1, the section added to LocalFieldsRamificationPartII Layer 5, and DefectOfValuedFields §8.1. 1.3 needs 1.1 and LocalFieldsRamificationPartII §5.3. 1.4 needs 1.1 and Mathlib's Archimedean balls and standard part. 1.5 needs ResolutionInPositiveCharacteristicPartV §2.2 and Mathlib. 1.6 needs 1.1, 1.3 and 1.5.
+1.1 needs Mathlib only. 1.2 needs 1.1, the section added to LocalFieldsRamificationPartII Layer 5, and DefectOfValuedFields §8.1. 1.3 needs 1.1 and ResolutionInPositiveCharacteristicPartV §1.3. 1.4 needs 1.1 and Mathlib's Archimedean balls and standard part. 1.5 needs ResolutionInPositiveCharacteristicPartV §2.2 and Mathlib. 1.6 needs 1.1, 1.3 and 1.5.
 
 ## Layer 2: p-bases, Cartier frames and log volume
 
@@ -768,14 +766,14 @@ The library's own route, for orientation only:
 - The shift caps of 4.1(ii) for α_R∘v bound the Cartier loss of v by a multiple of R.
 - After a rescaling into A, 4.1(i) makes that motion a capped motion, which contracts v: a contradiction.
 
-ResolutionInPositiveCharacteristicPartIV and its successors hold the route.
+The route belongs to the planned ResolutionInPositiveCharacteristicPartIV and its successors.
 
 **Checks.**
 
 - *Rank one at the scale R.* Suppose all values of v lie in O(R) and are fixed by β_R, so that they are real multiples of R. Then α_R∘v is trivial on K, hence Abhyankar (1.2(c)). In this case (AC)_k says that such a v, contracted by every capped motion for M, is Abhyankar.
 - *The contraction hypothesis carries the content.* Without it the statement is false. The valuation v of 1.2, Checks, rescaled by ε, has values in ℤ·ε, fixed by β_ε, and α_ε∘v is trivial. Yet v is not Abhyankar.
 
-*Status:* a named statement, proved in the collection's formal development at the declaration above. It is stated again in ResolutionInPositiveCharacteristicPartIV, where its route begins; the later parts of the family complete it.
+*Status:* a named statement, proved in the collection's formal development at the declaration above. It is to be stated again in the planned ResolutionInPositiveCharacteristicPartIV, where its route begins; the later parts of the family complete it.
 
 ### 4.3 Abhyankar from contraction
 
@@ -863,7 +861,8 @@ Prove:
 
 - (i) *(values in any linearly ordered abelian group.)* Suppose each σ_i has a cutoff on s ⊆ X at (m, c_{·,i}) for L. There are a finite M with L ⊆ M ⊆ A and D ∈ ℕ with this property. On t = {x ∈ s : (σ, m_x, c_x) respects (M, D)}, some μ_x form a uniform orbit (σ, m, c, μ) with μ_x = m_x on M.
 - (ii) *(values in 𝕍.)* Let ι′ ⊆ ι be the *new* letters. Suppose every old letter contracts every m_x at its cost, and every σ_i has a cutoff on X at (m, c_{·,i}) for L. There are costs d_{x,i} ≤ c_{x,i}, equal for old letters, log valuations μ_x, and a finite N with L ⊆ N ⊆ A, with four properties:
-  - *uniformity:* (σ, m, d, μ) is a uniform orbit on X, and μ_x = m_x on L;
+  - *uniformity:* (σ, m, d, μ) is a uniform orbit on X;
+  - *agreement:* μ_x = m_x on L;
   - *progress:* let x ∈ X and u be a log valuation with μ_x ≤ u on A, u = μ_x on N, and every σ_i contracting u at d_{x,i}. Then either d_x = c_x, or some new i has d_{x,i} < c_{x,i} together with some f ∈ N, f ≠ 0, and j > 0 with u(f) ≤ u(σ_{i,j} f) + j·d_{x,i};
   - *formulas:* let g_x be log valuations with g_x = μ_x on N and every σ_i contracting g_x at d_{x,i}, and P a set of parameters. If every x ↦ c_{x,i} is a common-maximum formula on X with parameters P and the entries of (m, g) on A, then so is every x ↦ d_{x,i}.
 
@@ -1007,7 +1006,7 @@ For the line, A = k[t], with one valuation v = −ord_t, no motions and M = {t}:
   - 3.4(iv) (tropical bounds for orbits).
 
   Their routes and statuses are those given here. Its vocabulary of log valuations, formal motions and extension data is that of 1.1, 3.1 and 5.3.
-- **ResolutionInPositiveCharacteristicPartIV** states the named statement (AC)_k of 4.2 again and begins its route, which the later parts of the family complete. It uses the value field and log valuations (1.1), the scales (1.4), Cartier frames (2.2) and capped motions (4.1).
+- **ResolutionInPositiveCharacteristicPartIV**, a planned part of the family, is to state the named statement (AC)_k of 4.2 again and begin its route, which the later parts complete. It is to use the value field and log valuations (1.1), the scales (1.4), Cartier frames (2.2) and capped motions (4.1).
 - **DivisorClassesOnSurfacesOverFiniteFields** is reached through ResolutionInPositiveCharacteristicPartII and ResolutionInPositiveCharacteristic, as in the Summary.
 
 ## Scope and ownership
@@ -1015,7 +1014,6 @@ For the line, A = k[t], with one valuation v = −ord_t, no motions and M = {t}:
 This roadmap owns:
 
 - the scales α_R and β_R of ℝ*, piecewise-linear formulas, the substitution of tropical bound pairs, and ultralimits of log valuations with transfer of PL comparisons (Layer 1);
-- the realisation of valuation rings by infinitesimal hyperreal values (1.3);
 - orthogonal p-monomials of finite families, denominators for finite p-bases and their existence, the criterion "Abhyankar ⇔ orthogonal p-basis", and the log-volume calculus (Layer 2);
 - formal motions with costs, contraction, cutoffs and algebraicity; shifts along a p-basis; words, orbit valuations and uniform orbits; the symbol height; chains of valuations and agreement on symbols (Layer 3);
 - capped motions, the named statement (AC)_k, the rank induction and the finite orthogonality test (Layer 4);
@@ -1025,8 +1023,9 @@ Log valuations (1.1), formal motions (3.1) and extension data (5.3) are also the
 
 Elsewhere:
 
-- *The route of (AC)_k*, and any unconditional form of 4.3(iii), 4.4 or 5.4, belong to ResolutionInPositiveCharacteristicPartIV and the later parts of the family.
+- *The route of (AC)_k*, and any unconditional form of 4.3(iii), 4.4 or 5.4, are outside this roadmap. They are planned for a later part of the family, ResolutionInPositiveCharacteristicPartIV, and its successors.
 - *ResolutionInPositiveCharacteristicPartII* owns weights, marked algebras, valuation families, ideal values and the deduction of the graded affine statement. *ResolutionInPositiveCharacteristic* owns that statement and the log resolution statement.
+- *The realisation of valuation rings by infinitesimal hyperreal values* is the case R = O of the domination theorem of ResolutionInPositiveCharacteristicPartV §1.3, which proves it through Mathlib's Hahn embedding. 1.3 states that case and derives it.
 - *Cartier coefficients, Cartier frames, their orthogonality and adapted pairs* belong to ResolutionInPositiveCharacteristicPartV §2.1, and *tropical bound pairs and common-maximum formulas*, with their induction principle and the bound f ≤ f′, to ResolutionInPositiveCharacteristicPartV §2.2. Here frames are read for every k-subalgebra, orthogonality for every finite family and denominators for every finite p-basis (2.1, 2.2).
 - *p-bases of commutative rings with p·1 = 0* belong to the section on p-bases of local rings that ResolutionInPositiveCharacteristicPartV adds at the end of DerivedDeRhamCohomology Layer 0.
 - *The expansion lemmas* of the library's Cartier frames and the Cartier filtration belong to ResolutionInPositiveCharacteristicPartV (its §3.1 for the filtration). The route of 4.1(i) takes the stable subspace it needs, for a p-basis that need not lie in A, by statement from OAI26lib, and compares it with ResolutionInPositiveCharacteristicPartV §3.1(c).
@@ -1038,7 +1037,7 @@ Elsewhere:
 - *Hyperreals, Archimedean classes, standard parts and the Hahn embedding* are Mathlib's.
 - *Compared, not used:*
   - coarsenings by convex subgroups (LocalFieldsRamificationPartII §§5.1–5.2), in 1.4;
-  - ℵ₁-saturation and divisible ordered abelian groups (SaturationAndQuantifierElimination §§0.4, 3.2), a second route to 1.3(a);
+  - ℵ₁-saturation and divisible ordered abelian groups (SaturationAndQuantifierElimination §§0.4, 3.2), a second route to the embedding behind 1.3;
   - compactness of valuation spectra (AdicSpaces §1.2), in 1.6;
   - valuation bases (DefectOfValuedFields §0.3) and valuation p-bases in height one (PadicDifferentialEquationsAndRigidCohomology §RD.0.48), in 2.1;
   - height and rational rank (LocalUniformization §0.2), in 4.3.
@@ -1062,7 +1061,7 @@ Elsewhere:
 
 ### From TauCetiRoadmap.LocalFieldsRamificationPartII
 
-- §5.3: the Abhyankar inequality rr(Γ_L/Γ_K) + trdeg(κ_L/κ_K) ≤ trdeg(L/K), used over a trivially valued base field (1.3).
+- §5.3: the Abhyankar inequality rr(Γ_L/Γ_K) + trdeg(κ_L/κ_K) ≤ trdeg(L/K), used over a trivially valued base field in the routes of the sections this roadmap adds to LocalFieldsRamificationPartII Layer 5 and to DefectOfValuedFields, and in the route of ResolutionInPositiveCharacteristicPartV §1.3, cited in 1.3.
 - **Addition: the graded ring of a valuation and Gauss valuations.** This is a new section at the end of Layer 5 (composition and finite height), after the last unit of that layer, with the next free id there.
 
   Let B be a commutative ring and v a valuation of B (Mathlib `Valuation`) with values in a linearly ordered commutative group with zero Γ₀, written multiplicatively as in the Conventions of LocalFieldsRamificationPartII, and let Γ₀^× be its group of nonzero elements. Define gr_v B = ⊕_{γ ∈ Γ₀^×} {v ≤ γ}/{v < γ}, the initial forms in_γ(x) for v(x) ≤ γ, and the principal symbols sym(x) = in_{v(x)}(x), with sym(x) = 0 when v(x) = 0.
@@ -1164,6 +1163,7 @@ Elsewhere:
 
 ### From TauCetiRoadmap.ResolutionInPositiveCharacteristicPartV
 
+- §1.3, its clause (c), *domination*: for fields k ⊆ K with trdeg(K/k) finite and a local k-subalgebra R of K, a log valuation x of K with values in 𝕍, infinitesimal at nonzero elements, with x ≤ 0 on R and f⁻¹ ∈ R whenever f ∈ R and x(f) = 0. Used for R a valuation ring containing k in 1.3, and through it in 1.6. That roadmap takes k and K in one universe; 1.3 applies it to the image of k in K.
 - §2.1: for a field K of characteristic p and a finite p-basis x of K (Tau Ceti `TauCeti.IsPBasis`), the Cartier coefficients C_e with f = Σ_e C_e(f)^p·x^e, additive, with C_e(a^p·f) = a·C_e(f) and C_e(x^{e′}) = δ_{e,e′} (its clause (a)); Cartier frames of a k-subalgebra A (a p-basis x_1, …, x_n ∈ A of K with n = trdeg(K/k), and a nonzero denominator d ∈ A with d·C_e(f) ∈ A for f ∈ A); their orthogonality for a log valuation; adapted pairs; and, for frames, the form of orthogonality with the maximum (its clause (c)). Used in 2.1, 2.2, 2.3, 2.4, 4.1, 4.4, 5.2 and 5.4. That roadmap fixes A with fraction field K and n finite; its definition uses neither beyond the length n, and frames are read here for every k-subalgebra A (2.2). It allows adapted pairs (m, g) with m any function on K; here m is a log valuation.
 - §2.2: tropical bound pairs on a subset, for parameters and entries with values in a linearly ordered ℚ-vector space, and common-maximum formulas; the induction principle (its clause (a)); the bound f ≤ f′ when every entry has m ≤ g (its clause (b)); and closure of common-maximum formulas under sums, maxima, ℚ-linear combinations and negation. Used with values in 𝕍 in 1.5, 3.4, 5.1, 5.3 and 5.4.
 
