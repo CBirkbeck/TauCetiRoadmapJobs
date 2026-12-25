@@ -270,7 +270,7 @@
       {
        "name": "mass condition",
        "kind": "non-example",
-       "statement": "count of H points, f = 1/H ≈ 0 but ∫f = 1"
+       "statement": "count of H points with 1/H tiny (H = n): f = 1/H ≈ 0 but ∫f = 1; H = ⌈v(G)⌉ is infinite and moderate, and 1/H is not tiny"
       }
      ]
     },
@@ -402,7 +402,7 @@
       {
        "name": "volume of U",
        "kind": "computation",
-       "statement": "r = time(1), X = O, Y = U²O: both sides index q"
+       "statement": "r = time(1), cabin (j, 1) over ℚ, X = lat(X_j), Y = U²·lat(X_j): both sides have index q_c; with X = O both are 0, [O : U·O] being infinite"
       },
       {
        "name": "images and meets",
@@ -521,6 +521,11 @@
        "name": "pitches",
        "kind": "computation",
        "statement": "band (3,3.8): pitches 3.24901, 3.48220, 3.73213"
+      },
+      {
+       "name": "negative laps",
+       "kind": "computation",
+       "statement": "p = 2, N = 10, band (0.55, 0.9): cells 2–7 lit at lap −1, rooms of shift −1"
       },
       {
        "name": "unlit chips",
