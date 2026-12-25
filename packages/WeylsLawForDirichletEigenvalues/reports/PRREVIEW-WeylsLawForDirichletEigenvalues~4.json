@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeylsLawForDirichletEigenvalues~4",
+  "head": "54cea95faee240e4247becd6c07e3cb08265bc7f",
+  "pr": 3529,
+  "folder": "WeylsLawForDirichletEigenvalues",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 60 changed lines since f28dbaa. Checked: the 58 added README lines (credits to google-deepmind/formal-papers and formal-papers-2022) against PaperLib at commit 6fbdced1, 27 files of its DirichletMaxMin and NeumannSpectrum directories read, the 9 named declarations and their hypotheses confirmed; one claim does not hold (PaperLib proves the Dirichlet half of 2.4), raised as a small correction; core = true checked; Suggested.lean unchanged and elaborates with 12 sorry warnings only; dependency check 0 problems, section check 0 findings, all automatic checks passed; the previous review's two small corrections and two format notes are not repaired and are carried; scope check made in full (venues verified in Crossref); pull request text read against the head.",
+  "text": "2a836cb66ca481d7",
+  "supplier_gaps": "add"
+ }
+}
