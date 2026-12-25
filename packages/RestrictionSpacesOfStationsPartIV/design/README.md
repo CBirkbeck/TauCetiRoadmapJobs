@@ -10,9 +10,9 @@ Its headline theorems:
 - *Interpolation at nodes.* Given finitely many distinct nodes (j_t, σ_t), values y_t ∈ K with |v(σ_t y_t)| ≤ 1 that agree whenever the two branch elements overlap, and m_t ∈ ℕ, some r ∈ T is congruent in F to y_t modulo β(j_t, σ_t)^(m_t) for every t.
 - *Prisms live over Galois fields.* A number field carrying a prism is Galois over ℚ.
 
-PressureLawsAndTaggedPacketsPartIII supplies the prisms, Frobenius elements and the statement PrismAPI with its proof, of which only the clause on local fractions enters; RestrictionSpacesOfStationsPartII supplies lattice modes, tensor units and universal orders; Mathlib supplies relative indices, regular sequences, localisation and the Chinese remainder theorem, and Tau Ceti the exact sequences behind the counts.
+PressureLawsAndTaggedPacketsPartIII supplies the prisms, Frobenius elements and the statement PrismAPI with its proof, of which only the clause on local fractions enters; the lattice modes, tensor units and universal orders that belong with RestrictionSpacesOfStationsPartII are stated in Layer 0, in the generality of that roadmap; Mathlib supplies relative indices, regular sequences, localisation and the Chinese remainder theorem, and Tau Ceti the exact sequences behind the counts.
 
-Below, Layer 1 treats relative indices, lengths, quotients by two elements, their counts at a prism, the localised ring and congruences; Layer 2 canonical, cut and relaxed lattices, forks and crates; Layer 3 branch powers, interpolation, the separated lattice with its exact gap, and the ratio lattice; Layer 4 matrix maps on lanes, cabins, power lattices and realisations; Layer 5 two shifts, one realisation at two shifts, and the lift of units.
+Below, Layer 0 states lattice modes, tensor lifts and tensor units at p, and universal orders of pairs of integer matrices; Layer 1 treats relative indices, lengths, quotients by two elements, their counts at a prism, the localised ring and congruences; Layer 2 canonical, cut and relaxed lattices, forks and crates; Layer 3 branch powers, interpolation, the separated lattice with its exact gap, and the ratio lattice; Layer 4 matrix maps on lanes, cabins, power lattices and realisations; Layer 5 two shifts, one realisation at two shifts, and the lift of units.
 
 ## Conventions
 
@@ -31,7 +31,7 @@ Below, Layer 1 treats relative indices, lengths, quotients by two elements, thei
   | §§18–21 | 5.18–5.21 | two shifts; one realisation at two shifts; cables and lifted units; trims and the boost |
   | §22 | Provenance | the manuscripts compared |
 
-  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The clause letters are those of the family's citations; the clauses 1.3(g) and the primed clauses (1.3(e′), 3.11(b′), …) lie outside that numbering.
+  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The clause letters are those of the family's citations; the clauses 1.3(g) and the primed clauses (1.3(e′), 3.11(b′), …) lie outside that numbering, and so does section 0.23, whose minor id is the first after the family's §22.
 - **The prism.** K is a number field in the lowest universe, n_K = [K : ℚ], and Gal(K/ℚ) is the group of ℚ-automorphisms of K (for K not Galois, its automorphism group). p is a prime, v : K → ℂ_p a ring map (ℂ_p is Mathlib's `PadicComplex`, with |p| = 1/p) and J ∈ ℤ. The shifts are the integers j ≤ J, and the nodes are the pairs i = (j, σ) with shift(i) = j and colour(i) = σ ∈ Gal(K/ℚ). A prism P at (v, J) is that of PressureLawsAndTaggedPacketsPartIII §3.7: a local domain R with maximal ideal m_R, u ∈ R, a real μ, a ring map map from R to A_inf, naturals e_j and elements Ξ_j ∈ R for the shifts, elements β(i) of T = R ⊗_ℤ O_K and naturals c(i, k) for the nodes, with ζ_j = ghost_j ∘ map : R → ℂ_p, eval_(j,σ)(x ⊗ a) = ζ_j(x)·v(σa) and q = #(R/m_R). This roadmap uses these of its conditions:
   - *base:* q > 1; p and u are prime elements of R, neither divides the other, and m_R = (p, u);
   - *mesh:* μ > 0, and e_j > 0 with e_j·μ = p^(−j)·log p for every shift j;
@@ -47,7 +47,54 @@ Below, Layer 1 treats relative indices, lengths, quotients by two elements, thei
 - **Indices, lengths and junk values.** For submodules X, Y of a module, ind(X, Y) = [Y : X ∩ Y] is Mathlib's relative index of the underlying additive subgroups, 0 when infinite, and log 0 = 0 (Mathlib's `Real.log`), so an infinite index has length 0. Lengths take two real parameters μ > 0 and q > 1; for a prism they are its mesh and its residue count. Natural-number subtraction is truncated (m_X − n = 0 when n ≥ m_X in 5.18(c)), and a count N(x, y) is a natural number, 0 when the quotient is infinite.
 - **Index types and the map ι.** ι : T → F is the localisation map of 1.4, and ι^Λ its coordinatewise map T^Λ → F^Λ. Index types are written Λ (lanes X^Λ, matrices on Λ, messages in K^(Λ×Λ)).
 - **Steps, with a witness.** A unit u of F acts on a lattice L with step t when u·L and L are commensurable and gap(u·L, L) = t: a positive step means that u·L is the smaller one. Witness, for K = ℚ (one colour, T = R, X_j = Ξ_j): U·lat(Ξ_j) = cut(Ξ_j, u) lies in lat(Ξ_j) with index N(Ξ_j, u) = #R/(p·a, u) = q, so U acts on lat(Ξ_j) with step +μ (2.6(c)); p acts with step e_j·μ = p^(−j)·log p, the index being #R/(u^(e_j)·b, p) = q^(e_j); and U^(−1) acts with step −μ. The opposite reading gap(L, u·L) would give −μ for U.
-- **Words with other meanings.** A *lattice* here is any T-submodule of F, with no finiteness; it is not a Mathlib `ZLattice`. The *ghost lattice* g_X of a cabin (4.16) is unrelated to the ghost maps ghost_j, which enter only through ζ_j. The *node quotient* lat(c_X)/slit(X, Y) of 5.18 is the "node" of the manuscripts; a node i = (j, σ) is a pair as above. The *trim matrix* D_k of 5.21 is this part's; cables (5.20) and letters (4.17) are defined here, the same words naming other objects in other families, and a *prism* is that of PressureLawsAndTaggedPacketsPartIII, not a prism in the sense of PrismaticCohomologyPartIII §7.12. A count is written N(x, y); lattices are written L, M.
+- **Words with other meanings.** A *lattice* here is any T-submodule of F, with no finiteness; it is not a Mathlib `ZLattice`. The *ghost lattice* g_X of a cabin (4.16) is unrelated to the ghost maps ghost_j, which enter only through ζ_j. The *node quotient* lat(c_X)/slit(X, Y) of 5.18 is the "node" of the manuscripts; a node i = (j, σ) is a pair as above. The *trim matrix* D_k of 5.21 is this part's; cables (5.20) and letters (4.17) are defined here, the same words naming other objects in other families; a *cabin* (4.16) is a shift with an order, not a cabin of ActivationOfProjectedProductsPartIV (its §4.16, used in ActivationOfProjectedProductsPartV) or of PressureLawsAndTaggedPacketsPartV (its §3.7); and a *prism* is that of PressureLawsAndTaggedPacketsPartIII, not a prism in the sense of PrismaticCohomologyPartIII §7.12. A count is written N(x, y); lattices are written L, M.
+
+## Layer 0: lattice modes, tensor units and universal orders
+
+This layer states three definitions that need no prism: the pairs that index the power lattices of 4.16; the maps Gal(K/ℚ) → K generated by p-integral constants and their inverse twists, with the units among them that 5.20 and 5.21 lift; and the divisibility of matrix products against units congruent to 1 that 5.21 assumes.
+
+### 0.23 Lattice modes, tensor lifts, tensor units and universal orders
+
+This section belongs in RestrictionSpacesOfStationsPartII, beside its lattice modes and beside its tensor units and universal orders, and is stated here in the generality of that roadmap; the internal lattice modes of that roadmap do not occur here.
+
+Let K be a number field and p a prime, with Gal(K/ℚ) as in the Conventions. An *embedding* is a ring map w : K → ℂ_p (Mathlib `PadicComplex`). The maps Gal(K/ℚ) → K form a commutative ring under pointwise operations, and T_p(K) is the set of the maps σ ↦ a and σ ↦ σ^(−1)(a) for the a ∈ K with |w(a)| ≤ 1 at every embedding w.
+
+- A *lattice mode* is a pair a = (shape(a), shift(a)) with shape(a) ∈ {0, 1, 2} and shift(a) ∈ ℤ; the shapes 0, 1 and 2 stand for the canonical, the separated and the ratio option of a cabin (4.16).
+- A map f : Gal(K/ℚ) → K is a *tensor lift at p* if it lies in every subring of the ring of maps Gal(K/ℚ) → K that contains T_p(K), and a *tensor unit at p* if it is a tensor lift and |w(f(σ))| = 1 for every σ ∈ Gal(K/ℚ) and every embedding w.
+- Let Λ be a finite type, α a type, A and B integer matrices on Λ, ℓ : Λ → α, k : Λ → ℤ and h ∈ ℕ. A and B have a *universal order of exponent h for (ℓ, k)* if, for every commutative ring S, every ideal I of S and every family (ξ_a)_(a∈α) of units of S with ξ_a − 1 ∈ I for every a, every entry of A·diag(ξ_(ℓ(s))^(k_s))_(s∈Λ)·B lies in I^h, the integer matrices being read in S (Mathlib `Matrix.diagonal`, `Int.castRingHom`).
+
+**Statement.**
+
+(a) The tensor lifts at p are the subring of the ring of maps Gal(K/ℚ) → K generated by T_p(K) (Mathlib `Subring.closure`). So they contain 1, the maps σ ↦ a and σ ↦ σ^(−1)(a) for every a ∈ K with |w(a)| ≤ 1 at every embedding w, and every finite product of tensor lifts; they are closed under sums, differences and products; and they lie in every subring that contains T_p(K).
+
+(b) If f is a tensor unit at p, then |w(τ(f(σ)))| = 1 for all σ, τ ∈ Gal(K/ℚ) and every embedding w.
+
+(c) Every pair A, B has a universal order of exponent 0 for every (ℓ, k), and a universal order of exponent h for (ℓ, k) is one of every exponent h′ ≤ h.
+
+Route (T1).
+- (a) By Mathlib `Subring.mem_closure`, f lies in every subring containing T_p(K) exactly when f lies in the subring generated by T_p(K); then `Subring.one_mem`, `Subring.mul_mem`, `Subring.prod_mem` and the closure of a subring under sums and negatives.
+- (b) w∘τ is an embedding.
+- (c) I^0 = S (Mathlib `Ideal.one_eq_top`), and I^h ⊆ I^(h′) for h′ ≤ h (Mathlib `Ideal.pow_le_pow_right`).
+
+*Needs:* Mathlib `PadicComplex`, `Subring.closure`, `Subring.mem_closure`, `Subring.one_mem`, `Subring.mul_mem`, `Subring.prod_mem`, `Matrix.diagonal`, `Int.castRingHom`, `Ideal.one_eq_top`, `Ideal.pow_le_pow_right`.
+
+Locators: OAI26lib RR/Mode.lean (Gauge), RR/TensorLift.lean (TensorLift, TensorLift.one, TensorLift.mul, TensorLift.prod), RR/Gauges.lean (UniversalOrder, TensorUnit).
+
+*Status:* T1. The three definitions are the library's, and the clauses of (a) on 1 and on products are proved in the collection's Lean development; the rest of (a), and (b) and (c), are routes written here.
+
+**Checks.**
+
+- *The rationals.* For K = ℚ the group Gal(ℚ/ℚ) is trivial, a map is an element of ℚ, and T_p(ℚ) is the ring ℤ_(p) of the rationals whose denominator is prime to p; so the tensor lifts at p form ℤ_(p) and the tensor units at p its units: 2 is a tensor unit at 3 and not at 2, and 1/3 is not a tensor lift at 3.
+- *Generated, not merely integral.* For K = ℚ(i), Gal(K/ℚ) = {1, c} with c complex conjugation, a map is the pair (f(1), f(c)), and the elements of K integral at every embedding into ℂ_p form O = ℤ_(p)[i]; T_p(K) consists of the pairs (a, a) and (a, c(a)) for a ∈ O. At p = 5, (i, i)·(i, −i) = (−1, 1), so (1, 0) = (1/2, 1/2)·((1, 1) − (−1, 1)) is a tensor lift, 1/2 lying in ℤ_(5). At p = 2, every tensor lift is (g(i), g(−i)) for a polynomial g with coefficients in O, these pairs forming a subring that contains T_p(K) (for a = α + βi with α, β ∈ ℤ_(2), take g = α + βx); its two values differ by an element of 2·O, as i^n − (−i)^n is 0 or 2·i^n. So (1, 0) is not a tensor lift at 2, although both of its values lie in O: "every map with p-integral values" is not the definition.
+- *First and second differences.* Let Λ = {1, 2, 3}, ℓ constant, B the matrix whose first column is (1, 1, 1) and whose other entries are 0, and A a matrix whose rows other than the first are 0. For the first row (1, −2, 1) and k = (2, 1, 0), the only entry of A·diag(ξ², ξ, 1)·B that can be nonzero is ξ² − 2ξ + 1 = (ξ − 1)², which lies in I²: a universal order of exponent 2. It is not one of exponent 3: in S = ℤ/27 with I = 3S and the unit ξ = 4, (ξ − 1)² = 9 is not in I³ = 0. For the first row (1, −1, 0) and k = (1, 0, 0) the entry is ξ − 1, of exponent 1 and not 2 (S = ℤ/9, I = 3S, ξ = 4: 3 is not in I² = 0).
+
+### Examples
+
+The tensor lifts at p of ℚ, which form ℤ_(p); the pair (1, 0) for ℚ(i), a tensor lift at 5 and not at 2; first and second differences, with universal orders of exponent 1 and 2.
+
+### Dependencies
+
+0.23 needs only Mathlib.
 
 ## Layer 1: relative indices, counts and the localised ring
 
@@ -59,17 +106,17 @@ Let A be a ring and M an A-module (A is commutative in every use below). For sub
 
 **Statement.**
 
-(a) Cited from Mathlib, on the underlying additive subgroups: ind(X, Y)·ind(Y, Z) = ind(X, Z) for X ≤ Y ≤ Z (`AddSubgroup.relIndex_mul_relIndex`); ind(X, Y) = 1 if and only if Y ≤ X (`AddSubgroup.relIndex_eq_one`); ind(f(X), f(Y)) = ind(X, Y) for an injective linear map f (`AddSubgroup.relIndex_map_map_of_injective`); ind(X ∩ Y, Y) = ind(X, Y) = ind(X, X + Y) (`AddSubgroup.inf_relIndex_right`, `AddSubgroup.relIndex_sup_left`); if ind(X, Y) ≠ 0, X ≤ A and B ≤ Y, then 0 ≠ ind(A, B) ≤ ind(X, Y) (`AddSubgroup.relIndex_le_of_le_left`, `AddSubgroup.relIndex_le_of_le_right`, `AddSubgroup.relIndex_ne_zero_trans`). Stated here: ind(X^Λ, Y^Λ) = ind(X, Y)^(#Λ) for Λ finite; and the *transfer*: if f : M → N is linear, X, Y ≤ M and X′, Y′ ≤ N, and if for y ∈ Y one has y ∈ X exactly when f(y) ∈ X′, f(Y) ⊆ Y′, and every y′ ∈ Y′ is f(y) modulo X′ for some y ∈ Y, then ind(X, Y) = ind(X′, Y′).
+(a) Cited from Mathlib, on the underlying additive subgroups: ind(X, Y)·ind(Y, Z) = ind(X, Z) for X ≤ Y ≤ Z (`AddSubgroup.relIndex_mul_relIndex`); ind(X, Y) = 1 if and only if Y ≤ X (`AddSubgroup.relIndex_eq_one`); ind(f(X), f(Y)) = ind(X, Y) for an injective linear map f (`AddSubgroup.relIndex_map_map_of_injective`); ind(X ∩ Y, Y) = ind(X, Y) = ind(X, X + Y) (`AddSubgroup.inf_relIndex_right`, `AddSubgroup.relIndex_sup_left`); if ind(X, Y) ≠ 0, X ≤ V and V′ ≤ Y, then 0 ≠ ind(V, V′) ≤ ind(X, Y) (`AddSubgroup.relIndex_le_of_le_left`, `AddSubgroup.relIndex_le_of_le_right`, `AddSubgroup.relIndex_ne_zero_trans`). Stated here: ind(X^Λ, Y^Λ) = ind(X, Y)^(#Λ) for Λ finite; and the *transfer*: if f : M → N is linear, X, Y ≤ M and X′, Y′ ≤ N, and if for y ∈ Y one has y ∈ X exactly when f(y) ∈ X′, f(Y) ⊆ Y′, and every y′ ∈ Y′ is f(y) modulo X′ for some y ∈ Y, then ind(X, Y) = ind(X′, Y′).
 
-(b) Commensurability is an equivalence relation (Mathlib `AddSubgroup.Commensurable.equivalence`; the relation is Mathlib's `AddSubgroup.Commensurable` of the underlying additive subgroups). Stated here: it is kept by injective linear maps and by lanes (Λ finite); X ≤ Y with ind(X, Y) ≠ 0 are commensurable; and if X and Y are commensurable, X ≤ A ≤ Y and X ≤ B ≤ Y, then A and B are commensurable.
+(b) Commensurability is an equivalence relation (Mathlib `AddSubgroup.Commensurable.equivalence`; the relation is Mathlib's `AddSubgroup.Commensurable` of the underlying additive subgroups). Stated here: it is kept by injective linear maps and by lanes (Λ finite); X ≤ Y with ind(X, Y) ≠ 0 are commensurable; and if X and Y are commensurable, X ≤ V ≤ Y and X ≤ V′ ≤ Y, then V and V′ are commensurable.
 
-(c) len ≥ 0; len(X, Y) = 0 if Y ≤ X; ind(X, Y) = q^n gives len(X, Y) = n·μ; len(X, Y) + len(Y, Z) = len(X, Z) for X ≤ Y ≤ Z with ind(X, Z) ≠ 0; len(A, B) ≤ len(X, Y) under the hypotheses of the last clause of (a); and len(X^Λ, Y^Λ) = #Λ·len(X, Y) for Λ finite.
+(c) len ≥ 0; len(X, Y) = 0 if Y ≤ X; ind(X, Y) = q^n gives len(X, Y) = n·μ; len(X, Y) + len(Y, Z) = len(X, Z) for X ≤ Y ≤ Z with ind(X, Z) ≠ 0; len(V, V′) ≤ len(X, Y) under the hypotheses of the last clause of (a); and len(X^Λ, Y^Λ) = #Λ·len(X, Y) for Λ finite.
 
 (d) gap(X, Y) = len(X, Y) if X ≤ Y; gap is antisymmetric and kept by injective linear maps; and gap(X, Y) + gap(Y, Z) = gap(X, Z) if X, Y are commensurable and Y, Z are commensurable.
 
 Route (T1).
 - (a) Mathlib's clauses as cited. Lanes: the quotient Y^Λ/(X^Λ ∩ Y^Λ) is the product of #Λ copies of Y/(X ∩ Y). Transfer: by the first hypothesis ind(X, Y) = ind(f^(−1)(X′), Y), which is ind(X′, f(Y)) by Mathlib `AddSubgroup.relIndex_comap`, and ind(X′, f(Y)) = ind(X′, X′ + f(Y)) = ind(X′, X′ + Y′) = ind(X′, Y′), since X′ + f(Y) = X′ + Y′ by the last two hypotheses.
-- (b) From (a): injective maps and lanes keep non-vanishing indices; X ≤ Y gives ind(Y, X) = 1; the intermediate clause is the last clause of (a), with ind(X, Y) ≠ 0 bounding ind(A, B) and ind(B, A).
+- (b) From (a): injective maps and lanes keep non-vanishing indices; X ≤ Y gives ind(Y, X) = 1; the intermediate clause is the last clause of (a), with ind(X, Y) ≠ 0 bounding ind(V, V′) and ind(V′, V).
 - (c) From (a) and log(ab) = log a + log b for a, b ≥ 1, with μ/log q > 0.
 - (d) With W = X + Y + Z: X and X + Y are commensurable (X ≤ X + Y with ind(X, X + Y) = ind(X, Y) ≠ 0), so are X + Y and Z (through Y), hence X + Y and W; so W is commensurable with X, Y and Z. By (c) on X ≤ X + Y ≤ W and Y ≤ X + Y ≤ W, gap(X, Y) = len(X, W) − len(Y, W), and the three such differences add.
 
@@ -546,7 +593,7 @@ Locators: OAI26lib RL/Rack.lean (lanes_le, lanes_sup, lanes_inf, lanes_shift, la
 
 ### 4.16 Cabins, lattice options and power lattices
 
-Let P be a prism at (v, J). A *cabin* X = (j, m) is a shift j and an order m ∈ ℕ. Its *code* is c_X = X_j^m, its branch powers B_X(σ) = β(j, σ)^m, its *ghost lattice* g_X = I(c_X), and its lattice options r_X(0) = lat(c_X) (canonical), r_X(1) = sep(j, m) (separated) and r_X(2) = ratio(j, m) (ratio). A *lattice mode* a = (shape(a), shift(a)), with shape(a) ∈ {0, 1, 2} and shift(a) ∈ ℤ, is that of RestrictionSpacesOfStationsPartII (its lattice modes, filed there as §6(a)); the *power lattice* of X at a is P_X(a) = p^(shift(a))·r_X(shape(a)). X *divides* Y if m_X = 0, or j_X = j_Y and m_X ≤ m_Y.
+Let P be a prism at (v, J). A *cabin* X = (j, m) is a shift j and an order m ∈ ℕ. Its *code* is c_X = X_j^m, its branch powers B_X(σ) = β(j, σ)^m, its *ghost lattice* g_X = I(c_X), and its lattice options r_X(0) = lat(c_X) (canonical), r_X(1) = sep(j, m) (separated) and r_X(2) = ratio(j, m) (ratio). A *lattice mode* a = (shape(a), shift(a)), with shape(a) ∈ {0, 1, 2} and shift(a) ∈ ℤ, is that of 0.23; the *power lattice* of X at a is P_X(a) = p^(shift(a))·r_X(shape(a)). X *divides* Y if m_X = 0, or j_X = j_Y and m_X ≤ m_Y.
 
 **Statement.**
 
@@ -566,7 +613,7 @@ Route (T1).
 - (d) 1.5(b) for cleanness. 2.6(c) with N(X_j^m, U) = q^(m·n_K) and N(X_j^m, π) = q^(m·n_K·e_j) (1.2(b), 1.3(e)), and e_j·μ = p^(−j)·log p. lat(c_X) and sep(j, m) are commensurable by 3.13(d); p^m acts on sep(j, m) by 1.4(c), so p^m·sep(j, m) and sep(j, m) are commensurable, and p^m·sep(j, m) ⊆ p^m·ratio(j, m) ⊆ sep(j, m) (3.14(b)) makes p^m·sep(j, m) and p^m·ratio(j, m) commensurable (1.1(b)), hence sep(j, m) and ratio(j, m); P_X(a) and r_X(i) by the step of p^(shift(a)).
 - (d′) (d) and 1.3(g).
 
-*Needs:* §§1.1, 1.2, 1.3, 1.4, 1.5, 2.6, 3.12, 3.13 and 3.14; RestrictionSpacesOfStationsPartII 1.6.
+*Needs:* §§0.23, 1.1, 1.2, 1.3, 1.4, 1.5, 2.6, 3.12, 3.13 and 3.14.
 
 Locators: OAI26lib RR/Dock/Cabin.lean (Cabin, code, beta, ghost, lat, sep, ratio, rack, berth, rack_mono, on, on_berth, ghost_shift, berth_twist, scale_sep, ghost_off, top_off, Part, Part.code, Part.beta, Part.ghost, Part.rack, Part.berth), RR/Dock/Fees.lean (clean, fee_U, fee_P, link_rack, link).
 
@@ -618,7 +665,7 @@ Masts M(ℓ, e) for ℓ ≠ p, which fix every lattice; the cabins of order 0, w
 
 ### Dependencies
 
-4.15 needs 1.1, 1.4 and PressureLawsAndTaggedPacketsPartIII §3.7. 4.16 needs 1.1, 1.2, 1.3, 1.4, 1.5, 2.6, 3.12, 3.13, 3.14 and RestrictionSpacesOfStationsPartII 1.6. 4.17 needs 1.5, 2.6, 3.10, 3.12, 4.15, 4.16 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
+4.15 needs 1.1, 1.4 and PressureLawsAndTaggedPacketsPartIII §3.7. 4.16 needs 0.23, 1.1, 1.2, 1.3, 1.4, 1.5, 2.6, 3.12, 3.13 and 3.14. 4.17 needs 1.5, 2.6, 3.10, 3.12, 4.15, 4.16 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
 
 ## Layer 5: two shifts and the lift of units
 
@@ -674,7 +721,7 @@ Let K be Galois and P a prism at (v, J).
 
 (b) If shift(i′) = shift(i) + k, c(i, i′) > 0, b is an inertia-coherent map on Gal(K/ℚ) and a(σ) = b(Frob_v^k·σ) for all σ, then a(colour(i)) = b(colour(i′)).
 
-(c) Under PrismAPI: let X, Y be cabins with m_X = m_Y = 0, or with j_X ≠ j_Y and j_Y = j_X + k (k ∈ ℕ); let a, b : Gal(K/ℚ) → K^(Λ×Λ) be inertia-coherent, with |v(σ(a(σ)_(rs)))| ≤ 1, |v(σ(b(σ)_(rs)))| ≤ 1 and a(σ) = b(Frob_v^k·σ) for all σ and all indices r, s. Then some T-linear φ : F^Λ → F^Λ realises a at X and b at Y and maps O^Λ into itself.
+(c) Under PrismAPI: let k ∈ ℕ, and let X, Y be cabins with m_X = m_Y = 0, or with j_X ≠ j_Y and j_Y = j_X + k; let a, b : Gal(K/ℚ) → K^(Λ×Λ) be inertia-coherent, with |v(σ(a(σ)_(rs)))| ≤ 1, |v(σ(b(σ)_(rs)))| ≤ 1 and a(σ) = b(Frob_v^k·σ) for all σ and all indices r, s. Then some T-linear φ : F^Λ → F^Λ realises a at X and b at Y and maps O^Λ into itself.
 
 (c′) The conclusion of (c) holds without the hypothesis PrismAPI.
 
@@ -708,11 +755,11 @@ Let P be a prism at (v, J) and j a shift. The *cable* at j is the set of f : Gal
 
 (c) The cable is a subring of the ring of maps Gal(K/ℚ) → K.
 
-(d) Under PrismAPI, every tensor lift at p (RestrictionSpacesOfStationsPartII, its tensor lifts, filed there as §18(a)) lies in the cable.
+(d) Under PrismAPI, every tensor lift at p (0.23) lies in the cable.
 
 (d′) Every tensor lift at p lies in the cable, without the hypothesis PrismAPI.
 
-(e) Under PrismAPI, for a tensor unit f at p (RestrictionSpacesOfStationsPartII, filed there as §18(a)), ι(w) ≡ κ(f(σ)) mod β(j, σ) for every σ, w being the lifted unit of f.
+(e) Under PrismAPI, for a tensor unit f at p (0.23), ι(w) ≡ κ(f(σ)) mod β(j, σ) for every σ, w being the lifted unit of f.
 
 (e′) The conclusion of (e) holds without the hypothesis PrismAPI.
 
@@ -724,7 +771,7 @@ Route (T1).
 - (e) (d) gives r; |v(τ(f(τ)))| = 1 for every τ, so r is a unit by (b); then (a).
 - (d′), (e′) 3.11(c′) in place of 3.11(c).
 
-*Needs:* §§1.5 and 3.11; PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8; RestrictionSpacesOfStationsPartII 4.18.
+*Needs:* §§0.23, 1.5 and 3.11; PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
 
 Locators: OAI26lib RR/Compass/Signal.lean (eval_iff, unit_of_code, cable, cable_lift, liftUnit, lift_at).
 
@@ -736,7 +783,7 @@ Locators: OAI26lib RR/Compass/Signal.lean (eval_iff, unit_of_code, cable, cable_
 
 ### 5.21 Trims and the boost
 
-Let P be a prism at (v, J), X a cabin, Λ a finite type, f : α → (Gal(K/ℚ) → K), ℓ : Λ → α and k : Λ → ℤ, and let w_a be the lifted unit of f(a) at j_X. The *trim matrix* is D_k = diag(ι(w_(ℓ(s)))^(−k_s)); the *whirl* is W(σ) = diag(f(ℓ(s))(σ)^(k_s)), a matrix over K; and the *spring* of order h is I(X_(j_X)^(min(m_X, max(h, 1)))).
+Let P be a prism at (v, J), X a cabin, Λ a finite type, f : α → (Gal(K/ℚ) → K), ℓ : Λ → α and k : Λ → ℤ, and let w_a be the lifted unit of f(a) at j_X. The *trim matrix* is D_k = diag(ι(w_(ℓ(s)))^(−k_s)); the *whirl* is W(σ) = diag(f(ℓ(s))(σ)^(k_s)), a matrix over K; and the *spring* of order n ∈ ℕ is I(X_(j_X)^(min(m_X, max(n, 1)))).
 
 **Statement.**
 
@@ -746,7 +793,7 @@ Let P be a prism at (v, J), X a cabin, Λ a finite type, f : α → (Gal(K/ℚ) 
 
 (b′) The second conclusion of (b) holds without the hypothesis PrismAPI.
 
-(c) Let integer matrices A, B on Λ have a universal order of exponent h for (ℓ, k) (RestrictionSpacesOfStationsPartII, its universal orders, filed there as §18(a)). If ρ ∈ F divides every ξ_a − 1 (ξ_a units of F), then ρ^h divides every entry of A·diag(ξ_(ℓ(s))^(k_s))·B. Under PrismAPI, with tensor units as in (b): if the entries of a matrix V over F represent σ ↦ W(σ)_(st) at X, then ι(X_(j_X))^(min(h, m_X)) divides every entry of A·D_k·V·B; and if r realises W at X, then A·∘D_k·∘r∘B· maps the spring of order n, in lanes, into the spring of order n + h, for every n ∈ ℕ.
+(c) Let integer matrices A, B on Λ have a universal order of exponent h for (ℓ, k) (0.23). If ρ ∈ F divides every ξ_a − 1 (ξ_a units of F), then ρ^h divides every entry of A·diag(ξ_(ℓ(s))^(k_s))·B. Under PrismAPI, with tensor units as in (b): if the entries of a matrix V over F represent σ ↦ W(σ)_(st) at X, then ι(X_(j_X))^(min(h, m_X)) divides every entry of A·D_k·V·B; and if r realises W at X, then A·∘D_k·∘r∘B· maps the spring of order n, in lanes, into the spring of order n + h, for every n ∈ ℕ.
 
 (c′) The conclusions of (c) under PrismAPI hold without that hypothesis.
 
@@ -756,7 +803,7 @@ Route (T1).
 - (c) The universal order at the ring F, the ideal ρ·F and the units ξ_a. Second: by 3.10 work modulo β(j_X, σ)^(min(h, m_X)) for each σ, where V ≡ κ(W(σ)) and D_k·κ(W(σ)) = diag(ξ^k), and apply the first with ρ = ι(β(j_X, σ)). Third: r = V·, and by 4.15(b) it suffices that min(m, max(n + h, 1)) ≤ min(h, m) + min(m, max(n, 1)) with m = m_X: for n ≥ 1, min(m, n + h) ≤ min(m, h) + min(m, n); for n = 0, min(m, max(h, 1)) ≤ min(h, m) + min(m, 1).
 - (b′), (c′) 5.20(e′) in place of 5.20(e).
 
-*Needs:* §§3.10, 4.15, 4.17 and 5.20; RestrictionSpacesOfStationsPartII 4.18.
+*Needs:* §§0.23, 3.10, 4.15, 4.17 and 5.20.
 
 Locators: OAI26lib RR/Compass/Outer.lean (outer, whirl, trimNib, trim_cancel, trim_preserves, whirl_ok, outer_ratio), RR/Compass/Boost.lean (order_here, boost, spring, boost_ghost).
 
@@ -773,7 +820,7 @@ The joint lattice and the node cut of two cabins of order 1 over the rationals; 
 
 ### Dependencies
 
-5.18 needs 1.2, 1.3, 1.5, 2.6, 2.7, 2.8 and 4.16. 5.19 needs 3.11, 4.15, 4.17 and PressureLawsAndTaggedPacketsPartIII §§3.6, 3.7 and 3.8. 5.20 needs 1.5, 3.11, PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8, and RestrictionSpacesOfStationsPartII 4.18. 5.21 needs 3.10, 4.15, 4.17, 5.20 and RestrictionSpacesOfStationsPartII 4.18.
+5.18 needs 1.2, 1.3, 1.5, 2.6, 2.7, 2.8 and 4.16. 5.19 needs 3.11, 4.15, 4.17 and PressureLawsAndTaggedPacketsPartIII §§3.6, 3.7 and 3.8. 5.20 needs 0.23, 1.5, 3.11 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8. 5.21 needs 0.23, 3.10, 4.15, 4.17 and 5.20.
 
 ## Downstream consumers
 
@@ -786,6 +833,7 @@ A citation "§n" or "§n(x)" of this roadmap in the other parts of the family re
 ## Scope and ownership
 
 This roadmap owns:
+- lattice modes, tensor lifts and tensor units at p of maps Gal(K/ℚ) → K, and universal orders of pairs of integer matrices (0.23), which belong in RestrictionSpacesOfStationsPartII and are stated here in its generality;
 - the transfer and lanes clauses of relative indices, commensurability under injective maps and lanes, lengths and gaps of submodules with their calculus (1.1);
 - bi-regular pairs, counts of two-element quotients with their multiplicativity, coats and the equality of two-element ideals from counts (1.2);
 - bi-regular pairs and counts at a prism, and the fact that a prism forces K Galois (1.3);
@@ -796,8 +844,7 @@ This roadmap owns:
 - joint lattices, node cuts and the bounds of two shifts (5.18), iterated Frobenius congruences, relabelling along overlaps and one realisation at two shifts (5.19), cables and lifted units (5.20), trim matrices, whirls, springs and the boost (5.21).
 
 It cites and does not restate:
-- prisms at (v, J) with their conditions and consequences, the statement PrismAPI with its clauses fine and local fractions (PressureLawsAndTaggedPacketsPartIII §3.7), PrismAPI itself (PressureLawsAndTaggedPacketsPartIII §3.8), and Frobenius elements at an embedding, Frob_v and diffLog (the Conventions of PressureLawsAndTaggedPacketsPartIII, with PressureLawsAndTaggedPacketsPartIII §3.6(a));
-- lattice modes (shape, shift), whose internal form does not occur here, and tensor lifts, tensor units at p and universal orders of pairs of integer matrices (RestrictionSpacesOfStationsPartII, filed there as §§6(a) and 18(a), cited as its 1.6 and 4.18).
+- prisms at (v, J) with their conditions and consequences, the statement PrismAPI with its clauses fine and local fractions (PressureLawsAndTaggedPacketsPartIII §3.7), PrismAPI itself (PressureLawsAndTaggedPacketsPartIII §3.8), and Frobenius elements at an embedding, Frob_v and diffLog (the Conventions of PressureLawsAndTaggedPacketsPartIII, with PressureLawsAndTaggedPacketsPartIII §3.6(a)).
 
 Already in the library: the calculus of relative indices and commensurability as an equivalence relation (Mathlib `AddSubgroup.relIndex` and its lemmas cited in 1.1, `AddSubgroup.Commensurable`), weakly regular sequences (Mathlib `RingTheory.Sequence.IsWeaklyRegular`), the exact sequence of a quotient by a product (Mathlib `Ideal.mulQuot_injective`, `Ideal.exact_mulQuot_quotOfMul`, `Ideal.quotOfMul_surjective`) with its length form (Tau Ceti `TauCeti.length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors`), the Mayer–Vietoris sequence of two submodules (Tau Ceti `Submodule.shortExact_quotientInfSupShortComplex`), the Chinese remainder theorem (Mathlib `Ideal.quotientInfRingEquivPiQuotient`, `IsCoprime.mul_dvd`), localisation away from an element (Mathlib `IsLocalization.Away`), the Galois criterion by the number of automorphisms (Mathlib `IsGalois.of_card_aut_eq_finrank`), and powers of an arithmetic Frobenius element on a residue ring (Tau Ceti `IsArithFrobAt.mk_pow_smul`).
 
@@ -811,13 +858,14 @@ Boundaries:
 
 ### From Mathlib
 
+- `Subring.closure` with `Subring.mem_closure` (an element lies in the subring generated by a set exactly when it lies in every subring containing the set), `Subring.one_mem`, `Subring.mul_mem`, `Subring.prod_mem`, `Matrix.diagonal`, `Int.castRingHom`, `Ideal.one_eq_top`, `Ideal.pow_le_pow_right` (I^n ≤ I^m for m ≤ n) (0.23).
 - `AddSubgroup.relIndex` (ind, 0 when infinite), with `AddSubgroup.relIndex_mul_relIndex` (towers), `AddSubgroup.relIndex_eq_one` (index 1 exactly for containment), `AddSubgroup.relIndex_map_map_of_injective`, `AddSubgroup.relIndex_comap` (ind(f^(−1)X′, Y) = ind(X′, f(Y))), `AddSubgroup.inf_relIndex_right`, `AddSubgroup.relIndex_sup_left` (normality being automatic in an additive group), `AddSubgroup.relIndex_le_of_le_left`, `AddSubgroup.relIndex_le_of_le_right`, `AddSubgroup.relIndex_ne_zero_trans`; `AddSubgroup.Commensurable` (finite relative index both ways) with `AddSubgroup.Commensurable.equivalence`; its map lemmas exist at the pin only for multiplicative subgroups, so 1.1(b) states them (1.1).
 - `Submodule.pi`, `Real.log` (with log 0 = 0), `Nat.card` (0 for an infinite type), `Nat.ceil` (1.1, 1.2, 3.13).
 - `Ideal.span`, `RingTheory.Sequence.IsWeaklyRegular`, `Ideal.mulQuot_injective`, `Ideal.exact_mulQuot_quotOfMul`, `Ideal.quotOfMul_surjective` (for a nonzerodivisor a, 0 → B/I → B/aI → B/(a) → 0 is exact), `Ring.ord_mul` (1.2).
 - `Algebra.TensorProduct.basis`, `NumberField.RingOfIntegers.basis` (T is free over R of rank n_K), `IsGalois.of_card_aut_eq_finrank` (a finite extension with as many automorphisms as its degree is Galois) (1.3).
 - `Localization.Away`, `IsLocalization.Away`, `IsLocalization.lift` (1.4).
 - `IsCoprime.mul_dvd`, `Ideal.quotientInfRingEquivPiQuotient`, `Ideal.quotientInfToPiQuotient` (2.7, 2.8).
-- `Matrix.mulVec`, `PadicComplex` (4.15, Conventions).
+- `Matrix.mulVec`, `PadicComplex` (4.15, 0.23, Conventions).
 
 ### From Tau Ceti
 
@@ -833,11 +881,6 @@ Boundaries:
 - §3.7: prisms at (v, J) with the data and the conditions listed in the Conventions above, and their consequences (each β(i) prime, eval_i(β(k)) ≠ 0 for i ≠ k, integers prime to p units of R); the statement PrismAPI, the conjunction of *fine* and *local fractions* (for every number field K, every v : K → ℂ_p and every x ∈ K with |v(x)| ≤ 1, some a, b ∈ O_K have |v(a)| = 1 and ax = b) (1.3–1.4, 3.11, 3.13, 4.15, 4.17, 5.19, 5.20).
 - §3.8: PrismAPI holds; only its clause on local fractions is used, in the primed clauses (3.11).
 
-### From TauCetiRoadmap.RestrictionSpacesOfStationsPartII
-
-- Its lattice modes (filed there as §6(a), cited as its 1.6): a lattice mode is a pair (shape, shift) with shape ∈ {0, 1, 2} (canonical, separated, ratio) and shift ∈ ℤ; only these standard pairs are used here, not its internal modes (4.16).
-- Its tensor lifts, tensor units and universal orders (filed there as §18(a), cited as its 4.18): for a number field K and a prime p, f : Gal(K/ℚ) → K is a tensor lift at p if it lies in every subring of the ring of maps Gal(K/ℚ) → K that contains, for every a ∈ K with |v(a)| ≤ 1 at every embedding v : K → ℂ_p, the constant map a and σ ↦ σ^(−1)(a); a tensor unit at p is a tensor lift with |v(f(σ))| = 1 for every σ and v; for a finite type Λ, integer matrices A, B on Λ, ℓ : Λ → α, k : Λ → ℤ and h ∈ ℕ, A, B have a universal order of exponent h for (ℓ, k) if for every commutative ring S, ideal I of S and units ξ_a of S with ξ_a − 1 ∈ I, every entry of A·diag(ξ_(ℓ(s))^(k_s))·B lies in I^h (5.20, 5.21).
-
 ## Provenance
 
 The manuscripts compare as follows with the formal library this roadmap restates. M2 §16.3 (p. 446) verifies the numerical assertions of its §16.1 (p. 436) in the Witt ring of the tilt of ℂ_p; the library works on the prisms of PressureLawsAndTaggedPacketsPartIII. None of the passages named in item 10 is a numbered statement.
@@ -850,7 +893,7 @@ The manuscripts compare as follows with the formal library this roadmap restates
 6. *Power lattices.* The p-power multiples of lattices in M2 Definition 16.9 are the power lattices P_X(a) of 4.16.
 7. *Moduli.* The code X_j^m of a cabin is the library's form of the station modulus (p − Θ^g)^(nt) with g = p^(−j)·log p (M2 16.3.1, p. 446, for the factor; M1 Definitions 3.32, p. 52, and 3.81, p. 104), as X_j = π·a − U^(e_j)·b with e_j·μ = p^(−j)·log p. The ideals (π^k, U^d) of the crates of 2.9 are its form of the rectangles A/(p^d, Θ^H) of M2 16.3.1. The node of M2 Definition 16.6 (p. 439) and M1 Definition 3.33 (p. 52), the quotient by both moduli, is the node quotient lat(c_X)/slit(X, Y) of 5.18.
 8. *Interpolation and letters.* M2 Definition 16.11(4) (p. 442) and M1 §3.4.1 (p. 50), in the paragraph after Definition 3.33 (p. 52), take simultaneous residues at the branch factors for full separation, whose form in the library is 3.11–3.12. M2 Definitions 16.9 and 16.11(4) state that branch matrices act integrally with full separation at the ramified primes, and Definition 16.9 also when the matrix takes one value on each block of the selected splitting, where 4.17(e) asks for shape ≥ 1 or inertia-coherence.
-9. *Two shifts.* M2 Definition 16.8 (p. 440) labels a component at shift j, at an unramified prime, by the branch σ with Frob_p^j∘τ = ι_v∘σ, so that changing the shift relabels the branch actions; 5.19(c) takes the relabelling a(σ) = b(Frob_v^k·σ) as a hypothesis on two inertia-coherent messages, at every prime, and realises both by one map.
+9. *Two shifts.* M2 Definition 16.8 (p. 440) names the components at an unramified prime by branches that depend on the shift: at shift j, a component whose embedding τ has Frob_p^j∘τ = ι_v∘σ belongs to σ, so passing to another shift composes this naming with a power of Frobenius; 5.19(c) takes the relabelling a(σ) = b(Frob_v^k·σ) as a hypothesis on two inertia-coherent messages, at every prime, and realises both by one map.
 10. *Lifts of units (5.20–5.21).* M2 §§16.1 and 16.3 and M1 §3.4.1 have no counterpart. The manuscripts' account is M1 §3.4.4 (p. 58), which proves the dyadic index bound that M1 Definition 3.35 (p. 54, in §3.4.2, p. 53) asks of a permutation acting on the rows of a branch. Its paragraph "Characters on the full module" (p. 59) builds for each character a unit reducing, modulo the generator of each branch, to the value of the character there, applies its powers to the rows of the corresponding component, which after summing over the characters and clearing a power of 2 maps each of the two lattices compared into itself, and expands the quotients of the character values by the unit in powers of their difference from 1, an element of the branch ideal. These are the lifted units of 5.20(e), the trims of 5.21(a), the units ξ_a ≡ 1 of 5.21(b) and the divisibility of 5.21(c); where the manuscript uses the binomial expansion with its ramp condition, the library assumes a universal order. The manuscript works at the dyadic places, for the characters of a finite group and after inverting 2; the library at every p, for tensor units, with lifted units in T.
 
 The library's files, under RL and RR, are named in the Locators of each section, and the import closure of the rebates of PressureLawsAndTaggedPacketsPartIV contains RL/Rix.lean, RL/Gap.lean, RL/Box.lean, RL/Coat.lean, RL/Axes.lean and RL/Annex.lean.
