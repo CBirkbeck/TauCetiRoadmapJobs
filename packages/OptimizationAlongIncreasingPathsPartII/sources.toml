@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "OptimizationAlongIncreasingPathsPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§3.7.3.3 and Definition 3.74 'Roots and constant relations' (p. 95); Theorem 3.75 'Optimization along increasing paths', clause (2) (p. 96); Definition 3.79 'Degree envelope' with the paragraph after it on delaying a path (p. 100); the paragraph 'Separation and the rebate' of the same construction (p. 101)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T12:44:59Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 95, 96, 100, 101). Cited by printed number and page, never by PDF-text or build/main.tex lines. M1; comparisons only, never an input of a route. Same key and file as the family's other manifests (RestrictionToSynchronizedIntervals, InternalWeakCurves)."
+cited_for = ["3", "4", "8", "11", "13", "16"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/Low: Admit (§1), Minted (§2), Turn and Spins (§3), Booth (§4), Pad and Emit (§5), Band, Lamp and Light (§6), Lit (§7), Dye and Wash (§8), Direct and Shards (§9), Cross (§10), Envelope (§11), Glaze (§12), Total (§13), Offer (§14), Sleet and Ruby (§15), Auction (§16), Gauge (§17), Advance (§18); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Low/Envelope.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Low/Envelope.lean"
+fetched_at = "2026-12-25T12:45:17Z"
+sha256 = "8b52668c6072a3aedb286ab600fc2511ea1dd207f73c637e2037fd8a549cf26a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Low/Envelope.lean; the 24 other restated files were read at the same commit through the sources service. Consulted as text, nothing built; cited by file path and declaration name, never by line. Same key as the family's other manifests."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
