@@ -1,0 +1,25 @@
+{
+  "additions": [
+    {
+      "slug": "shear-orthogonalisation",
+      "supplier": "PadicFunctionalAnalysis",
+      "layer": "Layer 1: Bounded operators and finite modules",
+      "id": "1.5",
+      "title": "Shear form of orthogonalisation"
+    },
+    {
+      "slug": "distortion-of-finite-families",
+      "supplier": "ResolutionInPositiveCharacteristicPartIV",
+      "layer": "Layer 3: p-bases of normed fields of characteristic p",
+      "id": "3.1",
+      "title": "The distortion of a finite family"
+    },
+    {
+      "slug": "perturbation-along-p-bases",
+      "supplier": "ResolutionInPositiveCharacteristicPartIV",
+      "layer": "Layer 3: p-bases of normed fields of characteristic p",
+      "id": "3.5",
+      "title": "Perturbation along a p-basis of small distortion"
+    }
+  ]
+}

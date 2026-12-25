@@ -16,4 +16,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/42226#issuecomment-8064532132"
-cited_for = ["Final targets T1-T13 (filed §§1-13)", "the named statements T14(a), T14(b) (filed §14(a), (b))"]
+cited_for = ["1.1-8.3: the file and declaration locators of every section of Layers 1-8", "9.1 and 9.2: the named statements and their status", "Exact supplier contracts, PadicFunctionalAnalysis §1.5: the shear in NA/NormedSpace/Basis.lean"]
