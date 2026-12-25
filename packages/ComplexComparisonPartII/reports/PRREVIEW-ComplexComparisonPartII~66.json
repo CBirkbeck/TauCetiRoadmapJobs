@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ComplexComparisonPartII~66",
+  "head": "9f9093ea13187134f3e43c9037169d4f5f490278",
+  "pr": 8696,
+  "folder": "ComplexComparisonPartII",
+  "date": "2026-12-25",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 168 changed lines since 15e52f0; checked the three supplier sections added (C-1.6, C0.8, C1.10): their statements and Checks with computed values, 15 source locators against Kusakabe, Forstneric-Kutzschebauch, Popescu-Pampu and Shen-Yu, the 4 supplier citations on main (ComplexKahlerGeometry 1.2, ResolutionOfSingularitiesCharacteristicZero 7.5, SchemeAndStackFoundations 2.1) and ownership against main and open pull requests; dependency check 0 problems, section check 0 findings, worker's checks all passed, Suggested.lean elaborates with sorry warnings only; findings: the properness/Hausdorff reading of C0.8 and C1.10 (non-Hausdorff resolution witness) and the unowned blow-up of a manifold along a submanifold in C0.8; the seeded sample lies in untouched text",
+  "text": "35cf55eda8b088eb",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the Layer C-1 and Layer C0 `### Dependencies` paragraphs can name the new edges only together with a record under `goals/fingerprint-changes/` classifying as `editorial` the sections whose finger",
+    "where": "goals/fingerprint-changes record classifying the Layer C-1 and C0 sections as editorial",
+    "raised": "PRREVIEW-ComplexComparisonPartII~66"
+   }
+  ]
+ }
+}
