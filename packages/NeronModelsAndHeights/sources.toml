@@ -1,0 +1,71 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NeronModelsAndHeights"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: LaurentSeries/Defs; GlobalFunctionFields/{Line, Window, Spec, Tools, Finite}; NeronModels/{Definition, Spec, Existence, Group, Identity, Volume}, NeronModels/Construction, NeronModels/ConnectedComponents/{Identity, Core}; LieAlgebras/Bundle; CoherentSheaves/Euler; Heights/SecEval; Assembly/BirchSwinnertonDyer.lean (closed terms Neron.functionBSD, NeronIdentity.functionBSD, BaseTools.functionBSD); folder lean/OAI/NumberTheory/Transcendence (MixedTate/AV/Cart, MixedTate/AV/Lie, Geo/Log/{Diff, DiffSh, Kaehler})"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/NeronModels/Spec.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/NeronModels/Spec.lean"
+fetched_at = "2026-12-25T17:31:09Z"
+sha256 = "33bc83bb26c19a48a4efad9c06443e2f3e0337238f7eea6eb1ed7f11451c3284"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by NeronModels/Spec.lean; 13 other files read at the same commit. Same key as the family's other manifests."
+cited_for = ["1", "2", "3", "4"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "theorem"
+locator = "Section 1.2 (p. 2, the data of Theorem 1.2); Section 13.2.1 (p. 64); Definition 13.6 and Lemma 13.7 with its proof (p. 65)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T17:32:10Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers; same key as the family's other manifests"
+cited_for = ["2", "3", "4"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project"
+year = 2026
+locator_scheme = "tag"
+locator = "Morphisms, Lemma 29.35.12 (02G1); Groupoids, Lemma 39.6.3 (047I)"
+url = "https://stacks.math.columbia.edu/tag/02G1"
+fetched_from = "https://stacks.math.columbia.edu/download/morphisms.pdf#nameddest=02G1"
+fetched_at = "2026-12-25T17:35:14Z"
+sha256 = "c8eac564398d19a797446fdbda7efa4a52fb9707cb04ac0c237e30e952b859eb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Online version, chapter PDFs read 2026-12-25 (Morphisms; Groupoids at nameddest 047I); cited by tag"
+additional_fetched_from = ["https://stacks.math.columbia.edu/download/groupoids.pdf#nameddest=047I"]
+additional_sha256 = ["6b82877e67bc773db6582fe2d973ea9e6276684ba26eb6c8630896a9d8eb6eb5"]
+cited_for = ["4"]
+
+[[source]]
+id = "BLR90"
+authors = "Siegfried Bosch, Werner Lütkebohmert, Michel Raynaud"
+title = "Néron Models"
+year = 1990
+doi = "10.1007/978-3-642-51438-8"
+locator_scheme = "section"
+locator = "Section 6.4, Theorem 1 (quasi-projectivity); Section 7.2, Theorem 1 (base change)"
+url = "https://doi.org/10.1007/978-3-642-51438-8"
+licence_class = "none"
+status = "uncertified"
+venue = "Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 21, Springer"
+version_note = "paywalled; cited by its locator without the text; locators to be confirmed by the design (the text was not read)"
+cited_for = ["2"]
