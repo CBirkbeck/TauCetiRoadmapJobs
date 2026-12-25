@@ -61,6 +61,7 @@ The characteristic enters only in Layers 2 and 4, in 3.2–3.3, and in 5.2 and 5
   - "Given (AC)": the route is complete given the named statement of 4.2.
 - **Where the characteristic and perfectness enter.**
   - *Assumed.* Perfectness of k and a prime `ringChar k` are hypotheses of 2.2(i), 2.3, 3.2, 4.1, 4.2, 4.3(iii), 4.4 and 5.4. A prime characteristic p of K is assumed in 2.1, 2.4, 3.3 and 5.2, with p = char k in 5.2. Layer 1, 3.1, 3.4–3.6, 4.3(i)–(ii), 5.1 and 5.3 assume nothing on the characteristic.
+  - *In the Checks and Examples.* Wherever a Check or an Example takes a p-basis or a Cartier frame, k is perfect of characteristic p unless it says otherwise. On the line this is needed: (t) is a p-basis of k(t) exactly when k is perfect, since [k(t) : k(t)^p] = p·[k : k^p].
   - *Used.*
     - Cartier coefficients exist only in characteristic p (2.1).
     - A frame has n elements because, over the perfect k, a p-basis of K is a separating transcendence basis (DerivedDeRhamCohomology §0.28, a section this roadmap adds).
@@ -222,7 +223,7 @@ So α_R∘v is a coarsening of a log valuation v that forgets O(R), and β_R∘v
 
 *API.*
 - β_R(q·R) = q·R for q ∈ ℝ, and α_R(R) = 0.
-- O(R) ⊇ o(R) are convex subgroups of 𝕍. The coarsenings α_R∘v and β_R∘v are, up to the chosen splittings, the coarsenings by these convex subgroups of LocalFieldsRamificationPartII §§5.1–5.2, with which they are compared. The splittings are this section's choice.
+- O(R) ⊇ o(R) are convex subgroups of 𝕍. For every ordered field, ValuationsOfOrderedFields §2.3(b) identifies them with the closed and open balls of the natural valuation at the Archimedean class of R, and, for a field containing ℝ as an ordered subfield, with the same Mathlib submodules; this section is compared with it. The coarsenings α_R∘v and β_R∘v are, up to the chosen splittings, the coarsenings by these convex subgroups of LocalFieldsRamificationPartII §§5.1–5.2, with which they are compared. The splittings are this section's choice.
 
 Route:
 
@@ -384,7 +385,7 @@ Route:
   - (t²) is a p-basis of k(t), since 3 ∤ 2.
   - C_0(t³) = t ∉ A, so 1 is not a denominator.
   - t² is one. C_e(t^m) = t^j when m = 3j + 2e, and t²·t^j ∈ A for every j ≥ 0.
-- *Transcendence degree zero.* If n = 0 and A is finitely generated with fraction field K, then A = K, since a domain finite over k is a field. The empty family is a p-basis of the perfect field K, and (∅, 1) is a Cartier frame, orthogonal for every v.
+- *Transcendence degree zero.* Let k be perfect. If n = 0 and A is finitely generated with fraction field K, then A = K, since a domain finite over k is a field. K is finite over the perfect k, hence perfect, so the empty family is a p-basis of K, and (∅, 1) is a Cartier frame, orthogonal for every v. Perfectness is needed: over k = 𝔽_p(s), A = K = k has no Cartier frame, since [K : K^p] = p and a frame has n = 0 elements.
 
 *Status:* definitions T1; (i) T1.
 
@@ -912,7 +913,7 @@ Route (outline, along OAI26lib):
 **Checks.**
 
 - *The trivial orbit.* For ι = ∅, μ = m, and the conclusion is the hypothesis.
-- *n = 0.* Every frame is (∅, d). The frame (∅, 1) is adapted to every pair, as m(1) = g(1) = 0.
+- *n = 0, k perfect.* Every frame is (∅, d). A is algebraic over the perfect k, hence a perfect field, and so is K. So the empty family is a p-basis of K, 1 is a denominator, and the frame (∅, 1) is adapted to every pair, as m(1) = g(1) = 0. Perfectness of K alone is not enough: for k = A = 𝔽_p(s) inside its perfect closure K, a denominator d ∈ A needs d·s^(1/p) ∈ k, so d = 0, and A has no frame.
 
 *Status:* T2 (the conjugated derivations and the expansion of the determinant, S/CartierFrame/OrbitTransfer.lean, taken by statement).
 
@@ -1031,12 +1032,13 @@ Elsewhere:
 - *The expansion lemmas* of the library's Cartier frames and the Cartier filtration belong to ResolutionInPositiveCharacteristicPartV (its §3.1 for the filtration). The route of 4.1(i) takes the stable subspace it needs, for a p-basis that need not lie in A, by statement from OAI26lib, and compares it with ResolutionInPositiveCharacteristicPartV §3.1(c).
 - *The finite-test corollaries* of LV/AbhyankarExtension.lean that no step here uses are not planned.
 - *p-bases of fields* belong to DerivedDeRhamCohomology §0.23 and Tau Ceti. *Jacobians, Hasse–Schmidt lifts and transcendence bases* belong to the section DerivedDeRhamCohomology §0.28 that this roadmap adds (Exact supplier contracts, below).
-- *The graded ring of a valuation and Gauss valuations* belong to the section that this roadmap adds at the end of LocalFieldsRamificationPartII Layer 5 (Exact supplier contracts, below). *The Abhyankar inequality* is LocalFieldsRamificationPartII §5.3.
+- *The graded ring of a valuation and Gauss valuations with a weight* belong to the section that this roadmap adds at the end of LocalFieldsRamificationPartII Layer 5 (Exact supplier contracts, below). *The Gauss valuation of weight 1*, with its value group and its residue field, is ClassicalAdicEtaleCohomology §5.3, which that section cites for t = 1. *The Abhyankar inequality* is LocalFieldsRamificationPartII §5.3.
 - *Function fields without transcendence defect* belong to DefectOfValuedFields §8.1. *Valuation p-bases of function fields* belong to the section DefectOfValuedFields §8.5 that this roadmap adds (Exact supplier contracts, below).
 - *Hasse–Schmidt derivations* belong to JetSchemesAndArcSpaces §0.2.
 - *Hyperreals, Archimedean classes, standard parts and the Hahn embedding* are Mathlib's.
 - *Compared, not used:*
   - coarsenings by convex subgroups (LocalFieldsRamificationPartII §§5.1–5.2), in 1.4;
+  - the balls O(R) ⊇ o(R) of an ordered field as balls of its natural valuation (ValuationsOfOrderedFields §2.3(b)), in 1.4;
   - ℵ₁-saturation and divisible ordered abelian groups (SaturationAndQuantifierElimination §§0.4, 3.2), a second route to the embedding behind 1.3;
   - compactness of valuation spectra (AdicSpaces §1.2), in 1.6;
   - valuation bases (DefectOfValuedFields §0.3) and valuation p-bases in height one (PadicDifferentialEquationsAndRigidCohomology §RD.0.48), in 2.1;
@@ -1047,7 +1049,7 @@ Elsewhere:
 ### From Mathlib
 
 - *The value field.* `Hyperreal`, `Hyperreal.epsilon`, `Hyperreal.archimedeanClassMk_epsilon_pos`, `Filter.hyperfilter`, `Ultrafilter`.
-- *Archimedean classes.* `FiniteArchimedeanClass.closedBall`, `FiniteArchimedeanClass.ball`, `ArchimedeanClass.stdPart`, `FiniteArchimedeanClass`, `hahnEmbedding_isOrderedAddMonoid`, `Submodule.exists_isCompl`.
+- *Archimedean classes.* `FiniteArchimedeanClass.closedBall`, `FiniteArchimedeanClass.ball`, `ArchimedeanClass.stdPart`, `FiniteArchimedeanClass`, `Submodule.exists_isCompl`.
 - *Valuations.* `Valuation`, `ValuationSubring`, `ValuationSubring.valuation`.
 - *Fields and algebras.* `PerfectField`, `Algebra.trdeg`, `AlgebraicIndependent`, `IsTranscendenceBasis`, `Algebra.FiniteType`, `Algebra.FiniteType.isNoetherianRing`, `Algebra.EssFiniteType`, `IsFractionRing`, `IsNoetherianRing`, `TensorProduct`.
 - *Series and derivations.* `PowerSeries`, `Derivation`, `Matrix.det`.
@@ -1075,7 +1077,7 @@ Elsewhere:
   - (b) If sym(x_1), …, sym(x_r) are algebraically independent over k, so are x_1, …, x_r. Hence trdeg_k gr_v B ≤ trdeg_k B, in ℕ ∪ {∞}.
   - (c) For a field K over k, trdeg_k gr_v K = rr(Γ_v) + trdeg_k κ_v, where Γ_v is the value group, written additively for its rational rank, and κ_v the residue field. So equality in (b) for a field of finite transcendence degree is the equality case of the Abhyankar inequality §5.3 over the trivially valued k.
   - (d) For a field K over k and an order-preserving homomorphism φ : Γ₀ → Δ₀ of groups with zero (so that φ∘v is the valuation `Valuation.map` of v along φ), trdeg_k gr_v K ≤ trdeg_k gr_{φ∘v} K. If φ is injective on the value group of v, the two graded rings are isomorphic up to regrading.
-  - (e) *Gauss valuations in one variable.* For a valuation u of a field K with values in Γ₀ and t ∈ Γ₀^×, u_t(Σ_j a_j·X^j) = max_j u(a_j)·t^j is a valuation of K[X], and of K(X). Its value group is generated by Γ_u and t, and its residue field is κ_u(X̄) when t = 1. This (e) needs no field k.
+  - (e) *Gauss valuations with a weight.* For a valuation u of a field K with values in Γ₀ and t ∈ Γ₀^×, u_t(Σ_j a_j·X^j) = max_j u(a_j)·t^j is a valuation of K[X], and of K(X). Its value group is generated by Γ_u and t. For t = 1, u_1 is the Gauss valuation of ClassicalAdicEtaleCohomology §5.3 for the valuation ring {u ≤ 1} of K, read through the identification of the value group of u with that of its valuation ring; that section states its multiplicativity, its value group Γ_u and its residue field κ_u(X̄). What this clause adds is the weight t. This (e) needs no field k.
 
   Routes:
 
@@ -1083,14 +1085,14 @@ Elsewhere:
   - *(b)* In a relation P(x) = 0, the monomials of largest value have symbols whose sum vanishes, which contradicts independence.
   - *(c)* Choose elements x_i whose values are rationally independent and form a maximal such family, and units y_j whose residues form a transcendence basis of κ_v over k. Their symbols are algebraically independent, since independence of values separates the degrees and the part of degree 1 is κ_v. Every nonzero homogeneous element z of gr_v K has some power z^m of degree in the span of the degrees of the x_i, so z^m is a monomial in their symbols times an element of κ_v, which is algebraic over the residues of the y_j.
   - *(d)* v is the composite of its coarsening φ∘v with the valuation v̄ induced by v on the residue field of φ∘v (§5.1), whose value group is the kernel of φ on Γ_v and whose residue field is κ_v. By (c), trdeg gr_v K = rr(Γ_v) + trdeg κ_v and trdeg gr_{φ∘v} K = rr(φ(Γ_v)) + trdeg κ_{φ∘v}. Moreover rr(Γ_v) = rr(φ(Γ_v)) + rr(ker φ ∩ Γ_v), and §5.3 for v̄ over k gives rr(ker φ ∩ Γ_v) + trdeg κ_v ≤ trdeg κ_{φ∘v}. For φ injective on Γ_v the filtrations coincide.
-  - *(e)* The Gauss argument: the product of the terms of largest weighted value with largest index in f and in g is the term of largest weighted value with largest index in fg.
+  - *(e)* For t = u(c) in the value group of u, u_t(f(X)) = u_1(f(cX)), so u_t is the Gauss valuation of ClassicalAdicEtaleCohomology §5.3 composed with the K-automorphism X ↦ cX of K(X). For every t, the Gauss argument with weights applies: the product of the terms of largest weighted value with largest index in f and in g is the term of largest weighted value with largest index in fg. The values of nonzero polynomials are the products u(a)·t^j, which gives the value group.
 
   **Checks.**
 
   - For K = k(t) and the t-adic valuation v, gr_v K = k[τ, τ⁻¹] with τ = sym(t) of degree v(t) < 1, and 1 = 1 + 0 (rational rank 1, residue transcendence degree 0).
   - Let φ ∈ k[[t]] be transcendental over k(t), and let v on k(s, t) be the t-adic valuation of f(φ, t). Then trdeg gr_v = 1 < 2, and the inequality (b) is strict.
   - The lexicographic valuation of k(s, t) of rank two and its rank-one coarsening both have trdeg gr = 2. The coarsening has value group ℤ and residue field k(t).
-  - For u trivial on K = k and t = 1, u_1 on k(X) is trivial, with residue field k(X) and trivial value group, so trdeg gr = 1.
+  - For u trivial on K = k and t = γ < 1, u_γ(Σ_j a_j·X^j) = γ^(j₀), where j₀ is the least j with a_j ≠ 0. So u_γ is the X-adic valuation of k(X), with valuation ring k[X]_(X), value group γ^ℤ (generated by Γ_u = {1} and γ) and residue field k, and trdeg gr = 1 = 1 + 0, as (c) says. The same u at t = 1 gives the trivial valuation of k(X), whose ring is k(X): the weight changes the valuation and is not a rescaling of the values.
 
   Used in 1.2, 3.5, 3.6 and 4.1. OAI26lib: LV/AssociatedGraded.lean (AssociatedGraded, initialForm, principalSymbol); LV/Abhyankar.lean (enatTrdeg_graded_le, enatTrdeg_graded_le_map, enatTrdeg_graded_map).
 
@@ -1115,7 +1117,7 @@ Elsewhere:
 
   **Checks.**
 
-  - On k(t): (t + t^p) is a p-basis, with J = 1. (t^p) is not one, with J = 0.
+  - On k(t), for k perfect: (t + t^p) is a p-basis, with J = 1. (t^p) is not one, with J = 0.
   - On k(t), the lift of (b) is the Taylor shift f(t) ↦ f(t + T). In characteristic p it sends t^p to t^p + T^p, as τ(a^p) = τ(a)^p requires.
   - Perfectness is needed in (c). Over k = 𝔽_p(s), K = 𝔽_p(s^{1/p}) has the p-basis {s^{1/p}} and transcendence degree 0 over k.
 
