@@ -25,8 +25,8 @@ The headline theorems of the roadmap are:
   ResolutionInPositiveCharacteristicPartIII).
 
 The potent-arc theorem is stated below as `exists_isPotentArc_of_residue_rank_lt`, with the
-predicate `IsPotentArc` of potent arcs (ResolutionInPositiveCharacteristicPartIV §6.1), restated
-here because that roadmap has no module at the pins. The other three are not statable at the pins:
+predicate `IsPotentArc` of potent arcs, whose definition is that of
+ResolutionInPositiveCharacteristicPartIV §6.1. The other three are not statable at the pins:
 
 * *Defect fields are empty* needs defect fields (ResolutionInPositiveCharacteristicPartIV §7.1),
   which bundle a metric ultrapower `F ⊆ Ω` along a nonprincipal ultrafilter on `ℕ` (the quotient of

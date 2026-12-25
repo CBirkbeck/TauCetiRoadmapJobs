@@ -1,9 +1,11 @@
 ### 4.3 Krasner's lemma in closed-subfield form
 
-Let `F` be a field with an absolute value `|·|` (a normed field, archimedean or not, the trivial
-absolute value allowed), `B` a field with a ring map `B → F`, and `x ∈ F` algebraic and separable over
-`B`. Prove: there is `ε > 0` such that every closed subfield `S` of `F` that contains the image of `B`
-and some `y` with `|y − x| < ε` contains `x`. One `ε` serves for every such `S`. Route: let `P` be the
+Let `F` be a normed field (Mathlib `NormedField`: a field with an absolute value `|·|`, archimedean
+or not, the trivial absolute value allowed), with the topology of its norm, `B` a field with a ring
+map `B → F`, and `x ∈ F` algebraic and separable over `B`. Prove: there is `ε > 0` such that every
+closed subfield `S` of `F` that contains the image of `B` and some `y` with `|y − x| < ε` contains
+`x`. One `ε` serves for every such `S`. In particular this holds for every nontrivially normed field
+`F` (Mathlib `NontriviallyNormedField`). Route: let `P` be the
 minimal polynomial of `x` over `B` and `b, c ∈ B[X]` with `b·P′ + c·P = 1` (`P` is separable). The
 Newton map `N(w) = w − b(w)·P(w)` has coefficients in the image of `B`, fixes `x`, and its derivative
 `1 − b′·P − b·P′` vanishes at `x`, so `N(x + h) − x = h²·Q(h)` for a polynomial `Q` over `F`, and
@@ -21,7 +23,8 @@ the form here asks nothing of `B`, of completeness or of the kind of absolute va
 for all `S`. Mathlib's Krasner lemma (`IsKrasner`, with the instance `IsKrasner.of_completeSpace`)
 asks a complete, nontrivially normed, ultrametric base and bounds the distance by the other conjugates.
 
-*Needs:* Mathlib `IsSeparable`, `minpoly`, `Polynomial.Separable`, `IsClosed`.
+*Needs:* Mathlib `NormedField`, `NontriviallyNormedField`, `IsSeparable`, `minpoly`,
+`Polynomial.Separable`, `IsClosed`.
 
 **Checks.**
 - Closedness is needed. For `B = ℚ`, `F = ℚ_7` and `x = √2 ∈ ℚ_7` (`3² ≡ 2` modulo `7`), the subfield

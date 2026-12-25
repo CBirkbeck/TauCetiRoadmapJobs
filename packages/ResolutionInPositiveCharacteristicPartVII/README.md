@@ -56,7 +56,8 @@ full residue rank. Layer 5 builds a shift with nontrivial reduction and rigid co
 one coordinate, and proves that defect fields are empty. Layer 6 proves the potent-arc theorem,
 builds dense families of orthogonal monomials and proves that function fields with small graded
 transcendence degree have potent extensions. Layer 7 turns potent extensions into motions passing
-finite tests and proves Abhyankar equality from the coarsening. Layer 8 records what the three
+finite tests and proves Abhyankar equality from the coarsening, with a rescaling of formal motions
+into a finitely generated algebra. Layer 8 records what the three
 proofs close in the family.
 
 ## Conventions
@@ -423,12 +424,12 @@ ResolutionInPositiveCharacteristicPartIV 7.1.
 
 **Checks.**
 
-- *The chain is decreasing.* For the coordinate bases `(t; Ω)` and `(t; F)` of a defect field
-  (ResolutionInPositiveCharacteristicPartIV §7.1, Checks, and the definition of `F`), the
+- *The chain is decreasing.* For `Z` complete and the coordinate bases `(t; Ω)` and `(t; F)` of a
+  defect field (ResolutionInPositiveCharacteristicPartIV §7.1, Checks, and the definition of `F`), the
   intersection `F` is again one, as (a) says for the chain `Ω ⊇ F ⊇ F ⊇ ⋯`.
-- *Finiteness is needed in (b).* `Ω` has full residue rank: it is spherically complete with all
-  radii and p-basis `t`, so `κ_Ω` has p-rank `n` (ResolutionInPositiveCharacteristicPartIV §3.2(b)).
-  `F ⊆ Ω` does not, `F̂ = F` and `κ_F` having fewer than `n` p-independent elements by the clause
+- *Finiteness is needed in (b).* For `Z` complete, as in (b), `Ω` has full residue rank: it is
+  spherically complete with all radii and p-basis `t`, so `κ_Ω` has p-rank `n`
+  (ResolutionInPositiveCharacteristicPartIV §3.2(b)). `F ⊆ Ω` does not, `F̂ = F` and `κ_F` having fewer than `n` p-independent elements by the clause
   (defect); consistently, `Ω` is not finite over `F`.
 
 *Status:* (a)–(c) T1 with the section added to DerivedDeRhamCohomology.
@@ -448,7 +449,7 @@ Route: `H` is normalised by `Gal(M/D)`, so `G = H·Gal(M/D)` is a finite group o
 `τ : D → Z` extends to `M`, and as `M/C` is normal the extension is an element `hγ` of `G`,
 `h ∈ H`, `γ ∈ Gal(M/D)`, whose restriction to `D` is that of `h`.
 
-*Needs:* Mathlib `FixedPoints.finrank_eq_card`, `IsGalois.fixedField_fixingSubgroup`,
+*Needs:* 1.3; Mathlib `FixedPoints.finrank_eq_card`, `IsGalois.fixedField_fixingSubgroup`,
 `IsAlgClosed.lift`.
 
 **Checks.**
@@ -482,7 +483,7 @@ Route (outline, along OAI26lib, written out):
 This is the trace device of PadicDifferentialEquationsAndRigidCohomology §RD.0.51 (the
 characteristic-`p` approximation of an algebraic element by traces), which is compared with it.
 
-*Needs:* Mathlib `trace_eq_sum_embeddings`, `Algebra.IsSeparable`.
+*Needs:* 1.3; Mathlib `trace_eq_sum_embeddings`, `Algebra.IsSeparable`.
 
 **Checks.**
 
@@ -510,7 +511,8 @@ and a diagonal of a sequence of fixed elements is fixed for `Φ`-most indices. C
 conditions hold together because `Φ` is closed under countable intersections
 (ResolutionInPositiveCharacteristicPartIV §6.3(a)).
 
-*Needs:* ResolutionInPositiveCharacteristicPartIV 3.1; ResolutionInPositiveCharacteristicPartIV 6.3.
+*Needs:* 1.3; ResolutionInPositiveCharacteristicPartIV 3.1;
+ResolutionInPositiveCharacteristicPartIV 6.3.
 
 **Checks.**
 
@@ -576,7 +578,7 @@ Route:
    and, by hypothesis, not rigid. Finite separability and reflection of closeness are transitive in
    towers.
 
-*Needs:* 2.5.
+*Needs:* 1.3, 2.5; ResolutionInPositiveCharacteristicPartIV 7.1.
 
 **Checks.**
 
@@ -646,10 +648,11 @@ which is not close, so that the extension does not reflect closeness (2.3).
 family, the section this roadmap adds at the end of that layer; p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds there), DefectOfValuedFields §§1.1 and 4.1,
 ResolutionInPositiveCharacteristicPartIV 6.3 and ResolutionInPositiveCharacteristicPartIV 7.1. 2.2
-uses Mathlib's Galois theory. 2.3 uses Mathlib's traces. 2.4 uses
+uses 1.3 and Mathlib's Galois theory. 2.3 uses 1.3 and Mathlib's traces. 2.4 uses 1.3,
 ResolutionInPositiveCharacteristicPartIV 3.1 and ResolutionInPositiveCharacteristicPartIV 6.3. 2.5
 uses 1.2–1.4, 2.1–2.4, ResolutionInPositiveCharacteristicPartIV 1.2 and
-ResolutionInPositiveCharacteristicPartIV 7.1. 2.6 uses 2.5. 2.7 uses
+ResolutionInPositiveCharacteristicPartIV 7.1. 2.6 uses 1.3, 2.5 and
+ResolutionInPositiveCharacteristicPartIV 7.1. 2.7 uses
 ResolutionInPositiveCharacteristicPartIV 6.3 and Tau Ceti's orthogonal bases over spherically
 complete fields.
 
@@ -795,9 +798,9 @@ Route (outline, along OAI26lib):
 4. The scalar `A(a) − S(a)` reduces, after `T ↦ P(T)`, to `T`, which forces the cover's degree to be
    at least `|H|`.
 
-*Needs:* 3.2; ResolutionInPositiveCharacteristicPartIV 5.1;
-ResolutionInPositiveCharacteristicPartIV 8.3; ResolutionInPositiveCharacteristicPartVI 7.1;
-ResolutionInPositiveCharacteristicPartVI 10.4.
+*Needs:* 1.2, 1.3, 3.2; ResolutionInPositiveCharacteristicPartIV 5.1;
+ResolutionInPositiveCharacteristicPartIV 7.1; ResolutionInPositiveCharacteristicPartIV 8.3;
+ResolutionInPositiveCharacteristicPartVI 7.1; ResolutionInPositiveCharacteristicPartVI 10.4.
 
 **Checks.**
 
@@ -817,9 +820,9 @@ the averaging of the trivial group (3.2).
 and Vandermonde determinants. 3.2 uses 1.2, 1.3, ResolutionInPositiveCharacteristicPartIV 2.1,
 ResolutionInPositiveCharacteristicPartIV 2.2 and ResolutionInPositiveCharacteristicPartIV 7.1,
 AdditivePolynomialsAndWoundUnipotentGroups §2.3 and Tau Ceti's additive polynomials of subgroups.
-3.3 uses 3.2, ResolutionInPositiveCharacteristicPartIV 5.1 and
-ResolutionInPositiveCharacteristicPartIV 8.3, ResolutionInPositiveCharacteristicPartVI 7.1 and
-ResolutionInPositiveCharacteristicPartVI 10.4.
+3.3 uses 1.2, 1.3, 3.2, ResolutionInPositiveCharacteristicPartIV 5.1,
+ResolutionInPositiveCharacteristicPartIV 7.1 and ResolutionInPositiveCharacteristicPartIV 8.3,
+ResolutionInPositiveCharacteristicPartVI 7.1 and ResolutionInPositiveCharacteristicPartVI 10.4.
 
 ## Layer 4: Frobenius chains, oscillation and full residue rank
 
@@ -1071,8 +1074,9 @@ Route:
 *Needs:* 1.2, 1.3; DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer);
 ResolutionInPositiveCharacteristicPartIV 2.2; ResolutionInPositiveCharacteristicPartIV 3.6;
-ResolutionInPositiveCharacteristicPartIV 8.3; ResolutionInPositiveCharacteristicPartVI 8.4;
-ResolutionInPositiveCharacteristicPartVI 10.3; ResolutionInPositiveCharacteristicPartVI 10.4.
+ResolutionInPositiveCharacteristicPartIV 7.1; ResolutionInPositiveCharacteristicPartIV 8.3;
+ResolutionInPositiveCharacteristicPartVI 8.4; ResolutionInPositiveCharacteristicPartVI 10.3;
+ResolutionInPositiveCharacteristicPartVI 10.4.
 
 **Checks.**
 
@@ -1082,8 +1086,8 @@ ResolutionInPositiveCharacteristicPartVI 10.3; ResolutionInPositiveCharacteristi
   `τ(1/s) = Σ_m (−1)^m s^(−1−m) T^m` has coefficients of norm `1`, so `τ` is not Tate, and
   `|τ_1(s)| = 1 = |s|`, so `dist(τ, C) = 1`. Both alternatives of (i) fail, as (i) allows.
 - *Trivial reduction is what rigidity excludes.* By ResolutionInPositiveCharacteristicPartIV §2.2,
-  `dist(τ, C) < 1` would give trivial reduction; (ii) produces a shift of `X_0` by a unit multiple of
-  `T` whose reduction moves some integral element.
+  `dist(τ, C) < 1` would give trivial reduction; (ii) produces a shift of `X_0` by a nonzero multiple
+  `c·T`, `c ∈ k`, whose reduction moves some integral element.
 
 *Status:* T2 (given Part VI).
 
@@ -1129,7 +1133,8 @@ Route (outline, along OAI26lib):
 
 *Needs:* 1.2, 1.3, 2.1, 2.5, 2.6, 2.7, 3.1, 3.3; ResolutionInPositiveCharacteristicPartIV 3.1;
 ResolutionInPositiveCharacteristicPartIV 3.2; ResolutionInPositiveCharacteristicPartIV 5.5;
-ResolutionInPositiveCharacteristicPartIV 6.3; ResolutionInPositiveCharacteristicPartIV 8.3;
+ResolutionInPositiveCharacteristicPartIV 6.3; ResolutionInPositiveCharacteristicPartIV 7.1;
+ResolutionInPositiveCharacteristicPartIV 8.3;
 ResolutionInPositiveCharacteristicPartVI 4.3; ResolutionInPositiveCharacteristicPartVI 10.3.
 
 **Checks.**
@@ -1206,7 +1211,7 @@ Route (along OAI26lib, written out):
    rigid for `k[X]`: for `m = 0` by 4.4(iii), and from `m + 1` to `m` by 5.3. For `m = n`, `(t; Ω)` is
    a contradiction.
 
-*Needs:* 4.4, 5.3; ResolutionInPositiveCharacteristicPartIV 3.2;
+*Needs:* 1.3, 4.4, 5.3; ResolutionInPositiveCharacteristicPartIV 3.2;
 ResolutionInPositiveCharacteristicPartIV 3.3; ResolutionInPositiveCharacteristicPartIV 3.5;
 ResolutionInPositiveCharacteristicPartIV 6.2; ResolutionInPositiveCharacteristicPartIV 7.1;
 ResolutionInPositiveCharacteristicPartIV 9.1.
@@ -1234,16 +1239,18 @@ coordinate basis `(t; Ω)` of a defect field, admissible and rigid (5.4).
 
 5.1 uses 1.2, 1.3, DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer),
-ResolutionInPositiveCharacteristicPartIV 2.2, ResolutionInPositiveCharacteristicPartIV 3.6 and
-ResolutionInPositiveCharacteristicPartIV 8.3, and ResolutionInPositiveCharacteristicPartVI 8.4,
+ResolutionInPositiveCharacteristicPartIV 2.2, ResolutionInPositiveCharacteristicPartIV 3.6,
+ResolutionInPositiveCharacteristicPartIV 7.1 and ResolutionInPositiveCharacteristicPartIV 8.3, and
+ResolutionInPositiveCharacteristicPartVI 8.4,
 ResolutionInPositiveCharacteristicPartVI 10.3 and ResolutionInPositiveCharacteristicPartVI 10.4. 5.2
 uses 1.2, 1.3, 2.1, 2.5, 2.6, 2.7, 3.1, 3.3, ResolutionInPositiveCharacteristicPartIV 3.1,
 ResolutionInPositiveCharacteristicPartIV 3.2, ResolutionInPositiveCharacteristicPartIV 5.5,
-ResolutionInPositiveCharacteristicPartIV 6.3 and ResolutionInPositiveCharacteristicPartIV 8.3,
-ResolutionInPositiveCharacteristicPartVI 4.3 and ResolutionInPositiveCharacteristicPartVI 10.3. 5.3
+ResolutionInPositiveCharacteristicPartIV 6.3, ResolutionInPositiveCharacteristicPartIV 7.1 and
+ResolutionInPositiveCharacteristicPartIV 8.3, ResolutionInPositiveCharacteristicPartVI 4.3 and
+ResolutionInPositiveCharacteristicPartVI 10.3. 5.3
 uses 1.2, 1.3, 2.1, 2.7, 4.1–4.4, 5.1, 5.2, ResolutionInPositiveCharacteristicPartIV 3.2,
 ResolutionInPositiveCharacteristicPartIV 3.5, ResolutionInPositiveCharacteristicPartIV 6.3 and
-ResolutionInPositiveCharacteristicPartIV 7.1. 5.4 uses 4.4, 5.3,
+ResolutionInPositiveCharacteristicPartIV 7.1. 5.4 uses 1.3, 4.4, 5.3,
 ResolutionInPositiveCharacteristicPartIV 3.2, ResolutionInPositiveCharacteristicPartIV 3.3,
 ResolutionInPositiveCharacteristicPartIV 3.5, ResolutionInPositiveCharacteristicPartIV 6.2,
 ResolutionInPositiveCharacteristicPartIV 7.1 and ResolutionInPositiveCharacteristicPartIV 9.1.
@@ -1362,9 +1369,9 @@ ResolutionInPositiveCharacteristicPartII adds at the end of that layer); Mathlib
   `F`: specialisation of polynomial norms at the polynomial `X` and the point `τ(1/2, 0)` would give
   elements of `K` with norm arbitrarily close to `e^(1/2) ≈ 1.649`, which lies at distance more than
   `0.35` from `2^ℤ ∪ {0}`.
-- *The variable is transcendental over `K` with residue transcendental over `κ_K`:* by
-  orthogonality `|Σ_j a_j z^j| = max_j |a_j|` for `a ∈ K^m`, the Gauss norm of
-  RestrictedPowerSeries §1.1 in one variable.
+- *For ultrametric `F`, the variable is transcendental over `K` with residue transcendental over
+  `κ_K`:* by orthogonality and the ultrametric inequality (6.2(a)), `|Σ_j a_j z^j| = max_j |a_j|` for
+  `a ∈ K^m`, the Gauss norm of RestrictedPowerSeries §1.1 in one variable.
 
 *Status:* the definition in source form; (i) T2; (a), a comparison, T1.
 
@@ -1401,9 +1408,13 @@ Route (outline, along OAI26lib):
      §4.3, the section this roadmap adds) `α ∈ S`, so `z ∈ S`, and `S` contains `K` and every
      monomial: `S = F`. So `y` p-spans `F`, and is a p-basis.
 3. *(iv)* Every residue class of `F` is a quotient of polynomials in the residue of `z` and the
-   residues of the rescaled elements `a·τ(−d, 0)`, `a ∈ K` with `|a| = e^d`. So `κ_F` is generated
-   by the image of `gr(K)[X]`, of transcendence degree less than `n + 1` over `k`, and p-independent
-   elements over a perfect field are algebraically independent (clause (a) of *p-bases of rings*).
+   residues of the rescaled elements `a·τ(−d, 0)`, `a ∈ K` with `|a| = e^d`; that residue depends
+   only on the initial form of `a` in the piece of degree `d` of `gr(K)` (clause (a) of *graded rings
+   of valuations*, the section ResolutionInPositiveCharacteristicPartII adds at the end of
+   LocalFieldsRamificationPartII Layer 5), and these maps of the pieces are additive and
+   multiplicative. So `κ_F` is generated by the image of `gr(K)[X]`, of transcendence degree less
+   than `n + 1` over `k`, and p-independent elements over a perfect field are algebraically
+   independent (clause (a) of *p-bases of rings*).
 4. *(v)* The arc moves `z` by less than `1`: a reduction of `a(z)/z` with a nonconstant term would
    not be a unit of the Tate algebra. If the restriction had displacement at most `c < 1` on `K`, then
    with `d` the larger of `c` and the displacement at `z`, two contractive maps out of `F` that are
@@ -1412,7 +1423,9 @@ Route (outline, along OAI26lib):
 
 *Needs:* 6.2; ResolutionInPositiveCharacteristicPartIII 1.2;
 ResolutionInPositiveCharacteristicPartIV 3.1; ResolutionInPositiveCharacteristicPartIV 6.1;
-MetricUltraproductsOfNormedRings §6.4; DerivedDeRhamCohomology Layer 0 (p-bases of rings, the
+MetricUltraproductsOfNormedRings §6.4; LocalFieldsRamificationPartII Layer 5 (graded rings of
+valuations, the section ResolutionInPositiveCharacteristicPartII adds at the end of that layer);
+DerivedDeRhamCohomology Layer 0 (p-bases of rings, the
 section ResolutionInPositiveCharacteristicPartII adds at the end of that layer);
 DefectOfValuedFields Layer 4 (Krasner's lemma in closed-subfield form, the section this roadmap adds
 at the end of that layer); Mathlib `Field.exists_primitive_element`.
@@ -1466,10 +1479,12 @@ that layer); Mathlib `Algebra.EssFiniteType`.
 
 **Checks.**
 
-- *Finite distortion is a real hypothesis.* `K = 𝔽_p(t, s)` with `s ∈ 𝔽_p⟦t⟧` transcendental and the
-  `t`-adic norm has graded ring `𝔽_p[τ, τ⁻¹]` of transcendence degree `1 < 2`, but its p-basis
-  `(t, s)` has infinite distortion (ResolutionInPositiveCharacteristicPartIV §3.1, Checks), and its
-  value group `2^ℤ` is not dense, as step 1 would require.
+- *The distortion hypothesis cannot be met by `𝔽_p(t, s)`.* `K = 𝔽_p(t, s)` with `s ∈ 𝔽_p⟦t⟧`
+  transcendental and the `t`-adic norm has graded ring `𝔽_p[τ, τ⁻¹]` of transcendence degree
+  `1 < 2`, but its p-basis `(t, s)` has infinite distortion
+  (ResolutionInPositiveCharacteristicPartIV §3.1, Checks), and so has every p-basis of `K`: step 1,
+  for a p-basis of finite distortion, would make the norm dense, and the value group `2^ℤ` is not.
+  The statement says nothing of this `K`.
 - *`n = 0`.* A transcendence degree less than `0` is impossible, so nothing is claimed.
 
 *Status:* T1 given 6.1, 6.2(i), 6.3(ii)–(v) (T2), ResolutionInPositiveCharacteristicPartIV
@@ -1479,7 +1494,7 @@ DefectOfValuedFields and DerivedDeRhamCohomology.
 ### Examples
 
 The Hahn field `𝔽_p(s)((t^ℝ))`, to which 6.1 does not apply; the field `𝔽_p(t, s)` in its `t`-adic
-norm, whose p-basis has infinite distortion (6.4).
+norm, which has no p-basis of finite distortion (6.4).
 
 ### Dependencies
 
@@ -1491,7 +1506,9 @@ LocalFieldsRamificationPartII Layer 5 (graded rings of valuations, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and Mathlib's recurrence in
 compact groups. 6.3 uses 6.2, ResolutionInPositiveCharacteristicPartIII 1.2,
 ResolutionInPositiveCharacteristicPartIV 3.1 and ResolutionInPositiveCharacteristicPartIV 6.1,
-MetricUltraproductsOfNormedRings §6.4, DerivedDeRhamCohomology Layer 0 (p-bases of rings, the
+MetricUltraproductsOfNormedRings §6.4, LocalFieldsRamificationPartII Layer 5 (graded rings of
+valuations, the section ResolutionInPositiveCharacteristicPartII adds at the end of that layer),
+DerivedDeRhamCohomology Layer 0 (p-bases of rings, the
 section ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and
 DefectOfValuedFields Layer 4 (Krasner's lemma in closed-subfield form, the section this roadmap adds
 at the end of that layer). 6.4 uses 6.1–6.3, ResolutionInPositiveCharacteristicPartIII 1.2,
@@ -1649,8 +1666,7 @@ over `k`, a localisation of `A`.
    `v(C_e(f)^p·x^e) ≤ v(f) + C·R` with `C = |x|²·(p − 1)·N`.
 4. ResolutionInPositiveCharacteristicPartIII §4.1(i) with `B = C·R` gives `H` and `J`; 7.2 with `C`,
    `H`, `N = C` and `J` gives `σ`, `c` and `d`.
-5. *Rescaling into `A`.* The rescaling of OAI26lib (S/FormalMotion/Rescaling.lean: exists_rescaling,
-   the scaling in the route of ResolutionInPositiveCharacteristicPartIII §3.2, taken by statement)
+5. *Rescaling into `A`.* 7.4, for `σ`, the finite p-basis `x` and `d` (`σ_j(x_i) = 0` for `j > d`),
    gives `q ≠ 0` and a formal motion `τ` of `A` with `τ_j = q^j·σ_j`, whose weights at
    `a = c − value_v(q)` equal those of `σ` at `c`.
 6. `σ` does not contract `v`, so some `σ_j(y) ≠ 0` with `j > 0`, and `τ_j(y) ≠ 0`.
@@ -1658,10 +1674,10 @@ over `k`, a localisation of `A`.
    with cost at `v` at least `a`. It contracts `v` at its cost, hence at `a`
    (ResolutionInPositiveCharacteristicPartIII §3.1(b)); so `σ` contracts `v` at `c`, against 7.2.
 
-*Needs:* 7.2; ResolutionInPositiveCharacteristicPartIII 1.4;
+*Needs:* 7.2, 7.4; ResolutionInPositiveCharacteristicPartIII 1.4;
 ResolutionInPositiveCharacteristicPartIII 2.4; ResolutionInPositiveCharacteristicPartIII 3.1;
-ResolutionInPositiveCharacteristicPartIII 3.2; ResolutionInPositiveCharacteristicPartIII 3.3;
-ResolutionInPositiveCharacteristicPartIII 4.1; ResolutionInPositiveCharacteristicPartIII 4.2.
+ResolutionInPositiveCharacteristicPartIII 3.3; ResolutionInPositiveCharacteristicPartIII 4.1;
+ResolutionInPositiveCharacteristicPartIII 4.2.
 
 **Checks.**
 
@@ -1675,13 +1691,66 @@ ResolutionInPositiveCharacteristicPartIII 4.1; ResolutionInPositiveCharacteristi
 
 *Status:* T1 given 7.2 (T2), ResolutionInPositiveCharacteristicPartIII §4.1(i) (T2 there),
 ResolutionInPositiveCharacteristicPartIII §§1.4, 2.4(ii), 3.3(iii), 4.1(o), 4.1(ii) and the rescaling
-(taken by statement from OAI26lib). It is proved in the collection's Lean development (the closed
+7.4 (taken by statement from OAI26lib). It is proved in the collection's Lean development (the closed
 term at the declaration above).
+
+### 7.4 Rescaling a formal motion into a finitely generated algebra
+
+Let `k` be a perfect field of prime characteristic `p`, `K` a field over `k`, `x` a finite p-basis of
+`K` (ResolutionInPositiveCharacteristicPartIII §2.1) and `A ⊆ K` a `k`-subalgebra, finitely generated
+over `k`, with fraction field `K`. Let `σ` be a formal motion of `K`
+(ResolutionInPositiveCharacteristicPartIII §3.1 with `A = K`: a `k`-algebra map `K → K⟦T⟧` with
+constant term the identity), and `d ∈ ℕ` with `σ_j(x_i) = 0` for every `i` and every `j > d`. Prove:
+there are `q ∈ K`, `q ≠ 0`, and a formal motion `τ` of `A` with `τ_j(f) = q^j·σ_j(f)` for every
+`j ≥ 0` and every `f ∈ K` (OAI26lib, S/FormalMotion/Rescaling.lean: exists_rescaling).
+
+This section belongs with Layer 3 of ResolutionInPositiveCharacteristicPartIII, whose §3.2 takes it
+by statement in its route; it is stated here at that generality.
+
+Route (outline, along OAI26lib):
+
+1. *Substitution.* For `q ∈ K`, composing `σ` with the substitution `T ↦ q·T` (Mathlib
+   `PowerSeries.rescale`) gives a `k`-algebra map `τ : K → K⟦T⟧` with constant term the identity and
+   `τ_j = q^j·σ_j`. It remains to choose `q ≠ 0` with `τ_j(A) ⊆ A` for every `j`.
+2. *The p-monomials.* By the Leibniz rule (ResolutionInPositiveCharacteristicPartIII §3.1(a)),
+   `σ_j(x^e) = 0` for `j > d·|x|·(p − 1)`, so finitely many `σ_j(x^e)` (`σ_0(x^e) = x^e` among them)
+   are nonzero, and some `b ∈ A ∖ 0` has `b·σ_j(x^e) ∈ A` for every `j` and `e`, `K` being the
+   fraction field of `A`.
+3. *A denominator.* ResolutionInPositiveCharacteristicPartIII §2.2(i) gives `a ∈ A ∖ 0` with
+   `a·C_e(f) ∈ A` for `f ∈ A`. Then `a²·C_e(f) ∈ A` whenever `a²·f ∈ A`: `a^p·f = a^(p−2)·a²·f` lies
+   in `A` and `C_e(a^p·f) = a·C_e(f)`.
+4. *The scale.* Put `q = (b·a²)^p`. By induction on `j > 0`, `τ_j(f) ∈ b·A` for every `f` with
+   `a²·f ∈ A`. Write `f = Σ_e C_e(f)^p·x^e` and `τ_j(C_e(f)^p·x^e) = Σ_(r+s=j) τ_r(C_e(f)^p)·τ_s(x^e)`,
+   where `τ_s(x^e) = q^s·σ_s(x^e)` and `τ_r(c^p)` is `τ_(r/p)(c)^p` if `p` divides `r` and `0`
+   otherwise. The term with `r = 0` is `(a²·C_e(f))^p·q^(j−1)·b^p·σ_j(x^e)`; for `r > 0` the
+   induction hypothesis applies to `C_e(f)` at the order `r/p < j`. For `f ∈ A` this gives
+   `τ_j(f) ∈ b·A ⊆ A`.
+
+*Needs:* ResolutionInPositiveCharacteristicPartIII 2.1; ResolutionInPositiveCharacteristicPartIII 2.2;
+ResolutionInPositiveCharacteristicPartIII 3.1; Mathlib `PowerSeries.rescale`, `PerfectField`,
+`Algebra.FiniteType`, `IsFractionRing`.
+
+**Checks.**
+
+- *The cutoff hypothesis is needed.* For `K = k(t)`, `A = k[t]` and `x = (t)`, the formal motion of
+  `K` with `σ(t) = t + Σ_(j≥1) t^(−j²)·T^j` has no `d`, and no `q ≠ 0` works: `q^j·σ_j(t)` has order
+  `j·ord_t(q) − j²` at `t`, negative for `j > ord_t(q)`, so it is not in `k[t]`.
+- *A shift that needs rescaling* (ResolutionInPositiveCharacteristicPartIII §3.2, Checks). For
+  `A = k[t², t³]`, `p = 3` and `x = (t²)`, the lift `σ` with `σ(t²) = t² + T` (`d = 1`) has
+  `σ_3(t³) = −t^(−3) ∉ A`. Here `b = 1` serves in step 2 and the denominator `a = t²` gives
+  `q = t^12`, and `q³·σ_3(t³) = −t^33 ∈ A`.
+- *`q ≠ 0` carries the content.* `q = 0` gives the constant motion, `τ_j = 0` for `j > 0`, which
+  preserves every subalgebra; for `q ≠ 0`, `τ_j(f) ≠ 0` exactly when `σ_j(f) ≠ 0`, which step 6 of
+  7.3 uses.
+
+*Status:* T2, the statement taken from OAI26lib (exists_rescaling), as in the route of
+ResolutionInPositiveCharacteristicPartIII §3.2.
 
 ### Examples
 
 The constant map, which passes every finite test and violates none (7.1); the valuation
-`−ε·ord_t f(φ, t)` of `k(s, t)`, rank one at the scale `ε` and not Abhyankar (7.2, 7.3).
+`−ε·ord_t f(φ, t)` of `k(s, t)`, rank one at the scale `ε` and not Abhyankar (7.2, 7.3); the
+formal motion `t ↦ t + Σ_j t^(−j²)·T^j` of `k(t)`, which no rescaling brings into `k[t]` (7.4).
 
 ### Dependencies
 
@@ -1697,10 +1766,12 @@ ResolutionInPositiveCharacteristicPartIII 3.3, DefectOfValuedFields §8.1,
 LocalFieldsRamificationPartII §5.1, DefectOfValuedFields Layer 2 (valuation p-bases, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and DerivedDeRhamCohomology
 Layer 0 (p-bases of rings, the section ResolutionInPositiveCharacteristicPartII adds at the end of
-that layer). 7.3 uses 7.2, ResolutionInPositiveCharacteristicPartIII 1.4,
+that layer). 7.3 uses 7.2, 7.4, ResolutionInPositiveCharacteristicPartIII 1.4,
 ResolutionInPositiveCharacteristicPartIII 2.4, ResolutionInPositiveCharacteristicPartIII 3.1,
-ResolutionInPositiveCharacteristicPartIII 3.2, ResolutionInPositiveCharacteristicPartIII 3.3,
-ResolutionInPositiveCharacteristicPartIII 4.1 and ResolutionInPositiveCharacteristicPartIII 4.2.
+ResolutionInPositiveCharacteristicPartIII 3.3, ResolutionInPositiveCharacteristicPartIII 4.1 and
+ResolutionInPositiveCharacteristicPartIII 4.2. 7.4 uses ResolutionInPositiveCharacteristicPartIII 2.1,
+ResolutionInPositiveCharacteristicPartIII 2.2 and ResolutionInPositiveCharacteristicPartIII 3.1, and
+Mathlib's rescaling of power series.
 
 ## Layer 8: What the three proofs close
 
@@ -1778,8 +1849,8 @@ ResolutionInPositiveCharacteristicPartIV 9.1 and ResolutionInPositiveCharacteris
 - **General statements other roadmaps may use.** The agreement of close maps at p-power roots (1.1(b)),
   levels as unramified Galois extensions (1.2(g)), finiteness of finitely generated groups of close
   automorphisms (1.4(iv)), fixed fields of Galois-stable groups (2.2), reflection of closeness by
-  traces (2.3), the unit-ball transfer (3.1), and the two sections this roadmap adds to
-  DerivedDeRhamCohomology and DefectOfValuedFields.
+  traces (2.3), the unit-ball transfer (3.1), the rescaling of formal motions (7.4), and the two
+  sections this roadmap adds to DerivedDeRhamCohomology and DefectOfValuedFields.
 
 ## Scope and ownership
 
@@ -1795,13 +1866,15 @@ This roadmap owns:
 - Frobenius chains, residue witnesses, oscillations and the descent of full residue rank (Layer 4);
 - the nontrivial shift, rigid bases, the loss of one coordinate and the proof of DE_p (Layer 5);
 - the proof of PA_p, Gauss monomial families and potent extensions of function fields (Layer 6);
-- motions passing finite tests, motions at the first non-Abhyankar scale and the proof of `(AC)_k`
-  (Layer 7);
+- motions passing finite tests, motions at the first non-Abhyankar scale, the proof of `(AC)_k` and
+  the rescaling of a formal motion into a finitely generated algebra (Layer 7);
 - the record of 8.1 (Layer 8);
 - the two sections it adds to suppliers: DerivedDeRhamCohomology §0.27 and DefectOfValuedFields §4.3.
 
 2.7 belongs with Layer 6 of ResolutionInPositiveCharacteristicPartIV, which owns diagonal data; it is
-stated here, at that roadmap's generality, because the descent of Layer 5 is its only use.
+stated here, at that roadmap's generality, because the descent of Layer 5 is its only use. 7.4
+belongs with Layer 3 of ResolutionInPositiveCharacteristicPartIII, whose §3.2 takes it by statement
+in its route; it is stated here, at that roadmap's generality, for the route of 7.3.
 
 It leaves to named owners:
 
@@ -1872,9 +1945,10 @@ beyond 5.4, 6.1 and 7.3.
 - *Filters and recurrence.* `Ultrafilter`, `mapClusterPt_iff_ultrafilter`,
   `mapClusterPt_one_atTop_pow` (in a compact group the powers of an element cluster at the
   identity), `UnitAddCircle`.
-- *Algebras.* `Algebra.EssFiniteType`, `PerfectRing`, `PowerSeries`, `PowerSeries.coeff`,
-  `PowerSeries.constantCoeff`, `PowerSeries.IsRestricted`, `Hyperreal`, `Subfield.closure`,
-  `IsLocalRing.ResidueField`.
+- *Algebras.* `Algebra.EssFiniteType`, `Algebra.FiniteType`, `IsFractionRing`, `PerfectRing`,
+  `PerfectField`, `PowerSeries`, `PowerSeries.coeff`, `PowerSeries.constantCoeff`,
+  `PowerSeries.rescale` (the substitution `T ↦ q·T`, in 7.4), `PowerSeries.IsRestricted`,
+  `Hyperreal`, `Subfield.closure`, `IsLocalRing.ResidueField`.
 
 ### From Tau Ceti
 
@@ -1929,10 +2003,12 @@ beyond 5.4, 6.1 and 7.3.
 - §§1.1 and 1.2: log valuations, values, triviality on `k`; graded rings and Abhyankar valuations, with
   1.2(a) (Abhyankar is "without transcendence defect") and 1.2(c).
 - §1.4: the scales `α_R`, `β_R`, with 1.4(d).
-- §§2.1, 2.3 and 2.4: Cartier coefficients and orthogonal p-monomials; Abhyankar valuations are
-  those with an orthogonal p-basis; log volume and the loss 2.4(ii).
-- §§3.1–3.3: formal motions, shifts, contraction 3.1(b); shifts along a p-basis and the rescaling in
-  the route of 3.2; contraction of shifts 3.3(ii) and the volume bound 3.3(iii).
+- §§2.1–2.4: Cartier coefficients and orthogonal p-monomials; denominators for a finite p-basis,
+  2.2(i), used in 7.4; Abhyankar valuations are those with an orthogonal p-basis; log volume and the
+  loss 2.4(ii).
+- §§3.1 and 3.3: formal motions, shifts, the Leibniz rule 3.1(a) and contraction 3.1(b); contraction
+  of shifts 3.3(ii) and the volume bound 3.3(iii). The rescaling that the route of §3.2 takes by
+  statement is stated in 7.4.
 - §§4.1 and 4.2: capped motions, their costs 4.1(o), finite tests 4.1(i), shift caps 4.1(ii); the named
   statement `(AC)_k`.
 
@@ -1955,7 +2031,9 @@ beyond 5.4, 6.1 and 7.3.
   and over a henselian field their correspondence with finite separable residue extensions.
 - §5.1: composed valuations, compared in 7.2.
 - *Graded rings of valuations*, the section ResolutionInPositiveCharacteristicPartII adds at the end
-  of Layer 5, clause (b): Gauss valuations on monoid algebras, compared in 6.2(a).
+  of Layer 5, clauses (a) (the graded ring of a valuation, its homogeneous pieces, initial forms and
+  principal symbols, used in 6.3(iv)) and (b) (Gauss valuations on monoid algebras, compared in
+  6.2(a)).
 
 ### From TauCetiRoadmap.DefectOfValuedFields
 
@@ -1970,14 +2048,14 @@ beyond 5.4, 6.1 and 7.3.
   form a p-independent family with valuation-independent p-monomials) and (d) (the same for a
   composite valuation), used in 6.4 and 7.2.
 - §4.3, *Krasner's lemma in closed-subfield form*, the section this roadmap adds at the end of
-  Layer 4: for a field `F` with an absolute value, a field `B` with a ring map to `F` and `x ∈ F`
-  algebraic and separable over `B`, some `ε > 0` has the property that every closed subfield of `F`
-  containing the image of `B` and a point within `ε` of `x` contains `x`. It is stated for every
-  absolute value, the trivial and the archimedean ones included; for a valued field of greater
-  height it applies through a coarsening of height one, when there is one, whose absolute value
-  defines the same topology and so the same closed subfields. Used in 6.3(iii), for the nontrivially
-  normed field `F` there. It is compared there
-  with the Krasner lemma of §4.1 and with Mathlib's `IsKrasner` (instance
+  Layer 4: for a normed field `F` (Mathlib `NormedField`), a field `B` with a ring map to `F` and
+  `x ∈ F` algebraic and separable over `B`, some `ε > 0` has the property that every closed subfield
+  of `F` containing the image of `B` and a point within `ε` of `x` contains `x`; in particular this
+  holds for every nontrivially normed field `F` (Mathlib `NontriviallyNormedField`), the case used in
+  6.3(iii). It is stated for every absolute value, the trivial and the archimedean ones included; for
+  a valued field of greater height it applies through a coarsening of height one, when there is one,
+  whose absolute value defines the same topology and so the same closed subfields. The section
+  compares it with the Krasner lemma of §4.1 and with Mathlib's `IsKrasner` (instance
   `IsKrasner.of_completeSpace`), which ask a henselian or complete base and bound the distance by the
   other conjugates; the form added asks nothing of the base and gives one `ε` for every closed
   subfield. OAI26lib: NA/GaussCylinder/PBasis.lean (mem_of_separable_of_close).
