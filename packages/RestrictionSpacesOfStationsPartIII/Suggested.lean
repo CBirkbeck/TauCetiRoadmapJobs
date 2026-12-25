@@ -1,6 +1,7 @@
 module
 
-public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 public import Mathlib.NumberTheory.Padics.Complex
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 
@@ -18,13 +19,10 @@ Stated here (README Layer 0, section 0.14, for every number field):
   the ramification index of `p` in `K` (`card_isInertialAt_eq_ramificationIdxIn`, README
   0.14(a)(ii)), and `p` does not divide the discriminant of `K` exactly when the identity is the
   only automorphism inertial at `v` (`not_dvd_discr_iff_forall_isInertialAt_eq_one`, README
-  0.14(a)(iii));
-* the local differents: the logarithm `log |disc K|^(1/[K : ℚ])` of the root discriminant (Mathlib
-  `NumberField.rootDiscr`) is the sum, over any finite set of primes containing the primes that
-  divide the discriminant, of `v_p(disc K) · log p / [K : ℚ]` (`log_rootDiscr_eq_sum`, README
-  0.14(b)). The local different
-  `v_p(disc K) · log p / [K : ℚ]` is the `diffLog(K, p)` of PressureLawsAndTaggedPacketsPartIII,
-  written out here rather than defined again.
+  0.14(a)(iii)).
+
+The laws of the local differents (README 0.14(b)) follow in a few lines from the factorisation of
+`|disc K|` in Mathlib and are stated in the README only.
 
 Not statable at the pins:
 
@@ -78,16 +76,6 @@ theorem, Milne, *Algebraic Number Theory*, Theorem 3.35). -/
 theorem not_dvd_discr_iff_forall_isInertialAt_eq_one (p : ℕ) [Fact p.Prime] (K : Type*)
     [Field K] [NumberField K] [IsGalois ℚ K] (v : K →+* ℂ_[p]) :
     ¬ (p : ℤ) ∣ discr K ↔ ∀ σ : K ≃ₐ[ℚ] K, IsInertialAt p v σ → σ = 1 := by
-  sorry
-
-/-- README 0.14(b), the sum of the local differents: for every number field `K` and every finite
-set `s` of primes containing every prime that divides the discriminant of `K`, the logarithm of
-the root discriminant, `R_K = log |disc K| / [K : ℚ]`, is
-`Σ_(p ∈ s) v_p(disc K) · log p / [K : ℚ]`. -/
-theorem log_rootDiscr_eq_sum (K : Type*) [Field K] [NumberField K] (s : Finset ℕ)
-    (hs : ∀ p ∈ s, p.Prime) (hdvd : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ discr K → p ∈ s) :
-    Real.log (rootDiscr K) =
-      ∑ p ∈ s, (padicValInt p (discr K) : ℝ) * Real.log p / Module.finrank ℚ K := by
   sorry
 
 end TauCetiRoadmap.RestrictionSpacesOfStationsPartIII
