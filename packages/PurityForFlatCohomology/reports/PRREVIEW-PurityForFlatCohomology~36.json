@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~36",
+  "head": "0e20112b8345af08e9ce55ffea1588e1caccb232",
+  "pr": 8224,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 8fbc132: clause (c) and the Needs line of §7.16 and the new downstream-consumer entry, read against HeightsRationalPointsAndObstructions §2.30, SchemeAndStackFoundations §2.22 and AlgebraicModuliForArithmeticGeometry §§4.3, 4.20 at this head, with computed instances (sign of the class, neutral gerbe, Check 3); previous small corrections C02, C03 repaired, C01 partly, C04 untouched text; title and description checked against the head; automatic checks all passed (depcheck 0 problems, sections 0 findings, signs 0), Suggested.lean elaborates with 15 sorry warnings and no error; fingerprint report not verifiable",
+  "text": "0e49acfe9b02b1a4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0e20112b8345af08e9ce55ffea1588e1caccb232",
+   "head": "4617f7e8ccf4e4b48adcf5e1293125ab18822a37",
+   "findings": 1,
+   "lines": 13,
+   "folders": [
+    "PurityForFlatCohomology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "cdf6f65211e9c750",
+   "to": "0e49acfe9b02b1a4"
+  }
+ }
+}
