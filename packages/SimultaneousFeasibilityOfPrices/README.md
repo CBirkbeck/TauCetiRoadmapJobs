@@ -95,7 +95,7 @@ Let C be a catalog.
 
 (a) *Tokens* are finite trees. For each key k there is a token seed(k), of shape shape(k). A *fork* f consists of a natural number n, tokens a_1, …, a_n (its *arguments*), codes K and I, and an isomorphism e from the bundle shape of (a_1, …, a_n) onto K × I; it has two tokens child(f, b), b ∈ {kernel, image}: the *kernel* f.k, of shape K, and the *image* f.i, of shape I. The map sending seed(k) to k and child(f, b) to (f, b) is a bijection from the tokens onto the disjoint union of the keys and the pairs (fork, b). So child(f, b) = child(f′, b′) forces f = f′ and b = b′, and no child is a seed. Tokens admit induction and recursion: a property of all seeds, inherited by child(f, b) from the arguments of f, holds for every token.
 
-(b) depth(seed(k)) = 0 and depth(child(f, b)) = 1 + max_j depth(a_j). Fits_m(seed(k)) means vol(shape k) ≤ m; Fits_m(child(f, b)) means n ≤ m, vol(bundle shape of f) ≤ m and Fits_m(a_j) for every j; a fork fits when its children do. Facts: Fits_m(t) gives vol(t) ≤ m; the volume of the bundle shape of f is vol(K) + vol(I), at least the volume of each child.
+(b) depth(seed(k)) = 0 and depth(child(f, b)) = 1 + max_j depth(a_j). Fits_m(seed(k)) means vol(shape k) ≤ m; Fits_m(child(f, b)) means n ≤ m, vol(bundle shape of f) ≤ m and Fits_m(a_j) for every j; a fork fits when its children do, and its depth is that of its children, 1 + max_j depth(a_j). Facts: Fits_m(t) gives vol(t) ≤ m; the volume of the bundle shape of f is vol(K) + vol(I), at least the volume of each child.
 
 (c) The *token catalog* C^tok has the tokens as keys, each with its shape, and the auxiliaries of C. The renaming *offer* from C to C^tok sends key(k) to key(seed(k)) and aux(a) to aux(a), with identity alphabets. For a fork f, proj_f ∈ Hom(bundle shape of f, I) is the second projection after e, and inc_f ∈ Hom(K, bundle shape of f) is e⁻¹ after the first inclusion.
 
@@ -103,7 +103,7 @@ Route (T1). The volume of the bundle shape is vol(K) + vol(I) by 1.1(a)–(b) th
 
 *Needs:* §1.1.
 
-Locators: OAI26lib GM/Token.lean (Catalog.Tok, Catalog.Tok.seed, Catalog.Fork, Catalog.Fork.child, Catalog.Tok.view, Catalog.Tok.unroll, Catalog.Tok.induction, Catalog.Tok.fold, Catalog.Tok.depth, Catalog.Tok.Fits, Catalog.Fork.Fits, Catalog.Fork.vol, Catalog.Fork.vol_child_le, Catalog.Tok.Fits.vol, Catalog.tokens, Catalog.offer, Catalog.Fork.proj, Catalog.Fork.inc); proved in the collection's Lean development. OAI26TSF: expressions on wires, Definition 9.11 (p. 238).
+Locators: OAI26lib GM/Token.lean (Catalog.Tok, Catalog.Tok.seed, Catalog.Fork, Catalog.Fork.child, Catalog.Tok.view, Catalog.Tok.unroll, Catalog.Tok.induction, Catalog.Tok.fold, Catalog.Tok.depth, Catalog.Fork.depth, Catalog.Fork.depth_child, Catalog.Tok.Fits, Catalog.Fork.Fits, Catalog.Fork.vol, Catalog.Fork.vol_child_le, Catalog.Tok.Fits.vol, Catalog.tokens, Catalog.offer, Catalog.Fork.proj, Catalog.Fork.inc); proved in the collection's Lean development. OAI26TSF: expressions on wires, Definition 9.11 (p. 238).
 
 *Status:* definitions and T1.
 
@@ -242,7 +242,7 @@ Locators: OAI26lib IV/Contract.lean (Block.Clamp, Db.rkey, Palette.Table, Palett
 *Status:* definitions.
 
 **Checks.**
-- *The empty set of tickets.* For s = ∅ the contract asks only for a blanket table and capped heights. h = 0 is capped, primitive costs being ≥ 0. The zero table is blanket exactly when |rate(a)| ≤ 1/M for every slot a of C, by the third clause of Blanket; so even the empty contract asks for a table whose rates on seeds are within 1/M of the primitive rates.
+- *The empty set of tickets.* For s = ∅ the contract asks only for a blanket table and capped heights. h = 0 is capped, primitive costs being ≥ 0. The zero table is blanket exactly when |rate(a)| ≤ 1/M for every slot a of C, by the third clause of Blanket; so even the empty contract asks for a table whose rates on the offered slots (seeds and auxiliaries) are within 1/M of the primitive rates.
 - *The idle trade.* reset(nil, nil) has payout 1, no inputs and outputs, volume 0, and is honest at (p, h) exactly when −2L·diff_p(nil, nil) ≤ 1/M.
 
 ### Examples
@@ -508,9 +508,9 @@ Fix a book.
 
 (a) *Excess.* For a trade t, debt(t, h) = Σ_(input) h − payout(t)·Σ_(output) h and excess(p, h, t) = payoff_p(t) − debt(t, h) − slack(vol t); Honest(p, h, t) holds exactly when excess(p, h, t) ≤ 0, and payout(t) ≥ 0. Under Blanket(p): |ent_p(c, f)|, |rkey_p(t)|, |diff_p(x, y)| and |ask(d, offer, p, x)| are at most M^20; |Σ_l rkey_p| ≤ M^21 for a good lot l; |rebate_p(B, x)| ≤ M^24 and |payoff_p(t)| ≤ M^24. Under Cap(h): Σ_l h ≤ M^4 for a good lot l. Under both: excess(p, h, t) ≥ −M^30. For every f on the places with |f(v)| ≤ r, r ≥ 0: |Σ_v wt(v)·f(v)| ≤ l·r.
 
-(b) *Blending.* For a, b ≥ 0 with a + b = 1, the conditions Blanket, Local, Prices, Cut, Adds, Cap and Quoted pass from (p, h) and (q, k) to (a·p + b·q, a·h + b·k), and excess(a·p + b·q, a·h + b·k, t) = a·excess(p, h, t) + b·excess(q, k, t). Averages over finite index types: |E f| ≤ r when |f| ≤ r and the index type is nonempty (Mathlib `Finset.abs_expect_le`); the average over a product is the iterated average (Mathlib `Finset.expect_product`); resampling one coordinate of a family leaves the average unchanged; n·E_(i<n)(f(i + 1) − f(i)) = f(n) − f(0) (Mathlib `Finset.sum_range_sub`); an average, over a nonempty index type, of points of a convex set lies in the set (Mathlib `Convex.sum_mem`).
+(b) *Blending.* For a, b ≥ 0 with a + b = 1, the conditions Blanket, Local, Prices, Cut, Adds, Cap and Quoted pass from (p, h) and (q, k) to (a·p + b·q, a·h + b·k), and excess(a·p + b·q, a·h + b·k, t) = a·excess(p, h, t) + b·excess(q, k, t). Averages over finite index types: |E f| ≤ r when |f| ≤ r and the index type is nonempty (Mathlib `Finset.abs_expect_le`, the triangle inequality for averages, with `Finset.expect_le`, the bound of an average over a nonempty index set by a bound of its terms); the average over a product is the iterated average (Mathlib `Finset.expect_product`); resampling one coordinate of a family leaves the average unchanged; n·E_(i<n)(f(i + 1) − f(i)) = f(n) − f(0) (Mathlib `Finset.sum_range_sub`, with `Finset.card_mul_expect` for n·E = Σ); an average, over a nonempty index type, of points of a convex set lies in the set (Mathlib `Convex.sum_mem`, with the equal weights 1/#ι).
 
-(c) *Baskets and plays.* The trades of the book are *slow jobs* (resets and splits without earn), *fast jobs* (splits with earn) or *sales* (cash). A *basket* is a slot list of each; every multiset of trades of the book is the multiset of trades of some basket. Its count is the number of its trades, total(f) the sum of f over them, and bulk = total(vol) + count/M. A *play* is a basket with T ≤ count ≤ 2T. For a play: its pools have at most 2T trades; total(vol) ≤ bulk; T/M ≤ bulk, so 1 ≤ bulk; bulk ≤ T^2; total(f) ≤ count·r when f ≤ r. debts(h) = total(debt(·, h)) and earnings(p) = total(payoff_p). The play is a *threat* if debts(h) + bulk/G^2 ≤ earnings(p) for every p with Quoted(E, p) and every h with Cap(h).
+(c) *Baskets and plays.* The trades of the book are *slow jobs* (resets and splits without earn), *fast jobs* (splits with earn) or *sales* (cash). A *basket* is a slot list of each; every multiset of trades of the book is the multiset of trades of some basket. Its count is the number of its trades, total(f) the sum of f over them, and bulk = total(vol) + count/M. A *play* is a basket with T ≤ count ≤ 2T. For a play: each of its three slot lists (slow jobs, fast jobs, sales) has at most 2T trades; total(vol) ≤ bulk; T/M ≤ bulk, so 1 ≤ bulk; bulk ≤ T^2; total(f) ≤ count·r when f ≤ r. debts(h) = total(debt(·, h)) and earnings(p) = total(payoff_p). The play is a *threat* if debts(h) + bulk/G^2 ≤ earnings(p) for every p with Quoted(E, p) and every h with Cap(h).
 
 (d) *The threat of an unsolved book.* If the book is not Solved(E):
 - (i) some weights w_t ≥ 0 on its trades with Σ_t w_t = 1 have Σ_t w_t·excess(p, h, t) ≥ 0 for every p with Quoted(E, p) and every h with Cap(h);
@@ -525,7 +525,7 @@ Route (T1).
 - (d)(ii) Put m_t = ⌈T·w_t⌉ (Mathlib `Nat.ceil`) and b = Σ_t m_t·{t}. Then T ≤ Σ_t m_t ≤ T + #trades ≤ T + M^2 ≤ 2T. For each t, T·w_t·excess_t ≤ m_t·excess_t + M^30, since 0 ≤ m_t − T·w_t < 1 (Mathlib `Nat.ceil_lt_add_one`) and excess_t ≥ −M^30; summing, 0 ≤ T·Σ_t w_t·excess_t ≤ Σ_(t ∈ b) excess_t + M^2·M^30.
 - (d)(iii) Take a basket with multiset b (c). Then Σ_(t ∈ b) excess = earnings − debts − (count/M + total(vol)/G), so earnings − debts ≥ count/M + total(vol)/G − M^32 ≥ bulk/G^2, because total(vol) ≥ 0, G ≥ 1, and (count/M)·(1 − 1/G^2) ≥ T/(2M) = M^(J−1)/2 ≥ M^32.
 
-*Needs:* §§1.5, 1.7, 2.8, 4.14, 4.15 and 4.16; Mathlib `Finset.expect`, `Finset.abs_expect_le`, `Finset.expect_product`, `Finset.sum_range_sub`, `convexHull`, `Convex.sum_mem`, `Nat.ceil`, `Nat.ceil_lt_add_one`.
+*Needs:* §§1.5, 1.6, 1.7, 2.8, 4.14, 4.15 and 4.16; Mathlib `Finset.expect`, `Finset.abs_expect_le`, `Finset.expect_le`, `Finset.expect_product`, `Finset.sum_range_sub`, `Finset.card_mul_expect`, `convexHull`, `Convex.sum_mem`, `Nat.ceil`, `Nat.ceil_lt_add_one`.
 
 Locators: OAI26lib GA/Excess.lean (Palette.weighted_bound, Blanket.ent, Blanket.rkey, Blanket.rate, Blanket.diff, Blanket.ask, Blanket.rebate, Blanket.payoff, Cap.bound, Trade.excess, Trade.honest, Trade.payout_nn, Trade.excess_low, Trade.excess_blend); QU/Mix.lean (Blend); QU/Convex.lean (Blanket.blend, local_blend, Prices.blend, Cut.blend, Joint.Adds.blend, Cap.blend, Book.Quoted.blend, Trade.payoff_blend); QU/Expect.lean (abs_expect_bound, expect_prod, expect_update, expect_delta, expect_mem); GA/Basket.lean (Book.Job, Book.Sale, Book.Basket, Basket.partition, Basket.count, Basket.total, Basket.bulk); GA/Play.lean (Trade.debt, Book.Play, Play.bulk_low, Play.bulk_one, Play.bulk_high, Play.debts, Play.earnings, Play.Threat); GA/Draft.lean (Book.dual, Book.round_dual, Book.excess_eq, Book.threat); proved in the collection's Lean development. OAI26TSF: Definitions 9.17–9.18 (pp. 242–243), where a minimax theorem over balanced weights and then Farkas' lemma eliminate the heights; here the excess vectors of prices and heights are separated jointly (4.16) and the weights rounded to a play.
 
@@ -542,7 +542,7 @@ The closed set of a child of a fork of seeds (4.14); the single cash trade and i
 
 ### Dependencies
 
-4.14 needs 1.2, 1.5, 1.7 and 2.8. 4.15 needs 1.5, 1.7, 2.8, 2.9, 2.10 and 4.14. 4.16 needs ConvexAnalysisAndDuality §1.5. 4.17 needs 1.5, 1.7, 2.8, 4.14, 4.15 and 4.16.
+4.14 needs 1.2, 1.5, 1.7 and 2.8. 4.15 needs 1.5, 1.7, 2.8, 2.9, 2.10 and 4.14. 4.16 needs ConvexAnalysisAndDuality §1.5. 4.17 needs 1.5, 1.6, 1.7, 2.8, 4.14, 4.15 and 4.16.
 
 ## Layer 5: price lemmas at a sound wallet
 
@@ -624,7 +624,7 @@ Route (T1).
 
 Comparison with Shannon entropy, used by no statement here. OAI26TSF Definition 9.23 (p. 248) puts D(x, y) = 2e(x − y) − r_x − r_y, twice the Ruzsa distance H(X − Y) − H(X)/2 − H(Y)/2 of independent random variables (Tao10, (12), p. 4), which is nonnegative (Tao10, Lemma 2.1, p. 8) and satisfies a triangle inequality (Tao10, Theorem 1.10, (16), p. 5, proved in its Section 2); delta adds error buffers, and (b)–(d) are proved from the wallet laws, with no triangle inequality for delta; the library's counterpart of that triangle inequality is stated in SimultaneousFeasibilityOfPricesPartIII, clauses (c)–(d) of the section the family numbers 13. For independent random variables X, Y with finitely many values in an abelian group and a homomorphism φ, H(φ(X)) + H(Y) ≤ H(φ(Y)) + H(X − Y), the counterpart of 5.19(b); and H(X − Y) ≥ max(H(X), H(Y)), so 2H(X − Y) − H(X) − H(Y) ≥ 0, the counterpart of delta ≥ 0. Route: H(X − Y) ≥ H(X − Y | φ(Y)) = H(φ(X)) + H(X − Y | φ(X), φ(Y)), since φ(X) = φ(X − Y) + φ(Y) and φ(X) is independent of φ(Y); given (φ(X), φ(Y)) the variables X and −Y are conditionally independent, so H(X − Y | φ(X), φ(Y)) ≥ H(Y | φ(X), φ(Y)) = H(Y) − H(φ(Y)) (Tao10, Lemma 2.1, conditional form; conditional entropy and the chain rule as in EntropyAndSourceCoding §1.1). φ = id and φ = 0 give the two halves of the maximum.
 
-*Needs:* §§1.5, 2.9, 3.11, 3.12, 5.18 and 5.19.
+*Needs:* §§1.5, 1.6, 2.9, 3.11, 3.12, 5.18 and 5.19.
 
 Locators: OAI26lib PR/Discrepancy.lean (Wallet.delta, Sound.delta_nn, Sound.delta_ge, Sound.delta_comm, Sound.proj_exchange, Sound.rebate_nn, Sound.rebate_exchange); PR/Risk.lean (Wallet.risk, Execution.delta, Sound.proj_empty, Sound.risk_stub, Sound.delta_pi, Sound.risk_pi); proved in the collection's Lean development.
 
@@ -641,7 +641,7 @@ The one-slot bounds of 5.18(c); the supplier bounds on diff (5.19); the coeffici
 
 ### Dependencies
 
-5.18 needs 1.5, 1.6, 2.8, 2.9, 2.10, 3.11 and 3.12. 5.19 needs 1.6, 2.9, 2.10, 3.11, 3.12 and 5.18. 5.20 needs 1.5, 2.9, 3.11, 3.12, 5.18 and 5.19.
+5.18 needs 1.5, 1.6, 2.8, 2.9, 2.10, 3.11 and 3.12. 5.19 needs 1.6, 2.9, 2.10, 3.11, 3.12 and 5.18. 5.20 needs 1.5, 1.6, 2.9, 3.11, 3.12, 5.18 and 5.19.
 
 ## Downstream consumers
 
@@ -670,7 +670,7 @@ The stitching of tests (1.21) is owned here, at the generality of tests on any t
 - `ZMod` (the residues R = ℤ/m), `finsum` and finite sums, `Nat.card_fun` (Mathlib/SetTheory/Cardinal/Finite.lean: the number of maps between finite types), `Equiv.ofFiberEquiv` and `Equiv.ofFiberEquiv_map` (Mathlib/Logic/Equiv/Basic.lean: assembling bijections fibre by fibre), used in 1.1.
 - `pow_le_pow_right₀` (monotonicity of powers of a base at least 1), in 1.5.
 - `Multiset`, `Quotient`, `Finset.sum_le_card_nsmul` and `Finset.abs_sum_le_sum_abs` (bounds of finite sums), in 2.8–2.9.
-- `Finset.expect` (the uniform average, Mathlib/Algebra/BigOperators/Expect.lean), `Finset.abs_expect_le`, `Finset.expect_product`, `Finset.sum_range_sub`, `convexHull`, `Convex.sum_mem`, `Nat.ceil`, `Nat.ceil_lt_add_one`, `Finset.card_biUnion_le`, in 1.6, 1.7, 4.14 and 4.17.
+- `Finset.expect` (the uniform average, Mathlib/Algebra/BigOperators/Expect.lean), `Finset.abs_expect_le`, `Finset.expect_le`, `Finset.expect_product`, `Finset.card_mul_expect`, `Finset.sum_range_sub`, `convexHull`, `Convex.sum_mem`, `Nat.ceil`, `Nat.ceil_lt_add_one`, `Finset.card_biUnion_le`, in 1.6, 1.7, 4.14 and 4.17.
 - `geometric_hahn_banach_open` (Mathlib/Analysis/LocallyConvex/Separation.lean), named in the route of 4.16 as the input of ConvexAnalysisAndDuality §1.5.
 - `LinearMap` and `Nat.card`, with `ZMod`, the carriers of the statements of 1.1(b) and 1.1(f) in `Suggested.lean`.
 
