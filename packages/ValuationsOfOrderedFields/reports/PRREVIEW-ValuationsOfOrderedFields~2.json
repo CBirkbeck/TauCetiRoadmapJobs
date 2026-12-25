@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ValuationsOfOrderedFields~2",
+  "head": "9d03372417092899d1c3f614c0287f13a766377d",
+  "pr": 8690,
+  "folder": "ValuationsOfOrderedFields",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review at an unchanged head. All 11 sampled sections and the 7 Lean headlines recomputed on instances; ADH locators checked at the text (printed page = file page - 18); seven OAI26lib files read; library declarations opened at the pins; 9 Needs citations resolved (main, this pull request, MetricUltraproductsOfNormedRings at bab5dad); dependency check 0 problems, section check 0 findings, Suggested.lean and both supplier Suggested.lean elaborate with sorry only; one-tactic probes fail on all headlines; filed text: 10 sections, no departure. Previous round's C01 and N01 still open; new C02 on the pull request description.",
+  "text": "23fbeb6a332c8690",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9d03372417092899d1c3f614c0287f13a766377d",
+   "head": "83bf1ceb76012f4e57fa4c4603496fb1b6a3bf4c",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "ValuationsOfOrderedFields"
+   ],
+   "corrections": true
+  }
+ }
+}
