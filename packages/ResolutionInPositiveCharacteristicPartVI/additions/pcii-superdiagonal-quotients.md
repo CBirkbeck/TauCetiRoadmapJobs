@@ -17,7 +17,8 @@ for `j − i ≤ d` both `k − i` and `j − k` lie strictly between `0` and `d
 
 - Multiplicative closure is needed. For the additive subgroup `S = ½ℤ` of `ℚ`, which is not closed
   under multiplication, `d = 2` and `g = h = e₀₁(½)e₁₂(½)` in `U₃(ℚ)`: both lie in `G₂(S)`, while
-  `(gh)₀₂ − g₀₂ − h₀₂ = g₀₁h₁₂ = ¼ ∉ S`; and `(gh)₀₂ = ¾ ∉ S`, so `G₃(S)` is not closed under products.
+  `(gh)₀₂ − g₀₂ − h₀₂ = g₀₁h₁₂ = ¼ ∉ S`. And `e₀₁(½)` and `e₁₂(½)` lie in `G₃(S)`, their corner
+  entries being `0`, while their product has corner `¼ ∉ S`, so `G₃(S)` is not closed under products.
 - An ideal. For `S = 2ℤ ⊆ ℤ`, `d = 2` and `g = h = e₀₁(2)e₁₂(2)`: `g₀₂ = 4` and
   `(gh)₀₂ = 4 + 4 + 2·2 = 12`, which is `g₀₂ + h₀₂` modulo `2ℤ`.
 - For `S = R` every `G_d(R)` is `Uₙ₊₁(R)` and the quotients are trivial; for `S = 0` and `d = 1` the

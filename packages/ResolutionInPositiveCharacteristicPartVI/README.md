@@ -241,9 +241,10 @@ use.
 ### 2.1 Points of the spectrum in algebraically closed fields
 
 Let `R` be an ultrametric seminormed commutative ring (the seminorm submultiplicative) with
-`‖1‖ = 1`; no completeness or separation is asked. Prove (OAI26lib, NA/BerkovichSpectrum/Basic.lean,
-SpectralRadius.lean: exists_hom_attaining_spectralRadius; NA/Amalgamation.lean;
-RT/CompletedClosure.lean; AR/BranchDistance.lean: exists_hom_of_spectrumPoint):
+`‖1‖ = 1`; no completeness or separation is asked. Prove (OAI26lib, NA/BerkovichSpectrum/Basic.lean:
+BerkovichSpectrum, exists_residueField; SpectralRadius.lean: exists_hom_attaining_spectralRadius;
+NA/Amalgamation.lean: exists_common_extension; RT/CompletedClosure.lean: exists_dense_isAlgClosed;
+AR/BranchDistance.lean: exists_hom_of_spectrumPoint):
 
 - (a) For every `a ∈ R` some contractive ring map `f : R → K` into an ultrametric normed field has
   `‖f(a)‖ = inf_n ‖aⁿ‖^(1/n)`.
@@ -253,10 +254,10 @@ RT/CompletedClosure.lean; AR/BranchDistance.lean: exists_hom_of_spectrumPoint):
 Route: (a) the separated completion `R̂` of TropicalAndBerkovichArithmetic §0.12 is a complete normed
 ring with `‖1‖ = 1`, hence nonzero, the image of `aⁿ` keeps the value `‖aⁿ‖`, and restriction
 `M(R̂) → M(R)` is a homeomorphism (§0.12 there); the spectral maximum of its §0.14 on `R̂` gives a
-point `x` with `x(a) = inf_n ‖aⁿ‖^(1/n)`; the points of a ring with `‖1‖ ≤ 1` are bounded by the
-seminorm, hence at most `1` on the integers and ultrametric. (b) The completed residue field `H(x)`
-of TropicalAndBerkovichArithmetic §0.15, for `x` as a point of `R̂`, realises `x`; a
-completion of an algebraic closure of `H(x)` with the spectral norm (Mathlib
+point `x` with `x(a) = inf_n ‖aⁿ‖^(1/n)`; the points of the ultrametric `R`, with `‖1‖ ≤ 1`, are
+bounded by its seminorm, hence at most `‖n·1‖ ≤ 1` on the integers, and so ultrametric. (b) The
+completed residue field `H(x)` of TropicalAndBerkovichArithmetic §0.15, for `x` as a point of `R̂`,
+realises `x`; a completion of an algebraic closure of `H(x)` with the spectral norm (Mathlib
 `spectralNorm.normedField` when `H(x)` is nontrivially normed) is algebraically closed
 (PadicDifferentialEquationsAndRigidCohomology §RD.0.33); over a trivially normed `H(x)` its
 algebraic closure, trivially normed, is complete and algebraically closed.
@@ -287,7 +288,7 @@ PadicDifferentialEquationsAndRigidCohomology §RD.0.33; Mathlib `spectralNorm.no
 Let `K` be a field of characteristic `p` and `S`, `T` commutative `K`-algebras. Prove: every
 idempotent `z` of `S ⊗_K T` is `Σ_(i<r) x_i ⊗ y_i` with every `x_i` separable over `K`, where `r` is
 the least number of pure tensors with sum `z` (OAI26lib, NA/Tensor/Idempotent.lean:
-the separable decomposition of an idempotent).
+exists_separable_decomposition).
 
 This is the form, in characteristic `p` and with shortest decompositions, of
 SchemeAndStackFoundations §0.32(b): there every idempotent lies in `S_s ⊗_K T`, `S_s`
@@ -322,7 +323,7 @@ Let `K` be a complete ultrametric normed field of characteristic `p`, `S` and `T
 ultrametric normed `K`-algebras, and `P` a normed commutative ring with a ring map `S ⊗_K T → P`
 that is isometric for the product seminorm and has dense image. Prove: every idempotent of `P` is
 the image of an idempotent of `S ⊗_K T` (OAI26lib, NA/Tensor/Idempotent.lean: idempotent_descends;
-NA/Tensor/Rank.lean).
+NA/Tensor/Rank.lean: rank, exists_limit_of_bounded_rank).
 
 Route (outline, along OAI26lib). Let `e ∈ P` be idempotent and `l(x)` an element of the
 image with `‖l(x) − e‖ < 1`. Then `l(x^(p^n)) − e = (l(x) − e)^(p^n)` in characteristic `p`,
@@ -331,15 +332,18 @@ which tends to `0`. The elements `x^(p^n)` have tensor rank bounded independentl
 for the product seminorm. Over a complete `K`, a Cauchy sequence of tensors of bounded rank
 in `S ⊗_K T` converges in `S ⊗_K T` to a tensor of the same bounded rank (OAI26lib,
 NA/Tensor/Rank.lean: exists_limit_of_bounded_rank): the factors of all the terms lie in
-closed subspaces of countable type, which have `t`-orthogonal bases (PadicFunctionalAnalysis
-§§2.2 and 2.4), and in them the coefficient arrays of the terms have rank at most `r` and
-converge. The limit `z` satisfies `z² = z`, the product seminorm being a norm over the
-complete `K` (AdicSpacesPartII §R0.23(d)) and the map to `P` an isometry, and its image is
-`e`.
+closed subspaces of countable type, which have `t`-orthogonal bases over every complete normed
+`K`, the trivially normed one included (Tau Ceti `TauCeti.exists_isTOrthogonalBasis_of_dense_span`,
+by the approximate Gram–Schmidt process `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`;
+PadicFunctionalAnalysis §§2.2 and 2.4 for a nontrivially normed `K`), and in them the coefficient
+arrays of the terms have rank at most `r` and converge. The limit `z` satisfies `z² = z`, the
+product seminorm being a norm over the complete `K` (AdicSpacesPartII §R0.23(d)) and the map to `P`
+an isometry, and its image is `e`.
 
 *Needs:* AdicSpacesPartII §R0.5; AdicSpacesPartII Layer R0 (its section on the product seminorm
 over an arbitrary nonarchimedean field, which this roadmap adds); PadicFunctionalAnalysis §§2.2 and
-2.4; Mathlib `TensorProduct`, `frobenius`.
+2.4; Tau Ceti `TauCeti.exists_isTOrthogonalBasis_of_dense_span`,
+`TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`; Mathlib `TensorProduct`, `frobenius`.
 
 **Checks.**
 
@@ -363,8 +367,9 @@ kernel `pℤ`.
 
 2.1 uses TropicalAndBerkovichArithmetic §§0.1 and 0.12–0.15,
 PadicDifferentialEquationsAndRigidCohomology §RD.0.33 and Mathlib's spectral norm. 2.2 uses
-SchemeAndStackFoundations §0.32. 2.3 uses AdicSpacesPartII §§R0.5 and R0.23 and
-PadicFunctionalAnalysis §§2.2 and 2.4.
+SchemeAndStackFoundations §0.32. 2.3 uses AdicSpacesPartII §§R0.5 and R0.23,
+PadicFunctionalAnalysis §§2.2 and 2.4 and Tau Ceti's `t`-orthogonal bases of spaces of countable
+type over every complete normed field.
 
 ## Layer 3: Branch distances
 
@@ -435,19 +440,35 @@ pushout of `R{X_σ}` with a completed algebraic closure of `C` over `C`
 there `d₁` is the minimum, over the finitely many branches, of frame norms evaluated at the point,
 which are continuous on the spectrum (the frame norm of ResolutionInPositiveCharacteristicPartIV
 §1.2 is a continuous expression in the values of the point at the entries). The map of spectra from
-that pushout onto `M(R{X_σ})` is closed and surjective (TropicalAndBerkovichArithmetic §§0.16 and
-0.33), hence a quotient map, so `d₁` is continuous; `d` is `d₁` at the Gauss point over a point of
-`R`, which depends continuously on it (RestrictedPowerSeries §§0.1 and 1.1).
+that pushout to `M(R{X_σ})` is surjective (TropicalAndBerkovichArithmetic §0.33(c), `R{X_σ}` being
+ultrametric with `‖1‖ ≤ 1` and `M(C)` the single norm point of TropicalAndBerkovichArithmetic
+§0.11) and closed (TropicalAndBerkovichArithmetic §§0.7 and 0.8: a compact source and a Hausdorff
+target), hence a quotient map, so `d₁` is continuous.
 
-*Needs:* 2.1, 3.1; TropicalAndBerkovichArithmetic §§0.7, 0.8, 0.15a and 0.16;
+For `x ∈ M(R)`, the *Gauss point* over `x` is `γ(x) : Σ_ν a_ν X^ν ↦ max_ν x(a_ν)`. It is the
+pull-back, along the coefficient map `R{X_σ} → H(x){X_σ}` of the contractive `R → H(x)`
+(TropicalAndBerkovichArithmetic §§0.9 and 0.15; RestrictedPowerSeries §0.2; `H(x)` is ultrametric,
+`x` being at most `‖n·1‖ ≤ 1` on the integers), of the Gauss norm of `H(x){X_σ}`, which is
+multiplicative because the norm of the field `H(x)` is (RestrictedPowerSeries §1.1); and it is
+bounded by the Gauss norm of `R{X_σ}`, as `x(a_ν) ≤ ‖a_ν‖`. So `γ(x)` is a point of `M(R{X_σ})`.
+The map `γ` is continuous: for a series `Σ_ν a_ν X^ν` and `ε > 0`, the finitely many `ν` with
+`‖a_ν‖ ≥ ε` give a continuous function `x ↦ max_(‖a_ν‖ ≥ ε) x(a_ν)` (`0` if there are none) within
+`ε` of `x ↦ γ(x)(Σ_ν a_ν X^ν)` at every `x`, the other terms having `x(a_ν) ≤ ‖a_ν‖ < ε`. Then
+`d = d₁∘γ`: for `f` as in the statement, `γ(x_f)` is the point of `i∘f_*`, as the Gauss norm of
+`f_*(Σ_ν a_ν X^ν)` in `M{X_σ}` is `max_ν ‖f(a_ν)‖`.
+
+*Needs:* 2.1, 3.1; TropicalAndBerkovichArithmetic §§0.7, 0.8, 0.9, 0.11, 0.15, 0.15a and 0.16;
 TropicalAndBerkovichArithmetic Layer 0 (its section on nonarchimedean contractive pushouts, which
 this roadmap adds); PadicDifferentialEquationsAndRigidCohomology §RD.0.33; RestrictedPowerSeries
-§§0.1 and 1.1.
+§§0.1, 0.2 and 1.1.
 
 **Checks.**
 
 - *Degenerate extension.* For `D = C` there is one branch, `β` itself; with `α = β` the branch
   distance is `‖β(g)/β(g)‖ = ‖1‖ = 1` at every point, and `d ≡ 1` is continuous.
+- *The Gauss point is not the point at the origin.* In one variable `X`, `γ(x)(X) = x(1) = 1` for
+  every `x ∈ M(R)`, while `Σ_ν a_ν X^ν ↦ x(a_0)`, also a point of `M(R{X})` over `x`, vanishes at
+  `X`.
 
 *Status:* T2.
 
@@ -488,8 +509,8 @@ with one branch.
 ### Dependencies
 
 3.1 uses ResolutionInPositiveCharacteristicPartIV §1.2 and Mathlib's spectral norm. 3.2 uses 2.1,
-3.1, TropicalAndBerkovichArithmetic §§0.7, 0.8, 0.15a, 0.16 and 0.33,
-PadicDifferentialEquationsAndRigidCohomology §RD.0.33, RestrictedPowerSeries §§0.1 and 1.1 and
+3.1, TropicalAndBerkovichArithmetic §§0.7, 0.8, 0.9, 0.11, 0.15, 0.15a, 0.16 and 0.33,
+PadicDifferentialEquationsAndRigidCohomology §RD.0.33, RestrictedPowerSeries §§0.1, 0.2 and 1.1 and
 ResolutionInPositiveCharacteristicPartIV §1.2. 3.3 uses 2.1–2.3 and TropicalAndBerkovichArithmetic
 §§0.25 and 0.33.
 
@@ -663,8 +684,8 @@ finite family of exponents `r_i < p^n` and additive maps `G_i : M → M` with
 `G_i(s^(p^n)·u) = s^(r_i)·G_i(u)` for all `s, u ∈ M` and `G_i(K) ⊆ K`, every `c ∈ K` and every
 `y ∈ M`: if every `u ∈ K` with `‖y − u‖ > 1` has `‖y − (c − Σ_i G_i(u))‖ < ‖y − u‖`, then some
 `u ∈ K` has `‖y − u‖ ≤ 1`. A *common p-basis* of `K ⊆ M` is a finite family of `K` that is an
-orthonormal p-basis of `M` and a p-basis of `K`. Prove (OAI26lib, FR/Confinement.lean; 
-FR/AdditiveApproximation.lean: CommonPBasis):
+orthonormal p-basis of `M` and a p-basis of `K`. Prove (OAI26lib, FR/Confinement.lean: Confined,
+confined_of_isAlgClosed, confined_of_spanning; FR/AdditiveApproximation.lean: CommonPBasis):
 
 - (a) An algebraically closed `K` is confined.
 - (b) Let `D` be a spherically complete ultrametric normed field of characteristic `p`, `M`
@@ -736,7 +757,8 @@ Route (along OAI26lib).
 
 1. The maps `u ↦ u ⊗ 1` and `u ↦ 1 ⊗ u` into `M ⊗_K M` with the product seminorm are contractive
    and agree on `K` (AdicSpacesPartII §R0.5). `M ⊗_K M` is an ultrametric seminormed ring with
-   `|1 ⊗ 1| = 1` (AdicSpacesPartII §R0.23(b)), not separated in general
+   `|1 ⊗ 1| = 1` (AdicSpacesPartII §R0.23(b); the product seminorm is submultiplicative, as
+   `(Σ_i u_i ⊗ u′_i)(Σ_k v_k ⊗ v′_k) = Σ_(i,k) u_iv_k ⊗ u′_iv′_k`), not separated in general
    (2.1, Checks), so 2.1 applies to it. The hypothesis, at the contractive maps of
    `M ⊗_K M` into fields, says that `z_ik = Σ_j g_ij ⊗ (g⁻¹)_jk` has value at most `1` at every
    point of the spectrum; by 2.1(a) and the smoothing seminorm (Mathlib `smoothingSeminorm`),
@@ -898,7 +920,10 @@ have norm `1`. For integral `A`, `α_A` maps `B(K)` to itself with `‖α_A(f)�
 polynomial ring of `A` in `B(K)` is `P_A ∩ B(K)`, written `P_A` again. The *reduction*
 `Ā = (e, c̄)` is an additive substitution over `κ_K`. Prove (OAI26lib, AS/Integral.lean: Integral,
 twistedMap, norm_twistedMap_le_one, coordinate, trans, tateSubring, isClosed_tateSubring,
-polynomialSubring_le_tateSubring, tateSubring_le_trans; AS/Reduction.lean):
+polynomialSubring_le_tateSubring, tateSubring_le_trans; AS/Reduction.lean: reduction,
+natDegree_cover_reduction, reduceCoeff_twistedMap, reduceCoeff_coordinate, reduction_trans,
+reduceCoeff_mem_polynomialSubring, reduceCoeff_eq_reduceCoeff_iff, exists_reduction,
+exists_reduceCoeff):
 
 - (a) `T_A` is a closed subring of `B(K)` containing the constants, `T`, `y_A` and `P_A`; for
   integral `A` and `B`, `A·B` is integral and `T_A ⊆ T_(A·B)`; `deg c̄ = deg c`.
@@ -1159,7 +1184,8 @@ Let `R` be an integral domain of characteristic `p`, `B ⊆ R` a subring such th
 some nonzero `d ∈ B` with `da ∈ B`, `I` an ideal of `B`, and `y ∈ R[[X]]` with coefficients in `B`,
 almost all of them in `I`, lying in the subring generated by `X`, `B` and `y^p`. Prove: every `z` in
 the subring generated by `X`, `R` and `y` with all coefficients in `B` has almost all coefficients
-in `I` (OAI26lib, RT/PowerSeries/PolynomialReduction.lean).
+in `I` (OAI26lib, RT/PowerSeries/PolynomialReduction.lean: polynomialMod, GeneratedOver,
+mem_polynomialMod_of_generatedOver).
 
 Route (outline, along OAI26lib). Clear one denominator, so that `z` is `d⁻¹` times an element of
 the subring generated by `X`, `B` and `y`; pass to a Noetherian finitely generated subring of `B`
@@ -1189,7 +1215,9 @@ relation* if for some finite `s ⊆ ℕ` there are polynomials `P_j ∈ B(K)`, `
 some `‖P_j‖ = 1`, and `‖Σ_(j∈s) P_j·z^(p^j)‖ ≤ 1`. `z` has *sparse rescalings for `(A, τ)`* if for
 every `a ∈ K` with `‖a‖ < 1` and `τ(a) = C(a)` and every `d ∈ P_A` with `‖az − d‖ ≤ 1`, the series
 `w = red α_A(az − d)` has polynomial translation difference: `w(T + S) − w(T)` is a polynomial in
-`T`. Prove (OAI26lib, NA/BoundedSeries/FractionField.lean; AR/AdditiveRelations.lean):
+`T`. Prove (OAI26lib, NA/BoundedSeries/FractionField.lean: ApproximateAdditiveRelation,
+exists_complete_extension_with_pBasis, approximateAdditiveRelation_of_algebraic;
+AR/AdditiveRelations.lean: SparseRescaling):
 
 - (a) If `b` is an orthonormal p-basis of `K` and `τ` a motion of `K` in `K`, there are a complete
   ultrametric normed field `M` of characteristic `p` and an isometric ring map `j : B(K) → M` with
@@ -1224,7 +1252,7 @@ p-basis, `τ : K → B(K)` a contractive ring map such that every `r > 0` is `�
 `τ(c) = C(c)`, and `A` an integral additive substitution. Prove: if `z ∈ B(K)` satisfies an
 approximate additive relation and has sparse rescalings for `(B, τ)` for every integral `B` with
 `P_A ⊆ P_B`, then some integral `B` with `P_A ⊆ P_B` and some `d ∈ P_B` have `‖z − d‖ ≤ 1`
-(OAI26lib, AR/AdditiveRelations.lean: the approximation theorem).
+(OAI26lib, AR/AdditiveRelations.lean: exists_polynomial_approximation_in_extension).
 
 Route (outline, along OAI26lib).
 
@@ -1237,7 +1265,7 @@ Route (outline, along OAI26lib).
 3. When `r > 1` the reduced difference satisfies an exact additive relation, and 7.5(b) gives a
    further substitution after which a polynomial is within less than `1`.
 4. A semilinear projection along the composite substitution, contractive after the Frobenius power
-   (OAI26lib, AS/Projection.lean), carries the approximant to a `d′` with
+   (OAI26lib, AS/Projection.lean: exists_projection), carries the approximant to a `d′` with
    `‖z − d′‖ ≤ r`, and `< r` when `r > 1`: a contradiction.
 
 *Needs:* 6.1, 6.2, 7.5, 8.2.
@@ -1386,7 +1414,7 @@ Let `Z` have characteristic `p`, `Π` Cartier data of `(X; D)` with vectors `Y`,
 ring map `β : B(D) → B(L)` with `β(T) = T` and `β(C(x))` of constant term `x`, a motion `χ` of `L` in
 `L` with `β∘τ = χ` on `D`, and integral `Y′ ∈ B(L)^m` with `Y′(0) = Y`, `β(v)·Y′ = χ(Y)` and every
 `C(a_i)` of the form `β(C(c_0)) + Σ_j β(C(c_j))·Y′_j` with integral `c_0, c_j ∈ D`. Prove (OAI26lib,
-AR/Newton.lean: FormalSquare, its existence, and the improvement statement):
+AR/Newton.lean: FormalSquare, nonempty_formalSquare, improvesFiltration):
 
 - (a) A formal square of `(Π, τ, v)` exists; one can be chosen with `c_0 = 0`.
 - (b) For a formal square, a subring `P` of `B(D)`, `r > 0` and a family `w′` over `B(D)` indexed as
@@ -1424,14 +1452,15 @@ T2.
 Let `Π`, `τ`, `v` and `L = D̂` be as in 9.2, `ι : D → L` the inclusion, `(β, χ, Y′)` a formal
 square, and `P ⊆ B(D)`, `Q ⊆ B(L)` Tate subrings at `p` with `x ∈ P` whenever `ι_*(x) ∈ Q`. Prove:
 if `dist(β, ι_*) < 1`, `β(P) ⊆ Q`, `dist(χ, C) < 1`, `χ(L) ⊆ Q` and the extension of `χ` to `B(L)`
-preserves scales, then `dist(τ, C) < 1` and `τ(D) ⊆ P` (OAI26lib, AR/Newton.lean;
-NA/BoundedSeries/Extension.lean).
+preserves scales, then `dist(τ, C) < 1` and `τ(D) ⊆ P` (OAI26lib, AR/Newton.lean:
+dist_lt_one_and_mem; NA/BoundedSeries/Extension.lean: extend, dist_extend, isometry_extend).
 
 Route.
 
 1. Let `τ^` and `χ^` be the extensions of `τ` and `χ` to `B(D)` and `B(L)`: `τ` and `χ` on
    constants, `T ↦ T`. Then `dist(τ^, id) = dist(τ, C)`, likewise for `χ`, and `τ^` is an isometric
-   automorphism of `B(D)`, being the identity modulo `T` (OAI26lib, NA/BoundedSeries/Extension.lean).
+   automorphism of `B(D)`, being the identity modulo `T` (OAI26lib, NA/BoundedSeries/Extension.lean:
+dist_extend, isometry_extend, bijective_extend).
 2. `β∘τ^ = χ^∘ι_*`: both fix `T` and agree on constants, and two such ring maps out of `B(D)` agree,
    since `x − C(x(0))` is `T` times a bounded series, so their values at `x` differ by a multiple of
    `T^n` for every `n`.
@@ -1633,8 +1662,8 @@ This roadmap owns:
 - the realisation of spectral points in algebraically closed fields, the characteristic-`p` form of
   the idempotents of a tensor product, and the statement that completion creates no idempotents in
   characteristic `p` (Layer 2);
-- branches of a frame over a finite separable extension, separated branches, the continuous branch
-  distance and separable tests (Layer 3);
+- branches of a frame over a finite separable extension, separated branches, the Gauss point over a
+  point of a spectrum, the continuous branch distance and separable tests (Layer 3);
 - perturbation bounds, integral frame ratios over a relatively separably closed subfield and the
   exclusion of descending chains by a frame gap (Layer 4);
 - confinement, additive roots in confined subfields, approximation by frames over a subfield and
@@ -1694,17 +1723,21 @@ It leaves to named owners:
 - *Coefficient decimation of Laurent series* is ClassicalArithmeticCompletion §2.10; `dec_t` of 7.2
   is its `Λ_0` at `q = p^t`, entrywise on power series.
 - *Ultraproducts of normed fields* are MetricUltraproductsOfNormedRings; *restricted series in
-  several variables* are RestrictedPowerSeries §§0.1 and 1.1; *orthogonal bases and best
+  several variables* are RestrictedPowerSeries §§0.1, 0.2 and 1.1; *orthogonal bases and best
   approximation over spherically complete fields* are PadicFunctionalAnalysis §§1.3, 2.2 and 2.4 and
   the Tau Ceti declarations named there.
 - *p-bases of fields* are DerivedDeRhamCohomology §0.23, and their lifting property and the p-rank
   in finite and algebraic extensions are DerivedDeRhamCohomology §0.27, stated for fields, which is
-  all this roadmap uses. ResolutionInPositiveCharacteristicPartII plans the same facts for p-bases of
-  rings. The normed lifts along a p-basis of small distortion are
+  all this roadmap uses. p-bases of rings, with the formal smoothness over a perfect ring of a ring
+  with a p-basis, are the section *p-bases of local rings and regularity over a perfect field* that
+  ResolutionInPositiveCharacteristicPartV places at the end of DerivedDeRhamCohomology Layer 0. The
+  normed lifts along a p-basis of small distortion are
   ResolutionInPositiveCharacteristicPartIV §3.5, used beside DerivedDeRhamCohomology §0.27 in 4.2,
   4.3 and 9.2; step 1 of the route of 5.4 writes out the case of the p-rank that 5.4 needs.
-- *Formal motions and the Cartier frames of an algebra* are ResolutionInPositiveCharacteristicPartII's;
-  the motions and Cartier data here are ResolutionInPositiveCharacteristicPartIV's, other objects.
+- *Formal motions* of an algebra (infinite-order Hasse–Schmidt derivations preserving it) are not
+  treated here; they are ResolutionInPositiveCharacteristicPartII's. *The Cartier frames of an
+  algebra* are ResolutionInPositiveCharacteristicPartV §2.1. The motions and Cartier data here are
+  ResolutionInPositiveCharacteristicPartIV's, other objects.
 
 ## Exact supplier contracts
 
@@ -1747,7 +1780,9 @@ It leaves to named owners:
   finite-dimensional subspace over a spherically complete field), in
   `TauCeti/Analysis/Normed/Module/Bases/Orthogonal.lean`;
   `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq` (approximate Gram–Schmidt over every
-  complete normed field), in `TauCeti/Analysis/Normed/Module/Bases/CountableType.lean`.
+  complete normed field) and `TauCeti.exists_isTOrthogonalBasis_of_dense_span` (`t`-orthogonal bases
+  of spaces of countable type over every complete normed field), in
+  `TauCeti/Analysis/Normed/Module/Bases/CountableType.lean`.
 - `TauCeti.Huber.BanachModule.productSeminorm`,
   `TauCeti.Huber.BanachModule.isNonarchimedean_productSeminorm` (ultrametric over every commutative
   ring), `TauCeti.Huber.BanachModule.productSeminorm_tmul_le`,
@@ -1786,17 +1821,21 @@ It leaves to named owners:
 
 ### From TauCetiRoadmap.TropicalAndBerkovichArithmetic
 
-- §§0.1, 0.7, 0.8, 0.11, 0.12, 0.13, 0.14, 0.15, 0.15a, 0.16 and 0.25: the spectrum, its compactness
-  with the completion comparison, Hausdorffness, the spectrum of a normed field, seminormed rings and
+- §§0.1, 0.7, 0.8, 0.9, 0.11, 0.12, 0.13, 0.14, 0.15, 0.15a, 0.16 and 0.25: the spectrum, its
+  compactness with the completion comparison, Hausdorffness, pull-backs of points along bounded maps,
+  the spectrum of a normed field, seminormed rings and
   their separated completion with the same spectrum, spectral points, the spectral maximum, completed
   residue fields, isometric amalgamation, ℓ¹ pushouts with surjectivity onto fibre products of
   spectra, and idempotents of clopen subsets.
 - §0.33, *nonarchimedean contractive pushouts*, a section at the end of Layer 0: for contractive
-  ring maps `A → B`, `A → C` of seminormed commutative rings with `‖1‖ ≤ 1`, the separated
-  completion of `B ⊗_A C` for the product seminorm is a pushout among complete ultrametric normed
-  commutative rings with `‖1‖ ≤ 1` and contractive maps; a cocone is a pushout exactly when the
-  induced map from `B ⊗_A C` is isometric for the product seminorm with dense image; and its spectrum
-  maps onto the fibre product of `M(B)` and `M(C)` over `M(A)`. Used in 3.2, 3.3, 4.2 and 4.3.
+  ring maps `A → B`, `A → C` of seminormed commutative rings with `‖1‖ ≤ 1`, the product seminorm
+  on `B ⊗_A C` is submultiplicative, and the separated completion of `B ⊗_A C` for it is a pushout
+  among complete ultrametric normed commutative rings with `‖1‖ ≤ 1` and contractive maps; a
+  cocone is a pushout exactly when the induced map from `B ⊗_A C` is isometric for the product
+  seminorm with dense image; the points of its spectrum are ultrametric, and the spectrum maps onto
+  the fibre product over `M(A)` of the ultrametric points of `M(B)` and `M(C)`, which is the whole
+  fibre product of `M(B)` and `M(C)` when `‖n·1‖ ≤ 1` for every integer `n` in `B` or in `C`. Used
+  in 3.2, 3.3, 4.2 and 4.3.
 
 ### From TauCetiRoadmap.AdicSpacesPartII
 
@@ -1844,8 +1883,9 @@ It leaves to named owners:
 
 ### From TauCetiRoadmap.RestrictedPowerSeries
 
-- §§0.1 and 1.1: restricted series of radius one in several variables, their Gauss norm,
-  completeness and the Gauss point.
+- §§0.1, 0.2 and 1.1: restricted series of radius one in several variables, coefficient maps along
+  bounded ring maps, and the Gauss norm, with completeness and its multiplicativity when the norm of
+  the coefficients is multiplicative (over a field).
 
 ### From TauCetiRoadmap.AdditivePolynomialsAndWoundUnipotentGroups
 
