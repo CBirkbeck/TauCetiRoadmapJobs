@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by SAM/Sampling.lean; the other SAM files named in the locator were read at the same commit. Consulted as text; cite by file and declaration name."
-cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
+cited_for = ["Scope", "1.1", "1.2", "1.3", "1.4", "1.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "3.13", "3.14", "3.15", "3.16", "3.17", "4.18", "4.19"]
 
 [[source]]
 id = "OAI26TSF"
@@ -33,4 +33,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Preprint (M2) in the authors' repository openai/math at commit 25d68c0, paper.pdf; Apache-2.0; not refereed. Printed pages equal PDF positions (running heads of pp. 294-313 checked). A comparison only, never a route input."
-cited_for = ["Scope", "2", "5", "9", "12", "18", "19"]
+cited_for = ["Scope", "1.2", "1.5", "2.9", "3.17", "4.19"]
