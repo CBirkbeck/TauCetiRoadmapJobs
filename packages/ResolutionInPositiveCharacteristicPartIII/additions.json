@@ -1,0 +1,9 @@
+{"additions": [
+  {"slug": "graded-ring-of-a-valuation", "supplier": "LocalFieldsRamificationPartII", "layer": "Layer 5: composition and finite height", "id": "5.7", "title": "The graded ring of a valuation and Gauss valuations"},
+  {"slug": "p-bases-jacobians-and-lifts", "supplier": "DerivedDeRhamCohomology", "layer": "Layer 0: André–Quillen criteria and local differential algebra", "id": "0.27", "title": "p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases"},
+  {"slug": "valuation-p-bases-of-function-fields", "supplier": "DefectOfValuedFields", "layer": "Layer 8: valued function fields without transcendence defect", "id": "8.5", "title": "Valuation p-bases of function fields over a perfect field"},
+  {"slug": "log-valuation-vocabulary", "supplier": "ResolutionInPositiveCharacteristicPartIII", "layer": "Layer 1: Log valuations with values in the hyperreals", "id": "1.1", "title": "Log valuations"},
+  {"slug": "formal-motion-vocabulary", "supplier": "ResolutionInPositiveCharacteristicPartIII", "layer": "Layer 3: Formal motions, orbits and symbols", "id": "3.1", "title": "Formal motions, contraction and cutoffs"},
+  {"slug": "formal-motion-vocabulary-orbits", "supplier": "ResolutionInPositiveCharacteristicPartIII", "layer": "Layer 3: Formal motions, orbits and symbols", "id": "3.4", "title": "Words and orbit valuations"},
+  {"slug": "extension-data-vocabulary", "supplier": "ResolutionInPositiveCharacteristicPartIII", "layer": "Layer 5: Simultaneous refinement", "id": "5.3", "title": "Extension data and refinements"}
+]}
