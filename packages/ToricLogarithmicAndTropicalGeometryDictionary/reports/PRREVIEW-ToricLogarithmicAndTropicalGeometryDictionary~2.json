@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToricLogarithmicAndTropicalGeometryDictionary~2",
+  "head": "d2650db073afbb51d2527550c226cdb64cb378bb",
+  "pr": 9040,
+  "folder": "ToricLogarithmicAndTropicalGeometryDictionary",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read. Both Suggested.lean theorems proved by hand and probed with one tactic (neither closes); elaboration shows only the two sorry warnings. The 15 sampled targets checked against 13 source texts, about 90 locators, all hold. 75 supplier citations resolved on main or at the open heads of MinimalModelProgramDictionary and NormalizedLinksAndModelFunctions. Dependency check: 0 problems; section check: 0 findings. Supplier addition ConeComplexesAndSubdivisions 2.5 reviewed. Filed text: 26 definition sections compared, no departure. The previous review's C01 is withdrawn: both sources print D as a fraction, flattened to a product by text extraction. No automatic check failed.",
+  "text": "08049e32430ff4d4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d2650db073afbb51d2527550c226cdb64cb378bb",
+   "head": "11dfe3440e6791a55b7b04c786f69e3ff82d29cf",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "ToricLogarithmicAndTropicalGeometryDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
