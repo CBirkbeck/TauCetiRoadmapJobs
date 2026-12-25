@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SimultaneousFeasibilityOfPrices~2",
+  "head": "4c3750b641608fa4a8e8cc5ccf03552321e42df2",
+  "pr": 8975,
+  "folder": "SimultaneousFeasibilityOfPrices",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Previous findings: R01 repaired (1.21 says it belongs in ActivationOfProjectedProducts Layer 2; ownership sentences changed), C02 and N01 repaired, C01 deferred as D01 (stands). Seeded sample of 15 sections (1.2, 1.21, 1.3-1.7, 3.11, 3.13, 4.15-4.17, 5.18-5.20) and the four headlines checked against OAI26lib at 25d68c0 (61 file locators, 418 declaration names all found; statements read in 22 files), OAI26TSF pp. 168, 237-248 and Tao10 pp. 4-9. Adversarial table with computed values. All automatic checks passed; dependency check 0 problems; section check 0 findings; Suggested.lean and ConvexAnalysisAndDuality/Suggested.lean elaborate with sorry warnings only; six one-tactic probes close neither theorem; 18 Mathlib names confirmed by #check. Supplier addition ConvexAnalysisAndDuality 1.5 re-checked (routes, Checks, Lean, consumer entry). Two small corrections: Part III of SimultaneousArithmeticRealization called planned though open; the opening of 1.21 overstates 2.10. Scope: decision 1. One licence question for the human reviewers.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The overlap is real, but nothing in this roadmap's files settles it: whichever of the two pull requests merges second has to settle it in ConvexAnalysisAndDuality.",
+    "where": "ConvexAnalysisAndDuality §1.5, when the second of #8496 and #8975 merges",
+    "raised": "PRREVIEW-SimultaneousFeasibilityOfPrices~1"
+   }
+  ],
+  "text": "c7bcee923e898583",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4c3750b641608fa4a8e8cc5ccf03552321e42df2",
+   "head": "a3ca37f21c7aeae7b13e5b28d2578cb37dfb9cf3",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "SimultaneousFeasibilityOfPrices"
+   ],
+   "corrections": true
+  }
+ }
+}
