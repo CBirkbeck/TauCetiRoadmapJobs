@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectoidSpaces~2",
+  "head": "16cd648e3013ed54b407d0c68fc46c8e8f50da0f",
+  "pr": 8415,
+  "folder": "PerfectoidSpaces",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 94 changed lines since 5006ff2; the added §P1.34 and §P1.35 and the declaration Perfectoid.mem_span_teichmuller_pow_p_iff recomputed (degenerate cases, routes, Checks), needs lines resolved, one-tactic probes, duplication search; elaboration exits 0 with sorry warnings only; dependency check 0 problems; section check 0 findings; the seeded sample lies in untouched, unaffected text and was not re-verified; previous C03 repaired, C01 and C02 still open as small corrections; sorry-in-instance and anchor hits set aside as false positives",
+  "text": "a60a539c35c807fc",
+  "supplier_gaps": "add"
+ }
+}
