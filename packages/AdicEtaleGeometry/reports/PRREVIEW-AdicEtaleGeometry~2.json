@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicEtaleGeometry~2",
+  "head": "a6d41fb4d9d88c63e6c617906cb061e43ebe72f4",
+  "pr": 8113,
+  "folder": "AdicEtaleGeometry",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 41 changed lines since e30fd47. Checked the one added section A1.17 (statement, route, two Checks) against A1.0.4, Elkik 0.2 p. 555 and Gabber-Ramero 5.4 read at their locators; Mathlib and Tau Ceti declarations opened at the pins; consumer use in TwistedBundlesAndHermitianPencilsPartIII 22.4; dependency check 0 problems, section check 0 findings, no supplier gap, Suggested.lean elaborates (sorry the only warning). No sampled target lies in the changed text. Two automatic form hits (imports of roadmap modules, letI/haveI in signatures) are in untouched text and are format notes.",
+  "text": "bcc7f5a93d9c5a48",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a6d41fb4d9d88c63e6c617906cb061e43ebe72f4",
+   "head": "63d063a14ce06ce050bc1f756901c8426334b914",
+   "findings": 1,
+   "lines": 146,
+   "folders": [
+    "AdicEtaleGeometry"
+   ],
+   "corrections": true,
+   "onto": "0f6964b2e584ac5a83e0a46f588d88b0fbf8a924"
+  }
+ }
+}
