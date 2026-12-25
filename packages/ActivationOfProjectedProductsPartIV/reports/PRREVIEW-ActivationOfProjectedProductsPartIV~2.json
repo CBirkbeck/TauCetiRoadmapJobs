@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProductsPartIV~2",
+  "head": "3b3c6390a087ea12904082933b6ce8d706da702e",
+  "pr": 9036,
+  "folder": "ActivationOfProjectedProductsPartIV",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review at an unchanged head. Previous review had no findings; its two small corrections (description says the radar is unconditional; 'planned' for Part I) are unrepaired and repeated as C01, C02. One finding R01 (P2): the route of 3.10(b) ends with '(1 - q)*dens(R)*prod w_k > 0', false for q >= 1, which the statement allows; the statement is true and matches Spot.rect_money; repair is one clause of the route. Checked: 15 sampled sections against OAI26lib at 25d68c0 (about 30 files) and OAI26TSF locators (pp. 203-222); 80 cross-roadmap Needs citations at the heads the section check reads; depcheck 137 roadmaps, 677 edges, 0 problems; sections 0 findings; Suggested.lean elaborates with sorry only, type equals 3.12(c), one-tactic probe fails; 14 Mathlib names present at the pin; Checks and worked arithmetic recomputed (2.7, 3.10, 3.11, 3.12, 3.13, 4.14-4.17 at p = 3, 13, 17); filed text (board issue 41538) 17 sections, no departures; overlap with 5 closest roadmaps none; description against head; scope by maintainers' decision 1.",
+  "text": "e91073b80202db52",
+  "supplier_gaps": "add"
+ }
+}
