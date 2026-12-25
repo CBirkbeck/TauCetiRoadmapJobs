@@ -601,3 +601,23 @@ status = "certified"
 accessed = "2026-12-25"
 version_note = "arXiv v2"
 cited_for = ["0.34"]
+
+[[source]]
+id = "MRR20"
+authors = "Arnaud Mayeux, Timo Richarz, Matthieu Romagny"
+title = "Néron blowups and low-degree cohomological applications"
+year = 2020
+venue = "Algebr. Geom. 10(6), 729-753 (2023)"
+doi = "10.14231/AG-2023-026"
+arxiv = "2001.03597v4"
+locator_scheme = "theorem"
+locator = "Definition 2.1 (p. 3); Lemma 2.5 (p. 4); Proposition 2.6 (p. 5); Proposition 2.9 (p. 6); Proposition 2.16 (p. 11)"
+url = "https://arxiv.org/abs/2001.03597v4"
+fetched_from = "https://arxiv.org/pdf/2001.03597v4"
+fetched_at = "2026-12-25T15:37:47Z"
+sha256 = "8434fad9a6baebd8cb32915f1d35a431c7e16237e88f01f7c19fc8a376cb0cda"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "arXiv v4"
+cited_for = ["5.14", "References"]

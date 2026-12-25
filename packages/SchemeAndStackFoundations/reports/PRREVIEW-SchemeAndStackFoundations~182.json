@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~182",
+  "head": "0f6964b2e584ac5a83e0a46f588d88b0fbf8a924",
+  "pr": 8113,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 77 changed lines since e30fd47. Checked the supplier addition §5.14: clauses (a)-(e), the flatness route and both Checks recomputed on instances; 5 of 5 Mayeux-Richarz-Romagny locators read in arXiv v4; 10 library declarations opened at the pins; the seeded sample lies in untouched text. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; no fingerprint change. The folder is unchanged since the previous review; its three small corrections and two format notes stand.",
+  "text": "421b546793a18ebc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0f6964b2e584ac5a83e0a46f588d88b0fbf8a924",
+   "head": "b23250b0e150edef42719cf445460972d5d912d0",
+   "findings": 3,
+   "lines": 6,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "40f5e754c5b42ef1343b7e089f3fce44f132eb3d"
+  }
+ }
+}
