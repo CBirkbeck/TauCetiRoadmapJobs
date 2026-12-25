@@ -1,0 +1,25 @@
+{
+  "additions": [
+    {
+      "slug": "calculus-of-reels",
+      "supplier": "SimultaneousArithmeticRealizationPartIII",
+      "layer": "Layer 0: a calculus of reels",
+      "id": "0.18",
+      "title": "Scripts, plays and extensions"
+    },
+    {
+      "slug": "calculus-of-reels",
+      "supplier": "SimultaneousArithmeticRealizationPartIII",
+      "layer": "Layer 0: a calculus of reels",
+      "id": "0.19",
+      "title": "Attaching, rebasing, promotion and upgrades; inlets of products; the worlds of an estate"
+    },
+    {
+      "slug": "tags-on-subcells",
+      "supplier": "SimultaneousArithmeticRealizationPartIII",
+      "layer": "Layer 2: integer letters with Witt tags",
+      "id": "2.20",
+      "title": "Tags on subcells"
+    }
+  ]
+}
