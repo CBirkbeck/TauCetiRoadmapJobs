@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15978 mistakes recorded on the board: 8951 misprints, 4214 errors, 2287 gaps, 526 unparsed bullets.
+15979 mistakes recorded on the board: 8952 misprints, 4214 errors, 2287 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -6159,6 +6159,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Definition 3.3, printed page 18: the source says the forms decay as t → ∞ on the complement of a compact set; it should be also ask that the complement of each end piece be compact, which the full cylinder violates; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 6a6803e, 2026-12-23, claude fable).
 - **Misprint** at eq. (3.10) (arXiv v3): the source says the gluing map sends the cylinder coordinate t to T + 1 − t on the region T < t < T + 1, which lands in (0, 1); it should be 2T + 1 − t, so that the region maps to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 9656f55, 2026-12-25, claude fable).
+- **Misprint** at eq. (3.10) (arXiv v3): the source says the gluing map sends t to T + 1 − t on the region T < t < T + 1, which lands in (0, 1); it should be 2T + 1 − t, so that the region maps to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
 - **Misprint** at eq. (3.10), printed page 21: the source says the gluing map sends the cylinder coordinate t to T + 1 − t on the region T < t < T + 1; it should be 2T + 1 − t, which maps that region to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at c562dcd, 2026-12-24, claude fable).
 
 ## Chojecki–Hansen–Johansson, Overconvergent modular forms and perfectoid Shimura curves, arXiv:1507.04875
