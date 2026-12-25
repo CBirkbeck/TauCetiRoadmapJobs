@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "IndexBoundsOnSubquotientsPartIII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§19.2, Definitions 19.2–19.3, formulas (19.1)–(19.4) and Theorem 19.4 (p. 494); Definition 19.5, formula (19.5), §19.3 and formulas (19.6)–(19.7) (p. 495); formula (19.8) and §19.4 (p. 496); the paragraphs on nonnegativity of the change in index and on superadditivity across a filtration step (p. 497); the paragraph on the error after normalization and the proof of Theorem 19.4 (p. 498); the paragraph \"Rounding the orders for a real band\", §19.5 and Lemma 19.6 (p. 499)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T15:05:48Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 493–500). Cited by printed number and page only. Same key and file as in the manifests of IndexBoundsOnSubquotients and IndexBoundsOnSubquotientsPartII on the board. A comparison and locator only, never a route input."
+cited_for = ["Scope", "20"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/Shield: API, Rank, Lane, Stencil, Triangle, Mesh, Return, Spin, Probe, Lower, Fine, Suffix, Balance, Split, Main; located: EllipticRank/Low/Cross, EllipticRank/Low/Amounts, EllipticRank/Desk/History, RankCircuits/Rectangle/Rates, RankCircuits/Torque/Probe/Denominator, ShaFiniteness/Wear/Guard, EllipticRank/Down/Test; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Shield/Main.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Shield/Main.lean"
+fetched_at = "2026-12-25T15:06:34Z"
+sha256 = "c9da388705ffaa9de0200bfcd8a3abc094c142ec8f00cbb088e1329e65d00f68"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/Shield/Main.lean (the headline wear); the 21 other files named in the locator were read at the same commit through the sources service. Every filed line range encloses the declarations it names; none of the 22 files contains sorry or an axiom. Consulted as text, not built; cited by path and declaration name, never by line. Same key as in the family's other manifests."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
