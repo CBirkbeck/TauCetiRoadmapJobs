@@ -1,0 +1,1313 @@
+{
+ "roadmap": "ResolutionInPositiveCharacteristicPartVII",
+ "title": "Resolution in positive characteristic, part VII",
+ "parent": "ResolutionInPositiveCharacteristic",
+ "summary": "Proves the named statements DE_p and PA_p of ResolutionInPositiveCharacteristicPartIV and (AC)_k of ResolutionInPositiveCharacteristicPartIII, through which the end goals of DivisorClassesOnSurfacesOverFiniteFields are reached via simultaneous refinement (Part III), the graded affine theorem (Part II) and log resolution (ResolutionInPositiveCharacteristic). Levels and marked embeddings, fixed fields and descending chains, unit-ball transfer, averaging and an order bound uniform in the level, Frobenius chains, oscillation, descent of full residue rank, the nontrivial shift and rigid bases give the emptiness of defect fields; the potent-arc theorem follows; Gauss monomial families give potent extensions of function fields, whose motions passing finite tests give the Abhyankar step.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Perturbation, levels and marked embeddings",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "PBasis.exists_isometricEquiv_and_eq_of_iterated_roots",
+     "statement": "(a) If E is a complete normed field of characteristic p with a finite p-basis x of distortion at most a, u ≥ 0 with a²u < 1 and |Y_i − x_i| ≤ u|x_i|, some isometric field automorphism e of E has e(x_i) = Y_i and |e(y) − y| ≤ a·u·|y|. (b) For any normed commutative ring A, 0 ≤ d < 1 and ring maps f, g : E → A with |g(y) − f(y)| ≤ d|y|, g(y) = f(y) for every y with a p^m-th root for every m; in particular on every perfect subfield. The uniqueness and existence clauses of the perturbation are ResolutionInPositiveCharacteristicPartIV §3.5(b), (c).",
+     "hypotheses": [
+      "p prime; E normed field of characteristic p",
+      "x finite p-basis of E of distortion ≤ a",
+      "(a): E complete, a²u < 1",
+      "(b): A any normed commutative ring, d < 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FR/Perturbation.lean: IsPBasis.perturb_unique, eq_of_iterated_roots, IsPBasis.exists_perturbation, IsPBasis.exists_isometricEquiv_of_close"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
+      "mathlib:ContractingWith",
+      "mathlib:ContractingWith.fixedPoint"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "roots_needed",
+       "kind": "non-example",
+       "statement": "In 𝔽_p((t)) the substitution t ↦ t + t² is within 1/2 of the identity and moves t, which has no p-th root."
+      },
+      {
+       "name": "automorphism_at_distortion_one",
+       "kind": "computation",
+       "statement": "For x = (t), Y = (t + t²), u = 1/2: a²u = 1/2 and (a) gives the substitution t ↦ t + t²."
+      },
+      {
+       "name": "bound_needed",
+       "kind": "non-example",
+       "statement": "Y = (0), u = 1: no automorphism sends t to 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "IsLevel",
+     "statement": "For subfields D ⊆ M of a normed field Z, M is a level over D if M/D is finite Galois and every γ ≠ 1 in Gal(M/D) moves some integral x by exactly 1; a ring map lands in a level if its image lies in one. For Z ultrametric and algebraically closed and D complete: a level is complete with Gal acting isometrically; D is a level; two levels lie in a common one; landing in a level over D gives landing in one over every complete M′ ⊇ D; a separable polynomial with integral roots pairwise at distance 1 splits in a level; a level has an integral t with Σ_γ γ(t) = 1; in characteristic p a finite p-basis of D stays a p-basis of a level with the same distortion; and a finite Galois M is a level exactly when its inertia group is trivial, exactly when M/D is unramified.",
+     "hypotheses": [
+      "Z ultrametric, algebraically closed",
+      "D complete",
+      "(f) Z of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UR/Basic.lean: IsLevel, InLevel; UR/Extension.lean: exists_level_split; UR/Trace.lean: exists_sum_one, isPBasis, pMonomialBound"
+     },
+     "prerequisites": [
+      "roadmap:LocalFieldsRamificationPartII §2.2",
+      "roadmap:LocalFieldsRamificationPartII §2.3",
+      "roadmap:DerivedDeRhamCohomology §0.28",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "mathlib:IsGalois",
+      "mathlib:spectralNorm_unique",
+      "mathlib:Algebra.trace"
+     ],
+     "api": [
+      {
+       "name": "level_self",
+       "role": "constructor",
+       "statement": "D is a level over itself."
+      },
+      {
+       "name": "level_common",
+       "role": "structure",
+       "statement": "Two levels over D lie in a common level."
+      },
+      {
+       "name": "level_iff_unramified",
+       "role": "compatibility",
+       "statement": "A finite Galois M over complete D is a level iff it is unramified (LocalFieldsRamificationPartII §2.3)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "quadratic_unramified_level",
+       "kind": "computation",
+       "statement": "𝔽_(p²)((t)) over 𝔽_p((t)) is a level: the Frobenius moves ω by 1."
+      },
+      {
+       "name": "artin_schreier_not_level",
+       "kind": "non-example",
+       "statement": "D(u), u^p − u = t⁻¹, is totally ramified; γ: u ↦ u + 1 moves u by 1 but u is not integral, and every integral x moves by less than 1."
+      },
+      {
+       "name": "trace_one",
+       "kind": "computation",
+       "statement": "c ∈ 𝔽_(p²) with c + c^p = 1 serves as t."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "MarkedEmbedding",
+     "statement": "Close maps (|σ(x) − x| ≤ c|x| with c < 1), marked embeddings of D for Y (close, fixing D ∩ Y, landing in a level), rigidity, the group A_Y(M), Galois stability and reflection of closeness. For Z of characteristic p: (i) close maps agreeing on a finite p-basis of distortion 1 are equal, and fix perfect subfields; (ii) a close τ : D → M with M complete and a common p-basis of distortion 1 extends to a close automorphism of M; (iii) on a level, restrictions of elements of A_Y(M) are marked embeddings, the inclusion only for σ = 1.",
+     "hypotheses": [
+      "Z ultrametric normed field of characteristic p",
+      "D ⊆ M subfields, Y ⊆ Z"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/MarkedEmbedding.lean: MarkedEmbedding.IsClose, MarkedEmbedding, IsRigid, automorphisms, IsGaloisStable, restrictAutomorphism, ReflectsCloseness, IsClose.ext, IsClose.eq_of_perfect, IsClose.extend, automorphisms.restrict, automorphisms.eq_one"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5"
+     ],
+     "api": [
+      {
+       "name": "isClose_isometry",
+       "role": "structure",
+       "statement": "A close map is isometric."
+      },
+      {
+       "name": "reflectsCloseness_trans",
+       "role": "structure",
+       "statement": "Reflection of closeness is transitive in towers."
+      }
+     ],
+     "tests": [
+      {
+       "name": "inclusion_marked",
+       "kind": "degenerate",
+       "statement": "The inclusion is a marked embedding for every Y."
+      },
+      {
+       "name": "isometric_not_close",
+       "kind": "non-example",
+       "statement": "t ↦ 2t on 𝔽_p((t)), p ≠ 2, is isometric but not close."
+      },
+      {
+       "name": "frobenius_not_in_AY",
+       "kind": "non-example",
+       "statement": "The Frobenius of 𝔽_(p²)((t)) restricts to the inclusion of 𝔽_p((t)) and is not close."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "closeAutomorphisms_finite",
+     "statement": "(iv) If Y contains a finite p-basis of M of finite distortion, every finitely generated subgroup of A_Y(M) is finite. (v) If M ⊇ D is complete and finite over D with Gal(M/D) isometric, Y ⊆ D contains a finite p-basis of M, S ⊆ A_Y(M) finite and g ∈ U_m(D) has |σ(g)/g| ≤ 1 on S, some finite subgroup H ⊆ A_Y(M), Galois stable over D, contains S with |σ(g)/g| ≤ 1 on H.",
+     "hypotheses": [
+      "Z ultrametric of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/MarkedEmbedding.lean: automorphisms.finite_closure, automorphisms.exists_finite_galoisStable"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §1.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "marks_needed",
+       "kind": "non-example",
+       "statement": "On 𝔽_p(s)((t)), s ↦ s(1 + t), t ↦ t is close, fixes Y = {t}, and has infinite order."
+      },
+      {
+       "name": "empty_S",
+       "kind": "degenerate",
+       "statement": "S empty: H = {1}."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Fixed fields and descending chains",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "CoordinateBasis.iInf_and_finite_descent",
+     "statement": "(a) Coordinate bases (X; D_i) of a decreasing sequence give (X; ⋂ D_i). (b) For Z complete and D finite over C ⊆ D, full residue rank descends from D to C. (c) If moreover (X; D) is admissible, C diagonal-stable and k[X] ⊆ C, (X; C) is admissible.",
+     "hypotheses": [
+      "Z ultrametric of characteristic p with a defect field",
+      "(b), (c): Z complete"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/DefectField.lean: CoordinateBasis.iInf, FullResidueRank.of_finite_extension, AdmissibleBasis.of_finite_extension"
+     },
+     "prerequisites": [
+      "gap:frobenius-chain-intersections",
+      "roadmap:DerivedDeRhamCohomology §0.28",
+      "roadmap:DefectOfValuedFields §1.1",
+      "roadmap:DefectOfValuedFields §4.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "finiteness_needed",
+       "kind": "non-example",
+       "statement": "Ω has full residue rank and F ⊆ Ω does not; Ω is not finite over F."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "IsGaloisStable.exists_fixedField",
+     "statement": "For Z algebraically closed, M/D finite Galois and H a finite group of automorphisms of M, Galois stable over D, the fixed field C of H in D has D/C finite separable, and every C-embedding D → Z is the restriction of an element of H.",
+     "hypotheses": [
+      "Z algebraically closed",
+      "M/D finite Galois",
+      "H finite, Galois stable over D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FixedField.lean: IsGaloisStable.exists_fixed_field"
+     },
+     "prerequisites": [
+      "mathlib:FixedPoints.finrank_eq_card",
+      "mathlib:IsGalois.fixedField_fixingSubgroup",
+      "mathlib:IsAlgClosed.lift"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_group",
+       "kind": "degenerate",
+       "statement": "H = {1}: C = D."
+      },
+      {
+       "name": "galois_group",
+       "kind": "degenerate",
+       "statement": "H = Gal(M/D): C = D, the fixed field being taken in D."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "ReflectsCloseness.of_embeddings",
+     "statement": "For Z ultrametric, algebraically closed, of characteristic p and D/C finite separable, if ring maps D → Z isometric on C are isometric and C-embeddings are close, then D reflects closeness over C.",
+     "hypotheses": [
+      "Z ultrametric, algebraically closed, characteristic p",
+      "D/C finite separable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FixedField.lean: ReflectsCloseness.of_embeddings"
+     },
+     "prerequisites": [
+      "mathlib:trace_eq_sum_embeddings",
+      "mathlib:Algebra.IsSeparable"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "frobenius_breaks_reflection",
+       "kind": "non-example",
+       "statement": "𝔽_(p²)((t)) over 𝔽_p((t)): the Frobenius is a C-embedding that is not close, and reflection fails."
+      },
+      {
+       "name": "C_eq_D",
+       "kind": "degenerate",
+       "statement": "C = D reflects closeness."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "DiagonalStable.fixedField_of_close",
+     "statement": "For Z ultrametric of characteristic p with a diagonal datum and D diagonal-stable with a finite orthonormal p-basis, the common fixed field in D of countably many close maps D → Z is diagonal-stable.",
+     "hypotheses": [
+      "Z ultrametric, characteristic p, diagonal datum",
+      "D diagonal-stable with finite orthonormal p-basis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FixedField.lean (commutation of close maps with diagonals)"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_maps",
+       "kind": "degenerate",
+       "statement": "With no maps the fixed field is D."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "exists_realizing_group_and_fixedField",
+     "statement": "(iv) For (X; D) complete, a frame g over D and marked embeddings σ_j of D for k[X] with |σ_j(g)/g| ≤ 1, some level M and finite Galois-stable H ⊆ A_(k[X])(M) have the ratio bound on H and the σ_j among the restrictions. (v) For Z complete, (X; D) admissible, M a level and H as above, the fixed field C has D/C finite separable, D reflecting closeness over C, (X; C) admissible, and the maps fixing C are the restrictions of H.",
+     "hypotheses": [
+      "Z ultrametric, characteristic p, algebraically closed, with a defect field",
+      "(v): Z complete"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FixedField.lean: CompleteCoordinateBasis.exists_realizing_group, AdmissibleBasis.exists_fixed_field"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §1.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1",
+      "mathlib:spectralNorm_unique"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_embeddings",
+       "kind": "degenerate",
+       "statement": "r = 0: M = D, H = {1}, C = D."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "AdmissibleBasis.exists_descending_chain",
+     "statement": "Under (H): (a) a non-rigid admissible (X; D) has an admissible (X; C), C ⊊ D, D/C finite separable, reflecting closeness; (b) if no admissible (X; C) has C rigid for k[X], there is a strictly decreasing chain of such C_i inside D.",
+     "hypotheses": [
+      "(H)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FixedField.lean: AdmissibleBasis.exists_strict_subfield, AdmissibleBasis.exists_descending_chain"
+     },
+     "prerequisites": [
+      "target:2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rigid_stops",
+       "kind": "degenerate",
+       "statement": "A rigid D gives no step."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "DiagonalStable.pow_finite_iInf",
+     "statement": "For Z with a diagonal datum and D diagonal-stable: (a) the q-th powers of D, when a subfield, are diagonal-stable; (b) finite extensions of D in ultrametric Z are diagonal-stable; (c) decreasing intersections of diagonal-stable subfields with infinite residue fields have infinite residue field; (d) an orthonormal p-basis of a decreasing intersection of diagonal-stable subfields has distortion at most c in all late members, for every c > 1.",
+     "hypotheses": [
+      "Z with a diagonal datum; ultrametric in (b)–(d); characteristic p in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NA/Saturation/Subfield.lean: pow_image, of_finite_extension, infinite_residue_iInf; NA/Saturation/PBasis.lean: DiagonalStable.iInf_pMonomialBound"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.3",
+      "tauceti:TauCeti.exists_basis_isTOrthogonalFamily_one_of_sphericallyComplete"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "q_one",
+       "kind": "degenerate",
+       "statement": "q = 1 gives C = D."
+      },
+      {
+       "name": "squares_not_field",
+       "kind": "non-example",
+       "statement": "The squares of ℚ_3 are not a subfield: 1 + 1 = 2 is not a square."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Unit balls, averaging and the order bound",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "PreservesUnitBall",
+     "statement": "σ : C → Z preserves the unit ball of y if |Σ σ(v_i)y_i| ≤ 1 whenever |Σ v_i y_i| ≤ 1. (i) transfer of |s − a| ≤ 1 to |s − σ(a)| ≤ 1 over a fixed subring spanning 1 and s; (ii) an isometric σ with |σ(g)/g| ≤ 1, g·y orthonormal, preserves the unit ball; (iii) over a level with a trace-one integral element, unit-ball preservation of all Galois conjugates gives |σ(g)/g| ≤ 1; (iv) the trace and interpolation transfer to extensions of σ along a finite separable D/C.",
+     "hypotheses": [
+      "(ii)–(iv): Z ultrametric",
+      "(iv): Z algebraically closed, D/C finite separable of degree d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/TraceBounds.lean: PreservesUnitBall, norm_sub_center_le_one, of_frame, frame_of_conjugates, lift"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §1.2",
+      "mathlib:trace_eq_sum_embeddings",
+      "mathlib:Lagrange.interpolate",
+      "mathlib:Matrix.det_vandermonde"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "orthonormality_needed",
+       "kind": "non-example",
+       "statement": "y = (1, 1 + t), g = 1, σ: t ↦ t + t²: v = (−t⁻³(1 + t), t⁻³) has v·y = 0 and |σ(v)·y| = 2."
+      },
+      {
+       "name": "inclusion",
+       "kind": "degenerate",
+       "statement": "The inclusion preserves every unit ball."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "Averaging",
+     "statement": "An averaging for (H, a): a shift motion S with dist(S, C) < 1, a Tate-valued mean A equal to S on H-fixed elements, injective additive labels ℓ(σ) = residue of σ(a) − a (0 if σ(a) − a is not integral), an additive cover polynomial P of degree |H| with nonzero linear coefficient, and the interpolation property. Under (H), for (X; D) complete, M a level, H ⊆ A_(k[X])(M) finite Galois stable and |σ(a) − a| = 1 for σ ≠ 1, an averaging exists.",
+     "hypotheses": [
+      "(H)",
+      "(X; D) complete coordinate basis",
+      "M a level over D",
+      "H finite, Galois stable, in A_(k[X])(M)",
+      "|σ(a) − a| = 1 for σ ≠ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/Averaging.lean: Averaging, exists_averaging"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1",
+      "roadmap:AdditivePolynomialsAndWoundUnipotentGroups §2.3",
+      "tauceti:AddSubgroup.additivePolynomial",
+      "mathlib:Lagrange.interpolate",
+      "mathlib:ContractingWith"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_group",
+       "kind": "degenerate",
+       "statement": "H = {1}: constant shift and mean, ℓ = 0, P = T."
+      },
+      {
+       "name": "labels_force_p_group",
+       "kind": "characterisation",
+       "statement": "For Z of characteristic p, injective additive labels make H elementary abelian of p-power order."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "card_le_orderBound",
+     "statement": "Under (H), for complete (X; D), Cartier data Π with basis change g ∈ U_s(D) and Plücker action of degree N, a level M, a finite Galois-stable H ⊆ A_(k[X])(M) with |σ(g)/g| ≤ 1 and a with |σ(a) − a| = 1 for σ ≠ 1: |H| ≤ B(Π) = p^J, J = q·s²·p^(q·r), q = N(N + 1), r the p-rank of κ_D (0 if infinite).",
+     "hypotheses": [
+      "(H)",
+      "(X; D) complete",
+      "Π Cartier data",
+      "H as in 3.2 with the ratio bound"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/EmbeddingBound.lean: card_le_degreeBound; AR/Decimation.lean: jetCount, degreeBound"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartVI §7.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartVI §10.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "value",
+       "kind": "computation",
+       "statement": "s = 1, N = 1, r = 0: q = 2, J = 2, B = p²."
+      },
+      {
+       "name": "trivial_group",
+       "kind": "degenerate",
+       "statement": "|{1}| = 1 ≤ B(Π)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Frobenius chains, oscillation and full residue rank",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "FrobeniusChain",
+     "statement": "y has codimension one in D if it is p-independent there and p-rank(D) = |y| + 1; a Frobenius chain is A_0 ⊇ A_1 ⊇ ⋯ with y of codimension one in each and A_(j+1) = A_j^p(y). A chain from any such D exists; x^(p^j) ∈ A_j; A_0/A_j finite; y is a p-basis of ⋂ A_j; for a ∈ A_j ∖ A_(j+1), (a, y) is a p-basis of A_j.",
+     "hypotheses": [
+      "Z normed field of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FrobeniusTower.lean: CodimensionOneBasis, FrobeniusTower"
+     },
+     "prerequisites": [
+      "gap:frobenius-chain-intersections"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_variables",
+       "kind": "computation",
+       "statement": "𝔽_p(s, t), y = (t): A_j = 𝔽_p(s^(p^j), t), B = 𝔽_p(t)."
+      },
+      {
+       "name": "codimension_needed",
+       "kind": "non-example",
+       "statement": "y empty in 𝔽_p(s, t): s^(p^j) alone is not a p-basis of A_j."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "FrobeniusChain.orthonormalPBasis",
+     "statement": "Residue witnesses: z ∈ D integral with |z − e| ≥ 1 for e ∈ E. Along a Frobenius chain in ultrametric Z, a witness z for (A_m, A_(m+1)), witnesses w with w^p witnesses beyond m, and norm-one g in every A_j with eventual distortion bounds r → 1 give the orthonormal p-basis (z, g) of A_m.",
+     "hypotheses": [
+      "Z ultrametric of characteristic p",
+      "(A_j) Frobenius chain"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FrobeniusTower.lean: ResidueWitness, FrobeniusTower.orthonormalPBasis"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "hahn_field",
+       "kind": "computation",
+       "statement": "𝔽_p(s)((t^ℝ)), y empty, witnesses s^(p^j): (s) is orthonormal."
+      },
+      {
+       "name": "witness_norm_one",
+       "kind": "characterisation",
+       "statement": "e = 0 gives |z| ≥ 1."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "Oscillation",
+     "statement": "Oscillations F_n on D with the bounds, monotonicity, F_0 = 0, ultrametric, product and Frobenius rules. (i) A contractive τ : D → B(D) has an oscillation bounding its coefficients below degree p^n, with F_(n+1)(x) = |c| when τ(x) = a + cT. (ii) Along a diagonal-stable Frobenius chain, an oscillation vanishing on y, reaching 1 on some integral element, with constant value r at x, yields witnesses beyond some m and a witness x^(p^m)/c − a for (A_m, A_(m+1)), c ∈ k nonzero, a ∈ ⋂ A_j.",
+     "hypotheses": [
+      "Z ultrametric of characteristic p",
+      "(ii): diagonal-stable chain, k ⊆ ⋂ A_j with all radii"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/Oscillation.lean: Oscillation, exists_oscillation, exists_residueWitness"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "taylor_shift",
+       "kind": "computation",
+       "statement": "τ(f) = f(s + T) on 𝔽_p(s): F_(n+1)(s) = 1, F_1(s^p) = 0, F_2(s^p) = 1."
+      },
+      {
+       "name": "constant_motion",
+       "kind": "degenerate",
+       "statement": "F_n = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "fullResidueRank_descends",
+     "statement": "(i) Full residue rank descends from D to C ⊆ D through finite D′ ⊇ D and T ⊇ Ĉ under the two residue p-generation hypotheses. (ii) Under (H), for complete (X; D), spherically complete C ⊇ k with infinite residue field, b a p-basis of C, y an orthonormal p-basis of D containing b with y ⊆ Ĉ and X in C(y): C has full residue rank. (iii) Under (H), no complete coordinate basis has an empty family of coordinates.",
+     "hypotheses": [
+      "(i): Z ultrametric of characteristic p with a defect field",
+      "(ii), (iii): (H)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/DefectField.lean: descend_fullResidueRank; AR/RankDescent.lean: CompleteCoordinateBasis.fullResidueRank_of_extension, not_completeCoordinateBasis_empty"
+     },
+     "prerequisites": [
+      "roadmap:DefectOfValuedFields §1.1",
+      "roadmap:DerivedDeRhamCohomology §0.28",
+      "tauceti:TauCeti.exists_isPIndependent_subset_adjoin_eq",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartVI §5.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartVI §10.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "C_eq_D",
+       "kind": "degenerate",
+       "statement": "C = D, D′ = D, T = D̂ satisfy the hypotheses."
+      },
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "No defect field of p-degree 0 exists."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Rigid bases and the emptiness of defect fields",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "exists_shift_nontrivial_reduction",
+     "statement": "(i) For F complete ultrametric of characteristic p with a finite p-basis x, y with some y_i ≠ 0 and P ⊆ F with every norm, some nonzero c ∈ P and a motion τ with τ(x_i) = x_i + c·y_i·T are not both Tate and within distance < 1 of the constants. (ii) Under (H), a complete (X; D) with coordinates X_0, …, X_m and D rigid for k[X] has a nonzero c ∈ k and a motion τ with τ(X_0) = X_0 + cT, τ(X_j) = X_j (j > 0), of nontrivial reduction.",
+     "hypotheses": [
+      "(i): F complete ultrametric of characteristic p",
+      "(ii): (H), D rigid for k[X]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NA/ContractiveRadius.lean: exists_maximal_shift; AR/NontrivialShift.lean: isTate_of_rigid, exists_shift_nontrivial_reduction"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:DerivedDeRhamCohomology §0.28",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.6",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartVI §8.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartVI §10.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartVI §10.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "hahn_taylor",
+       "kind": "computation",
+       "statement": "The Taylor shift in s on 𝔽_p(s)((t^ℝ)) at |c| = 1 is neither Tate (1/(s + T)) nor within distance < 1 (|τ_1(s)| = |s|)."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "exists_rigid_basis",
+     "statement": "Under (H), if (X; D) is admissible, a ∈ D, u ∈ k[t] with |u − a| ≤ 1, and every marked embedding σ ≠ inclusion of D for k[X] has |σ(a) − a| ≥ 1, some C has (X; C) admissible and C rigid for k[X].",
+     "hypotheses": [
+      "(H)",
+      "(X; D) admissible",
+      "u ∈ k[t], |u − a| ≤ 1",
+      "marked embeddings move a by at least 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/RigidBasis.lean: exists_with_trivial_compatible_embeddings, exists_rigid_basis"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:3.1",
+      "target:3.3",
+      "gap:diagonal-stable-subfields",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.5",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartVI §4.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartVI §10.3",
+      "target:2.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rigid_D",
+       "kind": "degenerate",
+       "statement": "If D is rigid, C = D."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "exists_admissibleBasis_tail",
+     "statement": "Under (H), if (X_0, …, X_d; D) is admissible with D rigid for k[X], some B has (X_1, …, X_d; B) admissible with B rigid for k[X_1, …, X_d].",
+     "hypotheses": [
+      "(H)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/BasisDescent.lean: exists_admissibleBasis_tail"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.1",
+      "target:2.7",
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4",
+      "target:5.1",
+      "target:5.2",
+      "gap:diagonal-stable-subfields",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_coordinate",
+       "kind": "degenerate",
+       "statement": "d = 0 would give a complete coordinate basis with no coordinates, which 4.4(iii) excludes: the first step of the induction of 5.4, whose base is 4.4(iii)."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "defectField_isEmpty",
+     "statement": "If Z is complete, algebraically closed, ultrametric and of characteristic p, there is no defect field of any p-degree n in Z (DE_p, ResolutionInPositiveCharacteristicPartIV §9.1).",
+     "hypotheses": [
+      "Z complete, algebraically closed, ultrametric, characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/BasisDescent.lean: DefectField.isEmpty"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "target:5.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §9.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degree_zero",
+       "kind": "degenerate",
+       "statement": "For n = 0 the clause (defect) fails."
+      },
+      {
+       "name": "completeness_used",
+       "kind": "characterisation",
+       "statement": "t is a p-basis of Ω through ResolutionInPositiveCharacteristicPartIV §6.2(d), which needs F complete."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Potent arcs and potent extensions",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "exists_potentArc_of_residue_rank_lt",
+     "statement": "If F is complete ultrametric of characteristic p, k ⊆ F perfect with all radii, x ∈ Fⁿ a p-basis with k(x) dense, and no n elements of κ_F are p-independent, some ring map F → F⟦T⟧ is a potent arc of radius 1 (PA_p, ResolutionInPositiveCharacteristicPartIV §9.2).",
+     "hypotheses": [
+      "F complete ultrametric, characteristic p",
+      "k perfect with all radii",
+      "k(x) dense",
+      "residue p-rank < n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/RationalPotency.lean: exists_potent_arc_of_residue_rank_lt"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "n = 0: the hypothesis fails."
+      },
+      {
+       "name": "spherically_complete",
+       "kind": "non-example",
+       "statement": "𝔽_p(s)((t^ℝ)) has residue p-rank equal to its p-rank."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "GaussMonomialFamily",
+     "statement": "τ : ℝ × ℕ → F multiplicative with |τ(r, j)| = e^r, orthogonal monomials over K, dense in F with K, and K → F specialising polynomial norms. (a) For ultrametric F, orthogonality is the Gauss valuation of weight −r on K[ℝ × ℕ]. (i) If K is ultrametric with dense norm image, a complete ultrametric F with a Gauss monomial family exists in the universe of K.",
+     "hypotheses": [
+      "K normed field, F normed K-algebra",
+      "(i): K ultrametric with dense norm image"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GC/Basic.lean: GaussCylinder, exists_of_denselyNormedField"
+     },
+     "prerequisites": [
+      "roadmap:MetricUltraproductsOfNormedRings §2.4",
+      "roadmap:MetricUltraproductsOfNormedRings §2.5",
+      "roadmap:MetricUltraproductsOfNormedRings §3.1",
+      "roadmap:MetricUltraproductsOfNormedRings §3.4",
+      "roadmap:MetricUltraproductsOfNormedRings §5.5",
+      "roadmap:MetricUltraproductsOfNormedRings §6.4",
+      "roadmap:LocalFieldsRamificationPartII §5.7",
+      "mathlib:mapClusterPt_one_atTop_pow",
+      "mathlib:mapClusterPt_iff_ultrafilter",
+      "mathlib:UnitAddCircle",
+      "mathlib:DenselyNormedField"
+     ],
+     "api": [
+      {
+       "name": "variable_norm_one",
+       "role": "evaluation",
+       "statement": "|τ(0, 1)| = 1."
+      },
+      {
+       "name": "scale_exists",
+       "role": "constructor",
+       "statement": "Every r > 0 is the norm of a scale."
+      },
+      {
+       "name": "gauss_comparison",
+       "role": "compatibility",
+       "statement": "Orthogonality is the Gauss valuation of clause (b) of graded rings of valuations, the section ResolutionInPositiveCharacteristicPartII adds at the end of LocalFieldsRamificationPartII Layer 5."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dense_image_needed",
+       "kind": "non-example",
+       "statement": "|K^×| = 2^ℤ: specialisation at X and τ(1/2, 0) would need norms near e^(1/2), at distance > 0.35 from 2^ℤ."
+      },
+      {
+       "name": "variable_gauss",
+       "kind": "computation",
+       "statement": "|Σ a_j z^j| = max |a_j|."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "GaussMonomialFamily.perfect_pBasis_residue_restrict",
+     "statement": "(ii) a perfect subfield with all radii contains k and the scales; (iii) for F complete, K essentially of finite type with a p-basis x ∈ Kⁿ of finite distortion, F has a p-basis y ∈ F^(n+1) with C(y) dense for every perfect C ⊇ k, scales; (iv) if |·| is trivial on k and trdeg_k gr(K) < n, no n + 1 elements of κ_F are p-independent; (v) a potent arc of F constant on the scales restricts to one of K.",
+     "hypotheses": [
+      "τ Gauss monomial family over K in F, F of characteristic p, k perfect"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GC/PBasis.lean: exists_perfect_subfield, exists_dense_pBasis, mem_of_separable_of_close; GC/Reduction.lean: not_isPIndependent_residue, isPotentArc_comp"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §1.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.1",
+      "roadmap:MetricUltraproductsOfNormedRings §6.4",
+      "roadmap:DerivedDeRhamCohomology §0.28",
+      "gap:krasner-closed-subfield",
+      "mathlib:Field.exists_primitive_element"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "p_two_scales",
+       "kind": "computation",
+       "statement": "τ(1, 0) = τ(1/2, 0)²."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "hasPotentExtension_of_graded_trdeg_lt",
+     "statement": "For k perfect of characteristic p and K an ultrametric normed k-algebra field of characteristic p, essentially of finite type, |c| = 1 on k^×, with a p-basis x ∈ Kⁿ of finite distortion and trdeg_k gr(K) < n: K has a potent extension.",
+     "hypotheses": [
+      "k perfect, prime characteristic p",
+      "K essentially of finite type over k, one universe",
+      "|c| = 1 on k^×",
+      "x p-basis of finite distortion",
+      "trdeg_k gr(K) < n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AP/RankOne.lean: hasPotentExtension_of_graded_trdeg_lt"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §1.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.1",
+      "roadmap:DefectOfValuedFields §2.7",
+      "roadmap:DerivedDeRhamCohomology §0.28",
+      "mathlib:Algebra.EssFiniteType"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "infinite_distortion",
+       "kind": "non-example",
+       "statement": "𝔽_p(t, s) in the t-adic norm: trdeg gr = 1 < 2 but (t, s) has infinite distortion and the value group is discrete."
+      },
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "trdeg < 0 is impossible."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Motions passing finite tests and the Abhyankar step",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "HasMotionsForFiniteTests",
+     "statement": "A real log valuation w has motions for finite tests on x if every finite H, real N and J : ℕ → ℕ admit a ring map σ : K → K⟦T⟧ with constant term the identity, c and d, polynomial of degree ≤ d on x, violating contraction at c somewhere, and passing the tests on H up to order J(d) with margin N beyond d. A field with a potent extension and a p-basis of finite distortion has them for log|·|.",
+     "hypotheses": [
+      "K ultrametric normed field of characteristic p with a potent extension",
+      "x p-basis of finite distortion"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AP/Specialization.lean: HasMotionForFiniteTests, hasMotionForFiniteTests_of_hasPotentExtension"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §1.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §6.1",
+      "roadmap:MetricUltraproductsOfNormedRings §6.4",
+      "roadmap:DerivedDeRhamCohomology §0.28"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_no_violation",
+       "kind": "non-example",
+       "statement": "The constant map passes every test and violates nothing."
+      },
+      {
+       "name": "degree_zero_test",
+       "kind": "degenerate",
+       "statement": "w(σ_0 f) = w(f)."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "exists_formalMotion_of_not_isAbhyankar",
+     "statement": "For k perfect of characteristic p, K essentially of finite type (one universe), v : K → 𝕍 trivial on k with β_R-fixed values, v not Abhyankar and α_R ∘ v Abhyankar: some finite p-basis x orthogonal for α_R ∘ v admits, for every loss bound C·R, finite H, real N and J, a formal motion σ of K, c ∈ 𝕍 and d with σ_j(x_i) = 0 for j > d, σ not contracting v at c, and passing the tests on H up to J(d) with margin N·R beyond d.",
+     "hypotheses": [
+      "k perfect, prime characteristic",
+      "K essentially of finite type, one universe",
+      "R > 0, β_R fixes values",
+      "v not Abhyankar, α_R ∘ v Abhyankar"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AP/FiniteMotion.lean: exists_motion_of_not_isAbhyankar; LV/Refinement.lean: exists_residue_valuation"
+     },
+     "prerequisites": [
+      "target:6.4",
+      "target:7.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §1.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §1.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §1.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §2.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §2.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §3.3",
+      "roadmap:DefectOfValuedFields §8.1",
+      "roadmap:LocalFieldsRamificationPartII §5.1",
+      "roadmap:DefectOfValuedFields §2.7",
+      "roadmap:DerivedDeRhamCohomology §0.28"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rank_one_scale",
+       "kind": "degenerate",
+       "statement": "Values in ℝ·R: the coarsening is trivial and w = v/R."
+      },
+      {
+       "name": "in_scope",
+       "kind": "computation",
+       "statement": "v(f) = −ε·ord_t f(φ, t) on k(s, t): values in ℤε, α_ε ∘ v trivial, v not Abhyankar."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "abhyankarEquality_of_coarsening",
+     "statement": "For every perfect field k of prime characteristic, (AC)_k (ResolutionInPositiveCharacteristicPartIII §4.2) holds: for A ⊆ K finitely generated with fraction field K (one universe), M finite, v trivial on k contracted at its cost by every capped motion for M, R > 0 with β_R fixing every value, and α_R ∘ v Abhyankar, v is Abhyankar.",
+     "hypotheses": [
+      "k perfect, prime characteristic",
+      "A finitely generated with fraction field K",
+      "M finite",
+      "every capped motion for M contracts v at its cost",
+      "β_R fixes values, α_R ∘ v Abhyankar"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "S/CappedMotion/Abhyankar.lean: isAbhyankar_of_coarsening; S/FormalMotion/Rescaling.lean: exists_rescaling"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §1.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §2.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §3.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §3.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §4.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "loss_arithmetic",
+       "kind": "computation",
+       "statement": "|x| = 2, p = 3, N = 1: volume bound 2R, C = 8."
+      },
+      {
+       "name": "contraction_carries_content",
+       "kind": "non-example",
+       "statement": "The valuation −ε·ord_t f(φ, t) is not Abhyankar; for every finite M some capped motion does not contract it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "What the three proofs close",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "namedStatements_hold",
+     "statement": "For every prime p, DE_p and PA_p (ResolutionInPositiveCharacteristicPartIV §§9.1 and 9.2) hold, and for every perfect field k of prime characteristic, (AC)_k (ResolutionInPositiveCharacteristicPartIII §4.2) holds; with the record of where each proof applies the previous statement, up to the log resolution statement of ResolutionInPositiveCharacteristic, asserting nothing beyond 5.4, 6.1 and 7.3.",
+     "hypotheses": [
+      "p prime; k perfect of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/BasisDescent.lean: DefectField.isEmpty; AR/RationalPotency.lean; S/CappedMotion/Abhyankar.lean; AP/FiniteMotion.lean; AP/RankOne.lean; S/CappedMotion/Orthogonality.lean; S/Extension.lean; RES/Graded/MarkedAlgebra/Orbit.lean; RES/Graded/AffineResolution.lean; RES/Supported.lean"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "target:6.1",
+      "target:7.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIII §4.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §9.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nothing_upward",
+       "kind": "characterisation",
+       "statement": "The upward implications remain implications in their own roadmaps."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartIV",
+   "sections": [
+    "§1.2",
+    "§2.1",
+    "§2.2",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§3.5",
+    "§3.6",
+    "§5.1",
+    "§5.4",
+    "§5.5",
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§6.4",
+    "§7.1",
+    "§7.2",
+    "§8.3",
+    "§9.1",
+    "§9.2"
+   ],
+   "what": "frames, motions, p-bases with distortion, perturbation, contractive radius, frame actions, wound reduction, norm gap, potent arcs, metric ultrapowers, diagonal data, defect fields, Cartier data, DE_p and PA_p as propositions"
+  },
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartVI",
+   "sections": [
+    "§4.3",
+    "§5.4",
+    "§7.1",
+    "§8.4",
+    "§10.3",
+    "§10.4"
+   ],
+   "what": "the five frame statements and the decimation degree bound"
+  },
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§2.1",
+    "§2.3",
+    "§2.4",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.1",
+    "§4.2"
+   ],
+   "what": "log valuations, scales, Cartier coefficients, orthogonality, log volume, formal and capped motions, (AC)_k as a proposition"
+  },
+  {
+   "roadmap": "MetricUltraproductsOfNormedRings",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.1",
+    "§3.4",
+    "§5.5",
+    "§6.4"
+   ],
+   "what": "metric ultrapowers along any ultrafilter, completeness, specialisation of polynomial norms"
+  },
+  {
+   "roadmap": "LocalFieldsRamificationPartII",
+   "sections": [
+    "§2.2",
+    "§2.3",
+    "§5.1",
+    "§5.7 (added by ResolutionInPositiveCharacteristicPartII at the end of Layer 5, graded rings of valuations; the id follows that roadmap's plan)"
+   ],
+   "what": "unramified extensions and inertia; composed valuations; Gauss valuations"
+  },
+  {
+   "roadmap": "DefectOfValuedFields",
+   "sections": [
+    "§1.1",
+    "§2.5",
+    "§4.1",
+    "§8.1",
+    "§2.7 (added by ResolutionInPositiveCharacteristicPartII)",
+    "§4.3 (added here)"
+   ],
+   "what": "fundamental inequality, inseparable defect (comparison), completions and Krasner, function fields without transcendence defect, valuation p-bases, closed-subfield Krasner"
+  },
+  {
+   "roadmap": "DerivedDeRhamCohomology",
+   "sections": [
+    "§0.23",
+    "§0.28 (added by ResolutionInPositiveCharacteristicPartII)",
+    "§0.30 (added here)"
+   ],
+   "what": "p-bases of fields and rings; the Frobenius chain"
+  },
+  {
+   "roadmap": "AdditivePolynomialsAndWoundUnipotentGroups",
+   "sections": [
+    "§2.3"
+   ],
+   "what": "additive polynomials of finite Galois-stable subgroups"
+  },
+  {
+   "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+   "sections": [
+    "§RD.0.51"
+   ],
+   "what": "trace approximation in characteristic p, comparison for 2.3"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartIII",
+   "what": "its implications given (AC)_k (4.3(iii), 4.4, 5.4) become unconditional with 7.3; earlier in the family, so it states implications and cites nothing here"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "what": "the end goals, reached through Parts III, II and ResolutionInPositiveCharacteristic"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "frobenius-chain-intersections",
+   "title": "Intersections and the Frobenius chain of a p-independent family",
+   "neededBy": [
+    "2.1",
+    "4.1"
+   ],
+   "needs": "DerivedDeRhamCohomology states no p-basis of a directed intersection of subfields and no Frobenius chain K_(j+1) = K_j^p(y) of a p-independent family with its intersection, the largest subfield of which y is a p-basis.",
+   "supplier": "DerivedDeRhamCohomology",
+   "section": "Layer 0: André–Quillen criteria and local differential algebra (new §0.30 expected, after §0.27 that ResolutionInPositiveCharacteristicPartV adds and the sections ResolutionInPositiveCharacteristicPartII (§0.28, p-bases of rings) and ResolutionInPositiveCharacteristicPartIII (Jacobians, Hasse–Schmidt lifts and transcendence bases) add, which take §§0.28 and 0.29)",
+   "detail": "Let K be a field of characteristic p. (1) A family that is a p-basis of every member of a nonempty family of subfields of K directed downwards is a p-basis of their intersection. (2) For a p-independent family y put K_0 = K and K_(j+1) = K_j^p(y). Then K_j = K^(p^j)(y), x^(p^j) ∈ K_j, y is p-independent in every K_j and a p-basis of B = ⋂ K_j, and B is the largest subfield of K with p-basis y; for y empty, B is the largest perfect subfield. (3) If K has finite p-rank r, every K_j has p-rank r and K is finite over it; if |y| = r − 1 and a ∈ K_j ∖ K_(j+1), (a, y) is a p-basis of K_j. Route: uniqueness of coefficients for (1) and (2); the Frobenius degree count [L : L^p] = [K : K^p] for finite K/L, and Tau Ceti TauCeti.isPIndependent_option_iff, for (3). Checks: K = 𝔽_p(s, t), y = (t): K_j = 𝔽_p(s^(p^j), t), B = 𝔽_p(t); K = 𝔽_p(t), y empty: B = 𝔽_p. Rests on §0.23, §0.28(f) (finite case) and Tau Ceti TauCeti.IsPBasis, TauCeti.IsPIndependent."
+  },
+  {
+   "slug": "krasner-closed-subfield",
+   "title": "Krasner's lemma, closed-subfield form",
+   "neededBy": [
+    "6.3"
+   ],
+   "needs": "DefectOfValuedFields states Krasner's lemma only over a henselian field; the form 'every closed subfield containing the base and a point close enough to a separable x contains x', with one ε for all such subfields, is not stated.",
+   "supplier": "DefectOfValuedFields",
+   "section": "Layer 4: completions of valued fields of arbitrary height (new §4.3, after the §4.2 that ResolutionInPositiveCharacteristicPartVI adds)",
+   "detail": "Let F be a normed field, B a field with a ring map to F, and x ∈ F algebraic and separable over B. There is ε > 0 such that every closed subfield S of F containing the image of B and some y with |y − x| < ε contains x. Route: P the minimal polynomial, bP′ + cP = 1; the Newton map N(w) = w − b(w)P(w) has coefficients in B, fixes x and satisfies |N(w) − x| ≤ K|w − x|²; iterate inside the closed S. For ultrametric F also a consequence of the Krasner lemma of §4.1 over the closure of S in the completion of F. Check: B = ℚ, F = ℚ_7, x = √2: ℚ contains rationals arbitrarily close to x and is not closed. Compared with Mathlib's IsKrasner (instance IsKrasner.of_completeSpace, Mathlib/Analysis/Normed/Field/Krasner.lean), which needs a complete base and a bound by the other conjugates; the form added asks no completeness and gives one ε for every closed subfield, and it holds for every normed field, trivially normed ones included (there ε ≤ 1 forces y = x). Rests on §4.1 and Mathlib Polynomial.Separable."
+  },
+  {
+   "slug": "diagonal-stable-subfields",
+   "title": "Diagonal stability under powers, finite extensions and decreasing intersections",
+   "neededBy": [
+    "5.2",
+    "5.3"
+   ],
+   "needs": "No roadmap on main states that powers, finite extensions and decreasing intersections of diagonal-stable subfields keep diagonal stability, infinite residue fields and nearly orthonormal p-bases; their owner, ResolutionInPositiveCharacteristicPartIV, is a design not on main and does not state them.",
+   "supplier": "ResolutionInPositiveCharacteristicPartVII",
+   "section": "2.7 (belongs with ResolutionInPositiveCharacteristicPartIV Layer 6: potent arcs, metric ultrapowers and diagonal data)",
+   "detail": "Stated as section 2.7 of this roadmap, at the generality of ResolutionInPositiveCharacteristicPartIV §6.3: (a) q-th powers, when a subfield, are diagonal-stable; (b) finite extensions in ultrametric Z are diagonal-stable; (c) decreasing intersections with infinite residue fields have infinite residue field; (d) an orthonormal p-basis of a decreasing intersection has distortion at most c > 1 in all late members. OAI26lib NA/Saturation/Subfield.lean (pow_image, of_finite_extension, infinite_residue_iInf), NA/Saturation/PBasis.lean (DiagonalStable.iInf_pMonomialBound)."
+  }
+ ]
+}
