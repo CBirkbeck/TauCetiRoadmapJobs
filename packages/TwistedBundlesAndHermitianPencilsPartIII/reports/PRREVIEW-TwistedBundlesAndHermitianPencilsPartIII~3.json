@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencilsPartIII~3",
+  "head": "b23250b0e150edef42719cf445460972d5d912d0",
+  "pr": 8113,
+  "folder": "TwistedBundlesAndHermitianPencilsPartIII",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 0f6964b. Checked: the folder is unchanged; the title and description against the head and the diff from main (one small correction: two sentences say the AdicEtaleGeometry edits change no assertion, the pull request's fingerprint record classifies A1.2-A1.4 as strengthened); the changed text of the three supplier sections the roadmap cites (EtaleCohomologyFoundations F.2.8, SchemeAndStackFoundations 5.14, AdicEtaleGeometry A1.17) against 17.4, 18.2, 21.1, 21.2, 22.4, with computed instances; Stacks 0EW5 and two Tau Ceti declarations at the pin; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with four sorry warnings only. The outside-folder check on AdicEtaleGeometry set aside (the pull request's own folder, reviewed separately). D01 stands. N01 of the previous review carried.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: confirmed (main has `### 5.13` last; the open SchemeAndStackFoundations revision adds `### 5.14 Segre classes of cones and of closed subschemes`, this pull request adds `### 5.14 Dilatations of a",
+    "where": "SchemeAndStackFoundations §5.14, renumbered by whichever pull request merges second",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartIII~1"
+   }
+  ],
+  "text": "344c4ee56eed82b2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b23250b0e150edef42719cf445460972d5d912d0",
+   "head": "b23250b0e150edef42719cf445460972d5d912d0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "55e49770f6042ea6",
+   "to": "344c4ee56eed82b2"
+  }
+ }
+}
