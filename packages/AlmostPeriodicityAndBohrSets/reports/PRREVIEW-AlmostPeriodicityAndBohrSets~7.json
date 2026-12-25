@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlmostPeriodicityAndBohrSets~7",
+  "head": "65875e201a29629162b1bf85a019df3dc6add649",
+  "pr": 8013,
+  "folder": "AlmostPeriodicityAndBohrSets",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 23 changed lines since d6212b7. Checked the one added section, 5.6 (size of a dissociated set): proved in a Lean probe at the pin in multiplicative and additive form, four Checks recomputed by exhaustive search, duplication searched in Mathlib, Tau Ceti and all roadmaps (none), consumer citation NoPatchRuleByDiagonalizationPartVI 3.1 resolved at this head. Folder identical to the head the previous review read. Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning. The seeded sample falls in no changed or affected passage. One small correction on untouched text (two Tau Ceti names absent at the pin), one format note.",
+  "text": "cba42b8bec59925b",
+  "supplier_gaps": "add"
+ }
+}
