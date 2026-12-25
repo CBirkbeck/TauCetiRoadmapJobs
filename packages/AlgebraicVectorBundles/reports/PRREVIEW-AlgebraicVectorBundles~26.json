@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicVectorBundles~26",
+  "head": "a2ea18bca3129a6694d5e0f296e6cc7eee6df957",
+  "pr": 7915,
+  "folder": "AlgebraicVectorBundles",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 21 changed lines since ebd44f1: the previous C01 (Needs line of 4.3) and C02 (K-points over one point of S in 4.3(c)) are repaired, N01 (lists do not mention 4.3) carried; 4.3(c) recomputed under the new wording (4 instances), the Nakayama and equal-rank steps matched to the Mathlib lemmas now named; 15 library declarations opened at the pins; title and description read against the head, nothing contradicted for this folder; automatic checks all passed; depcheck 0 problems, sections 0 findings; Suggested.lean elaborates with sorry warnings only; no fingerprint change; the seeded sample 1.1-4.2 lies in untouched text, and the changed passages cite no source.",
+  "text": "f130bc32d73c2b6b",
+  "supplier_gaps": "add"
+ }
+}
