@@ -8,14 +8,14 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 locator_scheme = "section"
 locator = "lean/OAI/AlgebraicGeometry/Resolution/Arcs (BranchDistance, FrameRatios, AlgebraicFrames, Decimation, JetCancellation, PolynomialFactors, AdditiveRelations, FrameFactorization, Newton, FrameRatioCriterion), lean/OAI/Analysis/Nonarchimedean (Tensor/{Seminorm, Pushout, Rank, Idempotent}, NormedSpace/HahnBanach, BerkovichSpectrum/{Basic, SpectralRadius, Idempotents}, Amalgamation, BoundedSeries/{FractionField, Filtration, Extension, Perturbation}), lean/OAI/RingTheory/Frobenius (Confinement, AdditiveApproximation, NormedLift, Perturbation), lean/OAI/RingTheory/{AdditiveSubstitution, CompletedClosure, PowerSeries/PolynomialReduction} and lean/OAI/LinearAlgebra/Unitriangular (Superdiagonal, CoefficientReduction); files, declarations and lines per section of the filing"
-url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Arcs/FrameRatioCriterion.lean"
-fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Arcs/FrameRatioCriterion.lean"
-fetched_at = "2026-12-21T21:51:44Z"
-sha256 = "7565b8ad92f23c819e443dd212c05edf48e475d4b8d4ada26fa498b4321bafcf"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/Unitriangular/Superdiagonal.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/Unitriangular/Superdiagonal.lean"
+fetched_at = "2026-12-25T11:31:43Z"
+sha256 = "748515c98b41e0cdfe8baedb9c613fbe3168c5d5ede44facd4b51d7a1a87a89b"
 licence_class = "author-page"
 status = "certified"
-accessed = "2026-12-21"
-version_note = "commit 25d68c0 (the update of December 19, 2026, which adds family 386), Apache-2.0; machine-written and not refereed, consulted as text, nothing built; the same key as Parts I-V. Read through the sources service at that commit for this triage: Arcs/{FrameRatioCriterion, FrameRatios, AlgebraicFrames, FrameFactorization, BranchDistance}, Nonarchimedean/{Tensor/Idempotent, BoundedSeries/Perturbation}, Frobenius/{NormedLift, Perturbation}; the declaration lines the filing gives in these files agree with that commit. LinearAlgebra/Unitriangular/Superdiagonal.lean was refused by the service (unrecognised file) and was not read. No manuscript of the collection states this material."
+accessed = "2026-12-25"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/42335#issuecomment-8064533664"
 cited_for = ["Final targets T1-T16 (filed §§1-16)", "the five statements owed to Part IV §14 and used by Part VII: filed §§5, 7, 12, 15, 16"]
 
 [[source]]
