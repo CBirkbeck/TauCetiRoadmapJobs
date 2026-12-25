@@ -1,0 +1,1102 @@
+{
+ "roadmap": "SimultaneousArithmeticRealizationPartIII",
+ "title": "Simultaneous arithmetic realization, part III: realization of live signals, integer letters with Witt tags, and the initial stock",
+ "parent": "SimultaneousArithmeticRealization",
+ "summary": "Supplier part of the five-part roadmap whose Part V proves the realization theorem (every script whose theater has a house has a booking), a step of the collection's assemblies for zeros of elliptic L-functions on the central line, rank equal to order of vanishing, and finite Tate-Shafarevich groups. Layer 0 gives reels a calculus of scripts, extensions, attachments, promotion and upgrades; Layer 1 realizes a signal live at a foot by a station with rate its entropy, tariffs bounded by test values (also beside spectators) and height bounded by the root heights less the weighted savings; Layer 2 develops integer letters with Witt tags (haze, walls, costumes, tags through projected products, shades, short representatives, the dye theorem, minting); Layer 3 gives every item of a theater with a house an initial supply. The comparison with the manuscript (3.17) states no target.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "A calculus of reels",
+   "targets": [
+    {
+     "id": "0.18",
+     "kind": "theorem",
+     "name": "Reel.extension_of_scripted",
+     "statement": "Scripts (A, fee, depth), plays Play(x, y, s, sigma, kappa), open scripts, reels scripted over x along f, and extensions of x along an onto f (H of y x z at g at most H of x x z at g o (f x id), budget of x x z at most that of y x z, for every ready z). (a) Extensions compose; cap(x) <= cap(y) for ready x, y; H_y(g) <= H_x(g o f) for rolls. (b) For an open script and rolls x, y with port_y = f o port_x: price_v(y, T) <= price_v(x, A + pull_f(shift_depth T)) - fee, and the duet bound price_v(y x z, T) <= price_v(x x (z placed at depth), augment(s, f, T)) - fee. (c) Scripted reels: budget(x x z) <= budget(y x z); for stocks price_c(y x z, T) <= price_c(x x z, pull_(f x id) T); a stock scripted over a stock along f is an extension along f.",
+     "hypotheses": [
+      "C costs over (S, F), alpha, beta, gamma finite nonempty",
+      "x a reel on (Omega, alpha); y a reel on (Omega, beta), the space of x, for plays, open scripts, scripted reels, (b) and (c), and on (Omega', beta) for extensions and (a)",
+      "T good configurations"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Extension.lean (Extension, Extension.trans, Extension.cap, Extension.H, duet, Script, Play, OpenScript, Scripted, Script.augment, Play.bill, OpenScript.price, OpenScript.le_duet, Scripted.budget, Scripted.cold, Scripted.extension)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "gap:calculus-of-reels"
+     ],
+     "api": [
+      {
+       "name": "Extension.trans",
+       "role": "composition",
+       "statement": "Extensions along f and g compose to an extension along g o f."
+      },
+      {
+       "name": "Extension.cap",
+       "role": "monotonicity",
+       "statement": "For ready x, y and an extension, cap(x) <= cap(y)."
+      },
+      {
+       "name": "OpenScript.le_duet",
+       "role": "bound",
+       "statement": "The duet bound of an open script beside a roll z."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_script",
+       "kind": "degenerate",
+       "statement": "Every reel is scripted over itself along the identity by the open script (0, 0, 0); the bound of (b) is then an equality."
+      }
+     ]
+    },
+    {
+     "id": "0.19",
+     "kind": "theorem",
+     "name": "Reel.ready_promotion",
+     "statement": "Rebasing, attach(x, T) (T installed on a new slowest scale with charge its cold price), residual and flight (PressureLawsAndTaggedPacketsPartIV 2.2, recalled), promotion (flight along id at 0), upgrade (promotion of attach). (a) attach of a stock at good T is a stock scripted over it along id; rebasing a stock along onto f by a light additive homogeneous d holding the port at 0 is a stock. (b) The flight of a stock along onto f at good T is ready, scripted along f and an extension; residual prices are at most those of x. (c) The promotion of a stock is ready, has slope e(x), is an extension along id, and price_v(promotion, T) <= price_v(x, rec(d, id) + T shifted by d) - d e(x) for d >= 0. (d) Upgrades are ready extensions with the slope of attach(x, T), loss >= 0, cap(x) <= cap(upgrade). (e) The first factor of a product and each factor of a finite product are inlets along their coordinates. (f) Under WAPI the desks of a kit with an estate have forward worlds.",
+     "hypotheses": [
+      "x a reel on (Omega, alpha)",
+      "T good",
+      "f onto where said",
+      "WAPI and an estate in (f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Attach.lean (install, attach, Stock.attach); Rebase.lean (rebase, Stock.rebase); Edge.lean (residual, flight); Flight.lean (attach_scripted, flight_scripted, Stock.flight, Stock.flight_ext, Stock.residual_price, promote, Stock.promote, Stock.promote_e, Stock.promote_ext, Stock.promote_bound, Stock.promote_price); Support.lean (upgrade, Stock.upgrade, Stock.upgrade_ext, Stock.upgrade_e, Stock.loss_nonneg, Ready.upgrade_cap); Traffic.lean (inlet_left, inlet_pi); Estate.lean (Estate.forward)"
+     },
+     "prerequisites": [
+      "target:0.18",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "gap:calculus-of-reels"
+     ],
+     "api": [
+      {
+       "name": "Reel.attach",
+       "role": "construction",
+       "statement": "attach(x, T) has the port of x and at kappa the shot of x at the tail of kappa plus (T scaled by kappa(0), charge kappa(0) price_c(x, T)) pulled back."
+      },
+      {
+       "name": "Reel.promote",
+       "role": "construction",
+       "statement": "The flight of x along the identity at 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "residual_vs_promotion",
+       "kind": "non-example",
+       "statement": "The residual of a stock along id has H(id) = 0, while the promotion (its rebasing by -kappa(1)) has slope e(x): the rebasing keeps the slope."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Realization of live signals",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Clock.eventually_graft_iff",
+     "statement": "(a) drop_n(graft_n(sigma, kappa)) = kappa; drop_n linear, keeps clocks >= 0; graft_n of clocks >= 0 is >= 0; n-short maps are light; for every horizon h (proper, h <= atTop, tick(h) = h), P eventually along h iff eventually in sigma, eventually in kappa, P(graft_n(sigma, kappa)); limits split over a graft. (b) For a multi-scale attachment theta = (n, cue, depth, out) booked on x: pre_theta(x), emit_theta(x) are stocks; emit_theta(x) is scripted over x along out; price_v(emit_theta(x), T) is the horizon limit of price_v(x, cue + pull_out(shift_depth T)) - charge; the duet bound beside a ready z. (c) Under the world rules at the scene and residue prime of v, watching worlds w of x and u of emit_theta(x) give Carries(w, out; u, id).",
+     "hypotheses": [
+      "n in N",
+      "theta booked on x (x a stock, cue and depth n-short, cue good, depth >= 0 additive homogeneous, cues advance and scale, out onto, cue holds out at core(depth), cue captured)",
+      "world rules in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/LEX/Graft.lean (drop, graft, Short, Short.light, horizon_graft, tendsto_graft); LEX/Multi.lean (Multi, pre, emit, Booked, Booked.pre, Booked.emit, scripted, price, duet); LEX/Glance.lean (Sees.carries_graft, Multi.Booked.carries)"
+     },
+     "prerequisites": [
+      "target:0.18",
+      "target:0.19",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.1"
+     ],
+     "api": [
+      {
+       "name": "Clock.drop_graft",
+       "role": "evaluation",
+       "statement": "drop_n(graft_n(sigma, kappa)) = kappa."
+      },
+      {
+       "name": "Clock.Short.light",
+       "role": "closure",
+       "statement": "An n-short map on clocks is light."
+      }
+     ],
+     "tests": [
+      {
+       "name": "graft_one",
+       "kind": "computation",
+       "statement": "graft_1(sigma, kappa) = (sigma(0), kappa(0), kappa(1), ...), and drop_1 of it is kappa."
+      },
+      {
+       "name": "atTop_not_horizon",
+       "kind": "non-example",
+       "statement": "The clocks with kappa(1) >= kappa(0)^2 hold eventually along a horizon by (a) but not along atTop, which is not tick-invariant."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Reel.echo_mirror",
+     "statement": "(a) For a tight credit mu under B on an additive commutative monoid, r + B(z) <= B(x + z) for all z gives r <= mu(x). (b) A ready reel on a one-point alphabet has height 0. (c) screen(x, f), blank(x); the blank of a stock is ready; price_v(screen(x, f), T) = price_v(x, pull_f T) for rolls. (d) Echo: both ready, heights ordered, equal increments price(T) - price(0), equal cold prices beside every roll; screen(z, pr2 o e) echoes y for z isomorphic to x x y, x a stock, y ready. (e) mirror(c, d) = screen(rig of d, read_c o emb_d) echoes the rig of c for c inside d; ht(rig of c)/Z <= sum of ht(r) over roots in s for a sound c within s; e(rig of c) D/Z = sum of e(p).",
+     "hypotheses": [
+      "R an additive commutative monoid in (a)",
+      "c, d charts, c sound in (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/LEX/Blank.lean (Credit.floor, Roll.budget_void, Ready.ht_void, screen, blank, Stock.blank, Echo, Iso.echo, price_screen); LEX/Mirror.lean (mirror, echo, ht, rate_eq)"
+     },
+     "prerequisites": [
+      "target:0.19",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:ActivationOfProjectedProducts §1.2",
+      "roadmap:ActivationOfProjectedProducts §2.4"
+     ],
+     "api": [
+      {
+       "name": "Reel.screen",
+       "role": "construction",
+       "statement": "The reel with the shots of x and the port f o port_x."
+      },
+      {
+       "name": "Env.Chart.mirror",
+       "role": "construction",
+       "statement": "screen(rig of d, read_c o emb_d)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_point_height",
+       "kind": "degenerate",
+       "statement": "The fresh desk on a point has height 0, as (b) says."
+      }
+     ]
+    },
+    {
+     "id": "1.2f",
+     "kind": "theorem",
+     "name": "le_of_tight_floor",
+     "statement": "For an additive commutative monoid R and mu, B : R -> R with mu <= B and mu tight for B (for every x and eps > 0 some n > 0 and y have B(n x + y) < n (mu(x) + eps) + mu(y)): if r + B(z) <= B(x + z) for every z, then r <= mu(x). The filed 1.2(a) is the case of a tight credit.",
+     "hypotheses": [
+      "R an additive commutative monoid",
+      "mu <= B pointwise",
+      "mu tight for B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/LEX/Blank.lean (Credit.floor), whose proof reads only the clauses le and tight of DT/Credit.lean (Credit)"
+     },
+     "prerequisites": [
+      "mathlib:AddCommMonoid",
+      "mathlib:nsmul_eq_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_tightness",
+       "kind": "non-example",
+       "statement": "R = N, B = 0, mu = -1, r = 0: the hypothesis holds and mu <= B, but r > mu(x); mu is not tight."
+      },
+      {
+       "name": "additive_ceiling",
+       "kind": "compatibility",
+       "statement": "For additive B the only tight credit is B, and (f) at r = B(x) is an equality."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "CashOut.promoted_station",
+     "statement": "The cash-out script block(tau, c, X, f) (n = m + 2, cue (manifest_c(-2w, prolog_c + (X + exact(0, f))@0), Z offset_c), depth back = 2D w, out f o emb_c). (a) For a foot X and f live at X and onto, eventually along charts d some c gives a mounting. (b) For a mounting the script is booked on mirror(c, d); the promotion d0 of its emission is a station with (i) tariff(d0, T) <= p_tau(X@0 + T o f), equality for the emission; (ii) rate(d0) = H_tau(X, f); (iii) price_v(d0, T) <= price_v(mirror(c, d), pull along f o emb_c of T); (iv) ht_E(d0) + wt_F sum over V of earned_tau(v) <= sum of ht(r) over roots(tau), for every finite set V of finite places; (v) for a roster rho of a context z with roots disjoint from roots(tau): tariff(d0 x rig(z), T) <= p_(tau + roots rho)(X@0 + exact(0, vec_rho) + T o (f, vec_rho)).",
+     "hypotheses": [
+      "E an environment",
+      "tau a trace with m rows",
+      "X a foot",
+      "f live at X and onto",
+      "c inside d charts"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/LEX/Print.lean (back, block, Mount, Good.mount, Mount.book); LEX/Issue.lean (Mount.medal, basis_cold, Mount.bound, Mount.rate, Mount.price, Mount.height); LEX/Parquet.lean (right_price, fare_offset, prolog_union); LEX/Pairing.lean (joint, coin)"
+     },
+     "prerequisites": [
+      "target:0.18",
+      "target:0.19",
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ActivationOfProjectedProducts §1.1",
+      "roadmap:ActivationOfProjectedProducts §1.2",
+      "roadmap:ActivationOfProjectedProducts §3.6",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.10",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.13",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth_sign",
+       "kind": "non-example",
+       "statement": "back = 2D w >= 0 along far; with -2D w the depth would be negative and the script not booked."
+      },
+      {
+       "name": "tap",
+       "kind": "compatibility",
+       "statement": "At T = exact(1, id) clause (i) gives rate(d0) <= H_tau(X, f), the inequality half of (ii)."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "realization_of_live_signal",
+     "statement": "(a) d realizes f at X for tau: X a foot, f live, rate(d) = H_tau(X, f), tariff bounds, spectators 1.3(b)(v), height 1.3(b)(iv); cold descent from c along f; casting by the gallery of c; tinting with a ghost. (b) For a foot X and f live at X and onto, eventually along charts c some station realizes f and descends coldly from c; without onto, the same for f onto its range, of the same entropy. (c) Under WAPI with an estate, the station may be cast onto by the gallery of c. (d) For a realizing d: H_d(k) D/Z <= H_tau(X, k o f); the one-desk cold cost bound; roster and context bounds; seat bounds; rate(d) <= (H_d(g) + H_d(k)) D/Z for injective (g, k) for every station; realization and cold descent pass to a ready y scripted over d along g with ht(y) <= ht(d) and H_tau(X, g o f) <= rate(y).",
+     "hypotheses": [
+      "tau a trace, X a foot",
+      "f live at X",
+      "WAPI and an estate in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/LEX/Coin.lean (tariff, Coin, Chart.Colors, wrap); LEX/Cash.lean (Good.mint, Good.mint_range, Good.H_wrap, Coin.H_le, Coin.Q_le, Coin.H_roster, Coin.H_ctx, Coin.H_seat); LEX/Cast.lean (Mount.casts, Good.mint_cast); LEX/Tint.lean (Chart.gallery, Chart.Casts, Tints); LEX/Refine.lean (value_pair, scripted_price, Chart.Colors.post, Coin.post)"
+     },
+     "prerequisites": [
+      "target:0.18",
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:ActivationOfProjectedProducts §1.2",
+      "roadmap:ActivationOfProjectedProducts §2.4",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProducts §5.13",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3"
+     ],
+     "api": [
+      {
+       "name": "Env.Trace.Coin",
+       "role": "definition",
+       "statement": "Realization of f at X by a station."
+      },
+      {
+       "name": "Env.Chart.Colors",
+       "role": "definition",
+       "statement": "Cold descent from a chart."
+      }
+     ],
+     "tests": [
+      {
+       "name": "root_symbol",
+       "kind": "computation",
+       "statement": "On start({r}) at exact(0, sym_r), H = e(r); a realizing station has rate e(r) and height at most that of r times Z."
+      },
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "A constant signal has entropy 0; a station realizing it has rate 0 and height 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Integer letters with Witt tags",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "hazy_of_walls",
+     "statement": "(a) Bare, hazy (bare on horizontally bounded cells whose closure avoids cone K, at every place of a desk) and crisp signals. (b) Subgroups; additive images; transport along Carries; tags add over cuts and do not depend on the frame on slabs; cut induction, in general and for a sector. (c) Walls at the faces cutting out cone K give haze. (d) Under WAPI with an estate, every x on the fresh sector station on K is crisp on K. (e) Under PrismAPI, F Galois, tags pass to subcells: this is 2.20.",
+     "hypotheses": [
+      "a a chart of a scene on iota with frame G",
+      "K a sector",
+      "w a world, d a desk"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Haze.lean (HazeAt, Haze); ANG/Paint/Cells.lean (or_inside, or_cone, tag_cut, tag_slab); ANG/Paint/Pmix.lean (Bare, haze_form, bare_form_oe); ANG/Paint/Fresh.lean (haze_walls, Crisp, crisp_fresh); ANG/Paint/Wash.lean (Haze.carry)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.11",
+      "mathlib:IsClosed.add_left_of_isCompact"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants_hazy",
+       "kind": "degenerate",
+       "statement": "Constants are hazy and crisp on every sector: the cells concerned avoid 0, so the unit law kills e(1)."
+      },
+      {
+       "name": "cut_needs_b_nonzero",
+       "kind": "non-example",
+       "statement": "For U = M_G and b = 0 the cut by (r, 0) is not a cut of a cell containing 0."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "type_of_faces",
+     "statement": "(a) If {p : r(p) <= 0 for r in N} is inside cone K and solo_x(f, r) = 0 for r in N, then Type_x(K, f). (b) Under WAPI, for an estate and a finite N of faces with 0 not in N, a desk y with Carries(x, id; y, id), ht(y) <= ht(x), e_x - e_y <= (sum of flankFee) log #alpha, solo_y(id, r) = 0 and walls. (c) If N cuts out cone K, Type_y(K, id) and haze. (d) Broadening at the centred box of widths 2u: e_x - e_y <= 2 #iota u^-1 log #alpha.",
+     "hypotheses": [
+      "x a station or desk",
+      "N a finite set of faces",
+      "u > 0, iota nonempty in (d)",
+      "WAPI and an estate in (b)-(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Mask/Wall.lean (hue_walls, rims, castwalls); ANG/Mask/Broad.lean (broaden); RankCircuits/DeskTheory/Flank.lean (flank); DeskTheory/Lift.lean (upgrade)"
+     },
+     "prerequisites": [
+      "target:0.19",
+      "target:2.5",
+      "roadmap:ConvexAnalysisAndDuality §1.4",
+      "tauceti:Matrix.exists_nonneg_mulVec_eq_iff",
+      "roadmap:ActivationOfProjectedProductsPartII §1.1",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit_box_fee",
+       "kind": "computation",
+       "statement": "iota = {1}, u = 1: fees 2 x (1 - 1/sqrt 2)/2 = 0.292893 <= 2."
+      },
+      {
+       "name": "faces_of_K",
+       "kind": "compatibility",
+       "statement": "With N the faces of K, (a) is the 'if' half of ActivationOfProjectedProductsPartII 1.3(c)."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Costume.of_carries",
+     "statement": "(a) Lit (TrueOn and haze) and washed (by a fog) letters; fitting with side w. (b) Clear letters, flakes and strokes in a studio. (c) Costumes: monotone, carried under WAPI for F Galois, give Fit. (d) Lit and washed letters monotone in trim, carried under WAPI, washed pairs a group, Vanish gives lit, tinting gives lit. (e) Under PrismAPI, F Galois, lit gives washed by 0.",
+     "hypotheses": [
+      "T an SKU on A",
+      "d a desk",
+      "a chart, K a sector",
+      "WAPI, PrismAPI and F Galois where said"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Shade.lean (Lit, Wash, Fits, Clear, Flake, stroke); ANG/Paint/Wash.lean (Lit.carry, Lit.mono, Wash.lit, Wash.add, tint_lit); Gate/Tag/Preserve.lean (Costume, Costume.mono, Costume.carry, Costume.fit)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.5",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:ActivationOfProjectedProducts §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §3.12",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "target:2.20"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fog_zero",
+       "kind": "degenerate",
+       "statement": "A letter washed by the fog 0 is lit (the fog 0 has Vanish)."
+      },
+      {
+       "name": "trim_direction",
+       "kind": "non-example",
+       "statement": "Lit at trim 0 gives lit at trim log 1.2, not conversely (the band (1.1, 1.9) of a stripe with band (1, 2))."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "inked_of_grazing",
+     "statement": "Grazing at delta and shims. (a) Grazing is checked at (p + q)_* = 1. (b) A separating face with offsets u, v for a shim. (c) For a forward world, hazy x, y, a shim and a cell U in slab(j) inside cone J: e_U(x y) = e_U(e_(slab i)(x) y). (d) Under PrismAPI, F Galois, tags of phi o x on slab(i) give tags of phi o (x y) on U. (e) For 0 <= delta <= 1/2, In(gamma, r + 2 delta, j) gives a band i with In(gamma, r, i) and a shim (i, j). (f) Inked letters; lit times hazy is inked at trim r + 2 delta; discarding crisp pieces; washing.",
+     "hypotheses": [
+      "K, L, J sectors",
+      "delta real",
+      "A finite in (d), (f)",
+      "PrismAPI, F Galois in (d), (f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Grazes.lean (grazes_slice); ANG/Paint/Trim.lean (Shim, separate, truncate_half, trim_signal); ANG/Paint/Pmix.lean (pmix, Inky, pmix_inky); ANG/Paint/Fresh.lean (Inky.discard, Inky.wash)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.7",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "mathlib:geometric_hahn_banach_compact_closed",
+      "mathlib:Real.add_one_le_exp",
+      "target:2.20"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "delta_one",
+       "kind": "degenerate",
+       "statement": "Grazing at delta = 1 always holds, and no shim exists at delta = 1."
+      },
+      {
+       "name": "delta_bound",
+       "kind": "non-example",
+       "statement": "At delta = 0.9, a' = 1, r = 0, a_j = 6.1 there is no band i as in (e); (1 - delta) e^(2 delta) = 0.604965 < 1."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "Shade.add",
+     "statement": "A shade (tau, X, K, T, trim, side, fee) of ideal : Omega -> A -> Z/m: (x, fog) with x typed and fitting, fog colorful, both live at X, H_tau(X, fog) <= fee, x washed by fog along charts, ideal_i - (x_i mod m) agreeing with proj_K(fog_i mod m). (a) Monotone; (0, 0) shades 0; sums and negatives with sides and fees adding; finite sums; the realm clause. (b) Under PrismAPI, F Galois, a clear letter live at a foot has the shade (x, 0) of x mod m with fee 0.",
+     "hypotheses": [
+      "E a studio, tau a trace of E.lex, X exact",
+      "m >= 1",
+      "PrismAPI, F Galois in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Shade.lean (Shade, Shaded); ANG/Shaded.lean (fee_add, diff_holds, Shaded.mono, Shaded.zero, Shaded.neg, Shaded.add, Shaded.sum, Clear.shade)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §2.8",
+      "roadmap:ActivationOfProjectedProductsPartII §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_shade",
+       "kind": "degenerate",
+       "statement": "(0, 0) is a shade of 0 with side 0 and fee 0."
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "spill_fee_le",
+     "statement": "(a) Congruent short values (2w < m) are equal; log #range(x - ybar) <= log m + 2/eta^2 for |x| <= m/eta^2. (b) minus, plus, spill of a split pad: typed on L, R, K; spill mod m = x mod m - L - R. (c) Tilts and spillage(L, eta) = (2L + 8)/eta: price_c(d, rec(1, r) + rec(t, f)) <= spillage + t mass(K) L. (d) Entropy from chart costs. (e) Spill fee H_tau(X, spill) <= spillage(log m, eta) D/Z. (f) Peeling to a rectangle in 0 < n <= 2 #iota steps. (g) Dressing under WAPI with an estate.",
+     "hypotheses": [
+      "m >= 1, eta > 0",
+      "eta >= 1 in (c), eta >= 2 in (e), (g)",
+      "WAPI and an estate in (g)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Spill/Cut.lean (fits.mod_eq, fits.rangeLog, Split.minus, Split.plus, Split.spill, spill_mod, spill_fee); ANG/Raw/Short.lean (Tilt, spillage, Tilt.offer, short); ANG/Spill/Recede.lean (recede, recede_key); ANG/Spill/Peel.lean (Peel, Peel.le, peel_path, Split.out); ANG/Spill/Dress.lean (dress)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "roadmap:ActivationOfProjectedProducts §1.2",
+      "roadmap:ActivationOfProjectedProducts §2.5",
+      "roadmap:ActivationOfProjectedProducts §3.6",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProductsPartII §1.1",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §1.3",
+      "roadmap:ActivationOfProjectedProductsPartII §1.4",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §3.10",
+      "roadmap:ActivationOfProjectedProductsPartII §3.11",
+      "roadmap:ActivationOfProjectedProductsPartII §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "mathlib:Real.log_le_sub_one_of_pos"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_2w_lt_m",
+       "kind": "non-example",
+       "statement": "m = 2, w = 1: 1 and -1 are congruent and distinct."
+      },
+      {
+       "name": "range_bound",
+       "kind": "computation",
+       "statement": "m = 4, eta = 2: six integers, log 6 = 1.791759 <= log 4 + 1/2 = 1.886294."
+      },
+      {
+       "name": "peel_zero",
+       "kind": "degenerate",
+       "statement": "Peel(J, J, 0); peel_path has n > 0 since the hull contains a slope outside J."
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "dye_property_of_estate_of_rules",
+     "statement": "(a) Under WAPI, PrismAPI, F Galois, iota nonempty, with an estate: stroke(J, m, x, y) is shaded (tau, X, J, T, r + 2 delta, w (eta^3)^(2 #iota), 2 #iota #A spillage(Lambda, eta) D/Z) for x clear (K, T, r, w), y a flake on L, J a rectangle, K, L grazing J at delta in [0, 1/2], w (eta^3)^(2 #iota) e^(width) <= e^Lambda. (b) The dye property of a studio on Axis(d) at a dial. (c) Under WAPI, PrismAPI, F Galois, an estate gives the dye property.",
+     "hypotheses": [
+      "a dial of dimension d, E a studio on Axis(d) (on any nonempty iota in (a))",
+      "WAPI, PrismAPI, F Galois, an estate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Spill/Dyed.lean (to_shade, dyed); ANG/Dye.lean (Dye); ANG/DyeTheorem.lean (numbers, dye)"
+     },
+     "prerequisites": [
+      "target:0.19",
+      "target:2.5",
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §3.11",
+      "roadmap:ActivationOfProjectedProductsPartII §3.12",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "axes",
+       "kind": "computation",
+       "statement": "d = 10^6: 2 #Axis = 2000012 <= 3d."
+      },
+      {
+       "name": "trim_2delta",
+       "kind": "non-example",
+       "statement": "With trim r + eps a band just above a' e^(r + eps) has no shim, since (1 - eps) e^eps < 1."
+      }
+     ]
+    },
+    {
+     "id": "2.11d",
+     "kind": "theorem",
+     "name": "dye_property_of_estate",
+     "statement": "For every dial of dimension d and every studio on Axis(d) whose field is Galois over Q, every estate of its kit gives the dye property, without the hypotheses WAPI and PrismAPI.",
+     "hypotheses": [
+      "a dial",
+      "E a studio on Axis(d), field Galois over Q",
+      "an estate of its kit"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/DyeTheorem.lean (dye), composed with RankCircuits/W/Rules.lean (wapi_of_prism) and the proof of the prism statement"
+     },
+     "prerequisites": [
+      "target:2.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.12",
+     "kind": "theorem",
+     "name": "mint_of_shaded",
+     "statement": "(a) Cold descent passes types (flights, residuals, images (flights onto the range at the configuration 0), upgrades; Typed with cold descent gives types); Grading blocks inherit types. (b) Under WAPI with an estate, a station with the ghost tinted. (c) Minting under WAPI, F Galois, with an estate: shaded f(., i) give a station d and injective z with ht_E(d) <= sum of root heights, H_tau(X, f) - #I fee <= rate(d), and typed, lit, fitting z_i. (d) With traffic, spots and seats carry into galleries; clear letters and flakes through seats; seated multiplier pads are flakes.",
+     "hypotheses": [
+      "a chart, K a sector",
+      "WAPI, an estate, F Galois where said"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Inherit.lean (Hue.lower, Typed.tint, Hue.flight, Hue.residual, Hue.image, Hue.upgrade, colored_block); ANG/Paint/Coin.lean (pay_tint); ANG/Paint/Mint.lean (mint_shaded); ANG/Paint/Seat.lean (seat_carries, Clear.seat, Flake.seat); ANG/Paint/Fuel.lean (fuel_flake)"
+     },
+     "prerequisites": [
+      "target:0.18",
+      "target:0.19",
+      "target:1.4",
+      "target:2.5",
+      "target:2.7",
+      "target:2.9",
+      "roadmap:ActivationOfProjectedProducts §1.2",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProductsPartII §1.1",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §2.9",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_descent",
+       "kind": "degenerate",
+       "statement": "For y = x and f = id the hypothesis of (a) is an equality and types pass trivially."
+      },
+      {
+       "name": "mint_one",
+       "kind": "computation",
+       "statement": "#I = 1 with fee 0 gives rate(d) >= H_tau(X, f)."
+      }
+     ]
+    },
+    {
+     "id": "2.20",
+     "kind": "theorem",
+     "name": "tag_of_subcell",
+     "statement": "Tags on subcells. Under PrismAPI, for F Galois, a world w at p, an embedding v : F -> C_p, n in N and a frame G: for every cell U, e^W_(G,U) tensor id maps branch(v)^n into itself; so, for cells V inside U and f : alpha -> O_F, Tag_w(G, U, v, n, f) gives Tag_w(G, V, v, n, f).",
+     "hypotheses": [
+      "PrismAPI",
+      "F Galois over Q",
+      "w a world at p, v : F -> C_p an embedding, n in N, G a frame",
+      "V, U cells with V inside U"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Tag.lean (Tag.subcell)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "gap:tags-on-subcells"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The initial stock of a theater with a house",
+   "targets": [
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "room_skip_le",
+     "statement": "(a) A pile x on Pair(r) starts A: ht(x) <= A.h + 1/(4N), A.e <= e(x) + 1/(4N), costumes (frame, site, A.sku, N^10/4, s^5/4) of the lifts; initial supply. (b) room(b, i) = N^10/4 + i N^8 + b, trim(i) = s^5/4 + i s^6: N^10/4 <= room(0, i); room(b, i) <= N^10 for b <= 1; s^5/4 <= trim(i) <= s^5; for i < j, trim(i) + s^6 <= trim(j) and e^(z + room(b, j)) + e^(z + room(b, i) + N^6) <= e^(z + room(b + eps^16, j)). (c) |z| <= e^(width_A(a) + N^10) gives valMinAbs(z mod 2^k) = z.",
+     "hypotheses": [
+      "t a theater, A an item",
+      "rows i < 2N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Tag/Start.lean (Starts, Initial); Gate/Tag/Room.lean (room, tagTrim, room_start, room_end, tagTrim_skip, room_skip, unpack)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "mathlib:ZMod.valMinAbs_spec",
+      "mathlib:Real.add_one_le_exp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "room_ends",
+       "kind": "computation",
+       "statement": "room(1, 2N - 1) <= 3 N^10/4 < N^10; at b = N^10 the bound fails."
+      },
+      {
+       "name": "residue_bound",
+       "kind": "non-example",
+       "statement": "k = 2: z = -2 has least absolute residue 2."
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "cheap_source_of_house",
+     "statement": "(a) Pallets (A, J, r, l, trim), stock at J, sources (pallets at the source box S with (0, 0)), cheap sources. (b) base >= 1; #Axis <= 1/s; #Lane <= s^-2; k log 2 <= 1/s; short letters injective mod 2^k. (c) Under WAPI, a house gives a cheap source of every item.",
+     "hypotheses": [
+      "t a theater, A an item, J a sector on Axis(d), r a shard",
+      "WAPI and a house in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Mask/Pallet.lean (Pallet, InStock, base_ge, recover_inj, lanes, width); ANG/Mask/Source.lean (Source, CheapSource, axes, source)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.7",
+      "target:3.13",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:SimultaneousArithmeticRealization §5.18",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "broadening_fee",
+       "kind": "computation",
+       "statement": "u = s^-20 costs at most 2 s^16 #I <= s^10 base #I."
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "theorem",
+     "name": "in_stock_of_flight",
+     "statement": "A flight (Y, J rectangle, mass(J) >= eps^100, Good(Y, J)); a0 = (1 - s^20) eps^6, b0 = (1 + s^20) eps^6, claim = (1 - s^10) lambda mass(S) log 2. (b) Ready(problem, k, a0, b0, eps^-100, claim), #Lane k <= eps^-100, S, Y graze J at eps, (xCap - val) + 6 b0 xCap <= s^5 #r lambda. (c) Takeoff: input-typed letters, clear integer letters, heights, the input bound, the transfer through the return trip, the shades of the outputs. (d) Landing: under WAPI, PrismAPI and a house, A is in stock at J.",
+     "hypotheses": [
+      "t a theater with a house",
+      "a flight",
+      "WAPI, PrismAPI where said"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Mask/Flight.lean (Flight, a, b, claim, ready, grazes, fee); ANG/Mask/Takeoff.lean (crate, tray, tank, f, typed, clear, ht, input, out, transfer); ANG/Mask/Trail.lean (trail); ANG/Mask/Land.lean (raw, raw_lb, raw_ub, cost, rate, land)"
+     },
+     "prerequisites": [
+      "target:0.19",
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "target:2.11",
+      "target:2.12",
+      "target:3.13",
+      "target:3.14",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:SimultaneousArithmeticRealization §5.18",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.7",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProducts §5.13",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "narrow_range",
+       "kind": "computation",
+       "statement": "(b0 - a0) 2k <= 4 s^18 eps^6 for k <= s^-2; a range starting at 0 is excluded by Ready."
+      },
+      {
+       "name": "trail_fee",
+       "kind": "computation",
+       "statement": "#r m_J lambda eps^100000 <= #r lambda eps^95000 <= s^5 #r lambda."
+      }
+     ]
+    },
+    {
+     "id": "3.16",
+     "kind": "theorem",
+     "name": "initial_supply_of_house_of_rules",
+     "statement": "Ports p = (slot, row), unit(p, r) = base #r mass(site p). (a) Sum of units = E(r); a pool (shards per port, a common shard with lifts, pallets with height and rate bounds) assembles into a pile on Pair(w) with ht <= A.h and e >= A.e - 1/(4N), starting A under WAPI with traffic; stock at every site gives an initial supply. (b) Under WAPI and PrismAPI, a house gives every item an initial supply.",
+     "hypotheses": [
+      "t a theater (field Galois over Q), A an item",
+      "WAPI, PrismAPI, a house"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Mask/Pool.lean (Port, site, unit, total, Pool, cost_total, rate_total, signal, inj, tone, pile, starts, pool); ANG/Mask/Initial.lean (initial)"
+     },
+     "prerequisites": [
+      "target:0.19",
+      "target:2.7",
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealization §2.10",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:SimultaneousArithmeticRealization §5.19",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "units_add",
+       "kind": "computation",
+       "statement": "One colour, one slot, one lane: sum of units = (n/rho) #r 2N omega(c) = E(r)."
+      }
+     ]
+    },
+    {
+     "id": "3.16c",
+     "kind": "theorem",
+     "name": "initial_supply_of_house",
+     "statement": "For every theater with a house (its estate taken under the world rules, which hold), every item has an initial supply, without the hypotheses WAPI and PrismAPI.",
+     "hypotheses": [
+      "t a theater with a house",
+      "A an item"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Mask/Initial.lean (initial), composed with RankCircuits/W/Rules.lean (wapi_of_prism) and the proof of the prism statement"
+     },
+     "prerequisites": [
+      "target:3.16",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.9",
+    "§2.1",
+    "§2.3",
+    "§2.4"
+   ],
+   "what": "frames, cells, cuts, signal models, W(A), worlds, proj, Tag, Carries, desks and Vanish, the world and tag rules (WAPI), Grading blocks, flankFee and walls"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "sites and core, configurations and goodness, costs and flavours"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.7",
+    "§3.8",
+    "§4.9"
+   ],
+   "what": "prisms and PrismAPI with its clause fine, the prism statement holds, branch kernels and WAPI holds"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§2.3",
+    "§5.10",
+    "§5.11"
+   ],
+   "what": "flow calculus, clocks, horizons, reels, prices, rolls, stocks, ready reels, stations, credits and cap, heights, labs, kits, setups, watching, estates, inlets, residuals, flights, traffic; traffic from an estate; sectors and mass; fresh sector stations"
+  },
+  {
+   "roadmap": "ConvexAnalysisAndDuality",
+   "sections": [
+    "§1.4"
+   ],
+   "what": "Farkas' lemma"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§5.12",
+    "§5.13"
+   ],
+   "what": "environments, charts, soundness, chart prices, traces, bills, test values, feet, liveness, start traces, manifests, entropy at a foot, seats, rosters (ids: the family's numbers as minor ids)"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.6",
+    "§2.8",
+    "§2.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§4.14",
+    "§4.15",
+    "§4.16"
+   ],
+   "what": "solo prices, types, rises, studios and galleries, typed signals, realms and agreement, free deductions, hulls, splits and split pads, the angular projection, activation problems, the activation inequality, pads and outputs"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§3.12",
+    "§3.13",
+    "§3.15",
+    "§5.18",
+    "§5.19"
+   ],
+   "what": "dials, stages, theaters and spaces, site masses, SKUs and items, pitches and lifts, houses, far targets and their activation supply"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartII",
+   "sections": [
+    "§2.3",
+    "§2.5",
+    "§3.7"
+   ],
+   "what": "lifts of shards, piles, the return trip"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartIV",
+   "what": "realizations (1.4(a), (b), (d)), costumes (2.7(c)), types along cold descent (2.12(a)), starters, room and trim (3.13(a), (b)); the initial supply (3.16(b)) in its scope"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartV",
+   "what": "clear letters and flakes (2.7(b)), costumes (2.7(c)), grazing (2.8), shades (2.9), the dye property and theorem (2.11(b), (c)), minting and seated flakes (2.12(c), (d)), room, trim and residues (3.13(b), (c)), the initial supply (3.16(b)), in the realization theorem"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "what": "names the initial supply (3.16(b)) in its scope (prose)"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartII",
+   "what": "names the initial supply (3.16(b)) in its scope (prose)"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "what": "names the realization of a live signal (1.4) as treated here (prose)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "calculus-of-reels",
+   "title": "A calculus of reels: scripts, extensions, attachments, promotion and upgrades",
+   "neededBy": [
+    "0.18",
+    "0.19"
+   ],
+   "detail": "For all costs over (S, F) and reels of PressureLawsAndTaggedPacketsPartIV §2.2: scripts, plays, open scripts, scripted reels and extensions along an onto map with cap monotone along extensions of ready reels; the duet bound of an open script beside a third reel; attaching a configuration, rebasing, promotion and upgrades with their readiness, slopes, price bounds and extension property; inlets of products; and, under WAPI, forward worlds of the desks of a kit with an estate. It belongs with the kits of PressureLawsAndTaggedPacketsPartIV Layer 2 (beside its §§2.2 and 2.3), which states reels, residuals, flights and traffic but not this calculus; it is stated here as Layer 0 (0.18, 0.19).",
+   "needs": "The calculus of scripts, extensions, attachments, promotion and upgrades of reels, which the kits of PressureLawsAndTaggedPacketsPartIV do not state.",
+   "supplier": "SimultaneousArithmeticRealizationPartIII",
+   "section": "Layer 0: a calculus of reels"
+  },
+  {
+   "slug": "tags-on-subcells",
+   "title": "Tags pass to subcells",
+   "neededBy": [
+    "2.20",
+    "2.7",
+    "2.8"
+   ],
+   "detail": "Under the prism statement, for a Galois number field F, a world at p, an embedding v : F -> C_p, n in N and a frame G: for every cell U, e^W_(G,U) tensor id maps branch(v)^n into itself, so a tag of order n on a cell U is a tag on every cell V inside U. It belongs with the branch kernels of PressureLawsAndTaggedPacketsPartIII Layer 4 (beside its §4.9, from the same prism), which proves the tag rule but not this lemma; it is stated here in a section of its own, 2.20 at the end of Layer 2 (clause 2.5(e) points to it).",
+   "needs": "The passage of Witt tags from a cell to its subcells under the prism statement.",
+   "supplier": "SimultaneousArithmeticRealizationPartIII",
+   "section": "2.20 Tags on subcells"
+  }
+ ]
+}
