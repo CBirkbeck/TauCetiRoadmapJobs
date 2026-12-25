@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers are the running heads and equal the page positions (checked on pp. 193-197). Cite the PDF's numbering, never lines of build/main.tex. Same key as in the TorsorPointsAndPairingIncrementsForTateShafarevichClasses manifest."
-cited_for = ["14", "Scope"]
+cited_for = ["4.15", "5.14", "Summary", "Downstream consumers"]
 
 [[source]]
 id = "OAI26lib"
