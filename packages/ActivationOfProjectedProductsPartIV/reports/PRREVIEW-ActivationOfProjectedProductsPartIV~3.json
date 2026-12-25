@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProductsPartIV~3",
+  "head": "ed3f0584970a8772e851382d75c10fd584caad3f",
+  "pr": 9036,
+  "folder": "ActivationOfProjectedProductsPartIV",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 3b3c639. Checked: R01 repaired (route of 3.10(b) recomputed on the box [1, 2] at q = 1/2, 1, 2 and in general); C01 and C02 repaired (description against 4.18(a)-(c); Part I read at its open head); the four citations of 3.10 resolved again; pull request text against the head; dependency check 0 problems, section check 0 findings, no supplier gap, no change outside the folder; Suggested.lean elaborates with sorry as the only warning. Not reopened: OAI26lib AX/Prism/Rect.lean (locator unchanged).",
+  "text": "a5cc8dc178b37fac",
+  "supplier_gaps": "add"
+ }
+}
