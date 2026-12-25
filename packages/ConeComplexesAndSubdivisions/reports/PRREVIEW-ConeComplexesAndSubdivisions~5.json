@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConeComplexesAndSubdivisions~5",
+  "head": "d2650db073afbb51d2527550c226cdb64cb378bb",
+  "pr": 9040,
+  "folder": "ConeComplexesAndSubdivisions",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "review of the change against main: 42 changed lines since 8a9057b. Checked: the supplier addition §2.5 (stacky fans) in full. Its definitions and cokernel criterion were read against Geraschenko–Satriano, Definitions 2.4, 2.15 and 3.2 and Remark 2.3 (arXiv:1107.1906v4). Its four bullets and four Checks were recomputed, including the lattice-alteration statement on two instances and the degenerate cases. The Tau Ceti declarations it cites (Fan, FanHom, Fan.nsmulHom, IsIntegralLattice.extend, coneSublattice) were opened at the pin, and a probe stating the definition and Remark 2.3 elaborates. Every use that ToricLogarithmicAndTropicalGeometryDictionary §§1.1–1.3 makes of §2.5 was resolved, and no old citation collides with the new id. Of the seeded sample, only 2.5 lies in changed text. Previous review: C01 repaired; N01 and N02 are in untouched text and carried as format notes. Automatic checks: all passed; on a rerun, depcheck had 0 problems, the section check 0 findings, supplier gaps 0. The rerun's outside-folder flag on the pull request's own new roadmap folder was set aside as a false positive. Suggested.lean is unchanged and elaborates with 4 sorry warnings. Overlap: stacky fans are stated in no other roadmap, in Tau Ceti or in Mathlib.",
+  "text": "08049e32430ff4d4",
+  "supplier_gaps": "add"
+ }
+}
