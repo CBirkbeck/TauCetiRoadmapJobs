@@ -1,0 +1,52 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FunctionFieldLeadingTermsPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: LeadingCoefficient (Probe, ProbeLES, Shear, Score, ScoreFiber, Layer, Bases, Level, ReadScore, BirchSwinnertonDyer, KatoTrihan with the instance of GmKT, Length, Primary, Tests), DworkTrace (Val, Poly, Weighted, Matrix, Window, Affine, Teich, Compare, Square, WinScore, Horizon, Determinants, WinCmp), LFunctions (KT, L), CompactSupportDuality/Splits, Heights (Reg, RegAPI), SelmerComplexes/Frame, Assembly/BirchSwinnertonDyer.lean (closed term GmKT.functionBSD); lean/OAI/NumberTheory/Transcendence: Geo/Cx/Fiber, Geo/Cx/Cart"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LeadingCoefficient/KatoTrihan.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LeadingCoefficient/KatoTrihan.lean"
+fetched_at = "2026-12-25T20:33:06Z"
+sha256 = "2fedd1ae2ba7e69e7fd891d73240ff48ea56f389191b9bab500d2ba5bc890cd9"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by LeadingCoefficient/KatoTrihan.lean; the other 35 files of the locator were read at the same commit through the sources service. Same key as the family's other manifests (CrystalsAndSyntomicWindowsPartVI, FunctionFieldLeadingTerms, TransferToTheTorus)."
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "2.7", "2.8", "3.9", "3.10"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "section"
+locator = "§1.1, p. 2 (the sentence attributing the conditional formulas to Kato and Trihan); §13.2 'The leading coefficient', p. 63; §13.4 'The Frobenius polynomial', pp. 69–70 (the identity derived without the leading-coefficient formula); reference [39], p. 77; printed page numbers; provenance and comparison only"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T20:35:20Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers (they equal the PDF page positions in this file); same key as the family's other manifests"
+cited_for = ["3.11"]
+
+[[source]]
+id = "KT03"
+authors = "Kazuya Kato, Fabien Trihan"
+title = "On the conjectures of Birch and Swinnerton-Dyer in characteristic p > 0"
+year = 2003
+venue = "Inventiones Mathematicae 153 (2003), 537–592"
+doi = "10.1007/s00222-003-0299-2"
+locator_scheme = "page"
+locator = "the main theorem of Chapter I, stated in the introduction (p. 541)"
+url = "https://doi.org/10.1007/s00222-003-0299-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the locator is the one OAI26TCD gives (p. 541); same key as DivisorClassesOnSurfacesOverFiniteFields (PR #8015) and CrystalsAndSyntomicWindowsPartVI; named only as the manuscript prints it (3.11, prose) and in the comparison with DivisorClassesOnSurfacesOverFiniteFields §5.3"
+cited_for = ["3.11"]
