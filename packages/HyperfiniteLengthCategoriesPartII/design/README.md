@@ -34,17 +34,18 @@ The headline theorems:
   satisfies the Cauchy–Schwarz inequality and Fubini's theorem; residue sums over small index
   types telescope along every internal strict total order.
 
-HyperfiniteLengthCategories supplies the universe: ℝˢ, internal types, transfer, the horizon,
-testable types, legality and countable saturation. ValuationsOfOrderedFields supplies the valuation
-theory that the first two layers specialise: the ring at a scale, fields of representatives and the
-density of growth classes under (S). RealRootCountingAndIsolation turns intermediate values into
-real closedness. NonstandardExtensionsAndTransfer states counterparts of Layers 3 and 4 in
-ultrapowers; they are compared, not applied.
+HyperfiniteLengthCategories, the first part of the family, constructs the universe; Layer 0 states
+what the other layers use of it, each of its sections belonging in that roadmap.
+ValuationsOfOrderedFields supplies the valuation theory that Layers 1 and 2 specialise: the ring at
+a scale, fields of representatives and the density of growth classes under (S).
+RealRootCountingAndIsolation turns intermediate values into real closedness.
+NonstandardExtensionsAndTransfer states counterparts of Layers 3 and 4 in ultrapowers and in
+general nonstandard extensions; they are compared, not applied.
 
-Below, Layer 1 treats orders of magnitude, scales and their density; Layer 2 the residue field, the
-residue map and the legal calculus of R_G; Layer 3 extrema and meshes; Layer 4 measures, residue
-integrals, sums, averages and telescoping; Layer 5 the collection's fixed scales and internal
-permutations.
+Below, Layer 0 states those facts of the universe; Layer 1 treats orders of magnitude, scales and
+their density; Layer 2 the residue field, the residue map and the legal calculus of R_G; Layer 3
+extrema and meshes; Layer 4 measures, residue integrals, sums, averages and telescoping; Layer 5 the
+collection's fixed scales and internal permutations.
 
 ## Conventions
 
@@ -52,22 +53,25 @@ permutations.
   section L.N of Layer L here: §§1, 2 and 4 are 1.1, 1.2 and 1.4, §§5–7 are 2.5–2.7, §§8–9 are
   3.8–3.9, §§10–13 are 4.10–4.13 and §14 is 5.14; so §12(b), for instance, is 4.12(b). Clause
   letters are kept. A clause this roadmap adds takes the next free letter: 1.2(f), 1.4(c), 2.5(d),
-  2.6(d) and 4.10(e). The family's §3 is HyperfiniteLengthCategories §13, stated there and not
-  here: its §3(a) is HyperfiniteLengthCategories §13(a), its §3(b) is §13(b) with §13(d) of that
-  roadmap, its §3(c) is §13(c) and its §3(d) is §13(e) there. The family's §1(a), the four
-  comparison relations, is ValuationsOfOrderedFields §2.3, recalled in 1.1(a).
-- **The universe.** Sections of HyperfiniteLengthCategories are cited by the numbers §1–§13 under
-  which its family cites them. From there: ℝˢ is an ordered field containing the hypernaturals ℕˢ,
-  and std : ℝ → ℝˢ is an injective ordered ring map (its §7(a)–(b)); internal types and maps,
+  2.6(d) and 4.10(e). Layer 0 is outside this numbering: its section 0.N states clauses of the
+  section of HyperfiniteLengthCategories that the family numbers N, with the clause letters of that
+  section, so that Layer 0 has no sections 0.1 and 0.2. The family's §3 is the section of
+  HyperfiniteLengthCategories that the family numbers 13, stated here as 0.13: its §3(a) is 0.13(a),
+  its §3(b) is 0.13(b) with 0.13(d), its §3(c) is 0.13(c) and its §3(d) is 0.13(e). The family's
+  §1(a), the four comparison relations, is ValuationsOfOrderedFields §2.3, recalled in 1.1(a).
+- **The universe.** The collection's universe is that of HyperfiniteLengthCategories, and Layer 0
+  states what the other layers use of it: ℝˢ is an ordered field containing the hypernaturals ℕˢ,
+  and std : ℝ → ℝˢ is an injective ordered ring map (0.7(a)–(b)); internal types and maps,
   internal predicates (IPred I) with their internal subtypes, internally finite types with
   internal cardinality |I|ₕ ∈ ℕˢ, [n] = {i ∈ ℕˢ : i < n}, internal products, pairs and dependent
-  sums (its §6(a)–(c)), and the infinite hypernatural idx (its §6(e)); transfer (its §§4–5);
-  horizonN = max(idx, horizonCount(idx)) ∈ ℕˢ (its §§3(c) and 8(a)), and H, its image in ℝˢ;
-  testable types (internally finite with |I|ₕ ≤ horizonNⁿ for a standard n) and probes (its
-  §8(b)); plots and legal elements, functions, predicates and families, presented laws (its §9);
-  legality on internal types (its §10); the closure rules (its §11); packing, sections, presented
-  families and selection (its §12); the internal exp, log, ⌊·⌋, ⌈·⌉ and √x (the square root of
-  max(x, 0)) on ℝˢ (its §7(c)); and countable saturation (its §13). "Standard n" means n ∈ ℕ ⊆ ℕˢ.
+  sums (0.6(a)–(c)), and the infinite hypernatural idx (0.6(e)); transfer and the quotation ★
+  (0.4 and 0.5); horizonN = max(idx, horizonCount(idx)) ∈ ℕˢ (0.3(c) and 0.8(a)), and H, its image
+  in ℝˢ under the internal cast (0.7(b)); testable types (internally finite with |I|ₕ ≤ horizonNⁿ
+  for a standard n) and probes (0.8(b)); plots and legal elements, functions, predicates and
+  families, presented laws (0.9); legality on internal types (0.10); the closure rules (0.11);
+  packing, sections, presented families and selection (0.12); the internal exp, log, ⌊·⌋, ⌈·⌉ and
+  √x (the square root of max(x, 0)) on ℝˢ (0.7(c)); and countable saturation (0.13). "Standard n"
+  means n ∈ ℕ ⊆ ℕˢ.
 - **Orders of magnitude.** For an ordered field K (Mathlib `Field`, `LinearOrder`,
   `IsStrictOrderedRing`) and g ∈ K, s_g = max(2, |g|), and ≼_g, ≺_g, ≤ₐ_g, =ₐ_g are the comparison
   relations of ValuationsOfOrderedFields §2.3, with P_g and m_g the ring at the scale g and its
@@ -80,9 +84,10 @@ permutations.
   is a class G, and g = v(G). "Moderate" and "tiny" without a scale are at the fixed scale G of the
   section.
 - **The collection's words.** *Testable*, *probe*, *plot* and *legal* are those of
-  HyperfiniteLengthCategories. *Small* (2.7(d)), *slim* (4.10(c)) and *light* (4.12(a)) are defined
-  where they first appear; "small at G" has nothing to do with Mathlib's universe-smallness class.
-  *Mesh* (3.9) means the testable index type [horizonN] with its weights.
+  HyperfiniteLengthCategories, defined in 0.8(b) and 0.9(b). *Small* (2.7(d)), *slim* (4.10(c)) and
+  *light* (4.12(a)) are defined where they first appear; "small at G" has nothing to do with
+  Mathlib's universe-smallness class. *Mesh* (3.9) means the testable index type [horizonN] with its
+  weights.
 - **Junk values.** res is 0 off the moderate elements (2.6(b)); 1/0 = 0 in every field; √x = 0 for
   x < 0; ∫f dμ uses a chosen internal function agreeing with f on the support and has some fixed
   value when there is none (4.10(b)); the residue integral is 0 when f has no legal approximation
@@ -94,10 +99,545 @@ permutations.
   sections, except the remark 2.5(c), is proved there by a declaration with a closed proof term,
   and none of the files named contains `sorry`, an axiom or `native_decide`; 2.5(c) is proved in
   that library only inside the proof of 2.5(b), for polynomials over C_G. The clauses this roadmap
-  adds (1.2(f), 1.4(c), 2.5(d), 2.6(d), 4.10(e)) are not stated there. "Status: T1" says that the
-  route written in the section is complete from Mathlib, the cited sections of the named
-  roadmaps and earlier sections. OAI26TSF, the manuscript, is cited by printed number and page;
-  its statements are compared, never used.
+  adds (1.2(f), 1.4(c), 2.5(d), 2.6(d), 4.10(e)) are not stated there. Every clause of Layer 0 is
+  proved there too, at the files its Locator line names, except the injectivity and the image of
+  the value map of [n] in 0.6(c), which its route argues. "Status: T1" says that the route written
+  in the section is complete from Mathlib, the cited sections of the named roadmaps and earlier
+  sections; "Status: T2", which only 0.12(b) has, says that the statement is exact and that the
+  route names the library's steps in order. OAI26TSF, the manuscript, is cited by printed number
+  and page; its statements are compared, never used.
+
+## Layer 0: the collection's universe
+
+This layer states the facts about the collection's universe that Layers 1–5 use.
+HyperfiniteLengthCategories, the first part of the family, builds the universe from an index set of
+samples, worlds and stages (the sections the family numbers 1–3, not treated here) and proves these
+facts there. Each section below belongs in that roadmap: 0.N belongs in the section the family
+numbers N, keeps the clause letters of that section, and states only the clauses used here. The
+index set enters only through the data listed at the head of 0.4.
+
+### 0.3 The horizon count
+
+This section belongs in HyperfiniteLengthCategories, as clause (c) of the section the family numbers
+3 (worlds, stages and trims).
+
+- **(c)** For n ∈ ℕ let d(n) = 2^(2^(n^510000001)) and horizonCount(n) = ⌈exp(exp((57/100000)·log
+  d(n)))⌉ ∈ ℕ, with the real exponential and logarithm. Prove that horizonCount(n) ≥ 1 for every n.
+
+*Proof route.* The argument of the ceiling is the exponential of a real number, hence positive, and
+the ceiling of a positive real number is at least 1.
+
+*Needs:* Mathlib `Real.exp`, `Real.log`, `Nat.ceil`.
+
+**Checks.**
+
+- *Two exponentials.* For n = 0 and n = 1, d(n) is 2 and 4, so (57/100000)·log d(n) is about
+  0.0004 and 0.0008, and horizonCount(n) = ⌈exp(1.0004…)⌉ = ⌈2.719…⌉ = 3, resp. ⌈exp(1.0008…)⌉ =
+  ⌈2.720…⌉ = 3. With one exponential fewer the value would be ⌈1.0004…⌉ = 2.
+
+Status: T1. Locator: OAI26lib, RankCircuits/NSA/RootCount.lean (horizonCount, horizonCount_pos).
+
+### 0.4 Germs of bounded support; internal types
+
+This section belongs in HyperfiniteLengthCategories, in the section the family numbers 4.
+
+The collection's index set provides these data: a set of *worlds* with an ultrafilter, the *world
+ultrafilter* ("most worlds" refers to it); *samples*, each with a natural number idx(s); and
+*stages* j, among them a *first stage*, each with a map trim_j from worlds to samples. base_j is the
+image of the world ultrafilter under trim_j, an ultrafilter on samples, and j ≤ k by a map r of
+samples when r(trim_k(w)) = trim_j(w) for most worlds w. HyperfiniteLengthCategories constructs them
+with three properties, which are all this layer uses of them: ≤ is a preorder on the stages; every
+sequence of stages has an upper bound, and joint(j, k) is a chosen upper bound of two stages; and,
+at the first stage j, idx(trim_j(w)) > n for most worlds w, for every n ∈ ℕ. Prove:
+
+- **(a)** If j ≤ k by r, base_j is the image of base_k under r. If a property holds for base_j-most
+  samples, then j ≤ j by some r for which the property holds at every value r(s).
+- **(b)** *Germs.* For a type α let G(α) be the set of classes, in the ultrapower of α along the
+  world ultrafilter (Mathlib `Filter.Germ`), of the families x ∘ trim_j, for a stage j and a map x
+  from samples to α, and write g_j(x) for that class. Then g_j(x) = g_j(y) if and only if x(s) =
+  y(s) for base_j-most samples s; g_k(x ∘ r) = g_j(x) if j ≤ k by r; any two elements of G(α) and
+  G(β) are g_j(x) and g_j(y) for one stage j; and maps α → β and α × β → γ, applied classwise, send
+  G(α) into G(β) and G(α) × G(β) into G(γ).
+- **(c)** *Standard and internal types.* For a type α, αˢ is a set with an injection std : α → αˢ,
+  whose values are the *standard* elements, and a bijection αˢ → G(α) sending std x to the class of
+  the constant family x. An *internal type* of level u is an element of (Type u)ˢ; the standard
+  internal type std α has the elements of αˢ and is written αˢ as well, as in ℕˢ, ℤˢ, ℝˢ and Propˢ.
+  Every internal type I of level u has a set of *elements* of level u, a token token(I) ∈ G(Type u)
+  (the class of the constant family α when I = std α), and an injection payload from its elements
+  into G(D_u), D_u being the type of the pairs (T, t) of a type T of level u and t ∈ T, onto the
+  classes whose first components have the class token(I); for I = std α, payload(x) is the class of
+  the constant pair (α, x) when x is standard.
+- **(d)** *Representation.* An element x of an internal type I is *represented at* the stage j by a
+  family y with y(s) ∈ α(s) if payload(x) = g_j(s ↦ (α(s), y(s))), and I is represented at j by α if
+  token(I) = g_j(α). If x is represented by y, then I is represented by α; if j ≤ k by r, y ∘ r
+  represents x at k; if I is represented at j by α, every element of I is represented at some k ≥ j,
+  by some r, by a family y with y(s) ∈ α(r(s)), and every family y with y(s) ∈ α(s) represents
+  exactly one element of I at j; and two elements represented at j by y and y′ are equal if and only
+  if y(s) = y′(s) for base_j-most s. Every element of αˢ, and every pair of an element of αˢ and one
+  of βˢ, is represented at one stage by families of elements of α (and of β), and std x is
+  represented at every stage by the constant family x.
+
+*Proof route.* (a) For a set S of samples, the preimage of S under r lies in base_k exactly when
+trim_j(w) ∈ S for most worlds w, as r ∘ trim_k = trim_j for most worlds; for the second claim, send
+every sample outside the property to one sample at which it holds. (b) The first claim is Mathlib
+`Filter.Germ.coe_eq` for the families x ∘ trim_j and y ∘ trim_j; the second follows from (a); the
+third passes through joint(j, k). (c) By (b); the classes of the families of elements of α(r(s)),
+over all reindexings r, form a set of level u (Mathlib `Small`, `Shrink`). (d) The definitions with
+(b); a representative at a later stage through joint and (a), which repairs the samples outside a
+base_k-large set; uniqueness is the injectivity of payload.
+
+*Needs:* Mathlib `Ultrafilter`, `Filter.Germ`, `Filter.Germ.coe_eq`, `Small`, `Shrink`.
+
+Status: T1. Locator: OAI26lib, RankCircuits/NSA/Hull.lean (World, uf, Sample, Sample.idx, Stage,
+trim, first, sequence_bound, joint, le_joint_left, le_joint_right, idx_ge) and
+RankCircuits/NSA/Boot.lean (base, Reidx, reindex_of_eventually, G, g, geq, g_reidx, support,
+pair_surj, G.map, G.map₂, D, tok, Fiber, Obj, Obj.El, fixed, std, token, payload, payload_inj,
+germEquiv, germ, Rep, rep_std, rep_germ, rep_obj, Rep.reidx, Rep.exists_rep, Rep.exists_represented,
+Rep.eq_iff).
+
+### 0.5 Transfer and the quotation
+
+This section belongs in HyperfiniteLengthCategories, in the section the family numbers 5. For a
+stage j, a proposition p *transfers at j* to a family q of propositions on samples if p holds
+exactly when q(s) holds for base_j-most samples s. Prove:
+
+- **(a)** A proposition transfers to its constant family. If x, y ∈ I are represented at j by x′ and
+  y′, then x = y transfers at j to s ↦ (x′(s) = y′(s)).
+- **(b)** If p and q transfer at j to p′ and q′, then p ∧ q, p ∨ q, ¬p, p → q and p ↔ q transfer at
+  j to the samplewise conjunction, disjunction, negation, implication and equivalence of p′ and q′.
+- **(c)** *Quantifiers.* Let I be represented at j by α, and let P(x), for x ∈ I, and Q(s, b), for b
+  ∈ α(s), be propositions such that P(x) transfers at k to s ↦ Q(r(s), y(s)) whenever j ≤ k by r and
+  x is represented at k by y with y(s) ∈ α(r(s)). Then ∃x ∈ I, P(x) and ∀x ∈ I, P(x) transfer at j
+  to s ↦ ∃b Q(s, b) and s ↦ ∀b Q(s, b), and "I is nonempty" transfers to s ↦ (α(s) is nonempty).
+  Universal quantification over the proofs of a proposition that transfers at j to q obeys the same
+  rule, with the proofs of the q(s) in place of the α(s).
+- **(d)** If p transfers at j to q and q(s) holds for every sample s, then p holds.
+- **(e)** *The quotation ★.* A *model* at j of a family γ of data in a type Γ is an element of
+  (Option Γ)ˢ represented at j by s ↦ some(γ(s)). Extending a model of γ by an element represented
+  at j by y gives a model of s ↦ (γ(s), y(s)). For maps F from Γ to types or to propositions, and f
+  with f(c) ∈ α(c), the internal type, the proposition and the element read from a model of γ are
+  represented at j by s ↦ F(γ(s)), transfer at j to s ↦ F(γ(s)), and are represented at j by s ↦
+  f(γ(s)), respectively. For a term t written with ordinary operations in variables standing for
+  elements x_1, …, x_n of internal types (and proofs of propositions that transfer), ★(t) is what is
+  read from the model of the data: the element represented, at every stage j at which the x_k are
+  represented by families y_k, by s ↦ t(y_1(s), …, y_n(s)), or, for a proposition t, the proposition
+  that transfers at such j to that family. By (a)–(d), a statement about elements of internal types
+  written with ★ holds exactly when the ordinary statement holds for base_j-most samples; in
+  particular an ordinary theorem holds for the internal objects ★ names (*transfer*).
+
+*Proof route.* (a) and (b): the samples at which a constant proposition holds are all or none; an
+ultrafilter is closed under finite intersections and contains exactly one of a set and its
+complement; p → q is ¬p ∨ q; equality by 0.4(d). (c) Given x with P(x), represent x at some k ≥ j by
+y (0.4(d)); then Q(r(s), y(s)) for base_k-most s, so ∃b Q(t, b) for base_j-most t (0.4(a)).
+Conversely, reindex by 0.4(a) so that ∃b Q(s, b) holds at every r(s), choose witnesses y(s), and
+take the element y represents (0.4(d)). ∀ is ¬∃¬ with (b); nonemptiness is ∃ with Q true; for
+proofs, if p holds, reindex so that q holds at every r(s) and apply the hypothesis to that family of
+proofs, and if p fails, both sides hold vacuously. (d) The set of all samples lies in base_j. (e) An
+extended model is the classwise map of 0.4(b) applied to the model and to the payload of the
+element, and reading applies a map to the model (0.4(b), (d)).
+
+*Needs:* 0.4; Mathlib `Ultrafilter`.
+
+**Checks.**
+
+- *Empty types.* If I is represented at j by α and has no element, then α(s) is empty for
+  base_j-most s, and both sides of the rule for ∃ in (c) are false.
+
+Status: T1. Locator: OAI26lib, RankCircuits/NSA/Runtime.lean (Tr, finish, tr_const, tr_std, tr_eq,
+tr_and, tr_or, tr_not, tr_arrow, tr_iff, tr_ex, tr_fact, tr_nonempty, tr_all, tr_imp, Models, push,
+models_push, readType, rep_readType, readProp, tr_readProp, read, rep_read) and
+RankCircuits/NSA/Sequences.lean (TransferMeta.proveRep, evalTransferRep). Along one ultrafilter,
+(a)–(d) are Łoś's theorem, NonstandardExtensionsAndTransfer §1.1(a), which this section does not
+apply: the rules are proved for the universe of 0.4, with the reindexings of 0.4(a) in the step for
+∃.
+
+### 0.6 Internal maps, predicates, finiteness and the index
+
+This section belongs in HyperfiniteLengthCategories, in the section the family numbers 6. Let A and
+B be internal types. Prove:
+
+- **(a)** *Maps and pairs.* A →ᵢ B = ★(A → B) is an internal type, and f ∈ A →ᵢ B acts on A by
+  f(x) = ★(f x); internal maps with the same action are equal; identities, composites and constant
+  maps are internal maps with the expected actions. A map A → B is *internal* if it is the action
+  of an element of A →ᵢ B. A ×ᵢ B = ★(A × B) has internal pairing and projections, and A × B → A
+  ×ᵢ B is a bijection. For an internal map B from A to internal types of one level, the internal
+  dependent maps ★(∀x, B(x)) act by evaluation and are equal when they agree everywhere, and the
+  internal dependent pairs ★(Σx, B(x)) have pairing and projections, the internal pairs of (i, x)
+  and (i′, x′) being equal only when (i, x) = (i′, x′).
+- **(b)** *Predicates.* For p ∈ Propˢ put Truth(p) = ★(p). Truth(std P) holds exactly when P does,
+  and p = q if and only if Truth(p) ↔ Truth(q). An *internal predicate* on A is an element p of
+  IPred A = A →ᵢ Propˢ, and x ∈ p means Truth(p(x)); internal predicates with the same members are
+  equal. The internal subtype ★({x // p(x)}) has an injective internal inclusion into A with values
+  in p and is in bijection with {x ∈ A : x ∈ p}. cond(p, x, y) = ★(if p then x else y), and (if P
+  then x else y) = cond(std P, x, y) for an ordinary decidable P.
+- **(c)** *Finiteness.* A is *internally finite* if ★(A is finite) holds. The standard types of
+  finite types, internal products and internal map types of internally finite types, and internal
+  subtypes of internally finite types, are internally finite. The *internal cardinality* of A is
+  |A|ₕ = ★(Nat.card A) ∈ ℕˢ. For n ∈ ℕˢ, [n] = ★(Fin n) is internally finite with |[n]|ₕ = n, and
+  its value map [n] → ℕˢ is injective with image {k ∈ ℕˢ : k < n}; through it [n] is read as that
+  set.
+- **(d)** *Boxes.* Dyn is the standard internal type of D_u (0.4(c)). For x ∈ A, box(x) = ★((A, x))
+  ∈ Dyn; box is injective on A, and type(box(x)) = A for the internal map type = ★(first
+  projection).
+- **(e)** *The index.* idx ∈ ℕˢ is the element represented at the first stage by s ↦ idx(s). For P
+  ⊆ ℕ, ★(P(idx)) holds if and only if idx(trim_j(w)) ∈ P for most worlds w, j the first stage;
+  std(n) < idx for every n ∈ ℕ; and αˢ is nonempty for every nonempty type α.
+- **(f)** In ℕˢ and in ℤˢ, x < y if and only if x + 1 ≤ y; an element of ℕˢ that is at most std(n)
+  is std(m) for some m ∈ ℕ.
+
+*Proof route.* Each claim is the transfer (0.5) of the ordinary fact: function extensionality, the
+projections of a pair, extensionality of subtypes, the finiteness of products, of function types
+and of subtypes, Nat.card (Fin n) = n, the three facts on Fin n behind the value map (an element
+is determined by its value, the value is below n, every k < n is a value), and the injectivity of
+t ↦ (T, t) for a fixed T; the bijections are built from these internal maps. (e) ★(P(idx))
+transfers at the first stage j to s ↦ P(idx(s)), and base_j-most samples are the trim_j(w) of most
+worlds w; for std(n) < idx take P = {k : n < k} and the property of idx in 0.4. (f) Transfer of
+the facts on ℕ and ℤ; the second claim by induction on n, each step by transfer of "k ≤ 0 implies
+k = 0" and of "k < n + 1 implies k ≤ n".
+
+*Needs:* 0.4 and 0.5; Mathlib `Nat.card`, `Finite`.
+
+**Checks.**
+
+- *Empty and standard index types.* [0] has no element and |A|ₕ = 0 for an internal type A with no
+  element; [std 3] has the three elements of values 0, 1 and 2, and |[std 3]|ₕ = std 3.
+
+Status: T1. Locator: OAI26lib, RankCircuits/NSA/Internal.lean (Arr, ieval, arr_ext, iid, icomp,
+iconst, ProdObj, ipair, ifst, isnd, prodEquiv, Truth, truth_std, truth_ext, IPred, ipred_ext,
+IsHFinite, HFinite, hcard, ISub, ival, ival_inj, subEquiv, HFin, hval, hcard_hFin, DArr, deval,
+darr_ext, icond, ite_internal), RankCircuits/NSA/Legal.lean (ISigma, mk, fst, snd, mk_inj),
+RankCircuits/NSA/InternalLaw.lean (Dyn, ibox, ibox_inj), RankCircuits/NSA/Sections.lean (Dyn.type,
+Dyn.type_ibox), RankCircuits/NSA/Sequences.lean (idx, atIndex, atIndex_idx) and
+RankCircuits/NSA/Cast.lean (hnat_lt, hint_lt, hnat_std, std_lt_idx); the injectivity and the image
+of the value map of [n] are argued in the route.
+
+### 0.7 Hyper arithmetic
+
+This section belongs in HyperfiniteLengthCategories, in the section the family numbers 7. Prove:
+
+- **(a)** For a type α with an operation or a relation, αˢ carries it by ★: 0 = std 0 and 1 = std 1,
+  the casts of naturals, integers and rationals are std of the ordinary casts, x + y = ★(x + y), and
+  likewise −, ·, /, mod, negation, inverse, ≤, <, min, max, multiples and powers with ordinary
+  exponents, the absolute value and divisibility, and x^y = ★(x^y) for y in an internal type βˢ.
+  Each of the Mathlib classes `AddMonoid`, `AddCommMonoid`, `AddGroup`, `AddCommGroup`, `Monoid`,
+  `CommMonoid`, `Semiring`, `CommSemiring`, `Ring`, `CommRing`, `DivisionRing`, `Field`, `Preorder`,
+  `PartialOrder`, `LinearOrder`, `IsOrderedAddMonoid`, `IsStrictOrderedRing`, `NoZeroDivisors` and
+  `CharZero` passes from α to αˢ. std is injective, preserves and reflects ≤ and <, and commutes
+  with 0, 1, the casts, +, −, ·, /, negation, inverse, powers and the absolute value; it is a ring
+  homomorphism when α is a semiring. In particular ℝˢ is a linearly ordered field and std : ℝ → ℝˢ
+  is an injective ordered ring map.
+- **(b)** *Internal casts.* The internal casts ℕˢ → αˢ, ℤˢ → αˢ and ℚˢ → αˢ (★ of the casts) agree
+  with the ordinary casts on standard values, are ring homomorphisms (for α a semiring, a ring and a
+  field of characteristic 0, respectively), respect powers with exponents in ℕˢ (and, from ℚˢ,
+  division), and commute with one another; they are injective in characteristic 0, and strictly
+  monotone when α is a linearly ordered strict ordered ring (a field, for ℚˢ).
+- **(c)** ℝˢ carries ★ of the square root, √x = ★(√x), which is the square root of max(x, 0); of ⌊·⌋
+  and ⌈·⌉, with values in ℤˢ and in ℕˢ; of exp; and of log.
+
+*Proof route.* Each law is the transfer (0.5) of the same law in α: associativity, distributivity,
+totality of the order, x·x⁻¹ = 1 for x ≠ 0 in a division ring, the compatibility of the casts with
+powers and with the order, and so on; the operations are the classwise operations of 0.4(b).
+
+*Needs:* 0.4, 0.5 and 0.6; Mathlib `Field`, `LinearOrder`, `IsStrictOrderedRing`, `Real.sqrt`,
+`Int.floor`, `Int.ceil`, `Nat.floor`, `Nat.ceil`, `Real.exp`, `Real.log`.
+
+**Checks.**
+
+- *Junk values pass to ℝˢ.* x/0 = 0 in ℝˢ, as in every Mathlib field, and √x = 0 for x < 0, by
+  transfer of Mathlib `Real.sqrt_eq_zero_of_nonpos`.
+- *Ordinary and internal exponents.* For n ∈ ℕ, ★(xⁿ) and the power of x with the exponent std(n) ∈
+  ℕˢ agree, by transfer.
+
+Status: T1. Locator: OAI26lib, RankCircuits/NSA/Algebra.lean (the instances on αˢ, std_inj,
+std_injective, std_le, std_lt, std_strictMono, std_zero to std_abs, stdRingHom, hnatCast, hintCast,
+hratCast), RankCircuits/NSA/Cast.lean (hnatCast_std to hratCast_lt), RankCircuits/NSA/Real.lean
+(hsqrt, hfloor, hceil, hnfloor, hnceil) and RankCircuits/NSA/Analytic.lean (hexp, hlog).
+
+### 0.8 The horizon and testable types
+
+This section belongs in HyperfiniteLengthCategories, in the section the family numbers 8. Prove:
+
+- **(a)** horizonN = ★(max(idx, horizonCount(idx))) ∈ ℕˢ is represented at the first stage by s ↦
+  max(idx(s), horizonCount(idx(s))).
+- **(b)** An internal type A is *testable* if it is internally finite and |A|ₕ ≤ horizonNⁿ for some
+  n ∈ ℕ (an internal power with an ordinary exponent). A *probe* is a testable internal type of
+  level 3. The standard one-point types of levels 0 and 3 are testable, with exponent 0; the second
+  is the probe solo.
+- **(c)** Internal products of testable types are testable (the exponents add), internal subtypes of
+  a testable type are testable (with the same exponent), and so are the internal dependent pairs
+  over a testable index with testable fibres (with the exponent of the index plus that of a fibre of
+  largest internal cardinality, and 0 over an index with no element).
+- **(d)** Every testable A is an internal retract of a probe: some probe I and internal maps r : I
+  →ᵢ A and s : A →ᵢ I have r(s(a)) = a for every a ∈ A.
+
+*Proof route.* (a) 0.5(e) at the first stage, with 0.3. (b) The one-point type has internal
+cardinality 1 = horizonN⁰. (c) Transfer (0.5) of `Nat.card_prod` with the law of exponents and the
+monotonicity of products, of `Nat.card_le_card_of_injective` for the inclusion of a subtype, and,
+over a nonempty index, of `Finite.exists_max` for i ↦ |A_i|ₕ with `Nat.card_sigma` and
+`Finset.sum_le_sum`, which give |Σ|ₕ ≤ |I|ₕ·|A_i|ₕ for a fibre A_i of largest internal cardinality.
+(d) Transfer of the bijection of a finite type with the lift to level 3 of Fin of its cardinality.
+
+*Needs:* 0.3, 0.5, 0.6 and 0.7; Mathlib `Nat.card_prod`, `Nat.card_le_card_of_injective`,
+`Nat.card_sigma`, `Finite.exists_max`, `Finset.sum_le_sum`.
+
+Status: T1. Locator: OAI26lib, RankCircuits/NSA/Horizon.lean (horizonN, underN, Testable, Probe),
+RankCircuits/NSA/Solo.lean (Solo, solo, Probe.solo), RankCircuits/NSA/Legal.lean (testable_prod,
+testable_sub, testable_sigma) and RankCircuits/NSA/InternalLaw.lean (Testable.exists_retract).
+
+### 0.9 Spaces, laws, plots and legal elements
+
+This section belongs in HyperfiniteLengthCategories, in the section the family numbers 9. Families
+are indexed by the elements of probes. Prove:
+
+- **(a)** *Spaces.* A *space* S is a type |S| with, for every probe I, a class of maps from the
+  elements of I to |S|, the *plots* over I, such that every family over a probe with no element is a
+  plot; x ∘ r is a plot for every plot x over I and every internal map r : J →ᵢ I between probes;
+  and, for plots x and y over I and an internal predicate p on I, every z equal to x on p and to y
+  off p is a plot. Then (*locality*) x is a plot if x ∘ r is one for every internal r : I →ᵢ I with
+  values in p and for every internal r with values outside p.
+- **(b)** *Laws and legality.* A *law* of a type α in S is a map code : α → |S|. A family x over a
+  probe I with x(i) ∈ α(i), the α(i) having laws in one space S, is a *plot* if i ↦ code(x(i)) is
+  one; x ∈ α is *legal* if the constant family x is a plot over every probe; α is *all-legal* if all
+  its elements are legal. Plots are stable under internal reindexing, their members are legal, and
+  locality holds for them.
+- **(c)** *Constructions.* The trivial space on a type has every family as a plot; a proposition, as
+  the type of its proofs, has a law in the trivial space on one point, so proofs are legal and
+  families of proofs are plots. The law pulled back along f : α → β is code ∘ f; a subtype has the
+  law of its ambient type, and the legal elements of α form an all-legal subtype. The product S × T,
+  with componentwise plots, carries the laws of α × β and of dependent pairs. The *relation space* S
+  ⇒ T has the relations between |S| and |T| as carrier, a family f over I being a plot if, for every
+  probe J, internal r : J →ᵢ I, plot x over J and family y over J such that f(r(j)) relates x(j) to
+  y(j) for all j, y is a plot; a function type ∀x ∈ α, β(x) has the law in S ⇒ T sending f to the
+  relation {(code x, code f(x))}. The *witness space* of S has the predicates on |S| as carrier, a
+  family c being a plot if some plot w has c(i)(w(i)) for all i; for a relation R ⊆ α × β, α with a
+  law in S, the *presented law* of β in the witness space sends b to {code a : R(a, b)}.
+- **(d)** *Calculus.* A family (f_i) of functions over I is a plot if, for every probe J, internal r
+  : J →ᵢ I and plot x of arguments over J, (f_(r(j))(x(j)))_j is a plot; a plot of functions applied
+  to a plot of arguments is a plot. So a function that carries plots to plots is legal, and a legal
+  function sends legal elements to legal elements and plots to plots. Under a presented law, b is a
+  plot if and only if some plot a has R(a(i), b(i)) for every i; and if a is legal and R(a, b), then
+  b is legal.
+
+*Proof route.* Locality: if p holds everywhere or nowhere, take r the identity; otherwise choose j
+in p (resp. outside p) and the internal maps i ↦ (i if i ∈ p, else j) and i ↦ (j if i ∈ p, else i)
+(0.6(b)), and x is the patch of the two plots so obtained. Members of plots: reindex along a
+constant internal map. The constructions check the three axioms componentwise; for S ⇒ T, the empty
+case uses the families over a probe with no element, reindexing composes internal maps, and patching
+is locality in T along the pulled-back predicate. The calculus takes r the identity and chooses
+preimages witnessing the relations.
+
+*Needs:* 0.6 and 0.8.
+
+**Checks.**
+
+- *Only nonempty probes matter.* Every family over a probe with no element is a plot, so legality of
+  an element is a condition on the nonempty probes alone; in the trivial space every element is
+  legal.
+
+Status: T1. Locator: OAI26lib, RankCircuits/NSA/Law.lean (IsInternal, Space, Space.locality, Law,
+Plot, Legal, AllLegal, Legal.plot, Plot.reindex, Plot.legal, plot_locality, trivialSpace,
+Law.trivial, plot_proof, Law.pull, Space.prod, Space.hom, plot_fun, Plot.app, legal_fun, Legal.app,
+Legal.map, Space.witness, Law.present, plot_present, legal_present).
+
+### 0.10 Legality on internal types
+
+This section belongs in HyperfiniteLengthCategories, in the section the family numbers 10. Prove:
+
+- **(a)** Composites and constants of internal maps are internal. The *internal space* of an
+  internal type A has carrier A and the internal families as plots. Every internal type A has the
+  law box in the internal space of Dyn (0.6(d)) and is all-legal; Prop has the law std in the
+  internal space of Propˢ and is all-legal.
+- **(b)** A family x : I → A over a probe is a plot if and only if it is internal. Internal maps are
+  legal, and a family over a probe is a plot if and only if it is legal as a function on the probe.
+- **(c)** Let A be testable. A legal f : A → B is internal; a legal predicate p on A is internal,
+  that is, p(a) ↔ a ∈ q for an internal predicate q; and a legal dependent map x with x(a) ∈ B(a),
+  for an internal map B from A to internal types, is an internal dependent map. On every internal
+  type, internal predicates are legal, and std on propositions and Truth are legal.
+
+*Proof route.* (a) An internal map out of an internal type with no element exists by transfer, and
+patching is the transfer of a definition by cases. (b) If box ∘ x is an internal family g, each g(i)
+is box(a) for some a ∈ A; transfer and choice give an internal f with box(f(i)) = g(i), and box is
+injective (0.6(d)); conversely, box ∘ x is x followed by ★(a ↦ (A, a)). An internal f carries plots,
+which are the internal families, to plots, so it is legal (0.9(d)); a plot x over I is legal, as x ∘
+r is a plot for every plot r into I, and a legal x is the plot x ∘ id. (c) With the retract of
+0.8(d), f = (f ∘ r) ∘ s, and f ∘ r is a plot on a probe, hence internal by (b); predicates through a
+↦ std(p(a)); dependent maps through box, (b), transfer and choice; std is legal by the law of Prop,
+and Truth because std(Truth(p)) = p (0.6(b)).
+
+*Needs:* 0.5, 0.6, 0.8 and 0.9.
+
+Status: T1. Locator: OAI26lib, RankCircuits/NSA/InternalLaw.lean (IsInternal.comp, isInternal_const,
+internalSpace, Dyn, ibox, plot_internal, Plot.internal, plot_arr, plot_id, IsInternal.legal,
+plot_iff_legal, Plot.asLegal, Legal.internal, IsPredicate, predicate_iff, plot_prop, legal_std_prop,
+legal_truth, Legal.predicate, IsPredicate.legal, plot_ibox, Legal.dinternal).
+
+### 0.11 Closure rules of legality
+
+This section belongs in HyperfiniteLengthCategories, in the section the family numbers 11. Families
+are over a probe; for a function, "legal" is the case of constant families. Prove:
+
+- **(a)** *The quotation preserves plots.* Extending a plot of models (0.5(e)) by a plot of data
+  gives a plot; the internal types, propositions and elements read from a plot of models are plots;
+  evaluation (A, B, f, x) ↦ f(x) of internal maps is legal, and so is the action of one internal
+  map; ordinary maps applied classwise (0.4(b)) to plots in αˢ and βˢ give plots. So a family given
+  by ★ from plots is a plot.
+- **(b)** *Logic.* Internal equality (A, x, y) ↦ (x = y) and nonemptiness of internal types are
+  legal; every proposition-valued function of one or two propositions is legal (conjunction,
+  disjunction, negation, equivalence, equality of propositions), and so is every function on
+  propositions whose values at True and False are legal; universal quantification over the proofs of
+  a proposition is legal; std on propositions and Truth are legal (0.10(c)); and a definition by
+  cases on a decidable condition, plain or dependent, whose condition and branches are plots, is a
+  plot.
+- **(c)** *Data.* Pairing, projections, dependent pairs and their projections, subtype formation and
+  values preserve plots, and the absolute value on αˢ is legal.
+
+*Proof route.* (a) Plots into internal types are internal families (0.10(b)); a classwise map f
+applied to an internal family x is the internal family ★(i ↦ f(x(i))), by transfer. The class of
+box(x) is payload(x) (0.4(d), 0.6(d)), so the extended model and the type read are classwise maps of
+the model and of the boxes of the data, the proposition read is Truth of one (0.10(c)), and the box
+of the element read is one (0.4(b), 0.5(e)). Evaluation is given by ★, and the action of one
+internal map is legal by 0.10(b). (b) Equality and nonemptiness are ★ of the ordinary ones, then
+(a); f(p) = (if p then f(True) else f(False)) with the rule for cases; ∀ over the proofs of p is a
+dependent case distinction on p; for the rule for cases, the condition is an internal predicate
+(0.10(b)), along which the patching axiom of 0.9(a) applies, and the dependent case uses locality:
+after a reindexing with values in the condition, or outside it, the branch is applied to a family of
+proofs, which is a plot (0.9(c), (d)). (c) The product and pair spaces and the laws of subtypes
+(0.9(c)); |x| = max(x, −x), both operations given by ★ (0.7(a)), then (a).
+
+*Needs:* 0.4, 0.5, 0.6, 0.7, 0.9 and 0.10.
+
+Status: T1. Locator: OAI26lib, RankCircuits/NSA/LegalRules.lean (germEquiv_ibox, map, map₂,
+plot_map, plot_map₂, plot_push, plot_assumeProof, plot_readType, plot_readProp, plot_read,
+legal_ieval_const, legal_ieval, plot_ite, plot_dite, plot_pair, plot_fst, plot_snd, plot_sigma_mk,
+plot_sigma_fst, plot_sigma_snd, plot_subtype_mk, plot_val, legal_prop_cases, legal_truth_unary,
+legal_truth_binary, legal_and, legal_or, legal_not, legal_iff, legal_fact, legal_prop_eq,
+legal_forall_proof, legal_internal_eq, legal_internal_nonempty) and RankCircuits/NSA/Algebra.lean
+(internal_abs, legal_abs).
+
+### 0.12 Packing, sections, presented families and selection
+
+This section belongs in HyperfiniteLengthCategories, in the section the family numbers 12. Families
+are over a probe. Prove:
+
+- **(a)** *Packing.* Every map f : A → B between internal types has a *pack* pack(f) ∈ A →ᵢ B, a
+  chosen internal map whose action is f when f is internal and some internal map otherwise;
+  pack(f)(a) = f(a) when f is internal, in particular when A is testable and f legal; for a legal
+  predicate p on a testable A, a ∈ pack(std ∘ p) if and only if p(a). If A and B are represented at
+  j by α and β and f acts samplewise through g (whenever j ≤ k by r and x is represented at k by y,
+  f(x) is represented at k by s ↦ g(r(s))(y(s))), then f is internal and pack(f) is represented at j
+  by g. If some internal map agrees with f on an internal predicate p, a variant pack_p(f) agrees
+  with f on p, and under the samplewise hypothesis pack_p(f) is represented at j by g. The pack of
+  the action of an internal map is that map.
+- **(b)** *Quantifiers over testable types.* For a plot (A_i) of testable internal types and a plot
+  (p_i) of predicates on them, (∀x ∈ A_i, p_i(x))_i and (∃x ∈ A_i, p_i(x))_i are plots; for a plot
+  (B_i) of internal types and a plot of functions f_i : A_i → B_i, (pack(f_i))_i is a plot, and so
+  is (pack(std ∘ p_i))_i.
+- **(c)** *Sections.* For a testable internal type I and a map A from I to internal types, the
+  internal sections of A are the internal dependent maps of pack(A); for legal A a section y
+  evaluates to the family (y(i))_(i∈I), with y(i) ∈ A(i). If a family x with x(i) ∈ A(i) is legal,
+  then A is legal and x is the evaluation of an internal section; sections with equal evaluations
+  are equal; and evaluation and packing of sections are legal.
+- **(d)** *Presented families.* Let R_i ⊆ α(i) × β(i) for i in an internal type I, the α(i) with
+  laws in one space S and the β(i) with the presented laws (0.9(c)). A family b is legal if some
+  legal a has R_i(a(i), b(i)) for every i; when I is testable, conversely.
+- **(e)** *Selection.* Let I be testable, (J(i)) a legal family of testable internal types, α(i, j)
+  types with laws in one space and P(i, j, ·) properties of their elements. If, for every testable K
+  (of the larger of the levels of I and of the J(i)) and all legal k ↦ i(k) ∈ I and k ↦ j(k) ∈
+  J(i(k)), some legal z has P(i(k), j(k), z(k)) for every k, then some legal t has P(i, j, t(i, j))
+  for all i and j.
+
+*Proof route.* (a) Choice with 0.10(c); the samplewise form: A →ᵢ B is represented at j by s ↦
+(α(s) → β(s)) (0.6(a)), g represents some e (0.4(d)), and for each x, represented at some k by y,
+f(x) and e(x) are represented by the same family (0.5(e)), so f = e; the pack of the action of an
+internal map agrees with it everywhere, so equals it (0.6(a)). (b) The library's steps, in order.
+(A_i) is A(i) for an internal map A (0.10(b)); (i, x) ↦ box(f_i(x)) is legal on the internal
+dependent pairs of A, which are testable (0.8(c)), hence the action of an internal g (0.10(c)); ★
+gives internal maps u_i with g(i, x) = box(u_i(x)), so f_i = u_i by the injectivity of box (0.6(d))
+and pack(f_i) = u_i by (a); (u_i)_i is given by ★ from plots, hence a plot (0.11(a)). For
+predicates, std is legal (0.10(c)); ∀x ∈ A_i, p_i(x) is the proposition ★(∀x, q_i(x)) for q_i =
+pack(std ∘ p_i), by (a), and ∃ is ¬∀¬ (0.11(b)). (c) The boxes of the x(i) form a legal, hence
+internal, family (0.10(c)), and A = type ∘ box ∘ x is legal (0.11(a)); unpack the internal family
+along type (0.6(d)) and transport along pack(A)(i) = A(i); equal evaluations give equal sections
+(0.6(a)); evaluation and packing are built from ★, pack and transport, so they are legal by 0.11(a)
+and (b). (d) For a plot r into I over a probe, a ∘ r is a plot and so is b ∘ r, so b is legal
+(0.9(d)); conversely, reindex along the retract of 0.8(d). (e) J is the action of an internal map
+(0.10(c)); apply the hypothesis to its internal dependent pairs, which are testable (0.8(c)), with
+the two projections, which are legal (0.11(a)), and read the selected z at the pair of (i, j)
+(0.6(a)).
+
+*Needs:* 0.4, 0.5, 0.6, 0.8, 0.9, 0.10 and 0.11.
+
+Status: T1 for (a) and (c)–(e); T2 for (b). Locator: OAI26lib, RankCircuits/NSA/Legal.lean (ipack,
+ipack_apply_of_internal, ipack_apply, unboxMap, plot_ipack, ppred, mem_ppred, plot_ppred, iAll,
+iAll_iff, plot_internal_forall, plot_internal_exists), RankCircuits/NSA/Opack.lean (opack,
+opack_apply, plot_opack, opack_rep, opackOn, opackOn_spec, opackOn_rep, opack_arr),
+RankCircuits/NSA/Sections.lean (ISections, evalSec, Legal.boxed, Legal.family, Dyn.unpack, packSec,
+eval_pack_sec, evalSec_ext, Legal.sections, legal_evalSec, legal_packSec),
+RankCircuits/NSA/Present.lean (legal_family_present, legal_family_present_iff) and
+RankCircuits/NSA/Select.lean (select2).
+
+### 0.13 Countable saturation, overspill and extension of sequences
+
+This section belongs in HyperfiniteLengthCategories, in the section the family numbers 13; this
+roadmap's family cites it as §3 (Conventions). Prove:
+
+- **(a)** Every sequence (x_n) of elements of an internal type I is the restriction of an internal
+  map f : ℕˢ →ᵢ I: f(std n) = x_n for every n ∈ ℕ.
+- **(b)** std(n) ≤ idx and std(n) < horizonN for every n ∈ ℕ, and [horizonN] is testable with
+  exponent 1.
+- **(c)** *Overspill.* If a legal predicate p on ℕˢ holds at std(n) for every n ∈ ℕ, it holds at
+  some k with std(n) ≤ k for every n.
+- **(d)** If k ∈ ℕˢ and k ≤ std(n), then k = std(m) for some m ≤ n.
+- **(e)** *Countable saturation.* If P_0, P_1, … are internal predicates on an internal type I and,
+  for every n, some x satisfies P_0, …, P_n, then some x satisfies every P_m. The same holds for
+  legal predicates P_m on any internal type I.
+
+*Proof route.* (a) For I = αˢ, the classes of the x_n lie at stages with a common upper bound j
+(0.4); with representatives a_n at j, s ↦ (n ↦ a_n(s)) represents some f ∈ ℕˢ →ᵢ αˢ (0.6(a)), and
+f(std n) is represented by a_n (0.5(e)), so f(std n) = x_n (0.4(d)). For any I, which has the
+element x_0, extend n ↦ box(x_n) into Dyn (0.6(d)) and, by transfer, take an internal f with f(n) =
+a whenever the extension takes the value box(a) at n. (b) 0.6(e), with horizonN ≥ idx;
+|[horizonN]|ₕ = horizonN (0.6(c)). (c) The predicate i ↦ p(value of i) on the testable [horizonN]
+is legal (0.9(d), 0.11(a)), hence an internal predicate P (0.10(c)); P contains an element of value
+std(n) for every n, by (b) and 0.6(c); being nonempty, it has an element of largest value (transfer
+of Mathlib `Finite.exists_max`), which is at least std(n) for every n. (d) 0.6(f) gives m, and m ≤
+n because std reflects ≤ (0.7(a)). (e) Extend (P_n) to an internal sequence (p_k) by (a); q(k) =
+★(∃x, ∀m ≤ k, p_m(x)) is legal (0.11(a)) and holds at every std(n), by the hypothesis and (d);
+overspill gives k ≥ std(n) for every n and an x in every p_m with m ≤ k, hence in every P_m. For
+legal predicates, choose witnesses a_n of the n-th condition, extend them to an internal f by (a),
+and apply the first claim to the packs (0.12(a)) of the legal predicates i ↦ P_m(f(value of i)) on
+[horizonN]; the element of value std(n) satisfies the first n + 1 of them, and a common i gives x =
+f(value of i).
+
+*Needs:* 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.10, 0.11 and 0.12; Mathlib `Finite.exists_max`.
+
+**Checks.**
+
+- *Overspill needs legality.* The predicate "k = std(n) for some n ∈ ℕ" on ℕˢ holds at every std(n)
+  and at no k with std(n) ≤ k for every n, since such a k = std(n₀) would be below std(n₀ + 1): it
+  is not legal, and (c) fails for it.
+
+Status: T1. Locator: OAI26lib, RankCircuits/NSA/Saturation.lean (extend_fixed, extend_seq,
+idx_large, horizonN_gt, the Testable instance on HFin horizonN, overspill, initial_std,
+saturation_ipred, saturation). (a), (c) and (e) are the counterparts, in the collection's universe,
+of countable comprehension, overspill and countable saturation in ultrapowers
+(NonstandardExtensionsAndTransfer §§4.9(b), 3.4(a) and 4.7(a)), which this section does not apply,
+and (e) of the manuscript's countable saturation (OAI26TSF, Definition 7.4, p. 130).
+
+### Examples
+
+- [std 3] is testable with exponent 1, since |[std 3]|ₕ = std 3 < horizonN (0.13(b)), and not with
+  exponent 0, since std 3 > 1 = horizonN⁰.
+- Over any probe, the constant family std 5 of ℕˢ is internal, hence a plot (0.10(b)); the predicate
+  "k is standard" on ℕˢ is not legal (0.13).
+
+### Dependencies
+
+0.3 and 0.4 need Mathlib only, 0.4 being stated over the collection's index set with the three
+properties listed there. 0.5 needs 0.4. 0.6 needs 0.4 and 0.5. 0.7 needs 0.4, 0.5 and 0.6. 0.8 needs
+0.3, 0.5, 0.6 and 0.7. 0.9 needs 0.6 and 0.8. 0.10 needs 0.5, 0.6, 0.8 and 0.9. 0.11 needs 0.4, 0.5,
+0.6, 0.7, 0.9 and 0.10. 0.12 needs 0.4, 0.5, 0.6, 0.8, 0.9, 0.10 and 0.11. 0.13 needs 0.4, 0.5, 0.6,
+0.7, 0.8, 0.9, 0.10, 0.11 and 0.12.
 
 ## Layer 1: orders of magnitude and scales
 
@@ -186,8 +726,8 @@ Prove:
   moderate and tiny at G mean membership in P_v(G) and in m_v(G). (b)–(d) are the case K = ℝˢ,
   H′ = H.
 
-*Proof route.* (a) horizonN ≥ idx ≥ std n for every n ∈ ℕ (HyperfiniteLengthCategories §§6(e)
-and 13(b)), so H > std(2ⁿ) for every n ∈ ℕ; hence H > 0 and 1 ≺ H. (b)–(d) and (f): x ≼_y 1 says x ∈ P_y, and by
+*Proof route.* (a) horizonN ≥ idx ≥ std n for every n ∈ ℕ (0.6(e) and 0.13(b)), so
+H > std(2ⁿ) for every n ∈ ℕ; hence H > 0 and 1 ≺ H. (b)–(d) and (f): x ≼_y 1 says x ∈ P_y, and by
 ValuationsOfOrderedFields §2.3(a) x ∈ P_y if and only if P_x ⊆ P_y; so equivalent elements have
 the same ring, and "below the horizon", which says H ∉ P_x, is a property of the class.
 ValuationsOfOrderedFields §4.1(a) and (c) identify the classes with the growth classes, ordered
@@ -195,12 +735,10 @@ by inclusion of rings, the classes below the horizon with those below [H], and t
 with [2]; v(G) is a representative of G at least 2, with s_v(G) = v(G). Moderate means
 x ∈ P_v(G) and tiny means x ∈ m_v(G) (ValuationsOfOrderedFields §2.3(d)), a convex ring and its
 maximal ideal; P_g ⊆ P_h and m_h ⊆ m_g when g ∈ P_h (ValuationsOfOrderedFields §2.3(a)). For
-std r: |r| ≤ 2ⁿ for some n, transferred (HyperfiniteLengthCategories §§5 and 7), and the same for
-1/r when r ≠ 0. (e) Testable means |I|ₕ ≤ horizonNⁿ for a standard n (HyperfiniteLengthCategories
-§8(b)), and s_H = H.
+std r: |r| ≤ 2ⁿ for some n, transferred (0.5 and 0.7), and the same for 1/r when r ≠ 0.
+(e) Testable means |I|ₕ ≤ horizonNⁿ for a standard n (0.8(b)), and s_H = H.
 
-*Needs:* 1.1; ValuationsOfOrderedFields §§2.3 and 4.1; HyperfiniteLengthCategories §§5, 6, 7, 8
-and 13.
+*Needs:* 0.5, 0.6, 0.7, 0.8, 0.13 and 1.1; ValuationsOfOrderedFields §§2.3 and 4.1.
 
 **Checks.**
 
@@ -236,21 +774,19 @@ Prove:
   ℝˢ[X] such that for each N some x ∈ ℝˢ has p_n(x) > 0 for all n ≤ N, then some x ∈ ℝˢ has
   p_n(x) > 0 for all n.
 
-*Proof route.* (c) For p ∈ ℝˢ[X], x ↦ p(x) is the action of an internal map ℝˢ → ℝˢ, by induction
-on p (constants, sums, and products with the identity, each internal by transfer:
-HyperfiniteLengthCategories §§5, 6 and 7). So the conditions p_n(x) > 0 are internal predicates on
-ℝˢ, and countable saturation for internal predicates (HyperfiniteLengthCategories §13(e)) gives a
-common point. (a) By (c) and ValuationsOfOrderedFields §4.2(c), between two growth classes
-[g] < [h] of ℝˢ lies a third. For G < G′ take g = v(G) and h = v(G′); for the second claim take
-h = H, as v(G) is below the horizon. The class [t] so found lies below [h] ≤ [H], so t is below
-the horizon, and G″ = of(t) has G < G″, and G″ < G′ in the first case (1.2(c) and
+*Proof route.* (c) For p ∈ ℝˢ[X], x ↦ p(x) is the action of an internal map ℝˢ → ℝˢ, by induction on
+p (constants, sums, and products with the identity, each internal by transfer: 0.5, 0.6 and 0.7). So
+the conditions p_n(x) > 0 are internal predicates on ℝˢ, and countable saturation for internal
+predicates (0.13(e)) gives a common point. (a) By (c) and ValuationsOfOrderedFields §4.2(c), between
+two growth classes [g] < [h] of ℝˢ lies a third. For G < G′ take g = v(G) and h = v(G′); for the
+second claim take h = H, as v(G) is below the horizon. The class [t] so found lies below [h] ≤ [H],
+so t is below the horizon, and G″ = of(t) has G < G″, and G″ < G′ in the first case (1.2(c) and
 ValuationsOfOrderedFields §4.1(c)). (b) is a choice from (a), and G < G″ < G′ unfolds to the two
 gaps by 1.2(c). The formal library proves (a) directly from saturation for legal predicates, with
 the conditions 2 ≤ t, v(G)ⁿ < t and tⁿ < b, which are the conditions of the route of
 ValuationsOfOrderedFields §4.2(c).
 
-*Needs:* 1.2; ValuationsOfOrderedFields §§4.1 and 4.2; HyperfiniteLengthCategories §§5, 6, 7 and
-13.
+*Needs:* 0.5, 0.6, 0.7, 0.13 and 1.2; ValuationsOfOrderedFields §§4.1 and 4.2.
 
 **Checks.**
 
@@ -268,7 +804,8 @@ NoMaxOrder instances on Scale, Scale.mid, Scale.mid_gap).
 ### Examples
 
 - The scales of(std 7) = ⊥ < of(idx) = of(idx³) < of(2^idx) < QS_0 < QS_1, with values 2, idx up
-  to equivalence, 2^idx and Q_0, Q_1 of 5.14 up to equivalence; std(10⁶) is moderate and not tiny
+  to equivalence, 2^idx and Q_0, Q_1 up to equivalence (5.14, used here only as an example);
+  std(10⁶) is moderate and not tiny
   at every scale, and 1/idx is tiny at ⊥ and not tiny at of(idx).
 - In the general form 1.2(f) with K = ℝ(t), t above ℝ, and H′ = t², the scales are ⊥ = [2] and
   [t] = [t²]: H′ is not below itself, and t is below H′ only if 1 ≺_t t², which fails. So the only
@@ -276,9 +813,9 @@ NoMaxOrder instances on Scale, Scale.mid, Scale.mid_gap).
 
 ### Dependencies
 
-1.1 needs ValuationsOfOrderedFields §§2.1 and 2.3. 1.2 needs 1.1, ValuationsOfOrderedFields
-§§2.3 and 4.1, and HyperfiniteLengthCategories §§5–8 and 13. 1.4 needs 1.2, ValuationsOfOrderedFields
-§§4.1 and 4.2, and HyperfiniteLengthCategories §§5–7 and 13.
+1.1 needs ValuationsOfOrderedFields §§2.1 and 2.3. 1.2 needs 0.5, 0.6, 0.7, 0.8, 0.13, 1.1 and
+ValuationsOfOrderedFields §§2.3 and 4.1. 1.4 needs 0.5, 0.6, 0.7, 0.13, 1.2 and
+ValuationsOfOrderedFields §§4.1 and 4.2.
 
 ## Layer 2: the residue field at a scale
 
@@ -299,8 +836,8 @@ Call a subfield of ℝˢ *moderate* if all its elements are moderate. Prove:
 - **(d)** ℝˢ is real closed (Mathlib `IsRealClosed`).
 
 *Proof route.* (c) p agrees with an internal map ℝˢ → ℝˢ that is internally continuous, by
-induction on p (constants, sums and products with the identity, each by transfer:
-HyperfiniteLengthCategories §§5, 6 and 7); the transfer of the intermediate value theorem on an
+induction on p (constants, sums and products with the identity, each by transfer: 0.5, 0.6
+and 0.7); the transfer of the intermediate value theorem on an
 interval (Mathlib `intermediate_value_uIcc`) gives z. (d) If a < b and p(a)·p(b) < 0, (c) gives a
 root z between a and b, and z ≠ a, b; so ℝˢ has the intermediate value property for polynomials
 and is real closed (RealRootCountingAndIsolation §1.1). (a) Zorn's lemma (Mathlib
@@ -315,19 +852,22 @@ moderate and not in C_G, maximality makes some polynomial over C_G tiny and nonz
 step x ↦ x − 2p(x)/p′(x) together with (c) gives a root within a tiny distance; and division with
 remainder lowers the degree.
 
-*Needs:* 1.1 and 1.2; ValuationsOfOrderedFields §§2.3 and 3.3; RealRootCountingAndIsolation §1.1;
-HyperfiniteLengthCategories §§5, 6 and 7; Mathlib `intermediate_value_uIcc`, `zorn_le_nonempty₀`,
+*Needs:* 0.5, 0.6, 0.7, 1.1 and 1.2; ValuationsOfOrderedFields §§2.3 and 3.3;
+RealRootCountingAndIsolation §1.1; Mathlib `intermediate_value_uIcc`, `zorn_le_nonempty₀`,
 `Subfield.mem_iSup_of_directed`, `IsRealClosed`.
 
 **Checks.**
 
 - *The least scale.* At ⊥, P_2 is the ring of finite elements and C_⊥ = std(ℝ), the only maximal
   moderate subfield containing std(ℝ) (ValuationsOfOrderedFields §3.3(c)).
-- *C_G is a choice.* For G > ⊥, g is infinite, hence transcendental over std(ℝ), and so is g + 1/g;
-  the subfields std(ℝ)(g) and std(ℝ)(g + 1/g) are moderate (a quotient of two real polynomials at
-  an element u with g/2 ≤ u ≤ 2g is bounded by a standard power of g). No moderate subfield contains
-  both, since it would contain the nonzero tiny element 1/g. So maximal moderate subfields
-  containing std(ℝ) are not unique.
+- *C_G is a choice.* For G > ⊥ let ε = g^(−idx), which is positive and tiny, since gⁿ < g^idx for
+  every standard n. Then g and g + ε are infinite, hence transcendental over std(ℝ), and the
+  subfields std(ℝ)(g) and std(ℝ)(g + ε) are moderate (a quotient of two real polynomials at an
+  element u with g/2 ≤ u ≤ 2g is bounded by a standard power of g). No moderate subfield contains
+  both, since it would contain ε and 1/ε = g^idx, which is not moderate. So maximal moderate
+  subfields containing std(ℝ)(g) and std(ℝ)(g + ε) (ValuationsOfOrderedFields §3.3(a)) differ, and
+  maximal moderate subfields containing std(ℝ) are not unique. The element 1/g is no witness: it is
+  moderate and not tiny at G, and lies in std(ℝ)(g).
 - *(b) needs moderateness.* H is not moderate, and no z ∈ C_G has H =ₐ_g z, since H − z is not even
   moderate.
 - *(c) needs its closed form.* For x = y with p(x) = 0 the root is x itself, which no form with a
@@ -385,10 +925,9 @@ being an ideal of A; a monotone map of linear orders commutes with max and min; 
 pass along val because val is an injective ordered field map with s_(val k) = val(s_k). (c) √(val x)
 lies between 0 and max(1, |val x|), so it is moderate; (√x)² = res(max(val x, 0)) = max(x, 0);
 √x ≥ 0 by monotonicity of res; val √x and √(val x) are nonnegative with the same square; the last
-claim likewise. For ℝˢ the square root is the internal one (HyperfiniteLengthCategories §7(c)).
+claim likewise. For ℝˢ the square root is the internal one (0.7(c)).
 
-*Needs:* 1.1, 1.2 and 2.5; ValuationsOfOrderedFields §§2.3 and 3.3; HyperfiniteLengthCategories
-§7.
+*Needs:* 0.7, 1.1, 1.2 and 2.5; ValuationsOfOrderedFields §§2.3 and 3.3.
 
 **Checks.**
 
@@ -417,11 +956,10 @@ the residue field has a square root (OAI26TSF, §7.3.3, p. 131).
 
 Prove:
 
-- **(a)** *The law of R_G.* R_G carries the presented law (HyperfiniteLengthCategories §9(c)) of the
-  relation "x is moderate and y = res x" from ℝˢ, with its law as an internal type
-  (HyperfiniteLengthCategories §10(a)), to R_G: a family (y_i) over a probe is a plot if and only if
-  some internal family (x_i) in ℝˢ has every x_i moderate and y_i = res x_i. Every element of R_G is
-  legal.
+- **(a)** *The law of R_G.* R_G carries the presented law (0.9(c)) of the relation "x is moderate
+  and y = res x" from ℝˢ, with its law as an internal type (0.10(a)), to R_G: a family (y_i) over a
+  probe is a plot if and only if some internal family (x_i) in ℝˢ has every x_i moderate and y_i =
+  res x_i. Every element of R_G is legal.
 - **(b)** *Lifts.* Let I be an internal type. If f : I → ℝˢ is legal with moderate values, then
   i ↦ res f(i) is legal. If f : I → R_G and some legal g : I → ℝˢ has g(i) =ₐ_g val f(i) for all i,
   then f is legal. For testable I, every legal f : I → R_G is res ∘ g for an internal g : I → ℝˢ with
@@ -436,30 +974,29 @@ Prove:
   type is testable, and every internally finite I with |I|ₕ ≤ H is testable.
 
 *Proof route.* (a)–(b) A family under a presented law that has a legal family of witnesses is legal,
-and over a testable index every legal family has one (HyperfiniteLengthCategories §§9(d) and
-12(d)); legal hyperreal families on a testable type are internal (HyperfiniteLengthCategories
-§10(c)). In (b) the witnesses are f, resp. g, whose values are moderate with res g(i) = f(i) (2.6(b)).
-(c) For plots res ∘ x and res ∘ x′ (internal and moderate), g(x_i, x′_i) is a plot with moderate
-values and res g(x_i, x′_i) = f(res x_i, res x′_i) by 2.6(b)–(c), for g = +, −, ×, max, min; negation,
-absolute value and powers by composition; division as multiplication by the inverse of the fixed
-element; inversion: res x_i ≠ 0 says that x_i is not tiny, and res(1/x_i) = 1/res x_i; √ by 2.6(c).
-(d) |I|ₕ ≤ gⁿ < H, since g is below the horizon (1.2(b)); and |I|ₕ ≤ H = horizonN¹ is the
-definition of testable with exponent 1 (HyperfiniteLengthCategories §8(b)).
+and over a testable index every legal family has one (0.9(d) and 0.12(d)); legal hyperreal families
+on a testable type are internal (0.10(c)). In (b) the witnesses are f, resp. g, whose values are
+moderate with res g(i) = f(i) (2.6(b)). (c) For plots res ∘ x and res ∘ x′ (internal and moderate),
+g(x_i, x′_i) is a plot with moderate values and res g(x_i, x′_i) = f(res x_i, res x′_i) by
+2.6(b)–(c), for g = +, −, ×, max, min; negation, absolute value and powers by composition; division
+as multiplication by the inverse of the fixed element; inversion: res x_i ≠ 0 says that x_i is not
+tiny, and res(1/x_i) = 1/res x_i; √ by 2.6(c). (d) |I|ₕ ≤ gⁿ < H, since g is below the horizon
+(1.2(b)); and |I|ₕ ≤ H = horizonN¹ is the definition of testable with exponent 1 (0.8(b)).
 
-*Needs:* 1.2 and 2.6; HyperfiniteLengthCategories §§6, 8, 9, 10, 11 and 12.
+*Needs:* 0.6, 0.8, 0.9, 0.10, 0.11, 0.12, 1.2 and 2.6.
 
 **Checks.**
 
 - *Equality is not legal.* Let m = horizonN and u_i = 2^(i − m) for i ∈ [m + 1], an internal family
   of moderate elements; [m + 1] is testable. u_0 = 2^(−m) is tiny at G (2^m > H > gⁿ for every
-  standard n) and u_m = 1, so res u_0 = 0 and res u_m = 1. The set Z of the i with res u_i = 0 is not
-  internal: otherwise its complement in [m + 1] would have a least element i₀ > 0, and
-  res u_(i₀) = 2·res u_(i₀ − 1) = 0 would put i₀ in Z. If equality on R_G were legal, i ↦ (res u_i = 0)
-  would be a legal predicate on a testable type, hence internal (HyperfiniteLengthCategories
-  §10(c)). This is the manuscript's Example 7.9 (OAI26TSF, p. 132) with horizonN for ⌊G⌋; the same
-  argument excludes comparison, since x = 0 exactly when x ≤ 0 and 0 ≤ x.
+  standard n) and u_m = 1, so res u_0 = 0 and res u_m = 1. The set Z of the i with res u_i = 0 is
+  not internal: otherwise its complement in [m + 1] would have a least element i₀ > 0, and res
+  u_(i₀) = 2·res u_(i₀ − 1) = 0 would put i₀ in Z. If equality on R_G were legal, i ↦ (res u_i = 0)
+  would be a legal predicate on a testable type, hence internal (0.10(c)). This is the manuscript's
+  Example 7.9 (OAI26TSF, p. 132) with horizonN for ⌊G⌋; the same argument excludes comparison, since
+  x = 0 exactly when x ≤ 0 and 0 ≤ x.
 - *Small and testable.* [std 5] is small at every scale; [idx] is small at of(idx) and not at ⊥;
-  [horizonN] is testable (HyperfiniteLengthCategories §13(b)) and small at no scale, since H is
+  [horizonN] is testable (0.13(b)) and small at no scale, since H is
   moderate at no scale (H > v(G)ⁿ for every scale G and standard n).
 
 Status: T1. Locator: OAI26lib, RankCircuits/NSA/ResidueLaw.lean (the header listing what is not
@@ -482,10 +1019,9 @@ short index sets (OAI26TSF, Definition 7.10, p. 132) are the small types.
 
 ### Dependencies
 
-2.5 needs 1.1, 1.2, ValuationsOfOrderedFields §§2.3 and 3.3, RealRootCountingAndIsolation §1.1
-and HyperfiniteLengthCategories §§5–7. 2.6 needs 1.1, 1.2, 2.5, ValuationsOfOrderedFields §§2.3
-and 3.3 and HyperfiniteLengthCategories §7. 2.7 needs 1.2, 2.6 and HyperfiniteLengthCategories
-§§6 and 8–12.
+2.5 needs 0.5, 0.6, 0.7, 1.1, 1.2, ValuationsOfOrderedFields §§2.3 and 3.3 and
+RealRootCountingAndIsolation §1.1. 2.6 needs 0.7, 1.1, 1.2, 2.5 and ValuationsOfOrderedFields
+§§2.3 and 3.3. 2.7 needs 0.6, 0.8, 0.9, 0.10, 0.11, 0.12, 1.2 and 2.6.
 
 ## Layer 3: extrema and meshes
 
@@ -514,19 +1050,17 @@ Prove:
 *Proof route.* (a) For standard n, n < idx + 1, so gⁿ < g^(idx+1) by transfer, as g ≥ 2; hence
 |ε_G| < g^(−n), and |f(x)| ≤ gⁿ < 1/ε_G. (b) Transfer of the approximation of a supremum (Mathlib
 `exists_lt_of_lt_csSup`). (c) Otherwise for every standard n some x has gⁿ < |f(x)|; these legal
-predicates decrease in n, so countable saturation for legal predicates (HyperfiniteLengthCategories
-§13(e)) gives an x in all of them, against f(x) moderate; so |f| ≤ gⁿ for one n. (d) For empty I,
-b = ε_G. Otherwise |f| is internal (legal on a testable type, HyperfiniteLengthCategories §10(c)),
-bounded by (a), and (b) with ε_G gives y with |f(x)| ≤ |f(y)| + ε_G = b, tiny by 1.2(d). (e) 2.7(b)
-gives f = res ∘ g with g internal and moderate; (b) with ε_G and (a) give y with g(x) ≤ g(y) + ε_G,
-so g(x) ≤ₐ_g g(y) and f(x) ≤ f(y) (2.6(b)); the minimum from −f. (f) (i, j) ↦ f_i(j) on the
-internal dependent sum of the J_i is legal on a testable type (HyperfiniteLengthCategories §§6(a)
-and 8(c)); 2.7(b) gives an internal approximation, curried to the g_i; then 2.6(b). Selection: for
-each i, (b) with ε_G applied to g_i gives near-maximisers, an internal choice of one for each i
-(transfer of choice, HyperfiniteLengthCategories §5) is a legal y, and f_i(x) ≤ f_i(y_i) as in
-(e).
+predicates decrease in n, so countable saturation for legal predicates (0.13(e)) gives an x in all
+of them, against f(x) moderate; so |f| ≤ gⁿ for one n. (d) For empty I, b = ε_G. Otherwise |f| is
+internal (legal on a testable type, 0.10(c)), bounded by (a), and (b) with ε_G gives y with |f(x)|
+≤ |f(y)| + ε_G = b, tiny by 1.2(d). (e) 2.7(b) gives f = res ∘ g with g internal and moderate; (b)
+with ε_G and (a) give y with g(x) ≤ g(y) + ε_G, so g(x) ≤ₐ_g g(y) and f(x) ≤ f(y) (2.6(b)); the
+minimum from −f. (f) (i, j) ↦ f_i(j) on the internal dependent sum of the J_i is legal on a
+testable type (0.6(a) and 0.8(c)); 2.7(b) gives an internal approximation, curried to the g_i; then
+2.6(b). Selection: for each i, (b) with ε_G applied to g_i gives near-maximisers, an internal
+choice of one for each i (transfer of choice, 0.5) is a legal y, and f_i(x) ≤ f_i(y_i) as in (e).
 
-*Needs:* 1.2, 2.6 and 2.7; HyperfiniteLengthCategories §§5, 6, 8, 9, 10, 11, 12 and 13; Mathlib
+*Needs:* 0.5, 0.6, 0.8, 0.9, 0.10, 0.11, 0.12, 0.13, 1.2, 2.6 and 2.7; Mathlib
 `exists_lt_of_lt_csSup`.
 
 **Checks.**
@@ -543,9 +1077,9 @@ Status: T1. Locator: OAI26lib, RankCircuits/NSA/Extrema.lean (Scale.exists_tiny,
 mod_bdd, Legal.exists_mod_bound, Legal.exists_tiny_bound, Legal.exists_max, Legal.exists_min,
 curryISigma, Legal.approxRes2, Legal.liftRes2, pickNear, pickNear_spec, Legal.choose_max,
 Legal.choose_min). The manuscript observes, after its Definition 7.8 (OAI26TSF, p. 132), that the
-representatives of a legal family are uniformly moderate and that pointwise negligible internal
-errors are uniformly negligible ((c), (d)), and that internal choice gives maximisers up to a
-negligible error, where the maxima in R_G here are exact ((e), (f)).
+representatives of a legal family are uniformly moderate and that internal errors that are
+negligible at each point admit one negligible bound ((c), (d)), and that internal choice gives
+maximisers up to a negligible error, where the maxima in R_G here are exact ((e), (f)).
 
 ### 3.9 Meshes and maxima on intervals
 
@@ -577,7 +1111,7 @@ not infinite, so x* + 1 ≼ 1 and x* + 1 < b. Then f(x* + 1) > r and φ(x* + 1) 
 a contradiction. (e) w(t) ∈ [0, 1]; res(w(t)·g) = dial(t)·res g = mesh(0, res g)(t), onto
 [0, res g] by (b).
 
-*Needs:* 1.2, 2.6, 2.7 and 3.8; HyperfiniteLengthCategories §§5, 7, 8, 9, 10, 11, 12 and 13.
+*Needs:* 0.5, 0.7, 0.8, 0.9, 0.10, 0.11, 0.12, 0.13, 1.2, 2.6, 2.7 and 3.8.
 
 **Checks.**
 
@@ -605,8 +1139,8 @@ capMesh_res_surject).
 
 ### Dependencies
 
-3.8 needs 1.2, 2.6, 2.7 and HyperfiniteLengthCategories §§5, 6 and 8–13. 3.9 needs 1.2, 2.6, 2.7,
-3.8 and HyperfiniteLengthCategories §§5, 7 and 8–13.
+3.8 needs 0.5, 0.6, 0.8, 0.9, 0.10, 0.11, 0.12, 0.13, 1.2, 2.6 and 2.7. 3.9 needs 0.5, 0.7, 0.8,
+0.9, 0.10, 0.11, 0.12, 0.13, 1.2, 2.6, 2.7 and 3.8.
 
 ## Layer 4: internal measures and residue sums
 
@@ -632,13 +1166,13 @@ and specialises to residue sums, averages and telescoping.
   probabilities, E_μ(i ↦ mass ν_i) for bind, mass μ for an image, the product of the masses for
   μ × ν, E_μ of the weight for a density, a sum of masses for a sum, max(a, 0)·mass μ for a scaling).
 - **(b)** *Internal measures.* For an internal type I, the internal finite-support measures,
-  internal probabilities and hyperfinite sets on I are the transfers (HyperfiniteLengthCategories
-  §5) of the types of finite-support measures, probabilities and finite sets of (a). They carry
-  internal evaluation E_μ on internal integrands, mass, weights, support (a hyperfinite set), the
-  internal cardinality card s of a hyperfinite set s, the internal counterparts of the
-  constructions of (a), and, for a nonempty internally finite I, the uniform probability unif(I). For
-  any map f : I → ℝˢ, ∫f dμ is E_μ of an internal function agreeing with f on the support of μ, a
-  chosen one when one exists, with a fixed unspecified value otherwise; hsum_s f = ∫f d count(s).
+  internal probabilities and hyperfinite sets on I are the transfers (0.5) of the types of
+  finite-support measures, probabilities and finite sets of (a). They carry internal evaluation E_μ
+  on internal integrands, mass, weights, support (a hyperfinite set), the internal cardinality card
+  s of a hyperfinite set s, the internal counterparts of the constructions of (a), and, for a
+  nonempty internally finite I, the uniform probability unif(I). For any map f : I → ℝˢ, ∫f dμ is
+  E_μ of an internal function agreeing with f on the support of μ, a chosen one when one exists,
+  with a fixed unspecified value otherwise; hsum_s f = ∫f d count(s).
 - **(c)** *Slim measures.* μ is *slim* if its support is testable, equivalently if
   card(supp μ) ≼_H 1. Measures on testable types, zero, Dirac measures, sums, nonnegative multiples
   and products of slim measures are slim, and so is the sum over a testable J of a legal family of
@@ -663,19 +1197,19 @@ and specialises to residue sums, averages and telescoping.
 linearity applied to f = Σ_(i∈S) f(i)·1_i gives the weighted sum, monotonicity gives w ≥ 0, and a
 nonnegative w ∈ I →₀ ℝ defines such an E. The laws are those of finite sums, with
 `Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul` applied to the terms w·fg, w·f², w·g² for Cauchy–Schwarz.
-(b) Transfer. (c) Testable is defined by internal cardinality (HyperfiniteLengthCategories §8(b));
+(b) Transfer. (c) Testable is defined by internal cardinality (0.8(b));
 the closure by transfer of the cardinality bounds for unions, subsets and products, and, for sums
-over J, where μ is internal (legal on the testable J, HyperfiniteLengthCategories §10(c)): a point
+over J, where μ is internal (legal on the testable J, 0.10(c)): a point
 of the support of the sum lies in the support of some μ_j, so by transfer the internal cardinality
 of that support is at most that of the internal dependent sum of the supports of the μ_j, which is
-testable (HyperfiniteLengthCategories §8(c)). (d) On a testable support a legal function is
+testable (0.8(c)). (d) On a testable support a legal function is
 internal; extended by 0 it agrees with f on the support; each law is the transfer of the law of (a)
 for internal functions. The plot claim: ∫f_i dμ_i is E_(μ_i) of that extension, an expression in
-plots (HyperfiniteLengthCategories §§11–12). For μ × ν the support is the product of the supports,
+plots (0.11 and 0.12). For μ × ν the support is the product of the supports,
 the inner integrals are legal in i by the plot claim, and the product formula and the exchange are
 the transfers of those of (a).
 
-*Needs:* 1.2; HyperfiniteLengthCategories §§4, 5, 6, 8, 9, 10, 11 and 12; Mathlib `Finsupp`,
+*Needs:* 0.4, 0.5, 0.6, 0.8, 0.9, 0.10, 0.11, 0.12 and 1.2; Mathlib `Finsupp`,
 `Finsupp.linearCombination`, `Finsupp.single`, `Finsupp.mapDomain`, `Finset.sum`, `Finset.sum_comm`,
 `Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul`.
 
@@ -746,8 +1280,7 @@ internal a and b (d); apply the law of 4.10(d) to a and b, with ≤ₐ_g in plac
 (b); sums and products of =ₐ_g pairs of moderate elements are =ₐ_g pairs (1.1(b)); 2.6(a) turns =ₐ_g
 and ≤ₐ_g between values into = and ≤ in R_G.
 
-*Needs:* 1.1, 1.2, 2.6, 2.7, 3.8 and 4.10; HyperfiniteLengthCategories §§4, 5, 6, 8, 9, 10, 11
-and 12.
+*Needs:* 0.4, 0.5, 0.6, 0.8, 0.9, 0.10, 0.11, 0.12, 1.1, 1.2, 2.6, 2.7, 3.8 and 4.10.
 
 **Checks.**
 
@@ -816,8 +1349,8 @@ count being internal; insertion by transfer of the finite insertion law (Mathlib
 `Finset.sum_insert`) for an internal approximation (4.11(d)); the spike: the internal function equal
 to val c at i and 0 elsewhere approximates it, with hyperfinite sum val c; f(i) ≤ Σ_s f from the
 spike and monotonicity; strict monotonicity: Σ_s(g − f) ≥ g(i) − f(i) > 0. (c) Replace k by an
-internal map agreeing on s (the last claim: k is legal on a testable subtype,
-HyperfiniteLengthCategories §10(c), extended by packing, its §12(a)); then the transfer of the finite
+internal map agreeing on s (the last claim: k is legal on a testable subtype, 0.10(c), extended
+by packing, 0.12(a)); then the transfer of the finite
 reindexing law (Mathlib `Finset.sum_bij`) for internal approximations; unions by transfer of the
 finite law for a disjoint union (`Finset.sum_union`), for an internal approximation on s ∪ t
 (4.11(d)); differences from unions (`Finset.sum_sdiff`), as t = (t ∖ s) ∪ s; subsets and masks from
@@ -826,7 +1359,7 @@ transfer of `Finset.sum_product` and `Finset.sum_sigma'` for an internal approxi
 of the normalisation identity; card s ≥ 1 and res is monotone; the uniform probability is
 count(s)/card s; the laws of avg from 4.11(e) and the transferred laws of uniform probabilities.
 
-*Needs:* 1.2, 2.6, 2.7, 4.10 and 4.11; HyperfiniteLengthCategories §§4, 5, 6, 8, 9, 10, 11 and 12;
+*Needs:* 0.4, 0.5, 0.6, 0.8, 0.9, 0.10, 0.11, 0.12, 1.2, 2.6, 2.7, 4.10 and 4.11;
 Mathlib `Finset.sum_insert`, `Finset.sum_bij`, `Finset.sum_union`, `Finset.sum_sdiff`,
 `Finset.sum_product`, `Finset.sum_sigma'`.
 
@@ -838,7 +1371,9 @@ Mathlib `Finset.sum_insert`, `Finset.sum_bij`, `Finset.sum_union`, `Finset.sum_s
   no scale, f = 0 and h equal to 1 at 0 and 0 elsewhere give avg h = res(1/H) = 0 = avg f, although
   f ≤ h with f(0) < h(0).
 - *Normalisation needs light sets.* For s = [horizonN], card s = H is moderate at no scale and
-  res(card s) = 0, so Σ_s f/res(card s) is not the uniform expectation.
+  res(card s) = 0, so every quotient by res(card s) is 0 under 1/0 = 0, whatever its numerator,
+  while the uniform residue expectation of the constant 1 on s is 1 (4.11(e)); Σ_s is not defined
+  there, s not being light.
 
 Status: T1. Locator: OAI26lib, RankCircuits/NSA/RSum.lean (small_of_card_le, small_of_injection, the
 Small instances, Small.mono, small_hFin, Scale.Light, light_mod, the Light instances, light_small,
@@ -875,7 +1410,7 @@ false. Prove:
   Σ_(i∈[n]) (f(i + 1) − f(i)) = f(n) − f(0). For moderate n: f(i) ≤ f(i + 1) for all i < n gives
   f(0) ≤ f(n), and f(i + 1) ≤ f(i) for all i < n gives f(n) ≤ f(0).
 
-*Proof route.* (a) p is internal (legal on a testable type, HyperfiniteLengthCategories §10(c)). The
+*Proof route.* (a) p is internal (legal on a testable type, 0.10(c)). The
 internal predicates p(i), p(i) + i, full and empty form a hyperfinite set S with
 card S ≤ 2·|I|ₕ + 2, moderate, so S is light (4.12(a)); approximate f on S by an internal a
 (4.11(d)); the finite identity for a strict total order on a finite set,
@@ -891,7 +1426,7 @@ moderate, hence light; transfer of the finite telescoping identity (Mathlib `Fin
 for an internal approximation; then nonnegativity of Σ (4.12(b)), with [n] small for moderate n
 (4.12(a)).
 
-*Needs:* 1.2, 2.6, 4.11 and 4.12; HyperfiniteLengthCategories §§4, 5, 6, 8, 9, 10, 11 and 12;
+*Needs:* 0.4, 0.5, 0.6, 0.8, 0.9, 0.10, 0.11, 0.12, 1.2, 2.6, 4.11 and 4.12;
 Mathlib `WellOrderingRel`, `Finset.sum_range_sub`.
 
 **Checks.**
@@ -922,10 +1457,10 @@ telescope.
 
 ### Dependencies
 
-4.10 needs 1.2 and HyperfiniteLengthCategories §§4–6 and 8–12. 4.11 needs 1.1, 1.2, 2.6, 2.7, 3.8,
-4.10 and HyperfiniteLengthCategories §§4–6 and 8–12. 4.12 needs 1.2, 2.6, 2.7, 4.10, 4.11 and
-HyperfiniteLengthCategories §§4–6 and 8–12. 4.13 needs 1.2, 2.6, 4.11, 4.12 and
-HyperfiniteLengthCategories §§4–6 and 8–12.
+4.10 needs 0.4, 0.5, 0.6, 0.8, 0.9, 0.10, 0.11, 0.12 and 1.2. 4.11 needs 0.4, 0.5, 0.6, 0.8, 0.9,
+0.10, 0.11, 0.12, 1.1, 1.2, 2.6, 2.7, 3.8 and 4.10. 4.12 needs 0.4, 0.5, 0.6, 0.8, 0.9, 0.10, 0.11,
+0.12, 1.2, 2.6, 2.7, 4.10 and 4.11. 4.13 needs 0.4, 0.5, 0.6, 0.8, 0.9, 0.10, 0.11, 0.12, 1.2, 2.6,
+4.11 and 4.12.
 
 ## Layer 5: fixed scales and internal permutations
 
@@ -963,37 +1498,35 @@ Let K = 510000000 and c = 57/100000; i, j and n are standard naturals. Prove:
   under composition; for internally finite A and B the internal bijections form an internally finite
   type.
 
-*Proof route.* (a) By transfer of Mathlib `Real.pow_div_factorial_le_exp`,
-x^(n+1)/(n+1)! ≤ exp x; x > (n+1)! as x is infinite, so xⁿ < exp x for every n, and x ≥ 2: 1 ≺_x exp x.
-If x ≺ y and y > 0, then y > n·x for every n, so exp y > (exp x)ⁿ. log 2 by transfer of
-1 − 1/x ≤ log x ≤ x − 1 at x = 2 (Mathlib `Real.one_sub_inv_le_log_of_pos`,
-`Real.log_le_sub_one_of_pos`). (b) Transfer gives log 2ᵐ = m·log 2 (Mathlib `Real.exp_log`). For
-i < j, Qbits_j/Qbits_iⁿ = 2^(idx^(j+1) − n·idx^(i+1)) ≥ 2^(idx^(i+1)·(idx − n)) > 2ⁿ, as idx is
-infinite; so 1 ≺_(Qbits_i) Qbits_j, Qbits_i·log 2 ≺ Qbits_j·log 2, and (a) gives 1 ≺_(Q_i) Q_j; also
-(log Q_i)ⁿ ≤ Qbits_iⁿ < Qbits_j/2 ≤ log Q_j, and Qbits_iⁿ = 2^(n·idx^(i+1)) < 2^(2^idx) = Q_0, 2^idx
-exceeding every standard power of idx. Q_i ≥ Qbits_i ≥ idx. Divisibility: transfer of 2ᵃ | 2ᵇ for
-a ≤ b. (c) HyperfiniteLengthCategories §3(c) defines
-horizonCount(m) = ⌈exp(exp(c·log 2^(2^(m^(K+1)))))⌉; at m = idx the inner power is Q_K, so
-horizonCount(idx) = ⌈exp L⌉, and horizonN = ⌈exp L⌉ since exp L > idx (HyperfiniteLengthCategories
-§8(a)). L = exp(c·Qbits_K·log 2) and, for i < K, Qbits_i·log 2 ≺ c·Qbits_K·log 2 by (b), c being
-standard; (a) gives 1 ≺_(Q_i) L. For every i, log₂ L = c·2^(idx^(K+1)) exceeds idx^(i+1) + n ≥
-log₂(2ⁿ·log Q_i) for every n, so log Q_i ≺ L, and (a) gives 1 ≺_(Q_i) exp L ≤ H. QS_i < QS_j for
-i < j by (b). (d) Slackbits_i ≤ Qbits_K/idx^i < Slackbits_i + 1 (floor) and
-log Slack_i = Slackbits_i·log 2 with log 2 ≤ 1 give the first bounds; Slack_0 = Q_K as idx⁰ = 1;
-log Q_0 ≥ 2^idx/2 exceeds every standard power of idx. log Q_(K−1) = Qbits_(K−1)·log 2 ≺ log Slack_i,
-as Qbits_K/(idx^i·Qbits_(K−1)ⁿ) = 2^(idx^(K+1) − n·idx^K)/idx^i exceeds every standard power of 2;
-then (a). For i < j, log Slack_i ≥ log Slack_j·idx^(j−i) − 1, with idx and log Slack_j infinite,
-gives log Slack_j ≺ log Slack_i, and (a). Slack_i ≤ Q_K, which is below the horizon.
-log Cloud_i = Slack_i by transfer; log Q_j ≺ Slack_i, as log₂ Slack_i = Slackbits_i ≥
-2^(idx^(K+1))/idx^i − 1 exceeds idx^(j+1) + n for every n; Slack_j ≺ Slack_i for i < j; then (a). For
-i > 0, log Slack_i ≤ log Q_K/idx^i ≺ c·log Q_K = log L, and (a) gives 1 ≺_(Slack_i) L; Slack_i ≺ L
-then gives 1 ≺_(Cloud_i) exp L ≤ H. (e) Ejbits_j ≥ Ejbits_i·Qbits_K for i < j, and
-Qbits_(K+1)/Ejbits_jⁿ = 2^(idx^(K+2) − n(j+1)·idx^(K+1)) exceeds every standard power of 2; then (a),
-and Q_(K+1) is below the horizon by (c). (f) Transfer of the group of permutations of a set (Mathlib
-`Equiv`, `Equiv.Perm`) and of the finiteness of the set of bijections between finite sets (Mathlib
-`Equiv.finite_left`).
+*Proof route.* (a) By transfer of Mathlib `Real.pow_div_factorial_le_exp`, x^(n+1)/(n+1)! ≤ exp x;
+x > (n+1)! as x is infinite, so xⁿ < exp x for every n, and x ≥ 2: 1 ≺_x exp x. If x ≺ y and y > 0,
+then y > n·x for every n, so exp y > (exp x)ⁿ. log 2 by transfer of 1 − 1/x ≤ log x ≤ x − 1 at x =
+2 (Mathlib `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_sub_one_of_pos`). (b) Transfer gives log
+2ᵐ = m·log 2 (Mathlib `Real.exp_log`). For i < j, Qbits_j/Qbits_iⁿ = 2^(idx^(j+1) − n·idx^(i+1)) ≥
+2^(idx^(i+1)·(idx − n)) > 2ⁿ, as idx is infinite; so 1 ≺_(Qbits_i) Qbits_j, Qbits_i·log 2 ≺
+Qbits_j·log 2, and (a) gives 1 ≺_(Q_i) Q_j; also (log Q_i)ⁿ ≤ Qbits_iⁿ < Qbits_j/2 ≤ log Q_j, and
+Qbits_iⁿ = 2^(n·idx^(i+1)) < 2^(2^idx) = Q_0, 2^idx exceeding every standard power of idx. Q_i ≥
+Qbits_i ≥ idx. Divisibility: transfer of 2ᵃ | 2ᵇ for a ≤ b. (c) 0.3(c) defines horizonCount(m) =
+⌈exp(exp(c·log 2^(2^(m^(K+1)))))⌉; at m = idx the inner power is Q_K, so horizonCount(idx) = ⌈exp
+L⌉, and horizonN = ⌈exp L⌉ since exp L > idx (0.8(a)). L = exp(c·Qbits_K·log 2) and, for i < K,
+Qbits_i·log 2 ≺ c·Qbits_K·log 2 by (b), c being standard; (a) gives 1 ≺_(Q_i) L. For every i, log₂
+L = c·2^(idx^(K+1)) exceeds idx^(i+1) + n ≥ log₂(2ⁿ·log Q_i) for every n, so log Q_i ≺ L, and (a)
+gives 1 ≺_(Q_i) exp L ≤ H. QS_i < QS_j for i < j by (b). (d) Slackbits_i ≤ Qbits_K/idx^i <
+Slackbits_i + 1 (floor) and log Slack_i = Slackbits_i·log 2 with log 2 ≤ 1 give the first bounds;
+Slack_0 = Q_K as idx⁰ = 1; log Q_0 ≥ 2^idx/2 exceeds every standard power of idx. log Q_(K−1) =
+Qbits_(K−1)·log 2 ≺ log Slack_i, as Qbits_K/(idx^i·Qbits_(K−1)ⁿ) = 2^(idx^(K+1) − n·idx^K)/idx^i
+exceeds every standard power of 2; then (a). For i < j, log Slack_i ≥ log Slack_j·idx^(j−i) − 1,
+with idx and log Slack_j infinite, gives log Slack_j ≺ log Slack_i, and (a). Slack_i ≤ Q_K, which
+is below the horizon. log Cloud_i = Slack_i by transfer; log Q_j ≺ Slack_i, as log₂ Slack_i =
+Slackbits_i ≥ 2^(idx^(K+1))/idx^i − 1 exceeds idx^(j+1) + n for every n; Slack_j ≺ Slack_i for i <
+j; then (a). For i > 0, log Slack_i ≤ log Q_K/idx^i ≺ c·log Q_K = log L, and (a) gives 1
+≺_(Slack_i) L; Slack_i ≺ L then gives 1 ≺_(Cloud_i) exp L ≤ H. (e) Ejbits_j ≥ Ejbits_i·Qbits_K for
+i < j, and Qbits_(K+1)/Ejbits_jⁿ = 2^(idx^(K+2) − n(j+1)·idx^(K+1)) exceeds every standard power of
+2; then (a), and Q_(K+1) is below the horizon by (c). (f) Transfer of the group of permutations of
+a set (Mathlib `Equiv`, `Equiv.Perm`) and of the finiteness of the set of bijections between finite
+sets (Mathlib `Equiv.finite_left`).
 
-*Needs:* 1.1 and 1.2; HyperfiniteLengthCategories §§3, 4, 5, 6, 7 and 8; Mathlib
+*Needs:* 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.1 and 1.2; Mathlib
 `Real.pow_div_factorial_le_exp`, `Real.exp_log`, `Real.one_sub_inv_le_log_of_pos`,
 `Real.log_le_sub_one_of_pos`, `Equiv`, `Equiv.Perm`, `Equiv.finite_left`.
 
@@ -1028,7 +1561,7 @@ One, Mul, Inv and Group instances on HPerm, the HFinite instance on HEquiv).
 
 ### Dependencies
 
-5.14 needs 1.1, 1.2 and HyperfiniteLengthCategories §§3–8.
+5.14 needs 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.1 and 1.2.
 
 ## Downstream consumers
 
@@ -1062,11 +1595,18 @@ meshes (Layer 3); finite-support measures, their internal transfers, slim measur
 integrals, residue sums and averages, and telescoping (Layer 4); and the collection's fixed scales
 with internal permutations (Layer 5).
 
+Layer 0 states, for the collection's universe, the facts that the other layers use: the horizon
+count (0.3), germs of bounded support and internal types (0.4), transfer and the quotation (0.5),
+internal maps, predicates, finiteness and the index (0.6), hyper arithmetic (0.7), the horizon and
+testable types (0.8), spaces, laws, plots and legality with its closure rules (0.9–0.11), packing,
+sections, presented families and selection (0.12), and countable saturation with overspill and the
+extension of sequences (0.13), which this roadmap's family numbers §3. They belong in
+HyperfiniteLengthCategories, which constructs the universe from its index set of samples, worlds
+and stages; each section of Layer 0 names the section of that roadmap, by the family's number, in
+which it belongs. The index set itself is not treated here.
+
 Stated elsewhere and cited:
 
-- HyperfiniteLengthCategories: the universe, ℝˢ, internal types, transfer, the horizon, testable
-  types, legality and its closure rules (its §§3–12), and countable saturation with overspill and the
-  extension of sequences (its §13), which this roadmap's family numbers §3.
 - ValuationsOfOrderedFields: the four comparison relations and the ring P_g at a scale with its
   maximal ideal (§2.3), convex rings (§2.1), fields of representatives with the retraction ρ (§3.3),
   growth classes (§4.1), and property (S) with the density of growth classes (§4.2).
@@ -1079,10 +1619,14 @@ Compared and not used: NonstandardExtensionsAndTransfer states, in ultrapowers o
 near-maxima and extrema (§§3.5(d)–(e)), uniform bounds (§3.4(e)), hyperfinite sums with their finite
 laws, exchange and telescoping (§3.6), standard parts of maxima (§5.10(d)), residues of hyperfinite
 weighted sums at a convex subring (§5.11(e)), and composites and inverses of internal maps
-(§2.3(c)), the counterparts of 3.8, 4.10–4.13 and 5.14(f). Its sums run over internal subsets of one
-sort of an ultrapower, while the sums here run over the internal types of HyperfiniteLengthCategories
-and admit legal integrands; its residue step at a convex ring is ValuationsOfOrderedFields §3.3(b),
-which 2.6 applies directly.
+(§2.3(c)), the counterparts of 3.8, 4.10–4.13 and 5.14(f). By its §5.15(a)–(b) all of them hold
+also in every nonstandard extension of a standard universe in the sense of its §1.14, §3.4(e) and
+§5.10(d) for proper extensions. They are still compared and not applied: that the collection's
+universe is a nonstandard extension in that sense is a statement about that universe, which belongs
+in HyperfiniteLengthCategories with the universe's relation to ultrapowers; the sums of
+NonstandardExtensionsAndTransfer run over hyperfinite subsets of one sort, while the sums here run
+over the internal types of every level of the collection's universe and admit legal integrands; and
+its residue step at a convex ring is ValuationsOfOrderedFields §3.3(b), which 2.6 applies directly.
 
 Not treated here: the collection's assembly of its theorems (its file ER/Production.lean and the
 stages it combines); standard parts beyond the case G = ⊥ of 2.6; length categories, flags, the
@@ -1113,29 +1657,44 @@ HyperfiniteLengthCategoriesPartVI.
   `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_sub_one_of_pos` (5.14(a)–(b)).
 - `Mathlib/Logic/Equiv/Defs.lean`: `Equiv`, `Equiv.Perm`; `Mathlib/Basic/Finite/Prod.lean`:
   `Equiv.finite_left` (5.14(f)).
+- `Mathlib/Order/Filter/Ultrafilter/Defs.lean`: `Ultrafilter`;
+  `Mathlib/Order/Filter/Germ/Basic.lean`: `Filter.Germ`, `Filter.Germ.coe_eq`;
+  `Mathlib/Logic/Small/Defs.lean`: `Small`, `Shrink` (0.4, 0.5).
+- `Mathlib/SetTheory/Cardinal/Finite.lean`: `Nat.card`, `Nat.card_prod`,
+  `Nat.card_le_card_of_injective`, `Nat.card_sigma`; `Mathlib/Basic/Finite/Defs.lean`: `Finite`;
+  `Mathlib/Data/Fintype/Lattice.lean`: `Finite.exists_max`;
+  `Mathlib/Algebra/Order/BigOperators/Group/Finset.lean`: `Finset.sum_le_sum` (0.6, 0.8, 0.13).
+- The classes of 0.7(a) under `Mathlib/Algebra/` and `Mathlib/Order/`;
+  `Mathlib/Analysis/Real/Sqrt.lean`: `Real.sqrt`, `Real.sqrt_eq_zero_of_nonpos`;
+  `Mathlib/Algebra/Order/Floor/Defs.lean`: `Nat.floor`, `Nat.ceil`, `Int.floor`, `Int.ceil`;
+  `Mathlib/Analysis/Complex/Exponential.lean`: `Real.exp`;
+  `Mathlib/Analysis/SpecialFunctions/Log/Basic.lean`: `Real.log` (0.3, 0.7).
 
 Assumed of them: each as stated at the pinned Mathlib; the statements over ℝ are applied to ℝˢ only
-through the transfer of HyperfiniteLengthCategories §5.
+through the transfer of 0.5.
 
-### From TauCetiRoadmap.HyperfiniteLengthCategories
+### Stated in Layer 0, belonging in HyperfiniteLengthCategories
 
-Cited by the numbers §1–§13 under which its family cites it.
+The sections of Layer 0 above are stated in this roadmap, each with a sentence naming the section
+of HyperfiniteLengthCategories, by the family's number N, in which it belongs (0.N in the section
+numbered N); they rest on the collection's index set only through the data and the three
+properties listed at the head of 0.4. Used here:
 
-- §3(c): horizonCount, with K = 510000000 and c = 57/100000 in its formula (5.14(c)).
-- §§4–5: internal types, representation at a stage, transfer and the quotation ★ (every section that
-  transfers a finite statement).
-- §6: internal maps, products, dependent maps and pairs, internal predicates and subtypes, internal
+- 0.3(c): horizonCount, with K = 510000000 and c = 57/100000 in its formula (5.14(c)).
+- 0.4 and 0.5: germs of bounded support, internal types, representation at a stage, transfer and the
+  quotation ★ (every section that transfers a finite statement).
+- 0.6: internal maps, products, dependent maps and pairs, internal predicates and subtypes, internal
   finiteness, |I|ₕ, [n], and idx with std n < idx (1.2, 1.4, 2.5, 3.8, 4.10–4.13, 5.14).
-- §7: ℝˢ as an ordered field with std an injective ordered ring map, the internal casts, and the
+- 0.7: ℝˢ as an ordered field with std an injective ordered ring map, the internal casts, and the
   internal √, ⌊·⌋, ⌈·⌉, exp and log (1.2, 2.5, 2.6, 3.9, 5.14).
-- §8: horizonN, testable types and probes, their closure under products, internal subtypes and
+- 0.8: horizonN, testable types and probes, their closure under products, internal subtypes and
   dependent pairs (1.2, 2.7, 3.8, 4.10, 5.14).
-- §§9–12: spaces, laws, plots and legality with presented laws and the witness space; legal equals
-  internal on testable types; the closure rules; packing, sections, presented families and selection
-  (2.7, Layers 3 and 4).
-- §13: extension of sequences, std n ≤ idx and std n < horizonN with [horizonN] testable, overspill
-  for legal predicates, initial segments of ℕˢ, and countable saturation for internal and for legal
-  predicates (1.2, 1.4, 3.8, 3.9).
+- 0.9–0.12: spaces, laws, plots and legality with presented laws and the witness space; legal
+  equals internal on testable types; the closure rules; packing, sections, presented families and
+  selection (2.7, Layers 3 and 4).
+- 0.13: extension of sequences, std n ≤ idx and std n < horizonN with [horizonN] testable,
+  overspill for legal predicates, initial segments of ℕˢ, and countable saturation for internal and
+  for legal predicates (1.2, 1.4, 3.8, 3.9).
 
 ### From TauCetiRoadmap.ValuationsOfOrderedFields
 
@@ -1160,7 +1719,8 @@ Cited by the numbers §1–§13 under which its family cites it.
 
 - [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*,
   OpenAI Math Release preprint, December 19, 2026 edition, repository openai/math at commit 25d68c0
-  (machine-written, not peer reviewed): Definitions 5.21 and 5.22, p. 80; §7.3.3, p. 131;
+  (machine-written, not peer reviewed): Definitions 5.21 and 5.22, p. 80; Definition 7.4, p. 130;
+  §7.3.3, p. 131;
   Definition 7.8 with the two paragraphs after it, Example 7.9 and Definition 7.10, p. 132.
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository
   openai/math at commit 25d68c0, folder lean/OAI/NumberTheory (Lean 4 with Mathlib; machine-written,
