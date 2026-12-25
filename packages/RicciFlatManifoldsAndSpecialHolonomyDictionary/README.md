@@ -662,7 +662,7 @@ CalibratedGeometry §5.3.
   `Ψ*ω = ω_∞ + d((ψ(t) − t) du)` and `Ψ*Ω = Ω_∞ + d(−i(ψ(t) − t)(ω_J + iω_K))`, and both primitives
   vanish for t ≥ 2. But `V ∖ Ψ((1, ∞) × S¹_ζ × Σ) = (−∞, ψ(1)] × S¹_ζ × Σ` is not compact, and
   neither are the truncations that §8.4 would glue. No other Ψ helps: an ACyl Calabi–Yau threefold
-  has one end (third bullet), and the full cylinder has two.
+  has one end (the bullet on truncations), and the full cylinder has two.
 
 ### Examples
 
@@ -1161,11 +1161,14 @@ hyperkähler manifold with holonomy Sp(n) (Huy99, 1.2–1.3), a hyperkähler man
 HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1.
 
 *Needs:* ComplexKahlerGeometry §§2.5, 5.5 and 6.1; CharacteristicClasses §3.2; AlgebraicTopology §§6.1
-and 6.2; Mathlib `SimplyConnectedSpace`.
+and 6.2; Mathlib `SimplyConnectedSpace`; K3Surfaces §§1.1 and 2.1 (Kähler metrics on analytic K3
+surfaces and their simple connectivity).
 
 **Checks.**
 
-- A K3 surface is IHS with n = 1, and σ = dz₁ ∧ dz₂ in local coordinates has
+- A K3 surface is IHS with n = 1: it admits a Kähler metric (K3Surfaces §1.1), it is simply connected
+  (K3Surfaces §2.1), and its holomorphic 2-forms, the sections of `K ≅ O`, are spanned by a
+  trivialising section, nondegenerate at every point; and σ = dz₁ ∧ dz₂ in local coordinates has
   `σ ∧ σ̄ = 4 dx₁ ∧ dy₁ ∧ dx₂ ∧ dy₂`, positive.
 - A complex torus of dimension 2 is holomorphic symplectic, with σ = dz₁ ∧ dz₂ spanning its
   holomorphic 2-forms, but not IHS: it is not simply connected.
@@ -1388,8 +1391,7 @@ ComplexComparisonPartII §C-1.6, whose smooth fibres are Lagrangian: a
 fibre `X_b` along which f is a submersion is a compact complex submanifold on which σ restricts to
 zero (DHMV24, Section 3, opening; Mat99, Definition 2 and Theorem 2). Prove: the smooth fibres of a
 Lagrangian fibration have dimension n, since there f is a submersion onto B of dimension n and
-`dim X − dim B = 2n − n`; and the fibres over the points where f is a submersion form an open set
-of B.
+`dim X − dim B = 2n − n`; and the points of B over which f is a submersion form an open set of B.
 
 Cited facts, not targets: the smooth fibres of a Lagrangian fibration are complex tori, abelian
 varieties when X is projective (Mat01, Remark after Theorem 1, after Beauville; DHMV24, Section 3);
@@ -1418,8 +1420,8 @@ surfaces (cited); elliptic K3 surfaces and their Hilbert schemes as Lagrangian f
 
 ### Dependencies
 
-§9.1 uses ComplexKahlerGeometry §§2.5, 5.5 and 6.1, CharacteristicClasses §3.2 and AlgebraicTopology
-§§6.1 and 6.2; §9.2 uses §9.1,
+§9.1 uses ComplexKahlerGeometry §§2.5, 5.5 and 6.1, CharacteristicClasses §3.2, AlgebraicTopology
+§§6.1 and 6.2 and K3Surfaces §§1.1 and 2.1; §9.2 uses §9.1,
 ComplexKahlerGeometry §5.5, AlgebraicTopology §§6.1 and 6.2 and K3Surfaces §2.1; §9.3 uses §9.1, the
 section on deformation equivalence at the end of ComplexKahlerGeometry Layer 1, ComplexKahlerGeometry
 §§6.3 and 7.3, SchemeAndStackFoundations §4.14, ComplexComparisonPartII §C-1.1 and K3Surfaces §§1.1,

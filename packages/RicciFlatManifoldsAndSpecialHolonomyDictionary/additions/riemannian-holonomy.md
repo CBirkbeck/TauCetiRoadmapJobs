@@ -23,9 +23,12 @@ to `O(T_x M)` by an orthonormal frame u at x: a holonomy element h ∈ O(n) of t
   field is then unique. Route: a parallel field is preserved by every parallel transport (§1.2),
   so its value at x is fixed by the transports around loops; conversely, put `T_y` equal to the
   transport of `T_x` along any piecewise C¹ path from x to y, which does not depend on the path
-  because two paths differ by a loop at x, and which is parallel because its restriction to every
-  path is a transported value (§1.2); two parallel fields that agree at x agree along every path
-  from x, hence everywhere, M being connected.
+  because two paths differ by a loop at x; this field is smooth, since on a coordinate ball about
+  any point y₀ it is the transport of `T_(y₀)` along the coordinate segments from y₀ to y, a smooth
+  family of paths with parameter y, and transport is smooth in the parameters of a smooth family
+  (SmoothBundlesConnections B5.0); it is then parallel because its restriction to every smooth path
+  is a transported value (§1.2); two parallel fields that agree at x agree along every path from x,
+  hence everywhere, M being connected.
 
 **Checks.**
 
@@ -44,7 +47,8 @@ to `O(T_x M)` by an orthonormal frame u at x: a holonomy element h ∈ O(n) of t
   and the holonomy principle is stated for the group, not its closure.
 
 *Needs:* SmoothBundlesConnections B3.3 (the Levi-Civita connection as the connection induced from
-the orthonormal frame bundle) and B5.2 (based holonomy and its conjugation under change of fibre
-point); §1.2 (a tensor field is parallel exactly when parallel transport preserves it); §1.3
+the orthonormal frame bundle), SmoothBundlesConnections B5.0 (transport along smooth families of
+paths, smooth in the parameters) and SmoothBundlesConnections B5.2 (based holonomy and its
+conjugation under change of fibre point); §1.2 (a tensor field is parallel exactly when parallel transport preserves it); §1.3
 (naturality of the connection under local isometries and the constant-scaling law); Tau Ceti
 `TauCeti.OrthonormalFrameBundle`.
