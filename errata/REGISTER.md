@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15973 mistakes recorded on the board: 8949 misprints, 4212 errors, 2286 gaps, 526 unparsed bullets.
+15974 mistakes recorded on the board: 8949 misprints, 4213 errors, 2286 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -9384,6 +9384,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## FY17
 
+- **Error** at Lemma 2.2: the source says the 3-form on X × T³ is a G₂-structure whenever the triple spans a maximal definite subspace; it should be also ask positive determinant against an oriented hyperkähler frame, as (ω_I, ω_J, −ω_K) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 756d482, 2026-12-25, claude fable).
 - **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require the triple to be a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 294726b, 2026-12-23, claude fable).
 - **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple is definite; it should be also require a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at f115352, 2026-12-24, claude fable).
 
