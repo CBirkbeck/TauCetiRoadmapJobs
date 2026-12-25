@@ -482,21 +482,26 @@ free module on the empty set.
 
 ### 3.2 Fan structures and integral tropical manifolds
 
-An *integral polyhedral complex* P is gluing data for integral convex polyhedra, possibly unbounded.
-It is a functor from a category P to the category of integral convex polyhedra with integral affine
-isomorphisms onto faces. Every face of a polyhedron in its image is again in its image, and there is
-at most one morphism between two objects. Its support B is the colimit of the polyhedra as
-topological spaces, and the objects are the cells (Gross–Siebert, *From real affine geometry to
-complex geometry* (GS-F below), §1.1). It is a *PolyhedralGluing* of ScatteringDiagrams §1.5 whose
-cells are integral. For a cell τ, `U_τ` is the open star, the union of the interiors of the cells
-containing τ, and `Λ_τ` is the lattice of integral tangent vectors of τ.
+An *integral polyhedral complex* P is gluing data for integral convex polyhedra, possibly unbounded,
+each with at least one vertex: a line or a half-plane is not a cell. It is a functor from a category
+P to the category of integral convex polyhedra with integral affine isomorphisms onto faces. Every
+face of a polyhedron in its image is again in its image, and there is at most one morphism between
+two objects. Its support B is the colimit of the polyhedra as topological spaces, and the objects
+are the cells (Gross–Siebert, *From real affine geometry to complex geometry* (GS-F below), §1.1,
+where the vertex is required). When B is Hausdorff and the cells embed in B as a locally finite
+family any two of which meet in the empty set or in a single common face, P is a
+*PolyhedralGluing* of ScatteringDiagrams §1.5 whose cells are integral. The condition of at most
+one morphism is weaker: in the circle made of two segments (4.2, Checks) the two edges meet in both
+vertices. For a cell τ, `U_τ` is the open star, the union of the interiors of the cells containing
+τ, and `Λ_τ` is the lattice of integral tangent vectors of τ.
 
-- A *fan structure along τ* is a continuous map `S_τ : U_τ → ℝ^k` with `S_τ^(−1)(0) = Int τ`. On
-  each cell `σ ⊇ τ` it is an integral affine submersion onto its image. The cones
-  `ℝ_(≥0) S_τ(σ ∩ U_τ)` form a finite fan `Σ_τ`. Two fan structures are equivalent if they differ
-  by an integral linear automorphism of `ℝ^k`. For `σ ⊇ τ`, the fan structure along σ induced by
-  `S_τ` is the composite of `U_σ ⊆ U_τ`, `S_τ` and the quotient by the span of `S_τ(Int σ)`. It is
-  well defined up to equivalence (GS-F, Definition 1.1 and the paragraph after it).
+- A *fan structure along τ* is a continuous map `S_τ : U_τ → ℝ^k` such that the cones
+  `ℝ_(≥0) S_τ(σ ∩ U_τ)`, over the cells `σ ⊇ τ`, form a finite fan `Σ_τ`, the zero set of `S_τ` is
+  `Int τ`, and on `Int σ`, for each such σ, `S_τ` is integral affine and its linear part maps `Λ_σ`
+  onto `W ∩ ℤ^k`, W being the image of `Λ_(σ,ℝ)`. Fan structures that differ by an element of
+  `GL(k, ℤ)` acting on `ℝ^k` are called equivalent. For `σ ⊇ τ`, the fan structure along σ induced
+  by `S_τ` is the composite of `U_σ ⊆ U_τ`, `S_τ` and the quotient by the span of `S_τ(Int σ)`. It
+  is well defined up to equivalence (GS-F, Definition 1.1 and the paragraph after it).
 - An *integral tropical manifold* of dimension n is an integral polyhedral complex P whose support B
   is a topological n-manifold, with a fan structure `S_τ : U_τ → ℝ^(codim τ)` along every cell τ
   whose fan `Σ_τ` is complete, such that for `τ ⊆ σ` the fan structure along σ induced by `S_τ`
@@ -517,10 +522,14 @@ containing τ, and `Λ_τ` is the lattice of integral tangent vectors of τ.
   correspond to the vertices of ρ. GS-F also allows a more general choice of the points `a_τ`, which
   this section allows.
 
-With these charts `(P, Δ)` is an *IntegralAffinePolyhedralBase* of ScatteringDiagrams §1.5. Its
-tangent lattice local system Λ and its holonomy are that section's. Across each interior
-codimension-one cell, the linear parts of the chart changes are facet maps in the sense of
-ScatteringDiagrams §1.6.
+The integral tangent vectors of the charts form a local system Λ on `B ∖ Δ`, whose transition maps
+are the linear parts of the chart changes and along which tangent vectors are transported (GS-F,
+§1.1, the discussion after Definition 1.2). On `B ∖ (Δ ∪ ∂B)` the charts make a charted space for
+Tau Ceti's `TauCeti.Toric.integralAffineGroupoid` of `ℤⁿ ⊆ ℝⁿ`, and these transition maps are
+`TauCeti.Toric.tangentLatticeChange`. When P is a *PolyhedralGluing* as above, `(P, Δ)` with these
+charts is an *IntegralAffinePolyhedralBase* of ScatteringDiagrams §1.5, Λ and its holonomy are that
+section's, and across each interior codimension-one cell the linear parts of the chart changes are
+facet maps in the sense of ScatteringDiagrams §1.6.
 
 **Checks.**
 
@@ -540,12 +549,21 @@ ScatteringDiagrams §1.6.
 - For `∂B = ∅` the two forms agree. Given the form along every cell, the vertex fans are complete,
   hence convex. Conversely, a cell τ has a vertex v, the fan structure along τ induced by `S_v`
   serves as `S_τ`, and the quotient of the star of a cone of a complete fan is complete.
+- The vertex is needed for this. The line ℝ as a single cell, with the fan structure `ℝ → ℝ⁰`
+  whose fan `{0}` is complete, would be an integral tropical manifold in the first form with no
+  vertex, where Layer 4 builds its charts `V(v)`. On `ℝ³` with the cells `ℝ × K`, K a cone of the
+  fan of `ℙ¹ × ℙ¹`, the projection `(t, x, y) ↦ (x, y)` and its composite with the map
+  equal to the identity on `x ≥ 0` and to `(x, y) ↦ (x, y − x)` on `x ≤ 0` would be fan structures
+  along the line `ℝ × 0` with the fans of `ℙ¹ × ℙ¹` and of the Hirzebruch surface `F₁` (rays `e₁`,
+  `e₂`, `−e₁ + e₂`, `−e₂`, only one pair of them opposite), so not equivalent; both induce the fan
+  of `ℙ¹` along each of the four half-planes, and the form with boundary, having no vertex to carry
+  data, would not tell them apart.
 - Non-example for the form with boundary: three unit squares around the origin of `ℝ²`, the cells of
   an L-shaped region. At the origin `|Σ_v|` is the union of three quadrants, which is not convex, so
   the first condition fails, although B is a topological surface with boundary.
 
 *Needs:* ScatteringDiagrams §§1.1, 1.5 and 1.6; ConeComplexesAndSubdivisions §§7.1 and 9.1; Tau Ceti
-`TauCeti.Toric.Fan`.
+`TauCeti.Toric.Fan`, `TauCeti.Toric.integralAffineGroupoid`, `TauCeti.Toric.tangentLatticeChange`.
 
 ### 3.3 Local monodromy of an integral tropical manifold
 
@@ -564,8 +582,8 @@ choices of `v_±` and `σ_±` (GS-F, (1.1), from GS I §1.5).
   loop through v″ is homotopic, away from Δ, to the loop through v′ followed by the transported loop
   from v′ to v″. The transvections `m ↦ m + ⟨m, ď_ρ⟩ a` with `a ∈ Λ_ρ` commute and compose by adding
   a, because `⟨a, ď_ρ⟩ = 0`. In particular `m^ρ_(v′v) = −m^ρ_(vv′)`.
-- These transformations are holonomies of the tangent lattice local system of ScatteringDiagrams
-  §1.5 along loops around Δ.
+- These transformations are holonomies of the local system Λ of 3.2 along loops around Δ. When P
+  is a *PolyhedralGluing* (3.2), Λ is the tangent lattice local system of ScatteringDiagrams §1.5.
 
 **Checks.**
 
@@ -839,8 +857,8 @@ of s, are cited statements (GS I, §2.2 and Proposition 2.32, as recalled in GS-
   unimodular simplices, so the components are copies of `ℙ^(n−1)`, and `X₀` is the union of the
   `n + 1` coordinate hyperplanes of `ℙⁿ`.
 - Each irreducible component is the toric variety of a maximal cell, and two components meet along
-  the toric stratum of their common face. For B a circle made of `k ≥ 2` unit segments (`k = 1`
-  would give two morphisms from the vertex to the edge), `X₀` is a cycle of k rational curves.
+  the toric strata of their common faces. For B a circle made of `l ≥ 2` unit segments (`l = 1`
+  would give two morphisms from the vertex to the edge), `X₀` is a cycle of l rational curves.
 - Changing s by a coboundary gives an isomorphic `X₀` (GS I, Proposition 2.32).
 
 *Needs:* 3.1; 3.2; 4.1; Mathlib `AlgebraicGeometry.Scheme.GlueData`.
@@ -984,22 +1002,27 @@ SchemeAndStackFoundations §§1.18 and 1.19.
 For a toric monoid P, the *Artin cone* `𝒜_P = [A_P/T_P]` is the quotient of the affine toric log
 scheme `A_P = Spec ℤ[P]` of ToroidalEmbeddings §1.1 by its torus `T_P = Spec ℤ[P^gp]`, with the
 descended log structure (Abramovich–Wise, Definition 2.2.3). It is the toric stack of 1.1 of the
-stacky fan `(σ_P, L_P → 0)`, for which `G_β = T_(L_P)` is the whole torus. An *Artin fan* is a log
-algebraic stack with a strict, representable, étale cover by Artin cones (Abramovich–Wise,
-Definition 2.3.2 (1)). For an fs log scheme X that is log smooth over a field k with the trivial log
-structure, the morphism `X → Log` is smooth, and the *Artin fan of X* is `𝒜_X = π₀(X/Log)`, the
-stack of relative connected components, with its morphism `X → 𝒜_X` (Abramovich–Wise, §2.1 and
-Definition 2.3.2 (2)).
+stacky fan `(σ_P, L_P → 0)`, for which `G_β = T_(L_P)` is the whole torus. An *Artin fan* over a
+field k is a log algebraic stack over k with a strict, representable, étale cover by the Artin cones
+`𝒜_P ⊗ k` (Abramovich–Wise, Definition 2.3.2 (1), over their field). For an fs log scheme X that is
+log smooth over k with the trivial log structure, the morphism from X to `Log_k = Log × Spec k`, the
+restriction of `Log` (5.1) to k-schemes, is smooth, and the *Artin fan of X* is
+`𝒜_X = π₀(X/Log_k)`, the stack of relative connected components, with its morphism `X → 𝒜_X`
+(Abramovich–Wise, §2.1 and Definition 2.3.2 (2)). It is representable and étale over `Log_k`. When
+k is algebraically closed of characteristic zero, the setting of Abramovich–Wise (their §1.7), it
+is an Artin fan over k (their Remark 2.3.4, through Lemma 2.3.1); over other fields it need not be
+one (Checks).
 
 *Relative Artin fans.* Let `X → B` be a morphism of fs log schemes with a commutative square of
 strict morphisms `X → 𝒜_X` over `B → 𝒜_B`, where `𝒜_B` and `𝒜_X` are Artin fans and `𝒜_X` is
 representable over `Log`. The *relative Artin fan* of `X → B`, for that square, is the fibre product
 `𝒳 = B ×_(𝒜_B) 𝒜_X`, with its strict morphism `X → 𝒳` over B (Abramovich–Chen–Gross–Siebert,
 the opening paragraph of §3, where `𝒜_B` is the Artin fan of B and which says how such a square is
-obtained). For B log smooth over k with the trivial log structure, `𝒜_B` is the Artin fan of B
-defined above. For a log point `B = Spec(Q → k)` with Q a toric monoid, the morphism `B → 𝒜_Q`
-given by the identity of Q (first bullet below) is strict, since B maps to the closed point of
-`𝒜_Q`, whose characteristic monoid is Q.
+obtained). For B log smooth, with the trivial log structure, over an algebraically closed field k of
+characteristic zero, the setting of that paper (its §1.7), `𝒜_B` is the Artin fan of B defined
+above. For a log point `B = Spec(Q → k)` with Q a toric monoid, the morphism `B → 𝒜_Q` given by the
+identity of Q (first bullet below) is strict, since B maps to the closed point of `𝒜_Q`, whose
+characteristic monoid is Q.
 
 - Morphisms of Artin cones `𝒜_P → 𝒜_Q` correspond to monoid homomorphisms `Q → P`. Equivalently,
   morphisms from an fs log scheme X to `𝒜_P` correspond to homomorphisms `P → Γ(X, M̄_X)`
@@ -1008,14 +1031,21 @@ given by the identity of Q (first bullet below) is strict, since B maps to the c
 
 **Checks.**
 
-- `[𝔸¹/𝔾_m] = 𝒜_ℕ` is the Artin cone of ℕ. It is the Artin fan of `(𝔸¹, 0)`, and of `(X, D)` for X
-  connected and D a nonempty connected smooth divisor, since in each case the two log strata (D and
-  `X ∖ D`) are connected.
+- `[𝔸¹/𝔾_m] = 𝒜_ℕ` is the Artin cone of ℕ. Over k, `𝒜_ℕ ⊗ k` is the Artin fan of `(𝔸¹, 0)`, and of
+  `(X, D)` for X smooth and geometrically connected and D a nonempty geometrically connected smooth
+  divisor, since in each case the two log strata (D and `X ∖ D`) are geometrically connected.
+  Connectedness alone does not do: over ℝ, `D = V(x² + 1)` in `X = 𝔸¹` is connected, but π₀
+  commutes with base change (Abramovich–Wise, Proposition 2.1.4), so `𝒜_X ⊗ ℂ` is the Artin fan of
+  `𝔸¹_ℂ` with the two points `±i`, which has two closed points, against one for `𝒜_ℕ ⊗ ℂ`.
 - `(𝔸², xy = 0)` has Artin fan `𝒜_(ℕ²) = [𝔸²/𝔾_m²]`, whose cone `Hom(ℕ², ℝ_(≥0))` is the quadrant
   `Σ_X` of ToroidalEmbeddings §3.4 (its Checks).
 - A geometrically connected smooth k-scheme with the trivial log structure maps to the open point
-  of `Log`, and its Artin fan is `Spec k`. A disconnected one has one point for each component, so
+  of `Log_k`, and its Artin fan is `Spec k`. A disconnected one has one point for each component, so
   the Artin fan is not `Spec k`.
+- Over ℝ, `X = Spec ℂ` with the trivial log structure is log smooth, and `𝒜_X = Spec ℂ`. It is
+  not an Artin fan over ℝ: a strict morphism to it from `𝒜_P ⊗ ℝ` forces trivial characteristic
+  monoids, so `P = P^gp` and `𝒜_P ⊗ ℝ = Spec ℝ`, which has no morphism over ℝ to `Spec ℂ`. Over ℂ
+  the same construction gives `Spec ℂ`, the Artin cone of 0.
 - The node over the standard log point. Let B be `Spec(ℕ → k)`, `1 ↦ 0`, and `X = Spec k[x, y]/(xy)`
   with the log structure of the chart `ℕ² → k[x, y]/(xy)`, `(a, b) ↦ x^a y^b`, over B through the
   diagonal `ℕ → ℕ²`. The square `X → 𝒜_(ℕ²)` over `B → 𝒜_ℕ`, with `𝒜_(ℕ²) → 𝒜_ℕ` given by the
@@ -1027,12 +1057,12 @@ given by the identity of Q (first bullet below) is strict, since B maps to the c
 
 ### 5.3 Log curves
 
-A *pre-stable marked log curve* over an fs log scheme W is a proper, log smooth and integral
-morphism `π : C → W` of fs log schemes with sections `x₁, …, x_l` such that every geometric fibre is
-a reduced connected curve and, on the non-critical locus U of π, the characteristic sheaves satisfy
-`M̄_C|_U ≅ π^(−1)M̄_W ⊕ ⊕_i x_(i,*)ℕ` (GS13, Definition 1.3, with the ghost sheaves of its
-Conventions). Here `π^(−1)M̄_W` is the characteristic sheaf of `π^*M_W`. It is *stable* when the
-underlying marked curve is stable.
+A *pre-stable marked log curve* over an fs log scheme W consists of a morphism of fs log schemes
+`π : C → W`, integral, log smooth and proper, whose geometric fibres are connected reduced curves,
+and sections `x₁, …, x_l` of π, subject to one condition on characteristic sheaves: over the locus
+U where π is not critical, `M̄_C|_U ≅ π^(−1)M̄_W ⊕ ⊕_i x_(i,*)ℕ` (GS13, Definition 1.3, with the
+ghost sheaves of its Conventions). Here `π^(−1)M̄_W` is the characteristic sheaf of `π^*M_W`. It
+is *stable* when the underlying marked curve is stable.
 
 - *Local structure* (F. Kato's theorem, as stated in GS13, Theorem 1.1 and Remark 1.2). Étale
   locally near a geometric point over `w ∈ W`, with `Q = M̄_(W,w)`, C is one of three models over
@@ -1054,9 +1084,11 @@ This section states the general notion, F. Kato's, over an arbitrary fs log sche
 
 **Checks.**
 
-- A smooth proper connected curve over the trivial log point, marked at `x₁, …, x_l`, with the
-  divisorial log structure of the marked points, is a pre-stable log curve: `U = C`,
-  `π^(−1)M̄_W = 0` and `M̄_C = ⊕_i x_(i,*)ℕ`. The condition is one on characteristic sheaves: for
+- A smooth proper geometrically connected curve over the trivial log point `Spec k`, marked at
+  distinct k-points `x₁, …, x_l`, with the divisorial log structure of the marked points, is a
+  pre-stable log curve: `U = C`, `π^(−1)M̄_W = 0` and `M̄_C = ⊕_i x_(i,*)ℕ`. Over ℝ, `ℙ¹_ℂ` viewed
+  as an ℝ-scheme is smooth, proper and connected, but its geometric fibre is two disjoint projective
+  lines, so it is not one. The condition is one on characteristic sheaves: for
   `C = ℙ¹` marked at 0, an isomorphism `M_C ≅ O_C^× ⊕ x_*ℕ` of the log structures themselves would
   give a global section of `M_C` with image 1 in `M̄_(C,0) = ℕ`, a regular function on `ℙ¹` with a
   simple zero at 0 and no other zero, and there is none.
@@ -1804,7 +1836,8 @@ Stated by other roadmaps and cited above:
 - Rational polyhedra and polyhedral complexes with lineality, integral-affine polyhedral bases, facet
   maps, holonomy, slab algebras and the focus-focus example: ScatteringDiagrams §§1.1, 1.5, 1.6, 4.4
   and 6.3. Layer 3 adds the fan structures, monodromy invariants and monodromy polytopes of
-  Gross–Siebert on these carriers.
+  Gross–Siebert, on these carriers when the cells of a complex meet pairwise in at most one common
+  face (3.2).
 - Log structures on schemes, charts, characteristic monoids, morphisms, log smoothness and log
   regularity: CrystallineCohomology Layer CR.5:log-algebra. Toric monoids, the toric log scheme of a
   toric monoid, Kato fans and the cone complexes of toroidal schemes and log regular pairs:
@@ -1873,6 +1906,9 @@ asymptotic to Reeb orbits, which are not the punctured log maps of Layer 6.
 - `TauCeti.Toric.Fan`, `TauCeti.Toric.FanHom`: fans and their morphisms, with strongly convex cones
   (1.1, 3.1, 3.2). The structure admits the empty fan.
 - `TauCeti.Toric.Fan.bot_mem`: a fan with a cone contains the zero cone (1.1).
+- `TauCeti.Toric.integralAffineGroupoid`, `TauCeti.Toric.tangentLatticeChange`: the structure
+  groupoid of integral affine chart changes, and for a charted space over it the linear parts of
+  the chart changes, the transition maps of its integral tangent lattice (3.2).
 - `TauCeti.Toric.Fan.nsmulHom`, `TauCeti.Toric.Fan.nsmulHom_one`, `TauCeti.Toric.Fan.nsmulHom_mul`:
   the power endomorphisms of a fan and their identity and composition laws (1.2).
 - `TauCeti.Toric.IsNonface`, `TauCeti.Toric.stanleyReisnerIdeal`: the nonfaces of a facet
@@ -1947,8 +1983,10 @@ asymptotic to Reeb orbits, which are not the punctured log maps of Layer 6.
 
 - §1.1: rational polyhedra and finite polyhedral complexes with lineality, conical complexes (3.1,
   3.2, 7.2). §1.5: *PolyhedralGluing* and *IntegralAffinePolyhedralBase* with the tangent lattice
-  local system and holonomy (3.2–3.4, 3.7). §1.6: facet maps (3.2). §4.4: the *SlabAlgebra* with
-  `q_b = z^(κ_b) f_b` (4.3). §6.3: the focus-focus base and its slab (3.3, 4.3).
+  local system and holonomy (3.2–3.4, 3.7), for the complexes of 3.2 whose cells embed as a locally
+  finite family meeting pairwise in at most one common face. §1.6: facet maps (3.2), for the same
+  complexes. §4.4: the *SlabAlgebra* with `q_b = z^(κ_b) f_b` (4.3). §6.3: the focus-focus base and
+  its slab (3.3, 4.3).
 
 ### From TauCetiRoadmap.CrystallineCohomology
 

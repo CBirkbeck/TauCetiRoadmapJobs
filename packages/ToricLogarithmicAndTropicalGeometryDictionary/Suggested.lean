@@ -27,10 +27,10 @@ Headline facts of the roadmap that are not statable at the pins, with what each 
 
 * Layer 1 (1.1, 1.3): the toric stack `[X(Σ, R)/G_β]` of a strict stacky fan with nonempty fan
   contains the torus `T_N` as a dense open substack acting on it; a toric Deligne–Mumford stack
-  has the simplicial toric scheme of its fan as coarse moduli space over every ring. Tau Ceti has diagonalizable
-  group schemes and quotient stacks of internal group actions on a site, but the pins have no open
-  or dense substacks of a stack, no algebraic or Deligne–Mumford stacks and no coarse moduli
-  spaces.
+  has the simplicial toric scheme of its fan as coarse moduli space over every ring. Tau Ceti has
+  diagonalizable group schemes and quotient stacks of internal group actions on a site, but the
+  pins have no open or dense substacks of a stack, no algebraic or Deligne–Mumford stacks and no
+  coarse moduli spaces.
 * Layer 2 (2.1–2.2): a finitely generated graded module over a Cox ring has zero sheafification
   exactly when it is torsion for the irrelevant ideal, so that the two forms of a virtual
   resolution agree. This lacks quasi-coherent sheaves on quotient stacks and the sheafification of
