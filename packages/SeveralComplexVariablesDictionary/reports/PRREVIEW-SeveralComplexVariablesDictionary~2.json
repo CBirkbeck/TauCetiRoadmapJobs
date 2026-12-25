@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SeveralComplexVariablesDictionary~2",
+  "head": "1d615392223a0cd0d54107398a97411298f5826d",
+  "pr": 8696,
+  "folder": "SeveralComplexVariablesDictionary",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Earlier R01 (Milnor's form absent from Suggested.lean) and C01 (Shilov boundary of D_{p,q}) are repaired. New R01 (P2): section 4.6 omits the Hausdorff hypothesis that Conventions 1 makes opt-in; the factorization target is false for the plane with a doubled origin, and the supplier sections C0.8 and C1.10 require Hausdorff spaces. Sample: all 15 seeded targets, about 55 locators in 16 sources read at the text. Adversarial table: 28 rows with computed values; 40 supplier citations resolved. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 9 sorry warnings only; one-tactic probe closes none. Filed text: 29 sections, no departure. Scope: mainstream mathematics.",
+  "text": "5fe77025569e700d",
+  "supplier_gaps": "add"
+ }
+}
