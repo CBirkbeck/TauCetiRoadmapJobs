@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivesAndAlgebraicCycles~21",
+  "head": "7eb372a633d6e33a6e278fa0b509cf0ff32ff17c",
+  "pr": 8864,
+  "folder": "MotivesAndAlgebraicCycles",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 28 changed lines since 9b8bfb4. Checked the added supplier section 7.28 (finite l-primary Brauer groups from arithmetic surjectivity): route recomputed step by step, three Checks recomputed (Spec k, P1, E x E ordinary), degenerate cases, placement and id; its three supplier citations opened on main (SchemeAndStackFoundations 2.11, 2.15 with 2.22; EtaleCohomologyFoundations F.3) and the pinned Tau Ceti cd(Z-hat)=1 declarations; compared with Tate, Bourbaki exp. 306, Theorem 5.2, and with its consumer DivisorClassesOnSurfacesOverFiniteFieldsPartIII 5.1. Seeded sample: none in changed or affected text. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with sorry warnings only. Two small corrections (Check 1 misdescribes the conclusion; Needs line omits the cd(Z-hat) input) and two format notes, none blocking.",
+  "text": "f6179a53fbb22a4d",
+  "supplier_gaps": "add"
+ }
+}
