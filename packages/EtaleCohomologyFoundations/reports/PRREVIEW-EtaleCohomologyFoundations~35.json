@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~35",
+  "head": "40d2bee0141f9dfb17c65a7f174d2ef646095a26",
+  "pr": 8113,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 5 changed lines since a6d41fb: the repaired sentence of F.2.8 on the Stacks case, read against Stacks Lemmas 0EW5 and 0EW3 (hypothesis now matches); previous C01 repaired, C03, N01, N02 carried; title and description read against the head and the diff against the merge base (one small correction: the AdicEtaleGeometry paragraph's 'one README sentence' and 'the other 24' against six edited places and 83 editorial entries). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; the outside-folder hit on AdicEtaleGeometry set aside (the pull request's own folder). Seeded sample 0.5-0.11 not in changed text.",
+  "text": "4742e373bdfabecb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "40d2bee0141f9dfb17c65a7f174d2ef646095a26",
+   "head": "40d2bee0141f9dfb17c65a7f174d2ef646095a26",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "344c4ee56eed82b2",
+   "to": "4742e373bdfabecb"
+  }
+ }
+}
