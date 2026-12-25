@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15974 mistakes recorded on the board: 8949 misprints, 4213 errors, 2286 gaps, 526 unparsed bullets.
+15976 mistakes recorded on the board: 8950 misprints, 4214 errors, 2286 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -6158,6 +6158,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## CHNP15
 
 - **Gap** at Definition 3.3, printed page 18: the source says the forms decay as t → ∞ on the complement of a compact set; it should be also ask that the complement of each end piece be compact, which the full cylinder violates; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 6a6803e, 2026-12-23, claude fable).
+- **Misprint** at eq. (3.10) (arXiv v3): the source says the gluing map sends the cylinder coordinate t to T + 1 − t on the region T < t < T + 1, which lands in (0, 1); it should be 2T + 1 − t, so that the region maps to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 9656f55, 2026-12-25, claude fable).
 - **Misprint** at eq. (3.10), printed page 21: the source says the gluing map sends the cylinder coordinate t to T + 1 − t on the region T < t < T + 1; it should be 2T + 1 − t, which maps that region to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at c562dcd, 2026-12-24, claude fable).
 
 ## Chojecki–Hansen–Johansson, Overconvergent modular forms and perfectoid Shimura curves, arXiv:1507.04875
@@ -9385,6 +9386,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## FY17
 
 - **Error** at Lemma 2.2: the source says the 3-form on X × T³ is a G₂-structure whenever the triple spans a maximal definite subspace; it should be also ask positive determinant against an oriented hyperkähler frame, as (ω_I, ω_J, −ω_K) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 756d482, 2026-12-25, claude fable).
+- **Error** at Lemma 2.2, printed p. 5: the source says the 3-form on X × T³ is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require the triple to be positively oriented (det A > 0 in its eq. (6)), since `(ω_I, ω_J, −ω_K)` gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 9656f55, 2026-12-25, claude fable).
 - **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require the triple to be a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 294726b, 2026-12-23, claude fable).
 - **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple is definite; it should be also require a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at f115352, 2026-12-24, claude fable).
 
