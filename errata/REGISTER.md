@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15980 mistakes recorded on the board: 8953 misprints, 4214 errors, 2287 gaps, 526 unparsed bullets.
+15983 mistakes recorded on the board: 8954 misprints, 4215 errors, 2288 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5831,6 +5831,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Theorem5.2.1 proof, condition(d′), printed p.574 (CGLS line 2177): the source says the s-order is taken of the fixed central value; it should be the order at s=1 of the function L(Eᴷ,s); affects nothing. Found by RankZeroOneBSDPartII (#1744 at 07fd530, 2026-10-26, codex gpt-6-astra).
 - **Misprint** at proof of Theorem 5.2.1, condition (d′), printed p.574, CGLS line 2177: the source says central order of the twist L-value with its argument already fixed to one; it should be central order of the twist L-function with variable argument s; affects nothing. Found by RankZeroOneBSDPartII (#1744 at 07fd530, 2026-10-25, codex gpt-6-astra).
 
+## CGN25
+
+- **Gap** at Section 2.1, first paragraph: the source says a triple of closed 2-forms with equal squares and vanishing mixed wedges has `ω_J + iω_K` holomorphic for I; it should be also ask the triple to be oriented, since `(ω_I, ω_J, −ω_K)` satisfies the conditions; affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
+
 ## cgpt-2023
 
 - **Gap** at the proof of Theorem 1.1, line 506: the source says `‖A‖_p` is the limit of `‖J_k(A)‖_p`; it should be the inequality `‖A‖_p ≤ liminf_k ‖J_k(A)‖_p`, which is what is justified and used; affects the proof. Found by SchattenClassesAndSchurMultipliers (#17047 at 0cf1df5, 2026-11-15, claude fable).
@@ -6158,6 +6162,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## CHNP15
 
 - **Gap** at Definition 3.3, printed page 18: the source says the forms decay as t → ∞ on the complement of a compact set; it should be also ask that the complement of each end piece be compact, which the full cylinder violates; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 6a6803e, 2026-12-23, claude fable).
+- **Misprint** at eq. (3.10): the source says the gluing map reflects t on the region (T, T + 1) while the pieces are truncated at t = T + 1; it should be reflect about the truncation level, `t ↦ 2T + 2 − t` on (T, T + 2); affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
 - **Misprint** at eq. (3.10) (arXiv v3): the source says the gluing map sends the cylinder coordinate t to T + 1 − t on the region T < t < T + 1, which lands in (0, 1); it should be 2T + 1 − t, so that the region maps to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 9656f55, 2026-12-25, claude fable).
 - **Misprint** at eq. (3.10) (arXiv v3): the source says the gluing map sends t to T + 1 − t on the region T < t < T + 1, which lands in (0, 1); it should be 2T + 1 − t, so that the region maps to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
 - **Misprint** at eq. (3.10), printed page 21: the source says the gluing map sends the cylinder coordinate t to T + 1 − t on the region T < t < T + 1; it should be 2T + 1 − t, which maps that region to itself; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at c562dcd, 2026-12-24, claude fable).
@@ -9390,6 +9395,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Lemma 2.2, printed p. 5: the source says the 3-form on X × T³ is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require the triple to be positively oriented (det A > 0 in its eq. (6)), since `(ω_I, ω_J, −ω_K)` gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 9656f55, 2026-12-25, claude fable).
 - **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require the triple to be a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 294726b, 2026-12-23, claude fable).
 - **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple is definite; it should be also require a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at f115352, 2026-12-24, claude fable).
+- **Error** at Lemma 2.2, printed page 5: the source says the 3-form on X × T³ is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require `det A > 0`, otherwise B has signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#45177 at 3afa4df, 2026-12-25, claude fable).
 
 ## fyz
 
