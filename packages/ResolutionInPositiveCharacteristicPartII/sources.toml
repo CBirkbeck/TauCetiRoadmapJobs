@@ -8,14 +8,14 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 locator_scheme = "section"
 locator = "folders lean/OAI/AlgebraicGeometry/Resolution/Graded (Weight: Basic.lean, HahnEmbedding.lean, BasisShift.lean, Motion.lean; MarkedAlgebra: Basic.lean, Tilt.lean, FrameCover.lean, Orbit.lean; ValuationFamily: Basic.lean, IdealValues.lean, ScalarPresentation.lean; Center: AmplePresentation.lean, Resolution.lean; HomogeneousGenerators.lean; AffineResolution.lean, affine_resolution), lean/OAI/AlgebraicGeometry/Resolution/Simultaneous (CartierFrame; FormalMotion; CommonMax.lean; FieldValues.lean; Extension.lean), lean/OAI/RingTheory/LogValuation, lean/OAI/RingTheory/Frobenius and lean/OAI/RingTheory/ValueField; files and declarations per final target"
-url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Graded/AffineResolution.lean"
-fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Graded/AffineResolution.lean"
-fetched_at = "2026-12-21T15:49:26Z"
-sha256 = "fac864d91fd7b4538fb37d0def708f64c9e043a10eaae18c586c5cbe4a87bdb0"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/Extension.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/Extension.lean"
+fetched_at = "2026-12-25T11:31:54Z"
+sha256 = "ec26d9564d624f3e37545ee808750f1adae98cbef9d255ca460097ad18445cfd"
 licence_class = "author-page"
 status = "certified"
-accessed = "2026-12-21"
-version_note = "commit 25d68c0 (the update of December 19, 2026), Apache-2.0; machine-written and not refereed, consulted as text; the other files named in the locator were read at the same commit, except Simultaneous/Extension.lean and Simultaneous/CartierFrame/Jacobian.lean, which the sources service did not accept"
+accessed = "2026-12-25"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/41801#issuecomment-8064529091"
 cited_for = ["RG1", "RG2", "RG3", "RG4", "RG5", "RG6", "RG7", "RG8", "RG9", "RG10"]
 
 [[source]]
