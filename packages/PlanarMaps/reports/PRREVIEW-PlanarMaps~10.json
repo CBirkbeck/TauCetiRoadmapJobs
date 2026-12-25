@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanarMaps~10",
+  "head": "43e69c7c658fd0152b0db5a17b152d4367de6ceb",
+  "pr": 7944,
+  "folder": "PlanarMaps",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 198 changed lines since be860fc. Checked the added section 1.8 (maps with stubs, stub deletion, discs with a boundary) and its 16 Lean declarations: every statement and Check recomputed on all 3,390 maps with stubs on at most five darts and on 20,000 random ones on six to ten darts; the cited Tau Ceti declarations opened at the pin; BelyiMaps 0.1, 0.5, 0.6 resolved on main; Suggested.lean elaborates with sorry as the only warning; dependency check 0 problems, section check 0 findings. The seeded sample falls outside the changed and affected passages. No list line was added. Two small corrections (a second open pull request adds a section 1.8 and merges first; one sentence of the description), two format notes.",
+  "text": "acce600111aea8fa",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "43e69c7c658fd0152b0db5a17b152d4367de6ceb",
+   "head": "717f7e578a206c80e63913b578a1b6da0f710466",
+   "findings": 2,
+   "lines": 118,
+   "folders": [
+    "PlanarMaps"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: once #7764 merges, this branch is rebased onto it.",
+    "where": "the rebase onto EdgeSeparatorsOfMinorSparseGraphs (#7764) once merged; NoPatchRuleByDiagonalizationPartII citations",
+    "raised": "PRREVIEW-PlanarMaps~10"
+   }
+  ]
+ }
+}
