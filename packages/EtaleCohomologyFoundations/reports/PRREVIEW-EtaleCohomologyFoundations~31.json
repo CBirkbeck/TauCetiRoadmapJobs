@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~31",
+  "head": "a6d41fb4d9d88c63e6c617906cb061e43ebe72f4",
+  "pr": 8113,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 34 changed lines since e30fd47. Checked the supplier addition F.2.8 (statement, stalkwise route, three Checks recomputed; Stacks Lemmas 0EW5 and 0EW3 read; needs 0.7, F.0.4, F.2.1 resolved; placement and id; use by TwistedBundlesAndHermitianPencilsPartIII 17.4 and 18.2), duplication by object on main and at the pins, and the description against the head. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with sorry as the only warning. Seeded sample 0.5-0.11 lies outside the changed and affected text.",
+  "text": "421b546793a18ebc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a6d41fb4d9d88c63e6c617906cb061e43ebe72f4",
+   "head": "40f5e754c5b42ef1343b7e089f3fce44f132eb3d",
+   "findings": 2,
+   "lines": 5,
+   "folders": [
+    "EtaleCohomologyFoundations"
+   ],
+   "corrections": true,
+   "onto": "63d063a14ce06ce050bc1f756901c8426334b914"
+  }
+ }
+}
