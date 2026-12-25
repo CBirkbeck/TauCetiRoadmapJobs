@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontaine~19",
+  "head": "16cd648e3013ed54b407d0c68fc46c8e8f50da0f",
+  "pr": 8415,
+  "folder": "RelativeFarguesFontaine",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 25 changed lines since 5006ff2. Checked: the new section 3.10 (three assertions, count, route, four Checks) recomputed on Q(i) at p = 2, 3, 5 and in general; its four supplier citations resolved (3.1, VectorBundlesAndIsocrystals Layer 0, PerfectoidSpaces P1.18 and P1.35); folder unchanged since the previous review, whose small correction and format note are carried; no seeded-sample target lies in changed text; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; all automatic checks passed.",
+  "text": "a60a539c35c807fc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "16cd648e3013ed54b407d0c68fc46c8e8f50da0f",
+   "head": "2c122f32835feadd814a2b06c1b08adaa23731c6",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "RelativeFarguesFontaine"
+   ],
+   "corrections": true,
+   "onto": "bc161b81e479540c905531a72f51ae47f9595d15"
+  }
+ }
+}
