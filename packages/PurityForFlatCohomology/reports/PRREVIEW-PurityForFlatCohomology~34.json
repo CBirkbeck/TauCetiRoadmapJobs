@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~34",
+  "head": "8fbc1323ba81372792f9ff594c13585edc204ecf",
+  "pr": 8224,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 29 changed lines since aac8359. Checked the added §7.16 (statement, route, Needs, three Checks) against de Jong's note (Theorem 1.1, §2.13, Lemma 2.14, proof of Lemma 3.4), the four cited supplier sections at this head (HeightsRationalPointsAndObstructions §2.30 as revised since the previous review, AlgebraicModuliForArithmeticGeometry §§4.3 and 4.20, SchemeAndStackFoundations §2.22) and computed instances (11 table rows); the consumer's citations; README against the merge base (nothing removed or renumbered). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 15 sorry warnings only. Seeded sample: only §7.10 is affected, re-read. Fingerprint changes not verifiable. Four small corrections (lists not updated; whole-layer citation; clause (c) restates the supplier with a weaker sign; inherited supplier gap in untouched text).",
+  "text": "61c379ec35b596bb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8fbc1323ba81372792f9ff594c13585edc204ecf",
+   "head": "af3bb3b212c91d1e3475dd4ec98fc8a83bd29cd7",
+   "findings": 3,
+   "lines": 19,
+   "folders": [
+    "PurityForFlatCohomology"
+   ],
+   "corrections": true,
+   "onto": "38f8fdfbd64041291ebc0bc98516d6b95ea8102c"
+  }
+ }
+}
