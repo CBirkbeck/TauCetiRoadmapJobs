@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 436–442, 446, 447). Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the manifests of HyperfiniteLengthCategories, ActivationOfProjectedProducts and SimultaneousFeasibilityOfPrices on the board. A comparison and locator only, never a route input."
-cited_for = ["Scope", "1", "4", "6", "7", "8", "9", "11", "12", "14", "15", "17", "19"]
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions; cited by printed number and page."
+cited_for = ["Summary", "1.1", "1.4", "1.6", "1.7", "2.8", "2.9", "3.11", "3.12", "4.14", "4.15", "5.17", "5.19"]
 
 [[source]]
 id = "OAI26BSD"
@@ -34,8 +34,8 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. The printed page numbers equal the page positions (checked against the running heads of pp. 50–52 and 104). Cited by the PDF's own numbers and printed pages; build/main.tex is not cited. Same key and file as in the SimultaneousArithmeticRealization and RankAndOrderOfVanishingForRationalEllipticCurves manifests. A comparison and locator only, never a route input."
-cited_for = ["Scope", "1", "2", "4", "6", "7", "9", "17"]
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions; cited by printed number and page."
+cited_for = ["Summary", "1.1", "1.2", "1.4", "1.6", "1.7", "2.9", "5.17"]
 
 [[source]]
 id = "OAI26lib"
@@ -51,5 +51,22 @@ sha256 = "4a636f7f7a46e16dee2bfe0e07aae148aed3b9a70222dfd4c1847198971820c7"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Square/Station.lean; twenty further restated files (at least one for every section except §18) and the located files Place/Calibrate.lean, Place/Frame.lean, Place.lean and Analytic/Hartley.lean were read at the same commit through the same service, and the filed line ranges in them enclose the declarations they name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name. Same key as in the HyperfiniteLengthCategories and ActivationOfProjectedProducts manifests."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
+version_note = "Authors' repository openai/math, commit 25d68c0, folder lean/OAI; Apache-2.0; machine-written, not refereed; consulted as text, nothing built. Cited by file path and declaration name per section."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "2.8", "2.9", "2.10", "3.11", "3.12", "3.13", "4.14", "4.15", "4.16", "5.17", "5.18", "5.19"]
+
+[[source]]
+id = "Con25PID"
+authors = "Keith Conrad"
+title = "Modules over a PID"
+year = 2025
+venue = "Expository notes on the author's page"
+locator_scheme = "theorem"
+locator = "Theorem 5.7 and its proof (p. 16); Example 5.32 (p. 23)"
+url = "https://kconrad.math.uconn.edu/blurbs/linmultialg/modulesoverPID.pdf"
+fetched_from = "https://kconrad.math.uconn.edu/blurbs/linmultialg/modulesoverPID.pdf"
+fetched_at = "2026-12-25T02:07:18Z"
+sha256 = "bfcf8485fab79801e6e4f5890a61bd2caf2bf03c4b4f0352910edad4b41f3513"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+cited_for = ["ClassicalArithmeticCompletion §3.68", "2.9"]
