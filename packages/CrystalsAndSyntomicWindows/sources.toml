@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CrystalsAndSyntomicWindows"
+
+[[source]]
+id = "MilneADT"
+authors = "James S. Milne"
+title = "Arithmetic Duality Theorems"
+year = 2006
+venue = "Second edition, BookSurge, 2006; electronic version on the author's page under CC BY-NC-ND 2.5"
+locator_scheme = "theorem"
+locator = "III, Theorem 5.1 and Lemma 5.3 (p. 267): for a finite flat group scheme N of height one, the exact sequence from the Cartier dual of N to the cotangent vector group of N and its Frobenius twist, and the criterion by geometric fibres for complexes of flat group schemes of finite type over a Noetherian base"
+url = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_at = "2026-12-25T17:42:04Z"
+sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "second edition as posted by the author; page numbers are the printed ones of that edition (the PDF has eight front pages, so PDF page = printed page + 8); same key as the family's other manifests"
+cited_for = ["3.4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: LaurentSeries, CrystallineCohomology/Scalar (filed section 1), WeakCompletion (filed sections 2, 3), InfinitesimalLifting (filed section 3), CrystallineCohomology (filed sections 3, 4: ASSpec with class AS, ASProof with its instance, and the files named in the filed Source lines), AbelianVarieties/VerschSpec.lean (class VerschDegree), Assembly/BirchSwinnertonDyer.lean (closed term Crystal.AS.functionBSD taking VerschDegree.functionBSD); folder lean/OAI/NumberTheory/Transcendence (support modules named in the filed Source lines)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CrystallineCohomology/ASSpec.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CrystallineCohomology/ASSpec.lean"
+fetched_at = "2026-12-25T17:42:37Z"
+sha256 = "0fed6ae422906bb928c5ffe97b712cdb83943ce0ccff79767f6d66fbf041d6df"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by CrystallineCohomology/ASSpec.lean; ASProof.lean, Assembly/BirchSwinnertonDyer.lean, LaurentSeries/GWDefs.lean, LaurentSeries/Window.lean and AbelianVarieties/VerschSpec.lean read at the same commit. Same key as the family's other manifests."
+cited_for = ["1.1", "1.2", "2.3", "3.4"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "section"
+locator = "Section 1.2 (p. 2, point counts at good reduction); Definition 13.3 (p. 63, the trace); Section 13.2.2, proof of Lemma 13.7 (p. 67, Lang's theorem, its reference [45, Theorem 1], for coinvariants on the points of the trace and of a connected unipotent group); Section 13.3.1 (p. 68, FV = VF = p)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T17:43:27Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers, read from the running heads; same key as the family's other manifests"
+cited_for = ["Provenance"]
