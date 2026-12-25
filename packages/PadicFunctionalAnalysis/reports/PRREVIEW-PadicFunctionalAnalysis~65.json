@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicFunctionalAnalysis~65",
+  "head": "595a181b3a28fde52ba7e66729cbd1f9dd33647c",
+  "pr": 7833,
+  "folder": "PadicFunctionalAnalysis",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 25 changed lines since 8ad636a. Checked the added section 1.5 (statement re-derived along its elimination route, both Checks and degenerate cases computed), its placement and id, its use by ArithmeticTensorProductFormulaPartIII 10.1, duplication at the pins and across roadmaps on main and open heads (pull request 8480 adds another section under the same id; order stated in the description), the dependency check (0 problems), the section check (0 findings), elaboration (sorry warnings only), the description against the head. The seeded sample lies wholly in untouched, unaffected text.",
+  "text": "9a57d9a22f56c077",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "595a181b3a28fde52ba7e66729cbd1f9dd33647c",
+   "head": "3e76491a1fb748fb1185a30c276e32a17de46521",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "PadicFunctionalAnalysis"
+   ],
+   "corrections": true,
+   "onto": "23a84420de244b48bd360ada387b01f9a45e3ec4"
+  }
+ }
+}
