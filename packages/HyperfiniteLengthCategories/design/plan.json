@@ -1,0 +1,1493 @@
+{
+ "roadmap": "HyperfiniteLengthCategories",
+ "title": "Hyperfinite length categories",
+ "parent": null,
+ "summary": "Part I of a six-part family serving, given named inputs, the zeros of elliptic L-functions on the central line, rank equal to order of vanishing, and finiteness of Tate-Shafarevich groups. It builds stage systems and their bounded universes (germs of bounded support inside one ultrapower), internal types of every level, transfer, the internal vocabulary and hyper arithmetic, testable types, the legality calculus over probes, overspill and countable saturation, with the collection's index set and countably directed stages as the instance.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Stage systems",
+   "targets": [
+    {
+     "id": "0.14",
+     "kind": "definition",
+     "name": "StageSystem",
+     "statement": "A stage system is (W, S, J, U, trim): types W, S, J of level 0 with J nonempty, an ultrafilter U on W and trim : J → W → S. j ≤ k by r : S → S if r ∘ trim_k = trim_j for U-most w; base_j = trim_j(U). Directed: any two stages have an upper bound; countably directed: every sequence has an upper bound.",
+     "hypotheses": [
+      "W S J : Type",
+      "Nonempty J",
+      "U : Ultrafilter W"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Hull.lean, Stage and its preorder, and NSA/Boot.lean, base, Reidx (the case of the collection); the general structure is this roadmap's"
+     },
+     "prerequisites": [
+      "mathlib:Ultrafilter",
+      "mathlib:Ultrafilter.map"
+     ],
+     "api": [
+      {
+       "name": "StageSystem.le",
+       "role": "preorder",
+       "statement": "≤ is reflexive (identity) and transitive (composite reindexing)"
+      },
+      {
+       "name": "StageSystem.base",
+       "role": "image ultrafilter",
+       "statement": "base_j = Ultrafilter.map (trim j) U"
+      },
+      {
+       "name": "StageSystem.CountablyDirected.directed",
+       "role": "implication",
+       "statement": "countably directed implies directed"
+      }
+     ],
+     "tests": [
+      {
+       "name": "principal_collapse",
+       "kind": "degenerate",
+       "statement": "U principal at w₀: all stages equivalent, base_j principal at trim_j(w₀)"
+      },
+      {
+       "name": "not_directed",
+       "kind": "non-example",
+       "statement": "W = ℕ×ℕ, U = V⊗V, J = {1,2} with the projections: no common upper bound"
+      }
+     ]
+    },
+    {
+     "id": "0.14c",
+     "kind": "construction",
+     "name": "StageSystem.ofUltrafilter",
+     "statement": "The one-stage system of an ultrafilter U on a type W of level 0 (J a point, S = W, trim = id) is a countably directed stage system with base U.",
+     "hypotheses": [
+      "U : Ultrafilter W"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Boot.lean, G (comparison: the one-stage case is the full germ type)"
+     },
+     "prerequisites": [
+      "target:0.14"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "The collection's index set",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "Plane.trim",
+     "statement": "Alphabets, letters, scrolls, plane samples (outer, budget, idx, tape), plane stages s : ℕ → ℕ and trim_s; trim_s ∘ trim_t = trim_s when s(outer) ≤ t(outer), and the flattened tape of a trim is a prefix.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Shelf.lean: Plane.Sample, Plane.trim, Plane.trim_trim, Plane.trim_prefix"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1b",
+     "kind": "construction",
+     "name": "Plane.uf",
+     "statement": "Inputs (a, n, l, c) ordered componentwise; the sample of an input; the plane ultrafilter = image of Ultrafilter.of atTop on inputs.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Shelf.lean: Plane.Input, Plane.sample, Plane.uf"
+     },
+     "prerequisites": [
+      "mathlib:Ultrafilter.of",
+      "mathlib:Ultrafilter.map",
+      "mathlib:Filter.atTop",
+      "mathlib:Filter.atTop_neBot",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "Plane.capture",
+     "statement": "For plane-most samples i: outer(i) ≥ n; budget(i) ≥ f(outer i), idx(i) ≥ f(budget i) for every f; the flattened tape has ≤ budget(i) scrolls; and f(trim_s i) occurs in the flattened tape of trim_(s+1) i for every plane stage s and map f from samples to scrolls.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Shelf.lean: Plane.outer_ge, Plane.budget_ge, Plane.idx_ge, Plane.short, Plane.capture"
+     },
+     "prerequisites": [
+      "mathlib:Ultrafilter.of_le",
+      "target:1.1b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "computed_sample",
+       "kind": "computation",
+       "statement": "input (2, id, ∅, id) gives the sample (2, 2, 2, [[],[]])"
+      },
+      {
+       "name": "not_principal",
+       "kind": "non-example",
+       "statement": "outer ≥ n plane-most for every n, so the plane ultrafilter is not principal"
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "Plane.Stage.sequence_bound",
+     "statement": "Plane stages, preordered by s(outer) ≤ t(outer) plane-most, are totally preordered with least element 0, s ≤ s + 1, max(s, t) an upper bound, and every sequence bounded by n ↦ max_(m≤n) s_m(n).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Shelf.lean: Plane.Stage.total, first_le, le_next, le_joint_left, sequence_bound"
+     },
+     "prerequisites": [
+      "target:1.1c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2a",
+     "kind": "definition",
+     "name": "Source",
+     "statement": "A source of fresh coordinates for K: a nonempty linear order C of the level of K in which every map K → C has a strict upper bound, and an ultrafilter V on C → Fin(K) with freshness (for p depending, for each a, only on coordinates below i, and s finite: if p(a, x) holds V-most for all a ⊇ s then p(x(i), x) holds V-most).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Fresh.lean: Source"
+     },
+     "prerequisites": [
+      "mathlib:Ultrafilter"
+     ],
+     "api": [
+      {
+       "name": "Source.subset_coord",
+       "role": "largeness",
+       "statement": "for every i and finite s, s ⊆ x(i) for V-most x"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_principal_source",
+       "kind": "non-example",
+       "statement": "for infinite K no principal ultrafilter is a source"
+      }
+     ]
+    },
+    {
+     "id": "1.2b",
+     "kind": "theorem",
+     "name": "Source.exists_of_infinite",
+     "statement": "If K is infinite, a source exists, with C the well-ordered type of the initial ordinal of 2^#K.",
+     "hypotheses": [
+      "Infinite K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Fresh.lean: Fresh.source, Source.exists"
+     },
+     "prerequisites": [
+      "mathlib:Cardinal.lt_cof_ord_power",
+      "mathlib:Ordinal.cof_toType",
+      "mathlib:Order.cof_le",
+      "mathlib:Ultrafilter.of",
+      "mathlib:Ultrafilter.of_le",
+      "roadmap:NonstandardExtensionsAndTransfer §1.1(e)",
+      "target:1.2a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2c",
+     "kind": "theorem",
+     "name": "Source.exists_of_finite",
+     "statement": "Every finite K has a source (C = ℕ lifted to the level of K, V principal at the constant map with value K); so every type has one.",
+     "hypotheses": [
+      "Finite K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Fresh.lean: Source (this clause is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.2a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "finite_computed",
+       "kind": "computation",
+       "statement": "K = {0,1}: freshness for p(a, x) := {0} ⊆ a holds at the constant map"
+      }
+     ]
+    },
+    {
+     "id": "1.3a",
+     "kind": "construction",
+     "name": "ShelfModel.uf",
+     "statement": "For a source σ for requests: worlds (head, assignment), the world ultrafilter = bind of V with the plane ultrafilters; plane-most properties of head hold for most worlds.",
+     "hypotheses": [
+      "σ : Source (ℕ → ℕ)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Hull.lean: World, uf, plane"
+     },
+     "prerequisites": [
+      "mathlib:Ultrafilter.bind",
+      "target:1.1c",
+      "target:1.2a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3b",
+     "kind": "definition",
+     "name": "ShelfModel.Stage",
+     "statement": "Samples (h, z); stages (horizon, z, coordinate, exponent) with z_j(w) < rootCount(idx w)^(e_j(outer w)) and z_j depending only on coordinates ≤ c_j; trim_j(w) = (trim_(s_j)(head w), z_j(w)); the factoring preorder; first stages.",
+     "hypotheses": [
+      "σ : Source (ℕ → ℕ)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Hull.lean: Sample, Stage, trim, the preorder, Stage.first"
+     },
+     "prerequisites": [
+      "target:1.3a",
+      "target:1.3c",
+      "target:0.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "first_stage",
+       "kind": "degenerate",
+       "statement": "at a first stage 0 < rootCount(idx)^0 = 1 and the trim has the empty tape"
+      }
+     ]
+    },
+    {
+     "id": "1.3c",
+     "kind": "definition",
+     "name": "ShelfModel.rootCount",
+     "statement": "horizonCount(n) = ⌈exp(exp((57/100000)·log d))⌉, d = 2^(2^(n^510000001)); rootCount(n) = greatest d ≤ max(n, horizonCount n) with d^(n+1) ≤ max(n, horizonCount n); rootCount ≥ 1, rootCount^(n+1) ≤ max(n, horizonCount n), and every such d is ≤ rootCount(n).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/RootCount.lean: horizonCount, horizonCount_pos, rootCount, le_rootCount, rootCount_pos, root_pow"
+     },
+     "prerequisites": [
+      "mathlib:Nat.findGreatest",
+      "mathlib:Nat.le_findGreatest",
+      "mathlib:Nat.findGreatest_spec",
+      "mathlib:Real.exp",
+      "mathlib:Real.log",
+      "mathlib:Nat.ceil"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "counts_computed",
+       "kind": "computation",
+       "statement": "horizonCount(0) = horizonCount(1) = 3, rootCount(0) = 3, rootCount(1) = 1 (exponent n instead of n+1 would give rootCount(1) = 3)"
+      }
+     ]
+    },
+    {
+     "id": "1.3d",
+     "kind": "theorem",
+     "name": "ShelfModel.Stage.small",
+     "statement": "For every stage j, z_j(w) < max(idx w, horizonCount(idx w)) for most worlds.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Hull.lean: Stage.small"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "target:1.3a",
+      "target:1.3b",
+      "target:1.3c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3e",
+     "kind": "theorem",
+     "name": "ShelfModel.Stage.sequence_bound",
+     "statement": "Every sequence of stages has an upper bound; any two stages have a common upper bound.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Hull.lean: Stage.sequence_bound, Stage.joint_exists"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1d",
+      "target:1.2a",
+      "target:1.3a",
+      "target:1.3b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3f",
+     "kind": "construction",
+     "name": "ShelfModel.stageSystem",
+     "statement": "For every source σ, (World, Sample, Stage, world ultrafilter, trim) is a countably directed stage system 𝒞(σ).",
+     "hypotheses": [
+      "σ : Source (ℕ → ℕ)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Hull.lean: Stage.sequence_bound (packaging is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:0.14",
+      "target:1.3b",
+      "target:1.3e"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The bounded universe and transfer",
+   "targets": [
+    {
+     "id": "2.4a",
+     "kind": "theorem",
+     "name": "StageSystem.map_base",
+     "statement": "If j ≤ k by r, then r(base_k) = base_j; a base_j-most property can be made to hold at every r(s) for some r with j ≤ j by r.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Boot.lean: base, Reidx, reindex_of_eventually"
+     },
+     "prerequisites": [
+      "target:0.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4b",
+     "kind": "definition",
+     "name": "StageSystem.G",
+     "statement": "G(α) = classes in Filter.Germ U α of the families x ∘ trim_j; g_j(x) = g_j(y) iff x = y base_j-most; g_k(x ∘ r) = g_j(x) for j ≤ k by r; maps act and preserve G; if directed, any two classes sit at one stage and binary maps preserve G.",
+     "hypotheses": [
+      "directedness for the last two claims"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Boot.lean: GermKit.G, GermKit.g, GermKit.geq, GermKit.g_reidx, GermKit.pair_surj, G.map, G.map₂"
+     },
+     "prerequisites": [
+      "mathlib:Filter.Germ",
+      "mathlib:Filter.Germ.coe_eq",
+      "mathlib:Filter.Germ.map",
+      "mathlib:Filter.Germ.map₂",
+      "target:2.4a"
+     ],
+     "api": [
+      {
+       "name": "StageSystem.G.toGerm",
+       "role": "inclusion",
+       "statement": "G(α) ⊆ Germ U α contains the constant classes and commutes with maps"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_type",
+       "kind": "degenerate",
+       "statement": "α empty: G(α) and αˢ empty"
+      },
+      {
+       "name": "principal_no_exotic",
+       "kind": "degenerate",
+       "statement": "U principal: every class is constant, no exotic elements"
+      },
+      {
+       "name": "not_directed_add",
+       "kind": "non-example",
+       "statement": "in the non-directed system of 0.14, g_1(id) + g_2(id) ∉ G(ℕ)"
+      }
+     ]
+    },
+    {
+     "id": "2.4c",
+     "kind": "definition",
+     "name": "StageSystem.InternalType",
+     "statement": "D_u, tok, Fiber(A) (small, without directedness); αˢ (standard and exotic elements) with αˢ ≃ G(α); internal types (Type u)ˢ with bijective token; elements (αˢ or a level-u copy of Fiber(A)); payload a bijection onto Fiber(token I).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Boot.lean: GermKit.D, GermKit.tok, GermKit.Fiber, GermKit.U, GermKit.image_bijective, GermKit.Carrier, Obj, Obj.token, payload, payload_inj, germEquiv"
+     },
+     "prerequisites": [
+      "mathlib:Small",
+      "mathlib:Shrink",
+      "mathlib:small_of_injective",
+      "mathlib:Filter.Germ.const_inj",
+      "target:2.4b"
+     ],
+     "api": [
+      {
+       "name": "StageSystem.small_fiber",
+       "role": "smallness",
+       "statement": "Fiber(A) is u-small, with no directedness"
+      },
+      {
+       "name": "StageSystem.std_equiv",
+       "role": "equivalence",
+       "statement": "αˢ ≃ G(α) sends std x to the constant class"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.4d",
+     "kind": "theorem",
+     "name": "StageSystem.Rep.exists_rep",
+     "statement": "Representation at a stage: type of a representative, reindexing, existence and uniqueness of the represented element, equality iff base_j-most agreement, std represented by constants; if directed, every element is represented at a reindexing of any stage representing its type, and pairs of αˢ × βˢ at one stage.",
+     "hypotheses": [
+      "directedness for the last two claims"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Boot.lean: Rep, rep_obj, Rep.type, Rep.reidx, Rep.exists_rep, Rep.exists_represented, Rep.eq_iff, germ, germ_eq, germ_const; NSA/Sequences.lean: exists_rep_hy, pair_rep_hy"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "target:2.4b",
+      "target:2.4c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4e",
+     "kind": "theorem",
+     "name": "StageSystem.isElementary",
+     "statement": "For directed 𝒮 and a many-sorted structure M with nonempty sorts, the classes g_j(x) form an elementary substructure of M^U containing the standard elements, and [x] ↦ g_j(x) is an elementary embedding of the ultrapower along base_j.",
+     "hypotheses": [
+      "𝒮 directed",
+      "nonempty sorts"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Boot.lean: G (this clause is this roadmap's)"
+     },
+     "prerequisites": [
+      "roadmap:NonstandardExtensionsAndTransfer §1.1(d)",
+      "target:2.4b",
+      "target:2.4c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5a",
+     "kind": "theorem",
+     "name": "StageSystem.Transfers.eq",
+     "statement": "Transfer at j (p ↔ q(s) base_j-most); constants transfer to constants; equality of represented elements transfers to samplewise equality.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Runtime.lean: Transfer.Tr, tr_const, tr_eq"
+     },
+     "prerequisites": [
+      "target:2.4d"
+     ],
+     "api": [
+      {
+       "name": "Transfers.reindex",
+       "role": "invariance",
+       "statement": "transfer at j to q gives transfer at k to q ∘ r for j ≤ k by r"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.5b",
+     "kind": "theorem",
+     "name": "StageSystem.Transfers.and",
+     "statement": "Connectives ∧, ∨, ¬, →, ↔ and Fact transfer samplewise.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Runtime.lean: tr_and, tr_or, tr_not, tr_arrow, tr_iff, tr_fact"
+     },
+     "prerequisites": [
+      "target:2.5a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5c",
+     "kind": "theorem",
+     "name": "StageSystem.Transfers.exists",
+     "statement": "For directed 𝒮 and I represented at j by α: if P(x) transfers at every reindexing k of j to Q(r(s), y(s)) for x represented by y, then ∃x P(x) and ∀x P(x) transfer to s ↦ ∃b Q(s, b) and ∀b Q(s, b); nonemptiness to α(s) ≠ ∅; and the rule for ∀ over proofs.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Runtime.lean: tr_ex, tr_all, tr_nonempty, tr_imp"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "target:2.4d",
+      "target:2.5b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_internal_type",
+       "kind": "degenerate",
+       "statement": "I empty: both sides of ∃ false"
+      },
+      {
+       "name": "needs_reindexing",
+       "kind": "non-example",
+       "statement": "J = {1,3} over V⊗V: x ≠ e transfers to True at stage 1 for x represented there, yet ∀x, x ≠ e fails"
+      }
+     ]
+    },
+    {
+     "id": "2.5d",
+     "kind": "theorem",
+     "name": "StageSystem.Transfers.of_forall",
+     "statement": "If p transfers at j to q and q holds everywhere, p holds.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Runtime.lean: finish"
+     },
+     "prerequisites": [
+      "target:2.5a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5e",
+     "kind": "construction",
+     "name": "StageSystem.quote",
+     "statement": "For directed 𝒮: models of families in (Option Γ)ˢ, extension by represented data, reading of internal types, propositions and elements; ★(t) is the element represented by s ↦ t(y_1(s), …) at any stage representing the data, or the proposition transferring to it.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Runtime.lean: Prog.Models, models_push, rep_readType, tr_readProp, rep_read; NSA/Sequences.lean: the tactic transfer_rep"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "target:2.4d"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The internal vocabulary",
+   "targets": [
+    {
+     "id": "3.6a",
+     "kind": "construction",
+     "name": "InternalType.arr",
+     "statement": "A →ᵢ B = ★(A → B) acting by evaluation; extensionality; identity, composites, constants; internal external maps; A ×ᵢ B with pairing, projections and A × B ≃ A ×ᵢ B; internal dependent maps and pairs with extensionality and injectivity of pairing.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Internal.lean: Arr, ieval, arr_ext, iid, icomp, iconst, ProdObj, ipair, ifst, isnd, prodEquiv, DArr, deval, darr_ext; NSA/Legal.lean: ISigma, ISigma.mk_inj"
+     },
+     "prerequisites": [
+      "target:2.5c",
+      "target:2.5e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6b",
+     "kind": "construction",
+     "name": "InternalType.IPred",
+     "statement": "Truth on Propˢ, Truth(std P) ↔ P and extensionality; internal predicates with extensional membership; internal subtypes; cond; transport.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Internal.lean: Truth, truth_std, truth_ext, IPred, ipred_ext, ISub, ival, ival_mem, ival_inj, isub, subEquiv, icond, ite_internal, itransport_eq"
+     },
+     "prerequisites": [
+      "target:3.6a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6c",
+     "kind": "definition",
+     "name": "InternalType.hcard",
+     "statement": "Internal finiteness ★(Finite A) with its closure under std of finite types, ×ᵢ, →ᵢ and subtypes; |A|ₕ = ★(Nat.card A); [n] = ★(Fin n) internally finite with |[n]|ₕ = n; the value map [n] → ℕˢ is injective with image {k < n}.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Internal.lean: IsHFinite, hcard, HFin, hval, hcard_hFin (the value-map clause is this roadmap's)"
+     },
+     "prerequisites": [
+      "mathlib:Nat.card",
+      "mathlib:Nat.card_fin",
+      "mathlib:Finite",
+      "target:3.6b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_card",
+       "kind": "degenerate",
+       "statement": "[0] is empty and |A|ₕ = 0 for A empty"
+      },
+      {
+       "name": "idx_card",
+       "kind": "non-example",
+       "statement": "in 𝒞(σ), |[idx]|ₕ = idx exceeds every std n"
+      }
+     ]
+    },
+    {
+     "id": "3.6d",
+     "kind": "construction",
+     "name": "InternalType.box",
+     "statement": "Dyn = (D_u)ˢ; box(x) = ★((A, x)) is injective with type(box x) = A.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/InternalLaw.lean: Dyn, ibox, ibox_inj; NSA/Sections.lean: Dyn.type, Dyn.type_ibox"
+     },
+     "prerequisites": [
+      "target:3.6a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6e",
+     "kind": "theorem",
+     "name": "ShelfModel.std_lt_idx",
+     "statement": "In 𝒞(σ): idx ∈ ℕˢ is represented at a first stage by idx(s); ★(P(idx)) iff P(idx w) for most worlds; std n < idx. In every stage system αˢ is nonempty for nonempty α.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Sequences.lean: idx, atIndex_idx; NSA/Saturation.lean: idx_large"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "target:1.3f",
+      "target:2.5c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6f",
+     "kind": "theorem",
+     "name": "InternalType.eq_std_of_le_std",
+     "statement": "In ℕˢ and ℤˢ, x < y iff x + 1 ≤ y; an element of ℕˢ below std n is standard.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Cast.lean; NSA/Saturation.lean: initial_std"
+     },
+     "prerequisites": [
+      "target:2.5c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7a",
+     "kind": "construction",
+     "name": "InternalType.instField",
+     "statement": "αˢ carries the operations by ★ and the listed Mathlib algebraic and order classes pass from α to αˢ; std is an injective order-reflecting ring homomorphism; ℝˢ is a linearly ordered field.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Algebra.lean; NSA/LegalRules.lean: LegalRules.map_eq, LegalRules.map₂_eq"
+     },
+     "prerequisites": [
+      "mathlib:Filter.Germ.map₂",
+      "mathlib:Filter.Germ.instField",
+      "mathlib:Filter.Germ.instLinearOrder",
+      "mathlib:Filter.Germ.instIsStrictOrderedRing",
+      "target:3.6a"
+     ],
+     "api": [
+      {
+       "name": "InternalType.toGerm_ringHom",
+       "role": "compatibility",
+       "statement": "αˢ ≃ G(α) ⊆ Germ U α is a ring and order embedding"
+      }
+     ],
+     "tests": [
+      {
+       "name": "pow_div_zero",
+       "kind": "computation",
+       "statement": "★(x^n) = x^(std n) and x/0 = 0"
+      },
+      {
+       "name": "non_archimedean",
+       "kind": "non-example",
+       "statement": "in 𝒞(σ) the cast of idx exceeds every std n in ℝˢ"
+      }
+     ]
+    },
+    {
+     "id": "3.7b",
+     "kind": "theorem",
+     "name": "InternalType.cast_ringHom",
+     "statement": "The internal casts from ℕˢ, ℤˢ, ℚˢ agree with ordinary casts on standard values, are ring homomorphisms, respect powers in ℕˢ (and division from ℚˢ), commute with one another, are injective in characteristic 0 and strictly monotone in linearly ordered strict ordered rings.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Cast.lean"
+     },
+     "prerequisites": [
+      "target:3.7a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7c",
+     "kind": "construction",
+     "name": "InternalType.complexAlgebra",
+     "statement": "★ of sqrt, floor, ceil, exp, log on ℝˢ; the cast ℝˢ → ℂˢ is an injective ring homomorphism making ℂˢ an ℝˢ-algebra; ★ of re, im, i, conj, exp, log on ℂˢ; ★ of the norm.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Real.lean; NSA/Analytic.lean"
+     },
+     "prerequisites": [
+      "mathlib:Real.exp",
+      "mathlib:Real.log",
+      "mathlib:Real.sqrt",
+      "mathlib:Int.floor",
+      "mathlib:Int.ceil",
+      "mathlib:Nat.floor",
+      "mathlib:Nat.ceil",
+      "tauceti:RingHom.mapGerm",
+      "target:3.7b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7d",
+     "kind": "construction",
+     "name": "InternalType.IndexData",
+     "statement": "Index data (★(Fintype I), ★(DecidableEq I)) are unique, exist on [n], finite types, products and every internally finite I; internal vectors I →ᵢ Rˢ carry the pointwise algebraic classes and module structures, with evaluation compatible.",
+     "hypotheses": [
+      "𝒮 directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Grid/Index.lean; Grid/Array.lean"
+     },
+     "prerequisites": [
+      "target:3.6c",
+      "target:3.7a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8a",
+     "kind": "definition",
+     "name": "ShelfModel.horizonN",
+     "statement": "In 𝒞(σ): horizonN = ★(max(idx, horizonCount idx)), represented at a first stage.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Horizon.lean: horizonN"
+     },
+     "prerequisites": [
+      "target:1.3c",
+      "target:3.6e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8b",
+     "kind": "definition",
+     "name": "InternalType.Testable",
+     "statement": "For a bound H ∈ ℕˢ: A testable if internally finite with |A|ₕ ≤ H^n for some standard n; probes = testable internal types of level 3; H a horizon if std n < H for all n; the one-point types of levels 0 and 3 are testable (exponent 0), the second the probe solo.",
+     "hypotheses": [
+      "H : ℕˢ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Horizon.lean: underN, Testable, Probe; NSA/Solo.lean: Solo, Probe.solo"
+     },
+     "prerequisites": [
+      "target:3.6c",
+      "target:3.7a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not_testable",
+       "kind": "non-example",
+       "statement": "for a horizon H, [H^H] is internally finite and not testable"
+      },
+      {
+       "name": "small_bound",
+       "kind": "degenerate",
+       "statement": "H = std 1: testable = at most one element"
+      }
+     ]
+    },
+    {
+     "id": "3.8c",
+     "kind": "theorem",
+     "name": "InternalType.Testable.sigma",
+     "statement": "Testable types are closed under ×ᵢ (exponents add), internal subtypes (same exponent) and internal dependent pairs over a testable index with testable fibres (index exponent plus that of a largest fibre).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Legal.lean: testable_prod, testable_sigma"
+     },
+     "prerequisites": [
+      "mathlib:Nat.card_prod",
+      "mathlib:Nat.card_sigma",
+      "mathlib:Nat.card_le_card_of_injective",
+      "mathlib:Finite.exists_max",
+      "mathlib:Finset.sum_le_sum",
+      "target:2.5c",
+      "target:3.8b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8d",
+     "kind": "theorem",
+     "name": "InternalType.Testable.exists_retract",
+     "statement": "Every testable A is an internal retract of a probe.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/InternalLaw.lean: Testable.exists_retract"
+     },
+     "prerequisites": [
+      "target:2.5c",
+      "target:3.8b"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Legality and saturation",
+   "targets": [
+    {
+     "id": "4.9a",
+     "kind": "definition",
+     "name": "Space",
+     "statement": "A space: a type with a class of plots over each probe, containing all families on empty probes, stable under internal reindexing and under patching along internal predicates; locality follows.",
+     "hypotheses": [
+      "H : ℕˢ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Law.lean: Space, Space.locality"
+     },
+     "prerequisites": [
+      "target:2.5e",
+      "target:3.6a",
+      "target:3.6b",
+      "target:3.8b"
+     ],
+     "api": [
+      {
+       "name": "Space.locality",
+       "role": "theorem",
+       "statement": "plots are local along an internal predicate"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_probe",
+       "kind": "degenerate",
+       "statement": "legality is a condition on nonempty probes only; trivial space: all legal"
+      },
+      {
+       "name": "trivial_not_internal",
+       "kind": "non-example",
+       "statement": "for a horizon H, on the trivial space on ℕˢ the family over [H] that is std 1 at standard values and std 0 elsewhere is a plot and not internal; for a principal one-stage system every family over a probe is internal"
+      }
+     ]
+    },
+    {
+     "id": "4.9b",
+     "kind": "definition",
+     "name": "Legal",
+     "statement": "Laws code : α → |S|; plots of families; legal elements (constant families are plots); all-legal types; plots reindex, their members are legal, and locality holds.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Law.lean: Law, Plot, Legal, AllLegal, Plot.reindex, Plot.legal, plot_locality"
+     },
+     "prerequisites": [
+      "target:4.9a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.9c",
+     "kind": "construction",
+     "name": "Space.hom",
+     "statement": "Trivial spaces and the law of propositions; pulled-back and subtype laws; legal subtypes; products and dependent pairs; the relation space S ⇒ T with the law of function types; the witness space and presented laws.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Law.lean: trivialSpace, Law.trivial, Law.pull, Space.prod, Space.hom, Space.witness, Law.present"
+     },
+     "prerequisites": [
+      "target:4.9b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.9d",
+     "kind": "theorem",
+     "name": "legal_fun",
+     "statement": "Plots of functions; application of plots; legal functions preserve legal elements and plots; presented plots are witnessed by plots, and presented images of legal elements are legal.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Law.lean: plot_fun, Plot.app, legal_fun, Legal.app, Legal.map, plot_present, legal_present"
+     },
+     "prerequisites": [
+      "target:4.9c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.10a",
+     "kind": "construction",
+     "name": "internalSpace",
+     "statement": "Composites and constants of internal maps are internal; the internal space of A; the law box into the internal space of Dyn (all-legal); the law std of Prop (all-legal).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/InternalLaw.lean: IsInternal.comp, isInternal_const, internalSpace, ibox"
+     },
+     "prerequisites": [
+      "target:2.5e",
+      "target:3.6d",
+      "target:4.9b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "prop_plots",
+       "kind": "characterisation",
+       "statement": "plots of Prop under std are exactly the internal predicates"
+      }
+     ]
+    },
+    {
+     "id": "4.10b",
+     "kind": "theorem",
+     "name": "plot_internal",
+     "statement": "A family over a probe is a plot iff internal; internal maps are legal; plot iff legal as a function on the probe.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/InternalLaw.lean: plot_internal, IsInternal.legal, plot_iff_legal"
+     },
+     "prerequisites": [
+      "target:2.5c",
+      "target:4.9d",
+      "target:4.10a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.10c",
+     "kind": "theorem",
+     "name": "Legal.internal",
+     "statement": "On a testable A, legal maps, legal predicates and legal dependent maps are internal; on any A internal predicates, std on Prop and Truth are legal.",
+     "hypotheses": [
+      "Testable A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/InternalLaw.lean: Legal.internal, Legal.predicate, Legal.dinternal, IsPredicate.legal, legal_std_prop, legal_truth"
+     },
+     "prerequisites": [
+      "target:2.5c",
+      "target:3.8d",
+      "target:4.10b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_testable",
+       "kind": "degenerate",
+       "statement": "A empty: every map is internal"
+      }
+     ]
+    },
+    {
+     "id": "4.11a",
+     "kind": "theorem",
+     "name": "plot_read",
+     "statement": "Extensions and readings of plots of models are plots; evaluation of internal maps is legal; classwise maps of plots are plots; so ★ of plots is a plot.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/LegalRules.lean: germEquiv_ibox, plot_map, plot_map₂, plot_push, plot_readType, plot_readProp, plot_read, legal_ieval"
+     },
+     "prerequisites": [
+      "target:2.5e",
+      "target:4.10c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.11b",
+     "kind": "theorem",
+     "name": "plot_dite",
+     "statement": "Internal equality and nonemptiness are legal; functions of propositions are legal; ∀ over proofs is legal; definitions by cases with plot condition and branches are plots.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/LegalRules.lean: legal_internal_eq, legal_internal_nonempty, legal_prop_cases, legal_forall_proof, plot_ite, plot_dite"
+     },
+     "prerequisites": [
+      "target:4.11a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "non_internal_condition",
+       "kind": "non-example",
+       "statement": "the standard-value indicator over [idx] is not a plot"
+      }
+     ]
+    },
+    {
+     "id": "4.11c",
+     "kind": "theorem",
+     "name": "plot_pair",
+     "statement": "Pairing, projections, dependent pairs, subtypes and values preserve plots; |·| on αˢ and index data are legal.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/LegalRules.lean: plot_pair, plot_fst, plot_snd, plot_sigma_mk, plot_val; NSA/Algebra.lean; Grid/Index.lean"
+     },
+     "prerequisites": [
+      "target:3.7d",
+      "target:4.11a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12a",
+     "kind": "construction",
+     "name": "pack",
+     "statement": "pack(f) for every f : A → B, equal to f if f is internal (in particular legal on testable A); membership in pack(std ∘ p) for legal p on testable A; the samplewise form and pack_p; the pack of an internal map is itself.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Legal.lean: ipack, ipack_apply_of_internal, ipack_apply, ppred, mem_ppred; NSA/Opack.lean: opack, opack_rep, opackOn, opackOn_spec, opackOn_rep, opack_arr"
+     },
+     "prerequisites": [
+      "target:4.10c",
+      "target:2.5e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12b",
+     "kind": "theorem",
+     "name": "plot_internal_forall",
+     "statement": "Over a plot of testable types, ∀/∃ of a plot of predicates are plots; packs of plots of functions and predicates are plots. (Route an outline of the collection's steps.)",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Legal.lean: plot_ipack, plot_ppred, iAll, plot_internal_forall, plot_internal_exists"
+     },
+     "prerequisites": [
+      "target:3.8c",
+      "target:4.11a",
+      "target:4.11b",
+      "target:4.12a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12c",
+     "kind": "construction",
+     "name": "ISections",
+     "statement": "Internal sections of a map from a testable I to internal types; legal families are evaluations of sections; extensionality; evaluation and packing are legal.",
+     "hypotheses": [
+      "Testable I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Sections.lean: ISections, evalSec, packSec, eval_pack_sec, evalSec_ext, Legal.sections, legal_evalSec, legal_packSec"
+     },
+     "prerequisites": [
+      "target:4.12b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12d",
+     "kind": "theorem",
+     "name": "legal_family_present_iff",
+     "statement": "Presented families: b legal if some legal a has R_i(a i, b i); conversely on a testable index.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Present.lean: legal_family_present, legal_family_present_iff"
+     },
+     "prerequisites": [
+      "target:3.8d",
+      "target:4.9d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12e",
+     "kind": "theorem",
+     "name": "select",
+     "statement": "Selection: on a testable I with a legal family J of testable types, if legal choices exist after every legal reindexing by a testable K, a legal t with P(i, j, t(i, j)) exists.",
+     "hypotheses": [
+      "Testable I",
+      "Testable (J i)",
+      "Legal J"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Select.lean: select2"
+     },
+     "prerequisites": [
+      "target:3.8c",
+      "target:4.10c",
+      "target:4.11a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "I empty: the empty family is legal"
+      }
+     ]
+    },
+    {
+     "id": "4.13a",
+     "kind": "theorem",
+     "name": "extend_seq",
+     "statement": "For countably directed 𝒮, every sequence in an internal type extends to an internal map on ℕˢ.",
+     "hypotheses": [
+      "𝒮 countably directed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Saturation.lean: extend_fixed, extend_seq"
+     },
+     "prerequisites": [
+      "target:2.4d",
+      "target:2.5e",
+      "target:3.6d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.13b",
+     "kind": "theorem",
+     "name": "ShelfModel.horizonN_isHorizon",
+     "statement": "[H] is testable with exponent 1 for every bound; in 𝒞(σ), std n ≤ idx and std n < horizonN, so horizonN is a horizon.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Saturation.lean: idx_large, horizonN_gt, the Testable instance of HFin horizonN"
+     },
+     "prerequisites": [
+      "target:3.6c",
+      "target:3.6e",
+      "target:3.8a",
+      "target:3.8b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.13c",
+     "kind": "theorem",
+     "name": "overspill",
+     "statement": "If H is a horizon and a legal predicate on ℕˢ holds at every std n, it holds at some k ≥ every std n.",
+     "hypotheses": [
+      "H a horizon"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Saturation.lean: overspill"
+     },
+     "prerequisites": [
+      "mathlib:Finite.exists_max",
+      "target:3.6c",
+      "target:4.10c",
+      "target:4.11a",
+      "target:4.13b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not_legal_std",
+       "kind": "non-example",
+       "statement": "for a horizon H, \"k is standard\" holds at every std n and at no k above all, so it is not legal; in a principal one-stage system it is constantly true and legal"
+      }
+     ]
+    },
+    {
+     "id": "4.13d",
+     "kind": "theorem",
+     "name": "eq_std_of_le_std",
+     "statement": "If k ≤ std n in ℕˢ then k = std m for some m ≤ n.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Saturation.lean: initial_std"
+     },
+     "prerequisites": [
+      "target:3.6f",
+      "target:3.7a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.13e",
+     "kind": "theorem",
+     "name": "saturation",
+     "statement": "For countably directed 𝒮 and a horizon H: countably many internal predicates, or legal predicates, on an internal type that are satisfiable finitely many at a time have a common point.",
+     "hypotheses": [
+      "𝒮 countably directed",
+      "H a horizon"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Saturation.lean: saturation_ipred, saturation"
+     },
+     "prerequisites": [
+      "target:4.12a",
+      "target:4.13a",
+      "target:4.13c",
+      "target:4.13d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "horizon_needed",
+       "kind": "non-example",
+       "statement": "one-stage principal system: predicates k ≥ std n have no common point"
+      },
+      {
+       "name": "directed_not_enough",
+       "kind": "non-example",
+       "statement": "W = ℕ^ℕ with the product ultrafilter of NonstandardExtensionsAndTransfer §1.1(e), stages the truncations to the first k coordinates: directed, a_k = class of x ↦ x(k) decreasing and infinite, H = a_0 a horizon; the internal predicates std n ≤ x ≤ a_n are finitely satisfiable with no common point"
+      },
+      {
+       "name": "nonempty_from_n0",
+       "kind": "degenerate",
+       "statement": "the hypothesis at n = 0 makes I nonempty"
+      }
+     ]
+    },
+    {
+     "id": "4.15a",
+     "kind": "theorem",
+     "name": "ShelfModel.saturation",
+     "statement": "For every source σ, 𝒞(σ) with H = horizonN satisfies the hypotheses, so 2.4–4.13 hold in the collection's universe, in particular transfer, legal = internal on testable types, selection, extension of sequences, overspill and countable saturation.",
+     "hypotheses": [
+      "σ : Source (ℕ → ℕ)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NSA/Saturation.lean: saturation (the instance; packaging is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.3f",
+      "target:4.13b",
+      "target:4.10c",
+      "target:4.12e",
+      "target:4.13a",
+      "target:4.13c",
+      "target:4.13e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.15b",
+     "kind": "theorem",
+     "name": "StageSystem.ofUltrafilter_saturation",
+     "statement": "For an ultrafilter U on a type of level 0 along which some h : W → ℕ tends to infinity, the one-stage system has G(α) = Filter.Germ U α and the class of h is a horizon (and conversely), so Layers 2–4 hold in that ultrapower.",
+     "hypotheses": [
+      "Filter.Tendsto h U atTop"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definition 2.71 and Theorem 2.78 (comparison)"
+     },
+     "prerequisites": [
+      "target:0.14c",
+      "target:4.13e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "principal_no_horizon",
+       "kind": "degenerate",
+       "statement": "U countably complete (principal the simplest case): every map W → ℕ is constant on a set of U, so no horizon, and saturation fails"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "NonstandardExtensionsAndTransfer",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "§1.1(d): image ultrafilters, their elementary embeddings and elementary substructures from a directed family of maps (used in §2.4(e)); §1.1(e): products of ultrafilters along a well-order (used in §1.2(b)). Its §§1.1(a), 1.2(d), 1.2(e), 2.3(a), 3.4(a), 3.5(a)-(b), 4.7(a), 4.9(b), 1.14(a), 1.14(d), 5.15(b) and Conventions are comparisons only."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "what": "scales, residue fields, residue sums; §§2.4-4.13"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "what": "length categories at a scale; §§2.4, 2.5, 3.8, 4.9-4.12"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "what": "flags of an object; §§2.5, 4.9-4.12"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "what": "selection oracle, rich families; §§1.1, 2.4-4.12"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "what": "flag arena and views; §§2.5-3.8, 4.9-4.12"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "Parts I-VIII: §§2.4, 2.5, 3.7(d), 3.8, 4.9, 4.12, 4.13"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "what": "Parts I-III: §§1.1, 1.3(c), 2.5, 3.7(c), 3.8, 4.9, 4.10(c), 4.11"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "Parts I and V: §§2.5, 3.8, 4.12"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "Parts I-II: §§2.4, 2.5, 4.9, 4.12"
+  },
+  {
+   "roadmap": "ObstructionToMixing",
+   "what": "Parts I-III: §§2.5, 3.6(e), 4.10(c)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "what": "Parts II-III: §2.4"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartV",
+   "what": "§§2.4, 2.5"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "what": "§§2.5-3.7"
+  },
+  {
+   "roadmap": "InternalWeakCurves",
+   "what": "Parts I-II: §4.9"
+  },
+  {
+   "roadmap": "SimultaneousNearMinimizers",
+   "what": "§§1.1, 1.3-3.8, 4.13(b); 4.13(e) for comparison"
+  }
+ ],
+ "gaps": []
+}
