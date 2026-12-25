@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SuccessiveMinima~4",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "SuccessiveMinima",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 35 changed lines since 84083f4. The changed lines are in PROGRESS.md, STATUS.md and metadata.toml, all identical to main's (merged in); README.md and Suggested.lean are unchanged, so the pull request's own change is still the eleven Layer 1 headings and one scope citation. Checked: the previous report had no finding; its three untouched-text corrections and one format note still stand and are carried; scope check made in full (mainstream: geometry of numbers; Annals venue verified, Cassels and the journal version of Henk as the README gives them); adversarial rows for the scaling law the new progress text cites and for 1.8, with computed values; 9 Tau Ceti declarations and one Mathlib declaration opened at the pin; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 44 sorry warnings only; nothing changed outside the pull request's own folders but its fingerprint record; ten flagged Mathlib names set aside as false positives; the fingerprint kinds were not verifiable; one licence fact for the human reviewers. The seeded sample (0.1-2.2) falls in no changed passage.",
+  "text": "06aec8e0ec5de693",
+  "supplier_gaps": "add"
+ }
+}
