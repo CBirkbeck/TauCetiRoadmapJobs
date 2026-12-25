@@ -1,0 +1,2016 @@
+{
+ "roadmap": "RestrictionSpacesOfStationsPartVI",
+ "title": "restriction spaces of stations, part vi",
+ "parent": "RestrictionSpacesOfStations",
+ "summary": "Part VI, the last part, of RestrictionSpacesOfStations, which serves the source collection's assemblies of RankAndOrderOfVanishing (through its arithmetic joint statement behind the upper bound), ZerosOfEllipticLFunctions and TateShafarevichFiniteness, through InterpolationAtRetainedPlaces. On a boat (plain plates of RestrictionSpacesOfStationsPartII with hot zones indexed by the lands of RestrictionSpacesOfStationsPartV and colour germs) it states the fairness hypothesis, builds a calculus of dyes, hues, tints, stages, marks, paints and drawing, the twenty hot operations and the printing stencil(z), and proves for press(z) the seven pages a boat does not carry, the gauge law and the air page: the headline Regatta, under PrismAPI and Fair, beside its forms under Fair⁰ (no plus page) and without the class argument.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "fair boats and the statement",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.Boat",
+     "statement": "A pixel at (p, o) is a chip c at p with a map color from the pins of w at precision o to the vectors at c, every color(x) in O^Λ. Buoyant data on a chassis: hot zones master(p) of w, hot(X) of w for lands X on the lanes at p, hotPair(X) of w × w for grounds X at p (the three families legal), and a filter germ(p, o) on the pixels at (p, o). A boat is plain plates with buoyant data on its chassis.",
+     "hypotheses": [
+      "PrismAPI (class argument)",
+      "z a chassis of RestrictionSpacesOfStationsPartII"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Basin/Boat.lean (Chassis.Bit, Pixel, Buoyant, Boat, master, hot, hotPair, germ)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "mathlib:Filter"
+     ],
+     "api": [
+      {
+       "name": "Pixel.color",
+       "role": "field",
+       "statement": "the colour of a pin at a pixel, a vector at its chip lying in O^Λ"
+      },
+      {
+       "name": "Boat.germ",
+       "role": "field",
+       "statement": "the filter germ(p, o) on pixels"
+      },
+      {
+       "name": "Boat.hot",
+       "role": "field",
+       "statement": "hot(X), a legal family of hot zones indexed by lands on the lanes"
+      }
+     ],
+     "tests": [
+      {
+       "name": "germ_bot_allowed",
+       "kind": "degenerate",
+       "statement": "the trivial filter ⊥ is allowed as germ(p, o); every 'eventually' then holds, and only the fairness hypothesis gives the germ meaning"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.Fair",
+     "statement": "Fair(z) is the class SectionPage(z), ColdPage(z), PlusPage(z) and the twenty fields (1) sharp = G; (2) roomy; (3) unit > 0; (4) dim v(x) = unit·res x for 0 ≤ x ≤ bar; (5) red₂(p, v(x)) ≤ master(p); (6) hot(X) ≤ master(p); (7) hotPair(X) ≤ master(p) × master(p); and for p in the menu: (8) val(dim hot(X)/unit) ≈ vol(Fl, X ⊓ O^Λ) for Fl ≤ X; (9) the same for hotPair on grounds; (10) hot(Fl) = ⊥; (11) hot(O^Λ) = master(p); (12) x ∈ hot(X) iff eventually color(x) ∈ X; (13) pair(x, y) ∈ hotPair(X) iff eventually zip(color x, color y) ∈ X; (14) eventually color(x + y) − color x − color y ∈ Fl; (15) ρ_t(x) ∈ hot(X) iff x ∈ hot(time(d)^*X) when d plays t; (16) red₂(p, v(x)) ⊓ hot(crates_j) = ⊥ for j ≤ K_p, x ≲ fare(p, j); (17) colours follow track(A) through nib(A) under Pass; (18) pruned colours are attained inside every zone E ≤ master(p); (19) red₂(p, zone of ker ev(s, x)) ≤ hot(ghost(s) ⊔ Fl) for s live or plus; (20) colours of pairs in red₂(p, MM(s, x, y, A)) follow every prepaid note r of atPrime(p, A) modulo pen(U^(e))^*(U^(8)·plain(s)). Consequences (a) eventually color(0) ∈ Fl and color(x − y) − (color x − color y) ∈ Fl; (b) hot is monotone on lands ≥ Fl and preserves meets; (c) val((dim hot Y − dim hot X)/unit) ≈ vol(X, Y) for Fl ≤ X ≤ Y ≤ X ⊔ O^Λ.",
+     "hypotheses": [
+      "z a boat",
+      "for (a)–(c): Fair⁰(z) (so Fair(z)) and p in the menu",
+      "lands ≥ Fl and pins in master(p) as in each field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Basin/Fair.lean (Fair with fields sharp_eq … duplex = (1)–(20); color_zero, color_sub, hot_mono, hot_inf, gap_hot)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.16",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "mathlib:Filter.Eventually.mono",
+      "mathlib:Filter.eventually_and"
+     ],
+     "api": [
+      {
+       "name": "Fair.color_iff",
+       "role": "field (12)",
+       "statement": "for X ≥ Fl and x ∈ master(p): x ∈ hot(X) iff eventually color(x) ∈ X"
+      },
+      {
+       "name": "Fair.dim_hot",
+       "role": "field (8)",
+       "statement": "val(dim hot(X)/unit) ≈ vol(Fl, X ⊓ O^Λ) for X ≥ Fl, p in the menu"
+      },
+      {
+       "name": "hot_mono",
+       "role": "law (b)",
+       "statement": "Fl ≤ X ≤ Y gives hot X ≤ hot Y"
+      },
+      {
+       "name": "hot_inf",
+       "role": "law (b)",
+       "statement": "hot(X ⊓ Y) = hot X ⊓ hot Y for X, Y ≥ Fl"
+      },
+      {
+       "name": "gap_hot",
+       "role": "law (c)",
+       "statement": "val((dim hot Y − dim hot X)/unit) ≈ vol(X, Y) for Fl ≤ X ≤ Y ≤ X ⊔ O^Λ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "eventually_not_frequently",
+       "kind": "non-example",
+       "statement": "with colours n ↦ 2, 3 against lands 2ℤ, 3ℤ and the cofinite filter, a 'frequently' version of (12) puts a pin in hot(2ℤ) and hot(3ℤ) but not in hot(6ℤ), against (b)"
+      },
+      {
+       "name": "gap_degenerate",
+       "kind": "degenerate",
+       "statement": "at X = Y, (c) reads 0 ≈ vol(X, X) = 0"
+      },
+      {
+       "name": "zero_colouring_excluded",
+       "kind": "non-example",
+       "statement": "with every colour 0, (12) gives hot(X) = master(p) for all X ≥ Fl and (10) forces master(p) = ⊥, contradicting (8) at X = O^Λ unless vol(Fl, O^Λ) ≈ 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2d",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.Fair0",
+     "statement": "Fair⁰(z) is SectionPage(z), ColdPage(z) and the fields (1)–(20) of Fair(z), without PlusPage(z); Fair(z) is Fair⁰(z) with PlusPage(z), so Fair(z) gives Fair⁰(z). No route of 1.2(a)–(c) or of Layers 2–5 uses PlusPage(z).",
+     "hypotheses": [
+      "z a boat"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Basin/Fair.lean (Fair, whose PlusPage parent occurs in no Rect file restated here; the form without it is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19"
+     ],
+     "api": [
+      {
+       "name": "Fair.toFair0",
+       "role": "instance",
+       "statement": "Fair(z) gives Fair⁰(z)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.hoist",
+     "statement": "stitch(z, h) is the printing h with vx, vy, vy₂, ev, br, resX, rad (and legality) replaced by those of z; hoist(z, h) = (sheets of z, stitch(z, h)). SectionPage(z), ColdPage(z), PlusPage(z) give the same pages for hoist(z, h).",
+     "hypotheses": [
+      "z plain plates",
+      "h a printing of the sheets of z"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Basin/Hoist.lean (stitch, hoist, hoist_sections, hoist_cold, hoist_plus)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19"
+     ],
+     "api": [
+      {
+       "name": "hoist_sections",
+       "role": "law",
+       "statement": "SectionPage z gives SectionPage (hoist z h)"
+      },
+      {
+       "name": "hoist_cold",
+       "role": "law",
+       "statement": "ColdPage z gives ColdPage (hoist z h)"
+      },
+      {
+       "name": "hoist_plus",
+       "role": "law",
+       "statement": "PlusPage z gives PlusPage (hoist z h)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "hoist_identity",
+       "kind": "degenerate",
+       "statement": "for the printing of z itself, stitch(z, h) = h and hoist(z, h) = z"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.Regatta",
+     "statement": "Regatta: for every boat z with Fair(z) there is a printing h of the sheets of z with Pages(hoist(z, h)), Gauges(hoist(z, h)) and an air a of hoist(z, h) with AirPage(a).",
+     "hypotheses": [
+      "PrismAPI (class argument)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Basin/Regatta.lean (Regatta)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4b",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.Regatta0",
+     "statement": "Regatta⁰: the statement Regatta with Fair⁰(z) in place of Fair(z); Regatta⁰ gives Regatta.",
+     "hypotheses": [
+      "PrismAPI (class argument)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Basin/Regatta.lean (Regatta; the form under Fair⁰ is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.2d",
+      "target:1.4"
+     ],
+     "api": [
+      {
+       "name": "Regatta0.toRegatta",
+       "role": "implication",
+       "statement": "Regatta⁰ → Regatta"
+      }
+     ],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "colours, stages, marks, paints and drawing",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.Hue",
+     "statement": "Dyes at (p, o) are vector families along the pixels; dyeHot(x)(ω) = color_ω(x); r.paint(a)(ω) = r_c(a(ω)). Hue(a, K) iff eventually along germ(p, o) a(ω) ∈ K; Tint(K, a, b) iff Hue(a − b, K). (a) Hue(·, K) is closed under 0, +, −, grows with K, Hue(a, K ⊓ L) iff both, Hue(a, r^*L) iff Hue(r.paint a, L); Tint(K) is an equivalence compatible with ±, growing with K, Tint(K, a, 0) iff Hue(a, K); paint is additive in a and r, (rt).paint = r.paint∘t.paint, 1.paint = id; pens sending K into L carry hues and tints modulo K to L. (b) Under Fair⁰(z), p in the menu, Fl ≤ L, x, y ∈ master(p): x ∈ hot(L) iff Hue(dyeHot x, L); Tint(Fl) relates dyeHot(x ± y) to dyeHot x ± dyeHot y and dyeHot 0 to 0; Tint(L, dyeHot x, dyeHot y) iff x − y ∈ hot(L).",
+     "hypotheses": [
+      "z a boat",
+      "for (b): z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z)), p in the menu, Fl ≤ L, x, y ∈ master(p)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Engine/Dye.lean (Dye, dyeHot, Rod.paint, Hue, Tint and their laws, dyeHot_truth, dyeHot_tint)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.5c",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "mathlib:Filter.Eventually.of_forall",
+      "mathlib:Filter.Eventually.and",
+      "mathlib:Filter.Eventually.mono",
+      "mathlib:Filter.eventually_and"
+     ],
+     "api": [
+      {
+       "name": "Hue.add",
+       "role": "law",
+       "statement": "Hue(a, K) and Hue(b, K) give Hue(a + b, K)"
+      },
+      {
+       "name": "hue_inf",
+       "role": "law",
+       "statement": "Hue(a, K ⊓ L) ↔ Hue(a, K) ∧ Hue(a, L)"
+      },
+      {
+       "name": "hue_pull",
+       "role": "law",
+       "statement": "Hue(a, r^*L) ↔ Hue(r.paint a, L)"
+      },
+      {
+       "name": "Tint.trans",
+       "role": "law",
+       "statement": "Tint(K) is transitive"
+      },
+      {
+       "name": "Rod.comp_paint",
+       "role": "law",
+       "statement": "(rt).paint = r.paint ∘ t.paint"
+      },
+      {
+       "name": "dyeHot_tint",
+       "role": "law (b)",
+       "statement": "Tint(L, dyeHot x, dyeHot y) ↔ x − y ∈ hot(L)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_pen",
+       "kind": "degenerate",
+       "statement": "0^*(L) is everything, so Hue(a, 0^*L) and Hue(0, L) both hold"
+      },
+      {
+       "name": "paint_order",
+       "kind": "computation",
+       "statement": "with r(x, y) = (y, 0), t(x, y) = (x, 0) on ℚ² and the dye (0, 1): (rt).paint gives 0, t.paint∘r.paint gives (1, 0)"
+      }
+     ]
+    },
+    {
+     "id": "2.5c",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.Filter.hue_laws",
+     "statement": "For a filter F on Ω, additive commutative groups A_ω and subgroup families K = (K_ω): the sections a with eventually a(ω) ∈ K_ω form an additive subgroup growing with K; Hue_F(a, K ⊓ K′) iff both; Hue_F(a, φ⁻¹K) iff Hue_F(φ∘a, K) for additive maps φ_ω; Tint_F(K) is the congruence modulo that subgroup, Tint_F(K, a, 0) iff Hue_F(a, K); families φ mapping K into K′ carry hues and tints.",
+     "hypotheses": [
+      "F a filter on a type Ω",
+      "(A_ω) additive commutative groups",
+      "K, K′ families of additive subgroups",
+      "φ a family of additive maps A_ω → A_ω"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Engine/Dye.lean (the laws of Hue and Tint, which use only the filter and pointwise subgroups)"
+     },
+     "prerequisites": [
+      "mathlib:Filter.Eventually.of_forall",
+      "mathlib:Filter.Eventually.and",
+      "mathlib:Filter.Eventually.mono",
+      "mathlib:Filter.eventually_and",
+      "mathlib:AddSubgroup"
+     ],
+     "api": [
+      {
+       "name": "hueSubgroup",
+       "role": "definition",
+       "statement": "the additive subgroup of sections eventually in K"
+      },
+      {
+       "name": "tint_iff_sub_mem",
+       "role": "characterisation",
+       "statement": "Tint_F(K, a, b) ↔ a − b ∈ hueSubgroup F K"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_filter",
+       "kind": "degenerate",
+       "statement": "for F = ⊥ every dye has every hue and Tint_F(K) is total; all laws hold"
+      },
+      {
+       "name": "frequently_breaks_meets",
+       "kind": "non-example",
+       "statement": "with 'frequently' in place of 'eventually', the dye n ↦ 2, 3 has hue 2ℤ and hue 3ℤ but not 6ℤ on the cofinite filter"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.Stage.Model",
+     "statement": "A stage is den ≤ num, hot zones of w, with object (w, num, den); sub(X, S) = (zone S, den), quo(X, S) = (num, zone S). X fits [K, L] if p is in the menu, Fl ≤ K ≤ L ≤ K ⊔ O^Λ, num ≤ hot L and num ⊓ hot K = den; X models [K, L] if also num ⊔ hot K = hot L; theater(K, L) = (hot L, hot L ⊓ hot K). (a) theater(K, L) models [K, L] for p in the menu and Fl ≤ K ≤ L ≤ K ⊔ O^Λ. (b) If X fits [K, L]: num ≤ master(p); Hue(dyeHot x, L) for x ∈ num; Tint(K, dyeHot x, dyeHot y) iff view x = view y; dim X = dim(num ⊔ hot K) − dim hot K; vol(K, L) ≲ val(dim X/unit) gives a model. (c) If X models [K, L]: val(dim X/unit) ≈ vol(K, L), and every pin of hot L has a tint-equivalent pin in num.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Engine/Stage.lean (Stage, obj, sub, quo, Fits, Model, theater, theater_model, Fits.tint, Fits.amount, Fits.model, Model.size, Model.lift)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "api": [
+      {
+       "name": "theater_model",
+       "role": "constructor",
+       "statement": "theater(K, L) models [K, L]"
+      },
+      {
+       "name": "Fits.amount",
+       "role": "evaluation",
+       "statement": "dim X = dim(num ⊔ hot K) − dim hot K"
+      },
+      {
+       "name": "Fits.model",
+       "role": "criterion",
+       "statement": "a fit with vol(K, L) ≲ val(dim X/unit) is a model"
+      },
+      {
+       "name": "Model.size",
+       "role": "evaluation",
+       "statement": "val(dim X/unit) ≈ vol(K, L)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "fits_vs_models_k3",
+       "kind": "computation",
+       "statement": "with hot K = ⟨e₁⟩ ≤ hot L = ⟨e₁, e₂⟩ in k³, (⟨e₂⟩, 0), (⟨e₁ + e₂⟩, 0) and theater(K, L) satisfy the model conditions with dimension 1; (⟨e₁⟩, ⟨e₁⟩) is a fit, not a model, of dimension 0"
+      },
+      {
+       "name": "wrong_fit_den_eq_hotK",
+       "kind": "non-example",
+       "statement": "asking den = hot K excludes the model (⟨e₂⟩, 0)"
+      },
+      {
+       "name": "dimension_formula",
+       "kind": "computation",
+       "statement": "for (⟨e₁ + e₂⟩, 0): 1 − 0 = 2 − 1"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.Marks",
+     "statement": "S marks N if at every precision a pin x ∈ num has view x ∈ S iff Hue(dyeHot x, N); tile(X, N) has zone (num ⊓ hot N) ⊔ den. (a) S marks N, V marks M, N ≤ M give S ≤ V; marks are unique; S ⊓ V marks N ⊓ M. (b) For X fitting [K, L]: ⊤ marks L, ⊥ marks K; tile(X, N) has zone num ⊓ hot N and marks N for K ≤ N; for S marking N with K ≤ N ≤ L, sub(X, S) fits [K, N] and quo(X, S) fits [N, L]. (c) For X modelling [K, L] and S marking N with K ≤ N ≤ L: sub and quo are models; val(dim S/unit) ≈ vol(K, N); val(leak(S, V)/unit) ≈ vol(M, N) for V marking M ≥ K; S′ ≤ tile(X, N) with vol(K, N) ≲ val(dim S′/unit) marks N; S ⊔ V marks N ⊔ M for V marking M with K ≤ M ≤ L.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Engine/Marks.lean (Marks, tile, marks_top, marks_bot, Model.leak, Model.mark_if, Model.sup)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "api": [
+      {
+       "name": "Marks.eq",
+       "role": "uniqueness",
+       "statement": "two marks of one land are equal"
+      },
+      {
+       "name": "Fits.marks",
+       "role": "constructor",
+       "statement": "tile(X, N) marks N for K ≤ N"
+      },
+      {
+       "name": "Model.dim",
+       "role": "evaluation",
+       "statement": "val(dim S/unit) ≈ vol(K, N)"
+      },
+      {
+       "name": "Model.leak",
+       "role": "evaluation",
+       "statement": "val(leak(S, V)/unit) ≈ vol(M, N)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tile_ends",
+       "kind": "computation",
+       "statement": "for theater(K, L): tile at K is ⊥ and tile at L is ⊤"
+      },
+      {
+       "name": "leak_direction",
+       "kind": "characterisation",
+       "statement": "leak(⊤, ⊥) = dim X ≈ unit·vol(K, L) while leak(⊥, ⊤) = 0 = vol(L, K)"
+      },
+      {
+       "name": "marks_beyond_L",
+       "kind": "degenerate",
+       "statement": "V marking M ≥ L is ⊤, and vol(M, N) = 0 for N ≤ L ≤ M"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.Marks.image_roll",
+     "statement": "(a) For X modelling [K, L], Y modelling [P, Q], S marking N (K ≤ N ≤ L), r sending K into P and N into Q, and V ⊆ obj Y such that every W marking M ≥ P has S′ marking r^*M with leak(V, W) = leak(S, S′): V marks P ⊔ r_*N. (b) For d playing t: if X fits [K, L] and S marks N ≥ Fl, ρ_t⁻¹(S) marks time(d)^*N, and rollIm(obj X, t) ≤ S when time(d) sends L into N; if X models [K, L] and S marks N (K ≤ N ≤ L), ρ_t(S) marks K ⊔ time(d)_*N, so rollIm(obj X, t) marks K ⊔ U^d·L; 2, 4, 8 beats play B/2, B, 2B. (c) Tightening: a model of [K, L] with Fl ≤ M, K ⊔ M = L, M ≤ (K ⊓ M) ⊔ O^Λ, num ≤ hot M models [K ⊓ M, M]; a fit whose roll image marks M marks N when K ≤ N ≤ M and time(d) sends L into N.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Engine/MarksRoll.lean; Rect/Deck/Tight.lean (Model.tighten); Rect/Deck/Bars.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "api": [
+      {
+       "name": "Marks.rollIm",
+       "role": "evaluation",
+       "statement": "rollIm(obj X, t) marks K ⊔ U^d·L for a model of [K, L]"
+      },
+      {
+       "name": "Model.tighten",
+       "role": "criterion",
+       "statement": "the tightening of (c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rhythms_agree_bisection",
+       "kind": "compatibility",
+       "statement": "rhythm(4) plays B and rhythm(2) plays B/2, as 3.12(a) uses with i = 2"
+      },
+      {
+       "name": "tighten_M_eq_L",
+       "kind": "degenerate",
+       "statement": "at M = L the first claim of (c) returns the model of [K, L]"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.Paints",
+     "statement": "f paints r modulo N if f(view x) = view y gives Tint(N, r.paint dyeHot x, dyeHot y); a plot over [K, L] → [M, N] with pen r: f paints r modulo M, X fits [K, L], Y fits [M, N], r sends K into M and L into N. (a) monotone in N; for Y fitting [N, P]: f is determined by the tints, unique, additive in the pen, ker f marks r^*N; f⁻¹V marks r^*M for V marking M ≥ N; congruence of pens agreeing modulo N on L; composites paint products (rs); 0 paints 0 and id paints 1; induced maps of sub- and quotient stages paint r; f(S) ≤ V when S marks M, V marks P′ ≥ N and r sends M into P′. (b) For models X of [K, L], Y of [N, P] and r sending K into N: images of marks are marks of N ⊔ r_*M; range f marks N ⊔ r_*L, val(rank f/unit) ≈ vol(N, r_*L), f onto when P ≤ N ⊔ r_*L. (c) g painting prune(the place flag of φ) modulo K on a fit keeps every subobject. (d) plots compose, add, are unique and have kernels, ranges and surjectivity as in (a), (b); id is a plot with pen 1.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Engine/Paints.lean; Rect/Engine/Prune.lean (Paints.prunes); Rect/Deck/Sign.lean (subMap, quoMap); Rect/Deck/Bow.lean (range_dim); Rect/Vessel/Plot.lean (Plot)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [
+      {
+       "name": "Paints.eq",
+       "role": "uniqueness",
+       "statement": "two maps painting r modulo N into a fit of [N, P] are equal"
+      },
+      {
+       "name": "Paints.ker",
+       "role": "evaluation",
+       "statement": "ker f marks r^*N"
+      },
+      {
+       "name": "Paints.comp",
+       "role": "law",
+       "statement": "f∘g paints rs"
+      },
+      {
+       "name": "Paints.range",
+       "role": "evaluation",
+       "statement": "range f marks N ⊔ r_*L"
+      },
+      {
+       "name": "Paints.surj",
+       "role": "criterion",
+       "statement": "onto when P ≤ N ⊔ r_*L"
+      }
+     ],
+     "tests": [
+      {
+       "name": "pens_multiply_in_order",
+       "kind": "computation",
+       "statement": "a map painting r after one painting t paints rt ≠ tr for r(x, y) = (y, 0), t(x, y) = (x, 0)"
+      },
+      {
+       "name": "uniqueness_needs_fit",
+       "kind": "characterisation",
+       "statement": "uniqueness uses den Y = num Y ⊓ hot N, i.e. Y fitting [N, P]"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.project",
+     "statement": "left, right are the rods from the twin to Λ with left(zip(x, y)) = x, right(zip(x, y)) = y, sending Fl into Fl and O^(Λ ⊔ Λ) into O^Λ. For p in the menu and a ground X ≥ Fl: (a) the kernel of the first projection on hotPair(X) lies in hotPair(left^*Fl ⊓ X); (b) if Fl ≤ L and left_*(X ⊓ O^(Λ ⊔ Λ)) = L ⊓ O^Λ, the first projection maps hotPair(X) onto hot(L).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "X a ground with Fl ≤ X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Engine/Project.lean (left, right, proj_ker, project)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "api": [
+      {
+       "name": "proj_ker",
+       "role": "inclusion",
+       "statement": "(a)"
+      },
+      {
+       "name": "project",
+       "role": "surjectivity",
+       "statement": "(b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "covering_needed",
+       "kind": "non-example",
+       "statement": "for X the twin's floor, hotPair(X) = ⊥ by field (9) while hot(O^Λ) = master(p)"
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "construction",
+     "name": "RestrictionSpacesOfStationsPartVI.CanDraw.draw",
+     "statement": "scr(P, r) = (r∘left − right)^*P. CanDraw(X, Y, K, L, P, Q, r): X fits [K, L], Y models [P, Q], r sends K into P and L into Q. (a) Under CanDraw the subobject of obj X × obj Y with zone num(X × Y) ⊓ hotPair(scr(P, r)) is the graph of a map draw; (view x, view y) lies in it iff Tint(P, r.paint dyeHot x, dyeHot y); draw paints r modulo P and is a plot with pen r. (b) render(Φ, X, Y, K, L, P, Q, r) is draw when Φ, p in the menu and the two sends hold, 0 otherwise; legal, and painting r modulo P then.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Engine/Draw.lean (scrHot, CanDraw, draw, render, paints_render); Rect/Lens/Joint.lean (CanDraw.plot)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:2.6",
+      "target:2.9",
+      "target:2.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "api": [
+      {
+       "name": "CanDraw.mem_graph",
+       "role": "characterisation",
+       "statement": "(view x, view y) ∈ graph iff the tint modulo P"
+      },
+      {
+       "name": "CanDraw.paints",
+       "role": "law",
+       "statement": "draw paints r modulo P"
+      },
+      {
+       "name": "paints_render",
+       "role": "law",
+       "statement": "render paints r modulo P under its conditions"
+      }
+     ],
+     "tests": [
+      {
+       "name": "scr_sign_immaterial",
+       "kind": "characterisation",
+       "statement": "(r∘left − right)^*P = (right − r∘left)^*P since P is a subgroup"
+      },
+      {
+       "name": "zero_pen_draws_zero",
+       "kind": "degenerate",
+       "statement": "for r = 0, draw = 0; the variant (r∘right − left)^*P constrains the source, not a graph"
+      },
+      {
+       "name": "render_off_menu",
+       "kind": "degenerate",
+       "statement": "render is 0 when p is not in the menu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "bars, splittings and sections as stages",
+   "targets": [
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.bisect",
+     "statement": "(a) A model X of [K, L] with B′ > 0, rhythm(2i) playing B′, rhythm(i) playing B′/2, U^(2i)·L = K and dim X = B′·m is a free bar of length B′ and mass m (so Free(B, m) for U^(4), Free(2B, m) for U^(8)). (b) rollIm(obj Y, 2B) = ⊥ for a model Y. (c) If X models [K, L], Y models [M, N], h > 0, d plays h, K ≤ M ⊔ U^d·N, M ⊔ L = N and f paints 1 modulo M ⊔ U^d·N, f is onto. (d) In a length category, r∘i = id, r∘b = a∘r, g∘i = f, g∘b onto give dim Z − rank(f∘a) ≤ dim Y − dim X. (e) In a length category, a∘f = b∘g, f onto, ker b ≤ g(ker f) give range⟨f, g⟩ = ker copair(a, −b).",
+     "hypotheses": [
+      "for (a)–(c): z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z)), p in the menu",
+      "for (d), (e): maps in a length category as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vessel/Bisect.lean (bisect, free_four, free_eight); Rect/Vessel/Fill.lean (Model.nilpotent, flood); Rect/Vessel/Tide.lean (tide_cost); Rect/Lens/Rendezvous.lean (paired_range)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "api": [
+      {
+       "name": "free_four",
+       "role": "corollary",
+       "statement": "U^(4)·L = K and dim X = B·m give Free(B, m)"
+      },
+      {
+       "name": "Model.nilpotent",
+       "role": "law",
+       "statement": "rollIm(obj Y, 2B) = ⊥"
+      },
+      {
+       "name": "tide_cost",
+       "role": "inequality",
+       "statement": "(d)"
+      },
+      {
+       "name": "paired_range",
+       "role": "equality",
+       "statement": "(e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "classical_bisection",
+       "kind": "compatibility",
+       "statement": "(ℤ/p²)^m with ρ_t = p^t is free of length 2, its image at time 1 has half the length"
+      }
+     ]
+    },
+    {
+     "id": "3.12f",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.LinearMap.range_prod_eq_ker_coprod",
+     "statement": "For a ring R, R-modules X, Y, Z, V and linear f : X → Y, g : X → Z, a : Y → V, b : Z → V with a∘f = b∘g, f surjective and ker b ≤ g(ker f): LinearMap.range (f.prod g) = LinearMap.ker (a.coprod (-b)).",
+     "hypotheses": [
+      "R a ring",
+      "X, Y, Z, V modules over R",
+      "a ∘ f = b ∘ g",
+      "f surjective",
+      "ker b ≤ map g (ker f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Lens/Rendezvous.lean (paired_range, the length-category form; the module form is this roadmap's)"
+     },
+     "prerequisites": [
+      "mathlib:LinearMap.prod",
+      "mathlib:LinearMap.coprod",
+      "mathlib:LinearMap.range",
+      "mathlib:LinearMap.ker"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_f_onto",
+       "kind": "non-example",
+       "statement": "X = 0, Y = K, Z = V = 0: range 0, kernel K × 0"
+      },
+      {
+       "name": "needs_kernel_condition",
+       "kind": "non-example",
+       "statement": "X = Y = V = 0, Z = K, b = 0: range 0, kernel 0 × K"
+      },
+      {
+       "name": "diagonal_fibre_product",
+       "kind": "computation",
+       "statement": "over ℤ with f = g = id and a = b = 2: the diagonal is the kernel of (y, z) ↦ 2y − 2z"
+      }
+     ]
+    },
+    {
+     "id": "3.12g",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.LinearMap.finrank_tide",
+     "statement": "For a division ring K, finite-dimensional X, Y, Z and linear f : X → Z, g : Y → Z, a : X → X, b : Y → Y, i : X → Y, r : Y → X with r∘i = id, r∘b = a∘r, g∘i = f and g∘b surjective: finrank Z + finrank X ≤ finrank Y + finrank (range (f∘a)).",
+     "hypotheses": [
+      "K a division ring",
+      "X, Y, Z finite-dimensional over K",
+      "r ∘ i = id",
+      "r ∘ b = a ∘ r",
+      "g ∘ i = f",
+      "g ∘ b surjective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vessel/Tide.lean (tide_cost, the length-category form; the vector-space form is this roadmap's)"
+     },
+     "prerequisites": [
+      "mathlib:LinearMap.finrank_range_add_finrank_ker",
+      "mathlib:Submodule.finrank_add_le_finrank_add_finrank",
+      "mathlib:Submodule.finrank_map_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equality_case",
+       "kind": "computation",
+       "statement": "X = K, Y = Z = K², i(x) = (x, 0), r = first coordinate, a = b = g = id: 3 = 2 + 1"
+      },
+      {
+       "name": "needs_r_b_eq_a_r",
+       "kind": "non-example",
+       "statement": "same with a = 0, b the swap: hypotheses but r∘b = a∘r fail, and 3 > 2 + 0"
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "definition",
+     "name": "RestrictionSpacesOfStationsPartVI.Rainbow",
+     "statement": "Rainbow(X, K, L, P, κ, a, b): X models [K, L]; P(a) legal; each P(l)(r) paints bow(l, r) modulo K; 0 < a ≤ b ≤ a·p; κ G-moderate; density(K, L)(c) ≈ κ on Fog(a, b); val(dim X/unit) ≈ κ·log(b/a). Then (a) val(rank P(l)(r)/unit) ≈ κ·log(r/l) for a ≤ l ≤ r ≤ b; (b) P(a) is a radial view on [a, b]; (c) slice(P(a), l, r) = P(l)(r).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Deck/Bow.lean (bow laws); Rect/Deck/Rainbow.lean (Rainbow, carve, carve_id, Rainbow.on, Rainbow.slice)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.7",
+      "target:2.9",
+      "roadmap:RestrictionSpacesOfStations §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "api": [
+      {
+       "name": "Rainbow.on",
+       "role": "law",
+       "statement": "P(a) is a radial view on [a, b]"
+      },
+      {
+       "name": "Rainbow.slice",
+       "role": "law",
+       "statement": "slice(P(a), l, r) = P(l)(r)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "band_must_not_wrap",
+       "kind": "non-example",
+       "statement": "p = 2, a = 1, b = 4: Fog(1, 4) has measure ≈ log 2, not log 4"
+      },
+      {
+       "name": "rank_additivity",
+       "kind": "computation",
+       "statement": "log 4 − log 2 = log 2 for the slice (2, 4) from a = 1"
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.stageY",
+     "statement": "stage₂(p, x) = (red₂(p, v(x)), ⊥), stageFilm = sub(stage₂, film(x, p)), stageY = quo(stageFilm, rollIm(film, B)), with objects V₂(x, p), film(x, p), Vy(x, p). For 0 ≤ x ≤ bar, k = K_p: (a) stage₂ fits [W(j, 8), O^Λ] if j ≤ k and x ≲ fare(p, j), and models it under Digits(p, j, x); (b) under Digits(p, j, x): film marks W(j, 2); stageFilm models [W(j, 8), W(j, 2)] with rollIm(film, B) marking W(j, 6); stageY models [W(j, 6), W(j, 2)] and [rim(j), stock]; (c) stage₂ fits [W(k, 8), O^Λ] and [Fl, O^Λ]; stageY fits [tailstock, stock].",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "0 ≤ x ≤ bar"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Deck/Sheet.lean (stage₂, fits_stage₂, model_stage₂); Rect/Deck/Spool.lean (marks_film, model_film, model_stageY, master_fitsY); Rect/Vessel/Port.lean (fits_sea)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [
+      {
+       "name": "model_stage₂",
+       "role": "criterion",
+       "statement": "Digits(p, j, x) gives a model of [W(j, 8), O^Λ]"
+      },
+      {
+       "name": "master_fitsY",
+       "role": "law",
+       "statement": "stageY fits [tailstock, stock]"
+      }
+     ],
+     "tests": [
+      {
+       "name": "reduced_section_dimension",
+       "kind": "computation",
+       "statement": "at x = bar/2, dim red₂(p, v(x)) = 2B·unit·res(bar/2) = B²·unit"
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "construction",
+     "name": "RestrictionSpacesOfStationsPartVI.lunar",
+     "statement": "exposeDigit(p, x, y, r) = render(0 ≤ x, y ≤ bar; stageY(p, x), stageY(p, y); tailstock, stock, rim(step(p, y)), stock; r); snip = exposeDigit at pen 1; lunar(p, x, a) = b ↦ exposeDigit(p, x, x, bow(a, b)). (a) Under Pass(x, y, A), vy₂ paints nib(A) modulo Fl and vy paints nib(A) modulo tailstock. (b) For 0 ≤ x ≤ bar, Digits(p, j, y) and r keeping tailstock and stock, exposeDigit paints r modulo rim(j). (c) snip(p, y, x)∘vy(p, x, y, 1) = id for x ≲ y; snip composes; lunar(p, x) is a Rainbow over [rim(j), stock] with κ = bar·x/log p from a to a·p; range lunar(p, x, a)(b) is free of length B and mass unit·res(x·log(b/a)/log p); lunar is p-periodic; snip commutes with arcs; arcs commute with vy(p, x, x, A) and with vy(p, x, y, powMat(p, e)) for x + fare(p, e) ≈ y; snip(p, y, w)∘vy(p, x, y, powMat(p, e)) = 0 for x + fare(p, e) ≲ y, w ≲ fare(p, e).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "widths and Digits as in each clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Deck/Sign.lean (sign_iy₂, sign_iy); Rect/Deck/Cut.lean (exposeDigit, snip, snip_iy, snip_comp, snip_shift_zero); Rect/Deck/Arc.lean (lunar, lunar_rainbow, lunar_free, lunar_shift, snip_lunar, lunar_iy, lunar_shift_iy)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.9",
+      "target:2.11",
+      "target:3.13",
+      "target:3.14",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStations §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9"
+     ],
+     "api": [
+      {
+       "name": "snip_iy",
+       "role": "law",
+       "statement": "snip(p, y, x)∘vy(p, x, y, 1) = id"
+      },
+      {
+       "name": "lunar_rainbow",
+       "role": "law",
+       "statement": "lunar is a Rainbow"
+      },
+      {
+       "name": "lunar_free",
+       "role": "law",
+       "statement": "ranges of arcs are free bars"
+      }
+     ],
+     "tests": [
+      {
+       "name": "full_period_arc",
+       "kind": "compatibility",
+       "statement": "for b = a·p the mass is unit·res x and B·unit·res x = dim Vy(x, p)"
+      },
+      {
+       "name": "empty_arc",
+       "kind": "degenerate",
+       "statement": "for b = a the mass is 0, matching P(a)(a) = 0"
+      }
+     ]
+    },
+    {
+     "id": "3.16",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.floodArc",
+     "statement": "Let x be a width. (a) If every width y with res x < res y has g : Vy(y, p) → Y with g∘vy(p, x, y, 1) = f and g∘lunar(p, y, a)(b) onto, then f∘lunar(p, x, a)(b) is onto. (b) For a slot s, a land L with O^Λ ≤ L ≤ U^(4)·L ⊔ O^Λ, a stage Y modelling [U^(6)·L, U^(2)·L], f painting 1 modulo U^(6)·L, every vector at unlit chips of s in U^(6)·L, and pulses d playing h > 0 with p^j·L ≤ U^d·L for every width y with Digits(p, j, y) and res x < res y: f∘lunar(p, x, s.a)(s.b) is onto.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "x a width"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vessel/Tide.lean (tide); Rect/Vessel/Inlet.lean (floodArc)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.9",
+      "target:2.11",
+      "target:3.12",
+      "target:3.15",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "api": [
+      {
+       "name": "tide",
+       "role": "criterion",
+       "statement": "(a)"
+      },
+      {
+       "name": "floodArc",
+       "role": "criterion",
+       "statement": "(b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exact_step",
+       "kind": "computation",
+       "statement": "res(x + val ε) − res x = ε, so dim Vy(y, p) − dim Vy(x, p) = B·unit·ε"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "the hot operations",
+   "targets": [
+    {
+     "id": "4.17",
+     "kind": "construction",
+     "name": "RestrictionSpacesOfStationsPartVI.hull",
+     "statement": "bowtop(s, a) = U^(2)·B_s(a), stern(s, a) = U^(6)·B_s(a), baseboard(s) = U^(8)·plain(s); hull₂(s, p) = theater(baseboard, plain); hull(s, p, a) = theater(stern(s, stow a), bowtop(s, stow a)) for live s, stageY(p, μ_s) otherwise; sail₂, sail are the renders of a pen between hulls; clipHull = sail of 1, clipHull₂ = sail₂ of 1. (a) hull₂ models [baseboard, plain], hull models [stern, bowtop] at stow a (= a for valid a). (b) sail₂ (r sending plain(s) into plain(t)) and sail (r sending B_s(a) into B_t(b)) are plots with pen r. (c) clipHull(s, s) = id, clips compose and are onto, clipHull₂ is a plot with pen 1.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "s live",
+      "t live for (b)",
+      "valid modes, u ≤ t ≤ s for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vessel/Hull.lean (bowtop, stern, baseboard, hull₂, hull); Rect/Vessel/Course.lean (sail₂, sail, clipHull, clipHull₂)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.9",
+      "target:2.11",
+      "target:3.14",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.14"
+     ],
+     "api": [
+      {
+       "name": "model_hull",
+       "role": "law",
+       "statement": "(a)"
+      },
+      {
+       "name": "plot_sail",
+       "role": "law",
+       "statement": "(b)"
+      },
+      {
+       "name": "plot_clipHull",
+       "role": "law",
+       "statement": "(c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "hull_sizes",
+       "kind": "compatibility",
+       "statement": "val(dim hull₂/unit) ≈ 2·bar·μ_s and val(dim hull/unit) ≈ bar·μ_s"
+      },
+      {
+       "name": "degenerate_clip",
+       "kind": "degenerate",
+       "statement": "clipHull(s, s, p, a) = id by uniqueness of paints"
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "construction",
+     "name": "RestrictionSpacesOfStationsPartVI.carry",
+     "statement": "carry(s, p, a, b, A) = sail(s, s, p, a, b, poem(s, A)); upright = carry at vertical(p, M); rowPower(s, p, a, e) = upright at powMat(p, e); upright₂(s, p, M) = sail₂ of nib(M); carry₂(s, p, A) = sail₂ of poem(s, A); Prepaid(s, r): pen(U^(1))·r sends plain(s) into plain(s). (a) Notes r of A sending B_s(a) into B_s(b) make carry a plot with pen r; under Visa(s, a, b, A) with pen poem(s, A). (b) carry(a, a, 1) = id; additivity under Visa for A, A′; carry(a, c, AA′) = carry(b, c, A)∘carry(a, b, A′) under Visa(s, b, c, A), Visa(s, a, b, A′); commutation with clips for t ≤ s; masks keep subobjects. (c) For OK M, nib(M) keeps every berth, upright and upright₂ are plots with pen nib(M), rowPower with pen p^e. (d) carry₂ has the laws of (b) under Visa(s, canon, canon, ·), and carry₂ at vertical(p, M) = upright₂(s, p, M). (e) r sending B_s(a) into B_s(b) is prepaid.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "s live",
+      "a, b, c valid"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vessel/Carry.lean; Rect/Vessel/Curtain.lean (carry_mask); Rect/Mail/Prepaid.lean (Prepaid, prepaid); Rect/Mail/Double.lean (carry₂ and its laws)"
+     },
+     "prerequisites": [
+      "target:2.9",
+      "target:4.17",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.16"
+     ],
+     "api": [
+      {
+       "name": "carry_mul",
+       "role": "law",
+       "statement": "carry(a, c, AA′) = carry(b, c, A) ∘ carry(a, b, A′)"
+      },
+      {
+       "name": "cruise_power",
+       "role": "law",
+       "statement": "rowPower is a plot with pen p^e"
+      },
+      {
+       "name": "carry₂_ver",
+       "role": "law",
+       "statement": "carry₂ at vertical(p, M) = upright₂"
+      }
+     ],
+     "tests": [
+      {
+       "name": "product_order",
+       "kind": "characterisation",
+       "statement": "A′ acts first: pen poem(A)·poem(A′)"
+      },
+      {
+       "name": "power_zero",
+       "kind": "degenerate",
+       "statement": "rowPower(s, p, a, 0) = id"
+      }
+     ]
+    },
+    {
+     "id": "4.19",
+     "kind": "construction",
+     "name": "RestrictionSpacesOfStationsPartVI.launch",
+     "statement": "launch₂(s, p, x) = render of 1 from stage₂(p, x) to hull₂(s, p) over Fl, O^Λ, baseboard, plain; launch(s, p, x) = render of 1 from stageY(p, x) to hull(s, p, canon) over tailstock, stock, stern, bowtop; both under 's live, 0 ≤ x ≤ bar'. (a) For 0 ≤ x ≤ bar both are plots with pen 1, commute with clips (t ≤ s), and intertwine vy₂, vy with upright₂, upright under Pass(x, y, M). (b) For a width x with s.t·log p ≲ x, launch∘lunar(p, x, s.a)(s.b) and launch are onto; launch₂ is onto for wide x. (c) For a width x, red₂(p, zone of ker ev(s, x)) ≤ zone of ker launch₂(s, p, x).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "s live"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vessel/Port.lean (launch₂, launch, plot_launch₂, plot_launch, clip_launch, launch_iy); Rect/Vessel/Wide.lean (launch_arc, launch_full, launch₂_full); Rect/Mail/Light.lean (launch₂_kernel)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.7",
+      "target:2.9",
+      "target:2.11",
+      "target:3.12",
+      "target:3.14",
+      "target:3.15",
+      "target:3.16",
+      "target:4.17",
+      "target:4.18",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.14"
+     ],
+     "api": [
+      {
+       "name": "launch_iy",
+       "role": "law",
+       "statement": "launch(s, p, y)∘vy(p, x, y, M) = upright(s, p, canon, canon, M)∘launch(s, p, x)"
+      },
+      {
+       "name": "launch₂_kernel",
+       "role": "inclusion",
+       "statement": "(c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "off_live_slots",
+       "kind": "degenerate",
+       "statement": "for s not live, both launches are the zero map"
+      }
+     ]
+    },
+    {
+     "id": "4.20",
+     "kind": "construction",
+     "name": "RestrictionSpacesOfStationsPartVI.drain",
+     "statement": "rewind(p, q, a) = twist(a, q) if p = ϖ, else a; winch(q) = ϖ^q with winch(q)·B_s(a) = B_s(rewind(p, q, a)); the winch is safe if baseboard ≤ winch·stern, U^(4)·plain ≤ winch·bowtop ≤ plain; basket(s, p, q, a) = tile(hull₂(s, p), winch(q)·bowtop(s, stow a)); drain = render of pen(winch(q)⁻¹) from sub(hull₂, basket) to hull(s, p, a). With c(p) = res(fare(ϖ, q)·ν_s) at p = ϖ, 0 otherwise: (a) safety for light a; vol(baseboard, winch·bowtop(s, a)) ≈ val(3B/2·res μ_s + dep(s, p, a) − c(p)); (b) rollIm(hull₂, B) ≤ basket; basket marks winch·bowtop(s, a), dim basket/unit = 3B/2·res μ_s + dep − c(p); basket at unwind(p, q, canon) = rollIm(hull₂, B/2); (c) drain is a plot with pen winch(q)⁻¹, onto, kernel rollIm(basket, B); (d) the six Mounts of the tray page.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "s live",
+      "Seat q",
+      "a, b valid as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vessel/Hoist.lean (rewind, winch, Hoist); Rect/Vessel/Basket.lean (basket, drain); Rect/Vessel/Lift.lean; Rect/Mail/Double.lean (carry_drain)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "target:2.11",
+      "target:4.17",
+      "target:4.18",
+      "target:4.19",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.16"
+     ],
+     "api": [
+      {
+       "name": "basket_dim",
+       "role": "evaluation",
+       "statement": "dim basket/unit = 3B/2·res μ_s + dep − c(p)"
+      },
+      {
+       "name": "drain_ker",
+       "role": "evaluation",
+       "statement": "ker drain = rollIm(basket, B)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unwound_tray",
+       "kind": "compatibility",
+       "statement": "at unwind(p, q, canon), dep − c(p) = 0 and dim basket = (2B − B/2)·unit·res μ_s = dim rollIm(hull₂, B/2)"
+      },
+      {
+       "name": "pour_loses_a_bar",
+       "kind": "compatibility",
+       "statement": "3B/2 − B/2 = B: dim hull(s, p, canon) = B·unit·res μ_s by rank–nullity of the pour"
+      }
+     ]
+    },
+    {
+     "id": "4.21",
+     "kind": "construction",
+     "name": "RestrictionSpacesOfStationsPartVI.radar",
+     "statement": "radar(s, p, a) = x ↦ sail(s, s, p, a, a, bow(s.a, x)). (a) The family b ↦ (y ↦ sail(s, s, p, a, a, bow(b, y))) is a Rainbow on hull(s, p, a) over [stern(s, a), bowtop(s, a)] with κ = bar·s.t from s.a to s.b; radar is a radial view on [s.a, s.b] with rank slice(radar, x, y) = B·unit·res muOn(x, y) on cells. (b) radar commutes with clips (t ≤ s) and with carry(s, p, a, b, A) under Visa(s, a, b, A).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "s live",
+      "a valid",
+      "b valid for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vessel/Radar.lean (rotor, radar, rotor_rainbow, radar_on, radar_rank, clipHull_radar, radar_carry)"
+     },
+     "prerequisites": [
+      "target:2.9",
+      "target:3.13",
+      "target:4.17",
+      "target:4.18",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStations §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.16"
+     ],
+     "api": [
+      {
+       "name": "radar_rank",
+       "role": "evaluation",
+       "statement": "rank slice(radar, x, y) = B·unit·res muOn(x, y)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "whole_band",
+       "kind": "compatibility",
+       "statement": "muOn(s.a, s.b) = μ_s and the slice over the band has rank dim hull"
+      },
+      {
+       "name": "density_agrees",
+       "kind": "compatibility",
+       "statement": "val(rank slice/unit) ≈ bar·s.t·log(y/x) = κ·log(y/x)"
+      }
+     ]
+    },
+    {
+     "id": "4.22",
+     "kind": "construction",
+     "name": "RestrictionSpacesOfStationsPartVI.shine",
+     "statement": "For Pairing(s, t, p, k): rimLens = U^(2)·joint(s, t), ovalLens = U^(2)·freejoint(s, t), keelLens = U^(6)·joint(s, t); glass = theater(rimLens, ovalLens), deckPair = theater(keelLens, rimLens); refract renders a pen between glasses; sightLo renders polaris(s, t) from hull(s, p, canon) to glass; sightHi is minus the render of polaris(t, s) from hull(t, p, canon); shrinkGlass = refract of 1; duet a pen that is a note of M at s and of N at t keeping O^Λ; shine = refract of duet. (a) glass models [rimLens, ovalLens] with dim = unit·res(s.t·ν_t·log p). (b) sightLo, sightHi are onto with kernels marking U^(2)·slit(s, t), U^(2)·slit(t, s). (c) shrinkGlass commutes the sights with clips. (d) For OkLocal Coherent M, N with M_(v, σ) = N_(v, asHigh(v, k, σ)) a duet exists and shine intertwines the sights with carries. (e) sightLo∘draw_s = sightHi∘draw_t, draw_s is onto and ker sightHi ≤ draw_t(ker draw_s).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "Pairing(s, t, p, k)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Lens/Glass.lean; Rect/Lens/Sight.lean; Rect/Lens/Shrink.lean; Rect/Lens/Joint.lean; Rect/Lens/Shine.lean"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.9",
+      "target:2.11",
+      "target:4.17",
+      "target:4.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIV §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartV §4.17",
+      "roadmap:RestrictionSpacesOfStationsPartV §4.18",
+      "roadmap:RestrictionSpacesOfStationsPartV §4.19"
+     ],
+     "api": [
+      {
+       "name": "glass_dim",
+       "role": "evaluation",
+       "statement": "dim glass = unit·res(s.t·ν_t·log p)"
+      },
+      {
+       "name": "sights_square",
+       "role": "law",
+       "statement": "(e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "node_length",
+       "kind": "computation",
+       "statement": "k = 1, p = 2, s.a = 1, s.b = 2, s.t = t.t = 1: dim glass = unit·res((log 2)/4)"
+      }
+     ]
+    },
+    {
+     "id": "4.23",
+     "kind": "construction",
+     "name": "RestrictionSpacesOfStationsPartVI.stencil",
+     "statement": "stencil(z) is the printing with z's vx, vy, vy₂, ev, br, resX, rad and Y = obj hull, ey = launch, resY = clipHull, radY = radar, permit = permits (reading Visa), fly = carry, cost = unit·dep, Y₂ = obj hull₂, ey₂ = launch₂, ver₂ = upright₂, res₂ = clipHull₂, tray = basket, pour = drain, Lens = obj glass, lo = sightLo, hi = sightHi, focus = shrinkGlass, beam = shine, cut = snip, arc = lunar. press(z) = hoist(z, stencil(z)); Flies(s, p, a, b, A) iff Visa(s, a, b, A); brY, verY, changeY, powY are carry at atPrime(p, ·), upright, carry of 1, rowPower.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Install/Casting.lean (stencil, press)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.15",
+      "target:4.17",
+      "target:4.18",
+      "target:4.19",
+      "target:4.20",
+      "target:4.21",
+      "target:4.22",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.16"
+     ],
+     "api": [
+      {
+       "name": "press_flies",
+       "role": "characterisation",
+       "statement": "Flies of press(z) is Visa"
+      }
+     ],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "the pages hold",
+   "targets": [
+    {
+     "id": "5.24",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.free_hull",
+     "statement": "(a) obj hull₂(s, p) is a free bar of length 2B and mass unit·res μ_s; obj hull(s, p, a) of length B and the same mass, for every mode a. (b) For valid a, b with Visa(s, a, b, 1): range carry(s, p, a, b, 1) marks bowtop(s, a), with dimension/unit = B·res μ_s − (dep(s, p, b) − dep(s, p, a)). (c) For valid a, G-moderate h, e ∈ ℕˢ: h·s.b ≲ fare(p, e) − s.t·log p·flag(a) gives range rowPower(s, p, a, e) ≤ rollIm(hull, res h); fare(p, e) + s.t·log p·flag(a) ≲ h·s.a gives the reverse. (d) range rowPower = ⊤ when fare(p, e) ≈ 0; rowPower(e + f) = rowPower(e)∘rowPower(f); fare(p, e) ≲ fare(p, f) gives range rowPower(f) ≤ range rowPower(e).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "s live"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vessel/Hold.lean; Rect/Vessel/Wake.lean; Rect/Lens/Spark.lean"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "target:3.12",
+      "target:4.17",
+      "target:4.18",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [
+      {
+       "name": "free_hull₂",
+       "role": "law",
+       "statement": "(a) for the double hull"
+      },
+      {
+       "name": "range_change",
+       "role": "evaluation",
+       "statement": "(b)"
+      },
+      {
+       "name": "power_le_roll",
+       "role": "inequality",
+       "statement": "(c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_change",
+       "kind": "degenerate",
+       "statement": "a = b: range ⊤ of dimension B·res μ_s"
+      },
+      {
+       "name": "power_zero_range",
+       "kind": "degenerate",
+       "statement": "fare(p, 0) = 0 and rowPower(·, 0) = id"
+      },
+      {
+       "name": "mass_vs_volume",
+       "kind": "compatibility",
+       "statement": "val(B·res μ_s) ≈ bar·μ_s = vol(stern, bowtop)"
+      }
+     ]
+    },
+    {
+     "id": "5.25",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.flights_heat",
+     "statement": "FlightPage(press z) and HotPage(press z) hold, clause by clause from the visa laws (flight) and from 5.24(a), 4.17(c), 4.19(a), 4.21(a)–(b), 4.19(b), 4.18(b), 4.17, 3.14, 5.24(c), the depth laws and 5.24(b) (hot clauses (1)–(23)).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Install/Flight.lean (flights, heat)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.14",
+      "target:4.17",
+      "target:4.18",
+      "target:4.19",
+      "target:4.21",
+      "target:4.23",
+      "target:5.24",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.26",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.trays",
+     "statement": "TrayPage(press z) holds: (1) 5.24(a); (2) launch₂ onto (4.19(b)) with kernel zone red₂(p, zone ker ev(s, x)) by 4.19(c) and equal dimensions 2B·unit·(res x − res μ_s); (3)–(7) 4.20(b)–(c); (8), (11)–(14) 4.20(d); (9), (10) 4.19(a).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Install/Trays.lean (trays); Rect/Mail/Light.lean (launch₂_kernel)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.19",
+      "target:4.20",
+      "target:4.23",
+      "target:5.24",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kernel_dimensions_agree",
+       "kind": "compatibility",
+       "statement": "2B·unit·(res x − res μ_s) = dim V₂(x, p) − dim hull₂ for wide x"
+      }
+     ]
+    },
+    {
+     "id": "5.27",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.digits",
+     "statement": "levelSlot(s, p, x, j, t) = launch⁻¹(range rowPower(s, p, canon, j) ⊔ rollIm(hull(s, p, canon), t)); levelArc(s, p, x, y, t) = (lunar(p, y, s.a)(s.b)∘snip(p, x, y))⁻¹(rollIm(Vy(y, p), t)). (a) levelArc marks bow(s.a, s.b)^*(raise(grid(j, d, O^Λ))) under Digits(p, j, y), d playing t; levelSlot marks U^(2)·grid(j, d, plain(s)) for s live, and levelArc ≤ levelSlot. (b) They are equal at res h when y + h·s.b ≲ s.t·log p. (c) levelArc ≤ launch⁻¹(rollIm(hull, res h)) when s.t·log p + h·s.b ≲ y. (d) DigitPage(press z) holds.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "0 ≤ x ≤ bar",
+      "s live, Digits(p, j, y) or 0 ≤ y ≤ bar, G-moderate h as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Vessel/WakeDigit.lean (levelSlot, levelArc, marks_levelArc, marks_levelSlot, level_le, level_eq, level_slot); Rect/Install/Digits.lean (digits)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:2.9",
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "target:4.17",
+      "target:4.19",
+      "target:4.23",
+      "target:5.24",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.15"
+     ],
+     "api": [
+      {
+       "name": "level_eq",
+       "role": "equality",
+       "statement": "(b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "nonpositive_time",
+       "kind": "degenerate",
+       "statement": "for res h ≤ 0 both levels are ⊤"
+      }
+     ]
+    },
+    {
+     "id": "5.28",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.masks_air_edges",
+     "statement": "With Ψ(x, y) the image under launch₂ × launch₂ of the hull of red₂(p, MM(s, x, y, A)): (a) under Visa(s, a, b, atPrime(p, A)) the pours of the preimage of Ψ lie in the graph of carry(s, p, a, b, atPrime(p, A)), and under Visa(s, canon, canon, atPrime(p, A)) Ψ lies in the graph of carry₂; (b) for a plus slot s, p in the menu, x = s.t·log p, 0 ≤ y ≤ x, 0 ≤ h ≤ bar, res(y + h·s.b) < res x: onMiddle(p, ker ev(s, x)) ≤ levelArc(s, p, x, y, res h); (c) MaskPage(press z), AirPage(carry₂) and EdgePage(press z).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "s live (a plus slot in (b))",
+      "Seat q",
+      "a, b valid",
+      "x, y widths",
+      "CheapB A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Mail/Spill.lean (spill_graph, spill_graph₂); Rect/Mail/Light.lean (aux); Rect/Install/Masks.lean (masks, air, wind, edges)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.9",
+      "target:3.15",
+      "target:4.18",
+      "target:4.19",
+      "target:4.20",
+      "target:4.23",
+      "target:5.27",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.20",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.15",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.29",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.lenses",
+     "statement": "LensPage(press z) holds, clause by clause: (1)–(3) 4.22(a)–(b); (4) launches factor through deckPair and 4.22(e); (5) 3.16(b) on the joint lattice and 3.12(e); (6), (7), (10) pulses playing res h₊, res h₋, res h_w against the marks of ker sightLo; (8), (9) the marks of ker sightHi and of powers; (11) 4.22(c); (12) 4.22(d).",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Lens/Kernel.lean; Rect/Lens/Rendezvous.lean (sights_launch, sights_fill); Rect/Install/Polish.lean (lenses)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "target:2.11",
+      "target:3.12",
+      "target:3.16",
+      "target:4.17",
+      "target:4.22",
+      "target:4.23",
+      "target:5.24",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.15",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartV §4.17",
+      "roadmap:RestrictionSpacesOfStationsPartV §4.19"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.30",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.gauges",
+     "statement": "trueGlass(s, p, f, ℓ, e) = sail(s, s, p, sep, sep, trim(s, p, f, ℓ, e)) on obj hull(s, p, sep); fishtail(s, p, q) = ker clipHull(s, notch(s, q), p, sep) = tailY. (a) trueGlass is bijective with inverse the sail of trim(−e), and fixes subobjects marking lands ≥ stern(s, sep) kept by the trim, among them range carry(s, p, canon, sep, 1) and every fishtail. (b) For tensor units f(j), A, A′ ∈ intSquare with HasOrder(A, A′, ℓ, e, h): upright(fromInt A)∘trueGlass∘carry(atPrime(p, spin(f, ℓ, e)))∘upright(fromInt A′) maps fishtail(s, p, q) into fishtail(s, p, q + h). (c) Gauges(press z) holds with trueGlass.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z) (the filed form takes Fair(z), which gives Fair⁰(z))",
+      "p in the menu",
+      "s live",
+      "J internal of the lowest universe",
+      "f : J → (Gal → k), ℓ : Λ → J, e : Λ → ℤˢ internal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Compass/True.lean (trueGlass); Rect/Compass/Sword.lean (fishtail); Rect/Install/Polish.lean (gauges)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:2.9",
+      "target:4.17",
+      "target:4.18",
+      "target:4.23",
+      "target:5.24",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.17",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.18",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §4.20",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "api": [
+      {
+       "name": "trueGlass_inv",
+       "role": "law",
+       "statement": "the inverse is the sail of trim(−e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_twist",
+       "kind": "degenerate",
+       "statement": "e = 0: trueGlass = clipHull(s, s, p, sep) = id"
+      }
+     ]
+    },
+    {
+     "id": "5.31",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.regatta",
+     "statement": "Regatta holds: for every boat z with Fair(z), stencil(z) gives Pages(press z), Gauges(press z) and AirPage of the air carry₂ of press(z).",
+     "hypotheses": [
+      "PrismAPI (class argument)",
+      "z a boat with Fair(z)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Install/Bind.lean (fitted, regatta)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:4.23",
+      "target:5.25",
+      "target:5.26",
+      "target:5.27",
+      "target:5.28",
+      "target:5.29",
+      "target:5.30",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19"
+     ],
+     "api": [
+      {
+       "name": "fitted",
+       "role": "assembly",
+       "statement": "Pages(press z)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "5.31b",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.regatta0",
+     "statement": "Regatta⁰ holds by the same printing: for every boat z with Fair⁰(z), Pages(press z), Gauges(press z) and AirPage(carry₂).",
+     "hypotheses": [
+      "PrismAPI (class argument)",
+      "z a boat with Fair⁰(z)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Rect/Install/Bind.lean (fitted, regatta; the routes use no clause of PlusPage, so the form under Fair⁰ is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.2d",
+      "target:1.4b",
+      "target:5.31"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.31c",
+     "kind": "theorem",
+     "name": "RestrictionSpacesOfStationsPartVI.regatta_outright",
+     "statement": "PrismAPI holds (PressureLawsAndTaggedPacketsPartIII §3.8) and is a proposition, so for every boat z with Fair⁰(z) (in particular Fair(z)), formed with that instance, Pages(press z), Gauges(press z) and AirPage(carry₂) hold.",
+     "hypotheses": [
+      "z a boat with Fair⁰(z)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Spindle/Prism.lean (prismAPI) with Rect/Install/Bind.lean (regatta)"
+     },
+     "prerequisites": [
+      "target:5.31b",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§4.9",
+    "§4.11"
+   ],
+   "what": "internal types, transfer and ★, internal maps and predicates, hyper arithmetic, legality and closure rules"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6"
+   ],
+   "what": "≤ₐ and =ₐ at a scale; scales, moderate and tiny; R_G with val and res"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§1.1",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§3.9",
+    "§3.12",
+    "§3.13",
+    "§3.14"
+   ],
+   "what": "precisions, length categories, pins, zones, detection, rank–nullity, the modular law, leakage, objects, subobjects, maps, onto maps, automorphisms, quotients"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.6",
+    "§1.7",
+    "§2.8",
+    "§2.9",
+    "§3.11",
+    "§5.17",
+    "§5.18"
+   ],
+   "what": "slots and station parameters, rolls and roll images, free bars, Nakayama and the criteria, projectors and radial views, reduction data and red₂"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§1.6",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§3.15",
+    "§3.16",
+    "§4.17",
+    "§4.18",
+    "§5.19",
+    "§5.20"
+   ],
+   "what": "widths, matrices, sheets and sections, modes, printings and plates, the nine pages, tails, the gauge law, plus slots, airs and the air page, drips"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§1.3",
+    "§1.5"
+   ],
+   "what": "section maps under the section page; evaluation above the critical width"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIV",
+   "sections": [
+    "§2.7",
+    "§5.19"
+   ],
+   "what": "the Chinese remainder selector of a forking pair; one realisation at two shifts"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§3.10",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§3.15",
+    "§3.16",
+    "§4.17",
+    "§4.18",
+    "§4.19",
+    "§4.20"
+   ],
+   "what": "chips, lands, fog, integrals, pulses, volumes, pens, winds, walls, bows, berths, debts and depths, exchanges, grids, notes and visas, joint lattices, polaris, pairing bounds, trim"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.7",
+    "§3.8"
+   ],
+   "what": "the class PrismAPI and its proof"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "the fairness hypothesis 1.2 and the headline 5.31"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "what": "the fairness hypothesis 1.2"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "what": "boats, Fair and Regatta (1.1, 1.2, 1.4) and the headline 5.31"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIV",
+   "what": "the fairness hypothesis 1.2"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "what": "1.1, 1.2 with fields (1)–(20), 1.3, 1.4 and 5.31: it proves Fair for the boats of coloured printings and applies the headline"
+  },
+  {
+   "roadmap": "RankAndOrderOfVanishing",
+   "what": "through InterpolationAtRetainedPlaces: the arithmetic joint statement behind the upper bound"
+  },
+  {
+   "roadmap": "ZerosOfEllipticLFunctions",
+   "what": "through InterpolationAtRetainedPlaces"
+  },
+  {
+   "roadmap": "TateShafarevichFiniteness",
+   "what": "through InterpolationAtRetainedPlaces"
+  }
+ ],
+ "gaps": []
+}
