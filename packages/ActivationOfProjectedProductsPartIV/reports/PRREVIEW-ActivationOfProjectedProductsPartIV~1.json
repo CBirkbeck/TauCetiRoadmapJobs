@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProductsPartIV~1",
+  "head": "3b3c6390a087ea12904082933b6ce8d706da702e",
+  "pr": 9036,
+  "folder": "ActivationOfProjectedProductsPartIV",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 sections (1.1, 1.2, 1.3, 1.19, 1.20, 2.4, 2.6, 2.7, 2.8, 3.9, 3.11, 3.12, 4.15, 4.16, 4.18) checked against OAI26lib at 25d68c0 (27 files) and 11 OAI26TSF locators (pp. 203-212, 222); all match. Adversarial table with computed values for the sample and the four headlines; routes of 2.8(c), 3.12(c)-(d), 3.13(d), 4.16(a), 4.17(f), 4.18 recomputed. 80 supplier citations resolved at the open heads, all state what is used. Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry only; one-tactic probe fails (not padding). Filed text: 17 sections, no departures. Scope: in scope by maintainers' decision 1 (OpenAI collection). Corrections: description calls the radar unconditional; README calls Part I planned though it has an open pull request.",
+  "text": "e91073b80202db52",
+  "supplier_gaps": "add"
+ }
+}
