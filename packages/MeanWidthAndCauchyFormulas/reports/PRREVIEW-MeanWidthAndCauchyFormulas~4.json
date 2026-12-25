@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MeanWidthAndCauchyFormulas~4",
+  "head": "f8019b28c270c5e06f3297e643571ef5f7cad96d",
+  "pr": 7719,
+  "folder": "MeanWidthAndCauchyFormulas",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 48 changed lines since c3f1592. Checked the added section 3.4 (statement, route, four Checks, Lean signature) in dimensions 0-3 with Gaussian, point-mass and two-point measures; opened 9 library declarations at the pins; one-tactic probe and the Gaussian library case elaborated in scratch; duplication search over main and open heads; dependency check 0 problems, section check 0 findings, signs 0 problems, Suggested.lean elaborates with sorry warnings only. Same head as the previous review; no finding; 3 small corrections (one on untouched text) and 3 format notes restated.",
+  "text": "38addd2039dbf863",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f8019b28c270c5e06f3297e643571ef5f7cad96d",
+   "head": "ad5954df7b13f23e8d93fe0d343c3e134722c4fb",
+   "findings": 2,
+   "lines": 21,
+   "folders": [
+    "MeanWidthAndCauchyFormulas"
+   ],
+   "corrections": true
+  }
+ }
+}
