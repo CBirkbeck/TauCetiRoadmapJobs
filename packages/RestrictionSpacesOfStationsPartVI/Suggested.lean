@@ -6,11 +6,13 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 /-!
 # Restriction spaces of stations, part VI: target signatures
 
-The roadmap is `README.md` in this folder; this file is not the roadmap. It states, against the
-pinned Mathlib and Tau Ceti, the headline theorems of the roadmap that are statable there.
+The roadmap is `README.md` in this folder; this file is not the roadmap. It states the roadmap's
+headline theorems against the pinned Mathlib and Tau Ceti where they are statable there, and none
+of them is (below).
 
-Stated here: the two facts of linear algebra of README 3.12, in their module forms 3.12(f) and
-3.12(g). In a length category (3.12(d), (e)) they drive the tide argument (3.16(a)) and the fifth
+Stated here instead: the two facts of linear algebra of README 3.12, in their module forms 3.12(f)
+and 3.12(g), the only targets of the roadmap that the pins can state. They are not headline
+theorems: in a length category (3.12(d), (e)) they drive the tide argument (3.16(a)) and the fifth
 clause of the lens page (5.29).
 
 Not statable at the pins, and so not stated:
