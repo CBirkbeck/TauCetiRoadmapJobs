@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SwitchActivationAndDetectionPartV"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Proposition 26.3 'Switches on one slot' with (26.1)–(26.2) (p. 564); Lemma 26.6 'From half to full offset' (p. 567); Definition 26.7 'Floor on the coarse packet' with the remark after it (p. 569); Lemma 26.8 'Varying the centers' (p. 569), with its proof (pp. 570–572); Lemma 26.9 'Degree before charging' (p. 572), with its proof (pp. 572–576) and (26.8) (p. 574); §26.6 'The degree bound on branches fixing the ground field' (p. 575); §26.7 'Expanding the same path at two centers' (pp. 576–577), with (26.10) (p. 577)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T17:43:57Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 563, 567, 569, 570, 571, 572, 577). M2 of the filing; comparisons only. The filing's 'l.' numbers are lines of the TeX source and are not locators."
+cited_for = ["1.1", "1.2", "2.3", "3.4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: ShaFiniteness/Activation/{Ledge, LedgeSize, Pad, Railing, Path, Endgame, Display, Mount, Primed}.lean (1.1); {Compile, Exhibit, Launch, Canonical, FinishCost}.lean (1.2); {Recenter, Transit, Splice, Beacon, Shift, Follow}.lean (2.3); Proof.lean (3.4); the same 21 files under ShaAV/SF/Activation (abelian forms); located, not restated: ShaFiniteness/{Scale, Slots, Gauge/Tilt, Arch/Params, Arch/Interface}.lean, ShaFiniteness/Activation/{Primer, Pulse, Quiet, Interface, Bandwidth, Voucher, Budget, Eligible}.lean, ShaAV/SF/{Arch/Params, Arch/Interface, Activation/Primer, Activation/Interface, Activation/Voucher}.lean; users: ShaFiniteness.lean, ShaFiniteness/Assembly/Win.lean, ShaAV/SF/Assembly/Win.lean, ShaAV/SF.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Activation/Proof.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Activation/Proof.lean"
+fetched_at = "2026-12-26T17:43:58Z"
+sha256 = "9d27d5bd21bd1fcb20edb4c6a4d6ce609b86a462a44bb55627a68e6bd1a06b05"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaFiniteness/Activation/Proof.lean; the other files named were read at the same commit. Read as text; cited by file and declaration name, never by line."
+cited_for = ["1.1", "1.2", "2.3", "3.4"]
