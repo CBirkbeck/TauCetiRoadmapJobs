@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MultivariateResultantsAndDiscriminants~6",
+  "head": "8ac4a1132cc16ca9dc4901605259d54a65decf36",
+  "pr": 7190,
+  "folder": "MultivariateResultantsAndDiscriminants",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Scope: mainstream mathematics. Two P2 findings, both false sentences on the permutation rule of 3.4 (docstring of resultant_perm; e and its inverse exchanged in the proof route); every stated theorem recomputed holds, including the new 3.7 and the rewritten route of 3.1. Seeded sample of 15 targets checked against Buse-Jouanolou (arXiv v1), Buse-Dedieu, Buse-Mourrain, Buse (HAL) and D'Andrea: 52 locators; Jouanolou 1991 (paywalled) and Demazure 2012 (no readable copy) not verifiable. 38 library declarations opened at the pins; 14 cross-roadmap citations resolved; suppliers GroebnerEliminationAndBezout 6.3 and ZeroDimensionalIdeals 2.1, 2.3 state what is used. Automatic checks all pass; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 47 sorry warnings only; one-tactic probe closes none. Previous review's format note (n = 0 in step 3 of 2.1) not repaired, carried as N01. Overlap: Resultants (open) 4.7 restates 3.7, raised as a small correction and for the human reviewers.",
+  "text": "630c03a57d17ae34",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "For the human reviewers (unnumbered): on this roadmap's side the question of which roadmap keeps the statement is settled by H04.",
+    "where": "Resultants §4.7 should cite MultivariateResultantsAndDiscriminants §3.7 for the kernel over every ring",
+    "raised": "PRREVIEW-MultivariateResultantsAndDiscriminants~6"
+   }
+  ]
+ }
+}
