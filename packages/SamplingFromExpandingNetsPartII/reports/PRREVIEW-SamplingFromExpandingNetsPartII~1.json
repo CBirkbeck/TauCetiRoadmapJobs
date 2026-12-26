@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SamplingFromExpandingNetsPartII~1",
+  "head": "f33b41bd14f8805aa323dd0820e7bfc80d0f4205",
+  "pr": 9109,
+  "folder": "SamplingFromExpandingNetsPartII",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 sections (1.1, 1.2, 1.4, 1.5, 2.7-2.11, 3.14-3.17, 4.18, 4.19) and 2.12, 3.13 checked against 39 SAM files of OAI26lib fetched at commit 25d68c0 and against 12 OAI26TSF locators (pp. 294-313). Adversarial table with computed values for 17 statements. All 149 Needs citations resolve to the six suppliers' accepted board designs (none is on main or in an open pull request). Dependency check 0 problems; section check 0 findings, also 0 UNRESOLVED on a test copy with the supplier designs; Suggested.lean elaborates with no output (no declarations). Filed text: 19 sections, no departure. One P2: 3.13(a) omits testability of the stops that cool_zero/cool_add/cool_one and HyperfiniteLengthCategoriesPartII 4.11(e) require.",
+  "text": "a35854c7200fc7a3",
+  "supplier_gaps": "add"
+ }
+}
