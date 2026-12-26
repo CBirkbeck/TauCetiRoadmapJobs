@@ -70,7 +70,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "Fr/Shade.lean (Shade, Dye, Clears, recast, exists_recast, exists_recast2, Pass, pass_iff, pass_mul, shade, shade_iff)"
+      "where": "Fr/Shade.lean (Shade, Dye, Clears, recast, exists_recast, exists_recast₂, Pass, pass_iff, pass_mul, shade, shade_iff)"
      },
      "prerequisites": [
       "target:1.1",
@@ -757,6 +757,7 @@
       "roadmap:PressureLawsAndTaggedPackets §1.4",
       "roadmap:PressureLawsAndTaggedPackets §1.5",
       "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §3.7",
       "roadmap:PressureLawsAndTaggedPacketsPartXI §1.1",
       "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
       "roadmap:RestrictionSpacesOfStationsPartIV §1.4",
@@ -907,6 +908,7 @@
       "roadmap:PressureLawsAndTaggedPackets §1.9",
       "roadmap:PressureLawsAndTaggedPackets §2.5",
       "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §3.7",
       "roadmap:RestrictionSpacesOfStationsPartII §1.3",
       "roadmap:RestrictionSpacesOfStationsPartV §1.1",
       "roadmap:RestrictionSpacesOfStationsPartV §1.2",
@@ -936,7 +938,7 @@
      "id": "5.22",
      "kind": "theorem",
      "name": "Mesh.price",
-     "statement": "Scanner of a mesh with panes (k_D, depth(P, h, i)); mesh coupon Coupon(g, P, w, k_D, h, f, r): values a_i at every cell with r <= sum (1/a_i - 1/b_i) a_i. Price: for a setup G with the flow laws and Probing, a desk x, v : F -> C_p, a Z-basis of O_K and h >= 0, a coupon gives Q_x((p,v), 0, t + exact(h, dig_k o f)) <= Q_x((p,v), 0, t) + #(L x B) k_D (h log p (1 + err) + mu) - r for every test t.",
+     "statement": "Scanner of a mesh with panes (k_D, depth(P, h, i)); mesh coupon Coupon(g, P, w, k_D, h, f, r): values rho_i chosen at the cells i, whose endpoints a_i < b_i stay fixed, with r <= sum (1/a_i - 1/b_i) rho_i. Price: for a setup G with the flow laws and Probing, a desk x, v : F -> C_p, a Z-basis of O_K and h >= 0, a coupon gives Q_x((p,v), 0, t + exact(h, dig_k o f)) <= Q_x((p,v), 0, t) + #(L x B) k_D (h log p (1 + err) + mu) - r for every test t.",
      "hypotheses": [
       "G a setup over a number field with the flow laws and Probing",
       "P a prism",
@@ -967,12 +969,12 @@
       {
        "name": "depth sum",
        "kind": "computation",
-       "statement": "p=2, N=10, h=1, mu=0.01: 0.720167 <= 0.752897; p=3, N=5, h=2, mu=0.3: 2.587312 <= 3.037151"
+       "statement": "p=2, N=10, h=1, mu=0.01: 0.720167 <= 0.752897; p=3, N=5, h=2, mu=0.3: depths (9, 11, 13, 17, 20), the last cell ending at 3 exactly, sum 2.562739 <= 3.037151"
       },
       {
        "name": "zero digits",
        "kind": "degenerate",
-       "statement": "k_D = 0 gives r <= 0 and a nonnegative bound"
+       "statement": "k_D = 0 gives every value rho_i <= 0, so r <= 0 and a nonnegative bound; the cell (1, 2) with the value 0 is a coupon with r <= 0, while a value tied to the endpoint 1 would fail"
       }
      ]
     }
@@ -1115,9 +1117,10 @@
    "roadmap": "PressureLawsAndTaggedPacketsPartIV",
    "sections": [
     "§1.1",
+    "§3.7",
     "§4.8"
    ],
-   "what": "consequences of the flow laws; tilings and r_K"
+   "what": "consequences of the flow laws; the rebates, whose route holds the pane and probe data and the coupon bound; tilings and r_K"
   },
   {
    "roadmap": "PressureLawsAndTaggedPacketsPartV",
