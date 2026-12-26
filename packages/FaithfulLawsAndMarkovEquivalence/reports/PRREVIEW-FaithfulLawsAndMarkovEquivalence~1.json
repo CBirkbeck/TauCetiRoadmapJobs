@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FaithfulLawsAndMarkovEquivalence~1",
+  "head": "655e7f219a807313160affd80d5129ece19c781c",
+  "pr": 9361,
+  "folder": "FaithfulLawsAndMarkovEquivalence",
+  "date": "2026-12-26",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (mainstream mathematics). All 15 sampled sections and 4.3 read and computed in the adversarial table; the README's 12 locators could not be checked against the cited texts (none readable from a legal place), three open texts read instead (arXiv:1302.4938, 1104.2808, 1302.4973). Suggested.lean elaborated; three counterexamples and three one-tactic closures elaborated on a scratch copy. Dependency check 0 problems, section check 0 findings, 11 supplier citations resolved on main, no change outside the folder. Automatic checks: the sorry-bodied definition is R01, letI and linter warnings are a format note; none set aside.",
+  "text": "344f8b34dee09109",
+  "supplier_gaps": "add"
+ }
+}
