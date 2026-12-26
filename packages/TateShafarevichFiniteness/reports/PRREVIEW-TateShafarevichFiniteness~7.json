@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TateShafarevichFiniteness~7",
+  "head": "a0e45218448caa416f752735a072939aea86f1e2",
+  "pr": 9248,
+  "folder": "TateShafarevichFiniteness",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 46 changed lines since bd054d8. Same head as the previous review; its 3 small corrections and 3 format notes stand unrepaired and are written again. Sections 2.5 and 3.6 re-read against OAI26lib at openai/math 25d68c0: all 54 named files exist, 17 reopened at their declarations plus 3 further files that settle the two items previously not verifiable (Site weights; Hermite in the abelian descent). Mathlib and Tau Ceti names opened at the pins; 4 supplier citations resolved on main. Automatic checks all passed; dependency check 0 problems, section check 0 findings, signs 0 problems; Suggested.lean elaborates with only 4 sorry warnings. 11 fingerprint changes editorial, confirmed. Seeded sample: 2.5 and 3.6 in the change, checked; the other sampled sections are untouched and unaffected.",
+  "text": "004dba57240c1914",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a0e45218448caa416f752735a072939aea86f1e2",
+   "head": "1cffb36db2722d65116345ff8d45e7fe7c569e63",
+   "findings": 3,
+   "lines": 85,
+   "folders": [
+    "TateShafarevichFiniteness"
+   ],
+   "corrections": true
+  }
+ }
+}
