@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~37",
+  "head": "a2a5ef8ca3680911a17cd0f3a66c14a7cb5ab9f9",
+  "pr": 9115,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 45 changed lines since f810aee. Checked: the three added targets of Layer RG2.4 (cell-product-support, translation-length-absolute-roots, iwasawa-iwahori), statements and proofs recomputed on SL_2, GL_2, PGL_2, ramified SU_3, a ramified restriction of scalars, tori; the one cross-roadmap citation (ReductiveGroups Layer 7) resolved on main and found not to state what is used (R01); no seeded-sample target falls in the changed passages; automatic checks all passed, dependency and section checks rerun clean, Suggested.lean elaborates with 11 sorry warnings and no error; fingerprint kinds (3 strengthened) right; title and description agree with the head; no filed text.",
+  "text": "ccb0f7c11386f350",
+  "supplier_gaps": "add"
+ }
+}
