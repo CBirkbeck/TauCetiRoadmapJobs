@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CategoricalOperatorAlgebras~29",
+  "head": "48ba5df7a1ee86cc22953358161a2065d761ccfc",
+  "pr": 6785,
+  "folder": "CategoricalOperatorAlgebras",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 375 changed lines since a69dec2; prior findings, added source locators and formulas, supplier citations, fingerprints, adversarial examples, automatic checks and independent Lean elaboration checked. Seeded sample names no targets. Native braiding-unitarity signature elaborates; two findings. Original DR text not independently verified; closest-list open scopes compared.",
+  "text": "7f20bb39c0731a96",
+  "supplier_gaps": "add"
+ }
+}
