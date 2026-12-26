@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InterpolationAtRetainedPlacesPartII~1",
+  "head": "cbf21e62390c8bc6dcbb4e208fd3c01ac8dd8b4e",
+  "pr": 9347,
+  "folder": "InterpolationAtRetainedPlacesPartII",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 sections (1.3, 1.5, 1.7, 1.8, 1.9, 2.11, 2.14, 3.16, 3.17, 3.18, 3.19, 4.20, 5.29, 5.31, 5.36) checked against 24 OAI26lib files at commit 25d68c0, all agreeing; 11 manuscript locators of 5.35 and the References checked. Adversarial table of 25 rows with computed values. Automatic checks all passed; dependency check (0 problems) and section check (0 findings) rerun; Suggested.lean elaborates with sorry as its only warning; one-tactic probe fails; #check of the 6 declarations matches the README. 233 supplier citations resolved: 199 to existing headings, 34 to SimultaneousArithmeticRealization, which has no text, no open pull request and no merge-order line (R01, P1, re-raising F01 of the first red-team round, which its repair marked not actionable in this package). Filed text: 36 units compared, no departure. Scope: in scope by maintainers' decision 1.",
+  "text": "7af3533ff4849f62",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "The 34 citations of SimultaneousArithmeticRealization, on which every layer rests, point to a roadmap that is not on main, not in an open pull request and not in the merge order",
+    "where": "the board: SimultaneousArithmeticRealization's accepted design, its merge-order line before this roadmap, its pull request",
+    "raised": "PRREVIEW-InterpolationAtRetainedPlacesPartII~1"
+   }
+  ]
+ }
+}
