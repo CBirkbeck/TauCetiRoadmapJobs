@@ -1,0 +1,76 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ModularFunctorsAndAnomalyReconstruction"
+
+[[source]]
+id = "AU"
+authors = "Jorgen Ellegaard Andersen, Kenji Ueno"
+title = "Modular functors are determined by their genus zero data"
+year = 2006
+arxiv = "math/0611087v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/0611087v1"
+fetched_from = "https://arxiv.org/pdf/math/0611087v1"
+fetched_at = "2026-12-26T10:00:53Z"
+sha256 = "601658caeaf02e7c9dbd02a88a06ab44827ade61deeb4ed1bc565b43b39bcb97"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["review"]
+
+[[source]]
+id = "AP"
+authors = "Jørgen Ellegaard Andersen, William Petersen"
+title = "Construction of Modular Functors from Modular Tensor Categories"
+year = 2016
+arxiv = "1602.04907v2"
+locator_scheme = "theorem"
+locator = "Theorem 5.3.1"
+url = "https://arxiv.org/abs/1602.04907v2"
+fetched_from = "https://arxiv.org/pdf/1602.04907v2"
+fetched_at = "2026-12-26T10:01:02Z"
+sha256 = "4fdff255767c77cf3a5c16d08be0ded1e7582e2473502022611b80e8cc6aa651"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v2"
+cited_for = ["review"]
+
+[[source]]
+id = "BK"
+authors = "Bojko Bakalov, Alexander Kirillov"
+title = "On the Lego-Teichmuller game"
+year = 1998
+arxiv = "math/9809057v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.24"
+url = "https://arxiv.org/abs/math/9809057v1"
+fetched_from = "https://arxiv.org/pdf/math/9809057v1"
+fetched_at = "2026-12-26T10:01:10Z"
+sha256 = "a5e512e057d420a3295982d7f4e3d342c9da43112e67fd21162d97f79b3eec9d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["review"]
+
+[[source]]
+id = "GM"
+authors = "Patrick M. Gilmer, Gregor Masbaum"
+title = "Maslov index, Lagrangians, Mapping Class Groups and TQFT"
+year = 2009
+venue = "Forum Math. 25 (2013), no. 5, 1067-1106"
+doi = "10.1515/FORM.2011.143"
+arxiv = "0912.4706v3"
+locator_scheme = "theorem"
+locator = "equation (1)"
+url = "https://arxiv.org/abs/0912.4706v3"
+fetched_from = "https://arxiv.org/pdf/0912.4706v3"
+fetched_at = "2026-12-26T10:01:20Z"
+sha256 = "6c1c3f3c89e8f45ced89798aeb5143b09c9bda1fdffd3a734e6aa605e3c7189b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v3"
+cited_for = ["review"]
