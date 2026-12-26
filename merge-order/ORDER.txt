@@ -90,6 +90,7 @@ FourierDeligneTransform
 JacobianChallengePartII
 ModularCurvesPartII
 DeligneWeightsAndPurity
+EllipticCurveEnvironments
 RelativeJacobiansAndIntegralCurveModels
 ClassicalAdicEtaleCohomology
 DiamondEtaleCohomology
