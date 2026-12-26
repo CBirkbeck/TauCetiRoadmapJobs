@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompactOperators~9",
+  "head": "478bf9d9a01ae8d92d9447efa2fd5590da0f7253",
+  "pr": 8480,
+  "folder": "CompactOperators",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 872a870. Checked: the previous finding R01 is the deferred D01 (stands: the consuming roadmap of the same pull request still cites CompactOperators §1.8; Tau Ceti Matrix.norm_det_le_prod_mul_prod read at the pin); §1.8 recomputed on one instance (p = 5) and the empty index set; the pull request's text against the head; automatic checks all passed, depcheck 0 problems and section check 0 findings run again; Suggested.lean elaborates with 22 sorry warnings only; nothing changed outside the pull request's four folders.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§1.8 restates a theorem the pinned Tau Ceti already proves, so the addition should be a citation of the library",
+    "where": "ActivationOfProjectedProductsPartIII, in this pull request: cite Tau Ceti `Matrix.norm_det_le_prod_mul_prod`, then remove §1.8",
+    "raised": "PRREVIEW-CompactOperators~7"
+   }
+  ],
+  "text": "69acdccbc44bd06d",
+  "supplier_gaps": "add"
+ }
+}
