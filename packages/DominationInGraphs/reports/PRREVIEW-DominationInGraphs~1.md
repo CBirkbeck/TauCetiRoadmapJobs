@@ -1,71 +1,85 @@
 # Review of DominationInGraphs (pull request #4771 at 69fe91d)
+**Verdict:** needs changes
 
-**Verdict:** accepted
+**Summary.** Changes are needed for one finding, and it is about a citation, not the mathematics: the `*Needs:*` line of 3.3 cites two sections of ApproximationGuarantees in a form that is read as this roadmap's own 1.1 and 1.2. Every statement, Check and worked value was recomputed (all graphs on at most six vertices, and each named example) and the routes of 2.3 and 4.2 were read as proofs; none failed, and `Suggested.lean` elaborates with `sorry` as the only warning. There are four small corrections and one format note, none blocking. Two sources (Bickle; Haynes and Henning) could not be read, so the locators of 3.1 and 4.2 and the reported gap in Bickle's proof are unverified; one fact about prior Lean formalizations is left to the human reviewers.
 
-**Summary.** Accepted: no finding. Every statement was recomputed on its degenerate cases (empty vertex type, one vertex, `K₂`, `P₃`, `K₁,₃`, `C₅`, `C₆`, the double star) and every written-out route was read as a proof, including the claw-free exchange argument and the patched `2n/3` argument for total domination; all hold as stated, and the Lean signatures agree with the README. There are two small corrections and four format notes, none blocking. Two of the five cited texts (Bickle; Haynes and Henning) could not be read through the sources service, so their locators and the README's remark about a missing case in Bickle's proof are unverified and are left to the human reviewers, together with the prior Lean formalisations the README credits.
+## R01 (P2) — The `*Needs:*` line of 3.3 cites ApproximationGuarantees 1.1 and 1.2 without a section sign, so the second id reads as this roadmap's own 1.2
 
-## C01 — `Fintype.sum_pow_mul_eq_add_pow` is not in the file the supplier contracts name
+The project schedules work from the `*Needs:*` lines mechanically. The line of 3.3 (README line 280) reads "ApproximationGuarantees 1.1 (`IsFractionalCover`) and 1.2 (`gain`, `IsGreedy`, `IsGreedy.sum_cost_le_harmonic_mul`)": a bare roadmap name followed by a list of ids with no sign. This roadmap has sections 1.1 and 1.2 of its own, so the listed id is taken as an internal need (3.3 on "Complements of minimal dominating sets") and the supplier edge to the harmonic bound, the one input the route of 3.3 rests on, is lost at section level.
 
-A reader who opens `Mathlib/Algebra/BigOperators/Fin.lean` (supplier contracts, line 460) finds only the `Fin n` form `Fin.sum_pow_mul_eq_add_pow`. At the pin the declaration used by the route of 3.2, with the statement the README quotes, is `Fintype.sum_pow_mul_eq_add_pow` in `Mathlib/Algebra/BigOperators/Ring/Finset.lean`. Replace the file name.
+Both cited sections exist on main and state what is used (table under "Verified sound"); only the form is wrong. Write the line as `ApproximationGuarantees §§1.1 and 1.2 (`IsFractionalCover`, `gain`, `IsGreedy`, `IsGreedy.sum_cost_le_harmonic_mul`)`. The Dependencies line of Layer 3 would likewise be safer as `ApproximationGuarantees §§1.1–1.2`.
 
-## C02 — The reason given for "IR over maximal irredundant sets is the same number" does not give it
+## C01 — Six sections state a theorem with no source locator
 
-In the route of 2.2 (lines 162–163) the parenthesis says the two definitions of `IR` agree "since a subset of an irredundant set is irredundant". That fact is true but is not what makes the two suprema equal: heredity passes irredundance down, while the comparison needs an irredundant set of largest size to be a maximal one, which holds because a strict superset would be larger. Write "since an irredundant finset of largest size is a maximal irredundant set" (the same remark covers `α`, which Sun and Hou also take over maximal independent sets).
+Sections 1.1, 1.2, 1.3, 2.1, 3.3 and 4.1 give a statement and a full route but no reference, so a reader cannot tell these classical results (Ore's characterization and `2γ ≤ n`, the description of independent dominating sets, the inclusion of minimal dominating sets among maximal irredundant ones, the greedy bound, `γ ≤ γₜ ≤ 2γ`) from statements of the roadmap's own making. A source already in the reference list covers part of this: Sun and Hou, §1.1, state both inclusions "maximal stable ⊆ minimal dominating ⊆ maximal irredundant" (1.3 one direction, 2.1) just before Proposition 1.3. For 3.3 the locator of the supplier (Williamson and Shmoys, Theorem 1.12, as ApproximationGuarantees §1.2 gives it) would do. Add a locator to each, from a text you have open.
 
-## N01 — `*Needs:*` lines of 3.1, 3.2, 3.3 and 4.1 omit the Layer 1 items their statements use
+## C02 — Layers 3 and 4 use `domNum` and `IsDominating` but do not list where they are defined
 
-Each is a statement about `domNum` (1.2) and dominating sets (1.1), and 4.1's route uses a smallest dominating finset; only Mathlib (and ApproximationGuarantees) is listed, and the Dependencies line of Layer 3 names no Layer 1. Adding "1.1, 1.2 (the definitions)" as 4.2 already does for 4.1 would make the build order explicit.
+The `*Needs:*` lines of 3.1, 3.2, 3.3 and 4.1 name Mathlib (and the supplier) only, and the Dependencies paragraph of Layer 3 reads "Mathlib; ApproximationGuarantees §1.1–1.2", while every one of these statements is about `domNum`, which `Suggested.lean` introduces under 1.2 (and `IsDominating` under 1.1); 4.1 also uses the route fact that a smallest dominating finset exists. Layer 4's Dependencies does say "Layer 1". The README defines these objects only in Conventions, so no section owns them. Either say in 1.1 and 1.2 that they define `closedNbhd`, `IsDominating`, `IsPrivateNeighbor`, `IsIrredundant` and `domNum`, and add 1.1 and 1.2 to the needs of 3.1–3.3 and 4.1 and "Layer 1" to the Dependencies of Layer 3; or say in each line that only the definitions of Conventions are used.
 
-## N02 — 1.1, 1.2, 1.3, 2.1 and 4.1 carry no locator
+## C03 — In the Check of 1.2, `P₃` does not show that the bound is not sharp
 
-They are proved in full in the README, so nothing is unsupported, but a reader cannot place them in the literature. Sun and Hou §1.1, already cited, states 2.1 and that maximal independent sets are minimal dominating; a standard textbook locator for the private-neighbour characterisation and for `γ ≤ n/2` would complete the set.
+Line 90 says that `P₃` and `C₆` (`γ = 1` and `2`) show `γ ≤ n / 2` is not sharp in general. For `P₃`, `n = 3` and `γ = 1 = ⌊3/2⌋`: the integer bound `2γ ≤ n` cannot be improved on three vertices, so `P₃` is an extremal example for odd `n`, not a witness of slack. `C₆` (`2 · 2 < 6`) is a correct witness. Drop `P₃` from the sentence, or say "equality `2γ = n` fails for `P₃` (odd `n`) and for `C₆`".
 
-## N03 — The README names no consumer
+## C04 — `metadata.toml` lacks `core = true`
 
-There is no sentence saying which later roadmap or published result uses these parameters and bounds. One line (for example the Ramsey-type and Vizing-type results of the two arXiv sources, which use the chain and the claw-free equality) would tell a reader what the roadmap is for.
+The file holds `topic = "math.CO"` only. A roadmap in combinatorics is core, and workers that choose a roadmap for themselves pass over one without the key. Add the line `core = true` after the topic.
 
-## N04 — "We found no Lean statement of 4.2" is said twice and is dated narrative
+## N01 — "the condition of 1.2" in the route of 3.3 means the supplier's section
 
-The prior-formalization paragraph of Scope (lines 417 and 430) reports the outcome of a search at a moment in time. A timeless form is "3.1 and 4.2 are not among the results credited above", once.
+In line 273 "with unit costs the condition of 1.2 then holds" refers to ApproximationGuarantees §1.2, but reads as this roadmap's 1.2. Write "the greedy condition of ApproximationGuarantees §1.2".
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed on each side | Result | Change |
+Brute force: every statement of `Suggested.lean` evaluated on all 33,868 labelled graphs with 0 to 6 vertices (parameters computed from the definitions as written, junk value `0` for `γₜ` with an isolated vertex); 3.3 with the fractional dominating function `x = 1/(δ+1)`. No failure.
+
+| statement | instances tried | values computed | result | change |
 |---|---|---|---|---|
-| 1.1 minimal dominating ⇔ dominating and irredundant | `V = ∅`; `K₁,₃` leaves; `C₅`, `{0,2}` | `∅`: both sides true. Leaves: each leaf its own private neighbour, centre shared; minimal. `C₅`: privates of 0 are {0,4}, of 2 are {2,3}; 1 shared | holds; route valid for infinite `V` | none |
-| 1.2 complement dominates; `2γ ≤ n` | one vertex (control); `n = 0`; `K₂`; `P₃`; `C₆` | one vertex: `2·1 > 1`, hypothesis fails. `n=0`: `0 ≤ 0`. `K₂`: `2 ≤ 2`. `P₃`: `2 ≤ 3`. `C₆`: `4 ≤ 6` | holds | none |
-| 1.3 independent dominating ⇔ maximal independent | `V = ∅`; `C₅` `{0,2}`; `K₂` `{v}` | `∅`: `∅` is both. `{0,2}`: dominates 1,3,4 and no independent superset. `{v}`: both | holds both directions | none |
-| 2.1 minimal dominating ⇒ maximal irredundant | `P₃` centre; `P₃` leaves | `{c}`: adding a leaf leaves it with `N[leaf] ⊆ N[c]`, so maximal. Leaves: adding `c` kills `c`'s privates | holds; converse not claimed | none |
-| 2.2 chain `ir ≤ γ ≤ i ≤ α ≤ Γ ≤ IR` | `n = 0`; `P₃`; double star; `C₆` | `0`: all 0. `P₃`: 1,1,1,2,2,2. Double star: 2,2,3,4,4,4 (no irredundant 5-set: each 5-set has a vertex with covered closed neighbourhood). `C₆`: 2,2,2,3,3,3 (all three 4-set types fail) | holds; Checks true | C02 on the route's parenthesis |
-| 2.3 claw-free ⇒ `i = γ` | `C₆`; double star (control); `n = 0`; `starGraph (0 : Fin 4)` | `C₆`: 2 = 2. Double star: claw `a; a₁,a₂,b`, `3 ≠ 2`. `n=0`: 0 = 0. `starGraph_adj`: `x ≠ y ∧ (x = 0 ∨ y = 0)`, so it is `K₁,₃` | holds; exchange route checked step by step (P a clique, `D'` dominates, one edge fewer) | none |
-| 3.1 `γ(G) + γ(Gᶜ) ≤ n + 1` | `n = 0`; `Kₙ`; `C₅`; `K₁,₃` | `0+0 ≤ 1`. `Kₙ`: `1 + n = n + 1`. `C₅`: `2+2 ≤ 6`. `K₁,₃`: `1+2 ≤ 5`. Route: `γ ≤ n−Δ`, `γ(Gᶜ) ≤ δ+1` | holds for every `n` | none |
-| 3.2 `γ ≤ n(1+log(δ+1))/(δ+1)` | `n = 0`; edgeless; `C₅`; `K₁,₃`; `δ = 0` in the route | `0 ≤ 0·1/1`. Edgeless: `n ≤ n`. `C₅`: `2 ≤ 5·2.0986/3 = 3.498`. `K₁,₃`: `1 ≤ 2·1.693 = 3.386`. `p = 0`: weight on `X = ∅` only, bound `n` | holds; Lean parses as `(n·(1+log))/(δ+1)` | none |
-| 3.3 `γ ≤ H_{Δ+1} ∑ x` | `n = 0`; edgeless, `x = 1`; `C₅`, `x = 1/3`; `K₁,₃`, `x = 1` at centre | `0 ≤ 1·0`. `n ≤ 1·n`. `2 ≤ (11/6)(5/3) = 55/18`. `1 ≤ 25/12`. `e ∈ S i ⇔ i = e ∨ Adj i e` matches the Lean filter and the supplier's `IsFractionalCover` | holds; unit-cost greedy condition is `gain j ≤ gain j₀` | none |
-| 4.1 `γ ≤ γₜ ≤ 2γ` | one vertex (control); `n = 0`; `K₂`; `P₄` | one vertex: `γₜ = 0 < 1 = γ`. `n=0`: 0,0,0. `K₂`: `1 ≤ 2 ≤ 2`. `P₄`: `2 ≤ 2 ≤ 4` | holds; empty family ⇔ isolated vertex confirmed (`∅` is total dominating on `V = ∅`) | none |
-| 4.2 `3γₜ ≤ 2n`, connected, `n ≥ 3` | `P₃`; `C₆`; `2K₂` and `K₂` (controls); stars in the route | `P₃`: `6 = 6`. `C₆`: `12 = 12`. `2K₂`: `12 > 8`. `K₂`: `6 > 4`. Star with leaf root: classes 1, 1, `n−2`; class of the centre admissible only for `n = 3` | holds; all five cases of the route checked, last case reduces to a star | none |
-| Conventions: junk values | `minDegree`, `maxDegree` on `V = ∅`; `⨅` over empty subtype | both 0; `⨅ = 0` in `ℕ`, only for `totalDomNum` with an isolated vertex | as README says | none |
-| Supplier contract: `Fintype.sum_pow_mul_eq_add_pow` | opened at the pin | in `Algebra/BigOperators/Ring/Finset.lean`; `Fin.lean` has the `Fin n` form | file name wrong | C01 |
+| 1.1 `Minimal ↔ dominating ∧ irredundant` | all sets of all graphs n ≤ 6; `K₁,₃` leaves; `C₅` `{0,2}`; `V` empty | both sides equal on every set; leaves: each own private nbr; `C₅`: PN(0)={0,4}, PN(2)={2,3} | holds | none |
+| 1.2 complement dominates; `2γ ≤ n` | all isolate-free graphs n ≤ 6; `K₁`; `K₂`; `P₃`; `C₆`; n = 0 | `K₁`: γ=1, 2>1 (hyp. needed); `K₂`: 2=2; `P₃`: 2≤3; `C₆`: 4≤6; empty: 0≤0 | holds | C03 |
+| 1.3 indep ∧ dominating ↔ maximal indep | all sets, n ≤ 6 | equal on every set | holds | none |
+| 2.1 minimal dominating ⇒ maximal irredundant | all sets, n ≤ 6 | no counterexample | holds | none |
+| 2.2 chain | n ≤ 6; `P₃`; double star; `C₆`; empty | `P₃` 1,1,1,2,2,2; double star 2,2,3,4,4,4; `C₆` 2,2,2,3,3,3; empty all 0 | holds; Checks true | none |
+| 2.2 Check, open private neighbours | `K₁,₃` | largest set under the open variant: 1; Γ = 3 | Check true | none |
+| 2.3 claw-free ⇒ `i = γ` | all graphs n ≤ 6 without induced `K₁,₃`; double star | double star has a claw, i=3 > γ=2; `C₆` claw-free, 2=2; `starGraph 0` on `Fin 4`: `Adj 0 1`, not `Adj 1 2` | holds | none |
+| 3.1 `γ(G)+γ(Gᶜ) ≤ n+1` | n ≤ 6 incl. n = 0, 1; `Kₙ`; `C₅`; `K₁,₃` | `K₄`: 1+4=5; `C₅`: 2+2≤6; `K₁,₃`: 1+2≤5; empty: 0≤1 | holds | none |
+| 3.2 alteration bound | n ≤ 6 incl. δ = 0 and n = 0; `C₅`; `K₁,₃` | edgeless: n = n; `C₅`: 2 ≤ 3.4977; `K₁,₃`: 1 ≤ 3.3863; n=0: 0 ≤ 0 | holds | none |
+| 3.3 harmonic bound | n ≤ 6 with `x = 1/(δ+1)`; edgeless `x=1`; `C₅` `x=1/3`; `K₁,₃` | edgeless: n = H₁·n; `C₅`: 2 ≤ 55/18; `K₁,₃`: 1 ≤ 25/12 | holds | R01, N01 |
+| 3.3 instantiation of the supplier | `S v = insert v (neighborFinset v)`, `c = 1` | `e ∈ S i ⇔ i = e ∨ Adj i e`: the hypothesis on `x` is the supplier's fractional-cover condition; card ≤ Δ+1; cost of list = its length | fits | none |
+| 4.1 `γ ≤ γₜ ≤ 2γ` | isolate-free n ≤ 6; `K₁`; `K₂`; empty | `K₁`: γₜ=0 < γ=1 (hyp. needed); `K₂`: 1 ≤ 2 ≤ 2; empty: 0,0 | holds | C02 |
+| 4.2 `3γₜ ≤ 2n` | connected n = 3..6; `P₃`; `C₆`; `2K₂`; `K₂`; `P₄` | `P₃`: 6=6; `C₆`: 12=12; `2K₂`: 12>8; `K₂`: 6>4; `P₄`: 6≤8 | holds; route read step by step, five cases complete, star case needed for all-leaf neighbours | none |
+| Conventions: empty families | `totalDomNum` with isolated vertex; `V` empty | `K₁`, `E₄`: 0; empty type: ∅ is total dominating, 0 | as stated | none |
 
-- Source locators checked against the text: 3 of 5 sources, 4 locators (sunhou line 111 §1.1, lines 123–130 definitions, line 136 Proposition 1.3; davilakrop line 100 Theorem 1; zhao lines 955–959 Theorem 3.1.1 with `δ > 1`, line 13 the date).
-- Library declarations opened at the pin: 38 names of the supplier contracts resolved by `#check` in one probe elaboration; opened by file: `Clique.lean` (`IsMaximumIndepSet.isMaximalIndepSet`, `maximumIndepSet_card_eq_indepNum`, `maximumIndepSet_exists`, `indepNum`), `Star.lean` (`starGraph`, `starGraph_adj`), `Copy.lean` (`IsIndContained`), `Acyclic.lean` (three tree lemmas), `Finite.lean` (degree lemmas), `Ring/Finset.lean`.
-- Cross-roadmap citations resolved: ApproximationGuarantees 1.1 and 1.2 on main (`IsFractionalCover`, `gain`, `IsGreedy`, `IsGreedy.sum_cost_le_harmonic_mul` in its `Suggested.lean`, statements as the contract quotes them); GraphColouring's `n ≤ χ α` and Nordhaus–Gaddum sum and product on main.
-- Duplication: no domination, irredundance or total-domination notion in the pinned Mathlib or Tau Ceti; no other roadmap on main or open states one (search by object over all heads).
-- Dependency check: `depcheck: 45 roadmaps, 153 edges, 0 problem(s)`; no UPWARD or CYCLE line. No change outside the folder.
-- Elaboration: `Suggested.lean` elaborates with `sorry` the only warning; 23 elaborated types compared with the README, none lost a binder. One-tactic probe (`rfl`, `simp`, `simp` with the definitions unfolded) on a probe copy closes none of the 12 theorems.
-- Downstream use: domination chain (README Summary), 8 clauses: finite graph → Mathlib `SimpleGraph`, `Fintype`; `ir` → `irNum` 2.2; `γ` → `domNum` 1.2; `i` → `indepDomNum` 2.2; `α` → Mathlib `indepNum`; `Γ` → `upperDomNum` 2.2; `IR` → `upperIrNum` 2.2; irredundance → 1.1. Stated in Lean.
-- Downstream use: Allan–Laskar (Summary), 3 clauses: no induced `K₁,₃` → Mathlib `starGraph`, `IsIndContained`; `i` → 2.2; `γ` → 1.2. Stated in Lean. Downstream use: `3γₜ ≤ 2n` (Summary), 3 clauses: connected → Mathlib `SimpleGraph.Connected`; `n ≥ 3` → `Fintype.card`; `γₜ` → `totalDomNum` 4.1. Stated in Lean.
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| 3.3 | ApproximationGuarantees 1.1 | yes, on main (README §1.1; `IsFractionalCover` in its `Suggested.lean`) | yes: `x ≥ 0` and covering sums ≥ 1 for every element of the system | form of the citation: R01 |
+| 3.3 | ApproximationGuarantees 1.2 | yes, on main (README §1.2; `gain`, `IsGreedy`, `IsGreedy.sum_cost_le_harmonic_mul`) | yes: `c ≥ 0`, `(S j).card ≤ d`, greedy list, fractional cover ⇒ cost ≤ `harmonic d * ∑ c j * x j`; completeness of the list not needed | form of the citation: R01 |
 
-Overlap check: read GraphColouring, SpectralGraphBounds, PerfectAndChordalGraphs, FractionalCoversAndJoinSizeBounds; nothing shared (GraphColouring owns the chromatic Nordhaus–Gaddum inequalities, ApproximationGuarantees owns fractional covers and the greedy bound, both cited as such).
+- Source locators checked against the text: 3 of 5 (Sun–Hou §1.1 and Proposition 1.3, SunHou lines 111–137: `IR` over maximal irredundant sets, as the README says; Davila–Krop Theorem 1, DavilaKrop line 100; Zhao Theorem 3.1.1 with `δ > 1` and its proof, Zhao lines 955–976).
+- Library declarations opened at the pin: 33 Mathlib names by `#check` (all exist; `starGraph r = fromRel (· = r)`, `IsIndContained G H = Nonempty (G ↪g H)`); pinned Tau Ceti and Mathlib searched for dominating sets, domination numbers, irredundance, `IsGreedy`, `IsFractionalCover`: none.
+- Cross-roadmap citations resolved: 2 (table above); GraphColouring §§1.2–1.3 own `n ≤ χ α` and the Nordhaus–Gaddum inequalities, as the Scope says.
+- Elaboration: `Suggested.lean` elaborates, 12 `sorry` warnings and nothing else; one-tactic probe (`rfl`, `simp`, `simp` with the definitions) closes none of the 12; `#check` of the three statements with instance binders agrees with the README.
+- Dependency check: `depcheck: 156 roadmaps, 808 edges, 0 problem(s)`. Headline theorems (chain, claw-free equality, sum bound, alteration bound, harmonic bound, `3γₜ ≤ 2n`, private-neighbour characterization): all stated; none declared not statable.
+- Downstream use: domination chain, 6 clauses: `irNum`, `domNum`, `indepDomNum`, `upperDomNum`, `upperIrNum` → definitions of `Suggested.lean` with real bodies; `α` → Mathlib `SimpleGraph.indepNum`. Downstream use: 2.3, 3 clauses: claw-freeness → Mathlib `IsIndContained`, `starGraph`; `i`, `γ` → own definitions. Downstream use: 4.2, 3 clauses: connected → Mathlib `SimpleGraph.Connected`; `n ≥ 3` → `Fintype.card`; `γₜ` → `totalDomNum`. The README names no consumer.
+- Overlap check: read GraphColouring, SpectralGraphBounds, PerfectAndChordalGraphs (main) and FractionalCoversAndJoinSizeBounds (open); nothing shared. No other roadmap, on main or open, states a dominating set or a domination number.
+- Filed text: none found.
 
-Source independence: 8 passages compared with 3 sources, none shared; largest share sunhou, 2 of 7 locators; contents compared with sunhou: independent. The texts of Bickle and of Haynes and Henning could not be read.
+Source independence: 6 passages compared with 3 sources (Sun–Hou, Davila–Krop, Zhao), none shared; each of the five sources carries one locator, so none has a larger share; contents compared with Zhao (chapter 3) and Sun–Hou (§1): independent. Bickle and Haynes–Henning could not be read.
 
-Research link: Sun and Hou (2023) prove Ramsey-type results for the parameters of the domination chain of 2.2; Davila and Krop (2017) use the Allan–Laskar equality of 2.3 for a Vizing-type bound on claw-free graphs. Rests on the two arXiv sources read; the README states no link.
+Research link: the chain and its parameters are the setting of Sun and Hou (2023, Ramsey-type characterizations along the domination chain); Allan–Laskar is the input of Davila and Krop (2017) for a Vizing-type inequality on claw-free graphs; both from the texts read. The README states no motivation.
+
+Scope: mainstream mathematics — graph theory. 4.2: Bickle, Discuss. Math. Graph Theory 33 (2013) 457–459 (publisher's page read). 2.2, 2.3: Haynes–Hedetniemi–Slater (Marcel Dekker, 1998) and Allan–Laskar (Discrete Math. 23, 1978), as cited in the preprints read. 3.2: Zhao's notes, after Alon–Spencer (Wiley). 3.1: Opuscula Math. 42 (2022), DOI resolved only. No cited author matches the pull request's author.
+
+## Filed text
+
+Filed text: none found.
 
 ## Not verifiable
 
-- Bickle, Theorem 1 and its proof (4.2): the journal's host is in no licence class of the sources service; the README's remark that the printed proof has no separate case for stars was not checked against the text. The statement of 4.2 and the README's own route were verified independently.
-- Haynes and Henning, Theorem 2.2 a) and its `n ≥ 2` (3.1): the journal's host is in no licence class; the statement and route of 3.1 were verified independently.
-- The prior formalisations named in Scope (PaperLib, rh-lab-public, atlas-lean, cslib-frontier) and their declaration names: outside repositories, not opened.
+- Bickle, Theorem 1 and its proof (4.2), and the README's statement that the printed proof misses the case of `P₃`: the sources service refused the journal's host; only the abstract on the publisher's page was read (it states the `2n/3` bound for connected graphs on at least three vertices).
+- Haynes and Henning, Theorem 2.2 a) and its hypothesis `n ≥ 2` (3.1): the sources service refused the journal's host; the text was not read.
+- The section check: not available in this checkout; not run.
+- The description's statement that the harmonic bound is proved in Tau Ceti after the pin: outside the pinned library.
 
 ## Source issues
 
@@ -73,6 +87,5 @@ Research link: Sun and Hou (2023) prove Ramsey-type results for the parameters o
 
 ## For the human reviewers
 
-- Scope: every headline is a classical result (1962–1980) with a short proof written out in the README; the cited texts are two arXiv preprints, lecture notes and two journal notes, cited for statements. The README names no consumer.
-- Licence: the README (Scope, lines 400–431) says google-deepmind/formal-papers (Apache-2.0) already proves most targets in Lean and has a `domination_chain`; I did not open that repository to compare names and statements.
-- Not tested: wording and locators against Bickle (Discuss. Math. Graph Theory 33) and Haynes–Henning (Opuscula Math. 42); both are open-access journals whose hosts the sources service does not classify.
+- Reuse: the README (Scope, "Prior formalization") says most targets are proved in google-deepmind/formal-papers (PaperLib, Apache-2.0). Read there: `Domination/Irredundance.lean` has a theorem also named `domination_chain`, with other parameter names and an extra Grundy term; the other names differ.
+- Not tested: Bickle (4.2) and Haynes–Henning (3.1) could not be read; wording and locators of those two sections were not compared with their sources.

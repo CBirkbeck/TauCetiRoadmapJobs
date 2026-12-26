@@ -1,16 +1,17 @@
 {
  "review": {
-  "status": "accepted",
+  "status": "needs_changes",
   "reviewer": "independent-review-PRREVIEW-DominationInGraphs~1",
   "head": "69fe91d16f6edf5b0bef5d5df5447a9951c91f04",
   "pr": 4771,
   "folder": "DominationInGraphs",
-  "date": "2026-12-08",
-  "findings": 0,
-  "blocking": 0,
-  "corrections": 2,
-  "format_notes": 4,
-  "notes": "Full review. All 11 sampled targets recomputed on degenerate and small instances and every route read as a proof (adversarial table in the report). Sources: Sun-Hou, Davila-Krop and Zhao read at their locators; Bickle and Haynes-Henning not readable through the sources service (listed under Not verifiable). 38 Mathlib names resolved at the pin, ApproximationGuarantees 1.1-1.2 resolved on main, no duplicate owner in the libraries or other roadmaps. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes no theorem.",
-  "text": "d4f29484556de596"
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Scope passed. Seeded sample: all 11 sections; locators checked against the text for 2.2 (Sun-Hou), 2.3 (Davila-Krop), 3.2 (Zhao); Bickle (4.2) and Haynes-Henning (3.1) not readable through the sources service. Every statement and Check recomputed by brute force on all graphs with at most 6 vertices; routes of 2.3 and 4.2 read as proofs. Suggested.lean elaborates (sorry only); one-tactic probe closes nothing; 33 Mathlib names checked at the pin. Dependency check: 0 problems; section check unavailable in the checkout. Supplier citations of ApproximationGuarantees 1.1 and 1.2 resolved on main. One finding: the form of the Needs citation in 3.3.",
+  "text": "d4f29484556de596",
+  "supplier_gaps": "add"
  }
 }
