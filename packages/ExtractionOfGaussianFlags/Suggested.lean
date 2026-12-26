@@ -63,27 +63,31 @@ def gaussTail (σ a : ℝ) : ℝ :=
   Real.sqrt (∫ x, max (σ * x + a) 0 ^ 2 ∂gaussianReal 0 1)
 
 /-- README 1.2(d), the real form of the bounds of 1.2(a):
-`0 ≤ owe(σ, a) ≤ tail(σ, a) ≤ |σ| + |a|` for all real `σ, a`. -/
+`0 ≤ owe(σ, a) ≤ tail(σ, a) ≤ |σ| + |a|` for all real `σ, a`. This is StandardDistributions §1.13
+(hinge moments of a real random variable) for the standard Gaussian, `h_1 = owe` and `h_2 = tail`. -/
 theorem gaussHinge_bounds (σ a : ℝ) :
     0 ≤ gaussOwe σ a ∧ gaussOwe σ a ≤ gaussTail σ a ∧ gaussTail σ a ≤ |σ| + |a| := by
   sorry
 
 /-- README 1.2(d), the real form of the Lipschitz estimate of 1.2(a): `tail` and `owe` are
-1-Lipschitz for the distance `|σ − τ| + |a − b|`. -/
+1-Lipschitz for the distance `|σ − τ| + |a − b|`. This is StandardDistributions §1.13 for the
+standard Gaussian, `h_1 = owe` and `h_2 = tail`. -/
 theorem gaussHinge_lipschitz (σ a τ b : ℝ) :
     |gaussTail σ a - gaussTail τ b| ≤ |σ - τ| + |a - b| ∧
       |gaussOwe σ a - gaussOwe τ b| ≤ |σ - τ| + |a - b| := by
   sorry
 
 /-- README 1.2(d), the real form of the homogeneity of 1.2(a): `tail(tσ, ta) = t·tail(σ, a)` and
-`owe(tσ, ta) = t·owe(σ, a)` for `t ≥ 0`. -/
+`owe(tσ, ta) = t·owe(σ, a)` for `t ≥ 0`. This is StandardDistributions §1.13 for the standard
+Gaussian, `h_1 = owe` and `h_2 = tail`. -/
 theorem gaussHinge_homogeneous {t : ℝ} (ht : 0 ≤ t) (σ a : ℝ) :
     gaussTail (t * σ) (t * a) = t * gaussTail σ a ∧
       gaussOwe (t * σ) (t * a) = t * gaussOwe σ a := by
   sorry
 
 /-- README 1.2(d), the real form of the exponential bound of 1.2(a):
-`tail(σ, a) ≤ exp(a + σ²)`. -/
+`tail(σ, a) ≤ exp(a + σ²)`. This is StandardDistributions §1.13 for the standard Gaussian,
+`h_2 = tail`. -/
 theorem gaussTail_le_exp (σ a : ℝ) : gaussTail σ a ≤ Real.exp (a + σ ^ 2) := by
   sorry
 
@@ -93,7 +97,8 @@ theorem gaussHinge_zero_right (σ : ℝ) :
   sorry
 
 /-- README 1.2(d), the scaled exponential bound: for `b > 0` and every real `a`,
-`tail(σ, −a) ≤ b·exp(−a/b + (σ/b)²)`. Transferred to the hyperreals, it makes `tail(σ, −a)/b`
+`tail(σ, −a) ≤ b·exp(−a/b + (σ/b)²)`, from `gaussHinge_homogeneous` at `t = 1/b` and
+`gaussTail_le_exp`. Transferred to the hyperreals, it makes `tail(σ, −a)/b`
 infinitesimal when `σ/b` is finite and `a/b` positive and infinite (README 1.2(c)). -/
 theorem gaussTail_neg_le {b : ℝ} (hb : 0 < b) (σ a : ℝ) :
     gaussTail σ (-a) ≤ b * Real.exp (-a / b + (σ / b) ^ 2) := by
