@@ -10,9 +10,9 @@ along `hyperfilter ℕ`. Written additively, prove:
 - (ii) every countable ordered abelian group `G` has an injective order-preserving homomorphism into
   `D`, and every injective order-preserving homomorphism from a subgroup of `G` into `D` extends to
   one from `G`;
-- (iii) if `D` is the additive group of an ordered field `F`, the homomorphism `e` of (ii) can be
-  chosen with all its values infinitesimal: `n·|e(g)| < 1` for every `g ∈ G` and every natural
-  number `n`.
+- (iii) if `D` is the additive group of an ordered field `F`, every countable ordered abelian group
+  `G` has an injective order-preserving homomorphism `e : G → F` with all its values infinitesimal:
+  `n·|e(g)| < 1` for every `g ∈ G` and every natural number `n`.
 
 Route: (i) The partial type `{l < x : l ∈ L} ∪ {x < u : u ∈ U}` over the countable set `L ∪ U` is
 finitely satisfiable, a nontrivial divisible ordered group being densely ordered without endpoints,
@@ -23,9 +23,10 @@ spaces, and the first assertion is the case of the trivial subgroup. Enumerate t
 `{e(h) : h ∈ H, h < g} < d < {e(h) : h ∈ H, h > g}`, and `h + q·g ↦ e(h) + q·d` (`q ∈ ℚ`) is
 order-preserving: for `q > 0`, `h + q·g > 0` exactly when `g > −h/q`, exactly when `d > e(−h/q)`, and
 `q < 0` is symmetric. The union of the countable chain of extensions is the extension to `G`.
-(iii) For `e` as in (ii), the set of the `b/|e(g)|`, for `b` a positive rational and `g ≠ 0`, is a
-countable set of positive elements, so (i) gives `δ` with `0 < δ` below all of them, and `g ↦ δ·e(g)` is
-order-preserving with infinitesimal values.
+(iii) For an injective order-preserving `e : G → F` given by the first assertion of (ii), the set of
+the `b/|e(g)|`, for `b` a positive rational and `g ≠ 0`, is a countable set of positive elements, so
+(i) gives `δ` with `0 < δ` below all of them, and `g ↦ δ·e(g)` is order-preserving with infinitesimal
+values.
 
 *Needs:* §§0.1, 0.4 and 3.1; Mathlib `RootableBy`, `Hyperreal`.
 

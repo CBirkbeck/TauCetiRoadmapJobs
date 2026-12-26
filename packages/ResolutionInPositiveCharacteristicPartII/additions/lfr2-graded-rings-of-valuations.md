@@ -32,8 +32,9 @@ graded ring and initial forms). Prove:
   along ring maps into `A`. Hence, for an `A`-algebra `B` with a valuation `w ≥ v` on `A` and elements
   `x_1, …, x_n` with `w(x_i) ≥ γ_i`, `w(P(x)) ≥ v_γ(P)` for every polynomial `P` over `A`, with
   `γ(e) = Σ e_i·γ_i` on `ℕ^n`. For `M = ℕ` this is Tau Ceti's `Valuation.gauss`, written
-  multiplicatively, with its maximality `Valuation.le_gauss_iff`. *Graded domains:* if a domain `A`
-  is graded by a commutative monoid `M` and `χ : M → Γ` is additive and injective, then
+  multiplicatively, with its maximality `Valuation.le_gauss_iff`; for `M = ℕ`, `γ = 0` and `A` a
+  field, it is the Gauss valuation of ClassicalAdicEtaleCohomology §5.3. *Graded domains:* if a
+  domain `A` is graded by a commutative monoid `M` and `χ : M → Γ` is additive and injective, then
   `f = Σ_d f_d ↦ min{χ(d) : f_d ≠ 0}` is a valuation of `A` with zero support, hence of `Frac A`; the
   component of `f` of least `χ`-value is multiplicative in `f`; and every valuation `w` of `A` with
   `w(f) ≥ χ(d)` for every homogeneous `f` of degree `d` is at least this valuation on `A`.
