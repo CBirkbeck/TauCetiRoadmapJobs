@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~50",
+  "head": "f679ba13244fd30b702eef4b0f931b772bca3a0c",
+  "pr": 8864,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 42 changed lines since 9b8bfb4. Checked: the added section 6.16 (statement, route step by step, three Checks, adversarial table with computed values); the three Milne ADT locators against the text (of the seeded sample only 6.16 lies in the change); the seven SchemeAndStackFoundations citations (six on main, one added by this pull request); the consumer's two uses; the previous review's remarks (sources sentence repaired, three small corrections and the format note still stand); addition rules; overlaps. Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only.",
+  "text": "81510531bc04fb6a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f679ba13244fd30b702eef4b0f931b772bca3a0c",
+   "head": "f01f9a376de0edd384624abafee54a7c3eac6188",
+   "findings": 4,
+   "lines": 29,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarieties"
+   ],
+   "corrections": true,
+   "onto": "95718c389033834ca60da2f6aa2262fd18085146"
+  }
+ }
+}
