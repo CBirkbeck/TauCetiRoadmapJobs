@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartVII~2",
+  "head": "fe5e756b0928aa425759e9f8407d04f1100a046e",
+  "pr": 9143,
+  "folder": "ResolutionInPositiveCharacteristicPartVII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Previous finding R01 (section signs) and small correction C03 (complement of O(R) in 7.3) repaired; the description and DerivedDeRhamCohomology README remarks stand as small corrections and a format note. Seeded sample of 15 sections read against OAI26lib at commit 25d68c0 (17 files, the scale file and the statements behind 5.3, 6.1, 7.3 among them). Supplier citations resolved at the open heads of Parts II, III, IV, VI and MetricUltraproductsOfNormedRings and on main; the two supplier additions (DerivedDeRhamCohomology §0.27, DefectOfValuedFields §4.3) re-read. Automatic checks all passed; dependency check 0 problems; section check 0 findings. Suggested.lean elaborates with sorry as the only warning; one-tactic probes fail; a test statement of 5.4 on copies of Part IV's definitions elaborates (C01). Filed text: 19 sections compared, no departure. Scope: in scope by maintainers' decision 1.",
+  "text": "84c96d09db7f25dc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fe5e756b0928aa425759e9f8407d04f1100a046e",
+   "head": "a24b44ab7ddb6494cbd533c83f99d1998dece15b",
+   "findings": 3,
+   "lines": 21,
+   "folders": [
+    "ResolutionInPositiveCharacteristicPartVII"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "N01: §0.27 of `TauCetiRoadmap/DerivedDeRhamCohomology/README.md` should name `isPBasis_iInf_of_directed` after its clause (1) and `isPBasis_iInf_frobeniusChain` after its clause (2).",
+    "where": "DerivedDeRhamCohomology README §0.27, this pull request's supplier addition",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristicPartVII~2"
+   }
+  ]
+ }
+}
