@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencilsPartV~3",
+  "head": "ee58df58aa6db0465d41c7ee4e11d732f9217f09",
+  "pr": 8268,
+  "folder": "TwistedBundlesAndHermitianPencilsPartV",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 8aa181b. Checked: the previous small correction on the description (repaired); the title and description against this head (no sentence contradicted, no change unstated); the change outside the folder, to SchemeAndStackFoundations §§2.26, 3.10 and 4.26 (sections this pull request adds), with the four library declarations it names opened at the pin and the uses in 8.3, 9.1 and 10.1 still covered; the automatic checks rerun (all passed; dependency check 0 problems; section check 0 findings; no supplier gap); Suggested.lean elaborates with no output. No sampled target lies in a changed passage. D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: no edit at this head can settle the collision.",
+    "where": "the rebase after the earlier adders of SchemeAndStackFoundations §§0.32, 2.26, 2.27, 3.9, 4.26 merge",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartV~1"
+   }
+  ],
+  "text": "f31521dd4e7e67ef",
+  "supplier_gaps": "add"
+ }
+}
