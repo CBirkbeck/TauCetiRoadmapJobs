@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiconformalDeformationsOfRationalMaps~7",
+  "head": "e177323693c4b2beb8bd97b9c64a8a3fe35d1c96",
+  "pr": 7280,
+  "folder": "QuasiconformalDeformationsOfRationalMaps",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 80 changed lines since eae86af: the previous small correction C01 is repaired (exists_holomorphic_coeff_deformation states README 3.2's holomorphy); the new statement checked by computation (mu = 0, z^2 with c z/zbar, t outside D, |t| ||mu|| >= 1, linearity of the pullback, local holomorphic normalisation), its 3 supplier citations resolved, the pull request text read against the head; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 13 sorry warnings only; fingerprint record for 3.2 (editorial) confirmed. Sample target 3.2: locators McMullen 5.10 and McMullen-Sullivan 6 not readable.",
+  "text": "37068bbefa129184",
+  "supplier_gaps": "add"
+ }
+}
