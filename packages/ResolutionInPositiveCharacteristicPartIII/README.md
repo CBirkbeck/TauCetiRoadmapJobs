@@ -54,7 +54,7 @@ The characteristic enters only in Layers 2 and 4, in 3.2–3.3, and in 5.2 and 5
   - *T2*: the statement is exact and its route is an outline, some of whose steps are taken by statement from OAI26lib.
   - "Given (AC)": the route is complete given the named statement of 4.2.
 - **Where the characteristic and perfectness enter.**
-  - *Assumed.* Perfectness of k and a prime `ringChar k` are hypotheses of 2.2(i), 2.3, 3.2, 4.1, 4.2, 4.3(iii), 4.4 and 5.4. A prime characteristic p of K is assumed in 2.1, 2.4, 3.3 and 5.2, with p = char k in 5.2. Layer 1, 3.1, 3.4–3.6, 4.3(i)–(ii), 5.1 and 5.3 assume nothing on the characteristic.
+  - *Assumed.* Perfectness of k and a prime `ringChar k` are hypotheses of 2.2(i), 2.3, 3.2, 4.1(o)–(ii), 4.2, 4.3(iii), 4.4 and 5.4. A prime characteristic p of K is assumed in 2.1, 2.2 (its definitions and (ii)), 2.4, 3.3 and 5.2, with p = char k in 2.2 and 5.2. Layer 1, 3.1, 3.4–3.6, the definition of capped motions in 4.1, 4.3(i)–(ii), 5.1 and 5.3 assume nothing on the characteristic.
   - *In the Checks and Examples.* Wherever a Check or an Example takes a p-basis or a Cartier frame, k is perfect of characteristic p unless it says otherwise. On the line this is needed: (t) is a p-basis of k(t) exactly when k is perfect, since [k(t) : k(t)^p] = p·[k : k^p].
   - *Used.*
     - Cartier coefficients exist only in characteristic p (2.1).
@@ -122,7 +122,7 @@ Route:
 **Checks.**
 
 - *The convention.* −ord_t on k(t) has value −1 at t and 0 at 1 + t, consistent with max(0, −1) = 0. The min-convention ord_t fails the axiom at (1, t − 1), as in the Conventions.
-- *Coarsening.* For the lexicographic valuation of k(s, t) with values (−1, 0) at s and (0, −1) at t in ℤ², the projection to the first coordinate is a coarsening. It is a log valuation whose valuation ring is the localisation of k(t)[s] at s, strictly larger than O_v, since 1/t lies in it and not in O_v.
+- *Coarsening.* For the lexicographic valuation of k(s, t) with values (−1, 0) at s and (0, −1) at t in ℤ², the projection to the first coordinate is a coarsening. It is a log valuation whose valuation ring is k(t)[s]_(s), the localisation of k(t)[s] at the prime ideal (s), strictly larger than O_v, since 1/t lies in it and not in O_v.
 
 *Status:* definitions T1.
 
@@ -195,7 +195,7 @@ ResolutionInPositiveCharacteristicPartV builds v from Mathlib's Hahn embedding o
   - One realisation is v(s) = −ε and v(t) = −ε².
   - Every s/t^m lies in O, and indeed v(s/t^m) = −ε + m·ε² < 0.
   - No order embedding of lexicographic ℤ² lands in the Archimedean group ℝ·ε.
-- *The trivial ring.* For O = K, v = 0 on K^×. Its graded ring is K in degree 0, and v is Abhyankar (1.2(c)).
+- *The trivial ring.* For O = K, v = 0 on K^×. Its graded ring is K in degree 0, and v is Abhyankar (1.2(c)). Only this Check uses 1.2; the statement and the route of 1.3 do not.
 
 *Status:* T1.
 
@@ -323,7 +323,7 @@ The line k(t) with v = −ε·ord_t: Abhyankar (1.2), realised with infinitesima
 
 ### Dependencies
 
-1.1 needs Mathlib only. 1.2 needs 1.1, LocalFieldsRamificationPartII Layer 5 (its section on the graded ring of a valuation and Gauss valuations), and DefectOfValuedFields §8.1. 1.3 needs 1.1 and ResolutionInPositiveCharacteristicPartV §1.3. 1.4 needs 1.1 and Mathlib's Archimedean balls, standard part and complements of subspaces. 1.5 needs 1.1, ResolutionInPositiveCharacteristicPartV §2.2 and Mathlib. 1.6 needs 1.1, 1.3 and 1.5.
+1.1 needs Mathlib only. 1.2 needs 1.1, LocalFieldsRamificationPartII Layer 5 (its section on the graded ring of a valuation and Gauss valuations), and DefectOfValuedFields §8.1. 1.3 needs 1.1 and ResolutionInPositiveCharacteristicPartV §1.3; its Check on the trivial ring also uses 1.2(c). 1.4 needs 1.1 and Mathlib's Archimedean balls, standard part and complements of subspaces. 1.5 needs 1.1, ResolutionInPositiveCharacteristicPartV §2.2 and Mathlib. 1.6 needs 1.1, 1.3 and 1.5.
 
 ## Layer 2: p-bases, Cartier frames and log volume
 
@@ -701,7 +701,7 @@ On k(t) with m = −ord_t and the Taylor shift at cost c, the orbit valuation is
 
 ### Dependencies
 
-3.1 needs 1.1 and JetSchemesAndArcSpaces §0.2. 3.2 needs 2.1, 2.2, 3.1 and DerivedDeRhamCohomology Layer 0 (its section on p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases). 3.3 needs 2.1, 2.4 and 3.1. 3.4 needs 1.5, 3.1 and ResolutionInPositiveCharacteristicPartV §2.2. 3.5 needs 1.2, 3.1 and LocalFieldsRamificationPartII Layer 5 (its section on the graded ring of a valuation and Gauss valuations). 3.6 needs 1.2 and that section.
+3.1 needs 1.1 and JetSchemesAndArcSpaces §0.2. 3.2 needs 2.1, 2.2, 3.1 and DerivedDeRhamCohomology Layer 0 (its section on p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases). 3.3 needs 2.1, 2.4 and 3.1. 3.4 needs 1.5, 3.1 and ResolutionInPositiveCharacteristicPartV §2.2. 3.5 needs 1.2, 3.1 and LocalFieldsRamificationPartII Layer 5 (its section on the graded ring of a valuation and Gauss valuations). 3.6 needs 1.2 and LocalFieldsRamificationPartII Layer 5 (its section on the graded ring of a valuation and Gauss valuations).
 
 ## Layer 4: The finite orthogonality test
 
@@ -792,6 +792,7 @@ The route begins in ResolutionInPositiveCharacteristicPartIV; ResolutionInPositi
 - *Rank one at the scale R.* Suppose all values of v lie in O(R) and are fixed by β_R, so that they are real multiples of R. Then α_R∘v is trivial on K, hence Abhyankar (1.2(c)). In this case (AC)_k says that such a v, contracted by every capped motion for M, is Abhyankar.
 - *The contraction hypothesis carries the content.* Without it the statement is false. The valuation v of 1.2, Checks, rescaled by ε, has values in ℤ·ε, fixed by β_ε, and α_ε∘v is trivial. Yet v is not Abhyankar.
 - *The hypothesis on R depends on the complement.* At R = ε, let C contain 1 and C₀ contain 1 + ε². Each lies outside O(ε), and no complement contains both, since their difference ε² lies in O(ε). Then β(1) = 1. But 1 = (1 + ε²) − ε² gives α₀(1) = 1 + ε² and s₀(1) = st(−ε) = 0, so β₀(1) = 1 + ε² ≠ 1. So −ord_t on k(t), whose value at 1/t is 1, meets the condition on R = ε for C and not for C₀. In the route of (a), v′ = β₀∘v has the value 1 + ε² at 1/t, and β₀ is injective on ℤ·1.
+- *Step 5 of (a) uses the hypothesis on R.* At R = ε the value ε² lies in o(ε), so β(ε²) = 0 ≠ ε², and β₀(ε²) = 0 for every complement C₀ (1.4(b)). The valuation of k(s, t) with v(s) = −ε and v(t) = −ε², which the hypothesis excludes at R = ε, gives v′ = β₀∘v with v′(s) = −ε and v′(t) = 0: β₀ is not injective on its value group ℤ·ε + ℤ·ε².
 
 *Status:* a named statement. The collection's formal development proves it, at the declaration above, for the scales of the one complement of O(R) that it fixes for each R (VF/Scale.lean); by (a), T1, that gives the statement as made here, for every complement. Its route begins in ResolutionInPositiveCharacteristicPartIV, and the later parts of the family complete it: ResolutionInPositiveCharacteristicPartVII states it again in its §7.3 and proves it there.
 
@@ -976,7 +977,7 @@ Prove `exists_refinement`: there are log valuations g_x refining the data and a 
 
 This is the statement that ResolutionInPositiveCharacteristicPartII takes as the first of its two named inputs. There, the valuations are m(x), the marks L, the costs c(x, i) and the value field 𝕍. Its tropical bound pairs and common-maximum formulas are those of 1.5. (OAI26lib, S/Extension.lean: refinement_step, exists_refinement.)
 
-*Needs:* §§1.5, 2.2, 3.1, 3.4, 3.5, 4.1, 4.4, 5.1, 5.2, 5.3; ResolutionInPositiveCharacteristicPartV §§2.1 and 2.2.
+*Needs:* §§1.1, 1.5, 2.2, 3.1, 3.4, 3.5, 4.1, 4.4, 5.1, 5.2, 5.3; ResolutionInPositiveCharacteristicPartV §§2.1 and 2.2.
 
 Route:
 
@@ -1012,7 +1013,7 @@ For the line, A = k[t], with one valuation v = −ord_t, no motions and M = {t}:
 
 ### Dependencies
 
-5.1 needs 1.5, 3.1, 3.4, 3.6 and ResolutionInPositiveCharacteristicPartV §2.2. 5.2 needs 2.1, 2.2, 2.4, 3.1, 3.4 and ResolutionInPositiveCharacteristicPartV §2.1. 5.3 needs 1.1, 1.5, 3.1 and ResolutionInPositiveCharacteristicPartV §2.2. 5.4 needs 1.5, 2.2, 3.1, 3.4, 3.5, 4.1, 4.4, 5.1, 5.2, 5.3 and ResolutionInPositiveCharacteristicPartV §§2.1 and 2.2.
+5.1 needs 1.5, 3.1, 3.4, 3.6 and ResolutionInPositiveCharacteristicPartV §2.2. 5.2 needs 2.1, 2.2, 2.4, 3.1, 3.4 and ResolutionInPositiveCharacteristicPartV §2.1. 5.3 needs 1.1, 1.5, 3.1 and ResolutionInPositiveCharacteristicPartV §2.2. 5.4 needs 1.1, 1.5, 2.2, 3.1, 3.4, 3.5, 4.1, 4.4, 5.1, 5.2, 5.3 and ResolutionInPositiveCharacteristicPartV §§2.1 and 2.2.
 
 ## Downstream consumers
 
