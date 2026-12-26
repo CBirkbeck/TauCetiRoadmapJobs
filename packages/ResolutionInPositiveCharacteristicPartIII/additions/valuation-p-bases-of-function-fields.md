@@ -1,11 +1,17 @@
 ### 8.5 Valuation p-bases of function fields over a perfect field
 
-Let `k` be a perfect field of characteristic `p > 0`, `K/k` finitely generated with `n = trdeg(K/k)`,
-and `V ⊇ k` a valuation subring of `K`, so that `(K, V)/(k, trivial)` is a valued function field. A
-finite family `x` of `K` is a *valuation p-basis* for `V` (`IsValuationPBasis`) when it is a p-basis
-of `K` (DerivedDeRhamCohomology §0.23) whose p-monomials `x^e`, `0 ≤ e_i < p`, form a valuation basis
-of `K` over `K^p` (§0.3): `v(Σ_e c_e^p·x^e) = min_e v(c_e^p·x^e)` for all `c_e ∈ K`. For a valuation of
-height one this is the valuation p-basis of PadicDifferentialEquationsAndRigidCohomology §RD.0.48.
+Let `(K, V)` be a valued field of characteristic `p > 0`. A finite family `x` of `K` is a *valuation
+p-basis* for `V` (`IsValuationPBasis`) when it is a p-basis of `K` (DerivedDeRhamCohomology §0.23)
+whose p-monomials `x^e`, `0 ≤ e_i < p`, form a valuation basis of `K` over `K^p` (§0.3):
+`v(Σ_e c_e^p·x^e) = min_e v(c_e^p·x^e)` for all `c_e ∈ K`. For a valuation of height one this is the
+valuation p-basis of PadicDifferentialEquationsAndRigidCohomology §RD.0.48. When `[K : K^p]` is finite,
+`K` has a valuation p-basis exactly when `[K : K^p] = (Γ_K : pΓ_K)·[κ_K : κ_K^p]`: one way by §0.3; for
+the other, elements whose values give a basis of `Γ_K/pΓ_K` over `𝔽_p`, with units of `V` whose residues
+form a p-basis of `κ_K`, form a valuation p-basis, as in the route of (b) below. By §2.5 that equality
+says that `K` is inseparably defectless.
+
+Now let `k` be a perfect field of characteristic `p`, `K/k` finitely generated with `n = trdeg(K/k)`,
+and `V ⊇ k` a valuation subring of `K`, so that `(K, V)/(k, trivial)` is a valued function field.
 Prove:
 
 - (a) `[K : K^p] = p^n ≥ (Γ_K : pΓ_K)·[κ_K : κ_K^p]`.
@@ -14,6 +20,10 @@ Prove:
   elements.
 - (c) If `x` is a valuation p-basis and `a_i ∈ K` are nonzero, then `(a_1^p·x_1, …, a_N^p·x_N)` is one
   too. So a valuation p-basis can be chosen inside any subring of `K` whose fraction field is `K`.
+
+So (b) says that a valued function field over a trivially valued perfect field is inseparably
+defectless exactly when it is without transcendence defect; its "if" is also the inseparable case of
+§8.2 over the defectless field `k`, with which (b) is compared.
 
 Route: (a) a p-basis has `n` elements (DerivedDeRhamCohomology Layer 0, its section on p-bases of
 fields: Jacobians, Hasse–Schmidt lifts and transcendence bases, clause (c)); the inequality is the
@@ -33,7 +43,7 @@ extensions and `k` is perfect. So `p^n ≤ p^{rr + trdeg} ≤ p^n` by the Abhyan
 p-monomials change by factors in `K^p`, which preserves both conditions; write `x_i = r_i/s_i` with
 `r_i`, `s_i` in the subring and take `a_i = s_i`.
 
-*Needs:* §§0.3, 1.1, 8.1; LocalFieldsRamificationPartII §5.3; DerivedDeRhamCohomology §0.23 and
+*Needs:* §§0.3, 1.1, 2.5, 8.1; LocalFieldsRamificationPartII §5.3; DerivedDeRhamCohomology §0.23 and
 DerivedDeRhamCohomology Layer 0 (its section on p-bases of fields: Jacobians, Hasse–Schmidt lifts and
 transcendence bases); Mathlib `Algebra.trdeg`, `Algebra.EssFiniteType`.
 

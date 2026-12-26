@@ -27,7 +27,8 @@ state them. Every headline theorem of the roadmap is statable at the pins and is
 
 The named statement (AC)_k, *Abhyankar equality from the coarsening* (README 4.2), is the
 proposition `AbhyankarFromCoarsening k`. It is defined here and never asserted: the two theorems
-that use it take it as a hypothesis.
+that use it take it as a hypothesis. It is made for every complement of `O(R)`; by README 4.2(a),
+one complement for each `R > 0` gives it for all.
 
 The value field is Mathlib's `Hyperreal`. A log valuation with values in a linearly ordered
 abelian group `Γ` (README, Conventions) is read multiplicatively, as a Mathlib `Valuation` with
@@ -344,8 +345,9 @@ every finitely generated `k`-subalgebra `A ⊆ K` with fraction field `K` and ev
 every capped motion for `M` at its cost, and `R > 0` and a complement of `O(R)` (README 1.4) give
 `β_R(value_v(f)) = value_v(f)` for every `f ∈ K`, then `v` is Abhyankar as soon as the coarsening
 `α_R ∘ v` is. The coarsening is the log valuation `u` with `u = α_R ∘ v`, which exists by README
-1.4(a). The statement is made for every choice of the complement. It is used for `k` perfect of
-characteristic `p > 0`. -/
+1.4(a). The statement is made for every choice of the complement; by README 4.2(a) it holds for
+every complement of `O(R)` as soon as it holds, for each `R > 0`, for one of them, which is the form
+the formal development proves. It is used for `k` perfect of characteristic `p > 0`. -/
 def AbhyankarFromCoarsening (k : Type u) [Field k] : Prop :=
   ∀ (K : Type u) [Field K] [Algebra k K] (A : Subalgebra k K) [Algebra.FiniteType k A]
     [IsFractionRing A K] (M : Set K), M.Finite →
