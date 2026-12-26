@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-OneStepMethodsForODEs~3",
+  "head": "c45c077a03b8a22a21f2e572353059a1085c5ffc",
+  "pr": 8087,
+  "folder": "OneStepMethodsForODEs",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 406 changed lines since 126e8f7; stopped at step 0 (scope and fit). The added section 6.4 cites no refereed source and is attributed to the pull request author's own access-restricted repository; the roadmap's four cited sources were searched and do not state it; no maintainers' decision covers it. No other step was made.",
+  "text": "25ac8ab020350ff3",
+  "supplier_gaps": "add"
+ }
+}

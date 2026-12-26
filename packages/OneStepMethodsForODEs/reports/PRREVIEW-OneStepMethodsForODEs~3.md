@@ -1,0 +1,10 @@
+# Review of OneStepMethodsForODEs (pull request #8087 at c45c077)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the personal-mathematics and published-mathematics tests fail for the one section the change adds. New section 6.4 cites no refereed source ("Classical; proved here"); the only source the README names for it is `formal/D4Certificates/Propagators.lean` in the access-restricted repository `wct-pde` of Richard J. Reyes ("Wave Confinement Theory"), who is the pull request's author (`rickyjreyes`). No maintainers' decision on scope covers that repository.
+
+Field: numerical analysis of ordinary differential equations (the implicit midpoint step for a bounded linear field as a Cayley transform; invertibility of `1 − (h/2) K` for every step, a `√(M/m)` bound in an energy metric, orthogonality for skew-adjoint `K`); the field test passes. Sources: section 6.4 has no locator. The roadmap's four references (Butcher 2007, Scholarpedia; Mirzaei 2024, arXiv; Sanz-Serna 2015, arXiv; Süli 2022, lecture notes) were searched for "Cayley", "von Neumann", "Lax–Milgram", "skew" and "energy norm": no occurrence in any. The provenance paragraph of the README (lines 1073–1082) and the pull request's description attribute 6.4 to the author's own repository, which cannot be read, and describe it as "the specific contribution from the WCT proof corpus"; the author and owner names match the pull request's author. The README calls the mathematics classical but names no refereed text stating these results; I opened none. Fit: the lowest rung is at the libraries (Mathlib's Lax–Milgram and adjoint API; `CayleyStepStability.lean` carries full proofs). The decision on the two named formal developments was weighed: this repository is neither.
+
+## For the human reviewers
+
+- Does section 6.4 belong in this roadmap? Its statements are classical, but its only cited source is the pull request author's own access-restricted repository; the change also adds a proved, separately copyrighted Lean file and an MIT notice to the roadmap folder.
