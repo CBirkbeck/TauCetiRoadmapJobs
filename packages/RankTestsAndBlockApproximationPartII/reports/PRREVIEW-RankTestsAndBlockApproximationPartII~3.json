@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankTestsAndBlockApproximationPartII~3",
+  "head": "685ce5e7fac2e5a203a614824a05739dbb761616",
+  "pr": 8265,
+  "folder": "RankTestsAndBlockApproximationPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 7d47d0b: the changed sentence of the Conventions checked against OAI26lib Extraction/Corner.lean (Full.head, Full.info); the previous C01 and C02 repaired, N01 carried; the supplier sections DeformationAndDerivedPatchingAlgebra §7.11 and ZeroDimensionalIdeals §2.5 re-read where they changed; title and description checked against the head (one small correction on the Validation paragraph); all automatic checks passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning.",
+  "text": "23ad34bc6d848fdf",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "685ce5e7fac2e5a203a614824a05739dbb761616",
+   "head": "685ce5e7fac2e5a203a614824a05739dbb761616",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "30cd87e9a6fbdea0",
+   "to": "23ad34bc6d848fdf"
+  }
+ }
+}
