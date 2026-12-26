@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvexAnalysisAndDuality~15",
+  "head": "8606d43aafae10e9287b5bcb6f86d925351c4f25",
+  "pr": 8496,
+  "folder": "ConvexAnalysisAndDuality",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 24 changed lines since 2c424ca: the two README labels of 1.5 and the two new Lean theorems (compared with the README, elaborated: 0 errors, 50 sorry warnings; one-tactic probe does not close them; dotProduct = the README's sum by rfl); previous C01-C03 repaired, N01-N02 carried; title and description checked against the head and against the heads of #8975, #8982 and #7833; dependency check 0 problems, section check 0 findings, all automatic checks passed; seeded sample: 1.5 falls in the change, no source locator in it.",
+  "text": "6d51a4bd77ab97df",
+  "supplier_gaps": "add"
+ }
+}
