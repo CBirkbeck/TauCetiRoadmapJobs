@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumEnvelopingAlgebras~15",
+  "head": "95c17b00aa4bd4e773280453c53ba2be5ef83c46",
+  "pr": 8083,
+  "folder": "QuantumEnvelopingAlgebras",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 72cb527. Checked: the four new module relations of 5.3 computed in dot U (A1, n = 0, wrong shift), the presentation argument for the enlarged list, the rank >= 2 witness for the parenthetical and rank 1 control, the sign comparison and Fr against the new relations, 7 McGerty2006 locators of 5.3 (seeded sample 5.3), citations of 5.3 on main, the fingerprint record (strengthened, correct), dependency check (0 problems), section check (0 findings), elaboration of Suggested.lean (16 sorry warnings only). All automatic checks passed. Lusztig1993 not readable (uncertified).",
+  "text": "eaaad9ff3c735062",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "95c17b00aa4bd4e773280453c53ba2be5ef83c46",
+   "head": "81f5fd42e47da93db9a163a831d34f2e94ae85b8",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "QuantumEnvelopingAlgebras"
+   ],
+   "corrections": true
+  }
+ }
+}
