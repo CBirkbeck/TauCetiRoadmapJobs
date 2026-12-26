@@ -2,15 +2,16 @@
  "review": {
   "status": "needs_changes",
   "reviewer": "independent-review-PRREVIEW-VariationalInequalities~1",
-  "head": "d6e93d45b2cf4ec89bd5cec476b71b2ccf1a70af",
+  "head": "bcf02ea52c293d2f32c7494eb6486208435e973a",
   "pr": 4670,
   "folder": "VariationalInequalities",
-  "date": "2026-12-08",
+  "date": "2026-12-26",
   "findings": 1,
   "blocking": 1,
-  "corrections": 2,
-  "format_notes": 2,
-  "notes": "Full review. Sources: all 10 locators read in 5 sources ([C] Thms 2.1-2.2 and proof, [AN] Lemma 1, [L] Thm 3.2, [G] Thm 2.1 and Remark 4.1, [O] slides 3-14); all 12 sampled targets recomputed with their Checks. 21 Mathlib declarations opened at the pin, 13 cross-roadmap citations resolved on main, the three copied definitions compared with their originals. Dependency check: 0 problems. Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe closes none. Automatic checks all passed; none set aside. One finding (P2): 3.2 is narrowed to finite dimension by its route. Not verified: four of the five credited outside Lean repositories, Rosen 1965, Kinderlehrer-Stampacchia 1980, claims about current Tau Ceti main.",
-  "text": "93945c09b6f92b79"
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Scope passed (mainstream mathematics). All 13 sampled targets recomputed with their Checks and routes; 9 source locators read in the five cited texts ([C], [AN], [L], [G], [O]); 27 Mathlib names elaborated with #check and the two Tau Ceti theorems read at the pins; 14 cross-roadmap citations resolved on main. Automatic checks all passed; dependency check rerun with 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 14 theorems. The section check is unavailable in this checkout. One finding (P2): the Summary states Lions-Stampacchia without completeness, refuted by the roadmap's own Check of 3.2. Not read: Rosen 1965, Kinderlehrer-Stampacchia 1980, the five public Lean repositories credited.",
+  "text": "a69f5f73be3ef67a",
+  "supplier_gaps": "add"
  }
 }
