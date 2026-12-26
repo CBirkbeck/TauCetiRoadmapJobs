@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AbelianCategoriesWithLength"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/Cat: Defs.lean (the structure Sheet, Cut, Arr), Basic, Arr, Cut, Image, Cancel, Sub, Plus, Box, Graph (Ob.IsGraph, exists_arr, Ob.isGraph_iff, ofGraph), Factor, SubMap, ImageAdd, Length.lean (Charge, Length, Ranked, Complete), Length/Basic, Length/Build (fiberSum, ofFiber, Complete.ofFiber); lean/OAI/NumberTheory/HeckeWeil/AR: LatticeDefs, Gap, SortMetric, Rank"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/Defs.lean"
+fetched_at = "2026-12-26T17:58:59Z"
+sha256 = "0227784d511b5565b16a8f7eb07e246dae352f45dbf665832cb537ffe3ed7b7e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by Cat/Defs.lean; Cat/Graph.lean, Cat/Length.lean, Cat/Length/Basic.lean, Cat/Length/Build.lean and HeckeWeil/AR/SortMetric.lean were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definition 5.2, its closing paragraphs (p. 488); the paragraph on modules after Definition 5.5 (p. 489); the paragraph 'Transport on intervals' (p. 505); Definition 5.64 (p. 535); Definition 6.27 (p. 555)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T18:02:33Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; the same file (same sha256) and key as OAI26RHE in the ArithmeticTensorProductFormula and PressureLawsAndTaggedPackets packages. Printed page numbers equal the page positions (checked at pp. 489, 490, 506, 556). Compared only (sections 3 and 4); no statement rests on it."
+cited_for = ["3", "4"]
+
+[[source]]
+id = "Stacks05PP"
+authors = "The Stacks project authors"
+title = "The Stacks project"
+year = 2026
+venue = "Online, open repository; chapter Injectives (Tag 01D4)"
+locator_scheme = "tag"
+locator = "Tags 05PP (Injectives, Remark 9.3) and 05PR (Injectives, Remark 9.5)"
+url = "https://stacks.math.columbia.edu/tag/05PP"
+fetched_from = "https://stacks.math.columbia.edu/download/injectives.pdf#nameddest=05PP"
+fetched_at = "2026-12-26T18:03:42Z"
+sha256 = "d2ffa859da6fb4ef5ee03a8982c47cade0d256b6f977282226fe8308e9850b48"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Classical background for the Freyd-Mitchell embedding used in section 3(h); Mathlib's CategoryTheory.Abelian.freyd_mitchell carries the attribute stacks 05PP. Background only; the route uses the Mathlib theorem."
+cited_for = ["3"]
