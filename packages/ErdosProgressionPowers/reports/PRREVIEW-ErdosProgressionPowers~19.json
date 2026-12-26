@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ErdosProgressionPowers~19",
+  "head": "e330f9b940929ec002f8399d156f9843edb42cde",
+  "pr": 4629,
+  "folder": "ErdosProgressionPowers",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since ff00df2: the one changed citation (EllipticCurveModularity §R29.4.3) resolved at this head and its statement read and tested on 11a1, 37a1 and the level-22 oldform; the previous small correction is repaired; no seeded-sample target lies in the changed passage; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with eight sorry warnings only; automatic checks all passed; title and description read against the head; fingerprint kinds not verifiable.",
+  "text": "06aec8e0ec5de693",
+  "supplier_gaps": "add"
+ }
+}
