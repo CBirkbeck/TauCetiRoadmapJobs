@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CategoricalOperatorAlgebras~32",
+  "head": "a09507f239b623f74b410911823784c4b0e0716c",
+  "pr": 6764,
+  "folder": "CategoricalOperatorAlgebras",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "review of the change against main: 35 changed lines since 8cfa2e6. The added section CA2d was read against Galindo, Theorem 3.2, in arXiv:1209.2022v3 (locator, page and version note exact), recomputed on Hilb_fd, sVec, Hilb(Z/3) and Hilb(Z), and its route checked step by step. R01 (P2): the route's input, unitary centre equivalent to the centre, is named only in prose on the needs line while CA6 and CA10 own it. R02 (P2): the theorem is statable at the pins (signature elaborated in a scratch file, sorry the only warning) and absent from Suggested.lean. Seeded sample: the Check of CA2d, true. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with no output. Fingerprint of CA2 recorded strengthened, correct. Description checked: conflict with #8038 not stated (small correction); CA2d also added by #6785 (one remark). Filed text: none.",
+  "text": "2bf87976c4c312a3",
+  "supplier_gaps": "add"
+ }
+}
