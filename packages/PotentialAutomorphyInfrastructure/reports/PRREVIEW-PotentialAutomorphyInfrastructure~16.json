@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyInfrastructure~16",
+  "head": "ff027a955e31dacc7d37ab28d73148c2f2fe3051",
+  "pr": 8424,
+  "folder": "PotentialAutomorphyInfrastructure",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 7 changed lines since 5006ff2. Checked the new citations of HomogeneousBorelWeilBott 4.5, 7.1 and 7.2 in the Needs lines of 0.4 and 0.6, the added sentence of 0.4 and the new supplier row against those sections at this head (bound, admissibility, simplicity, splitting of extensions, direction of the duality, induction convention, freeness and base change), with computed instances; the citation reader keeps all five ids; dependency check 0 problems, section check 0 findings, automatic checks all passed; both fingerprint kinds (editorial) read against the merge base and right. None of the seeded sample lies in the changed text. Jantzen II.5.5-5.6 not read. Two small corrections (Layer 0 Dependencies omits the new supplier; untouched bare citation lists) and two carried format notes.",
+  "text": "5151703fcab22ef8",
+  "supplier_gaps": "add"
+ }
+}
