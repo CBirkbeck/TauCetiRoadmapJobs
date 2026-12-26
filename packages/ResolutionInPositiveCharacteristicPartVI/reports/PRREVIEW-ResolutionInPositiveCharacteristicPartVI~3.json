@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartVI~3",
+  "head": "3bb30fc904a7a74157f325b424abd1962a169cc1",
+  "pr": 9165,
+  "folder": "ResolutionInPositiveCharacteristicPartVI",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 42 changed lines since 0051fba: the five changed README passages (5.4 step 1 and Needs, Layer 5 Dependencies, Scope bullet on p-bases, DerivedDeRhamCohomology and Mathlib contracts) read; clause (f) of p-bases of rings opened at ResolutionInPositiveCharacteristicPartII's open head and compared with the contract and with step 1 of 5.4 (instances computed); previous R01 deferred (D01 stands), N02 repaired, C01 and N01 carried; filed text section 7 compared, no departure; library names opened at the pins; automatic checks all passed (dependency check 0 problems, section check 0 findings, no supplier gap); Suggested.lean elaborates with sorry the only warning; no sampled target lies in a changed passage.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The section added to DerivedDeRhamCohomology, the p-rank in finite and algebraic extensions, restates clause (f) of *p-bases of rings*, which the filed text cites for this step",
+    "where": "drop this pull request's §0.27 from TauCetiRoadmap/DerivedDeRhamCohomology/README.md",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristicPartVI~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: whichever of the pull requests that add the same id merges second has to renumber its addition, and its own citations of it, to the next id that is free once the first one is on main.",
+    "where": "the second of the colliding pull requests to merge renumbers its addition",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristicPartVI~3"
+   }
+  ],
+  "text": "5f4ef7b4415367a6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3bb30fc904a7a74157f325b424abd1962a169cc1",
+   "head": "3bb30fc904a7a74157f325b424abd1962a169cc1",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
