@@ -16,13 +16,13 @@
      "id": "1.1",
      "kind": "theorem",
      "name": "ExtractionOfGaussianFlags.matrix_entry",
-     "statement": "Powers X^I = Π_i X, U^I and f^I = block(i ↦ f) satisfy eval_i∘f^I = f∘eval_i, f^I∘single_i = single_i∘f, functoriality, additivity, and (f^I)⁻¹(V^I) = (f⁻¹V)^I, f^I(U^I) = f(U)^I, ker f^I = (ker f)^I, range f^I = (range f)^I. matrix(m) = Π_j copi(i ↦ m(j, i)) and entry(f)(j, i) = eval_j∘f∘single_i are mutually inverse, entry is additive, entry(id) is the identity matrix, entry(g∘f)(k, i) = Σ_j entry(g)(k, j)∘entry(f)(j, i), with the rules for powers and blocks. I ⊔ J = ★(I ⊕ J) and Reps(k) = ★(Σ_i [k(i)]) have the stated cardinalities, smallness and sum formulas (Σ_p f(index p) = Σ_i res(k(i))·f(i)). The seven isomorphisms of powers X^(I⊔J) ≅ X^I × X^J, X^(I×J) ≅ (X^J)^I, X^(Σ_i J_i) ≅ Π_i X^(J_i), (X × Y)^I ≅ X^I × Y^I, X^I ≅ X^J along an internal bijection, (X^I)^J ≅ (X^J)^I and X^pt ≅ X are legal with their evaluation formulas.",
+     "statement": "Powers X^I = Π_i X, U^I and f^I = block(i ↦ f) satisfy eval_i∘f^I = f∘eval_i, f^I∘single_i = single_i∘f, functoriality, additivity, and (f^I)⁻¹(V^I) = (f⁻¹V)^I, f^I(U^I) = f(U)^I, ker f^I = (ker f)^I, range f^I = (range f)^I. matrix(m) = Π_j copi(i ↦ m(j, i)) and entry(f)(j, i) = eval_j∘f∘single_i are mutually inverse, entry is additive, entry(id) is the identity matrix, entry(g∘f)(k, i) = Σ_j entry(g)(k, j)∘entry(f)(j, i), with the rules for powers and blocks. I ⊔ J = ★(I ⊕ J) and Reps(k) = ★(Σ_i [k(i)]) have the stated cardinalities, smallness and sum formulas (hsum_p a(index p) = hsum_i k(i)·a(i), and, if every k(i) is G-moderate, Σ_p f(index p) = Σ_i res(k(i))·f(i)). The seven isomorphisms of powers X^(I⊔J) ≅ X^I × X^J, X^(I×J) ≅ (X^J)^I, X^(Σ_i J_i) ≅ Π_i X^(J_i), (X × Y)^I ≅ X^I × Y^I, X^I ≅ X^J along an internal bijection, (X^I)^J ≅ (X^J)^I and X^pt ≅ X are legal with their evaluation formulas.",
      "hypotheses": [
       "C a length category at a scale G",
       "I, J, K internal types small at G",
       "A, B, m legal families",
       "elements at a precision s with I small at s.q for the evaluation formula",
-      "k(i) G-moderate for the smallness of Reps(k)"
+      "every k(i) G-moderate for the smallness of Reps(k) and for the residue-sum formula over it"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -35,6 +35,8 @@
       "roadmap:HyperfiniteLengthCategories §3.7",
       "roadmap:HyperfiniteLengthCategories §4.10",
       "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
@@ -68,7 +70,7 @@
       {
        "name": "Reps",
        "role": "repetition type",
-       "statement": "Σ_p f(index p) = Σ_i res(k(i))·f(i) for legal f"
+       "statement": "if every k(i) is G-moderate, Σ_p f(index p) = Σ_i res(k(i))·f(i) for legal f"
       }
      ],
      "tests": [
@@ -86,6 +88,11 @@
        "name": "repetitions",
        "kind": "computation",
        "statement": "k ≡ 0 gives the empty Reps; k ≡ 1 gives index bijective; I = {i₀}, k = 3 gives res(3)·f(i₀)"
+      },
+      {
+       "name": "moderate counts",
+       "kind": "non-example",
+       "statement": "at the least scale ⊥, I = pt and k(∗) = idx: Reps(k) has internal cardinality idx, is not small at ⊥, and has no residue sum, while res(idx)·f(∗) = 0; hsum_p a(index p) = idx·a(∗) still holds"
       },
       {
        "name": "order of entries",
