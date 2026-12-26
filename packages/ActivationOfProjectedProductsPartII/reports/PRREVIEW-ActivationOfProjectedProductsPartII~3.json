@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProductsPartII~3",
+  "head": "493e61a92faa33282a3aeac8735966a04620913e",
+  "pr": 8982,
+  "folder": "ActivationOfProjectedProductsPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 8 changed lines since 29bf8e5: the repairs of the previous small corrections C03 (SimultaneousArithmeticRealizationPartIII as a present consumer, checked against its open head) and C04 (3.10 dropped from the needs of 3.11, checked against the statement, the route and filed section 11); the citation of ConvexAnalysisAndDuality 1.6 as it stands; the title and description against the head (one small correction: Part I is an open pull request named in both lists); deferred D01 stands; all automatic checks passed, dependency check and section check rerun with 0 problems, Suggested.lean elaborates with sorry as the only warning.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: at its rebase onto #8496 (2c424ca) and #8975 (a3ca37f), this pull request's two units in `TauCetiRoadmap/ConvexAnalysisAndDuality/README.md` must take ids §1.6 and §1.7.",
+    "where": "ConvexAnalysisAndDuality additions renumbered to §§1.6–1.7 at rebase after the other adders",
+    "raised": "PRREVIEW-ActivationOfProjectedProductsPartII~2"
+   }
+  ],
+  "text": "8eb50a638f012dc9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "493e61a92faa33282a3aeac8735966a04620913e",
+   "head": "493e61a92faa33282a3aeac8735966a04620913e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3a43ebf15f0e41e4",
+   "to": "8eb50a638f012dc9"
+  }
+ }
+}
