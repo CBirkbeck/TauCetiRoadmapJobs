@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~188",
+  "head": "8aa181bc6b6832836b4bb6f285b546e603e927b0",
+  "pr": 8268,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 260 changed lines since 64174d6. Checked: the six added sections (0.32, 2.26, 2.27, 3.9, 3.10, 4.26), every statement, route step and Check recomputed (adversarial table with values); every cited section and library declaration opened at the pins; the consumer's uses in TwistedBundlesAndHermitianPencilsPartV; sections other open pull requests add to this roadmap. The folder is unchanged since the previously reviewed head; the previous review's five small corrections and one format note are unrepaired and repeated. The seeded sample lies in untouched text (3.1 checked as a citation of 3.9). Automatic checks all passed; dependency check 0 problems, section check 0 findings, signs 0 problems; Suggested.lean elaborates with 66 sorry warnings and no error. Filed text: none.",
+  "text": "377b7e3abff7f5b1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8aa181bc6b6832836b4bb6f285b546e603e927b0",
+   "head": "ee58df58aa6db0465d41c7ee4e11d732f9217f09",
+   "findings": 5,
+   "lines": 38,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  }
+ }
+}
