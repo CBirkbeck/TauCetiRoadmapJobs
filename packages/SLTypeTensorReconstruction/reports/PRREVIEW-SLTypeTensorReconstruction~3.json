@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SLTypeTensorReconstruction~3",
+  "head": "a9a79e21ca641d7913ab4f07e0c9cc69529a4981",
+  "pr": 6789,
+  "folder": "SLTypeTensorReconstruction",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review at a9a79e2. Previous review (cb2722e) had no findings; its 3 corrections, 3 format notes and the ordering question are taken up. Seeded sample: all 16 sections 0.1-4.3 recomputed (adversarial table with values). 17 source locators opened in NY, PR, J; KW unread (not verifiable, flagged to human reviewers). 16 cross-roadmap citations resolved on main, at this head and at the open head of SUTypeUnitaryReconstruction. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, one-tactic probe closes neither declaration. All automatic checks passed; none set aside. No filed text.",
+  "text": "92e8e2392c5927b3",
+  "supplier_gaps": "add"
+ }
+}
