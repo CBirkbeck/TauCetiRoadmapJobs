@@ -104,7 +104,7 @@
      "prerequisites": ["target:1.3", "roadmap:SamplingFromExpandingNets §2.8", "roadmap:HyperfiniteLengthCategoriesPartII §2.6"],
      "api": [],
      "tests": [
-      {"name": "constant_grows_with_dim", "kind": "non-example", "statement": "dim V = 4, x = z = const_0, y = const_1, w = const_(1−t): e(x, y) − e(z, w) = 8t − 4t² > 4t = 2ε, within (1 + 4)·2t"}
+      {"name": "constant_grows_with_dim", "kind": "non-example", "statement": "dim V = 4, x = z = const_0, y = const_1, w = const_(1−t): e(x, y) − e(z, w) = 8t − 4t² > 4t = 2ε, within (1 + 4)·2t; and e(x, y) = 4 > 1, so the unit bound of 1.3(a) keeps dim V = 1, while e(x, y) ≤ dim V holds with equality"}
      ]
     },
     {
@@ -318,14 +318,15 @@
      "id": "2.15",
      "kind": "theorem",
      "name": "ExtractionOfGaussianFlagsPartIII.collect_avg",
-     "statement": "(a) Disjoint A, B and disjoint L, R with |A| = |L|, |B| = |R| admit a permutation mapping A onto L, B onto R and fixing every point outside A ∪ B ∪ L ∪ R; for a shape (S, T, A, B) and C = road(j + 1, w, b) some p fixes past(j), S ∪ C and T ∪ C and maps A, B onto left(j, k), right(j, k). (b) p fixing past(j): |D(Y_j(S), Y_j(T)) − D(Y_j(p S), Y_j(p T))| ≤ r/res(cols), and Γ changes by at most 6r/res(cols). (c) For a shape: avg_j avg_w avg_b bill_j(w; road(j + 1, w, b), S, T, A, B) ≤ r/res(β)^38.",
-     "hypotheses": ["S, T, A, B masks in the deck, A ∩ B = ∅, S, T disjoint from A ∪ B"],
+     "statement": "(a) Disjoint A, B and disjoint L, R with |A| = |L|, |B| = |R| admit a permutation mapping A onto L, B onto R and fixing every point outside A ∪ B ∪ L ∪ R; for a shape (S, T, A, B) and C = road(j + 1, w, b) some p fixes past(j), S ∪ C and T ∪ C and maps A, B onto left(j, k), right(j, k). (b) For Y good for (f, X, r), j ∈ Time, a stream w and p fixing past(j): |D(Y_j(S), Y_j(T)) − D(Y_j(p S), Y_j(p T))| ≤ r/res(cols), and Γ changes by at most 6r/res(cols). (c) For Y good for (f, X, r) and a shape: avg_j avg_w avg_b bill_j(w; road(j + 1, w, b), S, T, A, B) ≤ r/res(β)^38.",
+     "hypotheses": ["S, T, A, B masks in the deck, A ∩ B = ∅, S, T disjoint from A ∪ B", "Y good for (f, X, r), in (b) and (c)", "j ∈ Time and w a stream, in (b)"],
      "locator": {"source": "OAI26lib", "where": "XTR/Kayak/Shift.lean (Core.shift, shift, Shape, Shape.shift); XTR/Kayak/Spread.lean (cost_move, gap_move, collect, collect_avg)"},
      "prerequisites": ["target:2.10", "target:2.12", "target:2.13", "roadmap:HyperfiniteLengthCategories §2.5", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "mathlib:Equiv.Perm.exists_extending_pair"],
      "api": [],
      "tests": [
       {"name": "finite_shift", "kind": "computation", "statement": "{1, 2, 3}, A = {1}, L = {2}: the transposition (1 2) fixes 3"},
-      {"name": "constants", "kind": "computation", "statement": "2/res(cols)² + 6/res(cols)^4 ≤ 1/res(cols); (x³ + 1)²/x^45 + 6/x^100 ≤ 1/x^38 for x ≥ 10"}
+      {"name": "constants", "kind": "computation", "statement": "2/res(cols)² + 6/res(cols)^4 ≤ 1/res(cols); (x³ + 1)²/x^45 + 6/x^100 ≤ 1/x^38 for x ≥ 10"},
+      {"name": "run_hypothesis_needed", "kind": "non-example", "statement": "dim V = 1, deck columns u ≠ v, j = 0, p = (u v), Y_t(w, U, z) = const_1 if U = {u} else const_0: the difference in (b) is 1 > r/res(cols); this Y is no good run, as 2.10(a) bounds D(Y_0({u}), Y_0({v})∘act(ren p)) = 1 by 2δ"}
      ]
     },
     {
