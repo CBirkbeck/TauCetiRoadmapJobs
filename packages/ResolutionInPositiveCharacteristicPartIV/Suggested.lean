@@ -110,18 +110,18 @@ theorem exists_isPBasis_hasDistortionLE_append {p : ℕ} [Fact p.Prime] {F : Typ
 
 /-! ## Layer 4: Additive presentations and characters of unitriangular groups -/
 
-/-- A polynomial is additive (§4.1) if every exponent occurring in it is a power of `p`. This is
-the exponent condition that AdditivePolynomialsAndWoundUnipotentGroups §1.1 calls a p-polynomial,
-keeping the word "additive" for the identity `P(x + y) = P(x) + P(y)`; for a prime `p` with `p = 0`
-in the ring the two notions agree. -/
-def IsAdditivePolynomial (p : ℕ) {R : Type*} [CommRing R] (P : R[X]) : Prop :=
+/-- A p-polynomial, which §4.1 calls additive: every exponent occurring in it is a power of `p`.
+The Conventions of AdditivePolynomialsAndWoundUnipotentGroups give this exponent condition, in any
+family of variables, the same name, and its §1.1 keeps the word "additive" for the identity
+`P(x + y) = P(x) + P(y)`; for a prime `p` with `p = 0` in the ring the two notions agree. -/
+def IsPPolynomial (p : ℕ) {R : Type*} [CommRing R] (P : R[X]) : Prop :=
   ∀ m ∈ P.support, ∃ e : ℕ, m = p ^ e
 
 /-- An anisotropic presentation (§4.1): a finite family of nonzero additive polynomials whose
 leading terms `Σ_i lc(P_i)·y_i^(deg P_i)` vanish on `k^ι` only at `0`. -/
 def IsAnisotropicPresentation (p : ℕ) {k : Type*} [Field k] {ι : Type*} [Fintype ι]
     (P : ι → k[X]) : Prop :=
-  (∀ i, IsAdditivePolynomial p (P i) ∧ P i ≠ 0) ∧
+  (∀ i, IsPPolynomial p (P i) ∧ P i ≠ 0) ∧
     ∀ y : ι → k, ∑ i, (P i).leadingCoeff * y i ^ (P i).natDegree = 0 → y = 0
 
 /-- A family `P` of polynomials in one variable presents `f` (§4.3): over every `k`-algebra `A`
