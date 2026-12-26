@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexKahlerGeometry~123",
+  "head": "b3580306e32692e966706c551003aa3676f58537",
+  "pr": 9035,
+  "folder": "ComplexKahlerGeometry",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 35 changed lines since 2115292; checked section 1.5 and all added list lines, the affected seeded section 1.2, prior findings, source texts, computed adversarial cases, ownership and consumer interfaces, five editorial fingerprint entries, metadata and pull-request prose. All supplied automatic checks passed; independent dependency and section checks passed; Suggested.lean and 34 signature probes elaborated with only 27 sorry warnings. No other seeded section is changed or affected. The stale diffeomorphism attribution is in the separately reviewed consumer folder.",
+  "text": "1f2321da3e59087f",
+  "supplier_gaps": "add"
+ }
+}
