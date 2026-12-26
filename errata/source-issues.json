@@ -258005,10 +258005,26 @@
    "reported": "2026-12-26",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45771#issuecomment-8080355635"
+  },
+  {
+   "kind": "gap",
+   "source": "Stacks",
+   "locator": "Lemma 27.3 of the chapter Fields (Tag 030M)",
+   "says": "the purely inseparable subextension is the fixed field of the automorphism group and leaves the verification out",
+   "should": "supplied with the argument that this fixed field is purely inseparable over the base",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "GlobalAndLocalRegisters",
+   "job": "RT-GlobalAndLocalRegisters~2b",
+   "board_pr": 45771,
+   "head": "6aa3ff5",
+   "reported": "2026-12-26",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45771#issuecomment-8082541136"
   }
  ],
- "scanned_to": "2026-12-26T02:25:10Z",
- "updated": "2026-12-26T02:30:45Z",
+ "scanned_to": "2026-12-26T02:32:57Z",
+ "updated": "2026-12-26T02:46:54Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
