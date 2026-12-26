@@ -1,0 +1,1058 @@
+{
+ "roadmap": "ObstructionToMixingPartII",
+ "title": "Obstruction to mixing, part II",
+ "parent": "ObstructionToMixing",
+ "summary": "Part II of the obstruction to mixing, serving the zeros of elliptic L-functions (ZerosOfEllipticLFunctions), rank and order of vanishing (RankAndOrderOfVanishing) and finiteness of Tate-Shafarevich groups (TateShafarevichFiniteness) through the veto of ObstructionToMixingPartIII. It defines actions of a stock on an object of a length category, closes scalars and signed cell tables, builds pieces, panels and packs and the certificate of a pack (panel activation: packed pieces leaving out little input weight have ready tables), builds the finite stock of a stage with its fit, proves that bridges, padded parades and the walk are ready at tolerance 1/L, and develops stakes, switches and baskets with the balance of retentions and the lost stake of regular suites.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Actions of a stock and panel activation",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "StockAction",
+     "statement": "An action of an internal stock S (internal environment e, same d) on an object V of a length category C at a scale G with signature kx: maps scalar (internal integer matrices on slots x slots) and gate (internal tables) to the maps V -> V, legal, with scalar(identity) = id; scalar(mul(a,b)) = scalar(a) o scalar(b) for internal scalars; additivity of scalar (resp. gate) where the sum is again a scalar (resp. signed cell table); gate(post(u,a)) = scalar(u) o gate(a), gate(pre(a,u)) = gate(a) o scalar(u); gate(a) = 0 under Missing(e,S,a); gate(a) o gate(b) = gate(c) o gate(d) under Square(e,S,a,b,c,d); predicates read by the quotation. API: scalar(0) = 0, gate(0) = 0, scalar(-u) = -scalar(u), gate(-a) = -gate(a), gate(post(u, pre(a, v))) = scalar(u) o gate(a) o scalar(v).",
+     "hypotheses": [
+      "G a scale",
+      "kx a signature",
+      "C a length category at G with signature kx",
+      "V an object of C",
+      "e an internal environment and S an internal stock with e's d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Housing/Action.lean (Action)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "target:1.2"
+     ],
+     "api": [
+      {
+       "name": "scalar_zero",
+       "role": "evaluation",
+       "statement": "scalar(0) = 0 and gate(0) = 0"
+      },
+      {
+       "name": "scalar_neg",
+       "role": "evaluation",
+       "statement": "scalar(-u) = -scalar(u) and gate(-a) = -gate(a) for a scalar u and a signed cell table a"
+      },
+      {
+       "name": "gate_post_pre",
+       "role": "composition",
+       "statement": "gate(post(u, pre(a, v))) = scalar(u) o gate(a) o scalar(v)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_object",
+       "kind": "degenerate",
+       "statement": "On V = 0 the constant maps scalar = gate = 0 form the only action."
+      },
+      {
+       "name": "gates_may_vanish",
+       "kind": "non-example",
+       "statement": "gate = 0 satisfies every law involving gates; activity is not a law of an action."
+      },
+      {
+       "name": "scalar_not_constant",
+       "kind": "non-example",
+       "statement": "scalar = id fails additivity at a = b = 0 on a nonzero V."
+      },
+      {
+       "name": "composition_order",
+       "kind": "computation",
+       "statement": "With a(1,0) = 1 and b = diag({0}) on two slots of one colour, mul(a,b) = a and mul(b,a) = 0; the stated law gives scalar(a) o scalar(b) = scalar(a) and scalar(b) o scalar(a) = 0, the reversed law scalar(b) o scalar(a) = scalar(a) and scalar(a) o scalar(b) = 0; both hold only if scalar(a) = 0, and the transpose u -> u^T on Z^2 satisfies the reversed law with scalar(a) = E01 != 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "scalar_table_closure",
+     "statement": "(a) a nonzero entry of mul(u,v), post(u,G) or pre(G,u) has a nonzero term; (b) for a scalar u: u(z,x) != 0 gives place(z) = place(x), and products through a nonzero entry of u have one term; (c) 0 and negatives of scalars are scalars, and identity and products of scalars are scalars (cited: SimultaneousArithmeticRealization §1.2); (d) 0, negatives, post(u,G) and pre(G,u) of signed cell tables are signed cell tables (cited: SimultaneousArithmeticRealization §1.2).",
+     "hypotheses": [
+      "S a stock"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Housing/Closure.lean (edge_mul, edge_post, edge_pre, mul_left, mul_right, post_apply, pre_apply, Scalar.mul, Scalar.neg, Scalar.zero, Scalar.identity, Gate.post, Gate.pre)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sum_not_scalar",
+       "kind": "non-example",
+       "statement": "For a stock with at least one slot, identity + identity has a diagonal entry 2 and is not a scalar; on a stock with no slot it is 0, a scalar."
+      },
+      {
+       "name": "colour_clause",
+       "kind": "non-example",
+       "statement": "mul(identity, v) = v for a matrix v joining two colours is not a scalar."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "Piece.Packed",
+     "statement": "Pieces (input slots, labels, output slots, edges; table; good; union; split families), panels (columns, rows, pairs, tiles, slot and label sets, level, ratio, tags, shift, active tag, widths, centres, offsets, scores) with validity for a piece (numerical clauses, cols, rows, room, inclusions, full, interchange, match, cover, continuity, score, select), packs (finite split family of good pieces with valid panels) and packed pieces. (d) The output of a pack is good and its edges through a constituent's support are that constituent's; a packed piece is good with a signed cell table in {0,1}; a good piece with a valid panel is packed; a split finite union of packed pieces is packed.",
+     "hypotheses": [
+      "e an environment",
+      "S a stock with e's d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Housing/Panel.lean (Piece, Panel, Panel.Valid, Pack, Piece.Packed); Housing/Pack.lean (out_good, packed, Packed.union)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §1.3"
+     ],
+     "api": [
+      {
+       "name": "out_good",
+       "role": "structure",
+       "statement": "the output of a pack is good, with the edges through a constituent's support being that constituent's"
+      },
+      {
+       "name": "Packed.good",
+       "role": "structure",
+       "statement": "a packed piece is good and its table is a signed cell table with entries in {0, 1}"
+      },
+      {
+       "name": "packed_of_valid",
+       "role": "constructor",
+       "statement": "a good piece with a valid panel is packed"
+      },
+      {
+       "name": "Packed.union",
+       "role": "constructor",
+       "statement": "a split finite union of packed pieces is packed"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_pack",
+       "kind": "degenerate",
+       "statement": "The empty family is split; the empty piece is packed with table 0."
+      },
+      {
+       "name": "split_needed",
+       "kind": "non-example",
+       "statement": "Two good pieces sharing an input slot with different edges: the union has an edge through x not in the first piece."
+      },
+      {
+       "name": "no_columns",
+       "kind": "degenerate",
+       "statement": "A panel with I empty has J empty and forces P_x empty."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "weight_laws",
+     "statement": "For valid e and S fitting e: weight(all) = sum of payloads; weight(empty) = 0; weight(X) = #X c on a set of constant payload c; payloads positive; weight nonnegative, monotone, positive on nonempty sets, weight(all) > 0; cover bound weight(X) <= sum_i weight(Y_i) when every x in X lies in some Y_i (finite index set). Up and Close add over finite sets (cited: SimultaneousArithmeticRealization §1.3).",
+     "hypotheses": [
+      "e valid",
+      "S fits e"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Housing/Weight.lean (weight_univ, weight_empty, weight_const, payload_pos, weight_nonneg, weight_pos, full_pos, weight_mono, weight_cover); Housing/Sums.lean (Up.fsum, Close.fsum)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.3",
+      "roadmap:SimultaneousArithmeticRealization §1.4",
+      "mathlib:finsum"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "overlap_paid",
+       "kind": "computation",
+       "statement": "X = {x}, Y_1 = Y_2 = {x}: weight(X) = c < 2c."
+      },
+      {
+       "name": "positivity_needs_fits",
+       "kind": "degenerate",
+       "statement": "A stock with no slot has weight(all) = 0; Fits gives a slot."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "frame_boxes",
+     "statement": "radius(z) = (1 + s^500) sqrt(d) z; good frames, Envelope, Wide, Thin. For a good frame R at z: (a) w > 0, c in core(R, s^100), Close(s^498, dens(radius z), dens(sqrt(d) z)) for z >= 0, radius(z) > 0 for z > 0; (b) envelope with |t_k| <= s^-3 gives |p| <= radius(z); (c) envelope and |k - 1| <= eps s^9 give ballast(p)/k in core(R, s^100); (d) Wide momenta lie in the cone of a good cell's sector; (e) Thin with |t_a| = 1 gives |p_a t_a - 1| <= eps s^50, and Thin momenta lie in the cone of a good brick's sector.",
+     "hypotheses": [
+      "e valid",
+      "R a rectangle on R^d",
+      "z real",
+      "p a momentum",
+      "t in R^6"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Housing/Frame.lean (Frame.radius, Frame.Good, Envelope, Wide, Thin, dens, Envelope.radius_le, Envelope.normal_core, Wide.cell, Thin.pin, Thin.brick)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §1.3",
+      "roadmap:SimultaneousArithmeticRealization §1.4",
+      "roadmap:SimultaneousArithmeticRealization §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "level_zero",
+       "kind": "degenerate",
+       "statement": "At z = 0 both densities are the junk value 0; Close holds and radius(0) > 0 fails."
+      },
+      {
+       "name": "radius_factor",
+       "kind": "computation",
+       "statement": "At d = 1000, s = 10^-6: (d+8) s^500 = 1008 10^-3000 <= s^498 = 10^-2988."
+      },
+      {
+       "name": "unit_tag",
+       "kind": "non-example",
+       "statement": "t_a = 2, p_a = 2 gives |p_a t_a - 1| = 3."
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "panel_frames",
+     "statement": "For A valid for P and |H| <= 1: (a) t, z, w_i, payload(A) > 0 and rx(j), ry(u), rz(j) are good frames at z, tz, (1+t)z; (b) X(i,j), Y(r,i,u), Z(r,j) nonempty; (c) |tau^H_k|, |sigma_k| <= s^-3; (d) Wide and Thin momenta reach the cone of a member's cell or brick sector.",
+     "hypotheses": [
+      "e valid",
+      "S fits e",
+      "A a panel valid for a piece P",
+      "|H| <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Housing/PanelFrame.lean (tagH, Valid.gx, Valid.gy, Valid.gz, Valid.x_nonempty, Valid.y_nonempty, Valid.z_nonempty, Valid.wide_x, Valid.wide_z, Valid.thin)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "largest_frame",
+       "kind": "computation",
+       "statement": "At t = 10, 11 z <= 11 M <= M/s^10 since 11 <= s^-10 = 10^60."
+      },
+      {
+       "name": "recentred_tag",
+       "kind": "computation",
+       "statement": "tau^H differs from tau only at tag 0, where |H| <= 1 <= s^-3."
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "Piece.Packed.ready",
+     "statement": "(a) The specification (s^2, eps s^10, eps s^20, s^-100) with axes * and the six tags, the grouping by incidence, the blocks B(k,u) and cert(h). (b) The grouping is valid; cert(h) is valid at every real N >= 1 with #D N <= s^-10; its claim is (1 - 10^4 s^2) log 2 sum_(k,u) #I_k #{j : tile j = u} #D value(A_k); if s <= tol and Up(tol/2, weight(all), weight(out_x)) then (1 - tol) log 2 mass(h) <= claim(cert(h)). (c) Panel activation: if P is packed, s <= tol and Up(tol/2, weight(all slots), weight(P_x)), then Ready(tol, table_P).",
+     "hypotheses": [
+      "e valid",
+      "S fits e",
+      "a pack with output out",
+      "D finite",
+      "h : D -> R with |h| <= 1",
+      "s <= tol (for the claim and (c))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Housing/Canon.lean (Canon.group, Canon.valid); Housing/DeclareACT.lean (actSpec, Pack.block, Pack.cert); Housing/Block.lean (block_valid); Housing/Cert.lean (cert_valid); Housing/Activate.lean (Valid.load, load, mass, claim, Piece.Packed.ready)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:1.6",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §1.3",
+      "roadmap:SimultaneousArithmeticRealization §1.4",
+      "roadmap:SimultaneousArithmeticRealization §1.5",
+      "roadmap:SimultaneousArithmeticRealization §1.6",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
+     ],
+     "api": [
+      {
+       "name": "cert_valid",
+       "role": "construction",
+       "statement": "cert(h) is valid at every N >= 1 with #D N <= s^-10"
+      },
+      {
+       "name": "claim_eq",
+       "role": "evaluation",
+       "statement": "claim(cert(h)) = (1 - 10^4 s^2) log 2 sum #I_k #{tile j = u} #D value(A_k)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_repetitions",
+       "kind": "degenerate",
+       "statement": "D empty: no lanes, mass(h) = 0, claim 0."
+      },
+      {
+       "name": "spec_values",
+       "kind": "computation",
+       "statement": "At s = 10^-6: q = 10^-12, theta = 10^600 >= 10^12, seven axes."
+      },
+      {
+       "name": "row_clause",
+       "kind": "computation",
+       "statement": "At t = 1/2, (1+t)^7 (1 + t^(k+1)/t^k) = (3/2)^8 for every k."
+      },
+      {
+       "name": "weight_hypothesis",
+       "kind": "non-example",
+       "statement": "The empty piece is packed but its table 0 is not ready at tol < 1; the weight hypothesis fails for P_x empty."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The finite stock of a stage",
+   "targets": [
+    {
+     "id": "2.8",
+     "kind": "construction",
+     "name": "Stage.slots",
+     "statement": "mesh = s^500, dust_p = zmin^-100, copies = ceil(zmin), H = ceil(16 L); layers j < H, open if j + 1 < H; lift_j = 4^j, Q_j = 4^j zmin, W_j = 4^j dust_p, echo_j = (4^8)^j; nu(s) = ceil(B/(mesh P)), shares(s) = floor(copies/P^8), level, total, width; nodes (board, lane of the medium, phase < half, grid cell), shares, forks, batches, hub and stage slots. Bounds: 16L <= H <= 17L; zmin <= copies <= 2 zmin; 1 <= lift_j <= zmin^40; Q_j >= zmin; echo_j = lift_j^8; factor 4 and 4^8 at an open layer; Close(s^480, nu(s), B/(mesh P)), Close(s^480, shares(s), copies/P^8), each within a factor 2; level >= zmin; Close(s^480, width, W_j mesh P); counts (T2): at most zmin grid cells, zmin^10 nodes, zmin^20 shares, zmin^400 forks, zmin^450 batches, zmin^500 slots.",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Tower.lean (Stage.height, Stage.copies, Layer.lift, Layer.echo, Shape.gridN, Shape.shares, grid_close, shares_close, width_close); Geo/Population.lean (Node, Share, Fork, Batch, Slot, card_node, card_share, card_fork, card_batch, card_slot)"
+     },
+     "prerequisites": [
+      "roadmap:ObstructionToMixing §1.1",
+      "roadmap:ObstructionToMixing §1.2",
+      "roadmap:ObstructionToMixing §1.3",
+      "roadmap:ObstructionToMixing §1.7",
+      "roadmap:ObstructionToMixing §2.8",
+      "roadmap:ObstructionToMixing §3.13",
+      "roadmap:ObstructionToMixing §5.24",
+      "roadmap:ObstructionToMixing §5.26",
+      "roadmap:SimultaneousArithmeticRealization §1.3",
+      "mathlib:Nat.ceil",
+      "mathlib:Nat.floor",
+      "mathlib:Fintype.card_fun"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "replicas",
+       "kind": "computation",
+       "statement": "echo_1 = 4^8 = 65536 = lift_1^8."
+      },
+      {
+       "name": "top_layer",
+       "kind": "degenerate",
+       "statement": "Exactly H - 1 layers are open."
+      },
+      {
+       "name": "L_at_least_one",
+       "kind": "non-example",
+       "statement": "At L = 1/32, H = 1 > 17/32."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "slot_cells",
+     "statement": "Hue tags red 2, blue 3, mark 4, fog 5 (tag 0 = H, tag 1 the link tag); stripe(i); layer tags paint_j; shape tags paint(s); hub and stage cells; the cell of a slot. (a) |paint| <= d, paint_(j+1) and paint_j differ by 1 at the red tag, paint(t) = paint(s) + stripe(i) for a step along i. (b) Hub and stage cells are good; distinct grid cells give Apart boxes; the stage boxes cover the level cube of half-width total/2. (c) Every slot's cell is good with tag 0 equal to 0.",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Paint.lean (Hue.tag, stripe, Layer.paint, Shape.paint, Step.paint); Geo/Booth.lean (Layer.booth, Shape.booth, booth_good, booth_apart, booth_cover, Slot.booth, booth_zero)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:ObstructionToMixing §1.1",
+      "roadmap:ObstructionToMixing §1.2",
+      "roadmap:ObstructionToMixing §1.3",
+      "roadmap:ObstructionToMixing §2.8",
+      "roadmap:ObstructionToMixing §5.24"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tag_vectors",
+       "kind": "computation",
+       "statement": "Base shape paint = (0,1,w,0,0,0); hub paint_3 = (0,0,1,0,0,0)."
+      },
+      {
+       "name": "step_adds_stripe",
+       "kind": "computation",
+       "statement": "From the base shape along blue: paint(t) = (0,1,w,1,0,0)."
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "stage_stock_fits",
+     "statement": "Light bricks light(j, v, theta) of a step (active tag of i, shifts stripe(i), centres aim, widths grain); pitches, flashes, cables, labels; plug(x, z, a) and the dummy; the brick of a cable; stock(p). (a) level(t,j) = level(s,j) + hop; total(t,j) = h_r total(s,j) = total(s,j) - bite; |eta_i| <= 1; the spark and aim bounds; the cover by light bricks; light bricks good (T2). (b) At most zmin^10 pitches and zmin^500 flashes (T2). (c) Fits(e(p), stock(p)).",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p",
+      "f a step with rise r",
+      "j a layer"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Lights.lean (hop, bite, spark, grain, aim, light, spark_bound, aim_bound, spark_cover, light_good); Geo/Inventory.lean (Pitch, Flash, Cable, Label, Cable.plug, Cable.dummy, Cable.box, Stage.stock, card_pitch, card_flash, fits)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:ObstructionToMixing §1.1",
+      "roadmap:ObstructionToMixing §3.13",
+      "roadmap:ObstructionToMixing §3.14",
+      "roadmap:ObstructionToMixing §3.15",
+      "roadmap:ObstructionToMixing §3.17",
+      "roadmap:ObstructionToMixing §3.18",
+      "roadmap:ObstructionToMixing §5.24",
+      "roadmap:ObstructionToMixing §5.26"
+     ],
+     "api": [
+      {
+       "name": "stock_place",
+       "role": "evaluation",
+       "statement": "the place of a slot of stock(p) is its cell"
+      },
+      {
+       "name": "cable_brick",
+       "role": "evaluation",
+       "statement": "the brick of a cable is its plug when the plug is good"
+      }
+     ],
+     "tests": [
+      {
+       "name": "self_cable",
+       "kind": "non-example",
+       "statement": "plug(cell x, cell x, a) has shifts 0 and widths 0: not good, the dummy is used."
+      },
+      {
+       "name": "dummy_fits",
+       "kind": "computation",
+       "statement": "The dummy has |sigma_1| = 1, shift 0 at H, centres 0, widths s^1000."
+      },
+      {
+       "name": "shared_colour",
+       "kind": "compatibility",
+       "statement": "Two stage slots with equal batch layer, board and grid cell share a colour."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Packed cable lines and ready gates",
+   "targets": [
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "line_packed",
+     "statement": "Bobbins (slot set with a common good cell, tag 0 zero, level <= zmin^50, widths Close(s^480) to kappa z_X, 1 <= s^21000 #sl(X) if nonempty); X sends to Z along a (1/4 <= jump <= 10, unit tag step, Close(s^10, #sl(X)(1+jump)^8, #sl(Z))); line(X,Z,a); drum panel. If X sends to Z along a: (a) plug(X,Z,a) is good and the line is good; (b) if sl(X) is nonempty the drum panel is valid for the line; (c) the line is packed.",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p",
+      "X sends to Z along a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Bobbin.lean (Bobbin, jump, Sends, line, plug, good); Geo/Drum.lean (drum, valid, packed)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "close_zero",
+       "kind": "degenerate",
+       "statement": "Close(a, 0, y) forces y = 0: an empty bobbin sends only to empty bobbins."
+      },
+      {
+       "name": "tag_step",
+       "kind": "non-example",
+       "statement": "With tag difference 0 the plug has |sigma_a| = 0 and is not good."
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "bridge_ready",
+     "statement": "If P is a packed piece of stock(p) whose inputs contain every slot of every open layer, then Ready(1/L, table_P).",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p",
+      "P packed",
+      "every slot of an open layer is an input of P"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Limits.lean (bridge_ready)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.7",
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "roadmap:ObstructionToMixing §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "weight_ratio",
+       "kind": "computation",
+       "statement": "weight(all)/weight(open) = H/(H-1) <= 1 + 1/(2L) <= e^(1/(2L))."
+      },
+      {
+       "name": "replica_compensation",
+       "kind": "computation",
+       "statement": "Without replicas layer j would weigh 4^(-8j) times layer 0."
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "attic_hall_routes",
+     "statement": "Masks, share counts sh(X), roof(j,X), ground(j,u), attics and halls. (a) sh(X) >= shares(x), sh({x}) = shares(x), #roof(j,X) = echo_j sh(X), #ground(j,u) = echo_j copies, W_j mesh = kappa Q_j, attics and halls are bobbins. (b) attic(j,{u}) sends to hall(j,u) along tag 1. (c) For open j, hall(j,u) sends to attic(j+1,{u}) along tag 1. (d) For open j and Close(s^10, sh(X), sh(Z)), attic(j,Z) sends to attic(j+1,X) along the red tag.",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Yards.lean (shareCount, roof, ground, roof_card, ground_card, attic, hall); Geo/Routes.lean (descend, ascend, forward)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "target:3.11",
+      "roadmap:ObstructionToMixing §1.3",
+      "roadmap:SimultaneousArithmeticRealization §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three_jumps",
+       "kind": "computation",
+       "statement": "Level ratios P, 4/P and 4 = P (4/P)."
+      },
+      {
+       "name": "link_tag",
+       "kind": "computation",
+       "statement": "(b) moves tag 1 from 0 to 1, (c) back to 0, (d) flips the red parity."
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "Parade.ready",
+     "statement": "Seats, parades (balanced masks X, Z and a packed star with star_x = Seat(X), star_z within Seat(Z), no cable label), the padded piece out (star, down, up, over lines). out is packed and Ready(1/L, table_out); for x in Seat(X) the edges of out through x are those of star, so table_out(z,x,y) = table_star(z,x,y).",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p",
+      "a parade"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Pad.lean (Seat, Parade, event, xKey, x_decode, out, ready, seat_edge, seat_table)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.11",
+      "target:3.12",
+      "target:3.13"
+     ],
+     "api": [
+      {
+       "name": "seat_table",
+       "role": "evaluation",
+       "statement": "table_out(z,x,y) = table_star(z,x,y) for x in Seat(X)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_parade",
+       "kind": "degenerate",
+       "statement": "X = Z = empty with the empty star is the march of 3.15."
+      },
+      {
+       "name": "no_cables_in_star",
+       "kind": "non-example",
+       "statement": "A star using a cable of down(j,u) breaks splitness."
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "theorem",
+     "name": "walk_ready",
+     "statement": "The march is the parade with X = Z = empty and the empty star; the walk is its padded table. Ready(1/L, walk), and walk(z,x,y) != 0 gives node(x) = node(z) with exactly one of x, z a hub slot.",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Walk.lean (march, walk, walk_ready, walk_edge)"
+     },
+     "prerequisites": [
+      "target:3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_hub_hub",
+       "kind": "computation",
+       "statement": "over(j) joins two empty attics, so no entry joins two hub slots or a slot to itself."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Stakes, switches and baskets",
+   "targets": [
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "stake_laws",
+     "statement": "scale = half copies/mesh^d/(2 #shares), coin = scale unit, streak = coin signal, stake(X) = sh(X)/(2 #shares), scene(s). (a) stake(all) = 1/2, 0 <= stake <= 1/2, monotone, sum over boards of stake(scene s) = 1/2. (b) frequency form; stake(scene s) = lanes(s) half nu(s)^d shares(s)/(2 #shares). (c) Close(s^450, stake(scene s), scale price(s)); Close(10^7/N^40, stake(scene s), coin); coin/2 <= stake(scene s) <= 2 coin; 1/A^3 <= coin <= 1.",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Stake.lean (scale, coin, streak, stake, stake_all, sum_stake, stake_freq, stake_scene, valuation, value_near, coin_rule)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.13",
+      "roadmap:ObstructionToMixing §1.1",
+      "roadmap:ObstructionToMixing §1.5",
+      "roadmap:ObstructionToMixing §1.6",
+      "roadmap:ObstructionToMixing §1.7",
+      "roadmap:ObstructionToMixing §5.24",
+      "roadmap:ObstructionToMixing §5.26",
+      "roadmap:SimultaneousArithmeticRealization §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "normalisation",
+       "kind": "computation",
+       "statement": "stake(all) = 1/2, not 1."
+      },
+      {
+       "name": "coin_lower",
+       "kind": "computation",
+       "statement": "At most A^2 scenes summing to 1/2 with stake <= 2 coin give coin >= 1/(4A^2) >= 1/A^3."
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "switch_calculus",
+     "statement": "(a) For every stock S: diag(P); switches (partial bijections of the slots keeping colours, Mathlib PartialEquiv); rev; op; restrict. op(pi) is a scalar with the four product identities; mul(op rev pi, op pi) = diag(src), mul(op pi, op rev pi) = diag(dst); diag(P) is a scalar with diag(all) = identity, diag(empty) = 0, mul(diag P, diag Q) = diag(P cap Q), diag(P cup Q) = diag P + diag Q for disjoint P, Q; multiplication by diag(P) keeps the rows (columns) in P; restrict(Q,g,P) evaluation and fixing. (b) On stock(p), a switch keeps cells, and (a) holds.",
+     "hypotheses": [
+      "S a stock (for (a))",
+      "p a stage and a medium of p (for (b))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Switch.lean (diag, Switch, rev, op, scalar, pre, post, mul_left, mul_right, undo, redo, mask, onGate, onGate_eval, gate_fix); (a) written here"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.10",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "mathlib:PartialEquiv",
+      "mathlib:PartialEquiv.symm",
+      "mathlib:PartialEquiv.ofSet"
+     ],
+     "api": [
+      {
+       "name": "op_scalar",
+       "role": "structure",
+       "statement": "op(pi) is a scalar of S"
+      },
+      {
+       "name": "undo",
+       "role": "characterisation",
+       "statement": "mul(op rev pi, op pi) = diag(src)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "swap",
+       "kind": "computation",
+       "statement": "For a swap of two slots of one colour, mul(op pi, op pi) = identity on the two slots = diag(src)."
+      },
+      {
+       "name": "colours_kept",
+       "kind": "non-example",
+       "statement": "A swap of slots of different colours gives an op that is not a scalar."
+      },
+      {
+       "name": "empty_switch",
+       "kind": "degenerate",
+       "statement": "src = dst = empty gives op = 0 = diag(empty)."
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "basket_laws",
+     "statement": "Baskets (sets of shares), roof(b), load(X), density, Adds, Advance. density(load X) = stake(X); 0 <= density <= 1; density(all) = 1/2; roof(load X) = hub slots with node in X; Adds(b,c,a) gives disjoint roofs uniting to roof(a) and additive density; b and its complement add to all; for all b, c some a has Advance(b,c,a); if #b = #c some switch of stock(p) has src = roof(b), dst = roof(c).",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Basket.lean (density_load, density_bound, density_all, roof_load, Adds.sum, adds_compl, exists_advance, exchange)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "target:4.16",
+      "target:4.17",
+      "mathlib:Finset.exists_subset_card_eq",
+      "mathlib:Fintype.equivOfCardEq",
+      "mathlib:Finset.card_compl"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_exchange",
+       "kind": "degenerate",
+       "statement": "b = c = empty gives the empty switch."
+      },
+      {
+       "name": "advance_mod_total",
+       "kind": "computation",
+       "statement": "With four shares: #a = #b + #c = 3 in the first case, #a = #b + #c - 4 = 1 in the second."
+      }
+     ]
+    },
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "scene_stakes",
+     "statement": "For a board s: |stake(scene s) - coin| <= streak N^2; if n_fog(s) = 0, |stake(scene s) - coin| <= streak/N; if n_fog(s) = spec, |stake(scene s) - (coin - streak count(s))| <= streak/N.",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p",
+      "s a board"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Faces.lean (stake_rough, stake_clear, stake_mist)"
+     },
+     "prerequisites": [
+      "target:4.16",
+      "roadmap:ObstructionToMixing §1.6",
+      "roadmap:SimultaneousArithmeticRealization §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "At N = 2^40: 2 10^7 <= N and (log 2)^3 ~ 0.333 >= 2/N."
+      },
+      {
+       "name": "fog_identity",
+       "kind": "computation",
+       "statement": "stake - (coin - streak count) = (stake - scale price) - coin (1 - price/unit - signal count)."
+      }
+     ]
+    },
+    {
+     "id": "4.20",
+     "kind": "theorem",
+     "name": "clip_flag_head",
+     "statement": "clip(u,k), flag(u,k,w,T), head, input, output, ret_x(sigma), ret_z(sigma), lost(S) for a step f from s to t with rise r. (a) For a cylinder (u, block(s,i), n, pool(s,i)) and k <= n: stake(flag(u,k,w,T)) = stake(scene u) (k/n) mean_a freq_g T(a, knots_w(g)); stake(clip(u,k)) = stake(scene u) k/n. (b) stake(input) <= A/rows. (c) stake(scene t) <= stake(head) + 1/A^30.",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p",
+      "f a step with rise r"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Expose.lean (clip, flag, head, input, output, testX, testZ, lost, flag_stake, clip_stake, input_stake, head_stake)"
+     },
+     "prerequisites": [
+      "target:4.16",
+      "roadmap:ObstructionToMixing §1.7",
+      "roadmap:ObstructionToMixing §3.13",
+      "roadmap:ObstructionToMixing §3.15",
+      "roadmap:ObstructionToMixing §3.18",
+      "roadmap:ObstructionToMixing §4.19",
+      "roadmap:ObstructionToMixing §4.20",
+      "roadmap:ObstructionToMixing §4.21",
+      "roadmap:ObstructionToMixing §5.24",
+      "roadmap:ObstructionToMixing §5.26",
+      "roadmap:ObstructionToMixing §5.27",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:SimultaneousArithmeticRealization §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "full_clip",
+       "kind": "degenerate",
+       "statement": "k = n and T true give stake(scene u); k = 0 gives 0."
+      },
+      {
+       "name": "input_generous",
+       "kind": "computation",
+       "statement": "C_r/I_r <= 2/rows gives stake(input) <= 1/rows <= A/rows."
+      }
+     ]
+    },
+    {
+     "id": "4.21",
+     "kind": "theorem",
+     "name": "balance_and_suite",
+     "statement": "Atlas sizes n (s^-450 <= n <= s^-10000). (a) nu(s) is an atlas size. (b) Every suite regular at nu(s) has stake(lost S) <= 1/A^100. (c) Close(s^10, sh(ret_x(sigma)), sh(ret_z(sigma))) for every design sigma. (d) A suite regular at nu(s) exists, suite(f) is a chosen one, and stake(lost(suite f)) <= 1/A^100 (so some suite regular at nu(s) has lost stake <= 1/A^100).",
+     "hypotheses": [
+      "p a stage",
+      "a medium of p",
+      "f a step with rise r"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Balance.lean (atlas, close_av, close_share, lost_stake, balanced, suite, suite_ok, lost_bound)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:4.16",
+      "target:4.20",
+      "roadmap:ObstructionToMixing §1.3",
+      "roadmap:ObstructionToMixing §3.13",
+      "roadmap:ObstructionToMixing §3.15",
+      "roadmap:ObstructionToMixing §4.19",
+      "roadmap:ObstructionToMixing §4.20",
+      "roadmap:ObstructionToMixing §4.21",
+      "roadmap:ObstructionToMixing §5.26",
+      "roadmap:SimultaneousArithmeticRealization §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "atlas_range",
+       "kind": "computation",
+       "statement": "(3/5) s^-500 >= s^-450 and (5/3) s^-500 + 1 <= s^-10000."
+      },
+      {
+       "name": "lost_stake",
+       "kind": "computation",
+       "statement": "(1/2) 1 A^-120 <= A^-100."
+      },
+      {
+       "name": "average_close",
+       "kind": "degenerate",
+       "statement": "A mean over an empty set is 0 and Close(a, 0, y) fails for y > 0; passes are nonempty."
+      }
+     ]
+    },
+    {
+     "id": "4.22",
+     "kind": "example",
+     "name": "manuscriptComparison",
+     "statement": "Comparison with OAI26TSF Definitions 8.5-8.9, Theorem 12.9 and section 12.4.2, seven differences (i)-(vii); no target.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Definitions 8.5-8.6 (p. 169), 8.7-8.9 (p. 170), Theorem 12.9 (pp. 338-339), section 12.4.2 (p. 341), 'Lengths of repeated copies' (p. 345)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.7",
+      "target:2.9",
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "target:4.16",
+      "target:4.18"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6"
+   ],
+   "what": "environments, cells, bricks, stocks and Fits; tables, signed cell tables, scalars, mul, post, pre, Missing, Square, sectors, activation problems of a table, mass and Ready; Up and Close; sectors and masses of cells and bricks; the range at an entry of a signed cell table"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§4.14"
+   ],
+   "what": "activation problems, groupings, specifications, blocks, matrix certificates with validity and claim (c); knots (e)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§5.10"
+   ],
+   "what": "sectors of slopes, cones, the angular measure, its density and masses"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§4.9",
+    "§4.10"
+   ],
+   "what": "internal types, transfer and the quotation, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "scales"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§1.2",
+    "§2.4",
+    "§3.9",
+    "§3.12"
+   ],
+   "what": "signatures, length categories, objects and maps"
+  },
+  {
+   "roadmap": "ObstructionToMixing",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§2.8",
+    "§3.13",
+    "§3.14",
+    "§3.15",
+    "§3.17",
+    "§3.18",
+    "§4.19",
+    "§4.20",
+    "§4.21",
+    "§5.24",
+    "§5.26",
+    "§5.27"
+   ],
+   "what": "stages, shapes, dials, prices, unit, signal and count, frequencies, boards, rises, boxes and palette, tiles, retention, regular suites, Good, steps, media, lanes, cylinders, passes and charts"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ObstructionToMixingPartIII",
+   "what": "1.1, 1.3(b), 2.8(b), 2.9(a)-(b), 2.10(a), (c), 3.13-3.15, 4.16(c), 4.17-4.19, 4.20(a)-(c), 4.21(c)-(d): consoles are actions, the goal uses the stock of a stage and its fit, stakes are identified with lengths of masks"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "what": "1.1: its concert is an action"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "1.1"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartIII",
+   "what": "1.1, 1.2(c)-(d)"
+  }
+ ],
+ "gaps": []
+}
