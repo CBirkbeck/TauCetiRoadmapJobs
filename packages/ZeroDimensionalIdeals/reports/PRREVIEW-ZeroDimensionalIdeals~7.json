@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroDimensionalIdeals~7",
+  "head": "0391487c24fa4d6ac29cf3fa19f3b8d3b6311635",
+  "pr": 8265,
+  "folder": "ZeroDimensionalIdeals",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 77 changed lines since cf28db7. Supplier addition §2.5 and its Lean declaration, unchanged since the previous review's head: statement recomputed on e=(2,2), (2,2,2), e with a zero entry, no variables, a generator outside the box; 4 Mathlib declarations opened at the pin; consumer RankTestsAndBlockApproximationPartII §2.4 citations re-read at this head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; all automatic checks passed. Previous C02 (description) repaired; previous C01, N01, N02 stand. The seeded sample outside §2.5 lies in untouched text and was not re-verified.",
+  "text": "30cd87e9a6fbdea0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0391487c24fa4d6ac29cf3fa19f3b8d3b6311635",
+   "head": "685ce5e7fac2e5a203a614824a05739dbb761616",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "ZeroDimensionalIdeals"
+   ],
+   "corrections": true,
+   "onto": "633831db98bad8388205535a9c3f6904f291bf80"
+  }
+ }
+}
