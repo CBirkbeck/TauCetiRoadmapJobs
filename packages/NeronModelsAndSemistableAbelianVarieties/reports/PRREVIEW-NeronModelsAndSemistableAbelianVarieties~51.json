@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~51",
+  "head": "b7db0cefd05aaa6631c208e3697bd033fbaad87f",
+  "pr": 8589,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 39 changed lines since 6b03e1e. Checked: each added line (Layer 3 Dependencies sentence, Mathlib and Tau Ceti contract entries, entries for SchemeAndStackFoundations, AlgebraicModuliForArithmeticGeometry, AlgebraicModuliForArithmeticGeometryPartII, GroupSchemesOverABase, the consumer line) against the *Needs:* line of 3.15, the 12 cited supplier sections at this head and the 2 library declarations at the pins; the previous small correction C02 is repaired, C01 is deferred (D01 stands); the pull request's title and description against this head; the 16 editorial fingerprint kinds. Seeded sample falls in no changed passage. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only. One small correction on untouched text (13 supplier lists without a section sign).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the collision is real, but the fix is to renumber the Bertini section that this pull request adds to SchemeAndStackFoundations, and that can only happen at the rebase.",
+    "where": "the rebase onto #7915 and #8268 renumbers the SchemeAndStackFoundations Bertini section",
+    "raised": "PRREVIEW-NeronModelsAndSemistableAbelianVarieties~47"
+   }
+  ],
+  "text": "df758a0ed542d34b",
+  "supplier_gaps": "add"
+ }
+}
