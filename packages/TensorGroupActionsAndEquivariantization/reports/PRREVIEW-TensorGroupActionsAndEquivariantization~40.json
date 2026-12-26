@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~40",
+  "head": "5f35275dc289a61a396b980f80f0a974b9ddf064",
+  "pr": 7931,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 5f35275; checked title and description against the merge-base change and head; previous C01 repaired. Reopened TannakianCategories sections 4.1 and 4.3 and EGa Examples 3.3, 3.4, 3.6 and Proposition 3.5; computed characteristic-two descent and the fifth-cyclotomic field-of-moduli obstruction. Unchanged seeded sample stands as previously reviewed. All worker automatic checks passed, including targeted build and supplier-gap check; dependency and section reruns passed, and Lean elaboration passed with three sorry warnings only. Prior human overlap and source-access limitations retained.",
+  "text": "a57d397ed570617e",
+  "supplier_gaps": "add"
+ }
+}
