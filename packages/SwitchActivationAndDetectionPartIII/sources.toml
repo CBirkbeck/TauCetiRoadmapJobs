@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SwitchActivationAndDetectionPartIII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 21.2 'Grids of scales' (p. 516); Definition 23.3 'Degree bounds at a grid position' with (23.2)–(23.3) (p. 533); Definition 26.2 'Switch' (pp. 563–564); §26.2 'The degree of a flag under transport and specialization', the paragraphs after Definition 26.4 and before Lemma 26.5 (pp. 565–566); Lemma 26.5 'Specialization through the charge' (p. 566); §26.5 'The degree loss at ramified primes' and Lemma 26.9 'Degree before charging' (p. 572), with its proof (pp. 573–575)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T17:06:47Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 516, 533, 563, 566, 572, 573, 574). M2 of the filing; comparisons only. The filing's 'l.' numbers are lines of the TeX source and are not locators."
+cited_for = ["1.1", "1.2"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: ShaFiniteness/Activation/{Eye, EyeMore, Negative, Iris, Parallax, Night, Inertia, Rental}.lean and ShaFiniteness/Chi/Burst.lean (1.1); ShaFiniteness/Slots.lean, ShaFiniteness/Activation/{Account, Budget, Eligible, Voucher, Interest}.lean and ShaAV/SF/Activation/{Account, Voucher, Interest}.lean (1.2); located, not restated: ShaFiniteness/{Scale, Gauge/Basic, Gauge/Ramp, Gauge/Tilt, Gauge/Proof, FS/Board, FS/Plate, FS/Full, FS/Menu, Jets/Arena, Jets/MatrixKit, Activation/Fresh, Activation/Safe, Activation/Route, Chi/Track}.lean, RankCircuits/Square/Stamp.lean, RankCircuits/DeskTheory/Band.lean, RankCircuits/Place/{Frobenius, API}.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Activation/Eye.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Activation/Eye.lean"
+fetched_at = "2026-12-26T17:06:49Z"
+sha256 = "9ba62405c33405f4b01cdd17c56b698e431dd715679ff4824ad203ac5b0c57b7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaFiniteness/Activation/Eye.lean; the other files named were read at the same commit. Read as text; cited by file and declaration name."
+cited_for = ["1.1", "1.2"]
