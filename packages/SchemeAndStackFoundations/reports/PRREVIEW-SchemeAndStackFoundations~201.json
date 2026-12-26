@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~201",
+  "head": "00fcf61800650923ec0e9edaa3caed8400bc9400",
+  "pr": 9165,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 59 changed lines since 3bb30fc: the previous R01 (three Lean signatures for §0.32), C02 (clause letters) and C03 (finiteness of the separable subalgebra) are repaired, C01 (shared id 0.32) carried; the three new statements checked on degenerate instances and against the README, the Tau Ceti declaration on the Needs line opened at the pin; Suggested.lean elaborates with 69 sorry warnings and no error, #check of the new declarations keeps every binder, one-tactic probes close none; dependency check 0 problems, section check 0 findings, all automatic checks passed; none of the seeded sample lies in the changed passages; the description checked against the head (one small correction).",
+  "text": "de95f9d45c44a327",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "00fcf61800650923ec0e9edaa3caed8400bc9400",
+   "head": "00fcf61800650923ec0e9edaa3caed8400bc9400",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
