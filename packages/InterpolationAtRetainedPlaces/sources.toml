@@ -8,7 +8,7 @@ title = "Finiteness of Tate–Shafarevich groups of abelian varieties over numbe
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "Definition 8.12 (p. 172); Definition 8.14 (p. 173); Definition 8.16 (p. 174); Theorem 8.19 (p. 175); Definition 8.20 (p. 176); Theorem 15.1 and Definition 15.2 (p. 399); Definition 15.16 (p. 405); §15.2 (p. 406)"
+locator = "Definition 8.12 (p. 172); one-record estimate before Definition 8.14, Definition 8.14 (p. 173); Example 8.15, Definition 8.16 (p. 174); Theorem 8.19 (p. 175); Definition 8.20 (p. 176); §8.2.5; Theorem 15.1, Definition 15.2 (p. 399); Definition 15.16 (p. 405); §15.2 (p. 406)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_at = "2026-12-22T15:56:43Z"
@@ -16,7 +16,7 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["Scope", "7", "9", "12", "16", "17", "19"]
+cited_for = ["Scope and ownership", "1.4", "2.7", "2.9", "3.12", "5.16", "5.17", "5.19"]
 version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (heads of pp. 172-176, 399, 405, 406 checked). Same key as the RSS family. Comparison only."
 
 [[source]]
@@ -34,7 +34,7 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["Scope"]
+cited_for = ["Scope and ownership"]
 version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (heads of pp. 50, 52, 63, 68 checked). Comparison only."
 
 [[source]]
@@ -43,7 +43,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/RankCircuits: Frost/{Mark, Shade, Crayon, Packet, Shard, Ceiling, Coat, Granule, Swatch, Spin, Twist, Dial}, Rectangle/{Tin, Capacity, Sale}, Rectangle/Probe/{Blend, HueLink, Reel, Salvage}, Rectangle/Mail/{Dispatch, Bundle, Braid, Salvo, Price}, W/Tag (tag_mul_cancel), Analytic/Box (rad_bound); lean/OAI/NumberTheory/EllipticRank/Flux/{Rich, Broad, BroadGate, Pool, OrePi}; located: EllipticRank/{Production, Ambient/Perform, Ambient/Delivered, Ambient/Premiere}, EllipticRank/FQ/Kiln/Many; each section names its files and declarations"
+locator = "lean/OAI/NumberTheory/RankCircuits: Frost/{Mark, Shade, Crayon, Packet, Shard, Ceiling, Coat, Granule, Swatch, Spin, Twist, Dial}, Rectangle/{Tin, Capacity, Sale}, Rectangle/Probe/{Blend, HueLink, Reel, Salvage, Ray, Wave, Extend, Value, Scan, Pays, Mesh, Depth}, Rectangle/Local/{Annex, Dual}, Rectangle/Mail/{Dispatch, Bundle, Braid, Salvo, Price}, W/Tag (tag_mul_cancel), Analytic/Box (rad_bound); lean/OAI/NumberTheory/EllipticRank/Flux/{Rich, Broad, BroadGate, Pool, OrePi}; located: EllipticRank/{Production, Ambient/Perform, Ambient/Delivered, Ambient/Premiere}, EllipticRank/FQ/Kiln/Many; each section names its files and declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Frost/Mark.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Frost/Mark.lean"
 fetched_at = "2026-12-22T15:58:10Z"
@@ -51,5 +51,5 @@ sha256 = "b96c8bf7814e53c27b0d2dfbcf3ab4d7f889404e92bc1f1cc6d3484e759f8286"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "3.12", "3.13", "3.14", "4.15", "5.16", "5.17", "5.18", "5.19", "5.22", "6.20", "6.21", "References"]
 version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed. Keyed by Frost/Mark.lean; the other files of the locator read at the same commit. Cite by file and declaration name."

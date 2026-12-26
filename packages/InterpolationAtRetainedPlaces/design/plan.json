@@ -1,0 +1,1309 @@
+{
+ "roadmap": "InterpolationAtRetainedPlaces",
+ "title": "Interpolation at retained places",
+ "parent": null,
+ "summary": "Part I of the five-part family whose headline, the performance of InterpolationAtRetainedPlacesPartV, constructs interpolation data at all retained places from six named hypotheses under PrismAPI and WAPI, serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through the collection's production theorem. This part states the tools Parts II-V apply: marks, dyes, the hue and the dye mask; packet operations, sinks, loads, integer boxes, small decks and the entropy ceiling with the masked cap and the coat; swatches, the direct load, wheels and the spin, twists; the dial of a wise restriction system; hearing at a prism, posted tags, weaves, values, mesh coupons with their price and the discount; rich palettes, pools, paints and product ores.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Marks and the tag dye",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Mark",
+     "statement": "A mark with values in an abelian group A assigns to every desk x of a setup on a type alpha and f : alpha -> A a proposition m(x, f), closed under differences, carried along Carries, true on vanishing maps and on 0; m accepts a packet p if m(d_p, sigma_p). (a) negation, sums, finite sums, m(x, g) and Vanish_x(f - g) give m(x, f); (b) pull(m, l), all, both and the trivial mark are marks; stronger is a preorder.",
+     "hypotheses": [
+      "P a setup over a number field",
+      "A an abelian group"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Mark.lean (Mark, accepts, neg, add, of_sub, sum, pull, all, both, Stronger)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1"
+     ],
+     "api": [
+      {
+       "name": "pull",
+       "role": "pullback along a homomorphism",
+       "statement": "pull(m, l)(x, f) = m(x, l o f) is a mark"
+      },
+      {
+       "name": "sum",
+       "role": "finite sums",
+       "statement": "m(x, F_i) for i in a finite s gives m(x, sum F_i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty predicate",
+       "kind": "non-example",
+       "statement": "the predicate holding nowhere fails the vanish and zero laws (the zero map vanishes)"
+      },
+      {
+       "name": "f = 0",
+       "kind": "non-example",
+       "statement": "equality with 0 fails the vanish law on a desk whose worlds are point models"
+      },
+      {
+       "name": "trivial group",
+       "kind": "degenerate",
+       "statement": "for A = 0 every mark holds everywhere"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "Dye",
+     "statement": "Shades (K-valued marks closed under constant multiples), dyes (O_K-valued marks with m(x, c f) iff m(x, f) for c != 0), clearing. (a) finite alpha: some d clears f; two maps have a common d. (b) Pass_m(x, f): some d clears f to g with m(x, g); independent of the clearing; Pass_m is a shade shade(m) agreeing with m on integral maps.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Shade.lean (Shade, Dye, Clears, recast, exists_recast, exists_recast₂, Pass, pass_iff, pass_mul, shade, shade_iff)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "mathlib:IsLocalization.exist_integer_multiples_of_finite"
+     ],
+     "api": [
+      {
+       "name": "pass_iff",
+       "role": "independence of the clearing",
+       "statement": "if d clears f to h then Pass_m(x, f) iff m(x, h)"
+      },
+      {
+       "name": "shade_iff",
+       "role": "agreement on integral maps",
+       "statement": "shade(m)(x, f) iff m(x, f) for f with values in O_K"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two clearings",
+       "kind": "computation",
+       "statement": "(1/2, 1/3) over Q cleared by 6 to (3, 2) and by 12 to (6, 4)"
+      },
+      {
+       "name": "d != 0",
+       "kind": "non-example",
+       "statement": "allowing d = 0 would make shade(m) trivial"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "hue",
+     "statement": "(a) Under PrismAPI and K Galois, Tag_w(G, U, v, n, c f) iff Tag_w(G, U, v, n, f) for c != 0 in O_K; (a') without PrismAPI. entry(n, s, sigma) = (sigma, band of s, m_s(n)); hue(n, s, sigma)(x, f) = Tagged_x(entry, f). (b) under PrismAPI hue is a dye and shade(hue(n, s, sigma)) is stronger than shade(hue(n, s', sigma)) for s' <= s; (b') without PrismAPI.",
+     "hypotheses": [
+      "K Galois over Q",
+      "PrismAPI (clauses (a), (b)); none for (a'), (b')"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/W/Tag.lean (tag_mul_cancel); Fr/Crayon.lean (entry, hue, hue_mono)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.1",
+      "roadmap:RestrictionSpacesOfStations §1.6"
+     ],
+     "api": [
+      {
+       "name": "hue_mono",
+       "role": "monotonicity in the stamp",
+       "statement": "s' <= s gives shade(hue(n,s,sigma)) stronger than shade(hue(n,s',sigma))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "order zero",
+       "kind": "degenerate",
+       "statement": "hue(0, s, sigma) is the trivial dye"
+      },
+      {
+       "name": "ceiling order",
+       "kind": "computation",
+       "statement": "thicknesses 0.3 >= 0.2 at n = 5 give orders 2 >= 1"
+      },
+      {
+       "name": "c = 0",
+       "kind": "non-example",
+       "statement": "the tag of the zero map always holds, so c != 0 is needed"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "dyeMask",
+     "statement": "Spectrum wires Gal x L -> K; wire(sh) = all over (sigma, i) of pull(sh(sigma, i), evaluation); crayon(L, n, s) with sh = shade(hue(n, s, sigma)); spray, act(A), maskMap(A)(u, v) = spray(v) - act(A)(spray(u)), dyeMask = pull(crayon, maskMap(A)). (a) crayon monotone in s and crayon(x, spray o f) iff all Tagged; (b) coupling condition gives wire(sh) stronger than its pull along act(A); (c) Vanish_x(u) gives dyeMask(x, (u, v)) iff all lanes of v tagged; primed forms without PrismAPI.",
+     "hypotheses": [
+      "K Galois",
+      "L finite",
+      "PrismAPI for (a)-(c), none for the primed clauses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Crayon.lean (SpectrumWire, palette, crayon, crayon_mono, spray, spray_iff, act, maskMap, dyeMask, act_palette, act_crayon, dyeMask_vanish)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.2"
+     ],
+     "api": [
+      {
+       "name": "spray_iff",
+       "role": "crayon on sprayed maps",
+       "statement": "crayon(x, spray o f) iff Tagged_x(entry(n, s, sigma), f(.)(i)) for all sigma, i"
+      },
+      {
+       "name": "dyeMask_vanish",
+       "role": "vanishing first argument",
+       "statement": "Vanish_x(u) gives dyeMask(x, (u, v)) iff all lanes of v tagged"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity message",
+       "kind": "characterisation",
+       "statement": "A = 1 asks the tags on the one difference v - u in every colour"
+      },
+      {
+       "name": "coupling",
+       "kind": "non-example",
+       "statement": "a nonzero entry A_12 moves the shade of lane 2 to lane 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Packet operations and entropy bounds",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "construction",
+     "name": "clasp",
+     "statement": "Under Grading: sprigs (under with equal ent); merged desks give sprigs; clasp(x, f) (image desk, inclusion signal) with height <= ht_x, deck of ent H_x(f), sprig of mk(single x, 0, f), Carries; meld, route, slice (kernel desk of a reveal: deck under p-bar and a kernel of (p-bar, f)) and foldPackets with their sprig and acceptance laws.",
+     "hypotheses": [
+      "Grading(P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Packet.lean (Sprig, sprig_merge, clasp, meld, route, slice, slice_vanish, slice_under, slice_kernel, foldPackets)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.2",
+      "roadmap:RestrictionSpacesOfStations §4.14",
+      "roadmap:RestrictionSpacesOfStations §4.16",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.2"
+     ],
+     "api": [
+      {
+       "name": "slice_kernel",
+       "role": "kernel",
+       "statement": "the deck of slice(p, f) is a kernel of (p-bar, f)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "slice by 0 and id",
+       "kind": "degenerate",
+       "statement": "slice(p, 0) keeps the entropy; slice(p, id) has entropy 0"
+      },
+      {
+       "name": "meld",
+       "kind": "compatibility",
+       "statement": "ent of the meld deck is ent p-bar + ent q-bar"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "subarray",
+     "statement": "(a) under the flow laws ent_c(f) <= sum_i ent_c(f(.)(i)), the deck form, and a column with ent x/#I <= ent column_i; (b) Sink(x, M, u) and its consequences ent(m q) <= u, ent x/#I <= u and Quote_m(q, b/#I, 2(u - ent x/#I)); (c) Envelope(r, R, M, u), loads with floor, price and deck; (d) under Grading and Envelope a load has Sink, and its shard is accepted, sprig of a column, with floor <= ent, ent(n shard) <= u and the quote.",
+     "hypotheses": [
+      "flow laws (a), (b); Grading (d)",
+      "I any set; I finite for (a) and for the total and quote bounds of (b); I finite nonempty for loads",
+      "M a natural number"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Shard.lean (subarray, column, subcolumns, big_column, Sink, Envelope, Load: floor, price, deck, shard, quote)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStations §4.15",
+      "roadmap:RestrictionSpacesOfStations §4.16",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.2"
+     ],
+     "api": [
+      {
+       "name": "big_column",
+       "role": "largest column",
+       "statement": "for I nonempty some column carries at least ent x/#I"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no columns",
+       "kind": "degenerate",
+       "statement": "I empty: constant maps, ent 0"
+      },
+      {
+       "name": "diagonal deck",
+       "kind": "computation",
+       "statement": "a diagonal deck has two equal columns: ent y <= 2 ent y and ent x/2 <= ent y"
+      },
+      {
+       "name": "one block",
+       "kind": "degenerate",
+       "statement": "the quote reads Quote_n(shard, ht_x, 2(u - H_x(f)))"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "side",
+     "statement": "side(x) = ceil(e^x), X(x) = {0..side(x)-1}, In(x, n): 0 <= n < e^x. (a) side > 0, e^x <= side < e^x + 1, x <= log side, log side <= x + 1 for x >= 0, membership iff In, |m - n| < e^x, residues separate; (b) injective f : alpha -> Z^I with differences < e^x gives log #alpha <= #I log side(x); with |f| <= e^x, x >= 0, log #alpha <= #I (x + 2).",
+     "hypotheses": [
+      "x real; x >= 0 where stated",
+      "I finite, alpha finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Re/Tin.lean (side, X, In, mod_inj, log_card, log_card_le)"
+     },
+     "prerequisites": [
+      "mathlib:Nat.ceil",
+      "mathlib:Nat.le_ceil",
+      "mathlib:Nat.ceil_lt_add_one",
+      "mathlib:Real.exp",
+      "mathlib:Real.log",
+      "mathlib:Int.eq_zero_of_dvd_of_natAbs_lt_natAbs"
+     ],
+     "api": [
+      {
+       "name": "mod_inj",
+       "role": "residues separate",
+       "statement": "|m - n| < d and d | m - n give m = n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "side(0)=1, side(1)=3, side(2)=8, side(2.5)=13"
+      },
+      {
+       "name": "x >= 0",
+       "kind": "non-example",
+       "statement": "side(-10) = 1, log 1 = 0 > -9"
+      },
+      {
+       "name": "sharpness",
+       "kind": "computation",
+       "statement": "X(1)^2 has 9 = side(1)^2 points"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "cube",
+     "statement": "Small(f, w, d): |f(a)_i| <= w on the support. (a) monotone, map, 0, sums with e^(max+1), multiples, and ent d <= #I (w + 2) for I finite, f injective, w >= 0; (b) for I finite: Box, embed, and for a good flow the cube packet with budget 0, entropy #I log side(w) >= #I w, support the boxed set and Small(e, e^w).",
+     "hypotheses": [
+      "A, B abelian groups, I any set, f : A -> Z^I a homomorphism",
+      "I finite for the entropy clause of (a) and for (b)",
+      "F good for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Re/Capacity.lean (Small, ent_le, embed, Box, cube, ent_cube, support_cube, small_cube)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1"
+     ],
+     "api": [
+      {
+       "name": "ent_le",
+       "role": "entropy of small decks",
+       "statement": "I finite, Small(f, e^w, d), f injective, w >= 0 give ent d <= #I (w + 2)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exponent step",
+       "kind": "non-example",
+       "statement": "2 e^w > e^w shows the +1 is needed"
+      },
+      {
+       "name": "cube over Z",
+       "kind": "computation",
+       "statement": "support {0, 1, 2}, entropy log 3 >= 1"
+      },
+      {
+       "name": "infinite coordinates",
+       "kind": "computation",
+       "statement": "I = N, A = Z, f(a)(i) = a: point(1) is Small(f, 1), point(1) + point(1) = point(2) is Small(f, 2)"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "ceiling",
+     "statement": "Trim, profiles, slush. (a) trimmed maps have conjugates <= e^(surcharge + w); ordered bands give separated profiles; l(profiles) = sum m_i l_i, breadth = sum m_i, n sum t_i l_i <= l <= breadth <= #I (n b + 1). (b) K Galois, Harvest, ordered bands, t_i <= b, w >= 0, Trim and all tags give H_x(f) <= C (max(0, w - n sum t_i l_i) + slush(n, b, #I, w, surcharge)).",
+     "hypotheses": [
+      "K Galois",
+      "Harvest(P)",
+      "bands pairwise ordered",
+      "t_i <= b",
+      "w >= 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Ceiling.lean (Trim, profiles, sep_profiles, ell_profiles, breadth_profiles, slush, ceiling)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:RestrictionSpacesOfStations §1.4",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.3",
+      "mathlib:IsGalois.card_aut_eq_finrank"
+     ],
+     "api": [
+      {
+       "name": "sep_profiles",
+       "role": "separation",
+       "statement": "ordered bands give a separated family"
+      }
+     ],
+     "tests": [
+      {
+       "name": "profile over Q(i)",
+       "kind": "computation",
+       "statement": "stamps (1,1.5,1/2),(1.5,2,1), n = 4: l = 1.961659, breadth 6 <= 10"
+      },
+      {
+       "name": "overlapping bands",
+       "kind": "non-example",
+       "statement": "(1,1.6),(1.4,2) are not ordered and not separated"
+      },
+      {
+       "name": "no stamps",
+       "kind": "degenerate",
+       "statement": "slush(3,1,1,0,1) = 257.494936"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "coat",
+     "statement": "Rod = O_K^L, Fits, Bounds, mcap. (a) sums of #J <= e^d fitting rods fit at u + d; Trim(k, u, f), u >= 0 give H_x(f) <= C (u + 2). (b) PrismAPI, K Galois, Harvest, u, v >= 0, t_s <= b, Bounds and the dye mask give H_x(f) <= C mcap(n, s, b, u, v, surcharge). (c) the coat: Envelope(dyeMask, Bounds(k, u, v), M, C mcap(n, s, b, u + d, v + d, surcharge)) for M + 1 <= e^d; primed forms without PrismAPI.",
+     "hypotheses": [
+      "Grading",
+      "K Galois, Harvest(P), PrismAPI for (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Coat.lean (Rod, Fits, Bounds, fits_sum, trim_cap, cap, masked_cap, coat)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "target:2.6",
+      "target:2.8",
+      "target:2.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.2",
+      "mathlib:NumberField.Embeddings.card"
+     ],
+     "api": [
+      {
+       "name": "masked_cap",
+       "role": "masked cap",
+       "statement": "H_x(f) <= C mcap for masked bounded pairs"
+      }
+     ],
+     "tests": [
+      {
+       "name": "computed cap",
+       "kind": "computation",
+       "statement": "n=2, s=((1,2),1), b=1, u=v=o=1: mcap = 4 + 100 log 12 = 252.490665"
+      },
+      {
+       "name": "empty sum",
+       "kind": "degenerate",
+       "statement": "the zero map has entropy 0 and mcap > 0"
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "exact_sequence",
+     "statement": "(a) chunk(m, b, n) = floor(n/m) in Z/side(b - log m) separates congruent integers at distance < e^b; log side(w) <= w + e^(-g) for g <= w. (b) under Grading H_x(f) <= log #A and the entropy of chunked maps <= #beta (w - log m + 2 e^(-g)). (c) under Grading, a bound q on adding exact(h, r_i) gives Q_x(v, 0, exact(h, f)) <= h H_x(g) + #I q when (g, r) determines f.",
+     "hypotheses": [
+      "Grading for (b), (c)",
+      "m > 0 in (a)",
+      "h >= 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Granule.lean (chunk, chunk_sep, log_side_fine, range_size, chunk_cost, exact_sequence)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "mathlib:Real.log_le_sub_one_of_pos"
+     ],
+     "api": [
+      {
+       "name": "chunk_sep",
+       "role": "separation",
+       "statement": "m > 0, |i - j| < e^b, equal chunks, i = j mod m give i = j"
+      }
+     ],
+     "tests": [
+      {
+       "name": "chunks",
+       "kind": "computation",
+       "statement": "m=3,b=2: 7 and 1 have chunks 2, 0; 10 and 1 equal chunks at distance 9 > e^2"
+      },
+      {
+       "name": "fine bound",
+       "kind": "computation",
+       "statement": "log 2 <= 0.5 + e^-0.5; log 21 <= 3 + e^-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Tagged batches from the packet estimates",
+   "targets": [
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "direct_load",
+     "statement": "Swatches, duty, bill. (a) a basis with |sigma(b_tau)| <= e^B gives r_K <= 10 D e^B; a kit and w >= 10 give r_K <= e^(surcharge + w). (b) Packets(P, c), m > 0, g >= 1: swatches for one colour (w >= 10) and for all colours (w >= 0) with the entropy and height bounds. (c) Copy carries swatches (PrismAPI, K Galois); spreads give common lanes I x L. (d) the direct load of (dyeMask, Bounds(k, 0, w)) with C (w - bill) <= floor and price <= C duty; primed forms without PrismAPI.",
+     "hypotheses": [
+      "Packets(P, c)",
+      "m = m_s(n) > 0",
+      "g >= 1",
+      "Grading, PrismAPI, K Galois, L nonempty for (c), (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Swatch.lean (duty, bill, Swatch, rad_le, mono_paint, all_paint, Swatch.copy, align, direct_load); RC/Analytic/Box.lean (rad_bound)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:2.6",
+      "target:2.7",
+      "target:2.10",
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.3",
+      "roadmap:RestrictionSpacesOfStations §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.3"
+     ],
+     "api": [
+      {
+       "name": "rad_le",
+       "role": "radius bound",
+       "statement": "r_K <= e^(surcharge + w) for w >= 10"
+      }
+     ],
+     "tests": [
+      {
+       "name": "radius of Q(i)",
+       "kind": "computation",
+       "statement": "B = 0 gives r <= 20; the basis tiling radius 3 gives r <= 4"
+      },
+      {
+       "name": "discFactor",
+       "kind": "computation",
+       "statement": "discFactor(3) = 4"
+      },
+      {
+       "name": "per lane",
+       "kind": "computation",
+       "statement": "#I = 3, #L = 2, height 12: price 4 = #L (12/6)"
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "spin",
+     "statement": "Wheels and readiness (tagged pads in X(w), rods with Bounds(k, u, v), entropy and height per block). (a) under Grading a fresh desk with injective rods, Fits(k, w), C w <= e_x/#I, ht <= 0. (b) the spin: under Grading, PrismAPI, K Galois, L nonempty, Packets(P, c), m > 0, w >= 10, g >= 1, every (u, v) has a ready wheel; (b') without PrismAPI.",
+     "hypotheses": [
+      "Grading",
+      "Packets(P, c)",
+      "K Galois",
+      "L nonempty",
+      "m > 0, w >= 10, g >= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Spin.lean (Wheel, dutyB, Wheel.Ready, rod_block, spin)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.7",
+      "target:2.8",
+      "target:2.10",
+      "target:3.12",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.3"
+     ],
+     "api": [
+      {
+       "name": "rod_block",
+       "role": "fresh rods",
+       "statement": "a fresh desk with injective rods of width w"
+      }
+     ],
+     "tests": [
+      {
+       "name": "fresh desk",
+       "kind": "computation",
+       "statement": "w = 2.5: log 13 = 2.564949 >= 2.5; w = -1: one point"
+      },
+      {
+       "name": "readiness",
+       "kind": "computation",
+       "statement": "Q(i), #L = 1, m = 1, l = log 2, g = 1, w = 10: e/#I >= 37.1422"
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "twist",
+     "statement": "Forks, Denom(A, d), twist(A, d, sigma)(p1, p2) = d p2 - act(d A(sigma)) p1, flare. (a) integral A gives Denom(A, 1); every fork has a denominator. (b) twist = d maskMap; under PrismAPI and K Galois the dye mask is the tags of the twists; (b') without PrismAPI. (c) v + g + 10 <= flare, flare at d = 1, and Bounds(k, u, v) gives Fits(k, flare - g - 4, twist).",
+     "hypotheses": [
+      "K a number field; K Galois and PrismAPI for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Twist.lean (Fork, Denomu, one_denom, exists_denomu, twist, twist_tag, flare, flare_one, twist_size)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "roadmap:RestrictionSpacesOfStations §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.3",
+      "mathlib:exists_integral_multiples",
+      "mathlib:Ideal.absNorm_mem"
+     ],
+     "api": [
+      {
+       "name": "twist_size",
+       "role": "size of twists",
+       "statement": "Bounds(k,u,v)(p) gives Fits(k, flare - g - 4, twist(A,d,sigma)(p))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "fork (1/2) over Q",
+       "kind": "computation",
+       "statement": "Denom(A,1) fails, Denom(A,2) holds, flare = log 2 + 12, twists in [-3,3]"
+      },
+      {
+       "name": "act forgets 1/2",
+       "kind": "non-example",
+       "statement": "act(A) reads 1/2 as 0, so the twist is taken at d A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Radial views from wise restriction systems",
+   "targets": [
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "dial",
+     "statement": "Notches, fore and aft, wise systems (legal, identities at live slots, composition, bijective pair maps). (a) fore, aft <= s, cells, apart, mu_s = mu_fore + mu_aft, t <= s below or above x lies under fore or aft. (b) dial(s)(x) = (pair map)^-1 o (r(s, fore), 0) is a radial view, on [s.a, s.b] for live s, with separation, the half identities, restriction, functoriality and rank dial = dim X(fore). (c) dim X(t) = k res mu_t for t <= s gives radial slices of rank k res mu_s(x, y).",
+     "hypotheses": [
+      "z station parameters at G",
+      "a length category at G",
+      "(X, r) wise",
+      "s live for (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fr/Dial.lean (Notch, fore, aft, Wise, dial, legal_dial, dial_res, dial_map, notch_rank, dial_rank)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStations §3.11",
+      "roadmap:RestrictionSpacesOfStations §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "api": [
+      {
+       "name": "notch_rank",
+       "role": "rank at a notch",
+       "statement": "rank dial(s)(x) = dim X(fore(s, x))"
+      },
+      {
+       "name": "dial_map",
+       "role": "functoriality",
+       "statement": "maps commuting with restriction commute with the dials"
+      }
+     ],
+     "tests": [
+      {
+       "name": "fine lengths",
+       "kind": "computation",
+       "statement": "s = ((1,2),1), x = 1.5: log 1.5 + log(4/3) = log 2"
+      },
+      {
+       "name": "complementary ranks",
+       "kind": "characterisation",
+       "statement": "ranks of dial and id - dial add to dim X(s)"
+      },
+      {
+       "name": "0 below, id above",
+       "kind": "non-example",
+       "statement": "the reversed convention fails dial(x) dial(y) = dial(min)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Lattice values at a prism and the discount",
+   "targets": [
+    {
+     "id": "5.16",
+     "kind": "theorem",
+     "name": "hears",
+     "statement": "Panes, floors, dual, rays, hearing, Reach(h), coef(h, w), waves, overMap, extend, Value, blend, spot, overcast, undercast. (a) under Reach(h): dual(coef) = hearing of the unit payload; hearing of x through coefficient rows; dual(X) <= hears iff combinations lie in X. (b) linearity of blends; overcast(1 tensor f) = wave. (c) extend-membership and overMap(t)-divisibility give X-membership and undercast in I(t) + crate. (d) dual of a preimage; multiplication by u^e shifts hearing by e mu. (e) salvage.",
+     "hypotheses": [
+      "a prism P at (v, J)",
+      "alpha finite",
+      "Reach(h) in (a), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RP/Blend.lean, RP/HueLink.lean, RP/Reel.lean, RP/Salvage.lean; RP/{Ray, Wave, Extend, Value}.lean; Re/Local/{Annex, Dual}.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1"
+     ],
+     "api": [
+      {
+       "name": "salvage",
+       "role": "extend membership",
+       "statement": "divisible differences and offsets in X give waves(x) in extend(X)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "pane k_D = 0",
+       "kind": "degenerate",
+       "statement": "Value holds exactly when rho <= 0"
+      },
+      {
+       "name": "shift windows",
+       "kind": "computation",
+       "statement": "mu = 0.1, e = 2, c = (1,1.5): t <= 0.1333 up, t >= 0.2 down"
+      },
+      {
+       "name": "constant blend",
+       "kind": "computation",
+       "statement": "blend of a constant z is iota((sum c) tensor 1) kappa(z)"
+      }
+     ]
+    },
+    {
+     "id": "5.17",
+     "kind": "theorem",
+     "name": "dispatch",
+     "statement": "Posted_X(Ra, w, sigma, f): overMap(beta_X(sigma)) divides the wave. (a) divisibility by every beta_X(sigma) gives divisibility by c_X; congruences d iota(y) = iota(t) kappa(f) mod beta_X(sigma) carry Posted to overcast. (b) dispatch: coefficient blends of posted residues lie in g_X + crate. (c) solo. (d) realisations and integral d A give kappa(act(d A) x) = d r(kappa x) mod beta_X(sigma); duo.",
+     "hypotheses": [
+      "K Galois",
+      "alpha finite",
+      "Reach(h), c in coef(h, w) for (b)-(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RM/Dispatch.lean (Posted, combine_over, overcast_branch, dispatch); RM/Bundle.lean (cast, sum_blend, solo, Letter.duo)"
+     },
+     "prerequisites": [
+      "target:5.16",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.6",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartIV §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.15",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.16",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.17"
+     ],
+     "api": [
+      {
+       "name": "duo",
+       "role": "letters",
+       "statement": "iota(t)(blend(c, y) - r(blend(c, x))) lies in g_X^L + crate^L"
+      }
+     ],
+     "tests": [
+      {
+       "name": "order zero",
+       "kind": "degenerate",
+       "statement": "m = 0 gives g_X = F and trivial conclusions"
+      },
+      {
+       "name": "rationals",
+       "kind": "degenerate",
+       "statement": "one colour: c_X = beta_X(id)"
+      }
+     ]
+    },
+    {
+     "id": "5.18",
+     "kind": "theorem",
+     "name": "value",
+     "statement": "braid(y)_i = st(sigma -> iota(y(sigma, i))), weave(Theta) = braid^-1(Theta). (a) congruences, braid into sep^L, membership by congruence, len(weave(Theta), T^I) = len(Theta, sep^L), beta e in weave, floor in weave. (b) value: a realisation of an integral A with lat^L, r(lat^L), p^k sep^L, U^d sep^L in Theta and posted offsets gives Value(D, w, E, c, z, len(Theta, sep^L)).",
+     "hypotheses": [
+      "a cabin X",
+      "g_X^L <= Theta in (a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RM/Braid.lean (braid, braid_sep, weave, weave_in, weave_cost, weave_floor); RM/Salvo.lean (Letter.value)"
+     },
+     "prerequisites": [
+      "target:5.16",
+      "target:5.17",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartIV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartIV §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.15",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.16",
+      "roadmap:RestrictionSpacesOfStationsPartIV §4.17"
+     ],
+     "api": [
+      {
+       "name": "weave_cost",
+       "role": "length transfer",
+       "statement": "len(weave(Theta), T^I) = len(Theta, sep^L)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "order zero",
+       "kind": "degenerate",
+       "statement": "m = 0 forces Theta = F^L and both lengths 0"
+      },
+      {
+       "name": "single vectors",
+       "kind": "computation",
+       "statement": "braid of beta_X(sigma) e lies in g_X"
+      }
+     ]
+    },
+    {
+     "id": "5.19",
+     "kind": "theorem",
+     "name": "discount",
+     "statement": "read, Masked, Discount. Theorem: for K Galois, an atlas at (K, p, n, b), b >= 0, Laws(P), a stamp with s.b <= b, integral M, a pen r with Note(s, r, M), a land X with B_s(canon) <= X, B_s(canon) <= r^*X, B_s(sep) <= (p^m)^*X, B_s(sep) <= (U^dusk)^*X, and saving <= sum_v wt fee(v) - lint: Discount(P, k, band of s, m_s(n), p, M, 2bn, m, saving).",
+     "hypotheses": [
+      "K Galois",
+      "A an atlas at (K, p, n, b), b >= 0",
+      "Laws(P)",
+      "s.b <= b",
+      "M integral",
+      "Note(s, r, M)",
+      "the four inclusions of berths"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Re/Sale.lean (read, Masked, Discount); RM/Price.lean (lint, dusk, discount)"
+     },
+     "prerequisites": [
+      "target:5.18",
+      "target:5.22",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.16",
+      "mathlib:IsGalois.card_aut_eq_finrank",
+      "mathlib:NumberField.Embeddings.card"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lint exact",
+       "kind": "computation",
+       "statement": "D=2, #L=1, m=1, b=1, n=1, p=2: 9.056652 = 5.545177 + 3.511475"
+      },
+      {
+       "name": "no saving",
+       "kind": "degenerate",
+       "statement": "fee = 0 gives the naive cost plus lint"
+      }
+     ]
+    },
+    {
+     "id": "5.22",
+     "kind": "theorem",
+     "name": "Mesh.price",
+     "statement": "Scanner of a mesh with panes (k_D, depth(P, h, i)); mesh coupon Coupon(g, P, w, k_D, h, f, r): values rho_i chosen at the cells i, whose endpoints a_i < b_i stay fixed, with r <= sum (1/a_i - 1/b_i) rho_i. Price: for a setup G with the flow laws and Probing, a desk x, v : F -> C_p, a Z-basis of O_K and h >= 0, a coupon gives Q_x((p,v), 0, t + exact(h, dig_k o f)) <= Q_x((p,v), 0, t) + #(L x B) k_D (h log p (1 + err) + mu) - r for every test t.",
+     "hypotheses": [
+      "G a setup over a number field with the flow laws and Probing",
+      "P a prism",
+      "g a mesh of (1, p)",
+      "h >= 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RP/Value.lean (Value, Mesh.Coupon, Mesh.price, Mesh.limit); RP/Scan.lean (Scanner, tune, price); RP/Pays.lean (Pays); RP/Mesh.lean; RP/Depth.lean"
+     },
+     "prerequisites": [
+      "target:5.16",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "mathlib:Algebra.TensorProduct.basis",
+      "mathlib:Nat.ceil"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth sum",
+       "kind": "computation",
+       "statement": "p=2, N=10, h=1, mu=0.01: 0.720167 <= 0.752897; p=3, N=5, h=2, mu=0.3: depths (9, 11, 13, 17, 20), the last cell ending at 3 exactly, sum 2.562739 <= 3.037151"
+      },
+      {
+       "name": "zero digits",
+       "kind": "degenerate",
+       "statement": "k_D = 0 gives every value rho_i <= 0, so r <= 0 and a nonnegative bound; the cell (1, 2) with the value 0 is a coupon with r <= 0, while a value tied to the endpoint 1 would fail"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Rich palettes and product ores",
+   "targets": [
+    {
+     "id": "6.20",
+     "kind": "theorem",
+     "name": "Cast.rich",
+     "statement": "RichAt(E, d) and Rich(E, eligible) for an extra of a palette. (a) finitely many codes of bounded volume for positive masses; dyadic rolls with #Omega = 2^(bits+1). (b) small codes and lines of a stage are finitely many for U finite. (c) broad scripts: RichAt at every request(r, j, 0) gives Rich(E, eligible). (d) Rich(extra(x), eligible) for a broad script and a cast with Meets.",
+     "hypotheses": [
+      "a palette and an extra",
+      "t broad, x a cast with Meets for (c), (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Rich.lean (RichAt, Rich); ER/Flux/Broad.lean (dyadic, SmallCode, Line, Broad, Eligible, rich); ER/Flux/BroadGate.lean (Cast.rich)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealization §3.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "codes of a grid",
+       "kind": "computation",
+       "statement": "masses 1/2, 1/3: m = 6, eight codes of volume <= 1"
+      },
+      {
+       "name": "mass 0",
+       "kind": "non-example",
+       "statement": "a colour of mass 0 gives infinitely many codes of volume 0, so of volume <= x for every x >= 0"
+      },
+      {
+       "name": "dyadic(0)",
+       "kind": "degenerate",
+       "statement": "#Omega = 2 and fair"
+      }
+     ]
+    },
+    {
+     "id": "6.21",
+     "kind": "theorem",
+     "name": "orePi",
+     "statement": "Pools (book with Rich of the extra, roll space small), paints (fine batch, out, lock, book on slots), yield(d, mill) = out(ker(zone(batch), lock)), Prediction. (a) orePi(x) in Ore(many(W)) for a legal family over a G-small I: legal, projects to x(i), satisfies books, count and cap are hyperfinite sums, fine if every x(i) is, and zone(orePi x) = prod zone(x(i)) for every mill.",
+     "hypotheses": [
+      "z an input",
+      "I internal and small at G",
+      "W, x legal families"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Pool.lean (Book, Pool, Paint, read, Prediction); ER/Flux/OrePi.lean (orePi, proj, admits, fine, ingot)"
+     },
+     "prerequisites": [
+      "target:6.20",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §3.7",
+      "roadmap:GlobalAndLocalRegisters §3.8",
+      "roadmap:GlobalAndLocalRegisters §3.9",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4"
+     ],
+     "api": [
+      {
+       "name": "ingot",
+       "role": "zone of a product ore",
+       "statement": "zone(orePi x) = prod_i zone(x(i)) for fine x(i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty family",
+       "kind": "degenerate",
+       "statement": "count 0, cap 0, zone of dimension 0"
+      },
+      {
+       "name": "two factors",
+       "kind": "compatibility",
+       "statement": "the binary product law of a mill"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§1.8",
+    "§1.9",
+    "§1.10",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.5",
+    "§2.6",
+    "§2.12"
+   ],
+   "what": "signal models, ghost sequences, worlds, tags, tests, flows and the flow laws, setups, desks, PowerTag, batches, WAPI, Probing, Grading, Laws, Harvest, packet estimates"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.7",
+    "§3.8",
+    "§4.9"
+   ],
+   "what": "prisms and PrismAPI, its proof, branch kernels, the tag rule and WAPI"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§1.1",
+    "§3.7",
+    "§4.8"
+   ],
+   "what": "consequences of the flow laws; the rebates, whose route holds the pane and probe data and the coupon bound; tilings and r_K"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "decks and their entropy"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartXI",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "calculus of tags; reveals, merges, vanishing; Out, Copy, spreads"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.6",
+    "§1.7",
+    "§3.11",
+    "§3.12",
+    "§4.14",
+    "§4.15",
+    "§4.16"
+   ],
+   "what": "rowHt, kits, stamps and slots, station parameters, radial views, sized views, kernels, quotes, under"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.3"
+   ],
+   "what": "live slots; coordinates, act and surcharge"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIV",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.5",
+    "§2.6",
+    "§2.7",
+    "§2.9",
+    "§3.10",
+    "§3.12",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "lengths and transfer, the localised ring, congruences, canonical lattices, forks, crates, stitching, separated lattices, matrix maps, cabins, realisations"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.6",
+    "§2.7",
+    "§2.8",
+    "§3.10",
+    "§3.16"
+   ],
+   "what": "meshes, atlases, panes and scanners, lands, req, pens, winds, rooms and berths, notes"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§2.8",
+    "§3.12",
+    "§3.13",
+    "§3.15"
+   ],
+   "what": "stages, demands and scripts, casts, Meets, palette(x), Direct, extra(x)"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartII",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "budgets, entropy preorder, packets of a flow, good flows, products and blocks of decks"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7"
+   ],
+   "what": "grids, shapes, codes, bundles, scales, rolls, coupons, palettes, extras, tables"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§2.5",
+    "§3.7",
+    "§3.8",
+    "§3.9",
+    "§5.13"
+   ],
+   "what": "inputs, registers and many, the signature, Ore and fine ores, mills"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "legality and internal families"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.2",
+    "§1.4",
+    "§2.6",
+    "§2.7",
+    "§4.12"
+   ],
+   "what": "scales, mids, residue fields, small types, residue sums"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.4",
+    "§2.7",
+    "§3.10",
+    "§3.12",
+    "§3.13",
+    "§4.15",
+    "§4.17"
+   ],
+   "what": "length categories, zones, products, kernels and rank-nullity, bijections, hyperfinite products"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "what": "marks, hues, loads, boxes, the ceiling, masked caps, granules, swatches, wheels, the discount and rich palettes (1.1, 1.3(b), 2.6, 2.7, 2.9-2.11, 3.12, 3.13, 5.19, 6.20)"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "what": "marks, hues, crayons, subarray, boxes, profiles and orePi (1.1, 1.3(b), 1.4, 2.6(a), 2.7(b), 2.9, 6.21(a))"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIV",
+   "what": "crayons and the dye mask, subarray and the dial (1.4, 2.6(a), 4.15)"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "what": "boxes, twists, shifts of hearing and duo (2.7, 3.14, 5.16(d), 5.17(d))"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "rich palettes, pools, paints and Prediction (6.20, 6.21)"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartIII",
+   "what": "pools and paints (6.21)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "a pool whose book is the transfer of an eligibility (6.21)"
+  }
+ ],
+ "gaps": []
+}
