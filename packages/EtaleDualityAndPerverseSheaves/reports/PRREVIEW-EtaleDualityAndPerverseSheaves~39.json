@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~39",
+  "head": "c2eca9861184e78341893f98f4fde5fc77264010",
+  "pr": 6792,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 460 changed lines since 54914d7; stopped at scope step 0 on the new section 7.6 commuting-torus Lefschetz target. Read cited neighboring statements and searched for published provenance; no substantive verdict, seeded sample, or independent build/dependency checks completed.",
+  "text": "e343ef479453c6f9",
+  "supplier_gaps": "add"
+ }
+}
