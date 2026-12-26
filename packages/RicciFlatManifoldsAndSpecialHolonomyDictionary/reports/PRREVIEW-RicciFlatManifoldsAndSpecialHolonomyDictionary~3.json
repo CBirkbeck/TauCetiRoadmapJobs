@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RicciFlatManifoldsAndSpecialHolonomyDictionary~3",
+  "head": "21b1eb51999995dfc25396eeaf58f37251b1aa4d",
+  "pr": 9035,
+  "folder": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 26 changed lines since 4113bca; previous corrections, changed Summary and spin passages, affected supplier contracts (including section 9.3), sampled section 6.2, PR title and description, seven cached sources, filed-text continuity, computed witnesses, all worker gate results, independent dependency and section checks, and Lean elaboration. One new P2 supplier-citation finding; D01 remains deferred.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: when the other §C-1.6 merges first, this pull request's addition must be renumbered in `TauCetiRoadmap/ComplexComparisonPartII/README.md`, from `### C-1.6 Normal complex spaces` to `### C-1.7`.",
+    "where": "ComplexComparisonPartII Layer C-1, when rebased onto whichever §C-1.6 addition merges first",
+    "raised": "PRREVIEW-RicciFlatManifoldsAndSpecialHolonomyDictionary~2"
+   }
+  ],
+  "text": "1f2321da3e59087f",
+  "supplier_gaps": "add"
+ }
+}
