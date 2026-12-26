@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TuraevViroStateSum~5",
+  "head": "a90209d30f0d8eddd95d7078bff1e2de5b212237",
+  "pr": 6681,
+  "folder": "TuraevViroStateSum",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 78 changed lines since e05b3f7. Checked: the previous C01 (repaired: both relative targets of 0.2 end at an ambient PL isotopy of M fixing the boundary pointwise) and N01 (repaired); the changed passages of 0.2 and 2.1 (both in the seeded sample) against Turaev-Virelizier arXiv:1006.3501v5 sections 8.1 and 8.3; Turaev-Viro 1992 section 6.4 and Matveev Theorem 1.2.5 not readable (no legal copy); six supplier citations of the changed sections resolved on main; the pull request's title and description against this head. Dependency check 0 problems, section check 0 findings, supplier-gap check passed, Suggested.lean elaborates with no error or warning, no sorry, no set_option; all automatic checks passed. No small correction, no format note; two facts for the human reviewers.",
+  "text": "a3fbe8402a258287",
+  "supplier_gaps": "add"
+ }
+}
