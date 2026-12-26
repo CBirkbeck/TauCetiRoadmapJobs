@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometryPartII~25",
+  "head": "6b03e1ee2c2d7435205de237f94d4a5ebfb05b58",
+  "pr": 8589,
+  "folder": "AlgebraicModuliForArithmeticGeometryPartII",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 34 changed lines since ee1648f. Checked the added §2.13 (statements, three routes, Checks, KLE05 and Stacks locators against the text, nine supplier citations resolved on main, the Tau Ceti declaration at the pin) and the ten added list lines; the previous R01, C01 and C02 are repaired. One finding (P2): the Chevalley route of (i) uses that a nontrivial smooth connected commutative affine group contains G_m or G_a, cited only from inside Kleiman's proof, with no supplier section on the Needs line. One small correction and one format note on untouched text. Seeded sample: §§2.1 and 2.2 checked, the rest untouched and unaffected. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning; 13 fingerprint changes correctly editorial.",
+  "text": "a0eff70864399243",
+  "supplier_gaps": "add"
+ }
+}
