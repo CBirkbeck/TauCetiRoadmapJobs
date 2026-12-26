@@ -6,7 +6,10 @@ modulo `N`, and `z ↦ ζ^z` is an action of `ℤ/N`; for `N = 2^b` with `b ≥ 
 `ζ^(N/2) = −1`. Define `dftEnd ζ`, the transform of functions `x : ℤ/N → A`, by
 `dftEnd ζ x (z) = ∑_t ζ^(z t)(x(t))`, the exponent `z t` computed in `ℤ/N`. Prove `dftEnd_dftEnd`:
 
-- (i) `∑_(z ∈ ℤ/N) ζ^(z a) = 0` for every integer `a` not divisible by `N`.
+- (i) `∑_(z ∈ ℤ/N) ζ^(z a) = 0` for every integer `a` not divisible by `N`. For `N > 1`, `A` an
+  integral domain and `ζ` the multiplication by a primitive `N`-th root of unity of `A` (a root of
+  `Φ_N`, Mathlib `IsPrimitiveRoot.isRoot_cyclotomic`), the case `a = 1` is Mathlib's
+  `IsPrimitiveRoot.geom_sum_eq_zero`.
 - (ii) With `ζ⁻¹ = ζ^(N − 1)`, `dftEnd ζ⁻¹ ∘ dftEnd ζ` and `dftEnd ζ ∘ dftEnd ζ⁻¹` are both
   multiplication by `N`. The transform `dftEnd ζ` is injective if and only if `N x = 0` implies
   `x = 0` in `A`, and bijective if and only if multiplication by `N` is bijective on `A`.
@@ -16,7 +19,14 @@ Moreover:
 - (iii) For a finite abelian group `Γ` of exponent dividing `N` and `Γ* = Hom(Γ, ℤ/N)`:
   `∑_(g ∈ Γ) ζ^(χ(g)) = 0` for `χ ≠ 0`, `∑_(χ ∈ Γ*) ζ^(χ(g)) = 0` for `g ≠ 0`, and the map
   `x ↦ (χ ↦ ∑_g ζ^(χ(g))(x(g)))` followed by `y ↦ (g ↦ ∑_χ ζ^(−χ(g))(y(χ)))` is multiplication by
-  `|Γ*| = |Γ|`.
+  `|Γ*| = |Γ|`. For `N = p` prime, `Γ = W` a finite-dimensional vector space over the field of `p`
+  elements (so that `Γ*` is its dual) and `ζ` the multiplication by `ψ(1)` on a commutative ring
+  `Λ`, where `ψ` is a nondegenerate additive character of FourierDeligneTransform §0.1 (which gives
+  `Φ_p(ψ(1)) = 0`), `ζ^(χ(g))` is the multiplication by `ψ(χ(g))`: the first map is the finite
+  Fourier transform `𝔉_ψ` of FourierDeligneTransform §0.2, the second is `𝔉_(ψ⁻¹)`, and the
+  composite is the inversion stated there, read through `𝔉_(ψ⁻¹) t = (𝔉_ψ t) ∘ [−1]`. The
+  hypothesis here is weaker: on `Λ = ℤ/p`, `ζ = 1` has `Φ_p(1) = p = 0`, while `ψ(1) − 1 = 0` is not
+  a unit.
 - (iv) For an `R`-module `A` and an `R`-linear `ζ` the transforms are `R`-linear. For a complex
   vector space `A` and `ζ` the multiplication by `exp(−2πi/N)`, `dftEnd ζ` is Mathlib's `ZMod.dft`,
   and (ii) is equivalent to its inversion `ZMod.dft_dft`, `𝓕(𝓕f)(j) = N f(−j)`, since `dftEnd ζ⁻¹`

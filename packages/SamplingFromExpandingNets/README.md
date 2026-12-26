@@ -74,7 +74,9 @@ theorem; Layer 4 proves synchrony.
     `d(mid(X, Y), Z)² ≤ (d(X, Z)² + d(Y, Z)²)/2 − d(X, Y)²/4` (its §4.13).
 - **Standing data.** G is a scale, C a length category at G, and V, X, Z are objects of C. "Small"
   is small at G. Families are legal, and averages are residue averages over testable nonempty
-  internal types, unless said otherwise. Bit is the internal type ★(Bool) of booleans.
+  internal types, unless said otherwise. A family built from legal families by evaluating internal
+  maps, pairing and case distinctions on internal predicates is legal (HyperfiniteLengthCategories
+  §4.11); the routes use this without further comment. Bit is the internal type ★(Bool) of booleans.
 - **Flags.** A flag is within [0, 1] when its cuts are ⊤ at t ≤ 0 and ⊥ at t > 1.
   shift(Y, a)_t = Y_(t−a). Witness: shift(const_0, 1) = const_1, since its cut at t is ⊤ exactly
   when t − 1 ≤ 0. For moderate a and b, d(const_a, const_b)² = (res a − res b)²·dim V (one frame
@@ -96,7 +98,9 @@ theorem; Layer 4 proves synchrony.
   set of internal permutations; a *rig* (1.4) is not the rig of a context in
   ActivationOfProjectedProductsPartII; a *port* (1.6) is not a port numbering of a graph; the
   *sampling property* (1.7(a)) is not the Whittaker–Shannon sampling of
-  SamplingAndDiscreteFourierAnalysis Layer 6.
+  SamplingAndDiscreteFourierAnalysis Layer 6; a *tiny* or *slim* type (1.2(c)) is one of budget q
+  or q⁴, not the tiny elements at a scale of HyperfiniteLengthCategoriesPartII §1.2(d) (named above)
+  and not a slim measure of HyperfiniteLengthCategoriesPartII §4.10(c).
 - **Reading the sources.** OAI26lib is the formal library of the repository openai/math at commit
   25d68c0. Every path of a Locator line is under its folder lean/OAI/NumberTheory/EllipticRank, and a
   Locator line names files and declarations in plain type. The library is machine-written and
@@ -189,8 +193,9 @@ n ≼ q⁴ and n·m ≼ q^10; if n were not ≼ q, 2ⁿ would exceed every stand
 L·g³ ≤ L⁴ bits, and L⁴ ≼ q.
 
 *Needs:* 1.1; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6;
-HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategoriesPartII 4.12;
-LogVolumesOfLabelledMatricesAndTheirModels §1.1; Mathlib `Fintype.equivOfCardEq`, `Nat.card`.
+HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.11;
+HyperfiniteLengthCategoriesPartII 4.12; LogVolumesOfLabelledMatricesAndTheirModels §1.1; Mathlib
+`Fintype.equivOfCardEq`, `Nat.card`.
 
 **Checks.**
 
@@ -205,7 +210,8 @@ LogVolumesOfLabelledMatricesAndTheirModels §1.1; Mathlib `Fintype.equivOfCardEq
   has q bits and is tiny, but [2^(q²)] is not, since q² ≼ q fails.
 
 Status: T1. Locator: OAI26lib, SAM/Balance.lean (Balanced and its closure lemmas, the averaging
-laws), SAM/Turn.lean (the refresh law), SAM/Deck.lean (Deck, Deck.write, cap, refresh),
+laws, the refresh law ravg_refresh), SAM/Turn.lean (the reorderings of iterated averages),
+SAM/Deck.lean (Deck, Deck.write, cap, refresh),
 SAM/Bits.lean (Bits, Slim, Tiny and their closure lemmas).
 
 ### 1.3 Beats, screens and readers
@@ -286,10 +292,11 @@ Let I (coordinates) and D (designs) be internal types and X, Z objects. Define:
 
 - *The loss is nonnegative when D is nonempty.* The first term of (loss) is dim X − dim W with W ≤ X
   and the second is a dimension, so every laser of a rig with a nonempty D has h ≥ 0, and the bound of
-  1.5(c) is then nonnegative when ε ≥ 0. With D empty, (reads) and (loss) hold vacuously: on
-  X = Z = 0 with the beats 0 (1.3, Checks), the screens constant at ⊤ = ⊥, labels with momenta 0 and
-  the shift defined on the empty D, take θ the empty map, good = all and p = 0 (coverage reads
-  0 ≤ freq_θ(a) = ★(0/0) = 0); then (1, 0, h) is a laser for every h ∈ G.R, h = −1 included.
+  1.5(c) (below, used by this Check only) is then nonnegative when ε ≥ 0. With D empty, (reads) and
+  (loss) hold vacuously: on X = Z = 0 with the beats 0 (1.3, Checks), the screens constant at
+  ⊤ = ⊥, labels with momenta 0 and the shift defined on the empty D, take θ the empty map,
+  good = all and p = 0 (coverage reads 0 ≤ freq_θ(a) = ★(0/0) = 0); then (1, 0, h) is a laser for
+  every h ∈ G.R, h = −1 included.
 - *Coverage at p = 0.* Coverage holds for p = 0 whatever θ is; the content of a laser is the pair
   (coverage, loss) at a positive p.
 
@@ -368,8 +375,8 @@ HyperfiniteLengthCategoriesPartVI 3.10.
   sum of d(F(i), F(i′))² over i, i′ ≠ 0, edge(p, F) = Σ₀/(res(M)·res(M − 1)) ≥ Σ₀/res(M)², as p(j)(i)
   runs once through the vertices other than 0 when j runs (i ≠ 0); and
   variance(F) ≤ Σ₀/res(M)² + 2·dim V/res M, the squared distances being at most dim V within [0, 1]
-  (2.8(d)). As 1 ≺_d res M (1.1(a)), variance(F) ≤ₐ_d edge(p, F) whenever dim V ≼_d 1, so p expands
-  on V at d, for instance when dim V = 1, which is not ≺_d 1.
+  (2.8(d), used by this Check only). As 1 ≺_d res M (1.1(a)), variance(F) ≤ₐ_d edge(p, F)
+  whenever dim V ≼_d 1, so p expands on V at d, for instance when dim V = 1, which is not ≺_d 1.
 
 Comparison: (b) has the form of the Poincaré inequality Var ≤ γ·E of MetricPoincareInequalities
 §1.1(a), with exponent 2 and γ = 100, for the kernel of the permutation p(j) with j uniform
@@ -385,11 +392,11 @@ Status: definitions. Locator: OAI26lib, SAM/Port.lean (Net, variance, edge, Expa
 ### 1.7 The sampling and synchrony properties
 
 - **(a)** *The sampling property.* Sampling(c, V) says: if c is fast, Port(c, V) holds and
-  dim V ≼_d 1, then for all internally finite internal types I and D whose internal cardinalities
-  are powers of 2 (2^s with s ∈ ℕˢ) and ≼_q 1, all P ∈ ℝˢ with 2 ≤ P ≼_q 1, all ε ∈ G.R with ε > 0
-  and 1 ≼_d ε, and every standard a ∈ ℕ with [q^a] small, some menu with q^a rows solves
-  (V, c, P, ε). With G, the signature, C, c and V fixed, the menu depends on I, D, P, ε and a only,
-  and is chosen before k, X, Z, the rig, p, h, f and b of 1.5(c).
+  dim V ≼_d 1, then for all internally finite (hyperfinite) internal types I and D whose internal
+  cardinalities are powers of 2 (2^s with s ∈ ℕˢ) and ≼_q 1, all P ∈ ℝˢ with 2 ≤ P ≼_q 1, all
+  ε ∈ G.R with ε > 0 and 1 ≼_d ε, and every standard a ∈ ℕ with [q^a] small, some menu with q^a
+  rows solves (V, c, P, ε). With G, the signature, C, c and V fixed, the menu depends on I, D, P, ε
+  and a only, and is chosen before k, X, Z, the rig, p, h, f and b of 1.5(c).
 - **(b)** *Echoes.* For a, b ∈ [N] and n ∈ ℕˢ put phase(a, b, n) = a·n + b·n² ∈ ℤˢ. For small I, a
   beat v on Z, an internal num : I →ᵢ ℕˢ and maps f_i : X → Z, put
   `echo(a, b) = Σ_i v(phase(a, b, num(i)))∘f_i`.
@@ -439,8 +446,8 @@ SAM/Sampling.lean (sampling, the sampling theorem).
   HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategoriesPartII 1.1;
   HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.6.
 - 1.2: 1.1; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6;
-  HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategoriesPartII 4.12;
-  LogVolumesOfLabelledMatricesAndTheirModels §1.1.
+  HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.11;
+  HyperfiniteLengthCategoriesPartII 4.12; LogVolumesOfLabelledMatricesAndTheirModels §1.1.
 - 1.3: 1.1; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 4.9;
   HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategoriesPartIII 3.9;
   HyperfiniteLengthCategoriesPartIII 3.12.
@@ -500,9 +507,9 @@ HyperfiniteLengthCategoriesPartVI §4.12; within [0, 1], X ≤ shift(Y, 1), as s
 for t ≤ 1 and X_t = ⊥ for t > 1.
 
 *Needs:* 1.2 and 1.6; HyperfiniteLengthCategoriesPartII 4.12;
-HyperfiniteLengthCategoriesPartII 5.14; HyperfiniteLengthCategoriesPartIV 3.8;
-HyperfiniteLengthCategoriesPartIV 3.9; HyperfiniteLengthCategoriesPartVI 4.12;
-HyperfiniteLengthCategoriesPartVI 4.13.
+HyperfiniteLengthCategoriesPartII 5.14; HyperfiniteLengthCategoriesPartIV 1.4;
+HyperfiniteLengthCategoriesPartIV 3.8; HyperfiniteLengthCategoriesPartIV 3.9;
+HyperfiniteLengthCategoriesPartVI 4.12; HyperfiniteLengthCategoriesPartVI 4.13.
 
 **Checks.**
 
@@ -557,7 +564,7 @@ exact descent over the moderate range (HyperfiniteLengthCategoriesPartII §4.13(
 variance ≥ 0. (iv) (ii) with C(F₀, X) = d(F₀(i), X)², midpoint convex by the CN inequality, and k = s,
 averaged over i and s.
 
-*Needs:* 1.2, 1.6 and 2.8; HyperfiniteLengthCategoriesPartII 4.12;
+*Needs:* 1.2, 1.6 and 2.8; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 4.12;
 HyperfiniteLengthCategoriesPartII 4.13; HyperfiniteLengthCategoriesPartII 5.14.
 
 **Checks.**
@@ -715,13 +722,18 @@ at nil, to y(p) at cons(j, left, p), to y′(p) at cons(j, right, p) and to 0 on
 works at s + 1. (b) Transport the families: unchanged; through the endomorphism; x on the paths
 with one fixed letter and 0 elsewhere.
 
-*Needs:* HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategoriesPartII 4.12;
-HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.15;
-HyperfiniteLengthCategoriesPartIII 4.16.
+*Needs:* HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 4.11;
+HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.12;
+HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16.
 
 **Checks.**
 
-- *One round.* By (a), game(1, i) = ⋁_j (X(r(0, i, j, left)) ⊓ X(r(0, i, j, right))).
+- *One round.* By (a), game(1, i) = ⋁_j (X(r(0, i, j, left)) ⊓ X(r(0, i, j, right))). From the
+  definition, for n ≥ 1, J a single letter j, r(0, i, j, left) = i₁ and r(0, i, j, right) = i₂ with
+  X(i₁) ≠ ⊥ and X(i₁) ⊓ X(i₂) = ⊥: a family y for game(1, i) has
+  y_nil = y(snoc(nil, j, left)) = y(snoc(nil, j, right)), which lies in X(i₁) and in X(i₂), so
+  game(1, i) = ⊥, as (a) says; a model that joined or summed the two branches would give
+  X(i₁) ⊔ X(i₂) ≠ ⊥.
 - *No letters.* If J is empty, the join in (a) is empty and game(1, i) = ⊥ even when X = ⊤: the last
   clause of (b) needs J nonempty.
 
@@ -856,9 +868,10 @@ shrink, cost), SAM/Decouple.lean (sq_ravg, variance_bound, diagonal, decouple).
 ### Dependencies
 
 - 2.8: 1.2 and 1.6; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartII 5.14;
-  HyperfiniteLengthCategoriesPartIV 3.8; HyperfiniteLengthCategoriesPartIV 3.9;
-  HyperfiniteLengthCategoriesPartVI 4.12; HyperfiniteLengthCategoriesPartVI 4.13.
-- 2.9: 1.2, 1.6 and 2.8; HyperfiniteLengthCategoriesPartII 4.12;
+  HyperfiniteLengthCategoriesPartIV 1.4; HyperfiniteLengthCategoriesPartIV 3.8;
+  HyperfiniteLengthCategoriesPartIV 3.9; HyperfiniteLengthCategoriesPartVI 4.12;
+  HyperfiniteLengthCategoriesPartVI 4.13.
+- 2.9: 1.2, 1.6 and 2.8; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 4.12;
   HyperfiniteLengthCategoriesPartII 4.13; HyperfiniteLengthCategoriesPartII 5.14.
 - 2.10: 1.1; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 2.6;
   HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.12;
@@ -868,9 +881,9 @@ shrink, cost), SAM/Decouple.lean (sq_ravg, variance_bound, diagonal, decouple).
   HyperfiniteLengthCategoriesPartIV 3.11; HyperfiniteLengthCategoriesPartVI 3.10.
 - 2.12: 2.8; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIV 1.2;
   HyperfiniteLengthCategoriesPartIV 1.4.
-- 2.13: HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategoriesPartII 4.12;
-  HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.15;
-  HyperfiniteLengthCategoriesPartIII 4.16.
+- 2.13: HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 4.11;
+  HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.12;
+  HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16.
 - 2.14: 1.1, 1.2, 2.8, 2.12 and 2.13; HyperfiniteLengthCategoriesPartII 4.13;
   HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIV 1.4.
 - 2.15: 1.2, 2.8–2.11 and 2.14; HyperfiniteLengthCategoriesPartII 4.12;
@@ -1167,7 +1180,8 @@ for a unique zero delay, for convolutions with operator coefficients twisted by 
 in the collection's framework. The classical forms, for finite-dimensional vector spaces and for
 modules of finite length, are SamplingAndDiscreteFourierAnalysis §2.5; for real coefficients,
 cyclic times and U = X, ConvolutionLayersAdjointsAndSpectra §2.1 block-diagonalises the convolution
-and the upper bound is an equality there. The route above is complete without them.
+and the upper bound is an equality there; for X = Z = ℂ this is the diagonalisation of circulant
+matrices of SamplingAndDiscreteFourierAnalysis §2.1. The route above is complete without them.
 
 Status: T1. Locator: OAI26lib, SAM/Fourier.lean (T, Lane, encode, ray, conv, tuned, Good, read_ray,
 bound_dim), SAM/Lead.lean (sum_eq_mul_ravg, Clock.lost, early, conv_image, leading).
@@ -1224,8 +1238,8 @@ Status: T1; proved in the collection's Lean development. Locator: OAI26lib, SAM/
   HyperfiniteLengthCategoriesPartIII 4.17; HyperfiniteLengthCategoriesPartIII 5.19.
 - 4.21: 1.2, 1.7, 4.19 and 4.20; HyperfiniteLengthCategoriesPartII 4.12.
 
-SamplingAndDiscreteFourierAnalysis §§1.3 and 2.5 and ConvolutionLayersAdjointsAndSpectra §2.1 are
-named for comparison only.
+SamplingAndDiscreteFourierAnalysis §§1.1, 1.2, 1.3, 2.1 and 2.5 and
+ConvolutionLayersAdjointsAndSpectra §2.1 are named for comparison only.
 
 ## Downstream consumers
 
@@ -1331,9 +1345,9 @@ bijections, and: the sum of 2^b copies of f has the kernel of f when id + id has
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartIV
 
 §1.2 (flags, cuts, "within [a, b]", const_a), §1.4 (span with its join criterion, its (a); the cut
-criterion of X + Y, its (d)), §2.6 (layer lifts), §3.8 (frames and codes: X ≤ Y if and only if the
-codes compare at the atoms of positive mass), §3.9 (the joint frame of two flags), §§3.10 and 3.11
-(moment, pair, feed and the cone identities).
+criterion of X + Y and shift(X, a)_t = X_(t−a), its (d)), §2.6 (layer lifts), §3.8 (frames and
+codes: X ≤ Y if and only if the codes compare at the atoms of positive mass), §3.9 (the joint frame
+of two flags), §§3.10 and 3.11 (moment, pair, feed and the cone identities).
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartVI
 
@@ -1350,11 +1364,12 @@ maps are balanced). Used in 1.2(a), where the internal forms follow by transfer.
 
 ### From TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis
 
-Compared, not applied: the Conventions (`ZMod.dft` with the kernel e(−jk/N)) and §§1.1, 1.2 and 2.1
-in 4.19 and 4.20; §1.3 (for an endomorphism ζ of an abelian group A with Φ_N(ζ) = 0: orthogonality
-Σ_z ζ^(z·a) = 0 for N ∤ a, inversion of the transform with values in A, its injectivity exactly when
-A has no N-torsion, the form for a finite abelian group of exponent dividing N, and the
-identification with `ZMod.dft`) in 4.19; §2.5 (for linear maps f_i : X → Z with delays δ_i, the
+Compared, not applied: the Conventions (`ZMod.dft` with the kernel e(−jk/N)) and §§1.1 and 1.2 in
+4.19, and §2.1 (circulant matrices diagonalised by the transform) in 4.20; §1.3 (for an
+endomorphism ζ of an abelian group A with Φ_N(ζ) = 0: orthogonality Σ_z ζ^(z·a) = 0 for N ∤ a,
+inversion of the transform with values in A, its injectivity exactly when A has no N-torsion, the
+form for a finite abelian group of exponent dividing N, and the identification with `ZMod.dft`) in
+4.19; §2.5 (for linear maps f_i : X → Z with delays δ_i, the
 bound T·dim A(λ)(U) ≤ dim C(U^T) at every λ, with its cases λ = 1 and, for a unique zero delay,
 λ = 0; the bound dim C(U^T) ≤ Σ_z dim R(z)(U) by the transform for u-stable U; the same over modules
 of finite length; and the bound by N distinct values) in 4.20. Nothing in the routes above rests on

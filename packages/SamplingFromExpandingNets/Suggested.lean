@@ -33,11 +33,12 @@ with subobjects, dimension and hyperfinite products (HyperfiniteLengthCategories
 (HyperfiniteLengthCategoriesPartIV) and the distance and midpoints of flags
 (HyperfiniteLengthCategoriesPartVI). Neither Mathlib nor Tau Ceti has this universe at the pins:
 Mathlib's `Hyperreal`, the ultrapower of `ℝ` imported here, is the nearest object, and it has no
-internal types, horizon, testable types, legal families, length categories or flags. A clock, a beat, a net and its expansion, a port and a site are defined
-from these carriers, so no definition of this roadmap is made here either. The classical forms of
-the two tools of Layer 4, the transform with values in an abelian group and the rank bounds for
-convolutions with linear-map coefficients, are statable and are stated in the `Suggested.lean`
-of SamplingAndDiscreteFourierAnalysis, whose §§1.3 and 2.5 own them.
+internal types, horizon, testable types, legal families, length categories or flags.
+A clock, a beat, a net and its expansion, a port and a site are defined from these carriers, so
+no definition of this roadmap is made here either. The classical forms of the two tools of
+Layer 4, the transform with values in an abelian group and the rank bounds for convolutions with
+linear-map coefficients, are statable and are stated in the `Suggested.lean` of
+SamplingAndDiscreteFourierAnalysis, whose §§1.3 and 2.5 own them.
 -/
 
 namespace TauCetiRoadmap.SamplingFromExpandingNets
