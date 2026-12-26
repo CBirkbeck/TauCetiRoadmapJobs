@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParametersAndPacketsDictionary~15",
+  "head": "9cae9740dce9a80b3dfd7fe33abb6093cc25c52c",
+  "pr": 9352,
+  "folder": "LanglandsParametersAndPacketsDictionary",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 146 changed lines since 4dc9198. Checked: Layer 8 (8.1-8.6), the overview and the added contract lines; sampled targets 8.3 and 8.4 (the other sampled targets lie in untouched text); DeBacker-Reeder sections 3.2-4.5 and Fu section 5 read at their locators; 18 supplier citations resolved; adversarial table with computed values; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no warning; fingerprints 41 units editorial. One P2: the parametrization claim of 8.1 fails over the algebraic closure of F_l.",
+  "text": "d8a968d30a86b315",
+  "supplier_gaps": "add"
+ }
+}
