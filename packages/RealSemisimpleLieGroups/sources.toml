@@ -140,3 +140,22 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["2.4"]
+
+[[source]]
+id = "Qui02"
+authors = "Jean-François Quint"
+title = "Divergence exponentielle des sous-groupes discrets en rang supérieur"
+year = 2002
+venue = "Commentarii Mathematici Helvetici 77, 563-608"
+doi = "10.1007/s00014-002-8352-0"
+version_note = "author’s copy; locators refer to this version"
+locator_scheme = "section"
+locator = "§§II.2.4–II.2.5, author’s copy"
+url = "https://imag.umontpellier.fr/~quint/Publications/divergence.pdf"
+fetched_from = "https://imag.umontpellier.fr/~quint/Publications/divergence.pdf"
+fetched_at = "2026-12-26T16:46:59Z"
+sha256 = "18bc2ee75257471d7d96dc577f4f0fb70546e20ef858401b7520933faea1565d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["2.6", "5.8"]
