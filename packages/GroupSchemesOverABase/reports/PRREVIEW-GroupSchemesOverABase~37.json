@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroupSchemesOverABase~37",
+  "head": "6b03e1ee2c2d7435205de237f94d4a5ebfb05b58",
+  "pr": 8589,
+  "folder": "GroupSchemesOverABase",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 72 changed lines since ee1648f. Checked: section 4.10 and exists_abelianQuotient_of_isProper (the folder is unchanged since the previous review's head); Brion Lemma 2.9.1, Proposition 2.9.2, Theorem 5.2.2 and Milne Proposition 1.26 read at their locators; route and four Checks recomputed; 8 supplier citations resolved on main; elaboration (26 sorry warnings, no error) and one-tactic probes; dependency check and section check run, 0 problems; all automatic checks passed. No finding; 4 small corrections (two on untouched text, one the second section 4.10 of pull request 7673) and 1 format note.",
+  "text": "a0eff70864399243",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6b03e1ee2c2d7435205de237f94d4a5ebfb05b58",
+   "head": "85e340b0fe2f08ad9607495be7743d7fa7a688f7",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "GroupSchemesOverABase"
+   ],
+   "corrections": true,
+   "onto": "f2543fe6f1a69bb28e660064a5995814021da77a"
+  }
+ }
+}
