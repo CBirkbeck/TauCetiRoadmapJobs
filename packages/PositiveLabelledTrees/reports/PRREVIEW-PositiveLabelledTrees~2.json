@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PositiveLabelledTrees~2",
+  "head": "cb496f07053f77fee4dd5921e882a857a67b075e",
+  "pr": 7913,
+  "folder": "PositiveLabelledTrees",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 43 changed lines since a152efd. Checked: R01 repaired (main merged; Suggested.lean elaborates with sorry the only warning; section check 0 findings; dependency check 0 problems, no UPWARD or CYCLE); C01-C03 repaired; N01, N02 carried as format notes. New locators read in the arXiv versions of the sources (C Corollary 5.2 p. 16, Lemma 6.2 p. 17, pp. 22-23; G appendix lemma, its proof and use); the author's-version host timed out, so G's equation number and pages were confirmed only up to the uniform one-page shift between versions. Recomputed positive_comparison and the D_n identity at n = 1, the m edges / m+1 vertices conversion against Corollary 5.2, and positive_lower_bound against G's lemma with p = 2. Supplier citations of the changed sections resolved on main and at the open head of BrownianSnakeExcursions. Pull request text agrees with the head; no change outside the folder; no failed automatic check set aside (the three failed checks are form: TeX delimiters, TeX syntax, roadmap-module import).",
+  "text": "50f94b6b858cb353",
+  "supplier_gaps": "add"
+ }
+}
