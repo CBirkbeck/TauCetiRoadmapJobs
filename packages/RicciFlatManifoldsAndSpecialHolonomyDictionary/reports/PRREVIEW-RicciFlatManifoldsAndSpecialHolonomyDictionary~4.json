@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RicciFlatManifoldsAndSpecialHolonomyDictionary~4",
+  "head": "e8a1c23c34254ded761807a07547a76fedfa8349",
+  "pr": 9035,
+  "folder": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 33 changed lines since 21b1eb5. Checked: previous R01 (9.3 now imports fibre diffeomorphisms from SmoothBundlesConnections B1.5, read on main), C01 (description's GL(7,R)-orbit) and N01 (one normalisation of q in 7.1-7.2) all repaired; sampled targets 7.1 and 7.2 against Liu24 sections 2.1, 2.2, 5.1 and Definition 2.1; eleven supplier citations of the changed sections resolved; adversarial table with computed values for 9.3, 7.1, 7.2; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry warnings only; no change outside the declared folders; D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: when the other §C-1.6 merges first, this pull request's addition must be renumbered in `TauCetiRoadmap/ComplexComparisonPartII/README.md`, from `### C-1.6 Normal complex spaces` to `### C-1.7`.",
+    "where": "ComplexComparisonPartII Layer C-1, when rebased onto whichever §C-1.6 addition merges first",
+    "raised": "PRREVIEW-RicciFlatManifoldsAndSpecialHolonomyDictionary~2"
+   }
+  ],
+  "text": "771f07f1215df96f",
+  "supplier_gaps": "add"
+ }
+}
