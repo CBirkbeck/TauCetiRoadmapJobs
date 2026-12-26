@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TropicalAndBerkovichArithmetic~5",
+  "head": "3bb30fc904a7a74157f325b424abd1962a169cc1",
+  "pr": 9165,
+  "folder": "TropicalAndBerkovichArithmetic",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 62 changed lines since 8afd7be. Checked: the supplier section 0.33 (opening claim, clauses (a)-(c), route, three Checks), recomputed on degenerate instances (Z usual and trivial, Q_p (x)_Z Q_q, Q_p (x)_Z R, diagonal into K x K); its citation of AdicSpacesPartII R0.5; Tau Ceti productSeminorm and the Mathlib ultrametric lemma at the pins; duplication by object (none; AdicSpacesPartII R0.23 of the same pull request does not overlap); the consumer's uses in ResolutionInPositiveCharacteristicPartVI 3.2 and 3.3; the record against the merge base (no deletion, no list line added). Folder identical to the head of the previous review, whose two small corrections and one format note are carried over. Automatic checks all passed; dependency check 0 problems and section check 0 findings, rerun here; Suggested.lean elaborates with six sorry warnings only. The seeded sample lies outside the change. Scope by maintainers' decision 1, line carried from the previous review.",
+  "text": "5f4ef7b4415367a6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3bb30fc904a7a74157f325b424abd1962a169cc1",
+   "head": "00fcf61800650923ec0e9edaa3caed8400bc9400",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "TropicalAndBerkovichArithmetic"
+   ],
+   "corrections": true,
+   "onto": "5d1e874f3a35b5135259b5999174a492aaf18010"
+  }
+ }
+}
