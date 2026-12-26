@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~196",
+  "head": "ee58df58aa6db0465d41c7ee4e11d732f9217f09",
+  "pr": 8268,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 38 changed lines since 8aa181b: the repairs of the previous C02-C05 in README sections 2.26, 3.10 and 4.26 were each verified (3.10 recomputed over a separably closed field; five Tau Ceti declarations opened at the pin); C01 (shared ids) and N01 carried; title and description compared with the head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 66 sorry warnings and no error; the seeded sample does not fall in the changed passages.",
+  "text": "f31521dd4e7e67ef",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ee58df58aa6db0465d41c7ee4e11d732f9217f09",
+   "head": "ee58df58aa6db0465d41c7ee4e11d732f9217f09",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: two open pull requests can add the same id to SchemeAndStackFoundations.",
+    "where": "the rebase of whichever pull request merges second renumbers the shared id and its citations",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~196"
+   }
+  ]
+ }
+}
