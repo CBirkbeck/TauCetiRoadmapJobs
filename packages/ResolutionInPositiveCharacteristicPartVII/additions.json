@@ -1,0 +1,5 @@
+{"additions": [
+  {"slug": "frobenius-chain-intersections", "supplier": "DerivedDeRhamCohomology", "layer": "Layer 0: André–Quillen criteria and local differential algebra", "id": "0.27", "title": "Intersections and the Frobenius chain of a p-independent family"},
+  {"slug": "krasner-closed-subfield", "supplier": "DefectOfValuedFields", "layer": "Layer 4: completions of valued fields of arbitrary height", "id": "4.3", "title": "Krasner's lemma in closed-subfield form"},
+  {"slug": "diagonal-stable-subfields", "supplier": "ResolutionInPositiveCharacteristicPartVII", "layer": "Layer 2: Fixed fields and descending chains", "id": "2.7", "title": "Diagonal stability under powers, finite extensions and decreasing intersections"}
+]}
