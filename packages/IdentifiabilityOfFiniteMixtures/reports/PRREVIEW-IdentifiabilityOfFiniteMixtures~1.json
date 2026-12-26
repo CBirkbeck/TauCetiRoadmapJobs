@@ -5,12 +5,13 @@
   "head": "e6352d18a0a3c35b4dc70a275cce77c9168cb1c5",
   "pr": 4769,
   "folder": "IdentifiabilityOfFiniteMixtures",
-  "date": "2026-12-08",
+  "date": "2026-12-26",
   "findings": 0,
   "blocking": 0,
   "corrections": 2,
   "format_notes": 2,
-  "notes": "Full review. All nine statements and every Check recomputed by hand with degenerate cases (adversarial table in the report). Seeded sample 1.1, 2.1, 2.2, 3.1, 3.2, 4.1, 5.1, 5.2, 6.1: the Ye-Bickel locator for 4.1 verified against the text; the seven locators into the Setiawaty survey and the three primary papers could not be read through the source service (listed under Not verifiable and for the human reviewers). 52 library declarations opened at the pins, all present with the hypotheses used. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; downstream-use probes elaborate. Overlap read against six closest roadmaps: nothing shared beyond consumed Tau Ceti objects.",
-  "text": "11c5c4903c0b5383"
+  "notes": "Full review. Scope check passed (mainstream statistics with theorems). All nine statements, routes and Checks recomputed with degenerate cases (adversarial table in the report). Seeded sample 1.1, 2.1, 2.2, 3.1, 3.2, 4.1, 5.1, 5.2, 6.1: the Ye-Bickel Appendix A locator of 4.1 verified against the text; the seven locators into the Setiawaty survey and the primary Annals papers could not be read through the sources service (Not verifiable, and for the human reviewers); 5.1 and 5.2 carry no locator (small correction). 51 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; section check unavailable in this checkout; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the nine theorems. Overlap read against seven neighbouring roadmaps: nothing shared; one named neighbour not found on main or at an open head (small correction).",
+  "text": "11c5c4903c0b5383",
+  "supplier_gaps": "add"
  }
 }
