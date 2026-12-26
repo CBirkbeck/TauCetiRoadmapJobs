@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonpositiveCurvatureAndDiscreteGroupsDictionary~3",
+  "head": "e035924751461a8f8eb083df6226934ac751c20a",
+  "pr": 8513,
+  "folder": "NonpositiveCurvatureAndDiscreteGroupsDictionary",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since ee76a09: the three changed passages (2.6 nonzero normalization, 4.5 and the IsConfined docstring on FG23 §1.2, the third Check of 6.3) recomputed and the FG23 locator reread; previous C01, C02, C04, C05, N01 repaired, C03 deferred (D01 stands); title and description read against the head (one small correction: #6774 is the pull request of HyperkahlerAndQuaternionKahlerGeometryDictionary); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with three sorry warnings only; the outside-folder check on RealSemisimpleLieGroups set aside (the pull request's own supplier folder).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the head of #6774 has its own §5.8 \"Quaternionic hyperbolic space\" (its README, line 1132).",
+    "where": "RealSemisimpleLieGroups §5.8 renumbered by whichever of #6774 and #8513 merges second",
+    "raised": "PRREVIEW-NonpositiveCurvatureAndDiscreteGroupsDictionary~2"
+   }
+  ],
+  "text": "0c8c87da87dc6770",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e035924751461a8f8eb083df6226934ac751c20a",
+   "head": "e035924751461a8f8eb083df6226934ac751c20a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "551f55b9acd3ef8e",
+   "to": "0c8c87da87dc6770"
+  }
+ }
+}
