@@ -1,0 +1,416 @@
+{
+ "roadmap": "ExtractionOfGaussianFlagsPartIII",
+ "title": "Extraction of Gaussian flags, part III: from a failed Poincaré inequality for flags to a raw cube",
+ "parent": "ExtractionOfGaussianFlags",
+ "summary": "Part III of a family serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through the extraction theorem for Gaussian flags (stated in ExtractionOfGaussianFlags, proved in ExtractionOfGaussianFlagsPartVI from the first half of ExtractionOfGaussianFlagsPartIV). For an object V of dimension 1 with no port and the gossip property, it proves the power law (small edge energy relative to variance along a noisy lazy walk), the charge theorem (flags on bit matrices whose energies under column renamings, row gates of a file and one-column flips are controlled by one price) and the raw cube theorem (a cube of flags on a stack of V indexed by masks of columns, with a signal on singletons, linear growth and small gate, renaming and rectangle errors). It adds to CATZeroSpaces the averaged quadrilateral inequality for commuting permutations.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "From a failed port to a charge",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "ExtractionOfGaussianFlagsPartIII.Room",
+     "statement": "(a) A type I has air if it is internally finite with |I|ₕ ≤ 2^n for a ρ-moderate n (ρ = SlackS_700000000); types small at ρ, products of types with air, internal maps from a type small at ρ into a type with air, and internal finite subsets and permutations of a type small at ρ have air; a type with air is testable and log|I|ₕ is ρ-moderate; for G ≥ ρ (breezy) types small at ρ are small at G. (b) Col = [cols], Depth = [height], Piece = [chunks], Row = Piece × Depth, Vertex = tapes with positions Col and rows Row, Gen = Bit × (HPerm(Col) × (Bit × (Col × (Piece × packets on Depth)))), Seeds_n(J) = Draw_n(J) × Toss_n; |Vertex|ₕ = 2^(cols·chunks·height), |Gen|ₕ ≤ 2^(3·height), |Seeds_ℓ(Gen)|ₕ ≤ 2^((3·height + 1)·ℓ). (c) Room(c, I, J): some h, s with 2^50 ≤ h ≤ q, 2^40·s ≤ h, |I|ₕ = 2^h, |J|ₕ ≤ 2^s; if v(ledgerD) ≼_q 1 then Room(c, Vertex, Seeds_ℓ(Gen)).",
+     "hypotheses": [
+      "β = Slack_700000000, cols = β^100, height = cols^5, chunks = 2^60·cols^10, ℓ = cols^11",
+      "c a clock at G with q = 2^L (SamplingFromExpandingNets §1.1)",
+      "v(ledgerD) ≼_q 1 for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "XTR/Current/Air.lean (Air, Air.log, Breeze, lift_small); XTR/Current/Kit.lean (cols, height, chunks, steps, Row, Vertex, Gen, vertex_size, gen_size, route_size, room); XTR/Current/Room.lean (Room)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "roadmap:SamplingFromExpandingNets §1.1",
+      "roadmap:SamplingFromExpandingNets §1.2",
+      "mathlib:Nat.card_prod",
+      "mathlib:Nat.card_fun",
+      "mathlib:Fintype.card_finset",
+      "mathlib:Nat.card_perm",
+      "mathlib:Nat.factorial_le_pow"
+     ],
+     "api": [
+      {"name": "air", "role": "size class of index types", "statement": "closed under products, maps from ρ-small types, finite subsets and permutations of ρ-small types; implies testable"},
+      {"name": "room", "role": "sizes admitted by a port", "statement": "Room(c, Vertex, Seeds_ℓ(Gen)) when v(ledgerD) ≼_q 1, with h = 2^60·β^1600 and s = (3·height + 1)·ℓ"}
+     ],
+     "tests": [
+      {"name": "air_strictly_stronger", "kind": "non-example", "statement": "a type of internal cardinality 2^(Slack_1) is testable but has no air"},
+      {"name": "walk_length_bound", "kind": "computation", "statement": "2^40·s ≤ 2^42·β^1600 ≤ h at n = ℓ; at n = 2^20·ℓ every admissible s exceeds 2^20·β^1600 and the room fails"}
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.Room.witness",
+     "statement": "If Room(c, I, J) for testable nonempty I, J, Port(c, V) fails and g is a net with vertices I and seeds J, then some legal F : I → flags of V within [0, 1] has variance(F) ≤ₐ_d 50·edge(g, F) false (d = res q).",
+     "hypotheses": ["c a clock at G", "I, J testable and nonempty with Room(c, I, J)", "not Port(c, V)", "g a net with vertices I and seeds J"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Current/Room.lean (avg_lift, dyad, surj, Room.witness)"},
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:SamplingFromExpandingNets §1.1",
+      "roadmap:SamplingFromExpandingNets §1.6",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {"name": "padding_factor_two", "kind": "computation", "statement": "π : [4] → {a, b, c} hitting a twice: avg_J 1_b = 1/3 ≤ 2·avg_K 1_b∘π = 1/2, false without the factor 2"}
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.cost_enflo",
+     "statement": "For X : I → flags of V and g, h ∈ HPerm(I): (a) if dim V = 1, x, y within [0, 1] and d(x, z) + d(y, w) ≤ ε then e(x, y) ≤ e(z, w) + 2ε; if dim V = 1, x, w within [0, 1] and d(x, mid(y, z)) ≤ ε then e(x, w) ≤ (e(y, w) + e(z, w))/2 − e(y, z)/4 + 2ε. (b) variance(X) ≤ 4·variance(Y) + 6·avg_i e(Y_i, X_i); if dim V = 1, all X_i, Y_i within [0, 1] and d(Y_i, mid(X_i, X_(g i))) ≤ ε then variance(Y) ≤ variance(X) − E_X(g)/2 + 4ε. (c) E_X(1) = 0 ≤ E_X(g) = E_X(g⁻¹); E_X(gh) ≤ 2E_X(g) + 2E_X(h); if h² = 1 and hg = gh then E_X(gh) ≤ E_X(g) + E_X(h). (d) for J small at G and γ(s + j) = γ(s)∘η_j = η_j∘γ(s) with involutions η_j and γ(∅) = 1: E_X(γ(J)) ≤ Σ_j E_X(η_j). (e) if γ(π j) = g∘γ(j) for a permutation π of a testable nonempty J then E_X(g) ≤ 4·avg_j E_X(γ(j)).",
+     "hypotheses": ["I testable and nonempty", "families legal", "ε ∈ R_G"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Current/Energy.lean (e_via, e_unit, perturb, step_one, cost, variance_via, variance_step); XTR/Current/Action.lean (cost_one, cost_nonneg, cost_inv, cost_comp, cost_enflo, cost_sections, cost_shift)"},
+     "prerequisites": [
+      "roadmap:SamplingFromExpandingNets §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "gap:catzero-averaged-quadrilateral-commuting-permutations"
+     ],
+     "api": [
+      {"name": "energy", "role": "E_X(g) = D(X, X∘g)", "statement": "nonnegative, inverse-invariant, 2-subadditive under composition, subadditive for commuting involutions"}
+     ],
+     "tests": [
+      {"name": "commutation_needed", "kind": "non-example", "statement": "dim V = 1, X = (const_0, const_1, const_2), g = (0 1), h = (1 2): E(g) = E(h) = 2/3 and E(gh) = 2 > 4/3"},
+      {"name": "exact_step_two_points", "kind": "computation", "statement": "X = (const_0, const_1), g the swap, Y = const_(1/2): variance(Y) = 0 = 1/2 − 1/2"},
+      {"name": "empty_index", "kind": "degenerate", "statement": "(d) with J empty: both sides 0"}
+     ]
+    },
+    {
+     "id": "1.3.f",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.perturb_general",
+     "statement": "For every object V: if x, y within [0, 1] and d(x, z) + d(y, w) ≤ ε then e(x, y) ≤ e(z, w) + (1 + dim V)·ε; if x, w within [0, 1] and d(x, mid(y, z)) ≤ ε then e(x, w) ≤ (e(y, w) + e(z, w))/2 − e(y, z)/4 + (1 + dim V)·ε; and the noisy variance step holds with 2(1 + dim V)·ε. At dim V = 1 these are 1.3(a)–(b).",
+     "hypotheses": ["V any object of C", "ε ∈ R_G"],
+     "locator": {"source": "OAI26lib", "where": "general form of XTR/Current/Energy.lean (perturb, step_one, variance_step), whose case is dim V = 1; route written here"},
+     "prerequisites": ["target:1.3", "roadmap:SamplingFromExpandingNets §2.8", "roadmap:HyperfiniteLengthCategoriesPartII §2.6"],
+     "api": [],
+     "tests": [
+      {"name": "constant_grows_with_dim", "kind": "non-example", "statement": "dim V = 4, x = z = const_0, y = const_1, w = const_(1−t): e(x, y) − e(z, w) = 8t − 4t² > 4t = 2ε, within (1 + 4)·2t"}
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.cost_mask",
+     "statement": "For X : tapes → flags of V: (a) E_X(cflip(p i, u)) ≤ 6E_X(ren p) + 4E_X(cflip(i, u)); (b) for U small at G, E_X(flip a) ≤ Σ_i E_X(cflip(i, column(i, a))), and E_X(cflip(i, u)) ≤ b on S gives E_X(flip_S a) ≤ res(|S|ₕ)·b; (c) variance(X) = avg_a E_X(flip_U a); (d) on vertices E_X(pflip(i, j, u)) ≤ 4·avg_u′ E_X(pflip(i, j, u′)) and, for Piece small at G, E_X(cflip(i, u)) ≤ 4·res(chunks)·avg_j avg_u′ E_X(pflip(i, j, u′)).",
+     "hypotheses": ["Tape(U, R) testable", "ren(p) = align(sew p) with ren(p)(x)(r, p i) = x(r, i)"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Current/Flip.lean (flip, single, column, ren, ren_column, ren_mul, single_rename, flipIn, cost_single, cost_flip, cost_mask, cost_all); XTR/Current/Grain.lean (grain, grain_mean, grain_total)"},
+     "prerequisites": ["target:1.3", "roadmap:HyperfiniteLengthCategories §2.5", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"],
+     "api": [
+      {"name": "ren", "role": "renaming of columns", "statement": "ren(pq) = ren(p)ren(q); cflip(p i, u) = ren(p)∘cflip(i, u)∘ren(p)⁻¹"}
+     ],
+     "tests": [
+      {"name": "empty_mask", "kind": "degenerate", "statement": "S = ∅: flip_S(a) = 1 and the bound is 0"},
+      {"name": "one_bit", "kind": "computation", "statement": "|U| = |R| = 1: variance(X) = e(X_0, X_1)/2 = avg_a E_X(flip a)"},
+      {"name": "ren_direction", "kind": "characterisation", "statement": "three columns, p = (0 1 2): ren(p) moves a 1 in column 0 to column 1, not 2"}
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.walk_mean",
+     "statement": "(a) For t < n and legal f with f(cap(x, t), j) = f(x, j): avg_x f(x, x_t) = avg_x avg_j f(x, j). (b) Under Gossip(V), for n ≤ iterCap, idempotent m_t and X(m_0 i) within [0, 1], there are legal Y_t(i) within [0, 1] with Y_0(i) = X(m_0 i), Y_t(m_t i) = Y_t(i) and d(Y_(t+1)(i), mid(Y_t(a_t(m_(t+1) i)), Y_t(b_t(m_(t+1) i)))) ≤ ε. (c) The right walk rw(t + 1, x, y) = rw(t, x, y)∘σ_t (σ_t = 1 or g(x_t) by the bit y_t) depends only on cap(y, t), and avg_y f(rw(t + 1, x, y)(i)) = (avg_y f(rw(t, x, y)(i)) + avg_y f(rw(t, x, y)(g(x_t)(i))))/2; g^(n)(x, y) = rw(n, x, y) is a net with seeds Seeds_n(J).",
+     "hypotheses": ["J nonempty with fixed j₀", "J, Draw_n(J), Toss_n testable where averaged"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Current/Mask.lean (route, Draw, peek, wipe, refresh); XTR/Current/Cycle.lean (Toss, Route, walk, walk_succ, walk_wipe, walk_mean, power)"},
+     "prerequisites": ["roadmap:SamplingFromExpandingNets §1.2", "roadmap:HyperfiniteLengthCategories §2.5", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "roadmap:ExtractionOfGaussianFlagsPartII §4.15"],
+     "api": [],
+     "tests": [
+      {"name": "truncation_needed", "kind": "non-example", "statement": "J = Bit, n = 1, f(x, j) = [x_0 = j]: avg_x f(x, x_0) = 1 ≠ 1/2"},
+      {"name": "right_composition", "kind": "characterisation", "statement": "I = {0, 1, 2}, steps (0 1) then (1 2): rw(2) sends 2 to 0, the left-composed walk sends 2 to 1"}
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "ExtractionOfGaussianFlagsPartIII.Smoothing",
+     "statement": "A smoothing of X along g of length n with error ε is Y : ℕˢ × Draw_n(J) × I → flags of V with dim V = 1, X and Y legal, values within [0, 1], Y_t(cap(x, t), ·) = Y_t(x, ·), Y_0(x, ·) = X and d(Y_(t+1)(x, i), mid(Y_t(x, i), Y_t(x, g(x_t)(i)))) ≤ ε for t < n. (a) It exists if dim V = 1, Gossip(V), n ≤ iterCap and X is within [0, 1]. (b) avg_x variance(Y_(t+1)(x)) ≤ avg_x (variance(Y_t(x)) − edge(g, Y_t(x))/2) + 4ε. (c) For G-moderate n and w within [0, 1]: e(w, Y_n(x, i)) ≤ avg_y e(w, X(rw(n, x, y)(i))) + res(n)·2ε. (d) For G-moderate n: variance(X) ≤ 4·avg_x variance(Y_n(x)) + 6·(edge(g^(n), X) + res(n)·2ε).",
+     "hypotheses": ["I, J, Draw_n(J), Toss_n testable and nonempty", "ε > 0"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Current/Fall.lean (Trail, install, fall, unfold_trail, lag)"},
+     "prerequisites": ["target:1.3", "target:1.5", "roadmap:SamplingFromExpandingNets §1.6", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "roadmap:ExtractionOfGaussianFlagsPartII §1.2", "roadmap:ExtractionOfGaussianFlagsPartII §4.15"],
+     "api": [],
+     "tests": [
+      {"name": "identity_seeds", "kind": "degenerate", "statement": "all g(j) = 1: Y_t = X is a smoothing with error 0 and edge(g^(n), X) = 0"}
+     ]
+    },
+    {
+     "id": "1.6.e",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.Smoothing.wide",
+     "statement": "Without dim V = 1 (a wide smoothing): existence under Gossip(V), n ≤ iterCap and X within [0, 1]; (b), (c), (d) of 1.6 with 2(1 + dim V)·ε, res(n)·(1 + dim V)·ε and res(n)·(1 + dim V)·ε.",
+     "hypotheses": ["V any object of C"],
+     "locator": {"source": "OAI26lib", "where": "general form of XTR/Current/Fall.lean (install, fall, unfold_trail, lag), whose case is dim V = 1; route written here"},
+     "prerequisites": ["target:1.3.f", "target:1.5", "target:1.6"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.power_law",
+     "statement": "If Port(c, V) fails, dim V = 1, Gossip(V), Room(c, I, Seeds_n(J)) with I, J, Draw_n(J), Toss_n testable and nonempty, n G-moderate with 1 ≤ n ≤ iterCap, and g is a net with vertices I and seeds J, then some legal X : I → flags of V within [0, 1] has variance(X) ≤ₐ_d 0 false and res(n)·edge(g, X) ≤ 100·variance(X).",
+     "hypotheses": ["c a clock at G", "not Port(c, V)", "dim V = 1", "Gossip(V)", "Room(c, I, Seeds_n(J))", "1 ≤ n ≤ iterCap, n G-moderate"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Current/Power.lean (edge_nonneg, power_law)"},
+     "prerequisites": ["target:1.2", "target:1.3", "target:1.6", "roadmap:SamplingFromExpandingNets §1.1", "roadmap:HyperfiniteLengthCategoriesPartII §1.1", "roadmap:HyperfiniteLengthCategoriesPartII §2.6", "roadmap:ExtractionOfGaussianFlagsPartII §1.2"],
+     "api": [],
+     "tests": [
+      {"name": "potential_arithmetic", "kind": "computation", "statement": "T(n) ≤ 2W/21 and 8/21 + 6/50 + 12/10000 = 0.502152 < 1"},
+      {"name": "weight_needed", "kind": "non-example", "statement": "with constant weight u ≡ N the route gives only W ≤ 4.1212W, no contradiction"},
+      {"name": "n_equals_one", "kind": "degenerate", "statement": "n = 1: u(0) = 1, u(1) = 21, 21·T(1) ≤ 2W"}
+     ]
+    },
+    {
+     "id": "1.7.a",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.power_law_general",
+     "statement": "1.7 without the hypothesis dim V = 1.",
+     "hypotheses": ["V any object of C"],
+     "locator": {"source": "OAI26lib", "where": "general form of XTR/Current/Power.lean (power_law), whose case is dim V = 1; route written here with ε = W/(5000·(1 + dim V)·N)"},
+     "prerequisites": ["target:1.2", "target:1.6.e", "target:1.7"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.8",
+     "kind": "definition",
+     "name": "ExtractionOfGaussianFlagsPartIII.Charge",
+     "statement": "A file is an internal f : Col → HPerm(packets on Col); gen_f = toss(ren, toss(align∘f, pflip(i₀, ·, ·))) on Gen. (f, X, r) is a charge if ledgerD ≤ G, dim V = 1, X legal within [0, 1], r > 0, val r not ledgerD-tiny, variance(X) = res(cols)·r, E_X(ren q) ≤ r/res(cols)^8, E_X(align f(c)) ≤ r/res(cols)^8 and E_X(cflip(j, u)) ≤ 2^80·r. (a) If G is breezy and avg_z E_X(gen_f(z)) ≤ p, then E_X(ren q) ≤ 8p, E_X(align f(c)) ≤ res(cols)·4p and E_X(cflip(j, u)) ≤ res(chunks)·200p.",
+     "hypotheses": ["X : Vertex → flags of V", "r ∈ R_G"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Current/Split.lean (toss, toss_cost, File, gen, split); XTR/Current/Charge.lean (Charge, bills)"},
+     "prerequisites": ["target:1.1", "target:1.3", "target:1.4", "roadmap:SamplingFromExpandingNets §1.2", "roadmap:HyperfiniteLengthCategoriesPartII §4.12"],
+     "api": [],
+     "tests": [
+      {"name": "generator_weights", "kind": "computation", "statement": "constant energies a, b, c of renamings, gates and piece flips give avg_z E_X(gen_f z) = a/2 + b/4 + c/4"}
+     ]
+    },
+    {
+     "id": "1.8.b",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.charge",
+     "statement": "If ledgerD ≤ G, Gossip(V) and NoPort(V), every file f has a charge (f, X, r).",
+     "hypotheses": ["ledgerD ≤ G", "Gossip(V) (ExtractionOfGaussianFlagsPartII §4.15(c))", "NoPort(V) (ExtractionOfGaussianFlags §2.5(c))"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Current/Charge.lean (root_le_ledger, charge)"},
+     "prerequisites": ["target:1.1", "target:1.7", "target:1.8", "roadmap:HyperfiniteLengthCategoriesPartII §2.6", "roadmap:HyperfiniteLengthCategoriesPartII §5.14", "roadmap:ExtractionOfGaussianFlags §2.5", "roadmap:ExtractionOfGaussianFlagsPartII §4.15"],
+     "api": [],
+     "tests": [
+      {"name": "three_bills", "kind": "computation", "statement": "p = 100r/res(cols)^10: 8p ≤ r/res(cols)^8 iff res(cols)² ≥ 800; res(chunks)·200p = 20000·2^60·r ≤ 2^80·r; with walk length cols^10 the gate bill would be 400r/res(cols)^8"}
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "From a charge to a raw cube",
+   "targets": [
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.pad_relabel",
+     "statement": "Masks are internal finite subsets of Col, World = Vertex × Vertex, σ_S a slot permutation (i ∈ S iff σ_S(i) < |S|ₕ), pad_S(x, y) = x on S and y∘σ_S off S, act(g)(x, y) = (g x, y). (a) pad_S is balanced and reads x only on S. (b) If p(S) ⊆ T, some q has ren(q)(pad_S z)(r, i) = pad_T(act(ren p) z)(r, i) for i ∉ T ∖ p(S). (c) If g is pure on S, pad_S∘act(align g) is pad_S or align(g)∘pad_S.",
+     "hypotheses": ["p ∈ HPerm(Col)", "g a permutation of packets on Col"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Kayak/Slot.lean (extend, position, slot, relabel); XTR/Kayak/Pad.lean (pad, pad_balanced, act, pad_reads, pad_relabel, pad_gate)"},
+     "prerequisites": ["target:1.4", "roadmap:SamplingFromExpandingNets §1.2", "roadmap:HyperfiniteLengthCategories §2.5", "roadmap:HyperfiniteLengthCategoriesPartVI §4.13", "mathlib:Equiv.Perm.exists_extending_pair"],
+     "api": [],
+     "tests": [
+      {"name": "extreme_masks", "kind": "degenerate", "statement": "pad_Col(x, y) = x; pad_∅(x, y) is y relabelled"},
+      {"name": "slot_needed", "kind": "non-example", "statement": "four columns, S = {0}, T = {1}, p = (0 1): q = p works with σ_T = (0 1); with σ_T = 1 no renaming works"}
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.pad_compare",
+     "statement": "D(x∘π, y∘π) = D(x, y); for t > 0, |D(x, y) − D(z, w)| ≤ (D(x, y) + D(z, w))/t + t(D(x, z) + D(y, w)); if dim V = 1, a, b within [0, 1], d(a_i, mid(x_i, w_i)) ≤ ε and d(b_i, mid(y_i, z_i)) ≤ ε, then D(a, b) ≤ (D(x, y) + D(w, z))/2 − Γ(x, y, z, w)/4 + 4ε. For a charge (f, X, r): (a) if p(S) ⊆ T, D(X∘pad_S, X∘pad_T∘act(ren p)) ≤ 2δ + 8·res(|T ∖ p(S)|ₕ)·2^80·r; (b) if f(c) is pure on S, E_(X∘pad_S)(act(align f(c))) ≤ δ.",
+     "hypotheses": ["δ = r/res(cols)^8", "families over a testable nonempty I"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Kayak/Means.lean (d2, via, compose, cost_via, via_soft, gap, gap_nn, gap_step); XTR/Kayak/Initial.lean (cap, joint, tariff, pad_compare, pad_file)"},
+     "prerequisites": ["target:1.3", "target:1.4", "target:1.8", "target:2.9", "roadmap:SamplingFromExpandingNets §2.8", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"],
+     "api": [],
+     "tests": [
+      {"name": "midpoint_bound_sharp", "kind": "computation", "statement": "x = z = const_0, y = w = const_1: D(a, b) = 0 = 1 − 4/4"},
+      {"name": "soft_comparison_terms", "kind": "computation", "statement": "x = z = const_0, y = const_1, w = const_(1+s): difference 2s + s², bound 3s + 2s² + s³ at t = 1/s"}
+     ]
+    },
+    {
+     "id": "2.10.c",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.gap_step_general",
+     "statement": "Without dim V = 1, the midpoint bound of 2.10 holds with 2(1 + dim V)·ε in place of 4ε.",
+     "hypotheses": ["V any object of C"],
+     "locator": {"source": "OAI26lib", "where": "general form of XTR/Kayak/Means.lean (gap_step), whose case is dim V = 1; route written here"},
+     "prerequisites": ["target:1.3.f", "target:2.10", "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.play",
+     "statement": "Column intervals Col[a, b), deck = Col[0, short), off(t) = short + 2·short·t, past(t) = Col[short, off(t)), bulk = Col ∖ Col[0, off(rounds)), Lengths = [short + 1]², streams w ∈ Draw_rounds(Lengths), left(t, k) and right(t, k) disjoint blocks in past(t + 1) ∖ past(t). A run Y is good for (f, X, r) if (f, X, r) is a charge, Y is legal within [0, 1], reads x only on columns outside deck ∖ S, Y_0(w, S, z) = X(pad_S z), Y_t(cap(w, t), ·) = Y_t(w, ·) and d(Y_(t+1)(w, S, z), mid(Y_t(w, S ∪ left(t, w_t), z), Y_t(w, S ∪ right(t, w_t), z))) ≤ φ for t < rounds. (a) A charge and Gossip(V) give a good run.",
+     "hypotheses": ["φ = r/res(cols)^10", "short = β³, rounds = β^50"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Kayak/Board.lean (span, deck, off, past, bulk, left, rhs, blocks, blocks_card); XTR/Kayak/Run.lean (Good, blank, play)"},
+     "prerequisites": ["target:1.1", "target:1.5", "target:1.8", "target:2.9", "roadmap:HyperfiniteLengthCategories §2.5", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "roadmap:ExtractionOfGaussianFlags §2.5", "roadmap:ExtractionOfGaussianFlagsPartII §4.15"],
+     "api": [],
+     "tests": [
+      {"name": "column_budget", "kind": "computation", "statement": "off(rounds) = β³ + 2β^53 ≤ β^100"},
+      {"name": "empty_blocks", "kind": "degenerate", "statement": "w_t = (0, 0): the step keeps Y_t up to φ"}
+     ]
+    },
+    {
+     "id": "2.12",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.stability",
+     "statement": "For Y good, t ≤ rounds: (a) D(X∘pad_(S∪U), X∘pad_(T∪U)∘π) ≤ b for all U ⊆ past(t) gives D(Y_t(S), Y_t(T)∘π) ≤ b + δ; (b) p fixing past(t) gives D(Y_t(S), Y_t(p S)∘act(ren p)) ≤ 3δ; (c) f(c) pure on S ∪ U for all U ⊆ past(t) gives E_(Y_t(S))(act(align f(c))) ≤ 2δ; (d) S ⊆ T gives D(Y_t(S), Y_t(T)) ≤ 3δ + 8·res(|T ∖ S|ₕ)·2^80·r.",
+     "hypotheses": ["Y good for (f, X, r)", "w a stream"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Kayak/Stable.lean (dust, stability, renamed, gated, nested)"},
+     "prerequisites": ["target:1.3", "target:2.10", "target:2.11", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "roadmap:HyperfiniteLengthCategoriesPartVI §4.13", "roadmap:ExtractionOfGaussianFlagsPartII §1.2"],
+     "api": [],
+     "tests": [
+      {"name": "delta_absorbs_errors", "kind": "computation", "statement": "res(rounds)·4φ = 4r/res(β)^950 ≤ δ; with error δ per round the total would be 4·res(β)^50·δ"}
+     ]
+    },
+    {
+     "id": "2.13",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.drift_avg",
+     "statement": "Roads road(t, w, b) = bulk ∪ the blocks chosen at j ≥ t miss the deck and past(t), with the mean identity over coins. bill_j = Γ of the four readings, pot(t) = avg_w avg_b D(Y_t(S ∪ road), Y_t(T ∪ road)), fare_j(w, b, k) = bill_j(w; road(j + 1, w, b), S, T, left(j, k), right(j, k)), A_j = avg fare_j. (a) pot(j + 1) ≤ pot(j) − A_j/4 + 4φ. (b) S, T ⊆ Δ: D(Y_t(S ∪ C), Y_t(T ∪ C)) ≤ 12δ + 32·res(|Δ|ₕ)·2^80·r, and D(Y_t(S), Y_t(T)) ≤ res(cols)²·r. (c) S, T ⊆ deck: avg_j A_j ≤ r/res(β)^45.",
+     "hypotheses": ["Y good for (f, X, r)", "b ∈ Toss_rounds"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Kayak/Road.lean (road, clear_road, road_step, road_fresh, road_toss, mean_toss); XTR/Kayak/Drift.lean (bill, weight, toll, fresh, drift, pair_from, diam, billAvg, drift_avg)"},
+     "prerequisites": ["target:1.5", "target:2.10", "target:2.11", "target:2.12", "roadmap:SamplingFromExpandingNets §1.2", "roadmap:HyperfiniteLengthCategories §2.5", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "roadmap:HyperfiniteLengthCategoriesPartII §4.13"],
+     "api": [],
+     "tests": [
+      {"name": "last_road", "kind": "degenerate", "statement": "road(rounds, w, b) = bulk"},
+      {"name": "drift_budget", "kind": "computation", "statement": "4r/res(β)^46 + 16r/res(β)^1000 ≤ r/res(β)^45"}
+     ]
+    },
+    {
+     "id": "2.14",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.signal",
+     "statement": "(a) For Col small at G and b ≥ 0, E_F(act(cflip(i, u))) ≤ b on S gives E_F(act(flip_S a)) ≤ res(cols)·b. (b) e(Y_t(w, Col, z), X(pr₁ z)) ≤ δ; bulk ⊆ S gives D(X∘pr₁, Y_t(S)) ≤ res(cols)·r/1000. (c) bulk ⊆ S gives some i ∈ bulk and u with E_(Y_t(S))(act(cflip(i, u))) > r/100. (d) bulk ⊆ S, i ∈ deck, i ∈ S, i ∉ T: D(Y_t(S), Y_t(T)) ≥ r/100000.",
+     "hypotheses": ["Y good for (f, X, r)", "t ≤ rounds", "w a stream"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Kayak/Signal.lean (act_cost, still, near, loud, signal)"},
+     "prerequisites": ["target:1.3", "target:1.4", "target:1.8", "target:2.10", "target:2.11", "target:2.12", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "roadmap:ExtractionOfGaussianFlagsPartII §1.2"],
+     "api": [],
+     "tests": [
+      {"name": "signal_constants", "kind": "computation", "statement": "2·(4/100 + 6/1000) = 0.092 ≤ 0.112 < 1; (0.01 − 0.0006)/24 = 0.000391 ≥ 0.00001"},
+      {"name": "i_not_in_T_needed", "kind": "non-example", "statement": "T = S gives D = 0"}
+     ]
+    },
+    {
+     "id": "2.15",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.collect_avg",
+     "statement": "(a) Disjoint A, B and disjoint L, R with |A| = |L|, |B| = |R| admit a permutation mapping A onto L, B onto R and fixing every point outside A ∪ B ∪ L ∪ R; for a shape (S, T, A, B) and C = road(j + 1, w, b) some p fixes past(j), S ∪ C and T ∪ C and maps A, B onto left(j, k), right(j, k). (b) p fixing past(j): |D(Y_j(S), Y_j(T)) − D(Y_j(p S), Y_j(p T))| ≤ r/res(cols), and Γ changes by at most 6r/res(cols). (c) For a shape: avg_j avg_w avg_b bill_j(w; road(j + 1, w, b), S, T, A, B) ≤ r/res(β)^38.",
+     "hypotheses": ["S, T, A, B masks in the deck, A ∩ B = ∅, S, T disjoint from A ∪ B"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Kayak/Shift.lean (Core.shift, shift, Shape, Shape.shift); XTR/Kayak/Spread.lean (cost_move, gap_move, collect, collect_avg)"},
+     "prerequisites": ["target:2.10", "target:2.12", "target:2.13", "roadmap:HyperfiniteLengthCategories §2.5", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "mathlib:Equiv.Perm.exists_extending_pair"],
+     "api": [],
+     "tests": [
+      {"name": "finite_shift", "kind": "computation", "statement": "{1, 2, 3}, A = {1}, L = {2}: the transposition (1 2) fixes 3"},
+      {"name": "constants", "kind": "computation", "statement": "2/res(cols)² + 6/res(cols)^4 ≤ 1/res(cols); (x³ + 1)²/x^45 + 6/x^100 ≤ 1/x^38 for x ≥ 10"}
+     ]
+    },
+    {
+     "id": "2.16",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.freeze",
+     "statement": "(a) For g ≤ G, testable I with log|I|ₕ g-moderate, an internal probability P on a testable J, legal f : I × J → R_G with g-moderate values and η > 0 with 1/val η g-moderate, some nonempty internally finite K small at g and G and internal x : K → J have |avg_k f(i, x_k) − E^R_P f(i, ·)| ≤ η for all i. (b) For ledgerD ≤ G, dim V = 1, I with air, testable nonempty J, legal F : I × J → flags within [0, 1] and η > 0 with 1/val η ledgerD-moderate, some W with Stack(V, W), 1 ≤ dim W, val dim W ledgerD-moderate, and legal Y : I → flags of W within [0, 1] have Y_i = Y_i′ when F(i, ·) = F(i′, ·) and |e(Y_i, Y_i′)/dim W − avg_j e(F(i, j), F(i′, j))| ≤ η.",
+     "hypotheses": ["as stated"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Empirical.lean (empirical, residue form); XTR/Kayak/Freeze.lean (freeze)"},
+     "prerequisites": ["target:1.1", "target:2.16.c", "roadmap:SamplingFromExpandingNets §2.8", "roadmap:HyperfiniteLengthCategories §2.5", "roadmap:HyperfiniteLengthCategoriesPartII §2.7", "roadmap:HyperfiniteLengthCategoriesPartII §3.8", "roadmap:HyperfiniteLengthCategoriesPartII §4.10", "roadmap:HyperfiniteLengthCategoriesPartII §4.11", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "roadmap:HyperfiniteLengthCategoriesPartIII §4.17", "roadmap:HyperfiniteLengthCategoriesPartVI §4.11", "roadmap:ExtractionOfGaussianFlags §2.4"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.16.c",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.empirical",
+     "statement": "For a finite type I, a finitely supported probability P on J, a real b ≥ 10, f : I × J → ℝ with |f| ≤ b on I × supp P, log|I| ≤ b and n ≥ b^8, some x_1, …, x_n ∈ supp P have |(1/n)·Σ_k f(i, x_k) − E_P f(i, ·)| ≤ 1/b for every i.",
+     "hypotheses": ["I finite", "P finitely supported", "b ≥ 10", "log|I| ≤ b", "n ≥ b^8"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Empirical.lean (empirical, standard form)"},
+     "prerequisites": ["roadmap:ApproximateNashEquilibria §3.1"],
+     "api": [],
+     "tests": [
+      {"name": "numbers_at_b10", "kind": "computation", "statement": "n ≥ 10^8, ε = 1/200: 2nε² ≥ 5000 > log 2 + 10"},
+      {"name": "both_signs", "kind": "non-example", "statement": "P uniform on {0, 1}, f = j, all x_k = 1: one-sided bound holds, two-sided fails"}
+     ]
+    },
+    {
+     "id": "2.17",
+     "kind": "definition",
+     "name": "ExtractionOfGaussianFlagsPartIII.Raw",
+     "statement": "splice_S, cubes Z : masks × vertices → flags of W, road readings Y♭(S) = Y_j(w, S ∪ road(j + 1, w, b)), compatible permutations, focused and local permutations, prints of (Y, r) on W and raw cubes for (f, r): val dim W ledgerD-moderate, 1 ≤ dim W, r > 0 not ledgerD-tiny, Z legal within [0, 1] reading only S, and for masks in the deck: r/10^6 ≤ D(Z({i}), Z(∅))/dim W; D(Z(S), Z(∅))/dim W ≤ 2^100·r·(res(|S|ₕ) + 1); gate, renaming and rectangle errors ≤ μ = r/res(β)^37. (a) A good run has a print. (b) A print of a good run is raw.",
+     "hypotheses": ["Y good for (f, X, r)"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Kayak/Mix.lean (splice, Cube, shortRead, compatible, Print, render); XTR/Kayak/Focus.lean (Focus, Local, Local.sewFocus, Focus.compatible); XTR/Kayak/Raw.lean (mist, Raw, print_signal, print_growth, print_gate, print_perm, as_shape, print_rect, printed)"},
+     "prerequisites": ["target:1.8", "target:2.9", "target:2.10", "target:2.11", "target:2.12", "target:2.13", "target:2.14", "target:2.15", "target:2.16", "roadmap:SamplingFromExpandingNets §1.2", "roadmap:HyperfiniteLengthCategoriesPartII §4.12", "roadmap:HyperfiniteLengthCategoriesPartVI §4.13", "roadmap:ExtractionOfGaussianFlags §2.4"],
+     "api": [
+      {"name": "Focus.mono", "role": "monotonicity", "statement": "focused on S implies focused on every T ⊇ S and pure on S"},
+      {"name": "Local.sewFocus", "role": "local renamings", "statement": "p local to S makes sew p focused on S"}
+     ],
+     "tests": [
+      {"name": "rectangle_shape", "kind": "computation", "statement": "Rect({u, v}, {v}, ∅, {u}) with shape S = {u}, T = ∅, A = {v}, B = ∅; Rect({u}, {v}, {u}, {v}) fails"},
+      {"name": "orthonormal_model", "kind": "compatibility", "statement": "S ↦ Σ_(i∈S) e_i: rectangle gaps 0, the non-rectangle ({u}, {v}, {u}, {v}) has gap 8"},
+      {"name": "constants", "kind": "computation", "statement": "r/100000 − δ ≥ r/10^6; r/res(β)^38 + 6δ ≤ μ"}
+     ]
+    },
+    {
+     "id": "2.17.c",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlagsPartIII.raw",
+     "statement": "If ledgerD ≤ G, Gossip(V) and NoPort(V), then for every file f there are W, a cube Z on W and r ∈ R_G with Stack(V, W) and Z raw for (f, r).",
+     "hypotheses": ["ledgerD ≤ G", "Gossip(V)", "NoPort(V)"],
+     "locator": {"source": "OAI26lib", "where": "XTR/Kayak/Raw.lean (raw)"},
+     "prerequisites": ["target:1.8.b", "target:2.11", "target:2.17", "roadmap:ExtractionOfGaussianFlags §2.5", "roadmap:ExtractionOfGaussianFlagsPartII §4.15"],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {"roadmap": "HyperfiniteLengthCategories", "sections": ["§2.5", "§3.6", "§3.8", "§4.9", "§4.10", "§4.11", "§4.12"], "what": "transfer, internal types, testable types, legality"},
+  {"roadmap": "HyperfiniteLengthCategoriesPartII", "sections": ["§1.1", "§1.2", "§2.6", "§2.7", "§3.8", "§4.10", "§4.11", "§4.12", "§4.13", "§5.14"], "what": "orders of magnitude, scales, R_G, small types, extrema, internal probabilities, residue sums and averages, telescoping, sequences of scales, internal permutations"},
+  {"roadmap": "HyperfiniteLengthCategoriesPartIII", "sections": ["§2.4", "§3.9", "§4.15", "§4.17"], "what": "length categories, objects, dim, products and their dimension"},
+  {"roadmap": "HyperfiniteLengthCategoriesPartIV", "sections": ["§1.2", "§1.3", "§1.4"], "what": "flags and their operations"},
+  {"roadmap": "HyperfiniteLengthCategoriesPartVI", "sections": ["§3.10", "§4.11", "§4.13"], "what": "distance, hyperproducts of flags, midpoints, quadGap, Rect, tapes"},
+  {"roadmap": "SamplingFromExpandingNets", "sections": ["§1.1", "§1.2", "§1.6", "§2.8"], "what": "clocks, balanced maps, decks, nets, expansion, ports, gap inequalities"},
+  {"roadmap": "ExtractionOfGaussianFlags", "sections": ["Conventions", "§2.4", "§2.5"], "what": "ledgerD, iterCap, stacks, NoPort"},
+  {"roadmap": "ExtractionOfGaussianFlagsPartII", "sections": ["§1.2", "§4.15"], "what": "propagation over moderate ranges, Gossip"},
+  {"roadmap": "ApproximateNashEquilibria", "sections": ["§3.1"], "what": "the sampling theorem for k-uniform strategies"},
+  {"roadmap": "CATZeroSpaces", "sections": ["§1.3", "Layer 1 (added section)"], "what": "the quadrilateral inequality; the averaged quadrilateral inequality for commuting permutations, added by this roadmap"}
+ ],
+ "consumers": [
+  {"roadmap": "ExtractionOfGaussianFlagsPartIV", "what": "the raw cube theorem 2.17(c); Conventions, 1.1, 1.4, 1.8, 2.9, 2.10, 2.11, 2.15(a), 2.16(a), 2.17"},
+  {"roadmap": "ExtractionOfGaussianFlagsPartVI", "what": "through ExtractionOfGaussianFlagsPartIV: the extraction theorem"},
+  {"roadmap": "VerticalFluxReduction", "what": "through the extraction theorem"}
+ ],
+ "gaps": [
+  {
+   "slug": "catzero-averaged-quadrilateral-commuting-permutations",
+   "title": "The averaged quadrilateral inequality for commuting permutations",
+   "neededBy": ["1.3"],
+   "detail": "Let K be a linearly ordered field, S a finite nonempty set and D : S × S → K symmetric with D(w, y) + D(x, z) ≤ D(w, x) + D(x, y) + D(y, z) + D(z, w). For a permutation σ of S put E(σ) = |S|⁻¹·Σ_x D(x, σ x). Then (i) E(σ⁻¹) = E(σ); (ii) for commuting g, h, E(gh) + E(gh⁻¹) ≤ 2E(g) + 2E(h); (iii) if moreover h² = 1, E(gh) ≤ E(g) + E(h), hence E(h_1⋯h_k) ≤ Σ_i E(h_i) for pairwise commuting involutions, k ≥ 1, and k = 0 when D vanishes on the diagonal; (iv) for translations of a finite abelian group this is E(a + b) + E(b − a) ≤ 2E(a) + 2E(b) (CATZeroSpaces §1.4, added by ArithmeticTensorProductFormulaPartV); (v) D = d(φ·, φ·)² for a map into a CAT(0) pseudometric space satisfies the hypotheses (§1.3). Route: sum the quadrilateral inequality at (x, gx, ghx, hx), reindex along g and h (Equiv.sum_comp), use symmetry and (i). Checks: non-commuting transpositions on {0, 1, 2} ⊂ ℝ give E(gh) = 2 > 4/3; the unit square gives equality; D ≡ 1 shows k = 0 needs D(x, x) = 0. 1.3(c)–(d) are its residue-average forms over testable types, proved by the same argument with quadGap ≥ 0.",
+   "needs": "CATZeroSpaces states the quadrilateral inequality (§1.3) and, with the section ArithmeticTensorProductFormulaPartV adds, its average over the translations of a finite abelian group, but not its average over commuting permutations of a finite set with values in an ordered field.",
+   "supplier": "CATZeroSpaces",
+   "section": "Layer 1: three definitions of CAT(0)"
+  }
+ ]
+}
