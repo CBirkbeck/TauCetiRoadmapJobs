@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Subfactors~7",
+  "head": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+  "pr": 8629,
+  "folder": "Subfactors",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 18 changed lines since f80640e: the three repairs (2.7 product clause for bounded and scalar values, recomputed on matrix and B(l2) instances; consumer entry checked against MathematicalQuantumTheoryDictionary; V11 sentence checked against VonNeumannAlgebras 11.2 and 11.7 on main; Hiai reference entry against 2.7's locators); the pull request's title and description against the head (one small correction: the fingerprint record is unstated); fingerprint record (V11, strengthened, correct); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; D01 stands; two untouched-text corrections carried.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the Scope and ownership sentence at line 1664 (\"The only von Neumann algebra statements planned here are two that VonNeumannAlgebras does not make, both in 2.5: …\") is out of date now that 2.7 pl",
+    "where": "a separate pull request revising Subfactors' Scope and ownership after this one merges",
+    "raised": "PRREVIEW-Subfactors~6"
+   }
+  ],
+  "text": "4e46a3df3179cd76",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+   "head": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "eac6ca22f26060e2",
+   "to": "4e46a3df3179cd76"
+  }
+ }
+}
