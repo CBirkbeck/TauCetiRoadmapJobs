@@ -153,7 +153,7 @@ def periodCoord (τ : ℍ) (z : ℝ × ℝ) : ℂ :=
 def periodCoordInv (τ : ℍ) (w : ℂ) : ℝ × ℝ :=
   (w.re - w.im / τ.im * τ.re, w.im / τ.im)
 
-/-- 1.2: the multiplier `μ(l, x) = ε(l)·φ(l, x)` with `ε(u, v) = exp(πi(u² + uv + v²))`. -/
+/-- 2.5: the multiplier `μ(l, x) = ε(l)·φ(l, x)` with `ε(u, v) = exp(πi(u² + uv + v²))`. -/
 def latticeMultiplier (β : HamelProjection) (l x : ℝ × ℝ) : ℂ :=
   cexp (π * I * ((l.1 ^ 2 + l.1 * l.2 + l.2 ^ 2 : ℝ) : ℂ)) * hamelPhase β l x
 

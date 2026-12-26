@@ -28,7 +28,9 @@ identity `2ζ(2z) = ℘″(z)/℘′(z) + 4ζ(z)` is the logarithmic derivative 
 
 *Needs:* §§2.1, 3.1 and 4.3; Mathlib `PeriodPair.derivWeierstrassP_sq`; Tau Ceti
 `PeriodPair.weierstrassZeta_add`, `PeriodPair.weierstrassZeta_add_coe`,
-`PeriodPair.hasDerivAt_weierstrassZeta`, `PeriodPair.deriv_derivWeierstrassP`.
+`PeriodPair.hasDerivAt_weierstrassZeta`, `PeriodPair.deriv_derivWeierstrassP`;
+for the alternative route Tau Ceti `PeriodPair.weierstrassSigma_two_mul`,
+`PeriodPair.logDeriv_weierstrassSigma`.
 
 **Checks.**
 
