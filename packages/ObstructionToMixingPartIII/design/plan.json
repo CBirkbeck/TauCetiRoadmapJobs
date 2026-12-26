@@ -401,7 +401,7 @@
       {
        "name": "bare_not_toned",
        "kind": "non-example",
-       "statement": "a solo table with tones /= 0 moves phases and disagrees with the star"
+       "statement": "tones not divisible by half move phases off the star; the constant tone half gives -bare(f) (entry -1 against 1); tones in 2*half*Z give bare(f)"
       },
       {
        "name": "beta_fraction",
