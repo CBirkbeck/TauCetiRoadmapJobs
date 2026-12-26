@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TensorAbelianEnvelopesPartVI"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by BSD/RADCOM/Cat/LocLen/Basic.lean; the other 19 files named in the locator were read at the same commit through the same service (no sorry, no axiom), and every filed line range lands on the declarations it names. Read as text; cited by file and declaration name, never by line. The library calls an additive category with cuts a Sheet and a subquotient presentation a Slice. Same key as in AbelianCategoriesWithLength, TensorAbelianEnvelopes and their parts."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/Cat: LocLen/{Basic, ChargeGap}.lean, Length/{ProductTopology, Pull, Reflect}.lean, Cyl/Defs.lean (1); Hom.lean, ArrMetric.lean, Maps/{TransLift, Quasi, Structural}.lean, Slice/MapTensor.lean, Builder/{Relates, Universal}.lean (2); located, not restated: LocLen/{Defs, Charge}.lean, Maps/Lift.lean, Builder/Display.lean, ArrCont.lean (Arr.dist_eq and Ob.Hom.dist_eq, the library's form of 2.3; the rest of that file is ProjectionValuedMeasuresOnRankedRingsPartII's), and lean/OAI/NumberTheory/HeckeWeil/AR/GapSum.lean (gap_sup_sum, used in the route of 1.10)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/LocLen/Basic.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/LocLen/Basic.lean"
+fetched_at = "2026-12-26T22:45:33Z"
+sha256 = "c8ff1424b19c494e2074457a9368283bfa9ee1fa318181c0e4e897bc143bf4a9"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1", "2"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. M3 of the filing. Printed page numbers equal the page positions (running heads read on pp. 488, 505, 841). Same file (same sha256) and key as OAI26RHE of AbelianCategoriesWithLength, TensorAbelianEnvelopes and their parts. Compared only; no statement of this roadmap rests on it."
+locator_scheme = "theorem"
+locator = "Section 5.1, opening sentence (p. 488); Definition 5.2 'Coherent arithmetic category' and the paragraph after it (p. 488); the unnumbered passage 'Transport on intervals' (p. 505); the second paragraph after Definition 8.27 'Measurable labels and their laws' (p. 841)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T22:50:35Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1", "2"]
