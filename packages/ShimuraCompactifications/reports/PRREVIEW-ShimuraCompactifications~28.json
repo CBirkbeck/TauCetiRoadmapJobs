@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~28",
+  "head": "54f5ea6ece6776970e7a8e2d573d0a889654f8d2",
+  "pr": 9232,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 35 changed lines since 7d33d4c. Checked: every claim of the new 0.22 about Mathlib's TotalAddMonoidAlgebra by elaboration at the pin (ten declarations, five instance searches); the ScatteringDiagrams citations of 0.22; the record against the merge base (10 layers, none removed or retitled); the fingerprint kind (0.22 strengthened, right); the dependency check (0 problems), the section check (0 findings), every automatic check passed; Suggested.lean elaborates with one sorry warning. The fourteen sampled targets in untouched text were not reopened. Same head as the previous review; its three small corrections and two format notes are repeated.",
+  "text": "3331d5ab24c9eae9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "54f5ea6ece6776970e7a8e2d573d0a889654f8d2",
+   "head": "313ea798ae560f3b6ae9b70a4f3131d96ef53e42",
+   "findings": 3,
+   "lines": 11,
+   "folders": [
+    "ShimuraCompactifications"
+   ],
+   "corrections": true
+  }
+ }
+}
