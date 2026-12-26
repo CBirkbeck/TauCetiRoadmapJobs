@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumFoundations~15",
+  "head": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+  "pr": 8629,
+  "folder": "QuantumFoundations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since f80640e; checked: the folder is unchanged (empty diff), the pull request's title and description against the head (one small correction: the sentence on the other supplier folders and the unnamed fingerprint-change record), the previous format note (carried), deferred D01 (stands), the eight supplier citations of sections 8.5 and 8.6 found again on main, two statements recomputed with values, the dependency check (0 problems), the section check (0 findings), elaboration of Suggested.lean (six sorry warnings only), no change outside the pull request's own folders; no seeded sample target in changed text",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the sentence can land only together with a `goals/fingerprint-changes/*.toml` record, which this round may not write.",
+    "where": "goals/fingerprint-changes record classifying QuantumFoundations Layer 8 and §§8.1–8.4 editorial",
+    "raised": "PRREVIEW-QuantumFoundations~13"
+   }
+  ],
+  "text": "eac6ca22f26060e2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+   "head": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
