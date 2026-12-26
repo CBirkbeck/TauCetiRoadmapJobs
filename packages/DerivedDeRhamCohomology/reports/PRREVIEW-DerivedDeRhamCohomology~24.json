@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~24",
+  "head": "a24b44ab7ddb6494cbd533c83f99d1998dece15b",
+  "pr": 9143,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 84 changed lines since 689413f; the supplier addition §0.27 (three clauses, route, four Checks) recomputed on instances, its two Lean statements compared with the README and probed with one tactic, the four cited Tau Ceti declarations opened at the pin, the consumer's uses in ResolutionInPositiveCharacteristicPartVII §§2.1 and 4.1 resolved, the four other open §0.27 additions read; elaboration gives sorry warnings only; dependency check 0 problems, section check 0 findings, automatic checks all passed; folder unchanged since the previously reviewed head; seeded sample: only §0.23 is cited by the change, untouched, its sources not opened",
+  "text": "9617b5f9aa8620d5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a24b44ab7ddb6494cbd533c83f99d1998dece15b",
+   "head": "a24b44ab7ddb6494cbd533c83f99d1998dece15b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
