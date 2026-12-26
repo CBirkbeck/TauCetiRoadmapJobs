@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~14",
+  "head": "973b775fc40d9986ba0a8a9460a037100397ae09",
+  "pr": 9165,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "review of the change against main: 29 changed lines since 8afd7be; reviewed §4.2 conclusions, route and Checks, §4.1 comparison from the seeded sample, source passages, supplier and consumer, ownership and overlap, previous remarks and PR description; all supplied automatic checks passed; fresh dependency and section checks passed; Suggested.lean and an arbitrary-height closure signature probe elaborated with sorry warnings only.",
+  "text": "52f7a563c781bf11",
+  "supplier_gaps": "add"
+ }
+}
