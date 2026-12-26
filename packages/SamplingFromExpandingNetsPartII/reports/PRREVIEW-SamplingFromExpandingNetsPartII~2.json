@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SamplingFromExpandingNetsPartII~2",
+  "head": "67e99a670274202a3ac5265cf3b1355e8bd418e9",
+  "pr": 9109,
+  "folder": "SamplingFromExpandingNetsPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Previous R01 (3.13(a)) and C01 repaired. Seeded sample of 15 sections compared with 27 SAM files at commit 25d68c0 and 12 OAI26TSF locators; 379 Locator names searched (11 with a wrong namespace prefix: C01). 151 supplier citations resolved against the six accepted board designs, 10 sections read. Automatic checks all pass (depcheck 0 problems, sections 0 findings, targeted build, no outside-folder change); Suggested.lean elaborates and declares nothing. Filed text: 19 sections, no departure.",
+  "text": "136e826893b102eb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "67e99a670274202a3ac5265cf3b1355e8bd418e9",
+   "head": "e04776a525ff1db6e439ada232306902a704bd36",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "SamplingFromExpandingNetsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
