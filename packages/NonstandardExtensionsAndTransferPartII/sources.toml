@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NonstandardExtensionsAndTransferPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/NSA/Slow.lean; NSA/Whisk/Test.lean; NSA/Whisk/Formula.lean; lean/OAI/NumberTheory/EllipticRank/Down/Swell.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/NSA/Slow.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/NSA/Slow.lean"
+fetched_at = "2026-12-26T19:58:18Z"
+sha256 = "20154718e6392b5df3a35f1ffcfb33ee472e3db4b8f4af8e89bcdd7b04380943"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "commit 25d68c0 (Apache-2.0), machine-written and not refereed, consulted as text, nothing built; the fetched file is NSA/Slow.lean, and NSA/Whisk/Test.lean, NSA/Whisk/Formula.lean and EllipticRank/Down/Swell.lean were read at the same commit through the same service; cited by file and declaration (Slow, Swell, eventually_slow_iff, upper_seq_tiny, slow_pos, slow_tiny, slow_ge, via_slow, via_swell, swell_pos, swell_inf, swell_le, swell_tiny, swell_lt, slow_tiny', slow_lt; check, Approximates, space, witness, overspill, const, both, either, all, some; Flake, fspace, through, le, much, big, neg; swell_many, Common, swPair, swIntro); the same work and key as in NonstandardExtensionsAndTransfer"
+cited_for = ["1", "2", "3", "5", "6", "7"]
