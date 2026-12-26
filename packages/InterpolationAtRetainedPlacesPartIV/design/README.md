@@ -48,7 +48,7 @@ Below, Layer 0 proves the second isomorphism theorem for zones of a length categ
   - Tight(x, w, f) and wash(d, s) are the standard notions at a desk (4.15); Tight_b(w, f) and wash(d, s, c) are their transfers on a bench (4.16).
   - Guard(z) is the cold contract of InterpolationAtRetainedPlacesPartIII §5.25(c), not the u-guarded matrices of RestrictionSpacesOfStations §1.3.
   - vert(A), for a matrix A, is the constant branch family of RestrictionSpacesOfStationsPartII §1.2(a). vert R, for a relation R, is its vertical part {y : (0, y) ∈ R} (HyperfiniteLengthCategoriesPartIII §3.11(a)).
-  - The same words name other objects in ObstructionToMixingPartIII (ribbon, echo, tint), NoPatchRuleByDiagonalizationPartVIII (Budgeted), ArithmeticTensorProductFormula (Scored), ActivationOfProjectedProductsPartV (crowd), RestrictionSpacesOfStationsPartVI and HyperfiniteLengthCategoriesPartV (clips) and SimultaneousArithmeticRealizationPartIV (bench). "Length category" is always the structure of HyperfiniteLengthCategoriesPartIII §2.4, which is not assumed abelian.
+  - The same words name other objects in ObstructionToMixingPartIII (ribbon, echo, tint), NoPatchRuleByDiagonalizationPartVIII (Budgeted), ArithmeticTensorProductFormula (Scored), ActivationOfProjectedProductsPartV (crowd), RestrictionSpacesOfStationsPartVI (clips; and dyes, tints, marks and paints, the colours of a fair boat of its §§2.5, 2.7 and 2.9, not those of 4.15–4.16 and 5.19), HyperfiniteLengthCategoriesPartV (clips) and SimultaneousArithmeticRealizationPartIV (bench). "Length category" is always the structure of HyperfiniteLengthCategoriesPartIII §2.4, which is not assumed abelian.
 - **Junk values.** vx(x, y, A) and vy₂(p, x, y, A) are 0 outside Ready (and, for vy₂, outside the menu) (2.10). castLine(s, x, A), hence ev, br and resX, is 0 unless Lamp s, Strip x and Handy A hold (5.20(c)). read(a) is 0 when no Mild reading has the value a (4.16). The trimmed map baste(X, Y, T, f) is defined only when Y ⊓ T = ⊥ and f(X) ≤ Y ⊔ T (2.9).
 - **Conventions with witnesses.**
   - *Least absolute residues.* replay decodes a residue modulo 2^k to the integer y with 2y ∈ (−2^k, 2^k] (Mathlib `ZMod.valMinAbs_spec`). At k = 2 it sends the residue of 3 to −1, while a decoder by least nonnegative residues gives 3 (1.1, Checks). It sends the residue of 2 to +2, while the two's-complement reading of the word 10 is −2 (BooleanCircuitsAndBitArithmetic §4.2). The two readings agree on every integer c with 2|c| < 2^k, the only integers 1.1(b) decodes.
@@ -103,7 +103,7 @@ The statements of this layer are standard: they concern one production P with fr
 
 ### 1.1 Boxes and blends
 
-For w ∈ ℝ and a line x, Box(w, x) means that every integer coordinate of every seat of every song x_j has absolute value at most e^w; that is, Range(w, x_j) for every voice j (InterpolationAtRetainedPlacesPartIII §4.17(b)). Let c be a stage door, that is, a context of the theater's flow (PressureLawsAndTaggedPackets §1.7), and x : Ω_c → lines. Timbre(c, x) means that for every voice j the family ω ↦ x(ω)_j is a timbre (InterpolationAtRetainedPlacesPartIII §4.17(b)); Blend(c, w, x) means that Box(w, x(ω)) for every ω ∈ Ω_c and Timbre(c, x).
+For w ∈ ℝ and a line x, Box(w, x) means that every integer coordinate of every seat of every song x_j has absolute value at most e^w; that is, Within(w, x_j) (the library's Range) for every voice j (InterpolationAtRetainedPlacesPartIII §4.17(b)). Let c be a stage door, that is, a context of the theater's flow (PressureLawsAndTaggedPackets §1.7), and x : Ω_c → lines. Timbre(c, x) means that for every voice j the family ω ↦ x(ω)_j is a timbre (InterpolationAtRetainedPlacesPartIII §4.17(b)); Blend(c, w, x) means that Box(w, x(ω)) for every ω ∈ Ω_c and Timbre(c, x).
 
 **Statement.**
 
@@ -114,7 +114,7 @@ For w ∈ ℝ and a line x, Box(w, x) means that every integer coordinate of eve
 (c) Let the theater's setup satisfy Laws (PressureLawsAndTaggedPackets §2.5). If Blend(c, w, x) and w ≥ 0, then ent_c(x)/E ≤ #T·(w + 2)/n and ent_c(record∘x)/E ≤ #T·(w + 2)/n.
 
 Route (T1).
-- (a) Coordinatewise from the Range laws (InterpolationAtRetainedPlacesPartIII §4.17(b)): |a + b| ≤ 2e^max(u, w) ≤ e^(max(u, w) + 1), as 2 ≤ e; and an integer of absolute value at most e^u < 1 is 0. For Blend add the laws of timbres under sums, negation and the two projections (InterpolationAtRetainedPlacesPartIII §4.17(b)).
+- (a) Coordinatewise from the laws of Within (InterpolationAtRetainedPlacesPartIII §4.17(b)): |a + b| ≤ 2e^max(u, w) ≤ e^(max(u, w) + 1), as 2 ≤ e; and an integer of absolute value at most e^u < 1 is 0. For Blend add the laws of timbres under sums, negation and the two projections (InterpolationAtRetainedPlacesPartIII §4.17(b)).
 - (b) A coordinate c of x has |c| ≤ e^w < 2^(k−1), so −2^k < 2c < 2^k. record keeps c modulo 2^k and replay returns the least absolute residue (InterpolationAtRetainedPlacesPartIII §§4.17(a) and 5.20(a)), the unique y ≡ c with 2y ∈ (−2^k, 2^k] (Mathlib `ZMod.valMinAbs_spec`), which is c. The second sentence follows by applying replay to both sides.
 - (c) Subadditivity of the entropy over the finitely many voices (InterpolationAtRetainedPlaces §2.6(a)) and, for each voice, the timbre cap at radius w (InterpolationAtRetainedPlacesPartIII §4.17(b)); record∘x is a function of x, so its entropy is at most that of x (PressureLawsAndTaggedPacketsPartIV §1.1(f)).
 
@@ -254,7 +254,7 @@ Route.
 - (b) (T2) (a) at (0, x) with m = 1: logSize 1 = 0 and axis(0) = ⊥ (2.4(d)), and the image of a zone has dimension at most that of the zone (HyperfiniteLengthCategoriesPartIII §2.7(c)); with 2.4(d).
 - (c) (T1 given the cited) master = bar² with bar = v(R), and rolls/2 ≤ widthTape (InterpolationAtRetainedPlacesPartII §5.28), where R = QS_(3·10^8) and rolls = Q_(5·10^8) (InterpolationAtRetainedPlacesPartII §1.1(a)). v(R) is moderate at R, and the elements moderate at R are closed under sums and products and are those of absolute value at most a standard power of v(R) (HyperfiniteLengthCategoriesPartII §1.2(b), (d)); so 12·master + 4 ≤ v(R)^j for a standard j. v(R) is equivalent to Q_(3·10^8) (HyperfiniteLengthCategoriesPartII §5.14(c)), so v(R)^j ≤ Q_(3·10^8)^i for a standard i, and Q_(3·10^8)^i < Q_(5·10^8) because 1 ≺_(Q_(3·10^8)) Q_(5·10^8) (HyperfiniteLengthCategoriesPartII §5.14(b), with ≺ as in its §1.1(a)). Hence 12·master + 4 < rolls ≤ 2·widthTape. The library proves 2·master ≤ widthTape as masterFits, and the comparisons that 2.6(g) and 4.16(b) take from (c) inside their proofs, by its scale tactic.
 
-*Needs:* §§1.3 and 2.4; InterpolationAtRetainedPlacesPartII §1.1; InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartII §5.33; InterpolationAtRetainedPlacesPartIII §5.22; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStationsPartII §1.2; HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartII §1.2; HyperfiniteLengthCategoriesPartII §5.14; HyperfiniteLengthCategoriesPartIII §2.7.
+*Needs:* §§1.3 and 2.4; InterpolationAtRetainedPlacesPartII §1.1; InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartII §5.33; InterpolationAtRetainedPlacesPartIII §5.22; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStationsPartII §1.2; HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartII §1.1; HyperfiniteLengthCategoriesPartII §1.2; HyperfiniteLengthCategoriesPartII §5.14; HyperfiniteLengthCategoriesPartIII §2.7.
 
 Locators: OAI26lib Sec/ThroughSlot.lean (empty_cube_width, masterFits, clips, head_clear, pair_through); Sec/NightSky.lean (axis_dim). Clause (c) is written here: as a declaration, the library has only the weaker 2·master ≤ widthTape (masterFits).
 
@@ -290,10 +290,10 @@ Route (T2).
 - (c) 2.5(b), (b), and (a) with M = 1.
 - (d) Strip x is 0 ≤ x ≤ bar, and bar ≤ bar² = master.
 - (e) v(x) = axis(x) on widths (InterpolationAtRetainedPlacesPartIII §5.24(a)), (b) and 2.4(c).
-- (f) For OK A, strut(table A) = track A (InterpolationAtRetainedPlacesPartIII §1.1(c), with RestrictionSpacesOfStationsPartIII §2.7(b)). 1.2(c), transferred, gives Scored(table A, n·ht A + 2·overhead), since ht A = ★rowHt(A)/n (RestrictionSpacesOfStationsPartII §1.2(b)) and overhead is the transferred surcharge (RestrictionSpacesOfStationsPartII §1.3(c)). Its normalised budget is ht A + 2·overhead/n. The last term is tiny at v(G): overhead is moderate at u (RestrictionSpacesOfStationsPartII §1.3(c)), and n exceeds every standard power of v(sharp) because 1 ≺ T and T⁴ ≺ n at v(sharp) (RestrictionSpacesOfStations §1.7(c)). So x + ht A + 2·overhead/n ≲ y, and (b) applies.
+- (f) For OK A, strut(table A) = track A (InterpolationAtRetainedPlacesPartIII §1.1(c), with RestrictionSpacesOfStationsPartIII §2.7(b)). 1.2(c), transferred, gives Scored(table A, n·ht A + 2·overhead), since ht A = ★rowHt(A)/n (RestrictionSpacesOfStationsPartII §1.2(b)) and overhead is the transferred surcharge (RestrictionSpacesOfStationsPartII §1.3(c)). Its normalised budget is ht A + 2·overhead/n. The last term is tiny at v(G): overhead is moderate at the scale u of the station parameters (RestrictionSpacesOfStationsPartII §1.3(c)), hence at G, since u < G (RestrictionSpacesOfStations §1.7(c)) and moderate elements stay moderate at larger scales (HyperfiniteLengthCategoriesPartII §1.2(d)), and n exceeds every standard power of v(sharp) because 1 ≺ T and T⁴ ≺ n at v(sharp) (RestrictionSpacesOfStations §1.7(c)). So x + ht A + 2·overhead/n ≲ y, and (b) applies.
 - (g) Put w = min(x, logSize m). Then axis w = axis x by (b) applied both ways, as w ≈ x. slide(m) = track(natMat m) (InterpolationAtRetainedPlacesPartIII §1.1(c)), and 2.5(a) at (w, y) applies: w ≤ logSize m, and y + logSize m ≤ widthTape + 1/n, since y ≤ master and x ≤ master (Size), logSize m ≤ x + 1 as logSize m ≈ x (HyperfiniteLengthCategoriesPartII §1.1(a)–(b)), and so y + logSize m ≤ 2·master + 1 ≤ widthTape (2.5(c)). Its conclusion is unit·res x + unit·res y ≤ dim(axis x ⊔ track(natMat m)(axis y)), and 2.5(b) gives the dimensions on the left.
 
-*Needs:* §§1.2, 2.4 and 2.5; InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartII §5.33; InterpolationAtRetainedPlacesPartIII §1.1; InterpolationAtRetainedPlacesPartIII §3.11; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStations §1.7; RestrictionSpacesOfStationsPartII §1.2; RestrictionSpacesOfStationsPartII §1.3; RestrictionSpacesOfStationsPartIII §2.7; RestrictionSpacesOfStationsPartV §2.9; HyperfiniteLengthCategoriesPartII §1.1; HyperfiniteLengthCategoriesPartIII §2.7.
+*Needs:* §§1.2, 2.4 and 2.5; InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartII §5.33; InterpolationAtRetainedPlacesPartIII §1.1; InterpolationAtRetainedPlacesPartIII §3.11; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStations §1.7; RestrictionSpacesOfStationsPartII §1.2; RestrictionSpacesOfStationsPartII §1.3; RestrictionSpacesOfStationsPartIII §2.7; RestrictionSpacesOfStationsPartV §2.9; HyperfiniteLengthCategoriesPartII §1.1; HyperfiniteLengthCategoriesPartII §1.2; HyperfiniteLengthCategoriesPartIII §2.7.
 
 Locators: OAI26lib Sec/NightSky.lean (into_axis, axis_strut, axis_widen, star_on, strip_fits, scope_sheet, axis_track, axis_pair).
 
@@ -442,7 +442,7 @@ The axis of width 0, which is ⊥ (2.4(d)); the two dimensions of a radix join a
 
 ### Dependencies
 
-2.4 uses 1.2 and 1.3. 2.5 uses 1.3 and 2.4. 2.6 uses 1.2, 2.4 and 2.5. 2.7 uses 1.2, 2.5 and 2.6. 2.8 uses only supplier sections. 2.9 uses 0.27. 2.10 uses 2.8 and 2.9. 2.11 uses 2.5–2.8 and 2.10. Beyond these, the sections use: 2.4 InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartII §5.29; InterpolationAtRetainedPlacesPartII §5.33; InterpolationAtRetainedPlacesPartII §5.34; InterpolationAtRetainedPlacesPartIII §4.19; InterpolationAtRetainedPlacesPartIII §5.21; InterpolationAtRetainedPlacesPartIII §5.22; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStationsPartIII §2.7; GlobalAndLocalRegisters §5.13; HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartIII §2.7; PressureLawsAndTaggedPacketsPartIII §3.7. 2.5 InterpolationAtRetainedPlacesPartII §1.1; InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartII §5.33; InterpolationAtRetainedPlacesPartIII §5.22; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStationsPartII §1.2; HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartII §1.2; HyperfiniteLengthCategoriesPartII §5.14; HyperfiniteLengthCategoriesPartIII §2.7. 2.6 InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartII §5.33; InterpolationAtRetainedPlacesPartIII §1.1; InterpolationAtRetainedPlacesPartIII §3.11; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStations §1.7; RestrictionSpacesOfStationsPartII §1.2; RestrictionSpacesOfStationsPartII §1.3; RestrictionSpacesOfStationsPartIII §2.7; RestrictionSpacesOfStationsPartV §2.9; HyperfiniteLengthCategoriesPartII §1.1; HyperfiniteLengthCategoriesPartIII §2.7. 2.7 InterpolationAtRetainedPlacesPartII §1.1; InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartIII §5.21; GlobalAndLocalRegisters §5.13; RestrictionSpacesOfStationsPartII §1.2; HyperfiniteLengthCategoriesPartIII §2.4; HyperfiniteLengthCategoriesPartIII §2.7. 2.8 RestrictionSpacesOfStationsPartII §1.1; RestrictionSpacesOfStationsPartII §1.2; RestrictionSpacesOfStationsPartII §1.4; RestrictionSpacesOfStationsPartV §2.9; RestrictionSpacesOfStations §§5.18 and 5.19; HyperfiniteLengthCategoriesPartII §1.1; HyperfiniteLengthCategoriesPartII §2.6; HyperfiniteLengthCategoriesPartIII §2.7. 2.9 HyperfiniteLengthCategoriesPartIII §3.9; HyperfiniteLengthCategoriesPartIII §3.10; HyperfiniteLengthCategoriesPartIII §3.12; HyperfiniteLengthCategoriesPartIII §3.13; HyperfiniteLengthCategoriesPartIII §3.14; HyperfiniteLengthCategories §4.11. 2.10 RestrictionSpacesOfStationsPartII §1.4; RestrictionSpacesOfStationsPartII §1.5; RestrictionSpacesOfStationsPartII §2.7; RestrictionSpacesOfStationsPartII §3.8; RestrictionSpacesOfStationsPartV §2.9; RestrictionSpacesOfStations §5.19; HyperfiniteLengthCategoriesPartIII §3.10; HyperfiniteLengthCategoriesPartIII §3.13. 2.11 InterpolationAtRetainedPlacesPartIII §5.21; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStationsPartII §3.8. Layer 3 does not use this layer.
+2.4 uses 1.2 and 1.3. 2.5 uses 1.3 and 2.4. 2.6 uses 1.2, 2.4 and 2.5. 2.7 uses 1.2, 2.5 and 2.6. 2.8 uses only supplier sections. 2.9 uses 0.27. 2.10 uses 2.8 and 2.9. 2.11 uses 2.5–2.8 and 2.10. Beyond these, the sections use: 2.4 InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartII §5.29; InterpolationAtRetainedPlacesPartII §5.33; InterpolationAtRetainedPlacesPartII §5.34; InterpolationAtRetainedPlacesPartIII §4.19; InterpolationAtRetainedPlacesPartIII §5.21; InterpolationAtRetainedPlacesPartIII §5.22; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStationsPartIII §2.7; GlobalAndLocalRegisters §5.13; HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartIII §2.7; PressureLawsAndTaggedPacketsPartIII §3.7. 2.5 InterpolationAtRetainedPlacesPartII §1.1; InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartII §5.33; InterpolationAtRetainedPlacesPartIII §5.22; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStationsPartII §1.2; HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartII §1.1; HyperfiniteLengthCategoriesPartII §1.2; HyperfiniteLengthCategoriesPartII §5.14; HyperfiniteLengthCategoriesPartIII §2.7. 2.6 InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartII §5.33; InterpolationAtRetainedPlacesPartIII §1.1; InterpolationAtRetainedPlacesPartIII §3.11; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStations §1.7; RestrictionSpacesOfStationsPartII §1.2; RestrictionSpacesOfStationsPartII §1.3; RestrictionSpacesOfStationsPartIII §2.7; RestrictionSpacesOfStationsPartV §2.9; HyperfiniteLengthCategoriesPartII §1.1; HyperfiniteLengthCategoriesPartII §1.2; HyperfiniteLengthCategoriesPartIII §2.7. 2.7 InterpolationAtRetainedPlacesPartII §1.1; InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartII §5.28; InterpolationAtRetainedPlacesPartIII §5.21; GlobalAndLocalRegisters §5.13; RestrictionSpacesOfStationsPartII §1.2; HyperfiniteLengthCategoriesPartIII §2.4; HyperfiniteLengthCategoriesPartIII §2.7. 2.8 RestrictionSpacesOfStationsPartII §1.1; RestrictionSpacesOfStationsPartII §1.2; RestrictionSpacesOfStationsPartII §1.4; RestrictionSpacesOfStationsPartV §2.9; RestrictionSpacesOfStations §§5.18 and 5.19; HyperfiniteLengthCategoriesPartII §1.1; HyperfiniteLengthCategoriesPartII §2.6; HyperfiniteLengthCategoriesPartIII §2.7. 2.9 HyperfiniteLengthCategoriesPartIII §3.9; HyperfiniteLengthCategoriesPartIII §3.10; HyperfiniteLengthCategoriesPartIII §3.12; HyperfiniteLengthCategoriesPartIII §3.13; HyperfiniteLengthCategoriesPartIII §3.14; HyperfiniteLengthCategories §4.11. 2.10 RestrictionSpacesOfStationsPartII §1.4; RestrictionSpacesOfStationsPartII §1.5; RestrictionSpacesOfStationsPartII §2.7; RestrictionSpacesOfStationsPartII §3.8; RestrictionSpacesOfStationsPartV §2.9; RestrictionSpacesOfStations §5.19; HyperfiniteLengthCategoriesPartIII §3.10; HyperfiniteLengthCategoriesPartIII §3.13. 2.11 InterpolationAtRetainedPlacesPartIII §5.21; InterpolationAtRetainedPlacesPartIII §5.24; RestrictionSpacesOfStationsPartII §3.8. Layer 3 does not use this layer.
 
 ## Layer 3: Steps, benches and the reflection of zero cues
 
@@ -505,7 +505,7 @@ Locators: OAI26lib Bl/Backrow.lean (Bench, ZeroCue, Desks, Pass, Off, Late, samp
 
 **Checks.**
 
-- *The zero arrow.* f = 0 has ZeroCue, and Off(d, 0) holds for every desk d, the reading of a constant vanishing; so the basic set of f = 0 is {d : Late(d)}, and the first clause of (a) is the case f = 0 of the second.
+- *The zero arrow.* f = 0 has ZeroCue, and Off(d, 0) holds for every desk d, the reading of a constant vanishing: hear(x_b, 0) is constant, and a constant c projects to a positive cell U with entries ghost_j(c)·e_(F, p^j U)(1) = 0, as the positive cell p^j U does not contain 0 (PressureLawsAndTaggedPackets §§1.1, 1.3–1.5 and 1.9); so the basic set of f = 0 is {d : Late(d)}, and the first clause of (a) is the case f = 0 of the second.
 
 ### 3.14 No doubling; reflection
 
@@ -547,7 +547,7 @@ The readings of a bench are coloured through the spectrum wires of Interpolation
 
 ### 4.15 Colours at a desk
 
-Let x be an ore of shape R, with T the voices of the panel. voiced(x, f) = replay∘hear(x, f), a family of lines. A *swab* assigns to each voice j ∈ T and each point ω of Ω a map from the seats to spectrum wires (InterpolationAtRetainedPlaces §1.4), the type of the values of sing (InterpolationAtRetainedPlacesPartIII §4.17(c)). dye(x, f)_j(ω) = sing(voiced(x, f)(ω)_j), and belt(A, c)_j(ω) = play(A)(c_j(ω)) for a branch family A and a swab c. Under PrismAPI, wash(d, s), for a desk d and a stamp s, is the subgroup of swabs c whose shade of s (InterpolationAtRetainedPlacesPartIII §4.17(c)) is checked at d at every voice. Tight(x, w, f) means Box(w, voiced(x, f)(ω)) for every ω.
+Let x be an ore of shape R, with T the voices of the panel. voiced(x, f) = replay∘hear(x, f), a family of lines. A *swab* assigns to each voice j ∈ T and each point ω of Ω a map from the seats to spectrum wires (InterpolationAtRetainedPlaces §1.4), the type of the values of sing (InterpolationAtRetainedPlacesPartIII §4.17(c)). dye(x, f)_j(ω) = sing(voiced(x, f)(ω)_j), and belt(A, c)_j(ω) = drive(A)(c_j(ω)) for a branch family A and a swab c, drive(A) (the library's play) being the action of A on maps from the seats to spectrum wires (InterpolationAtRetainedPlacesPartIII §4.17(c)). Under PrismAPI, wash(d, s), for a desk d and a stamp s, is the subgroup of swabs c whose shade of s (InterpolationAtRetainedPlacesPartIII §4.17(c)) is checked at d at every voice. Tight(x, w, f) means Box(w, voiced(x, f)(ω)) for every ω.
 
 **Statement.**
 
@@ -560,7 +560,7 @@ Let x be an ore of shape R, with T the voices of the panel. voiced(x, f) = repla
 (d) Under PrismAPI, WAPI and Laws: if stamps (s_i) indexed by a finite I reach u (InterpolationAtRetainedPlacesPartIII §4.15(b)), the scenery is Curtained, Tight(x, n(u − fold), f) and dye(x, f) ∈ wash(d, s_i) for every i, then tOh(x, d, f) ≤ #T/n.
 
 Route (T1 given the cited).
-- (a) The laws of shades (InterpolationAtRetainedPlacesPartIII §4.17(c)): monotonicity, the pull-back along play(A), and that vanishing signals are checked.
+- (a) The laws of shades (InterpolationAtRetainedPlacesPartIII §4.17(c)): monotonicity, the pull-back along drive(A), and that vanishing signals are checked.
 - (b) The active desk of 1.3(c) at each voice. The shade carries the flyer's flicker at the attended desk (InterpolationAtRetainedPlacesPartIII §4.18(c)); with one input the flicker is out₀ − A_i·in_i.
 - (c) A line in a box with 2e^w < 2^k is the replay of its recording (1.1(b)). The lines voiced f − voiced g and mix(table A)(voiced f) (1.2(a), (c)) record to hear(f − g) and hear(h). sing is additive and commutes with act(A) (InterpolationAtRetainedPlacesPartIII §4.17(c)).
 - (d) hear f = record∘voiced f, so H_d(hear f) ≤ H_d(voiced f) (PressureLawsAndTaggedPacketsPartIV §1.1(f)). Use subadditivity over the voices (InterpolationAtRetainedPlaces §2.6(a)) and, at each voice, the quiet bound (InterpolationAtRetainedPlacesPartIII §4.16(d)). Hearing comes from the shade, and softness Soft(u, ·) from Tight at radius n(u − fold).
@@ -782,7 +782,7 @@ Let I be a G-small internal type of the lowest universe, u : I → slots a legal
 
 (a) dim Π_i X(u_i) = unit·Σ_i res μ(u_i). This clause needs no WAPI.
 
-(b) With WAPI and I hyperfinite: x ≤ Σ_i μ(u_i) (the internal sum) and ev(u_i, x)p = 0 for every i give p = 0; and Strip y with x ≤ y give unit·res x ≤ rank Π_i ev(u_i, y).
+(b) With WAPI and I hyperfinite, let x ≤ Σ_i μ(u_i) (the internal sum). Then ev(u_i, x)p = 0 for every i gives p = 0; and, if moreover Strip y and x ≤ y, then unit·res x ≤ rank Π_i ev(u_i, y).
 
 (c) With WAPI: rank Π_i ev(u_i, x) = unit·min(res x, Σ_i res μ(u_i)).
 
@@ -803,7 +803,7 @@ Locators: OAI26lib Bl/AllCast.lean (x_dim_sum, reach_only, reach_rank, concert, 
 **Checks.**
 
 - *No slot and one slot.* For I empty the product is the zero object and (c) reads 0 = unit·min(res x, 0), true because res x ≥ 0 for Strip x. For one lamp s at x = μ_s, (c) reads rank ev(s, μ_s) = unit·res μ_s = dim X(s), as ev(s, μ_s) = id (5.20(d)) requires.
-- *Beyond the critical width.* For one lamp s and Strip x with res x > res μ_s, (c) gives rank ev(s, x) = unit·res μ_s < unit·res x = dim V(x), so ev(s, x) has a nonzero kernel, and the hypothesis x ≤ Σ_i μ(u_i) of the first clause of (b) cannot be dropped.
+- *Beyond the critical width.* For one lamp s and Strip x with res x > res μ_s, (c) gives rank ev(s, x) = unit·res μ_s < unit·res x = dim V(x), so ev(s, x) has a nonzero kernel, and at y = x the rank is below unit·res x: the hypothesis x ≤ Σ_i μ(u_i) of (b) cannot be dropped from either of its clauses.
 
 ### 5.23 The cold printing
 
@@ -964,7 +964,7 @@ The lamp with band (1, 2) and thickness 1 (5.19); evaluation at the critical wid
 - ActivationOfProjectedProductsPartII: types of signals on stations.
 - InterpolationAtRetainedPlaces: spectrum wires, finite subadditivity of entropy, and restriction systems split at notches with their dial.
 - InterpolationAtRetainedPlacesPartII: rolls, logUnit, base, slide and Canopy; the dial's k; flyers, fold, tix and Print; OffBook with pods, master, fader and the tape width; adverts, Fit and tickets; NilSale and its theorem; cube, card and cart adverts with Size, Spot and Handy; and the keys.
-- InterpolationAtRetainedPlacesPartIII: kit tables, strut(table A) = track A and slide = track(natMat); scope laws; Reach and the still bound; the quiet bound; songs, seats, recordings, albums, Range, Timbre, sing, play and shades; Curtained, released albums and flickers; the run's curtain; panels, socks, spools, lots, floors, call, hear and the tuner; runs, strings, unit, feeds, combine, zones of feeds, cables, pull, push and both; heardEnt, heard and the size–image law; axes, the run's sheets, Starry, Span, the cable floor and price, and pairzone; cartzone, the cart floor and price, Colored and Guard.
+- InterpolationAtRetainedPlacesPartIII: kit tables, strut(table A) = track A and slide = track(natMat); scope laws; Reach and the still bound; the quiet bound; songs, seats, recordings, albums, Within, Timbre, sing, drive and shades; Curtained, released albums and flickers; the run's curtain; panels, socks, spools, lots, floors, call, hear and the tuner; runs, strings, unit, feeds, combine, zones of feeds, cables, pull, push and both; heardEnt, heard and the size–image law; axes, the run's sheets, Starry, Span, the cable floor and price, and pairzone; cartzone, the cart floor and price, Colored and Guard.
 
 **Not treated here.**
 - The family's headline, the performance of InterpolationAtRetainedPlacesPartV, and its six hypotheses: the goal of the mixing obstruction (ObstructionToMixingPartIII, the family's section 21(d)); Audience (SimultaneousArithmeticRealization, section 15(e), proved in SimultaneousArithmeticRealizationPartV §5.24(c)); Hospitality (SimultaneousArithmeticRealization, sections 16(a)–(b)); some K0 ≥ 10^12 with Uniform(K0) (SimultaneousArithmeticRealization, sections 17(a) and 17(c)); readiness of the selection oracle (HyperfiniteLengthCategoriesPartV, the family's section 2(d), proved in SimultaneousNearMinimizers §4.21); and a delivery (GlobalAndLocalRegisters §5.15(d), constructed in GlobalAndLocalRegistersPartV, section 16(d)).
@@ -1008,8 +1008,8 @@ This roadmap uses no declaration of the pinned Tau Ceti.
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartII
 
-- §1.1: the relations ≼, ≺, ≤ₐ and =ₐ with their laws, in particular that x ≲ y gives x ≤ y + 1 (2.6, 2.8).
-- §1.2: scales, their values v(G) ≥ 2 and the elements moderate at a scale, closed under sums and products (2.5).
+- §1.1: the relations ≼, ≺, ≤ₐ and =ₐ with their laws, in particular that x ≲ y gives x ≤ y + 1 (2.5, 2.6, 2.8).
+- §1.2: scales, their values v(G) ≥ 2 and the elements moderate at a scale, closed under sums and products and moderate at every larger scale (2.5, 2.6).
 - §2.6: R_G with val and res; ≈ gives equal residues, res is additive and monotone on moderate elements, and val x ≲ val y gives x ≤ y in R_G (2.8, 3.14).
 - §2.7: G-small internal types, which are hyperfinite and testable (4.18, 5.22).
 - §4.12: residue sums over G-small types, with Σ res = res Σ (5.22).
@@ -1031,9 +1031,10 @@ This roadmap uses no declaration of the pinned Tau Ceti.
 
 ### From TauCetiRoadmap.RestrictionSpacesOfStations
 
+- §1.1: the row height rowHt (1.2).
 - §1.3: u-guarded matrices; the last clause of (c), the bound of a u-guarded integer matrix on an integer box (1.2).
 - §1.6: slots, their order, apartness, μ and ν, and the restriction of a slot to a cell (4.18, 5.19, 5.22, 5.23).
-- §1.7: station parameters, with 1 ≺ T and T⁴ ≺ n at v(sharp) (2.6).
+- §1.7: station parameters, with their scale u < G and 1 ≺ T and T⁴ ≺ n at v(sharp) (2.6).
 - §5.18: reductions are monotone and carry inclusions along arrows (2.8).
 - §5.19: heights of a gauge: ht(⊥) = 0, images do not raise height, and on zones of height 0 reductions commute with ⊓ and ⊔ (2.8, 2.10).
 
@@ -1118,7 +1119,7 @@ This roadmap uses no declaration of the pinned Tau Ceti.
 - §3.11: scope laws (2.6).
 - §4.15: Reach (4.15, 4.18).
 - §4.16: seats, E and the quiet bound (1.1, 4.15).
-- §4.17: record, replay, albums, Range, Timbre, sing, play and shades (1.1–1.3, 4.15).
+- §4.17: record, replay, albums, Within, Timbre, sing, drive and shades (1.1–1.3, 4.15).
 - §4.18: Curtained, Released and flickers (1.3, 4.15).
 - §4.19: the run's curtain (2.4, 4.17).
 - §5.20: panels, socks, spools, lots, floors, call, hear and the tuner (1.1–1.3, 3.12, 3.13, 4.15).
