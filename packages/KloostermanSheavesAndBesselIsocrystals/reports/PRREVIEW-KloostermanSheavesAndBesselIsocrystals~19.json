@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~19",
+  "head": "a2a5ef8ca3680911a17cd0f3a66c14a7cb5ab9f9",
+  "pr": 9115,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 44 changed lines since f810aee. Checked: the re-routed proof of 1.9 and the new supplier contract against NearbyCyclesAndCentralSheaves 9.4, 12.1 and 12.2 at this head (statements read, hypotheses matched to the two-point level on P^1); the five source locators of 1.9, the one sampled target in changed text (HNY, Xu-Zhu, Gaitsgory, Goertz-Haines); the fingerprint record (12 units editorial, statements unchanged); the description against the head; dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean unchanged. Small corrections: the narrowed supplier declaration has no named owner; its Gaitsgory locator does not give the equality of filtrations; nine declarations inherited from main.",
+  "text": "ccb0f7c11386f350",
+  "supplier_gaps": "add"
+ }
+}
