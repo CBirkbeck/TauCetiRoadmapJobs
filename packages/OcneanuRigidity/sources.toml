@@ -177,3 +177,21 @@ status = "certified"
 accessed = "2026-11-14"
 version_note = "arXiv v1"
 cited_for = ["Layer 7"]
+
+[[source]]
+id = "TVGC"
+authors = "Vladimir Turaev, Alexis Virelizier"
+title = "On the graded center of graded categories"
+year = 2012
+arxiv = "1208.5696v1"
+locator_scheme = "section"
+locator = "§4.2"
+url = "https://arxiv.org/abs/1208.5696v1"
+fetched_from = "https://arxiv.org/pdf/1208.5696v1"
+fetched_at = "2026-12-26T21:55:53Z"
+sha256 = "e626492307d04ccaeb365ac4fe27daaad39596e08f0dd43ce7e15e4e891c32f4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["1.9"]
