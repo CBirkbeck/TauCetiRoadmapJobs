@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HeisenbergKacMoodyCategorification~1",
+  "head": "8574235a620e6ce256d885e76e887bbecf5540fe",
+  "pr": 9332,
+  "folder": "HeisenbergKacMoodyCategorification",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Scope passed (venues verified: Selecta Math. 2020 by arXiv journal reference, J. Pure Appl. Algebra 2026 and Math. Z. 2013 by Crossref). All 14 sampled sections checked against arXiv:1907.11988v2, arXiv:2508.14378v1, arXiv:1201.4493v2, arXiv:1812.04779v3 and arXiv:1709.06589 (47 locators); every Check and worked example recomputed; 33 supplier citations resolved over 11 roadmaps; two Tau Ceti declarations opened at the pin. The folder has no Suggested.lean (the one finding), so the worker's automatic checks did not run and nothing was elaborated; the dependency check (0 problems) and the section check (0 findings) were run by the reviewer. No filed text. Three errors in the sources recorded.",
+  "text": "fcdae9545d914319",
+  "supplier_gaps": "add"
+ }
+}
