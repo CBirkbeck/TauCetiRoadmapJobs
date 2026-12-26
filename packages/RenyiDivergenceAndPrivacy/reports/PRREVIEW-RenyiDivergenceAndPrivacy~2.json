@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RenyiDivergenceAndPrivacy~2",
+  "head": "e2375819cfb563829c1a1f82f20bb4b14fae1ae1",
+  "pr": 9236,
+  "folder": "RenyiDivergenceAndPrivacy",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 441 changed lines since ef0d3d9; every statement extended to the orders 0 and 1 recomputed on two-point and Dirac instances; 12 locators of van Erven-Harremoes and 6 of Mironov read in the arXiv texts; 10 library declarations opened at the pins; README compared with the merge base (no layer or item removed) and the 11 editorial fingerprint units read on both sides; dependency check and section check clean; automatic checks all passed; Suggested.lean elaborates with 15 sorry warnings only; one-tactic probe closes renyiDiv_one and renyiDiv_zero (small correction)",
+  "text": "d60820ccf12ac748",
+  "supplier_gaps": "add"
+ }
+}
