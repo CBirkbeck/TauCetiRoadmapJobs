@@ -78,7 +78,7 @@
       {
        "name": "composition_order",
        "kind": "computation",
-       "statement": "With a(1,0) = 1 and b = diag({0}) on two slots of one colour, mul(a,b) = a and mul(b,a) = 0."
+       "statement": "With a(1,0) = 1 and b = diag({0}) on two slots of one colour, mul(a,b) = a and mul(b,a) = 0; the stated law gives scalar(a) o scalar(b) = scalar(a) and scalar(b) o scalar(a) = 0, the reversed law scalar(b) o scalar(a) = scalar(a) and scalar(a) o scalar(b) = 0; both hold only if scalar(a) = 0, and the transpose u -> u^T on Z^2 satisfies the reversed law with scalar(a) = E01 != 0."
       }
      ]
     },
@@ -887,7 +887,7 @@
      "id": "4.21",
      "kind": "theorem",
      "name": "balance_and_suite",
-     "statement": "Atlas sizes n (s^-450 <= n <= s^-10000). (a) nu(s) is an atlas size. (b) Every suite regular at nu(s) has stake(lost S) <= 1/A^100. (c) Close(s^10, sh(ret_x(sigma)), sh(ret_z(sigma))) for every design sigma. (d) A suite regular at nu(s) exists, suite(f) is a chosen one, and stake(lost(suite f)) <= 1/A^100 (in the Lean file: some suite regular at nu(s) has lost stake <= 1/A^100).",
+     "statement": "Atlas sizes n (s^-450 <= n <= s^-10000). (a) nu(s) is an atlas size. (b) Every suite regular at nu(s) has stake(lost S) <= 1/A^100. (c) Close(s^10, sh(ret_x(sigma)), sh(ret_z(sigma))) for every design sigma. (d) A suite regular at nu(s) exists, suite(f) is a chosen one, and stake(lost(suite f)) <= 1/A^100 (so some suite regular at nu(s) has lost stake <= 1/A^100).",
      "hypotheses": [
       "p a stage",
       "a medium of p",
