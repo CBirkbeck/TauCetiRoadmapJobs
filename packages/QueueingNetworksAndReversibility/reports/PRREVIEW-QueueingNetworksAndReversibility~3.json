@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QueueingNetworksAndReversibility~3",
+  "head": "872a870094715abd597e50b79443a3859ec086eb",
+  "pr": 8480,
+  "folder": "QueueingNetworksAndReversibility",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 83 changed lines since 9f030c7. Supplier addition of 3.5 and its two Lean declarations. Recomputed the exchange (involution and masses on 216 states, the three Checks), both sweeps and both height recursions (3000 random states, 0 failures); read Seppalainen's Lemma 2.3 (p. 11) and (2.19)-(2.21) (pp. 10-11) at the author's page; opened geometricMeasure at the pin; elaborated Suggested.lean (sorry warnings only) and ran the one-tactic probe; gate, dependency check (0 problems) and section check (0 findings) rerun and passing; duplication searched in Mathlib, Tau Ceti and all roadmaps. Previous C01 repaired in the description; N01 (References entry) remains as a format note. Seeded-sample targets 1.1-3.4 are untouched text, not re-checked.",
+  "text": "717c49dca74e9ab7",
+  "supplier_gaps": "add"
+ }
+}
