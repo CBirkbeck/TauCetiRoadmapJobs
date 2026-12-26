@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanMomentsAndPotentialAutomorphy~13",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "KloostermanMomentsAndPotentialAutomorphy",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since ff00df2: the Needs line of §11.2 now names AutomorphicGaloisRepresentationsPartII before Layer AG2.5 and before §AG2.6.27; both resolved on main and state what is used; no statement changed; slope values of §11.2 recomputed for k = 3, 5 at p = 2; previous C01 (six inherited gaps, untouched text) and N01 carried; automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; fingerprint report not available.",
+  "text": "bfeec28e332d3c6e",
+  "supplier_gaps": "add"
+ }
+}
