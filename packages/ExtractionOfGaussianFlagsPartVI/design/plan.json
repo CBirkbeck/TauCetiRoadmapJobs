@@ -54,7 +54,7 @@
       {
        "name": "non-fitting type",
        "kind": "non-example",
-       "statement": "a type of cardinality Cloud_691000000 has log-size Slack_691000000, not pound-moderate by (C3), so it does not fit although it is below Cloud_685000000"
+       "statement": "the internal maps [SlackN_691000000] → Bits form a hyperfinite type of cardinality 2^(Slack_691000000), log-size Slack_691000000·log 2 ≥ Slack_691000000/2, not pound-moderate by (C3), so it does not fit although its cardinality is at most Cloud_691000000 < Cloud_685000000 (Cloud_691000000 = exp(Slack_691000000) is no hypernatural and the cardinality of no type)"
       }
      ]
     },
@@ -104,7 +104,7 @@
       {
        "name": "variance identity, one index",
        "kind": "compatibility",
-       "statement": "I = {1}, v = 1, w = 0: lineVar = f J launch(f)² = log 2 = σ(1, 0)², as in ExtractionOfGaussianFlags §2.6"
+       "statement": "I = {1}, v = 1, w = 0: lineVar = f J launch(f)² = log 2 = σ(1, 0)², as in ExtractionOfGaussianFlags §2.6; the same for the seat map e(j, 1) = N − J + j, which is no seating, so (d) needs no seating"
       },
       {
        "name": "validity without moderation",
@@ -697,7 +697,7 @@
      "id": "5.16",
      "kind": "theorem",
      "name": "second_half_steps",
-     "statement": "(a) Fields(O, P), (O, V) solid, a seating, Ω cloudy, a sampling for every(Col, act p), and a deck with the first statistics, even, Accent and Box(rawRad) give Show(P, m); (b) the same from a packed tray with 1/res(b*) ≺_peak share and a Marked deck on its lab, with a sampling for every(Col, every(Col, act p)); (d) the first statistics pass along a glass with Expense(d, e, 1), and marked decks give even accented decks on a projector's lab.",
+     "statement": "(a) Fields(O, P), (O, V) solid, a seating, Ω cloudy, a sampling for every(Col, act p), and a deck with the first statistics, even, Accent and Box(rawRad) give Show(P, m); (b) the same from a packed tray with 1/res(b*) ≺_peak share and a deck on its lab with Box(rawRad), the first statistics and Marked(e, m, act, d), with a sampling for every(Col, every(Col, act p)); (d) the first statistics pass along a glass with Expense(d, e, 1), and marked decks give even accented decks on a projector's lab.",
      "hypotheses": [
       "Fields(O, P)"
      ],
