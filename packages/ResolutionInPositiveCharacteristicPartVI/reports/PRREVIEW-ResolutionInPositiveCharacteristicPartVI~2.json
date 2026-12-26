@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartVI~2",
+  "head": "0051fba6a2f94c9e30c34ec38be88ac4eaa92579",
+  "pr": 9165,
+  "folder": "ResolutionInPositiveCharacteristicPartVI",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Earlier findings checked one by one (R01 repaired in part, C01, C02, C04 and N01 repaired, N02 open). The 15 sampled targets read at their declarations in OAI26lib at commit 25d68c0; every Needs citation resolved (132, at main and at the open heads of ResolutionInPositiveCharacteristicPartIV, MetricUltraproductsOfNormedRings and ResolutionInPositiveCharacteristicPartII); the six supplier additions read; the filed text compared section by section (one departure, R01). Suggested.lean elaborates with sorry the only warning. Automatic checks all passed; dependency check 0 problems, section check 0 findings, no supplier gap, no change outside the named folders.",
+  "text": "dcfab7dd479012c0",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The section added to DerivedDeRhamCohomology, the p-rank in finite and algebraic extensions, restates clause (f) of *p-bases of rings*, which the filed text cites for this step",
+    "where": "drop this pull request's §0.27 from TauCetiRoadmap/DerivedDeRhamCohomology/README.md",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristicPartVI~2"
+   }
+  ]
+ }
+}
