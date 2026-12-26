@@ -37,10 +37,11 @@ frames are built on Tau Ceti's p-bases of fields, `TauCeti.IsPBasis`.
 A roadmap file cannot import another, so the supplier notions the statements use are restated
 here under their names in this roadmap: `IsUnitFor`, `IsPrincipalOver`, `cutIdeal`,
 `IsLocalizationOf`, `IsDominatedBy`, `IsSmoothOff`, `IsBlowupPoint`, `IsMonomialIdeal` and
-`Resolves` (ResolutionInPositiveCharacteristic §§3.1–3.3), `IsGrading`, `IsFiniteHomogeneousSpan`
-and `GAR` (ResolutionInPositiveCharacteristic §§4.1 and 4.2), and the weights, marked algebras,
-centred valuations, tilts, Cartier frames, tropical bound pairs, valuation families and finite
-covers of ResolutionInPositiveCharacteristicPartV §§1.1–1.4 and 2.1–2.3.
+`Resolves` (ResolutionInPositiveCharacteristic §§3.1–3.3, whose blow-up points and monomial ideals
+are those of LocalUniformization §2.6 and SchemeAndStackFoundations §4.26), `IsGrading`,
+`IsFiniteHomogeneousSpan` and `GAR` (ResolutionInPositiveCharacteristic §§4.1 and 4.2), and the
+weights, marked algebras, centred valuations, tilts, Cartier frames, tropical bound pairs, valuation
+families and finite covers of ResolutionInPositiveCharacteristicPartV §§1.1–1.4 and 2.1–2.3.
 
 The other targets of the README (among them the hyperreal value field 1.2, log volume 3.4, shifts
 of frame coordinates 4.2, word bounds 4.7, orbit valuations 5.1, frames carried back along orbits
@@ -64,7 +65,8 @@ section Suppliers
 /-- An ideal `𝔞` of a local ring is *monomial* when `𝔞 = (x₁^e₁ ⋯ xₙ^eₙ)` for some `n ≥ 0`, some
 elements `x₁, …, xₙ` of the maximal ideal whose classes in `m/m²` are linearly independent over
 the residue field (part of a regular system of parameters) and exponents `eᵢ ≥ 1`; for `n = 0`
-this is the unit ideal (ResolutionInPositiveCharacteristic §3.3). -/
+this is the unit ideal (SchemeAndStackFoundations §4.26, as ResolutionInPositiveCharacteristic §3.3
+uses it). -/
 def IsMonomialIdeal {R : Type*} [CommRing R] [IsLocalRing R] (𝔞 : Ideal R) : Prop :=
   ∃ (n : ℕ) (x : Fin n → R) (hx : ∀ i, x i ∈ IsLocalRing.maximalIdeal R) (e : Fin n → ℕ),
     LinearIndependent (IsLocalRing.ResidueField R)
@@ -100,7 +102,8 @@ def IsSmoothOff (A : Subalgebra k K) (a : Set K) : Prop :=
 
 /-- A *blow-up point* of `M` over `A`, for `M` spanning a nonzero `A`-module, is a local algebra
 `R ⊇ A` over which `M` is principal such that `R ⊆ S` for every local algebra `S ⊇ A` over which
-`M` is principal and which `R` dominates (ResolutionInPositiveCharacteristic §3.3). -/
+`M` is principal and which `R` dominates (LocalUniformization §2.6, as
+ResolutionInPositiveCharacteristic §3.3 uses it). -/
 def IsBlowupPoint (A : Subalgebra k K) (M : Set K) (R : Subalgebra k K) : Prop :=
   Submodule.span A M ≠ ⊥ ∧ IsLocalRing R ∧ A ≤ R ∧ IsPrincipalOver R M ∧
     ∀ S : Subalgebra k K, IsLocalRing S → A ≤ S → IsPrincipalOver S M → IsDominatedBy S R →
@@ -386,13 +389,13 @@ def ExtensionData.Refines {A : Subalgebra k K} {X ι : Type*} (D : ExtensionData
 
 end Refinement
 
-/-- The statement `SR_k`, *simultaneous refinement* (README 6.2), for a field `k` and a prime
-`p`: for every field `K ⊇ k` of characteristic `p` essentially of finite type over `k`, every
+/-- The statement `SR_k`, *simultaneous refinement* (README 6.2), for a perfect field `k` and a
+prime `p`: for every field `K ⊇ k` of characteristic `p` essentially of finite type over `k`, every
 finitely generated `k`-subalgebra `A ⊆ K` with fraction field `K`, every finite `ι`, every set `X`
 and all extension data on `A` over `X`, some family `g` refines the data and some finite set of
 Cartier frames of `A` contains, for every `x`, a frame adapted to `(m(x), g(x))`. It is a named
 statement and is never asserted here. -/
-def SimultaneousRefinement (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] : Prop :=
+def SimultaneousRefinement (k : Type u) [Field k] [PerfectField k] (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ (K : Type u) [Field K] [Algebra k K] [CharP K p] [Algebra.EssFiniteType k K]
     (A : Subalgebra k K), A.FG → IsFractionRing A K →
     ∀ (ι : Type u) [Finite ι] (X : Type u) (D : ExtensionData A X ι),
@@ -540,11 +543,11 @@ end ValuationFamilies
 /-! ## Layer 9: Resolving centres and the graded affine theorem -/
 
 /-- The statement `RC_k`, *resolving centres from a finite cover* (README 9.1;
-ResolutionInPositiveCharacteristicPartV §7.4), for a field `k` and a prime `p`: for every field
-`K ⊇ k` of characteristic `p` essentially of finite type over `k`, a marked algebra over which some
-valuation family has a finite cover has a resolving centre. It is a named statement, used here
+ResolutionInPositiveCharacteristicPartV §7.4), for a perfect field `k` and a prime `p`: for every
+field `K ⊇ k` of characteristic `p` essentially of finite type over `k`, a marked algebra over which
+some valuation family has a finite cover has a resolving centre. It is a named statement, used here
 only as a hypothesis. -/
-def ResolvingCentres (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] : Prop :=
+def ResolvingCentres (k : Type u) [Field k] [PerfectField k] (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ (K : Type u) [Field K] [Algebra k K] [CharP K p] [Algebra.EssFiniteType k K]
     (A : MarkedAlgebra k K) (g : ValuationFamily A), g.HasFiniteCover p → A.HasResolvingCenter
 

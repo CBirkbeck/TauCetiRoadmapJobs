@@ -27,7 +27,7 @@ order-preserving: for `q > 0`, `h + q·g > 0` exactly when `g > −h/q`, exactly
 countable set of positive elements, so (i) gives `δ` with `0 < δ` below all of them, and `g ↦ δ·e(g)` is
 order-preserving with infinitesimal values.
 
-*Needs:* §§0.1 and 3.1; Mathlib `RootableBy`, `Hyperreal`.
+*Needs:* §§0.1, 0.4 and 3.1; Mathlib `RootableBy`, `Hyperreal`.
 
 **Checks.**
 

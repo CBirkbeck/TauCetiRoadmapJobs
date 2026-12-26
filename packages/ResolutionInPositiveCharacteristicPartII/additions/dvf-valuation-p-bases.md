@@ -52,8 +52,8 @@ coefficients; the remaining combination of the `uᵇ` has `W`-unit coefficients,
 
 **Checks.**
 - `𝔽_p(t)` with the `t`-adic valuation: `[K : Kᵖ] = p = [ℤ : pℤ]·1`, and `t` is a valuation p-basis
-  (the values `p·v(c_0)` and `p·v(c_1) + 1` of two terms never cancel), while `1 + t` is a p-basis that
-  is not: `(1 + t) − 1 = t` has value `1 > 0`.
+  (the values `p·v(c_e) + e`, `0 ≤ e < p`, of the terms are distinct modulo `p`, so they never
+  cancel), while `1 + t` is a p-basis that is not: `(1 + t) − 1 = t` has value `1 > 0`.
 - `𝔽_p(t, s)` with `s` as in the Conventions: `[K : Kᵖ] = p² > p = [Γ : pΓ]·[κ : κᵖ]`, so it has no
   valuation p-basis, as it is not inseparably defectless (§2.5).
 - For `𝔽_p(s, t)` with the lexicographic valuation with values `(1, 0)` at `s` and `(0, 1)` at `t`,

@@ -33,6 +33,6 @@ has `trdeg(F/k)` members and is a separating transcendence basis by DerivedDeRha
 - `𝔽_p(t)` with the `t`-adic valuation over `𝔽_p`: no transcendence defect, valuation p-basis `t`, a
   separating transcendence basis; the Gauss valuation of `𝔽_p(x)` over `𝔽_p`, with residue field
   `𝔽_p(x̄)`, has the valuation p-basis `x`, a unit.
-- Perfectness of `k` is needed in (b): over `k = 𝔽_p(u)` with the trivial valuation on `F = k(t)` and
-  the `t`-adic valuation, `F/k` has no transcendence defect, but a valuation p-basis has two members,
+- Perfectness of `k` is needed in (b): over `k = 𝔽_p(u)`, with the `t`-adic valuation of `F = k(t)`,
+  trivial on `k`, `F/k` has no transcendence defect, but a valuation p-basis has two members,
   `u` and `t`, while `trdeg(F/k) = 1`.

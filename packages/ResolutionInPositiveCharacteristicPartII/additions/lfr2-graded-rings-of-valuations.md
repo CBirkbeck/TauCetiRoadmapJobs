@@ -38,8 +38,10 @@ graded ring and initial forms). Prove:
   component of `f` of least `χ`-value is multiplicative in `f`; and every valuation `w` of `A` with
   `w(f) ≥ χ(d)` for every homogeneous `f` of degree `d` is at least this valuation on `A`.
 - (c) *The graded inequality.* For a subfield `k ⊆ A` on which `v` is trivial,
-  `trdeg_k gr_v A ≤ trdeg_k A` in `ℕ ∪ {∞}`, the transcendence degree of a domain being that of its
-  fraction field.
+  `trdeg_k gr_v A ≤ trdeg_k A` in `ℕ ∪ {∞}`, the transcendence degree of a ring being the largest
+  number of its elements algebraically independent over `k`, which for a domain is that of its fraction
+  field; when the support is nonzero, independent elements of `A/supp v` lift to independent elements
+  of `A`, so the inequality for the valuation induced on `A/supp v` gives it for `A`.
   - For a ring map `A → B` and a valuation `w` of `B` restricting to `v`, `gr_w B` is a
     `gr_v A`-algebra. If `v` has zero support, so that `A → B` and `gr_v A → gr_w B` are injective,
     then `trdeg_(gr_v A) gr_w B ≤ trdeg_A B`; so `trdeg_k gr_w B = trdeg_k gr_v A` when `B` is algebraic

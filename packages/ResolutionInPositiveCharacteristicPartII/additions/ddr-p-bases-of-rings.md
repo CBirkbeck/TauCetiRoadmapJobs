@@ -34,9 +34,10 @@ For a field and a finite family these are the p-bases of §0.23, Tau Ceti's `Tau
   `R → B[[T_1, …, T_s]]` with constant term `f` taking each `x_i` to `y_i`, and it agrees with `f` on
   every perfect subring of `R`.
 - (e) *Relative formal smoothness.* For a map `k → R` of `𝔽_p`-algebras: if the image of a family of
-  `k` p-spans `R`, then `R` is formally unramified over `k`; if `R` has a p-basis containing the image
-  of a p-spanning family of `k`, then `R` is formally smooth over `k`; and if `R` has a p-basis that is
-  the image of a p-spanning family of `k`, then `R` is formally étale over `k`.
+  `k` p-spans `R`, then `R` is formally unramified over `k`; if `R` has a p-basis of which the image
+  family of a p-spanning family of `k` is a subfamily, then `R` is formally smooth over `k`; and if the
+  image family of a p-spanning family of `k` is itself a p-basis of `R`, then `R` is formally étale
+  over `k`.
 - (f) *Fields.* Let `K` be a field of characteristic `p`. For every finite extension `L/K`,
   `[L : L^p] = [K : K^p]`, and for every algebraic extension `L/K`, `[L : L^p] ≤ [K : K^p]`. A separable
   algebraic extension carries p-bases to p-bases. An extension `L/K` is separable (geometrically
@@ -46,14 +47,15 @@ For a field and a finite family these are the p-bases of §0.23, Tau Ceti's `Tau
   `K` exactly when it is a separating transcendence basis of `K/k`.
 - (g) *Local rings over a perfect field.* Let `R` be a local ring essentially of finite type over a
   perfect field `k`, with residue field `κ`.
-  - The `k`-derivations of `R` into `κ` form a space of dimension `embdim R + trdeg_k κ`, which is at
-    least `trdeg_k R`, with equality exactly when `R` is regular.
+  - By clause (c) of the section *p-bases of local rings and regularity over a perfect field*, the
+    `k`-derivations of `R` into `κ` form a space of dimension `embdim R + trdeg_k κ`, which is at least
+    `trdeg_k R = dim R + trdeg_k κ` as `embdim R ≥ dim R`, with equality exactly when `R` is regular.
   - `R` is regular exactly when it has a finite p-basis, exactly when some p-spanning family has at
     most `trdeg_k R` members; such a family is a p-basis.
-  - For regular `R`: a finite family is a p-basis exactly when the `k`-derivations of `R` into `κ` may
-    be prescribed freely on it; members of the maximal ideal that are part of a regular system of
-    parameters extend to a p-basis by members of any p-spanning family; and every p-spanning family
-    contains a p-basis.
+  - For regular `R`: a finite family is a p-basis exactly when every assignment of values in `κ` to
+    its members is the restriction of exactly one `k`-derivation of `R` into `κ`; members of the
+    maximal ideal that are part of a regular system of parameters extend to a p-basis by members of any
+    p-spanning family; and every p-spanning family contains a p-basis.
 
 Route: (a) The coordinate `e = 0` makes Frobenius injective. For `S⁻¹R`, `r/s = (r·s^(p−1))/s^p`, and
 a relation in `S⁻¹R`, multiplied by `t^p` for the `t ∈ S` that clears it, is one in `R`; the map is
@@ -85,15 +87,16 @@ p-basis of `k` and a transcendence basis `T` give a p-basis of `k(T)`, and `K` i
 separable over `k(x)` by the criterion above; conversely a separating transcendence basis is a
 p-basis of `k(x)`, carried to `K`. (g) The first clause and the regularity criterion are those of the
 section *p-bases of local rings and regularity over a perfect field*, with `trdeg_k R = dim R +
-trdeg_k κ` and `embdim R ≥ dim R`. A finite p-basis gives, by (b), a space of derivations into `κ` of
-its size, and formal smoothness over `k`, hence regularity, so its size is `trdeg_k R`. For regular `R`,
+trdeg_k κ` and `embdim R ≥ dim R`. A finite p-basis gives, by (b), derivations into `κ` determined by,
+and freely prescribed on, its members, all `k`-linear as they kill `k = k^p`; so their space has its
+size, and with formal smoothness over `k`, hence regularity, that size is `trdeg_k R`. For regular `R`,
 a regular system of parameters and units whose residues are a separating transcendence basis of `κ`
 over `k` have differentials forming a basis of `Ω_(R/k) ⊗ κ`, by the exact sequence
 `0 → 𝔪/𝔪² → Ω_(R/k) ⊗ κ → Ω_(κ/k) → 0`; their differentials generate `Ω_(R/k)` by Nakayama, so they
-p-span `R` as in (b), with `trdeg_k R` members. A family on which derivations into `κ` may be
-prescribed freely has `trdeg_k R` members whose differentials are a basis of `Ω_(R/k) ⊗ κ`, and the
-same argument applies; partial parameters have independent differentials there, and are completed by
-members of a p-spanning family, whose differentials span it.
+p-span `R` as in (b), with `trdeg_k R` members. A family on which the `k`-derivations into `κ` are
+determined by their values, which may be prescribed freely, has `trdeg_k R` members whose differentials
+are a basis of `Ω_(R/k) ⊗ κ`, and the same argument applies; partial parameters have independent
+differentials there, and are completed by members of a p-spanning family, whose differentials span it.
 
 *Needs:* §0.23; the section *p-bases of local rings and regularity over a perfect field* of this
 layer; Mathlib `KaehlerDifferential`, `Derivation`, `Algebra.FormallySmooth`,
