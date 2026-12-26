@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-QuadraticRootEnvelopes~2",
+  "head": "dedfc92245ae7de1303ebf3e19558e559f766ae2",
+  "pr": 8074,
+  "folder": "QuadraticRootEnvelopes",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 (scope and fit) stopped the review: the only source of every headline target is the pull request author's own unrefereed manuscript and code repository, and no maintainers' decision covers it. Read README.md, Suggested.lean, metadata.toml, the pull request's text and the worker's check list; no other step was made.",
+  "text": "315ff61b0cdd2afc",
+  "supplier_gaps": "add"
+ }
+}
