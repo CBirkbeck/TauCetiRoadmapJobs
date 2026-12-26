@@ -1,0 +1,1033 @@
+{
+ "roadmap": "VerticalFluxReduction",
+ "title": "Vertical flux reduction",
+ "parent": null,
+ "summary": "Part I of the vertical flux reduction, which serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through VerticalFluxReductionPartIII. It lets moderate hyperintegers and integer matrices act on powers in a length category at a scale, collects tools for cuts and sectors, defines plates and strictifications, and proves the strictification theorem: every plate has a strictification, the model of the motor whose prices are losses of tight length of solution cuts of guards of linear membership tests. Layer 0 proves the lattice form of what a strictification identifies and the calculus of length functions on strict calculi.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Meet-preserving maps of valued lattices; length functions",
+   "targets": [
+    {
+     "id": "0.14",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.MeetHom.criterion",
+     "statement": "Let L, M be lattices, Γ a linearly ordered abelian group, ℓ : L → Γ modular, w : M → Γ modular and strictly increasing, and φ : L → M with φ(a ⊓ b) = φ(a) ⊓ φ(b) and w∘φ = ℓ. Then (a) φ and ℓ are monotone; (b) φ(a) ≤ φ(b) iff ℓ(a ⊓ b) = ℓ(a); (c) φ(a ⊔ b) = φ(a) ⊔ φ(b); (d) φ(a) = φ(b) iff ℓ(a ⊓ b) = ℓ(a) = ℓ(b) iff 2ℓ(a ⊔ b) − ℓ(a) − ℓ(b) = 0 iff rd(a, b) = 0; (e) the relation rd = 0 is the kernel of φ, a lattice congruence, and φ induces a lattice isomorphism from the quotient onto φ(L), carrying ℓ to w, onto M when φ is onto.",
+     "hypotheses": [
+      "L, M lattices",
+      "Γ a linearly ordered abelian group",
+      "ℓ modular",
+      "w modular and strictly increasing",
+      "φ preserves ⊓",
+      "w∘φ = ℓ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; the case of tight cuts and zones is the route of ER/PlateBuild/Distance.lean (zone_le, zone_inf), read in a lattice"
+     },
+     "prerequisites": [
+      "mathlib:Lattice",
+      "mathlib:LinearOrder",
+      "mathlib:AddCommGroup",
+      "mathlib:IsOrderedAddMonoid",
+      "mathlib:Setoid.ker"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pentagon",
+       "kind": "computation",
+       "statement": "On the pentagon 0 < a < c < 1, 0 < b < 1 with ℓ = 0,1,1,1,2 and φ to the subspaces of K² (a, c ↦ ℓ₁, b ↦ ℓ₂): 2ℓ(a ⊔ c) − ℓ(a) − ℓ(c) = 0 and φ(a) = φ(c); 2ℓ(a ⊔ b) − ℓ(a) − ℓ(b) = 2 and φ(a) ≠ φ(b); the quotient is the four-element Boolean lattice."
+      },
+      {
+       "name": "monotone not enough",
+       "kind": "non-example",
+       "statement": "On the Boolean lattice {0,a,b,1} with ℓ = 0,1,1,2, the monotone map sending a, b to one line ℓ₁ of K² has w∘φ = ℓ but keeps neither ⊓ nor ⊔."
+      },
+      {
+       "name": "strictness needed",
+       "kind": "non-example",
+       "statement": "For M = {0 < x, y < u < 1} with w = 0,1,1,2,2 (modular, not strict), the meet-preserving map 0,a,b,1 ↦ 0,x,y,1 has w∘φ = ℓ but φ(a ⊔ b) = 1 ≠ u = φ(a) ⊔ φ(b)."
+      }
+     ]
+    },
+    {
+     "id": "0.15",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.LengthFunction.laws",
+     "statement": "Belongs in DimensionModulesAndDefinableSubspaces §4.6 as clause (f). Let M be a strict calculus whose arity one has a least subspace and ℓ a monotone function from the subspaces of every arity to a linearly ordered abelian group with ℓ(A ∩ ker t) + ℓ(tA) = ℓ(A) for every subspace A of arity ι and κ × ι matrix t. Then ℓ(⊥_ι) = 0; ℓ(A ⊕ B) = ℓ(A) + ℓ(B); ℓ is modular; ℓ(tA + B) + ℓ(A ∩ t⁻¹B) = ℓ(A) + ℓ(B), so M with ℓ for val satisfies (P0)–(P6) with values in that group; for B ≤ B′, ℓ(A ∩ t⁻¹B′) − ℓ(A ∩ t⁻¹B) ≤ ℓ(B′) − ℓ(B); and with a greatest subspace in arity one, codim(A) = ℓ(⊤_ι) − ℓ(A) is antitone and codim(A ⊓ A′) ≤ codim(A) + codim(A′).",
+     "hypotheses": [
+      "M a strict calculus (DimensionModulesAndDefinableSubspaces §2.1)",
+      "arity one has a least subspace",
+      "ℓ monotone with values in a linearly ordered abelian group",
+      "split: ℓ(A ∩ ker t) + ℓ(tA) = ℓ(A)",
+      "for codim: arity one has a greatest subspace"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; the counterpart on tight cuts is ER/PlateBuild/Head.lean (inc_pre, price_merge)"
+     },
+     "prerequisites": [
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "split stronger than (P6)",
+       "kind": "non-example",
+       "statement": "In the field calculus of K, val = dim + 5·#ι satisfies (P5)–(P6) but not the split: at t = 1 on A = K, 5 + 6 ≠ 6."
+      },
+      {
+       "name": "dim squared",
+       "kind": "non-example",
+       "statement": "ℓ = dim² is monotone but fails the split at A = K², t = (1 0): 1 + 1 ≠ 4."
+      },
+      {
+       "name": "non-archimedean values",
+       "kind": "computation",
+       "statement": "For Γ = ℤ × ℤ lexicographic and ℓ = c·dim, codim(ℓ₁ ⊓ ℓ₂) = 2c = codim(ℓ₁) + codim(ℓ₂) for two distinct lines of arity two."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Moderate integers and integer matrices acting on powers",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "construction",
+     "name": "VerticalFluxReduction.scalar",
+     "statement": "(a) Z_G, the G-moderate hyperintegers, a subring of ℤˢ with Z_G ⊆ Z_H for G ≤ H; Σf over a G-small I (hyperfinite sum for legal f, 0 otherwise) with additivity, unit sums and Σ0 = 0; partSum(f, p) with partSum(f, ∅) = 0, partSum(f, I) = Σf, partSum(f, p + i) = f_i + partSum(f, p) for i ∉ p; pos(a) = max(a, 0) G-moderate and a = Σ_[pos a] 1 − Σ_[pos(−a)] 1. (b) copies(X, n) = Σ_[n] id_X, scalar(X, a) = copies(X, pos a) − copies(X, pos(−a)); constancy of 1-periodic legal maps; scalar is a ring homomorphism Z_G → End X, natural in X, with scalar(X, Σu) = Σ_i scalar(X, u_i) for legal u over a type small at H ≤ G and at G. (c) Mat_G(I, J), an abelian group with product, pick(p), identity pick(id) and transposition, all legal. (d) act(A) : X^J → X^I for A ∈ Mat_D(I, J), D ≤ G, the matrix of maps (i, j) ↦ scalar(X, A(i, j)), with act(0) = 0, additivity, act(AB) = act(A)∘act(B), act(id) = id, eval_i∘act(pick p) = eval_(p(i)), f^I∘act(A) = act(A)∘f^J, legal.",
+     "hypotheses": [
+      "D ≤ G scales",
+      "C a length category at G",
+      "I, J small at D and at G for act",
+      "families legal where the statement says so"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/Integer.lean (sum, pos_sub_neg); ER/HX/Scalar.lean (integer_constant, copies, copies_step, scalar, scalar_step, scalar_mul, scalar_natural, scalar_widen_sum, scalar_sum); ER/HX/MatrixZ.lean (MatZ, comp); ER/HX/ActZ.lean (actZ, actZ_comp)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §5.18",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "mathlib:max_zero_sub_max_neg_zero_eq_self"
+     ],
+     "api": [
+      {
+       "name": "constancy",
+       "role": "characterisation",
+       "statement": "A legal u from Z_G to maps X → Y with u(a + 1) = u(a) for all a is constant."
+      },
+      {
+       "name": "scalar ring hom",
+       "role": "structure",
+       "statement": "scalar(X, ·) : Z_G → End X is a ring homomorphism, natural in X."
+      },
+      {
+       "name": "scalar of a sum",
+       "role": "compatibility",
+       "statement": "For H ≤ G, I small at H and at G and legal u : I → Z_H, scalar(X, Σu) = Σ_i scalar(X, u_i)."
+      },
+      {
+       "name": "act multiplicative",
+       "role": "functoriality",
+       "statement": "act(AB) = act(A)∘act(B), act(id) = id, act additive, eval_i∘act(pick p) = eval_(p(i))."
+      },
+      {
+       "name": "act natural",
+       "role": "functoriality",
+       "statement": "f^I∘act(A) = act(A)∘f^J for every map f : X → Y."
+      }
+     ],
+     "tests": [
+      {
+       "name": "standard integers",
+       "kind": "compatibility",
+       "statement": "scalar(X, 2) = id + id, scalar(X, −1) = −id; scalar(X, n·1) = n·id for standard n; the variant copies(X, |a|) gives id at a = −1."
+      },
+      {
+       "name": "order of a product",
+       "kind": "computation",
+       "statement": "For A = [[0,1],[0,0]], B = [[0,0],[1,0]]: act(A)∘act(B) = act(AB), AB = [[1,0],[0,0]], not act(BA)."
+      },
+      {
+       "name": "empty index",
+       "kind": "degenerate",
+       "statement": "For J empty, Mat_G(I, J) has one element and act(A) = 0 : X^∅ → X^I."
+      },
+      {
+       "name": "permutation",
+       "kind": "computation",
+       "statement": "For the swap p of {0, 1}, act(pick p) exchanges the two components."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "VerticalFluxReduction.intSig",
+     "statement": "(a) Integer wires at D (D-small internal types of the lowest universe), A × B = A ⊔ B, ΠW the internal dependent sum with slot (the one-point type when I is not small or W not legal); arrows A → B are matrices in Mat_D(B, A), composition is the product; knobs id, fst = pick(left), snd = pick(right), ⟨f, g⟩, inl, inr, eval_i = pick(j ↦ slot(i, j)), single_i its transpose, tuple, diag, subtotal_p. (b) They are coherent with arity D-small: a signature sig(D) at D. (c) on(X, A) = X^A and run(f) = act(f) : X^A → X^B, with run(0) = 0, run(id) = id, run(g∘f) = run(g)∘run(f), additivity, legal; run(fst), run(snd) are the components under X^(A⊔B) ≅ X^A × X^B; ψ_W : X^(ΠW) ≅ Π_i X^(W(i)) with components run(eval_i).",
+     "hypotheses": [
+      "D ≤ G",
+      "I D-small and W legal for ΠW, ψ_W"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/LittleIndex.lean (Wire, pi); ER/HX/LittleOps.lean (Arr); ER/HX/LittleSig.lean (sig); ER/HX/Little.lean (on, run, onPi)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:ExtractionOfGaussianFlags §1.1"
+     ],
+     "api": [
+      {
+       "name": "sig(D)",
+       "role": "structure",
+       "statement": "The knobs of (a) are coherent with arity D-small, a signature at D."
+      },
+      {
+       "name": "run functorial",
+       "role": "functoriality",
+       "statement": "run(g∘f) = run(g)∘run(f), run(id) = id, run additive."
+      },
+      {
+       "name": "psi_W",
+       "role": "universal property",
+       "statement": "ψ_W is an isomorphism with components run(eval_i) and run(eval_i)x = eval_i(ψ_W x)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rows index the target",
+       "kind": "computation",
+       "statement": "fst = (1 0) ∈ Mat_D(A, A ⊔ B) for A = B = pt, run(fst)(x_l, x_r) = x_l; its transpose is inl with run(inl)x = (x, 0)."
+      },
+      {
+       "name": "subtotal",
+       "kind": "non-example",
+       "statement": "For I = [2], subtotal_({0}) = (1 0), subtotal_({0, 1}) = (1 1) = eval_1 + subtotal_({0}); the rule subtotal_(p+i) = subtotal_p would make the codiagonal 0."
+      },
+      {
+       "name": "junk wire",
+       "kind": "degenerate",
+       "statement": "For I not D-small, ΠW is the one-point type and eval_i = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Tools for maps, cuts and sectors",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.Spelling.exists",
+     "statement": "A spelling of a map f : X → Y is an arrow u : X.w → Y.w that descends from X to Y with induced map f. Spellings exist, legally in all data, for id, 0, fst, snd; composites, pairings, sums, negatives and differences of spelled maps; over a G-small I with legal families, Π, blocks, eval_i, single_i, codiag, Σ_i and copi of spelled maps and matrices of spelled maps; copies(X, n), scalar(X, a); and act(A) for every A ∈ Mat_D(I, J), D ≤ G, in any signature. A spelling of f is one of g when f = g.",
+     "hypotheses": [
+      "C a length category at G with any signature",
+      "families legal over G-small I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/Spell.lean; ER/HX/SpellMatrix.lean (actZ)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:ExtractionOfGaussianFlags §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "many spellings",
+       "kind": "characterisation",
+       "statement": "The zero map is spelled by the zero arrow and by every arrow carrying num_X into den_Y."
+      },
+      {
+       "name": "descent needs denominators",
+       "kind": "non-example",
+       "statement": "For X = (K, K, 0) and Z = (K, K, K), the identity arrow descends from X to Z but not from Z to X."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.rankDist_splice_tail",
+     "statement": "(a) rd(U, V) = D(U, V) + D(V, U), the rank pseudometric of dim with values in R_G: rd ≥ 0, symmetric, rd = 2dim(U ⊔ V) − dim U − dim V = dim U + dim V − 2dim(U ⊓ V), = dim V − dim U for U ≤ V, triangle and sorting inequalities; rd(U, V) = 0 iff U = V; rd(U, ⊥) = dim U; rd(U × V, W × Z) = rd(U, W) + rd(V, Z); rd(U, ⊤) = dim X − dim U; images and preimages contract rd, with equality for f injective, resp. surjective. (b) dim(U ⊓ f⁻¹V) + dim(f(U) ⊔ V) = dim U + dim V; ⊥^I = ⊥, ⊤^I = ⊤, (U ⊓ V)^I = U^I ⊓ V^I, (U ⊔ V)^I = U^I ⊔ V^I. (c) For every internal strict total order ≺ on a G-small I, with before(i) its predecessors: Σ_i [f(before i) − f(before i + i)] = f(∅) − f(I) for legal f; tail(T, p) = T ⊓ Π_i(⊥ if i ∈ p, else ⊤) and fragment(T, i) = eval_i(tail(T, before i)) with tail(T, I) = ⊥, tail(T, ∅) = T, tail(T, p) ≤ T, fragment monotone, the membership rule, tail(T, p + i) = tail(T, p) ⊓ ker eval_i, single_i(U_i) ≤ tail(ΠU, before i) and fragment(ΠU, i) = U_i; in particular for the transfer of WellOrderingRel.",
+     "hypotheses": [
+      "I G-small",
+      "A, U legal families where stated",
+      "f legal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/Travel.lean; ER/HX/Splice.lean (splice_dim); ER/HX/Tail.lean (before, sum_before, tail, fragment, tail_plus, fragment_pi)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §0.21",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "mathlib:WellOrderingRel"
+     ],
+     "api": [
+      {
+       "name": "rd pseudometric",
+       "role": "structure",
+       "statement": "rd is a pseudometric on cuts, a metric as rd = 0 forces equality."
+      },
+      {
+       "name": "splice",
+       "role": "characterisation",
+       "statement": "dim(U ⊓ f⁻¹V) + dim(f(U) ⊔ V) = dim U + dim V."
+      },
+      {
+       "name": "fragments",
+       "role": "characterisation",
+       "statement": "fragment(ΠU, i) = U_i for legal A, U."
+      }
+     ],
+     "tests": [
+      {
+       "name": "lines in a plane",
+       "kind": "computation",
+       "statement": "In 𝔽₂², rd(ℓ₁, ℓ₂) = 2, rd(ℓ₁, 0) = 1; the triangle inequality is attained; sorting at (ℓ₁, ℓ₂, ℓ₁, 0) reads 0 + 1 ≤ 0 + 1."
+      },
+      {
+       "name": "images contract strictly",
+       "kind": "non-example",
+       "statement": "For f(x, y) = (x, 0) on 𝔽₂², U = ⟨(0,1)⟩, V = 0: rd(f U, f V) = 0 < 1."
+      },
+      {
+       "name": "splice extremes",
+       "kind": "degenerate",
+       "statement": "At f = id the splice is the modular law; at f = 0 it reads dim U + dim V = dim U + dim V."
+      },
+      {
+       "name": "fragments add up",
+       "kind": "computation",
+       "statement": "Σ_i dim fragment(T, i) = dim T; for the diagonal T of X × X with 0 ≺ 1 the fragments are X and 0, exchanged by the reversed order."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.sector_tools",
+     "statement": "(a) Images, preimages, products, powers and fragments of sectors; f(a) ≤ b iff a ≤ f⁻¹(b); monotonicity; sector mass mass(a) = dim a.lo + dim a.hi and total leakage tl(a, b) = D(a.lo, b.lo) + D(a.hi, b.hi) with mass(⊥) = 0, mass(⊤) = 2dim X, 0 ≤ mass ≤ 2dim X, mass monotone, tl ≥ 0, tl(a, b) = mass(a) − mass(a ⊓ b) = mass(a ⊔ b) − mass(b) = tl(b, a) + mass(a) − mass(b), tl(f(a), d) = tl(a, f⁻¹d), triangle, dim obj(through(a, b)) ≤ tl(b, a). (b) env(x) = x.lo × x.hi, open(U) = (fst U, fst U ⊔ snd U): a Galois insertion, env keeps ⊓, ⊔, images and preimages under f × f and powers. (c) For maps i : M → X, q : M → Y, up(U) = i(q⁻¹U), down(W) = q(i⁻¹W): monotone, up(⊤) = range i, up(⊥) = i(ker q), up(down W) = up(⊥) ⊔ (up(⊤) ⊓ W); for i injective and q surjective, down∘up = id and up an order embedding; meets for i injective, joins for q surjective; the two commuting-square rules. (d) inc(proj⁻¹U) = up_t(U); alignment; pavilion.",
+     "hypotheses": [
+      "sectors of objects of C",
+      "I G-small with legal families for Π, powers, pavilion",
+      "injectivity/surjectivity where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/SectorOps.lean (image, pi, pow, fragment, mass, totalLeak, through_bound); ER/HX/Envelope.lean (envelope, openAt, le_envelope, envelope_pow); ER/HX/Viewlift.lean (up, down, up_image, up_preimage); ER/HX/Pavilion.lean (span, align, pavilion)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:ExtractionOfGaussianFlags §2.4"
+     ],
+     "api": [
+      {
+       "name": "envelope Galois insertion",
+       "role": "universal property",
+       "statement": "U ≤ env(x) iff open(U) ≤ x, and open(env x) = x."
+      },
+      {
+       "name": "up/down correspondence",
+       "role": "characterisation",
+       "statement": "For i injective and q surjective, down(up U) = U and up is an order embedding."
+      },
+      {
+       "name": "alignment",
+       "role": "universal property",
+       "statement": "f injective, q surjective, f(ker q) = t.lo, range f = t.hi give e : Y ≅ obj(t) with up_t(e U) = f(q⁻¹U)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "mass and leakage",
+       "kind": "computation",
+       "statement": "In K², a = (0, ℓ₁), b = (ℓ₂, K²): mass 1 and 3, tl(a, b) = 0, tl(b, a) = 2 = tl(a, b) + mass(b) − mass(a)."
+      },
+      {
+       "name": "open not injective",
+       "kind": "non-example",
+       "statement": "For the diagonal U of K × K, open(U) = (K, K) and env(open U) = K × K > U."
+      },
+      {
+       "name": "injectivity for meets",
+       "kind": "non-example",
+       "statement": "For i(x, y) = x + y, q = id and the two axes U, V: up(U ⊓ V) = 0 ≠ K = up(U) ⊓ up(V)."
+      },
+      {
+       "name": "sector presentation",
+       "kind": "compatibility",
+       "statement": "For (inc, proj) of a sector t, up(⊤) = t.hi and up(⊥) = t.lo, as HyperfiniteLengthCategoriesPartVI §4.14(a)."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.weight_residue_graph",
+     "statement": "(a) For a weight w: w(ker(U, f)) ≤ w(U); w(where(U, f, V)) + w(f(U) ⊔ V) ≤ w(U) + w(V); w(where(U, f, V)) ≤ w(U) + w(V); w(U ⊓ V) + w(U ⊔ V) ≤ w(U) + w(V), w(U ⊓ V), w(U ⊔ V) ≤ w(U) + w(V); weight-0 zones closed under images, kernels, ×, where, ⊓, ⊔ and Π over G-small I. (b) x represents a if x =ₐ_v(G) val a: x moderate, res x = a; moderate x represents res x; val a represents a; 0, 1, 2; −, +, −, ×, and ÷ for b ≠ 0. (c) inc_U(W) has the zone of W; inc_U × inc_V = inc_(U×V); bb(g) = (inc_U × inc_V)(graph g) with its membership; bb(g) = graph f ⊓ (U × V) when inc_V∘g = f∘inc_U.",
+     "hypotheses": [
+      "w a weight (HyperfiniteLengthCategoriesPartIII §4.17)",
+      "b ≠ 0 for quotients",
+      "legal families for Π"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/Fares.lean; ER/HX/Shine.lean; ER/HX/IncGraph.lean (billboard, billboard_graph, zone_graph_restrict)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dim submodular equality",
+       "kind": "compatibility",
+       "statement": "For w = dim the submodularity is the modular law; for two lines of K², 0 + 2 = 1 + 1."
+      },
+      {
+       "name": "nonzero denominator",
+       "kind": "non-example",
+       "statement": "For x = y tiny nonzero, x/x = 1 represents 1 while 0/0 = 0; the quotient clause needs b ≠ 0."
+      },
+      {
+       "name": "restricted graph",
+       "kind": "degenerate",
+       "statement": "For U = V = ⊤, bb(g) is the image of graph g; for U = ⊥, bb(g) = ⊥."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Plates and strictifications",
+   "targets": [
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.Plate.exists_strict",
+     "statement": "(a) A plate p on X: a predicate tight on the cuts at every wire and a length ℓ(U) ∈ R_D, with ⊥, ⊤ tight, tight cuts closed under ⊓, ⊔, run(f)(·), run(f)⁻¹(·) and ψ_W⁻¹(Π_i U_i) for legal families of tight U_i over D-small I; ℓ legal on tight cuts, ℓ(⊥) = 0, monotone and modular on tight cuts, split ℓ(U ⊓ ker run f) + ℓ(run f(U)) = ℓ(U); and an enumeration browse_n covering every legal probe family of tight cuts from a standard N on. (b) A strictification: a length category K at D with signature sig(D) and pass from cuts to zones, legal on tight cuts, with dim pass(U) = ℓ(U), pass(U ⊓ V) = pass U ⊓ pass V, pass(run(f)(U)) = f(pass U) for tight U, V, and onto legal probe families of zones. (c) Theorem: for all D ≤ G, every length category C at G with any signature, every object X and every plate p on X, p has a strictification (proved in 5.13(c)). (d) In every strictification, for tight U, V: pass U ≤ pass V iff ℓ(U ⊓ V) = ℓ(U); pass U = pass V iff 2ℓ(U ⊔ V) − ℓ(U) − ℓ(V) = 0; pass monotone, keeps joins, onto the zones; pass induces a lattice isomorphism from the quotient of the tight cuts at rank distance 0 onto the zones, carrying ℓ to dim.",
+     "hypotheses": [
+      "D ≤ G scales",
+      "C a length category at G with any signature",
+      "X an object of C",
+      "p a plate on X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/Plate.lean (Plate, Plate.Strict, Plate.Theorem); ER/PlateBuild/Done.lean (strict, build) for (c); (d) written here"
+     },
+     "prerequisites": [
+      "target:0.14",
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
+     ],
+     "api": [
+      {
+       "name": "Plate",
+       "role": "structure",
+       "statement": "The data and axioms of (a): tight cuts, length ℓ, closure, legality, ℓ(⊥) = 0, monotone, modular, split, enumeration."
+      },
+      {
+       "name": "Strict",
+       "role": "structure",
+       "statement": "The data and axioms of (b): K, pass, legality, dim, meets, images, onto."
+      },
+      {
+       "name": "pass order criterion",
+       "role": "characterisation",
+       "statement": "pass U ≤ pass V iff ℓ(U ⊓ V) = ℓ(U), for tight U, V."
+      },
+      {
+       "name": "pass joins",
+       "role": "characterisation",
+       "statement": "pass(U ⊔ V) = pass U ⊔ pass V for tight U, V."
+      }
+     ],
+     "tests": [
+      {
+       "name": "full plate",
+       "kind": "compatibility",
+       "statement": "Every cut tight, D = G, ℓ = dim: the length axioms are rank–nullity and modularity, and pass is injective on cuts."
+      },
+      {
+       "name": "empty wire",
+       "kind": "degenerate",
+       "statement": "X^∅ has only 0, so ⊥ = ⊤ and ℓ(⊤) = 0 there."
+      },
+      {
+       "name": "length zero",
+       "kind": "degenerate",
+       "statement": "If ℓ ≡ 0 on tight cuts, every zone of K at a wire is pass(⊥) = ⊥."
+      },
+      {
+       "name": "meets not joins",
+       "kind": "characterisation",
+       "statement": "The axioms ask meets and images only; joins are derived; a monotone map carrying ℓ to dim need not keep joins (0.14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Prices of guards of membership tests on a plate",
+   "targets": [
+    {
+     "id": "4.8",
+     "kind": "construction",
+     "name": "VerticalFluxReduction.Plate.layout",
+     "statement": "(a) The alphabet of p: one tag, targets the types, coefficients of a the maps a → ℤ, sensors pairs (serial, handle) of naturals; its internal alphabet; port(A). (b) text(A, n, k) = ⊥ for n = 0 and browse_m(A, k) for n = m + 1 (a fixed standard index at nonstandard n); body(A, r) = text(A, serial r, handle r); r valid if its serial is standard, its target the port of a D-small type and its body tight; eye(A) = (0, 0) valid with body ⊥; decoding legal; encoding of legal probe families of tight cuts by legal families of valid sensors. (c) The budget B(p) at D: every tag a source, sensed = valid, pools the coefficients with D-moderate entries, closed under hyperfinite sums over D-small types. (d) The layout of sig(D): port, eye, route(f)v = (Σ_j f(i, j)v_j)_i, sending pools to pools, functorial and additive, route(pick q)(v)_i = v_(q(i)), faithful on ΠW.",
+     "hypotheses": [
+      "p a plate on X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/PlateBuild/Cast.lean (font, Valid, legal_readValid, encode); ER/PlateBuild/Ink.lean (budget, pipes)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.7",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:GlobalAndLocalRegistersPartII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartII §2.4",
+      "mathlib:Finite.exists_max"
+     ],
+     "api": [
+      {
+       "name": "decoding legal",
+       "role": "constructor",
+       "statement": "(A, r, validity) ↦ body(A, r) is legal."
+      },
+      {
+       "name": "encoding",
+       "role": "constructor",
+       "statement": "Every legal probe family of tight cuts is the family of bodies of a legal family of valid sensors."
+      }
+     ],
+     "tests": [
+      {
+       "name": "eye reads bottom",
+       "kind": "degenerate",
+       "statement": "body(A, eye A) = text(A, 0, 0) = ⊥."
+      },
+      {
+       "name": "standard serial",
+       "kind": "non-example",
+       "statement": "A sensor with nonstandard serial is not valid."
+      },
+      {
+       "name": "route on a permutation",
+       "kind": "computation",
+       "statement": "For the swap q of {0, 1}, route(pick q)(v₀, v₁) = (v₁, v₀)."
+      }
+     ]
+    },
+    {
+     "id": "4.9",
+     "kind": "construction",
+     "name": "VerticalFluxReduction.Plate.sol",
+     "statement": "(a) Lines l : R → keys, racks (D-light hyperfinite sets of keys) with span(t) = [card t] and line(t); form(l, x) ∈ Arr(R, A) with entries x(l(j))_i and scan(l, x) = run(form(l, x)); scan(l, 0) = 0, scan(l, x − y) = scan(l, x) − scan(l, y), scan(l, route(f)x) = run(f)∘scan(l, x). (b) test(l, c) = scan(l, x)⁻¹body(A, r) for a safe claim c = ⟨r, d, x⟩, tight and independent of d; sol(l, g), the meet of the tests over an internal enumeration of an admissible g, tight, with its membership, sol(l, ⊥) = ⊤, sol(l, g ⊔ h) = sol(l, g) ⊓ sol(l, h), sol(l, {c}) = test(l, c), antitone in g, and sol(m, g) = F⁻¹sol(l, g) when scan(m, x_c) = scan(l, x_c)∘F for every claim. (c) insert(t, m); scan(m, x) = scan(line t, x)∘run(insert(t, m)) when the support of x lies in t; keys(x) and spine(g) are racks; sol(m, g) = run(insert(t, m))⁻¹sol(line t, g) when spine(g) ⊆ t.",
+     "hypotheses": [
+      "p a plate on X",
+      "x good, c safe, g admissible"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/PlateBuild/Line.lean (form, test); ER/PlateBuild/Stage.lean (sol); ER/PlateBuild/Funnel.lean (row_inj, funnel, spine)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.7",
+      "target:4.8",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:GlobalAndLocalRegistersPartII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartII §1.3"
+     ],
+     "api": [
+      {
+       "name": "sol of a union",
+       "role": "characterisation",
+       "statement": "sol(l, g ⊔ h) = sol(l, g) ⊓ sol(l, h)."
+      },
+      {
+       "name": "sol along insert",
+       "role": "compatibility",
+       "statement": "sol(m, g) = run(insert(t, m))⁻¹sol(line t, g) for spine(g) ⊆ t."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one-key form",
+       "kind": "computation",
+       "statement": "For A = R = pt and x with value v at the key: scan = scalar(X, v); for v = 0 the test is ⊤."
+      },
+      {
+       "name": "empty guard",
+       "kind": "degenerate",
+       "statement": "sol(l, ⊥) = ⊤."
+      },
+      {
+       "name": "support hypothesis",
+       "kind": "non-example",
+       "statement": "A support key outside t listed by m gives a zero column of insert(t, m) but the nonzero column x(k) of form(m, x)."
+      }
+     ]
+    },
+    {
+     "id": "4.10",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.Plate.price",
+     "statement": "(a) For tight U, V ≤ W: ℓ(U ⊓ W) − ℓ(U ⊓ V) ≤ ℓ(W) − ℓ(V); ℓ(run(f)⁻¹U) = ℓ(ker run f) + ℓ(range run f ⊓ U); ℓ(run(f)⁻¹W) − ℓ(run(f)⁻¹V) ≤ ℓ(W) − ℓ(V). (b) height(l, g) = ℓ(⊤) − ℓ(sol(l, g)), reach(l, g, x) = scan(l, x)(sol(l, g)); transport along run(f). (c) price(g) = height(line(spine g), g), scope(g, x) = reach(line(spine g ∪ keys x), g, x), tight and legal; heights ≤ price with equality at racks ⊇ spine(g); reaches ≤ scope with equality at racks ⊇ spine(g) ∪ keys(x); price(⊥) = 0; monotone; subadditive. (d) price(g ⊔ {⟨eye A, d, x⟩}) = price(g) + ℓ(scope(g, x)); scope(g, route(f)x) = run(f)(scope(g, x)).",
+     "hypotheses": [
+      "p a plate on X",
+      "g, h admissible, x good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/PlateBuild/Head.lean (inc_pre, height, reach, price, scope, height_le, reach_le, price_mono, price_merge, price_width, scope_via)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.7",
+      "target:4.8",
+      "target:4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "api": [
+      {
+       "name": "price extremal",
+       "role": "characterisation",
+       "statement": "height(l, g) ≤ price(g) for every line, with equality at line(t), t ⊇ spine(g)."
+      },
+      {
+       "name": "price of an eye claim",
+       "role": "characterisation",
+       "statement": "price(g ⊔ {⟨eye A, d, x⟩}) = price(g) + ℓ(scope(g, x))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one eye claim",
+       "kind": "computation",
+       "statement": "price({⟨eye A, d, x⟩}) = ℓ(range of the scan); for the generic expression, ℓ(X^A)."
+      },
+      {
+       "name": "subadditivity",
+       "kind": "characterisation",
+       "statement": "Equality for guards on complementary regions; price(g ⊔ g) = price(g) < 2price(g) when price(g) > 0."
+      },
+      {
+       "name": "contraction extremes",
+       "kind": "degenerate",
+       "statement": "At U = ⊤ the contraction is an equality; at U = ⊥ it is monotonicity."
+      }
+     ]
+    },
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.Plate.price_separate",
+     "statement": "(a) pad(l, U), the diagonal 0/1 matrix of the keys with store in U; scan(l, cut(U)x) = scan(l, x)∘run(pad(l, U)); run(pad(l, U))⁻¹sol(l, g) = sol(l, cut(U) ▷ g), ⊤ for g on Uᶜ. (b) For g on Uᶜ: price(g) + price(cut(U) ▷ h) ≤ price(g ⊔ h); for g on U and h on Uᶜ: price(g ⊔ h) = price(g) + price(h), reach and scope of x − y are the joins. (c) price(shift(g, d)) = price(g); substitution sol(l, u ▷ g) = run(F)⁻¹sol(m, g) for stable u; spreading operations decrease price and scope; row maps spread and are closed under products; 0, 1 and sums and differences of spreading operations spread; peek(f) and post(f, d) are row maps; 1 ± post(i, d)·peek(f) spread; price and scope are invariant under post(f, d).",
+     "hypotheses": [
+      "p a plate on X",
+      "d moderate",
+      "u stable where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/PlateBuild/Separate.lean (price_tri, scope_separate); ER/PlateBuild/Pull.lean (RowsMap, Spread); ER/PlateBuild/Pad.lean (pad, spread_peel, price_post)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:4.9",
+      "target:4.10",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:GlobalAndLocalRegistersPartII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartII §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pad on two keys",
+       "kind": "computation",
+       "statement": "pad(l, U) = [[1, 0], [0, 0]] keeps the first column of form(l, x)."
+      },
+      {
+       "name": "disjoint regions",
+       "kind": "non-example",
+       "statement": "For h = g on U, price(g ⊔ h) = price(g), not twice it."
+      },
+      {
+       "name": "shift invisible",
+       "kind": "degenerate",
+       "statement": "Tests do not read offsets, so sol(l, shift(g, d)) = sol(l, g)."
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.Plate.motor",
+     "statement": "charge(g) = price(g) for admissible g, 0 otherwise. Free tests: if every element of sol(l, g) is sent by scan(l, x) into body(A, r) for every line, then charge(g ⊔ {⟨r, d, x⟩}) ≤ charge(g). The budget B(p) with the price charge and the layout of 4.8(d) is a motor H(p) of sig(D) at D, with the laws (1)–(11) of GlobalAndLocalRegistersPartII §2.4, (6) for every moderate d and (10) for all sockets and moderate d.",
+     "hypotheses": [
+      "p a plate on X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/PlateBuild/Currency.lean (charge, free, motor)"
+     },
+     "prerequisites": [
+      "target:4.8",
+      "target:4.9",
+      "target:4.10",
+      "target:4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartII §2.4"
+     ],
+     "api": [
+      {
+       "name": "free tests",
+       "role": "characterisation",
+       "statement": "A claim whose test contains every solution cut is free."
+      }
+     ],
+     "tests": [
+      {
+       "name": "law (6) for every offset",
+       "kind": "characterisation",
+       "statement": "Both guards have the same solution cuts, so (6) is an equality for every moderate d."
+      },
+      {
+       "name": "free claim",
+       "kind": "computation",
+       "statement": "An eye claim whose scan vanishes on every sol(l, g) adds ℓ(⊥) = 0 to the price."
+      },
+      {
+       "name": "junk charge",
+       "kind": "degenerate",
+       "statement": "A guard that is not admissible has charge 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The strictification as the model of the motor",
+   "targets": [
+    {
+     "id": "5.13",
+     "kind": "theorem",
+     "name": "VerticalFluxReduction.Plate.strict_model",
+     "statement": "(a) For a ticket E of A, sc(E) = scope(E.g, E.x) is tight and legal; sc(into(E, f)) = sc(E); sc(image(E, f)) = run(f)(sc E); c(full(E, eye A)) = c(E.g) + ℓ(sc E); dim zone(E) = ℓ(sc E); toll(eye A, E, F) = ℓ(sc E ⊔ sc F) − ℓ(sc F); zone(E) ≤ zone(F) iff ℓ(sc E ⊓ sc F) = ℓ(sc E); sc E ≤ sc F gives zone(E) ≤ zone(F), equal solution cuts equal zones, sc K = sc E ⊓ sc F gives zone(K) = zone(E) ⊓ zone(F). (b) For every internal injective choice of stores, generic(A) is good with scan(self(A), generic A) = id; assign(r) has solution cut body(A, r); every tight cut, and every legal probe family of tight cuts, is exhibited by tickets. (c) K = M(H(p)) with pass(sc E) = zone(E) and pass = zone(assign(eye A)) off tight cuts is a strictification of p; so 3.7(c) holds.",
+     "hypotheses": [
+      "p a plate on X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/PlateBuild/Distance.lean (Pass, flag, flag_image, dim_zone, toll, zone_le, zone_inf); ER/PlateBuild/Generic.lean (address, generic, scan_generic); ER/PlateBuild/Done.lean (assign, flag_assign, exhibit_family, exportZone, strict, build)"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "target:4.8",
+      "target:4.9",
+      "target:4.10",
+      "target:4.11",
+      "target:4.12",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:GlobalAndLocalRegistersPartII §2.5",
+      "roadmap:GlobalAndLocalRegistersPartII §4.10",
+      "roadmap:GlobalAndLocalRegistersPartII §4.12",
+      "roadmap:GlobalAndLocalRegistersPartII §4.13",
+      "roadmap:GlobalAndLocalRegistersPartII §5.14"
+     ],
+     "api": [
+      {
+       "name": "zone order",
+       "role": "characterisation",
+       "statement": "zone(E) ≤ zone(F) iff ℓ(sc E ⊓ sc F) = ℓ(sc E)."
+      },
+      {
+       "name": "exhibition",
+       "role": "constructor",
+       "statement": "Every legal probe family of tight cuts is the family of solution cuts of a legal family of tickets."
+      }
+     ],
+     "tests": [
+      {
+       "name": "eye ticket",
+       "kind": "degenerate",
+       "statement": "sc(assign(eye A)) = ⊥, its zone is ⊥."
+      },
+      {
+       "name": "generic ticket",
+       "kind": "computation",
+       "statement": "For a valid r with body ⊤, sc(assign r) = X^A and dim zone = ℓ(X^A)."
+      },
+      {
+       "name": "toll as leakage",
+       "kind": "computation",
+       "statement": "sc E ≤ sc F gives toll 0; sc E = X^A, sc F = ⊥ gives toll ℓ(X^A)."
+      },
+      {
+       "name": "store choice",
+       "kind": "characterisation",
+       "statement": "Two injective choices of stores give tickets with the same solution cut and zone."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "transfer, internal types, maps, predicates and [n], hyper arithmetic, testable types and probes, laws, plots, legality, closure rules, packing (family §§5–12)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§4.10",
+    "§4.11",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "scales, moderate and tiny elements, R_G with val and res, small types, hyperfinite sums and their moderateness, light sets, telescoping along an internal strict total order (family §§2, 6, 7, 10–13)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§0.21",
+    "§1.2",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17",
+    "§5.18"
+   ],
+   "what": "relative ranks in Γ, signatures, length categories, zones, leakage, objects, cuts, maps, isomorphisms, quotients, products, sums, weights, telescoping of maps (family §§2, 4–18 and the reading in Γ)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§4.14"
+   ],
+   "what": "sectors with obj, up, down and through (family §14)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§1.1",
+    "§2.4"
+   ],
+   "what": "powers, matrices of maps, disjoint unions, isomorphisms of powers; the quotient map of a sector (family §§1(b)–(d), 4(a))"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§4.10",
+    "§4.12",
+    "§4.13",
+    "§5.14"
+   ],
+   "what": "alphabets, internal syntax, budgets, markets, layouts, motors, channels and plug, stable operations, cards and tolls, zones of tickets, images, the model of a motor (family §§1–6, 10, 12–14)"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§2.2"
+   ],
+   "what": "the rank pseudometric of an isotone valuation and the sorting inequality, read in R_G"
+  },
+  {
+   "roadmap": "DimensionModulesAndDefinableSubspaces",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§2.4",
+    "§3.1",
+    "§3.2",
+    "§3.4"
+   ],
+   "what": "submodule and strict calculi, points, subspaces, products, images and kernels, for 0.15"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "1.1, 1.1(c)–(d), 2.3, 2.4(a)–(c), 2.5(a), 2.6(a)–(b), 3.7(c), 5.13"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartIII",
+   "what": "1.1–1.2, 2.5(a)–(d), 3.7(a)–(c) (the strictification theorem as an input of the reduction), 5.13"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+   "what": "Z_G, scalar and constancy (1.1), spellings (2.3); clause (g) after the length functions of 0.15"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVII",
+   "what": "spellings (2.3)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "spellings (2.3), the strictification (5.13)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "length-functions-on-strict-calculi",
+   "title": "Length functions on a strict calculus",
+   "neededBy": [
+    "0.15"
+   ],
+   "detail": "DimensionModulesAndDefinableSubspaces states (P0)–(P6) for the value of a calculus and rank–nullity for val₀ (its §4.6(b)), but no section takes a second function with only monotonicity and the split ℓ(A ∩ ker t) + ℓ(tA) = ℓ(A) and derives ℓ(⊥) = 0, additivity on direct sums, modularity, (P6), the contraction bound and the subadditivity of codim. That roadmap is still in a pull request, so the statement is planned here as 0.15, a section of its own that says it belongs in DimensionModulesAndDefinableSubspaces §4.6 as clause (f). It is on no route of this roadmap: 4.10 compares its calculus on tight cuts with it.",
+   "needs": "A monotone function on the subspaces of a strict calculus with a least subspace that satisfies the split is a modular valuation satisfying (P6), with the contraction and codimension bounds.",
+   "supplier": "VerticalFluxReduction",
+   "section": "Layer 0: §0.15 (belongs in DimensionModulesAndDefinableSubspaces Layer 4, §4.6 as clause (f))"
+  }
+ ]
+}
