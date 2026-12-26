@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RegularCellComplexes~11",
+  "head": "ecd7b8185f1d1d287f82c140062cd1e8f13809ab",
+  "pr": 7637,
+  "folder": "RegularCellComplexes",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 37 changed lines since accf2d5: the Dorn-Douglas locators, moved from book numbering to arXiv:2112.14700v1, read in the text at Definition 1.204, Proposition 1.206, Lemma 3.27, Proposition 3.28 and Terminology 3.29; previous small correction repaired, previous finding R01 deferred as D01 (stands); pull request text read against this head and the head of #7635; elaboration of Suggested.lean (14 sorry warnings only), dependency check (0 problems) and section check (0 findings) run; adversarial rows for sections 2.1, 2.2 and the thinness convention with computed values.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The pull request commits four compiled Python files outside the roadmap folders",
+    "where": "delete the four committed `.github/scripts/__pycache__` files from the branch",
+    "raised": "PRREVIEW-RegularCellComplexes~8"
+   }
+  ],
+  "text": "432abc96281d9116",
+  "supplier_gaps": "add"
+ }
+}
