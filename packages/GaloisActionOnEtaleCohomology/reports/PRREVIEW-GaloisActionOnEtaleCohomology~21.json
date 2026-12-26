@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisActionOnEtaleCohomology~21",
+  "head": "f01f9a376de0edd384624abafee54a7c3eac6188",
+  "pr": 8864,
+  "folder": "GaloisActionOnEtaleCohomology",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 42 changed lines since 7eb372a. Checked: the five small corrections of the previous review (all repaired); the changed route and Needs line of section 2.7, the Dependencies sentence, the two contract sentences and the new Tau Ceti contract entry, with 8 computed rows; 6 supplier citations resolved (SchemeAndStackFoundations 2.1, 2.5, 2.11, 2.15 at this head; ProfiniteCohomology 10.7, 11.6 on main); 3 Tau Ceti declarations opened at the pin; the pull request's title and description against the head; the fingerprint record (7 units of Layer 2 unclassified, editorial on reading: small correction). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning. The seeded sample falls in the changed text only at section 2.7, which carries no source locator.",
+  "text": "10e4b754b6a8477d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f01f9a376de0edd384624abafee54a7c3eac6188",
+   "head": "f01f9a376de0edd384624abafee54a7c3eac6188",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "55d8dbb5a9a92d16",
+   "to": "b09807c3be3bb5d1"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: seven `[[section]]` entries of kind `editorial` must be added to that record, one each for `GaloisActionOnEtaleCohomology.Layer2` and `GaloisActionOnEtaleCohomology.2.1`–`2.6`, with the `from_fp`",
+    "where": "`goals/fingerprint-changes/GaloisActionOnEtaleCohomology-587d8633.toml`, this pull request's fingerprint record",
+    "raised": "PRREVIEW-GaloisActionOnEtaleCohomology~21"
+   }
+  ]
+ }
+}
