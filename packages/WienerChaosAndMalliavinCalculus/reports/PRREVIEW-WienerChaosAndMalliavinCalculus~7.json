@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WienerChaosAndMalliavinCalculus~7",
+  "head": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+  "pr": 8629,
+  "folder": "WienerChaosAndMalliavinCalculus",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since 67bd1fc: the scope sentence of 'Not owned here' checked against every Needs line and the supplier contracts (previous C01 repaired); StochasticCalculus sections resolved on main; title and description checked against the head (one small correction, the previous C02, still open); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; the worker's automatic checks all pass; two small corrections and two format notes on untouched text carried.",
+  "text": "eac6ca22f26060e2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+   "head": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4e46a3df3179cd76",
+   "to": "a35201d7b3f700e5"
+  }
+ }
+}
