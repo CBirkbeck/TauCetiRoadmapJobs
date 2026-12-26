@@ -1,91 +1,83 @@
-# Review of GeneralizedInversesOfMatrices (pull request #4679 at 3a51f5d)
-
+# Review of GeneralizedInversesOfMatrices (pull request #4679 at 1c5deb5)
 **Verdict:** needs changes
 
-**Summary.** Needs changes, for one reason: a Check in 5.1 displays two Moore–Penrose inverses as `2 × 1` columns when they are `2 × 2` matrices, so the displayed equalities are false as written; the repair is one line. All thirteen stated theorems survived exact recomputation in rational arithmetic and degenerate cases, the file elaborates with `sorry` as the only warning, and no ownership conflict was found. There are three small corrections and three format notes, none blocking. Neither source could be read from a legal place, so no locator was checked against its text; that, the host the book was read from, and the declared agreement of 2.1 and 2.2 with PaperLib are left to the human reviewers.
+**Summary.** Needs changes, for one reason of planning and none of mathematics: the needs lines of 4.1 and 4.2 cite each other, so neither section can be scheduled before the other; the repair moves four lines of prose and rewrites one needs line. All thirteen theorems and both definitions were recomputed on degenerate and small cases and every proof route was read as a proof, with no error found; the file elaborates with `sorry` as its only warning. There are two small corrections and one format note, none blocking. No source text could be read from a legal place, so no locator was checked against its text; that, the copy of the book the description says was read, and the declared agreement of 2.1 and 2.2 with PaperLib are left to the human reviewers.
 
-## R01 (P2) — The second Check of 5.1 gives `A_k⁺` and `A₀⁺` as `2 × 1` columns, but both are `2 × 2` matrices
+## R01 (P2) — Sections 4.1 and 4.2 each list the other as a need, so the two cannot be ordered
 
-A reader who turns this Check into a test gets a shape mismatch, and the displayed equality `A_k⁺ = [1; 1/k] / (1 + 1/k²)` is false for the `2 × 2` matrix `A_k = [1 1/k; 0 0]` (README line 521).
+Work is scheduled section by section from the `*Needs:*` lines, and these two form a cycle: 4.1 says "*Needs:* 1.1, 4.2; Mathlib `Matrix.rank_mul_le`" (line 391) and 4.2 says "*Needs:* the rank facts of 4.1; …" (line 413). An implementer who takes either section is told to wait for the other.
 
-Computed with MacDuffee's formula from `A_k = [1; 0] [1 1/k]`: `A_k⁺ = [1 0; 1/k 0] / (1 + 1/k²)`; at `k = 10` this is `[100/101 0; 10/101 0]`. The limit matrix `A₀ = [1 0; 0 0]` has `A₀⁺ = [1 0; 0 0]`, not `[1; 0]`. The rest of the Check is right: the rank is `1` throughout, and the entries of the difference are `−1/(k² + 1)`, `k/(k² + 1)`, `0`, `0`, each at most `1/k` in modulus.
+The mathematics is not circular. 4.2 uses two facts only: that a group inverse forces `rank A² = rank A` (the first sentence of the route of 4.1, `A = A X A = X A A`), and that `rank (F G F G) = rank (G F)` when `F` has full column rank and `G` full row rank (cancelling one-sided inverses, which exist by the argument of 1.1). Neither uses 4.2, as the route of 4.2 itself remarks ("the first lines of 4.1 (which do not use 4.2)"). The existence half of 4.1 then needs 4.2.
 
-Smallest change: write `A_k⁺ = [1 0; 1/k 0] / (1 + 1/k²) → A₀⁺ = [1 0; 0 0]`.
+The smallest change: put those two facts where 4.2 can cite them without citing 4.1. Either state them in the opening paragraph of Layer 4, beside the facts on ranks of powers (4.3 already cites "the rank facts at the head of the layer"), or prove them inside the route of 4.2. Then 4.2 reads "*Needs:* 1.1 (the one-sided inverses); Mathlib `Matrix.rank_mul_le`, `Matrix.isUnit_iff_isUnit_det`", 4.1 keeps "1.1, 4.2", and the route of 4.1 cites 4.2 (or the layer head) for `rank A² = rank (R L)`. No statement and no declaration of `Suggested.lean` changes.
 
-## C01 — Two lemmas cited as Mathlib's are Tau Ceti's
+## C01 — SchurComplementsAndInertia asks `A G A = A` in its Layer 3 only
 
-`Matrix.rank_eq_card_iff_mulVec_injective` and `Matrix.rank_conjTranspose_of_field` are cited as Mathlib declarations in the routes and `*Needs:*` lines of 1.1, 2.2 and 2.3, in the Dependencies of Layers 1 and 2, and under `Mathlib/LinearAlgebra/Matrix/Rank.lean` in the supplier contracts (README lines 93, 106, 155, 194, 202–203, 239, 256, 685–686). The pinned Mathlib has neither name; both are in the pinned Tau Ceti, in `TauCeti/LinearAlgebra/Matrix/Rank.lean` (the first over a commutative semiring with the Orzech property, the second over a field with a star). An implementer who searches Mathlib finds nothing.
+The Summary says "SchurComplementsAndInertia states its theorems for a given `G` with `A G A = A`" (line 53). On main, Layers 1 and 2 of that roadmap do not assume it (its 1.1 says that `G` need not satisfy `A G A = A` and that the route uses only the two stated identities); the hypothesis is the standing one of its Layer 3 (Albert's criterion with a generalized inverse, 3.1). A reader looking for the use of 1.1 there should be sent to Layer 3: "SchurComplementsAndInertia Layer 3 states its theorems for a given `G` with `A G A = A`".
 
-Move both to the Tau Ceti entry for that file in the supplier contracts and say "Tau Ceti" where they are used. No route changes: the statements are the ones the routes need.
+## C02 — `metadata.toml` lacks `core = true`
 
-## C02 — The References call the book's PDF the authors', while the description gives another person's page as the copy read
+The roadmap is linear algebra with topic `math.RA`, which the project counts as core; the file has the topic line only. The other `math.RA` roadmaps on main (SchurComplementsAndInertia, AmitsurLevitzki, PeriodicNonnegativeMatrices) carry `core = true` after the topic, and workers that choose a roadmap for themselves pass over one without it.
 
-The References entry for Ben-Israel–Greville says "(authors' PDF)" (README line 731); the pull request's description names the copy that was read, and its address is a personal page of someone who is not an author of the book. A reader is told the locators come from an authors' copy when they do not.
+## N01 — Two library names in the route of 5.1 lack their namespace
 
-Drop the parenthesis and cite the Springer second edition alone; see also the question below on page numbers.
+`IsHermitian.rank_eq_card_non_zero_eigs` and `PosSemidef.eigenvalues_nonneg` (line 507) are `Matrix.IsHermitian.rank_eq_card_non_zero_eigs` and `Matrix.PosSemidef.eigenvalues_nonneg`, as the needs line of the same section writes them.
 
-## C03 — The README names no statement that a later roadmap or theory will use
+## Supplier citations of the sections
 
-The Summary and Scope say what Tau Ceti and four roadmaps already have, but not which of the thirteen targets something else is waiting for, so a reader cannot tell what the roadmap exists to supply. The text itself suggests candidates: the `{1}`-inverses that SchurComplementsAndInertia uses inline, and the `pinv` of LowRankRandomizedAndTensorApproximation 2.3, to which the Conventions say every statement here applies. One or two sentences naming the intended consumers, with the target each would use, would settle it.
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
 
-## N01 — 5.1 carries two instance arguments it does not use
+No `*Needs:*` line cites another roadmap: every need is a section of this roadmap, Mathlib or Tau Ceti. The roadmaps named in the Summary and in Scope and ownership are comparisons and consumers, and were resolved on main (below).
 
-`tendsto_iff_eventually_rank_eq` elaborates with `[DecidableEq m] [DecidableEq n]` from the section variables; neither `Matrix.rank`, the product topology nor `IsMoorePenroseInverse` needs them. Stating 5.1 outside that `variable` line removes them.
+## Filed text
 
-## N02 — "Penrose 1956" is cited in 3.3 but has no entry in the References
-
-Line 323 cites it "as cited by Ben-Israel–Greville"; give the paper its entry, or cite the book alone.
-
-## N03 — The Scope does not mention the nearest matrix statement on main
-
-MatrixFactorizationsAndSparseElimination Layer 6 states least-squares solutions for matrices over `ℝ` and `ℂ` (normal equations, existence, the common fitted value) and leaves minimum-norm solutions and the Moore–Penrose inverse out. Nothing is shared with Layer 3 here, which is about the inverses; one clause in the paragraph on roadmaps would say so.
-
-## Questions for the author
-
-- Do the page numbers given for Ben-Israel–Greville (for example Theorem 2 on p. 45, Ex. 22 on pp. 160–161, Ch. 6 §6 on pp. 238–240) agree with the Springer 2003 printing, or are they the pages of the PDF that was read? I could not open either text, so I could not compare.
-- 4.3 says that Penrose 1955, p. 408, uses the characteristic polynomial "in the same way". I recall the linear dependence of the powers of `Aᴴ A` in the proof of Theorem 1, pp. 406–407, and could not open the paper to see what p. 408 has. Is the page right?
+Filed text: none found.
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed | Result |
-|---|---|---|---|
-| `IsMoorePenroseInverse` | `A = 0` (`2 × 3`), `X = 0`; `A = [1 0; 0 0]`, `X = 1` | first: all four fields proved in Lean; second: `X A X = A ≠ 1`, refuted in Lean | determines the object |
-| `index` | `0₂`, `1₂`, `[0 1; 0 0]`, `[1 1; 0 0]`, `J₃`, `[2 1 0; 0 0 1; 0 0 0]` | `1, 0, 2, 1, 3, 2`; set upward closed, so `index ≤ l ⇔ rank Aˡ = rank Aˡ⁺¹` | agrees with Conventions |
-| 1.1 `exists_reflexive_and_rank_test` | 1500 rational `A` of sizes ≤ 3, ranks 0–3, `X = A⁺ + W − A⁺AWAA⁺`; `A = 0` | `X A X = X ⇔ rank X = rank A`: 0 mismatches; `A = 0`: only `X = 0` | holds |
-| 1.2 `solvable_iff_and_general_solution` | 600 rational triples, `C` in and out of range; `A = 0` | criterion against rank of the vectorised system: 0 mismatches; formula solves in every solvable case | holds |
-| 2.1 `existsUnique_isMoorePenroseInverse` | `[1 0]`, `[1 1]`, `[1 i]`, `0 × n` | `[1; 0]`, `[1/2; 1/2]`, `[1/2; −i/2]` with `X A = [1/2 i/2; −i/2 1/2]`; uniqueness chain rederived | holds |
-| 2.2 `isMoorePenroseInverse_of_eq_mul` | `[1;1][1 1]`; `F = [1 0]`, `G = [1; 0]`; 4500 random products | `[1 1; 1 1]/4`; rank-deficient case gives `0 ≠ [1]`; four equations: 0 failures | holds; hypotheses needed |
-| 2.3 `eq_mul_iff_of_isMoorePenroseInverse` | 1500 rational pairs incl. `B = 1`, `B = Aᵀ C`; `A = [1 0]`, `B = [1; 1]` | 1249 with `Z = Y X`, 251 without, 0 mismatches; check: `Z = [1]`, `Y X = [1/2]`, `[1; 0] ≠ [1; 1]` | holds, both directions |
-| 3.1 `forall_norm_sub_le_iff` | `A = 0`; `A = [1; 0]`, `X = [1 c]`, `b = (0, 1)` | `c = 1`: residual `√2 > 1`; `c = 0`: `A X` Hermitian | holds |
-| 3.2 `forall_norm_le_of_apply_eq_iff` | `A = [1 0]`, `X = [1; c]`, `x = (1, 0)` | `c = 1`: solution `(1, 1)`, norm `√2 > 1` | holds |
-| 3.3 `isMoorePenroseInverse_iff_forall` | `A = [1 1]`, `b = 2`; `A = 0` | least-squares set `(2 − y, y)`, shortest `(1, 1) = A⁺ b`; `A = 0`: `X b = 0` forced | holds |
-| 4.1 `exists_groupInverse_iff_and_unique` | 206 rational matrices up to `4 × 4`, nilpotent ones included | `rank A² = rank A` in 175, not in 31; equals "Drazin inverse solves (1)": 0 mismatches | holds |
-| 4.2 `exists_groupInverse_iff_isUnit_and_eq` | same set, factorization from the reduced echelon form; `k` empty | `G F` invertible ⇔ group inverse exists; `F (G F)⁻² G` equals the Drazin polynomial: 0 mismatches | holds |
-| 4.3 `exists_drazinInverse` | same set, `l = 0..5` | `X = A^ℓ q(A)^(ℓ+1)` solves ⇔ `index A ≤ l`: 0 mismatches; `[2 1 0; 0 0 1; 0 0 0]`: `X = [1/2 1/4 1/8; 0; 0]` | holds |
-| 5.1 `tendsto_iff_eventually_rank_eq` | `diag(1, 1/k)`; `[1 1/k; 0 0]` at `k = 10`; `l = ⊥` | `diag(1, k)` diverges; `[100/101 0; 10/101 0]`, README shows a `2 × 1` column | statement holds; Check misprinted (R01) |
-| 5.2 `tendsto_inv_add_smul_mul_and_norm_sub_le` | `A = [s]`, `s = 2`, `t = 1/3`; `A = 0`; `t < 0` | error `1/26 = t/(s(s² + t))`, bound `1/24`; ratio `s²/(s² + t) → 1` | holds; constant sharp |
+| statement | instances tried | values computed | result | change |
+|---|---|---|---|---|
+| 1.1 `exists_reflexive_and_rank_test` | `A = 0`; `A = [1 0]`, `X = [1; c]`; `A = diag(1,0)`, `X = 1`; empty index | `A=0`: (1) all `X`, (2) iff `X=0`, rank 0. `[1 0]`: `XAX = X·[1] = X`, ranks 1,1. `X=1`: `XAX = A ≠ X`, rank 2≠1 | true | none |
+| 1.2 `solvable_iff_and_general_solution` | `A=[1 1]`, `B=H=1`, `C=[2]`, `G=[1;0]`; `A=0`; `Y=X` | `GC=[2;0]`, `GAY=[y₁+y₂;0]`, `X=[2−y₂; y₂]`, `AX=2`. `A=0`: criterion `0=C`. `Y=X` returns `X` | true; only ring axioms used | none |
+| 2.1 `existsUnique_isMoorePenroseInverse` | `A=[1 i]` over ℂ; `0×n`; uniqueness chain | `X=[1;−i]/2`, `AX=[1]`, `XA=[1 i;−i 1]/2` Hermitian. Both chains reduce to `X A Y` using (1)–(4) only | true; existence rests on `rank(AᴴA)=rank A` over star-ordered fields (Mathlib, opened) | none |
+| 2.2 `isMoorePenroseInverse_of_eq_mul` | `[1;1][1 1]`; `F=[1 0]`, `G=[1;0]` (rank 1 < 2); `k` empty; `F=1` | `[1 1;1 1]/4`. Rank-deficient: `FᴴF=diag(1,0)`, Mathlib inverse 0, formula 0 ≠ `[1]⁺=[1]`. Empty: `A=0`, `X=0` | true; rank hypotheses needed | none |
+| 2.3 `eq_mul_iff_of_isMoorePenroseInverse` | `A=[1 0]`, `B=[1;1]`; `A=1`; `A=0`; both routes | `Z=[1]`, `YX=[1/2]`; `BBᴴAᴴ=[1;1]`, `XA·=[1;0]`: condition fails, equality fails. "Only if": `M(1−XA)Mᴴ=0`, `M=ABBᴴ` | iff holds both ways on instances; route correct | none |
+| 3.1 `forall_norm_sub_le_iff` | `A=[1;0]`, `X=[1 c]`, `b=(0,1)`; `A=0` | `c=1`: `AXb−b=(1,−1)`, norm √2 > 1 = `‖A·0−b‖`; `AX=[1 1;0 0]` not Hermitian. `A=0`: both sides hold | true | none |
+| 3.2 `forall_norm_le_of_apply_eq_iff` | `A=[1 0]`, `X=[1;c]`, `x=(1,0)`; `A=0` | `c=1`: `XAx=(1,1)`, norm √2 > 1 = `‖x‖`; `XA=[1 0;1 0]` not Hermitian | true | none |
+| 3.3 `isMoorePenroseInverse_iff_forall` | `A=[1 1]`, `b=(2)`; `A=0` | least-squares set `(2−y,y)`, shortest `(1,1) = X b` with `X=[1/2;1/2]`. `A=0`: forces `Xb=0` | true | none |
+| 4.1 `exists_groupInverse_iff_and_unique` | `[0 1;0 0]`; `[1 1;0 0]`; `0`; invertible | `rank A²=0<1`, none exists. Idempotent: `X=A`. Uniqueness: `E=FE=F`, then `X=EX=FX=YE=YF=Y` | true | R01 (needs line only) |
+| 4.2 `exists_groupInverse_iff_isUnit_and_eq` | `[1;0][1 1]`; `[1;0][0 1]`; `k` empty | `GF=[1]`, `F(GF)⁻²G=A`. `GF=[0]`, not a unit, no group inverse. Empty: `GF` is the `0×0` unit, `X=0` | true | R01 (needs line only) |
+| `index` and 4.3 `exists_drazinInverse` | invertible; `0` (`n≥1`); `J₃`; `[1 1;0 0]`; empty | index `0`, `1`, `3`, `1`, `0`. `l=0`, `A=0`: `0·Y=1` has no solution. `J₃`: `X=0`, ranks `3−l`. Uniqueness with `L=max(l,ℓ,1)`: `E=FE=F` | true; `sInf` set nonempty by Cayley–Hamilton | none |
+| 5.1 `tendsto_iff_eventually_rank_eq` | `diag(1,1/k)`; `[1 1/k;0 0]`; `l=⊥`; constant | ranks 2≠1, `A_k⁺=diag(1,k)` diverges. Rank 1: `A_k⁺=[1 0;1/k 0]/(1+1/k²)`, at `k=10` `[100/101 0;10/101 0]`, difference entries `−1/(k²+1)`, `k/(k²+1)` | true | none |
+| 5.2 `tendsto_inv_add_smul_mul_and_norm_sub_le` | `A=[s]`, `s>0`; `A=0`; `t<0`, complex `t` | error `1/s − s/(s²+t) = t/(s(s²+t)) ≤ t/s³`, ratio → 1. `A=0`: `(tI)⁻¹·0=0`. `0<|t|≤σ/2`: `|λ+t|≥λ/2`, bound `2|t|‖X‖³` | true | none |
+| `IsMoorePenroseInverse` (definition) | wrong model `X=Aᴴ`; `{1,2}` only | `A=[2]`: `Aᴴ=[2]`, `AXA=[8]≠[2]`. `A=[1 0]`, `X=[1;1]`: (1),(2) hold, `XA=[1 0;1 0]` not Hermitian, excluded by field 4 | determines its object (2.1) | none |
+| Summary: use by LowRankRandomizedAndTensorApproximation 2.3, 2.4 | 2.2 with `F=1`, real `Γ` of full row rank, written against the file | elaborates: yields `IsMoorePenroseInverse Γ (Γᵀ (Γ Γᵀ)⁻¹)`; needs `rank Γ = k` and nothing the README omits | usable | none |
 
-- Downstream use: 2.1 (existence and uniqueness over a star-ordered field), 4 clauses: `Matrix m n K` → Mathlib; star-ordered field → Mathlib classes `StarRing`, `PartialOrder`, `StarOrderedRing`; the four equations → `IsMoorePenroseInverse` of this file; `∃!` → core. Taken from the Summary, since the README names no consumer (C03).
-- Downstream use: 4.3 (Drazin inverse), 4 clauses: square matrix over a field → Mathlib; polynomial in `A` → `Polynomial.aeval`; exponent threshold → `index` of this file; the three equations → written out. Elaborates as stated.
-- Downstream use: 5.1 (continuity), 4 clauses: filter and convergence → Mathlib `Filter.Tendsto` on the product topology of `Matrix`; the inverses → `IsMoorePenroseInverse` hypotheses; rank → `Matrix.rank`; eventually → `Filter.Eventually`. Elaborates as stated.
-- Source locators checked against the text: 0 of 21 in the layers (16 Ben-Israel–Greville, 4 Penrose 1955, 1 Penrose 1956); neither text was readable from a legal place.
-- Library declarations opened at the pins: 31 names cited as Mathlib's (29 are there with the stated generality, 2 are Tau Ceti's, C01); 14 Tau Ceti declarations, all present: `TauCeti/LinearAlgebra/Matrix/Rank.lean` 191, 293, 407; `TauCeti/Algebra/Ring/SpectralIdempotent.lean` 58–88; `TauCeti/Analysis/InnerProductSpace/MoorePenrose.lean` 86, 162, 211, 316; `TauCeti/LinearAlgebra/Trace/Idempotent.lean` 176; `TauCeti/Analysis/Matrix/Eigenvalues/Basic.lean` 104; `TauCeti/Analysis/Matrix/CovariancePseudoInverse.lean` 44, 195; `TauCeti/LinearAlgebra/LinearMap/PseudoInverse.lean` 29. No least-squares, Drazin, group-inverse or matrix Moore–Penrose statement exists at either pin.
-- Cross-roadmap citations resolved on main: LowRankRandomizedAndTensorApproximation 2.3 (`pinv` on `Fin` indices from `LinearMap.moorePenroseInverse`), GaussianLinearModels 1.1, SchurComplementsAndInertia, RegularizationOfLinearIllPosedProblems Layers 2 and 4 (`isRegularizationScheme_tikhonov`, `norm_tikhonov_sub_le_rpow`), OperatorTheory/PolarDecomposition, LinearSystemsAndControl: 7 of 7 say what the README says.
-- Automatic checks: all passed. Elaboration of `Suggested.lean`: 13 `sorry` warnings and nothing else. `#check` types of the 15 declarations compared with the README: generality equal throughout; no binder lost; two unused instances in 5.1 (N01).
-- One-tactic probe (`rfl`, `simp`, `infer_instance`) on a copy of the file: 0 of 13 theorems closed; nothing is padding.
-- Dependency check: `depcheck: 45 roadmaps, 191 edges, 0 problem(s)`; no UPWARD or CYCLE line; the README names no roadmap as a supplier.
-- Overlap check: read RegularizationOfLinearIllPosedProblems, SchurComplementsAndInertia, OperatorTheory/PolarDecomposition (main), ReducibleNonnegativeMatrices, NoncentralQuadraticFormsAndGeneralizedCochran (open), and MatrixFactorizationsAndSparseElimination, GaussianLinearModels, LowRankRandomizedAndTensorApproximation; nothing shared. Operator Moore–Penrose inverse: Tau Ceti and PolarDecomposition; operator generalized inverse and Tikhonov schemes: RegularizationOfLinearIllPosedProblems; matrix classes, group and Drazin inverses: this roadmap alone. Ownership against the 38 open pull requests with files was checked by search; no other roadmap declares these objects.
+- Downstream use: `Γ† = Γᵀ (Γ Γᵀ)⁻¹` and `Ω₁ Ω₁† = 1` for full row rank (LowRankRandomizedAndTensorApproximation 2.3, 2.4), 4 clauses: full row rank → hypothesis of 2.2; `F = 1` of rank `card k` → Mathlib; the formula → 2.2; identification with that roadmap's `pinv` → Tau Ceti `Matrix.isMoorePenroseInverse_toEuclideanLin_of_penrose` and `LinearMap.isMoorePenroseInverse_iff_eq_moorePenroseInverse` (Conventions).
+- Downstream use: a `G` with `A G A = A` for every matrix over a field (SchurComplementsAndInertia Layer 3), 1 clause: existence → 1.1.
+- Source locators checked against the text: 0 of 13 sampled targets (see Not verifiable).
+- Library declarations opened at the pins: 27 Mathlib names of the supplier contracts (all found, among them `Matrix.rank_conjTranspose_mul_self` under `[Field R] [PartialOrder R] [StarRing R] [StarOrderedRing R]` in `Mathlib/LinearAlgebra/Matrix/Rank.lean`) and 16 Tau Ceti names (all found in the files the README gives; `Matrix.IsHermitian.abs_eigenvalues₀_sub_le_norm` is in the `L²` operator norm, as the route of 5.1 needs).
+- Duplication by object: the pinned Tau Ceti and Mathlib have no matrix Penrose classes, group or Drazin inverse of a matrix, reverse-order law, or least-squares statement; Tau Ceti's operator Moore–Penrose inverse, `{1}`-inverse of a linear map, covariance pseudo-inverse and the monoid computation of `SpectralIdempotent.lean` are cited, not restated. No open or merged roadmap states Bjerhammar, MacDuffee, Greville, Cline or Drazin for matrices.
+- Cross-roadmap sentences resolved on main: LowRankRandomizedAndTensorApproximation 2.1, 2.3, 2.4 and its `pinv`; SchurComplementsAndInertia (C01); GaussianLinearModels 1.1; RegularizationOfLinearIllPosedProblems Layers 2 and 4 (`isRegularizationScheme_tikhonov`, `norm_tikhonov_sub_le_rpow`); OperatorTheory/PolarDecomposition; MatrixFactorizationsAndSparseElimination Layer 6; LinearSystemsAndControl (no generalized inverse).
+- Overlap check: read RegularizationOfLinearIllPosedProblems, NoncentralQuadraticFormsAndGeneralizedCochran, ExplicitExpLogBounds; shared object: the minimal-norm least-squares property of the Moore–Penrose inverse, owned for Hilbert-space operators by RegularizationOfLinearIllPosedProblems 2.1 and 2.3, of which 3.3 here is the matrix characterization with its converse, as Scope and ownership says; nothing else shared.
+- Automatic checks: the dependency check reports `depcheck: 156 roadmaps, 808 edges, 0 problem(s)`; the cycle of R01 was confirmed by reading the two needs lines (the section check's script is absent from this checkout, so it was not rerun); no change outside the folder.
+- Elaboration: `Suggested.lean` elaborates with 13 `sorry` warnings and nothing else; the one-tactic probe (`rfl`, `simp`, `constructor <;> simp`, `aesop`) closed 0 of 13; the elaborated signatures were compared with the README statements and none lost a binder; no `set_option`, no sorried data.
+- Headline theorems: all thirteen statements of the Summary are stated in `Suggested.lean`; none is declared not statable.
+- Title and description against the head: they agree (a new roadmap, 13 theorems, 2 definitions, `import Mathlib` only, no roadmap dependency).
 
-Source independence: 0 passages compared with 0 sources, because neither Ben-Israel–Greville nor Penrose 1955 could be read from a legal place; largest share Ben-Israel–Greville, 16 of 21 locators; its table of contents was not opened; by the README's own locators the layers draw on Ch. 1 + Ch. 2 (Layer 1), Ch. 1 + Ch. 4 (Layer 2), Ch. 3 (Layer 3), Ch. 4 (Layer 4), Ch. 6 + Ch. 3 (Layer 5), which is not one to one.
+Source independence: 0 passages compared with 0 sources, since no source text could be read legally; largest share Ben-Israel–Greville, about 20 of 26 locators; contents not compared (the publisher's contents page did not load). By chapter numbers as the README cites them the layers do not follow the book one to one: Layer 1 draws on Ch. 1 and Ch. 2, Layer 2 on Ch. 1 and Ch. 4, Layer 5 on Ch. 3 and Ch. 6, and Layer 4 reverses the order of Ch. 4 §2 and §4.
 
-Research link: the headline targets are the theorems of Penrose (1955) and of the monograph of Ben-Israel and Greville (2003), by the README's References; the README names Tau Ceti's operator inverse and the roadmaps LowRankRandomizedAndTensorApproximation and RegularizationOfLinearIllPosedProblems as neighbours, and no current research that uses the targets. Rests on the README.
+Research link: The Penrose classes and the Moore–Penrose, group and Drazin inverses as in Ben-Israel and Greville (2003) and Penrose (1955); used by the randomized range finder of LowRankRandomizedAndTensorApproximation 2.3–2.4 and by Albert's criterion in SchurComplementsAndInertia Layer 3. Rests on the README's Summary and references.
+
+Scope: mainstream mathematics — Ben-Israel and Greville, Generalized Inverses, 2nd ed., CMS Books in Mathematics, Springer 2003; Penrose, Proc. Cambridge Philos. Soc. 51 (1955). Venues verified from the DOI records (Springer series; the journal's page on Cambridge Core). Cited repositories belong to others than the author; lowest rung is Mathlib's matrix rank.
 
 ## Not verifiable
 
-- Every locator into Ben-Israel–Greville (1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, 4.1, 4.2, 4.3, 5.1, 5.2): the publisher's copy is paywalled, and the copy named in the description is on a host the sources service refuses.
-- Every locator into Penrose 1955 (1.2, 2.1, 4.3, 5.1): the sources service found no legal copy; the publisher's page is on a host it does not classify.
-- Penrose 1956 (3.3): cited through the book, not opened.
-- The declarations credited to PaperLib, numlib-auto, NLAlib and leandlra: those repositories were not opened.
+- The locators of all thirteen sampled targets (1.1–5.2) into Ben-Israel–Greville: the book resolves only to the publisher's paywalled page.
+- The locators into Penrose 1955 (Theorems 1 and 2, the remarks on p. 408) and Penrose 1956: the journal's page is on a host the sources service does not class as open, and no other legal copy was found.
+- The PaperLib, numlib-auto, NLAlib and leandlra declaration names credited in Scope and ownership: those repositories were not opened.
+- The section check could not be rerun here (its script is not in this checkout); R01 rests on the two needs lines themselves.
 
 ## Source issues
 
@@ -93,7 +85,6 @@ Research link: the headline targets are the theorems of Penrose (1955) and of th
 
 ## For the human reviewers
 
-- **Licence.** The description says Ben-Israel–Greville was read from a PDF on a personal university page of a person who is not an author; the README's References call it "authors' PDF" (line 731).
-- **Licence.** README lines 659–662 state that 2.1 and 2.2 agree with PaperLib's statements up to variable names (google-deepmind/formal-papers, `PaperLib/LinearAlgebra/Matrix/GeneralizedInverse.lean`, Apache-2.0); I did not open that repository.
-- **Not tested.** Ben-Israel–Greville has 16 of the 21 locators; neither its text nor its table of contents could be read, so wording and arrangement were not compared with it. Penrose 1955 was not read either.
-- **Scope.** The targets are textbook results published between 1955 and 1974 with refereed sources; the README names no later theory or current research that uses them (C03).
+- Licence: the description says Ben-Israel–Greville was read from a copy on a personal university page that is not the authors'; the README itself cites the book by chapter, theorem and page only.
+- Licence: by README lines 673–676, 2.1 (`existsUnique_isMoorePenroseInverse`, same declaration name) and 2.2 agree with PaperLib's statements up to variable names (google-deepmind/formal-papers, `PaperLib/LinearAlgebra/Matrix/GeneralizedInverse.lean`, Apache-2.0); not opened here.
+- Not tested: Ben-Israel–Greville carries about three quarters of the locators; neither its text nor its table of contents could be read, so wording and arrangement were not compared with it.
