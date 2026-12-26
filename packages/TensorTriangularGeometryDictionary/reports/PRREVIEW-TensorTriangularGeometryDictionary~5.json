@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorTriangularGeometryDictionary~5",
+  "head": "c66ed45d94608e754f29b358d42df174ff502188",
+  "pr": 9149,
+  "folder": "TensorTriangularGeometryDictionary",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 19 changed lines since 175337a. Checked: the corrected 3.1(i) sign function, recomputed from naturality of the symmetry; the stated product; the new Z x Z quantum-torus Check, with values computed for q = 1, -1, 2; and the affected passages (bimodule clause, 3.2(i), 4.2(ii), the +-1 Check of 3.2). Seeded sample, 3.1: 18 locators checked in Balmer2010, BalmerGallauer2025, DellAmbrogioStevenson2014, BIK2008 and BIK2011. Supplier citations LocalizationOfDGCategories 0.3 (open head) and HopfologicalAlgebra 2.2 (main) resolved. The library braidingSign at Tau Ceti 6db2d71, cited by the description, was read and agrees; it is not at the pin. Automatic checks all pass: depcheck 0 problems, section check 0 findings, Suggested.lean (unchanged) elaborates with four sorry warnings. The fingerprint record strengthened for 3.1 is right. One small correction (wording of the new Check) and one format note on untouched text (8.1(v)), neither blocking.",
+  "text": "2261cefeb7dec4c5",
+  "supplier_gaps": "add"
+ }
+}
