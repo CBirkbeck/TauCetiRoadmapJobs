@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StandardDistributions~8",
+  "head": "3e066a805ae586ebfc7ca1c83fcf6dd44f6edbe7",
+  "pr": 9330,
+  "folder": "StandardDistributions",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 47 changed lines since 6ec999d. Checked: every clause of the added section 1.13, its Gaussian paragraph and three Checks, recomputed numerically on Gaussian and Rademacher variables; the seven library declarations it cites opened at the pins; its citation of 1.10; the consumer's uses of it in ExtractionOfGaussianFlags; duplication across main, the open heads and both pinned libraries; placement and numbering. No sampled target lies in changed text. Automatic checks all passed (dependency check 0 problems, section check 0 findings); Suggested.lean unchanged and elaborates with sorry warnings only. Scope line carried from the previous review of this unchanged head (possibly out of scope for 1.13: no source cited); a maintainer has decided the pull request is in scope.",
+  "text": "df06f94ec3bfc354",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3e066a805ae586ebfc7ca1c83fcf6dd44f6edbe7",
+   "head": "3e066a805ae586ebfc7ca1c83fcf6dd44f6edbe7",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in a pull request that revises StandardDistributions, add §1.13 to the list in `TauCetiRoadmap/StandardDistributions/README.md`, `## Scope and ownership`, that follows \"The targets the pinned lib",
+    "where": "a separate revision pull request of StandardDistributions, not this supplier addition",
+    "raised": "PRREVIEW-StandardDistributions~8"
+   }
+  ]
+ }
+}
