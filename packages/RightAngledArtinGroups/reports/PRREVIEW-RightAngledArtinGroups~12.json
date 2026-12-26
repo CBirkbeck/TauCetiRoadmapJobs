@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RightAngledArtinGroups~12",
+  "head": "63b42fcfead0007b8f53615ce1860ff4e2e493da",
+  "pr": 6806,
+  "folder": "RightAngledArtinGroups",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 43 changed lines since 9896313. The previous report had no finding to account for. Recomputed every changed passage: the opening's restricted hypotheses against sections 2.1, 2.3, 3.1, 4.1, 4.2 and the Lean signatures; the exponent-sum Check of 2.1 on 20000 random pilings; the torsion sketch of 2.3 against the pinned IsMulTorsionFree (commuting elements only) and isMulTorsionFree_iff_not_isOfFinOrder; the Coxeter torsion Check; the index-4 Check of 3.1; the normality argument of 3.3. Suggested.lean unchanged, elaborates with 20 sorry warnings only. Dependency check 0 problems; supplier-gap check passes; the section check's three UNRESOLVED lines set aside as false positives (the cited roadmaps are on main, the branch predates them). Supplier sections re-resolved at main and at the open heads. Pull request text agrees with the head. Seeded sample: no locator falls in the changed passages.",
+  "text": "861935d0b33f021f",
+  "supplier_gaps": "add"
+ }
+}
