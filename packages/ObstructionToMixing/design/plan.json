@@ -1,0 +1,1495 @@
+{
+ "roadmap": "ObstructionToMixing",
+ "title": "Obstruction to mixing",
+ "parent": null,
+ "summary": "Part I of the obstruction to mixing, serving the zeros of elliptic L-functions (ZerosOfEllipticLFunctions), rank and order of vanishing (RankAndOrderOfVanishing) and finiteness of Tate–Shafarevich groups (TateShafarevichFiniteness) through ObstructionToMixingPartII and ObstructionToMixingPartIII. It builds stages, shapes and prices with exact reciprocity, boards and cubes in every length category at every scale with the theorem that no cube exists (through a 49-slot code and a packing by relative rank), the one-bit step as a convolution of boxes (two-register coder, tiles, retention, regular suites by sampling, a decoding automaton and lexicographic scores), and idempotent splittings, tapes, media and lanes.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Logarithmic comparison and packing by relative rank",
+   "targets": [
+    {
+     "id": "0.28",
+     "kind": "definition",
+     "name": "Close",
+     "statement": "An environment is (d, s, zmin, M, ε) with d ∈ ℕ; it is valid if 1000 ≤ d, s > 0, d²s ≤ 1, s^(−1000) ≤ zmin ≤ M, ε > 0 and εM^10 ≤ 1. Up(a, x, y) means 0 ≤ x ≤ e^a·y and Close(a, x, y) means Up(a, x, y) and Up(a, y, x). Up and Close satisfy the laws of widening, composition (a + b), products (a + b), finite sums (same a), n-th powers (n·a), inverses and quotients, Close(0, x, x) for x ≥ 0, symmetry of Close, and the passage to and from absolute errors: |x − y| ≤ (a/2)y with y ≥ 0, 0 ≤ a ≤ 1 gives Close(a, x, y); Close(a, x, y), 0 ≤ b ≤ 1, a ≤ b/2 give |x − y| ≤ b·y.",
+     "hypotheses": [
+      "a, b, x, y real; for the inverse law of Up, x > 0; for (e), y ≥ 0 and 0 ≤ a ≤ 1, respectively 0 ≤ b ≤ 1 and a ≤ b/2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Housing/Basic.lean Env, Env.Valid; Housing/Ratio.lean Up, Close and their laws"
+     },
+     "prerequisites": [
+      "mathlib:Real.exp",
+      "mathlib:Real.add_one_le_exp",
+      "mathlib:Real.exp_le_exp"
+     ],
+     "api": [
+      {
+       "name": "Up.widen",
+       "role": "monotonicity in the width",
+       "statement": "Up(a, x, y) and a ≤ a′ give Up(a′, x, y)"
+      },
+      {
+       "name": "Close.trans",
+       "role": "composition",
+       "statement": "Close(a, x, y) and Close(b, y, z) give Close(a + b, x, z)"
+      },
+      {
+       "name": "Close.of_abs",
+       "role": "from absolute errors",
+       "statement": "y ≥ 0, 0 ≤ a ≤ 1 and |x − y| ≤ (a/2)y give Close(a, x, y)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "width zero",
+       "kind": "degenerate",
+       "statement": "Up(0, 2, 1) fails and Up(log 2, 2, 1) holds; Close(0, x, y) iff x = y ≥ 0"
+      },
+      {
+       "name": "negative width",
+       "kind": "non-example",
+       "statement": "Close(a, 1, 1) fails for a < 0"
+      },
+      {
+       "name": "constant of (e)",
+       "kind": "computation",
+       "statement": "Close(1, 1/2, 1) holds; Close(1, 0, 1) fails"
+      }
+     ]
+    },
+    {
+     "id": "0.29",
+     "kind": "theorem",
+     "name": "packing_of_relRank",
+     "statement": "For a lattice L with ⊥, a linearly ordered abelian group Γ and an isotone valuation v : L → Γ, with rel(a, b) = v(a) − v(a ⊓ b): if ι is finite with n elements, X_i ≤ D, e ≥ 0, rel(X_i, Y_i) ≥ r for all i and rel(X_j, Y_i) ≤ e for i ≠ j, then n·r − (n(n−1)/2)·e ≤ v(D) − v(⊥), hence n·(r − n·e) ≤ v(D) − v(⊥).",
+     "hypotheses": [
+      "L a lattice with a least element",
+      "Γ a linearly ordered abelian group",
+      "v satisfies the modular law (V1) and is monotone (V2)",
+      "ι finite",
+      "X_i ≤ D for every i",
+      "e ≥ 0",
+      "rel(X_i, Y_i) ≥ r for every i",
+      "rel(X_j, Y_i) ≤ e for i ≠ j"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FW/Stencil.lean finite_peel (the case of subobjects with v = dim); the general form is written here"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §0.21",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1",
+      "mathlib:Lattice",
+      "mathlib:OrderBot",
+      "mathlib:LinearOrder",
+      "mathlib:IsOrderedAddMonoid",
+      "mathlib:Finset.sum_range_id_mul_two"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coordinate lines",
+       "kind": "computation",
+       "statement": "X_i coordinate lines of Kⁿ, Y_i the other coordinates: r = 1, e = 0, bound n ≤ n attained"
+      },
+      {
+       "name": "three lines",
+       "kind": "non-example",
+       "statement": "three lines of K², Y_i = 0: r = e = 1; bound 0 ≤ 2 holds while 3 ≤ 2 (no e-term) fails"
+      },
+      {
+       "name": "n = 0 and n = 1",
+       "kind": "degenerate",
+       "statement": "n = 0: 0 ≤ v(D) − v(⊥); n = 1: r ≤ v(D) − v(⊥)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Stages, shapes and prices",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Stage.envelope_valid",
+     "statement": "For a stage (n, half, L) with 2^40 ≤ n a power of two, (n^500)^10000 ≤ L ≤ e^n and 1 ≤ half ≤ L, with d = n^200, s = exp(−n^40), zmin = e^L, M = exp(L^20), ε = exp(−L^30): (a) s ≤ L^(−100000), s^(−100000) ≤ zmin, zmin^100000 ≤ M, ε ≤ M^(−100000); (b) the envelope e(p) is valid; (c) (s^(−10000))^d ≤ zmin, s^(−100000) ≤ 2^cat (cat = n^90), 2^d ≤ zmin.",
+     "hypotheses": [
+      "2^40 ≤ n",
+      "n a power of two",
+      "(n^500)^10000 ≤ L ≤ e^n",
+      "1 ≤ half ≤ L"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Envelope.lean envelope; Geo/Stage.lean Stage; Geo/Hierarchy.lean s_rule, zmin_rule, M_rule, eps_rule, valid, grid_budget, cat_reserve, lane_budget"
+     },
+     "prerequisites": [
+      "target:0.28",
+      "gap:environments-and-logarithmic-comparison",
+      "mathlib:Real.exp",
+      "mathlib:Real.log",
+      "mathlib:Real.exp_le_exp",
+      "mathlib:Real.exp_log"
+     ],
+     "api": [
+      {
+       "name": "Stage",
+       "role": "structure",
+       "statement": "naturals n, half and a real L with the four bounds; constants N, A, w, marker, spec, cat"
+      }
+     ],
+     "tests": [
+      {
+       "name": "least stage",
+       "kind": "computation",
+       "statement": "n = 2^40, L = A^10000: log(10^5 N^40) ≈ 1120.5 ≤ log(N^90 log 2) ≈ 2495.0"
+      },
+      {
+       "name": "lower bound on L",
+       "kind": "non-example",
+       "statement": "L = N violates the lower bound, and 2^d ≤ zmin fails for it"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Move.bits",
+     "statement": "Shapes are counts n_i ≤ full_i of the hues red, blue, mark, fog (capacities w, 47w, marker, spec) with some non-fog hue full; bits = Σ n_i − w. For a move s → t along i by k: bits(t) = bits(s) + k, s_i + k ≤ full_i, k ≤ spec, s_i < full_i if k > 0, t = s if k = 0. finish_i s is reached by a move along i by full_i − s_i; erase_fog s → s is a move along fog by s_fog; if s_i < full_i, erase_i sets n_i = 0 and erase_i s → s is a move along i by s_i.",
+     "hypotheses": [
+      "s, t shapes of a stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Shape.lean Shape, bits, finish, erase, Move, finish_move, fog_move; Geo/Pitch.lean erase_move"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Finset.sum"
+     ],
+     "api": [
+      {
+       "name": "Shape",
+       "role": "structure",
+       "statement": "counts below capacities with a full non-fog hue"
+      },
+      {
+       "name": "erase",
+       "role": "operation",
+       "statement": "sets a count to 0 when the result is a shape"
+      }
+     ],
+     "tests": [
+      {
+       "name": "base",
+       "kind": "computation",
+       "statement": "n_red = w, others 0 is a shape with bits 0; the zero count is not a shape"
+      },
+      {
+       "name": "erase that does nothing",
+       "kind": "degenerate",
+       "statement": "erase_red(base) = base"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Move.reciprocity",
+     "statement": "With chip = log 2/d, path(k) = k·chip, q = e^path, x = q − 1, y = 1 − 1/q, ox = path(w) − 20 path(cat), oy = ox − bias, bias = 2 path(w)path(marker) + N^(−186), P = 2 + Σx(n_i) − ox, B = 2 − (Σy(n_i) − oy), defect = 1 − (P−1)(B−1): (a) q(k)^d = 2^k and the addition laws of q, x, y, x − y = xy; (b) bounds of x, y against path for k ≤ spec, and of ox, oy; (c) |P − 2|, |B − 2| ≤ N^(−59), 2 + 20 path(cat) ≤ P, B ≤ 2; (d) for a move along i by k: P(t) = P(s) + q(s_i)x(k), B(t) = B(s) − y(k)/q(s_i), the defect formula when s_i = 0, and reciprocity P(t)B(s) − q(k)P(s)B(t) = x(k)·defect(erase_i s).",
+     "hypotheses": [
+      "s → t a move of shapes of a stage along a hue i by k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Chip.lean chip, path, q, x, y, ox, bias, oy and their laws; Geo/Pitch.lean P, B, defect, Move.P_eq, Move.B_eq, Move.defect_eq, Move.reciprocity"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:Real.exp",
+      "mathlib:Real.add_one_le_exp",
+      "mathlib:Real.abs_exp_sub_one_sub_id_le"
+     ],
+     "api": [
+      {
+       "name": "P",
+       "role": "dial",
+       "statement": "2 + Σ x(n_i) − ox"
+      },
+      {
+       "name": "B",
+       "role": "dial",
+       "statement": "2 − (Σ y(n_i) − oy)"
+      },
+      {
+       "name": "defect",
+       "role": "invariant",
+       "statement": "1 − (P − 1)(B − 1)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "reciprocity witness",
+       "kind": "computation",
+       "statement": "P(e) = 21/10, B(e) = 19/10, q(s_i) = 3/2, q(k) = 5/4: both sides 1/400; without q(k) the left side is 1121/1200"
+      },
+      {
+       "name": "full doubling",
+       "kind": "computation",
+       "statement": "q(d) = 2, x(d) = 1, y(d) = 1/2"
+      },
+      {
+       "name": "sharp lower bound",
+       "kind": "computation",
+       "statement": "at base, P − 2 − 20 path(cat) = x(w) − path(w) ∈ [0, (log 2)² N^(−200)]"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "defect_rule",
+     "statement": "With drift = path(n_red) + path(n_blue) − path(w) and pair = 2 path(w)path(marker) + 2 drift·path(n_mark): (a) 0 ≤ pair ≤ 1000 N^(−180); (b) if n_fog = 0, |defect − (pair + N^(−186))| ≤ N^(−187), hence |defect − pair| ≤ 2N^(−186), pair ≤ defect ≤ 2000 N^(−180), |P − 2|, |2 − B| ≤ 1000 N^(−80); (c) 0 ≤ defect ≤ N^(−139) for every shape.",
+     "hypotheses": [
+      "a shape of a stage; for (b), n_fog = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Defect.lean drift, pair, pair_nonneg, pair_hi, identity, estimate, nonneg, defect_rule"
+     },
+     "prerequisites": [
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lower bound attained",
+       "kind": "computation",
+       "statement": "n_red = n_blue = 0, n_mark = marker: pair = 0"
+      },
+      {
+       "name": "terminal counts",
+       "kind": "computation",
+       "statement": "pair = 96 (log 2)² N^(−180) ≈ 46.1 N^(−180)"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "ratio_toll",
+     "statement": "With lanes = 2^(bits + 4cat), price = lanes·B^d/P^(d+8), toll = x(k)·defect(erase_i s)/(P(t)B(s)), tax = q(s_i)x(k)/P(t), loss = 1 − price(t)/price(s), for a move s → t along i by k: (a) lanes(t) = 2^k lanes(s), price(t)/price(s) = (1 − toll)^d(1 − tax)^8, toll, tax ∈ [0, 1], price(t) ≤ price(s); (b) d·toll − (d·toll)² ≤ loss ≤ d·toll + 8·tax; (c) loss ≤ N^(−138) if k = 1; ≤ N^(−59) if i ≠ fog and s_fog = 0; if i = fog, loss ≤ 10^5 N^(−40) and |loss − d·path(k)·pair(erase_fog s)/4| ≤ N^(−44).",
+     "hypotheses": [
+      "s → t a move along i by k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Price.lean lanes, price, toll, tax, ratio_toll, toll_01, tax_01, price_le, loss, clear_loss, fog_loss, fog_lead"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "mathlib:one_add_mul_le_pow"
+     ],
+     "api": [
+      {
+       "name": "price",
+       "role": "definition",
+       "statement": "lanes·B^d/P^(d+8)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty move",
+       "kind": "degenerate",
+       "statement": "k = 0: toll = tax = loss = 0"
+      },
+      {
+       "name": "Bernoulli window",
+       "kind": "computation",
+       "statement": "n·a = 1/10: 1 − 0.999^100 ≈ 0.0952 ∈ [0.09, 0.1]"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "lead_fog",
+     "statement": "With clear (non-fog hues full, fog 0), unit = price(clear), signal = (log 2)³/(2N^40), base, count = 1 + ((n_red + n_blue − w)/w)(n_mark/marker) in ℝ: (a) Close(N^(−58), price, unit) if n_fog = 0; Close(10^6 N^(−40), price, unit), price ≤ 2 and lanes(B/P)^d ≤ 10^5 for every shape; (b) d·path(spec)·pair/4 = signal·count and count(erase_fog s) = count(s); (c) if n_fog = spec, |1 − price/unit − signal·count| ≤ N^(−43).",
+     "hypotheses": [
+      "a shape of a stage; for (c), n_fog = spec"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Tuning.lean clear, unit, signal, base, near_clear, near_unit, price_le, lanes_load, count, count_erase, signal_eq, lead_fog"
+     },
+     "prerequisites": [
+      "target:0.28",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:1.7",
+      "gap:environments-and-logarithmic-comparison"
+     ],
+     "api": [
+      {
+       "name": "count",
+       "role": "definition",
+       "statement": "real-valued; 48 at terminal, 1 at n_mark = 0, 0 at n_red = n_blue = 0, n_mark = marker"
+      }
+     ],
+     "tests": [
+      {
+       "name": "three counts",
+       "kind": "computation",
+       "statement": "48, 1 and 0"
+      },
+      {
+       "name": "truncated subtraction",
+       "kind": "non-example",
+       "statement": "computing n_red + n_blue − w in ℕ gives count 1 instead of 0 at n_red = n_blue = 0, n_mark = marker"
+      },
+      {
+       "name": "(b) at n_mark = 0",
+       "kind": "computation",
+       "statement": "both sides equal (log 2)³N^(−40)/2"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "freq_pi",
+     "statement": "freq is Mathlib's Finset.dens cast to ℝ, with its laws; the product formula freq over ∀ i, α_i of (∀ i, P_i(f_i)) = Π_i freq P_i; Close(a, x, y), a ≤ 1/2 gives y/2 ≤ x ≤ 2y, Close passes to quotients, and floors and ceilings of large x are Close to x; grid counts: integers of [l, u] in [0, n) number at most u − l + 1 and at least u − l − 1 when −1 < l, u < n; the knot frequencies are within 1/n of ρ/w, and over [n]^m they are Up(mη, ·, (ρ/w)^m), resp. Close(mη, ·, (ρ/w)^m) under the stated conditions.",
+     "hypotheses": [
+      "finite types; l ≤ u; n > 0, w > 0, ρ ≥ 0; 1/n ≤ η·(ρ/w) for Up, and 0 ≤ η ≤ 1, 1/n ≤ (η/2)(ρ/w), |x_j| + ρ/2 ≤ w/2 for Close"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Freq.lean freq and its laws, freq_pi; Housing/Rate.lean coarse, floor, ceil; Geo/Occupancy.lean knotOccUp, knotOccClose"
+     },
+     "prerequisites": [
+      "target:0.28",
+      "gap:environments-and-logarithmic-comparison",
+      "roadmap:SieveMethodsAndPrimePatterns §0.11a",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14(e)",
+      "mathlib:Finset.dens",
+      "mathlib:Finset.dens_le_dens",
+      "mathlib:Finset.dens_le_one",
+      "mathlib:Finset.dens_union_le",
+      "mathlib:Finset.dens_biUnion_le",
+      "mathlib:Finset.dens_biUnion",
+      "mathlib:Finset.dens_filter_add_dens_filter_not_eq_dens",
+      "mathlib:Finset.dens_univ",
+      "mathlib:Finset.dens_map_equiv",
+      "mathlib:Finset.card_mul_dens",
+      "mathlib:Fintype.card_piFinset",
+      "mathlib:Fintype.card_pi",
+      "mathlib:Int.floor",
+      "mathlib:Int.ceil"
+     ],
+     "api": [
+      {
+       "name": "freq",
+       "role": "definition",
+       "statement": "(Finset.dens of the points satisfying P : ℝ)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "complement on the empty type",
+       "kind": "non-example",
+       "statement": "freq(¬P) = 0 ≠ 1 − freq(P) = 1"
+      },
+      {
+       "name": "empty product",
+       "kind": "degenerate",
+       "statement": "ι empty: both sides 1"
+      },
+      {
+       "name": "lower count needs −1 < l",
+       "kind": "non-example",
+       "statement": "n = 3, l = −5/2, u = 1/2: count 1 < 2"
+      },
+      {
+       "name": "two knots",
+       "kind": "computation",
+       "statement": "n = 2, w = 2, ρ = 1, x = 0: frequency 1 within [0, 1]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Boards, cubes and the cube obstruction",
+   "targets": [
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "Board.push_comm",
+     "statement": "Glyphs are elements of (Fin 16)³; cross counts agreeing coordinates; orthogonal means cross ∈ {0, 2}; Compat(i, a, j, b) holds for {red, blue} or {blue, mark} with a = b, for {red, mark} with a, b orthogonal, and when exactly one hue is fog. Boards are shapes with glyphs (default where full and at fog) whose distinct pending hues are compatible; push(i, k) caps the count at full_i. (a) push laws: identity at 0, additivity, commutation, identity off pending hues, independence of other hues, and a move when n_i + k ≤ full_i; (b) terminal, one(i, a), pair(i, a, j, b) and their fillings; (c) count(terminal) = 48, count = 1 when n_mark = 0, count = 0 when n_red = n_blue = 0 and n_mark = marker.",
+     "hypotheses": [
+      "boards of a stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FW/Board.lean Glyph, Glyph.cross, Glyph.Orthogonal, Compat, Board, push, push_zero, push_add, push_comm, push_move; FW/Vertex.lean terminal, one, pair, one_push, pair_push, count_terminal, count_mark, count_rb"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.6"
+     ],
+     "api": [
+      {
+       "name": "Board",
+       "role": "structure",
+       "statement": "a shape with glyphs, compatible on pending hues"
+      },
+      {
+       "name": "push",
+       "role": "operation",
+       "statement": "n_i ↦ min(n_i + k, full_i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "orthogonal partners",
+       "kind": "computation",
+       "statement": "from a fixed glyph: 3375 at cross 0, 675 at 1, 45 at 2, 1 at 3; 3420 orthogonal"
+      },
+      {
+       "name": "which pairs are boards",
+       "kind": "non-example",
+       "statement": "pair(red,(0,0,0),mark,(0,1,1)) is not a board (cross 1)"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "definition",
+     "name": "Cube",
+     "statement": "For a scale G, a length category C at G with signature kx, an object V and an internal stage p: a skeleton is store : scenes → Sub V, edge : scenes × colours → End V and unit, signal ∈ R_G; a pack at s is a legal toss : [★(n^130)] × ℕˢ → End V, read and clip with the toss, read, clip, kernel and blue-naturality conditions; a cube is a skeleton with ★N moderate and infinite, ker(id + id) = ⊥, signal > 0, store and edge legal, and the conditions fixed, sends, short, square, rough, clear, mist and pack, with pop = res(★N).",
+     "hypotheses": [
+      "G a scale",
+      "C a length category at G with signature kx",
+      "V an object of C",
+      "p ∈ ★Stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FW/Cube.lean Scene, Color, Scene.push, Scene.Pending, pop, Skeleton, Pack, Cube"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.6",
+      "target:2.8",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "api": [
+      {
+       "name": "pop",
+       "role": "definition",
+       "statement": "res(★N) in R_G"
+      }
+     ],
+     "tests": [
+      {
+       "name": "least scale",
+       "kind": "degenerate",
+       "statement": "at G = ⊥ moderate means finite, so no cube"
+      },
+      {
+       "name": "zero object",
+       "kind": "non-example",
+       "statement": "V = 0: clear and mist force 48·signal ≤ 2·signal/pop, so pop ≤ 1/24"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "joint",
+     "statement": "For a cube, δ = signal/pop and fill(s, i) = push(s, i, ★full_i): (a) pop positive and infinite, res(★full_i) ≤ pop^141, sends/short/square for all colours; (b) ride(s, i) = advance(★full_i, k ↦ edge(push(s, i, k), i), ★full_i) is legal, sends store s into store(fill(s, i)) losing at most δ, and satisfies the two squares; (c) drop(s, i) = store s ⊓ ker ride(s, i) has loss ≤ dim drop ≤ loss + δ, dim drop ≤ signal·pop³, and is transported by maps commuting with rides; (d) for G-small I, res|I|ₕ·dim clip(H) ≤ dim D under f_i(H) ≤ D, g_i f_i = clip, g_i f_j = 0; (e) if n_red = n_blue = 0 and n_fog = spec, dim(drop(s, blue) ⊓ ker ride(s, red)) ≤ δ.",
+     "hypotheses": [
+      "a cube"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FW/Ride.lean ride, legal_ride, ride_in, ride_short, ride_natural, ride_comm, drop, drop_bill, drop_bound, ride_drop; FW/Joint.lean joint_paid, joint"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §5.19",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §5.20"
+     ],
+     "api": [
+      {
+       "name": "ride",
+       "role": "completion along a hue",
+       "statement": "iterated composite of the edges along i"
+      },
+      {
+       "name": "drop",
+       "role": "kernel of a completion",
+       "statement": "store s ⊓ ker ride(s, i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exponents",
+       "kind": "computation",
+       "statement": "pop^141·signal/pop^200 = signal/pop^59 ≤ δ; with cost signal/pop^100 one would get signal·pop^41"
+      },
+      {
+       "name": "one index",
+       "kind": "degenerate",
+       "statement": "I a point: (d) reads dim clip(H) ≤ dim D"
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "Ink.off",
+     "statement": "For a cube and a fresh scene s: (a) signal·count − 2δ ≤ dim drop(s, fog) ≤ signal·count + 3δ; (b) rides along non-fog hues lose at most 3δ on subobjects of store s, and the arms have dimension within [signal·count − 5δ, signal·count + 3δ]; (c) the meet of the two arms of distinct non-fog i, j has dimension at least signal·count − 8δ and at most dim(pull(s, i) ⊓ pull(s, j)) + 8δ; (d) if n_red = n_blue = 0, the red–blue meet of arms has dimension at most signal·count + 12δ; (e) ink(i, x) ≤ sheet, dim sheet ≤ 48 signal + 3δ, dim ink(mark, x) ≤ signal + 3δ, compatible inks meet in at least signal − 8δ, dim(ink(blue, x) ⊓ ink(red, x)) ≤ 12δ, point(x) ≤ sheet, D(point(x), ink(red, x)) ≥ signal − 20δ, and D(point(y), ink(red, x)) ≤ 11δ for orthogonal x, y.",
+     "hypotheses": [
+      "a cube; s fresh"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FW/Face.lean fog_bill, arm_bill, common_lower, common_upper; FW/Ink.lean sheet, ink, point, sheet_bound, mark_bound, mark_incident, contrast, diagonal, off"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [
+      {
+       "name": "ink",
+       "role": "face of the terminal board",
+       "statement": "arm(one(i, x), i)"
+      },
+      {
+       "name": "point",
+       "role": "meet",
+       "statement": "ink(mark, x) ⊓ ink(blue, x)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "counts used",
+       "kind": "computation",
+       "statement": "one(mark,x): 1; pair(red,y,mark,x): 1; pair(blue,y,mark,x): 1; pair(red,x,blue,x): 0"
+      },
+      {
+       "name": "leakage constants",
+       "kind": "computation",
+       "statement": "r = signal − 20δ, e = 11δ"
+      }
+     ]
+    },
+    {
+     "id": "2.12a",
+     "kind": "theorem",
+     "name": "packing_by_leakage",
+     "statement": "For a finite type ι, a subobject D of V, X, Y : ι → Sub V with X_i ≤ D, r, e ∈ R_G with e ≥ 0, D(X_i, Y_i) ≥ r for every i and D(X_j, Y_i) ≤ e for j ≠ i: #ι·(r − #ι·e) ≤ dim D.",
+     "hypotheses": [
+      "G a scale, C a length category at G, V an object",
+      "ι a finite type",
+      "X_i ≤ D",
+      "e ≥ 0",
+      "D(X_i, Y_i) ≥ r",
+      "D(X_j, Y_i) ≤ e for j ≠ i"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FW/Stencil.lean finite_peel"
+     },
+     "prerequisites": [
+      "target:0.29",
+      "gap:packing-by-relative-rank",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one subobject",
+       "kind": "degenerate",
+       "statement": "#ι = 1: the bound reads r − e ≤ dim D; the hypotheses give the stronger r ≤ D(X, Y) ≤ dim X ≤ dim D (r = e = dim D = 1: 0 ≤ 1 and 1 ≤ 1)"
+      }
+     ]
+    },
+    {
+     "id": "2.12b",
+     "kind": "theorem",
+     "name": "Pattern.diagonal",
+     "statement": "With the 49 slots row(c), col(c), size(c) (c ∈ Fin 16) and base, Book V = Π over the slots of V, encode(x) = single_row(x₁) + single_col(x₂) + single_size(x₃) + single_base, decode(x) = eval_row(x₁) + eval_col(x₂) + eval_size(x₃) − eval_base, pages(X) = Π over the slots of X: dim pages(X) = 49·dim X; encode(x)(X) ≤ pages(X); decode(x)∘encode(y) = (cross(x, y) − 1)·id; decode(x)(encode(y)(X)) ≤ X; decode(x)(encode(x)(X)) = X if ker(id + id) = ⊥; decode(x)(encode(y)(X)) = ⊥ for non-orthogonal x ≠ y.",
+     "hypotheses": [
+      "G a scale, C a length category at G, V an object, X a subobject",
+      "for the diagonal clause, ker(id + id) = ⊥ on V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FW/Stencil.lean Pattern.encode, Pattern.decode, Pattern.pages, Pattern.pages_dim, Pattern.fits, Pattern.select, Pattern.read, Pattern.closed, Pattern.diagonal, Pattern.away"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [
+      {
+       "name": "encode",
+       "role": "code",
+       "statement": "V → Book V"
+      },
+      {
+       "name": "decode",
+       "role": "code",
+       "statement": "Book V → V"
+      },
+      {
+       "name": "pages",
+       "role": "product subobject",
+       "statement": "Π over the slots of X"
+      }
+     ],
+     "tests": [
+      {
+       "name": "2-torsion",
+       "kind": "non-example",
+       "statement": "if id + id = 0 then decode(x)∘encode(x) = 0 and the diagonal clause fails"
+      },
+      {
+       "name": "pairs not separated",
+       "kind": "computation",
+       "statement": "cross 2 gives id, cross 0 gives −id, cross 1 gives 0"
+      }
+     ]
+    },
+    {
+     "id": "2.12d",
+     "kind": "theorem",
+     "name": "stencil_inequality",
+     "statement": "Let V have ker(id + id) = ⊥, σ, δ ∈ R_G with δ ≥ 0, S ≤ V, P_x ≤ S and Q_x subobjects for the glyphs x, with dim S ≤ 48σ + 3δ, D(P_x, Q_x) ≥ σ − 20δ for every x and D(P_y, Q_x) ≤ 11δ for distinct orthogonal x, y. Then 1744σ ≤ 184631443δ.",
+     "hypotheses": [
+      "G a scale, C a length category at G with any signature, V an object with ker(id + id) = ⊥",
+      "δ ≥ 0",
+      "P_x ≤ S",
+      "dim S ≤ 48σ + 3δ",
+      "D(P_x, Q_x) ≥ σ − 20δ",
+      "D(P_y, Q_x) ≤ 11δ for distinct orthogonal x, y"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FW/Stencil.lean Cube.absurd, whose proof derives this inequality after unpacking a cube; stated here on its own"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.12a",
+      "target:2.12b",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the constant",
+       "kind": "computation",
+       "statement": "4096(σ − 45076δ) ≤ 2352σ + 147δ ⇔ 1744σ ≤ 184631443δ; 184631443/1744 ≈ 105866.65"
+      }
+     ]
+    },
+    {
+     "id": "2.12(c)",
+     "kind": "theorem",
+     "name": "no_cube",
+     "statement": "For every scale G, every signature kx, every length category C at G with signature kx, every object V of C and every internal stage p, there is no cube.",
+     "hypotheses": [
+      "G a scale",
+      "C a length category at G",
+      "V an object",
+      "p an internal stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FW/Stencil.lean Cube.absurd"
+     },
+     "prerequisites": [
+      "target:2.9",
+      "target:2.10",
+      "target:2.11",
+      "target:2.12d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the contradiction",
+       "kind": "computation",
+       "statement": "pop ≤ 184631443/1744 < 10^6 against pop infinite"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The one-bit step as a convolution of boxes",
+   "targets": [
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "Rise.price_ratio",
+     "statement": "For a rise r (a move src → dst along a hue by 1) with bit = src_hue, t = q(bit)x(1)/P(src), u = y(1)/(q(bit)B(src)), h = 1 − u, width(b) = 2^(cat + b), I = width(bit), α = (h/(1 + t))^d: (a) t, u ∈ [1/(100d), 100/d], h ∈ [1/2, 1], (1 + t)P(src) = P(dst), hB(src) = B(dst), price(dst)/price(src) = 2α/(1 + t)^8 ∈ [1 − N^(−138), 1], α ∈ [1/4, 1]; (b) t/u = (B/P)(src)·q(1)q(bit)² ∈ [3/5, 11/10]; (c) s^(−100000) ≤ I ≤ zmin, lanes ≤ zmin, (lanes(src)/I)(t/u)^d ≤ s^90000·I.",
+     "hypotheses": [
+      "r a rise of a stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Rise.lean Rise, t, u, h, I, alpha, price_ratio, alpha_rule, aspect_lo, aspect_hi, I_bound, reserve, lanes_bound"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.5",
+      "target:1.6"
+     ],
+     "api": [
+      {
+       "name": "Rise",
+       "role": "structure",
+       "statement": "a move by one bit"
+      }
+     ],
+     "tests": [
+      {
+       "name": "size of t and u",
+       "kind": "computation",
+       "statement": "t ∈ [0.277/d, 0.934/d], u ∈ [0.137/d, 0.463/d]"
+      },
+      {
+       "name": "ratio from 1.5(a)",
+       "kind": "compatibility",
+       "statement": "(q(1)h/(1+t))^d(1+t)^(−8) = 2α/(1+t)^8"
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "rate_rule",
+     "statement": "With K = A^500, tests = A^400, samples = A^1000, cut = A^(−200), band = 1 − cut, swing = cut/5, retained = band^d and, for a rise, bypass = ⌊lanes(src)/I⌋, zone = band·h, row = zone/K, side = row/(1 + t), span = t·side, target = band·u/span, T = ⌊target⌋, field = T·span, rate = K/T: (a) band ∈ [1/2, 1], Close(2cut, band, 1), Close(A^(−195), retained, 1), retained ≥ 1 − A^(−195); (b) row = side + span, (side·K)^d = retained·α, target/2 ≤ T ≤ target, T ≥ 1, field ≤ band·u ≤ field + span, zone + field ≤ band, K/target = (t/u)h/(1 + t), rate + 3/A ≤ t/u, rate ∈ [11/20, 11/10], bypass ≤ lanes(src)/I.",
+     "hypotheses": [
+      "r a rise"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Laser.lean band_rule, band_close, retained_close, retained_ge, row_split, side_K, side_volume, T_rule, field_width, joint_width, rate_rule, bypass_rule"
+     },
+     "prerequisites": [
+      "target:0.28",
+      "target:3.13",
+      "gap:environments-and-logarithmic-comparison"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "T ≥ 1",
+       "kind": "degenerate",
+       "statement": "target ≥ 2, so rate = K/T is not the junk K/0"
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "theorem",
+     "name": "good_price",
+     "statement": "With rows = A^64, pack = n^130, β = α − A^(−40), cols = ⌊β·rows⌋, R = ⌊2I/rows⌋, C = ⌊R/(1+t)^8⌋, good = cols·C: 1/8 ≤ β ≤ α, Close(A^(−39), cols, α·rows), Close(s^500, R, 2I/rows), Close(s^500, C, R/(1+t)^8), C(1+t)^8 ≤ R, rows·R ≤ 2I, cols, R, C > 0, Close(A^(−38), good, ratio·I) with good ≤ ratio·I ≤ I, Close(A^(−38), (good/I)price(src), price(dst)), pack·(I − good) ≤ I.",
+     "hypotheses": [
+      "r a rise"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Fraction.lean beta_rule, cols_close, R_close, C_close, rows_fit, good_close, good_fit, good_price, pack"
+     },
+     "prerequisites": [
+      "target:0.28",
+      "target:1.5",
+      "target:1.7",
+      "target:3.13",
+      "target:3.14",
+      "gap:environments-and-logarithmic-comparison"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tail fraction",
+       "kind": "computation",
+       "statement": "A^(−38) + N^(−138) ≤ n^(−130)"
+      }
+     ]
+    },
+    {
+     "id": "3.16",
+     "kind": "theorem",
+     "name": "step_inj",
+     "statement": "The two-register coder of a rise (buckets(m) = ⌈rate·m⌉, turns take/keep/emit, the schedule width, depth, mode, capacity, the register step pair, divby, ticket, stamp, digit, send, step, liveness): (a) A ≤ width(i) ≤ 4A, buckets(width i) + 1 ≤ (t/u)width(i), no emit if rate ≤ 1, no take if rate ≥ 1, capacity(i) ≤ A·bypass·(t/u)^i + 4iA, capacity(d) ≤ s^80000·I; (b) pair(τ, ·, ·) injective and coordinatewise below (main(τ, m), extra(τ, e)) for a < e, g < m; step preserves liveness; (c) for σ < width(i), send = stamp, send monotone in k, send·divby ≤ ticket < (send + 1)·divby, |rate·send − k| ≤ 2; (d) equal sends and equal steps of live states force equal states and equal k.",
+     "hypotheses": [
+      "r a rise"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Funnels.lean width_range, buckets_le, no_emit, no_take, capacity_bound; Geo/Engine.lean pair_inj, pair_ok, step_live, send_stamp, send_mono, send_range, track, step_inj"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "mathlib:Nat.ModEq.eq_of_abs_lt",
+      "mathlib:Nat.floor",
+      "mathlib:Nat.ceil"
+     ],
+     "api": [
+      {
+       "name": "send",
+       "role": "stamp of a ticket",
+       "statement": "min(⌊ticket/divby⌋, T − 1)"
+      },
+      {
+       "name": "step",
+       "role": "register update",
+       "statement": "pair(mode i, e, digit(i, m, k))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rounding down",
+       "kind": "non-example",
+       "statement": "buckets = ⌊rate·m⌋ at K = 7, T = 9, width 4: tickets 0 and 3 collide"
+      },
+      {
+       "name": "exhaustive small cases",
+       "kind": "computation",
+       "statement": "837 parameter sets with A ≤ 5, K ≤ 9, d ≤ 3: (a)–(d) hold"
+      }
+     ]
+    },
+    {
+     "id": "3.17",
+     "kind": "theorem",
+     "name": "tail_inj",
+     "statement": "With Pass = [0, bypass), RID = [0, K)^d, reg(a, j, 0) = (0, a), reg(a, j, i+1) = step(i, reg(a, j, i), j_i), state, assign, probe, advance and tail = reg(a, j, d): (a) reg is live, state(a, j, 0) = 0, state(a, j, i+1) = advance(i, state(a, j, i), j_i, probe(a, i)) < width(i+1); (b) state(a, j, i) depends only on j_k for k < i, and assign(a, ·)_i is monotone in j_i for equal prefixes; (c) (assign, tail) is injective on Pass × RID and there are at most s^80000·I tails.",
+     "hypotheses": [
+      "r a rise"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Assign.lean reg_live, state_succ, state_prefix, assign_mono, assign_inj, tail_inj, card_tail"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:3.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exhaustive small cases",
+       "kind": "computation",
+       "statement": "(assign, tail) injective in all 837 small parameter sets"
+      }
+     ]
+    },
+    {
+     "id": "3.18",
+     "kind": "theorem",
+     "name": "cx_unique",
+     "statement": "With Designs = [0, samples)^d, shift(σ)_i = knot_samples(swing, σ_i), zmid = shift_i + knot_K(zone, k), ymid(τ) = knot_T(field, τ), xmid = zmid + ymid(send), the centres cz, cy, cx and Inside, keepX, keepZ: (a) cx = cz + cy(assign) and the bounds |shift_i| + zone/2 ≤ h/2, |zmid| + row/2 ≤ h/2, |ymid| + span/2 ≤ field/2 ≤ (1 − cut)u/2, |xmid| + side/2 ≤ 1/2; (b) xmid increasing with gaps above side, and x-tiles of distinct j disjoint; (c) keepZ iff some z-tile of width row contains z; (d) |ymid(send(i, m, k)) − knot_K(field, k)| ≤ 4field/K and |cx_i − shift_i − knot_K(band, j_i)| ≤ A^(−495).",
+     "hypotheses": [
+      "r a rise"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Tiles.lean cx_eq, zmid_bound, ymid_bound, xmid_bound, xmid_gap, cx_unique, keepZ_iff, ymid_track, cx_shift"
+     },
+     "prerequisites": [
+      "target:3.14",
+      "target:3.16",
+      "target:3.17",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14(e)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rate one",
+       "kind": "degenerate",
+       "statement": "T = K: ymid(τ) − knot_K(field, k) = (τ − k)field/K"
+      },
+      {
+       "name": "tiles in the unit cube",
+       "kind": "computation",
+       "statement": "|xmid| + side/2 ≤ h/2 + field/2 − span ≤ 1/2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Retention, regular suites, the decoding automaton and scores",
+   "targets": [
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "x_retention",
+     "statement": "With knots(w, g)_i = knot_n(w, g_i) and n fine (n ≥ s^(−450)): (a) Close(s^300, freq_g keepZ(σ, knots(h, g)), retained), Close(s^300, freq_g Inside(side, cx, knots(1, g)), side^d), Close(s^300, freq_g keepX(σ, a, knots(1, g)), retained·α), α − A^(−185) ≤ freq_g keepX; (b) freq_σ keepX(σ, a, x) ≤ α + A^(−185) for every point x.",
+     "hypotheses": [
+      "r a rise, a ∈ Pass, σ ∈ Designs; n fine for (a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Retention.lean z_retention, tile_retention, x_retention, x_retention_ge, shift_retention_le"
+     },
+     "prerequisites": [
+      "target:0.28",
+      "target:1.7",
+      "target:3.13",
+      "target:3.14",
+      "target:3.18",
+      "gap:environments-and-logarithmic-comparison"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "z-retention",
+       "kind": "computation",
+       "statement": "(zone/h)^d = band^d = retained ≥ 1 − A^(−195)"
+      }
+     ]
+    },
+    {
+     "id": "4.20",
+     "kind": "theorem",
+     "name": "regular",
+     "statement": "A suite is a list of tests designs; Regular(n, S) bounds |freq_τ keepX(S_τ, a, knots(1, g)) − freq_σ keepX(σ, a, knots(1, g))| by A^(−47) for all a, g; Covered(S, a, x) is β ≤ freq_τ keepX(S_τ, a, x). (a) For fine n ≤ s^(−10000) a regular suite exists. (b) For fine n and regular S, freq_g ¬Covered(S, a, knots(1, g)) ≤ A^(−130).",
+     "hypotheses": [
+      "r a rise; n fine; for (a), n ≤ s^(−10000); for (b), S regular"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Sample.lean Regular, regular, Covered, uncovered (with XTR/Empirical.lean empirical)"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "target:3.15",
+      "target:4.19",
+      "roadmap:ApproximateNashEquilibria §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sampling hypothesis",
+       "kind": "computation",
+       "statement": "2kε² = 2A^306 > log 2 + A^47 ≥ log #J"
+      },
+      {
+       "name": "two-sided bound",
+       "kind": "characterisation",
+       "statement": "the lower bounds for f and 1 − f give the two-sided bound since suite frequencies sum to 1"
+      }
+     ]
+    },
+    {
+     "id": "4.21",
+     "kind": "theorem",
+     "name": "scan_next",
+     "statement": "With precision = A^4000, states [0, 4A), stamps, faces (τ, i, m, k, ±) at xmid(S_τ, i, m, k) ± side/2, Clear, Good, boosted(a, x)_i = x_i + 4probe(a, i) and scan: (a) #stamps ≤ precision, #faces ≤ A^950, freq_g ¬Clear ≤ A^(−130), freq_g ¬Good ≤ A^(−120) for regular S; (b) |boosted_i| ≤ 5 for |x_i| ≤ 1; close boosted coordinates of good points have equal probes and close coordinates; clear points share the side of every face with close points; (c) scan at 0 is constant, keepX iff scan at d ≠ none, and scans of good points with close boosted coordinates extend equally.",
+     "hypotheses": [
+      "r a rise; S a suite; n fine"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Clarity.lean stamp_bound, face_bound, unclear, loss, boosted_bound, boosted_probe, robust; Geo/Decoder.lean scan, scan_start, scan_final, scan_next"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "target:3.16",
+      "target:3.17",
+      "target:3.18",
+      "target:4.19",
+      "target:4.20"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "probe separation",
+       "kind": "computation",
+       "statement": "boosted coordinates lie in [−1/2, 1/2] or [7/2, 9/2]"
+      },
+      {
+       "name": "face count",
+       "kind": "computation",
+       "statement": "8A^901N^200 = A^(901.4 + log_A 8) ≤ A^950"
+      }
+     ]
+    },
+    {
+     "id": "4.22",
+     "kind": "theorem",
+     "name": "select",
+     "statement": "With ysep, separators zsep (|b| ≤ 1, below the z-cells with τ < send and above the others), the tones, volume(i) = (s^500)^i and the scores: (a) a separator exists; xScore(σ, a, j, y + z) = yScore(assign(a, j), y) + zScore(σ, a, j, z); the scores are continuous; (b) the domination of z-scores and the gap of y-scores; (c) selection: under the inside conditions, x = y + z and yScore + zScore ≤ xScore force j = l and assign(a, j) = v.",
+     "hypotheses": [
+      "r a rise; σ a design; zsep a separator"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Tone.lean zsep_exists, zTone_dom, yTone_gap; Geo/Score.lean xScore_add, xScore_cont, yScore_cont, zScore_cont, zScore_dom, yScore_gap, select"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.14",
+      "target:3.16",
+      "target:3.17",
+      "target:3.18",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14(e)"
+     ],
+     "api": [
+      {
+       "name": "separator",
+       "role": "definition",
+       "statement": "a threshold between the z-cells sent below τ and the others"
+      }
+     ],
+     "tests": [
+      {
+       "name": "lexicographic weights",
+       "kind": "computation",
+       "statement": "Σ_(m>i) volume(m)·2T ≤ 4T s^500 volume(i) < volume(i)·gap"
+      }
+     ]
+    },
+    {
+     "id": "4.22(d)",
+     "kind": "theorem",
+     "name": "select_of_separator",
+     "statement": "Every statement of 4.22(a)–(c) holds for every separator, not only the fixed one.",
+     "hypotheses": [
+      "zsep any separator"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Tone.lean zsep (a chosen separator); the statement for every separator is written here"
+     },
+     "prerequisites": [
+      "target:4.22"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "separators are not unique",
+       "kind": "characterisation",
+       "statement": "any b between consecutive z-cells is a separator; the selection does not depend on the choice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Idempotent splittings, tapes, lanes and steps",
+   "targets": [
+    {
+     "id": "5.23",
+     "kind": "theorem",
+     "name": "Idempotent.mass_mul_mass_compl",
+     "statement": "For an abelian group X, an additive idempotent P (P∘P = P) with mass Nat.card{x : Px = x} and write(f, x) = x − Px + f for fixed f: (a) P(write(f, x)) = f, write(Px, x) = x, write(f, write(g, x)) = write(f, x), P(write′(g, x)) = Px when P is apart from P′ (P∘P′ = 0), and writes of mutually apart idempotents commute; (b) mass(0) = 1, mass(id) = #X, masses multiply on products and on X^ι (finite ι), id − P is apart from P on both sides with mass(P)·mass(id − P) = #X, and P = lift∘read with read∘lift = id gives mass(P) = #Z.",
+     "hypotheses": [
+      "X an abelian group",
+      "P additive with P∘P = P",
+      "f a fixed point of P"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Prism.lean Prism, mass, write, Apart, write_comm, mass_black, mass_full, mass_prod, mass_repeatOn, mass_other, mass_of"
+     },
+     "prerequisites": [
+      "mathlib:IsIdempotentElem",
+      "mathlib:IsIdempotentElem.isCompl",
+      "mathlib:Submodule.prodEquivOfIsCompl",
+      "mathlib:AddMonoidHom.toIntLinearMap",
+      "mathlib:Nat.card_prod",
+      "mathlib:Nat.card_pi",
+      "mathlib:Nat.card_congr"
+     ],
+     "api": [
+      {
+       "name": "write",
+       "role": "overwrite of the P-component",
+       "statement": "x − Px + f"
+      }
+     ],
+     "tests": [
+      {
+       "name": "masses on 𝔽₂²",
+       "kind": "computation",
+       "statement": "P(a, b) = (a, 0): mass 2, complement mass 2, product 4"
+      },
+      {
+       "name": "infinite group",
+       "kind": "degenerate",
+       "statement": "X = ℤ, P = id: mass 0, and 0·1 = 0 = Nat.card ℤ"
+      }
+     ]
+    },
+    {
+     "id": "5.24",
+     "kind": "theorem",
+     "name": "card_board",
+     "statement": "Blocks are (hue, glyph) with rank 2^(cat + full(hue)); a step is a board with a pending hue i, target push(s, i, 1) and id = (block(s, i), s_i); slides along j ≠ i. Blocks of distinct pending hues are compatible; 1 ≤ #boards ≤ A², #steps ≤ A³; slides keep id and have target push(t, j, 1); pushing j ≠ i keeps i pending and its block.",
+     "hypotheses": [
+      "a stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Folio.lean Block, Block.Compat, card_board, card_step, slide_id, slide_t, push_pending, push_block"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.8",
+      "target:3.13"
+     ],
+     "api": [
+      {
+       "name": "Step",
+       "role": "structure",
+       "statement": "a board with a pending hue"
+      }
+     ],
+     "tests": [
+      {
+       "name": "board count",
+       "kind": "computation",
+       "statement": "log₂ bound ≤ 22452 < 40000 = log₂ A² at N = 2^40"
+      }
+     ]
+    },
+    {
+     "id": "5.25",
+     "kind": "theorem",
+     "name": "lights_mass",
+     "statement": "Bit = ZMod 2; tape factor (𝔽₂^16)³; spread, detect, red(g) = spread(g)∘detect(g); tape lights red(g) (red, mark), id − red(g) (blue), 0 (fog); Space = (hues → 𝔽₂^cat) × (tape factor)^w × 𝔽₂^(marker − w) × 𝔽₂^spec with the lights of blocks. detect(g)∘spread(h) = cross(g, h); red(g) has mass 2 and id − red(g) mass 2^47; orthogonal glyphs give apart idempotents; compatible blocks give apart lights; mass(lights a) = rank(a); #Space = lanes(blank).",
+     "hypotheses": [
+      "a stage; g, h glyphs; a, b blocks"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Frames.lean spread, detect, detect_self, mass_redLight, mass_other, tape_apart, lights_apart, lights_mass, space_card"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5",
+      "target:2.8",
+      "target:3.13",
+      "target:5.23",
+      "target:5.24",
+      "mathlib:ZMod"
+     ],
+     "api": [
+      {
+       "name": "lights",
+       "role": "idempotent of a block",
+       "statement": "row of the hue, tape light, and the identity on the mark or fog factor"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cross mod 2",
+       "kind": "computation",
+       "statement": "g = (0,0,0): h = (0,0,1) gives 0 (apart), h = (0,1,1) gives 1 (not apart)"
+      },
+      {
+       "name": "masses multiply",
+       "kind": "compatibility",
+       "statement": "2·2^47 = 2^48 = #(tape factor)"
+      }
+     ]
+    },
+    {
+     "id": "5.26",
+     "kind": "theorem",
+     "name": "card_lane",
+     "statement": "A medium is a finite type of tapes of cardinality lanes(blank) with reads and writes satisfying the six axioms; On(s, x), Lanes(s), cylinders and pools. (a) A medium exists (built from the lights of 5.25); (b) a cylinder gives Lanes(s) ≅ pool × [0, m); (c) pushes along a pending hue give cylinders, and a step doubles #Lanes; (d) #Lanes(s) = lanes(s) = 2^(bits(s) + 4cat) for every board.",
+     "hypotheses": [
+      "a stage; a medium of it"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Medium.lean Medium, hasMedium; Geo/Lanes.lean On, Cylinder, split, source, target, card_dbl, lanes_dbl, card_lane"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.8",
+      "target:3.13",
+      "target:5.23",
+      "target:5.24",
+      "target:5.25"
+     ],
+     "api": [
+      {
+       "name": "Medium",
+       "role": "structure",
+       "statement": "tapes with commuting reads and writes for compatible blocks"
+      },
+      {
+       "name": "Lanes",
+       "role": "set of tapes",
+       "statement": "tapes with reads below the widths of the pending hues"
+      }
+     ],
+     "tests": [
+      {
+       "name": "blank board",
+       "kind": "degenerate",
+       "statement": "no pending hue: Lanes(blank) is every tape"
+      },
+      {
+       "name": "a step doubles",
+       "kind": "computation",
+       "statement": "m = I at the source, 2I at the target, same pool"
+      }
+     ]
+    },
+    {
+     "id": "5.26e",
+     "kind": "theorem",
+     "name": "card_lane_of_medium",
+     "statement": "5.26(b)–(d) hold for every medium of the stage, not only the chosen one.",
+     "hypotheses": [
+      "any medium of the stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Medium.lean medium (a chosen medium); the statement for every medium is written here"
+     },
+     "prerequisites": [
+      "target:5.26"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.27",
+     "kind": "theorem",
+     "name": "pass_eq",
+     "statement": "mix(a, x, z) = write(a, read(a, z), x); Link(a, b, x, z); diamonds. (a) Link is symmetric for compatible blocks, and the two wipes agree iff Link and y = mix(a, x, z); (b) two steps from one board with their slides form a diamond, diamonds flip, and On passes to mix; (c) for a step, #pool = bypass, bypass·I = lanes(s), bypass·2I = lanes(t), the cylinder's lanes are Pass × [0, m), and pass(x) = pass(y) iff the wipes agree.",
+     "hypotheses": [
+      "a stage; a medium; compatible blocks a, b; a step"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Swap.lean mix, Link, Compat.link, Compat.bridge, Diamond, make, flip, on_mix; Geo/Fibers.lean card_rest, bypass_src, bypass_dst, chart, pass_eq"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:3.14",
+      "target:5.24",
+      "target:5.26"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exact fibre",
+       "kind": "computation",
+       "statement": "lanes(s)/I = 2^(bits + 3cat − s_i) is a power of two"
+      },
+      {
+       "name": "mix",
+       "kind": "characterisation",
+       "statement": "read(a, mix) = read(a, z), read(b, mix) = read(b, x) for b compatible with a"
+      }
+     ]
+    },
+    {
+     "id": "5.27(d)",
+     "kind": "theorem",
+     "name": "pass_eq_of_medium",
+     "statement": "5.27(a)–(c) hold for every medium of the stage.",
+     "hypotheses": [
+      "any medium of the stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Swap.lean, Geo/Fibers.lean (for the chosen medium); the statement for every medium is written here"
+     },
+     "prerequisites": [
+      "target:5.27",
+      "target:5.26e"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§4.9",
+    "§4.10",
+    "§4.11"
+   ],
+   "what": "internal types, transfer and the quotation, internal maps, [m] and |I|ₕ, ℕˢ and ℝˢ, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§4.12"
+   ],
+   "what": "≼ and ≺, scales and moderate elements, R_G and res, G-small types, residue sums"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§0.21",
+    "§1.2",
+    "§2.4",
+    "§2.7",
+    "§2.8",
+    "§3.9",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.17",
+    "§5.19",
+    "§5.20"
+   ],
+   "what": "relative ranks in Γ, signatures, length categories, leakage, objects, maps, rank–nullity, endomorphisms, products, dimension of products, peeling, iterated composites"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "laws of relative rank of an isotone valuation"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§4.14(e)"
+   ],
+   "what": "knots of a uniform grid: bound, cover, gap, uniqueness"
+  },
+  {
+   "roadmap": "ApproximateNashEquilibria",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "the sampling theorem for k-uniform strategies"
+  },
+  {
+   "roadmap": "SieveMethodsAndPrimePatterns",
+   "sections": [
+    "§0.11a"
+   ],
+   "what": "Davenport's lattice-point estimate in dimension 1 with H = 1"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ObstructionToMixingPartII",
+   "what": "panel activation, the finite stock, ready gates and stakes, built on 1.1–1.3, 1.5–1.7, 2.8, 3.13–3.15, 3.17–3.18, 4.19–4.21, 5.24, 5.26, 5.27"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartIII",
+   "what": "recipes, the realisation and the veto; builds a cube of a running recipe and applies 2.12(c); uses 1.1, 1.6, 2.8, 2.9, 3.13–3.15, 3.17–3.18, 4.19–4.22, 5.24, 5.26, 5.27"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "environments-and-logarithmic-comparison",
+   "title": "Environments and the logarithmic comparisons Up and Close",
+   "neededBy": [
+    "1.1",
+    "1.6",
+    "1.7",
+    "3.14",
+    "3.15",
+    "4.19"
+   ],
+   "detail": "The filed text cites SimultaneousArithmeticRealization §1(a) (environments and validity) and §3 (Up and Close with their laws). That roadmap is a design under review on the board, not on main and not in the merge order, so it cannot supply this roadmap; the statements are planned here as section 0.28, which says that it belongs with SimultaneousArithmeticRealization §§1.1(a) and 1.3.",
+   "needs": "The definition of a valid environment and the calculus of Up(a, x, y) and Close(a, x, y) for real numbers.",
+   "supplier": "ObstructionToMixing",
+   "section": "Layer 0: 0.28 Environments and logarithmic comparison"
+  },
+  {
+   "slug": "packing-by-relative-rank",
+   "title": "Packing inequality for relative ranks with values in an ordered abelian group",
+   "neededBy": [
+    "2.12a",
+    "2.12d"
+   ],
+   "detail": "The filed text asks for an addition to ContinuousRankLatticesAndFiltrationsPartIII §2.3, written here. That roadmap is in an open pull request, not on main, so the addition is planned here as section 0.29, which says that it belongs with ContinuousRankLatticesAndFiltrationsPartIII §2.3 read in Γ by HyperfiniteLengthCategoriesPartIII §0.21.",
+   "needs": "For an isotone valuation v of a lattice with ⊥ into a linearly ordered abelian group, n·r − C(n, 2)·e ≤ v(D) − v(⊥) for n elements X_i ≤ D with rel(X_i, Y_i) ≥ r and rel(X_j, Y_i) ≤ e (i ≠ j).",
+   "supplier": "ObstructionToMixing",
+   "section": "Layer 0: 0.29 Packing by relative rank"
+  }
+ ]
+}
