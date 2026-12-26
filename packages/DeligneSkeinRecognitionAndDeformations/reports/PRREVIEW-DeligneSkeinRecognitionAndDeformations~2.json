@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-DeligneSkeinRecognitionAndDeformations~2",
+  "head": "121ca564e36810b2f4872a1bbdceca8781d90231",
+  "pr": 6738,
+  "folder": "DeligneSkeinRecognitionAndDeformations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at scope check: verified arXiv and publisher metadata, SS central definition and its distinction from refereed trivalent categories, EGNO publication data, author identities, and contact with pinned category APIs. No full seeded source sample, adversarial review, or independent automatic-check/build run completed; no substantive verdict issued.",
+  "text": "44aec5d7db3178b8",
+  "supplier_gaps": "add"
+ }
+}
