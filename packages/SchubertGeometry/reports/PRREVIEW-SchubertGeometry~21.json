@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchubertGeometry~21",
+  "head": "ff027a955e31dacc7d37ab28d73148c2f2fe3051",
+  "pr": 8424,
+  "folder": "SchubertGeometry",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 34 changed lines since 5006ff2. Checked in full: the new section 1.6, its supplier entry and the added sentence of the Tau Ceti contract; ten computed rows (dimensions in types B and C, the splitting formulas, the F_2 conic, characteristic 2, etale-local isometry of complements); three ConradReductive locators read; three supplier citations resolved on main; the named Tau Ceti declarations opened at the pin (one absent: R01). None of the 15 seeded targets lies in changed or affected text. Dependency check 0 problems, section check 0 findings, sign check 0 problems, elaboration exit 0 with five sorry warnings; all automatic checks of the worker passed. Weyman section 4.3 not verifiable.",
+  "text": "5151703fcab22ef8",
+  "supplier_gaps": "add"
+ }
+}
