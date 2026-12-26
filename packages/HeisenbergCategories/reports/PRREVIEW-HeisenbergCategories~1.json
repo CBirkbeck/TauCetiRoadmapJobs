@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HeisenbergCategories~1",
+  "head": "8574235a620e6ce256d885e76e887bbecf5540fe",
+  "pr": 9332,
+  "folder": "HeisenbergCategories",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. Scope check passed (refereed sources; venues of three headline sources verified on arXiv listings). All 13 sampled sections checked against eleven sources fetched from arXiv (about 70 locators; diagrammatic equations not comparable in the text extraction). Conventions, beta, cyclotomic quotient values and the section 4.2 base-change argument recomputed. Library names opened at the pins; 14 cross-roadmap citations resolved. Dependency check and section check run by the reviewer: 0 problems each. The folder has no Suggested.lean (R01), so the worker's automatic checks did not run and nothing was elaborated; no check set aside. R02: section 3.4 field hypothesis. Filed text: none.",
+  "text": "fcdae9545d914319",
+  "supplier_gaps": "add"
+ }
+}
