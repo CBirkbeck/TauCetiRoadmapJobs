@@ -3,7 +3,8 @@
 Prove *nonarchimedean contractive pushouts*. Let `f : A → B` and `g : A → C` be contractive maps of
 commutative seminormed rings with |1|≤1; no completeness, separation or ultrametric inequality is
 asked of `A`, `B` or `C`. The product seminorm `|z| = inf max_i |b_i|·|c_i|` over the decompositions
-`z = Σ_i b_i ⊗ c_i` (AdicSpacesPartII §R0.5) is submultiplicative on `B ⊗_A C`, with |1 ⊗ 1|≤1, so
+`z = Σ_i b_i ⊗ c_i` (AdicSpacesPartII §R0.5; over the commutative ring `A`, Tau Ceti's
+`TauCeti.Huber.BanachModule.productSeminorm`) is submultiplicative on `B ⊗_A C`, with |1 ⊗ 1|≤1, so
 that `B ⊗_A C` is a seminormed commutative ring with |1|≤1 (§0.12). Let `P` be its separated
 completion, with `i(b) = b ⊗ 1` and `j(c) = 1 ⊗ c`.
 
@@ -39,7 +40,8 @@ every point `y` of `M(B)` has `y(n·1) ≤ |n·1| ≤ 1`, and a point `z` of `M(
 in `M(A)` has `z(n·1) = y(n·1)`, so both are ultrametric, and the first part gives the surjectivity.
 
 *Needs:* §0.1; [0.12 Seminormed Banach rings](#012-seminormed-banach-rings); §0.15; §0.16;
-AdicSpacesPartII §R0.5; Mathlib `UniformSpace.Completion`, `TensorProduct`,
+AdicSpacesPartII §R0.5; Tau Ceti `TauCeti.Huber.BanachModule.productSeminorm`; Mathlib
+`UniformSpace.Completion`, `TensorProduct`,
 `isUltrametricDist_iff_forall_norm_natCast_le_one`.
 
 **Checks.**

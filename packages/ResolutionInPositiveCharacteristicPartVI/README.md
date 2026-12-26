@@ -71,13 +71,15 @@ on moving ratios: the wound reduction of Cartier data and the frame ratio criter
 - **Normed rings, frames and series.** The conventions of ResolutionInPositiveCharacteristicPartIV
   hold throughout: normed and ultrametric rings, the unit ball `O_R`, the residue ring `κ_R` and
   residues `x̄`, integral elements, tuples and matrices, *all radii*, contractive and isometric ring
-  maps and the distance `dist(f, g)` of contractive maps (its Conventions); frames `U_n(R)` (Tau
-  Ceti's upper unitriangular group, ResolutionInPositiveCharacteristicPartIV §1.1), with the frame
-  norm `‖g‖`, the ratio `g/h = gh⁻¹` and the reduction `ḡ` (its §§1.2 and 1.3); bounded series
-  `B(R)`, the constant map `C`, the constant term, polynomial and Tate series and the coefficientwise
-  reduction `red` (its §2.1); motions of a field `D` in a field `M ⊇ D`, their distance
-  `dist(σ, C)` from the constant motion, and trivial reduction (its §2.2). For a ring map `f` and a
-  frame `g`, `f(g)` is the frame of the images of the entries.
+  maps and the distance `dist(f, g)` of contractive maps (the Conventions of that roadmap); frames
+  `U_n(R)` (Tau Ceti's upper unitriangular group, ResolutionInPositiveCharacteristicPartIV §1.1),
+  with the frame norm `‖g‖`, the ratio `g/h = gh⁻¹` and the reduction `ḡ`
+  (ResolutionInPositiveCharacteristicPartIV §§1.2 and 1.3); bounded series `B(R)`, the constant map
+  `C`, the constant term, polynomial and Tate series and the coefficientwise reduction `red`
+  (ResolutionInPositiveCharacteristicPartIV §2.1); motions of a field `D` in a field `M ⊇ D`, their
+  distance `dist(σ, C)` from the constant motion, and trivial reduction
+  (ResolutionInPositiveCharacteristicPartIV §2.2). For a ring map `f` and a frame `g`, `f(g)` is the
+  frame of the images of the entries.
 - **p-bases.** p-monomials, p-sums, p-independent, p-spanning and p-bases are those of
   DerivedDeRhamCohomology §0.23 (Tau Ceti `TauCeti.IsPIndependent`, `TauCeti.IsPBasis`); distortion
   and orthonormal p-bases are ResolutionInPositiveCharacteristicPartIV §3.1. For a p-basis `x` of
@@ -87,10 +89,11 @@ on moving ratios: the wound reduction of Cartier data and the frame ratio criter
   stabilisers and wound reduction, and closure under additive roots modulo the unit ball are
   ResolutionInPositiveCharacteristicPartIV §§5.1, 5.2 and 5.6; defect fields `(k, F, Ω, t, μ)`
   of p-degree `n` in `Z`, coordinate bases `(X; D)`, complete coordinate bases, `k[X]` and the
-  completed field `D̂` are its §7.1; Plücker data and the Cartier data of a coordinate basis, with
-  their basis change `g`, vectors `Y`, axis `a` (an orthonormal p-basis of `D̂`), data `w` and
-  Plücker frame action, are its §§8.1 and 8.3. For a frame `v` over `κ[[T]]` and a tuple `w` over
-  `κ`, `C∘w` is the tuple of constant series and `v·(C∘w)` the action on it.
+  completed field `D̂` are ResolutionInPositiveCharacteristicPartIV §7.1; Plücker data and the
+  Cartier data of a coordinate basis, with their basis change `g`, vectors `Y`, axis `a` (an
+  orthonormal p-basis of `D̂`), data `w` and Plücker frame action, are
+  ResolutionInPositiveCharacteristicPartIV §§8.1 and 8.3. For a frame `v` over `κ[[T]]` and a tuple
+  `w` over `κ`, `C∘w` is the tuple of constant series and `v·(C∘w)` the action on it.
 - **Series in several variables.** For a finite set `σ` and an ultrametric normed ring `R` with
   `‖1‖ ≤ 1`, `R{X_σ}` is the ring of restricted power series of radius one in the variables `X_σ`
   with its Gauss norm (RestrictedPowerSeries §§0.1 and 1.1; Mathlib `MvPowerSeries.IsRestricted`).
@@ -102,8 +105,11 @@ on moving ratios: the wound reduction of Cartier data and the frame ratio criter
   completion). A contractive ring map `f : R → K` into a normed field gives the point
   `x_f : a ↦ ‖f(a)‖`.
 - **Tensor products and pushouts.** The product seminorm on `V ⊗ W` is that of AdicSpacesPartII
-  §R0.5, `|z| = inf max_i ‖v_i‖·‖w_i‖` over the decompositions `z = Σ_i v_i ⊗ w_i`. A *pushout* of
-  contractive ring maps `f : R → S`, `g : R → T` is a complete ultrametric normed commutative ring
+  §R0.5, `|z| = inf max_i ‖v_i‖·‖w_i‖` over the decompositions `z = Σ_i v_i ⊗ w_i`; over a base that
+  is not a complete Tate ring (a field that is not complete or is trivially normed, or `ℤ`) it is
+  Tau Ceti's `TauCeti.Huber.BanachModule.productSeminorm`, defined over every commutative ring. A
+  *pushout* of contractive ring maps `f : R → S`, `g : R → T` is a complete ultrametric normed
+  commutative ring
   `P` with contractive `i : S → P`, `j : T → P`, `if = jg`, universal among contractive maps into
   complete ultrametric normed commutative rings with `‖1‖ ≤ 1`, with uniqueness among contractive
   maps (AdicSpacesPartII §§R0.5 and R0.23; TropicalAndBerkovichArithmetic §§0.16 and 0.33). Here
@@ -139,15 +145,18 @@ on moving ratios: the wound reduction of Cartier data and the frame ratio criter
   layer, is cited section by section in the Dependencies paragraph of each layer, which names for
   each section the sections of that roadmap it uses; the *Needs:* lines name the other
   prerequisites.
-- **Formal statements.** The companion Lean file states the headline theorems 4.2
-  (`norm_frame_ratio_le_one`), 4.3 (`not_strictAnti_of_frame_gap`) and 5.4
-  (`exists_algebraic_frame`, `exists_algebraic_frame_of_isAlgClosed`). To state them it restates,
-  under names of this roadmap, the notions of ResolutionInPositiveCharacteristicPartIV that they
-  use: the frame norm `frameNorm` (its §1.2); p-sums `pSum`, p-spanning families `IsPSpanning`,
-  p-bases of a subfield with distortion at most `a`, `IsPBasisOfDistortionLE`, and orthonormal
-  p-bases `IsOrthonormalPBasis` (its §3.1, with DerivedDeRhamCohomology §0.23); frame actions
-  `FrameAction` (its §5.1); wound stabilisers `FrameAction.WoundStabilizer` and wound reduction
-  `FrameAction.WoundReduction` (its §5.2). Separated branches are `HasSeparatedBranches` (3.1). The
+- **Formal statements.** The companion Lean file states the headline theorems 4.3
+  (`not_strictAnti_of_frame_gap`) and 5.4 (`exists_algebraic_frame`,
+  `exists_algebraic_frame_of_isAlgClosed`), and the deep statement 4.2 (`norm_frame_ratio_le_one`)
+  through which 5.4 is reached. To state them it restates, under names of this roadmap, the notions
+  of ResolutionInPositiveCharacteristicPartIV that they use: the frame norm `frameNorm`
+  (ResolutionInPositiveCharacteristicPartIV §1.2); p-sums `pSum`, p-spanning families
+  `IsPSpanning`, p-bases of a subfield with distortion at most `a`, `IsPBasisOfDistortionLE`, and
+  orthonormal p-bases `IsOrthonormalPBasis` (ResolutionInPositiveCharacteristicPartIV §3.1, with
+  DerivedDeRhamCohomology §0.23); frame actions `FrameAction`
+  (ResolutionInPositiveCharacteristicPartIV §5.1); wound stabilisers `FrameAction.WoundStabilizer`
+  and wound reduction `FrameAction.WoundReduction` (ResolutionInPositiveCharacteristicPartIV §5.2).
+  Separated branches are `HasSeparatedBranches` (3.1). The
   factorisation 8.4 and the statements 10.3 and 10.4 are not stated there: their carriers (motions,
   coefficientwise reduction of bounded series, twisted maps of additive substitutions on bounded
   series, defect fields and Cartier data) are not in the pinned libraries.
@@ -253,7 +262,8 @@ AR/BranchDistance.lean: exists_hom_of_spectrumPoint):
 
 Route: (a) the separated completion `R̂` of TropicalAndBerkovichArithmetic §0.12 is a complete normed
 ring with `‖1‖ = 1`, hence nonzero, the image of `aⁿ` keeps the value `‖aⁿ‖`, and restriction
-`M(R̂) → M(R)` is a homeomorphism (§0.12 there); the spectral maximum of its §0.14 on `R̂` gives a
+`M(R̂) → M(R)` is a homeomorphism (TropicalAndBerkovichArithmetic §0.12); the spectral maximum of
+TropicalAndBerkovichArithmetic §0.14 on `R̂` gives a
 point `x` with `x(a) = inf_n ‖aⁿ‖^(1/n)`; the points of the ultrametric `R`, with `‖1‖ ≤ 1`, are
 bounded by its seminorm, hence at most `‖n·1‖ ≤ 1` on the integers, and so ultrametric. (b) The
 completed residue field `H(x)` of TropicalAndBerkovichArithmetic §0.15, for `x` as a point of `R̂`,
@@ -320,8 +330,9 @@ OAI26lib T2.
 ### 2.3 Completion creates no idempotents
 
 Let `K` be a complete ultrametric normed field of characteristic `p`, `S` and `T` complete
-ultrametric normed `K`-algebras, and `P` a normed commutative ring with a ring map `S ⊗_K T → P`
-that is isometric for the product seminorm and has dense image. Prove: every idempotent of `P` is
+ultrametric normed commutative `K`-algebras, and `P` a normed commutative ring with a ring map
+`S ⊗_K T → P` that is isometric for the product seminorm and has dense image. Prove: every
+idempotent of `P` is
 the image of an idempotent of `S ⊗_K T` (OAI26lib, NA/Tensor/Idempotent.lean: idempotent_descends;
 NA/Tensor/Rank.lean: rank, exists_limit_of_bounded_rank).
 
@@ -342,7 +353,8 @@ an isometry, and its image is `e`.
 
 *Needs:* AdicSpacesPartII §R0.5; AdicSpacesPartII Layer R0 (its section on the product seminorm
 over an arbitrary nonarchimedean field, which this roadmap adds); PadicFunctionalAnalysis §§2.2 and
-2.4; Tau Ceti `TauCeti.exists_isTOrthogonalBasis_of_dense_span`,
+2.4; Tau Ceti `TauCeti.Huber.BanachModule.productSeminorm`,
+`TauCeti.exists_isTOrthogonalBasis_of_dense_span`,
 `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`; Mathlib `TensorProduct`, `frobenius`.
 
 **Checks.**
@@ -421,7 +433,7 @@ in `M`.
 - *Separability is needed in (a).* For `C = 𝔽_p((t))` and `D = C(t^(1/p))` there is one embedding
   into an algebraically closed field over `C`, so all agree at `t^(1/p) ∉ C`.
 
-*Status:* definitions in source form; T1 from Layer 2.
+*Status:* definitions in source form; T1.
 
 ### 3.2 A continuous branch distance on the spectrum
 
@@ -756,8 +768,9 @@ contractive `f, f′ : M → N` agreeing on `K`. Prove: for every `ε > 1` some 
 Route (along OAI26lib).
 
 1. The maps `u ↦ u ⊗ 1` and `u ↦ 1 ⊗ u` into `M ⊗_K M` with the product seminorm are contractive
-   and agree on `K` (AdicSpacesPartII §R0.5). `M ⊗_K M` is an ultrametric seminormed ring with
-   `|1 ⊗ 1| = 1` (AdicSpacesPartII §R0.23(b); the product seminorm is submultiplicative, as
+   and agree on `K` (AdicSpacesPartII §R0.5; over the field `K`, which need not be complete, Tau
+   Ceti's `TauCeti.Huber.BanachModule.productSeminorm`). `M ⊗_K M` is an ultrametric seminormed ring
+   with `|1 ⊗ 1| = 1` (AdicSpacesPartII §R0.23(b); the product seminorm is submultiplicative, as
    `(Σ_i u_i ⊗ u′_i)(Σ_k v_k ⊗ v′_k) = Σ_(i,k) u_iv_k ⊗ u′_iv′_k`), not separated in general
    (2.1, Checks), so 2.1 applies to it. The hypothesis, at the contractive maps of
    `M ⊗_K M` into fields, says that `z_ik = Σ_j g_ij ⊗ (g⁻¹)_jk` has value at most `1` at every
@@ -770,7 +783,8 @@ Route (along OAI26lib).
    Orthonormality of the common p-basis in `M` gives `‖(a·g⁻¹)_ik‖^(p^m) < ε^(p^m)`.
 
 *Needs:* 2.1; AdicSpacesPartII §R0.5; AdicSpacesPartII Layer R0 (its section on the product seminorm
-over an arbitrary nonarchimedean field, which this roadmap adds); Mathlib `smoothingSeminorm`.
+over an arbitrary nonarchimedean field, which this roadmap adds); Tau Ceti
+`TauCeti.Huber.BanachModule.productSeminorm`; Mathlib `smoothingSeminorm`.
 
 **Checks.**
 
@@ -883,19 +897,38 @@ polynomialSubring, polynomialSubring_le_trans, polynomialSubring_le):
 - (b) `P_A` is the subring of `K[[T]]` generated by the constants, `T` and `y_A`.
 - (c) `α_(A·B) = α_B ∘ α_A`, `y_(A·B) = y_B(y_A)`, `deg c_(A·B) = deg c_A · deg c_B` and
   `P_A ⊆ P_(A·B)`; the composite is associative with the identity as unit.
+- (d) *The semilinear projection along `A`.* There is an additive map `π : K[[T]] → K[[T]]` with
+  `π(1) = 1` and `π(α_A(f)·h) = f·π(h)` for all `f, h ∈ K[[T]]` (so `π(α_A(f)) = f`), which sends
+  constants to constants, carries every polynomial into the subring generated by the constants,
+  `T` and `y_A`, and carries every series `f(T^q)` to a series in `y_A` (OAI26lib,
+  AS/FormalSeries.lean: projection, projection_twistedMap_mul, exists_projection).
 
 Route: (a) the constant term of `c` is `0` and its linear coefficient a unit, so substitution of
 `c` is injective; Frobenius on coefficients is injective. `y_A` is the compositional inverse of `c`
 evaluated at `T^q`, and in characteristic `p` raising the coefficients of `y_A` to the `q`-th power
 and substituting `c` gives `(c⁻¹(c(T)))^q`. (b) `α_A(T) = c` and `α_A(a) = a^q` are polynomials,
-and `α_A(y_A) = T^q`, so the subring generated lies in `P_A`; conversely a semilinear projection
-`π` with `π(α_A(f)·h) = f·π(h)`, carrying polynomials into the subring generated (OAI26lib,
-AS/FormalSeries.lean: exists_projection), gives `f = π(α_A(f))` in it. (c)
-Frobenius on coefficients commutes with substitution after twisting the substituted polynomial;
-`α_B` carries polynomials to polynomials.
+and `α_A(y_A) = T^q`, so the subring generated lies in `P_A`; conversely, for `f ∈ P_A` the series
+`α_A(f)` is a polynomial, and the projection of (d) gives `f = π(α_A(f))` in the subring generated.
+(c) Frobenius on coefficients commutes with substitution after twisting the substituted polynomial;
+`α_B` carries polynomials to polynomials. (d) `K` is a vector space over its subfield `K^q`, so some
+`K^q`-linear `λ : K → K^q` has `λ(1) = 1` (Mathlib `Module.Projective.exists_dual_eq_one`);
+`P(a) = λ(a)^(1/q)` is additive, as `q`-th roots are in
+characteristic `p`, with `P(1) = 1` and `P(b^q·a) = b·P(a)`. Let `π(h)` be the series whose
+coefficients are the values of `P` at those of `h(c⁻¹)`, `c⁻¹ ∈ T·K[[T]]` the compositional
+inverse of `c`. Then `α_A(f)(c⁻¹)` is `f` with its coefficients raised to the `q`-th power, so the
+coefficient of `T^n` in `π(α_A(f)·h)` is `Σ_(i≤n) P(f_i^q·g_(n−i)) = Σ_(i≤n) f_i·P(g_(n−i))`, with
+`g = h(c⁻¹)`: this is `f·π(h)`. Constants go to constants, `π(C(a)) = C(P(a))`. Write
+`c = Σ_(j≤m) c_j X^(p^j)` with `c_0 ≠ 0`. For `i < e`,
+`c(T)^(p^i) = c_0^(p^i)T^(p^i) + Σ_(j≥1) c_j^(p^i)T^(p^(i+j))`, so by descending induction on `i`
+every `T^(p^i)` lies in `K[c(T), T^q]` (for `i ≥ e` it is a power of `T^q`); hence
+`K[T] = K[c(T), T^q]`, and a polynomial is a finite sum
+`Σ a_jk·c(T)^j·T^(qk) = Σ a_jk·α_A(T^j·y_A^k)` with `a_jk ∈ K`, which `π` sends to
+`Σ P(a_jk)·T^j·y_A^k`. Finally `f(T^q) = Σ_k f_k·α_A(y_A^k)`, and `π`, which determines each
+coefficient of its value from finitely many coefficients of its argument, sends it to
+`Σ_k P(f_k)·y_A^k`.
 
 *Needs:* AdditivePolynomialsAndWoundUnipotentGroups §§1.1 and 1.5; Mathlib `PowerSeries`,
-`Polynomial`, `iterateFrobenius`.
+`Polynomial`, `iterateFrobenius`, `Module.Projective.exists_dual_eq_one`.
 
 **Checks.**
 
@@ -906,10 +939,15 @@ Frobenius on coefficients commutes with substitution after twisting the substitu
   `A·B = (1, X + t^pX^p)` and `α_B(α_A(T)) = α_B(T + tT^p) = T + t^pT^p = α_(A·B)(T)`, while
   `B·A = (1, X + tX^p)` gives `α_(B·A)(T) = T + tT^p`; the two differ as `t^p ≠ t`.
 - *A twist alone.* For `A = (1, X)`, `α_A` is Frobenius on coefficients, `y_A = T^p` and
-  `P_A = K[T]`.
+  `P_A = K[T]`. The projection of (d) applies to the coefficients a retraction `P` of `a ↦ a^p`
+  with `P(b^p·a) = b·P(a)`; it carries `K[T]` into `K[T] = P_A`, and for perfect `K` it is the
+  inverse of `α_A`.
+- *The projection is not a ring map.* For `K = 𝔽_p(t)` and `A = (1, X)`, the `K^p`-linear
+  retraction `λ` with `λ(t^i) = 0` for `0 < i < p` gives `P(t) = 0`, so
+  `π(C(t))·π(C(t^(p−1))) = 0` while `π(C(t^p)) = C(t)`: only the semilinearity of (d) holds.
 
 *Status:* definitions in source form, the separable p-polynomials being known
-(AdditivePolynomialsAndWoundUnipotentGroups); (a)–(c) T1.
+(AdditivePolynomialsAndWoundUnipotentGroups); (a)–(d) T1.
 
 ### 6.2 Integral substitutions, Tate rings and reduction
 
@@ -932,17 +970,36 @@ exists_reduceCoeff):
   `red f = red g` exactly when `‖f − g‖ < 1`.
 - (c) Every additive substitution over `κ_K` is the reduction of an integral one, and every element
   of `P_Ā` is `red F` for an integral `F ∈ P_A`.
+- (d) *The bounded projection.* If `K` has an orthonormal p-basis
+  (ResolutionInPositiveCharacteristicPartIV §3.1) and `A` is integral, there is an additive
+  `π : B(K) → B(K)` with `π(1) = 1`, `π(α_A(f)·h) = f·π(h)` for all `f, h ∈ B(K)`, `π(C(a))`
+  constant for every `a ∈ K` and `‖π(f)‖^q ≤ ‖f‖`, which carries the polynomials of `B(K)` into
+  `P_A` and the integral polynomials into the subring generated by `T`, the integral constants and
+  `y_A` (OAI26lib, AS/Projection.lean: IsProjection, exists_scalar_projection, exists_projection,
+  IsProjection.mem_polynomialSubring, IsProjection.mem_of_ball_polynomialSubring). In particular
+  `π` is continuous and maps the unit ball of `B(K)` into itself.
 
 Route: (a) `α_A` is continuous and Tate series form a closed subring
 (ResolutionInPositiveCharacteristicPartIV §2.1); a polynomial is Tate. The leading coefficient of
 norm `1` keeps the degree on reduction. (b) Reduction commutes with `q`-th powers and with
 substitution of the integral `c` (ResolutionInPositiveCharacteristicPartIV §2.1(a)); a Tate series
-reduces to a polynomial (§2.1(b) there); an element `h` of `T_A` of norm `1` has `‖α_A(h)‖ = 1` and
-`α_A(h)` Tate, so `α_Ā(red h) = red(α_A(h)) ≠ 0`, and `α_Ā` is injective: apply this to
-`h = f − g`. (c) (outline) lift the coefficients of the residue cover by units where they are
-nonzero and by `0` elsewhere, which keeps additivity and the units at the linear and leading
-coefficients; `P_Ā` is generated by constants, `T` and `y_Ā` (6.1(b)), each of which lifts into
-`P_A`, `y_A` lifting `y_Ā` by (b).
+reduces to a polynomial (ResolutionInPositiveCharacteristicPartIV §2.1(b)); an element `h` of
+`T_A` of norm `1` has `‖α_A(h)‖ = 1` and `α_A(h)` Tate, so `α_Ā(red h) = red(α_A(h)) ≠ 0`, and
+`α_Ā` is injective: apply this to `h = f − g`. (c) (outline) lift the coefficients of the residue
+cover by units where they are nonzero and by `0` elsewhere, which keeps additivity and the units at
+the linear and leading coefficients; `P_Ā` is generated by constants, `T` and `y_Ā` (6.1(b)), each
+of which lifts into `P_A`, `y_A` lifting `y_Ā` by (b). (d) Let `x` be the orthonormal p-basis and
+`C_0(a)` the Cartier coefficient of `a` at the exponent `0` (Conventions). It is additive,
+`C_0(1) = 1`,
+`C_0(b^p·a) = b·C_0(a)`, and distortion `1` at the exponent `0` gives `‖C_0(a)‖^p ≤ ‖a‖`; its
+`e`-fold iterate `P` has `P(1) = 1`, `P(b^q·a) = b·P(a)` and `‖P(a)‖^q ≤ ‖a‖`. Build `π` from `P`
+as in the route of 6.1(d). As `A` is integral, the compositional inverse `c⁻¹` has integral
+coefficients (its linear coefficient is the inverse of a unit), so `h ↦ h(c⁻¹)` maps `B(K)` into
+itself without increasing norms, and every coefficient of `π(h)` has `q`-th power of norm at most
+`‖h‖`. In the route of 6.1(d) the coefficients `c_j` are integral and `‖c_0‖ = 1`, so the descending
+induction gives `O_K[T] = O_K[c(T), T^q]`, and an integral polynomial is
+`Σ a_jk·α_A(T^j·y_A^k)` with integral `a_jk`, sent to `Σ P(a_jk)·T^j·y_A^k` with
+`‖P(a_jk)‖ ≤ 1`; for any polynomial the same with `a_jk ∈ K` lands in `P_A` (6.1(b)).
 
 *Needs:* 6.1; Tau Ceti `PowerSeries.HasGaussNorm.subring`; Mathlib `PowerSeries.IsRestricted`.
 
@@ -955,8 +1012,12 @@ coefficients; `P_Ā` is generated by constants, `T` and `y_Ā` (6.1(b)), each of
   integral coefficients and linear coefficient `1`, but `c̄ = X` has degree `1 ≠ p = deg c`.
 - *A value.* For `A = (1, X)` and `f = C(t)` over `𝔽_p((t))`, `α_A(f) = C(t^p)` has norm
   `‖t‖^p = ‖f‖^q`.
+- *The projection is not contractive.* For a perfect `K`, where the empty family is an orthonormal
+  p-basis, and `A = (1, X)`, the projection of (d) takes `p`-th roots of the coefficients:
+  `‖π(C(a))‖ = ‖a‖^(1/p)`, larger than `‖a‖` when `0 < ‖a‖ < 1`, so the bound
+  `‖π(f)‖^q ≤ ‖f‖` is attained and `‖π(f)‖ ≤ ‖f‖` fails.
 
-*Status:* (a), (b) T1; (c) T2, the coefficientwise lift being an outline.
+*Status:* (a), (b) T1; (c) T2, the coefficientwise lift being an outline; (d) T1.
 
 ### Examples
 
@@ -966,8 +1027,8 @@ composites of `(0, X + tX^p)` and `(1, X)` in both orders.
 ### Dependencies
 
 6.1 uses AdditivePolynomialsAndWoundUnipotentGroups §§1.1 and 1.5. 6.2 uses 6.1,
-ResolutionInPositiveCharacteristicPartIV §2.1, Tau Ceti's bounded series and Mathlib's restricted
-series.
+ResolutionInPositiveCharacteristicPartIV §§2.1 and 3.1, Tau Ceti's bounded series and Mathlib's
+restricted series.
 
 ## Layer 7: Decimation, jet cancellation and polynomial factors
 
@@ -994,8 +1055,9 @@ Route: `v(0) = v(0)·v(0)` in the group `U_n(R)`, and `v(T)⁻¹·v(T + S) = v(S
 not involve `T`.
 
 For `n = 2`, `v = e₀₁(u)` is a formal additive homomorphism exactly when `u(T + S) = u(T) + u(S)`,
-that is when `u = Σ_i a_i T^(p^i)` over a ring of characteristic `p`: an element of Russell's ring
-`R[[F]]` (AdditivePolynomialsAndWoundUnipotentGroups §1.6).
+that is when `u = Σ_i a_i T^(p^i)` over a ring of characteristic `p` (Tau Ceti
+`PowerSeries.subst_add_eq_iff_coeff_eq_zero`, over every commutative ring killed by `p`): an element
+of Russell's ring `R[[F]]` (AdditivePolynomialsAndWoundUnipotentGroups §1.6).
 
 *Needs:* DerivedDeRhamCohomology §0.23; Mathlib `PowerSeries`.
 
@@ -1041,7 +1103,9 @@ Route.
    gives the splitting, `H` being the truncation of `v` below degree `p^t`.
 
 `dec_t` is, entrywise, the Cartier operator `Λ_0` of ClassicalArithmeticCompletion §2.10 with
-`q = p^t`, applied to power series over `k`.
+`q = p^t`, applied to power series over `k`; on power series it is Tau Ceti's
+`PowerSeries.cartier` of modulus `p^t` and index `0`, whose coefficient at `a` is the coefficient at
+`p^t·a` (`PowerSeries.coeff_cartier`).
 
 *Needs:* 7.1; Mathlib `Choose.choose_modEq_prod_range_choose`, `PowerSeries.trunc`,
 `PowerSeries.expand`.
@@ -1104,10 +1168,9 @@ homomorphism and every entry of `v⁻¹·(C∘w)` has degree at most `d`, then `
 Route (along OAI26lib).
 
 1. 7.2 at a height `t ≥ e_A` splits `α_A(v)`, up to a polynomial right factor, as a formal additive
-   homomorphism in `T^q`. An additive `π` with `π(α_A(f)·h) = f·π(h)`, carrying polynomials into
-   `P_A` and series in `T^q` to series in `y_A` (OAI26lib, AS/FormalSeries.lean: exists_projection),
-   carries it back to a frame `g` linked to `v`: `v⁻¹·g(y_A)` has entries in
-   `P_A`.
+   homomorphism in `T^q`. The semilinear projection `π` of 6.1(d), with `π(α_A(f)·h) = f·π(h)`,
+   carrying polynomials into `P_A` (6.1(b)) and series in `T^q` to series in `y_A`, carries it back
+   to a frame `g` linked to `v`: `v⁻¹·g(y_A)` has entries in `P_A`.
 2. `g` again has polynomial translation ratio, and 7.2 gives a formal additive homomorphism `f`
    linked to `v`. The entries of `f⁻¹·(C∘w)` are polynomials, of degree at most `d` say, and 7.3 with
    `m = N(d + 1)` gives `B`, `E` and `H`.
@@ -1125,7 +1188,7 @@ Route (along OAI26lib).
 - *The trivial frame.* For `v = 1` and `A` the identity, `B` the identity and `e = 1` work:
   `v⁻¹·e(y) = 1`, and `deg c_B = 1 ≤ Λ(p, U, k, d)`.
 
-*Status:* T2 (the semilinear projection of step 1 is an outline).
+*Status:* T2 (step 1, the transport by the semilinear projection of 6.1(d), is an outline).
 
 ### 7.5 Series with polynomial translation difference
 
@@ -1227,9 +1290,19 @@ AR/AdditiveRelations.lean: SparseRescaling):
   algebraic over `H` with `‖j(z) − w‖ ≤ 1`. Then `z` satisfies an approximate additive relation.
 
 Route (outline, along OAI26lib). (a) The Gauss norm on `B(K)` is multiplicative, and `M` is the
-completion of the fraction field of `B(K)`; the orthonormal p-basis of `K` and the variable `T`
-give, through the residue field of `M`, an orthonormal p-basis (ResolutionInPositiveCharacteristicPartIV
-§3.2), and `τ(b_i) = C(b_i) + O(T)` has the same residues. (b) The powers `w^(p^j)` are linearly
+completion of the fraction field of `B(K)`. In a p-sum `Σ_(e,r) c_(e,r)^p·b^e·T^r` (`0 ≤ r < p`)
+with coefficients in `B(K)`, the coefficient of `T^(pm+r)` is the p-sum of the `m`-th coefficients
+of the `c_(e,r)` in `b`, so orthonormality of `b` bounds every term by the norm of the p-sum; sorting
+the exponents of `T` modulo `p` and expanding coefficients in `b` writes every bounded series as such
+a p-sum. For `τ(b)`, the constant term of `Σ_e c_e^p·τ(b)^e` (`c_e ∈ B(K)`) is the p-sum of the
+`c_e(0)` in `b`, `τ` having constant term the identity, so `‖c_e(0)‖^p` is at most the norm of the
+p-sum; with `c_e = C(c_e(0)) + T·c′_e`, the p-sum minus `Σ_e C(c_e(0))^p·τ(b)^e`, a sum of norm at
+most that of the p-sum, is `T^p` times the p-sum with coefficients `c′_e`, and induction bounds
+every coefficient of every `c_e` (OAI26lib, NA/BoundedSeries/FractionField.lean:
+norm_pow_le_norm_pSum, norm_pow_le_norm_pSum_of_constantCoeff). Both bounds pass to fractions,
+by a common denominator, and to the completion, which gives the orthonormal p-basis `j(T)`,
+`j(C(b))` of `M` and the distortion `1` of `j(τ(b))`. This holds for every motion: the residues of
+the `j(τ(b_i))` need not be those of the `j(C(b_i))` (Checks). (b) The powers `w^(p^j)` are linearly
 dependent over `H`; clearing denominators and normalising by a scalar (all radii) gives polynomials
 `P_j` with `‖P_j‖ ≤ 1`, one of norm `1`, and `Σ_j j(P_j)·w^(p^j) = 0`. Then
 `j(Σ_j P_j·z^(p^j)) = Σ_j j(P_j)·(j(z) − w)^(p^j)`, of norm at most `1`, and `j` is isometric.
@@ -1242,6 +1315,12 @@ dependent over `H`; clearing denominators and normalising by a scalar (all radii
   `P_1 = C(a^(1−p))`, of norm `‖a‖^(1−p) < 1`, give `−a + a^(1−p)·a^p = 0`.
 - *Sparse rescalings of a polynomial.* For `z` a polynomial and `A` the identity, every `az − d` is a
   polynomial, and the reduction of a polynomial has polynomial translation difference.
+- *Residues may move under a motion.* In `K = 𝔽_p(s)((t^ℝ))`, with `𝔽_p(s)` trivially normed and
+  the orthonormal p-basis `(s)` (ResolutionInPositiveCharacteristicPartIV §3.2, Checks), the ring
+  map `τ : K → B(K)` with constant term the identity and `τ(s) = C(s) + T`
+  (ResolutionInPositiveCharacteristicPartIV §3.5(d)) is a motion. In (a), `j(τ(s)) − j(C(s)) = j(T)`
+  has norm `1`, so the residues of `j(τ(s))` and `j(C(s))` differ by that of `j(T)`; the
+  unit `j(τ(s))` still has distortion `1`, as (a) says.
 
 *Status:* definitions in source form; T2.
 
@@ -1264,9 +1343,9 @@ Route (outline, along OAI26lib).
    `deg G ≤ deg F + Nq`, while `u` is a polynomial by 7.5(a): the degrees do not match.
 3. When `r > 1` the reduced difference satisfies an exact additive relation, and 7.5(b) gives a
    further substitution after which a polynomial is within less than `1`.
-4. A semilinear projection along the composite substitution, contractive after the Frobenius power
-   (OAI26lib, AS/Projection.lean: exists_projection), carries the approximant to a `d′` with
-   `‖z − d′‖ ≤ r`, and `< r` when `r > 1`: a contradiction.
+4. The bounded projection of 6.2(d) along the composite substitution, contractive after the
+   Frobenius power, carries the approximant to a `d′` with `‖z − d′‖ ≤ r`, and `< r` when `r > 1`:
+   a contradiction.
 
 *Needs:* 6.1, 6.2, 7.5, 8.2.
 
@@ -1334,7 +1413,7 @@ motion, for which the factorisation is `C(g)` itself.
 ### Dependencies
 
 8.1 uses Mathlib's Artin–Rees lemma. 8.2 uses 6.2 and ResolutionInPositiveCharacteristicPartIV
-§§2.1, 2.2, 3.1 and 3.2. 8.3 uses 6.1, 6.2, 7.5 and 8.2. 8.4 uses 1.1, 1.2, 5.4, 6.1, 6.2, 7.1,
+§§2.1, 2.2 and 3.1. 8.3 uses 6.1, 6.2, 7.5 and 8.2. 8.4 uses 1.1, 1.2, 5.4, 6.1, 6.2, 7.1,
 8.1–8.3 and ResolutionInPositiveCharacteristicPartIV §§2.1, 2.2, 3.1, 5.2 and 5.4.
 
 ## Layer 9: The Newton step
@@ -1370,6 +1449,18 @@ Prove:
   `K` be an ultrametric normed field of characteristic `p` with a finite orthonormal p-basis
   (ResolutionInPositiveCharacteristicPartIV §3.1) and `A` an integral additive substitution over `K`
   (6.2). Then `T_A` is a Tate subring at `p` of `B(K)`.
+- (c) *Extension of coefficient maps* (OAI26lib, NA/BoundedSeries/Extension.lean: extend,
+  extend_C, extend_X, extend_comp_C_of_X, dist_extend, extend_id, bijective_extend,
+  isometry_extend). For a contractive ring map `φ : D → B(L)`, the map
+  `φ^ : Σ_n a_n T^n ↦ Σ_n φ(a_n)·T^n` is a contractive ring map `B(D) → B(L)` with `φ^∘C = φ` and
+  `φ^(T) = T`, and it is the only ring map `B(D) → B(L)` with these two properties. For two such
+  maps, `dist(φ^, ψ^) = dist(φ, ψ)`; `C^` is the identity, so `dist(φ^, id) = dist(φ, C)` when
+  `L = D`. If `τ` is a motion of `D` in `D` (ResolutionInPositiveCharacteristicPartIV §2.2), `τ^` is
+  an isometric ring automorphism of `B(D)`.
+- (d) *Tate subrings under perturbations of the identity* (OAI26lib,
+  NA/BoundedSeries/Filtration.lean: IsTateSubring.preserved). Let `L` have characteristic `p`, `Q`
+  be a Tate subring at `p` of `B(L)`, and `f` a contractive ring endomorphism of `B(L)` with
+  `f(T) = T`, `dist(f, id) < 1` and `f(C(c)) ∈ Q` for every `c ∈ L`. Then `f(Q) ⊆ Q`.
 
 Route. (a) (outline, along OAI26lib) By induction on `n`, `β(C(x))` and the
 `Y_j` lie in every *jet ring*, the integral series whose coefficients at `T^i`, `0 < i ≤ n`, have
@@ -1381,13 +1472,31 @@ contains the constants and `T` (6.2(a)). Let `S′` be a closed subring of `B(K)
 integral constants and the `p`-th powers of the integral elements of `T_A`, and write
 `c = Σ_(j≥0) c_j X^(p^j)`, with `c_j` integral and `‖c_0‖ = 1`. `y_A` is integral and in `T_A`, so
 `y_A^p ∈ S′`, and `c(y_A) = T^q` gives `y_A = c_0⁻¹·(T^q − Σ_(j≥1) c_j·(y_A^p)^(p^(j−1))) ∈ S′`. The
-orthonormal p-basis gives an additive `π : B(K) → B(K)` with `π(1) = 1`, `π(α_A(f)·h) = f·π(h)`,
-constants sent to constants and `‖π(f)‖^q ≤ ‖f‖`, which carries integral polynomials into the
-subring generated by `T`, the integral constants and `y_A` (OAI26lib, AS/Projection.lean:
-exists_projection, mem_of_ball_polynomialSubring). An integral `f ∈ P_A` is
+orthonormal p-basis gives the bounded projection `π` of 6.2(d), which carries integral polynomials
+into the subring generated by `T`, the integral constants and `y_A`. An integral `f ∈ P_A` is
 `π(α_A(f))`, with `α_A(f)` an integral polynomial (6.2), so it lies in `S′`. `π` is continuous and
 carries Tate series into the closure of `P_A`, so `T_A` is that closure; the unit ball being open,
 an integral element of `T_A` is a limit of integral elements of `P_A`, and lies in the closed `S′`.
+(c) `φ(a_n)·T^n` has norm `‖φ(a_n)‖ ≤ ‖a_n‖` and the series converges coefficientwise, so `φ^` is
+a well defined contractive ring map; `‖φ^(f) − ψ^(f)‖ ≤ sup_n ‖φ(a_n) − ψ(a_n)‖` gives
+`dist(φ^, ψ^) ≤ dist(φ, ψ)`, and constants give the reverse inequality. A ring map `F` with
+`F∘C = φ` and `F(T) = T` agrees with `φ^`: writing `f = Σ_(k<n) C(a_k)T^k + T^n·f_n` with `f_n` the
+bounded tail, `F(f) − φ^(f) = T^n·(F(f_n) − φ^(f_n))` has no coefficient below `n`, for every `n`.
+For a motion `τ`, the constant term of `τ(a)` is `a`; then `γ(f) = Σ_n b_n T^n`, where `b_n` is the
+constant term of `f_n`, `f_0 = f` and `f_(n+1) = (f_n − τ(b_n))/T`, has `‖γ(f)‖ ≤ ‖f‖` (each
+`f_n` has norm at most `‖f‖`, by the ultrametric inequality and `‖τ(b_n)‖ ≤ ‖b_n‖`), and
+`γ∘τ^ = id = τ^∘γ` coefficient by coefficient; so `τ^` is bijective, and
+`‖f‖ = ‖γ(τ^(f))‖ ≤ ‖τ^(f)‖ ≤ ‖f‖`. (d) (outline, along OAI26lib) Choose `s` with
+`dist(f, id) < s < 1` and let the tubes be those of (a) around `Q` at radius `s`. An integral
+`x ∈ Q` has `‖f(x) − x‖ ≤ s`, so `f` maps the integral elements of `Q` into the tube at `0`. If it
+maps them into the tube at `n`, the elements `x` with `f(x)` in the tube at `n + 1` form a closed
+subring holding `T`, the integral constants (their images lie in `Q` and are integral) and the
+`p`-th powers of the integral elements of `Q`, since `u^p − w^p = (u − w)^p` in characteristic `p`
+and `(s^(n+1))^p ≤ s^(n+2)`; as `Q` is a Tate subring at `p`, it holds every integral element of
+`Q`. The tubes meet in the closed `Q`, so `f` maps the integral elements of `Q` into `Q`. For a
+non-integral `x ∈ Q` the norm of `L` is nontrivial, some `d ∈ L` has `‖d‖ ≥ ‖x‖`, and
+`f(x) = f(C(d))·f(C(d⁻¹)·x) ∈ Q`; so no scale hypothesis is needed here, unlike in (a), where `β`
+need not map constants into `Q`.
 
 *Needs:* 6.2.
 
@@ -1402,9 +1511,14 @@ an integral element of `T_A` is a limit of integral elements of `P_A`, and lies 
   ring of Tate series, and an integral Tate series is the limit of its truncations.
 - *The coefficient map.* `β = ι_*` with `Y` constant satisfies the conclusion of (a) with distance
   `0`.
+- *The automorphism clause of (c) needs a motion.* In `D = 𝔽_p(s)((t))`, with `𝔽_p(s)` trivially
+  normed, the map `σ` that replaces `s` by `s^p` in every coefficient is an isometric ring map onto
+  `𝔽_p(s^p)((t))`. Then `φ = C∘σ` is a contractive ring map `D → B(D)` whose constant term is `σ`,
+  not the identity, and `φ^` applies `σ` to the coefficients: it is isometric, but `C(s)` is not in
+  its image. For the constant motion, `C^` is the identity, at distance `0` from it.
 
 *Status:* definitions in source form; (a) T2 (the inductions complete, the tube lemmas outlined);
-(b) T1 given the semilinear projection.
+(b) T1 given 6.2(d); (c) T1; (d) T2, the tube induction of (a).
 
 ### 9.2 Formal squares of Cartier data
 
@@ -1422,7 +1536,8 @@ AR/Newton.lean: FormalSquare, nonempty_formalSquare, improvesFiltration):
   `P` and has norm at most `r`, then `(β, Y′)` improves along `P` at `r` (OAI26lib asks of `β` and
   `Y′` here only their constant terms and the clause on the `C(a_i)`).
 
-Route (outline, along OAI26lib). (a) Invert the extension of `τ` to `B(D)` (9.3), push coefficients
+Route (outline, along OAI26lib). (a) Invert the extension `τ^` of `τ` to `B(D)`, an isometric
+automorphism (9.1(c)), push coefficients
 to `L`, rotate the constant vectors by `β(v)⁻¹`, and straighten the lifted p-basis to constants
 by perturbation along the orthonormal p-basis `a` of `L`: a ring map out of `L` into power series is
 fixed by its constant term and its values on `a`, and exists for any values with the right constant
@@ -1459,17 +1574,16 @@ Route.
 
 1. Let `τ^` and `χ^` be the extensions of `τ` and `χ` to `B(D)` and `B(L)`: `τ` and `χ` on
    constants, `T ↦ T`. Then `dist(τ^, id) = dist(τ, C)`, likewise for `χ`, and `τ^` is an isometric
-   automorphism of `B(D)`, being the identity modulo `T` (OAI26lib, NA/BoundedSeries/Extension.lean:
-dist_extend, isometry_extend, bijective_extend).
-2. `β∘τ^ = χ^∘ι_*`: both fix `T` and agree on constants, and two such ring maps out of `B(D)` agree,
-   since `x − C(x(0))` is `T` times a bounded series, so their values at `x` differ by a multiple of
-   `T^n` for every `n`.
+   automorphism of `B(D)`, `τ` being a motion (9.1(c)).
+2. `β∘τ^ = χ^∘ι_*`: both fix `T` and agree on constants, and a ring map out of `B(D)` is fixed by
+   these (9.1(c)), since `x − C(x(0))` is `T` times a bounded series, so their values at `x` differ
+   by a multiple of `T^n` for every `n`.
 3. As `ι_*` is isometric, `dist(τ^, id) ≤ max(dist(ι_*τ^, βτ^), dist(χ^ι_*, ι_*))`, which is at
    most `max(dist(β, ι_*), dist(χ, C)) < 1`.
 4. For a contractive ring endomorphism `f` at distance `s < 1` from the identity: if `f` maps a
    closed subring `R₀` into itself and `f(x) ∈ R₀`, then `x ∈ R₀` (for `y ∈ R₀`, `y + f(x − y)` lies in
-   `R₀` within `s·‖x − y‖` of `x`); and if `f(T) = T`, `f` preserves scales and maps the constants into
-   a Tate subring `Q` at `p`, then `f(Q) ⊆ Q` (the tube induction of 9.1(a)). So `χ^(Q) ⊆ Q`.
+   `R₀` within `s·‖x − y‖` of `x`); and if `f(T) = T` and `f` maps the constants into a Tate
+   subring `Q` at `p`, then `f(Q) ⊆ Q` (9.1(d)). So `χ^(Q) ⊆ Q`, as `χ(L) ⊆ Q`.
 5. Let `γ` be the inverse of `τ^`, again at distance `< 1` from the identity. For `y ∈ P`,
    `χ^(ι_*γ(y)) = β(y) ∈ Q` gives `ι_*γ(y) ∈ Q` by step 4, so `γ(y) ∈ P`; and `γ(τ(x)) = C(x) ∈ P`
    gives `τ(x) ∈ P` by step 4.
@@ -1483,8 +1597,8 @@ dist_extend, isometry_extend, bijective_extend).
 - *Step 2 needs `T` fixed.* The identity and the substitution `T ↦ T + T²` of `B(D)` agree on
   constants but not at `T`.
 
-*Status:* T1 given step 4 (the tube induction of 9.1(a)) and the two facts on extensions
-named in step 1.
+*Status:* T1 given 9.1(d), the tube induction used in step 4 (T2), and 9.1(c), the facts on
+extensions named in step 1.
 
 ### Examples
 
@@ -1492,7 +1606,7 @@ The jet rings and tubes of the Tate series; the formal square of the constant mo
 
 ### Dependencies
 
-9.1 uses 6.2 and ResolutionInPositiveCharacteristicPartIV §§2.1 and 3.1. 9.2 uses 9.1,
+9.1 uses 6.2 and ResolutionInPositiveCharacteristicPartIV §§2.1, 2.2 and 3.1. 9.2 uses 9.1,
 ResolutionInPositiveCharacteristicPartIV §§2.2, 3.5, 7.1, 8.1 and 8.3 and DerivedDeRhamCohomology
 §0.27. 9.3 uses 9.1, 9.2 and ResolutionInPositiveCharacteristicPartIV §§2.1 and 2.2.
 
@@ -1688,7 +1802,8 @@ It leaves to named owners:
   small distortion; frame actions, wound stabilisers and wound reduction, the norm gap and integral
   ratios; defect fields, coordinate bases and the strict bound; Plücker data and Cartier data* are
   ResolutionInPositiveCharacteristicPartIV Layers 1, 2, 3, 5, 7 and 8. Perturbation along a p-basis
-  is its §3.5, which this roadmap uses in 4.2, 4.3 and 9.2 and does not state again. The companion
+  is ResolutionInPositiveCharacteristicPartIV §3.5, which this roadmap uses in 4.2, 4.3 and 9.2 and
+  does not state again. The companion
   Lean file restates the frame norm, p-sums, distortion, orthonormal p-bases, frame actions and
   wound reduction of that roadmap only to state 4.2, 4.3 and 5.4; they remain its notions.
 - *The named statements* (the emptiness of defect fields, the potent-arc theorem) are
@@ -1701,7 +1816,9 @@ It leaves to named owners:
   `TauCeti.Huber.BanachModule.productSeminorm_tmul`,
   `TauCeti.Huber.BanachModule.productSeminorm_eq_zero_iff`); the projection lemma, the cross norm,
   the isometry of tensor products of isometric injections and definiteness over an arbitrary
-  nonarchimedean field are AdicSpacesPartII §R0.23. *Berkovich spectra, compactness, spectral
+  nonarchimedean field are AdicSpacesPartII §R0.23; for a Banach space over a complete trivially
+  valued field tensored with a complete isometric field extension, the separation of its clause (d)
+  is TropicalAndBerkovichArithmetic §0.17a. *Berkovich spectra, compactness, spectral
   points, residue fields, amalgamation, ℓ¹ pushouts and the idempotents of clopen sets* are
   TropicalAndBerkovichArithmetic §§0.1–0.25, and the nonarchimedean contractive pushout is
   TropicalAndBerkovichArithmetic §0.33. *Completed algebraic closures* are
@@ -1721,7 +1838,9 @@ It leaves to named owners:
   AdditivePolynomialsAndWoundUnipotentGroups §§1.1, 1.5 and 1.6; the cover of an additive
   substitution is a separable p-polynomial in their sense.
 - *Coefficient decimation of Laurent series* is ClassicalArithmeticCompletion §2.10; `dec_t` of 7.2
-  is its `Λ_0` at `q = p^t`, entrywise on power series.
+  is its `Λ_0` at `q = p^t`, entrywise on power series, and Tau Ceti's `PowerSeries.cartier`.
+  Additive power series over a ring killed by `p`, the corners of the formal additive homomorphisms
+  of `U_2` in 7.1, are classified by Tau Ceti's `PowerSeries.subst_add_eq_iff_coeff_eq_zero`.
 - *Ultraproducts of normed fields* are MetricUltraproductsOfNormedRings; *restricted series in
   several variables* are RestrictedPowerSeries §§0.1, 0.2 and 1.1; *orthogonal bases and best
   approximation over spherically complete fields* are PadicFunctionalAnalysis §§1.3, 2.2 and 2.4 and
@@ -1768,9 +1887,15 @@ It leaves to named owners:
   `TauCeti.UpperUnitriangularGroup.adjacentHom` and
   `TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup`, in
   `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/`.
-- `Subring.unitClosedBall` and `TauCeti.unitBallIdeal` (the unit ball and its open-ball ideal, whose
-  quotient is the residue ring), in `TauCeti/Analysis/Normed/Ring/UnitBall.lean`.
+- `Subring.unitClosedBall` (the unit ball), in `TauCeti/Analysis/Normed/Ring/Ultra.lean`, and
+  `TauCeti.unitBallIdeal` (its open-ball ideal, whose quotient is the residue ring), in
+  `TauCeti/Analysis/Normed/Ring/UnitBall.lean`.
 - `PowerSeries.HasGaussNorm.subring` (bounded series), in `TauCeti/RingTheory/PowerSeries/Bounded.lean`.
+- `PowerSeries.subst_add_eq_iff_coeff_eq_zero` (over a commutative ring killed by `p`, the additive
+  power series are those supported in the degrees `p^k`), in
+  `TauCeti/RingTheory/PowerSeries/Additive.lean`, the comparison for 7.1; `PowerSeries.cartier` and
+  `PowerSeries.coeff_cartier` (the Cartier operator selecting the coefficients at `q·n + r`), in
+  `TauCeti/RingTheory/PowerSeries/Cartier.lean`, the comparison for `dec_t` in 7.2.
 - `TauCeti.IsPIndependent`, `TauCeti.IsPBasis`, `TauCeti.pMonomial` and
   `TauCeti.IsPBasis.finrank_fieldRange_frobenius` (`[F : F^p] = pⁿ` for a p-basis of length `n`), in
   `TauCeti/FieldTheory/Frobenius/`.

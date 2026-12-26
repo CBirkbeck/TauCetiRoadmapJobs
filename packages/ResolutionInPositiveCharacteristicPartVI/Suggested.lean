@@ -13,12 +13,12 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`, with the
 few definitions needed to state them:
 
-* integral frame ratios over a relatively separably closed subfield,
-  `norm_frame_ratio_le_one` (README 4.2);
 * a frame gap excludes strictly decreasing chains of subfields, `not_strictAnti_of_frame_gap`
   (README 4.3);
 * algebraic frames with integral ratio, `exists_algebraic_frame` and
-  `exists_algebraic_frame_of_isAlgClosed` (README 5.4(a) and (b)).
+  `exists_algebraic_frame_of_isAlgClosed` (README 5.4(a) and (b));
+* the deep statement through which 5.4 is reached, integral frame ratios over a relatively
+  separably closed subfield, `norm_frame_ratio_le_one` (README 4.2).
 
 A roadmap file cannot import another, so the notions of ResolutionInPositiveCharacteristicPartIV
 that these statements use are restated here under names of this roadmap: the frame norm
@@ -114,12 +114,17 @@ structure FrameAction (n : ℕ) (ι : Type*) where
   rank : ι → ℕ
   /-- The action of `U_n(R)` on `R^ι`. -/
   act : ∀ {R : Type u} [CommRing R], upperUnitriangularGroup (Fin n) R → (ι → R) → ι → R
+  /-- The identity frame acts trivially. -/
   one_act : ∀ {R : Type u} [CommRing R] (x : ι → R), act 1 x = x
+  /-- The action of a product is the composite of the actions. -/
   mul_act : ∀ {R : Type u} [CommRing R] (g h : upperUnitriangularGroup (Fin n) R) (x : ι → R),
     act (g * h) x = act g (act h x)
+  /-- Naturality: a ring map `f : R → S` carries the action of `g` to that of `f(g)`. -/
   map_act : ∀ {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
     (g : upperUnitriangularGroup (Fin n) R) (x : ι → R),
     f ∘ act g x = act (UpperUnitriangularGroup.map f g) (f ∘ x)
+  /-- Triangularity: the amount by which a coordinate moves depends only on the coordinates of
+  smaller rank. -/
   triangular : ∀ {R : Type u} [CommRing R] (g : upperUnitriangularGroup (Fin n) R)
     (x y : ι → R) (i : ι), (∀ j, rank j < rank i → x j = y j) →
     act g x i - x i = act g y i - y i
@@ -220,7 +225,7 @@ finite orthonormal p-basis of `M` containing every `f(b_k)`, and `H` the subfiel
 `f(D)` and `x`. If `y` is a finite tuple over `H` and `g` a frame over `M` with `g·y` of wound
 reduction for a frame action `U`, some frame `g′` over `M` has `‖g′/g‖ ≤ 1` and all entries
 algebraic over `H`. -/
-theorem exists_algebraic_frame {D M : Type u} [NormedField D] [IsUltrametricDist D]
+theorem exists_algebraic_frame {D : Type*} {M : Type u} [NormedField D] [IsUltrametricDist D]
     [SphericallyCompleteSpace D] [NormedField M] [IsUltrametricDist M] [CompleteSpace M]
     (p : ℕ) [Fact p.Prime] [CharP M p]
     (hDr : ∀ r : ℝ, 0 < r → ∃ w : D, ‖w‖ = r)
