@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MonoidalSupercategories~1",
+  "head": "8574235a620e6ce256d885e76e887bbecf5540fe",
+  "pr": 9332,
+  "folder": "MonoidalSupercategories",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Scope check passed (Comm. Math. Phys. 2017 and J. Algebra 2021, venues read from the arXiv records). All seven sampled Checks recomputed and true; the three sign departures from Brundan-Ellis and the 2-natural-transformation claim recomputed and correct. 46 locators checked in the two arXiv texts. Six supplier citations resolved on main. Dependency check 0 problems, section check 0 findings. No Suggested.lean in the folder (R01), so no elaboration and no one-tactic probe. R02: a false sentence on the symmetric superalgebra over a ring where 2 is neither zero nor invertible. Not verified: the published CMP text, part of the external Lean repository's module list, the permission statement for it.",
+  "text": "fcdae9545d914319",
+  "supplier_gaps": "add"
+ }
+}
