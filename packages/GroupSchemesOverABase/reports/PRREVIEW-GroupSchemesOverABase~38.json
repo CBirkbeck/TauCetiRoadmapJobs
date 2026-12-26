@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroupSchemesOverABase~38",
+  "head": "b7db0cefd05aaa6631c208e3697bd033fbaad87f",
+  "pr": 8589,
+  "folder": "GroupSchemesOverABase",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since 6b03e1e: the changed sentence of the route of 4.10 (i) read against Milne, Proposition 1.26 (a) and its proof in the author's 2017 version (previous C02 repaired); the eight supplier citations of 4.10 resolved at this head and on main; title and description checked against the folder's change; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 26 sorry warnings and no error; all automatic checks passed. Three small corrections (one on the second §4.10 of #7673, two on untouched text) and one format note carried from the previous review.",
+  "text": "df758a0ed542d34b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b7db0cefd05aaa6631c208e3697bd033fbaad87f",
+   "head": "b7db0cefd05aaa6631c208e3697bd033fbaad87f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: two open pull requests, #7673 and this one, both add a section with the id §4.10 to this roadmap.",
+    "where": "the rebase of whichever pull request merges second renumbers the shared id and its citations",
+    "raised": "PRREVIEW-GroupSchemesOverABase~38"
+   }
+  ]
+ }
+}
