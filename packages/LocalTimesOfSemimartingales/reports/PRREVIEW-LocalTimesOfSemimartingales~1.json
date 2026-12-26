@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalTimesOfSemimartingales~1",
+  "head": "a0ffbf008ff8aa9ae02ad9a64a78a06c0c214e0b",
+  "pr": 8413,
+  "folder": "LocalTimesOfSemimartingales",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. All 14 sampled targets and every Check recomputed (adversarial table); 16 supplier citations resolved on main; library declarations opened at the pins; Suggested.lean elaborated (13 sorry warnings only) and probed with one tactic (no padding); dependency and section checks rerun, 0 problems; all automatic checks passed. The five cited texts could not be fetched by the sources service, so no locator, wording or arrangement was checked against a source.",
+  "text": "064b4a3e1b0b3787",
+  "supplier_gaps": "add"
+ }
+}
