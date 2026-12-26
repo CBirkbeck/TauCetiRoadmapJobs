@@ -1,0 +1,10 @@
+# Review of SmoothActivationsAndResidualLayers (pull request #8095 at 500595c)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the tests of published and of personal mathematics fail. The README's Summary says three targets (1.1, 3.1, 5.1) come from the pull request author's own book and repository and that "all other targets are new"; the headline sharp slope intervals (1.3, 2.1) and the squeeze-and-excitation Lipschitz dichotomy (5.2) are marked proved here, with no refereed source stating them. No maintainers' decision covers this: decision 1 ("Roadmaps whose headline targets…") names two other developments.
+
+Field: real analysis and linear algebra of neural-network layers (GELU, SiLU, residual blocks, separable convolutions, squeeze-and-excitation); the statements are mathematical. Sources: Behrmann et al., *Invertible residual networks*, ICML 2019 (venue read from the arXiv record of 1811.00995), carries only the log-determinant headline (3.3–3.5), and the README says its eq. (4) is cited there without proof. Hendrycks–Gimpel (arXiv 1606.08415, no journal reference on its arXiv record) defines GELU but states no slope interval; Elfwing–Uchibe–Doya (Neural Networks 107 (2018) per the README, not verified; arXiv 1702.03118) gives the SiLU equation without proof. The README's section 2.1, 3.3 and 4.1 mark their statements "proved here". The one cited manuscript and repository, B. Koonce, *Verified Deep Learning with Lean 4*, brettkoonce/lean4-mlir, is owned by the pull request's author `brettkoonce`; 1.1, 3.1 and 5.1 rest on it. Line of research served: Lipschitz certificates (RobustnessCertificates §§3.2–3.3, on main) and invertible residual networks; I found no refereed source stating the sharp constants. Lowest rung: close to the pins (Mathlib's Gaussian distribution function, Tau Ceti's `SlopeRestricted`).
+
+## For the human reviewers
+
+- Does a roadmap belong in the project when, by its own Summary, three targets come from the pull request author's repository and the other thirteen, including the headline sharp slope intervals and the squeeze-and-excitation dichotomy, are new statements with no refereed source?
