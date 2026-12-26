@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FockSpacesAndUglovCanonicalBases"
+
+[[source]]
+id = "Uglov"
+authors = "Denis Uglov"
+title = "Canonical bases of higher-level q-deformed Fock spaces and Kazhdan-Lusztig polynomials"
+year = 1999
+arxiv = "math/9905196v1"
+locator_scheme = "theorem"
+locator = "Theorem 5.15"
+url = "https://arxiv.org/abs/math/9905196v1"
+fetched_from = "https://arxiv.org/pdf/math/9905196v1"
+fetched_at = "2026-12-26T22:11:12Z"
+sha256 = "6eb889a9503a9649152f067d037190f74bfbb475f002d34baf6413a9adc85ff6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["5.2"]
