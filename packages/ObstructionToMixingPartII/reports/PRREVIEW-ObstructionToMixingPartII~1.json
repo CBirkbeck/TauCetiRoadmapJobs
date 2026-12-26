@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ObstructionToMixingPartII~1",
+  "head": "b948f221a326dbfbfd4b4ce15b16810b294d4af6",
+  "pr": 9331,
+  "folder": "ObstructionToMixingPartII",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Sample of 15 sections (1.2, 1.3, 1.5, 1.6, 2.8, 2.9, 2.10, 3.11, 3.12, 3.14, 4.17, 4.18, 4.20, 4.21, 4.22) checked against the OAI26lib files at 25d68c0 and OAI26TSF pp. 169-170, 338-339, 341, 345; every headline's library declaration opened; numerical side conditions recomputed. Automatic checks all passed (targeted build, dependency check, section check, supplier-gap check); Suggested.lean elaborates with no output and declares nothing. Probes: signing the SimultaneousArithmeticRealization and HyperfiniteLengthCategories citations gives 39 UNRESOLVED lines; appending SimultaneousArithmeticRealization to a copy of the merge order gives an UPWARD line. R01 (P1, re-raises F01): the main supplier SimultaneousArithmeticRealization is neither on main nor in the merge order. R02 (P2): the unsigned citations hide four suppliers from the section check. Filed text: 22 sections, no departure.",
+  "text": "9b72296fda6d9faa",
+  "supplier_gaps": "add"
+ }
+}
