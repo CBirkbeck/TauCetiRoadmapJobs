@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InterpolationAtRetainedPlacesPartIII~1",
+  "head": "7305053f5fd825754969ad81761cd215b371d99a",
+  "pr": 9349,
+  "folder": "InterpolationAtRetainedPlacesPartIII",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample of 15 (1.1, 1.2, 2.6-2.9, 2.29, 4.13, 4.16, 4.18, 4.19, 5.20, 5.23, 5.25, 5.26) and the three headlines (premiere 3.12(c)/Delivered 3.11(f), strict bound 4.14, action of the hall 2.7/2.9/2.10(a)) checked against OAI26lib at 25d68c0 (all 302 Locators names present) and 13 manuscript locators; 4.28 against Offer/Soil; 2.29 against the HyperfiniteLengthCategoriesPartIII design. Dependency check 163 roadmaps, 884 edges, 0 problems; section check 0 findings; Suggested.lean elaborates with no message and declares nothing. 109 section-supplier citation pairs resolved (56 unsigned ids by hand). R01: SimultaneousArithmeticRealization (Part I) has no accepted text, no PR and no merge-order line, yet 25 Needs citations in 11 sections rest on it, in a form no check reads. Filed text (board issue 41810): no departure. Scope: third form, decision 1.",
+  "text": "e06c1a822c8fd370",
+  "supplier_gaps": "add"
+ }
+}
