@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartII~2",
+  "head": "7ed56ea9ae771f65ef44f3e1d23b8c62ff307171",
+  "pr": 9181,
+  "folder": "ResolutionInPositiveCharacteristicPartII",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Earlier findings: R01 (P2, supplier additions restating what #9170 adds to the same suppliers) not repaired, the folder and the three sections being unchanged; C01 stands (shared ids, now stated in the description); C02 repaired. Sample: the 15 seeded targets read against 21 files of OAI26lib at 25d68c0; 57 Needs citations resolved at main and at the open heads of Parts III, V and I; adversarial table recomputed; Lean elaborates with sorry as the only warning, one-tactic probe closes none of the three headlines. Automatic checks rerun: all passed (dependency check 0 problems, section check 0 findings, no supplier gap, no outside change). Filed text: 11 sections, no departure.",
+  "text": "a8e459648953ebc6",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: An addition must carry the next free id of its layer on main, and the worker's check refuses any other.",
+    "where": "whichever pull request merges second renumbers its addition and its citations",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristicPartII~2"
+   }
+  ]
+ }
+}
