@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GradedCentresAndHQFTComparison~7",
+  "head": "7906e4fff18f8a28249ce816c137eb8a6b03cbff",
+  "pr": 6725,
+  "folder": "GradedCentresAndHQFTComparison",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 25 changed lines since ccec213. Checked: the previous report had no findings to carry; the changed Conventions sentence on pairing names against Mathlib ExactPairing and [GC] §2.3; the changed §0.2 and supplier-contract passages against OcneanuRigidity §1.9 at this head, with a C3 centre control (omega^-1*omega=1 versus omega^2!=1) and a Z-graded control; three supplier citations of §0.2 resolved; pinned declarations opened; seeded sample where it falls in changed text (§0.2), [GC] §§2.3 and 4.2 read; all automatic checks passed, dependency and section checks rerun with 0 problems, Suggested.lean elaborates with sorry as the only warning; pull request text read against the head. Two small corrections: the Conventions cite §1.9 for a transport that is Mathlib's rightDualIso/leftDualIso; the supplier's Needs line attributes Functor.mapExactPairing to Mathlib though it is Tau Ceti's.",
+  "text": "31797bef0e9bdaec",
+  "supplier_gaps": "add"
+ }
+}
