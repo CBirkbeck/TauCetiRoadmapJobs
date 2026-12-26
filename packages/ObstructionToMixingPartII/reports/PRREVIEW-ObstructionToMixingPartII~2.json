@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ObstructionToMixingPartII~2",
+  "head": "b948f221a326dbfbfd4b4ce15b16810b294d4af6",
+  "pr": 9331,
+  "folder": "ObstructionToMixingPartII",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review at the head the previous review read (folder unchanged): R01, R02 and C01 of that review are not repaired and were confirmed independently. Sample: 1.1, 1.2, 1.4-1.7, 2.8, 2.10, 3.13, 3.14, 4.16-4.19, 4.22 and every headline read against the OAI26lib files at 25d68c0 (with the library's Ready, Ops, Basic) and OAI26TSF pp. 169, 170, 338, 339, 341, 345; numerical side conditions recomputed; 21 Mathlib names elaborated at the pin; 101 needs-line citations resolved (58 found at open heads and stating what is used, 9 in accepted board designs only, 34 of SimultaneousArithmeticRealization not found anywhere). Automatic checks all passed (dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no output and declares nothing); probes: section check on a copy with section signs gives 39 UNRESOLVED; dependency check with the supplier appended to the order gives UPWARD. Filed text: 22 sections compared, no departure. Scope: in scope by maintainers' decision 1.",
+  "text": "9b72296fda6d9faa",
+  "supplier_gaps": "add"
+ }
+}
