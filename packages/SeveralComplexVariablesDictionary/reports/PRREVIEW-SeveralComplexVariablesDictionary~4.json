@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SeveralComplexVariablesDictionary~4",
+  "head": "64a558f4bf5faad91991fed9486418f512967234",
+  "pr": 8696,
+  "folder": "SeveralComplexVariablesDictionary",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 15 changed lines since 4f4854a. Checked: the previous small correction (repaired); the changed passage of the independence route of 4.6 on computed instances (blow-up of the plane, node, cusp, Whitney umbrella, doubled-origin line); PP16 Definition 2.22 and Proposition 2.23 at their locators; ComplexComparisonPartII C0.6, C0.8 and C1.10 as cited; the pull request's title and description against this head (one small correction: the supplier's docstring rewrite and the validation line); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning. The outside-folder check is set aside: the files it reports are in ComplexComparisonPartII, a folder this pull request carries as its own.",
+  "text": "e0d7af5202e4348d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "64a558f4bf5faad91991fed9486418f512967234",
+   "head": "64a558f4bf5faad91991fed9486418f512967234",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "64895268278c767d",
+   "to": "e0d7af5202e4348d"
+  }
+ }
+}
