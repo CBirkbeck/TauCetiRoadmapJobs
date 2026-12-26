@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TorsionGridTransferMatricesPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 24.1 'Taylor packet' (p. 536), Lemma 24.3 'Surjectivity of evaluation on the torsion grid' (p. 537), Definition 24.4 'Forward evaluations' (p. 538), Lemma 24.5 'Clearing denominators in the evaluation matrices' (p. 539), Lemma 24.7 'Denominators after truncation of a path' (p. 540), Section 25.2 'Bounding the evaluation matrices in a common frame' (p. 548) with display (25.5) (p. 549)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T16:26:51Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 537, 540, 548, 549). M2 of the filing; used for the comparison of the closing section only. The filed l.N numbers are not locators."
+cited_for = ["1.1", "2.3", "4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaAV: MX/{Sizes, Dimension, Packing, Layout, Cone, ConeInf}.lean, MX/RI/Short.lean, MX/Eval/{Defs, Basic, Formula, Affine, Packet, PacketBasic, Gauss, Budget, Bounded, Add, Iterate, Local, Kit, Proof, Arithmetic, LocalSum, RateSum, Slope, CostAux, Cost, Short}.lean; cited, not restated: SF/Jets/FiniteAPI.lean, MX/Setup.lean, MX/Eval/Pole.lean, SF/Jets/Arena.lean, SF/Base.lean, SF/Grid.lean, MX/Path/{Kit, Adm, AdmArc, Axis, Arc, Rat, Inc, Curry}.lean, Inf/ActGroup.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/MX/Eval/Proof.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/MX/Eval/Proof.lean"
+fetched_at = "2026-12-26T16:27:05Z"
+sha256 = "5bca15616efbfe0c5b6727e69f09ccf2cb4e847a7e77771e3ad5e3c64616dd83"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaAV/MX/Eval/Proof.lean (the term of the evaluation class); the other 42 files named in the locator were read at the same commit through the sources service. Read as text; cited by file and declaration name; nothing was built."
+cited_for = ["1.1", "1.2", "2.3"]
