@@ -221,7 +221,7 @@
      "id": "2.6",
      "kind": "construction",
      "name": "Reads.form.decode",
-     "statement": "gate(n,i,j,a) = north (i <= 0), (a meet north) join south (0 < i <= j <= n), south otherwise; form(n,z)(i) = join over ZSeg(0,N) of gates; x reads X at (n,a) if ready of size n, clean, X on [a, a+n] and pass x(i) = X_(a+i). (a) form ready of size n; form(n,x) = x for ready x; gates of tight sectors tight. (b) at most one flag read at (., a); nil reads 0 at (0,0). (c) ready clean x reads decode(x,a) at (n,a), decode legal. (d) form(n,z) reads X when pass z_j = X_(a+j). (e) a legal family X over testable I on [a, a+n] is read by a legal family of lists.",
+     "statement": "gate(n,i,j,a) = north (i <= 0), (a meet north) join south (0 < i <= j <= n), south otherwise; form(n,z)(i) = join over ZSeg(0,N) of gates; x reads X at (n,a) if ready of size n, clean, X on [a, a+n] and pass x(i) = X_(a+i). (a) form ready of size n; form(n,x) = x for ready x; gates of tight sectors tight. (b) at most one flag read at a given offset a, whatever the sizes; nil reads 0 at (0,0). (c) ready clean x reads decode(x,a) at (n,a), decode legal. (d) form(n,z) reads X when pass z_j = X_(a+j). (e) a legal family X over testable I on [a, a+n] is read by a legal family of lists.",
      "hypotheses": [
       "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
       "N a size at G"
@@ -241,7 +241,7 @@
       {
        "name": "Reads.unique",
        "role": "extensionality",
-       "statement": "a list reads at most one flag at (n, a) for a given a"
+       "statement": "a list reads at most one flag at a given offset a, whatever the sizes: if x reads X at (m, a) and Y at (n, a), then X = Y"
       },
       {
        "name": "decode",
@@ -253,7 +253,7 @@
       {
        "name": "offset",
        "kind": "non-example",
-       "statement": "nil reads 0 at (0,0); the shifted convention X_(a+i-1) would read const_1."
+       "statement": "nil reads 0 at (0,0); under the shifted convention X_(a+i-1) its cuts at a = 0 would be X_(-1) = top and X_0 = bottom, those of const_(-1)."
       },
       {
        "name": "form_computed",
@@ -346,6 +346,7 @@
      },
      "prerequisites": [
       "target:2.3",
+      "target:2.5",
       "target:2.6",
       "roadmap:GlobalAndLocalRegisters §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
@@ -382,7 +383,8 @@
       "target:2.5",
       "target:2.7",
       "target:2.8",
-      "target:3.9"
+      "target:3.9",
+      "roadmap:GlobalAndLocalRegisters §4.11"
      ],
      "api": [],
      "tests": [
@@ -414,8 +416,10 @@
       "target:2.6",
       "target:2.7",
       "target:3.10",
+      "roadmap:ExtractionOfGaussianFlags §2.4",
       "roadmap:ExtractionOfGaussianFlags §2.5",
       "roadmap:ExtractionOfGaussianFlags §2.7",
+      "roadmap:GlobalAndLocalRegisters §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartIV §3.11"
      ],
      "api": [],
@@ -455,6 +459,7 @@
      "prerequisites": [
       "target:1.2",
       "target:2.5",
+      "target:2.6",
       "target:2.7",
       "target:2.8",
       "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
@@ -487,8 +492,10 @@
      },
      "prerequisites": [
       "target:1.1",
+      "target:2.5",
       "target:3.9",
       "target:4.12",
+      "roadmap:GlobalAndLocalRegisters §4.11",
       "roadmap:HyperfiniteLengthCategories §2.5"
      ],
      "api": [],
@@ -501,7 +508,7 @@
       {
        "name": "no_coin",
        "kind": "degenerate",
-       "statement": "n = 0: one coin, trail constant."
+       "statement": "n = 0: one coin sequence, every bit 0; a trail constrains only y(0) = x, and the constant family y(t) = x is a trail."
       }
      ]
     },
@@ -524,6 +531,7 @@
       "target:2.6",
       "target:4.12",
       "target:4.13",
+      "roadmap:GlobalAndLocalRegisters §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
@@ -561,7 +569,9 @@
       "target:2.4",
       "target:4.13",
       "target:4.14",
+      "roadmap:ExtractionOfGaussianFlags §2.4",
       "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:GlobalAndLocalRegisters §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
       "roadmap:HyperfiniteLengthCategoriesPartVI §4.12",
@@ -695,6 +705,8 @@
      "prerequisites": [
       "target:1.1",
       "target:3.9",
+      "target:5.16",
+      "roadmap:GlobalAndLocalRegisters §4.11",
       "roadmap:HyperfiniteLengthCategories §2.5",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
      ],
@@ -808,6 +820,7 @@
       "target:5.17",
       "target:5.18",
       "target:5.19",
+      "roadmap:GlobalAndLocalRegisters §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartII §3.8"
      ],
      "api": [],
@@ -865,6 +878,8 @@
       "where": "X/Transport/Network.lean (narrow, wide, span, jam, extra, tollFree, launch, narrow_bill, wide_bill, rebate, protocol)"
      },
      "prerequisites": [
+      "target:5.16",
+      "target:5.19",
       "target:5.21"
      ],
      "api": [],
@@ -892,6 +907,7 @@
      },
      "prerequisites": [
       "target:1.1",
+      "target:5.16",
       "target:5.19",
       "target:5.21",
       "target:5.22"
@@ -942,7 +958,7 @@
      "id": "5.25",
      "kind": "theorem",
      "name": "length_and_cut_rules",
-     "statement": "QS_100 <= T <= QS_509999900. (a) for a token a, val(dim image a/dim space) <=_T Q_0 val mass a. (b) for labels as in 5.23(b) the cover and intersection defects of the images are T-tiny relative to dim space. (c) (x+y)/z T-tiny iff x/z, y/z are (x, y >= 0); the corresponding rules for apart, bad and apart of passes. (d) tokens south, a, a', b, b', c with bad of passes T-tiny relative to dim O give bad of images T-tiny relative to dim space.",
+     "statement": "QS_100 <= T <= QS_509999900. (a) for a token a, val(dim image a/dim space) <=_T Q_0 val mass a. (b) for labels as in 5.23(b) the cover and intersection defects of the images are T-tiny relative to dim space. (c) for x, y, z >= 0 in R_G, (x+y)/z T-tiny iff x/z, y/z are; the corresponding rules for apart, bad and apart of passes. (d) tokens south, a, a', b, b', c with bad of passes T-tiny relative to dim O give bad of images T-tiny relative to dim space.",
      "hypotheses": [
       "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
       "a plateau (h, l, kappa, Z) for tokens T, D = ledgerD, F = flow(h, l), s = (h, l)",
@@ -954,6 +970,7 @@
      },
      "prerequisites": [
       "target:1.1",
+      "target:5.16",
       "target:5.21",
       "target:5.23",
       "target:5.24",
@@ -990,7 +1007,9 @@
      "prerequisites": [
       "target:1.1",
       "target:2.4",
+      "target:2.5",
       "target:2.6",
+      "target:5.19",
       "target:5.20",
       "target:5.24",
       "target:5.25",
@@ -998,6 +1017,7 @@
       "roadmap:ExtractionOfGaussianFlags §2.4",
       "roadmap:ExtractionOfGaussianFlags §2.5",
       "roadmap:ExtractionOfGaussianFlags §2.7",
+      "roadmap:GlobalAndLocalRegisters §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartVI §4.12"
      ],
      "api": [],

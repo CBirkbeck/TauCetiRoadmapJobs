@@ -35,7 +35,7 @@ Layer 1 records the comparisons of the named sizes and the descent of tiny error
 - **Junk values.** Division is total with x/0 = 0, so a statement that divides by dim O assumes dim O > 0 where it matters (5.16(a)). The join ⋁ of an illegal family is ⊤ and a residue sum of an illegal family has a fixed value (HyperfiniteLengthCategoriesPartIII §4.16(d), HyperfiniteLengthCategoriesPartII §4.11(c)); every statement that needs legality says so.
 - **Words with other meanings.** The *bill of a list* bill(x, i) (2.5) and the *bill of a node* nodeBill(i) (5.19(c)) are different objects. The *excess of a pair of sectors* pexcess(x) (5.21(c)) is not the excess(X, Y, r) of two flags (HyperfiniteLengthCategoriesPartVI §4.13(d)). The *arrow mass* mass(h) = dim pass(h)/dim O of a sector (5.16) is not the mass(i) of an atom of a frame (HyperfiniteLengthCategoriesPartIV §3.8). The fee Qfee = low(κ, ·) (5.21(c)) is written so to keep it apart from the scales Q_i. The *sector pair* pair(l, r) (2.3(c)) is not the pairing of two flags (HyperfiniteLengthCategoriesPartIV §3.10). *Moves of depth d* (5.17) are lattice words, not the moves of flags along isomorphisms (HyperfiniteLengthCategoriesPartIV §1.4(e)). span, jam and extra (5.22) are pairs of sectors, not the span of HyperfiniteLengthCategoriesPartIV §1.4(a). The *charge* κ of a guard or a plateau (5.18, 5.19(b)) is not the charge of HyperfiniteLengthCategoriesPartVI §4.14(d), and is written κ to keep the letter c free for the third label of 5.22. image(x) and loss(x) (5.24) are not the image of a map nor the loss of a grading (HyperfiniteLengthCategoriesPartVI §4.15). A *ready* list (2.5) has nothing to do with the proposition ready of HyperfiniteLengthCategoriesPartV. Gossip(O) (4.15(c)) is a property of an object, not a gossip run of SamplingFromExpandingNets §2.15(a). The leakage D(·, ·) and the control scale D are different objects. The names of the collection's objects (toll, list, bill, gate, form, weave, merge, braided, fetch, trail, forest, guard, plateau, label, window, image) are defined where they first appear.
 - **Statuses and the collection's proofs.** Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of the named roadmaps and earlier sections, with every inequality written out. Every statement of 1.1–5.26 is proved in the collection's Lean development (OAI26lib, folder lean/OAI/NumberTheory at commit 25d68c0, files with no sorry, axiom or native_decide), with its declaration located at the section; the files and declarations are named in plain type, as the library's names and not as Lean names of this roadmap, with X = EllipticRank/XTR (namespace OAI.NumberTheory.RankCircuits.XTR). The clause 3.11(a), the section 4.27 and the Checks are written here and are not the collection's; 3.11(a) is proved in that development inside the proof of 3.11(b). OAI26TSF, the manuscript on Tate–Shafarevich groups, is cited by printed number and page and is compared, never used. Both texts are machine-written and unrefereed.
-- **Formal statements.** The headlines of Layers 1–5 are about length categories at a scale, flags, legal families, vertical arrows and depth completeness, whose carriers are planned in HyperfiniteLengthCategories and its Parts II–VI, ExtractionOfGaussianFlags and GlobalAndLocalRegisters and are in neither pinned library. The roadmap's Lean file states against the pinned Mathlib alone the consensus lemma 4.27, for a function d with values in a linearly ordered field and a finite nonempty seed type; its module docstring names as not statable at the pins the prefix sums 3.11, Gossip 4.15(c)–(d) and the carrying of flags 5.26, with the carriers they need. It declares no sorry'd data and sets no option.
+- **Formal statements.** The headlines of Layers 1–5 are about length categories at a scale, flags, legal families, vertical arrows and depth completeness, whose carriers are planned in HyperfiniteLengthCategories and its Parts II–VI, ExtractionOfGaussianFlags and GlobalAndLocalRegisters and are in neither pinned library. The roadmap's Lean file states against the pinned Mathlib alone the consensus lemma 4.27, for a function d with values in a linearly ordered field and a finite nonempty seed type: not one of the three headlines, but the consensus step 4.15(b) of Gossip in its form for finite averages in any pseudometric space with midpoints, as its docstring says; the docstring names as not statable at the pins the prefix sums 3.11, Gossip 4.15(c)–(d) and the carrying of flags 5.26, with the carriers they need. It declares no sorry'd data and sets no option.
 
 ## Layer 1: Named sizes and descent over moderate ranges
 
@@ -59,7 +59,7 @@ For every standard n:
 
 (g) If G < H, then 1/v(H) is G-tiny.
 
-*Proof route.* All of it is HyperfiniteLengthCategoriesPartII §5.14 at the named indices, with §1.2 there for the order of scales. (a) Slack_i ≤ Slack_0 = Q_K and Q_i increases with i (§5.14(b), (d) there); v(ledgerD) is equivalent to Q_K (§5.14(c) there), so the powers of Q_K are ledgerD-moderate, and moderate at a scale is moderate at every larger one (HyperfiniteLengthCategoriesPartII §1.2(d)). (b) 1 ≺_(Q_K) Cloud_i for every i, and v(shelf) is equivalent to Cloud_685000000 (HyperfiniteLengthCategoriesPartII §1.2(b)). (c) |K|ₕ ≤ Cloud_685000000^c for a standard c, and Cloud_685000000^c < Cloud_680000000 since 1 ≺_(Cloud_j) Cloud_i for i < j; log Slack_680000000 ≺ log Slack_600000000 gives 2·log Slack_680000000 < log Slack_600000000; Cloud_i lies below the horizon for i > 0, so a type of internal cardinality at most Cloud_i is testable (HyperfiniteLengthCategoriesPartII §2.7(d)). The first comparison of (a) and the last clause of (c) are the facts (C2) and (C4) that ExtractionOfGaussianFlags records in its Conventions, at these indices. (d) 1 ≺_(Q_(K−1)) Slack_i, and Q_0, Q_509999900 ≤ Q_(K−1). (e) 1 ≺_(Q_K) Q_(K+1) gives Q_(K+1) > Q_K^(n+1) ≥ 1 + Q_K^n; 1 ≺_(log Q_(K+1)) Q_0 gives Q_0 > (log Q_(K+1))² ≥ 2^n·log Q_(K+1), log Q_(K+1) being infinite. (f) QS is strictly increasing, so T ≤ QS_509999900 < QS_K = ledgerD ≤ G; Q_0 ≤ Q_100 ≼ v(T); tiny at G is tiny at every T ≤ G (HyperfiniteLengthCategoriesPartII §1.2(d)). (g) G < H says 1 ≺_(v(G)) v(H) (HyperfiniteLengthCategoriesPartII §1.2(c)), which is the statement.
+*Proof route.* All of it is HyperfiniteLengthCategoriesPartII §5.14 at the named indices, with HyperfiniteLengthCategoriesPartII §1.2 for the order of scales. (a) Slack_i ≤ Slack_0 = Q_K and Q_i increases with i (HyperfiniteLengthCategoriesPartII §5.14(b), (d)); v(ledgerD) is equivalent to Q_K (HyperfiniteLengthCategoriesPartII §5.14(c)), so the powers of Q_K are ledgerD-moderate, and moderate at a scale is moderate at every larger one (HyperfiniteLengthCategoriesPartII §1.2(d)). (b) 1 ≺_(Q_K) Cloud_i for every i, and v(shelf) is equivalent to Cloud_685000000 (HyperfiniteLengthCategoriesPartII §1.2(b)). (c) |K|ₕ ≤ Cloud_685000000^c for a standard c, and Cloud_685000000^c < Cloud_680000000 since 1 ≺_(Cloud_j) Cloud_i for i < j; log Slack_680000000 ≺ log Slack_600000000 gives 2·log Slack_680000000 < log Slack_600000000; Cloud_i lies below the horizon for i > 0, so a type of internal cardinality at most Cloud_i is testable (HyperfiniteLengthCategoriesPartII §2.7(d)). The comparison (d) and the last clause of (c) are the facts (C2) and (C4) that ExtractionOfGaussianFlags records in its Conventions, at these indices. (d) 1 ≺_(Q_(K−1)) Slack_i, and Q_0, Q_509999900 ≤ Q_(K−1). (e) 1 ≺_(Q_K) Q_(K+1) gives Q_(K+1) > Q_K^(n+1) ≥ 1 + Q_K^n; 1 ≺_(log Q_(K+1)) Q_0 gives Q_0 > (log Q_(K+1))² ≥ 2^n·log Q_(K+1), log Q_(K+1) being infinite. (f) QS is strictly increasing, so T ≤ QS_509999900 < QS_K = ledgerD ≤ G; Q_0 ≤ Q_100 ≼ v(T); tiny at G is tiny at every T ≤ G (HyperfiniteLengthCategoriesPartII §1.2(d)). (g) G < H says 1 ≺_(v(G)) v(H) (HyperfiniteLengthCategoriesPartII §1.2(c)), which is the statement.
 
 *Needs:* ExtractionOfGaussianFlags §2.5; HyperfiniteLengthCategoriesPartII §§1.2, 2.7 and 5.14.
 
@@ -116,7 +116,7 @@ A list of tight sectors indexed by ℤˢ reads an integral flag of O through pas
 
 (d) *Joins of tight sectors.* For a nonempty I small at G (hence at H) and a legal z : I → sectors with every z_i tight, join(z) is tight, and pass(join z) ≤ w whenever pass(z_i) ≤ w for every i.
 
-*Proof route.* (a) Put n(a) = max(−slack a, 0), whose value is G-tiny by the first band axiom, so that slack = toll − n. By submodularity of slack, toll(x ⊓ y) + toll(x ⊔ y) = slack(x ⊓ y) + slack(x ⊔ y) + n(x ⊓ y) + n(x ⊔ y) ≤ toll x + toll y + n(x ⊓ y) + n(x ⊔ y). Tightness asks val slack x G-tiny, which is toll x ≲ 0 as n(x) is G-tiny. (b) For tight x ≤ y, pass x = pass(x ⊓ y) = pass x ⊓ pass y. Ontoness is the axiom of pass on a one-point index type. A tight lift x of ⊥ has south ≤ x, so pass(south) ≤ ⊥; likewise for north and ⊤. Legality: a plot x of tight sectors over a probe I is carried along an internal bijection of I with [|I|ₕ] (transfer of the bijection of a finite type with an initial segment, HyperfiniteLengthCategories §2.5; [|I|ₕ] is testable), where the legality axiom of pass applies, and back; a family over a probe is a plot if and only if it is legal (HyperfiniteLengthCategories §4.10(b)). (c) HyperfiniteLengthCategoriesPartIII §4.16(d): every x_i.lo lies below ⋁ lo and below x_i.hi ≤ ⋁ hi, and for legal families ⋁ U ≤ W exactly when every U_i ≤ W. (d) For internal predicates p on I put partials(p) = south ⊔ join(i ↦ z_i if i ∈ p, else ⊥); then partials(empty) = south, partials(full) = join z (south ≤ z_i and I is nonempty) and partials(p + i) = partials(p) ⊔ z_i. Since toll(y ⊔ z_i) ≤ toll(y ⊓ z_i) + toll(y ⊔ z_i) ≲ toll y + toll z_i ≲ toll y, telescoping over internal predicates (HyperfiniteLengthCategoriesPartII §4.13(c), at the scale H with the smaller scale G) gives toll(join z) ≲ toll(south) ≲ 0. Each partials(p) = south ⊔ join(i ↦ z_i or south) is tight, and D(a ⊔ b, w) = D(a, b ⊔ w) + D(b, w) = D(a, w) for b ≤ w (HyperfiniteLengthCategoriesPartIII §2.8(b), read for subobjects by §3.14(b) there); as pass commutes with ⊔ on tight sectors, D(pass partials(p + i), w) = D(pass partials(p), w) when pass z_i ≤ w. The map p ↦ D(pass partials(p), w) is legal by (b), so the exact form of HyperfiniteLengthCategoriesPartII §4.13(c) at the scale G gives D(pass(join z), w) ≤ D(pass(south), w) = D(⊥, w) = 0, and pass(join z) ≤ w (HyperfiniteLengthCategoriesPartIII §§2.7(a) and 3.9(c)).
+*Proof route.* (a) Put n(a) = max(−slack a, 0), whose value is G-tiny by the first band axiom, so that slack = toll − n. By submodularity of slack, toll(x ⊓ y) + toll(x ⊔ y) = slack(x ⊓ y) + slack(x ⊔ y) + n(x ⊓ y) + n(x ⊔ y) ≤ toll x + toll y + n(x ⊓ y) + n(x ⊔ y). Tightness asks val slack x G-tiny, which is toll x ≲ 0 as n(x) is G-tiny. (b) For tight x ≤ y, pass x = pass(x ⊓ y) = pass x ⊓ pass y. Ontoness is the axiom of pass on a one-point index type. A tight lift x of ⊥ has south ≤ x, so pass(south) ≤ ⊥; likewise for north and ⊤. Legality: a plot x of tight sectors over a probe I is carried along an internal bijection of I with [|I|ₕ] (transfer of the bijection of a finite type with an initial segment, HyperfiniteLengthCategories §2.5; [|I|ₕ] is testable), where the legality axiom of pass applies, and back; a family over a probe is a plot if and only if it is legal (HyperfiniteLengthCategories §4.10(b)). (c) HyperfiniteLengthCategoriesPartIII §4.16(d): every x_i.lo lies below ⋁ lo and below x_i.hi ≤ ⋁ hi, and for legal families ⋁ U ≤ W exactly when every U_i ≤ W. (d) For internal predicates p on I put partials(p) = south ⊔ join(i ↦ z_i if i ∈ p, else ⊥); then partials(empty) = south, partials(full) = join z (south ≤ z_i and I is nonempty) and partials(p + i) = partials(p) ⊔ z_i. Since toll(y ⊔ z_i) ≤ toll(y ⊓ z_i) + toll(y ⊔ z_i) ≲ toll y + toll z_i ≲ toll y, telescoping over internal predicates (HyperfiniteLengthCategoriesPartII §4.13(c), at the scale H with the smaller scale G) gives toll(join z) ≲ toll(south) ≲ 0. Each partials(p) = south ⊔ join(i ↦ z_i or south) is tight, and D(a ⊔ b, w) = D(a, b ⊔ w) + D(b, w) = D(a, w) for b ≤ w (HyperfiniteLengthCategoriesPartIII §2.8(b), read for subobjects by HyperfiniteLengthCategoriesPartIII §3.14(b)); as pass commutes with ⊔ on tight sectors, D(pass partials(p + i), w) = D(pass partials(p), w) when pass z_i ≤ w. The map p ↦ D(pass partials(p), w) is legal by (b), so the exact form of HyperfiniteLengthCategoriesPartII §4.13(c) at the scale G gives D(pass(join z), w) ≤ D(pass(south), w) = D(⊥, w) = 0, and pass(join z) ≤ w (HyperfiniteLengthCategoriesPartIII §§2.7(a) and 3.9(c)).
 
 *Needs:* ExtractionOfGaussianFlags §2.3; HyperfiniteLengthCategories §§2.5 and 4.10; HyperfiniteLengthCategoriesPartII §4.13; HyperfiniteLengthCategoriesPartIII §§2.7, 2.8, 3.9, 3.14 and 4.16.
 
@@ -171,7 +171,7 @@ Fix a size N at G. For n, i, j ∈ ℤˢ and a sector a, the *gate* gate(n, i, j
 
 (a) For n ≥ 0 and legal z, form(n, z) is ready of size n; form(n, x) = x for every list x ready of size n with 0 ≤ n ≤ N; and gates of tight sectors are tight.
 
-(b) A list reads at most one flag at (n, a) for a given a; nil reads the zero flag 0 at (0, 0).
+(b) A list reads at most one flag at a given offset a, whatever the sizes: if x reads X at (m, a) and Y at (n, a), then X = Y. nil reads the zero flag 0 at (0, 0).
 
 (c) If x is ready of size n and clean, n is a size and a is G-moderate, then i ↦ pass x(i − a) is a step family on [a, a + n], and x reads its flag, called decode(x, a), at (n, a); decode is legal in (x, a).
 
@@ -185,7 +185,7 @@ Fix a size N at G. For n, i, j ∈ ℤˢ and a sector a, the *gate* gate(n, i, j
 
 **Checks.**
 
-- *The offset of a reading.* nil reads 0 at (0, 0): pass nil(0) = ⊤ = 0_0 and pass nil(1) = ⊥ = 0_1. Under the shifted convention pass x(i) = X_(a+i−1), nil would read const_1 instead.
+- *The offset of a reading.* nil reads 0 at (0, 0): pass nil(0) = ⊤ = 0_0 and pass nil(1) = ⊥ = 0_1. Under the shifted convention pass x(i) = X_(a+i−1), the cuts of nil at a = 0 would be X_(−1) = pass nil(0) = ⊤ and X_0 = pass nil(1) = ⊥, so nil would read const_(−1) instead.
 - *A form computed.* For n = N = 1, form(1, z)(0) = north, form(1, z)(2) = south, and at i = 1 the gate at j = 0 is south (i ≤ j fails) while the gate at j = 1 is (z_1 ⊓ north) ⊔ south; so form(1, z)(1) = (z_1 ⊓ north) ⊔ south, the trimmed z_1, which is tight when z_1 is.
 
 Status: T1. Locator: OAI26lib, X/DAG/Form.lean (gate, form, legal_gate, legal_form, ready_gate, le_form, ready_form, gate_of, Ready.form_eq, tight_gate); X/DAG/Decode.lean (Reads, Reads.unique, pass_steps, decode, legal_decode, reads, reads_nil); X/DAG/Encode.lean (form_reads, encode); proved in the collection's Lean development.
@@ -253,7 +253,7 @@ Let W be an object of a length category at a scale K, Bit = ★(Bool) with the e
 
 *Proof route.* (a) A read has lo = w(r(p), off) ⊓ w(r(p), on) and hi = w(r(p), on), both programs; constants, ⊓, ⊔, reindexing and cases are the statement of GlobalAndLocalRegisters §4.11; a join has lo = ⋁ lo ⊓ ⋁ hi and hi = ⋁ hi. (b) Depth completeness on the testable I × Bit, from (i, b) ↦ x_i.lo or x_i.hi as b is off or on, with the program taking the lo or the hi part of f by cases on b; y is gath of the run, and pair(x.lo, x.hi) = x (2.3(c)). (c) form is a join of cases of north, south and (read ⊓ north) ⊔ south, so (a) applies; run (b) on I × ZSeg(0, N) with fetch, and read off the lists with 2.6(a): fetch(n(t), ·) is ready of size n(t), and it returns a list ready of size n(t) unchanged.
 
-*Needs:* §§2.3 and 2.6; GlobalAndLocalRegisters §4.11; HyperfiniteLengthCategoriesPartIII §4.16.
+*Needs:* §§2.3, 2.5 and 2.6; GlobalAndLocalRegisters §4.11; HyperfiniteLengthCategoriesPartIII §4.16.
 
 **Checks.**
 
@@ -270,7 +270,7 @@ Let V be depth complete at d, I testable, len ≤ d G-moderate, N and m sizes at
 
 *Proof route.* 3.9(c) from nil with f(t, i, z) = merge(x(t, i), z(i)), a join of constants ⊓ fetches, ready of size m + n(t) by 2.7(a). Clean: bill(y(a + 1, i), n(a + 1)) ≲ bill(x(a, i), m) + bill(y(a, i), n(a)) ≲ bill(y(a, i), n(a)) by 2.8 and 2.5(c); 1.2(a) up to t ≤ len gives bill(y(t, i), n(t)) ≲ bill(nil, 0) = 0, and 2.5(c) gives cleanliness. The induction runs over the residue sum of 1.2(a), not over the external predicate "clean".
 
-*Needs:* §§1.2, 2.5, 2.7, 2.8 and 3.9.
+*Needs:* §§1.2, 2.5, 2.7, 2.8 and 3.9; GlobalAndLocalRegisters §4.11.
 
 **Checks.**
 
@@ -286,7 +286,7 @@ Status: T1. Locator: OAI26lib, X/DAG/Prefix.lean (accum); proved in the collecti
 
 *Proof route.* (a) Put a(t) = min(t, l)·r and n(t) = 2a(t). 2.6(e), for the size 2r, the offset −r and the index type I × [l + 1] (testable by 1.2(b)), gives lists z(i, s) reading F(i, s) at (2r, −r); put x(t, i) = z(i, stamp_l(t)). 3.10, with len = l, m = 2r and N = 2lr, gives y. Then X(i, t) = decode(y(min(t, l), i), −a(min(t, l))) (2.6(c)) is read by y(t, i) at (n(t), −a(t)) for t ≤ l, and is on [−lr, lr]; X(i, 0) = 0 by 2.6(b), as y(0, i) = nil; by 2.7(b), y(t + 1, i) reads F(i, t) + X(i, t) at (n(t + 1), −a(t + 1)), so X(i, t + 1) = F(i, t) + X(i, t) = X(i, t) + F(i, t) by 2.6(b) and HyperfiniteLengthCategoriesPartIV §3.11(a). (b) For a stack W, 2.4(c) gives an object depth complete at iterCap with a vertical arrow onto W at ledgerD; iterCap is G-moderate as ledgerD ≤ G (1.1(a)); then (a) with d = iterCap.
 
-*Needs:* §§1.1, 1.2, 2.4, 2.6, 2.7 and 3.10; ExtractionOfGaussianFlags §§2.5 and 2.7; HyperfiniteLengthCategoriesPartIV §3.11.
+*Needs:* §§1.1, 1.2, 2.4, 2.6, 2.7 and 3.10; ExtractionOfGaussianFlags §§2.4, 2.5 and 2.7; GlobalAndLocalRegisters §4.11; HyperfiniteLengthCategoriesPartIV §3.11.
 
 **Checks.**
 
@@ -303,7 +303,7 @@ For the identity arrow of an object O to itself at one scale with O depth comple
 
 ### Dependencies
 
-3.9 uses 2.3, 2.6, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategoriesPartIII §4.16; 3.10 uses 1.2, 2.5, 2.7, 2.8 and 3.9; 3.11 uses 1.1, 1.2, 2.4, 2.6, 2.7, 3.10, ExtractionOfGaussianFlags §§2.5 and 2.7 and HyperfiniteLengthCategoriesPartIV §3.11. The first Check of 3.9 is GlobalAndLocalRegisters §4.11's own.
+3.9 uses 2.3, 2.5, 2.6, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategoriesPartIII §4.16; 3.10 uses 1.2, 2.5, 2.7, 2.8, 3.9 and GlobalAndLocalRegisters §4.11; 3.11 uses 1.1, 1.2, 2.4, 2.6, 2.7, 3.10, ExtractionOfGaussianFlags §§2.4, 2.5 and 2.7, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategoriesPartIV §3.11. The first Check of 3.9 is GlobalAndLocalRegisters §4.11's own.
 
 ## Layer 4: Midpoints to any precision
 
@@ -321,7 +321,7 @@ For a size m at G, lists x and y ready of size m and b ∈ {0, 1}, the *rounded 
 
 *Proof route.* (a) 2k − b ≤ 0 if and only if k ≤ 0, and 2k − b > 2m if and only if k > m; 2.7(a). (b) {2j + 2 − b, 2j + 1 + b} = {2j + 1, 2j + 2}, so the steps of the two bills at j + 1 add up to the steps of bill(merge(x, y), ·) at 2j + 1 and 2j + 2 (2.5(b)); 1.2(a) and 2.8. (c) merge(x, y) reads X + Y at (2m, 2a) (2.7(b)); at integers t, Z_t = (X + Y)_(2t−b) = mid(X, Y)_(t−b/2), so Z is the floor of shift(mid(X, Y), b/2) (HyperfiniteLengthCategoriesPartIV §1.4(d); HyperfiniteLengthCategoriesPartVI §4.12(a) and (c)). On a frame with a code u of mid(X, Y) (HyperfiniteLengthCategoriesPartIV §§3.8(d) and 3.9), Z has the code ⌊u + b/2⌋, which differs from u by at most 1 as 0 ≤ b/2 ≤ 1/2, so d(Z, mid(X, Y))² ≤ dim O (HyperfiniteLengthCategoriesPartVI §4.12(d)).
 
-*Needs:* §§1.2, 2.5, 2.7 and 2.8; HyperfiniteLengthCategoriesPartIV §§1.4, 3.8 and 3.9; HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13.
+*Needs:* §§1.2, 2.5, 2.6, 2.7 and 2.8; HyperfiniteLengthCategoriesPartIV §§1.4, 3.8 and 3.9; HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13.
 
 **Checks.**
 
@@ -343,12 +343,12 @@ For n ∈ ℕˢ, Coins(n) = ★(maps [n] → Bool); bit(s, t) = s(t) ∈ {0, 1} 
 
 *Proof route.* (a) Transfer of the finite statements (HyperfiniteLengthCategories §2.5); |Coins(n)|ₕ = 2^n ≤ exp(iterCap) = Cloud_680000000 (1.1(c)). (c) 3.9(c) on I × Coins(n) with the constant size m and f(t, (i, s), z) = roundMerge(z(a(t, i), keep_t s), z(b(t, i), keep_t s), bit(s, t)), ready by 4.12(a); y(t, i, s) = run(t)(i, keep_t s), and the laws of (a) give the flip invariance and the recursion.
 
-*Needs:* §§1.1, 3.9 and 4.12; HyperfiniteLengthCategories §2.5.
+*Needs:* §§1.1, 2.5, 3.9 and 4.12; GlobalAndLocalRegisters §4.11; HyperfiniteLengthCategories §2.5.
 
 **Checks.**
 
 - *keep and flip at n = 2.* keep_1(1, 1) = (1, 0); flip_0(1, 0) = (0, 0) and keep_0(0, 0) = (0, 0) = keep_0(1, 0), as keep_0 ∘ flip_0 = keep_0 says.
-- *No coin.* For n = 0, Coins(0) has the one element of the empty map, every bit is 0, and a trail is the constant y(0) = x.
+- *No coin.* For n = 0, Coins(0) has the one element of the empty map, every bit is 0, and a trail constrains only y(0) = x: the constant family y(t) = x is a trail.
 
 Comparison: OAI26TSF §13.2.3 (p. 356) also uses one common fair coin per round for all vertices.
 
@@ -364,7 +364,7 @@ Status: T1. Locator: OAI26lib, X/DAG/Coins.lean (Coins, testable, bit, flip, kee
 
 *Proof route.* (a) Take an internal g with g =ₐ_(v(H)) val f (HyperfiniteLengthCategoriesPartII §3.8(f)), z = max(g, 0) and β(i) = ∫z(i, ·) d unif(S), the internal mean under the uniform probability of S (HyperfiniteLengthCategoriesPartII §4.10(b)), legal in i (HyperfiniteLengthCategoriesPartII §4.10(d)); β ≥ 0 and β(i) =ₐ_(v(H)) val avg_s f(i, s) (HyperfiniteLengthCategoriesPartII §§4.11(d) and 4.12(d)), so β(i) is G-tiny; c(i) = √(β(i) + ε_G) (HyperfiniteLengthCategoriesPartII §3.8(a)) is positive and G-tiny with β ≤ c²; ok(i, s) holds when z(i, s) ≤ c(i). The pointwise inequality c·[z > c] ≤ z, with the monotonicity and homogeneity of the internal mean (HyperfiniteLengthCategoriesPartII §4.10(d)), bounds the internal mean π(i) of [z(i, ·) > c(i)] by c·π ≤ β ≤ c², so π ≤ c is G-tiny, and the average, whose value is π up to a G-tiny error (HyperfiniteLengthCategoriesPartII §4.11(d)), is 0; on ok, f ≲ z ≤ c ≲ 0. (b) 1.2(c) for f(t, i) = avg_s bill(y(t, i, s), m): clean at t = 0 (2.5(c)); 4.12(b) with the flip law gives bill(y(t + 1, i, s), m) + bill(y(t + 1, i, flip_t s), m) ≲ bill(y(t, a(t, i), s), m) + bill(y(t, b(t, i), s), m); average (the maximum over s of the left side minus the right side is attained, HyperfiniteLengthCategoriesPartII §3.8(e), and is ≲ 0, so averaging keeps ≲) and reindex by the bijection flip_t (HyperfiniteLengthCategoriesPartII §4.12(d)). Then (a) on [n + 1] × I with stamp_n, and 2.5(c). (c) Encode X (2.6(e)); take a trail (4.13(c)) and ok from (b); put z(t, i, s) = y(min(t, n), i, s) if ok(t, i, s), else x(i), and Y = decode(z, o) (2.6(c)), with Y(0) = X by 2.6(b). With r(s) = [not ok(t, a(t, i), s)] + [not ok(t, b(t, i), s)] + [not ok(t + 1, i, s)], avg r = 0; where r < 1, 4.12(c) applies; with M the maximal distance over s (HyperfiniteLengthCategoriesPartII §3.8(e)), avg d ≤ √(dim O) + max(M − √(dim O), 0)·avg r.
 
-*Needs:* §§1.2, 2.5, 2.6, 4.12 and 4.13; HyperfiniteLengthCategoriesPartII §§3.8, 4.10, 4.11 and 4.12.
+*Needs:* §§1.2, 2.5, 2.6, 4.12 and 4.13; GlobalAndLocalRegisters §4.11; HyperfiniteLengthCategoriesPartII §§3.8, 4.10, 4.11 and 4.12.
 
 **Checks.**
 
@@ -387,7 +387,7 @@ Status: T1. Locator: OAI26lib, X/DAG/Trim.lean (typical); X/DAG/Safe.lean (trail
 
 *Proof route.* (a) d(X + Y, A + B) ≤ d(X, A) + d(Y, B) and d(scale(X, 1/2), scale(A, 1/2)) = d(X, A)/2 (HyperfiniteLengthCategoriesPartVI §4.13(a)); the triangle inequality. (b) Let g(t, i, s) = avg_u d(Y(t, i, s), Y(t, i, u)). By (a) through the midpoints of the parents at s and at u, avg_s g(t + 1, i, s) ≤ 2r + (avg_s g(t, a(t, i), s) + avg_s g(t, b(t, i), s))/2, so avg_s g(t, i, s) ≤ 2·res_G(t)·r for t ≤ n (1.2(d)). Let σ(t, i) minimise g(t, i, ·) (HyperfiniteLengthCategoriesPartII §3.8(f) over [n + 1] × I, with stamp_n); averaging (a) through the flags at s gives the bound 2·res_G(n)·r + r + 2·res_G(n)·r. (d) n is G-moderate (1.1(a)). Put s = √(dim O), r = (1 + 4·res_G(n))·s and m = ⌈val(1 + (r + s)/ε)⌉, a size with m ≥ 1 and res_G(1/m)·(r + s) ≤ ε. W(i) = scale(X(i), m) is within [0, m], and its floor is on [0, m] (HyperfiniteLengthCategoriesPartVI §4.12(c)); 4.14(c) with o = 0, applied to the floors, and (b) with s in place of r give Z; U(0, i) = W(i) and U(t, i) = Z(t, i) for t > 0 have d(Z, U) ≤ s (HyperfiniteLengthCategoriesPartVI §4.12(d)); scale(U, 1/m) is within [0, 1], equals X at t = 0, and its steps are at most res_G(1/m)·(r + (s + s)/2) ≤ ε, scale commuting with mid. Stacks: 2.4(c), with ledgerD ≤ G from equipment.
 
-*Needs:* §§1.1, 1.2, 2.4, 4.13 and 4.14; ExtractionOfGaussianFlags §2.5; HyperfiniteLengthCategoriesPartII §3.8; HyperfiniteLengthCategoriesPartIV §1.4; HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13.
+*Needs:* §§1.1, 1.2, 2.4, 4.13 and 4.14; ExtractionOfGaussianFlags §§2.4 and 2.5; GlobalAndLocalRegisters §4.11; HyperfiniteLengthCategoriesPartII §3.8; HyperfiniteLengthCategoriesPartIV §1.4; HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13.
 
 **Checks.**
 
@@ -419,11 +419,11 @@ Status: T1, written here; not a statement of the collection's Lean development.
 
 ### Examples
 
-Flags of an object of dimension 1, where a flag on [0, m] is determined by one integer cut position: the rounded merge of the lists of const_0 and const_1 reads const_0 or const_1 as the coin is 0 or 1, and a trail is a random rounding of iterated midpoints of integers; on the real line, 4.27 picks seeds that turn an averaged midpoint recursion into one with pointwise errors.
+Flags of an object whose only subobjects are ⊥ and ⊤ (as a line is among the vector spaces of HyperfiniteLengthCategoriesPartIII §2.22(c)), where a flag on [0, m] is determined by one integer cut position: the rounded merge of the lists of const_0 and const_1 reads const_0 or const_1 as the coin is 0 or 1, and a trail is a random rounding of iterated midpoints of integers; on the real line, 4.27 picks seeds that turn an averaged midpoint recursion into one with pointwise errors.
 
 ### Dependencies
 
-4.12 uses 1.2, 2.5, 2.7, 2.8, HyperfiniteLengthCategoriesPartIV §§1.4, 3.8 and 3.9 and HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13; 4.13 uses 1.1, 3.9, 4.12 and HyperfiniteLengthCategories §2.5; 4.14 uses 1.2, 2.5, 2.6, 4.12, 4.13 and HyperfiniteLengthCategoriesPartII §§3.8, 4.10, 4.11 and 4.12; 4.15 uses 1.1, 1.2, 2.4, 4.13, 4.14, ExtractionOfGaussianFlags §2.5, HyperfiniteLengthCategoriesPartII §3.8, HyperfiniteLengthCategoriesPartIV §1.4 and HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13; 4.27 uses Mathlib only. The comparisons of 4.15 (CATZeroSpaces §2.1, HyperfiniteLengthCategoriesPartVI §2.6, SamplingFromExpandingNets, MetricPoincareInequalities) are not used.
+4.12 uses 1.2, 2.5, 2.6, 2.7, 2.8, HyperfiniteLengthCategoriesPartIV §§1.4, 3.8 and 3.9 and HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13; 4.13 uses 1.1, 2.5, 3.9, 4.12, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategories §2.5; 4.14 uses 1.2, 2.5, 2.6, 4.12, 4.13, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategoriesPartII §§3.8, 4.10, 4.11 and 4.12; 4.15 uses 1.1, 1.2, 2.4, 4.13, 4.14, ExtractionOfGaussianFlags §§2.4 and 2.5, GlobalAndLocalRegisters §4.11, HyperfiniteLengthCategoriesPartII §3.8, HyperfiniteLengthCategoriesPartIV §1.4 and HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13; 4.27 uses Mathlib only. The comparisons of 4.15 (CATZeroSpaces §2.1, HyperfiniteLengthCategoriesPartVI §2.6, SamplingFromExpandingNets, MetricPoincareInequalities) are not used.
 
 ## Layer 5: The vertical channel
 
@@ -467,14 +467,14 @@ For a predicate T on sectors (the *tokens*), the *moves of depth 0* from a secto
 
 *Proof route.* (a) Induction on d: K₀ = Bit × J with f(off, j)(x) = x and f(on, j)(x) = tile(j); K_(d+1) = Bit × K_d × K_d with f(off, k, k′)(x) = f(k)(x) ⊓ f(k′)(x) and ⊔ at on; HyperfiniteLengthCategoriesPartII §4.12(a) and 3.9(a). (b) Transfer (HyperfiniteLengthCategories §2.5); |Script(K, iterCap)|ₕ = |K|ₕ^iterCap ≤ exp(iterCap·Slack_680000000) ≤ Cloud_600000000 (1.1(c)). (d) (a) with q = shelf and d = 5; W = J × Script(K, iterCap); 3.9(b) from (j, w) ↦ tile(j) with the step (t, (j, w), p) ↦ f(read(t, w))(trim(p(j, keep(t, w)))) gives z; nodes [iterCap + 1] × W (1.1(b)), time the first coordinate, y(t, (j, w)) = trim(z(t, (j, keep(t, w)))); roots at t = 0; for a = f(c)(y(t, (j, w))), (b) gives u with y(t + 1, (j, u)) = trim(a) = a, moves of bounded sectors with bounded tokens being bounded.
 
-*Needs:* §§1.1 and 3.9; HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartII §4.12.
+*Needs:* §§1.1, 3.9 and 5.16; GlobalAndLocalRegisters §4.11; HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartII §4.12.
 
 **Checks.**
 
 - *Counting codes.* |K_0| = 2|J| and |K_(d+1)| = 2|K_d|², so |K_d| = 2^(2^(d+1) − 1)·|J|^(2^d): for |J| = 1, |K_1| = 8 codes (x, the tile, and the meets and joins of two of them, with repetitions), and |K_5| = 2^63·|J|^32, a standard power of |J|, which is why K stays small at shelf.
 - *One token.* With one token t, the moves of depth 1 from x are x, t, x ⊓ t and x ⊔ t (with t ⊓ t = t and x ⊔ x = x).
 
-Comparison: OAI26TSF §13.2.8, its paragraph "Varying the two endpoints of the interval" (p. 375), grows a tree of depth T₁₂ whose children add a diagram cut to the lower endpoint or split along sign changes; here the children are all meets and joins of depth at most 5 with the tokens, iterated iterCap times.
+Comparison: OAI26TSF §13.2.8, its paragraph "Varying the two endpoints of the interval" (pp. 375–376), grows a tree of depth T₁₂ whose children add a diagram cut to the lower endpoint or split along sign changes; here the children are all meets and joins of depth at most 5 with the tokens, iterated iterCap times.
 
 Status: T1. Locator: OAI26lib, X/Transport/Spell.lean (Move, Move.mono, move_codes); X/Transport/Paths.lean (shelf, Script, constant, keep, read, extend, script_bound, fit); X/Transport/Forest.lean (Bound, bound_tight, Move.bound, trim, legal_trim, bound_trim, trim_of, Forest, forest); proved in the collection's Lean development.
 
@@ -495,7 +495,7 @@ Let f be a forest for tile.
 **Checks.**
 
 - *Why depth 5 and the threshold 1/4.* The induction gives κ ≤ 2^d/1000 at depth d: 32/1000 ≤ 1/4 at d = 5, while 256/1000 > 1/4 at d = 8; and every step uses submodularity at two sectors of κ < 1, which 2^4/1000 < 1 secures at depth 4.
-- *Clipping.* Without the clip at 1, κ would be res_G(val(slack/η)), which is 0 when slack/η is not G-moderate; the clip keeps κ = 1 on every node of large slack, so that κ < 1 identifies the tight node values.
+- *Clipping.* Without the clip at 1, κ would be res_G(val(slack/η)), which is 0 when slack/η is not G-moderate; the clip keeps κ = 1 on every node of large slack, so that κ < 1 certifies that a node value is tight.
 
 Comparison: OAI26TSF §13.2.8, its paragraph "Choosing the endpoints by a potential function" (p. 376), amplifies slacks by an inverse square root of a negligible bound and keeps amplified slack at most 100; the guard divides by such a root and clips at 1.
 
@@ -531,7 +531,7 @@ If D = ledgerD, V is depth complete at iterCap, G < H, val dim O is not ledgerD-
 
 *Proof route.* Forest, guard and μ (5.17(d), 5.18(b)–(c)); nodes n₀ and d₀ of time 0 with values north and south. score(i, j) = load(flow(y(i), y(j))) + tariff(p_i) + tariff(q_j) + nodeBill(i) + nodeBill(j), with p_i = κ(y(i)) + 1 − μ(i) and q_j = κ(y(j)) + μ(j); let (i, j) minimise it over the testable type of pairs of nodes (HyperfiniteLengthCategoriesPartII §3.8(e)). score(n₀, d₀) = load(flow(north, south)) < fineRate/10000 (5.16(c), 5.19(a)). As p_i, q_j ∈ [0, 2] and every term is ≥ 0, fineRate·p_i < fineRate/10000: so p_i, q_j ≤ 1/1000 and nodeBill(i), nodeBill(j) < fineRate, the times are below iterCap, and κ(y(i)), κ(y(j)) ≤ 1/1000. The plateau: h = y(i), l = y(j), the guard's κ, Z = warm; high(κ, h) = p_i and low(κ, l) = q_j; for moves a, b the forest gives nodes u, r one time step later with values a, b; on warm pairs score = cost + bills, score(i, j) ≤ score(u, r), and the bills grow by rent.
 
-*Needs:* §§5.16, 5.17, 5.18 and 5.19; HyperfiniteLengthCategoriesPartII §3.8.
+*Needs:* §§5.16, 5.17, 5.18 and 5.19; GlobalAndLocalRegisters §4.11; HyperfiniteLengthCategoriesPartII §3.8.
 
 **Checks.**
 
@@ -570,13 +570,13 @@ pexcess(span) + pexcess(jam) ≤ A·(1 − mass(a ⊔ b ⊔ c)) + B·mass(a ⊓ 
 
 *Proof route.* narrow and wide are near at depth 3; span, jam and extra at depth 5. (i) energy(narrow a) + energy(wide a) ≤ energy(s) + tf(a). (ii) energy(span) + A·(1 − mass(a ⊓ b)) + A·(1 − mass((a ⊔ b) ⊓ c)) ≤ Σ energy(narrow ·), by submodularity at (narrow a, narrow b) and at (narrow a ⊔ narrow b, narrow c) and the bounds of 5.21(c) with a ⊓ b and (a ⊔ b) ⊓ c for the meets. (iii) energy(jam) + energy(extra) + B·mass(a ⊔ b ⊔ c) ≤ Σ energy(wide ·), likewise. (iv) tf(a ⊓ b) + tf((a ⊔ b) ⊓ c) + tf(a ⊔ b ⊔ c) = tf(a) + tf(b) + tf(c), mass being modular on tight sectors. Add the first bound of 5.21(c) for span and for jam, energy(s) ≤ energy(extra) + 2·rent, (ii), (iii) and the three instances of (i), and subtract (iv).
 
-*Needs:* §5.21.
+*Needs:* §§5.16, 5.19 and 5.21.
 
 **Checks.**
 
 - *The modular identity (iv) on three lines.* If pass a, pass b and pass c are three distinct lines of a plane O, the masses are 1/2 each, a ⊓ b has mass 0, (a ⊔ b) ⊓ c has mass 1/2 and a ⊔ b ⊔ c mass 1: both sides of (iv) carry the masses 3/2 and the same three constants A. The right side of the protocol is then B/2 + 6·rent, not small: the protocol says something only when the three masses on its right are tiny, as in 5.23(b).
 
-Comparison: OAI26TSF §13.2.8 tests direct partitions (its paragraph "Testing inclusions by direct decompositions", p. 375) and makes the two cuts of a state split along them by meets and joins with their conjugates under sign changes, using that 2 is invertible ("Varying the two endpoints of the interval", p. 375); the protocol uses meets and joins of labels only.
+Comparison: OAI26TSF §13.2.8 tests direct partitions (its paragraph "Testing inclusions by direct decompositions", p. 375) and makes the two cuts of a state split along them by meets and joins with their conjugates under sign changes, using that 2 is invertible ("Varying the two endpoints of the interval", pp. 375–376); the protocol uses meets and joins of labels only.
 
 Status: T1. Locator: OAI26lib, X/Transport/Network.lean (narrow, wide, span, jam, extra, tollFree, narrow_near, wide_near, launch, jam_near, span_near, extra_near, narrow_bill, wide_bill, rebate, protocol); proved in the collection's Lean development.
 
@@ -592,7 +592,7 @@ Put drop(x) = 1 − flow(x₁, x₂)/F, coef = (1 + F)/F ∈ [0, 3], strict(a, b
 
 *Proof route.* (a) drop(x) = coef·(volume(s) − volume(x)) and energy(s) ≤ energy(x) + 2·rent (5.21(c)); T ≤ G, val rent is T-tiny and A, B ≤ res_G(Q_0)/20 have T-moderate values (1.1(d) and (f), 5.19(a)); a T-tiny square has a T-tiny root. (b) pexcess(strict) ≤ pexcess(span) + pexcess(jam), and 5.22. (c) In (a) with x₁ = h: Qfee(l ⊔ a) − Qfee(l) ≤ Qfee(a) − Qfee(l ⊓ a) ≤ mass a (5.21(c), Qfee ≥ 0 on Z, κ(a) = 0); coef·B ≤ 15·fineRate ≤ res_G(Q_0); coef·2·rent ≤ 6·rent; val res_G(Q_0) =ₐ_T Q_0.
 
-*Needs:* §§1.1, 5.19, 5.21 and 5.22.
+*Needs:* §§1.1, 5.16, 5.19, 5.21 and 5.22.
 
 **Checks.**
 
@@ -630,13 +630,13 @@ Let QS_100 ≤ T ≤ QS_509999900; apart and bad are those of ExtractionOfGaussi
 
 (b) For labels a, b, c as in 5.23(b), the values of (dim space − dim(image a ⊔ image b ⊔ image c))/dim space and of dim(image a ⊓ image b)/dim space are T-tiny.
 
-(c) For x, y ≥ 0 and z in a residue field, val((x + y)/z) is T-tiny if and only if val(x/z) and val(y/z) are. Hence apart(a, a′)/dim O has a T-tiny value if and only if dim(a ⊓ a′)/dim O and (dim O − dim(a ⊔ a′))/dim O have; bad(a, a′, b, b′, c)/dim O has one if and only if apart(a, a′)/dim O, apart(b, b′)/dim O and (dim O − dim((a ⊓ b′) ⊔ (a ⊓ b ⊓ c) ⊔ a′))/dim O have; and, for tight x, y and dim O > 0, apart(pass x, pass y)/dim O has one if and only if mass(x ⊓ y) and 1 − mass(x ⊔ y) have.
+(c) For x, y, z ≥ 0 in R_G, val((x + y)/z) is T-tiny if and only if val(x/z) and val(y/z) are. Hence apart(a, a′)/dim O has a T-tiny value if and only if dim(a ⊓ a′)/dim O and (dim O − dim(a ⊔ a′))/dim O have; bad(a, a′, b, b′, c)/dim O has one if and only if apart(a, a′)/dim O, apart(b, b′)/dim O and (dim O − dim((a ⊓ b′) ⊔ (a ⊓ b ⊓ c) ⊔ a′))/dim O have; and, for tight x, y and dim O > 0, apart(pass x, pass y)/dim O has one if and only if mass(x ⊓ y) and 1 − mass(x ⊔ y) have.
 
 (d) If south and a, a′, b, b′, c are tokens and val(bad(pass a, pass a′, pass b, pass b′, pass c)/dim O) is T-tiny, then val(bad(image a, image a′, image b, image b′, image c)/dim space) is T-tiny.
 
 *Proof route.* (a) 5.23(c) and 5.24(d); G-tiny is T-tiny (1.1(f)). (b) 5.23(b) and 5.24(d). (c) Sums of nonnegative elements; pass commutes with ⊓ and ⊔ on tight sectors. (d) The apart parts by (c) and (b) for a, a′, south (image(south) = ⊥). The third part: k₁ = a ⊓ b′, k₂ = a ⊓ b ⊓ c and a′ are labels of depth 2 (5.21(b)); 1 − mass(k₁ ⊔ k₂ ⊔ a′) is the third part of the hypothesis, mass(k₁ ⊓ k₂) ≤ mass(b ⊓ b′) and mass((k₁ ⊔ k₂) ⊓ a′) ≤ mass(a ⊓ a′); then (b), with image k₁ ≤ image a ⊓ image b′ and image k₂ ≤ image a ⊓ image b ⊓ image c.
 
-*Needs:* §§1.1, 5.21, 5.23 and 5.24; ExtractionOfGaussianFlags §2.7.
+*Needs:* §§1.1, 5.16, 5.21, 5.23 and 5.24; ExtractionOfGaussianFlags §2.7.
 
 **Checks.**
 
@@ -659,7 +659,7 @@ Let D = ledgerD, V depth complete at iterCap, G < H, val dim O not ledgerD-tiny,
 
 *Proof route.* (a) The tiles (i, j) ↦ x(i)(j) on I × ZSeg(0, n + 1), small at shelf (1.1(b)), among them north = x(i)(0) and south = x(i)(n + 1); 5.20; for empty I, the tiles south and north. (b) 2.6(e) and (a); w the plateau's window (5.24(a)); Y(i) the flag on [a, a + n] of the step family j ↦ image(x(i)(j − a)) (HyperfiniteLengthCategoriesPartVI §4.12(a), 5.24(b)), whose cuts are images of tight sectors, hence live. A literal (i, t) has lit X = pass z and lit Y = image z for z = x(i)(⌈t⌉ − a), so the normalised length of lit X is mass z: 5.25(a) for lengths and 5.25(d) for bad. (c) 1.1(b), 2.4(c), G < H (ExtractionOfGaussianFlags §2.5(b)), and (b) with n = 2r and a = −r, which is H-moderate as ledgerD ≤ G ≤ H; V′ = obj(w) and ok = live in w.
 
-*Needs:* §§1.1, 2.4, 2.6, 5.20, 5.24 and 5.25; ExtractionOfGaussianFlags §§2.3, 2.4, 2.5 and 2.7; HyperfiniteLengthCategoriesPartVI §4.12.
+*Needs:* §§1.1, 2.4, 2.5, 2.6, 5.19, 5.20, 5.24 and 5.25; ExtractionOfGaussianFlags §§2.3, 2.4, 2.5 and 2.7; GlobalAndLocalRegisters §4.11; HyperfiniteLengthCategoriesPartVI §4.12.
 
 **Checks.**
 
@@ -675,7 +675,7 @@ For the identity arrow of an object to itself at one scale (ExtractionOfGaussian
 
 ### Dependencies
 
-5.16 uses 2.3, 2.4, ExtractionOfGaussianFlags §2.3, HyperfiniteLengthCategoriesPartII §§2.6 and 2.7 and HyperfiniteLengthCategoriesPartIII §§2.7, 2.8 and 3.9; 5.17 uses 1.1, 3.9, HyperfiniteLengthCategories §2.5 and HyperfiniteLengthCategoriesPartII §4.12; 5.18 uses 1.1, 2.3, 5.16, 5.17 and HyperfiniteLengthCategoriesPartII §§2.6, 2.7 and 3.8; 5.19 uses 1.1, 5.16, 5.17, HyperfiniteLengthCategories §2.5, HyperfiniteLengthCategoriesPartII §§2.6 and 2.7 and Mathlib `Real.log_le_sub_one_of_pos`; 5.20 uses 5.16, 5.17, 5.18, 5.19 and HyperfiniteLengthCategoriesPartII §3.8; 5.21 uses 5.16, 5.17 and 5.19; 5.22 uses 5.21; 5.23 uses 1.1, 5.19, 5.21 and 5.22; 5.24 uses 2.3, 5.16, 5.21, 5.22, 5.23, ExtractionOfGaussianFlags §2.3, HyperfiniteLengthCategoriesPartII §2.6, HyperfiniteLengthCategoriesPartIII §2.8 and HyperfiniteLengthCategoriesPartVI §4.14; 5.25 uses 1.1, 5.21, 5.23, 5.24 and ExtractionOfGaussianFlags §2.7; 5.26 uses 1.1, 2.4, 2.6, 5.20, 5.24, 5.25, ExtractionOfGaussianFlags §§2.3, 2.4, 2.5 and 2.7 and HyperfiniteLengthCategoriesPartVI §4.12.
+5.16 uses 2.3, 2.4, ExtractionOfGaussianFlags §2.3, HyperfiniteLengthCategoriesPartII §§2.6 and 2.7 and HyperfiniteLengthCategoriesPartIII §§2.7, 2.8 and 3.9; 5.17 uses 1.1, 3.9, 5.16, GlobalAndLocalRegisters §4.11, HyperfiniteLengthCategories §2.5 and HyperfiniteLengthCategoriesPartII §4.12; 5.18 uses 1.1, 2.3, 5.16, 5.17 and HyperfiniteLengthCategoriesPartII §§2.6, 2.7 and 3.8; 5.19 uses 1.1, 5.16, 5.17, HyperfiniteLengthCategories §2.5, HyperfiniteLengthCategoriesPartII §§2.6 and 2.7 and Mathlib `Real.log_le_sub_one_of_pos`; 5.20 uses 5.16, 5.17, 5.18, 5.19, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategoriesPartII §3.8; 5.21 uses 5.16, 5.17 and 5.19; 5.22 uses 5.16, 5.19 and 5.21; 5.23 uses 1.1, 5.16, 5.19, 5.21 and 5.22; 5.24 uses 2.3, 5.16, 5.21, 5.22, 5.23, ExtractionOfGaussianFlags §2.3, HyperfiniteLengthCategoriesPartII §2.6, HyperfiniteLengthCategoriesPartIII §2.8 and HyperfiniteLengthCategoriesPartVI §4.14; 5.25 uses 1.1, 5.16, 5.21, 5.23, 5.24 and ExtractionOfGaussianFlags §2.7; 5.26 uses 1.1, 2.4, 2.5, 2.6, 5.19, 5.20, 5.24, 5.25, ExtractionOfGaussianFlags §§2.3, 2.4, 2.5 and 2.7, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategoriesPartVI §4.12.
 
 ## Downstream consumers
 
@@ -715,7 +715,7 @@ Compared, not applied: `TauCeti.IsSubmodular.isSublattice_minimizers` (`TauCeti/
 
 ### From TauCetiRoadmap.GlobalAndLocalRegisters
 
-- §4.11: lattice programs on Sub V (reads, legal constants, ⊓, ⊔ and joins over types small at the scale), depth completeness at D ∈ ℕˢ (a legal solution of every layered recursion of programs over a testable table type for t < D), and its statement that programs are legal and closed under reindexing, cases on legal decidable predicates and substitution; used in 3.9, and through equipment in 2.4.
+- §4.11: lattice programs on Sub V (reads, legal constants, ⊓, ⊔ and joins over types small at the scale), depth completeness at D ∈ ℕˢ (a legal solution of every layered recursion of programs over a testable table type for t < D), and its statement that programs are legal and closed under reindexing, cases on legal decidable predicates and substitution; used in 3.9, in the sections whose statements assume depth completeness (3.10, 3.11, 4.13–4.15, 5.17, 5.20 and 5.26), and through equipment in 2.4.
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategories
 
@@ -751,5 +751,5 @@ Compared, not applied: `TauCeti.IsSubmodular.isSublattice_minimizers` (`TauCeti/
 
 ## References
 
-- [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, OpenAI Math Release preprint, December 19, 2026 edition, in the authors' repository openai/math at commit 25d68c0; machine-written, not peer reviewed. Cited: §13 (p. 348), whose Theorem 13.5 (p. 350) is the manuscript's form of the extraction theorem; Definition 13.6 "Comparator rule" (p. 351); §13.2.3 (p. 356) with its paragraph "Controlling the errors in repeated midpoint averages" (p. 358); §13.2.8 "Passing from flux to actual length" (p. 375), with Definition 13.15 and the paragraphs "Testing inclusions by direct decompositions" and "Varying the two endpoints of the interval" (p. 375), "Choosing the endpoints by a potential function" (p. 376) and "Comparing costs for the two lengths" (p. 377). Compared, never used.
+- [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, OpenAI Math Release preprint, December 19, 2026 edition, in the authors' repository openai/math at commit 25d68c0; machine-written, not peer reviewed. Cited: §13 (p. 348), whose Theorem 13.5 (p. 350) is the manuscript's form of the extraction theorem; Definition 13.6 "Comparator rule" (p. 351); §13.2.3 (p. 356) with its paragraph "Controlling the errors in repeated midpoint averages" (p. 358); §13.2.8 "Passing from flux to actual length" (p. 375), with Definition 13.15 and the paragraphs "Testing inclusions by direct decompositions" (p. 375), "Varying the two endpoints of the interval" (pp. 375–376), "Choosing the endpoints by a potential function" (p. 376) and "Comparing costs for the two lengths" (p. 377). Compared, never used.
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math at commit 25d68c0, folder lean/OAI/NumberTheory/EllipticRank/XTR: the files of DAG (1.1–4.15) and of Transport (1.1, 5.16–5.26), with Vertical.lean, BaseSpec.lean, Stack.lean, FirstSpec.lean, Bad.lean and FlagTransfer.lean for the definitions of ExtractionOfGaussianFlags; machine-written, not refereed; each section names its files and declarations.
