@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ObstructionToMixing~2",
+  "head": "f5caab52968e58c8c5ac05be9d77e6a52f81d773",
+  "pr": 9253,
+  "folder": "ObstructionToMixing",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review of an unchanged head. Sample: 0.28, 1.1, 1.2, 1.4, 1.7, 2.8, 2.11, 2.12, 3.17, 4.21, 4.22, 5.23, 5.24, 5.26, 5.27, each compared with the OAI26lib files and OAI26TSF pages at its locators; headlines recomputed (reciprocity on 1000 rational instances and at n = 2^40, fog drop on four shapes, packing, stencil constant, 1884 coder schedules, lane count from the medium axioms). 59 supplier citations opened (three length-category roadmaps read as board designs). Automatic checks: none failed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with seven sorry warnings only; one-tactic probe closes none of the seven theorems. Filed text: 27 sections, no departures. Scope: in scope by maintainers' decision 1.",
+  "text": "7453f26f4d91704e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f5caab52968e58c8c5ac05be9d77e6a52f81d773",
+   "head": "b5de37ac0f6b1ce844164b19353cb8cf02815be6",
+   "findings": 3,
+   "lines": 6,
+   "folders": [
+    "ObstructionToMixing"
+   ],
+   "corrections": true
+  }
+ }
+}
