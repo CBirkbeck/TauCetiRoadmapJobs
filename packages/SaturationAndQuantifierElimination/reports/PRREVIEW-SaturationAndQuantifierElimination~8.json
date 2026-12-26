@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SaturationAndQuantifierElimination~8",
+  "head": "776b120afa3b927b0b0db5d6cc0034548ec7dfc4",
+  "pr": 9181,
+  "folder": "SaturationAndQuantifierElimination",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 85 changed lines since 2f47a83. Folder unchanged since the previous review's head. Recomputed 3.5(i)-(iii), each route step and the three Checks (adversarial table, 12 rows); resolved 3.5's Needs (0.1, 0.4, 3.1, Mathlib RootableBy and Hyperreal) and the consumer's citations in ResolutionInPositiveCharacteristicPartII; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the three new declarations, and (iii) instantiates at Hyperreal. The seeded sample lies in untouched text and its sources are not readable. One form check (README identifiers) set aside as a false positive in untouched text.",
+  "text": "aafc357f20f17302",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "776b120afa3b927b0b0db5d6cc0034548ec7dfc4",
+   "head": "cbe9230dc52d69390801b9919c8fd8931c58cc23",
+   "findings": 1,
+   "lines": 31,
+   "folders": [
+    "SaturationAndQuantifierElimination"
+   ],
+   "corrections": true,
+   "onto": "7699a7e029a06cee3ada3e6ca42ea8d02e2d68bb"
+  }
+ }
+}
