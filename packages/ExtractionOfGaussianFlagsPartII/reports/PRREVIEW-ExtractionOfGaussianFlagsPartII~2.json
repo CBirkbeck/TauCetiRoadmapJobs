@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExtractionOfGaussianFlagsPartII~2",
+  "head": "52c3d514c71e1443e2891ac356da4ac09605bf0b",
+  "pr": 9329,
+  "folder": "ExtractionOfGaussianFlagsPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Previous finding R01 (4.14(b) testable I) repaired, with C01, C02, N01, N02. Seeded sample of 15 sections compared clause by clause with 28 files of OAI26lib (251 locator names present, no sorry/axiom/native_decide); 8 OAI26TSF locators of the sample checked at their printed pages. 50 cross-roadmap section ids resolved (ExtractionOfGaussianFlags and GlobalAndLocalRegisters at open heads, HyperfiniteLengthCategories I-IV, VI as board designs). Adversarial table recomputed for the sample and the four headlines. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning; one-tactic probe fails. Filed text: 26 sections, no departure. One small correction: the description still says ExtractionOfGaussianFlags has no pull request (#9330 is open). Scope line in the second form for 4.27 (the roadmap's own statement); a maintainer decides.",
+  "text": "1ae0da11e921c1e6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "52c3d514c71e1443e2891ac356da4ac09605bf0b",
+   "head": "52c3d514c71e1443e2891ac356da4ac09605bf0b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
