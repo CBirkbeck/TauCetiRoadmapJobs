@@ -2,7 +2,7 @@
  "roadmap": "InterpolationAtRetainedPlacesPartIV",
  "title": "Interpolation at retained places, part IV: sections and cold slots of a run",
  "parent": "InterpolationAtRetainedPlaces",
- "summary": "Supplier part of the family whose headline (InterpolationAtRetainedPlacesPartV, interpolation at all retained places) serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. For every run of a playhouse with OffBook it proves the sections theorem (dim of every axis, the width rule, radix joins, Canopy at rolls, a printing with the section page: Span) and the cold-slot theorem (the cold printing whose evaluation, branch actions and restriction are graphs of cable relations satisfies the section, cold and plus pages and the raw sale: Guard), first under PrismAPI and WAPI as the library states them and then without them; and it proves the second isomorphism theorem for zones of a length category.",
+ "summary": "Supplier part of the family whose headline (InterpolationAtRetainedPlacesPartV, interpolation at all retained places) serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. For every run of a playhouse with OffBook it proves the sections theorem (dim of every axis, the width rule, radix joins, Canopy at rolls, a printing with the section page: Span) and the cold-slot theorem (the cold printing whose evaluation, branch actions and restriction are graphs of cable relations satisfies the section, cold and plus pages and the raw sale: Guard), first under PrismAPI (the cold-slot theorem also under WAPI) as the library states them and then without them; and it proves the second isomorphism theorem for zones of a length category.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -245,9 +245,9 @@
      "id": "2.5",
      "kind": "theorem",
      "name": "Run.axis_dim",
-     "statement": "(a) Size x, Size y, m > 0, x ≤ logSize m and y + logSize m ≤ widthTape + 1/n give heard(clips(x, y), smash(here, m·1)) = heard(clips(x, y), id) and unit·res x + unit·res y ≤ dim(axis(x) ⊔ slide(m)(axis(y))). (b) Size x gives dim axis(x) = unit·res x.",
+     "statement": "(a) Size x, Size y, m > 0, x ≤ logSize m and y + logSize m ≤ widthTape + 1/n give heard(clips(x, y), smash(here, m·1)) = heard(clips(x, y), id) and unit·res x + unit·res y ≤ dim(axis(x) ⊔ slide(m)(axis(y))). (b) Size x gives dim axis(x) = unit·res x. (c) For every run with OffBook: 6·master + 2 ≤ widthTape; in particular 2·master ≤ widthTape and 2·master + 1 ≤ widthTape.",
      "hypotheses": [
-      "z a run (InterpolationAtRetainedPlacesPartIII 5.21) with PrismAPI and OffBook"
+      "z a run (InterpolationAtRetainedPlacesPartIII 5.21) with PrismAPI and OffBook; OffBook only in (c)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -256,6 +256,7 @@
      "prerequisites": [
       "target:1.3",
       "target:2.4",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
       "roadmap:InterpolationAtRetainedPlacesPartII §1.9",
       "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
       "roadmap:InterpolationAtRetainedPlacesPartII §5.33",
@@ -263,6 +264,8 @@
       "roadmap:InterpolationAtRetainedPlacesPartIII §5.24",
       "roadmap:RestrictionSpacesOfStationsPartII §1.2",
       "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
       "roadmap:HyperfiniteLengthCategoriesPartIII §2.7"
      ],
      "api": [],
@@ -648,6 +651,7 @@
       "where": "Bl/Dyestuff.lean: Swab, dye, belt, belt_one, belt_add, belt_mul, wash, soaked, Dye, paint, tint, tint_one, tint_add, tint_mul, dye_soaked; Bl/Amplifier.lean: loud, loud_fits, Tight, tight_mono, Short, Mild, mild, short_spool, tight_diff, paint_match, dye_track; Bl/Echo.lean: Note, read, read_spec, echo, echo_zero, echo_mono, echo_tint_mono, echo_spec, echo_diff, echo_track"
      },
      "prerequisites": [
+      "target:2.5",
       "target:3.13",
       "target:4.15",
       "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
@@ -1042,13 +1046,13 @@
      "id": "5.28",
      "kind": "theorem",
      "name": "Run.span_guard_of_offBook",
-     "statement": "(a) Every run z with OffBook has Bound for its sheets and Span(z). (b) Every run z with OffBook has Guard(z). (c) Every run z with OffBook has a printing q of its sheets with Colored(q), namely jazz(p) for the printing p of Span(z). The filed 2.11 and 5.26 are the forms of (a), (b) under PrismAPI and WAPI.",
+     "statement": "(a) Every run z with OffBook has Bound for its sheets and Span(z). (b) Every run z with OffBook has Guard(z). (c) Every run z with OffBook has a printing q of its sheets with Colored(q), namely jazz(p) for the printing p of Span(z). 2.11 and 5.26 are the forms of (a), (b) under PrismAPI, and for 5.26 also WAPI.",
      "hypotheses": [
       "z a run with OffBook"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "Sec/Sections.lean: span; Bl/Guard.lean: blues (the forms under PrismAPI and WAPI); the composition written here"
+      "where": "Sec/Sections.lean: span (the form under PrismAPI); Bl/Guard.lean: blues (the form under PrismAPI and WAPI); the composition written here"
      },
      "prerequisites": [
       "target:2.11",
@@ -1078,11 +1082,13 @@
    "roadmap": "HyperfiniteLengthCategoriesPartII",
    "sections": [
     "§1.1",
+    "§1.2",
     "§2.6",
     "§2.7",
-    "§4.12"
+    "§4.12",
+    "§5.14"
    ],
-   "what": "orders of magnitude; R_G, val, res; G-small types; residue sums"
+   "what": "orders of magnitude; scales and moderate elements; R_G, val, res; G-small types; residue sums; the sequences Q_i"
   },
   {
    "roadmap": "HyperfiniteLengthCategoriesPartIII",
