@@ -27,7 +27,7 @@ division ring `K` in which `2 ≠ 0`, and the subgroups of a finite abelian grou
   right of the first inclusion are the lines of the diagonal points of the quadrangle; by 1.3
   they are not collinear, so their sum is `V` and contains `X`.
 
-*Needs:* Mathlib `AddSubgroup`, `AddSubgroup.mem_sup`.
+*Needs:* Mathlib `AddSubgroup`, `AddSubgroup.mem_sup`; 1.3 (for the Checks only).
 
 *Route.* If `x ∈ X` and `x = a + b + d` with `a ∈ A`, `b ∈ B`, `d ∈ D`, the elements
 `x − a = b + d`, `x − b = d + a` and `x − d = a + b` lie in the three meets on the right of the

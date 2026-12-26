@@ -32,9 +32,8 @@ The headline theorems of the roadmap are these.
   bits that satisfies the xor bound and the independence condition vanishes at the form
   `e₁ ⊕ e₂ ⊕ e₃` and the threshold `8/10`. Stated below as `stop_of_fano`.
 * *The lattice form of Fano's theorem* (README 4.11): its general form, for lattices of subgroups
-  of an abelian group closed under halving, is the section ProjectiveConfigurationTheorems §1.4
-  that this roadmap adds to that roadmap, whose companion file carries its signature; it is not
-  restated here.
+  of an abelian group closed under halving, is ProjectiveConfigurationTheorems §1.4, whose
+  companion file carries its signature; it is not restated here.
 
 Not statable at the pins: 5.19(b) and 6.20, and with them every statement of Layers 1–6 of the
 README (the cases 4.12(a) and 4.13(b) of 0.21 and 0.22 included). Their carriers are those of the
@@ -64,7 +63,8 @@ surjective lattice homomorphism `q : L → Q` such that `q a ≤ q b` exactly wh
 `q a = q b` exactly when `val (a ⊔ b) - val (a ⊓ b) ∈ N`, and `q a < q b` forces
 `val b - val a` to be positive and outside `N`: the map `q a ↦ val a + N` into `Λ ⧸ N` is
 strictly increasing. For `Λ = ℝ` and `N = ⊥` this is the quotient of
-ContinuousRankLatticesAndFiltrationsPartIII §3.3(a)–(b). -/
+ContinuousRankLatticesAndFiltrationsPartIII §3.3(a)–(c), without its clauses on the metric and on
+completeness. -/
 theorem exists_valuationQuotient {L : Type u} {Λ : Type v} [Lattice L] [AddCommGroup Λ]
     [LinearOrder Λ] [IsOrderedAddMonoid Λ] (val : L → Λ)
     (hV1 : ∀ a b : L, val (a ⊔ b) + val (a ⊓ b) = val a + val b) (hV2 : Monotone val)

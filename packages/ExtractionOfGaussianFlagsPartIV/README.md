@@ -9,7 +9,7 @@ It works at a scale G, in a length category at G with residue field R_G, and its
 - *The lattice form of Fano's theorem, read through a quotient.* For an object V on which id + id is injective, the lattice of subobjects satisfies the Fano inequality and its dual; so does the modular quotient of the arrays of cuts of a family of flags by negligible mean leakage, which is the quotient of a lattice by an isotone valuation with values in an ordered abelian group modulo a convex subgroup.
 - *A stop lemma.* Let L be a modular lattice with ⊥ satisfying the Fano inequality for all quadruples, and Φ(w, t) ∈ L, for maps w : Bool³ → Bool and t in a linearly ordered field, antitone in t. If Φ(x ⊕ y, t) ≤ Φ(x, s) ⊔ Φ(y, s) whenever (x, y, z) is injective on Bool³, s ≥ 1/10 and t ≥ 2s + 1/20, and Φ(x, 1/10) ⊓ (Φ(y, 1/10) ⊔ Φ(z, 1/10)) = ⊥ for every such (x, y, z), then Φ(a ⊕ b ⊕ c, 8/10) = ⊥, a, b, c being the coordinates.
 
-HyperfiniteLengthCategories and its Parts II, III, IV and VI supply the framework, from internal types and legality to flags, sectors and shifted bins. ExtractionOfGaussianFlagsPartIII supplies the raw cube theorem; ExtractionOfGaussianFlags supplies stacks, equipment, located cubes and the fields; ExtractionOfGaussianFlagsPartII supplies gossip, Writes and Carries. ProjectiveConfigurationTheorems receives the lattice form of Fano's theorem, of which the Fano inequality for subobjects is a case, and the quotient of a lattice by a valuation extends the real case that ContinuousRankLatticesAndFiltrationsPartIII treats.
+HyperfiniteLengthCategories and its Parts II, III, IV and VI supply the framework, from internal types and legality to flags, sectors and shifted bins. ExtractionOfGaussianFlagsPartIII supplies the raw cube theorem; ExtractionOfGaussianFlags supplies stacks, equipment, located cubes and the fields; ExtractionOfGaussianFlagsPartII supplies gossip, Writes and Carries. ProjectiveConfigurationTheorems states the lattice form of Fano's theorem, of which the Fano inequality for subobjects is a case, and the quotient of a lattice by a valuation extends the real case that ContinuousRankLatticesAndFiltrationsPartIII treats.
 
 ## How to read the build
 
@@ -31,7 +31,7 @@ Below, Layer 0 states two general facts that need no hyperfinite framework: the 
 
   "The addition written in §12", as the family cites the quotient of cut arrays, is 0.21, of which 4.12(a) is a case.
 - **The other parts.** The suppliers of the family are cited in the same form: a citation L.k(x) means the section their short reference numbers k, with its clause, L being the layer that holds it. The sections cited here lie as follows. For HyperfiniteLengthCategories, Layer 1 holds §§1–3, Layer 2 §§4–5, Layer 3 §§6–8 and Layer 4 §§9–13; for HyperfiniteLengthCategoriesPartII, Layer 1 holds §§1, 2 and 4, Layer 2 §§5–7, Layer 3 §§8–9, Layer 4 §§10–13 and Layer 5 §14; for HyperfiniteLengthCategoriesPartIII, Layer 2 holds §§4–8, Layer 3 §§9–14 and Layer 4 §§15–17, and its section 0.21 of Layer 0 is the reading in an ordered abelian group of the relative-rank laws of ContinuousRankLatticesAndFiltrationsPartIII; for HyperfiniteLengthCategoriesPartIV, Layer 1 holds §§1–4, Layer 2 §§5–7 and Layer 3 §§8–11; for HyperfiniteLengthCategoriesPartVI, Layer 2 holds §§5–7, Layer 3 §§8–10 and Layer 4 §§11–16; for SamplingFromExpandingNets, Layer 1 holds §§1–7; for ExtractionOfGaussianFlags, Layer 1 holds §§1–2, Layer 2 §§3–9 and Layer 3 §§10–14; for ExtractionOfGaussianFlagsPartII, Layer 1 holds §§1–2, Layer 2 §§3–8, Layer 3 §§9–11, Layer 4 §§12–15 and Layer 5 §§16–26; for ExtractionOfGaussianFlagsPartIII, Layer 1 holds §§1–8 and Layer 2 §§9–17. So the raw cube theorem, §17(c) of the third part, is ExtractionOfGaussianFlagsPartIII §2.17(c), and the statements of the halves, §7 of the first part, are ExtractionOfGaussianFlags §2.7.
-- **Standing data.** G is a scale with residue field R_G, val : R_G → ℝˢ and res : ℝˢ → R_G (HyperfiniteLengthCategoriesPartII §2.6); C is a length category at G and O, V, W are objects of C. Families of flags, of subobjects and of sectors are legal, and averages avg are residue averages over testable nonempty types (HyperfiniteLengthCategoriesPartII §4.12(d)), unless said. For subobjects U, W of V, lk(U, W) = dim U − dim(U ⊓ W) is the leakage of HyperfiniteLengthCategoriesPartIII §2.7, which that roadmap writes D; the letter D is kept for the mean square of ExtractionOfGaussianFlagsPartIII.
+- **Standing data.** G is a scale with residue field R_G, val : R_G → ℝˢ and res : ℝˢ → R_G (HyperfiniteLengthCategoriesPartII §2.6); C is a length category at G (HyperfiniteLengthCategoriesPartIII §2.4) and O, V, W are objects of C. Families of flags, of subobjects and of sectors are legal, and averages avg are residue averages over testable nonempty types (HyperfiniteLengthCategoriesPartII §4.12(d)), unless said. For subobjects U, W of V, lk(U, W) = dim U − dim(U ⊓ W) is the leakage of subobjects of HyperfiniteLengthCategoriesPartIII §3.9(c), equal to that of their zones (its §2.7), which that roadmap writes D; the letter D is kept for the mean square of ExtractionOfGaussianFlagsPartIII.
 - **Mean squares.** For families x, y, z, w of flags of V over a testable nonempty type: D(x, y) = avg_i d(x_i, y_i)²; the energy of a permutation h of the index type is E_x(h) = D(x, x∘h); Γ(x, y, z, w) = avg_i quadGap(x_i, y_i, z_i, w_i) ≥ 0. These and the inequalities D(x, z) ≤ 2D(x, y) + 2D(y, z) and, for t > 0, |D(x, y) − D(z, w)| ≤ (D(x, y) + D(z, w))/t + t(D(x, z) + D(y, w)) are those of ExtractionOfGaussianFlagsPartIII (its Conventions and §2.10). For averaged excess, ex(X, Y, r) = avg_i excess(X_i, Y_i, r).
 - **Smallness against a reference.** For m > 0 in R_G and a scale T, x ∈ R_G is *T-small against m* if val(x/m) is T-tiny, and *T-mild against m* if val(x/m) is T-moderate. The library allows m = 0, with x/0 = 0, so that every x is then small; the statements here keep m > 0 where it is a hypothesis.
 - **Sizes.** The constants are those of HyperfiniteLengthCategoriesPartII §5.14 (Q_i, QS_i = of(Q_i), Slack_i, SlackS_i, idx) and of the Conventions of ExtractionOfGaussianFlags and ExtractionOfGaussianFlagsPartIII:
@@ -48,7 +48,7 @@ Below, Layer 0 states two general facts that need no hyperfinite framework: the 
   Row is the row type of ExtractionOfGaussianFlagsPartIII §1.1, with |Row|ₕ = 2^60·cols^15. Three facts are used throughout, with the clause of HyperfiniteLengthCategoriesPartII §5.14 behind each.
   - (S1) For standard i < j, Q_j exceeds every standard power of Q_i, and v(QS_i) is equivalent to Q_i (§5.14(b)–(c) there). Hence pebble < locPrice < locTier < beach < wave < water < ledgerD; a QS_j-tiny element is QS_i-tiny, a QS_i-moderate one is QS_j-moderate, and 1/Q_j is QS_i-tiny.
   - (S2) Q_509999999^n < Slack_i ≤ Slack_0 = Q_510000000, and Slack_j^n < Slack_i for i < j, n standard (§5.14(d) there). Hence β and Slack_700000001 are ledgerD-moderate and exceed every water-moderate quantity, and Slack_700000001·q ≤ β for every locTier-moderate q.
-  - (S3) A type small at locTier is small at SlackS_700000000, hence at G whenever ledgerD ≤ G, and its masks have locTier-moderate cardinality.
+  - (S3) A type small at locTier (HyperfiniteLengthCategoriesPartII §2.7(d): an internally finite type I with |I|ₕ locTier-moderate) is small at SlackS_700000000, hence at G whenever ledgerD ≤ G, and its masks have locTier-moderate cardinality.
 - **Notation.** One symbol names one object here. Where the collection's library uses one word for several objects, this roadmap writes:
 
   | Library | Here |
@@ -325,7 +325,7 @@ Route.
 
 Comparison: OAI26TSF §13.2.5, paragraph "Finding a scale with positive mass away from zero" (pp. 361–362), rescales scores by 1/a and masses by 1/m after merging r columns into a unit; the library groups the |S|ₕ columns of a sheet into one label and multiplies scores by κ.
 
-*Needs:* 2.2; 2.4; 2.5; 2.6; the sections of ExtractionOfGaussianFlags and ExtractionOfGaussianFlagsPartIII that the Dependencies of this layer list for this section.
+*Needs:* 2.2; 2.4; 2.5; 2.6; the sections of HyperfiniteLengthCategoriesPartII, ExtractionOfGaussianFlags, ExtractionOfGaussianFlagsPartII and ExtractionOfGaussianFlagsPartIII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Reef/Bundle.lean (furnish, bundle).
 
@@ -341,7 +341,7 @@ A cube within [0, 1] whose flags are constants on an object of dimension 1, wher
 
 ### Dependencies
 
-2.2 uses HyperfiniteLengthCategories §§3.6, 3.8 and 4.9; HyperfiniteLengthCategoriesPartII §§1.1, 1.2, 2.6, 4.12 and 5.14; HyperfiniteLengthCategoriesPartIV §§1.2 and 3.9; HyperfiniteLengthCategoriesPartVI §§2.5, 2.7, 3.10 and 4.13; ExtractionOfGaussianFlagsPartIII §§1.1 and 2.9; ExtractionOfGaussianFlags §2.7. 2.3 uses HyperfiniteLengthCategories §2.5 and HyperfiniteLengthCategoriesPartII §5.14. 2.4 uses 2.2, 2.3, HyperfiniteLengthCategoriesPartII §§1.1, 3.8, 4.12 and 5.14; ExtractionOfGaussianFlagsPartIII §§1.1, 2.11 and 2.17; ExtractionOfGaussianFlagsPartII §4.15; ExtractionOfGaussianFlags §§2.4 and 2.5. 2.5 uses 2.2–2.4, HyperfiniteLengthCategoriesPartII §1.1; HyperfiniteLengthCategoriesPartIV §1.4; HyperfiniteLengthCategoriesPartVI §§2.7, 3.10 and 4.13; ExtractionOfGaussianFlagsPartIII §§1.4, 2.15 and 2.17. 2.6 uses HyperfiniteLengthCategories §§2.5 and 3.6; HyperfiniteLengthCategoriesPartII §4.12; HyperfiniteLengthCategoriesPartVI §4.13; SamplingFromExpandingNets §1.2; ExtractionOfGaussianFlagsPartIII §2.17; Mathlib. 2.7 uses 2.2 and 2.4–2.6, ExtractionOfGaussianFlagsPartIII §§1.1, 1.8, 2.11 and 2.17; ExtractionOfGaussianFlags §2.4.
+2.2 uses HyperfiniteLengthCategories §§3.6, 3.8 and 4.9; HyperfiniteLengthCategoriesPartII §§1.1, 1.2, 2.6, 2.7, 4.12 and 5.14; HyperfiniteLengthCategoriesPartIV §§1.2 and 3.9; HyperfiniteLengthCategoriesPartVI §§2.5, 2.7, 3.10 and 4.13; ExtractionOfGaussianFlagsPartIII §§1.1 and 2.9; ExtractionOfGaussianFlags §2.7. 2.3 uses HyperfiniteLengthCategories §2.5 and HyperfiniteLengthCategoriesPartII §5.14. 2.4 uses 2.2, 2.3, HyperfiniteLengthCategoriesPartII §§1.1, 3.8, 4.12 and 5.14; ExtractionOfGaussianFlagsPartIII §§1.1, 2.11 and 2.17; ExtractionOfGaussianFlagsPartII §4.15; ExtractionOfGaussianFlags §§2.4 and 2.5. 2.5 uses 2.2–2.4, HyperfiniteLengthCategoriesPartII §1.1; HyperfiniteLengthCategoriesPartIV §1.4; HyperfiniteLengthCategoriesPartVI §§2.7, 3.10 and 4.13; ExtractionOfGaussianFlagsPartIII §§1.4, 2.15 and 2.17. 2.6 uses HyperfiniteLengthCategories §§2.5 and 3.6; HyperfiniteLengthCategoriesPartII §4.12; HyperfiniteLengthCategoriesPartVI §4.13; SamplingFromExpandingNets §1.2; ExtractionOfGaussianFlagsPartIII §2.17; Mathlib. 2.7 uses 2.2 and 2.4–2.6, HyperfiniteLengthCategoriesPartII §2.7; ExtractionOfGaussianFlagsPartIII §§1.1, 1.8, 2.11 and 2.17; ExtractionOfGaussianFlagsPartII §4.15; ExtractionOfGaussianFlags §§2.4 and 2.5.
 
 ## Layer 3: Grounding the flag of the empty mask
 
@@ -382,7 +382,7 @@ Route.
 - (b) HyperfiniteLengthCategoriesPartIII §4.17 for the dimension, with HyperfiniteLengthCategoriesPartVI §4.15(a) for each shift and the sum over shifts equal to res(k)·avg_p; HyperfiniteLengthCategoriesPartVI §§4.11 and 4.13(d) with the invariance of excess and d under a common shift; at r = 0 with HyperfiniteLengthCategoriesPartVI §4.15(c); HyperfiniteLengthCategoriesPartVI §4.16(a), shifted by −center(i).
 - (c) Shifts × rows is small at ledgerD and at G, so ExtractionOfGaussianFlags §2.4(b) applies; HyperfiniteLengthCategoriesPartVI §4.15(b) for excess; b = a + |a_g| + n·h, as center(i) ∈ [a_g, a_g + nh].
 
-*Needs:* 1.1; 2.2; the sections of HyperfiniteLengthCategoriesPartIII, HyperfiniteLengthCategoriesPartIV, HyperfiniteLengthCategoriesPartVI and ExtractionOfGaussianFlags that the Dependencies of this layer list for this section.
+*Needs:* 1.1; 2.2; 3.8; the sections of HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII, HyperfiniteLengthCategoriesPartIV, HyperfiniteLengthCategoriesPartVI and ExtractionOfGaussianFlags that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Reef/Float.lean and Reef/Center.lean (Nest, sewBox, prints, nest_dim, nest_ex, nest_d, nest_pivot, Weir.stack, Weir.float).
 
@@ -401,7 +401,7 @@ Route. Let b be the bound of Surf and n ∈ ℕˢ with 2b/grain ≤ n ≤ 2b/gra
 
 Comparison: OAI26TSF §13.2.5, paragraph "Grading by the scores at one vertex" (pp. 362–363), grades by the empty reading on equal bins with a uniform offset on a number of equally spaced points fixed by a parameter of the manuscript, and bounds the loss by a midpoint concavity gap; the library uses k = ⌈c₁⌉ shifts and the bill of 1.1.
 
-*Needs:* 2.2; 3.8; 3.9.
+*Needs:* 2.2; 3.8; 3.9; the sections of ExtractionOfGaussianFlags that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Reef/Drop.lean (drop).
 
@@ -417,7 +417,7 @@ A board whose empty mask reads const_c for a G-moderate c: the bins of 3.10 then
 
 ### Dependencies
 
-3.8 uses 1.1, 2.2, HyperfiniteLengthCategoriesPartII §§1.2, 2.6 and 5.14; HyperfiniteLengthCategoriesPartIV §§2.7 and 3.11; HyperfiniteLengthCategoriesPartVI §4.13. 3.9 uses 1.1, 2.2, HyperfiniteLengthCategoriesPartIII §4.17; HyperfiniteLengthCategoriesPartIV §1.4; HyperfiniteLengthCategoriesPartVI §§4.11, 4.13, 4.15 and 4.16; ExtractionOfGaussianFlags §2.4. 3.10 uses 2.2, 3.8 and 3.9.
+3.8 uses 1.1, 2.2, HyperfiniteLengthCategoriesPartII §§1.2, 2.6, 2.7 and 5.14; HyperfiniteLengthCategoriesPartIV §§2.7 and 3.11; HyperfiniteLengthCategoriesPartVI §§4.13 and 4.16. 3.9 uses 1.1, 2.2, 3.8, HyperfiniteLengthCategoriesPartII §2.7; HyperfiniteLengthCategoriesPartIII §4.17; HyperfiniteLengthCategoriesPartIV §1.4; HyperfiniteLengthCategoriesPartVI §§4.11, 4.13, 4.15 and 4.16; ExtractionOfGaussianFlags §2.4. 3.10 uses 2.2, 3.8, 3.9 and ExtractionOfGaussianFlags §2.4.
 
 ## Layer 4: Injective doubling, Fano inequalities and the pivot theorem
 
@@ -518,7 +518,7 @@ Route.
 
 Comparison: OAI26TSF §13.2.5, paragraph "Overlap forced by the Fano plane" (pp. 364–365), takes threshold cuts at some θ ∈ (0.3, 0.7) without atoms, passes to a Serre quotient by objects of infinitesimal length, and contradicts the invertibility of 2 through the map (x, y, z) ↦ x + y − z; the library keeps cut arrays up to pebble-small leakage, adds three columns and braid to the menu (5.19), and applies the stop lemma at 1/10, 3/10 and 8/10.
 
-*Needs:* 2.2; 4.12; 4.13; the sections of HyperfiniteLengthCategoriesPartIV and HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
+*Needs:* 2.2; 4.11; 4.12; 4.13; the sections of HyperfiniteLengthCategoriesPartIV and HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Reef/Span.lean (Silent, traceCut, addGap, link, below, over, braided) and Reef/Chime.lean (note, tone, hush, loud_bound, impossible, ring_pivot).
 
@@ -535,7 +535,7 @@ The subobject lattice of an object on which id + id is injective, as in a length
 
 ### Dependencies
 
-4.11 uses HyperfiniteLengthCategoriesPartIII §§3.9, 3.13, 3.14 and 4.15; ExtractionOfGaussianFlags §2.4; ProjectiveConfigurationTheorems §1.4. 4.12 uses 0.21, 4.11, HyperfiniteLengthCategoriesPartII §§1.2, 2.6 and 4.12; HyperfiniteLengthCategoriesPartIII §§2.8, 3.9 and 3.14; HyperfiniteLengthCategoriesPartIV §§1.2, 1.4 and 3.9; Mathlib. 4.13 uses 0.22, HyperfiniteLengthCategories §§2.5 and 3.7; HyperfiniteLengthCategoriesPartVI §4.13. 4.14 uses 2.2, 4.12, 4.13, HyperfiniteLengthCategoriesPartIV §1.4 and HyperfiniteLengthCategoriesPartVI §4.13.
+4.11 uses HyperfiniteLengthCategoriesPartIII §§3.9, 3.13, 3.14 and 4.15; ExtractionOfGaussianFlags §2.4; ProjectiveConfigurationTheorems §1.4. 4.12 uses 0.21, 4.11, HyperfiniteLengthCategoriesPartII §§1.2, 2.6 and 4.12; HyperfiniteLengthCategoriesPartIII §§2.8, 3.9 and 3.14; HyperfiniteLengthCategoriesPartIV §§1.2, 1.4 and 3.9; Mathlib. 4.13 uses 0.22, HyperfiniteLengthCategories §§2.5 and 3.7; HyperfiniteLengthCategoriesPartVI §4.13. 4.14 uses 2.2, 4.11, 4.12, 4.13, HyperfiniteLengthCategoriesPartIV §1.4 and HyperfiniteLengthCategoriesPartVI §4.13.
 
 ## Layer 5: From a pivot column to a located cube
 
@@ -553,7 +553,7 @@ Route.
 - (b) (y, x) ↦ (splice(s, y, x), splice(s, x, y)) is an involution of pairs of tapes (transferred, HyperfiniteLengthCategories §2.5), so the average of F(y, x) = F(splice(s, y, x), splice(s, y, x)) over pairs is the average of x ↦ F(x, x); the readings by the clause of Surf on masks.
 - (c) HyperfiniteLengthCategoriesPartVI §4.15(b)–(c) (the losses are ≥ 0 and quadGap ≥ 0 on each slice), averaged over shifts; HyperfiniteLengthCategoriesPartVI §4.14(a).
 
-*Needs:* 1.1; 2.2; the sections of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartIV and HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.1; 2.2; 4.12; the sections of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartIV and HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Reef/Side.lean (Pick, hit_le, detect, signal, mass_low, mass_high, near), Reef/Splice.lean and Reef/Roll.lean (Tight, row_tight, row_bill, wt, tick, rock, Away, Roll).
 
@@ -579,7 +579,7 @@ Route.
 
 Comparison: OAI26TSF §13.2.5, paragraph "Retaining a positive second moment on the interval" (p. 365), grades at a uniform threshold of the pivot score in [c/3, 2c/3] or [−2c/3, −c/3]; the library takes one cut in [1/10000, 2/10000] or [−2/10000, −1/10000] over k shifts and keeps the family of sectors.
 
-*Needs:* 2.2; 3.8; 4.12; 5.15.
+*Needs:* 2.2; 3.8; 4.12; 5.15; the sections of HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Reef/Pivot.lean (rotor, rotor_bound, rotor_tick, rotor_mass, pivot).
 
@@ -594,7 +594,7 @@ Route.
 - (a) wt ≤ dim V; the seen flags stay within [−b, b], so their D is at most (2·res b)²·dim obj(t); rock is a signed sum of six such terms. ExtractionOfGaussianFlagsPartIII §2.16(a) with g = ledgerD, I = (masks)⁶ (a type with air, ExtractionOfGaussianFlagsPartIII §1.1(a)), P uniform on J, F(S₁, …, S₆; j) = wt(t_j) if S₁ = ∅, else tick(X, i, t_j) if S₂ = ∅, else rock(X, S₃, …, S₆, t_j), and η = m/res v(ledgerD); v_k = t_(x_k). η/m is beach-tiny and pebble-tiny (S1).
 - (b) W = Π_k obj(v_k), F(x) = pi_k see_(v_k) x, Y = F∘X, p = res|K|ₕ and n = p·m. dim W = p·avg wt (HyperfiniteLengthCategoriesPartIII §4.17); Float(F, p) by tightness and HyperfiniteLengthCategoriesPartVI §4.13(d); W is a stack of O by ExtractionOfGaussianFlags §2.4(b); Surf by 3.9(a), as beach ≤ wave; Ground, as see and pi keep "within [−grain, grain]" (HyperfiniteLengthCategoriesPartVI §§4.11 and 4.14(b)); D(Y({i}), Y(∅)) = p·avg tick and Γ(Y(a), Y(b), Y(c), Y(d)) = p·avg rock (HyperfiniteLengthCategoriesPartVI §§4.11 and 4.13(c)).
 
-*Needs:* 2.2; 3.9; 5.15; the sections of HyperfiniteLengthCategoriesPartIII, HyperfiniteLengthCategoriesPartVI, ExtractionOfGaussianFlags and ExtractionOfGaussianFlagsPartIII that the Dependencies of this layer list for this section.
+*Needs:* 2.2; 3.9; 5.15; the sections of HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII, HyperfiniteLengthCategoriesPartVI, ExtractionOfGaussianFlags and ExtractionOfGaussianFlagsPartIII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Reef/Cool.lean (observer_mod, Roll.cool) and Reef/Dock.lean (Dock, Roll.dock).
 
@@ -619,7 +619,7 @@ Route.
 
 Comparison: OAI26TSF Definition 13.13 "Sector" (p. 365) calls each retained interval, with its parameters and its weight in the average, a sector, and then normalises the total mass to one; the library samples the family of sectors (5.17(a)), stacks the sample into one product (5.17(b)), sets the empty reading to 0 and normalises by dim V.
 
-*Needs:* 2.2; 2.6; 5.15; 5.17; the sections of ExtractionOfGaussianFlags and ExtractionOfGaussianFlagsPartIII that the Dependencies of this layer list for this section.
+*Needs:* 2.2; 2.6; 5.15; 5.17; the sections of HyperfiniteLengthCategoriesPartII, ExtractionOfGaussianFlags and ExtractionOfGaussianFlagsPartIII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Reef/Reset.lean (reset, growth_old, error, change_base, smooth, growth, tail, gate, perm, active) and Reef/Locate.lean.
 
@@ -639,7 +639,7 @@ Route.
 - (a) Standard data, transferred (HyperfiniteLengthCategories §2.5).
 - (b) (a); the bundle theorem (2.7(b)) for the menu f; grounding (3.10); Two on the grounded stack, from the injectivity of id + id that having no port includes (ExtractionOfGaussianFlags §2.5(c)) and 4.11(a); the pivot theorem (4.14(c)) gives i ∉ s ⊆ duo with |s|ₕ ≤ 2; 5.16(c), 5.17(a) and 5.17(b) give a dock on a stack W of V; 5.18(c) gives the located cube, with rows Reed and |Reed|ₕ ≤ rowCap (2.2(d)).
 
-*Needs:* 2.2; 2.6; 2.7; 3.10; 4.11; 4.14; 5.16; 5.17; 5.18; the sections of HyperfiniteLengthCategories, ExtractionOfGaussianFlags and ExtractionOfGaussianFlagsPartII that the Dependencies of this layer list for this section.
+*Needs:* 2.2; 2.6; 2.7; 3.10; 4.11; 4.13; 4.14; 5.16; 5.17; 5.18; the sections of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII, ExtractionOfGaussianFlags and ExtractionOfGaussianFlagsPartII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Reef/Produce.lean (augment, produces).
 
@@ -651,11 +651,11 @@ Locators: OAI26lib Reef/Produce.lean (augment, produces).
 
 ### Examples
 
-A located cube whose flags are constants on an object of dimension 1: X(S, x) = const_(c(S)) with c(∅) = 0 and c({i}) ≠ 0 for every i, where the gate, perm and flatness clauses reduce to identities among the numbers c(S).
+A located cube whose flags are constants on an object of dimension 1, on a type U with |U|ₕ locPrice-moderate: X(S, x) = const_(λ·|S|ₕ) for a standard real λ ≠ 0. The gate and perm clauses hold with value 0, X(S, x) depending on |S|ₕ alone; flatness holds with value 0, since the quadrilateral gap of four constants x, y, z, w is (x − y + z − w)² and |a|ₕ − |b|ₕ + |c|ₕ − |e|ₕ = 0 whenever Rect(a, b, c, e); the signal is λ², not locPrice-tiny; and the tails vanish, as |λ|·|S|ₕ < Q_102 ≤ Q_(i+2) for 100 ≤ i by (S1). The growth clause at S = U asks λ⁴·|U|ₕ⁴ ≼_v(locPrice) (|U|ₕ + 1)³, which holds exactly when |U|ₕ is locPrice-moderate: on a larger U this family is not a located cube.
 
 ### Dependencies
 
-5.15 uses 1.1, 2.2, HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartIV §3.9; HyperfiniteLengthCategoriesPartVI §§4.13, 4.14, 4.15 and 4.16. 5.16 uses 2.2, 3.8, 4.12 and 5.15. 5.17 uses 2.2, 3.9, 5.15, ExtractionOfGaussianFlagsPartIII §§1.1 and 2.16; HyperfiniteLengthCategoriesPartIII §4.17; HyperfiniteLengthCategoriesPartVI §§4.11, 4.13 and 4.14; ExtractionOfGaussianFlags §2.4. 5.18 uses 2.2, 2.6, 5.15, 5.17, ExtractionOfGaussianFlagsPartIII §2.10; ExtractionOfGaussianFlags §2.7. 5.19 uses 2.2, 2.6, 2.7, 3.10, 4.11, 4.14, 5.16–5.18, HyperfiniteLengthCategories §2.5; ExtractionOfGaussianFlags §§2.5 and 2.7; ExtractionOfGaussianFlagsPartII §4.15.
+5.15 uses 1.1, 2.2, 4.12, HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartIV §3.9; HyperfiniteLengthCategoriesPartVI §§4.13, 4.14, 4.15 and 4.16. 5.16 uses 2.2, 3.8, 4.12, 5.15 and HyperfiniteLengthCategoriesPartVI §4.16. 5.17 uses 2.2, 3.9, 5.15, HyperfiniteLengthCategoriesPartII §2.7; ExtractionOfGaussianFlagsPartIII §§1.1 and 2.16; HyperfiniteLengthCategoriesPartIII §4.17; HyperfiniteLengthCategoriesPartVI §§4.11, 4.13 and 4.14; ExtractionOfGaussianFlags §2.4. 5.18 uses 2.2, 2.6, 5.15, 5.17, HyperfiniteLengthCategoriesPartII §2.7; ExtractionOfGaussianFlagsPartIII §2.10; ExtractionOfGaussianFlags §2.7. 5.19 uses 2.2, 2.6, 2.7, 3.10, 4.11, 4.13, 4.14, 5.16–5.18, HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategoriesPartII §2.7; ExtractionOfGaussianFlags §§2.5 and 2.7; ExtractionOfGaussianFlagsPartII §4.15.
 
 ## Layer 6: The first half of the extraction theorem
 
@@ -704,7 +704,7 @@ Stated by other roadmaps and not restated here:
 - gossip, Writes and Carries: ExtractionOfGaussianFlagsPartII §§3.11, 4.15 and 5.26;
 - cubes, raw cubes and the raw cube theorem, masks, files, the deck, ren, the mean-square inequalities, moving blocks and freezing a sample on a stack: ExtractionOfGaussianFlagsPartIII §§1.1, 1.4, 1.8, 2.9–2.11 and 2.15–2.17;
 - the second half and the composition into the extraction theorem: ExtractionOfGaussianFlagsPartVI;
-- internal types, transfer, testable types and legality: HyperfiniteLengthCategories; scales, R_G, residue averages and sums, maxima and the constants Q_i, QS_i, Slack_i: HyperfiniteLengthCategoriesPartII; length categories, subobjects, dim, leakage, maps, quotients and hyperfinite products: HyperfiniteLengthCategoriesPartIII; flags, their operations, lifts, joint frames, moments and pairings: HyperfiniteLengthCategoriesPartIV; d, tail, excess, midpoints, quadGap, Rect, packets, tapes and menus, sectors and fat, slicings and their loss, and bins: HyperfiniteLengthCategoriesPartVI;
+- internal types, transfer, testable types and legality: HyperfiniteLengthCategories; scales, R_G, small types, residue averages and sums, maxima and the constants Q_i, QS_i, Slack_i: HyperfiniteLengthCategoriesPartII; length categories, subobjects, dim, leakage, maps, quotients and hyperfinite products: HyperfiniteLengthCategoriesPartIII; flags, their operations, lifts, joint frames, moments and pairings: HyperfiniteLengthCategoriesPartIV; d, tail, excess, midpoints, quadGap, Rect, packets, tapes and menus, sectors and fat, slicings and their loss, and bins: HyperfiniteLengthCategoriesPartVI;
 - balanced maps: SamplingFromExpandingNets §1.2;
 - the real case of 0.21 and the relative-rank laws it reads in an ordered group: ContinuousRankLatticesAndFiltrationsPartIII §§2.1, 3.1–3.3 and HyperfiniteLengthCategoriesPartIII §0.21.
 
@@ -732,11 +732,11 @@ Compared, not stated: the manuscript's weak norm (2.4), its grouping of columns 
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartII
 
-§1.1 (≼_g and ≺_g), §1.2 (scales, their order, G-moderate and G-tiny elements, with §1.2(d)), §2.6 (R_G, val and res, with §2.6(a)–(b)), §3.8 (maxima of legal families, §3.8(e)), §4.12 (residue sums and averages, §4.12(d)), §5.14 (Q_i, QS_i, Slack_i, SlackS_i, idx, with §5.14(b)–(d)).
+§1.1 (≼_g and ≺_g), §1.2 (scales, their order, G-moderate and G-tiny elements, with §1.2(d)), §2.6 (R_G, val and res, with §2.6(a)–(b)), §2.7 (small types, §2.7(d)), §3.8 (maxima of legal families, §3.8(e)), §4.12 (residue sums and averages, §4.12(d)), §5.14 (Q_i, QS_i, Slack_i, SlackS_i, idx, with §5.14(b)–(d)).
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartIII
 
-§0.21 (the relative-rank laws read in an ordered abelian group), §2.7 (the leakage D(U, W) = dim U − dim(U ⊓ W), written lk here), §2.8 (leakage of zones), §3.9 (subobjects, Sub V a bounded modular lattice of subgroups with ⊓ = ∩ and ⊔ = +, dim with (V1) and strict increase), §3.13 (injective, surjective and bijective maps), §3.14 (subobjects as objects, quotients, leakage of subobjects), §4.15 (hyperfinite products), §4.17 (dim Π = Σ dim).
+§0.21 (the relative-rank laws read in an ordered abelian group), §2.4 (length categories at a scale), §2.7 (the leakage D(U, W) = dim U − dim(U ⊓ W) of zones), §2.8 (leakage of zones), §3.9 (subobjects, Sub V a bounded modular lattice of subgroups with ⊓ = ∩ and ⊔ = +, dim with (V1) and strict increase, and the leakage of subobjects, written lk here, §3.9(c)), §3.13 (injective, surjective and bijective maps), §3.14 (subobjects as objects, quotients, leakage of subobjects), §4.15 (hyperfinite products), §4.17 (dim Π = Σ dim).
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartIV
 
@@ -756,7 +756,7 @@ Compared, not stated: the manuscript's weak norm (2.4), its grouping of columns 
 
 ### From TauCetiRoadmap.ProjectiveConfigurationTheorems
 
-§1.3 (Fano's theorem on diagonal points), in the Checks and the classification of 4.11. §1.4 (the lattice form of Fano's theorem, at the end of its Layer 1, configuration theorems over a division ring), used in 4.11(b): let M be an abelian group and L a set of subgroups of M closed under ∩ and +, such that 2x ∈ S implies x ∈ S for S ∈ L and x ∈ M (for instance the submodules of a module over a ring in which 2 is a unit, in particular the subspaces of a left vector space over a division ring in which 2 ≠ 0, or the subgroups of a finite abelian group of odd order). Then for X, A, B, D ∈ L: X ∩ (A + B + D) ⊆ (X + A) ∩ (B + D) + (X + B) ∩ (D + A) + (X + D) ∩ (A + B), and (X ∩ A + B ∩ D) ∩ (X ∩ B + D ∩ A) ∩ (X ∩ D + A ∩ B) ⊆ X + A ∩ B ∩ D. Route: for x = a + b + d ∈ X with a ∈ A, b ∈ B, d ∈ D, the elements b + d = x − a, d + a = x − b and a + b = x − d lie in the three meets and sum to 2x; for x = a + v = b + w = d + z with a ∈ X ∩ A, v ∈ B ∩ D, b ∈ X ∩ B, w ∈ D ∩ A, d ∈ X ∩ D and z ∈ A ∩ B, the element y = 2x − a − b − d equals w + z − a ∈ A, v + z − b ∈ B and v + w − d ∈ D, so 2x ∈ X + A ∩ B ∩ D; in both cases halve, the right side lying in L. Its Checks: the first inequality fails for the coordinate lines and the line of (1, 1, 1), in 𝔽₂³ and in ℤ³ (doubling injective, halving false); the second fails in 𝔽₂³ for the coordinate planes and the plane x₁ + x₂ + x₃ = 0; for four points in general position of a projective plane over a division ring with 2 ≠ 0, the first says that X lies in the span of the three diagonal points, which by §1.3 is the plane. Its Lean statement, in the companion file of that roadmap, takes an additive commutative group M and a set of `AddSubgroup M` closed under ⊓, ⊔ and halving.
+§1.3 (Fano's theorem on diagonal points), in the Checks and the classification of 4.11. §1.4 (the lattice form of Fano's theorem, at the end of its Layer 1, configuration theorems over a division ring), used in 4.11(b): let M be an abelian group and L a set of subgroups of M closed under ∩ and +, such that 2x ∈ S implies x ∈ S for S ∈ L and x ∈ M (for instance the submodules of a module over a ring in which 2 is a unit, in particular the subspaces of a left vector space over a division ring in which 2 ≠ 0, or the subgroups of a finite abelian group of odd order). Then for X, A, B, D ∈ L: X ∩ (A + B + D) ⊆ (X + A) ∩ (B + D) + (X + B) ∩ (D + A) + (X + D) ∩ (A + B), and (X ∩ A + B ∩ D) ∩ (X ∩ B + D ∩ A) ∩ (X ∩ D + A ∩ B) ⊆ X + A ∩ B ∩ D. Its Lean statement, in the companion file of that roadmap, takes an additive commutative group M and a set of `AddSubgroup M` closed under ⊓, ⊔ and halving.
 
 ### From TauCetiRoadmap.ExtractionOfGaussianFlags
 
