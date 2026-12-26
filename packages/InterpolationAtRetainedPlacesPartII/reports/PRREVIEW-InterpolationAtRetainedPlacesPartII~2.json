@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InterpolationAtRetainedPlacesPartII~2",
+  "head": "28ed0ab3a17f6ae888268f7abc4d713daf817af2",
+  "pr": 9347,
+  "folder": "InterpolationAtRetainedPlacesPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review at 28ed0ab. Previous R01 deferred (D01, stands); previous C01-C03 repaired. Seeded sample of 15 sections checked against 23 files of OAI26lib at 25d68c0, plus AM/Premises.lean and the 11 manuscript locators of 5.35: all agree. Adversarial table of 22 rows with computed values; 233 supplier citations tabulated (199 resolved, 88 with the body read, 34 to SimultaneousArithmeticRealization deferred). Automatic checks all pass; dependency check 0 problems, section check 0 findings, supplier-gap check 0; Suggested.lean elaborates with sorry the only warning; one-tactic probe fails. Filed text: 36 sections compared, no departure. Two small corrections (description's supplier count; consumer bullets), one format note; one licence question for the human reviewers.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "The 34 citations of SimultaneousArithmeticRealization, on which every layer rests, point to a roadmap that is not on main, not in an open pull request and not in the merge order",
+    "where": "the board: SimultaneousArithmeticRealization's accepted design, its merge-order line before this roadmap, its pull request",
+    "raised": "PRREVIEW-InterpolationAtRetainedPlacesPartII~1"
+   }
+  ],
+  "text": "c999fb89cae6b71f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "28ed0ab3a17f6ae888268f7abc4d713daf817af2",
+   "head": "a2333eb9872aec8186369b813fd9ecd176a260b1",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "InterpolationAtRetainedPlacesPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
