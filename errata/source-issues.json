@@ -258021,10 +258021,26 @@
    "reported": "2026-12-26",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45771#issuecomment-8082541136"
+  },
+  {
+   "kind": "error",
+   "source": "Loc10",
+   "locator": "Proposition 2, printed p. 3",
+   "says": "a real sequence with supremum p must converge to p from below",
+   "should": "that the infimum of its distances to p is zero",
+   "affects": "the proof",
+   "note": "The alternating sequence 0,1,0,1,… has supremum 1 and does not converge. This does not affect Definition 3 or any target here",
+   "roadmap": "VerticalFluxReduction",
+   "job": "REV-PKG-VerticalFluxReduction",
+   "board_pr": 46581,
+   "head": "20939f9",
+   "reported": "2026-12-26",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/46581#issuecomment-8095342158"
   }
  ],
- "scanned_to": "2026-12-26T02:32:57Z",
- "updated": "2026-12-26T02:46:54Z",
+ "scanned_to": "2026-12-26T14:28:17Z",
+ "updated": "2026-12-26T14:36:04Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
