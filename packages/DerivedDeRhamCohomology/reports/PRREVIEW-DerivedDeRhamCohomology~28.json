@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~28",
+  "head": "7699a7e029a06cee3ada3e6ca42ea8d02e2d68bb",
+  "pr": 9181,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 143 changed lines since 2f47a83. Checked the added section 0.27 (p-bases of rings) clause by clause with an adversarial table of 18 rows; recomputed the repaired clause (f) (infinite p-degree, separability criterion) and the finiteness step of (g); the previous review's finding, small corrections and format notes are repaired. Read Stacks Lemma 10.44.2 (Tag 030W, p. 103) at its locator; opened 13 Tau Ceti and Mathlib declarations at the pins; resolved the 3 section citations (main, heads of #7897 and #9170). The seeded sample has no target inside the change. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean unchanged, elaborates with sorry warnings only. One small correction: the description still lists #9165 among the adders of section 0.27.",
+  "text": "ecdfd68ff3f89881",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7699a7e029a06cee3ada3e6ca42ea8d02e2d68bb",
+   "head": "7699a7e029a06cee3ada3e6ca42ea8d02e2d68bb",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
