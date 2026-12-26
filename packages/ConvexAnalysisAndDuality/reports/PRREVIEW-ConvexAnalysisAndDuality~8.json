@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvexAnalysisAndDuality~8",
+  "head": "2c424ca70eab39aa87d8aa89bf77c1fb99359506",
+  "pr": 8496,
+  "folder": "ConvexAnalysisAndDuality",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 50 changed lines since 7fa35c9. Checked: the added section 1.5 (both statements, both proof routes against the pinned Mathlib geometric_hahn_banach_open and geometric_hahn_banach_compact_closed, all five Checks recomputed), its placement and numbering as a supplier addition, duplication in Mathlib, Tau Ceti and the roadmaps, the consumer's citations, the two other open pull requests that add a 1.5 (one the same statements, one different), the description. Dependency check 0 problems, section check 0 findings, no supplier gap, Suggested.lean elaborates with sorry as the only warning (48), a probe of the two statements elaborates. One form check failed (a section header over #check lines, untouched text). No source locator falls in the change; sampled targets outside it were not re-verified.",
+  "text": "6913ca7770f2240a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c424ca70eab39aa87d8aa89bf77c1fb99359506",
+   "head": "a19e0564b5c39a41ce462532f2722ecbfa29d381",
+   "findings": 3,
+   "lines": 24,
+   "folders": [
+    "ConvexAnalysisAndDuality"
+   ],
+   "corrections": true
+  }
+ }
+}
