@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TateShafarevichFinitenessPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 534, 599, 600). M2 of the filing; the filed l.N numbers are not locators. Comparison only, never a route input."
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (p. 1); display (1.1) (p. 2); Lemma 1.3 (p. 3); Proposition 2.24 (p. 40); Theorem 7.2 (p. 128); Theorem 21.3 (p. 517); Theorem 22.2 (p. 528); Proposition 23.4 with its proof (pp. 534–535); Theorem 29.1 (p. 595); Section 30, proof of Theorem 1.1 (pp. 599–600)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T17:57:42Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["Scope", "2", "3", "5", "6"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); keyed by ShaAV/Bridge.lean; the other files of the locator were read at the same commit. Read as text, cited by file and declaration name; nothing was built. Same key as in the family's other manifests."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: ShaFiniteness/Assembly/Guests.lean (spectator); ShaFiniteness/Assembly/Top.lean (Assembly.impossible); ShaAV/SF/Assembly/Top.lean (Assembly.impossibleV); ShaAV/SF.lean (arenaTheory); ShaAV/Bridge/Contradiction.lean (HardScaled, bounded); ShaAV/Bridge.lean (noSimpleBad)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Bridge.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Bridge.lean"
+fetched_at = "2026-12-26T17:57:49Z"
+sha256 = "5f2e9dfe4fea9412fa867d8382194925e650b1f4a5bc99e83a8c667072fa0313"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6"]
