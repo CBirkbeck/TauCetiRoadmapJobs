@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-UnipotentCharacterSheavesOverFiniteFields~4",
+  "head": "872826382aaa854ea05c609bc820ee952a9fd787",
+  "pr": 6792,
+  "folder": "UnipotentCharacterSheavesOverFiniteFields",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. Earlier findings R01-R04 repaired. All 18 source lines checked against arXiv:1006.2476v3 and arXiv:0712.2614v4 (the 15 sampled sections and the rest); 11 supplier roadmaps resolved, the geometric supplier at its open head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no warning; all automatic checks passed. One finding: the arithmetic duality isomorphism used in 4.1 is called supplied but no section states it. Fingerprint report not available (head conflicts with base).",
+  "text": "e343ef479453c6f9",
+  "supplier_gaps": "add"
+ }
+}
