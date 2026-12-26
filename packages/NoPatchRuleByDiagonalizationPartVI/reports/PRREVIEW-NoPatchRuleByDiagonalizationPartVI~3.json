@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartVI~3",
+  "head": "3c9d4af982c14b070a97641a68cf8d89cc7db161",
+  "pr": 8013,
+  "folder": "NoPatchRuleByDiagonalizationPartVI",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since a7eb065; checked the ownership repair and its five instance mappings, previous remarks and deferred D01, changed-scope source locators and filed sections, PR title and description, outside-folder scope, automatic gates, dependency and section reruns, direct Lean elaboration, and computed adversarial examples. One PR-summary correction and one consumer-list format note; two outside-folder scanner hits set aside because the named folder has its own review.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the third bullet of the new §6.6 in `TauCetiRoadmap/SymbolicMethodAndCombinatorialClasses/README.md` (\"Triangles of a triangulation\") needs a prose clause after the corollary, such as \"it is the ",
+    "where": "SymbolicMethodAndCombinatorialClasses §6.6, the supplier addition of this pull request",
+    "raised": "PRREVIEW-NoPatchRuleByDiagonalizationPartVI~2"
+   }
+  ],
+  "text": "45e0a2383da093a5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3c9d4af982c14b070a97641a68cf8d89cc7db161",
+   "head": "3c9d4af982c14b070a97641a68cf8d89cc7db161",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "b8bf28a66c6fcbec",
+   "to": "45e0a2383da093a5"
+  }
+ }
+}
