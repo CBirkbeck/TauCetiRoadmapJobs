@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SamplingFromExpandingNets~2",
+  "head": "095dbb599c61c9a4935c14540adf51b0cb3d8179",
+  "pr": 9158,
+  "folder": "SamplingFromExpandingNets",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review at an unchanged head. Every statement, Check and route of 1.1-4.21 recomputed (adversarial table, 21 rows); the 15 sampled targets and all nine OAI26TSF locators read at their printed pages; the 30 SAM files of OAI26lib read at commit 25d68c0 (declarations present, no sorry); 88 needs citations over 33 supplier sections resolved against the accepted board designs and the open head of LogVolumesOfLabelledMatricesAndTheirModels; filed text compared in 21 sections, no departure. Automatic checks rerun: gate OK, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no output (it declares nothing; no headline is statable at the pins). Two small corrections to the pull request's description (carried over, unrepaired) and one format note (section signs on needs lines). For a human: the five HyperfiniteLengthCategories suppliers are in no pull request and the checks do not see those needs.",
+  "text": "dd2b21c85c044e5b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "095dbb599c61c9a4935c14540adf51b0cb3d8179",
+   "head": "095dbb599c61c9a4935c14540adf51b0cb3d8179",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
