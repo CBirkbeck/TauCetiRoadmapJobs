@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StabilityScatteringDiagrams~1",
+  "head": "462871fbeb358b61ea0b6e9fb9f68f2dfdd101e4",
+  "pr": 9238,
+  "folder": "StabilityScatteringDiagrams",
+  "date": "2026-12-26",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Scope passed (first form). Sample: 1.1, 1.3, 2.1, 3.1a, 3.3, 4.1, 4.2, 4.4, 4.5, 5.1, 5.2, 5.3, 5.4, 6.2, 6.3, with 31 locators read in BRI, MAI, MOU, DM, XIN; EKE unreadable. Every Check recomputed. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with five sorry warnings; one-tactic probes run on a copy. 128 supplier citations resolved on main. Findings: duplicate of TauCeti.laurentQuantumInteger; two objects owned by open roadmaps (pull requests 6850 and 6898).",
+  "text": "2ae08298375b3c3b",
+  "supplier_gaps": "add"
+ }
+}
