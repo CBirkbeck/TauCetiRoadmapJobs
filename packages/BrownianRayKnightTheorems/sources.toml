@@ -1,0 +1,43 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BrownianRayKnightTheorems"
+
+[[source]]
+id = "AidekonHuShi"
+arxiv = "2012.01761v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/2012.01761v1"
+fetched_from = "https://arxiv.org/pdf/2012.01761v1"
+fetched_at = "2026-12-26T16:32:08Z"
+sha256 = "85231ce530553a6a4af02879905645d452aed6efdcdde5b58b82853b40694d0d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["3.1"]
+
+[[source]]
+id = "Zeitouni"
+locator_scheme = "section"
+locator = "Lemma 4.1"
+url = "https://courant.nyu.edu/~zeitouni/lecture2.pdf"
+fetched_from = "https://courant.nyu.edu/~zeitouni/lecture2.pdf"
+fetched_at = "2026-12-26T16:32:22Z"
+sha256 = "6bb2226536ca89475894f73393b20e0df9406cf8421b244aba02e8434a4a05d8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1.5"]
+
+[[source]]
+id = "MortersPeres"
+locator_scheme = "theorem"
+locator = "Theorem 6.28"
+url = "https://www.mi.uni-koeln.de/~moerters/book/book.pdf"
+fetched_from = "https://www.mi.uni-koeln.de/~moerters/book/book.pdf"
+fetched_at = "2026-12-26T16:33:27Z"
+sha256 = "e850e30e824d33494e40c63faba0e23e364c8ccd80f58cee0d85732277071681"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["3.1"]
