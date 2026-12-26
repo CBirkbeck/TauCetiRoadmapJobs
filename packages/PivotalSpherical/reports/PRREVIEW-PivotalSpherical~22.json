@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PivotalSpherical~22",
+  "head": "f7f90fddfccab57642574cc072b2a5e302121b24",
+  "pr": 8038,
+  "folder": "PivotalSpherical",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 242 changed lines since d6212b7. Checked sections 9.2 and 11.7 in full (the two sampled targets in changed text), their Checks, six Lean declarations, the docstring, Dependencies, contracts and fingerprint record; sign of the exponent in 11.7 recomputed on twisted Vec(Z/3) from the pinned definitions; EGNO 4.11 and NS07 Theorem 4.1 read at their locators; automatic checks all passed, dependency and section checks 0 problems, Suggested.lean elaborates with sorry warnings only; one-tactic probe closes nothing. Five small corrections, three on untouched text.",
+  "text": "30bbf886ff2b673a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f7f90fddfccab57642574cc072b2a5e302121b24",
+   "head": "695639bc76c8c8c1384b952a48accab9ad14f4bb",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "PivotalSpherical"
+   ],
+   "corrections": true,
+   "onto": "3e3b00ba1c997a432b274d03f0fda30be0e7ed5f"
+  }
+ }
+}
