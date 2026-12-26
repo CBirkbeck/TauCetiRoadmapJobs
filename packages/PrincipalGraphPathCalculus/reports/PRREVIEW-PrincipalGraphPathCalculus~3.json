@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-PrincipalGraphPathCalculus~3",
+  "head": "c287ac6821ebec5133037197ec425b019ea474ae",
+  "pr": 7893,
+  "folder": "PrincipalGraphPathCalculus",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review. Scope tests: field is mathematics (math.OA); published-mathematics and personal-mathematics tests fail: neither headline (return formula 3.4, marginal theorem 4.3) nor 4.4-4.6 is stated in a refereed source, by the pull request's own description and the README's 'this roadmap's' lines; readable cited texts (Jones Quadratic tangles, Jones-Penneys, Morrison-Penneys-Peters-Snyder, Jones Planar algebras I) searched for the headlines, not found; no consumer of the roadmap found on main or at open heads. The maintainers' scope decision 1 does not cover it (neither named Lean development carries these statements). No other step was done; the automatic checks had all passed at this head.",
+  "text": "5959d976cf60d1ac",
+  "supplier_gaps": "add"
+ }
+}
