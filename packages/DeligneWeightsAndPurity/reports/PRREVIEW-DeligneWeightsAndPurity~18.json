@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DeligneWeightsAndPurity~18",
+  "head": "53ac7d23c7eb71e46d700c276733e580fad355ee",
+  "pr": 9167,
+  "folder": "DeligneWeightsAndPurity",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 19 changed lines since 7a5aaec. The supplier addition §0.20 was checked in full: its three clauses, four Checks and route by computation (adversarial table); its 17 Mathlib and Tau Ceti names by #check at the pins; its five locators against Scholze arXiv:1709.07343v4 Remark 4.3 (p. 20) and the Stacks Fields Lemmas 9.10.5, 9.10.6, 9.26.3 and 9.27.3. A probe shows #ℂ_p = 𝔠 is one term from the pinned libraries. Duplication was searched against Mathlib, Tau Ceti and the roadmaps on main and at open heads: PerfectoidSpaces §P6.2 owns the completion case of clause (v) (R01). The seeded sample lies outside the changed passages. Automatic checks all passed; the dependency check (0 problems) and section check (0 findings) were run again, and Suggested.lean elaborates with sorry as its only warning. Filed text: none found.",
+  "text": "11cefd5dcb808a67",
+  "supplier_gaps": "add"
+ }
+}
