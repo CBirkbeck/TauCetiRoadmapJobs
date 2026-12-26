@@ -1,0 +1,4 @@
+{"additions": [
+  {"slug": "sdfa-transform-abelian-group", "supplier": "SamplingAndDiscreteFourierAnalysis", "layer": "Layer 1: the discrete Fourier transform on ZMod N", "id": "1.3", "title": "The transform with values in an abelian group"},
+  {"slug": "sdfa-convolution-operator-coefficients", "supplier": "SamplingAndDiscreteFourierAnalysis", "layer": "Layer 2: circulant matrices", "id": "2.5", "title": "Rank bounds for convolutions with linear-map coefficients"}
+]}
