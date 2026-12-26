@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15995 mistakes recorded on the board: 8957 misprints, 4217 errors, 2295 gaps, 526 unparsed bullets.
+15996 mistakes recorded on the board: 8957 misprints, 4218 errors, 2295 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -14317,6 +14317,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at the end of §3, printed p.5 (LO-P line 159): the source says the nonpositive aisle vanishes in nonpositive degrees and the nonnegative aisle in nonnegative degrees; it should be vanishing in positive and negative degrees respectively; affects a stated result. Found by FunctionFieldArithmeticPartII (#1232 at 5a6bc6d, 2026-10-27, codex gpt-6-astra).
 - **Misprint** at the proof of Theorem 5.1, printed page 7 (LO-P line 200): the source says the nonpositive truncation also belongs to perverse degrees at least one; it should be the other, positive truncation that belongs there; affects the proof. Found by GlobalShtukasAndFunctionFieldLanglands (#146 at e5b7994, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at §3, printed p.5 (LO-P line 159): the source says D≤0 has vanishing perverse cohomology for j≤0 and D≥0 for j≥0; it should be require j>0 and j<0 respectively; affects a stated result. Found by FunctionFieldArithmeticPartII (#1232 at d06bd72, 2026-10-28, codex gpt-6-astra).
+
+## Loc10
+
+- **Error** at Proposition 2, printed p. 3: the source says a real sequence with supremum p must converge to p from below; it should be that the infimum of its distances to p is zero; affects the proof; The alternating sequence 0,1,0,1,… has supremum 1 and does not converge. This does not affect Definition 3 or any target here. Found by VerticalFluxReduction (#46581 at 20939f9, 2026-12-26, codex gpt-6-astra).
 
 ## Loeffler
 
