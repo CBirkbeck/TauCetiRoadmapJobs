@@ -848,7 +848,7 @@
      "id": "4.21",
      "kind": "theorem",
      "name": "deepFilter_le",
-     "statement": "Dry flags closed under ∅ and finite unions; widen; deep is a filter ≤ sonar; vol(Fl, widen(X, f) ⊓ O^I) ≲ vol(Fl, X ⊓ O^I); unsafe chips have measure ≤ 2·trim + 3·err and eventually Safe; (d) the deep filter in general; (e) the unsafe measure.",
+     "statement": "Dry flags closed under ∅ and finite unions; X ≤ widen(X, f), and a vector u at a chip c lies in widen(X, f) whenever c ∉ f implies u ∈ X; deep is a filter ≤ sonar; vol(Fl, widen(X, f) ⊓ O^I) ≲ vol(Fl, X ⊓ O^I); unsafe chips have measure ≤ 2·trim + 3·err and eventually Safe; (d) the deep filter in general; (e) the unsafe measure.",
      "hypotheses": [
       "PrismAPI",
       "multiple(I) moderate in (b)",
@@ -856,7 +856,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "Amb/Lighthouse/Shallows.lean, Amb/Lighthouse/ChannelBuoy.lean, Amb/Lighthouse/Graves.lean"
+      "where": "Amb/Lighthouse/Shallows.lean (widen, le_widen, holds_widen, dry_widen), Amb/Lighthouse/ChannelBuoy.lean, Amb/Lighthouse/Graves.lean"
      },
      "prerequisites": [
       "target:4.20",
@@ -865,6 +865,7 @@
       "roadmap:RestrictionSpacesOfStationsPartV §1.4",
       "roadmap:RestrictionSpacesOfStationsPartV §1.6",
       "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:HyperfiniteLengthCategories §2.5",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
       "roadmap:InterpolationAtRetainedPlacesPartIII §4.15",
@@ -1002,7 +1003,7 @@
      "tests": [
       {
        "name": "The germ is not trivial",
-       "statement": "RestrictionSpacesOfStationsPartVI §1.1 allows the germ ⊥, under which every colour clause holds vacuously; here germ = deep, and fields (12) and (10) together give, for i = 0 ∈ raft(Fl), eventually color(0) ∈ Fl, which a property of deep (not of ⊥) supplies through 4.22(a)."
+       "statement": "RestrictionSpacesOfStationsPartVI §1.1 allows the germ ⊥, along which every eventual assertion holds. Take p in the menu and a nonzero pin i of fleet(p), which exists because val(dim fleet(p)/unit) ≈ 2·bar³ (next Check). Field (12) at X = Fl reads: i ∈ raft(Fl) exactly when, eventually, color(i) ∈ Fl. Its left side is false by field (10) (raft(Fl) = ⊥), while along ⊥ its right side is true; so Fair fails for the germ ⊥, and with germ = deep, 4.22(a) makes the right side false, so deep(p, o) ≠ ⊥. The pin 0 tests nothing here: 0 ∈ raft(Fl), and \"eventually color(0) ∈ Fl\" holds along deep and along ⊥ alike."
       },
       {
        "name": "The zero colouring is excluded",
@@ -1173,7 +1174,7 @@
      "tests": [
       {
        "name": "The order of the quantifiers",
-       "statement": "Delivered fixes one K0 before the soundstage: ∃K0 ∀s ∃z ∃b. The weaker ∀s ∃K0 would let K0 depend on s, and the hypothesis s.K0 = ★K0 would then hold for K0 chosen from s, so it would constrain nothing."
+       "statement": "Delivered fixes one standard K0 before the soundstage: ∃K0 ∀s ∃z ∃b. The K0 of a soundstage is internal, with 10^12 ≤ s.K0 ≼ 1 (InterpolationAtRetainedPlacesPartII §1.1(b)), and need not be the image of a real: for an infinitesimal ε > 0, s.K0 = ★(10^12) + ε is ★K for no real K, since K − 10^12 would be a nonzero real with infinitesimal image. With the order swapped, ∀s ∃K0, the statement would hold whatever its conclusion: ★ is injective on ℝ (transfer, HyperfiniteLengthCategories §2.5), so at most one of ★(10^12) and ★(10^12 + 1) equals s.K0, and taking K0 to be the other real makes the hypothesis s.K0 = ★K0 false (for s.K0 = ★(10^12), K0 = 10^12 + 1). The swapped form would assert nothing."
       },
       {
        "name": "The constant",
