@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorTriangularGeometryDictionary~6",
+  "head": "c66ed45d94608e754f29b358d42df174ff502188",
+  "pr": 9149,
+  "folder": "TensorTriangularGeometryDictionary",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 19 changed lines since 175337a. Checked: the stated product of the graded ring of a family, the corrected sign function of 3.1(i) (naturality of the symmetry, recomputed), the new Check on the Z x Z family (values recomputed; one wording correction), the affected passages 3.2(i), the +-1 Check of 3.2 and 4.2(ii), Balmer2010 Remark 2.7, Notation 3.1, Def 3.2, Prop 3.3, Remark 3.4 read at their locators, the two supplier citations of 3.1 resolved, the fingerprint record (strengthened, correct). Automatic checks all pass: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only.",
+  "text": "2261cefeb7dec4c5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c66ed45d94608e754f29b358d42df174ff502188",
+   "head": "c69d47b0e4f842854ae2bc5df533f231da00d2b3",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "TensorTriangularGeometryDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
