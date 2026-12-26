@@ -15,7 +15,7 @@ HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII and HyperfiniteLe
 
 ## How to read the build
 
-Below, Layer 0 states two general tools: environments with the logarithmic comparisons Up and Close, and a packing inequality for relative ranks in a lattice valued in an ordered abelian group. Layer 1 defines stages, shapes, the dials P and B, prices with their exact reciprocity, the leading interaction and the signal of the fog, and the frequencies and grid counts used later. Layer 2 defines boards and cubes in a length category, completes them along hues, and proves the cube obstruction through a 49-slot code. Layer 3 builds the one-bit step: rises, boxes, the palette, the two-register coder, the assignment of tiles and the tiles themselves. Layer 4 proves retention under random translations, constructs regular suites by sampling, and states the decoding automaton and the selection by scores. Layer 5 splits abelian groups by idempotents, builds the tape space and media, and counts lanes and fibres of steps.
+Below, Layer 0 states two general tools: environments with the logarithmic comparisons Up and Close, and a packing inequality for relative ranks in a lattice valued in an ordered abelian group. Layer 1 defines stages, shapes, the dials P and B, prices with their exact reciprocity, the leading interaction and the signal of the fog, and the frequencies and grid counts used later. Layer 2 defines boards and cubes in a length category, completes them along hues by iterated composites, legal in their data (2.30), and proves the cube obstruction through a 49-slot code. Layer 3 builds the one-bit step: rises, boxes, the palette, the two-register coder, the assignment of tiles and the tiles themselves. Layer 4 proves retention under random translations, constructs regular suites by sampling, and states the decoding automaton and the selection by scores. Layer 5 splits abelian groups by idempotents, builds the tape space and media, and counts lanes and fibres of steps.
 
 ## Conventions
 
@@ -28,12 +28,12 @@ Below, Layer 0 states two general tools: environments with the logarithmic compa
   | §§13–18 | 3.13–3.18 | rises; boxes; the palette; the two-register coder; the assignment of tiles; tiles |
   | §§19–22 | 4.19–4.22 | retention; regular suites; clearance and the decoding automaton; tones and scores |
   | §§23–27 | 5.23–5.27 | idempotent splittings; blocks and steps; the tape space; media and lanes; diamonds and fibres |
-  | — | 0.28, 0.29 | environments and logarithmic comparison; packing by relative rank |
+  | — | 0.28, 0.29, 2.30 | environments and logarithmic comparison; packing by relative rank; iterated composites legal in their data |
 
   The clauses 2.12(d), 4.22(d), 5.26(e) and 5.27(d) have no counterpart in that numbering.
-- **Sources and statuses.** OAI26TSF is the manuscript, cited by printed numbers and pages, and compared only: no route takes an input from it. OAI26lib is its formal library at commit 25d68c0; a Locators line names files under lean/OAI/NumberTheory/EllipticRank (Geo/…, FW/…, Housing/…, XTR/…) and declarations in plain type, the library's names and not Lean names of this roadmap. Both texts are machine-written and unrefereed.
+- **Sources and statuses.** OAI26TSF is the manuscript, cited by printed numbers and pages, and compared only: no route takes an input from it. OAI26lib is its formal library at commit 25d68c0; a Locators line names files under lean/OAI/NumberTheory/EllipticRank (Geo/…, FW/…, HX/…, Housing/…, XTR/…), or gives a file's full path, and declarations in plain type, the library's names and not Lean names of this roadmap. Both texts are machine-written and unrefereed.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of the named roadmaps and earlier sections. *T2*: the statement is exact and the route names the library's steps in order. A section that only defines has status *definition*; 5.23 has status *T1 (algebra)*.
-  - Every statement of 1.1–5.27 taken from the collection, and 0.28, has a declaration with a closed term at its locator and is proved in the collection's Lean development; none of the files named contains `sorry` or an axiom. Nothing is built here. The general forms 0.29, 2.12(d), 4.22(d), 5.26(e) and 5.27(d), the Checks and the worked values are written here, each with its own route.
+  - Every statement of 1.1–5.27 taken from the collection, and 0.28 and 2.30, has a declaration with a closed term at its locator and is proved in the collection's Lean development; none of the files named contains `sorry` or an axiom. Nothing is built here. The general forms 0.29, 2.12(d), 4.22(d), 5.26(e) and 5.27(d), the Checks and the worked values are written here, each with its own route.
 - **The stage and its constants.** From 1.1 on, p is a stage with its natural n and real L (1.1), and every constant is p's: N = n as a real, A = n^500, d = n^200, s = exp(−n^40), w = n^100, marker = n^120, spec = n^140, cat = n^90, and the environment e(p) with zmin = e^L, M = exp(L^20) and ε = exp(−L^30). These letters are reserved: a width, a tolerance or an index in a statement below never uses s, e or d for anything else, and where a general statement needs such a letter it uses ρ or η.
 - **Hues.** The hues are red, blue, mark and fog, with capacities full(red) = w, full(blue) = 47w, full(mark) = marker and full(fog) = spec. "Non-fog" means red, blue or mark.
 - **Citing the length-category roadmaps.** On the *Needs:* lines and in the Dependencies paragraphs, a section of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII or HyperfiniteLengthCategoriesPartIII is written as the roadmap's full name followed by the id of the section's heading there, one id per item (`HyperfiniteLengthCategoriesPartIII 3.12`); everywhere else it carries the section sign. Every such id is that roadmap's, never this roadmap's section of the same number.
@@ -386,19 +386,19 @@ Let a be a cube, δ = signal/pop and fill(s, i) = push(s, i, ★full_i).
 Prove:
 
 - (a) pop is positive and infinite in R_G; ★full_i is G-moderate and res(★full_i) ≤ pop^141; and (sends), (short) and (square) hold for all colours, pending or not.
-- (b) ride(s, i) = advance(★full_i, k ↦ edge(push(s, i, k), i), ★full_i) (HyperfiniteLengthCategoriesPartIII §5.20(a)) is legal in (s, i); ride(s, i)(store s) ≤ store(fill(s, i)) and dim store(fill(s, i)) − dim ride(s, i)(store s) ≤ δ; and for i ≠ j, edge(fill(s, i), j)∘ride(s, i) = ride(push(s, j, 1), i)∘edge(s, j) and ride(fill(s, i), j)∘ride(s, i) = ride(fill(s, j), i)∘ride(s, j).
+- (b) ride(s, i) = advance(★full_i, k ↦ edge(push(s, i, k), i), ★full_i), the iterated composite of HyperfiniteLengthCategoriesPartIII §5.20(a) in the form of 2.30, is legal in (s, i); ride(s, i)(store s) ≤ store(fill(s, i)) and dim store(fill(s, i)) − dim ride(s, i)(store s) ≤ δ; and for i ≠ j, edge(fill(s, i), j)∘ride(s, i) = ride(push(s, j, 1), i)∘edge(s, j) and ride(fill(s, i), j)∘ride(s, i) = ride(fill(s, j), i)∘ride(s, j).
 - (c) drop(s, i) = store s ⊓ ker ride(s, i). With loss = dim store s − dim store(fill(s, i)): loss ≤ dim drop(s, i) ≤ loss + δ and dim drop(s, i) ≤ signal·pop³. If f, g ∈ End V have f(store s) ≤ store t and g∘ride(s, i) = ride(t, i)∘f, then f(drop(s, i)) ≤ drop(t, i). Hence, for i ≠ j, edge(s, i) carries drop(s, j) into drop(push(s, i, 1), j), and ride(s, i) carries drop(s, j) into drop(fill(s, i), j).
 - (d) For a G-small internal type I (HyperfiniteLengthCategoriesPartII §2.7(d)), subobjects H and D of V, families f, g : I → End V with f legal, and clip ∈ End V with f_i(H) ≤ D, g_i∘f_i = clip and g_i∘f_j = 0 for i ≠ j: res|I|ₕ·dim clip(H) ≤ dim D.
 - (e) If n_red(s) = n_blue(s) = 0 and n_fog(s) = spec, then dim(drop(s, blue) ⊓ ker ride(s, red)) ≤ δ.
 
 Route (T1).
 - (a) pop = res(★N) is positive and infinite because ★N is moderate and infinite (HyperfiniteLengthCategoriesPartII §2.6(a)–(b)). ★full_i ≤ ★N^140 by transfer, and res is monotone and multiplicative on moderate elements. When i is not pending, push(s, i, 1) = s and edge(s, i) = id, and pushing does not change which other hues are pending (2.8(a)), so the three conditions hold trivially.
-- (b) HyperfiniteLengthCategoriesPartIII §5.20(a)–(c) with p = signal/pop^200 and n = ★full_i, whose residue is at most pop^141 by (a): res(n)·p ≤ signal/pop^59 ≤ δ. The two squares from §5.20(b), with the squares of (a) at the scenes push(s, i, k) as hypothesis, and the commutation of pushes (2.8(a)).
+- (b) Legality in (s, i) is 2.30(b), since ★full_i is G-moderate by (a) and push and edge are legal (2.9). HyperfiniteLengthCategoriesPartIII §5.20(a)–(c) with p = signal/pop^200 and n = ★full_i, whose residue is at most pop^141 by (a): res(n)·p ≤ signal/pop^59 ≤ δ. The two squares from §5.20(b), with the squares of (a) at the scenes push(s, i, k) as hypothesis, the family a_k = ride(push(s, i, k), j) of the second square being legal in k by 2.30(b), and the commutation of pushes (2.8(a)).
 - (c) Rank–nullity (HyperfiniteLengthCategoriesPartIII §3.12(c)) and (b); dim drop ≤ 2·signal·pop² + δ ≤ signal·pop³ by (rough). An element of drop(s, i) is sent by f into store t, and ride(t, i)∘f = g∘ride(s, i) kills it. The carriages by the squares of (b).
-- (d) HyperfiniteLengthCategoriesPartIII §5.19(b) with a constant score, U_i = f_i(H) and the maps g_i: U_j ≤ ker g_i for j ≠ i, dim g_i(U_i) = dim clip(H), and the join of the U_i lies in D; the residue sum of a constant is res|I|ₕ times it (HyperfiniteLengthCategoriesPartII §4.12(b)).
+- (d) HyperfiniteLengthCategoriesPartIII §5.19(b) with a constant score, U_i = f_i(H) and the maps g_i: U_j ≤ ker g_i for j ≠ i, dim g_i(U_i) = dim clip(H), and the join of the U_i lies in D, as each U_i does and the family U is legal with f (§4.16(d) there); the residue sum of a constant is res|I|ₕ times it (HyperfiniteLengthCategoriesPartII §4.12(b)).
 - (e) At a scene s′ = push(s, red, k) with k < ★w, red is pending, n_blue = 0 and n_fog = spec, so (pack) gives a pack. Its tosses preserve drop(s′, blue), by (c) and their commutation with the edges along blue (HyperfiniteLengthCategoriesPartIII §5.20(b)). For H = drop(s′, blue) ⊓ ker edge(s′, red), (d) with I = [★(n^130)], res|I|ₕ = pop^130, gives dim clip(H) ≤ signal·pop³/pop^130; H ⊓ ker clip has dimension at most signal/pop^200; so dim H ≤ signal/pop^120 by rank–nullity. Then HyperfiniteLengthCategoriesPartIII §5.20(c), its third bound, with U_k = drop(push(s, red, k), blue), the edges along red and n = ★w, res(★w) = pop^100: dim(drop(s, blue) ⊓ ker ride(s, red)) ≤ pop^100·signal/pop^120 ≤ δ.
 
-*Needs:* 2.8; 2.9; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20.
+*Needs:* 2.8; 2.9; 2.30; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20.
 
 Locators: OAI26lib FW/Ride.lean (fill, size, δ, sends_all, short_all, square_all, ride, legal_ride, ride_in, ride_short, ride_natural, ride_edge, ride_comm, drop, drop_bill, drop_bound, edge_drop, ride_drop); FW/Joint.lean (packed, pack_in, small_pack, joint_paid, joint).
 
@@ -469,13 +469,39 @@ Locators: OAI26lib FW/Stencil.lean (finite_peel for (a); in the namespace Patter
 - *The pairs the code does not separate.* For x = (0, 0, 0) and y = (0, 0, 1), cross = 2 and decode(x)∘encode(y) = id; for y = (1, 1, 1), cross = 0 and the composite is −id; for y = (0, 1, 1), cross = 1 and it is 0. So the code separates exactly the non-orthogonal pairs, and the cube has to bound D(point(y), ink(red, x)) for the orthogonal ones, which it does through the boards pair(red, x, mark, y) that Compat admits for those pairs.
 - *(a) for one subobject.* For #ι = 1, (a) reads r − e ≤ dim D, and the hypotheses give the stronger bound r ≤ dim D: r ≤ D(X, Y) ≤ dim X ≤ dim D (HyperfiniteLengthCategoriesPartIII §2.8(a)). At r = e = dim D = 1 the first reads 0 ≤ 1 and the second 1 ≤ 1.
 
+### 2.30 Iterated composites, legal in their data
+
+Let G be a scale and C a length category at G with signature kx (HyperfiniteLengthCategoriesPartIII §2.4). For an object V of C, a G-moderate n ∈ ℕˢ and a legal f : ℕˢ → End V, let Span = [n + 1], which is G-small (HyperfiniteLengthCategoriesPartII §4.12(a)), and for k ∈ ℕˢ let ⟨k⟩ be the element of Span of value min(k, n) (HyperfiniteLengthCategories §3.6(c)). Let T(n, f) be the endomorphism of Π_Span V, the product of the constant family (HyperfiniteLengthCategoriesPartIII §4.15(b)), whose evaluation at the element of value 0 is eval_⟨0⟩ and whose evaluation at the element i of value m ≥ 1 is eval_i − f_(m−1)∘eval_⟨m−1⟩ (§4.15(c) there). Put advance(n, f, k) = eval_⟨k⟩∘T(n, f)⁻¹∘single_⟨0⟩ ∈ End V.
+
+Prove:
+
+- (a) T(n, f) is bijective, advance(n, f, 0) = id, and advance(n, f, k + 1) = f_k∘advance(n, f, k) for k < n. So advance is a family as HyperfiniteLengthCategoriesPartIII §5.20(a) asks, and §5.20(b)–(c) there hold for it.
+- (b) advance is legal as a function of V, n, f and k together, and of the proofs that n is G-moderate and that f is legal: for data that depend legally on a parameter, their iterated composites are legal in the parameter.
+
+Route (T1).
+- (a) The route of HyperfiniteLengthCategoriesPartIII §5.20(a). With the score w(i) = the value of i, eval_i∘T∘single_i = id, and eval_i∘T∘single_j = 0 for j ≠ i with w(i) ≤ w(j), because the one term below the diagonal joins i to the element of value w(i) − 1. So T is bijective by §5.19(d) there. Then T(T⁻¹ single_⟨0⟩ x) = single_⟨0⟩ x, read at ⟨0⟩ and at ⟨k + 1⟩ for k < n, gives the two identities, maps being equal when they agree on the elements at ⊤ (§3.12(a) there). The statements and routes of §5.20(b)–(c) there use of the family only these two identities and its legality in k, which (b) contains.
+- (b) T(n, f) is assembled from the product of the constant family, evaluations and singles as functions of their index type, composition and subtraction of maps, and a definition by cases on the internal predicate "of value 0" (HyperfiniteLengthCategoriesPartIII §§1.2(b), 3.12(a) and 4.15(b)–(c); HyperfiniteLengthCategories §4.11(b)), all legal in all their arguments. T⁻¹ is the map whose graph is the inverse of the graph of T (HyperfiniteLengthCategoriesPartIII §3.13(b)); inverses and composites of relations are legal (§3.11(a) there), and a map is coded by its graph (§3.12(a) there). Proofs are legal (HyperfiniteLengthCategories §4.9(c)), and composites of legal maps are legal.
+
+*Needs:* HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 1.2; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 3.11; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20.
+
+Locators: OAI26lib HX/Advance.lean (in the namespace Hom.Advance: Span, point, drive, legal_drive, bij, path, legal_path, path_zero, path_succ; and advance, legal_advance, advance_zero, advance_succ); the file lean/OAI/NumberTheory/RankCircuits/HX/Factor.lean of the same library (inv, legal_inv).
+
+This section belongs with the iterated composites of HyperfiniteLengthCategoriesPartIII §5.20(a), whose family it makes legal in n and f as well as in k; it is stated here because 2.10 applies it to the rides of a cube, whose length and steps vary with the scene and the colour.
+
+*Status:* T1.
+
+**Checks.**
+
+- *The block inverse and the order of composition.* In matrix terms, for V = K² over a field, n = 2 and f_0 = F₀, f_1 = F₁, T is the block matrix with identities on the diagonal and −F₀, −F₁ just below it, and the first block column of T⁻¹ is (I, F₀, F₁F₀). With F₀ = [[0, 1], [0, 0]] and F₁ = [[0, 0], [1, 0]] acting on columns, advance(2, f, 2) = F₁F₀ = [[0, 0], [0, 1]], not F₀F₁ = [[1, 0], [0, 0]].
+- *n = 0.* Span has one element, T is the identity, and advance(0, f, k) = id for every k; the recursion asks nothing, as no k is below 0.
+
 ### Examples
 
 The terminal board, one(i, x) and pair(i, x, j, y), with their counts 48, 1, 1 and 0. The 49-slot book of an object and the composites decode(x)∘encode(y) = (cross(x, y) − 1)·id. Since no cube exists, a cube has no example: the zero object shows how the mist condition fails (2.9, Checks), and 2.12(d) applies to any configuration of subobjects with the stated leakage, cube or not.
 
 ### Dependencies
 
-2.8 uses 1.2 and 1.6. 2.9 uses 1.1, 1.6 and 2.8, with internal types, transfer, [m], ℕˢ, ℝˢ and legality (HyperfiniteLengthCategories 2.4; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.7; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11), the relations ≺, moderate elements, R_G and res (HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.6), and signatures, length categories, objects, maps and endomorphisms (HyperfiniteLengthCategoriesPartIII 1.2; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13). 2.10 uses 2.8 and 2.9, with HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20. 2.11 uses 1.6 and 2.8–2.10, with HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartIII 2.8; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.14. 2.12 uses 0.29 and 2.8–2.11, with HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.8; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13; HyperfiniteLengthCategoriesPartIII 3.14; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.17.
+2.8 uses 1.2 and 1.6. 2.9 uses 1.1, 1.6 and 2.8, with internal types, transfer, [m], ℕˢ, ℝˢ and legality (HyperfiniteLengthCategories 2.4; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.7; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11), the relations ≺, moderate elements, R_G and res (HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.6), and signatures, length categories, objects, maps and endomorphisms (HyperfiniteLengthCategoriesPartIII 1.2; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13). 2.10 uses 2.8, 2.9 and 2.30, with HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20. 2.11 uses 1.6 and 2.8–2.10, with HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartIII 2.8; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.14. 2.12 uses 0.29 and 2.8–2.11, with HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.8; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13; HyperfiniteLengthCategoriesPartIII 3.14; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.17. 2.30 uses the internal types [m] (HyperfiniteLengthCategories 3.6), legality and its closure rules (HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.11), G-small types (HyperfiniteLengthCategoriesPartII 4.12), and signatures, length categories, relations, maps, bijections, hyperfinite products, peeling and iterated composites (HyperfiniteLengthCategoriesPartIII 1.2; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 3.11; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20).
 
 ## Layer 3: The one-bit step as a convolution of boxes
 
@@ -904,18 +930,18 @@ This roadmap owns:
 
 - environments and the logarithmic comparisons Up and Close with their calculus (0.28), and the packing inequality for relative ranks with values in a linearly ordered abelian group (0.29);
 - stages, shapes and moves, the dials P and B with the defect and its reciprocity, the leading interaction, prices with tolls and taxes, the unit, signal and count, and the product formula for frequencies with the grid counts of knots (Layer 1);
-- glyphs and boards, cubes in a length category at a scale, their completions, drops, faces and inks, the 49-slot code, the stencil inequality and the cube obstruction (Layer 2);
+- glyphs and boards, cubes in a length category at a scale, their completions, drops, faces and inks, the 49-slot code, the stencil inequality and the cube obstruction, and the legality of iterated composites in their data (Layer 2);
 - rises, the boxes of a step, the palette, the two-register coder, the assignment of tiles and the tiles (Layer 3);
 - retention under random translations, regular suites, clearance and the decoding automaton, tones, scores and the selection (Layer 4);
 - idempotent splittings of abelian groups with their writes and masses, blocks and steps, the tape space, media, lanes, diamonds and fibres (Layer 5).
 
-Section 0.28 belongs with the environments and the logarithmic comparison of SimultaneousArithmeticRealization §§1.1(a) and 1.3, and section 0.29 with the laws of relative rank of ContinuousRankLatticesAndFiltrationsPartIII §2.3, read in an ordered abelian group as HyperfiniteLengthCategoriesPartIII §0.21 reads them; this roadmap states them as its own sections.
+Section 0.28 belongs with the environments and the logarithmic comparison of SimultaneousArithmeticRealization §§1.1(a) and 1.3, section 0.29 with the laws of relative rank of ContinuousRankLatticesAndFiltrationsPartIII §2.3, read in an ordered abelian group as HyperfiniteLengthCategoriesPartIII §0.21 reads them, and section 2.30 with the iterated composites of HyperfiniteLengthCategoriesPartIII §5.20(a); this roadmap states them as its own sections.
 
 It leaves to named roadmaps, and states none of:
 
 - internal types, the standard internal types ℕˢ and ℝˢ, transfer and the quotation ★, internal maps, [m] and the internal cardinality |I|ₕ, and legality: stated by HyperfiniteLengthCategories §§2.4, 2.5, 3.6, 3.7 and 4.9–4.11;
 - the relations ≼ and ≺, scales and moderate elements, the residue field R_G with res, G-small types and residue sums: stated by HyperfiniteLengthCategoriesPartII §§1.1, 1.2, 2.6, 2.7 and 4.12;
-- signatures, length categories at a scale, the relative-rank laws read in an ordered abelian group, leakage, objects, subobjects with their dimension, maps with images, preimages and kernels, rank–nullity, endomorphisms, hyperfinite products with single and eval, the dimension of a product, peeling and iterated composites with their costs: stated by HyperfiniteLengthCategoriesPartIII §§0.21, 1.2, 2.4, 2.7, 2.8, 3.9, 3.12–3.14, 4.15, 4.17, 5.19 and 5.20;
+- signatures, length categories at a scale, the relative-rank laws read in an ordered abelian group, leakage, objects, subobjects with their dimension, relations and their inverses, maps with images, preimages and kernels, rank–nullity, endomorphisms and inverses of bijective maps, hyperfinite products with single and eval, joins, the dimension of a product, peeling, block-triangular maps and iterated composites with their recursion, squares and costs: stated by HyperfiniteLengthCategoriesPartIII §§0.21, 1.2, 2.4, 2.7, 2.8, 3.9, 3.11–3.14, 4.15–4.17, 5.19 and 5.20, whose route for the iterated composites 2.30 follows in order to state their legality in the length and the sequence;
 - the laws of relative rank of an isotone valuation: stated by ContinuousRankLatticesAndFiltrationsPartIII §2.1;
 - knots of a uniform grid with their bound, cover, gap and uniqueness: stated by ActivationOfProjectedProductsPartII §4.14(e);
 - the sampling theorem for k-uniform strategies: stated by ApproximateNashEquilibria §3.1;
@@ -943,9 +969,9 @@ No declaration of the pinned Tau Ceti is used.
 
 - §2.4: internal types, among them the internal type ★Stage of stages and the standard internal types (2.9).
 - §2.5: transfer and the quotation ★, by which push, pending, fill and count act on scenes (2.9, 2.10).
-- §3.6: internal maps and predicates, internal finiteness and cardinality |I|ₕ, and [m] (2.9).
+- §3.6: internal maps and predicates, internal finiteness and cardinality |I|ₕ, and [m] with the values of its elements (2.9, 2.30).
 - §3.7: ℕˢ and ℝˢ with their arithmetic (2.9).
-- §§4.9–4.11: spaces, plots and legal families, legality on internal types and the closure rules, so that store, edge, toss, rides and drops are legal (2.9, 2.10).
+- §§4.9–4.11: spaces, plots and legal families, legality on internal types and the closure rules, among them the legality of proofs (§4.9(c)) and of definitions by cases (§4.11(b)), so that store, edge, toss, rides and drops are legal (2.9, 2.10, 2.30).
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartII
 
@@ -953,21 +979,24 @@ No declaration of the pinned Tau Ceti is used.
 - §1.2: scales and G-moderate elements (2.9, 2.10).
 - §2.6: the residue field R_G and res, positive and infinite on moderate infinite elements (2.9, 2.10).
 - §2.7(d): G-small internal types (2.10(d)).
+- §4.12(a): [m] is G-small for G-moderate m (2.30).
 - §4.12(b): residue sums, with the sum of a constant c over I equal to res|I|ₕ·c (2.10(d), 2.12).
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartIII
 
 - §0.21: the laws of relative rank of ContinuousRankLatticesAndFiltrationsPartIII read in a linearly ordered abelian group (0.29).
-- §1.2 and §2.4: signatures and length categories at a scale (2.9).
+- §1.2 and §2.4: signatures and length categories at a scale, with Π, eval and single legal as functions of the index type (§1.2(b)) (2.9, 2.30).
 - §§2.7–2.8: modularity of the dimension and the laws of leakage, D increasing in its first argument (2.11, 2.12).
 - §3.9: objects and subobjects with their dimension, a bounded modular lattice on which dim is strictly increasing and modular (2.9, 2.11, 2.12).
-- §3.12: maps, images, preimages and kernels, rank–nullity dim(U ⊓ ker f) + dim f(U) = dim U and D(f(U), V) = D(U, f⁻¹V) (2.10–2.12).
-- §3.13: injective maps and the ring End V (2.9, 2.12).
+- §3.11(a): relations, with their inverses and composites legal (2.30).
+- §3.12: maps, coded by their graphs and equal when they agree at ⊤, with composition and subtraction legal; images, preimages and kernels, rank–nullity dim(U ⊓ ker f) + dim f(U) = dim U and D(f(U), V) = D(U, f⁻¹V) (2.10–2.12, 2.30).
+- §3.13: injective maps, the inverse of a bijective map, whose graph is the inverse relation (§3.13(b)), and the ring End V (2.9, 2.12, 2.30).
 - §3.14(b): the leakage of subobjects (2.11, 2.12).
-- §4.15: hyperfinite products with single and eval (2.12).
+- §4.15: hyperfinite products with single and eval, and maps into a product given by their evaluations (§4.15(b)–(c)) (2.12, 2.30).
+- §4.16(d): joins ⋁U of a legal family, with ⋁U ≤ W when every U_i ≤ W (2.10(d)).
 - §4.17(c): the dimension of a product of subobjects is the residue sum of their dimensions (2.12).
-- §5.19(b): peeling (2.10(d)).
-- §5.20: iterated composites advance(n, f, k) with their squares and their costs (2.10).
+- §5.19(b): peeling (2.10(d)); §5.19(d): a map of a product whose diagonal blocks are injective and whose blocks vanish against the score is bijective (2.30).
+- §5.20: iterated composites advance(n, f, k) of a legal sequence f with G-moderate length n, legal in k, with their squares (b) and their costs (c) (2.10); 2.30 builds the family by the route of §5.20(a) and makes it legal in n and f as well (2.10(b)).
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartIII
 
@@ -989,4 +1018,4 @@ No declaration of the pinned Tau Ceti is used.
 ## References
 
 - [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, preprint, 2026, in the authors' repository openai/math at commit 25d68c0. Machine-written and not refereed. Theorem 11.23 (p. 315) and §11.3.1 (p. 317); Theorem 12.9 (p. 338); Definition 12.10 (p. 339); Lemma 12.12 and Definition 12.13 (p. 340); §12.4.2 (pp. 341–343), with Definition 12.14 and the paragraph on the widths and volumes of the boxes (p. 342), the paragraph on the volume lost on completing the spectator block (pp. 342–343), and the paragraph on the convolution for a single bit (p. 343).
-- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, folder lean/OAI of openai/math at commit 25d68c0. Machine-written and not refereed. The files under lean/OAI/NumberTheory/EllipticRank named at each section: Geo/Envelope, Stage, Hierarchy, Shape, Chip, Pitch, Defect, Price, Tuning, Freq, Occupancy, Rise, Laser, Fraction, Funnels, Engine, Assign, Tiles, Retention, Sample, Clarity, Decoder, Tone, Score, Prism, Folio, Frames, Medium, Lanes, Swap and Fibers; FW/Board, Vertex, Cube, Ride, Joint, Face, Ink and Stencil; Housing/Basic, Ratio and Rate; XTR/Empirical; and, for the headline of ObstructionToMixingPartIII, Geo/Relative and Production.
+- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, folder lean/OAI of openai/math at commit 25d68c0. Machine-written and not refereed. The files under lean/OAI/NumberTheory/EllipticRank named at each section: Geo/Envelope, Stage, Hierarchy, Shape, Chip, Pitch, Defect, Price, Tuning, Freq, Occupancy, Rise, Laser, Fraction, Funnels, Engine, Assign, Tiles, Retention, Sample, Clarity, Decoder, Tone, Score, Prism, Folio, Frames, Medium, Lanes, Swap and Fibers; FW/Board, Vertex, Cube, Ride, Joint, Face, Ink and Stencil; HX/Advance; Housing/Basic, Ratio and Rate; XTR/Empirical; and, for the headline of ObstructionToMixingPartIII, Geo/Relative and Production; with lean/OAI/NumberTheory/RankCircuits/HX/Factor (2.30).
