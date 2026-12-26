@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AbelianCategoriesWithLengthPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/Cat/Builder: Seed.lean (Preadd, Seed, WeakPB, Model, Model.Intersection), PreaddPlus, SeedBasic, SeedPlus, Model.lean (1, calculus and models); SeedPullback.lean (Excision, Excision.weakPB, excision_of_rank, weakPB_of_rank) (1, excision and ranks); Barr.lean (denseFilter, patch, sec, secCut, Stable, generic, lifts, realize, WeakPB.exists_model) (2); Raw, RawBasic, RawSheet (sheet), RawAPI (mono_arrow, epi_arrow), Display (Display, Strict, ExactCopy, Simulation, Intersection), DisplayAPI, ModelRaw, Simulation.lean (WeakPB.exists_simulation), DisplayWires, Relates, Universal (Simulation.universal) (3); Charge.lean (Wires.nullity, Value, exists_charge, exists_length) (4); located, not restated: Cat/Defs, Cat/Length, Cat/Length/Build (ofFiber, ext_fiber, strict_of_fiber), Builder/Wires, Test, WireTests, Extend (Parts I and II); C02/Window/Exact/MatrixSeed (exists_seed) and Representation (exactTheory)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/Builder/Barr.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/Builder/Barr.lean"
+fetched_at = "2026-12-26T18:35:18Z"
+sha256 = "2c1b773ee4f75dfe916c0e2bc699a82e5689334a955892a1bd77df5d6cb2c18e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the packages of AbelianCategoriesWithLength and AbelianCategoriesWithLengthPartII. Keyed by Cat/Builder/Barr.lean, the realization theorem; the other 27 files named in the locator were read at the same commit through the same service, and none has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by file and declaration name only."
+cited_for = ["1", "2", "3", "4"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definition 3.69 'Seed and extension' (p. 189); the paragraph on modules after Definition 5.5 (p. 489); the unnumbered paragraph 'Transport on intervals' (pp. 505-506)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T18:41:23Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; M3 of the filing; the same file (same sha256) and key as OAI26RHE in the packages of AbelianCategoriesWithLength and its Part II. Printed page numbers equal the page positions (running heads read on pp. 189, 489 and 505). Compared only: its Definition 3.69 uses the word seed for another notion; no statement of this roadmap rests on it."
+cited_for = ["1", "2", "3"]
