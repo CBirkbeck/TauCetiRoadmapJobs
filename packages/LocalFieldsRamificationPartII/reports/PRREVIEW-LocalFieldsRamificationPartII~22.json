@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalFieldsRamificationPartII~22",
+  "head": "3420867d9f88e1484c614fcfd725099785ba9d5e",
+  "pr": 9170,
+  "folder": "LocalFieldsRamificationPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since 9d95657: the Layer 5 Dependencies sentence for 5.7 checked item by item against the Needs line of 5.7 and against 8 declarations at the pins; the kkv16 References entry checked against the text (definition (8), Corollary 2.2, printed pages 6 and 7); ClassicalAdicEtaleCohomology 5.3 resolved on main; both earlier small corrections repaired; the title and description read against the change from the merge base and this head; all automatic checks passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; 8 fingerprint transitions unclassified, read as editorial (C01); seeded sample outside the changed passages",
+  "text": "69f092b24ab839d2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3420867d9f88e1484c614fcfd725099785ba9d5e",
+   "head": "3420867d9f88e1484c614fcfd725099785ba9d5e",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The eight units need a record file under `goals/fingerprint-changes/`, and this round may not write one.",
+    "where": "record file `goals/fingerprint-changes/LocalFieldsRamificationPartII-774b75ab.toml` on the pull request's branch",
+    "raised": "PRREVIEW-LocalFieldsRamificationPartII~22"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: I confirmed the collision at the open heads: - #8690 (`fc2506a`) adds `**5.7 Overrings and convex subgroups.**`.",
+    "where": "the rebase of whichever pull request adding a §5.7 here merges second",
+    "raised": "PRREVIEW-LocalFieldsRamificationPartII~22"
+   }
+  ]
+ }
+}
