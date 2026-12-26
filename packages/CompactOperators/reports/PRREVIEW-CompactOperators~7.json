@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CompactOperators~7",
+  "head": "872a870094715abd597e50b79443a3859ec086eb",
+  "pr": 8480,
+  "folder": "CompactOperators",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 23 changed lines since 9f030c7. Checked the added section 1.8 (statement, route, specialisation, two Checks, by hand and by a Lean probe), the affected 1.1 and 4.4, the consumer's citation, Serre1962 Prop. 7 and Kedlaya2007 Thm 16 at their locators, the pinned Tau Ceti and Mathlib by object, the dependency check (0 problems), the section check (0 findings) and the elaboration of Suggested.lean (22 sorry warnings only). One P2 finding: the pinned Tau Ceti already proves 1.8 as Matrix.norm_det_le_prod_mul_prod (TauCeti/Analysis/Matrix/Ultra/Basic.lean), so the addition should be a citation.",
+  "text": "717c49dca74e9ab7",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§1.8 restates a theorem the pinned Tau Ceti already proves, so the addition should be a citation of the library",
+    "where": "ActivationOfProjectedProductsPartIII, in this pull request: cite Tau Ceti `Matrix.norm_det_le_prod_mul_prod`, then remove §1.8",
+    "raised": "PRREVIEW-CompactOperators~7"
+   }
+  ]
+ }
+}
