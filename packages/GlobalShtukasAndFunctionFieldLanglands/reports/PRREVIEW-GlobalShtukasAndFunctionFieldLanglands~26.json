@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalShtukasAndFunctionFieldLanglands~26",
+  "head": "26b4db1e640ea69b9ef9afc7835f18b7e0f9321e",
+  "pr": 7284,
+  "folder": "GlobalShtukasAndFunctionFieldLanglands",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since b41d2ab; checked: the folder is identical to b41d2ab; the previous small correction C01 (merge order with #6711 missing from the description) is repaired; title and description read against the head and the folder's 41-line change against the merge base; cited AutomorphicLFunctionsAndLocalFactors sections resolved again at this head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no message; all automatic checks passed; fingerprint kinds not verifiable",
+  "text": "e580fc60394efe53",
+  "supplier_gaps": "add"
+ }
+}
