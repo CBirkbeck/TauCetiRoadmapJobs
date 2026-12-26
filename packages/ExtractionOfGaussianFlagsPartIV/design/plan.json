@@ -1,0 +1,1097 @@
+{
+ "roadmap": "ExtractionOfGaussianFlagsPartIV",
+ "title": "Extraction of Gaussian flags, part IV",
+ "parent": "ExtractionOfGaussianFlags",
+ "summary": "From the raw cube of ExtractionOfGaussianFlagsPartIII to a located cube on a stack (Produces, 5.19(b)) and the first half of the extraction theorem (Fields from equipment and no port, 6.20), through boards, a chosen radius and zoom, bundled columns, grounding by shifted bins, the Fano inequality in the modular quotient of cut arrays, a stop lemma on the forms of three bits, the pivot theorem, sampled and stacked sectors and the reset; with two general lattice statements (0.21, 0.22) and the lattice form of Fano's theorem for ProjectiveConfigurationTheorems.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Valuation quotients of lattices and a stop lemma over an ordered field",
+   "targets": [
+    {
+     "id": "0.21",
+     "kind": "theorem",
+     "name": "IsIsotoneValuation.quotientConvex",
+     "statement": "For a lattice L, a linearly ordered abelian group Lambda, a convex subgroup N and val : L -> Lambda with (V1) and (V2), put rel(a,b) = val(a) - val(a meet b) and a <= b mod N iff rel(a,b) in N. (i) This is a preorder containing <=, and join and meet are monotone for it. (ii) The quotient L_N by a <= b <= a is a lattice with the classes of join and meet; q : L -> L_N is a surjective lattice homomorphism, so lattice inequalities and least/greatest elements pass to L_N; q(a) <= q(b) iff rel(a,b) in N; q(a) = q(b) iff val(a join b) - val(a meet b) in N. (iii) Lambda/N is linearly ordered; val induces vbar : L_N -> Lambda/N with (V1), strictly increasing; L_N is modular.",
+     "hypotheses": [
+      "L a lattice",
+      "Lambda a linearly ordered abelian group",
+      "N a convex subgroup of Lambda (N = 0 allowed)",
+      "val satisfies (V1) and (V2)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Shoal.lean (the case of 4.12(a): Fish, Fish.loss, the Preorder instance, Fish.plus_mono, Fish.meet_mono, Shoal and its Lattice, BoundedOrder and IsModularLattice instances)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §0.21",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.2",
+      "tauceti:TauCeti.ConvexSubgroup",
+      "tauceti:TauCeti.ConvexSubgroup.quotientLinearOrder",
+      "tauceti:TauCeti.ConvexSubgroup.quotientIsOrderedMonoid",
+      "mathlib:Multiplicative",
+      "mathlib:IsModularLattice",
+      "mathlib:Antisymmetrization"
+     ],
+     "api": [
+      {
+       "name": "quotientMap",
+       "role": "construction",
+       "statement": "q : L -> L_N, a surjective lattice homomorphism"
+      },
+      {
+       "name": "valBar",
+       "role": "construction",
+       "statement": "vbar : L_N -> Lambda/N with vbar(q a) = val(a) mod N, satisfying (V1), strictly increasing"
+      }
+     ],
+     "tests": [
+      {
+       "name": "lexicographicChain",
+       "kind": "computation",
+       "statement": "Lambda = R x R lexicographic, N = 0 x R, chain 0 < a < b with values (0,0),(0,1),(1,0): q(a) = q(0), q(b) != q(a), vbar = 0, 1."
+      },
+      {
+       "name": "convexityNeeded",
+       "kind": "non-example",
+       "statement": "Lambda = Z, N = 2Z (not convex), chain with values 0,1,2,3: c <= a <= b mod N but rel(c,b) = 1 not in N, so transitivity fails."
+      },
+      {
+       "name": "notValueComparison",
+       "kind": "non-example",
+       "statement": "Two distinct lines of K^2 (Lambda = Z, N = 0) have equal val but rel = 1, so they stay distinct in L_N."
+      }
+     ]
+    },
+    {
+     "id": "0.22",
+     "kind": "theorem",
+     "name": "stop_of_fano",
+     "statement": "Let K be a linearly ordered field, L a modular lattice with bottom satisfying Fano(X,A,B,D) for all quadruples, and Phi : (Bool^3 -> Bool) x K -> L antitone in its second argument. If (xor) Phi(w,t) <= Phi(x,s) join Phi(y,s) for every basis (x,y,z), w = x xor y, s >= 1/10, t >= 2s + 1/20, and (ind) Phi(x,1/10) meet (Phi(y,1/10) join Phi(z,1/10)) <= bottom for every basis, then Phi(e123, 8/10) <= bottom.",
+     "hypotheses": [
+      "K a linearly ordered field",
+      "L a modular lattice with OrderBot",
+      "Fano holds in L for all quadruples",
+      "Phi antitone in t",
+      "(xor)",
+      "(ind)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Trio.lean (Trio, Form, basis, slice, stop; the case K = R*)"
+     },
+     "prerequisites": [
+      "mathlib:IsModularLattice",
+      "mathlib:IsModularLattice.sup_inf_le_assoc_of_le",
+      "mathlib:OrderBot",
+      "mathlib:Antitone",
+      "mathlib:LinearOrder",
+      "mathlib:Field",
+      "mathlib:IsStrictOrderedRing"
+     ],
+     "api": [
+      {
+       "name": "Trio.basis",
+       "role": "definition",
+       "statement": "(x,y,z) is a basis iff p -> (x p, y p, z p) is injective on Bool^3"
+      },
+      {
+       "name": "Fano",
+       "role": "definition",
+       "statement": "X meet (A join B join D) <= ((X join A) meet (B join D)) join ((X join B) meet (D join A)) join ((X join D) meet (A join B))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "fanoNeeded",
+       "kind": "non-example",
+       "statement": "Subspaces of F2^(Bool^3) with Phi(w,t) = F2 w: (xor) and (ind) hold, Phi(e123, 8/10) != 0; Fano fails there."
+      },
+      {
+       "name": "bases",
+       "kind": "computation",
+       "statement": "(e23, e13, e123) is a basis, (e12, e13, e23) is not (their xor is 0); there are 8! = 40320 bases."
+      },
+      {
+       "name": "thresholds",
+       "kind": "computation",
+       "statement": "2(3/10) + 1/20 = 13/20 <= 8/10 and 2(1/10) + 1/20 = 1/4 <= 3/10."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "The cost of grading by shifted bins",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Bins.loss_center_bound",
+     "statement": "bend(X,Y,Z) = pair(mid(X,Y),Z) - (pair(X,Z)+pair(Y,Z))/2. (a) bend >= 0; d(mid(X,Y),Z)^2 + 2 bend = (d(X,Z)^2+d(Y,Z)^2)/2 - d(X,Y)^2/4; 4 bend <= quadGap(X,Z,Y,W); bend(X,Y,clamp(Z,a,b)) <= bend(X,Y,Z) for G-moderate a,b; d1(mid(X,Y),0) <= (d1(X,0)+d1(Y,0))/2. (b) bill_g(X,Y,Z,W) = quadGap(X,Z,Y,W)/4 + err(d1(X,0)+d1(Y,0)); ht avg_p sum_i fat(X,Y,lo(part(p,Z,i))) <= bill_g; for every shift p and r, sum_i excess(see_i X, const_center(i), r+ht) <= excess(X, trim Z, r). (c) loss_g(X,Y,Z) = avg_p of the slicing loss, >= 0; if ht > 0, r >= 0: loss_g <= 16 r bill_g/ht + 2excess(X,0,r) + 2excess(Y,0,r) and loss_g <= 16(r+ht) bill_g/ht + 2excess(X,trim Z,r) + 2excess(Y,trim Z,r); loss_g(X,Y,U) <= quadGap(X,Y,Z,W) + loss_g(X,Z,U) + loss_g(Y,W,U).",
+     "hypotheses": [
+      "X,Y,Z,W,U flags of an object V of a length category at G",
+      "g bins at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Grade/Pay.lean (Flag.bend, bend_nonneg, cat_mid, bend_le, bend_trim, d1_mid_le; Bins.bill, sum_fat, excess_center, loss, loss_nonneg, loss_zero_bound, loss_center_bound, loss_edge)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.16"
+     ],
+     "api": [
+      {
+       "name": "bend",
+       "role": "definition",
+       "statement": "bend(X,Y,Z) = lift(Z, fat(X,Y,.)) >= 0"
+      },
+      {
+       "name": "bill",
+       "role": "definition",
+       "statement": "bill_g(X,Y,Z,W) = quadGap(X,Z,Y,W)/4 + err(d1(X,0)+d1(Y,0))"
+      },
+      {
+       "name": "loss",
+       "role": "definition",
+       "statement": "loss_g(X,Y,Z) = avg over shifts of the loss of the slicing part(p,Z,.)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "threeLines",
+       "kind": "computation",
+       "statement": "Lines l1,l2,l3 in a plane, X=1_l1, Y=1_l2, Z=W=1_l3: bend = 1/2, identity 1/2 + 1 = 3/2, quadGap(X,Z,Y,Z) = 6 >= 2; the reversed difference would be -1/2."
+      },
+      {
+       "name": "oneRow",
+       "kind": "degenerate",
+       "statement": "n = 0: single slice (bot,top), fat(bot) = 0, loss_g = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Boards, the choice of a radius, rescaling and bundled columns",
+   "targets": [
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "Surf",
+     "statement": "Boards X(S,x) on V over masks S of a locTier-small A and tapes x in Tape(A,Reed). (a) Surf(T,f,X,m): ledgerD <= G; val dim V ledgerD-moderate; m > 0 with val m ledgerD-moderate, not ledgerD-tiny; X legal; bounded by a ledgerD-moderate b; reads its masks; (escape) (val(ex(X(S),X(empty),1/10^6)/m))^2 <=_{v(pebble)} (|S|+1)^3; (tail) ex(X(S),X(empty),res(Q_{i+2})/2) QS_i-small against m for i <= 509999990, |S| QS_i-moderate; (gate) E_X(S)(align sigma) T-small for sigma in f pure on S; (perm) D(X(S), x -> X(pi S, align(sew pi)x)) T-small. (b) Smooth, Loud, Ground. (c) ex(X,Y,0) = D(X,Y); ex >= 0, antitone in r; ex(X,Z,a+b) <= 2ex(X,Y,a)+2ex(Y,Z,b); D <= 2ex(r) + 2r^2 dim V; ex(r)+ex(-r) = 2(D + r^2 dim V). (d) |Reed| <= rowCap.",
+     "hypotheses": [
+      "A small at locTier",
+      "f a menu on A",
+      "T a scale",
+      "m in R_G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Surf.lean (sizes, reed_card, Board, ex, Small, Mild, Surf, Smooth, Loud, Ground); Reef/Ex.lean; Reef/Drop.lean (twins)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §1.1",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §2.9",
+      "roadmap:ExtractionOfGaussianFlags §2.7"
+     ],
+     "api": [
+      {
+       "name": "ex",
+       "role": "definition",
+       "statement": "averaged excess of two families over a testable nonempty type"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exIdentity",
+       "kind": "computation",
+       "statement": "dim V = 1, X = const_1, Y = 0, r = 1/2: 1/4 + 9/4 = 5/2 = 2(1 + 1/4)."
+      },
+      {
+       "name": "reedSize",
+       "kind": "computation",
+       "statement": "|Reed| = 2^60 beta^1502 Slack_700000001 <= beta^1504 <= Slack_695000000."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "flex",
+     "statement": "wind = idx^800000000, flex(n) = n^wind: n <= flex(n); flex(0)=0, flex(1)=1; multiplicative; monotone; 10^6 flex(floor(n/4)) <= flex(n); flex(beta) exceeds every standard power of v(ledgerD); flex(Q_i) <= Q_{i+1}/2 for standard i.",
+     "hypotheses": [
+      "n, m in N*"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Ramp.lean"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "standardExponentFails",
+       "kind": "non-example",
+       "statement": "With n -> n^2, n = 4: 10^6 > 16."
+      },
+      {
+       "name": "growthFromBeta",
+       "kind": "characterisation",
+       "statement": "With exponent idx^600000000, flex(beta) would stay below v(ledgerD)."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "winner",
+     "statement": "For a cube Z on V and r in R_G: toe, radius, share, echo, prize. (a) prize has a maximiser over S subset deck, n <= beta if ledgerD <= G and Z legal. (b) If ledgerD <= G, Gossip(V), NoPort(V), every file has a winner on a stack of V. (c) For a winner with amp, kappa = 1/amp, kappa_R = res kappa, varpi = kappa_R^2 echo(S,n): the listed bounds (echo positive, not tiny; n >= 1; |S| <= extent; comparison; 0 < amp < 1; kappa_R >= 1; varpi moderate, not tiny; kappa_R^2 x water-small against varpi when x/dim V <= mu).",
+     "hypotheses": [
+      "Z a cube on V (raw for (phi,r) in (b),(c))",
+      "ledgerD <= G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Contest.lean (toe, radius, share, echo, prize, contest, Winner, winner); Reef/Winner.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §1.1",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §2.11",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §2.17",
+      "roadmap:ExtractionOfGaussianFlagsPartII §4.15",
+      "roadmap:ExtractionOfGaussianFlags §2.4",
+      "roadmap:ExtractionOfGaussianFlags §2.5"
+     ],
+     "api": [
+      {
+       "name": "Winner",
+       "role": "definition",
+       "statement": "(Z,r,S,n) with Z raw for (phi,r) and (S,n) a maximiser of prize"
+      }
+     ],
+     "tests": [
+      {
+       "name": "offset",
+       "kind": "characterisation",
+       "statement": "share(S',0) > 0 keeps the quotient of 2.5(b) finite; n = 0 never wins: prize(S,0) <= 2^200 (r dim V)^2/(Q_0^2(|S|+1)) < prize({i},1)."
+      },
+      {
+       "name": "radiusOne",
+       "kind": "computation",
+       "statement": "ex at radius 1 of flags within [0,1] is 0."
+      },
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "c0 = 8 (4 10^6)^2 = 1.28 10^14."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "zoom",
+     "statement": "zoom(S,x) = scale(Z(S,x),kappa). (a) ex(zoom(S'),zoom(empty),kappa_R res radius(r,n')) = kappa_R^2 echo(S',n'); ex(zoom(S),zoom(empty),1) = varpi; comparison above a radius. (b) escape (k+1)^3 bound and tails for |S'| = k|S|. (c) bounded by kappa, reads masks, D scales by kappa_R^2; perm, gate, Rect water-small; loud at |S'| = |S|.",
+     "hypotheses": [
+      "a winner on V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Zoom.lean (zoom, zoom_ex, zoom_win, zoom_fee, zoom_escape, zoom_tail); Reef/Wake.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §1.4",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §2.15",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §2.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radiusToOne",
+       "kind": "computation",
+       "statement": "kappa_R res(amp) = 1 so ex(zoom(S),zoom(empty),1) = varpi."
+      },
+      {
+       "name": "quarter",
+       "kind": "computation",
+       "statement": "n = 3: (3 + 1/Q_0)Q_0 = 3Q_0 + 1 <= 4 + 3Q_0."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "drag",
+     "statement": "Grids w = (site, on, iota); block, push, move, read, write. (a) read balanced, read(write x) = x, |block S| = |S||on|, block empty = empty, Rect preserved, move/sew/align identities, push focused. (b) For families reading their masks and a permutation sigma pure on S, smallness of the energy of sigma in case sigma is focused on S gives smallness of the energy of the same sigma. (c) drag(X)(S,x) = X(block S, write x): legal, reads masks, ex/D/Gamma at blocks, perm and gate transported.",
+     "hypotheses": [
+      "internal types A,K,B,R,I",
+      "w a grid"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Route.lean; Reef/Grid.lean; Reef/Drag.lean (gate_of_focus, drag, drag_ex, drag_perm, drag_gate)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "roadmap:SamplingFromExpandingNets §1.2",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §2.17",
+      "mathlib:Equiv.Perm.extendDomain"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "writeReadNotId",
+       "kind": "non-example",
+       "statement": "A = K = on = {1}, B = {1,2}: write(read x) loses the bit at 2."
+      },
+      {
+       "name": "blocks",
+       "kind": "degenerate",
+       "statement": "block empty = empty; |block {i}| = |on|."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "bundle",
+     "statement": "(a) For a menu f on A with |f| locTier-moderate, some file phi has for every n <= extent a grid u with sites Sheet x A -> Col in the deck, |on| = n, rows Row x Sheet -> Reed, push(u,sigma) = phi(c) for each sigma in f. (b) If ledgerD <= G, Gossip(V), NoPort(V), there are a stack W of V, a board X on W and m with Surf(water,f,X,m), Smooth(water,X,m), Loud(X,m).",
+     "hypotheses": [
+      "ledgerD <= G",
+      "Gossip(V)",
+      "V has no port",
+      "|f| locTier-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Bundle.lean (furnish, bundle)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.4",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §1.1",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §1.8",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §2.11",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §2.17",
+      "roadmap:ExtractionOfGaussianFlags §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sizes",
+       "kind": "computation",
+       "statement": "extent |A| <= beta^3 = short and (extent+1)|f| <= cols."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Grounding the flag of the empty mask",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "arch",
+     "statement": "B_g(s;u,v) = avg_x loss_g(X(u,x),X(v,x),X(s,x)); dragFee; near. (a) edge bound; dragFee bounded; bound of B by 16(r+2+ht)(Gamma/4 + err(dragFee(u)+dragFee(v)))/ht + 4ex + 4ex when near. (b) Ridge(T,j); brake: B QS_j-small. (c) Weir; choice of bins: some g with n_g = n, a_g = a, h_g = b has Weir(g,QS_j,X,m).",
+     "hypotheses": [
+      "X a board",
+      "Surf(T,f,X,m), Smooth(T,X,m), Ridge(T,j) in (b),(c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Brake.lean (bill, bill_edge, dragFee, Near, bill_bound, Ridge, brake, Weir, arch)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ridge",
+       "kind": "computation",
+       "statement": "Ridge(water,509999960) holds; Ridge(water,509999990) fails since Q_509999992 is not water-moderate."
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Weir.float",
+     "statement": "(a) Float(F,c) and Surf(T,f,X,m), L <= T give Surf(L,f,F o X,c m). (b) Nest, sewBox, prints: dim Nest = prints dim V; excess and d^2 formulas; sewBox(Z) within [-h,h] if trim Z = Z. (c) Weir(g,T,X,m) and V a stack of O give Nest a stack of O and Float(sewBox,prints).",
+     "hypotheses": [
+      "F a map of flags",
+      "g bins",
+      "Z a flag of V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Float.lean; Reef/Center.lean (Nest, sewBox, prints, nest_dim, nest_ex, nest_d, nest_pivot, Weir.stack, Weir.float)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.16",
+      "roadmap:ExtractionOfGaussianFlags §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneRow",
+       "kind": "degenerate",
+       "statement": "n = 0: Nest = V^k, d(sewBox X, sewBox Y)^2 = res(k) d(X,Y)^2."
+      },
+      {
+       "name": "factorNeeded",
+       "kind": "non-example",
+       "statement": "k = 2, n = 0: excess doubles, so Float(sewBox,1) fails."
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "drop",
+     "statement": "If V is a stack of O and Surf(water,f,X,m), Smooth(water,X,m), Loud(X,m), there are a stack W of O, a board Y on W and m' with Surf(wave,f,Y,m'), Smooth(wave,Y,m'), Loud(Y,m'), Ground(Y).",
+     "hypotheses": [
+      "V a stack of O"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Drop.lean (drop)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.8",
+      "target:3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rowsCover",
+       "kind": "non-example",
+       "statement": "n = 0 bins would give sewBox(Z) within [0,2], not within grain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Injective doubling, Fano inequalities and the pivot theorem",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "Two.fano",
+     "statement": "Two(V): id + id injective. (a) Two passes to objects with an injection into V, objects onto which V maps, stacks of V; x + x in a implies x in a. (b) If Two(V), Fano and its dual hold in Sub V.",
+     "hypotheses": [
+      "V an object of a length category at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Two.lean (Two, Two.mono, Two.epi, Two.stack, Two.half, Fano, Two.fano, Two.dual)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:ExtractionOfGaussianFlags §2.4",
+      "gap:lattice-form-of-fano"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "F2Z3",
+       "kind": "non-example",
+       "statement": "Coordinate lines and the line of (1,1,1) in F2^3 and Z^3 violate the first inequality."
+      },
+      {
+       "name": "dualF2",
+       "kind": "non-example",
+       "statement": "Coordinate planes and x1+x2+x3=0 in F2^3 violate the dual; over Q the left side is 0."
+      },
+      {
+       "name": "diagonalPoints",
+       "kind": "compatibility",
+       "statement": "Over a division ring with 2 != 0 the three meets are the diagonal points, spanning the plane (ProjectiveConfigurationTheorems 1.3)."
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "construction",
+     "name": "Shoal",
+     "statement": "Cut arrays a : I -> Sub V, Lk(a,b) = avg_i lk(a_i,b_i), a <= b iff Lk pebble-small against m. (a) Preorder; quotient Shoal bounded modular with classes of cutwise operations; Fano and dual if Two(V); Pool = Shoal x Shoal^op modular, Fano if Two(V). (b) mark(X,t) antitone; order criteria; nearness, join, absorption and light bounds. (c) topHit, bottomHit, Quiet: invariant under reindexing; gives mark(X,strip) <= mark(Y,-strip) and mark(X,strip) meet mark(Y,strip) <= bottom.",
+     "hypotheses": [
+      "I testable nonempty",
+      "m > 0 in R_G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Shoal.lean (Fish, Fish.loss, Shoal, fano, dual, emit); Reef/Mark.lean (Pool, mark, mark_le, mark_disjoint, mark_bot, mark_near, mark_join, mark_absorb, mark_light); Reef/Overlap.lean"
+     },
+     "prerequisites": [
+      "target:0.21",
+      "target:4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "mathlib:IsModularLattice",
+      "mathlib:Prod.instLattice",
+      "mathlib:OrderDual"
+     ],
+     "api": [
+      {
+       "name": "emit",
+       "role": "construction",
+       "statement": "class of a cut array in Shoal"
+      },
+      {
+       "name": "mark",
+       "role": "construction",
+       "statement": "(emit of cuts at t, emit of cuts at -t) in Pool"
+      }
+     ],
+     "tests": [
+      {
+       "name": "botTop",
+       "kind": "computation",
+       "statement": "dim V = 1, one index, m = 1: Lk(top,bot) = 1 not small, emit bot < emit top."
+      },
+      {
+       "name": "markBelowBot",
+       "kind": "computation",
+       "statement": "const_(1/2): mark at 1 <= bot, mark at 1/4 not."
+      },
+      {
+       "name": "joinNeeds2s",
+       "kind": "non-example",
+       "statement": "X = Y = const_(3/8), t = 3/4, s = 1/2: the join bound fails."
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "Trio.stop",
+     "statement": "(a) Modular lattice with bottom: X <= A join D, D <= S, A meet S <= bottom give (X join A) meet S <= D. (b) Stop lemma over R* (0.22 with K = R*). (c) Piers, duo, key, braid, castForm, At; for every basis some q has At(x,q,fst), At(y,q,snd), At(z,q,thd); At(x,q,fst), At(y,q,snd) give At(x xor y, align(braid) o q, fst).",
+     "hypotheses": [
+      "L modular with bottom and Fano (b)",
+      "psi a pier of A (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Trio.lean (slice, stop); Reef/Beam.lean (Pier, pure, castForm, At, beam, xor)"
+     },
+     "prerequisites": [
+      "target:0.22",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "braidInvolution",
+       "kind": "computation",
+       "statement": "braid twice is the identity; key(braid u) = (u1 xor u2, u2, u3)."
+      },
+      {
+       "name": "basisNeeded",
+       "kind": "non-example",
+       "statement": "(e12,e13,e23) gives only 4 triples; no permutation q realises all three At."
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "ring_pivot",
+     "statement": "Silent(psi,f,X,m). (a) Under Silent: X(empty,x) within strip; d(a+c,b+d)^2 <= quadGap(a,b,c,d); traceCut chains; At gives comparisons with note. (b) Silent and Two(V) give note(e123,8/10) <= bottom and not Loud(X,m). (c) Surf(wave), Smooth(wave), Ground, Loud, Two(V), braid in f give i and s subset duo, i not in s, with not Quiet(X({i}),X(s)).",
+     "hypotheses": [
+      "psi a pier of A",
+      "Two(V) in (b),(c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Span.lean (Silent, traceCut, addGap, link, below, over, braided); Reef/Chime.lean (note, tone, hush, loud_bound, impossible, ring_pivot)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:4.12",
+      "target:4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "thresholds",
+       "kind": "computation",
+       "statement": "2s + 9 strip = 0.209 <= 0.25 at s = 1/10; 1/10 - 4 strip = 0.096 >= strip."
+      },
+      {
+       "name": "loudAtom",
+       "kind": "computation",
+       "statement": "y = 0, r = 2, x = 3/2: 1/4 <= 8."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "From a pivot column to a located cube",
+   "targets": [
+    {
+     "id": "5.15",
+     "kind": "theorem",
+     "name": "Roll",
+     "statement": "(a) Sides plus/minus, Pick(omega,g,i); part shapes; hit <= 10^8 d(see x, see z)^2; hit <= dim obj <= 10^10 excess(y,z,10^-6); excess(z,trim y,2) = 0. (b) splice averaging identity; Surf reads masks through splices. (c) tight sectors; slices tight; averaged quadGap bound; wt, tick, rock, Away. (d) Roll(X,m,s,i,t).",
+     "hypotheses": [
+      "z within [-grain,grain] in (a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Side.lean; Reef/Splice.lean; Reef/Roll.lean (Tight, row_tight, row_bill, wt, tick, rock, Away, Roll)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "(strip - grain)^2 >= 10^-8; (1/10000 - grain - 10^-6)^2 >= 10^-10; start = 0 would break the mass bound."
+      },
+      {
+       "name": "spliceEmpty",
+       "kind": "degenerate",
+       "statement": "s = empty: splice(empty,y,x) = x."
+      }
+     ]
+    },
+    {
+     "id": "5.16",
+     "kind": "theorem",
+     "name": "pivot",
+     "statement": "rotor(p,x) = part(p,X(s,x),j). (a) avg rock along rotor <= Gamma + B_g(s;a,c) + B_g(s;b,d) for Away. (b) hit bounds by tick and by weight. (c) With Smooth(wave), i not in s, |s| pebble-moderate and not Quiet, a Roll exists.",
+     "hypotheses": [
+      "Surf(wave,f,X,m)",
+      "Ground(X)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Pivot.lean (rotor, rotor_bound, rotor_tick, rotor_mass, pivot)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.8",
+      "target:4.12",
+      "target:5.15"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.17",
+     "kind": "theorem",
+     "name": "Roll.dock",
+     "statement": "(a) wt, tick, rock ledgerD-moderate; a Roll over J has a sample over K small at ledgerD and G. (b) Dock(f,X,m,s); from a stack, Surf(wave), Ground and a Roll over K, a dock on a stack of O.",
+     "hypotheses": [
+      "Surf(T,f,X,m)",
+      "V a stack of O in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Cool.lean (observer_mod, Roll.cool); Reef/Dock.lean (Dock, Roll.dock)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.9",
+      "target:5.15",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §1.1",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §2.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14",
+      "roadmap:ExtractionOfGaussianFlags §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneSector",
+       "kind": "degenerate",
+       "statement": "K a point: W = obj(t), dim W = wt(t), D = tick, Gamma = rock."
+      }
+     ]
+    },
+    {
+     "id": "5.18",
+     "kind": "theorem",
+     "name": "Dock.locate",
+     "statement": "reset(X)(empty) = 0. Under Dock(f,X,m,s), against dim V: (a) dim V not ledgerD-tiny; growth; D(X(empty),0) wave-small; reset changes beach-small. (b) Gamma of resets locTier-small for Away; growth at locPrice; tails for LocStep; gate; perm; signal not locPrice-small. (c) Through a grid w with block(a) disjoint from s and |block a| = |a|, (V, drag(w)(reset X)) is a located cube for (ledgerD, locPrice, locTier, LocStep, l).",
+     "hypotheses": [
+      "Dock(f,X,m,s)",
+      "U small at locTier, l a menu with push(w,sigma) in f (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Reset.lean (reset, growth_old, error, change_base, smooth, growth, tail, gate, perm, active); Reef/Locate.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.6",
+      "target:5.15",
+      "target:5.17",
+      "roadmap:ExtractionOfGaussianFlagsPartIII §2.10",
+      "roadmap:ExtractionOfGaussianFlags §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "resetOnlyEmpty",
+       "kind": "characterisation",
+       "statement": "For a,b nonempty D(reset a, reset b) = D(X(a),X(b)); at a = b = empty the change is 0."
+      },
+      {
+       "name": "tailRange",
+       "kind": "characterisation",
+       "statement": "The bound grain^2 is wave-tiny, not water-tiny: the route stops below i = 509999990."
+      }
+     ]
+    },
+    {
+     "id": "5.19",
+     "kind": "theorem",
+     "name": "produces",
+     "statement": "(a) augmenting U by three points gives A, a grid, a pier and a menu f = {braid} u push(w,l). (b) If ledgerD <= G, Gossip(V) and V has no port, then Produces(V).",
+     "hypotheses": [
+      "ledgerD <= G",
+      "Gossip(V)",
+      "V has no port"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Reef/Produce.lean (augment, produces)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.6",
+      "target:2.7",
+      "target:3.10",
+      "target:4.11",
+      "target:4.14",
+      "target:5.16",
+      "target:5.17",
+      "target:5.18",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:ExtractionOfGaussianFlags §2.7",
+      "roadmap:ExtractionOfGaussianFlagsPartII §4.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "augmentedSize",
+       "kind": "computation",
+       "statement": "|A| = |U| + 3; |f| = |l| + 1 since push fixes the three new points and braid does not."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The first half of the extraction theorem",
+   "targets": [
+    {
+     "id": "6.20",
+     "kind": "theorem",
+     "name": "Equipped.fields",
+     "statement": "For scales G, H, a length category C at G, E at H, an object O of C and a recipient P on E: if O is equipped for P and has no port, then Fields(O,P): ledgerD <= G, G <= H, Produces(O), Writes(O), Carries(O,P).",
+     "hypotheses": [
+      "O equipped for P",
+      "O has no port"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Fields.lean (Equipped.fields)"
+     },
+     "prerequisites": [
+      "target:5.19",
+      "roadmap:ExtractionOfGaussianFlags §2.4",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:ExtractionOfGaussianFlags §2.7",
+      "roadmap:ExtractionOfGaussianFlagsPartII §3.11",
+      "roadmap:ExtractionOfGaussianFlagsPartII §4.15",
+      "roadmap:ExtractionOfGaussianFlagsPartII §5.26"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9"
+   ],
+   "what": "transfer, internal types, hyper arithmetic, testable types, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§3.8",
+    "§4.12",
+    "§5.14"
+   ],
+   "what": "growth relations, scales, moderate and tiny, R_G with val and res, maxima, residue averages, the constants Q_i, QS_i, Slack_i"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§0.21",
+    "§2.8",
+    "§3.9",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.17"
+   ],
+   "what": "relative ranks in an ordered group, leakage, Sub V, injective/surjective maps, quotients, products, dim of products"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§1.2",
+    "§1.4",
+    "§2.5",
+    "§2.6",
+    "§3.9",
+    "§3.10",
+    "§3.11"
+   ],
+   "what": "flags, cone operations and clamp, layer integrals, lifts, joint frames, moment and pair, box bounds"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§2.5",
+    "§2.7",
+    "§3.10",
+    "§4.11",
+    "§4.13",
+    "§4.14",
+    "§4.15",
+    "§4.16"
+   ],
+   "what": "tail, d and pair of flags, products of flags, mid/quadGap/excess/Rect/tapes, sectors and fat, slicings and loss, bins"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "balanced maps"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§2.1",
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "relative-rank laws and modularity from a positive valuation, read in an ordered group"
+  },
+  {
+   "roadmap": "ProjectiveConfigurationTheorems",
+   "sections": [
+    "§1.3",
+    "Layer 1"
+   ],
+   "what": "Fano's theorem on diagonal points; the lattice form of Fano's theorem (a section the package adds at the end of Layer 1)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§2.7",
+    "§2.8"
+   ],
+   "what": "stacks, recipients, equipment, no port, located cubes, LocStep, Produces, Writes, Carries, Fields; the statement of the extraction theorem"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartII",
+   "sections": [
+    "§3.11",
+    "§4.15",
+    "§5.26"
+   ],
+   "what": "Writes, Gossip, Carries"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIII",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.8",
+    "§2.9",
+    "§2.10",
+    "§2.11",
+    "§2.15",
+    "§2.16",
+    "§2.17"
+   ],
+   "what": "sizes, Col, Row, ren, files, masks, mean squares, the deck, moving blocks, freezing, cubes and the raw cube theorem"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartVI",
+   "what": "1.1(b)-(c) for grading the stock of a located cube; 6.20 composed with the second half into the extraction theorem"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartV",
+   "what": "the quotient of 4.12(a), i.e. 0.21"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "what": "the quotient of 4.12(a), i.e. 0.21; the extraction theorem through ExtractionOfGaussianFlagsPartVI"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "names 5.19(b) and 6.20 as the proofs of Produces and of the first half"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "the extraction theorem, through ExtractionOfGaussianFlagsPartVI"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartIII",
+   "what": "the extraction theorem, through ExtractionOfGaussianFlagsPartVI"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "the extraction theorem, through ExtractionOfGaussianFlagsPartVI"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "lattice-form-of-fano",
+   "title": "The lattice form of Fano's theorem",
+   "neededBy": [
+    "4.11"
+   ],
+   "detail": "Let M be an abelian group and L a set of subgroups of M closed under intersection and sum, with 2x in S implying x in S for S in L and x in M (submodules over a ring with 2 a unit; subspaces over a division ring with 2 != 0; subgroups of a finite abelian group of odd order). For X, A, B, D in L: X cap (A+B+D) subset (X+A) cap (B+D) + (X+B) cap (D+A) + (X+D) cap (A+B), and (X cap A + B cap D) cap (X cap B + D cap A) cap (X cap D + A cap B) subset X + A cap B cap D. Route: for x = a+b+d in X the three elements x-a, x-b, x-d lie in the three meets and sum to 2x; for x = a+v = b+w = d+z, y = 2x-a-b-d equals w+z-a, v+z-b, v+w-d and lies in A cap B cap D; halve. Checks: F2^3 and Z^3 with the coordinate lines and (1,1,1) violate the first; F2^3 with the coordinate planes and x1+x2+x3 = 0 violates the second; for four points in general position over a division ring with 2 != 0 the first says X lies in the span of the diagonal points, which by 1.3 is the plane. Lean: an AddCommGroup M and a set of AddSubgroup M closed under inf, sup and halving.",
+   "needs": "ProjectiveConfigurationTheorems states Fano's theorem on diagonal points (its 1.3) but not the lattice inequality for subgroup lattices closed under halving.",
+   "supplier": "ProjectiveConfigurationTheorems",
+   "section": "Layer 1: configuration theorems over a division ring"
+  },
+  {
+   "slug": "valuation-quotient-convex-subgroup",
+   "title": "The quotient of an isotone valuation with values in an ordered abelian group modulo a convex subgroup",
+   "neededBy": [
+    "4.12"
+   ],
+   "detail": "Stated here as 0.21 (Layer 0), at the generality ContinuousRankLatticesAndFiltrationsPartIII would state it after its 3.3; that roadmap is in an open pull request, so the statement is planned here and ExtractionOfGaussianFlagsPartV and VerticalFluxReduction cite it here.",
+   "needs": "ContinuousRankLatticesAndFiltrationsPartIII 3.3 states the quotient only for real values with N = 0.",
+   "supplier": "ExtractionOfGaussianFlagsPartIV",
+   "section": "Layer 0: Valuation quotients of lattices and a stop lemma over an ordered field"
+  }
+ ]
+}
