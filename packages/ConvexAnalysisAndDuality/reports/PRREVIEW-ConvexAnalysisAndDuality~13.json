@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvexAnalysisAndDuality~13",
+  "head": "29bf8e5265fcd249be1a2122277f0704b9e53090",
+  "pr": 8982,
+  "folder": "ConvexAnalysisAndDuality",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 119 changed lines since aae12c3. Checked the two supplier additions (1.5 Fourier-Motzkin elimination, 1.6 cuts of a convex set by hyperplanes): statements, routes and Checks recomputed with an adversarial table; 14 library declarations opened at the pins; elaborated types compared with the prose; elaboration clean (50 sorry warnings only); one-tactic probe closes neither theorem; dependency check 0 problems; section check 0 findings; no supplier gap; all automatic checks passed. Of the seeded sample only 1.6 lies in changed text and has no locator. Consumer citations of ActivationOfProjectedProductsPartII 3.10 and 3.11 resolved. Three small corrections (two adders of 1.5; closedness not needed in 1.6; untouched text: 1.3 and 1.4 now proved in Tau Ceti) and one format note.",
+  "text": "3a43ebf15f0e41e4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "29bf8e5265fcd249be1a2122277f0704b9e53090",
+   "head": "493e61a92faa33282a3aeac8735966a04620913e",
+   "findings": 2,
+   "lines": 17,
+   "folders": [
+    "ConvexAnalysisAndDuality"
+   ],
+   "corrections": true,
+   "onto": "63c359e821c97c26c548e21616586d163aa63530"
+  }
+ }
+}
