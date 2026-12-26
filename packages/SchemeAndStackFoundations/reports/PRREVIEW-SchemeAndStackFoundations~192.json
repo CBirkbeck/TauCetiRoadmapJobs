@@ -1,0 +1,44 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~192",
+  "head": "7eb372a633d6e33a6e278fa0b509cf0ff32ff17c",
+  "pr": 8864,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "review of the change against main: 133 changed lines since 9b8bfb4. Checked the four added sections (2.26-2.28, 3.9) and the added Lean declaration: statements, routes and Checks recomputed; 4 Stacks locators read at their tags (the seeded-sample target 2.28 among them); cited Mathlib and Tau Ceti declarations opened at the pins; consumer uses read; duplication and overlap against main and the open heads; elaboration (67 sorry warnings, no error) and a one-tactic probe; dependency check 0 problems, section check 0 findings; all automatic checks passed. Same head as the previous review: its six small corrections and one format note repeated, one small correction on the description added.",
+  "text": "81510531bc04fb6a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7eb372a633d6e33a6e278fa0b509cf0ff32ff17c",
+   "head": "95718c389033834ca60da2f6aa2262fd18085146",
+   "findings": 7,
+   "lines": 38,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "f13a632a8bb5f7f3a4ff93760942262e91ae9246"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C05: the collisions are real.",
+    "where": "rebase of the later of two pull requests sharing an id",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~192"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C06: confirmed at the head of #7690 (ResolutionInPositiveCharacteristic).",
+    "where": "§3.9 cites §0.32 after #7690 merges",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~192"
+   }
+  ]
+ }
+}
