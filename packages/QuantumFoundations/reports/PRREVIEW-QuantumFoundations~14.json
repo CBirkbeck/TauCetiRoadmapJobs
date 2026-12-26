@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumFoundations~14",
+  "head": "f80640e935348ff2e44f858d4f759e9e8c37ec86",
+  "pr": 8629,
+  "folder": "QuantumFoundations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 43 changed lines since 2c7145c. Checked: the repairs of the previous review (R01, C01, C02, C04, N01 repaired; C03 deferred as D01); every statement and Check of the added sections 8.5 and 8.6 recomputed (adversarial table with values); the eight supplier citations of their Needs lines opened on main (UnboundedOperators 2.3, 2.5, 6.2, 6.3; VonNeumannAlgebras Layers 1, 2, V4.0.Fields); the added supplier-contract sentence and two references; four source locators read in Dybalski-Spohn and Brooks-Seiringer Part II (arXiv v1); no seeded target lies in the changed or affected text. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the sentence can land only together with a `goals/fingerprint-changes/*.toml` record, which this round may not write.",
+    "where": "goals/fingerprint-changes record classifying QuantumFoundations Layer 8 and §§8.1–8.4 editorial",
+    "raised": "PRREVIEW-QuantumFoundations~13"
+   }
+  ],
+  "text": "f0a233927df5670a",
+  "supplier_gaps": "add"
+ }
+}
