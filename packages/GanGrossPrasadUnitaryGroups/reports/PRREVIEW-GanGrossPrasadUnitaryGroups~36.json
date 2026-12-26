@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~36",
+  "head": "26b4db1e640ea69b9ef9afc7835f18b7e0f9321e",
+  "pr": 7284,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 763f0c6; checked the pull request's title and description against the folder's change from the base and the head (citation narrowing only, no heading, declaration or supplier removed or added); resolved all 20 AL section ids the README cites at this head; one adversarial row computed for AL.3.3.11; all automatic checks passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with no diagnostics; no change outside the pull request's declared folders; fingerprint kinds not verifiable (no report).",
+  "text": "e580fc60394efe53",
+  "supplier_gaps": "add"
+ }
+}
