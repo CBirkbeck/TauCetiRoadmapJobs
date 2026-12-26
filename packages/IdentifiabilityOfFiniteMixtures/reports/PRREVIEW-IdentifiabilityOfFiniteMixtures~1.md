@@ -2,74 +2,78 @@
 
 **Verdict:** accepted
 
-**Summary.** Accepted: no finding. Each of the nine statements was recomputed by hand, including its degenerate cases (empty and non-injective families, `k = 0`, `n = 0`, variance `0`, zero measures, empty parameter sets), and every route closes with declarations that exist at the pins; `Suggested.lean` elaborates with `sorry` as the only warning and no statement closes with one tactic. There are two small corrections and two format notes, none blocking. Left for a human: the survey that carries seven of the eight source locators could not be read through the project's source service, so those locators, the wording and the arrangement were not compared with it; and the README itself names outside Lean libraries that already prove parts of 1.1, 3.2 and 5.1.
+**Summary.** Accepted: no finding. All nine statements, their routes and every Check were recomputed, with the degenerate cases (empty and non-injective families, `k = 0`, `n = 0`, variance `0`, a non-probability family, empty parameter sets), and every cited library declaration exists at the pins with the hypotheses the routes use; `Suggested.lean` elaborates with `sorry` as its only warning and none of its nine theorems closes with one tactic. There are two small corrections and two format notes, none blocking. For a human: the survey that carries seven of the eight in-text source locators, and the three primary papers, could not be read here, so those locators and the wording against that survey are unchecked.
 
-## C01 — 5.1 and 5.2 carry no source locator, although both are classical published results
+## C01 — The neighbour `KMeansAndHierarchicalClustering` named in Scope is neither on main nor among the open roadmaps
 
-A reader of 5.1 and 5.2 sees only "Proved here" and cannot tell that these are known theorems or where the literature states them. For 5.1 a source already in the References suffices: Ye and Bickel, Appendix A, record that arbitrary mixtures of Poisson laws are identifiable (as a case of infinitely divisible power-series families, attributed there to Lüxmann-Ellinghaus, 1987; `YeBickel2021` lines 1524–1528). For 5.2 none of the texts I could read states the result: Holzmann, Munk and Gneiting, §4, writes the characteristic generator of a normal scale mixture as a Laplace transform of the mixing measure (their equation (9)) but does not state that the mixture determines it.
+A reader who looks for the roadmap that "leaves Gaussian-mixture identifiability out of its scope" (Scope and ownership, Neighbours, line 455) finds no folder of that name on main and none at the head of an open roadmap pull request; the only other mentions are another open roadmap's links to a proposal. The sentence therefore says something about a text that cannot be opened. Drop the sentence, or say that no roadmap on main treats Gaussian-mixture identifiability, which is what the search shows (StandardDistributions describes mixtures as `Measure.bind` only; ConjugatePriorsAndPosteriorUpdates and AgeingClassesAndCoherentSystems state closure and conjugacy results, no uniqueness of the mixing weights).
 
-The smallest change: after "Proved here" in 5.1 add the Ye–Bickel locator, and in 5.2 name a published statement of the result with its locator (the routes stay as they are).
+## C02 — Sections 5.1 and 5.2 give no source for their statements
 
-## C02 — The README does not say which later statements these theorems are for
+Both routes say "Proved here" and nothing else, so a reader cannot tell that the two results are classical, and the two targets are the only ones without a locator. For 5.1 a source the README already cites has the statement for mixing laws: Ye and Bickel, Appendix A, say that arbitrary mixtures of Poisson laws are identifiable (as a consequence of a criterion for infinitely divisible power-series families) and point to Teicher (1961) for arbitrary mixtures (YeBickel2021 lines 1522–1528). Adding "(Ye and Bickel, Appendix A, for probability mixing laws; the extension to finite mixing measures is proved here)" to 5.1 would do. For 5.2 I found no statement in the three readable sources; a reference for scale mixtures of normal laws with a locator, if the author has one at hand, would complete it.
 
-The overview and the scope section say what is owned and what is left out, but name no consumer: no later roadmap, library area or published result that takes one of 1.1–6.1 as a hypothesis or uses the definitions of Layer 1. An implementer choosing between equivalent shapes (for instance whether `FiniteMixtureIdentifiable` should also be stated against Tau Ceti's simplex-indexed finite mixture, which Conventions relates to `finiteMixture` only in a sentence) has nothing to decide by. I took the statements the roadmap is for from the overview (1.1, 4.1, 5.1) and each is fully provided for; the remark is only that the README should say so itself.
+## N01 — `StdSimplex` in Conventions does not resolve as written
 
-One or two sentences in the overview would do: which results consume identifiability (consistency of mixture estimators, the hidden Markov roadmap's linear-independence hypothesis, or none planned), and whether the comparison with the simplex-indexed mixture is meant to be a target.
+In Conventions (line 40), `StdSimplex ℝ≥0 Θ` is Mathlib's structure from `Mathlib/Geometry/Convex/ConvexSpace/Defs.lean`; with the `open` lines of `Suggested.lean` the bare name is unknown (Tau Ceti's file reaches it through `open Convexity`). Writing the qualified name would let a reader find it.
 
-## N01 — Three library names are written without the namespace they have at the pin
+## N02 — Several reference entries are cited by no section, and one of them would serve 1.1
 
-`StdSimplex ℝ≥0 Θ` in Conventions is `Convexity.StdSimplex` (the name does not resolve without it); "Tau Ceti `Measure.charFun_bind`" in the Needs line of 5.2 and in the Dependencies of Layer 5 is `MeasureTheory.Measure.charFun_bind`, as the supplier contract already writes it; `LinearOrder.lift'` is an `abbrev` taking the injectivity proof, which the contract could say.
-
-## N02 — The module docstring's list of headlines omits three statements the file makes
-
-The docstring of `Suggested.lean` lists 1.1, 2.2, 4.1, 5.1, 5.2 and 6.1 as the headlines, while the file also states 2.1, 3.1 and 3.2. Statement 2.1 mentions none of the roadmap's objects (it is about real functions on an arbitrary type); a clause saying that 2.1 is the analytic step of 2.2 and that 3.1 and 3.2 are its two applications would tell a reader why they are there.
-
-## Questions for the author
-
-- Do Theorems 2.11, 2.16, 2.19, 2.20 and Lemmas 2.12, 2.13 of the survey carry the hypotheses the routes attribute to them ("distribution functions with an injective linear transform", "positive variance", "products of members of one family")? I could not open the survey: the source service does not recognise the journal's host.
-- The three primary papers (Teicher 1963, Teicher 1967, Yakowitz–Spragins 1968) are cited without locators. They are open on Project Euclid for a human reader; would you add their theorem numbers once read? I could not open them either (the landing pages served no PDF to the service), so this is a question, not a request.
-- Teicher's binomial result is, as far as I recall, stated for `0 < p < 1`; the README's proof covers `p ∈ [0, 1]` and I checked it, but the attribution sentence in 4.1 could say that the closed interval is the roadmap's own extension if that is so. Not verified against the 1963 text.
+Definition 2.8 and Corollary 2.14 of the survey, Green §3.1 and Holzmann–Munk–Gneiting §2.2 and §4 appear only in References. The opening of §2 of Holzmann–Munk–Gneiting states the Yakowitz–Spragins equivalence (HolzmannMunkGneiting2006 lines 115–117) and could be cited at 1.1 beside the survey; Green §3.1 states that normal and gamma finite mixtures are identifiable and binomial ones are not (Green2017 lines 389–390) and could be cited at Layer 3.
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed on each side | Result | Change |
+| Statement | Instances tried | Values computed | Result | Change |
 |---|---|---|---|---|
-| Definitions (Layer 1) | `Θ` empty; `w = 0`; `k = 0`; `F θ = F θ'` | no `w` with sum 1 on empty `Θ`: both notions hold vacuously; `IdentifiableUpTo F 0` vacuous; equal components: `δ_θ`, `δ_θ'` same mixture, fails for `k ≥ 1` | agrees with Conventions | none |
-| 1.1 Yakowitz–Spragins | empty `Θ`; `F 0 = F 1`; `F 0 = δ₀`, `F 1 = 2δ₀`; uniform laws | empty: true ↔ true; equal: false ↔ false; non-probability: mixture mass `1 + w 1` fixes `w`, yet `2F 0 − F 1 = 0`; `2U[0,2]` and `U[0,1] + U[1,2]` both Lebesgue on `[0,2]` | both directions hold; Checks true | none |
-| 2.1 dominance | `c = 0`; one-point support; `φ θ₀ = 0`; `Exp(1)`, `Exp(3)` | intersection over support is `S θ₀` by monotonicity; `c θ₀ = −∑ c θ φ θ/φ θ₀ → 0`; with `φ θ₀ = 0` ratio is `x/0 = 0` and `c = δ_θ₀` is a relation; ratio `3(1−t)/(3−t) → 0` at `1⁻` | true; non-vanishing needed | none |
-| 2.2 Teicher | `F θ = 0`; `F θ = F θ'`; non-probability finite measures | zero measure: transform `0`, excluded by non-vanishing along a filter that is not `⊥`; equal laws: ratio `1`; cancellation of `min w w'` needs only finiteness; mgf of `½Exp(1) + ½Exp(3)` at `½` is `½·2 + ½·6/5 = 8/5` | true as stated for finite measures | none |
-| 3.1 gamma | `r < r'`; `r = r'`, `a > a'` | numerator `→ (1 − r/r')^(−a')` finite, denominator `(1 − t/r)^(−a) → ∞`; equal rates: `(1 − t/r)^(a − a') → 0`; `Iio r ⊆ Iio r'` | hypotheses of 2.2 hold in the stated order | none |
-| 3.2 normal | `v' < v`; `v' = v`, `m' < m`; `v = 0` | exponent `(m'−m)t + (v'−v)t²/2 → −∞` in both cases; `δ₀` against `N(0,1)`: ratio `exp(−t²/2) → 0` with `N(0,1)` the smaller parameter | holds, variance `0` included | none |
-| 4.1 binomial threshold | `(n,k) = (0,1), (1,1), (1,2), (2,2), (3,2)`, `k = 0` | `(2,2)`: `v = (−9/2, 27/2, −27/2, 9/2)`, both mixtures `(1/3,1/3,1/3)`; `(3,2)`: `(5/18,1/6,1/3,2/9)` against `(2/9,1/3,1/6,5/18)`; `(1,2)`: both Bernoulli `½`; `(0,1)`: `Bin(0,p) = δ₀`; positive nodes `⌈(n+2)/2⌉ ≤ k` | iff holds at every instance; Checks true | none |
-| 5.1 mixed Poisson | `ρ = 2δ₁`; `ρ = 0`; rate `0` | mass at `0` is `2e⁻¹`; `∫ e^{x/2} e^{−x} dρ ≤ ρ(ℝ≥0)`; moments of `e^{−x}ρ` are `k!` times the masses | true for finite `ρ` of any mass | none |
-| 5.2 normal variance mixture | `ρ = δ₀`, `δ₁`; `t = 0` | charFun `e^{itm}` against `e^{itm − t²/2}`; `t = 0` gives equal masses; `u = t²/2` covers `[0, ∞)` | true | none |
-| 6.1 product | `Θ` empty; two-point `G` with equal laws; weights of mass `≠ 1` | empty `Θ`: product family vacuous while `G` fails; first step: masses `∑w = ∑w'`, normalise; `c_A(θ') = ∑_θ W(θ,θ') F θ A` finite | iff holds with both nonempty hypotheses | none |
-| Layer 5 Examples | finitely supported `ρ` | `∑ w r δ_r` determines `w` (distinct point masses independent) | true | none |
+| 1.1 Yakowitz–Spragins | `Θ = ∅`; `F θ = F θ'`; `δ₀, 2δ₀`; uniform laws | both sides true; both false; mixture mass `1 + w 1` fixes `w` though `2F0 − F1 = 0`; `2U[0,2]` and `U[0,1]+U[1,2]` both Lebesgue on `[0,2]` | true; probability hypothesis needed for (⇒) only | none |
+| 1.1 definitions | `IsMixingWeights 0`; `k = 0`; "all `k`" versus unbounded | sum `0 ≠ 1`; `IdentifiableUpTo F 0` vacuous; equivalent since supports are finite | intended objects | none |
+| 2.1 dominance | `c = 0`; `φ θ₀ = 0`; Exp(1), Exp(3) | intersection is `univ`, conclusion trivial; ratio `x/0 = 0` yet `c = single θ₀ 1` is a relation; `3(1−t)/(3−t) → 0` at `1⁻` | true; non-vanishing needed | none |
+| 2.2 Teicher | `F θ = F θ'`; `F θ = 0`; `Θ = ∅`; weights not of mass one | ratio `1`, excluded; transform `0`, excluded by non-vanishing; vacuous; route never uses the normalisation | true for finite measures | none |
+| Layer 2 Examples | `½Exp(1)+½Exp(3)` at `t = ½` | `½·2 + ½·(3/2.5) = 1 + 3/5 = 8/5` | agrees | none |
+| 3.1 gamma | `r < r'`; `r = r'`, `a > a'`; order `(r, −a)` | numerator `→ (1 − r/r')^(−a')` finite, denominator `→ ∞`; ratio `(1 − t/r)^(a − a') → 0`; `Iio r` monotone in the order | true | none |
+| 3.2 normal | `v' < v`; `v' = v`, `m' < m`; `δ₀` versus `N(0,1)` | exponent `t²((v'−v)/2 + (m'−m)/t) → −∞`; exponent `t(m'−m) → −∞`; ratio `exp(−t²/2) → 0` with `N(0,1) < δ₀` | true, `v = 0` included | none |
+| 4.1 binomial threshold | `k = 0`; `(n,k) = (0,1), (1,1), (1,2), (2,2), (3,2)` | vacuous, `0 ≤ n+1`; `Bin(0,p) = δ₀` and `2 > 1`; mass `p` at `1` and `2 ≤ 2`; Bernoulli(½) twice; both `(1/3,1/3,1/3)`; `(5/18,1/6,1/3,2/9)` versus `(2/9,1/3,1/6,5/18)` | both directions agree with `2k ≤ n+1` | none |
+| 4.1 construction (b) | nodes `0,1/3,2/3,1` | `v = (−9/2, 27/2, −27/2, 9/2)`, `b = 18`, weights `¼δ₀+¾δ_{2/3}` and `¾δ_{1/3}+¼δ₁`; positives occupy `⌈(n+2)/2⌉ ≤ k` iff `n+2 ≤ 2k` | as stated | none |
+| 4.1 fact (a) | `n = 2, r = 1, p` | `2p(1−p) + 2p² = 2p = C(2,1)p` | holds | none |
+| 5.1 mixed Poisson | `ρ = 2δ₁`; `ρ = 0`; integrability | mass `2e⁻¹` at `0`; zero law; `∫ e^{x/2}e^{−x} dρ ≤ ρ(univ)` | true for finite `ρ` | none |
+| 5.2 variance mixtures | `ρ = δ₀`, `δ₁`; `u = t²/2` | `exp(itm)` versus `exp(itm − t²/2)`, differ for `t ≠ 0`; every `u ≥ 0` attained at `t = √(2u)` | true | none |
+| 6.1 product theorem | `Θ = ∅`; rectangles `A ×ˢ B`; non-normalised weights | product side vacuous while `G` arbitrary; value `∑ c_A(θ')·G θ' B`; reduction by total mass, zero mass gives zero weights | true; nonempty needed for (⇒) | none |
+| Layer 4 Examples | fixed `n`, `k > (n+1)/2` | `FiniteMixtureIdentifiable` is "for all `k`", fails at such `k` | true | none |
+| Layer 5 Examples | `ρ = ∑ w r·δ_r` | bind is `∑ w r·poissonMeasure r`; distinct `δ_r` determine `w` | true | none |
 
+- Source locators checked against the text: 1 of 8 in-text (Ye and Bickel, Appendix A: YeBickel2021 lines 1539–1541, "size at least `2K − 1`", necessary and sufficient); 7 into the survey not readable.
+- Library declarations opened at the pins: 41 of Mathlib and 10 of Tau Ceti, all present with the hypotheses used (among them `Lagrange.coeff_eq_sum`, `MeasureTheory.Measure.add_left_inj`, `TauCeti.Measure.ext_of_forall_integral_exp_neg_mul_eq`, `MeasureTheory.Measure.charFun_bind`).
+- Cross-roadmap citations resolved: 4 named neighbours; HankelFormsAndRealMomentProblems 2.1, StandardDistributions and HiddenMarkovIdentifiabilityAndGrowthTransforms as described; one not found (C01). No supplier citation.
+- Automatic checks: all passed. Dependency check: `depcheck: 156 roadmaps, 808 edges, 0 problem(s)`. The section check is unavailable in this checkout.
+- Elaboration: `Suggested.lean` elaborates, nine `sorry` warnings and nothing else. Elaborated signatures of the 13 declarations compared with the README statements: equal generality, no lost binder.
+- One-tactic probe (`simp`, `rfl`, `infer_instance`, `tauto`, `simp` with the four definitions unfolded) on a scratch copy: all nine theorems stay open.
+- Duplication: no identifiability or mixing-measure uniqueness statement for these families in pinned Mathlib or Tau Ceti (only `TauCeti.MeasureTheory.Measure.ext_of_bind_infinitePi_eq`, as the README says); none on main or at the open heads.
+- Filed text: none found.
 
-Downstream use: 1.1 (overview), 4 clauses: family of probability measures → Mathlib `IsProbabilityMeasure`; mixing weights and mixture → `finiteMixture`, `IsMixingWeights`; identifiability → `FiniteMixtureIdentifiable`; independence on measurable sets → Mathlib `LinearIndependent`, `Measure.real`.
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| none | no `*Needs:*` line cites another roadmap | n/a | n/a | suppliers are Mathlib and Tau Ceti only |
 
-Downstream use: 4.1 (overview), 3 clauses: `Bin(n, p)` on `unitInterval` → Mathlib `ProbabilityTheory.binomial`; at most `k` components → `IdentifiableUpTo`; threshold → natural-number inequality without subtraction.
+Overlap check: read StandardDistributions, ConjugatePriorsAndPosteriorUpdates, AgeingClassesAndCoherentSystems, RandomTelegraphProcess, CharacterizationsOfTheNormalLaw, HankelFormsAndRealMomentProblems, HiddenMarkovIdentifiabilityAndGrowthTransforms; nothing shared.
 
-Downstream use: 5.1 (overview), 3 clauses: finite `ρ` on `ℝ≥0` → Mathlib `IsFiniteMeasure`; mixed Poisson law → `TauCeti.Probability.mixedPoissonMeasure`; conclusion `ρ = ρ'`. Probe statements (the comparison of `finiteMixture` with `TauCeti.Probability.finiteMixtureMeasure` over `Convexity.StdSimplex`, a mixture of probability measures being a probability measure, finite Poisson mixtures as a corollary) all elaborate with no hypothesis beyond the README's.
-- Source locators checked against the text: 4 (Ye–Bickel Appendix A, `YeBickel2021` lines 1539–1541; Green §3.1, `Green2017` lines 367–392; Holzmann–Munk–Gneiting §2.2 and §4, `HolzmannMunkGneiting2006` lines 152 and 277); 7 into the survey not checked.
-- Library declarations opened at the pins: 42 in Mathlib and 10 in Tau Ceti, every name in the supplier contracts, each found in the file the contract gives with the hypotheses the routes use (`Measure.add_left_inj` σ-finite, `Measure.prod_eq` σ-finite factors, `charFun_bind` finite mixture, `mgf_id_gammaMeasure` for `t < r`, `Lagrange.coeff_eq_sum` degree below the number of nodes).
-- Cross-roadmap citations resolved: 4 (HankelFormsAndRealMomentProblems 2.1 and StandardDistributions on main; KMeansAndHierarchicalClustering and HiddenMarkovIdentifiabilityAndGrowthTransforms at their open heads), all as neighbours, none as supplier.
-- Duplication by object: no identifiability statement for finite mixtures, mixed Poisson laws or normal variance mixtures in the pinned Mathlib or Tau Ceti (searched for the word and for injectivity statements on `mixedPoissonMeasure`); the nearest is `TauCeti.MeasureTheory.Measure.ext_of_bind_infinitePi_eq`, a different mixture, as the README says.
-- Dependency check output: `depcheck: 45 roadmaps, 153 edges, 0 problem(s)`; no UPWARD or CYCLE line.
-- Automatic checks: all passed. Elaboration of `Suggested.lean`: nine `sorry` warnings, nothing else. The thirteen elaborated types were compared with the README statements: same generality, no lost binder. One-tactic probe (`simp` with the four definitions unfolded, `rfl`, `infer_instance`, `exact?`, `aesop`) closes none of the nine theorems.
+Downstream use: 1.1 (headline of the Summary), 4 clauses: family of probability measures → Mathlib `IsProbabilityMeasure`; mixture and mixing weights → 1.1 definitions; identifiability → 1.1 definition; linear independence on measurable sets → Mathlib `LinearIndependent`, `Measure.real`.
+Downstream use: 4.1, 3 clauses: `Bin(n, p)`, `p ∈ [0,1]` → Mathlib `ProbabilityTheory.binomial`, `unitInterval`; at most `k` components → `IdentifiableUpTo`; threshold → `2 * k ≤ n + 1` in ℕ, no subtraction.
+Downstream use: 6.1, 3 clauses: product family → Mathlib `Measure.prod`; nonempty parameter sets → `Nonempty`; identifiability of each side → 1.1 definition. The README names no downstream consumer; its own headlines are the results.
 
-Overlap check: read ConjugatePriorsAndPosteriorUpdates, CharacterizationsOfTheNormalLaw, AgeingClassesAndCoherentSystems, StandardDistributions, LocalLimitTheorems, PopulationDynamics; the mixed Poisson law and the simplex-indexed finite mixture are owned by StandardDistributions (§7.6 and its mixture section) and realised in Tau Ceti, and this roadmap consumes them and adds only injectivity statements; nothing else shared.
+Source independence: 6 passages compared with 3 sources (YeBickel2021, Green2017, HolzmannMunkGneiting2006), none shared; largest share the Setiawaty survey, 7 of 8 in-text locators; its text and contents could not be read; by number, Layers 1, 2, 3, 6 ↔ 2.16, 2.11, 2.13/2.12, 2.19–2.20, not in the survey's order, Layers 4, 5 no counterpart.
+Research link: Teicher (1963) and Yakowitz–Spragins (1968) are the base of Holzmann, Munk and Gneiting (2006) on elliptical mixtures and of Ye and Bickel (2021) on binomial mixtures; rests on those two texts (§1–2 and Appendix A).
+Scope: mainstream mathematics — Teicher, Ann. Math. Statist. 34 (1963) and 38 (1967), Yakowitz–Spragins, Ann. Math. Statist. 39 (1968): DOIs resolve to Project Euclid, data as printed in Green and in Holzmann–Munk–Gneiting, Scand. J. Statist. 2006 (read); statistics with theorems; author matches no source.
 
-Source independence: 6 passages compared with 3 sources (Ye–Bickel, Green, Holzmann–Munk–Gneiting), none shared; largest share Setiawaty, 7 of 8 locators in the layers; contents compared with Setiawaty: not possible, its text could not be read. By the theorem numbers alone the layers (2.16, 2.11, 2.13, 2.12, own, own, 2.19) are not in the survey's order.
+## Filed text
 
-Research link: The headline targets are the theorems of Teicher (1963, 1967) and Yakowitz–Spragins (1968); Holzmann, Munk and Gneiting (2006) extend them to elliptical families and Ye and Bickel (2021) take the binomial threshold as their identifiability constraint. Rests on the sources read (`HolzmannMunkGneiting2006` lines 74–76, `YeBickel2021` Appendix A), not on the README, which names no consumer.
+Filed text: none found.
 
 ## Not verifiable
 
-- Setiawaty, Theorems 2.11, 2.16, 2.19, 2.20 and Lemmas 2.12, 2.13 (cited for 1.1, 2.1, 2.2, 3.1, 3.2, 6.1): the source service refuses the journal's host as unclassified; no other legal copy sought.
-- Teicher 1963, Teicher 1967, Yakowitz–Spragins 1968: the Project Euclid landing pages gave the service no PDF; the README cites them without locators, for attribution.
-- The outside Lean repositories named under "Prior formalization" (their commits, file paths, declaration names and licences): not opened.
+- Setiawaty, Theorems 2.11, 2.16, 2.19, 2.20 and Lemmas 2.12, 2.13 (the locators of 1.1, 2.1, 2.2, 3.1, 3.2, 6.1): the sources service refuses the journal's host as unclassified, and no other legal copy was found.
+- Teicher (1963), Teicher (1967), Yakowitz–Spragins (1968), Teicher (1961): the DOI landing pages on Project Euclid gave no PDF link through the sources service.
+- 5.1 and 5.2 carry no locator, so nothing was checked against a source for 5.2; for 5.1 see C02.
+- The outside formalisations named under "Prior formalization": one file opened (the PaperLib file of Gaussian identifiability; its four declarations exist as described and differ in name and statement from this roadmap's); the other three files were not opened.
+- The section check: unavailable in this checkout.
 
 ## Source issues
 
@@ -77,6 +81,5 @@ Research link: The headline targets are the theorems of Teicher (1963, 1967) and
 
 ## For the human reviewers
 
-- Not tested: the survey of Setiawaty (JMA IPB 3(2), 2004) carries 7 of the 8 locators in the layers; its text and contents page could not be read through the source service, so wording and arrangement were not compared with it.
-- Licence: `TauCetiRoadmap/IdentifiabilityOfFiniteMixtures/README.md`, "Prior formalization", says google-deepmind/formal-papers (Apache-2.0) and formal-papers-2021 and -2022 (no licence given) already prove parts of 1.1, 3.2 and 5.1; the declaration names here differ from those quoted; the repositories were not opened.
-- Scope: the only source with theorem locators is a survey in a university journal; the theorems themselves are from Ann. Math. Statist. (1963, 1967, 1968), cited without locators because the texts could not be opened.
+- Not tested: the Setiawaty survey (JMA, IPB, 2004) carries 7 of the 8 in-text locators and could not be read; neither its wording nor its contents was compared with the README.
+- Licence: the README states that 1.1 (one direction), 3.2 and 5.1 are already proved in google-deepmind Lean repositories; the one file opened shows different names and statements and no licence header in the file.
