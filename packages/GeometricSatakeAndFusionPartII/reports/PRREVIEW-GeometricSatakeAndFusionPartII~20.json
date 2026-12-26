@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricSatakeAndFusionPartII~20",
+  "head": "a2a5ef8ca3680911a17cd0f3a66c14a7cb5ab9f9",
+  "pr": 9115,
+  "folder": "GeometricSatakeAndFusionPartII",
+  "date": "2026-12-26",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 38 changed lines since f810aee. Checked: every changed passage (overview, Needs of 7.1, 7.4, 7.5, 8.1, 8.6, Layer 7 and 8 Dependencies, scope sentence, supplier contracts) against NearbyCyclesAndCentralSheaves 2.5, 2.6, 5.1-5.5 at this head; the two sampled targets in changed text (7.1: GL Lemma 5.1, Theorem 4.7; 8.6: AGLR Proposition 6.17) against the sources; the README at the merge base item by item (nothing removed or renumbered); the fingerprint record. Dependency check 0 problems and section check 0 findings when rerun; the targeted build is the worker's run, Suggested.lean unchanged and not re-elaborated. Findings: mutual supply with NearbyCyclesAndCentralSheaves (its 5.7 and 11.2 need this roadmap's 2.5 and 0.5); 8.6 has two declared owners; 8.1 gains a statement recorded as editorial.",
+  "text": "ccb0f7c11386f350",
+  "supplier_gaps": "add"
+ }
+}
