@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DeligneLusztigTheory~11",
+  "head": "19f309cd9a93334982b219a6a67b07d8c78a20fa",
+  "pr": 9352,
+  "folder": "DeligneLusztigTheory",
+  "date": "2026-12-26",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 187 changed lines since 4dc9198. Checked: the new Layer 3 (3.1-3.10) in full, with the overview, Conventions, scope and supplier-contract lines the diff adds; 22 locators read in Bonnafe-Rouquier (arXiv v1), Lanard (arXiv v2), Eteve's thesis (HAL) and Fu (arXiv v1), all agree; seeded sample where it falls in the change (3.5, 3.6, 3.7, 3.9); adversarial table of 16 rows with computed values (G_m q=7 l=3, GL2(F2) at l=3 and l=5, GL2 inner product, split-torus support check); 11 supplier citations resolved on main. Findings (all P2): EtaleCohomologyFoundations F.10.5 states derived descent only over a smooth affine curve while 3.2, 3.3, 3.5 use it in every dimension; 3.9 restricts the reduction of the series idempotents to l not dividing |H| although Bonnafe-Rouquier Remarks 9.3 and 11.3 give every l != p; 3.4 rests rational series on a dual finite reductive group no section constructs. Scope check passed (first form). Automatic checks: dependency check 0 problems, section check 0 findings, only the TeX-syntax scan hit (format note); Suggested.lean unchanged, elaborates with 17 sorry warnings and no error; fingerprint record (26 units, editorial) is right; no filed text.",
+  "text": "59e60d8ea9a7b301",
+  "supplier_gaps": "add"
+ }
+}

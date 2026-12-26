@@ -64,3 +64,72 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["2.5"]
+
+[[source]]
+id = "BonnafeRouquier2003"
+authors = "Cedric Bonnafe, Raphael Rouquier"
+title = "Categories derivees et varietes de Deligne-Lusztig"
+year = 2002
+arxiv = "math/0201146v1"
+locator_scheme = "theorem"
+locator = "Theorem A"
+url = "https://arxiv.org/abs/math/0201146v1"
+fetched_from = "https://arxiv.org/pdf/math/0201146v1"
+fetched_at = "2026-12-26T23:10:54Z"
+sha256 = "60a805c3d16daeb8ae7210076931891cdab489af91f9cbc15f7e0869bd52513e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["3.6"]
+
+[[source]]
+id = "Lanard2018"
+authors = "Thomas Lanard"
+title = "Sur les $\\ell$-blocs de niveau zéro des groupes $p$-adiques"
+year = 2017
+venue = "Compositio Math. 154 (2018) 1473-1507"
+doi = "10.1112/S0010437X18007133"
+arxiv = "1703.08689v2"
+locator_scheme = "theorem"
+locator = "Proposition 2.1.1"
+url = "https://arxiv.org/abs/1703.08689v2"
+fetched_from = "https://arxiv.org/pdf/1703.08689v2"
+fetched_at = "2026-12-26T23:11:04Z"
+sha256 = "647b882c3432785634767fd6b592c8ba29636c9a6f22163c61ddac57e20a1527"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v2"
+cited_for = ["3.8"]
+
+[[source]]
+id = "Fu2026"
+authors = "Chenji Fu"
+title = "Depth-zero local Langlands via shtukas in mixed characteristic"
+year = 2026
+arxiv = "2610.16445v1"
+locator_scheme = "section"
+locator = "§2.1"
+url = "https://arxiv.org/abs/2610.16445v1"
+fetched_from = "https://arxiv.org/pdf/2610.16445v1"
+fetched_at = "2026-12-26T23:11:14Z"
+sha256 = "58906bdb8bffc9525cae43a0c91f2b04bfc2c3a5c9f8084430843c79e23a287f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["3.7"]
+
+[[source]]
+id = "Eteve2023"
+locator_scheme = "theorem"
+locator = "Theorem 4.2.4"
+url = "https://theses.hal.science/tel-04323431v1/document"
+fetched_from = "https://theses.hal.science/tel-04323431v1/document"
+fetched_at = "2026-12-26T23:15:16Z"
+sha256 = "bb4838043b0acf45e1767c3a1754c56719e85327aeb7ebc5bd8a2296bfa0c171"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["3.10"]
