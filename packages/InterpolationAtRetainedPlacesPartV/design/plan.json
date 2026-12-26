@@ -1,0 +1,1459 @@
+{
+ "roadmap": "InterpolationAtRetainedPlacesPartV",
+ "title": "Interpolation at retained places, part V: alarm fees, locks and rafts, the fair boat and the performance",
+ "parent": "InterpolationAtRetainedPlaces",
+ "summary": "Fifth and last part of InterpolationAtRetainedPlaces, serving the formal assemblies of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through the production theorem of RestrictionToSynchronizedIntervalsPartVIII. It bounds alarm fees of focused signals at one prime by the charges of lands (the sounding), turns them into sirens and locks on a run whose dimensions are volumes of lands, builds sessions, trials, the sonar and the deep filter of colourings, proves the fairness hypothesis of RestrictionSpacesOfStationsPartVI for the boats of coloured printings, and proves the performance: under PrismAPI and WAPI, six named hypotheses give Delivered.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "alarm fees at a place",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "scanAlarmCost",
+     "statement": "Stops, stopMass, taper; stage doors and Focus; scanner panels, radios, scans; horn, quay, charge, klaxon and alarm fee at an atlas; rate, Pays, attestation, Checks; Baffled. API: taper, scanTime ≥ 0; quay above the floor for Fl ≤ X; klaxon commutes with pull-backs, shifts, retimings, is additive and bounded; the payment rules under the flow laws; scans checked by hearing.",
+     "hypotheses": [
+      "z a scenery with Galois field K, chart a, lanes L, precision n > 0, bar > 0",
+      "T, I finite types, p a prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Marina/Sounding.lean (Stops, stopMass, taper, Focus); Amb/Marina/Klaxon.lean (Port, scanTime, Tape, quay, charge, horn, quay_floor, klaxon, klaxon_pull, klaxon_shift, klaxon_additive, klaxon_bounded, alarmFee); Amb/Tide/Siren.lean; Amb/Marina/Baffle.lean (Baffled); RC/Rectangle/Probe/Pays.lean (rate, Pays, Pays.free, Pays.smaller, Pays.enlarge, Pays.add, Pays.chain, Pays.gratis, Attest, attest, Checks, Checks.implies, Checks.probe); RC/Rectangle/Probe/Radio.lean (gens, radio, radio_pull, radio_shift, radio_bounded, radio_additive, checks); RC/Rectangle/Probe/Scan.lean (Scanner, Scanner.Panel, Scanner.scan, Scanner.Reads, Scanner.checks, scan_pull, scan_shift, scan_additive, scan_bounded)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:InterpolationAtRetainedPlaces §5.16",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.2",
+      "roadmap:SimultaneousArithmeticRealization §2.9"
+     ],
+     "api": [
+      {
+       "name": "payment rules",
+       "role": "API",
+       "statement": "under the flow laws, Pays persists under enlarging the paying test, covers smaller tests, and free payments of a finite family add"
+      },
+      {
+       "name": "scan checks",
+       "role": "API",
+       "statement": "for a scanner of fit h and a panel above its floor, the scan is checked by hearing the pane duals"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A taper",
+       "statement": "For one stop, the interval [−1, 1] of Axis(1), I a point and K = ℚ: taper = (1/√2)·1·1 ≈ 0.707107; for T empty, stopMass = 0 and taper = 0."
+      },
+      {
+       "name": "The trivial payment",
+       "statement": "Pays(c, v, t, 0, 0) holds for every t, since t + y + 0 = t + y; under the flow laws Pays(c, v, t, t, 0) holds, as t + y + t ≤ t + y (PressureLawsAndTaggedPacketsPartIV §1.1(o)). Pays(c, v, 0, u, r) is the bound rate(y + u) ≤ rate(y) + r for every spectator y; at y = 0 it gives rate(u) ≤ r, since rate(0) = 0 under the flow laws (PressureLawsAndTaggedPackets §1.8)."
+      },
+      {
+       "name": "Charge of a land against itself",
+       "statement": "charge(X, X, v) = 0 for every X. For I nonempty, charge(Fl, O^I, v) > 0: at each chip the index [O^I : Fl] = q_c^(#I·k_A·8·beat(c)·[K:ℚ]) is finite and > 1, as k_A and beat(c) are positive (RestrictionSpacesOfStationsPartIV §2.9, RestrictionSpacesOfStationsPartV §1.1), so every term is positive; for I empty both lands are 0 and the charge is 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "measure_scopeSlab_le",
+     "statement": "scope(a, k, b) is a cell; Λ(R_b ∩ slope⁻¹ j) = μ_b·angular(j); Λ(scope(a, k, b)) ≤ mass(k)·μ_b.",
+     "hypotheses": [
+      "b a band with 0 < a_b < b_b",
+      "k a sector of Axis(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Marina/Clarion.lean (scope, cell, slice, mass)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Equality",
+       "statement": "The boundary of k is angular-null (PressureLawsAndTaggedPacketsPartIV §5.10(b)), so (b) at j = interior(k) gives Λ(scope) = μ_b·mass(k): (c) is an equality. For the band (1, 2) and k = [−1, 1]: Λ(scope) = (1/2)·(1/√2) ≈ 0.353553."
+      },
+      {
+       "name": "The band must be positive",
+       "statement": "For a_b = 0 the set {0 < p_∗ < b_b} has infinite Λ (PressureLawsAndTaggedPackets §1.2), and 1/a_b has no value; 0 < a_b is what makes μ_b finite and the slab a cell."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "baffled_pays_tune",
+     "statement": "Under the flow laws and Probing with Baffled(c, v, a, k, x): the band probe of order m with the two hits is paid at mass(k)·μ_b·μ; the scan at Y pays the scan at X at mass(k)·Σ_i μ(cell i)·len(X_i, Y_i).",
+     "hypotheses": [
+      "flow laws",
+      "Probing",
+      "Baffled(c, v, a, k, x)",
+      "μ ≥ 0",
+      "scanner of fit h with frame F_a",
+      "X ≤ Y above the floor"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Marina/Baffle.lean (coneLabel, hears_band, hears_cone, pay_probe); Amb/Marina/Doppler.lean (pay_row, ray_step, ray_tune, tune)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "roadmap:InterpolationAtRetainedPlaces §5.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Order zero",
+       "statement": "At m = 0 the natural subtraction gives m − 1 = 0 and the factor m − (m − 1) = 0, so (a) says the probe of order 0 costs nothing; indeed Hit of order 0 asks Deep_0, which always holds (PressureLawsAndTaggedPackets §1.4)."
+      },
+      {
+       "name": "No widening",
+       "statement": "For X = Y every length vanishes and (b) gives a payment at 0, which 1.1(d) also gives (u ≤ t)."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "exists_freshFocusedChamber",
+     "statement": "Under WAPI, Laws and an estate: some stage door c and x have Focus(s, w, c, x), w·taper(s, I) ≤ ent_c(x), and Baffled at every p, v and j.",
+     "hypotheses": [
+      "WAPI",
+      "Laws for the theater's setup",
+      "an estate of the desk kit",
+      "stops s on T",
+      "w ∈ ℝ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Marina/Anechoic.lean (anechoic)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.11",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:InterpolationAtRetainedPlaces §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The ceiling of e^w",
+       "statement": "For w = 1, one stop [−1, 1], I a point and K = ℚ: A has side(1) = 3 points, ent_c(x) = (1/√2)·log 3 ≈ 0.776836 ≥ w·taper ≈ 0.707107. The floor ⌊e^w⌋ = 2 in place of side(w) would give (1/√2)·log 2 ≈ 0.490129 < 0.707107: the ceiling is needed."
+      },
+      {
+       "name": "Negative widths",
+       "statement": "For w < 0, side(w) = 1, A is a point, ent_c(x) = 0 ≥ w·taper; Focus holds with x = 0, since |0| ≤ e^w."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "focusedFee_le_of_deck",
+     "statement": "For w ≥ 0 and two focused signals: the sum of their decks has entropy ≤ (w + 3)·taper; alarmFee(X, v, c, x) ≤ alarmFee(X, v, d, y) + scanTime·((w + 3)·taper − ent_d(y)).",
+     "hypotheses": [
+      "Laws",
+      "w ≥ 0",
+      "Focus(s, w, c, x)",
+      "Focus(s, w, d, y)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Marina/Crosstalk.lean (scanTime_nonneg, taper_nonneg, overlap, klaxon_rank, compare_fee)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §1.3",
+      "roadmap:InterpolationAtRetainedPlaces §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The box count",
+       "statement": "For w = 0 and one coordinate, x and y take values in {−1, 0, 1} and their sums in {−2, …, 2}: log 5 ≈ 1.609438 ≤ 3 = (w + 3) per unit of mass and coordinate, and the entries satisfy |2| ≤ e^(w+1) ≈ 2.718282."
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "soundingBound_holds",
+     "statement": "Definition of Sounding (under WAPI); (a) the baffled alarm fee bounds by charges; (b) Sounding holds under WAPI; (c) (a) under Probing and the flow laws.",
+     "hypotheses": [
+      "WAPI for (b)",
+      "Laws, or Probing and the flow laws",
+      "Fl ≤ X",
+      "baffled coordinates in (a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Marina/Sounding.lean (Sounding); Amb/Marina/Quayside.lean (quayside); Amb/Marina/Soundings.lean (sounding)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:RestrictionSpacesOfStationsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:InterpolationAtRetainedPlaces §5.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The integral land is free",
+       "statement": "At X = O^I, charge(O^I, O^I, v) = 0, so (a) gives alarmFee(O^I, v, c, x) ≤ 0 for a baffled x, and the fee is ≥ 0 (costs are ≥ 0 under the flow laws, PressureLawsAndTaggedPackets §1.8): it is 0."
+      },
+      {
+       "name": "The slack of the constants",
+       "statement": "At w = 0 with ent_d(y) = w·taper = 0, the first bound of (b) needs 3·taper and the second 6·taper; the constants 8 leave room 5·taper and 2·taper."
+      },
+      {
+       "name": "The floor against itself",
+       "statement": "At X = Fl, charge(Fl, Fl ⊓ O^I, v) = charge(Fl, Fl, v) = 0 (Fl ≤ O^I), and the second inequality of the sounding reads 0 ≤ scanTime·((w + 8)·taper − ent_c(x)); it holds because Focus bounds ent_c(x) by (w + 2)·taper (the box count of InterpolationAtRetainedPlaces §2.7(b) at u = w with the capacity of ActivationOfProjectedProductsPartII §1.3(d))."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "commands of a production",
+   "targets": [
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "dialledFee_bonus_le",
+     "statement": "earshot is additive in the command; dialFee is monotone and additive; meter = fee at plain bundles and good worlds; Bonus(x, p, t, u) gives fee(x, p, t + u) ≤ fee(x, p, t).",
+     "hypotheses": [
+      "P a production",
+      "x a bundle on a shape with naming r",
+      "p a prime of P for (b)",
+      "x plain and w good for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Marina/DialPrice.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:GlobalAndLocalRegisters §2.6",
+      "roadmap:GlobalAndLocalRegisters §3.9",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.3",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.20",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.22"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Primes outside P",
+       "statement": "If p is not a prime of P, every earshot is 0 and fee(x, p, t) = 0 for every command (rate(0) = 0); Bonus(x, p, t, u) then holds for all t and u."
+      },
+      {
+       "name": "The weights",
+       "statement": "For K of degree 2 and a constant a(v) = 1, dialFee(p, a) = 2·(1/2)·1/Z = 1/Z."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "sirenDelay_bonus",
+     "statement": "Sirens, their earshot and fee; the two delay bonuses under the chipwise inequalities; relay laws; trials, seeing, val_D, audibleTapes; trials seeing a relayed siren read X, and the converse bonus.",
+     "hypotheses": [
+      "Laws",
+      "A ∈ Port(p)",
+      "f an additive band reading",
+      "Fl ≤ X",
+      "a·n ≥ 0 and the chipwise inequalities for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Tide/Siren.lean, Amb/Tide/Delay.lean, Amb/Tide/Cleat.lean; Amb/Radio/Relay.lean, Amb/Radio/Reception.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "roadmap:InterpolationAtRetainedPlaces §5.16",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.20"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "No delay",
+       "statement": "delay(t, 0) = t. At a = 0 and d = 0, time(0) is the identity pen (RestrictionSpacesOfStationsPartV §2.7) and both inequalities of (b) hold (0 ≤ 0), so (b) gives the trivial bonuses of the siren against itself."
+      },
+      {
+       "name": "The relay of the identity",
+       "statement": "Relay(id, a, a) holds for every command a, and Relay(g, stereo(a, 0), ·) composed with the first projection returns a."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "crateKlaxon_pays_exact",
+     "statement": "Digit input: under Probing and the flow laws, h ≥ 0, fit h and n ≤ k, the pad scan pays the exact read of the digits mod p^n at 0. quay(crates_j, v) is the pad of depth j; for j ≤ k_A and w + 2 ≤ j·log p the klaxon at crates_j pays every exact read of a focused signal at 0; Bonus(siren(crates_j), tap(r, id)).",
+     "hypotheses": [
+      "Laws",
+      "j ≤ k_A",
+      "w + 2 ≤ j·log p",
+      "Focus(s, w, c, x)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Tide/Cleat.lean; RC/Rectangle/Probe/Ray.lean (Ray, Ray.hears, Ray.hear_floor), RC/Rectangle/Probe/Scan.lean (Scanner.price), RC/Rectangle/Probe/Digit.lean, RC/Rectangle/Probe/Pays.lean (Pays.enlarge, Pays.smaller, Pays.gratis)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:InterpolationAtRetainedPlaces §2.7",
+      "roadmap:InterpolationAtRetainedPlaces §5.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The digits determine a focused tape",
+       "statement": "For w = 0, p = 2 and j = 3: w + 2 = 2 ≤ 3·log 2 ≈ 2.079442, and two tapes with entries in {−1, 0, 1} differ by at most 2 < 8 = 2^3 in each coordinate, so their residues modulo 8 determine them."
+      },
+      {
+       "name": "A negative control",
+       "statement": "For w = 1, p = 2 and j = 2 the hypothesis fails (3 > 2·log 2 ≈ 1.386294), and the entries −2 and 2, both of absolute value ≤ e, agree modulo 4: the digits do not determine the tape, so (b) cannot hold without w + 2 ≤ j·log p."
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "panelWeight_fee_le",
+     "statement": "Four identities of the dial; under WAPI, Laws and an estate, the two bounds of fee(x, p, siren X) and fee(x, p, siren Fl) by tonnages.",
+     "hypotheses": [
+      "WAPI",
+      "Laws",
+      "an estate",
+      "w ≥ 0",
+      "Focus(stops, w, floor x, broadcast(x, f))",
+      "Fl ≤ X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Tide/Tonnage.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.6",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §4.16",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.20",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.22"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The dial of a constant",
+       "statement": "For K of degree 2, dialFee(p, v ↦ scanTime·y) = 2·(1/2)·2·bar·n·y/(E·n) = 2·bar·y/E; a dial weighing each embedding by 1 instead of wt_K would give twice that."
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "audibleLot_clear",
+     "statement": "Audible feeds are clear on a run with OffBook; Audible(lot k, bull) under curtaining, printing within tix and the width inequality; Focus of halyards and braces.",
+     "hypotheses": [
+      "OffBook",
+      "Curtained",
+      "f prints k within tix",
+      "n·(span_f(a) − fold) + 4 ≤ n·width(dial)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Marina/Humming.lean; Amb/Tide/Bullhorn.lean; Amb/Tide/Rigging.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:InterpolationAtRetainedPlacesPartII §3.17",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §4.18",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.20",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.21",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.22",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The margin of the width",
+       "statement": "For ω = 0 and k = 6: 4 ≤ 6·log 2 ≈ 4.158883, and log(2e) = 1 + log 2 ≈ 1.693147 < 4.158883, so the songs of two points, of absolute value at most 2e^(ω+1), are determined modulo 2^6."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "locks and rafts on a run",
+   "targets": [
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "runMute_le_of_bonus",
+     "statement": "Mute laws for cued pools and valid commands; val(dim flood − dim mute(t)) ≈ meter(t); Bonus(p, x, t, u) gives mute(t) ≤ mute(u).",
+     "hypotheses": [
+      "Cued(x, r)",
+      "t, u valid",
+      "p in the menu for (c)–(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Marina/Mayday.lean"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:GlobalAndLocalRegisters §5.14",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.21"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The zero command",
+       "statement": "mute(p, x, 0) = flood(p, x) (GlobalAndLocalRegisters §5.14(viii)) and meter(p, x, 0) ≈ 0, so (c) at t = 0 reads val 0 ≈ 0. Bonus(p, x, t, 0) always holds, and (d) then gives mute(t) ≤ mute(0) = flood, as (b) does."
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "alarmLock_crates_eq_bot",
+     "statement": "Sirens valid, locks legal and in the flood; lock(x, f, crates_j) = ⊥ when w + 2 ≤ n·fare(p, j); under WAPI with provisions the two meter bounds.",
+     "hypotheses": [
+      "PrismAPI",
+      "OffBook in (a)–(b)",
+      "Cued(x, r)",
+      "Focus(x, f, w)",
+      "j ≤ K_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Tide/Floodgate.lean (siren, lock, valid_siren, lock_legal, lock_le, lock_digit, lock_meter)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "target:3.12",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:GlobalAndLocalRegisters §5.14",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.15",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.28"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The digit condition",
+       "statement": "For n = 5, p = 2, j = 3 and w = 0: n·fare(2, 3) = 3·log 2 ≈ 2.079442 ≥ 2 = w + 2, so (b) applies; at j = 2, 2·log 2 ≈ 1.386294 < 2 and it does not."
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "ladenLock_dim_approx",
+     "statement": "For Laden(x, f) and p in the menu: heard ≈ strings·multiple·master, val dim flood ≈ strings·vol(Fl, O^I), lock(Fl) = ⊥; under WAPI with provisions val dim lock(X) ≈ strings·vol(Fl, X ⊓ O^I) and lock(O^I) = flood.",
+     "hypotheses": [
+      "PrismAPI",
+      "OffBook",
+      "Laden(x, f)",
+      "p in the menu",
+      "I hyperfinite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Tide/Deadweight.lean"
+     },
+     "prerequisites": [
+      "target:3.12",
+      "target:3.13",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.15",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.22"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The two ends",
+       "statement": "At X = Fl, vol(Fl, Fl ⊓ O^I) = vol(Fl, Fl) = 0 (Fl ≤ O^I), and (b) agrees with lock(x, f, Fl) = ⊥ of (a); at X = O^I, (b) gives val dim lock ≈ strings·vol(Fl, O^I) ≈ val dim flood, as (a) and the equality lock = flood say."
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "theorem",
+     "name": "mastFlood_spanIso",
+     "statement": "Cues and Focus of sails and masts; dim zone(sail x) = unit·res x and laden masts; span isomorphisms of floods onto reduced axes and the fleet; red₂(p, axis x) ≤ fleet(p); properties of span isomorphisms.",
+     "hypotheses": [
+      "PrismAPI",
+      "OffBook",
+      "Starry in (b)–(d)",
+      "Size x"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Tide/Mast.lean; Amb/Tide/Anchor.lean"
+     },
+     "prerequisites": [
+      "target:2.11",
+      "target:3.12",
+      "target:3.14",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.33",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.34",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.21",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.23",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.24"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The identity",
+       "statement": "SpanIso(X, id, X) holds for every zone X; a map killing a nonzero pin of X has image of smaller dimension (HyperfiniteLengthCategoriesPartIII §2.7(c)) and is no span isomorphism."
+      }
+     ]
+    },
+    {
+     "id": "3.16",
+     "kind": "theorem",
+     "name": "fleetRaft_dim_approx",
+     "statement": "Rafts are legal, lie in the fleet, raft(Fl) = ⊥; under WAPI with provisions raft(O^L) = fleet and val(dim raft(X)/unit) ≈ vol(Fl, X ⊓ O^L), likewise raft₂; rolls along pulses.",
+     "hypotheses": [
+      "PrismAPI",
+      "OffBook",
+      "Starry in (b)–(d)",
+      "p in the menu"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Tide/Raft.lean; Amb/Tide/Swell.lean"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.12",
+      "target:3.14",
+      "target:3.15",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:GlobalAndLocalRegisters §5.14",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The floor and the integral land",
+       "statement": "(b) and (c) agree at X = Fl: vol(Fl, Fl ⊓ O^L) = 0 and raft(Fl) = ⊥. At X = O^L, vol(Fl, O^L) ≈ 2·bar³ (RestrictionSpacesOfStationsPartV §1.6, multiple(L) = 1), so val(dim fleet(p)/unit) ≈ 2·bar³."
+      },
+      {
+       "name": "The zero pulse",
+       "statement": "For d = 0 playing t = 0, ρ_0 is the identity and time(0)^*X = X, so (d) is the tautology x ∈ raft(X) ⟺ x ∈ raft(X)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "sessions, trials and the deep filter",
+   "targets": [
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "sessionAccess_directed",
+     "statement": "Sessions, silence, Access; sessions form a directed preorder with products; eventually along atTop a session accesses any given one.",
+     "hypotheses": [
+      "z a run",
+      "o a precision"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Radio/Bridgehead.lean"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.12",
+      "roadmap:GlobalAndLocalRegisters §3.9",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegisters §5.14",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.5",
+      "mathlib:Filter.atTop",
+      "mathlib:IsDirectedOrder"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Access to oneself",
+       "statement": "Access(b, b, id) holds: Relay(id, t, t) (2.8(c)) and silence at t is silence at t; so ≤ is reflexive."
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "trialFilter_truth",
+     "statement": "filter(b) is a filter; Truth: pin_d ∈ lock(load_d, f, X) iff eventually along filter(b) pigment(D, g, f) ∈ X.",
+     "hypotheses": [
+      "PrismAPI",
+      "OffBook in (b)",
+      "I hyperfinite",
+      "p in the menu",
+      "Fl ≤ X",
+      "Access(b, d, g)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Radio/Shortwave.lean"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.12",
+      "target:3.13",
+      "target:4.17",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "mathlib:Filter"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Silence at 0",
+       "statement": "Every session is silent at 0, whose earshot is the empty test, seen by every trial; so the set of all specimens belongs to filter(b), which is therefore a filter and not the empty family."
+      }
+     ]
+    },
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "trialWave_agree",
+     "statement": "Same(X) laws; wave identities; colours of a session; the four eventual agreements modulo Fl; masks and the blind clause.",
+     "hypotheses": [
+      "PrismAPI",
+      "p in the menu",
+      "OffBook after the first assertion of (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Radio/Snow.lean, Amb/Radio/SpectrumKey.lean, Amb/Radio/Tonal.lean, Amb/Radio/TransferColor.lean, Amb/Radio/Waveband.lean, Amb/Radio/SignalLamp.lean, Amb/Radio/SignalFlag.lean"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:4.17",
+      "target:4.18",
+      "roadmap:GlobalAndLocalRegisters §5.14",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:InterpolationAtRetainedPlaces §5.16",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §3.13",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §4.15",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The extreme lands",
+       "statement": "Same(X, x, y) holds for all x, y when X is the whole module at the chip, and Same(0, x, y) holds exactly when x = y: Same is the equality modulo X, not a one-sided containment."
+      },
+      {
+       "name": "The slacks of the difference clause",
+       "statement": "For loud = 1 the slacks are 4·1 = 4 and 4·1 − 1 = 3, both ≥ 3."
+      }
+     ]
+    },
+    {
+     "id": "4.20",
+     "kind": "theorem",
+     "name": "sonarLock_iff",
+     "statement": "The sonar; eventual access to session(x, m); Lock equivalence; membership of rafts by colours, additivity and tracking mod Fl; prune; clearance; (f) the sonar equivalence for a nonempty directed index type.",
+     "hypotheses": [
+      "PrismAPI",
+      "p in the menu",
+      "OffBook in (b)–(e)",
+      "Starry in (c)–(e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Radio/MarkerBuoy.lean; Amb/Radio/DepthChart.lean (sonar_sail, sonar_raft, sonar_raft₂, short_read, sonar_track, sonar_diff, sonar_add); Amb/Radio/Ration.lean; Amb/Radio/Till.lean"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:3.15",
+      "target:3.16",
+      "target:4.17",
+      "target:4.18",
+      "target:4.19",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:GlobalAndLocalRegisters §5.14",
+      "roadmap:RestrictionSpacesOfStationsPartVI §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.33",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §4.16",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §4.17",
+      "mathlib:Filter.bind",
+      "mathlib:Filter.map",
+      "mathlib:Filter.eventually_bind",
+      "mathlib:Filter.eventually_map",
+      "mathlib:Filter.eventually_congr",
+      "mathlib:Filter.eventually_const",
+      "mathlib:Filter.atTop_neBot",
+      "mathlib:IsDirectedOrder"
+     ],
+     "api": [
+      {
+       "name": "eventually_bind_atTop_iff",
+       "role": "general form (f)",
+       "statement": "for ι nonempty and directed, F : ι → Filter β, if eventually along atTop ((∀ᶠ y in F i, P y) ↔ Q) then ((∀ᶠ y in atTop.bind F, P y) ↔ Q)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Nonemptiness is needed in (f)",
+       "statement": "For ι empty, atTop is the trivial filter ⊥, so the hypothesis holds vacuously for Q false, while \"eventually along ⊥, P\" holds: the conclusion True ⟺ False fails. In (b), session(x, m) supplies the needed element."
+      },
+      {
+       "name": "The zero pin",
+       "statement": "At m = 0, which lies in every lock, (b) gives \"eventually color(ω) ∈ X\"; with the first clause of 4.19(d) (pointsTo = 0 gives a wave in Fl) this is consistent with Fl ≤ X."
+      }
+     ]
+    },
+    {
+     "id": "4.21",
+     "kind": "theorem",
+     "name": "deepFilter_le",
+     "statement": "Dry flags closed under ∅ and finite unions; widen; deep is a filter ≤ sonar; vol(Fl, widen(X, f) ⊓ O^I) ≲ vol(Fl, X ⊓ O^I); unsafe chips have measure ≤ 2·trim + 3·err and eventually Safe; (d) the deep filter in general; (e) the unsafe measure.",
+     "hypotheses": [
+      "PrismAPI",
+      "multiple(I) moderate in (b)",
+      "OffBook in the second clause of (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Lighthouse/Shallows.lean, Amb/Lighthouse/ChannelBuoy.lean, Amb/Lighthouse/Graves.lean"
+     },
+     "prerequisites": [
+      "target:4.20",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §4.15",
+      "mathlib:Filter",
+      "mathlib:Filter.inter_mem",
+      "mathlib:MeasureTheory.measureReal_sdiff"
+     ],
+     "api": [
+      {
+       "name": "deepFilter",
+       "role": "general form (d)",
+       "statement": "for a filter F on β, c : β → γ and 𝒟 ∋ ∅ closed under unions, {U | ∃ f ∈ 𝒟, ∀ᶠ ω in F, c ω ∉ f → ω ∈ U} is a filter ≤ F"
+      },
+      {
+       "name": "measureReal_sdiff_le_of_bounds",
+       "role": "general form (e)",
+       "statement": "μ finite, L′ ⊆ L, L′ measurable, μ L ≤ ℓ + e, ℓ − 2t − 2e ≤ μ L′ ⟹ μ (L \\ L′) ≤ 2t + 3e"
+      }
+     ],
+     "tests": [
+      {
+       "name": "The empty flag is needed",
+       "statement": "If 𝒟 is empty, no set is given in (d) and the family is not a filter; with 𝒟 = {∅} the family is F itself."
+      },
+      {
+       "name": "The unsafe bound is attained",
+       "statement": "ℓ = 1/2, t = 1/10, e = 1/100, μ(L) = 0.51 and μ(L′) = 0.28 satisfy the hypotheses of (e), and μ(L ∖ L′) = 0.23 = 2t + 3e."
+      },
+      {
+       "name": "Measurability",
+       "statement": "(e) needs L′ measurable: μ(L) = μ(L ∩ L′) + μ(L ∖ L′) is the Carathéodory condition at L′. On the finite set of chips of an atlas with the finite-support measure of RestrictionSpacesOfStationsPartV §1.3 every set is measurable, so (e) applies in (c)."
+      }
+     ]
+    },
+    {
+     "id": "4.22",
+     "kind": "theorem",
+     "name": "deepRaft_iff",
+     "statement": "Raft membership by colours along deep; the beam; monochrome; duplex.",
+     "hypotheses": [
+      "PrismAPI",
+      "OffBook",
+      "Starry",
+      "p in the menu",
+      "WAPI and provisions in (a), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Lighthouse/DeepChart.lean (deep_raft, deep_raft₂), Amb/Lighthouse/Coriolis.lean, Amb/Lighthouse/WheelTurn.lean, Amb/Lighthouse/Letterhead.lean, Amb/Lighthouse/Beam.lean, Amb/Lighthouse/Daymark.lean, Amb/Lighthouse/Beacon.lean"
+     },
+     "prerequisites": [
+      "target:2.11",
+      "target:3.15",
+      "target:3.16",
+      "target:4.19",
+      "target:4.20",
+      "target:4.21",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartV §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:InterpolationAtRetainedPlaces §3.14",
+      "roadmap:InterpolationAtRetainedPlaces §5.17",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.15",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.23",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.24",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.25",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The trivial pen",
+       "statement": "At r = 1 and e = 0, Note(s, 1, 1) holds (RestrictionSpacesOfStationsPartV §3.16(a)) and pen(U^(0)) = 1, so the hypotheses of (b) on r and e hold for every slot; this is the case that (c) uses."
+      },
+      {
+       "name": "A zero pair",
+       "statement": "For i = j = 0, every Same relation of (b) holds (0 − 0 ∈ Y), consistently with 0 ∈ red₂(p, pairzone)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "the fair boat and the performance",
+   "targets": [
+    {
+     "id": "5.23",
+     "kind": "theorem",
+     "name": "runBoat_fair",
+     "statement": "Under PrismAPI and WAPI, the boat of a coloured printing of a run with OffBook, Starry and provisions, with buoyant data (fleet, raft, raft₂, deep), is fair; every run with OffBook satisfies Launch; the same without the class arguments.",
+     "hypotheses": [
+      "PrismAPI",
+      "WAPI",
+      "OffBook",
+      "Starry",
+      "provisions",
+      "t coloured"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Lighthouse/CastOff.lean (flotilla, fair, launch); the fields of Fair are those of Amb/Basin/Fair.lean, in the order (1)–(20)"
+     },
+     "prerequisites": [
+      "target:3.15",
+      "target:3.16",
+      "target:4.20",
+      "target:4.21",
+      "target:4.22",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:RestrictionSpacesOfStationsPartVI §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartVI §1.2",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.15",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.24",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.25",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.26",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §2.6",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §5.26"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The germ is not trivial",
+       "statement": "RestrictionSpacesOfStationsPartVI §1.1 allows the germ ⊥, under which every colour clause holds vacuously; here germ = deep, and fields (12) and (10) together give, for i = 0 ∈ raft(Fl), eventually color(0) ∈ Fl, which a property of deep (not of ⊥) supplies through 4.22(a)."
+      },
+      {
+       "name": "The zero colouring is excluded",
+       "statement": "If every colour were 0, field (12) would put every pin of the fleet in raft(Fl) = ⊥ (3.16(b)), and field (11) with 3.16(c) at X = O^L would give val(dim fleet(p)/unit) ≈ vol(Fl, O^L) ≈ 2·bar³ ≠ 0 (3.16, Checks): the colours of 4.19 carry content."
+      }
+     ]
+    },
+    {
+     "id": "5.24",
+     "kind": "theorem",
+     "name": "engagement_of_hall",
+     "statement": "Stitching keeps Colored; under PrismAPI and WAPI a hall, provisions and NilSale give an engagement.",
+     "hypotheses": [
+      "PrismAPI",
+      "WAPI",
+      "a hall",
+      "provisions",
+      "NilSale",
+      "OffBook"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Foyer/Engagement.lean"
+     },
+     "prerequisites": [
+      "target:5.23",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartVI §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartVI §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.9",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.15",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.32",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.24",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.25",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.26"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Stitching a printing into its own plates",
+       "statement": "For h the printing t itself, stitch(plates t, t) = t (RestrictionSpacesOfStationsPartVI §1.3, Checks), and (a) is the identity."
+      }
+     ]
+    },
+    {
+     "id": "5.25",
+     "kind": "theorem",
+     "name": "curtainCall_ready",
+     "statement": "Roof restrictions are everything and Sync; rooted and watered plates; Ready(piece d) and Gauges; the sheets of the showpiece are the axes, with dimension unit·res x and the big rack a product.",
+     "hypotheses": [
+      "PrismAPI in (c)–(d)",
+      "OffBook",
+      "d a curtain call"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Foyer/CurtainCall.lean; Amb/Foyer/Refreshment.lean"
+     },
+     "prerequisites": [
+      "target:5.24",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.10",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.21",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.24"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The chorus count",
+       "statement": "With #chorus = Ej_12 and unit = res(Ej_12) at the big rack, dim Π = res(Ej_12)·res x equals unit·res x, as the dimension clause of (d) asks at r = big; at r = solo, unit = res(1) = 1 and the product has one factor."
+      }
+     ]
+    },
+    {
+     "id": "5.26",
+     "kind": "theorem",
+     "name": "poster_signed",
+     "statement": "Splice images of cables are trace masks; some souvenirs have a poster; under PrismAPI and WAPI Imprint for the card keys and Signed(piece d, t) for a poster t.",
+     "hypotheses": [
+      "OffBook",
+      "PrismAPI and WAPI in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Foyer/Splice.lean; Amb/Foyer/Autograph.lean"
+     },
+     "prerequisites": [
+      "target:5.24",
+      "target:5.25",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.33",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.34",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §4.19",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.21",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.24",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.25"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The solo rack",
+       "statement": "At the solo rack the voices form a point and spliceEar is the identity, so the second clause of (a) reads pull(cable(k)) = pin(v, k), the solo case used in 5.25(d)."
+      }
+     ]
+    },
+    {
+     "id": "5.27",
+     "kind": "theorem",
+     "name": "delivered_of_six",
+     "statement": "Under PrismAPI and WAPI: a hall gives Virtuosity for ★Retail programs; six hypotheses and a hall give Delivered; headline: (i) the goal of the mixing obstruction, (ii) Audience, (iii) Hospitality, (iv) ∃ K0 ≥ 10^12 with Uniform(K0), (v) Ready, (vi) a delivery give Delivered; (d) the same formed with the proved instances.",
+     "hypotheses": [
+      "PrismAPI",
+      "WAPI",
+      "(i)–(vi)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Perform.lean (perform); Amb/Foyer/Schedule.lean (virtuosity, schedule); Amb/Delivered.lean (Delivered); Amb/Premiere.lean (Showpiece.Premiere)"
+     },
+     "prerequisites": [
+      "target:5.23",
+      "target:5.24",
+      "target:5.25",
+      "target:5.26",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:GlobalAndLocalRegisters §5.15",
+      "roadmap:RestrictionSpacesOfStationsPartVI §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartVI §5.31",
+      "roadmap:ObstructionToMixingPartIII §6.21",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:SimultaneousArithmeticRealization §4.16",
+      "roadmap:SimultaneousArithmeticRealization §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.15",
+      "roadmap:InterpolationAtRetainedPlacesPartII §3.18",
+      "roadmap:InterpolationAtRetainedPlacesPartII §3.19",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.32",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.12",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §5.26",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §2.11",
+      "roadmap:InterpolationAtRetainedPlacesPartIV §5.26"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "The order of the quantifiers",
+       "statement": "Delivered fixes one K0 before the soundstage: ∃K0 ∀s ∃z ∃b. The weaker ∀s ∃K0 would let K0 depend on s, and the hypothesis s.K0 = ★K0 would then hold for K0 chosen from s, so it would constrain nothing."
+      },
+      {
+       "name": "The constant",
+       "statement": "K0 = 10^12 is admissible as a real; the bound is not strict, 10^12 ≤ K0."
+      },
+      {
+       "name": "No hypothesis is dropped",
+       "statement": "(d) removes the class arguments only; the six hypotheses (i)–(vi) stay hypotheses, and Delivered is never stated without them here."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§1.8",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.5"
+   ],
+   "what": "cells, Λ, worlds and Hit, tests, flows, Q, ent, the flow laws, WAPI, Probing, Grading, Laws"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.7",
+    "§3.8",
+    "§4.9"
+   ],
+   "what": "prisms and PrismAPI, its proof, WAPI from PrismAPI and its proof"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§5.10",
+    "§5.11"
+   ],
+   "what": "flow calculus, kits and estates, sectors and mass, fresh sector desks"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "decks, rank, entropy and data processing"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "types on stations and rigs; capacity of a typed signal"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.6",
+    "§2.8",
+    "§5.18"
+   ],
+   "what": "stamps, rolls, reductions"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§3.8",
+    "§3.13",
+    "§3.16",
+    "§4.18",
+    "§5.19"
+   ],
+   "what": "widths and live slots, matrices, Pass, CheapB, fare, pages, MM, Pages, Gauges, plus slots and air"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§2.9",
+    "§2.10",
+    "§2.12"
+   ],
+   "what": "Sale, Sync, rooted and watered plates"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIV",
+   "sections": [
+    "§1.1",
+    "§2.9"
+   ],
+   "what": "lengths and crates of a prism"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§3.10",
+    "§3.14",
+    "§3.16"
+   ],
+   "what": "atlases and scanners, lands, Fl, O^I, crates, fogs, cloud and flags, pulses, volume, pens, winds, prunings, zip, ghosts, plain berths, Note"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartVI",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§5.31"
+   ],
+   "what": "pixels, buoyant data, boats, Fair and Fair⁰, stitching and hoisting, Regatta and its proof"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§2.6",
+    "§3.9",
+    "§3.10",
+    "§5.13",
+    "§5.14",
+    "§5.15"
+   ],
+   "what": "good worlds, bundles, namings and commands, the meter, clearness, zones, the mute and its laws, deliveries"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§4.9",
+    "§4.11"
+   ],
+   "what": "internal types, transfer, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§4.10",
+    "§5.14"
+   ],
+   "what": "orders of magnitude, scales, residue field, finite-support measures, Ej"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.5",
+    "§2.7"
+   ],
+   "what": "pins, zones, dimension, rank–nullity"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "Ready, hypothesis (v)"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§2.8",
+    "§2.9",
+    "§3.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "stages and theaters; Audience, Hospitality, Uniform(K0)"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartIII",
+   "sections": [
+    "§6.21"
+   ],
+   "what": "the veto and the goal of the mixing obstruction"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "sections": [
+    "§2.7",
+    "§3.14",
+    "§5.16",
+    "§5.17"
+   ],
+   "what": "boxes of integers, denominators and twists, rays and hearing with the played-ray inequalities, the duo law"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.9",
+    "§2.15",
+    "§3.17",
+    "§3.18",
+    "§3.19",
+    "§5.28",
+    "§5.32",
+    "§5.33",
+    "§5.34"
+   ],
+   "what": "soundstages, sceneries, productions, Canopy, provisions, flyers, Retail, Choreography, OffBook, NilSale, Spot/Size/Handy, keys"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "sections": [
+    "§2.10",
+    "§3.11",
+    "§3.12",
+    "§4.15",
+    "§4.16",
+    "§4.18",
+    "§4.19",
+    "§5.20",
+    "§5.21",
+    "§5.22",
+    "§5.23",
+    "§5.24",
+    "§5.25",
+    "§5.26"
+   ],
+   "what": "roof, showpieces, Delivered, Premiere, Virtuosity and the premiere theorem, cores, seats, Curtained, sharp masks, panels, runs, cables, plain and tapped reads, axes, Starry, Colored, boats, Launch, Hall"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIV",
+   "sections": [
+    "§1.3",
+    "§2.6",
+    "§2.11",
+    "§3.13",
+    "§4.15",
+    "§4.16",
+    "§4.17",
+    "§5.26"
+   ],
+   "what": "released blends, Size of widths, the sections theorem, benches, listeners, card sounds, the cold-slot theorem"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "the production theorem takes Delivered from 5.27(c), or 5.27(d)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+   "what": "names the performance as where the delivery is proved from hypotheses"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartVI",
+   "what": "its hypothesis Fair(z) is proved by 5.23 for the boats of coloured printings (prose only; earlier in supply)"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "what": "defines Launch, Hall, Virtuosity and Delivered, proved in 5.23 and 5.27 (named in its scope)"
+  }
+ ],
+ "gaps": []
+}
