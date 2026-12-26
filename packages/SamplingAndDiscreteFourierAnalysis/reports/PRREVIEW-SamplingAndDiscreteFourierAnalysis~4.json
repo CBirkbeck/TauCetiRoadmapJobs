@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SamplingAndDiscreteFourierAnalysis~4",
+  "head": "afc263fbe5311e0055ee6717e644eb9cd7805500",
+  "pr": 9158,
+  "folder": "SamplingAndDiscreteFourierAnalysis",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 095dbb5: the two Dependencies sentences compared name by name with the Needs lines of 1.3 and 2.5 and every library name opened at the pin; previous C01 repaired, C02 deferred (D01), C03 untouched text; 8 editorial fingerprint changes confirmed; title and description read against the head (one small correction); dependency and section checks rerun with 0 problems, Suggested.lean elaborated with sorry warnings only; all automatic checks passed; the seeded sample lies outside the changed lines.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the roadmap's next revision has to make three changes.",
+    "where": "the next revision of SamplingAndDiscreteFourierAnalysis, in a pull request of its own",
+    "raised": "PRREVIEW-SamplingAndDiscreteFourierAnalysis~3"
+   }
+  ],
+  "text": "04c80da0519bd425",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "afc263fbe5311e0055ee6717e644eb9cd7805500",
+   "head": "afc263fbe5311e0055ee6717e644eb9cd7805500",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "85acdf403fe6b070",
+   "to": "04c80da0519bd425"
+  }
+ }
+}
