@@ -26,7 +26,7 @@ title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "§3.4.1 (p. 50); Definition 3.30 (p. 51); Definitions 3.31–3.33 (p. 52); Theorem 3.34 and its proof (p. 53); Definition 3.35 (p. 54); §3.4.4 (pp. 58–59); Definition 3.81 (p. 104); Definition 4.13 (p. 122); Theorem 4.14 (p. 123)"
+locator = "§3.4.1 (p. 50); Definition 3.30 (p. 51); Definitions 3.31–3.33 (p. 52); Theorem 3.34 and its proof (p. 53); Definition 3.35 (p. 54); §3.4.4 (pp. 58–60); Definition 3.81 (p. 104); Definition 4.13 (p. 122); Theorem 4.14 (p. 123)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
 fetched_at = "2026-12-22T14:36:01Z"
@@ -34,7 +34,7 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 50–54, 58–59, 104, 122–123). Cited by the PDF's own numbers and printed pages; build/main.tex is not cited. Same key and file as in the RestrictionSpacesOfStations (Part I) manifest. A comparison and locator only, never a route input."
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 50–54, 58–60, 104, 122–123). Cited by the PDF's own numbers and printed pages; build/main.tex is not cited. Same key and file as in the RestrictionSpacesOfStations (Part I) manifest. A comparison and locator only, never a route input."
 cited_for = ["1.3", "2.7", "3.9", "3.14", "3.15", "3.16", "4.18", "5.19"]
 
 [[source]]
