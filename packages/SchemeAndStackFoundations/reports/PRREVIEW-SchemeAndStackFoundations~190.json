@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~190",
+  "head": "6b03e1ee2c2d7435205de237f94d4a5ebfb05b58",
+  "pr": 8589,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 54 changed lines since ee1648f; the added section 4.26 (pointed Bertini over infinite and finite fields, Poonen's theorem with Taylor conditions) re-verified: routes of (p) and (p') step by step, (q) against Poonen 2004 Theorem 1.2, six Poonen locators read at their pages, five Checks recomputed; seeded sample not touched by the change; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; folder text unchanged since the previous review, whose three small corrections and one format note stand",
+  "text": "df758a0ed542d34b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6b03e1ee2c2d7435205de237f94d4a5ebfb05b58",
+   "head": "b7db0cefd05aaa6631c208e3697bd033fbaad87f",
+   "findings": 3,
+   "lines": 15,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "28d312d04eb2b97765964d6de63643c900f0cece"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the collision is real.",
+    "where": "the rebase of whichever §4.26 pull request merges second renumbers it and its citations",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~190"
+   }
+  ]
+ }
+}
