@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZerosOfLFunctions~70",
+  "head": "cf6e8432e3197c962777d290a33214d4c20f8119",
+  "pr": 7831,
+  "folder": "ZerosOfLFunctions",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 9 changed lines since 3f88161. Checked the rewritten Needs line of 8.7 and its two reworded sentences against 6.4 (4b), 8.3, 8.5, 8.6 (truncation error and Euler-correction bounds recomputed), the four supplier citations of the line with 12 declarations opened at the pins, the fingerprint record (8.7 editorial, right) and the description. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 23 sorry warnings only. One small correction and one format note, both in untouched text.",
+  "text": "1ba5cd89fcc73bb0",
+  "supplier_gaps": "add"
+ }
+}
