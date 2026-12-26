@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StochasticOrders~5",
+  "head": "3e066a805ae586ebfc7ca1c83fcf6dd44f6edbe7",
+  "pr": 9330,
+  "folder": "StochasticOrders",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 46 changed lines since 6ec999d. Checked the supplier addition 4.6 (statement, proof route, Checks and Lean signature) by computation (point masses, N(0,1) against Rademacher, n = 0, Cauchy, the derivative rule) and against Denuit-Lefevre-Shaked 1998, Thm 3.3 and Prop 3.8; elaboration exit 0 with 51 sorry warnings and no error; the one-tactic probe does not close the new theorem; the dependency check found 0 problems and the section check 0 findings; all automatic checks passed, the supplier-gap check included; no duplicate in Mathlib, Tau Ceti or other roadmaps; the seeded sample lies outside the change (its sources are paywalled); filed text: none.",
+  "text": "4dc0e1247b169ce3",
+  "supplier_gaps": "add"
+ }
+}
