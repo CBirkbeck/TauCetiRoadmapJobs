@@ -16,7 +16,8 @@ The headline theorems of the roadmap are these four.
   `dim V = 1` and the gossip property such that no net of the port's sizes expands on `V` at `c`.
   Then every net whose lazy walk of a `G`-moderate length `n` with `1 ≤ n ≤ iterCap` fits the
   room of `c` has a family of flags within `[0, 1]`, of variance not negligible at `c`, with
-  `res(n)·edge ≤ 100·variance`.
+  `res(n)·edge ≤ 100·variance`; README 1.7(a) states the same for every object, without
+  `dim V = 1`.
 * *The charge theorem* (README 1.8(b)): if `ledgerD ≤ G` and `V` has no port and the gossip
   property, every file of row gates has a charge.
 * *The raw cube theorem* (README 2.17(c)): under the same hypotheses every file has a raw cube on
