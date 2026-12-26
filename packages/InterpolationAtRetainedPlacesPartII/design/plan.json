@@ -1,0 +1,1472 @@
+{
+ "roadmap": "InterpolationAtRetainedPlacesPartII",
+ "title": "Interpolation at retained places, part II — stage data, premises, menus and supply",
+ "parent": "InterpolationAtRetainedPlaces",
+ "summary": "Second of five parts of the family that proves the performance (InterpolationAtRetainedPlacesPartV), an input of the formal assemblies of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness: soundstages, sceneries with their retained places, productions and playhouses; the drum and the pitch; the premises, booking and provisions; letters, flyers, Retail and finite menus; the supply of letters at a scenery in four cases; adverts, stock, nil sales and keys at a playhouse.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Stage data, sceneries, productions and playhouses",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "stageRecord",
+     "statement": "Views mid, high with levels EjS_17, EjS_50; U, R, H, floorG, ceilG, rolls; stage data (internal station field k with kit, K0, n, bar, lanes L, primes, q) with StageLimits; soundstages; params(G, sharp, roomy), raw(v), finish. Statement (T2): EjS_17 ≤ level(v) ≤ EjS_50; params satisfies RSS §1.7(c)–(d) for floorG ≤ G ≤ sharp ≤ ceilG; L testable; primes light at U, R, floorG and level(v).",
+     "hypotheses": [
+      "StageLimits: k internally totally complex; 10^12 ≤ K0 ≼ 1; bar = v(R); n = QN_(10^9); |L|ₕ ≤ Cloud_(6.4·10^8); q ∈ primes; primes light at U; num(p) ≤ Q_(10^8) on primes; hlog dg, rd, kitCost moderate at U; Ram(p) ⇒ p ∈ primes",
+      "floorG ≤ G ≤ sharp ≤ ceilG"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Budget.lean (View, View.level, View.range, StageData, StageLimits, Soundstage, params, raw, finish, facts, test_L, light_raw)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §1.4",
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [
+      {
+       "name": "levels",
+       "role": "order",
+       "statement": "EjS_17 ≤ level(v) ≤ EjS_50"
+      },
+      {
+       "name": "params",
+       "role": "construction",
+       "statement": "station parameters at the scales G ≤ sharp, h = H, r = R, u = U, T = QN_(7·10^8)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "order of scales",
+       "kind": "computation",
+       "statement": "floorG < EjS_17, so finish has G below both views; params with G = EjS_54, sharp = EjS_50 is undefined"
+      },
+      {
+       "name": "T above the views",
+       "kind": "non-example",
+       "statement": "T = QN_(4·10^8) would lie below Q_(K−1) and 1 ≺_v(level v) T would fail"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "sceneryRecord",
+     "statement": "Sceneries (Galois K with kit, finite nonempty L, finite primes ∋ q, pad ≠ 0, bar, K0, a dial with a stock with Fits, the four fits, scene, costs, desk kit, chart); Rows, Pad, stage, retain, theater, group(p). Statement (T1): #retain = #primes·[K:ℚ] so #retain·wt_K ≤ l; group weights sum to 1; groups of distinct primes disjoint.",
+     "hypotheses": [
+      "#(Fin pad × L × Arch K) ≤ 1/s",
+      "pad ≤ G_I",
+      "#primes ≤ l",
+      "0 ≤ bar, 2·bar ≤ B_I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Scenery.lean (Scenery, Rows, Pad, stage, retain, retain_card, theater, group, group_mass, group_disjoint)"
+     },
+     "prerequisites": [
+      "target:1.2c",
+      "roadmap:RestrictionSpacesOfStations §1.4",
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §2.9"
+     ],
+     "api": [
+      {
+       "name": "stage",
+       "role": "construction",
+       "statement": "the stage of SAR §2.8 with lanes Pad × Rows and ratio pad"
+      },
+      {
+       "name": "theater",
+       "role": "construction",
+       "statement": "the theater of SAR §2.9 with retain"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℚ(i) at {2,3}",
+       "kind": "computation",
+       "statement": "#retain = 4, each group two places of weight 1/2; prime-ideal counting gives 2 and weight 1/2"
+      }
+     ]
+    },
+    {
+     "id": "1.2c",
+     "kind": "theorem",
+     "name": "card_retainedPlaces",
+     "statement": "For every number field K and finite set Π of primes: the finite places (p, ι), ι : K → ℂ_p a ring map, p ∈ Π, number #Π·[K:ℚ]; for p ∈ Π the places over p have total weight Σ wt_K = 1; places over distinct primes are disjoint.",
+     "hypotheses": [
+      "K a number field",
+      "Π a finite set of primes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Scenery.lean (retain_card, group_mass, group_disjoint), proved there at a scenery; the general clause is written here"
+     },
+     "prerequisites": [
+      "mathlib:NumberField.Embeddings.card",
+      "mathlib:PadicComplex.isAlgClosed",
+      "mathlib:PadicComplex.charZero"
+     ],
+     "api": [
+      {
+       "name": "card",
+       "role": "count",
+       "statement": "#(K →+* ℂ_p) = [K:ℚ]"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℚ",
+       "kind": "degenerate",
+       "statement": "one place per prime, weight 1; Π = ∅ gives no places"
+      },
+      {
+       "name": "non-Galois",
+       "kind": "compatibility",
+       "statement": "ℚ(2^(1/3)) has 3 ring maps into each ℂ_p: the count needs no Galois hypothesis"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "programRecord",
+     "statement": "Programs (scenery, finite U with items, bits), their broad script with the dyadic roll; productions (show, shard, book, price reader) and their frames. (b) The keys of every script are countable (T1). (c) The frame is a frame and is rich for the mask marks (T1).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Production.lean (Program, roll, script, broad, countable_key, Production, frame, eligible, rich)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:GlobalAndLocalRegisters §1.2",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealization §3.14",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:InterpolationAtRetainedPlaces §6.20"
+     ],
+     "api": [
+      {
+       "name": "countable keys",
+       "role": "theorem",
+       "statement": "the keys of a script are countable"
+      },
+      {
+       "name": "rich",
+       "role": "theorem",
+       "statement": "Rich(extra, mask marks)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "snapshot_ext",
+     "statement": "snapshot(s) of an internal scenery; alike stage data are equal; soundstages with equal stage data are equal; the veto at level L of (e, S) passes to (e′, S′) when e = e′ and ★(S, S′ heterogeneously equal).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Snapshot.lean (snapshot); AM/Match.lean (StageData.like, StageData.match_of_like, Soundstage.match_of_stage, veto_match)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:ObstructionToMixingPartIII §6.21"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "runnableFrame",
+     "statement": "wf, ink, inked productions; Runnable(f, G, A): Ready, 1 ≤ A ≺ ★J, width ≤ ★M, ★L moderate at G, 1 ≺_v(G) ★G_I, marks light at G, places testable; performances and their inputs. Every input is runnable (T1).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Ink.lean (Scenery.wf, Scenery.ink, Production.Inked); AM/Performance.lean (Runnable, runnable, Performance, Performance.input, Performance.label)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "padRegisters",
+     "statement": "Stereo = S(r), Raw; pick, poke, strut, block. (a) Stereo ≅ Π_Pad Raw, vol(Raw) = width, pick_j∘poke_j = id, strut(1) = id, strut additive and multiplicative, laneMul(block(j,k,M)) = poke_j∘strut(M)∘pick_k (T1). (b) volume = pad·width, 0 ≤ N, 1 ≺_v(G) N, 0 ≤ s, s ≺_v(G) 1 (T2). (c) If airy: 1 ≤ pad, 1 ≤ width, ★Pad small; padWire, rawWire; arrows of the signature; lane arrows (T1).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/Raw.lean (Stereo, Raw, pick, poke, pick_poke, strut, strut_one, strut_add, strut_mul, block, block_eq); AR/Screen.lean (volume, Airy, volume_eq, N_size, s_size, padWire, rawWire, block_lane, proj_lane)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.5",
+      "roadmap:GlobalAndLocalRegisters §3.7",
+      "roadmap:GlobalAndLocalRegisters §3.8",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one row, two pads",
+       "kind": "computation",
+       "statement": "pick_1∘poke_1 = id while poke_1∘pick_1 sends (x_0, x_1) to (0, x_1)"
+      },
+      {
+       "name": "strut of a swap",
+       "kind": "computation",
+       "statement": "strut(M)∘strut(M) = strut(1) = id for M the swap"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "stencilNotes",
+     "statement": "Transferred tables and readiness; Six, chord, first, note, chorus, gong; ent of first(p) on note(x) is rate (identity) or face (homomorphism h); for invariant p, ent on chorus under chord(L) is ent(L, lyr p; …) and on (note mask u)² under gong(φ) is PlainSum (T1); marks of a performance with rates and costs, Limit, Sharp; notes are fine bundles of count 1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/Stencil.lean (Tables, Scalars, ReadyAt); AR/Refrain.lean (Six, chord, first, note, chorus, chorus_ent, gong, gong_ent); AR/Score.lean (Mark, rate_gate, rate_full, Limit, Sharp, note, fine_note)"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:GlobalAndLocalRegisters §3.9",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealization §3.14",
+      "roadmap:SimultaneousArithmeticRealization §3.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "register rates",
+       "kind": "characterisation",
+       "statement": "rate(full) = 2·volume, rate(gate a) = volume; giving gates the pair's rate violates Quality"
+      }
+     ]
+    },
+    {
+     "id": "1.8",
+     "kind": "definition",
+     "name": "playhouseRecord",
+     "statement": "Playhouses: internal production with StageLimits of its snapshot, Runnable at both views at logHorizonCore, width ≤ rolls, ★pad = EjN_14, ★bits + 1 = Ejbits_30, ★l = EjN_15, ★L_I = Ej_16, a delivery; showing, input, zoom, fuel, chute. showing(v) airy; input(v) has l = Ej_15, L = Ej_16 (T2).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Playhouse.lean (Playhouse, sound, showing, input, zoom, fuel, chute, bounds, airy, coin)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5",
+      "target:1.6",
+      "roadmap:GlobalAndLocalRegisters §5.15",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.9",
+     "kind": "definition",
+     "name": "canopyPredicate",
+     "statement": "logUnit(n) = ★⌊n/log 2⌋, base(n) = 2^logUnit(n), slide(e) = strut of a grid action at e·1; Canopy(g, W): 1 ≺_v(d) W, W moderate at G, slide(base^W) = 0, slide(base^(W−1)) has kernel ⊥ on the width-1 section, zones have dim ≤ res(W)·unit.",
+     "hypotheses": [
+      "sheets z with roomy set",
+      "g a grid action"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Canopy.lean (logUnit, base, GridMotor.slide, Canopy)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:HyperfiniteLengthCategories §3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "base at n = 10",
+       "kind": "computation",
+       "statement": "logUnit(10) = 14, base = 16384 ≤ e^10 ≈ 22026; rounding up gives 32768 > e^10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The scale and the dial of a run; premises, booking and provisions",
+   "targets": [
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "drumConstants",
+     "statement": "N0 of OTM III §6.20; J = N0^6, M = 2^J, H = M^(J⁴), G = EjN_55, l = EjN_15, L = Ej_16, B = Ej_1. 1 ≤ logHorizonCore ≤ N0^5, logHorizonCore ≺ J; width ≤ M; log M = J·log 2, log H = J⁴·log M; Q_(2·10^9) ≤ M ≤ H; H^10000 ≤ hexp(N0^40); On(I) gives ★H = H; some internal scale I has On(I) (T2).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Drum.lean (J, M, H, core, age, width, logM, logH, large, gap, On, On.h, start)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:ObstructionToMixingPartIII §6.20",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponent 5",
+       "kind": "non-example",
+       "statement": "57/10^5 ≤ 640/2^20 = 0.000610…, but 512/2^20 = 0.000488… < 57/10^5: logHorizonCore ≤ N0^4 fails"
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "pitchDial",
+     "statement": "N = EjN_75, n = QN_(10^9), k = logUnit(n)·rolls, W = k·log 2/n, bell = Ej_20, env = env(bell). x − 1 ≤ logUnit(x)·log 2 ≤ x; rolls/2 ≤ W ≤ rolls, 1 ≤ W ≤ G; d = N0^200, log s = −N0^40, log z = bell, log M = bell^20, log ε = −bell^30; the dial clauses; On(x) gives ★width = W; some internal dial x has On(x) (T2).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Pitch.lean (N, n, k, log_unit, W, bell, env, H_s, s_z, z_M, M_eps, eps_N, On, On.width, start)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.9",
+      "target:2.10",
+      "roadmap:ObstructionToMixingPartIII §6.20",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bell large",
+       "kind": "degenerate",
+       "statement": "Ej_20 is large (j > 4); Ej_4 is not"
+      },
+      {
+       "name": "floor, not nearest",
+       "kind": "non-example",
+       "statement": "x = 2: ⌊2.885⌋ = 2, 2·log 2 ≈ 1.386 ∈ [1, 2]; nearest 3 gives 2.079 > 2"
+      }
+     ]
+    },
+    {
+     "id": "2.12",
+     "kind": "theorem",
+     "name": "capacityBounds",
+     "statement": "padCount = EjN_14; for a soundstage dg ≤ Cloud_(6.4·10^8), padCard ≤ Cloud_(6.3·10^8), |primes|·dg ≤ Cloud_(6.3·10^8); with On(x): padCard ≤ 1/★s, padCount ≤ ★G_I, |primes| ≤ ★l, 0 ≤ bar, 2·bar ≤ ★B_I (T2).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Capacity.lean (padCount, pad_large, padCard, pad_capacity, place_capacity, lane_fit, pad_fit, prime_fit, depth_fit)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.10",
+      "target:2.11",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.13",
+     "kind": "theorem",
+     "name": "premises_exist",
+     "statement": "Under WAPI: Privileges(s) = Score(P, K0) and a house; Premises(s) = StageLimits(snapshot s), On(★dial), ★pad = padCount, ★Privileges, veto at bell. Theorem: the goal (OTM III §6.21(d)), Hospitality and Uniform(K0), and a soundstage z with z.K0 = ★K0 whose field has an internal square root of −1, give an internal scenery s with Premises(s) and snapshot(s) = z (T1 given cited).",
+     "hypotheses": [
+      "WAPI",
+      "Goal of ObstructionToMixingPartIII §6.21(d)",
+      "Hospitality",
+      "Uniform(K0)",
+      "internal u with u² = −1 in the field of z",
+      "z.K0 = ★K0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Premises.lean (Scenery.Privileges, Premises, premises)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:2.11",
+      "target:2.12",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:SimultaneousArithmeticRealization §4.16",
+      "roadmap:SimultaneousArithmeticRealization §4.17",
+      "roadmap:ObstructionToMixingPartIII §6.20",
+      "roadmap:ObstructionToMixingPartIII §6.21",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no i",
+       "kind": "non-example",
+       "statement": "a soundstage over ★ℚ(√−3) has no internal square root of −1; Uniform gives no Score there"
+      }
+     ]
+    },
+    {
+     "id": "2.14",
+     "kind": "theorem",
+     "name": "booking_inked",
+     "statement": "Pages (positive cells of the momentum space of wf with k ∈ ℕ), level 5; spines of the ink. Under WAPI, Audience and a house of the theater of a program p give an inked production with program p (T1 given cited).",
+     "hypotheses": [
+      "WAPI",
+      "Audience",
+      "a house of the theater of p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Booking.lean (Page, label, space, spines, booking)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "roadmap:GlobalAndLocalRegisters §1.1",
+      "roadmap:GlobalAndLocalRegisters §1.2",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:GlobalAndLocalRegisters §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.15"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.15",
+     "kind": "theorem",
+     "name": "provisions_playhouse",
+     "statement": "Under WAPI, Provisions(P): Premises of ★P's scenery, ★bits + 1 = Ejbits_30, ★inked. Gives ★Privileges and On(★dial); with Ready, Runnable at both views at logHorizonCore; with Ready and a delivery, the playhouse (T2).",
+     "hypotheses": [
+      "WAPI",
+      "Ready (HLC V §1.2(d))",
+      "a delivery (GLR §5.15(d))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Provisions.lean (Provisions, privileges, pitch, runnable, playhouse)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.5",
+      "target:1.8",
+      "target:2.10",
+      "target:2.11",
+      "target:2.12",
+      "target:2.13",
+      "roadmap:GlobalAndLocalRegisters §5.15",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Letters, flyers and finite menus",
+   "targets": [
+    {
+     "id": "3.16",
+     "kind": "definition",
+     "name": "letterForm",
+     "statement": "(a) Columns A : J → Gal(K/ℚ) → Mat_L(K); letters; common denominators d ≠ 0 in O_K; columns(A, d, σ)(x) = Σ_j act(d·A_(j,σ))(x_j); form = d·y − columns, additive; for a common denominator form_i = d·(y_i − Σ_j (A_(j,σ)x_j)_i) in K (T1). (b) Lanes, lines, paths, format, place, read; read∘place = id, place injective (T1).",
+     "hypotheses": [
+      "K a number field",
+      "L, J finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Menu/Usher.lean (Cols, Letter, Coherent, columns, form, form_value); AM/Menu/Floor.lean (Lane, Line, Path, walk, format, place, read, read_place, place_injective)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.3"
+     ],
+     "api": [
+      {
+       "name": "form_additive",
+       "role": "additivity",
+       "statement": "form(A, d, σ) is additive"
+      },
+      {
+       "name": "form_value",
+       "role": "evaluation",
+       "statement": "common denominator ⇒ form_i = d(y_i − Σ_j (A x_j)_i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "denominator needed",
+       "kind": "non-example",
+       "statement": "over ℚ, A = (1/2): d = 2 gives 2y − x; d = 1 gives y ≠ y − x/2"
+      }
+     ]
+    },
+    {
+     "id": "3.17",
+     "kind": "definition",
+     "name": "flyerPrint",
+     "statement": "Flyers (x_j, y, stamp s, columns A); fold = N^(−10), trim = N^(−100), tix = (n+1)^(−2), raw(x) = n(x − 2·fold); widths; stripes; sku(d); Print(sku′, ε). tix > 0; stripes have b ≤ 2a; a common denominator gives Print(sku(d), 0) (T1).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Menu/Flyer.lean (Flyer, fold, trim, tix, tix_pos, raw, stripe, widths, sku, sku_band, Print, print_sku)"
+     },
+     "prerequisites": [
+      "target:3.16",
+      "roadmap:SimultaneousArithmeticRealization §3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tix at n = 0",
+       "kind": "degenerate",
+       "statement": "tix = 1 at n = 0, 1/4 at n = 1"
+      },
+      {
+       "name": "negative ε",
+       "kind": "non-example",
+       "statement": "Print(sku(d), ε) fails for ε < 0"
+      }
+     ]
+    },
+    {
+     "id": "3.18",
+     "kind": "theorem",
+     "name": "retail_pick",
+     "statement": "Boxed flyers; Retail; regret(e, h, u) = max(e − e_u, h_u − h); index minimises regret among printing items. Under Retail, for a boxed flyer f and an item i with Print(i.sku, 0), |e_i|, |h_i| ≤ n²: Print(sku_pick, tix) and e − e_pick, h_pick − h ≤ max(e − e_i, h_i − h) + tix (T1).",
+     "hypotheses": [
+      "Retail",
+      "f boxed",
+      "Print(i.sku, 0)",
+      "|e_i|, |h_i| ≤ n²"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Menu/Retail.lean (Box, Retail, regret, exists_index, index, pick, index_spec)"
+     },
+     "prerequisites": [
+      "target:3.17",
+      "roadmap:RestrictionSpacesOfStations §1.2",
+      "roadmap:SimultaneousArithmeticRealization §3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "both shortfalls",
+       "kind": "non-example",
+       "statement": "U = {u, w}, (1,1), (0,0), query (1, 1/2): regret picks u; height-only selection picks w with shortfall 1 > 1/2 + tix"
+      }
+     ]
+    },
+    {
+     "id": "3.19",
+     "kind": "theorem",
+     "name": "finite_commonPrice_lt",
+     "statement": "(a) For a number field K, finite ι, κ, σ and r ∈ ℝ, {A : σ → Mat_(ι×κ)(K) | commonPrice(A) < r} is finite (T1). (b) Boxes, bids, codes in a finite set; equal codes give the Print and tix comparisons; program(z, b) has Retail (T1). (c) Under WAPI, Choreography(★Retail) with runbits = Ejbits_30 − 1 (T1).",
+     "hypotheses": [
+      "K a number field",
+      "ι, κ, σ finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Menu/Baskets.lean (baskets); AM/Menu/Placard.lean (box, Code, Bid, code, program, works, choreography); AM/Choreography.lean (runbits, Choreography)"
+     },
+     "prerequisites": [
+      "target:2.13",
+      "target:3.17",
+      "target:3.18",
+      "roadmap:RestrictionSpacesOfStations §1.1",
+      "roadmap:RestrictionSpacesOfStations §1.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:DiophantineApproximationAndTranscendence §0.3",
+      "tauceti:TauCeti.finite_setOf_absMulHeight₁_le",
+      "tauceti:TauCeti.mahlerMeasure_eq_absMulHeight₁_pow",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "api": [
+      {
+       "name": "box_bound",
+       "role": "range",
+       "statement": "box_ε(x) ∈ [⌊−b/ε⌋, ⌊b/ε⌋] for |x| ≤ b; equal boxes give x ≤ y + ε"
+      }
+     ],
+     "tests": [
+      {
+       "name": "menu over ℚ at r = 1",
+       "kind": "computation",
+       "statement": "a ∈ {0, ±1, ±2, ±1/2}: seven families; without clearing, 1/2^k is infinite"
+      },
+      {
+       "name": "box range",
+       "kind": "computation",
+       "statement": "ε = 1/4, b = 1: nine values −4..4"
+      },
+      {
+       "name": "floor boxes",
+       "kind": "non-example",
+       "statement": "truncation puts −0.4 and 0.4 in one box at ε = 1/2 though they differ by 0.8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The supply of letters at a scenery",
+   "targets": [
+    {
+     "id": "4.20",
+     "kind": "theorem",
+     "name": "backing_of_batch",
+     "statement": "bound(k, u, v); mark(n, s, A, d); batches as loads; Backed(r, p); deg, rods, par, rent, ceiling, wide, coeff. (i) bound gives Short(0, place). (ii) Grading, a common denominator and a batch with e ≤ floor, price ≤ h give Backed(e, h). (iii) Grading, n > 0, widths ≤ wide, Backed(r, p), e ≤ max(r/par, 0), p/rent ≤ h, 0 ≤ e ≤ ceiling, h ≤ ceiling give an item with Print(i.sku, 0), e_i = e, h_i = h (T1 given cited).",
+     "hypotheses": [
+      "K Galois",
+      "L finite nonempty",
+      "PrismAPI (for marks)",
+      "Grading for (ii)–(iii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Supply/Ensemble.lean (bound, mark, Batch); AM/Supply/Vendor.lean (short_place, Backed, parcel); AM/Supply/Listing.lean (rods, par, rent, base_eq, list)"
+     },
+     "prerequisites": [
+      "target:3.16",
+      "target:3.17",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:InterpolationAtRetainedPlaces §1.1",
+      "roadmap:InterpolationAtRetainedPlaces §1.3",
+      "roadmap:InterpolationAtRetainedPlaces §2.6",
+      "roadmap:InterpolationAtRetainedPlaces §2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "par = base",
+       "kind": "compatibility",
+       "statement": "base = n·#D/ρ = n·rods = par; n·deg would be #L times too small"
+      }
+     ]
+    },
+    {
+     "id": "4.21",
+     "kind": "theorem",
+     "name": "fresh_cube_direct",
+     "statement": "Under Grading, kit k, I finite nonempty: (a) fresh inputs with C·Σ u_j ≤ e_x/#I, ht_x ≤ 0; (b) 1 is a common denominator of 0, form(0,1,σ)(x,y) = y; (c) a batch B(n,s,0,1,u,v) with C·Σ u_j ≤ floor, price ≤ 0; (d) with Packets(P,c), m(n) > 0, v ≥ 0, g ≥ 1, a batch with C·(Σ u_j + v − bill(s,n,g,1)) ≤ floor, price ≤ C·duty(s,n,c,g,v,0) (T1 given cited).",
+     "hypotheses": [
+      "Grading",
+      "PrismAPI",
+      "I finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Supply/Steps.lean (fresh, coherent_zero, form_zero, cube_walk, direct_walk)"
+     },
+     "prerequisites": [
+      "target:4.20",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.2",
+      "roadmap:InterpolationAtRetainedPlaces §1.3",
+      "roadmap:InterpolationAtRetainedPlaces §3.12",
+      "roadmap:InterpolationAtRetainedPlaces §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negative widths",
+       "kind": "degenerate",
+       "statement": "u_j < 0 forces α a point and e_x = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.22",
+     "kind": "theorem",
+     "name": "curtain_bound",
+     "statement": "(a) Fits(k, v, x) ⇒ Fits(k, v + house(d) + 2·surcharge, d·x). (b) Room(A, d, u, v, q); curtain(q, g) = q + 2·surcharge + log(#J+1) + g + 10 ≥ q + g + 10; Room and bound ⇒ Fits(k, curtain − g − 4, form(A,d,σ)(p)). (c) Blurring: A = m·B, B integral; 0 and n·A (m | n) blurred; act(A)x ∈ m·O_K^L; coordinates of columns(A,1,σ)(x) divisible by m (T1).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Supply/Tempo.lean (fits_scalar, Room, curtain, curtain_ge, Room.size); AM/Supply/MuteSign.lean (Blurred, blurred_zero, blurred_multiple, Blurred.act, blurred_coord)"
+     },
+     "prerequisites": [
+      "target:3.16",
+      "target:4.20",
+      "roadmap:RestrictionSpacesOfStations §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.3"
+     ],
+     "api": [
+      {
+       "name": "blurred_act",
+       "role": "divisibility",
+       "statement": "A blurred by m ⇒ act(A)x ∈ m·O_K^L"
+      }
+     ],
+     "tests": [
+      {
+       "name": "log(#J+1) needed",
+       "kind": "non-example",
+       "statement": "over ℚ, kit (1), x_j = −1, y = 1: form = 1 + #J ≤ (#J+1)e^8; without log(#J+1) false for #J ≥ 2981"
+      },
+      {
+       "name": "blurring over ℤ",
+       "kind": "computation",
+       "statement": "act((2))·3 = 6 ∈ 2ℤ; act((1))·3 = 3"
+      }
+     ]
+    },
+    {
+     "id": "4.23",
+     "kind": "theorem",
+     "name": "ready_roller_exists",
+     "statement": "Rollers and readiness for (k, s, n, c, g, u, v, w). Under Grading and PrismAPI, m(n) > 0, Packets(P, c), w ≥ 10, g ≥ 1: for every finite J, u, v some roller is ready (T1 given cited).",
+     "hypotheses": [
+      "Grading",
+      "PrismAPI",
+      "m(n) > 0",
+      "Packets(P, c)",
+      "w ≥ 10",
+      "g ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Supply/Roller.lean (Roller, Roller.Ready, spin)"
+     },
+     "prerequisites": [
+      "target:4.20",
+      "target:4.21",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.2",
+      "mathlib:IsGalois.card_aut_eq_finrank",
+      "roadmap:InterpolationAtRetainedPlaces §1.3",
+      "roadmap:InterpolationAtRetainedPlaces §2.7",
+      "roadmap:InterpolationAtRetainedPlaces §3.12",
+      "roadmap:InterpolationAtRetainedPlaces §3.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.24",
+     "kind": "theorem",
+     "name": "loom_bounds",
+     "statement": "output, coords, value; looms (roller with Room(A,d,u,v,top), g ≤ W = curtain(top, g), ready at W). (i) value differences < e^(W + e^(−g)); (ii) supplements separate; (iii) H_x(supplement_m) ≤ #I·C·D·(W − log m + 2e^(−g)); (iv) gap ≥ 0; (v) load bound; (vi) price + rebate/#I ≤ C·dutyB; (vii) a room gives a loom (T1 given cited).",
+     "hypotheses": [
+      "(iii)–(iv) Grading",
+      "(v)–(vii) Grading and PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Supply/LiftCurtain.lean (output, coords, value, Loom, supplement, gap, gap_nonneg, load, floor_gap, rebate, price, spin_loom)"
+     },
+     "prerequisites": [
+      "target:4.22",
+      "target:4.23",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.2",
+      "roadmap:InterpolationAtRetainedPlaces §1.3",
+      "roadmap:InterpolationAtRetainedPlaces §2.6",
+      "roadmap:InterpolationAtRetainedPlaces §2.7",
+      "roadmap:InterpolationAtRetainedPlaces §2.11",
+      "roadmap:InterpolationAtRetainedPlaces §3.12",
+      "roadmap:InterpolationAtRetainedPlaces §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "curtain slack",
+       "kind": "non-example",
+       "statement": "with forms of size e^(W−g): 1 + 2e^(−1) ≈ 1.736 > e^(e^(−1)) ≈ 1.445 at g = 1"
+      }
+     ]
+    },
+    {
+     "id": "4.25",
+     "kind": "theorem",
+     "name": "discount_at_primes",
+     "statement": "scratch, refund(h, p, j). (i) Discount(P, k, s, m(n), p, 0, h, m, save), h ≥ 0, m·log p ≤ top, blurring by p^m ⇒ save − h·gap ≤ Σ_j wt_K·refund(h,p,j)/#I. (ii) Under PrismAPI, over a finite Π: price + Σ_Π save(p) ≤ C·dutyB + #Π·h·gap (T1 given cited).",
+     "hypotheses": [
+      "a loom with d = 1",
+      "Grading",
+      "PrismAPI for (ii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Supply/Cashier.lean (scratch, masked, read_scratch, refund, one_prime, remit)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.22",
+      "target:4.24",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:InterpolationAtRetainedPlaces §2.6",
+      "roadmap:InterpolationAtRetainedPlaces §2.11",
+      "roadmap:InterpolationAtRetainedPlaces §3.13",
+      "roadmap:InterpolationAtRetainedPlaces §5.19"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.26",
+     "kind": "theorem",
+     "name": "guest_ceiling",
+     "statement": "utility(n, s, b, u, v, over) = Σ u_j + 2#J + max(0, v − n·s.t·ℓ) + slush(n, b, 1, v, over). Under PrismAPI, d ≠ 0: (i) output coordinates tagged where inputs vanish; with Grading, Harvest, u ≥ 0, v ≥ 0, s.t ≤ b: (ii) H_x(f) ≤ C·utility(…, surcharge); (iii) floor of a batch with u′ ≤ u, v′ ≤ v ≤ C·utility (T1 given cited).",
+     "hypotheses": [
+      "PrismAPI",
+      "d ≠ 0",
+      "Grading, Harvest, u_j ≥ 0, v ≥ 0, s.t ≤ b for (ii)–(iii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Supply/Guest.lean (rightward, utility, guest_inj, guest, guest_batch)"
+     },
+     "prerequisites": [
+      "target:4.20",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.2",
+      "roadmap:InterpolationAtRetainedPlaces §1.3",
+      "roadmap:InterpolationAtRetainedPlaces §2.6",
+      "roadmap:InterpolationAtRetainedPlaces §2.9",
+      "roadmap:InterpolationAtRetainedPlaces §2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "2#J needed",
+       "kind": "non-example",
+       "statement": "A = 0, u = v = 0: fresh inputs in {−1,0,1} have entropy #J·C·log 3; without 2#J the bound fails once #J·log 3 > slush"
+      }
+     ]
+    },
+    {
+     "id": "4.27",
+     "kind": "theorem",
+     "name": "four_supplies",
+     "statement": "depth, sale, room, cash, entry, due, boxOffice. Under PrismAPI and Grading: (i) A = 0 ⇒ Backed(rods·Σ u_j, 0); with Packets(P, coeff), m(n) > 0, N ≥ 1: (ii) A = 0, v ≥ 0 ⇒ Backed(rods·(Σ u_j + v − bill(s,n,N,1)), rods·duty(s,n,coeff,N,v,0)); (iii) room(d, w) ⇒ Backed(rods·entry, rods·due(w)); (iv) Harvest, room(1, y), x_j ≥ 0, y ≥ 0, depth ≥ 0, cash(p, save(p)) on primes ⇒ Backed(rods·entry, rods·(due(y) + #primes·depth·(boxOffice − entry)) − (Σ save)·rent) (T1 given cited).",
+     "hypotheses": [
+      "PrismAPI",
+      "Grading",
+      "Packets(P, coeff), m(n) > 0, N ≥ 1 for (ii)–(iv)",
+      "Harvest for (iv)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Supply/Supply.lean (depth, sale, room, cash, entry, due, boxOffice, cube_back, direct_back, generic_back, rebate_back)"
+     },
+     "prerequisites": [
+      "target:4.20",
+      "target:4.21",
+      "target:4.22",
+      "target:4.23",
+      "target:4.24",
+      "target:4.25",
+      "target:4.26",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:InterpolationAtRetainedPlaces §3.12",
+      "roadmap:InterpolationAtRetainedPlaces §3.13",
+      "roadmap:InterpolationAtRetainedPlaces §5.19"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Adverts and stock at a playhouse",
+   "targets": [
+    {
+     "id": "5.28",
+     "kind": "theorem",
+     "name": "offBook_facts",
+     "statement": "OffBook(z): On(★dial), ★Score, ★Retail, ★inked; Pod, master = bar², fader, dialG, widthTape, frost. Under WAPI, Provisions and ★Retail give OffBook; |Pod|ₕ = Ej_14; under OffBook fader = Ej_75, dialG = Ej_55, rolls/2 ≤ widthTape ≤ rolls, fold, trim, tix, 0 < frost ≤ fader^(−1000), tix + frost⁵ < trim, tix + fader^10 ≤ n·fold (T2).",
+     "hypotheses": [
+      "z a playhouse"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Offers/OffBook.lean (OffBook, off_book, Pod, pods, master); AM/Offers/Almanac.lean (fader, dialG, widthTape, frost, frost_small, trim_covers, fold_covers)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5",
+      "target:1.8",
+      "target:2.10",
+      "target:2.11",
+      "target:2.13",
+      "target:2.15",
+      "target:3.17",
+      "target:3.18",
+      "target:3.19",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:SimultaneousArithmeticRealization §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n above fader",
+       "kind": "non-example",
+       "statement": "n = Ej_74 would give tix > trim"
+      }
+     ]
+    },
+    {
+     "id": "5.29",
+     "kind": "definition",
+     "name": "advertStock",
+     "statement": "Adverts (internal flyers with x : Pod → ℝˢ, y, slot s, A); Fit; total, earn; tickets, rate, fee, index; Stock(e, h). For a fitting advert 0 ≤ total ≤ |Pod|ₕ·master, total and earn moderate at EjS_17 (T2).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Offers/Advert.lean (Advert, Fit, total, earn); AM/Offers/Ticket.lean (Tickets, rate, fee, index, Stock)"
+     },
+     "prerequisites": [
+      "target:3.17",
+      "target:3.18",
+      "target:5.28",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negative earn",
+       "kind": "computation",
+       "statement": "x = y = 0, slot (1,2) of thickness 1: earn = −log 2"
+      }
+     ]
+    },
+    {
+     "id": "5.30",
+     "kind": "theorem",
+     "name": "unitsAtCeiling",
+     "statement": "(a) Balcony, (b) Aisle, (c) Front desk, (d) Dues, (e) House full: the comparisons at Ceiling without and under OffBook, as stated in the README (m(n)/n ≈ s.t; tax(D)/n ≈ μ; due(W, d)/n² ≈ w·ν + coeff·self + s.t·ν·d; rods·r/par = r/n; widths ≤ n² and boxed; factor ∈ {1, 4}; ★entry/n ≈ earn; ★due(w)/n² ≈ fare(w); slop/n tiny; ★boxOffice/n ≈ earn) (T1 given cited).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Offers/Balcony.lean (tax, tax_value, due, due_value); Aisle.lean (units, Fit.regional, Fit.normal); FrontDesk.lean (Fit.widths, Fit.logs, Fit.box); Dues.lean (factor, fare, Fit.entry, Fit.due); HouseFull.lean (boxOffice, slop, Fit.slop, Fit.house)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.17",
+      "target:3.18",
+      "target:4.20",
+      "target:4.22",
+      "target:4.26",
+      "target:4.27",
+      "target:5.28",
+      "target:5.29",
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:InterpolationAtRetainedPlaces §2.9",
+      "roadmap:InterpolationAtRetainedPlaces §3.12",
+      "roadmap:InterpolationAtRetainedPlaces §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order at n = 10",
+       "kind": "computation",
+       "statement": "s.t = 1/4: m = 3, m/n − s.t = 0.05; the floor gives −0.05"
+      },
+      {
+       "name": "factor",
+       "kind": "computation",
+       "statement": "discFactor(8) = 1, discFactor(3) = 4"
+      }
+     ]
+    },
+    {
+     "id": "5.31",
+     "kind": "theorem",
+     "name": "stock_free_mask_direct_clearance",
+     "statement": "Under OffBook and PrismAPI, for a fitting advert: (i) ★(A = 0) ⇒ Stock(total, 0); (ii) ★room(d, w), w moderate at R ⇒ Stock(earn, fare(w)); (iii) ★(A = 0), 1 ≤ y ⇒ Stock(earn, y·ν + coeff·self); (iv) μ ≤ y, s dyadic, ★room(1, y), savings with ★cash summing to d, s.t·ν·rd/2 ≲ d ⇒ Stock(earn, cash) (T2).",
+     "hypotheses": [
+      "OffBook",
+      "PrismAPI",
+      "Fit"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Offers/Masks.lean (free, mask); AM/Offers/Clearance.lean (cash, direct, clearance)"
+     },
+     "prerequisites": [
+      "target:4.27",
+      "target:5.28",
+      "target:5.29",
+      "target:5.30",
+      "target:5.36",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:SimultaneousArithmeticRealization §4.17"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.32",
+     "kind": "theorem",
+     "name": "nilSale",
+     "statement": "lint, voucher, coupon, NilSale. lint ≈_G 0; under PrismAPI voucher ≈_G s.t·ν·diff(p)/2 and the discount at voucher·area; Theorem: under OffBook and PrismAPI, NilSale(z) with save = voucher (T2).",
+     "hypotheses": [
+      "OffBook",
+      "PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Offers/NilSale.lean (coupon, NilSale); PlayerCredit.lean (lint, voucher, voucher_est, sale_voucher); Payback.lean (Playhouse.nilSale)"
+     },
+     "prerequisites": [
+      "target:4.27",
+      "target:5.28",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartV §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartV §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:InterpolationAtRetainedPlaces §5.19"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ(i)",
+       "kind": "computation",
+       "statement": "Σ diff(p) over the menu = diff(2) = log 2 = rd"
+      }
+     ]
+    },
+    {
+     "id": "5.33",
+     "kind": "theorem",
+     "name": "cards_cubes_carts",
+     "statement": "card, cube, tab = 3·master, Spot, Size, Handy, cart. Size, Size, Handy ⇒ ★room(d, tab) and with Spot Fit; under OffBook and PrismAPI cube(x) has Stock(x, 0) (so ★U nonempty), cards Stock(x + y − μ, fare(tab)); widths, cheap families, live and plus slots are Size, Handy, Spot; clients and filled carts give Fit, clear or booked carts, ★cash, cash = cashBound(c), and with NilSale Stock(earn, cashBound(c)) (T2).",
+     "hypotheses": [
+      "OffBook",
+      "PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Offers/Headliner.lean (Spot, Size, Handy, card, cube, tab, cube_stock, card_stock); Repertoire.lean (cart, cart_fit); Boxcar.lean (cart_cash, cart_stock)"
+     },
+     "prerequisites": [
+      "target:5.29",
+      "target:5.30",
+      "target:5.31",
+      "target:5.32",
+      "roadmap:RestrictionSpacesOfStations §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cube",
+       "kind": "computation",
+       "statement": "slot (1,2), t = 1: μ = log 2, ν = 1/2; stocked at total x, not x − log 2"
+      }
+     ]
+    },
+    {
+     "id": "5.34",
+     "kind": "theorem",
+     "name": "keys_keep",
+     "statement": "Keeps(f, v, k, e, h); look = index; Stock(e, h) ⇒ Keeps at both views (mask rate ≥ e_k − 1/N, cost ≤ h_k + 1/N); cubeKey, cardKey, cartKey legal and keep under their hypotheses (T2).",
+     "hypotheses": [
+      "OffBook",
+      "PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Offers/Reservations.lean (Keeps, look, Stock.keeps, cubeKey, cardKey, cartKey, legal_cubeKey, cube_keeps, card_keeps, cart_keeps)"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "target:5.29",
+      "target:5.30",
+      "target:5.32",
+      "target:5.33",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.36",
+     "kind": "theorem",
+     "name": "stock_of_backed",
+     "statement": "Under OffBook, a fitting advert with ★Backed(r, p), e and h moderate at Ceiling, e ≲ r/par and p/rent ≲ h has Stock(e, h) (T2).",
+     "hypotheses": [
+      "OffBook",
+      "Fit",
+      "★Backed(r, p)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AM/Offers/Ticket.lean (Backed, stock)"
+     },
+     "prerequisites": [
+      "target:3.18",
+      "target:4.20",
+      "target:5.28",
+      "target:5.29",
+      "target:5.30",
+      "roadmap:SimultaneousArithmeticRealization §4.17"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§2.6",
+    "§2.7",
+    "§2.9",
+    "§2.10",
+    "§2.11",
+    "§3.12",
+    "§3.13",
+    "§5.19",
+    "§6.20"
+   ],
+   "what": "marks, hues, loads, boxes, the entropy ceiling, Fits and caps, chunks and exact sequences, paints with bill and duty, dutyB and fresh rods, Discount, broad scripts and rich frames"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§3.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "environments, stocks, tables, dials, stages, theaters, SKUs, items, scripts, casts, lyrics, shows, houses, Audience, hosts, Hospitality, Score, Uniform"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.5",
+    "§3.7",
+    "§3.8",
+    "§3.9",
+    "§5.15"
+   ],
+   "what": "levels, books, spines, price readers, frames, inputs, registers, bundles, zooms, deliveries"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11"
+   ],
+   "what": "internal types, transfer, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§4.12",
+    "§5.14"
+   ],
+   "what": "orders of magnitude, scales, small and light sets, the sequences of scales"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "the oracle's width and Ready"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.3",
+    "§1.5",
+    "§1.6"
+   ],
+   "what": "invariant tables, scales, rolls"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7"
+   ],
+   "what": "sizes, clearing prices, kits, station fields, slots, station parameters"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§3.13",
+    "§5.19"
+   ],
+   "what": "widths, live and dyadic slots, priceB, act, coordinates, surcharge, overhead, sheets, booking, plus slots"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§1.2",
+    "§1.6",
+    "§2.7",
+    "§2.9"
+   ],
+   "what": "local differents, the clearing estimate, grid actions, clients and carts"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartV",
+   "sections": [
+    "§1.5",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§3.14"
+   ],
+   "what": "pulses, berths, clearing exponents, exchanging p against U"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "Conventions",
+    "§1.1",
+    "§1.4",
+    "§1.5",
+    "§1.7",
+    "§1.9",
+    "§2.1",
+    "§2.3",
+    "§2.5",
+    "§2.6",
+    "§2.12"
+   ],
+   "what": "scenes, A_inf, labels, flows, requests, setups, desks, WAPI, Grading, Laws, Harvest, Packets"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "costs"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.7"
+   ],
+   "what": "PrismAPI"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§5.10"
+   ],
+   "what": "the exact test, desk kits, charts"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartXI",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "reveals, kernel desks, products of desks"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartIII",
+   "sections": [
+    "§6.20",
+    "§6.21"
+   ],
+   "what": "N0, ballast, env(L), large hyperreals, the veto, the goal"
+  },
+  {
+   "roadmap": "DiophantineApproximationAndTranscendence",
+   "sections": [
+    "§0.3"
+   ],
+   "what": "finiteness of algebraic numbers of bounded degree and height"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "what": "1.1–1.9, 2.13–2.15, 3.16, 3.17, 3.19(c), 5.28–5.30, 5.32–5.34, 5.36: Delivered and the premiere"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIV",
+   "what": "1.1(a), 1.9, 2.11, 3.17, 5.28, 5.29, 5.32–5.34, 5.36: sections of a run and cold slots"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "what": "1.1(b), 1.2, 1.3, 2.15, 3.18, 3.19(c), 5.28, 5.32–5.34: the fair boat and the performance"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+   "what": "1.1, 1.1(b)–(c)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+   "what": "1.9"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "1.1, 1.1(a)–(c), 1.3(c), 1.8"
+  }
+ ],
+ "gaps": []
+}
