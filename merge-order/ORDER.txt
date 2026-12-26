@@ -626,6 +626,7 @@ GlobalAndLocalRegisters
 ExtractionOfGaussianFlags
 VerticalFluxReduction
 ExtractionOfGaussianFlagsPartII
+ExtractionOfGaussianFlagsPartIII
 ExtractionOfGaussianFlagsPartIV
 GlobalAndLocalRegistersPartIII
 SimultaneousNearMinimizers
