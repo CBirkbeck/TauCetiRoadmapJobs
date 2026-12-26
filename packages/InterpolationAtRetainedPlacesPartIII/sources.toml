@@ -52,4 +52,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Ambient/Delivered.lean. The other restated or located files listed in the locator were read at the same commit through the sources service (DeskTheory/Soil.lean through its blob page, the raw file being refused as not a document). Consulted as text; cite by file and declaration name, never by line."
-cited_for = ["1.1", "1.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "3.11", "3.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.28", "5.20", "5.21", "5.22", "5.23", "5.24", "5.25", "5.26"]
+cited_for = ["1.1", "1.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.29", "3.11", "3.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.28", "5.20", "5.21", "5.22", "5.23", "5.24", "5.25", "5.26"]
