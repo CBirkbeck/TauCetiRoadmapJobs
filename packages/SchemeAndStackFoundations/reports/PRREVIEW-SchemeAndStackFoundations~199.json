@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~199",
+  "head": "3bb30fc904a7a74157f325b424abd1962a169cc1",
+  "pr": 9165,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 49 changed lines since 8afd7be; checked added §0.32, its three statements, routes, four Checks and Stacks locators; prior C01–C03; supplier ownership, consumer, description and unchanged record. All worker automatic checks passed; independent dependency and section checks passed; original Lean elaborated with 66 sorry warnings. Three missing supplier signature prototypes elaborated with all binders retained. Other seeded sections are unchanged and unaffected. One P2: missing statable supplier signatures.",
+  "text": "5f4ef7b4415367a6",
+  "supplier_gaps": "add"
+ }
+}
