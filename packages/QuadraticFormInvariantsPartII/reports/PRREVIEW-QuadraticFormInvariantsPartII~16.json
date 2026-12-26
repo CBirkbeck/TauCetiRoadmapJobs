@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariantsPartII~16",
+  "head": "fc2506a389e4a52b1c01c3e2288f9cd36549cb94",
+  "pr": 8690,
+  "folder": "QuadraticFormInvariantsPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since 83bf1ce: the new Downstream consumers entry checked against ValuationsOfOrderedFields 3.3 at this head and against 6.1 and 6.6; the new References entry checked against ADH (arXiv v7) Proposition 3.3.8 and Lemma 3.3.9, printed pp. 117-118; the pull request's title and description checked against the folder's change and the head; previous C01 repaired, previous C02 and C03 (untouched text) carried as small corrections; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; no seeded-sample target falls in the changed passages.",
+  "text": "08b670a987d678a5",
+  "supplier_gaps": "add"
+ }
+}
