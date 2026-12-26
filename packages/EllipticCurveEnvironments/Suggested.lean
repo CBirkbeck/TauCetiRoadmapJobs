@@ -1,12 +1,15 @@
 module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Group.AddCircle
 public import Mathlib.NumberTheory.Padics.Complex
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Basic
 public import TauCeti.Analysis.Complex.Theta.Sections
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.Uniformization
 public import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Basic
 
 /-!
@@ -22,6 +25,10 @@ Stated here:
   `n`-torsion of the real torus is an alternating, nondegenerate bicharacter with values in the
   `n`-th roots of unity, given on the standard points by `e((jk − il)/n)`
   (`gridPairing_perfect`);
+* the comparison with the Weil pairing of `ℂ/(ℤ + ℤτ)` (README 1.3(d)): for `τ` in the upper
+  half-plane and `n ≥ 1`, `χ_n(P, Q)` is the value of Tau Ceti's Weil pairing of the Weierstrass
+  curve of the lattice `ℤτ + ℤ` at the `n`-torsion points that the uniformisation attaches to
+  `c(P̃)` and `c(Q̃)`, where `c(u, v) = u + vτ` (`gridPairing_eq_weilPairing`);
 * factorisation of theta sections (README 2.7(b)): a nonzero theta section of degree `d` and label
   `z` has `d = n ∈ ℕ` and is `c·φ(l, ·)²·ψ_(a_1)⋯ψ_(a_n)` with `l + a_1 + ⋯ + a_n = z`
   (`ThetaData.exists_factorization`);
@@ -42,10 +49,7 @@ Stated here:
 Not stated here:
 
 * the existence statement (README 4.14(d)): it is a proposition that the roadmap states, with no
-  route (status T3); the finished roadmap does not prove it, so it is not a theorem of this file;
-* the comparison of the Weil pairing of the grids with the analytic Weil pairing of `ℂ/(ℤ + ℤτ)`
-  (README 1.3(d)): the pinned libraries have no analytic Weil pairing of a complex torus (it is
-  ModularCurvesPartII §1.5).
+  route (status T3); the finished roadmap does not prove it, so it is not a theorem of this file.
 
 The Hamel projection `β` of README 1.3(a) is an explicit parameter of every declaration that uses
 it, as in the README's Conventions.
@@ -111,6 +115,24 @@ theorem gridPairing_perfect (β : HamelProjection) {n : ℕ} (hn : 0 < n) :
       gridPairing β n (torusProj ((i : ℝ) / n, (j : ℝ) / n))
           (torusProj ((k : ℝ) / n, (l : ℝ) / n)) =
         cexp (2 * π * I * ((j * k - i * l : ℤ) : ℂ) / n)) := by
+  sorry
+
+/-- 1.3(d): **comparison with the Weil pairing of `ℂ/(ℤ + ℤτ)`.** Fix `τ` in the upper half-plane,
+`n ≥ 1` and put `c(u, v) = u + vτ`. If `S` and `T` are `n`-torsion points of the Weierstrass curve
+`y² = x³ − (g₂(τ)/4)x − g₃(τ)/4` of the lattice `ℤτ + ℤ` whose images under the uniformisation
+`z ↦ (℘(z), ℘′(z)/2)` are those of `c(P̃)` and `c(Q̃)` (so that `P` and `Q` lie in the grid `G_n`),
+then `χ_n(P, Q) = e_n(S, T)`, with `e_n` Tau Ceti's Weil pairing `τ_S^*g_T/g_T`: the analytic Weil
+pairing of `ℂ/(ℤ + ℤτ)` of ModularCurvesPartII §1.5. -/
+theorem gridPairing_eq_weilPairing (β : HamelProjection) (τ : ℍ) (n : ℕ) [NeZero n]
+    (P Q : RealTorus)
+    (S T : Submodule.torsionBy ℤ τ.periodPair.weierstrassCurve.toAffine.Point (n : ℤ))
+    (hS : (S : τ.periodPair.weierstrassCurve.toAffine.Point) =
+      τ.periodPair.weierstrassPoint (((torusLift P).1 : ℂ) + ((torusLift P).2 : ℂ) * (τ : ℂ)))
+    (hT : (T : τ.periodPair.weierstrassCurve.toAffine.Point) =
+      τ.periodPair.weierstrassPoint (((torusLift Q).1 : ℂ) + ((torusLift Q).2 : ℂ) * (τ : ℂ))) :
+    gridPairing β n P Q =
+      (((TauCeti.Isogeny.weilPairing τ.periodPair.weierstrassCurve n
+        (Nat.cast_ne_zero.mpr (NeZero.ne n)) S T).toMul : ℂˣ) : ℂ) := by
   sorry
 
 /-! ## Layer 2: theta functions, theta data and theta sections -/
