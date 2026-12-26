@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~13",
+  "head": "280cdfa7ca55d44e7a2ca45f75d9557efc91b9d7",
+  "pr": 9181,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "review of the change against main: 127 changed lines since 2f47a83. Checked: the added sections 2.7 (valuation p-bases) and 8.5 (valuation p-bases of function fields), every clause, route, Check and both new Lean theorems recomputed (adversarial table with values); supplier citations to LocalFieldsRamificationPartII 5.1, 5.3, 5.7, DerivedDeRhamCohomology 0.23, 0.27 and PadicDifferentialEquationsAndRigidCohomology RD.0.48 resolved; K10a Theorem 3.5, BCK Proposition 3.1 and Definition 1.1, K10b Theorem 1.1 and Corollary 2.6 opened; the seeded sample lies outside the changed text. Elaboration: 17 sorry warnings only, #check of both new declarations matches the README, one-tactic probes fail. Automatic checks all passed; dependency check 0 problems (791 edges); section check 0 findings. Overlap with #9170 (a second section 8.5 with the same definition and criteria) raised as small corrections. One P2 finding: the converse step of route 2.7(b) divides by p-th powers only, which cannot make monomials of a coset other than pGamma into units.",
+  "text": "d8aaf78c6a215069",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of #9170 and this pull request merges second has to renumber its §8.5 of DefectOfValuedFields (with the \"README §8.5(b)\" reference in the docstring of its appended Lean theorem) and eve",
+    "where": "renumbering at the rebase of whichever of #9170 and this pull request merges second",
+    "raised": "PRREVIEW-DefectOfValuedFields~13"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: either this branch is rebased on #9170 (first in the merge order), with §2.7 then citing #9170's §8.5 for the definition and the existence criterion and keeping (a), (b) and (d), or #9170's Defec",
+    "where": "rebase this branch on #9170, or #9170's §8.5 cites §2.7 here",
+    "raised": "PRREVIEW-DefectOfValuedFields~13"
+   }
+  ]
+ }
+}
