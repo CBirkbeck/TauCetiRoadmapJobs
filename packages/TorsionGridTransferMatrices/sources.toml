@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TorsionGridTransferMatrices"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 24 'Taylor expansions at torsion points and their translates' (pp. 536–544), Lemma 24.5 'Clearing denominators in the evaluation matrices' (p. 539); Section 26.4 'Changing the centers of ordinary and coarse jets', Definition 26.7 'Floor on the coarse packet' and Lemma 26.8 'Varying the centers' (p. 569), its proof running to p. 572"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T12:47:55Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 536, 539, 569, 572). M2 of the filing; comparisons only. The filed l.N numbers are not locators."
+cited_for = ["3", "4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: ShaAV/MX/{Cut, Bridge/Record}.lean, ShaAV/SF/Jets/{Press, FiniteAPI, Tiling, Replicate, Table, Packing, Schedule, Clear, Transmit, Calibrate, Compare, LocalPaths, Wheel, Mount, Pricing, Drive, Turn, Extras, Legs, Walk, Drag, Protect, Finish, PShift, RamBridge, PairBridge, Complete}.lean, ShaAV/SF/Activation/Filler.lean; cited, not restated: ShaAV/SF/Jets/{ArchKit, MatrixKit}.lean, ShaFiniteness/Jets/{Copy, Stamp}.lean, RankCircuits/Place/Complete.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/SF/Jets/Complete.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/SF/Jets/Complete.lean"
+fetched_at = "2026-12-26T12:47:56Z"
+sha256 = "0d2bbf0fd159c966d2bf34365073bd73113c232ecbae1c52d0771178340b2983"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaAV/SF/Jets/Complete.lean; the other 34 files named in the locator were read at the same commit. Read as text; cited by file and declaration name; nothing was built."
+cited_for = ["1", "2", "3", "4", "5"]
