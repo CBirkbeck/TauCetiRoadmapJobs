@@ -1,0 +1,7 @@
+{"additions": [
+  {"slug": "lfr2-graded-rings-of-valuations", "supplier": "LocalFieldsRamificationPartII", "layer": "Layer 5: composition and finite height", "id": "5.7", "title": "Graded rings of valuations"},
+  {"slug": "sqe-countable-ordered-groups-in-saturated-groups", "supplier": "SaturationAndQuantifierElimination", "layer": "Layer 3: ordered abelian groups", "id": "3.5", "title": "Countable ordered groups in saturated divisible groups"},
+  {"slug": "ddr-p-bases-of-rings", "supplier": "DerivedDeRhamCohomology", "layer": "Layer 0: André–Quillen criteria and local differential algebra", "id": "0.27", "title": "p-bases of rings"},
+  {"slug": "dvf-valuation-p-bases", "supplier": "DefectOfValuedFields", "layer": "Layer 2: defectless fields", "id": "2.7", "title": "Valuation p-bases"},
+  {"slug": "dvf-valuation-p-bases-of-function-fields", "supplier": "DefectOfValuedFields", "layer": "Layer 8: valued function fields without transcendence defect", "id": "8.5", "title": "Valuation p-bases of function fields"}
+]}
