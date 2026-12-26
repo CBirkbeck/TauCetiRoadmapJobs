@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GlobalAndLocalRegistersPartIII~1",
+  "head": "34199d29a9600570c92c5024143114a12831854b",
+  "pr": 9274,
+  "folder": "GlobalAndLocalRegistersPartIII",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample 1.1-4.16 checked: 9 OAI26TSF locators at printed pp. 277-284 and 17 OAI26lib locator lists (about 250 declarations) in the cached files; statements of Scan, Marginal, Tempo, Shear, Sink, Mirror, Slab, Song read. Adversarial table with computed values for every sampled section, the four headlines and the R01 citations. 110 supplier citations resolved (16 sections at open heads, 14 in the HyperfiniteLengthCategories board designs). Automatic checks all passed; dependency check 0 problems; section check 0 findings, but the repository parser reads none of the 80 unsigned HyperfiniteLengthCategories citations (R01). Suggested.lean elaborates with no output and no declarations. Filed text: 19 sections, no departures. Scope: in scope by maintainers' decision 1.",
+  "text": "1240567deb5f727d",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The citations of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartV on the *Needs:* lines and in the Dependencies paragraphs have no section sign, so t",
+    "where": "pull requests adding HyperfiniteLengthCategories and its Parts II and V to the repository",
+    "raised": "PRREVIEW-GlobalAndLocalRegistersPartIII~1"
+   }
+  ]
+ }
+}
