@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StandardDistributions~7",
+  "head": "3e066a805ae586ebfc7ca1c83fcf6dd44f6edbe7",
+  "pr": 9330,
+  "folder": "StandardDistributions",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 47 changed lines since 6ec999d. Checked the supplier addition §1.13 (hinge moments of a real random variable): every clause, the Gaussian specialisation and the three Checks recomputed numerically; the seven library names it cites opened at the pins; the consumer ExtractionOfGaussianFlags' uses of §1.13 checked clause by clause; duplication searched in pinned Mathlib and Tau Ceti and in every roadmap on main and at the open heads. The seeded sample does not fall in changed or affected text (§1.10 recomputed at n = 1). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean unchanged and elaborates with sorry warnings only. Scope line of the second form for §1.13 (no source cited).",
+  "text": "4dc0e1247b169ce3",
+  "supplier_gaps": "add"
+ }
+}
