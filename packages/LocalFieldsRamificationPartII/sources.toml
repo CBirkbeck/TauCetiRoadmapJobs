@@ -206,3 +206,19 @@ status = "certified"
 accessed = "2026-12-26"
 version_note = "arXiv v7 (2 January 2025). Statement and page numbers are those printed in this copy; its printed page is its file page minus 18 (checked at pp. 98 and 134). The Princeton edition was not read, so the roadmap cites this copy's numbers."
 cited_for = ["5.7"]
+
+[[source]]
+id = "Tei03"
+authors = "Bernard Teissier"
+title = "Valuations, Deformations, and Toric Geometry"
+year = 2003
+arxiv = "math/0303200v1"
+locator_scheme = "section"
+locator = "§2.3 and Proposition 3.5"
+url = "https://arxiv.org/abs/math/0303200v1"
+fetched_at = "2026-12-26T22:15:48Z"
+sha256 = "38e04af562b9d876f103adc80b19618c8a0fee60fab9f9a7e6f286a6af7e1c70"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["5.7"]
