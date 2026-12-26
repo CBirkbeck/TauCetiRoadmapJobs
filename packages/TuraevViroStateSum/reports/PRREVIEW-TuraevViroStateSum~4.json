@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TuraevViroStateSum~4",
+  "head": "e05b3f7843e07e82a3a95f3ae299c80f21d22e8b",
+  "pr": 6681,
+  "folder": "TuraevViroStateSum",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 73 changed lines since dcfc60e. Checked: the previous R01 (repaired: ambient endpoints in the closed and relative connectivity targets of 0.2), C01, C02, N01-N03 (all repaired); the changed passages of 0.2 against Turaev-Virelizier arXiv:1006.3501v5 sections 7.1, 7.4, 8.1 (sampled section 0.2); Matveev Theorem 1.2.5 and Turaev-Viro 1992 Corollary 6.4.C not readable (paywalled); seven supplier citations of the changed Needs lines resolved on main; the eight Lean names of the new sentence of 2.2 against Suggested.lean; the pull request's title and description. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no error or warning, no sorry, no set_option; all automatic checks passed. One small correction (which collar the relative isotopy fixes), one format note (process sentence about p.16), one question for the author.",
+  "text": "b99a42b9945eca14",
+  "supplier_gaps": "add"
+ }
+}
