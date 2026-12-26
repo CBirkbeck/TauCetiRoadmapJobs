@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalAndLocalRegisters~4",
+  "head": "e7d3cee951208d234a3c777e129294e9470fffee",
+  "pr": 9167,
+  "folder": "GlobalAndLocalRegisters",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 7c69287. Checked: the pull request's title and description against this head (previous C01 repaired; one new small correction on who cites DeligneWeightsAndPurity §0.20); the supplier section §0.20, rewritten since 7c69287, against every sentence of this README that names it (use in 1.1(c) and (f) recomputed and still supplied; the README's descriptions of the section are out of date, a small correction); three library declarations opened at the pins; previous R01 repaired, N01 not repaired, N02 partly repaired. Automatic checks all passed and were rerun: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; no check set aside.",
+  "text": "22b07045b0884bf0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e7d3cee951208d234a3c777e129294e9470fffee",
+   "head": "6b5bb27db9bf3c7e41ae934e8129d0893e8de148",
+   "findings": 2,
+   "lines": 13,
+   "folders": [
+    "GlobalAndLocalRegisters"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "be2ced8eaba38e00",
+   "to": "22b07045b0884bf0"
+  }
+ }
+}
