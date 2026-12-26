@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorEndomorphismLocalizations~5",
+  "head": "7e9e304d137503a7f6c3423d10dd21ef1dfc047d",
+  "pr": 6764,
+  "folder": "TensorEndomorphismLocalizations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since b27cc32: previous R01 repaired (CategoricalOperatorAlgebras §CA2d added by this pull request and cited); the three §4.1 supplier citations resolved; Galindo arXiv:1209.2022v3 Remark 3.1 and Theorem 3.2 read at their locators; the pull request's text read against the head; all automatic checks passed, dependency and section checks rerun with 0 problems, Suggested.lean elaborated with only the two sorry warnings; adversarial rows for the cited braiding-unitarity theorem and §4.1.",
+  "text": "2bf87976c4c312a3",
+  "supplier_gaps": "add"
+ }
+}
