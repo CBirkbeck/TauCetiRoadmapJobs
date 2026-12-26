@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OcneanuRigidity~15",
+  "head": "ccec213590fa0f7a01ebb8cb675707d68054f4f4",
+  "pr": 6725,
+  "folder": "OcneanuRigidity",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 52 changed lines since bf9de10. Checked the added section 1.9 in full: both mate formulas typed against the pinned exact-pairing and half-braiding conventions; Turaev-Virelizier arXiv:1208.5696v1 sections 2.3 and 4.2 (printed p. 12) read; pinned Tau Ceti relative centre and Center/Rigid opened; all roadmaps searched for the same statement; dependency check and section check rerun (0 problems); automatic checks all passed; a probe statement for a general monoidal functor elaborated. One P2 finding: 1.9 is stated for subcategory inclusions only, narrower than the layer's Z(F) and the pinned library.",
+  "text": "106ca4a51d44bc48",
+  "supplier_gaps": "add"
+ }
+}
