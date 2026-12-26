@@ -5,11 +5,12 @@ import Mathlib.Data.Matrix.PEquiv
 /-!
 # Obstruction to mixing, part II: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-few definitions they need.
+**This file is not the roadmap.** The roadmap is `README.md`. This file is where the roadmap's
+headline theorems are stated against the pinned Mathlib and Tau Ceti, each with `sorry`,
+together with the few definitions they need; none of them is statable at the pins, for the
+reasons below, so the file declares nothing.
 
-The headline theorems are these, and none of them is statable at the pins:
+The headline theorems are these:
 
 * *Panel activation* (README 1.7(c)): in a valid environment, for a stock that fits it, a packed
   piece whose input slots carry all but a factor `e^(tol/2)` of the total payload has, whenever
