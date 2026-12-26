@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~9",
+  "head": "dc779b7d9514bb89681f038af366be791bf40193",
+  "pr": 9143,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 37 changed lines since 689413f. Checked: the added supplier section 4.3 (Krasner's lemma in closed-subfield form), its statement, Newton route, comparison with 4.1 and Mathlib IsKrasner, and its three Checks, computed on Q_7, C, the trivial absolute value and the degree-one case, all true; a Lean statement of 4.3 elaborates at the pin; the consumer's use (ResolutionInPositiveCharacteristicPartVII 6.3(iii)) is covered; the old text stands line for line; no duplicate found in Mathlib, Tau Ceti, roadmaps on main or open heads; dependency check 0 problems, section check 0 findings, all automatic checks pass; Suggested.lean unchanged, 15 sorry warnings only; no seeded-sample target falls in the changed passage; the previous review's two format notes are carried as untouched-text notes.",
+  "text": "f50d8aeb06107295",
+  "supplier_gaps": "add"
+ }
+}
