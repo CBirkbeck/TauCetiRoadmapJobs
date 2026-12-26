@@ -1150,7 +1150,7 @@
     "§5.15",
     "§5.16"
    ],
-   "what": "syntax, internal syntax, budgets; markets, layouts, motors; channels and plug; K_o; playing and silence; cards, locked tests, image, cut, product, stack; the model, ticks, rolls (triage ids; no roadmap text)"
+   "what": "syntax, internal syntax, budgets; markets, layouts, motors; channels and plug; K_o; playing and silence; cards, locked tests, image, cut, product, stack; the model, ticks, rolls (filed target with its triage, which fixes the ids: filed §§1–3, 4–7, 8–9, 10–13 and 14–16 in Layers 1–5; its design not yet written)"
   },
   {
    "roadmap": "GlobalAndLocalRegistersPartIII",
@@ -1168,7 +1168,7 @@
     "§4.15",
     "§4.16"
    ],
-   "what": "derived rules of tests; reads and blends; stages; records; marginals; variables; beds, links, admissible, flat; prices, shifts, deleting an input, substitution (triage ids; no roadmap text)"
+   "what": "derived rules of tests; reads and blends; stages; records; marginals; variables; beds, links, admissible, flat; prices, shifts, deleting an input, substitution (board design, under review; every id cited here is a section of it)"
   },
   {
    "roadmap": "HyperfiniteLengthCategories",
