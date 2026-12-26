@@ -479,7 +479,18 @@
       "target:1.2.b"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "every_plan_finitely_many_values",
+       "kind": "characterisation",
+       "statement": "The rows of supp P take values in s = {a_i : a ∈ supp P, i ∈ I}, #s ≤ n·#supp P, so (a) applies to every plan; for the pool, #s ≤ R⁶·n·vw(#K, H) whatever the size of its support."
+      },
+      {
+       "name": "incidence_tests_needed",
+       "kind": "non-example",
+       "statement": "One task, C = ℕ, K = ∅, P = ½δ_0 + ½δ_2: the tests [a = 0], [a = 2] force D = P; δ_0 meets §1.1(b) with no test but has incurred cost w(1, 0) ≠ (w(1, 0) + w(1, 2))/2 when w(1, 0) ≠ w(1, 2)."
+      }
+     ]
     },
     {
      "id": "1.7.b",
@@ -836,6 +847,37 @@
      ],
      "api": [],
      "tests": []
+    },
+    {
+     "id": "2.12.c",
+     "kind": "theorem",
+     "name": "exists_selection_elementary",
+     "statement": "Selection with the elementary obstruction: with the data of (a) or of the coordinate form (b), M < (1 + e)^T in place of 2M < (1 + e)^T and L feasible through R⁵·(#I·R + 1)^(#I·T) in place of R^(7+20T), some a : I → C makes L ∪ {cmp_e(key(i, a_i), key(i, c))} feasible through R; in particular under 2M < (1 + e)^T.",
+     "hypotheses": [
+      "M < (1 + e)^T",
+      "(e, M, #I, R) a budget",
+      "L feasible through R⁵·(#I·R + 1)^(#I·T)",
+      "L ⊢_(2R) (key(i, c)(x) ∈ [1, M]) for all i, c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Picks.lean (the module of 2.12(a)–(b)); clause (c) is written here with a complete route"
+     },
+     "prerequisites": [
+      "target:1.2.b",
+      "target:1.8.d",
+      "target:2.9.b",
+      "target:2.9.c",
+      "target:2.11.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lengths_compared",
+       "kind": "computation",
+       "statement": "#I = 1, R = 16, e = M = 1, T = 2: (c) asks 16⁵·17² = 303,038,464 against 16^47 in (a); #I = 100, R = 1600: (c) asks 1600⁵·160001^200 ≈ 7·10^1056 against 1600^47 ≈ 3.9·10^150."
+      }
+     ]
     }
    ]
   },
