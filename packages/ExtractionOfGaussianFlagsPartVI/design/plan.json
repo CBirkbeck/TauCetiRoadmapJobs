@@ -62,10 +62,11 @@
      "id": "1.2",
      "kind": "theorem",
      "name": "seat_stamp_quant",
-     "statement": "Seat maps e : [J] × I → Bank (injective), seatings (|I| accuracy-moderate, e(j, i) < J|I|), stamps stamp_e(v), bankSpin_e(p) (transfer of Equiv.Perm.viaEmbedding), bucket(x) = min(δ_ℤ², max(−δ_ℤ², ⌊δx⌋)), quant, dequant, fuels, launch(f) = √(log 2/(fJ)), jump(f) = launch(f)/δ, lineVar(f, g, v, j) = f·Σ_(i≥j)(g v_i)². (a) accuracy-moderate I has a seating; (b) stamp_e(quant spin(p, v)) ∘ bankSpin_e(p) = stamp_e(quant v), stamps are additive and vanish beyond J|I| for seatings, J|I| ≤ N; (c) |bucket| ≤ δ_ℤ², bucket(0) = 0, bucket(±1) = ±δ_ℤ, x =ₐ bucket(x)/δ at accuracy, stamps of quantized temperatures valid; (d) J f launch(f)² = log 2 and lineVar(f, jump f, stamp_e(quant v − quant w), 0) = σ(dequant quant v, dequant quant w)².",
+     "statement": "Seat maps e : [J] × I → Bank (injective), seatings (|I| accuracy-moderate, e(j, i) < J|I|), stamps stamp_e(v), bankSpin_e(p) (transfer of Equiv.Perm.viaEmbedding), bucket(x) = min(δ_ℤ², max(−δ_ℤ², ⌊δx⌋)), quant, dequant, fuels, launch(f) = √(log 2/(fJ)), jump(f) = launch(f)/δ, lineVar(f, g, v, j) = f·Σ_(i≥j)(g v_i)². (a) accuracy-moderate I has a seating; (b) stamp_e(quant spin(p, v)) ∘ bankSpin_e(p) = stamp_e(quant v), stamps are additive and vanish beyond J|I| for seatings, J|I| ≤ N; (c) |bucket| ≤ δ_ℤ², bucket(0) = 0, bucket(±1) = ±δ_ℤ, x =ₐ bucket(x)/δ at accuracy for accuracy-moderate x, stamp_e(quant v) and stamp_e(quant v − quant w) valid for all temperatures v, w; (d) J f launch(f)² = log 2 and lineVar(f, jump f, stamp_e(quant v − quant w), 0) = σ(dequant quant v, dequant quant w)².",
      "hypotheses": [
       "I hyperfinite",
-      "f a fuel: f > 0, accuracy-moderate, not accuracy-tiny"
+      "f a fuel: f > 0, accuracy-moderate, not accuracy-tiny",
+      "for the approximation x =ₐ bucket(x)/δ in (c): x accuracy-moderate (the validity of the stamps in (c) holds for all temperatures)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -104,6 +105,11 @@
        "name": "variance identity, one index",
        "kind": "compatibility",
        "statement": "I = {1}, v = 1, w = 0: lineVar = f J launch(f)² = log 2 = σ(1, 0)², as in ExtractionOfGaussianFlags §2.6"
+      },
+      {
+       "name": "validity without moderation",
+       "kind": "non-example",
+       "statement": "I = {1}, v = 2δ, w = −2δ: buckets δ_ℤ² and −δ_ℤ², stamped difference 2δ_ℤ² ≤ cap, valid; but bucket(2δ)/δ = δ is at distance δ from 2δ, not accuracy-tiny; at x = 1, bucket(1)/δ = 1"
       }
      ]
     },
@@ -111,11 +117,12 @@
      "id": "1.3",
      "kind": "theorem",
      "name": "stock",
-     "statement": "Block = [repeats], Dot = Block × Pairing, ink(r), full = Pairing; four-ray gap gap(X, Y, Z, W) = d²(X,Y) + d²(Y,Z) + d²(Z,W) + d²(W,X) − d²(X,Z) − d²(Y,W); thin at p; smoke. A stock on T over V (dim V > 0) is a legal map pool from internal subsets of Dot to rays of room(T, V) with (perm), (empty), (rectangles), (signal), (growth), (tails); Ξ_z(r) = pool(ink r). (a) a menu m on I of accuracy-moderate log-size compiles to a menu Γ on Dot with Scripts(m, Γ, tracks), hlength(tracks, |I|) locTier-moderate; (b) d²(X + Z, Y + W) + 2(pair(Y, X + Z) − pair(Y, X) − pair(Y, Z)) ≤ gap(X, Y, Z, W), so gap ≥ 0 and thin rays have X + Z ≈ Y + W; (c) a located cube for (ledgerD, locPrice, locTier, LocStep, Γ) on Tape(Dot, R) gives a stock keyed by Γ at rich; (d) a ray Z fixed by every sample permutation and mild at nGoal has pair(Z, Ξ_z(full)) ≤ₐ_ruby 0.",
+     "statement": "Block = [repeats], Dot = Block × Pairing, ink(r), full = Pairing; four-ray gap gap(X, Y, Z, W) = d²(X,Y) + d²(Y,Z) + d²(Z,W) + d²(W,X) − d²(X,Z) − d²(Y,W); thin at p; smoke. A stock on T over V (dim V > 0) is a legal map pool from internal subsets of Dot to rays of room(T, V) with (perm), (empty), (rectangles), (signal), (growth), (tails); Ξ_z(r) = pool(ink r). (a) for I hyperfinite with |I| accuracy-moderate, a menu m on I of accuracy-moderate log-size compiles to a menu Γ on Dot with Scripts(m, Γ, tracks), hlength(tracks, |I|) locTier-moderate; (b) d²(X + Z, Y + W) + 2(pair(Y, X + Z) − pair(Y, X) − pair(Y, Z)) ≤ gap(X, Y, Z, W), so gap ≥ 0 and thin rays have X + Z ≈ Y + W; (c) a located cube for (ledgerD, locPrice, locTier, LocStep, Γ) on Tape(Dot, R) gives a stock keyed by Γ at rich; (d) a ray Z fixed by every sample permutation and mild at nGoal has pair(Z, Ξ_z(full)) ≤ₐ_ruby 0.",
      "hypotheses": [
       "T testable nonempty",
       "dim V > 0",
-      "for (c): Tape(Dot, R) testable, (V, X) a located cube"
+      "for (c): Tape(Dot, R) testable, (V, X) a located cube",
+      "for (a): I hyperfinite with |I| accuracy-moderate, and log(|m| + 1) accuracy-moderate"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -358,7 +365,7 @@
       {
        "name": "(short)",
        "kind": "computation",
-       "statement": "energy(ν Y(r)) ≤ N⁻² Q_100ⁿ (2N + 1)^(3/2), negligible at jGoal"
+       "statement": "energy(ν Y(r)) ≤ N⁻² Q_100ⁿ (2N + 1)^(3/2), negligible at jGoal; energy Y(r) itself is not required to be small for every r: at r = ∅ it is nGoal-negligible by (zero), and 0 for the family of the stock"
       }
      ]
     }
@@ -436,7 +443,7 @@
       {
        "name": "tap on one score",
        "kind": "computation",
-       "statement": "y² ≤ min(|y|, clip)² + 4 peel_clip(y)²"
+       "statement": "y² ≤ min(|y|, clip)² + 4 peel_clip(y)², with |peel_clip(y)| = |y| − clip/2 ≥ |y|/2 for |y| > clip (peel_clip(−2clip) = −3clip/2)"
       },
       {
        "name": "band search",
@@ -449,8 +456,9 @@
      "id": "3.10",
      "kind": "theorem",
      "name": "moves",
-     "statement": "Wed decks along a cable; Expense(d, e, L); Mirror; Safe; solid pairs; cloudy Ω. (a) wires give wed decks, wed decks of playing decks play, budgets multiply, glasses give budget 1; (b) a slice gives slice(s), wed with budget 1/share; (c) packed trays with 1/res(b*) ≺_peak share have projectors; the projected deck has Expense(slice(s), e, 1), Box(pathRad), plays, Mirror(d, e, g, every(Col, g)); (d) Writes(O) gives a playing deck with Box(pathRad) and the same base; (e) Carries(O, P) gives W with P(W, ok), dim W > 0 and a playing deck safe for ok with Box(maxRad), Expense(d, e, Q_0), Mirror(d, e, g, g).",
+     "statement": "Wed decks along a cable; Expense(d, e, L); Mirror; Safe; solid pairs; cloudy Ω. (a) wires give wed decks, wed decks of playing decks play, budgets multiply, for r ∈ ℤˢ with 0 ≤ r and r polish-moderate, a glass at peak sends a deck with Box(r) to a wed deck with Box(r) and budget 1; (b) a slice gives slice(s), wed with budget 1/share; (c) packed trays with 1/res(b*) ≺_peak share have projectors; the projected deck has Expense(slice(s), e, 1), Box(pathRad), plays, Mirror(d, e, g, every(Col, g)); (d) Writes(O) gives a playing deck with Box(pathRad) and the same base; (e) Carries(O, P) gives W with P(W, ok), dim W > 0 and a playing deck safe for ok with Box(maxRad), Expense(d, e, Q_0), Mirror(d, e, g, g).",
      "hypotheses": [
+      "for the glass clause of (a): a glass at peak and a deck with Box(r), r ∈ ℤˢ, 0 ≤ r, r polish-moderate",
       "for (d): Writes(O), Stack(O, V)",
       "for (e): Carries(O, P), (O, V) solid, Ω fits"
      ],
@@ -486,6 +494,11 @@
        "name": "identity cable",
        "kind": "degenerate",
        "statement": "Expense(d, d, 1) and Mirror(d, d, g, g)"
+      },
+      {
+       "name": "radius of a glass move",
+       "kind": "non-example",
+       "statement": "rawRad and pathRad (indices 507100000, 507300000 < 509000000) are polish-moderate; Q_509100000 is positive but not polish-moderate"
       }
      ]
     },
@@ -512,7 +525,7 @@
       {
        "name": "fuel needed",
        "kind": "non-example",
-       "statement": "an accuracy-tiny f would make launch(f) fail to be accuracy-moderate"
+       "statement": "f = 1/J (accuracy-tiny, no fuel): launch(f) = √(log 2) ≈ 0.832555 is accuracy-moderate but J·launch(f)² = J·log 2 is not; the fuel condition keeps J·launch(f)² = log 2/f accuracy-moderate"
       }
      ]
     }
@@ -563,11 +576,12 @@
      "id": "4.13",
      "kind": "theorem",
      "name": "replacement_step",
-     "statement": "Walks (f, g, v, n, sd); blur(j) = √(lineVar(f, g, v, j) + δ⁻²); square(y) = min(|y|, clip)²; curves hot, slope, lamp. (a) for a fuel f, s ≥ 1/δ, J t² accuracy-moderate, s² + f t² = r²: |htail(s, x + ty)² − htail(r, x)² − 2ty howe(s, x) − t²(square(y) − f) w(s, x)| ≤ t²(2/δ + 8 peel_clip(y)²); (b) blur identities and mildness of prefixes; (c) for a late free deck, res(J) times the change of the blurred hinge energy across one step is aim-negligible.",
+     "statement": "Walks (f, g, v, n, sd); blur(j) = √(lineVar(f, g, v, j) + δ⁻²); square(y) = min(|y|, clip)²; curves hot(a, s) and slope(a, s) for accuracy-moderate a, s, and lamp(a, s) for s > 0. (a) for a fuel f, s ≥ 1/δ, J t² accuracy-moderate, s² + f t² = r²: |htail(s, x + ty)² − htail(r, x)² − 2ty howe(s, x) − t²(square(y) − f) w(s, x)| ≤ t²(2/δ + 8 peel_clip(y)²); (b) blur identities and mildness of prefixes; (c) for a late free deck, res(J) times the change of the blurred hinge energy across one step is aim-negligible.",
      "hypotheses": [
       "f a fuel",
       "a walk",
-      "late free deck (for (b)–(c))"
+      "late free deck (for (b)–(c))",
+      "for the curves: a, s accuracy-moderate for hot(a, s) and slope(a, s); s > 0 for lamp(a, s)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -599,6 +613,11 @@
        "name": "clipped square",
        "kind": "computation",
        "statement": "y = 2clip: left side ≤ t²(1/δ + 7clip²) ≤ t²(2/δ + 18clip²)"
+      },
+      {
+       "name": "curve parameters",
+       "kind": "non-example",
+       "statement": "lamp(0, −1): w(−1, x) = P(ξ ≥ x) is 1/2 at 0 and ≈ 0.158655 at 1, decreasing; s = 0, a > 0 not G-moderate: htail(0, 0 + a) = howe(0, 0 + a) = a, not moderate"
       }
      ]
     },
