@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiregularMaps~21",
+  "head": "cc81febc85f77af153f51e724d4e5c6b92b2f356",
+  "pr": 7280,
+  "folder": "QuasiregularMaps",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since e177323: the three changed passages (guide to the build, conventions on dimension and on linear algebra) and the module docstring checked against the pinned Tau Ceti (11 declarations opened) with computed instances; previous C01-C03 repaired, N01 carried; title and description read against the head and the change against main (one small correction); every automatic check passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; fingerprint record read; seeded sample checked where it falls in the changed text (MartioRickmanVaisala1969 2.20, (2.21)).",
+  "text": "2a7f813f7963a846",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cc81febc85f77af153f51e724d4e5c6b92b2f356",
+   "head": "cc81febc85f77af153f51e724d4e5c6b92b2f356",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "37068bbefa129184",
+   "to": "2a7f813f7963a846"
+  }
+ }
+}
