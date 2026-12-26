@@ -1,0 +1,296 @@
+<!-- from CBirkbeck, https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/45690#issuecomment-8080100663 -->
+Red team round 1 pass b (claude) of 2f3fdf3
+
+Verdict: needs_changes
+
+**Source independence:** 14 passages compared with 2 sources (11 docstrings and statements in 6 files of OAI26lib beside README 1.1, 1.2, 3.1, 4.1, 4.2, 4.3, 5.3, 5.4(a), 5.4(b), 8.4 and 10.4, and Stacks 10.48.2, 10.48.3, 10.48.6 beside the SchemeAndStackFoundations unit), none shared beyond a statement of hypotheses; largest share OAI26lib, every locator of the README but the two Stacks ones; contents compared with OAI26lib's folders: independent (Layers 2, 5, 7, 8 and 9 each draw on several folders; the order of the layers is forced by the needs lines 3→2, 4→3, 5→4, 7→6, 8→5 and 7, 9→6, 10→7 and 9). Only one file of OAI26lib was in the sources cache; five more of the cited files, and the file that defines frame actions, were read from the repository through the sources service; the rest were not compared.
+
+**Research link:** The five statements 4.3, 5.4, 8.4, 10.3 and 10.4 are inputs, in the formal library of OpenAI (2026), to the emptiness of defect fields and the potent-arc theorem behind its log resolution statement in positive characteristic; this rests on the README's Summary and on the OAI26lib files FrameRatios, AlgebraicFrames, FrameFactorization and FrameRatioCriterion, which I read. No refereed source states them.
+
+**Scope:** in scope by a maintainers' decision — decision 1, "Roadmaps whose headline targets and central notions are carried by one of two formal Lean developments", meets the tests of published mathematics, personal mathematics and importance for OAI26lib (github.com/openai/math), the only source of the headlines; the field is algebraic geometry and valuation theory; contact with the pins through p-bases, unitriangular groups, bounded series and product seminorms.
+
+**For the human reviewers:** this review raises 3 questions that a human decides (the scope of the roadmap, or a licence). They are in the section of that name at the end and do not change the verdict.
+
+1. **F01** (P2) In the route of 8.2(a), "`τ(b_i) = C(b_i) + O(T)` has the same residues" is false for a motion without trivial reduction, which is the generality of the statement.
+
+   A reader who follows the route concludes that `j(τ(b))` has distortion `1` because its residues are
+   those of `j(C(b))`; that is only so when the higher coefficients of `τ(b_i)` have norm `< 1`, and
+   8.2(a) (line 1222) takes any motion `τ` of `K` in `K`. Instance: `K = 𝔽_p(s)((t^ℝ))` with orthonormal
+   p-basis `(s)` (ResolutionInPositiveCharacteristicPartIV §3.2, Checks); by its §3.5(d) there is
+   exactly one ring map `τ : K → B(K)` with constant term the identity and `τ(s) = C(s) + T`, and it is
+   contractive, so it is a motion. The residue of `τ(s)` in the residue field of `M` is `s̄ + T`, not
+   `s̄`. The conclusion of (a) survives: residues `b̄_i + T·u_i` with `u_i ∈ κ[[T]]` are p-independent
+   together with `T`, because a p-relation among them with coefficients in `κ[[T]]`, not all divisible
+   by `T`, reduces modulo `T` to a p-relation among the `b̄_i`. Smallest repair, in the route (line
+   1232): replace the clause by "and the residues `b̄_i + T·u_i` of the `τ(b_i)` are p-independent
+   because their constant terms `b̄_i` are (reduce a p-relation modulo `T`); they are the `b̄_i`
+   themselves when `τ` has trivial reduction, the case 8.4 uses". On the instance the residues are
+   `s̄ + T` and `T`, p-independent in `κ((T))` since `s̄` is in `κ`, and the distortion is `1` by
+   ResolutionInPositiveCharacteristicPartIV §3.2(a).
+
+2. **F02** (P2) The semilinear projection of an additive substitution is used by the routes of 6.1(b), 7.4, 8.3 and 9.1(b) and is a target of no section.
+
+   An implementer of 6.1(b) finds its converse inclusion resting on "a semilinear projection `π` with
+   `π(α_A(f)·h) = f·π(h)`, carrying polynomials into the subring generated" (line 891), with only a
+   locator into the source; the same map returns in 7.4 step 1 (line 1107, now also carrying series in
+   `T^q` to series in `y_A`), in 8.3 step 4 (line 1267, "contractive after the Frobenius power") and in
+   9.1(b) (line 1384, with `π(1) = 1`, constants to constants and `‖π(f)‖^q ≤ ‖f‖`, from an
+   orthonormal p-basis). Its existence is proved nowhere in the roadmap, is not a section of a
+   supplier and is not a pinned declaration (the name `AdditiveSubstitution` occurs nowhere in the
+   pinned Mathlib and Tau Ceti), so the status "(a)–(c) T1" of 6.1 (line 912)
+   claims a complete route that has a hole, while 7.4 and 9.1 say honestly "given the semilinear
+   projection". The object is special to this roadmap, so it belongs here. Smallest repair: add one
+   clause to Layer 6 and cite it from the four routes: in 6.1, "(d) there is an additive
+   `π : K[[T]] → K[[T]]` with `π(1) = 1` and `π(α_A(f)·h) = f·π(h)` that carries polynomials into the
+   subring generated by the constants, `T` and `y_A`, and series in `T^q` to series in `y_A`"; in 6.2,
+   "for `K` with a finite orthonormal p-basis and integral `A`, `π` can be chosen with constants sent
+   to constants, `‖π(f)‖^q ≤ ‖f‖`, and integral polynomials sent into the subring generated by `T`, the
+   integral constants and `y_A`" (the locators AS/FormalSeries.lean: exists_projection and
+   AS/Projection.lean: exists_projection, mem_of_ball_polynomialSubring are already in the text), with
+   status T2, and change the status of 6.1(b) to "T1 given (d)". Test on the check of 6.1: for
+   `A = (1, X)`, `α_A` is Frobenius on coefficients and `π` is a coefficientwise additive retraction
+   `K → K` of `a ↦ a^p` with `π(a^p·b) = a·π(b)`, which exists and carries `K[T]` to `K[T] = P_A`.
+
+3. **F03** (P2) The route of 9.2(a) uses the extension of a motion "(9.3)", while 9.3 needs 9.2; and 9.3 rests on two lemmas that are stated nowhere.
+
+   The first step of the route of 9.2(a) (line 1425) is "invert the extension of `τ` to `B(D)` (9.3)".
+   The existence of the extension `τ^`, the equality `dist(τ^, id) = dist(τ, C)` and the fact that
+   `τ^` is an isometric automorphism appear only inside step 1 of the route of 9.3 (lines 1460–1463),
+   and 9.3 is a statement about a formal square, the object 9.2 defines; its *Needs:* line (1477)
+   lists 9.2, and the *Needs:* line of 9.2 (1437) does not list 9.3. So 9.2 and 9.3 need each other,
+   and the facts on extensions, which involve no formal square, are targets of neither. Likewise
+   step 4 of 9.3 (line 1469) uses "if `f(T) = T`, `f` preserves scales and maps the constants into a
+   Tate subring `Q` at `p`, then `f(Q) ⊆ Q`", described as "the tube induction of 9.1(a)": that is a
+   step taken from inside the route of 9.1(a), for an endomorphism and one ring `Q` where 9.1(a) is
+   stated for `β`, `ι`, a pair `P`, `Q` and an improving `(β, Y)`; the status of 9.3 (line 1486) is
+   "T1 given" exactly these. Smallest repair: state them once, before 9.2, as two clauses of 9.1, for
+   instance "(c) for a contractive ring map `τ : D → B(D)` with constant term the identity, the ring
+   map `τ^ : B(D) → B(D)` that is `τ` on constants and fixes `T` exists, is an isometric automorphism,
+   and `dist(τ^, id) = dist(τ, C)` (OAI26lib, NA/BoundedSeries/Extension.lean: extend, dist_extend,
+   isometry_extend, bijective_extend)" and "(d) a contractive ring endomorphism `f` of `B(L)` with
+   `dist(f, id) < 1`, `f(T) = T`, preserving scales and mapping the constants into a Tate subring `Q`
+   at `p`, has `f(Q) ⊆ Q`"; then 9.2(a) cites 9.1(c), 9.3 cites 9.1(c) and (d), and no line cites
+   forward. Test on the Check of 9.3: for `τ = C`, `τ^` is the identity, an isometric automorphism at
+   distance `0`, and (d) for `f = id` reads `Q ⊆ Q`.
+
+**Summary.** Three findings (all P2), four small corrections, three format notes. No stated result
+was found false; the companion Lean file agrees with the README and with the source at the four
+theorems it states. The findings: one false sentence in a route (8.2(a)), a lemma used by four
+routes that is stated nowhere as a target (the semilinear projection of an additive substitution),
+and a circular reference between 9.2 and 9.3 through two further unstated lemmas.
+
+Source independence: 14 passages compared with 2 sources (11 docstrings and statements in 6 files of OAI26lib beside README 1.1, 1.2, 3.1, 4.1, 4.2, 4.3, 5.3, 5.4(a), 5.4(b), 8.4 and 10.4, and Stacks 10.48.2, 10.48.3, 10.48.6 beside the SchemeAndStackFoundations unit), none shared beyond a statement of hypotheses; largest share OAI26lib, every locator of the README but the two Stacks ones; contents compared with OAI26lib's folders: independent (Layers 2, 5, 7, 8 and 9 each draw on several folders; the order of the layers is forced by the needs lines 3→2, 4→3, 5→4, 7→6, 8→5 and 7, 9→6, 10→7 and 9). Only one file of OAI26lib was in the sources cache; five more of the cited files, and the file that defines frame actions, were read from the repository through the sources service; the rest were not compared.
+
+Research link: The five statements 4.3, 5.4, 8.4, 10.3 and 10.4 are inputs, in the formal library of OpenAI (2026), to the emptiness of defect fields and the potent-arc theorem behind its log resolution statement in positive characteristic; this rests on the README's Summary and on the OAI26lib files FrameRatios, AlgebraicFrames, FrameFactorization and FrameRatioCriterion, which I read. No refereed source states them.
+
+Scope: in scope by a maintainers' decision — decision 1, "Roadmaps whose headline targets and central notions are carried by one of two formal Lean developments", meets the tests of published mathematics, personal mathematics and importance for OAI26lib (github.com/openai/math), the only source of the headlines; the field is algebraic geometry and valuation theory; contact with the pins through p-bases, unitriangular groups, bounded series and product seminorms.
+
+## C01 — In 2.3 the algebras `S` and `T` are not said to be commutative.
+
+2.2 says "commutative `K`-algebras"; 2.3 (line 322) says only "complete ultrametric normed
+`K`-algebras", and its route applies Frobenius to a decomposition in `S ⊗_K T`, which is a ring map
+only in the commutative case. Nothing false results (a ring map into the commutative `P` that is
+isometric for a norm leaves no room for a noncommutative example), but the hypothesis the route
+uses is missing. Add "commutative".
+
+## C02 — The product seminorm is cited to AdicSpacesPartII §R0.5 for rings and fields that section does not cover.
+
+The Conventions (line 104), 5.3 step 1 and the TropicalAndBerkovichArithmetic unit cite
+AdicSpacesPartII §R0.5 for the product seminorm on tensor products over an arbitrary seminormed
+commutative ring, a field that need not be complete, or `ℤ`. That section defines it for Banach
+modules over a complete Tate ring. The definition at this generality is Tau Ceti's
+`TauCeti.Huber.BanachModule.productSeminorm` (in
+`TauCeti/RingTheory/Huber/BanachModule/ProductSeminorm.lean`, over any seminormed commutative ring),
+which the README already lists and the AdicSpacesPartII unit already names. Name that declaration
+beside §R0.5 where the base is not a complete Tate ring; the formula written out in the text is
+right.
+
+## C03 — The filed comparison with TropicalAndBerkovichArithmetic §0.17a is not carried.
+
+The filed text (its §2, route and Needs; board issue 40830) says that
+TropicalAndBerkovichArithmetic §0.17a already has the separation of the product seminorm over a
+trivially valued complete field when the second factor is a field extension, and that the addition
+to AdicSpacesPartII is the general case. Neither the README nor the AdicSpacesPartII unit (which
+names §R0.18 and the Tau Ceti lemmas as the cases it extends) mentions §0.17a, so the reader is not
+told that clause (d) of the unit has a second special case in the tree. One sentence in the unit,
+or in the ownership paragraph (line 1697), restores it. I opened §0.17a on main: it states the
+separation for a Banach `K`-space tensored with a complete isometric extension `L/K`, `K` trivially
+valued.
+
+## C04 — 3.1 is given the status "T1 from Layer 2" although its route uses nothing of Layer 2.
+
+The route and the *Needs:* line of 3.1 (lines 402–413) use only Mathlib's spectral norm and Galois
+theory. The words "from Layer 2" (line 424) come from the filed numbering, where the uniqueness of
+the extension of a norm stood in the section that became Layer 2. Write "T1".
+
+## N01 — Three of the six added units carry ids that other open work also takes.
+
+AdicSpacesPartII §R0.23, DerivedDeRhamCohomology §0.27 and SchemeAndStackFoundations §0.32 are
+each added by another open pull request or board package too (for §0.27,
+ResolutionInPositiveCharacteristicPartV, earlier in the merge order): the second to merge renumbers
+its addition and its citations.
+
+## N02 — Shorthand citations of ResolutionInPositiveCharacteristicPartIV read as this roadmap's own sections.
+
+In the Conventions ("its §§1.2 and 1.3", "its §2.1", "its §2.2", "its §§8.1 and 8.3", lines 76–91)
+and in two routes ("§2.1(b) there", line 940; "§0.12 there", line 256) a section sign stands
+without the roadmap's name, and this roadmap has sections 1.2, 1.3, 2.1, 2.2, 8.1 and 8.3 of its
+own. Writing the full name each time costs a few words and removes the ambiguity.
+
+## N03 — `Subring.unitClosedBall` is declared in `TauCeti/Analysis/Normed/Ring/Ultra.lean`.
+
+The supplier contract (line 1771) places it, with `TauCeti.unitBallIdeal`, in `UnitBall.lean`; only
+the ideal is there.
+
+## Supplier citations of the sections
+
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| 1.1 | ProfiniteCohomologyPartII Layer 1 (added section, §1.7) | unit in the package; Layer 1 ends at 1.6 on main, 1.7 free | yes | product formula for `S·S ⊆ S`; recomputed its two Checks |
+| 2.1 | TropicalAndBerkovichArithmetic §§0.1, 0.12, 0.13, 0.14 and 0.15 | main | yes | §0.14 asks a complete ring; the route passes to the separated completion (§0.12) |
+| 2.1 | PadicDifferentialEquationsAndRigidCohomology §RD.0.33 | main | yes | nontrivially valued base there; the route treats the trivial case apart |
+| 2.2 | SchemeAndStackFoundations Layer 0 (added section, §0.32) | unit in the package; Layer 0 ends at 0.31 on main | yes | (b) is what 2.2 uses |
+| 2.3 | AdicSpacesPartII §R0.5 | main | in part | defined there over a complete Tate ring (C02) |
+| 2.3 | AdicSpacesPartII Layer R0 (added section, §R0.23) | unit in the package; Layer R0 ends at R0.22 on main | yes | (d) used |
+| 2.3 | PadicFunctionalAnalysis §§2.2 and 2.4 | main | yes | nontrivially normed there; the pinned Tau Ceti lemmas cover every complete normed field (checked: `[NormedField K] [CompleteSpace K]`) |
+| 3.2 | TropicalAndBerkovichArithmetic §§0.7, 0.8, 0.9, 0.11, 0.15, 0.15a and 0.16 | main | yes | |
+| 3.2 | TropicalAndBerkovichArithmetic Layer 0 (added section, §0.33) | unit in the package; Layer 0 ends at 0.32 on main | yes | (c) used, with `R{X_σ}` ultrametric |
+| 3.2 | PadicDifferentialEquationsAndRigidCohomology §RD.0.33 | main | yes | |
+| 3.2 | RestrictedPowerSeries §§0.1, 0.2 and 1.1 | main | yes | §1.1 has multiplicativity for a multiplicative coefficient norm |
+| 3.3 | TropicalAndBerkovichArithmetic §0.25 | main | yes | separated complete ring with `‖1‖ ≤ 1`, value-one convention as used |
+| 3.3 | TropicalAndBerkovichArithmetic Layer 0 (added section, §0.33) | unit | yes | (b) used |
+| 4.1 | MetricUltraproductsOfNormedRings §§1.5, 2.4, 2.5, 3.1, 3.4 and 5.5 | head of its open pull request | yes | §5.5(a) gives completeness along the hyperfilter |
+| 4.1 | RestrictedPowerSeries §§0.1 and 1.1 | main | yes | |
+| 4.2, 4.3 | TropicalAndBerkovichArithmetic Layer 0 (added section, §0.33) | unit | yes | (a) used |
+| 4.2, 4.3 | DerivedDeRhamCohomology Layer 0 (added section, §0.27) | unit in the package; 0.27 free on main | yes | (a), uniqueness into power series |
+| 5.1 | PadicFunctionalAnalysis §1.3 | main | yes | with the two pinned declarations named, both found |
+| 5.3 | AdicSpacesPartII §R0.5 | main | in part | C02 |
+| 5.3 | AdicSpacesPartII Layer R0 (added section, §R0.23) | unit | yes | (a), (b) used |
+| 5.4 | DefectOfValuedFields §4.1 | main | yes | |
+| 5.4 | DefectOfValuedFields Layer 4 (added section, §4.2) | unit in the package; Layer 4 has only 4.1 on main | yes | |
+| 5.4 | DerivedDeRhamCohomology Layer 0 (added section, §0.27) | unit | yes | (c) used |
+| 5.4 | PadicDifferentialEquationsAndRigidCohomology §RD.0.33 | main | yes | |
+| 6.1 | AdditivePolynomialsAndWoundUnipotentGroups §§1.1 and 1.5 | main | yes | §1.5: separable exactly when the linear coefficient is nonzero, over a field |
+| 7.1, 7.3 | DerivedDeRhamCohomology §0.23 | main | yes | p-bases, possibly infinite |
+| 9.2 | DerivedDeRhamCohomology Layer 0 (added section, §0.27) | unit | yes | (a), existence |
+| TropicalAndBerkovichArithmetic 0.33 | AdicSpacesPartII §R0.5 | main | in part | cited by the added unit for the product seminorm on `B ⊗_A C` over any seminormed commutative ring; §R0.5 gives the product-seminorm description for Banach modules over a complete Hausdorff Tate ring only (C02); the unit writes the formula out, so nothing rests on the wider reading |
+| DefectOfValuedFields 4.2 | LocalFieldsRamificationPartII §4.1 | main | yes | cited by the added unit for continuity of roots, which §4.1 states for every valued field with the uniqueness clause; its Krasner lemma is for height one, and the unit's Krasner step in any height is the third bullet of DefectOfValuedFields §4.1, which the unit's needs line also lists |
+
+The sections of ResolutionInPositiveCharacteristicPartIV named in the Dependencies paragraphs
+(§§1.1–1.3, 2.1, 2.2, 3.1, 3.2, 3.4, 3.5, 5.1, 5.2, 5.4, 5.5, 5.6, 7.1, 7.3, 8.1, 8.3) all exist
+under those ids in its accepted design on the board, the only text of that roadmap there is; I read
+1.1–1.3, 2.1, 2.2, 3.1, 3.2, 3.5, 5.1–5.6 and 7.1 and they state what is used.
+
+## The adversarial pass
+
+| statement | instances tried | values on each side | result | change |
+|---|---|---|---|---|
+| 1.1 product formula | `S = ℤ ⊆ ℚ`, `d = 1`, `g = h = e₀₁(½)e₁₂(½)` | `g₀₂ = ¼`; `(gh)₀₂ = ¾`; difference at distance 2 is `¼ ∉ ℤ`, at distance 1 is `0` | range `j − i ≤ d` sharp, as the Check says | none |
+| 1.2 | `ℤ[1/p] ⊆ ℚ_p`; `ℤ ⊆ ℚ_p`, `g = e₀₁(p⁻¹)` | `‖c − x‖ ≤ 1` solvable by density; `‖p⁻¹ − m‖ = p` | holds; hypothesis needed | none |
+| PCII unit §1.7 | `S = ½ℤ`, `d = 2`; `S = 2ℤ`, `g = h = e₀₁(2)e₁₂(2)`; `S = 0`, `d = 1` | `¼ ∉ ½ℤ`; `(gh)₀₂ = 12 ≡ 8`; `G_1(0) = U`, kernel `U¹` | holds | none |
+| 2.1 Checks | `ℤ` with `|·|_p`; `ℚ_p ⊗_ℚ ℚ_p`, `z = a ⊗ 1 − 1 ⊗ a` | points `|·|_p^s` (`s ≥ 1`) and kernel `pℤ`; `inf ‖pⁿ‖^(1/n) = p⁻¹` at `s = 1`; `|z|_π ≤ |a − a_m| → 0` | holds | none |
+| 2.2 | `𝔽_(p²) ⊗ 𝔽_(p²)`; `K(t^(1/p)) ⊗ K(t^(1/p))`; `z = 0`, `z = 1 ⊗ 1` | pure idempotents `0`, `1 ⊗ 1` (`x² = cx`, `y² = c⁻¹y`); local ring; `r = 0`, `r = 1` | holds | none |
+| 2.3 | diagonal `K → K × K`; noncommutative `S` | `(1, 0)` not in the image, image not dense; no isometric map to a commutative `P` | holds; hypothesis unstated | C01 |
+| SSF unit §0.32 | `ℚ(i) ⊗ ℚ(i)`, `e = (1 − i ⊗ i)/2`; `K[x]/(x²)`; `S = 0` | `e² = (2 − 2 i ⊗ i)/4 = e`; `S_s = K`; `Spec 0` empty | holds | none |
+| 3.1 definitions, Check | `ℚ_p(√p)`, `p` odd, `e₀₁(1/√p)`, `e₀₁(√p)` | ratio norms `p^(1/2)` and `max(1, p^(−1/2)) = 1` | gap `Δ ≤ p^(1/2)`, resp. only `Δ ≤ 1` | none |
+| 3.1(b) | route recomputed | `‖σ(l(g))/l(g)‖ ≤ max(d, d) < Δ`; fixed field of `Aut(N/M)` is purely inseparable over `M` | holds | none |
+| 3.3 | route recomputed; `H = C = D` | `f′(e) = Σ f(j t_k) f(j b_k) = Σ f(i t_k) f(j b_k) = f(e)`; `m = 0` | holds | none |
+| 4.1 | `n ≤ 1`; `t = 0` | every frame is `1 ≠ δ`; for `t = 0`, `α` lands in the constants and `f(z)` are `p`-th powers in `M`, so the gap of step 1 does not apply | statement not trivialised by `t = 0` | none |
+| 4.2 and `norm_frame_ratio_le_one` | `H = M`; `n ≤ 1`; `U_2` on pairs, `e(a)·(x_0, x_1) = (x_0, x_1 + a x_0)` | ratio `1`; wound reduction gives `|y_0| = 1`, `a ∈ (u − y_1)/y_0`, `f(a) − f′(a) = (f − f′)(u/y_0)`, norm `≤ 1` | holds | none |
+| 4.3 and `not_strictAnti_of_frame_gap` | `n ≤ 1` | separation forces `[D : C_i] = 1`, chain constant | holds | none |
+| 5.1 | algebraically closed `K`; empty family; `n = 0` | root `s`, `u = s^(p^n)` fixed by the recurrence; `‖y − c‖ ≤ 1`; `G_i = 0` | holds | none |
+| 5.4 and the two Lean theorems | the `U_2` action above; `ι` one point, `x ↦ x + g₀₁` | `g′ = e(−y_1/y_0)`, `g′/g = e(−u/y_0)` integral; `g′ = e(−y)` | holds | none |
+| 6.1 | `(0, X + X^p)`; `(0, X + tX^p)·(1, X)` both orders; `(1, X)` | `y + y^p = T`; `(1, X + t^pX^p)` against `(1, X + tX^p)`; `y_A = T^p`, `P_A = K[T]` | holds | none |
+| 6.2 | `c = X + tX^p`; `f` with `‖a_m‖ = 1 − 1/(m+2)` | `deg c̄ = 1 ≠ p`; `‖f‖ = 1`, `red f = 0` | hypotheses needed | none |
+| 7.1 | `e₀₁(T²)`, `p` odd; `Σ T^m`; `Λ` | `2TS + S²`; `Σ m T^(m−1)` infinite; `J = 8`, `8p²` | holds | none |
+| 7.2 | `e₀₁(T + T^p)` at `t = 1, 2`; a constant frame `c ≠ 1` | `e₀₁(T^p)·e₀₁(T)`; `dec_2 = 1`, `H = v`; `dec_t(c) = c` not based | `v(0) = 1` needed in (b), as stated | none |
+| 7.3 Check | `e₀₁(T^p)`, `m = 1`, `m = p` | `T² | T^p`; `A = (1, X)`, `H = v`, `1 ≤ 4p` | holds | none |
+| 7.5 | `Σ (−1)^i T^(p^i)`; `1/(1 − T)` | `z + z^p = T`; `(1 − T)z = 1` | holds | none |
+| 8.1 | `B = 𝔽_p[c]`, `I = (c)`, `y = Σ c^(p^i)X^(p^i)`; `z = y/c`; `I = 0` | `y = cX + y^p`; coefficients `c^(p^i − 1) ∈ I` for `i ≥ 1`; polynomials | holds | none |
+| 8.2(a) route | `τ(s) = C(s) + T` on `𝔽_p(s)((t^ℝ))` | residue of `τ(s)` is `s̄ + T ≠ s̄` | route sentence false, conclusion true | R01 |
+| 8.2(b), Checks | `z = C(a)`, `‖a‖ > 1` | `−a + a^(1−p)a^p = 0`, `‖P_1‖ < 1 = ‖P_0‖` | holds | none |
+| 8.4 | constant motion | `f = C(g)`, ratio `1`, `red = 1` | holds | none |
+| 9.1 | `A = (0, X + X^p)`, `K` perfect; Tate series over a field without p-basis | `y_A = T − y_A^p`; closure of `O_K[T]` is the integral Tate series | holds | none |
+| 9.2, 9.3 | needs of the two routes | 9.2(a) → 9.3 step 1; 9.3 → 9.2 | circular | R03 |
+| 10.4 quantifiers | `B` against `d` | source and README: one `B` for all `d`; `Λ` increasing in `d` | agree | none |
+| DDR unit §0.27 | `S = K[ε]/(ε²)`, `y = t + ε`; `S = K × K`; `L = K(t^(1/p))` | `c ↦ c + c′ε`; no lift; `[L : L^p] = p`, `(t)` not p-independent | holds | none |
+| DVF unit §4.2 | `ℚ ⊆ ℚ_p`, `1 + p²`; route recomputed | `p² < 1 + p² < (p+1)²`; `[K̄(β) : K̄] ≤ deg f` gives `K̄(β) = K̄(x)` | holds | none |
+| TBA unit §0.33 | `A = B = C = ℤ` | `|n|_π = 1` for `n ≠ 0`; usual absolute value has `2 > |2|_π` | holds | none |
+| ASII unit §R0.23 | trivially normed `𝔽_p`, `‖x‖ = 2`; a seminorm with null vectors, `E` spanned by a null vector | `|1 ⊗ 1|_π = 4`; projection with `‖π(v_i)‖ ≤ ‖v_i‖` exists | holds | none |
+| `frameNorm` | `n = 0, 1`; `g₀₁ = p⁻¹`, `g₁₂ = 1`, `g₀₂ = p⁻³` | empty supremum `0`, value `1`; `max(1, p, 1, p^(3/2)) = p^(3/2)` | agrees with PartIV §1.2 | none |
+| `IsOrthonormalPBasis` | empty family | one exponent, `pSum = c^p`: perfect field | agrees with README 5.4 step 5 | none |
+| `HasSeparatedBranches` | against the source definition | same quantifiers, `T` in the universe of `D` | agrees | none |
+
+## Verified sound
+
+- Declarations read: 13 of `Suggested.lean` (9 definitions, 4 theorems), each beside its README
+  statement and its elaborated type; the four theorems and `FrameAction`, `WoundStabilizer`,
+  `WoundReduction`, `HasSeparatedBranches` also beside the source's declarations. No padding, no
+  sorry'd data, no `set_option`; binders are carried in each signature.
+- Headline theorems: 4.3 and 5.4 are stated; 8.4, 10.3 and 10.4 are named in the module docstring
+  with what they lack. Stating 8.4 would need about ten further definitions with proof obligations
+  (reduction of integral bounded series, twisted maps, translation ratios), so I do not hold it
+  statable.
+- Targets read: 33 sections of the README, every line, and the six units under `additions/`.
+- Locators verified: 30 declarations in 6 files of OAI26lib (UT/Superdiagonal.lean: 7;
+  AR/FrameRatios.lean: 4; AR/AlgebraicFrames.lean: 3; AR/FrameFactorization.lean: 1;
+  AR/FrameRatioCriterion.lean: 7; AR/BranchDistance.lean: 8, three of them found only in the
+  module docstring) and the 3 Stacks locators (OAI26lib `Superdiagonal.lean` lines 81, 126, 161; Stacks
+  lines 5425, 5440, 5457).
+- Checks tested: the 58 Checks of the README and the 18 of the units were read and evaluated; the
+  table above records the values for those with a computation in them. None was found false or
+  vacuous.
+- Sibling citations checked: 27 rows above, and 18 sections of
+  ResolutionInPositiveCharacteristicPartIV against its design.
+- Library names: every Mathlib and Tau Ceti declaration named in the README was found at the pins
+  (one file pointer is off, N03).
+- Ownership: searched main and the open heads for lifting along a p-basis, idempotents of tensor
+  products over a field, nonarchimedean pushouts by the product seminorm and additive
+  substitutions, and main for the p-degree of finite extensions; no earlier owner found beyond
+  those the README names.
+- Dependency check:
+
+      depcheck: 139 roadmaps, 686 edges, 0 problem(s)
+
+- Section check:
+
+      sections: citations of roadmaps not on main read against the head of the open pull request that adds each: MetricUltraproductsOfNormedRings (#7675 at bab5dad)
+      sections: 0 finding(s) against d72692a4c207 (CYCLE, UNRESOLVED and HELD, NO-NEEDS and UNSECTIONED (a roadmap new to main) block)
+
+  The circularity of R03 is in the routes, not on the *Needs:* lines, so this check does not see
+  it.
+- Filed text: 16 sections compared; departures: none (C03 is a comparison left out; the row
+  `corrected: F01` of the last repair, on the spectrum of the pushout, was checked against the unit
+  and its Check on `ℤ`, and holds).
+
+## Not verifiable
+
+- The remaining files of OAI26lib (the folders NA/Tensor, NA/BerkovichSpectrum, NA/BoundedSeries,
+  RT, FR, AS and five files of AR): not in the sources cache and not read; the locators of Layers
+  2, 6, 7 and 9 and of 5.1, 5.2, 8.1–8.3 rest on the README.
+- The truth of the statements in source form (3.2, 4.1–4.3, 5.2–5.4, 7.3–7.5, 8.3, 8.4, 9.1–9.3,
+  Layer 10) beyond the instances computed: they are deep statements of the formal library, and I
+  ran no Lean.
+- ResolutionInPositiveCharacteristicPartIV exists on the board only as a design; its section ids
+  may move when its package is written.
+- §§7.3, 8.1 and 8.3 of that design were not read in full.
+
+## Questions for the author
+
+- In 3.2 the field `N` is not complete, so the norm of `L` on the compositum of `j(N)` with a
+  branch is one of several extensions; the branch distance is then independent of `L` only because
+  the infimum runs over all branches, which permute those extensions. Is that the argument behind
+  "it does not depend on the realisation"? One sentence would settle a reader's doubt. I could not
+  open AR/BranchDistance.lean at that proof in the time I had.
+
+## Source issues
+
+- none
+
+## For the human reviewers
+
+- Reuse: the structure `FrameAction` of `Suggested.lean` (fields `rank`, `act`, `one_act`, `mul_act`, `map_act`, `triangular`) and the names of its four theorems agree with openai/math, `lean/OAI/AlgebraicGeometry/Resolution/Arcs/{FrameAction, FrameRatios, AlgebraicFrames}.lean`; the manifest records Apache-2.0.
+- Not tested: most files of OAI26lib, the source with nearly every locator, were not in the sources cache; wording and arrangement were compared with six of its cited files only.
+- Scope rests on maintainers' decision 1 alone: no refereed source states any headline target.
+
+<!-- tauceti-roadmap-review {"agent": "claude", "head": "2f3fdf37f55cc637d9ef8965f5fb1457641ec8cb", "job": "RT-ResolutionInPositiveCharacteristicPartVI~1b", "model": "fable", "scope": "decided", "supplier_gaps": "add", "worker": "chris-x29"} -->
