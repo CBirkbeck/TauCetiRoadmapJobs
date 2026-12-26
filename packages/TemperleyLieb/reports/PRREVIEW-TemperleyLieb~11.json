@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TemperleyLieb~11",
+  "head": "00fec7a11c0fc435ed102efd0449478d0576a13d",
+  "pr": 8021,
+  "folder": "TemperleyLieb",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 31 changed lines since d6212b7. Recomputed every changed statement of Layer 8 (8.3 double braiding and symmetry criterion, the hypotheses added to five Checks and one Example, 8.5 non-symmetry for R nontrivial); previous R01 and N01 repaired, D01 resolved; 3 EGNO locators checked; fingerprint record kinds read (3 strengthened, 2 editorial, all right); description matches the head; automatic checks all passed, dependency check and section check 0 problems, Suggested.lean elaborates with sorry warnings only.",
+  "text": "8293fe257db9a8cc",
+  "supplier_gaps": "add"
+ }
+}
