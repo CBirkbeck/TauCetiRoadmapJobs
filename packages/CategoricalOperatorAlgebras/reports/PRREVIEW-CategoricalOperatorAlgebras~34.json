@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CategoricalOperatorAlgebras~34",
+  "head": "fde872214022bbfa29d19aabc322e14f2ccbcfff",
+  "pr": 8038,
+  "folder": "CategoricalOperatorAlgebras",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since fde8722; the pull request's title and description checked against the head and against the three open pull requests that change this folder (previous C01 repaired; one small correction on the title); CA2e Checks recomputed on Hilb(Z/4) and Hilb(Z); dependency check (0 problems), section check (0 findings) and elaboration of Suggested.lean (exit 0, no output) rerun; all automatic checks passed; fingerprint record for CA2 (strengthened) confirmed; seeded sample named no target",
+  "text": "3f5a00e6b67fb07f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fde872214022bbfa29d19aabc322e14f2ccbcfff",
+   "head": "fde872214022bbfa29d19aabc322e14f2ccbcfff",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4658d8e3bdcab99f",
+   "to": "3f5a00e6b67fb07f"
+  }
+ }
+}
