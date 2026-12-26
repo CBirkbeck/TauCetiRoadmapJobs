@@ -154,7 +154,7 @@
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
-      "target:2.3f"
+      "target:2.29"
      ],
      "api": [
       {
@@ -178,34 +178,6 @@
        "name": "mask on the diagonal",
        "kind": "computation",
        "statement": "RankEcho(mask; graph id, graph id) gives a = b"
-      }
-     ]
-    },
-    {
-     "id": "2.3f",
-     "kind": "theorem",
-     "name": "isGraph_of_dim",
-     "statement": "For objects X, Y of a length category at a scale and a relation R from X to Y: dim R ≤ dim X ≤ dim dom R gives that R is the graph of a map X → Y.",
-     "hypotheses": [
-      "C a length category at a scale",
-      "R a relation from X to Y"
-     ],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "Ar/Alto.lean (isGraph, the case X = Y = V whole); general form written here"
-     },
-     "prerequisites": [
-      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
-      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
-      "gap:graph-criterion-length-categories"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "both hypotheses needed",
-       "kind": "non-example",
-       "statement": "in vector spaces, K × K has full domain but dim 2 > 1, and 0 × K has dim 1 but domain 0; neither is a graph"
       }
      ]
     },
@@ -478,6 +450,34 @@
        "name": "top of big rack",
        "kind": "computation",
        "statement": "dim top(v, big) = res(Ej_12)·res(width)"
+      }
+     ]
+    },
+    {
+     "id": "2.29",
+     "kind": "theorem",
+     "name": "isGraph_of_dim",
+     "statement": "For objects X, Y of a length category at a scale and a relation R from X to Y: dim R ≤ dim X ≤ dim dom R gives that R is the graph of a map X → Y.",
+     "hypotheses": [
+      "C a length category at a scale",
+      "R a relation from X to Y"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ar/Alto.lean (isGraph, which is 2.3(d) for whole V); general form written here"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "gap:graph-criterion-length-categories"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "both hypotheses needed",
+       "kind": "non-example",
+       "statement": "in vector spaces, K × K has full domain but dim 2 > 1, and 0 × K has dim 1 but domain 0; neither is a graph"
       }
      ]
     }
@@ -766,7 +766,7 @@
      "id": "4.17",
      "kind": "theorem",
      "name": "recordingsAndShades",
-     "statement": "record∘replay = id, replay(0) = 0, album injective with coordinates the lifts; Timbre and Within and their laws, the timbre cap ent_c(f)/E(r) ≤ (x + 2)/n under Laws, tone gives Timbre; sing, drive (exact action on wires) with ring laws, shade and its laws under PrismAPI; (c′) without PrismAPI.",
+     "statement": "record∘replay = id, replay(0) = 0, album injective with coordinates the lifts; Timbre and Within and their laws, the timbre cap ent_c(f)/E(r) ≤ (x + 2)/n under Laws, tone gives Timbre; sing, drive (exact action on wires) with ring laws, shade and its laws under PrismAPI; (c′) without PrismAPI, the hues of InterpolationAtRetainedPlaces §1.3(b) and the crayons of InterpolationAtRetainedPlaces §1.4 taken at the proof of PrismAPI (PressureLawsAndTaggedPacketsPartIII §3.8).",
      "hypotheses": [
       "z a scenery, r a shard"
      ],
@@ -787,7 +787,8 @@
       "roadmap:InterpolationAtRetainedPlacesPartII §3.16",
       "roadmap:PressureLawsAndTaggedPackets §2.5",
       "mathlib:ZMod.valMinAbs",
-      "mathlib:ZMod.coe_valMinAbs"
+      "mathlib:ZMod.coe_valMinAbs",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8"
      ],
      "api": [],
      "tests": [
@@ -1093,7 +1094,7 @@
       {
        "name": "clamp",
        "kind": "degenerate",
-       "statement": "x ≤ 0 gives axis(0) = ⊥"
+       "statement": "x ≤ 0 gives the liner axis(0), which is ⊥ under Starry (dim axis(0) = unit·res(0) = 0)"
       },
       {
        "name": "pair zone at y = μ_s",
@@ -1454,12 +1455,12 @@
    "title": "The dimension criterion for graphs in a length category",
    "neededBy": [
     "2.3",
-    "2.3f"
+    "2.29"
    ],
-   "detail": "HyperfiniteLengthCategoriesPartIII §3.11 states graphs by the elementwise criterion; the dimension criterion dim R ≤ dim X ≤ dim dom R is not stated there, and that roadmap is a board design, not on main; it is stated here as 2.3(f), which says it belongs beside §3.11 there.",
+   "detail": "HyperfiniteLengthCategoriesPartIII §3.11 states graphs by the elementwise criterion; the dimension criterion dim R ≤ dim X ≤ dim dom R is not stated there, and that roadmap is a board design, not on main; it is stated here in a section of its own, 2.29, which says that it belongs in Layer 3 of HyperfiniteLengthCategoriesPartIII beside §3.11 there.",
    "needs": "A relation R between objects of a length category with dim R ≤ dim X ≤ dim dom R is a graph: this criterion is not stated by a roadmap on main.",
    "supplier": "InterpolationAtRetainedPlacesPartIII",
-   "section": "§2.3(f) (belongs with HyperfiniteLengthCategoriesPartIII §3.11)"
+   "section": "§2.29 (belongs with HyperfiniteLengthCategoriesPartIII §3.11)"
   }
  ]
 }
