@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReshetikhinTuraevSurgeryInvariants~3",
+  "head": "25ff4f099746a83a9473fb9dfd07f84bb1adbbf9",
+  "pr": 6675,
+  "folder": "ReshetikhinTuraevSurgeryInvariants",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous R01, R02, C01-C05, N01 repaired, N02 partly (now N03). Seeded sample 0.1, 0.2, 1.1, 1.2, 2.1: all locators of Sozer-Virelizier, Turaev-Virelizier v4, Roberts (arXiv) and Kirby 1978 (GDZ scan, OCR) verified against the text; Reshetikhin-Turaev 1991 and EGNO not readable; one question on Kirby's theorem label. The three-step reduction of the relative surgery theorem to Roberts' theorem checked step by step; all formulas and Checks recomputed (Vec, semion). 15 supplier citations resolved (13 on main, KirbyCalculus at its open head). Dependency check 0 problems, section check 0 findings, no supplier gap, Suggested.lean elaborates with no message (no declarations). Import-line check set aside as a false positive.",
+  "text": "72f5900bb99d47d0",
+  "supplier_gaps": "add"
+ }
+}
