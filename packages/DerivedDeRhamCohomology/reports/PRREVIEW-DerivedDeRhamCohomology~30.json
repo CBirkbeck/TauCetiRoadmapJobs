@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~30",
+  "head": "3420867d9f88e1484c614fcfd725099785ba9d5e",
+  "pr": 9170,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 73c8dcc. Checked: the two repairs (0.27(b) without the CharP binder on B, recomputed on B = 0, I = top, I = 0, the square-zero step, and by a Lean probe applying it to PowerSeries K; the new consumer sentence against DefectOfValuedFields 8.5 at this head); the previous review's four small corrections accounted for (two repaired, two carried: shared id 0.27, untouched 0.23); the pull request's title and description against the head (one stale sentence: #9165 no longer adds a 0.27 here); automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; seeded sample does not fall in the changed text.",
+  "text": "b6c47d294d006469",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3420867d9f88e1484c614fcfd725099785ba9d5e",
+   "head": "3420867d9f88e1484c614fcfd725099785ba9d5e",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "69f092b24ab839d2",
+   "to": "b6c47d294d006469"
+  }
+ }
+}
