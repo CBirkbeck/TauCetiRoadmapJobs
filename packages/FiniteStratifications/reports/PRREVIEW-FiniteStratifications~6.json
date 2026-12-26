@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-FiniteStratifications~6",
+  "head": "ecd7b8185f1d1d287f82c140062cd1e8f13809ab",
+  "pr": 7637,
+  "folder": "FiniteStratifications",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0: checked field, source authorship, source venues, research connection and pinned foundational carriers. DD21 publication status and refereed provenance of its general connected-partition notion remain uncertain. Seeded locator sample, previous findings, adversarial pass and automatic checks were not reviewed; no substantive verdict.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The branch adds four compiled Python cache files under `.github/scripts/__pycache__/`",
+    "where": "remove `.github/scripts/__pycache__/*.pyc` from the pull request's branch",
+    "raised": "PRREVIEW-FiniteStratifications~4"
+   }
+  ],
+  "text": "432abc96281d9116",
+  "supplier_gaps": "add"
+ }
+}
