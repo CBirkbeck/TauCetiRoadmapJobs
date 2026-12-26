@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BrownianMap~2",
+  "head": "2d5b586d7078ef951ae89ba4bc340483bf72f945",
+  "pr": 7914,
+  "folder": "BrownianMap",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. Scope check passed (probability; Le Gall, Ann. Probab. 2013, Invent. Math. 2007, Acta Math. 2010, venues verified). Previous findings: R01 partly repaired and re-raised (the import of PositiveLabelledTrees still has no file at this head, so the targeted build fails); C01, C02, N02, N03 repaired; N01 not. Sources: all 15 sampled targets and 31 locators read against arXiv texts of U, L and G; the two proof steps added since the last review recomputed. 40 supplier citations resolved on main or at the open heads of BrownianSnakeExcursions and PositiveLabelledTrees. Dependency check 0 problems; section check 0 findings. Elaboration fails at the head on the missing import; on a probe copy with the supplier's file it gives 42 sorry warnings and nothing else; eight one-tactic probes closed nothing. Automatic check set aside: two supplier declaration names reported as undeclared. Filed text: none.",
+  "text": "5545021d4a1b2bc1",
+  "supplier_gaps": "add"
+ }
+}
