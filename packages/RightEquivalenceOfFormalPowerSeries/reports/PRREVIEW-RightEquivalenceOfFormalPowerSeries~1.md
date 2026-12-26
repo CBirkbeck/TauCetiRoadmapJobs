@@ -1,100 +1,113 @@
-# Review of RightEquivalenceOfFormalPowerSeries (pull request #4675 at 839fb32)
-
+# Review of RightEquivalenceOfFormalPowerSeries (pull request #4675 at f078015)
 **Verdict:** needs changes
 
-**Summary.** Needs changes, for two findings. The formal inverse function theorem of 1.2 and its linear-part matrix are already owned, in greater generality, by the open roadmap FormalLagrangeInversion (pull request #4333), so the object has two owners; and two sentences outside the layers assert more than is true (the Summary's normal-form bullet without `f ∈ 𝔪²`, and `J(x²y)` in characteristic 2). All twelve statements, the identities (D1) and (D2) and every Check were recomputed and hold as stated in the layers. There are six small corrections and three format notes, none blocking; three points are left for the human reviewers.
+**Summary.** Changes are needed, but only to how the README states its dependencies: I found no false statement, and every statement, Check and worked example I recomputed holds, including the identities (D1) and (D2) and the characteristic-3 counterexample of 3.4. The two findings are that the binary-cubic identities (D1) and (D2), which the routes of 3.4, 3.5 and 4.3 use, are cited on `*Needs:*` lines by a label no heading carries, and that the supplier sections of FormalLagrangeInversion are cited as bare `3.1` and `3.2`, which are also section numbers of this roadmap. There are six small corrections and one format note, none blocking; three points are left for the human reviewers (a preprint as the source of three targets, four targets without a source, an outside formalisation not compared).
 
-## R01 (P2) — The formal inverse function theorem of 1.2 and the matrix `linearPart` are owned by the open roadmap FormalLagrangeInversion, which states them over any commutative ring
+## R01 (P2) — The identities (D1) and (D2) are prerequisites of 3.4, 3.5 and 4.3 but are not a section, so their `*Needs:*` lines cite something that cannot be resolved
 
-Two roadmaps would each build the same theorem, and an implementer of either cannot tell which statement the library is to carry. FormalLagrangeInversion (pull request #4333, opened before this one) owns in its Layer 3 "`jacobianAtZero`, the inverse and implicit function theorems" (its Scope and ownership, README line 855). Its 3.1 defines `jacobianAtZero g` as the matrix `[xⱼ] gᵢ` with the chain rule at `0`; its `Suggested.lean` body is `Matrix.of fun i j ↦ coeff (Finsupp.single j 1) (g i)`, the same as `linearPart` here (`Suggested.lean` line 45). Its 3.2 (README line 280, `existsUnique_subst_inverse_iff`) says: over a commutative ring, a family with zero constant coefficients in finitely many variables has a two-sided compositional inverse, then unique, exactly when its Jacobian at `0` is invertible. Target 1.2 here (README lines 105–107) is that theorem over a field, rephrased as the existence of an automorphism, and its route re-proves it. Its 3.3 is the one-unknown formal implicit function theorem that the "Implicit function" step of 3.2 here rebuilds from 1.2. The Scope paragraph on prior formalization and the pull request's description do not mention that roadmap.
+The `*Needs:*` lines of 3.4 ("2.1; identity (D2)", line 423), 3.5 ("identity (D1)", line 457) and 4.3 ("identity (D2)", line 565) point at two labelled bullets of the Conventions (lines 74–81). The work is scheduled section by section from these lines, and a label that no heading carries resolves to nothing: the three sections are read as depending on a section that does not exist. The identities are also real work for an implementer (the `6 × 5` minors of (D2) carry the whole proof of 3.4 in characteristic 2), yet they have no target, no `*Needs:*` line of their own and no place in the build order.
 
-The smallest change: cite FormalLagrangeInversion 3.1 and 3.2 in 1.2 (it is a new roadmap in an open pull request, so it may be a supplier), and keep as this roadmap's own target only what that roadmap does not state: over a field, a substitution with a two-sided compositional inverse is a `K`-algebra automorphism of `K⟦x⟧`, and conversely by 1.1. Say in Conventions that the linear part is that roadmap's Jacobian at the origin (the local definition may stay in `Suggested.lean` so that 1.2 is statable), add a `### From FormalLagrangeInversion` contract, and where the route of 3.2 needs one unknown, cite its 3.3.
+The identities themselves are correct. I recomputed them as exact polynomial identities over `ℤ`: `discr(C ∘ L) − (det L)^6 discr(C) = 0`; the `4 × 4` determinant plus `3 discr P` is `0`; and the six `5 × 5` minors, from the last row omitted to the first, minus `discr P` times `−3c, 6b, −9a, −9d, 6c, −3b`, are each `0`.
 
-## R02 (P2) — Two sentences outside the layers are false as written: the Summary's normal-form bullet lacks `f ∈ 𝔪²`, and `J(x²y) = (xy, x²)` fails in characteristic 2
+The smallest change: state (D1) and (D2) in a numbered section of their own (for instance a new last section of Layer 1, needing nothing beyond Mathlib's `Cubic.discr`), and cite that section by its number in the `*Needs:*` lines of 3.4, 3.5 and 4.3. The Conventions can keep the definitions of `cubicForm` and `cubicPart`.
 
-A reader who takes the Summary as the statement of 4.2 gets a false theorem. The fourth headline bullet (README lines 23–25) says "A germ of corank at most one with finite Milnor number `μ` is right equivalent to `∑ aᵢxᵢ²` or to …", with no condition on `f`, while 4.2 and 4.3 assume `f ∈ 𝔪²`. For `f = 1 + x²` in one variable over `ℚ`: `H(f) = (2)`, corank `0`, `J(f) = (x)`, `μ = 1`; but every `φ(a x²)` has constant term `0` (1.1), so `f` is right equivalent to no `a x²`. The other three bullets carry `f ∈ 𝔪²`; add it to this one (both sentences of the bullet).
+## R02 (P2) — The supplier sections of FormalLagrangeInversion are cited as bare `3.1` and `3.2`, which are section numbers of this roadmap too
 
-In the Examples of Layer 1 (line 160), "For `f = x²y`, `J(f) = (xy, x²)`" is stated for the standing field `K`; in characteristic 2, `∂ₓf = 2xy = 0` and `J(f) = (x²)`. The conclusion `J(f) ⊆ (x)`, `μ = ⊤` holds in every characteristic. Write `J(f) = (2xy, x²) ⊆ (x)`.
+The `*Needs:*` line of 1.2 reads "FormalLagrangeInversion 3.1 (…) and 3.2 (…)" (lines 136–137), and the Dependencies of Layer 1 read "FormalLagrangeInversion 3.1 and 3.2" (line 244). This roadmap has its own sections 3.1 and 3.2. The repository's tools read an id without a section sign after a bare roadmap name as possibly this roadmap's own and then drop it or take it as internal; here that either loses the one supplier edge the roadmap has, or makes 1.2 depend on the splitting lemma 3.2, which itself needs 1.2. Nothing shows the loss, and the merge order is built from these lines.
 
-## C01 — Pinned Tau Ceti already has the one-variable cases of 1.1 and 1.2 and the root lemma of 3.1; they are not cited, and "neither pin has it" holds only in several variables
+The cited sections exist on main and state what is used (table under "Verified sound"). The smallest change: write `FormalLagrangeInversion §§3.1 and 3.2` in both places (the declaration names can stay in the parentheses after it).
 
-At the pin, `PowerSeries.algHom_eq_substAlgHom` (`TauCeti/RingTheory/PowerSeries/Substitution.lean`) proves that an algebra map `σ` of one-variable series with `σ X` substitutable is the substitution of `σ X`; `TauCeti.FormalCoordinate.substAlgEquiv_ofAlgEquiv` and `TauCeti.FormalCoordinate.substAlgEquivMulEquiv` (`TauCeti/RingTheory/PowerSeries/Coordinate/Basic.lean`) identify the automorphisms of `K⟦X⟧` over a field with the series of zero constant term and nonzero linear coefficient, which is 1.1 and 1.2 for `n = 1`; and `PowerSeries.exists_pow_eq_of_constantCoeff_eq_pow` (`TauCeti/RingTheory/PowerSeries/Hensel.lean`) is the root lemma of 3.1 in one variable under the same hypothesis `(n : K) ≠ 0`. Since 3.1 lives on `MvPowerSeries Unit K`, which is `PowerSeries K`, its route is then two citations and a line.
+## C01 — The route of 4.3 uses a step proved inside the route of 4.2, and 4.3 does not list 4.2
 
-Add these to "From Tau Ceti", say in 1.1, 1.2 and 3.1 that the one-variable case is in the library, and narrow the sentence of Scope (line 519) to "neither pin has it in several variables". The root lemma in several variables, which 3.2 uses, would be clearer as its own item than inside the route of 3.1.
+Step (i) of 4.3 (line 552) says "As in 4.2 … `μ(f) = dim B/J_B(R)`". That is step (ii) of the route of 4.2 (lines 527–532): the Milnor number of a split sum `q + R` equals the Milnor number of `R` in the remaining variables. It is a statement in its own right, used by two targets, and the `*Needs:*` line of 4.3 lists neither 4.2 nor a section stating it, so an implementer of 4.3 finds no target to cite. Stating it as its own section (hypotheses: `char K ≠ 2`, `aᵢ ≠ 0`, `R` free of `S`) and citing it from 4.2 and 4.3 would settle it; adding 4.2 to the `*Needs:*` line of 4.3 would not, since 4.3 does not use the statement of 4.2.
 
-## C02 — The hypothesis `char K ≠ 2` of 3.4 is not needed
+## C02 — The hypothesis `f ∈ 𝔪²` of 4.1 is not used
 
-By (D2), the six `5 × 5` minors are `discr P` times `−3c, 6b, −9a, −9d, 6c, −3b`; modulo 2 these are `discr P` times `c, 0, a, d, 0, b`, not all zero when `discr P ≠ 0`. So `𝔪⁴ ⊆ 𝔪² J(C)` holds in characteristic 2 as well and 2.1 gives the conclusion; the Check of 2.1 on `x³ + y³` ("characteristic not `3`") is already an instance in characteristic 2. Characteristic 3 is needed by this route: all six minors vanish, and for `C = x²y + xy²` (`discr = 1`) one gets `J(C) = (y(y − x), x(x − y)) ⊆ (x − y)`, so no `k` satisfies 2.1. Drop `h2` from `isRightEquiv_cubicPart` and "2" from the statement and route of 3.4, or say why it is kept.
+The route of 4.1 uses only that `𝔪 ⊆ span_K(gᵢ) + J(f)` and `G(x, 0) = f`; nowhere does it use `f ∈ 𝔪²`, and the statement holds for every `f` (for `f = x`, `J(f)` is the unit ideal, `κ` may be empty, and the route gives `Φ(G) = x + α(t)`). The source has the hypothesis (Greuel, Theorem 2.4), so keeping it is defensible; if it is kept, one clause saying that it is the source's and is not needed by the route would tell an implementer not to look for its use. The Lean statement carries it as `hf`.
 
-## C03 — In `isDetermined_of_pow_le_mul_jacobianIdeal`, `hf0 : f ≠ 0` follows from `ho : f.order = o`
+## C03 — The real normal forms of the Summary are stated in no target
 
-A finite order already excludes `f = 0` (`MvPowerSeries.order_eq_top_iff`), so one of the two hypotheses can go, or the docstring can say that `hf0` is kept for readability.
+The Summary's last headline says that over `ℝ` the cubic is `x³ − 3xy²` for positive and `x³ + y³` for negative discriminant. In 4.3 this appears only as the last sentence of the route (lines 562–563), not in the statement, and the Lean statement of 4.3 does not have it. It does follow from 4.3, 3.5 and 1.6, and the sign is well defined by (D1). Adding the sentence to the statement of 4.3 (for `K = ℝ`, `P` can be taken to be one of the two models, according to the sign of `discr P`) would make the Summary's claim a stated result.
 
-## C04 — The corollary "finite `μ` implies `(2μ + 2 − o)`-determined" in 2.1 rests on a bound that no target, supplier or pinned declaration provides, and "see Scope" leads nowhere
+## C04 — 3.4, 3.5, 4.2 and 4.3 carry no source
 
-In 2.1 (lines 176–179) the bound `𝔪^μ ⊆ J(f)` is "not a target here, see Scope", but the list "Not treated here" does not name it; it appears only as something PaperLib proves, which "no route here uses". The corollary is the form in which the criterion is usually applied, and it is statable now (a statement with hypotheses `f ∈ 𝔪²`, `f.order = o`, `milnorNumber f = μ` and conclusion `IsDetermined (2 * μ + 2 - o) f` elaborates against the file). Either make the bound a short target of Layer 1 (the chain `𝔪^i + J(f)` and Nakayama; Greuel, p. 13) with the corollary under 2.1, or list the bound under "Not treated here" and say the corollary is conditional on it.
+These four targets, two of which are headline theorems, are marked "(Proved here.)" and cite nothing, so a reader cannot compare the statements with the literature. They are the classical recognition of `A_k` in corank one and of `D₄` by the cubic part. A locator into a text that states them (Greuel's survey names Arnold's classification before its Theorem 3.5 and cites the book of Greuel, Lossen and Shustin throughout; I did not open either for these statements) would close this. The routes can stay the roadmap's own.
 
-## C05 — The passage between series free of `S` and `K⟦xⱼ : j ∉ S⟧`, and the extension of an automorphism by the identity, are used by four routes and one statement but are nowhere a target
+## C05 — `metadata.toml` lacks `core = true`
 
-Conventions say the series free of `S` are "identified with" `K⟦xⱼ : j ∉ S⟧`; 3.3 restates its conclusion through that identification; the routes of 4.2 and 4.3 apply 3.1 (stated on `MvPowerSeries Unit K`) and 3.4 (stated on `MvPowerSeries (Fin 2) K`) "in `B`" inside `K⟦x_σ⟧` and extend "by the identity on `S` (1.2)"; the Summary's real statement in `n` variables needs the same step to combine 4.3 with 3.5. An implementer has to invent this interface. State it once as an item (for an injection `e` of variables, `rename e` identifies `K⟦x_τ⟧` with the series free of the complement of its range, and an automorphism of `K⟦x_τ⟧` extends to one of `K⟦x_σ⟧` fixing the other variables and commuting with `rename e`), and list it in the `*Needs:*` lines of 3.2, 3.3, 4.2 and 4.3.
+The file holds only `topic = "math.AG"`. A roadmap in algebra and geometry is core, and one without the key is passed over by workers choosing core roadmaps. Add the line `core = true` after the topic, as FormalLagrangeInversion has it.
 
-## C06 — The pull request's description does not name FormalLagrangeInversion and says the pins lack the inverse function theorem without qualification
+## C06 — The description of `𝔪^k` by coefficients is used as an input but is neither a cited declaration nor a target
 
-"nothing in pinned Mathlib, the roadmaps on main or the intentions board" leaves out the open roadmaps, where FormalLagrangeInversion states the theorem of 1.2 (R01); "neither pin has it" is true in several variables only (C01). Once R01 is repaired the description should say: "Target 1.2 cites FormalLagrangeInversion 3.1–3.2 (open pull request) for the compositional inverse and adds the passage to automorphisms; this roadmap is placed after it in the merge order. Pinned Tau Ceti has the one-variable case (`TauCeti.FormalCoordinate.substAlgEquivMulEquiv`)."
+The Conventions assert that for finite `σ`, `f ∈ 𝔪^k` exactly when all coefficients of total degree `< k` vanish (line 45), and the routes of 1.1, 1.4 and 2.1 rest on it; the `*Needs:*` line of 1.4 is "Conventions (the powers `𝔪^k`)". The statement is true, but I found no declaration at the pinned Mathlib that states it for `IsLocalRing.maximalIdeal (MvPowerSeries σ K)` (searched `Mathlib/RingTheory/MvPowerSeries/Order.lean`, `Inverse.lean` and `Equiv.lean`; the nearest are `MvPowerSeries.maximalIdeal_eq_comap_constantCoeff` and `MvPowerSeries.truncTotal_sub_truncTotal_mem_pow_idealOfVars`). Either name the declaration that gives it, or state it as a short target (it could share the new section of R01's layer) and cite that.
 
-## N01 — The paragraph of 1.2 on "Tau Ceti main after the pin" (lines 134–138) narrates a state of the library that the pin does not show; "once the pin includes it, that step is a citation" will be out of date. Cite the declarations when the pin has them, or drop the paragraph.
+## N01 — Form of `Suggested.lean`
 
-## N02 — The module docstring of `Suggested.lean` does not say that `README.md` is the roadmap and that every headline theorem is stated; it could say both in one sentence.
-
-## N03 — The route of 2.1 uses `bᵢ` both for the coefficients of one step and for the limit `xᵢ + bᵢ`; another letter for the limit would avoid the clash.
+The module docstring does not say that every headline theorem is statable at the pins, and the layers are marked by `section Layer1` … rather than by `/-! ## Layer k: <title> -/` comments.
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed | Result | Change |
+| statement | instances tried | values computed | result | change |
 |---|---|---|---|---|
-| (D1), (D2) | 200 random integer points `(a,b,c,d,L)`; minors in the stated order | `discr(C∘L) = det⁶·discr`; `4×4` det `= −3·discr`; minors `= discr·(−3c,6b,−9a,−9d,6c,−3b)` | hold | none |
-| 1.1 | `σ = ∅`; `n = 1`; route without continuity | `φ(xᵢ) − c` unit for `c ≠ 0` forces constant term `0`; `φ(r) − ψ(r) ∈ 𝔪^k` | holds | C01 |
-| 1.2 | `a = x + x²`; `a = x²`; `σ = ∅` | inverse `x − x² + 2x³ − 5x⁴`; linear part `0`, not surjective; empty det `1` | holds | R01, C01 |
-| 1.3 | `x² + y²`, `x³ + y³`, `x²y`; `f = xᵖ` in char `p` | `μ = 1, 4, ⊤`; `J = 0` both sides; `(∂ᵢaⱼ)(0) = L(a)ᵀ` | holds | R02 (example) |
-| 2.1 | `x³+y³` (`k=2,o=3`); `x⁴` (`k=3`); `x²` char ≠ 2; `x²y`; `σ = ∅`; orders 0, 1 | `3`-, `4`-, `2`-determined; `x⁴ ≁ x⁵`; no `k`; `o ≤ k+1` so no truncation; `o + 2M = N + 2` | holds; BGM Thm 2.1(a) agrees | C03, C04 |
-| 3.1 | `x² + x³` over `ℝ`, over `𝔽₂`; `m = 0` | equivalent to `x²`; not (odd exponent); `m = 0` excluded by `(m:K) ≠ 0` | holds | C01 |
-| 3.2 | `x² + xy + y³`; `f = 0`; Step B line by line | rank `2`, `g = 0`; `S = ∅`; `∂ᵢh₁ = τ(F)`, `k = xᵢu`, `u(0) = aᵢ` | holds | R01, C05 |
-| 3.3 | route against Greuel Prop. 2.7(1) | degree-2 part `∑aᵢlᵢ² = q`; det of `(Fᵢ, φⱼ)` is `2^|S| det L(φ)` | holds | C05 |
-| 3.4 | `x³−3xy²`, `x³+y³`, `x²y+y³`, `x²y`; char 2; char 3 | discr `108, −27, −4, 0`; minors mod 2 `discr·(c,0,a,d,0,b)`; mod 3 all `0` | holds; char 2 not needed | C02 |
-| 3.5 | models; `x³ + 3xy² + x⁴` | `⟨1,0,−3,0⟩` discr `108 > 0` (three real lines); `⟨1,0,0,1⟩` `−27 < 0`; example `−108` | holds, signs agree with `Cubic.discr` | none |
-| 4.1 | `σ = ∅`; `G = f`; `κ = ∅`; step `e → e+1` | `Φ = id, α = G`; trivial; residual after step `= 0` modulo `(t)^(e+2)` | holds; tangent space is `J(f)`, not `𝔪J(f)`, as `Φ` need not fix `0` | none |
-| 4.2 | `x² + xy³`; `σ = ∅`; `x³` (`n = 1`); `1 + x²` | `μ = 5`, `a = 1`, `c = −1/4`; `μ = 1`, first case; `μ = 2`, `c x³`; fails without `f ∈ 𝔪²` | layer statement holds | R02 |
-| 4.3 | `x³+y³+z²`; `x²y+y⁴`; `x³+y³+z³`; `t = 2, 3` | corank `2`, `μ = 4`; `μ = 5`, discr `0`; `μ = 8`; bound `1 + t(t+1)/2 = 4, 7` | holds | C05 |
-| Layer 4 examples | `x⁴`, `x³`, `x³+y³`, `x³−3xy²` | `𝔪/J` spanned by `x,x²`; `x`; `x,y,xy`; `x,y,x²` | hold | none |
+| Conventions (D1) | generic `a,b,c,d` and `L = (p q; r s)` over `ℤ` | `discr(C∘L) − (ps−qr)^6 discr(C) = 0` exactly | holds | R01 |
+| Conventions (D2) | generic `a,b,c,d` over `ℤ` | `det₄ + 3 discr = 0`; six minors minus `discr·(−3c, 6b, −9a, −9d, 6c, −3b)` all `0` | holds, order as stated | R01 |
+| Conventions, `discr` values | `x³−3xy²`, `x³+y³`, `x²y+y³`, `x³+3xy²` | `108`, `−27`, `−4`, `−108` | agree with 3.4 Checks and Layer 3 Examples | none |
+| 1.1 | `K = 𝔽₂`; `σ` empty | `xᵢ − c` unit for each `c ≠ 0`, so constant term of `φ(xᵢ)` is `0`; empty: `φ = id` | holds | none |
+| 1.2 | `x + x²`; `x²`; `σ` empty | inverse `x − x² + 2x³ − 5x⁴`; `L = 0`; empty determinant `1` | holds | R02 |
+| 1.3 | chain rule transpose | `(∂ᵢaⱼ)(0) = L(a)ⱼᵢ`, so `M(0) = L(a)ᵀ` | holds | none |
+| 1.4 | `m = 0`; `𝔽₂`, `1 + x`; Newton step | `m = 0` excluded by `(m : K) ≠ 0`; squares have even exponents; `r_{e+1} ∈ 𝔪^(j+1)` from `2j ≥ j+1` | holds | C06 |
+| 1.5 | `x⁴` over `ℚ`; `I = ⊤`; `σ` empty | `J = (x³)`, `μ = 3`, `𝔪² ⊄ J`; length `0`, `𝔪⁰ = ⊤` | holds, exponent sharp | none |
+| 1.6 | `τ` empty; `σ = {x,y}`, `τ = {y}` | free of all variables = constants; `x + y` not free of `x` | holds | none |
+| 2.1 | `x³+y³` (`k=2,o=3`); `x⁴` (`k=3,o=4`); `x²` (`k=1,o=2`); `σ` empty; `o = 1` | `3`-, `4`-, `2`-determined; `x⁴ − x⁵ ∈ 𝔪⁴`, orders `4 ≠ 5`; empty: no `f` of finite order; route: `o + 2M = N + 2` | holds; matches BGM Theorem 2.1(a) | none |
+| 3.1 | `𝔽₂`, `x² + x³`; `m = 0` | `x²(1+x)` not a square, `φ(x²)` is; `m = 0` excluded | holds | none |
+| 3.2 | `x² + xy + y³`; `f = 0`; Step B | `H = (2 1; 1 0)`, rank `2`; `S = ∅`; `∂ᵢh₁ = τ(F)`, `ρ(aᵢxᵢ² + h') = h₁` | holds | none |
+| 3.3 | `S = ∅`; `S` all variables | `φ` itself; `g₀ = g₁ = 0`; `span{lⱼ : j ∈ S} = span{xᵢ : i ∈ S}` | holds; matches Greuel Proposition 2.7(1) | none |
+| 3.4 | char 2: `x³+y³`, `x²y+xy²`; char 3: `x²y+xy²` | char 2 minors `discr·(c, 0, a, d, 0, b)`, both `J = (x², y²)`; char 3: `discr = 1`, `∂ₓC = y(2x+y)`, `∂_yC = x(x+2y)`, both `0` on `x = y` | holds for `char ≠ 3`; fails in char 3 as stated | R01, C04 |
+| 3.5 | `x³ − 3xy²`, `x³ + y³`, `x³ + 3xy²` | three real lines, `108 > 0`; one real line, `−27`, `−108 < 0` | sign convention right | R01, C04 |
+| 4.1 | `σ` empty; `G = f`; `κ` empty; `f = x` | `α = G`; trivial triple; `𝔪 ⊆ J(f)`; holds without `f ∈ 𝔪²` | holds; matches Greuel Theorem 2.4 | C02 |
+| 4.1 Examples | `x⁴`, `x³`, `x³+y³`, `x³−3xy²` | `𝔪/J` spanned by `{x, x²}`, `{x}`, `{x, y, xy}`, `{x, y, x²}` (`x³ ≡ xy² ≡ 0`) | agree | none |
+| 4.2 | `x² + xy³`; `σ` empty; corank `0` | `μ = 5`, `(x + y³/2)² − y⁶/4`; empty: `J = 0`, `μ = 1`, corank `0` | holds | C04 |
+| 4.3 | `t = 2, 3`; `x²y + y⁴`; `x³+y³+z³` | `1 + t(t+1)/2 = 4, 7`; `μ = 5`, `discr = 0`; corank `3`, `μ = 8` | holds | C01, C03, C04 |
 
-- Source locators checked against the text: 15 (BGM: Theorem 2.1(a) p. 4, proof pp. 4–6, Lemma 2.2 pp. 6–7, Remark 2.3(a), Corollary 2.4, Theorem 2.5; Greuel: Definitions 1.1–1.2, p. 6, p. 13, footnote 7 p. 25, Theorem 1.14, Theorem 2.4 pp. 20–21, Theorem 2.6(1) pp. 22 and 26, Proposition 2.7(1) pp. 22–24). All agree with the README.
-- Library declarations opened at the pins: 17 in Mathlib (all of "From Mathlib", with `Cubic.discr` and `Cubic.discr_eq_prod_three_roots` in `Mathlib/Algebra/CubicDiscriminant.lean`), 6 in Tau Ceti (`MvPowerSeries.pderiv_subst`, `TauCeti.exists_parametric_morse_normal_form`, and the four of C01). No Milnor number, Jacobian ideal of a series, right equivalence or determinacy at either pin.
-- Cross-roadmap citations resolved: none are made; the three roadmaps named in Scope exist on main.
-- Dependency check: `depcheck: 45 roadmaps, 191 edges, 0 problem(s)`; no UPWARD or CYCLE line.
-- Automatic checks: all passed. Elaboration of `Suggested.lean`: 12 `sorry` warnings and nothing else. Elaborated signatures compared with the README: no binder lost, generality equal.
-- One-tactic probe (`simp`, `rfl`, `infer_instance`, `trivial`) on a copy: none of the 12 theorems closes; no padding.
-- Downstream use: BGM determinacy criterion, 4 clauses: `f ≠ 0, f ∈ 𝔪²` → Mathlib `IsLocalRing.maximalIdeal`; order → `MvPowerSeries.order`; `𝔪^(k+2) ⊆ 𝔪²J(f)` → `jacobianIdeal`; conclusion → `IsDetermined`, `IsRightEquiv`.
-- Downstream use: splitting lemma with uniqueness, 5 clauses: `char ≠ 2` → `ringChar`; rank → `hessian`; free of `S` → `IsFreeOf`; equivalence → `IsRightEquiv`; "in the remaining variables" → 3.3's automorphism fixing `S` (identification: C05). Normal forms with `μ ≤ 4`, 4 clauses: corank → `corank`; `μ` → `milnorNumber`; cubic and discriminant → `cubicForm`, `Cubic.discr`; transport from `Fin 2` → C05.
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| 1.2 | FormalLagrangeInversion 3.1 | yes, on main: "3.1 The Jacobian at the origin" | yes: `jacobianAtZero`, `jacobianAtZero_X`, `jacobianAtZero_subst` (finite variables, `h` with zero constant terms) | written without `§` (R02) |
+| 1.2 | FormalLagrangeInversion 3.2 | yes, on main: "3.2 The inverse function theorem" | yes: `existsUnique_subst_inverse_iff` over a commutative ring, used with `R = K` from right to left | written without `§` (R02) |
 
-Overlap check: read FormalLagrangeInversion, HadamardProductsAndDFiniteSeries (the two closest open roadmaps; no roadmap on main is listed as close), and on main KhovanovHomology §7.5, AlgebraicTopologyPartII and LefschetzPencilsAndVanishingCycles where the same words occur; the formal inverse function theorem and the linear-part matrix are shared with FormalLagrangeInversion, owner FormalLagrangeInversion 3.1–3.2 (R01); nothing else shared (the Milnor numbers of AlgebraicTopologyPartII are those of complex polynomials, the determinacy of KhovanovHomology is smooth).
+- Source locators checked against the text: 13 (BGM Theorem 2.1(a) with proof, Lemma 2.2, Remark 2.3, Corollary 2.4, Theorem 2.5(a); Greuel Definitions 1.1–1.2, p. 6, p. 13, Theorem 1.14, Theorem 2.4 with proof, Theorem 2.6(1) with p. 26, Proposition 2.7(1) with proof, footnote 7); all support the statements; BGM and Greuel's Theorem 1.10 assume more on `K` than 2.1, whose route is field-independent.
+- Library declarations opened at the pins: 18 in Mathlib and 8 in Tau Ceti, all present with the hypotheses the supplier contracts give (`Cubic.discr` formula read at `Mathlib/Algebra/CubicDiscriminant.lean`). No pinned declaration states 1.1–1.6 in several variables.
+- Cross-roadmap citations resolved: 2 (table above); the copied `jacobianAtZero` agrees with the supplier's definition character for character and has a different fully qualified name.
+- Dependency check: `depcheck: 156 roadmaps, 808 edges, 0 problem(s)`. Supplier-gap check: nothing reported.
+- Elaboration of `Suggested.lean`: 16 `sorry` warnings, nothing else. `#check @name` on all 16 theorems: each elaborated type equals its README statement and keeps `[Fintype σ]`. One-tactic probe (`rfl`, `simp`, `infer_instance`, `constructor <;> simp`): closes none of the 16.
+- Downstream use: determinacy criterion 2.1, 7 clauses: field and series → Mathlib `MvPowerSeries`; `𝔪` → `IsLocalRing.maximalIdeal`; order → `MvPowerSeries.order`; `J(f)` → `jacobianIdeal`; right equivalence → `IsRightEquiv`; determinacy → `IsDetermined`; exponent `2k+2−o` → natural subtraction, safe since `o ≤ k+1`.
+- Downstream use: splitting lemma 3.2 and 3.3, 6 clauses: `char K ≠ 2` → `ringChar`; rank → `hessian`, `Matrix.rank`; residual free of `S` → `IsFreeOf`, 1.6; `g ∈ 𝔪³` → ideal power; equivalence in fewer variables → 1.6; automorphisms → 1.1, 1.2. Normal forms 4.2 and 4.3, 5 clauses: `CharZero`; `corank`; `milnorNumber`; `cubicForm`, `Cubic.discr`; real case → 3.5 (C03).
+- Filed text: none found.
 
-Source independence: 15 locators and 6 further passages (the definition of determinacy, the routes of 2.1, 3.3 and 4.1, the docstring of `exists_inducing_of_span`, the Summary's splitting lemma) compared with 2 sources, none shared beyond formula-forced runs of about six words; the routes of 3.3 and 4.1 keep the notation and step order of Greuel's proofs in the roadmap's own sentences; largest share Greuel, 9 of 15 locators; contents compared with Greuel: independent (its §1 covers Layers 1–2 among much else, its §2 has unfoldings before the splitting lemma, the normal forms of Layers 3–4 are not a section of it).
+Overlap check: read FormalLagrangeInversion, FormalLaurentPuiseux, BellPolynomialsAndRiordanArrays (main) and HadamardProductsAndDFiniteSeries; FormalLagrangeInversion owns the Jacobian at the origin and the formal inverse and implicit function theorems, cited here; FormalLaurentPuiseux and pinned Tau Ceti own the one-variable automorphisms, cited here; nothing else shared. The files of LambertWFunction were not available and it was not read.
 
-Research link: Layer 2 is the determinacy bound of Boubakri, Greuel and Markwig (2012); Layers 3–4 are the splitting lemma and unfolding theorem as in Greuel (2026, after Greuel and Pfister 2025), prerequisites of the classification of right simple singularities in positive characteristic (Greuel §4). Rests on the two sources read.
+Source independence: 13 passages compared with 2 sources, none shared beyond formulas and notation (the route of 4.1 keeps Greuel's symbols `h_ν`, `b_{jν}`); largest share Greuel, 9 of 15 locators; contents compared with Greuel: independent (its §2 has unfoldings before the splitting lemma and no section on automorphisms or determinacy apart from §1; Layers 1 and 4 have no counterpart).
+
+Research link: Layer 2 is the determinacy bound of Boubakri, Greuel and Markwig (2012); Layers 3 and 4 are the splitting lemma and complete unfoldings of Greuel's 2026 survey, which uses them for the classification of simple singularities in positive characteristic. Rests on the two sources read.
+
+Scope: mainstream mathematics — 2.1 is in Boubakri–Greuel–Markwig, Rev. Mat. Complut. 25 (2012), 61–85 (journal reference and DOI read on the arXiv listing). 3.2, 3.3 and 4.1 are cited from Greuel's 2026 arXiv preprint, which counts together with that article; its refereed antecedents were read from its bibliography only.
+
+## Filed text
+
+Filed text: none found.
 
 ## Not verifiable
 
-- The PaperLib declarations and file names listed in Scope (google-deepmind/formal-papers at `91adefe`): the repository was not opened; no statement here depends on them.
-- The claim in 1.2 that Tau Ceti main has `TauCeti/RingTheory/MvPowerSeries/ImplicitFunction.lean`: the pinned Tau Ceti has no such file, and a later state was not read.
-- The existence proof of the splitting lemma in Greuel and Pfister (cited by Greuel, p. 26): not read; the README gives its own proof and does not rely on it.
-- LeanSearch near-matches: the service did not answer; the pins were searched by object instead.
+- The section check could not be run in this checkout (it has no copy of the script); the three unresolved citations of R01 were confirmed by reading lines 423, 457 and 565.
+- PaperLib (google-deepmind/formal-papers): the repository was not opened, so the Scope section's description of it and the comparison of `Suggested.lean` with it were not checked.
+- LambertWFunction: its files were not available; ownership against it was not checked.
+- The published version of BGM was not read; locators were checked in arXiv v3, which the README cites.
 
 ## Source issues
 
-- **Misprint** in Greuel at Corollary 2.8(1), printed page 23: the source says the residual part is unique up to right equivalence in the ring of the variables from index `2l+1` on; it should be from index `k+1` on, as `l` belongs to the characteristic-2 case; affects nothing.
+- **Misprint** in Greuel at Corollary 2.8(1), p. 23: the source says the residual part for `char ≠ 2` is unique up to right equivalence in the ring of the variables from index `2l+1` on; it should be from index `k+1` on, with `k` the rank; affects nothing.
 
 ## For the human reviewers
 
-- Scope: the source with most locators, Greuel, arXiv:2602.02042v2 (February 2026), is a survey preprint; the other source (Boubakri, Greuel, Markwig, Rev. Mat. Complut. 2012) is refereed. Whether the subject is in scope is yours to decide.
-- Licence: the README credits PaperLib (google-deepmind/formal-papers, Apache-2.0) with a formalised formal inverse function theorem; that repository was not opened, so `Suggested.lean` was not compared with it. The names the README lists differ from this file's.
-- Wording: the routes of 3.3 and 4.1 follow Greuel's proofs (Proposition 2.7, Theorem 2.4) step by step with his notation, in different sentences; judged an idea, not an expression, and marked "Route (Greuel)".
+- Scope: the locators of 3.2, 3.3 and 4.1 are into Greuel, arXiv:2602.02042v2, a 2026 preprint; its bibliography lists a refereed article for the splitting lemma (Greuel–Pfister, J. Algebra 689), which the README does not cite and I did not open.
+- Scope: 3.4, 3.5, 4.2 and 4.3 (two headline theorems) cite no source and are marked "(Proved here.)" (README lines 399–458, 514–565); they are classical statements, the proofs are the roadmap's own. No cited author matches the pull request's author.
+- Licence: the README credits PaperLib of google-deepmind/formal-papers (Apache-2.0) as prior work and says no route cites it; `jacobianIdeal` and `milnorNumber` share their short names with it. I did not open that repository to compare declarations.
