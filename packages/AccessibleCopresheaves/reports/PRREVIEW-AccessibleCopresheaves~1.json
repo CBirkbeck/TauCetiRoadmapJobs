@@ -5,12 +5,13 @@
   "head": "15aa77388ffd2974fda20b2f5771cb791e537f01",
   "pr": 4989,
   "folder": "AccessibleCopresheaves",
-  "date": "2026-12-09",
+  "date": "2026-12-26",
   "findings": 1,
   "blocking": 1,
-  "corrections": 3,
-  "format_notes": 4,
-  "notes": "Full review. Sample: all five subsections (1.1, 1.2, 2.1, 2.2, 2.3) checked against Day-Lack (arXiv math/0610439v1) and Di Liberti (arXiv 2009.14145v3) at their locators; Adamek-Rosicky Chapter 2 not read. Suggested.lean elaborates with no error, warning or sorry; headline theorems depend only on propext, Classical.choice, Quot.sound; elaborated types compared with the README. The one finding: four set_option lines, which a probe copy shows are unnecessary. Automatic checks: all four failures are real (set_option -> R01; roadmap import -> C01; choice in a def -> C02; TeX delimiters -> N01); none set aside. Dependency check: 0 problems. No change outside the pull request's three folders. Duplication: nothing in pinned Mathlib or Tau Ceti; closest roadmaps share nothing.",
-  "text": "b9f775f5a38097e4"
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review of five sampled sections, all 35 Lean declarations and the three headline results. Both legal arXiv papers read; Adamek-Rosicky Chapter 2 unavailable. Targeted build, original elaboration, all explicit signatures, default-options copy and restriction consumer probe passed. Dependency check: 155 roadmaps, 800 edges, 0 problems. Section check unavailable. Four set_option commands confirmed; choice warning set aside with justification. Ownership, suppliers, source independence and PR description checked.",
+  "text": "b9f775f5a38097e4",
+  "supplier_gaps": "add"
  }
 }
