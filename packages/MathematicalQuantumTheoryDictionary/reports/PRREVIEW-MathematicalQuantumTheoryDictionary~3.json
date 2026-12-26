@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MathematicalQuantumTheoryDictionary~3",
+  "head": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+  "pr": 8629,
+  "folder": "MathematicalQuantumTheoryDictionary",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 43 changed lines since f80640e. Previous remarks: C01-C06 repaired, N01 (deprecated fourierCoeff) not repaired and kept. The new sentence of 4.5 on the agreement of the Pimsner-Popa and Kosaki indices and the new paragraph of 4.9 were checked against Baillet-Denizeau-Havet (Theoreme 3.5, Remarque 3.8, Propositions 3.22, 3.28) and on computed instances; the changed sentences of the Summary, 6.3, 7.1 and the scope section against Gui, Bauerschmidt-Crawford-Helmuth, Nicola-Riccardi-Tilli and Lieb-Solovej; 3 supplier citations of the changed sections resolved, including the changed Subfactors 2.7. Title and description read against the head: one small correction (the description says nothing but 7.4 changes in WienerChaosAndMalliavinCalculus, while an old scope sentence, five supplier-list entries and a Lean comment change there, and a fingerprint record is added); the failed automatic check on changes outside the folder is that point. Dependency check 0 problems, section check 0 findings, no supplier gap; Suggested.lean elaborates with five sorry warnings only. Filed text: no departure. Scope: mainstream mathematics.",
+  "text": "eac6ca22f26060e2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+   "head": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
