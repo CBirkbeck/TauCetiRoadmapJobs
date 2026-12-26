@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PreparationAtComplexPlacesPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 25 'Comparing translations at the complex places' (from p. 545): Definition 25.1 'Controlled transfer' and Definition 25.3 'Coarse and formal tests' (p. 546); Definition 25.4 'Degree offset' and Theorem 25.5 'Measurement and preparation' (p. 547); §25.2 (p. 548) with (25.5) (p. 549); §25.3 (p. 550) with (25.8) (p. 552); §25.5 and Definition 25.12 'Bin reading' (p. 558); §25.6 (p. 559)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T23:42:11Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 546, 552, 558). M2 of the filing; comparisons only. The filing's 'l.' numbers are lines of the TeX source and are not locators."
+cited_for = ["1", "2", "3", "4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: ShaFiniteness/Arch/{Params, Frame, Bend, Match, TestOp, Snap, Pattern, Bin, Schedule, Lens, Flow}.lean and ShaAV/SF/Arch/{Params, Frame, Bend, Match, TestOp, Snap, Pattern, Bin, Schedule, Lens, Flow}.lean; RankCircuits/Glaze/Ruler.lean; RankCircuits/EC/Extend.lean; located, not restated: ShaFiniteness/{ActData, Jets/ArchKit, Gauge/Tilt, Flags/Balanced, Op/Inverse}.lean, ShaAV/SF/Jets/ArchKit.lean, RankCircuits/MW/StdFinite.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Arch/Frame.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Arch/Frame.lean"
+fetched_at = "2026-12-25T23:42:17Z"
+sha256 = "297219f57ad6b9185fae3fe7ddc0f0210c1ea13b3291734d0822ca5cee451e8b"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaFiniteness/Arch/Frame.lean; the other files named were read at the same commit. Read as text; cited by file and declaration name."
+cited_for = ["1", "2", "3", "4"]
