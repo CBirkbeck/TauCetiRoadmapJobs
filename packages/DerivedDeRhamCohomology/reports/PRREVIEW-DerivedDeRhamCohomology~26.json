@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~26",
+  "head": "73c8dcc53500f3a6100516879e452392570d6e0e",
+  "pr": 9170,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 91 changed lines since f4e66f8. Checked: the new section 0.27 (clauses (a)-(c), route, Checks) recomputed on k(t), k(s,t) and degenerate cases; its three Lean statements elaborated and compared with the README by #check; one-tactic probes close none; a Lean probe of the consumer's power-series instance (C01); the added consumer entry against ResolutionInPositiveCharacteristicPartIII and DefectOfValuedFields at this head (C02); cited Mathlib and Tau Ceti declarations opened at the pins; duplication searched in the pins and open roadmaps (C03); dependency check 0 problems, section check 0 findings; all automatic checks passed. Seeded sample: no sampled target lies in changed or affected text. Previous review of the same head had no finding. One correction concerns untouched text (0.23, C04).",
+  "text": "e1ebb7c59a5e5060",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "73c8dcc53500f3a6100516879e452392570d6e0e",
+   "head": "b3595c410ebd6784f51f3ddd518c7860cb47621a",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "DerivedDeRhamCohomology"
+   ],
+   "corrections": true,
+   "onto": "9d9565749b866fa93544141ac76b89269ac56222"
+  }
+ }
+}
