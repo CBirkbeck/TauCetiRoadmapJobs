@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RenyiDivergenceAndPrivacy~3",
+  "head": "8d744520377448f1119134f095f43aea8f5a6c46",
+  "pr": 9237,
+  "folder": "RenyiDivergenceAndPrivacy",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "review of the change against main: 441 changed lines since ef0d3d9. Checked: every statement the change adds or widens (orders 0 and 1, normalization, scaling) recomputed on 3000 random finite instances at 14 orders with no violation, and every changed numerical Check recomputed; 12 locators read in arXiv:1206.2459v2 and 6 in arXiv:1702.07476v3, all agree; 7 Mathlib and Tau Ceti declarations opened at the pins; the README at the merge base compared with the head (no layer, section or item removed); the 19 fingerprint kinds read (11 editorial, 8 strengthened, all right); dependency check 0 problems, section check 0 findings, all automatic checks passed; Suggested.lean elaborates with 15 sorry warnings only; one-tactic probe closes renyiDiv_one and renyiDiv_zero (small correction C01) and no other. Six small corrections (two on untouched text), one format note, one licence question for the human reviewers.",
+  "text": "09ddad9b3d1d2fc7",
+  "supplier_gaps": "add"
+ }
+}
