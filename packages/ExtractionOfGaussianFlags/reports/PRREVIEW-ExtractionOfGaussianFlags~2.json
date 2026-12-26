@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExtractionOfGaussianFlags~2",
+  "head": "3e066a805ae586ebfc7ca1c83fcf6dd44f6edbe7",
+  "pr": 9330,
+  "folder": "ExtractionOfGaussianFlags",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change in the folder). Sample: all 14 sections (1.1, 1.2, 2.3-2.9, 3.10-3.14) compared clause by clause with the 35 files of OAI26lib named in their Locator lines at commit 25d68c0; OAI26TSF and OAI26BSD locators read on their printed pages. Adversarial table with computed values for every section, the two headlines and the six Lean theorems. Suppliers resolved: SamplingFromExpandingNets 1.1, 1.6 and GlobalAndLocalRegisters 4.11 at their open heads, StandardDistributions 1.13 and StochasticOrders 4.6 in this branch, the HyperfiniteLengthCategories family in its accepted board designs only (not in the repository: small correction C01 and a question for the human reviewers). Automatic checks: all passed; dependency check 0 problems, section check 0 findings, targeted elaboration with sorry as the only warning, one-tactic probe closes none of the six theorems. Filed text: 14 sections compared, no departure. The previous review's C01, C02 and N01 are unrepaired and repeated.",
+  "text": "4dc0e1247b169ce3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3e066a805ae586ebfc7ca1c83fcf6dd44f6edbe7",
+   "head": "33b19a51f66e12578f1fd2d24a1a192e2db89567",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ExtractionOfGaussianFlags"
+   ],
+   "corrections": true
+  }
+ }
+}
