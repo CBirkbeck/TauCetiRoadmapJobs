@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-SmoothActivationsAndResidualLayers~1",
+  "head": "500595c7ab7d1c5f715b8e72a24e486d726fac05",
+  "pr": 8095,
+  "folder": "SmoothActivationsAndResidualLayers",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only: the README's Summary, sections 2.1, 3.3, 4.1, the prior-formalization paragraph and the references were read; the venue of Behrmann et al. was read from the arXiv record; the automatic checks all passed and no further step was made.",
+  "text": "807ef286d8b916e2",
+  "supplier_gaps": "add"
+ }
+}
