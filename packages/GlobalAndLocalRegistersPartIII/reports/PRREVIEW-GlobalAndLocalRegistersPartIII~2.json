@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalAndLocalRegistersPartIII~2",
+  "head": "34199d29a9600570c92c5024143114a12831854b",
+  "pr": 9274,
+  "folder": "GlobalAndLocalRegistersPartIII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full review at an unchanged head. Previous R01 deferred as D01 (stands: the three HyperfiniteLengthCategories roadmaps still have no pull request); previous C01 and C02 repaired in the description. Seeded sample 1.1-4.15 and 4.16 recomputed from the supplier sections at their open heads; 9 OAI26TSF locators read at printed pp. 277-284; 18 OAI26lib file locators with 243 declaration names found at commit 25d68c0, 19 files without sorry, axiom or native_decide. Adversarial table with computed values for every sampled section and the four headlines. 110 supplier citations tabulated (16 sections at open heads, 14 in the board designs). Automatic checks all passed; dependency check 0 problems; section check 0 findings. Suggested.lean elaborates with no output and declares nothing. Filed text: 19 sections, no departures. Scope: in scope by maintainers' decision 1.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The citations of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartV on the *Needs:* lines and in the Dependencies paragraphs have no section sign, so t",
+    "where": "pull requests adding HyperfiniteLengthCategories and its Parts II and V to the repository",
+    "raised": "PRREVIEW-GlobalAndLocalRegistersPartIII~1"
+   }
+  ],
+  "text": "fd18f45a8b63a7ea",
+  "supplier_gaps": "add"
+ }
+}
