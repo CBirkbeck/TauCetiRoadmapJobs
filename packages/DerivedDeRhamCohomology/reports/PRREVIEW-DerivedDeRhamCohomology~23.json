@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~23",
+  "head": "73c8dcc53500f3a6100516879e452392570d6e0e",
+  "pr": 9170,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 91 changed lines since f4e66f8; checked the supplier addition §0.27 (Jacobian criterion and chain rule, unique lifts along a finite p-basis into I-adically complete algebras, p-bases as separating transcendence bases over a perfect field), its three Lean statements and the added downstream-consumers entry: all clauses, the three Checks and the route computed on k(t), k(s,t) and degenerate cases (N = 0, I = 0, I = ⊤, B = 0); no statement of them in pinned Mathlib or Tau Ceti or another roadmap; consumer entry resolved against ResolutionInPositiveCharacteristicPartIII at this head; the §0.27 additions of four other open pull requests read (no clash); seeded sample falls outside the changed text; automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; one-tactic probes close none of the new theorems; Lean probe of the consumer's Hasse–Schmidt instance needs a hand-made CharP instance (C01); four small corrections, one on untouched §0.23 now realised in Tau Ceti.",
+  "text": "db71b45326609aff",
+  "supplier_gaps": "add"
+ }
+}
