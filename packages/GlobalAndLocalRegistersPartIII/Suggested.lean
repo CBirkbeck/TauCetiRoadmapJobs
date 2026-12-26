@@ -29,8 +29,9 @@ bounds and subadditivity:
   contexts, tables, stitching and the law `LocalCore` (SimultaneousFeasibilityOfPrices §§1.1, 1.21
   and 1.3).
 * invariance of prices under shifts (README 4.15(b), with the moderate form 4.15(d)): for a good
-  test `t` on a bed `x` and a moderate `d`, `price(late(t, d)) = price(t)`; and `t ≤ u` shifted by
-  a moderate `d ≥ 0` gives `price(t) ≤ price(u) + res(d)·rate(x)`. It lacks beds (README 3.11),
+  test `t` on a bed `x` and a moderate `d`, `price(late(t, d)) = price(t)`; and, for good tests `t`
+  and `u` on `x`, `t ≤ u` shifted by a moderate `d ≥ 0` gives
+  `price(t) ≤ price(u) + res(d)·rate(x)`. It lacks beds (README 3.11),
   internal variables whose starts carry an additive test (README 3.9, on the tests of
   PressureLawsAndTaggedPackets §1.6 and the additive tests of PressureLawsAndTaggedPacketsPartIV
   §1.1), together with everything the first item lacks.
