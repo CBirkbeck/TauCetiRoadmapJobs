@@ -767,16 +767,20 @@
      "id": "4.22",
      "kind": "theorem",
      "name": "curtain_bound",
-     "statement": "(a) Fits(k, v, x) ⇒ Fits(k, v + house(d) + 2·surcharge, d·x). (b) Room(A, d, u, v, q); curtain(q, g) = q + 2·surcharge + log(#J+1) + g + 10 ≥ q + g + 10; Room and bound ⇒ Fits(k, curtain − g − 4, form(A,d,σ)(p)). (c) Blurring: A = m·B, B integral; 0 and n·A (m | n) blurred; act(A)x ∈ m·O_K^L; coordinates of columns(A,1,σ)(x) divisible by m (T1).",
-     "hypotheses": [],
+     "statement": "(a) Fits(k, v, x) ⇒ Fits(k, v + house(d) + 2·surcharge, d·x). (b) Room(A, d, u, v, q); curtain(q, g) = q + 2·surcharge + log(#J+1) + g + 10 ≥ q + g + 10; Room and bound ⇒ Fits(k, curtain − g − 4, form(A,d,σ)(p)). (c) Blurring: A = m·B, B integral; 0 and n·A (m | n) blurred; act(A)x ∈ m·O_K^L; coordinates of columns(A,1,σ)(x) divisible by m. (d) General form: for every number field K with a kit and finite L (possibly empty) and J, bound is monotone, form(0,1,σ)(x,y) = y, and (a)–(b) hold for every σ ∈ Gal(K/ℚ); 0 and n·A (m | n) are blurred over every field, act(A)x ∈ m·O_K^L for A blurred by m over every field with L finite, and the coordinate law over every number field; the monotonicity in 4.20(a), 4.21(b) and (a)–(c) are the case K Galois, L nonempty (T1).",
+     "hypotheses": [
+      "(a)–(c): the Layer 4 setting (K Galois, L finite nonempty)",
+      "(d): K any number field with a kit, L and J finite, L possibly empty; the first three blurring laws over any field"
+     ],
      "locator": {
       "source": "OAI26lib",
-      "where": "AM/Supply/Tempo.lean (fits_scalar, Room, curtain, curtain_ge, Room.size); AM/Supply/MuteSign.lean (Blurred, blurred_zero, blurred_multiple, Blurred.act, blurred_coord)"
+      "where": "AM/Supply/Tempo.lean (fits_scalar, Room, curtain, curtain_ge, Room.size); AM/Supply/MuteSign.lean (Blurred, blurred_zero, blurred_multiple, Blurred.act, blurred_coord); AM/Supply/Ensemble.lean (bound, fits_mono, bound_mono) and AM/Supply/Steps.lean (coherent_zero, form_zero) for the generality of (d)"
      },
      "prerequisites": [
       "target:3.16",
       "target:4.20",
       "roadmap:RestrictionSpacesOfStations §1.1",
+      "roadmap:RestrictionSpacesOfStations §1.4",
       "roadmap:RestrictionSpacesOfStationsPartII §1.3"
      ],
      "api": [
@@ -796,6 +800,11 @@
        "name": "blurring over ℤ",
        "kind": "computation",
        "statement": "act((2))·3 = 6 ∈ 2ℤ; act((1))·3 = 3"
+      },
+      {
+       "name": "non-Galois field",
+       "kind": "non-example",
+       "statement": "K = ℚ(∛2), Gal trivial, [K:ℚ] = 3: A = (1/2), d = 2, (x;y) = (2;1) has form 0; A = (2) blurs 3 to 6 = 2·3, A = (1) gives 3 ∉ 2·O_K; 4.24's coordinates number 3·#I·#L, not #I·C·D = 9·#I·#L"
       }
      ]
     },
