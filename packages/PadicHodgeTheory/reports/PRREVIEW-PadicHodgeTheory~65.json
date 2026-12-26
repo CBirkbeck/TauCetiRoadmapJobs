@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~65",
+  "head": "cf6e8432e3197c962777d290a33214d4c20f8119",
+  "pr": 7831,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 3f88161. Checked the new Needs line of section 4.4: 14 supplier sections in 5 roadmaps on main and 6 internal ids resolved, NoncommutativeAndEquivariantIwasawa 0.13a item 1 read against the zero-Sen route; previous review's two corrections on the line repaired; editorial kind confirmed; dependency check and section check re-run clean; Suggested.lean elaborates with sorry the only warning; seeded sample does not fall in the changed passages; all automatic checks passed.",
+  "text": "1ba5cd89fcc73bb0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cf6e8432e3197c962777d290a33214d4c20f8119",
+   "head": "be11d2684fd4ee4251b69e480ffdbe090e24e58f",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "PadicHodgeTheory"
+   ],
+   "corrections": true
+  }
+ }
+}
