@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProfiniteCohomologyPartII~17",
+  "head": "3bb30fc904a7a74157f325b424abd1962a169cc1",
+  "pr": 9165,
+  "folder": "ProfiniteCohomologyPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 27 changed lines since 8afd7be. Checked the one added section, 1.7 (supplier addition at the end of Layer 1): its three claims, two specialisations and three Checks recomputed over 43 (R,S,n,d) cases and by hand; placement and numbering; the Tau Ceti declarations it cites opened at the pin; duplication against main and open heads; the consumer's citations in ResolutionInPositiveCharacteristicPartVI; the pull request's text. Folder unchanged since the previous review; its small correction (consumers list) is carried. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning. No sampled target lies in the changed text.",
+  "text": "5f4ef7b4415367a6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3bb30fc904a7a74157f325b424abd1962a169cc1",
+   "head": "87ad75eb6819eadb2673c510bc00eec2c31a69f8",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "ProfiniteCohomologyPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
