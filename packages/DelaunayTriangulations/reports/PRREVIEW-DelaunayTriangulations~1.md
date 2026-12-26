@@ -1,70 +1,95 @@
 # Review of DelaunayTriangulations (pull request #4857 at 897f9cb)
+**Verdict:** needs changes
 
-**Verdict:** accepted
+**Summary.** Changes are needed on one point of generality: existence, uniqueness and the Delaunay lemma are stated only in a Euclidean plane, although the definitions, the lifting criterion and 1.2–1.3 are dimension-free and the source states all three in `E^d`; uniqueness in particular follows from 1.1 and 1.3 in every dimension. Every statement, route, Check and worked example I recomputed is correct, all locators into Shewchuk's notes hold, and `Suggested.lean` elaborates with `sorry` as its only warning. There are three small corrections and two format notes, none blocking, one question for the author, and two points for a human (the licence of the single source, and outside formalisations that were not opened).
 
-**Summary.** Accepted: no finding. Every statement, proof route, Check and worked example was recomputed and holds, the Lean file elaborates with `sorry` as its only warning, and no statement duplicates the pinned libraries or another roadmap. There is one small correction (two list-order facts attributed to the wrong library) and one format note, neither blocking. The source the roadmap cites for all its locators (Shewchuk's lecture notes) could not be read from a place the sources service accepts, so no locator, wording or arrangement was compared with it; that, and the question of scope, are left to the human reviewers.
+## R01 (P2) — Existence (2.5), uniqueness (2.6) and the Delaunay lemma (2.2) are narrowed to the plane, below what the source states and below what Layer 1 already proves
 
-## C01 — The asymmetry and trichotomy of the lexicographic order are Mathlib's, not Lean core's
+A reader who needs a Delaunay triangulation of a finite set in `ℝ³` (the eight vertices of a cube, say) finds the definitions of Layer 0 and the theorems 1.1–1.3 available, but no existence and no uniqueness theorem: 2.2, 2.5 and 2.6 all assume `Module.finrank ℝ E = 2`. The Scope section says why ("this roadmap states them in the plane, where its routes are complete"), which makes the planar case a choice of route, not of mathematics. The source states the three results in `E^d`: existence through the lower faces of the lifted hull (§4.2, p. 61), the Delaunay lemma for facets (Theorem 23) and uniqueness for generic sets (Definition 39, Corollary 26).
 
-In the Mathlib supplier contract (line 732) the README lists "`List.Lex`, `List.Lex.asymm`, `List.Lex.trichotomous` (Lean core)". Only `List.Lex` is core. At the pin, `List.Lex.asymm` and `List.Lex.trichotomous` are instances declared in `Mathlib/Data/List/Lex.lean`, of types `[Std.Asymm r] → Std.Asymm (List.Lex r)` and `[Std.Trichotomous r] → Std.Trichotomous (List.Lex r)`; an implementer who looks for them in core finds only the differently shaped `List.lex_trichotomous` about the Boolean `lex`. Moving the two names next to `List.lt_iff_lex_lt` under `Mathlib/Data/List/Lex.lean`, and saying that they are instances, makes the contract exact. The routes of 3.3 and 3.4 use them correctly.
+For uniqueness the general statement costs nothing new. Let `k` be the dimension of the affine span of `V` and suppose no subset of `V` with `k + 2` points is Delaunay with respect to `V`. A face `τ` with `k + 1` points of a Delaunay triangulation is then strongly Delaunay (a further point of `V` on its empty sphere would give such a subset). For a nonempty `ρ ⊆ τ`, take `L` from the strong form of 1.1 for `τ` and an affine `h` with `h = 0` on `ρ` and `h = −1` on `τ \ ρ` (`τ` is affinely independent); `L + εh` for small `ε > 0` equals `‖·‖²` on `ρ` and is strictly below it on `V \ ρ`, so `ρ` is strongly Delaunay by 1.1. Every face lies in a face with `k + 1` points (the argument of F3, first half, in the affine span), and 1.3 finishes. For `k = 2` this is 2.6, and it replaces the pencil argument for edges.
 
-## N01 — The scope paragraph on the neighbouring roadmap describes its status rather than its content
+The smallest change: state 2.6 in any real inner product space with the hypothesis above, and state existence of a Delaunay triangulation for every finite subset of a finite-dimensional real inner product space, and the Delaunay lemma for facets, as targets with their own routes (the lifting criterion 1.1 is the natural input); the planar statements, the flips and Layer 3 stay as they are, as the cases in which flips and angles are available. The first headline bullets of the Summary and the two `Suggested.lean` statements follow.
 
-"The roadmap proposal UnimodularTriangulationsAndKnudsenMumfordWaterman, not on main" (line 662) will be out of date once that roadmap is merged. Naming it as the roadmap UnimodularTriangulationsAndKnudsenMumfordWaterman, §2.2, says the same and does not age.
+## C01 — The paragraph on UnimodularTriangulationsAndKnudsenMumfordWaterman describes it as a proposal that is not on main; it is on main
+
+In Scope and ownership, "Neighbouring proposal" (line 662) says "The roadmap proposal UnimodularTriangulationsAndKnudsenMumfordWaterman, not on main, plans regular triangulations of a lattice polytope in `Fin d → ℝ`". That roadmap is on main; its lattice triangulations are taken for a lattice `L` in a general space (`IsLatticeTriangulation L K P`: finitely many faces, vertices in `L`, space `P`), and its §2.2 proves that every lattice polytope has a regular lattice triangulation whose vertices are exactly its lattice points. The comparison the paragraph draws stays true (a full triangulation in that sense is a triangulation of the lattice points of `P` in the sense of 0.1, and 2.1 here asks for no lattice and no regularity); only the status and the carrier are out of date. Suggested text: "UnimodularTriangulationsAndKnudsenMumfordWaterman §2.2 gives, for a lattice polytope, a regular triangulation whose vertices are its lattice points; …". The pull request's description has the same sentence ("The open roadmap … plans full regular triangulations") and would be corrected with it.
+
+## C02 — `metadata.toml` lacks `core = true`
+
+The file holds `topic = "math.MG"` alone. The roadmap is Euclidean and discrete geometry, which is core; without the key, workers that choose a roadmap for themselves pass it over. Add the line `core = true` after the topic.
+
+## C03 — `List.Lex.asymm` and `List.Lex.trichotomous` are attributed to Lean core; at the pin they are Mathlib instances
+
+The supplier contracts (line 732) list "`List.Lex`, `List.Lex.asymm`, `List.Lex.trichotomous` (Lean core)". Core has `List.Lex` and the theorems `List.lex_asymm`, `List.lex_trans`, `List.lex_irrefl`; the two names cited are the instances `Std.Asymm (List.Lex r)` and `Std.Trichotomous (List.Lex r)` of `Mathlib/Data/List/Lex.lean`, each under the same class on `r`. An implementer of 3.3 and 3.4 who looks for them in core finds nothing. Move the two names to the Mathlib file already cited beside them for `List.lt_iff_lex_lt`.
+
+## N01 — Two locators
+
+Section 1.1 gives no locator although its identity `‖x‖² − L(x) = ‖x − c‖² − r²` is the one of Shewchuk, Lemma 1, and the statement is the form of his Theorem 2; "(Shewchuk, Lemma 1 and Theorem 2; the affine-function form and the route are proved here)" would do. In the References, "§4.3 (Theorems 23–26)" should read "Theorems 23–25, Corollary 26" (the description has the same slip).
+
+## N02 — Layer 0 sections
+
+Sections 0.1–0.6 say "As in the conventions" and carry no `*Needs:*` line; a reader who lands on 0.4 from a citation finds no statement there. One sentence of definition in each section, and "*Needs:* nothing beyond Mathlib" (0.3 needs 0.1 and 0.2, 0.5 needs 0.4, 0.6 nothing), would make each citable by itself.
+
+## Questions for the author
+
+- The angle vector (0.6) and the lexicographic statements 3.2–3.4 cite no source: Shewchuk's Theorem 7 is the max–min form only. I believe the lexicographic form with the angle vector is in de Berg, Cheong, van Kreveld, Overmars, *Computational Geometry*, 3rd ed., Springer 2008, §9.1–9.2, but I could not open that book. Is there a refereed locator you have read that can stand at 0.6 and 3.3?
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed | Result | Change |
+| statement | instances tried | values computed | result | change |
 |---|---|---|---|---|
-| 0.1 triangulation | `V = ∅`, one point, three collinear points, square with centre | empty complex; `{v}`; chord `(0,0)–(2,0)` meets `{(1,0)}` outside common points; only the fan of 4 | as stated | none |
-| 0.2 Delaunay, strongly Delaunay | `σ = ∅`, `{v}`, cocircular four points, plus centre | radius `−1` gives empty sphere and balls (Lean example elaborated); radius `0`; unit circle; centre at distance `0 < 1` | as stated | none |
-| 0.4 locally Delaunay Check | circles `C_t` through `(0,0),(4,0)` | `(2,3)` inside iff `t > 5/6`; `(2,−3)` iff `t < −5/6`; `(3/10,1/2)` iff `t > −43/50`; `−0.86 < −0.833` | local yes, global no | none |
-| 0.5 flips | faces removed and added in Lean against prose | 3 removed, 3 added, `c ≠ d`, both cards `3` in both | agree | none |
-| 0.6 angle vectors | right triangle; unit square by a diagonal | double sum `π/2 + π/2`, halved `π/2`; `[π/4,π/4,π/4,π/4,π/2,π/2]` | as stated | none |
-| 1.1 lifting criterion | `σ = ∅`; square diagonal; infinite dimension | constant `−1`; `L = x + y` gives `0, 2, 1, 1`; `L(1,0)+L(0,1) = 2` forced; `‖x‖²−L = ‖x−c‖²−(β+‖c‖²)` on span | both directions hold | none |
-| 1.2 common face | empty sets; two triangles of the square | both sides `∅`; hulls meet in triangle `(0,0),(1,0),(1/2,1/2)` ≠ segment | strong hypothesis needed | none |
-| 1.3 forced simplices | `σ = ∅`; four cocircular points; a vertex | never a face; dependent; `{v}` face | side conditions needed | none |
-| 2.1 existence of triangulations | identity `(1−α)p+αx = (1−β)z+βw` | coefficients of `x'`: `(1−β)u = αλ`; `α<1` iff `u<1`; `λ = δ/(1+δ)` | route correct; cone and gluing as in Tau Ceti | none |
-| 2.2 Delaunay lemma | collinear `V`; Check with five points | no triangle, diameter circles; circumcentre `(2,−3/2)`, radius `5/2`, `(2,−1)` at `1/2`; `φ = ∓3/2` | (B), (D) fail together | none |
-| 2.3 flip lemma | new circle through `c, d` | `‖d−O'‖² = λ²r²`; `2⟪d−c,O−c⟫ > ‖d−c‖²` so `0<λ<1`; `‖a−O'‖ ≥ λr` | `{c,d}` locally Delaunay | none |
-| 2.4 termination | `m = 0`; convex pentagon | `0 ≤ C(n,2)`; 5 triangulations, longest Lawson chains `2,1,2,0,1`, max `2 < 10` | as stated | none |
-| 2.5 existence | Check of 2.2 after one flip | circumcentres `(5/4,0)` r `5/4`, `(1/4,2)` r² `65/16`; other points outside | Delaunay | none |
-| 2.6 uniqueness | square; square with centre; `#V < 4`; 4 collinear | 2 Delaunay triangulations, hypothesis fails; three corners contain an opposite pair; vacuous | as stated | none |
-| 3.1 flip raises smallest angle | six inequalities against six new angles; Layer 3 example | each new angle paired; old `arctan(1/2) ≈ 0.464`; new `0.927`, `1.107` | as stated | none |
-| 3.2 angle vector increases | multiset argument with `k`, `j` | position `k+j`: `μ` against a value `> μ`, equal lengths | lex smaller | none |
-| 3.3 maximisers are Delaunay | six cocircular points | 14 triangulations, all Delaunay, exactly 2 with the maximal vector | converse fails | none |
-| 3.4 strict maximiser | unit square; collinear `V` | equal vectors, hypothesis fails; one triangulation, vacuous | as stated | none |
-| Pencil computation | (ii), (iii) | `‖x−c_t‖²−r_t² = ‖x−m‖²−h²−2tσ`; `⟪a−x,b−x⟫ = α²+σ²−h²`; det `2hσ` | correct | none |
-| C01 list-order contract | `#check` at the pin | both names are Mathlib instances in `Mathlib/Data/List/Lex.lean` | file misattributed | C01 |
+| 0.1 `IsTriangulation` (Shewchuk Def. 26) | `V = ∅`; one point; 3 collinear points | empty complex: vertices `∅`, space `conv ∅ = ∅`; collinear: 3 points, 2 segments, long segment meets `{(1,0)}` outside common hull | matches source and Check 2.1 | none |
+| 0.2 `IsDelaunay`, `IsStronglyDelaunay` (Defs. 28, 29) | `σ = ∅`; `σ = {v}`; 4 cocircular points; plus centre | radius 0: ball `∅`; radius −1: closed ball `∅`; `{v}`: closed ball `{v}`; centre at distance 0 < 1 | conventions and Check true | none |
+| 0.4 `IsLocallyDelaunay` (Def. 30) | Check 0.4, `e = {(0,0),(4,0)}` | `φ(2,3) = 5/6`, `φ(2,−3) = −5/6`, `φ(3/10,1/2) = −43/50`; `t = 0` avoids apexes; `−43/50 < −5/6` | locally Delaunay, not Delaunay; `(3/10,1/2)` lies outside the kite (`0.5 > 0.45`), so `T` triangulates `V` | none |
+| 0.5 `IsFlip` (Shewchuk §2.5, p. 32) | reflex quadrilateral; `c`, `a`, `d` collinear | `a` in interior of `conv{b,c,d}` meets face `{a}` outside common hull; `{a,c,d}` dependent | definition forces a strictly convex quadrilateral | none |
+| 0.6 `cornerAngle`, `angleVector` | right triangle; unit square with a diagonal | `(π/2 + π/2)/2 = π/2`; `[π/4,π/4,π/4,π/4,π/2,π/2]` | Check true | none |
+| Pencil computation (i)–(iii) | general `x = m + αu + σn` | `‖x−c_t‖² − r_t² = ‖x−m‖² − h² − 2tσ`; inner product `α²+σ²−h²`; determinant `2hσ` | all three as stated, signs included | none |
+| 1.1 lifting criterion | `σ = ∅`; nonempty `σ`; infinite dimension; square diagonal | `∅`: both sides hold; `‖x‖² − L(x) = ‖x−c‖² − (β+‖c‖²)` on span; `L(1,0)+L(0,1) = 2` forced | true without dimension hypothesis; Check true | none |
+| 1.2 strongly Delaunay ∩ Delaunay (Thm 9) | `σ` or `τ` empty; `σ ∩ τ = ∅`; two triangles of the square | `f ≤ 0` on `σ`, `f > 0` on `τ \ σ`, `f = 0` on `σ ∩ τ`; square: overlap triangle `(0,0),(1,0),(1/2,1/2)` | true in every dimension; strong hypothesis needed | none |
+| 1.3 forced simplices (Thm 10) | 4 cocircular points; `σ = ∅` | centroid weights `1/#σ > 0` force `σ ⊆ τ`; dependent set is no face; `∅` no face | both side conditions needed | none |
+| 2.1 existence of triangulations (§2.1) | `V = ∅`, one point, collinear; algebra of step (b) | `α = u/(λ+(1−λ)u) < 1 ⇔ u < 1`; coefficients of `p`, `x'`, `w` agree with `β = α(1−λ)` | route correct; `IsConeApex`, `cone`, `glue` hypotheses met as cited | none |
+| 2.2 Delaunay lemma (Thm 3) | collinear `V`; Check 2.2 | `φ(2,1) = −3/2`, `φ(2,−1) = 3/2`: no `t`; circumcentre `(2,−3/2)`, radius `5/2`, `(2,−1)` at distance `1/2` | TFAE holds, walk step `t_{i−1} ≤ t_i` checked | R01 (generality) |
+| 2.3 flip lemma (Lemma 4) | `λ` computation | `2⟪d−c,O−c⟫ > ‖d−c‖² > 0`; `‖d−O'‖² = λ²r²`; `‖a−O'‖ ≥ λr` | new edge locally Delaunay; complex conditions hold | none |
+| 2.4 termination (Thm 5) | convex pentagon of the Check, all 5 triangulations enumerated | one Delaunay; longest Lawson sequence 2; `C(5,2) = 10`; `g_T = min(L,M)` on `Q` | bound and Check true | none |
+| 2.5 existence (Cor. 6) | fewer than 3 points; collinear | no edge in two triangles, zero flips, 2.2 applies | true in the plane | R01 |
+| 2.6 uniqueness (Cor. 11) | square; square with centre; collinear `V` | square: 2 Delaunay triangulations, 4-set Delaunay; with centre: no Delaunay 4-set, fan unique | true; holds in every dimension by the route in R01 | R01 |
+| 3.1 flip raises smallest angle (Lemma 8) | Layer 3 example | old min `arctan(1/2) ≈ 0.4636`; new angles `0.9273`, `1.1071` | six comparisons checked with chords `ac, bc, ad, bd` | none |
+| 3.2 angle vector increases | all Lawson flips of the pentagon | every flip strictly increases the sorted vector lexicographically | true; counting argument `k + j` correct | none |
+| 3.3 maximisers are Delaunay (Thm 7) | six cocircular points of the examples | 14 triangulations, 14 Delaunay, 2 with maximal vector | theorem and Check true | none |
+| 3.4 strict maximiser | unit square | equal vectors, hypothesis fails | true; Check true | none |
+| `Suggested.lean`, 15 theorems | one tactic each (`rfl`, `simp`, `simp` with the definitions, `exact?`) on a copy | 15 of 15 not closed | no padding | none |
 
-- Source locators checked against the text: 0 of 15 sampled (see Not verifiable).
-- Library declarations opened at the pins: 17 Mathlib names by `#check` (all resolve; `FiniteDimensional` hypotheses as the contract says) and 9 Tau Ceti names in `TauCeti/Analysis/Convex/SimplicialComplex/{Carrier,Cone,Glue}.lean` (`IsConeApex`, `cone`, `space_cone`, `vertices_cone`, `glue`, `mem_glue_faces`, `space_glue`, `vertices_glue`, `existsUnique_mem_intrinsicInterior`), statements as the README describes; `exists_subdivision` in `Subdivision.lean` gives no control of vertices, as the scope says.
-- Duplication: no `Delaunay` or point-set triangulation declaration in pinned Mathlib or Tau Ceti; no roadmap on main or open states these objects.
-- Cross-roadmap citations resolved: 0 suppliers; the one neighbouring roadmap named exists at its open head with §2.2 as described.
-- Dependency check: `depcheck: 48 roadmaps, 176 edges, 0 problem(s)`; no UPWARD or CYCLE line.
-- Elaboration: `Suggested.lean` elaborates with 15 `sorry` warnings and nothing else; no `set_option`, no sorry'd data. One-tactic probe (`simp`, `rfl`) closed none of the 15 theorems. Elaborated types compared with the README: definitions keep only the instances they use (`IsDelaunay` needs only the norm), no theorem lost a hypothesis.
-- Downstream use: existence of a Delaunay triangulation (2.5), 4 clauses: Euclidean plane → `Module.finrank ℝ E = 2`; finite `V` → `Finset E`; triangulation → 0.1; all faces Delaunay → 0.2, 0.3. Uniqueness (2.6), 5 clauses: the same and genericity → 0.2 on four-point subsets. Angle optimality (3.4), 6 clauses: the same and angle vector → 0.6; lexicographic order → `List.Lex`. All three are stated in `Suggested.lean` and elaborate.
-- Automatic checks: all passed.
+- Source locators checked against the text: 22 (Definitions 26–30, Lemmas 1, 4, 8, Theorems 2, 3, 5, 7, 9, 10, 23–25, Corollaries 6, 11, 26, Definition 39, §2.1, §2.5, Figure 2.8(b)); all hold (Shewchuk2012 lines 973–1355, 2137–2188). Bibliography entries [43] and [73] agree with the README's (lines 4460, 4534).
+- Library declarations opened at the pins: 27 of Mathlib (all exist; two are instances of `Mathlib/Data/List/Lex.lean`, C03), 9 of Tau Ceti in `TauCeti/Analysis/Convex/SimplicialComplex/` (`Carrier.lean`, `Cone.lean`, `Glue.lean`), all with the hypotheses the README states. Neither library has a Delaunay notion or a triangulation of a finite point set.
+- Cross-roadmap citations: none on any `*Needs:*` line. `| section | cites | found | states what is used? | note |` has no row: no section cites another roadmap.
+- Dependency check: `depcheck: 156 roadmaps, 808 edges, 0 problem(s)`. The section check is unavailable in this checkout and was not run.
+- Elaboration: `Suggested.lean` elaborates, 15 `sorry` warnings and nothing else; the 26 elaborated signatures were compared with the README (the definitions `IsDelaunay` and `IsStronglyDelaunay` use only the metric, which is harmless).
+- Overlap check: read CotangentLaplacianOfPlanarTriangulations, CombinatorialConvexPolytopes, UnimodularTriangulationsAndKnudsenMumfordWaterman, DiscreteAndEuclideanGeometryDictionary, TotalCurvatureAndFaryMilnor, LatticePointEnumeration; nothing shared (the first cites this roadmap's §§0.1–0.6, 1.3, 2.2 and owns none of them; the third owns lattice triangulations, a different carrier, C01).
+- Downstream use: existence 2.5, 3 clauses: finite `V` → `Finset E`; Euclidean plane → `finrank` hypothesis; Delaunay triangulation → 0.1–0.3, stated in Lean. Uniqueness 2.6, 4 clauses: plane; two Delaunay triangulations → 0.3; no Delaunay 4-subset → 0.2; equality → Mathlib `Geometry.SimplicialComplex.ext`. Strict angle optimality 3.4, 5 clauses: plane; `D` Delaunay → 0.3; `T ≠ D` triangulation → 0.1; genericity → 0.2; lexicographic order → 0.6 and `List.Lex`. All in `Suggested.lean`. The README declares no consumer; the open roadmap CotangentLaplacianOfPlanarTriangulations uses 0.1–0.6, 1.3 and 2.2 as they stand.
+- Filed text: none found.
 
-Overlap check: read CombinatorialConvexPolytopes, UnimodularTriangulationsAndKnudsenMumfordWaterman, PlanarLinkagesAndPolygonSpaces; nothing shared (the second owns regular lattice triangulations of lattice polytopes on `Fin d → ℝ`, a different statement from 2.1, as the scope says).
+Source independence: 14 passages compared with 1 source, none shared; largest share Shewchuk2012, all 12 locators of the layers; contents compared with Shewchuk2012 chapter 2: independent (Layer 1 draws on §2.3 and §2.7, Layer 2 on §§2.1, 2.4, 2.5, 2.7, Layer 3 on §2.6; no run in the same order).
 
-Source independence: 0 passages compared with 0 sources; largest share Shewchuk's lecture notes, all 11 source locators of the layers and scope; its text and table of contents could not be read, so wording and arrangement were not compared. By the README's own reference list the layers do not follow its sections in order (Layer 1 draws on §2.3 and §2.7, Layer 2 on §2.1, §2.4, §2.5, §2.7, Layer 3 on §2.6).
+Research link: Delaunay's empty-sphere triangulations (Delaunay 1934) and Lawson's flips and max–min angle property (Lawson 1977), as Shewchuk 2012 gives them; the base of Delaunay mesh generation (Cheng–Dey–Shewchuk 2012) and of Rippa's theorem in the open roadmap CotangentLaplacianOfPlanarTriangulations. Rests on the README's sources and that roadmap's README.
 
-Research link: the headline targets are the classical theorems of Delaunay (1934, empty spheres) and Lawson (1977, flips and the max–min angle property), as the README's references give them through Shewchuk (2012); the README declares no consumer. Rests on the README only.
+Scope: mainstream mathematics — Delaunay, Izv. Akad. Nauk SSSR 1934, and Lawson, in Mathematical Software III, Academic Press 1977 (entries read in Shewchuk's bibliography); Cheng–Dey–Shewchuk, Delaunay Mesh Generation, CRC Press 2012, chapter 2 (publisher, year and chapter topics read on an author's page). The pull request's author is none of these authors.
+
+## Filed text
+
+Filed text: none found.
 
 ## Not verifiable
 
-- All locators into Shewchuk, *Lecture Notes on Delaunay Mesh Generation* (§2.1 Definition 26; §§2.2–2.7 Definitions 27–30, Lemmas 1, 4, 8, Theorems 2, 3, 5, 7, 9, 10, Corollaries 6, 11; §4.3 Theorem 23, Corollary 26), covering the fifteen sampled targets: the sources service found no legal copy (it could not confirm the cited address as the author's own page).
-- Lawson (1977) and Delaunay (1934): cited through Shewchuk, not read by the roadmap or by this review.
-- The prior formalizations named in the scope (file and declaration names in google-deepmind/formal-papers, facebookresearch/atlas-lean, Dufourd–Bertot): outside repositories, not opened.
+- The paragraph "Prior formalization" (google-deepmind/formal-papers, facebookresearch/atlas-lean, the Coq development of Dufourd and Bertot): the repositories and the paper were not opened, so what they contain and lack is unchecked.
+- Lawson 1977 and Delaunay 1934 were not read; the README cites them as Shewchuk cites them, and no statement rests on a locator into them.
+- The section check: unavailable in this checkout.
 
 ## Source issues
 
-- none
+- **Gap** in Shewchuk2012 at §2.2, p. 27: the source says uniqueness holds if and only if no four points lie on a common empty circle, proven in §2.7; it should be that §2.7 (Corollary 11) proves only the "if" direction; affects nothing.
 
 ## For the human reviewers
 
-- **Scope.** The only source read by the roadmap is one author's lecture notes (Shewchuk 2012); Lawson 1977 and Delaunay 1934 are cited second-hand. The README says no consumer of its statements is declared (`README.md`, "What the layers are for").
-- **Licence.** The notes are cited at `people.eecs.berkeley.edu/~jrs/…`; the sources service could not classify that address as the author's page.
-- **Not tested.** Shewchuk's notes carry every source locator; neither the text nor its table of contents could be read, so wording and arrangement were not checked against it.
-- **Licence.** The README names prior Lean formalizations (formal-papers, Apache-2.0; atlas-lean) and says its statements are in their own shape; those repositories were not opened to compare.
+- Licence: the one source read is a set of lecture notes on its author's university page, marked "Copyright 1997, 2012 Jonathan Richard Shewchuk"; the address names the author only by the initials `jrs`. No passage of it is reproduced.
+- Licence: the README names outside Lean developments (PaperLib, atlas-lean) with overlapping definitions; they were not opened, so the declarations of `Suggested.lean` were not compared with them.

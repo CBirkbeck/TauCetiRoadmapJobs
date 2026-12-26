@@ -1,16 +1,17 @@
 {
  "review": {
-  "status": "accepted",
+  "status": "needs_changes",
   "reviewer": "independent-review-PRREVIEW-DelaunayTriangulations~1",
   "head": "897f9cbc801d1e21743e9147fdbac120baa05f86",
   "pr": 4857,
   "folder": "DelaunayTriangulations",
-  "date": "2026-12-09",
-  "findings": 0,
-  "blocking": 0,
-  "corrections": 1,
-  "format_notes": 1,
-  "notes": "Full review. Every statement, route, Check and example recomputed by hand or by exact enumeration (pentagon flip chains, six cocircular points); Suggested.lean elaborated (15 sorry warnings only), one-tactic probe closed none of the 15 theorems, 17 Mathlib and 9 Tau Ceti declarations opened at the pins; dependency check clean (0 problems); automatic checks all passed. The 15 sampled Shewchuk locators could not be verified: the sources service found no legal copy of the notes, so wording and arrangement were not compared with the source (flagged to the human reviewers).",
-  "text": "79a247dbfe111b2c"
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Scope passed (mainstream). All 15 sampled targets and 22 locators checked against Shewchuk's notes; every statement, route and Check recomputed (pencil computation, pentagon and six cocircular points enumerated); 27 Mathlib and 9 Tau Ceti declarations opened at the pins; Suggested.lean elaborates with sorry only; one-tactic probe closes none of the 15 theorems; dependency check 0 problems; section check unavailable; automatic checks all passed. One finding: planar narrowing of 2.2, 2.5, 2.6.",
+  "text": "79a247dbfe111b2c",
+  "supplier_gaps": "add"
  }
 }
