@@ -1,0 +1,955 @@
+{
+ "roadmap": "ExtractionOfGaussianFlagsPartVI",
+ "title": "Extraction of Gaussian flags, part VI: from a located cube to a ray certificate; the second half and the extraction theorem",
+ "parent": "ExtractionOfGaussianFlags",
+ "summary": "Last part of the six-part ExtractionOfGaussianFlags family, serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through VerticalFluxReduction. From the fields of an object for a recipient (a located cube, exact prefix sums of integral flags, a vertical carry) it builds a ray certificate: a stock graded by shifted bins and rounded with averaged grid shifts, families of opposed integral rays, a variance band on a probe bank, transport by slicing, random 0/1 maps, writing and carry, and a replacement of the summands by Gaussians with the remaining variance carried in the test. Headlines: the second half (Fields(O, P) gives Output(P), 5.16(c)) and the extraction theorem (5.17); also the rounding estimate averaged over grid shifts over ℝ (2.5(f)).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Index types of moderate logarithmic size; quantized temperatures; the stock of a located cube",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "fits",
+     "statement": "Bank = [N]; Pairing = Bits × Bank (live = ★false, spare = ★true); Reads = internal subsets of Pairing; Cell = [2cap + 2] with the variance instruction last, val(c) = c − cap, entr(x) = min(max(x + cap, 0), 2cap); Page = Bank → Cell; Row = Bits × Page × [N + 1]; Name = Bits × Reads × Row; Tok = Name × Bits; readName, pathName, spread, linear, valid weights; A fits if log max(1, |A|) is pound-moderate. (a) Products of fitting types fit; for hyperfinite A with |A| pound-moderate, A, A → B (B fitting) and the internal subsets of A fit; a fitting A has |A| ≤ Cloud_685000000 and is testable if hyperfinite. (b) entr never gives the variance instruction and val(entr x) = x for |x| ≤ cap; Bits, Reads, Page, Row, Tok fit; Bank is G-small and nonempty.",
+     "hypotheses": [
+      "G a scale with ledgerD ≤ G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Dials.lean (Bank, Pairing, Reads, live, spare, plus, minus, rev, Deep); Play/Page.lean (cap, Cell, variance, val, entr, val_entr, entr_ne, Page, Row, Valid, linear, spread, Name, Tok, readName, pathName, fits_page, fits_row, fits_tok); Play/Fits.lean (pound, Fits, Fits.prod, Fits.arr, Fits.of, Fits.cloud, Fits.test, fits_finset, fits_bit, fits_reads)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [
+      {
+       "name": "Fits.prod",
+       "role": "closure",
+       "statement": "A × B fits when A and B fit"
+      },
+      {
+       "name": "Fits.test",
+       "role": "testability",
+       "statement": "a hyperfinite fitting type has cardinality at most Cloud_685000000 and is testable"
+      }
+     ],
+     "tests": [
+      {
+       "name": "entr clamp",
+       "kind": "computation",
+       "statement": "entr(0) = cap, entr(cap) = entr(cap + 1) = 2cap, entr(−cap − 5) = 0; val(entr x) = x needs |x| ≤ cap; no x reaches the variance instruction 2cap + 1"
+      },
+      {
+       "name": "non-fitting type",
+       "kind": "non-example",
+       "statement": "the internal maps [SlackN_691000000] → Bits form a hyperfinite type of cardinality 2^(Slack_691000000), log-size Slack_691000000·log 2 ≥ Slack_691000000/2, not pound-moderate by (C3), so it does not fit although its cardinality is at most Cloud_691000000 < Cloud_685000000 (Cloud_691000000 = exp(Slack_691000000) is no hypernatural and the cardinality of no type)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "seat_stamp_quant",
+     "statement": "Seat maps e : [J] × I → Bank (injective), seatings (|I| accuracy-moderate, e(j, i) < J|I|), stamps stamp_e(v), bankSpin_e(p) (transfer of Equiv.Perm.viaEmbedding), bucket(x) = min(δ_ℤ², max(−δ_ℤ², ⌊δx⌋)), quant, dequant, fuels, launch(f) = √(log 2/(fJ)), jump(f) = launch(f)/δ, lineVar(f, g, v, j) = f·Σ_(i≥j)(g v_i)². (a) accuracy-moderate I has a seating; (b) stamp_e(quant spin(p, v)) ∘ bankSpin_e(p) = stamp_e(quant v), stamps are additive and vanish beyond J|I| for seatings, J|I| ≤ N; (c) |bucket| ≤ δ_ℤ², bucket(0) = 0, bucket(±1) = ±δ_ℤ, x =ₐ bucket(x)/δ at accuracy for accuracy-moderate x, stamp_e(quant v) and stamp_e(quant v − quant w) valid for all temperatures v, w; (d) J f launch(f)² = log 2 and lineVar(f, jump f, stamp_e(quant v − quant w), 0) = σ(dequant quant v, dequant quant w)².",
+     "hypotheses": [
+      "I hyperfinite",
+      "f a fuel: f > 0, accuracy-moderate, not accuracy-tiny",
+      "for the approximation x =ₐ bucket(x)/δ in (c): x accuracy-moderate (the validity of the stamps in (c) holds for all temperatures)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Seat.lean (Seats, Seating, seat, bankSpin, stamp, stamp_spin, Seating.le, Seating.span, Seating.short); Play/Round.lean (bucket, quant, point, bucket_bound, bucket_close, bucket_zero, bucket_one, bucket_neg, stamp_valid, stamp_change_valid, stamp_change, stamp_zero, stamp_moves); Play/Target.lean (launch, jump, stamp_total, Seating.walk); Play/Band.lean (Fuel); Play/Walk.lean (lineVar)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Equiv.Perm.viaEmbedding",
+      "mathlib:Equiv.Perm.viaEmbedding_apply",
+      "mathlib:Equiv.Perm.viaEmbedding_apply_of_notMem",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:ExtractionOfGaussianFlags §2.6"
+     ],
+     "api": [
+      {
+       "name": "stamp_spin",
+       "role": "equivariance",
+       "statement": "stamp_e(quant spin(p, v)) ∘ bankSpin_e(p) = stamp_e(quant v)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "bucket rounds down",
+       "kind": "computation",
+       "statement": "bucket(1/(2δ)) = 0 and bucket(−1/(2δ)) = −1; bucket(±1) = ±δ_ℤ"
+      },
+      {
+       "name": "direction of bankSpin",
+       "kind": "characterisation",
+       "statement": "I = {1,2,3}, p = (1 2 3), v = 1_{1}: the identity holds at e(j, 1) with value δ_ℤ; composing with bankSpin_e(p⁻¹) reads e(j, 3) with value 0"
+      },
+      {
+       "name": "variance identity, one index",
+       "kind": "compatibility",
+       "statement": "I = {1}, v = 1, w = 0: lineVar = f J launch(f)² = log 2 = σ(1, 0)², as in ExtractionOfGaussianFlags §2.6; the same for the seat map e(j, 1) = N − J + j, which is no seating, so (d) needs no seating"
+      },
+      {
+       "name": "validity without moderation",
+       "kind": "non-example",
+       "statement": "I = {1}, v = 2δ, w = −2δ: buckets δ_ℤ² and −δ_ℤ², stamped difference 2δ_ℤ² ≤ cap, valid; but bucket(2δ)/δ = δ is at distance δ from 2δ, not accuracy-tiny; at x = 1, bucket(1)/δ = 1"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "stock",
+     "statement": "Block = [repeats], Dot = Block × Pairing, ink(r), full = Pairing; four-ray gap gap(X, Y, Z, W) = d²(X,Y) + d²(Y,Z) + d²(Z,W) + d²(W,X) − d²(X,Z) − d²(Y,W); thin at p; smoke. A stock on T over V (dim V > 0) is a legal map pool from internal subsets of Dot to rays of room(T, V) with (perm), (empty), (rectangles), (signal), (growth), (tails); Ξ_z(r) = pool(ink r). (a) for I hyperfinite with |I| accuracy-moderate, a menu m on I of accuracy-moderate log-size compiles to a menu Γ on Dot with Scripts(m, Γ, tracks), hlength(tracks, |I|) locTier-moderate; (b) d²(X + Z, Y + W) + 2(pair(Y, X + Z) − pair(Y, X) − pair(Y, Z)) ≤ gap(X, Y, Z, W), so gap ≥ 0 and thin rays have X + Z ≈ Y + W; (c) a located cube for (ledgerD, locPrice, locTier, LocStep, Γ) on Tape(Dot, R) gives a stock keyed by Γ at rich; (d) a ray Z fixed by every sample permutation and mild at nGoal has pair(Z, Ξ_z(full)) ≤ₐ_ruby 0.",
+     "hypotheses": [
+      "T testable nonempty",
+      "dim V > 0",
+      "for (c): Tape(Dot, R) testable, (V, X) a located cube",
+      "for (a): I hyperfinite with |I| accuracy-moderate, and log(|m| + 1) accuracy-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Launch/Keys.lean (place, echo_sew, tracks, compile, cost); Launch/Stock.lean (repeats, Block, Dot, dot, ink, full, ink_rect, Stock, X, empty, thin, growth, smoke_spark, mild, farm); Launch/Skew.lean (gap, Thin, gap_split, gap_nn, Thin.near, Thin.pair, smoke); Launch/Silent.lean (queue, silent_step, silent)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "roadmap:ExtractionOfGaussianFlags §2.7",
+      "roadmap:ExtractionOfGaussianFlagsPartV §1.4",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.10",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.11",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.17",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.23"
+     ],
+     "api": [
+      {
+       "name": "gap_split",
+       "role": "four-ray inequality",
+       "statement": "the inequality of (b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "bilinear gap",
+       "kind": "compatibility",
+       "statement": "in an inner product space gap(X, Y, Z, W) = |X − Y + Z − W|²; X = 1, Y = Z = W = 0 gives 1 = 1"
+      },
+      {
+       "name": "rectangle of complements",
+       "kind": "computation",
+       "statement": "(a, full, ā, ∅) is a rectangle, so pool(a) + pool(ā) ≈_rich pool(full)"
+      },
+      {
+       "name": "invariant test",
+       "kind": "degenerate",
+       "statement": "Z = 0 gives 0 ≤ 0; Z = const(−1) gives a lower bound on the trace"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Grading by shifted bins; rounding averaged over grid shifts; opposed integral rays and their first statistics",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "grading",
+     "statement": "Bins at G with n = height − 1, k = breadth, a = −depth, h = tread; Rain = Throw × Level × Jog, Samples(T) = T × Rain, piece(w) = part(p, Ξ_z(full)(t), j), tray(z), bounce, loss, cast, trim, mix. (a) share = 1/res(height); smoke(bounce U, b) ≤ smoke(U, b); 0 ≤ loss(U, W) ≤ gap(U, W, X, Y) + loss(U, X) + loss(W, Y); loss(U, W) ≤ (16 res(spark)/ht)(gap(U, Ξ_z(full), W, 0)/4 + err(energy U + energy W + 2)) + 2 smoke(U, spark) + 2 smoke(W, spark). (b) loss(Ξ_z(a), Ξ_z(ā)) ruby-negligible; casts keep d² and energies through ruby; cast(∅) = 0; casts of rectangles thin at pearl; Ξ_z(full) ≈_ruby trim. (c) with ε = share/pearl, dim lo + dim hi ≥ 1 − ε and mix(A) ≤ dim A + ε: tray(z) is packed at peak.",
+     "hypotheses": [
+      "z a stock on T over V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Launch/Rack.lean (height, breadth, tread, depth, skips, Rain, Samples, bins, part, piece, tray, share); Launch/Bounce.lean (bounce, bounce_smoke, loss, loss_nn, loss_edge, loss_price, light_pair, cast, cast_empty, cast_pair, cast_energy, cast_thin, trim, trim_near); Launch/Anchor.lean (mix, mix_error, trim_pair_le, trim_pair_ge, high_mix, low_mix, packed)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.16",
+      "roadmap:ExtractionOfGaussianFlagsPartIV §1.1",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.21",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.22"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "symmetric bins",
+       "kind": "computation",
+       "statement": "b = −depth + (height − 1) tread = depth"
+      },
+      {
+       "name": "share",
+       "kind": "computation",
+       "statement": "averaging over the height levels gives share = 1/res(height)"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "dithered_rounding",
+     "statement": "pole, jog(k) = min(k/skips, 1)/K, offset, stepRay, rock(r, s) = cast(r) + stepRay(s) with the rocking system at pearl; chop, ramp, hard and soft curves, hard_s, soft_s; tune(U, s), horn(r, s), the horn system at peak. (a) cast(full) ≈_pearl pole, cast(r) + cast(r̄) ≈_pearl pole, the rocking system is calibrated with beams (rock(r, s), rock(r̄, rev s)); (b) if Ky = Kx + 1/skips then (chop⌊Kx⌋ − chop ramp(Kx))² ≤ chop⌊Ky⌋ − chop⌊Kx⌋; (c) avg_k d(dress_hard, dress_soft)² ≤ (2 res(rawRad)/res(skips)) dim V, so tune(U, s) ≈_peak (bounce U + stepRay s) bent by soft_s and tune keeps ≈; (d) tune(U, s) has integer scores in [−rawRad, rawRad], the horn system is calibrated with beams (horn(r, s), horn(r̄, rev s)); (e) along p × id the tray follows tune(U, s) to tune(W, s) at peak.",
+     "hypotheses": [
+      "z a stock; for (e): Ξ_z(full)∘p ≈_rich Ξ_z(full), U∘p ≈_rich W"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Launch/Rocking.lean (pole, jog, jog_step, offset, stepRay, launch, launchBay, launch_beam); Launch/Step.lean, namespace Notch (chop, run, range, step, pay), soft, hard, wind, dial, wind_gentle, dial_cell; Launch/Wind.lean (dress, overhead (private), tune, tune_soft, tune_near, horn, hornBay, horn_beam); Launch/Track.lean (corner, follows)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5.f",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.16",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.11",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.12",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.13",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.14",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.21",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.22"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "jog steps",
+       "kind": "computation",
+       "statement": "jog(0) = 0, jog(skips) = 1/K, K jog(k + 1) − K jog(k) = 1/skips"
+      },
+      {
+       "name": "opposite offsets",
+       "kind": "computation",
+       "statement": "offset(plus) + offset(minus) = −center, so the seed pairs are opposed"
+      }
+     ]
+    },
+    {
+     "id": "2.5.f",
+     "kind": "theorem",
+     "name": "rounding_averaged_over_grid_shifts",
+     "statement": "For an integer S ≥ 1, c : ℝ → ℝ nondecreasing and 1-Lipschitz, ramp_S(x) = max(⌊x⌋, ⌊x⌋ + 1 + S(x − ⌊x⌋ − 1)), and every real a: ⌊a⌋ ≤ ramp_S(a) ≤ a, ramp_S(a) ≤ ⌊a + 1/S⌋; (c(ramp_S a) − c(⌊a⌋))² ≤ c(⌊a + 1/S⌋) − c(⌊a⌋); (1/S) Σ_(k<S) (c(⌊a + k/S⌋) − c(ramp_S(a + k/S)))² ≤ (c(⌊a⌋ + 1) − c(⌊a⌋))/S ≤ 1/S, and ≤ 2R/S if |c| ≤ R. 2.5(b) and the bound of 2.5(c) follow.",
+     "hypotheses": [
+      "S ≥ 1 an integer",
+      "c nondecreasing and 1-Lipschitz"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Launch/Step.lean, namespace Notch (run, range, step, pay) and Launch/Wind.lean (overhead, private): the case c = chop, S = skips; the form over ℝ is written here"
+     },
+     "prerequisites": [
+      "mathlib:Int.floor"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "soft rounding values",
+       "kind": "computation",
+       "statement": "ramp_4(1/2) = 0, ramp_4(9/10) = 3/5; S = 2, a = 3/5, c = id: mean ((0 − 1/5)² + 0)/2 = 1/50 ≤ 1/2"
+      },
+      {
+       "name": "S ≥ 1 needed",
+       "kind": "non-example",
+       "statement": "S = 0 gives ramp_0(a) = ⌊a⌋ + 1 > a"
+      },
+      {
+       "name": "Lipschitz needed",
+       "kind": "non-example",
+       "statement": "S = 1, c(x) = 10x, a = 9/10: 81 > 10"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "deck",
+     "statement": "weigh, effect(c, s, x), dial(c, s), side(c, s); a deck on an ensemble: a calibrated system at peak and tok : Tok → rays with (tok(n, s), tok(n, rev s)) waves; base, path, x, a, atom; plays; Box(r); gains, cool = 1/K, dry = 1/K², ν = 1/N; Y, X, Wind, run, M, Vane, line; Spot; even; free; melts. (a) atoms are waves, paths have scores by atoms, M and Vane pair as bank averages of X and Wind, Wind(u, s) = X(u, s) bent by x ↦ sign(s) min(|x|, clip)² + 2clip x; (b) matching scores after permutations give matching rays, so Spot transports paths; (c) line is linear in sign·gain·weight, vanishes at v = 0, is additive and truncates beyond the support.",
+     "hypotheses": [
+      "E an ensemble"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Atom.lean (weigh, sign, effect, dial, side); Play/Deck.lean (Deck, base, path, x, a, atom, Box, Plays, Plays.score); Play/Gain.lean (Gain, cool, dry, pool); Play/Numbers.lean (Y, X, Wind, run, M, Vane, Plays.avg, Plays.V_pair, Plays.M_pair); Play/Act.lean (Spot, Even, Free); Play/Line.lean (line, Plays.line); Play/Linear.lean (Plays.line_eq, Plays.line_zero, Plays.line_add); Play/Melt.lean (marks, Melt)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.11",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.13",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.14",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.16",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.17"
+     ],
+     "api": [
+      {
+       "name": "Plays.line_add",
+       "role": "additivity",
+       "statement": "line(g, v + w, plus, N) ≈_peak line(g, v, plus, N) + line(g, w, plus, N)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "variance atom",
+       "kind": "computation",
+       "statement": "score y with |y| ≤ clip gives Wind score y² + 2clip y; without dry the score is K² larger"
+      },
+      {
+       "name": "negative coefficient",
+       "kind": "characterisation",
+       "statement": "c = entr(−3): side flips to minus, atom pairs like −3 X(u, plus)"
+      },
+      {
+       "name": "zero cell",
+       "kind": "degenerate",
+       "statement": "entr(0) gives the zero atom, so line(g, 0, s, N) ≈ 0"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "first_statistics",
+     "statement": "peel_b, burn; the first statistics (add), (zero), (low), (high), (short), (tail at clip), (tail at warm); Matches, place, perform, Marked with (spin), (rotate), (pos), (neg). (a) the stock has a deck on tray(z) with base horn(r, plus), horn(r̄, minus) and Box(rawRad); (b) cast(r) ≈_nGoal cool·horn(r, plus); (c) such decks have the first statistics; (d) keyed stocks give Marked(k, m, perform k); (e) a playing deck with the first statistics melts and M(b, s) ≈_jGoal 0.",
+     "hypotheses": [
+      "z a stock; for (d): Tape(Dot, R) testable, z keyed at rich by Γ with Scripts(m, Γ, tracks), |I| accuracy-moderate, k a seat map"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/First.lean (peel, burn, warm, wGoal, First); Launch/Pack.lean (seed, fade, horn_near, primed); Launch/Rehearse.lean (perform, marked); Launch/Keys.lean (place); Play/Melt.lean (First.melt, First.mean); Play/Cast.lean (Matches, Marked)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:ExtractionOfGaussianFlagsPartV §1.4",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.11",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.13",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.17",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.22",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.23"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "peel and excess",
+       "kind": "computation",
+       "statement": "peel_b(x)² ≤ max(x − a, 0)² + max(−x − a, 0)² for a ≤ |b|/2; Q_503500002 ≤ clip/2, Q_500000002 ≤ warm/2"
+      },
+      {
+       "name": "(short)",
+       "kind": "computation",
+       "statement": "energy(ν Y(r)) ≤ N⁻² Q_100ⁿ (2N + 1)^(3/2), negligible at jGoal; energy Y(r) itself is not required to be small for every r: at r = ∅ it is nGoal-negligible by (zero), and 0 for the family of the stock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Sampling; a band of positive variance on the probe bank; transport and vertical carry; late families",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "sampling",
+     "statement": "A sampling for act is a legal roll : Lane(I, lanes) → Ω keeping uniform averages with roll(relay(g, x)) = act(g)(roll x); a finite display of act of width w and bits c is Ω ≃ (A → P) × N′, |A| = w, |N′| = 2^b, b ≤ c, act(g) acting coordinatewise. (a) a display with w, c ≤ n gives (Fin n → P × Bool) ≃ Ω × S intertwining; displays pass to function types and products with 2ⁿ-element sets; echo along [n] × I ↪ U is a display of width n and bits |U|. (b) for |R| ≤ rowCap, |I| accuracy-moderate and a seat map k, there is a sampling for every(Col, every(Col, perform(k, ·))), Col of the tilt b = b*.",
+     "hypotheses": [
+      "Ω testable nonempty",
+      "P finite nonempty (finite part)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Output.lean (Sampling); Launch/Spool.lean (Display, display_echo, Display.roll); Launch/Project.lean (rainBits, sample)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "target:2.7",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:ExtractionOfGaussianFlags §2.6",
+      "roadmap:ExtractionOfGaussianFlagsPartV §1.4",
+      "roadmap:ExtractionOfGaussianFlagsPartV §2.5",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.22"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "counting",
+       "kind": "computation",
+       "statement": "|S| = |P|^(n − w) 2^(n − b); n = w = b gives |S| = 1"
+      },
+      {
+       "name": "identity action",
+       "kind": "degenerate",
+       "statement": "roll = id is a sampling for relay"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "variance_band",
+     "statement": "tap(u, s, Z) = pair(Wind(u, s), Z) − res(2clip) pair(X(u, s), Z); pale rays; vr(s) = path(spare, spread, s, N); divisor = ν dry; width; thr(n) = ⌊(1/Q_2000 + 2catchMax n/δ)/divisor⌋; a variance band: i ≤ j with (vr plus, vr minus) a slice at (i, j), width⁻¹ ≼_dGoal 1, and a fuel f = divisor i with divisor j =ₐ f at accuracy. (a) tap is odd in s through peak; energy X(u, plus) ≤ tap(u, plus, 1) + 4 burn(X, clip); tap(u, plus, Z) ≤ res(warm²) tr Z + 4 burn(X, warm) for pale Z. (b) for a playing deck with the first statistics, tr Vane(spare, plus) ≥ res(1/Q_1000), the Vane pairing with pale calibrated Z is ≤ₐ_wGoal res(warm²) tr Z, and the width between the thresholds near 0 and near catchMax exceeds res(1/catchMax). (c) such a deck has a variance band.",
+     "hypotheses": [
+      "d a playing deck with the first statistics (for (b), (c))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Tap.lean (Pale, tap, tap_flip, tap_one, tap_le, Plays.tap_avg); Play/Find.lean (divisor, raw, First.trace, First.upper, First.inspect, First.drop); Play/Band.lean (Fuel, Band, grid, First.band)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.11",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.13",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.14",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.21"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tap on one score",
+       "kind": "computation",
+       "statement": "y² ≤ min(|y|, clip)² + 4 peel_clip(y)², with |peel_clip(y)| = |y| − clip/2 ≥ |y|/2 for |y| > clip (peel_clip(−2clip) = −3clip/2)"
+      },
+      {
+       "name": "band search",
+       "kind": "computation",
+       "statement": "δ_ℤ bins of width ≤ 1/δ² total ≤ 1/δ < 1/catchMax"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "moves",
+     "statement": "Wed decks along a cable; Expense(d, e, L); Mirror; Safe; solid pairs; cloudy Ω. (a) wires give wed decks, wed decks of playing decks play, budgets multiply, for r ∈ ℤˢ with 0 ≤ r and r polish-moderate, a glass at peak sends a deck with Box(r) to a wed deck with Box(r) and budget 1; (b) a slice gives slice(s), wed with budget 1/share; (c) packed trays with 1/res(b*) ≺_peak share have projectors; the projected deck has Expense(slice(s), e, 1), Box(pathRad), plays, Mirror(d, e, g, every(Col, g)); (d) Writes(O) gives a playing deck with Box(pathRad) and the same base; (e) Carries(O, P) gives W with P(W, ok), dim W > 0 and a playing deck safe for ok with Box(maxRad), Expense(d, e, Q_0), Mirror(d, e, g, g).",
+     "hypotheses": [
+      "for the glass clause of (a): a glass at peak and a deck with Box(r), r ∈ ℤˢ, 0 ≤ r, r polish-moderate",
+      "for (d): Writes(O), Stack(O, V)",
+      "for (e): Carries(O, P), (O, V) solid, Ω fits"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Move.lean (Wed, Expense, Mirror, Safe, Wed.plays, Expense.trans); Play/Pay.lean; Play/Dance.lean (slice, slice_wed, slice_expense, dance); Play/Build.lean (ready, write); Play/Screen.lean (tilt, Cloudy, screen, Solid, Solid.project); Play/Tower.lean (carry)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.6",
+      "target:3.9",
+      "roadmap:ExtractionOfGaussianFlags §2.4",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:ExtractionOfGaussianFlags §2.7",
+      "roadmap:ExtractionOfGaussianFlagsPartV §2.5",
+      "roadmap:ExtractionOfGaussianFlagsPartV §2.9",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.16",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.17",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.18",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.19",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.20",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.21",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.22"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radii nest",
+       "kind": "computation",
+       "statement": "effects ≤ atomRad, N atoms ≤ pathRad, two paths ≤ maxRad, by (C1)"
+      },
+      {
+       "name": "identity cable",
+       "kind": "degenerate",
+       "statement": "Expense(d, d, 1) and Mirror(d, d, g, g)"
+      },
+      {
+       "name": "radius of a glass move",
+       "kind": "non-example",
+       "statement": "rawRad and pathRad (indices 507100000, 507300000 < 509000000) are polish-moderate; Q_509100000 is positive but not polish-moderate"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "late",
+     "statement": "Late(d, f): plays, melts, X(u, s) mild at dGoal, burn(X(u, s), clip) ≺_dGoal 1, M(live, s) ≈_jGoal 0, Vane(live, plus) ≈_aim const_f; Shadow; Rest. (a) the spare Vane of the sliced deck is ≈_aim const_f; (b) even playing decks with the first statistics have Vane(live, s) ≈_jGoal Vane(spare, s); (c) Expense(slice(d), e, L) with L accuracy-moderate and e playing gives Late(e, f); (d) evenness passes along shadows, resting shadows give freeness, resting permutations keep vr through peak.",
+     "hypotheses": [
+      "f a fuel"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Late.lean (Late, Band.inside, First.late); Play/Watch.lean (Even.wind, First.vane); Play/Connect.lean (Shadow, Even.send, Even.release, Rest.raw); Play/Accent.lean (Rest)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.7",
+      "target:3.9",
+      "target:3.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fuel needed",
+       "kind": "non-example",
+       "statement": "f = 1/J (accuracy-tiny, no fuel): launch(f) = √(log 2) ≈ 0.832555 is accuracy-moderate but J·launch(f)² = J·log 2 is not; the fuel condition keeps J·launch(f)² = log 2/f accuracy-moderate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Predictions from exchangeability; one replacement step; the Gaussian law",
+   "targets": [
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "predictions",
+     "statement": "(a) for 0 < n ≤ N and legal f : ℕˢ → R some i < n has f(n) − f(0) ≤ res(n)(f(i + 1) − f(i)); (b) n ≤ N, n ≼_accuracy J and res(J)(f(i + 1) − f(i)) aim-negligible for i < n give f(n) =ₐ_aim f(0); (c) f : Bank → R with values ≼_jGoal 1, i ≼_(Q_505000000) 1 and f(i) =ₐ_jGoal f(k) for k ≥ i give f(i) =ₐ_jGoal avg f; (d) Predict(d, i, Z); for a free playing deck, paths and lines bent by tame curves predict at i; (e) Late(d, f), Z predicting at i, i ≼_(Q_505000000) 1, Z mild at jGoal give pair(X((live, i), s), Z) =ₐ_jGoal 0; (f) for pale such Z, sign(s) tap((live, i), s, Z) =ₐ_aim res(f) tr Z.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Span.lean (gain_step, tiny_span, mask_avg, prefix_avg); Play/Predict.lean (Predict, Plays.predict, Predict.first, Predict.second)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:3.9",
+      "target:3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.11",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.13",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.14",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "some increment",
+       "kind": "non-example",
+       "statement": "f = (0, 0, 3), n = 2: holds at i = 1, fails at i = 0; n = 1 equality; n = 0 excluded"
+      },
+      {
+       "name": "prefix weight",
+       "kind": "computation",
+       "statement": "f = 1 before i, 0 after: avg f = res(i/N), jGoal-negligible"
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "replacement_step",
+     "statement": "Walks (f, g, v, n, sd); blur(j) = √(lineVar(f, g, v, j) + δ⁻²); square(y) = min(|y|, clip)²; curves hot(a, s) and slope(a, s) for accuracy-moderate a, s, and lamp(a, s) for s > 0. (a) for a fuel f, s ≥ 1/δ, J t² accuracy-moderate, s² + f t² = r²: |htail(s, x + ty)² − htail(r, x)² − 2ty howe(s, x) − t²(square(y) − f) w(s, x)| ≤ t²(2/δ + 8 peel_clip(y)²); (b) blur identities and mildness of prefixes; (c) for a late free deck, res(J) times the change of the blurred hinge energy across one step is aim-negligible.",
+     "hypotheses": [
+      "f a fuel",
+      "a walk",
+      "late free deck (for (b)–(c))",
+      "for the curves: a, s accuracy-moderate for hot(a, s) and slope(a, s); s > 0 for lamp(a, s)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Local.lean (local_heat); Play/Curves.lean (hot, slope, lamp); Play/Walk.lean (lineVar, Walk, blur, blur_sq, mild); Play/Step.lean (Late.step)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.6",
+      "target:3.11",
+      "target:4.12",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:ExtractionOfGaussianFlags §1.2",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.14",
+      "roadmap:ExtractionOfGaussianFlagsPartV §4.24"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no step",
+       "kind": "degenerate",
+       "statement": "t = 0: 0 ≤ 0"
+      },
+      {
+       "name": "empty walk",
+       "kind": "degenerate",
+       "statement": "v = 0: blur ≡ 1/δ, sd = 0"
+      },
+      {
+       "name": "clipped square",
+       "kind": "computation",
+       "statement": "y = 2clip: left side ≤ t²(1/δ + 7clip²) ≤ t²(2/δ + 18clip²)"
+      },
+      {
+       "name": "curve parameters",
+       "kind": "non-example",
+       "statement": "lamp(0, −1): w(−1, x) = P(ξ ≥ x) is 1/2 at 0 and ≈ 0.158655 at 1, decreasing; s = 0, a > 0 not G-moderate: htail(0, 0 + a) = howe(0, 0 + a) = a, not moderate"
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "gaussian_law",
+     "statement": "cert(d, e, f, v) = 0 for v = 0 and line(jump f, stamp_e(quant v), plus, N) otherwise; shelf(e, s); Accent(d, e, m, act). (a) tail2(line(g, v, b, N), 0, res a) =ₐ htail(sd, a)² at accuracy for a walk; (b) tail2(cert v, cert w, res a) =ₐ htail(σ(v, w), a)² at accuracy for accuracy-moderate v, w, a; (c) indicator certificates ≈_aim launch(f) Y(shelf(e, s), b), invariance under g, and spin covariance; (d) cuts of cert are cuts of tokens bent by a gain, Box(maxRad) gives box certRadius; (e) Accent passes along shadows.",
+     "hypotheses": [
+      "d late for f and free (for (a)–(b))",
+      "e a seating"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/CLT.lean (Late.clt); Play/Field.lean (field, Late.field, Box.field, Safe.field); Play/Accent.lean (shelf, Accent, Late.indicator_field, Late.keeps, Late.rotates); Play/Connect.lean (Accent.send)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.6",
+      "target:3.11",
+      "target:4.12",
+      "target:4.13",
+      "roadmap:ExtractionOfGaussianFlags §1.2",
+      "roadmap:ExtractionOfGaussianFlags §2.6",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.11",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.14",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "diagonal and one coordinate",
+       "kind": "computation",
+       "statement": "w = v: max(a, 0)²; v = 1_{i}, w = 0, a = 0: (log 2)/2 ≈ 0.34657; the zero family fails"
+      },
+      {
+       "name": "indicator certificates",
+       "kind": "computation",
+       "statement": "jump(f) δ_ℤ = launch(f); δ_ℤ ≤ cap"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The certificate and the extraction theorem",
+   "targets": [
+    {
+     "id": "5.15",
+     "kind": "theorem",
+     "name": "output_of_one_family",
+     "statement": "Show(P, m), the body of Output(P) at I and m. If d is a deck on room(Ω, V), dim V > 0, late for f, free, with Box(maxRad) and Safe(d, ok), P(V, ok), e a seating of I, Accent(d, e, m, act) and roll a sampling for act, then Show(P, m) with the certificate flag(v, x) = cert(d, e, f, v)(roll x).",
+     "hypotheses": [
+      "dim V > 0",
+      "P(V, ok)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Output.lean (Show, Deck.output)"
+     },
+     "prerequisites": [
+      "target:3.8",
+      "target:4.14",
+      "roadmap:ExtractionOfGaussianFlags §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero temperature",
+       "kind": "degenerate",
+       "statement": "flag(0, x) = 0 exactly, which (zero) needs"
+      }
+     ]
+    },
+    {
+     "id": "5.16",
+     "kind": "theorem",
+     "name": "second_half_steps",
+     "statement": "(a) Fields(O, P), (O, V) solid, a seating, Ω cloudy, a sampling for every(Col, act p), and a deck with the first statistics, even, Accent and Box(rawRad) give Show(P, m); (b) the same from a packed tray with 1/res(b*) ≺_peak share and a deck on its lab with Box(rawRad), the first statistics and Marked(e, m, act, d), with a sampling for every(Col, every(Col, act p)); (d) the first statistics pass along a glass with Expense(d, e, 1), and marked decks give even accented decks on a projector's lab.",
+     "hypotheses": [
+      "Fields(O, P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Play/Run.lean (Deck.play); Play/Cast.lean (First.cast, Marked.transfer, finale)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:2.4",
+      "target:2.7",
+      "target:3.8",
+      "target:3.9",
+      "target:3.10",
+      "target:3.11",
+      "target:4.14",
+      "target:5.15",
+      "roadmap:ExtractionOfGaussianFlags §2.6",
+      "roadmap:ExtractionOfGaussianFlags §2.7",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.18",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.19",
+      "roadmap:ExtractionOfGaussianFlagsPartV §3.22"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "separation of the tilt",
+       "kind": "computation",
+       "statement": "res(height)/res(b*) is peak-negligible by (C1); b = height would give 1"
+      }
+     ]
+    },
+    {
+     "id": "5.16.c",
+     "kind": "theorem",
+     "name": "Fields.output",
+     "statement": "For all scales G, H, length categories C at G and E at H, objects O of C and recipients P on E: Fields(O, P) (ExtractionOfGaussianFlags §2.7(f)) implies Output(P) (ExtractionOfGaussianFlags §2.6(b)). The second half of the extraction theorem.",
+     "hypotheses": [
+      "Fields(O, P): ledgerD ≤ G ≤ H, Produces(O), Writes(O), Carries(O, P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Second.lean (Fields.output)"
+     },
+     "prerequisites": [
+      "target:5.16",
+      "target:1.2",
+      "target:1.3",
+      "target:2.4",
+      "target:2.7",
+      "target:3.8",
+      "roadmap:ExtractionOfGaussianFlags §2.6",
+      "roadmap:ExtractionOfGaussianFlags §2.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.17",
+     "kind": "theorem",
+     "name": "solver",
+     "statement": "The extraction theorem for Gaussian flags (ExtractionOfGaussianFlags §2.8): for all scales G, H, length categories C at G and E at H, objects O of C and recipients P on E, if O has no port and O is equipped for P, then Output(P).",
+     "hypotheses": [
+      "O has no port (ExtractionOfGaussianFlags §2.5(c))",
+      "O equipped for P (ExtractionOfGaussianFlags §2.5(b))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Main.lean (solver)"
+     },
+     "prerequisites": [
+      "target:5.16.c",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:ExtractionOfGaussianFlags §2.6",
+      "roadmap:ExtractionOfGaussianFlags §2.8",
+      "roadmap:ExtractionOfGaussianFlagsPartIV §6.20"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "internal types, transfer, testable types, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§4.12",
+    "§4.13",
+    "§5.14"
+   ],
+   "what": "orders of magnitude, scales, residue fields, small types, extrema, residue sums and telescoping, the sequences of scales"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§1.1",
+    "§2.4",
+    "§3.9",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "precisions, length categories, subobjects, dimension, products"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.10"
+   ],
+   "what": "flags and their operations, trace, pairing"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.10",
+    "§4.12",
+    "§4.13",
+    "§4.14",
+    "§4.15",
+    "§4.16"
+   ],
+   "what": "metric and hinge functionals of flags, integral flags, quadGap, excess, rectangles, tapes and lanes, sectors, slicings and their loss, shifted bins"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§1.2",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§2.8"
+   ],
+   "what": "Gaussian hinge functions, stacks, recipients, equipment, no port, ray certificates, Output, located cubes, Produces, Writes, Carries, Fields, the statement of the extraction theorem"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIV",
+   "sections": [
+    "§1.1",
+    "§6.20"
+   ],
+   "what": "the grading bill and averaged loss of shifted bins; the first half"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartV",
+   "sections": [
+    "§1.4",
+    "§2.5",
+    "§2.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§3.16",
+    "§3.17",
+    "§3.18",
+    "§3.19",
+    "§3.20",
+    "§3.21",
+    "§3.22",
+    "§3.23",
+    "§4.24"
+   ],
+   "what": "scripts, tilts, codecs, the calculus of rays, one-step Gaussian expansions"
+  },
+  {
+   "roadmap": "PolyaUrnsAndExchangeableSequences",
+   "sections": [
+    "§1.2",
+    "§1.6"
+   ],
+   "what": "exchangeability; the prediction identity for finitely exchangeable families (§1.6, added by this roadmap; compared in 4.12)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "its §2.8 is proved by 5.17"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartII",
+   "what": "names 5.16(c) and 5.17"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIII",
+   "what": "names 5.16(c) and 5.17"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIV",
+   "what": "its grading bill is applied in 2.4; names 5.16(c) and 5.17"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartV",
+   "what": "its one-step expansions are run in 4.13–4.14; names 5.16(c) and 5.17"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "what": "takes the extraction theorem 5.17 as an input"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "takes the extraction theorem 5.17 as an input"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartIII",
+   "what": "takes the extraction theorem 5.17 as an input"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "polya-finite-exchangeable-prediction-identity",
+   "title": "A prediction identity for finitely exchangeable families",
+   "neededBy": [
+    "4.12"
+   ],
+   "detail": "Let μ be a probability measure, S a measurable space, n ≥ 1, X : ℕ → Ω → S with X_0, …, X_(n−1) measurable and TauCeti.Probability.ExchangeableAt μ X n, k < n, ℐ the σ-algebra of the events {(X_0, …, X_(n−1)) ∈ B} with B ⊆ Sⁿ measurable and invariant under the permutations of the coordinates k, …, n − 1, and h : S → ℝ measurable with h(X_k) integrable. Then every h(X_i), i < n, is integrable and E[h(X_k) | ℐ] = (n − k)⁻¹ Σ_(k≤i<n) h(X_i) a.s.; hence E[Z h(X_k)] = E[Z h(X_i)] = E[Z (n − k)⁻¹ Σ_(k≤j<n) h(X_j)] for k ≤ i < n and bounded ℐ-measurable Z, and in particular given X_0, …, X_(k−1). Route: the transposition (k i) fixes invariant B; equal laws of X and τ∘X (or TauCeti.MeasureTheory.condExp_comp_ae_eq_of_pair_law_eq for the pairs (X_k, X), (X_i, X)); the mean is ℐ-measurable and integrable; MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq. Carried as an addition to PolyaUrnsAndExchangeableSequences; 4.12(d)–(f) run its proof for rays and are compared with it; no route of this roadmap uses it.",
+   "needs": "PolyaUrnsAndExchangeableSequences states exchangeability (§1.2) but not the conditional expectation of h(X_k) given the events symmetric in the coordinates k, …, n − 1 of a finitely exchangeable family.",
+   "supplier": "PolyaUrnsAndExchangeableSequences",
+   "section": "Layer 1: the law of the draws (new section §1.6, after §1.5)"
+  }
+ ]
+}
