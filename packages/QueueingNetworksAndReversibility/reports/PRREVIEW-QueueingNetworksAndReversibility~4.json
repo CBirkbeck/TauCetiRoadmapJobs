@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QueueingNetworksAndReversibility~4",
+  "head": "478bf9d9a01ae8d92d9447efa2fd5590da0f7253",
+  "pr": 8480,
+  "folder": "QueueingNetworksAndReversibility",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 872a870: the folder is unchanged; the one commit since touches only PadicFunctionalAnalysis/README.md, which this roadmap does not cite. Checked the pull request's title and description against the head (83 added lines: section 3.5 at the end of Layer 3 and its two Lean declarations; nothing else in the folder) and found no sentence contradicted and no change unstated. Recomputed the involution of the exchange on 216 states and the masses of Check 1 (3/256 = 3/256; control 1/64 vs 1/128). Elaboration: sorry warnings only. Automatic checks all passed; dependency check 0 problems; section check 0 findings; no fingerprint change; no change outside the pull request's own folders. Previous report had no finding; its format note N01 (References lacks Seppalainen's notes) is carried.",
+  "text": "69acdccbc44bd06d",
+  "supplier_gaps": "add"
+ }
+}
