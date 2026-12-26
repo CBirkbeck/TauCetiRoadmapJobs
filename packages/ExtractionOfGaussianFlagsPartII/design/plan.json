@@ -1,0 +1,1111 @@
+{
+ "roadmap": "ExtractionOfGaussianFlagsPartII",
+ "title": "Extraction of Gaussian flags, part II: tight sectors, lattice iteration and the vertical channel",
+ "parent": "ExtractionOfGaussianFlags",
+ "summary": "For a vertical arrow v from V to O at a control scale D <= G <= H: tolls and joins of tight sectors, lists of tight sectors reading integral flags, flag addition by merges with a subadditive bill, execution of list programs on a depth complete source and exact prefix sums (Writes for equipped objects, and along any arrow from a depth complete object), rounded midpoint merges with one coin per round, safe trails, consensus and Gossip, consensus in a pseudometric space with midpoints, and the vertical channel (mass and flow, forest of shallow moves, guard, plateau of a logarithmic cost, energy, three-cell protocol, window and Carries for equipped objects). Serves the extraction theorem for Gaussian flags of ExtractionOfGaussianFlags through ExtractionOfGaussianFlagsPartIV and PartVI, and through them ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Named sizes and descent over moderate ranges",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "named_sizes",
+     "statement": "For standard n: (a) iterCap <= Q_K, Q_0 <= Q_K, these and Q_K^n are ledgerD-moderate, hence G-moderate if ledgerD <= G; (b) Q_K^n + 1 <= Cloud_685000000, so ledgerD-moderate quantities are shelf-moderate and |I| <= Cloud_685000000 makes I small at shelf; (c) a shelf-small K has |K| <= Cloud_680000000 = exp(iterCap), iterCap*Slack_680000000 <= Slack_600000000, and |I| <= Cloud_600000000 or <= Cloud_680000000 gives I testable; (d) Q_0*Q_509999900^n < Slack_680000000; (e) log(1 + Q_K^n) <= log Q_(K+1) and 2^n log Q_(K+1) < Q_0; (f) if QS_100 <= T <= QS_509999900 and ledgerD <= G then T < G, Q_0 is T-moderate and G-tiny is T-tiny; (g) if G < H then 1/v(H) is G-tiny.",
+     "hypotheses": [
+      "K = 510000000",
+      "ledgerD = QS_K, iterCap = Slack_680000000, shelf = of(Cloud_685000000)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Writes.lean (iter_mod); X/DAG/Coins.lean (testable); X/Transport/Paths.lean (shelf, shelf_cmp, script_bound); X/Transport/Potential.lean (iter_props, rent_dust); X/Transport/Log.lean (logF_small, load_small); X/Transport/Descent.lean (budget); X/Transport/Cargo.lean"
+     },
+     "prerequisites": [
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "directions",
+       "kind": "non-example",
+       "statement": "Q_i increases while Slack_i and Cloud_i decrease: 1 <_(Cloud_685000000) Cloud_680000000; reading Cloud_i as increasing would make (c) false."
+      },
+      {
+       "name": "index_zero",
+       "kind": "degenerate",
+       "statement": "Cloud_0 = exp(Q_K) is above the horizon, so a type of internal cardinality ceil(Cloud_0) is not testable."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "descent",
+     "statement": "(a) G <= H, n G-moderate, f : N* -> R_H legal with f(i+1) <~ f(i) for i < n give f(n) <~ f(0) (also on Z* up to a size). (b) [n+1] testable for G-moderate n; for nonempty testable I and legal f : N* -> I -> R_H some legal i : N* -> I has f(t,j) <= f(t,i(t)) for t <= n. (c) G <= H, I testable, n G-moderate, f legal with f(0,.) <~ 0 and (f(t,.) <= p implies f(t+1,.) <~ p) for t < n give f(t,j) <~ 0 for t <= n. (d) I testable, f : N* -> I -> R_G legal, f(0,.) <= a and (f(t,.) <= p implies f(t+1,.) <= p + r) for t < n give f(t,j) <= a + res(t) r for t <= n.",
+     "hypotheses": [
+      "x <~ y in R_H: val max(x - y, 0) is G-tiny",
+      "sizes at G: n >= 0 G-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Step.lean (FitsZ, descendNat, descendZ); X/DAG/Writes.lean (stamp, stamp_val); X/DAG/Time.lean (stamp_test, time_max, descend_max, propagate)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "legality_needed",
+       "kind": "non-example",
+       "statement": "f(i) = 0 for standard i and 1 otherwise, n = ceil(v(G)) for G > bottom: steps 0, f(n) = 1 > f(0); f is not legal."
+      },
+      {
+       "name": "moderate_needed",
+       "kind": "non-example",
+       "statement": "G < H, n = ceil(v(H)), f(i) = res_H(min(i,n)/n): steps G-tiny, f(n) - f(0) = 1."
+      },
+      {
+       "name": "rate",
+       "kind": "computation",
+       "statement": "f(t,j) = res_G(min(t,n)) r, a = 0: equality in (d)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Tight sectors, lists and flag addition",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "toll_tight_join",
+     "statement": "(a) toll(x) = max(slack x, 0) >= 0 legal; toll(x meet y) + toll(x join y) <~ toll x + toll y; x tight iff south <= x <= north and toll x <~ 0; south, north and meets and joins of tight sectors are tight (cited: ExtractionOfGaussianFlags §2.3(d)). (b) pass monotone on tight sectors, onto Sub O, pass(south) = bottom, pass(north) = top, and (x, proof) -> pass x legal (plots over probes; legal families over any index). (c) pair(l, r) = (l meet r, r); join(x) = pair(sup lo, sup hi) over K-small I has x_i <= join x and, for legal x, join x <= w iff all x_i <= w. (d) For nonempty G-small I and legal z of tight sectors, join z is tight and pass(join z) <= w when all pass z_i <= w.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Tight.lean (toll, toll_comp, tight_iff, tight_inf, tight_sup, pass_mono, lift_one, pass_south, pass_north, send, legal_send, partials, tight_join, pass_join_le); X/DAG/Join.lean (pair, pair_eta, join, le_join, join_le_iff)"
+     },
+     "prerequisites": [
+      "roadmap:ExtractionOfGaussianFlags §2.3",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
+     ],
+     "api": [
+      {
+       "name": "toll_nonneg",
+       "role": "evaluation",
+       "statement": "toll x >= 0 and toll is legal"
+      },
+      {
+       "name": "tight_iff",
+       "role": "characterisation",
+       "statement": "x tight iff south <= x <= north and toll x <~ 0"
+      },
+      {
+       "name": "join_le_iff",
+       "role": "universal property",
+       "statement": "for legal x over a small type, join x <= w iff every x_i <= w"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_arrow",
+       "kind": "compatibility",
+       "statement": "For the identity arrow toll = slack = dim hi - dim lo, tight sectors are (u,u), join(u_i,u_i) = (sup u_i, sup u_i)."
+      },
+      {
+       "name": "empty_join",
+       "kind": "non-example",
+       "statement": "For empty I, join = (bottom, bottom), not above south when south != (bottom, bottom)."
+      },
+      {
+       "name": "pair_normalises",
+       "kind": "computation",
+       "statement": "pair(top, bottom) = (bottom, bottom)."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "focus",
+     "statement": "(a) south <= a and b <= north give val(D(b.lo, a.hi)/unit) D-moderate. (b) For a sector s of O, an isomorphism e : obj(s) -> W and P(obj w, live_w) for every window w of v, some vertical arrow v' from V to W at D has P(obj w, live_w) for every window of v'. (c) If O is equipped for P and W is a stack of O, some V of E depth complete at iterCap has a vertical arrow to W at ledgerD whose windows satisfy P.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "P a recipient on E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Focus.lean (width_mod, focus, Equipped.focus)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "roadmap:ExtractionOfGaussianFlags §2.3",
+      "roadmap:ExtractionOfGaussianFlags §2.4",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:GlobalAndLocalRegisters §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "List.bill",
+     "statement": "Lists x : Z* -> sectors; ready of size n (legal, antitone, north at i <= 0, south at i > n), clean (all tight), nil; bill(x,i) = residue sum over ZSeg(0,N) of [toll x(j) if 0 < j <= i]. (a) nil ready of size 0 and clean; ready of size n gives ready of size m >= n and south <= x(i) <= north. (b) bill(x,0) = 0, bill >= 0, monotone, bill(x,i+1) = bill(x,i) + toll x(i+1) for 0 <= i < N. (c) ready of size n <= N with bill(x,n) <~ 0 gives clean; legal and clean gives bill <~ 0.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "N a size at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/List.lean (Ready, clean, nil, ready_nil, clean_nil, Ready.mono, Ready.lower, Ready.upper, Ready.clean_of, clean.bill); X/DAG/Bill.lean (bill, bill_zero, bill_nonneg, bill_mono, bill_step)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13"
+     ],
+     "api": [
+      {
+       "name": "bill_step",
+       "role": "evaluation",
+       "statement": "bill(x, i+1) = bill(x, i) + toll x(i+1) for 0 <= i < N"
+      },
+      {
+       "name": "Ready.mono",
+       "role": "structure",
+       "statement": "ready of size n implies ready of every size m >= n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "bill_nil",
+       "kind": "computation",
+       "statement": "bill(nil, i) = res_H(min(i,N)) toll(south), G-tiny."
+      },
+      {
+       "name": "size_bound",
+       "kind": "non-example",
+       "statement": "Identity arrow: north up to N, (bottom, top) at N+1, south after: ready of size N+1, bill(x, N+1) = 0, not clean."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "construction",
+     "name": "Reads.form.decode",
+     "statement": "gate(n,i,j,a) = north (i <= 0), (a meet north) join south (0 < i <= j <= n), south otherwise; form(n,z)(i) = join over ZSeg(0,N) of gates; x reads X at (n,a) if ready of size n, clean, X on [a, a+n] and pass x(i) = X_(a+i). (a) form ready of size n; form(n,x) = x for ready x; gates of tight sectors tight. (b) at most one flag read at (., a); nil reads 0 at (0,0). (c) ready clean x reads decode(x,a) at (n,a), decode legal. (d) form(n,z) reads X when pass z_j = X_(a+j). (e) a legal family X over testable I on [a, a+n] is read by a legal family of lists.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "N a size at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Form.lean (gate, form, ready_form, Ready.form_eq, tight_gate); X/DAG/Decode.lean (Reads, Reads.unique, decode, reads, reads_nil); X/DAG/Encode.lean (form_reads, encode)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:2.5",
+      "roadmap:ExtractionOfGaussianFlags §2.3",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12"
+     ],
+     "api": [
+      {
+       "name": "Reads.unique",
+       "role": "extensionality",
+       "statement": "a list reads at most one flag at (n, a) for a given a"
+      },
+      {
+       "name": "decode",
+       "role": "constructor",
+       "statement": "decode(x, a) is the flag read by a ready clean list, legal in (x, a)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "offset",
+       "kind": "non-example",
+       "statement": "nil reads 0 at (0,0); the shifted convention X_(a+i-1) would read const_1."
+      },
+      {
+       "name": "form_computed",
+       "kind": "computation",
+       "statement": "n = N = 1: form(1,z) = north, (z_1 meet north) join south, south at 0, 1, 2."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "weave.merge.reads",
+     "statement": "weave_j(k) = join over ZSeg(0,m) of x(min(i,j)) meet y(k - min(i,j)); merge = weave_m. (a) weave_j(k) <= w iff x(i) meet y(k-i) <= w for i <= j; y(k) <= weave_j(k) <= y(k-j); weave_j ready of size j+n; weave_0 = y; weave_j join c = weave_(j+1), weave_j meet c = c(k+1) for c(k) = x(j+1) meet y(k-j-1). (b) x reads X at (m,a) and y reads Y at (n,b) give merge(x,y) reads X + Y at (m+n, a+b).",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "m a size at G",
+      "x ready of size m, y ready of size n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Merge.lean (weave, merge, weave_le, ready_weave, weave_zero, weave_step); X/DAG/Decode.lean (Reads.merge)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_plus_one",
+       "kind": "computation",
+       "statement": "x north at i <= 1 reads const_1; merge(x,x)(k) = x(k-1) reads const_2."
+      },
+      {
+       "name": "empty_weave",
+       "kind": "degenerate",
+       "statement": "m = 0: merge(nil, y) = y."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "bill_merge",
+     "statement": "For sizes m, n and N >= m + n at G, x ready of size m and y of size n: bill(merge(x,y), m+n) <~ bill(x,m) + bill(y,n).",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "m, n, N sizes at G with N >= m + n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/MergeBill.lean (bill_weave, bill_merge)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:2.5",
+      "target:2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "m = 0: both sides bill(y, n)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Iteration and exact prefix sums",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Braid.execute",
+     "statement": "gath(w)(i) = pair(w(i,off), w(i,on)); f braided if lo and hi of f(p, gath w) are programs (GlobalAndLocalRegisters §4.11). (a) reads, legal constants, reindexings, meets, joins, cases on legal decidable predicates and joins over K-small types of braided maps are braided. (b) W depth complete at d, I testable, x legal, f braided give legal y with y(0) = x and y(t+1)(i) = f(t,i,y(t)) for t < d. (c) fetch(n,w)(i) = form(n, w(i,.)) is braided; list programs with f ready of size n(t+1) on lists ready of size n(t) have a legal run y(t,i) ready of size n(t), y(0) = x, y(t+1,i) = f(t,i,y(t)) for t < len <= d.",
+     "hypotheses": [
+      "W an object of a length category at a scale K",
+      "V depth complete at d (for (c))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Braid.lean (gath, pick, Braid, read, const, reindex, inf, sup, ite, join, IDC.braid); X/DAG/Execute.lean (fetch, fetch_braid, execute)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.6",
+      "roadmap:GlobalAndLocalRegisters §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth_zero",
+       "kind": "degenerate",
+       "statement": "At d = 0 (b) asks only y(0) = x."
+      },
+      {
+       "name": "table",
+       "kind": "computation",
+       "statement": "gath of (top at off, bottom at on) is pair(top, bottom) = (bottom, bottom)."
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "accum",
+     "statement": "V depth complete at d, I testable, len <= d G-moderate, N and m sizes, n(0) = 0, n(t+1) = m + n(t), x(t,i) ready of size m and clean: some legal y has y(t,i) ready of size n(t), clean for t <= len, y(0,i) = nil, y(t+1,i) = merge(x(t,i), y(t,i)) for t < len.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "V depth complete at d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Prefix.lean (accum)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:2.7",
+      "target:2.8",
+      "target:3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "size_zero",
+       "kind": "degenerate",
+       "statement": "m = 0: y(t,i) = nil."
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "prefix_sums_and_writes",
+     "statement": "(a) V depth complete at d: for testable I, G-moderate l <= d, G-moderate r >= 0 and legal F : I -> N* -> flags of O on [-r, r], some legal X has X(i,t) on [-lr, lr], X(i,0) = 0, X(i,t+1) = X(i,t) + F(i,t) for t < l. (b) If O is equipped for P, Writes(O) (ExtractionOfGaussianFlags §2.7(c)).",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "V depth complete at d (a)",
+      "O equipped for a recipient P (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Writes.lean (Equipped.writes)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "target:2.6",
+      "target:2.7",
+      "target:3.10",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:ExtractionOfGaussianFlags §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "box_attained",
+       "kind": "computation",
+       "statement": "F = const_r gives X(i,t) = const_(tr), at t = l const_(lr)."
+      },
+      {
+       "name": "length_zero",
+       "kind": "degenerate",
+       "statement": "l = 0: only X(i,0) = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Midpoints to any precision",
+   "targets": [
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "roundMerge",
+     "statement": "roundMerge(x,y,b)(k) = merge(x,y)(2k - b), b in {0,1}. (a) ready of size m. (b) N = 2m: bill(roundMerge b, m) + bill(roundMerge (1-b), m) <~ bill(x,m) + bill(y,m). (c) if x, y, roundMerge read X, Y, Z at (m,a) then d(Z, mid(X,Y)) <= sqrt(dim O).",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "m a size at G",
+      "x, y ready of size m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Split.lean (roundMerge, ready_round, bill_round, near_round)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coin_rounds",
+       "kind": "computation",
+       "statement": "x = nil (const_0), y reads const_1: roundMerge 0 reads const_0, roundMerge 1 reads const_1, each at distance sqrt(dim O)/2 from const_(1/2)."
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "construction",
+     "name": "Coins.Trail",
+     "statement": "Coins(n) = *(maps [n] -> Bool), bit, flip_t, keep_t. (a) flip_t involution, bit(flip_t s, t) = 1 - bit(s,t), keep_t o flip_t = keep_t, bit(keep_(t+1) s, t) = bit(s,t), keep_t o keep_(t+1) = keep_t, Coins(n) testable for n <= iterCap. (b) trails: legal y ready of size m, y(0,i,s) = x(i), flip invariance at t <= n, y(t+1,i,s) = roundMerge(y(t,a(t,i),s), y(t,b(t,i),s), bit(s,t)). (c) V depth complete at iterCap, n <= iterCap, I testable, a, b, x legal: a trail exists.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "m a size at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Coins.lean (Coins, testable, bit, flip, keep, bit_flip, keep_flip, bit_keep, keep_keep); X/DAG/Run.lean (Trail, trail)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.9",
+      "target:4.12",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "keep_flip",
+       "kind": "computation",
+       "statement": "keep_1(1,1) = (1,0); keep_0(flip_0(1,0)) = keep_0(1,0) = (0,0)."
+      },
+      {
+       "name": "no_coin",
+       "kind": "degenerate",
+       "statement": "n = 0: one coin, trail constant."
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "typical.safe.ensemble",
+     "statement": "(a) I, S testable, S nonempty, G <= H, f >= 0 legal with avg_s f(i,s) <~ 0: legal ok with f <~ 0 on ok and avg_s [not ok] = 0. (b) trails from clean lists, n G-moderate, N = 2m: avg_s bill <~ 0 for t <= n and legal ok with avg [not ok] = 0 and y(min(t,n),i,s) clean on ok. (c) ensemble: legal Y on [o, o+m] with Y(0,i,s) = X(i) and avg_s d(Y(t+1,i,s), mid(Y(t,a,s), Y(t,b,s))) <= sqrt(dim O) for t < n.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "V depth complete at iterCap, n <= iterCap G-moderate (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Trim.lean (typical); X/DAG/Safe.lean (trail_bill, safe); X/DAG/Mean.lean (ae, ensemble)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:2.6",
+      "target:4.12",
+      "target:4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nonnegativity",
+       "kind": "non-example",
+       "statement": "S = [2], f = (1, -1): avg 0, ok must be everywhere, f(i,0) = 1."
+      },
+      {
+       "name": "deterministic",
+       "kind": "degenerate",
+       "statement": "f independent of s: ok true everywhere."
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "consensus.Gossip",
+     "statement": "(a) d(mid(X,Y), mid(A,B)) <= (d(X,A) + d(Y,B))/2 and d(X,Y) <= d(X,A) + d(A,B) + d(Y,B). (b) consensus: legal sigma with d(Z(t+1,i), mid(Z(t,a), Z(t,b))) <= (1 + 4 res(n)) r. (c) Gossip(O): for n <= iterCap, testable I, legal a, b, legal X within [0,1] and eps > 0 in R_G, some legal Y within [0,1] with Y(0) = X and steps <= eps for t < n. (d) ledgerD <= G and V depth complete at iterCap give Gossip(O); O equipped for P gives Gossip(W) for every stack W.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/DAG/Consensus.lean (mid_dist, d_via, consensus); X/DAG/Gossip.lean (Gossip, mesh, scale_mid, Vertical.gossip, Equipped.gossip)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "target:4.13",
+      "target:4.14",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sharp",
+       "kind": "computation",
+       "statement": "X = A = B = const_0, Y = const_2: both sides sqrt(dim O)."
+      },
+      {
+       "name": "one_seed",
+       "kind": "degenerate",
+       "statement": "S one point: factor 1."
+      },
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "n = 0: Y = X."
+      }
+     ]
+    },
+    {
+     "id": "4.27",
+     "kind": "theorem",
+     "name": "consensus_of_midpoint_pseudometric",
+     "statement": "K a linearly ordered field, M with d : M x M -> K (d(x,x) = 0, symmetric, triangle) and mu with d(mu(x,y), mu(a,b)) <= (d(x,a) + d(y,b))/2; S finite nonempty, I any type, n in N, 0 <= r, a, b : N -> I -> I, x0 : I -> M, Y(0,i,s) = x0(i) and avg_s d(Y(t+1,i,s), mu(Y(t,a,s), Y(t,b,s))) <= r for t < n. Then some sigma has Z(0,i) = x0(i) and d(Z(t+1,i), mu(Z(t,a), Z(t,b))) <= (1 + 4n) r for t < n.",
+     "hypotheses": [
+      "K linearly ordered field",
+      "S a finite nonempty type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; the residue form is X/DAG/Consensus.lean (consensus), whose route it follows"
+     },
+     "prerequisites": [
+      "mathlib:Finite.exists_min",
+      "mathlib:Finset.sum_comm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "instances",
+       "kind": "compatibility",
+       "statement": "normed spaces with (x+y)/2; CAT(0) spaces via TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace at t = 1/2."
+      },
+      {
+       "name": "common_seed",
+       "kind": "non-example",
+       "statement": "R, S = {1..10}, Y(1,s) = 10 at s = 1 else 0: r = 1, sigma has error 0 <= 5, the seed 1 has error 10."
+      },
+      {
+       "name": "one_seed",
+       "kind": "degenerate",
+       "statement": "S a point: factor 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The vertical channel",
+   "targets": [
+    {
+     "id": "5.16",
+     "kind": "definition",
+     "name": "mass.raw.flow",
+     "statement": "mass(h) = dim pass(h)/dim O; raw(h,l) = D(h.lo, l.hi)/unit; flow(h,l) = res_G(val raw)/dim O. (a) 0 <= mass <= 1, mass(south) = 0, mass(north) = 1 if dim O > 0, monotone and modular on tight sectors. (b) raw >= 0, raw(h,l) = D((h join l).lo, l.hi)/unit, G-moderate on bounded sectors, submodular in pairs. (c) flow >= 0 on bounded sectors, flow(h,h) = 0, submodular on tight sectors, mass h - mass l <= flow(h,l) for tight h, l, legal on legal bounded families over testable types, dim O not D-tiny gives dim O > 0 and flow(north, south) D-moderate.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Through.lean (mass, mass_mono, mass_balance, raw, raw_eq, raw_mod, raw_submod, flow, flow_self, flow_submod, flow_ge, flow_leg, flow_bound, dim_pos)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "roadmap:ExtractionOfGaussianFlags §2.3",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "api": [
+      {
+       "name": "flow_ge",
+       "role": "characterisation",
+       "statement": "mass h - mass l <= flow(h, l) for tight h, l"
+      },
+      {
+       "name": "mass_balance",
+       "role": "structure",
+       "statement": "mass is modular on tight sectors"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_arrow",
+       "kind": "computation",
+       "statement": "h = (u,u), l = (w,w): flow = D(u,w)/dim O, equality in the flow bound iff w <= u."
+      },
+      {
+       "name": "direction",
+       "kind": "non-example",
+       "statement": "D(l.hi, h.lo) would give 0 for w < u while the mass gap is positive."
+      },
+      {
+       "name": "junk",
+       "kind": "degenerate",
+       "statement": "dim O = 0: every mass is 0."
+      }
+     ]
+    },
+    {
+     "id": "5.17",
+     "kind": "construction",
+     "name": "Move.Forest",
+     "statement": "Moves of depth d from x with tokens T; Script(K,n), keep, read; trim(x) = (x meet north) join south. (a) for q-small nonempty J, legal tile and standard d: q-small nonempty K and f with every move of depth d from x equal to f(k)(x), f braided-compatible. (b) extension of scripts; Script(K, iterCap) testable for shelf-small K. (c) forest: testable nodes, legal time <= iterCap, legal bounded values, tiles at time 0, every depth-5 move from a node of time < iterCap is a node value one time later. (d) V depth complete at iterCap, J shelf-small nonempty, tile legal bounded: a forest exists.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Spell.lean (Move, Move.mono, move_codes); X/Transport/Paths.lean (Script, keep, read, extend, script_bound, fit); X/Transport/Forest.lean (Bound, trim, Forest, forest)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.9",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "codes",
+       "kind": "computation",
+       "statement": "|K_0| = 2|J|, |K_(d+1)| = 2|K_d|^2, |K_5| = 2^63 |J|^32."
+      },
+      {
+       "name": "one_token",
+       "kind": "computation",
+       "statement": "depth-1 moves from x with one token t: x, t, x meet t, x join t."
+      }
+     ]
+    },
+    {
+     "id": "5.18",
+     "kind": "definition",
+     "name": "Guard",
+     "statement": "(a) guard kappa: legal on node values, 0 <= kappa <= 1 there, 0 on tiles, node values with kappa < 1 tight, submodular on node-value quadruples with kappa(x), kappa(y) < 1. (b) J testable nonempty, G < H, tiles legal tight: a guard exists. (c) D = ledgerD; warm = node value with kappa <= 1/4; time(i) < iterCap and kappa(y(i)) <= 1/1000 give every depth-5 move warm; warm sectors tight; kappa submodular on warm quadruples; legal mu with mu(i) = mass y(i) when kappa(y(i)) <= 1/4.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "f a forest for tile"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Guard.lean (lowerLeg, Guard, guard); X/Transport/Cheap.lean (warm, move, warm_tight, warm_compare, mass_est)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.3",
+      "target:5.16",
+      "target:5.17",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth_five",
+       "kind": "computation",
+       "statement": "2^5/1000 <= 1/4 < 2^8/1000."
+      },
+      {
+       "name": "clipping",
+       "kind": "non-example",
+       "statement": "without the clip, res_G(val(slack/eta)) = 0 on nodes of large slack."
+      }
+     ]
+    },
+    {
+     "id": "5.19",
+     "kind": "definition",
+     "name": "load.tariff.Plateau",
+     "statement": "logF(x) = log(1 + max(x,0)); load = res_G o logF o val; fineRate = res_G(Q_0)/100; tariff(x) = fineRate(5x - x^2); rent = fineRate/res_G(iterCap); high, low, cost. (a) logF bounds, load legal >= 0 with load(y) - load(x) <= (y-x)/(1+x), fineRate >= 1, fineRate x <= tariff(x) on [0,2], iterCap G-moderate, rent >= 0 QS_509999900-tiny, load(x) < fineRate/10000 for ledgerD-moderate val x. (b) plateau: dim O not ledgerD-tiny, h, l, charge kappa, Z containing depth-5 moves of h and l, tight with kappa >= 0, kappa submodular on Z, high(kappa,h), low(kappa,l) <= 1/1000, kappa = 0 on tokens, cost(kappa,h,l) <= cost(kappa,a,b) + 2 rent. (c) nodeBill(i) = res_G(time i) rent: legal, >= 0, grows by rent, < fineRate forces time < iterCap.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "D = ledgerD <= G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Log.lean (logF, logF_bounds, logF_tangent, logF_lip, load, load_tangent, legal_load, fineRate, load_small); X/Transport/Potential.lean (high, low, tariff, cost, rent, Plateau, tariff_floor, iter_props, rent_nn, rent_dust); X/Transport/Cheap.lean (Forest.bill, bill_pay, early)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:5.16",
+      "target:5.17",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "mathlib:Real.log_le_sub_one_of_pos"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tariff_range",
+       "kind": "computation",
+       "statement": "tariff(x) - fineRate x = fineRate x(4 - x): holds on [0,4], tariff(5) = 0 < 5 fineRate."
+      },
+      {
+       "name": "logF_negative",
+       "kind": "degenerate",
+       "statement": "logF(-3) = 0."
+      },
+      {
+       "name": "bill_cap",
+       "kind": "computation",
+       "statement": "at time iterCap nodeBill = fineRate."
+      }
+     ]
+    },
+    {
+     "id": "5.20",
+     "kind": "theorem",
+     "name": "plateau",
+     "statement": "D = ledgerD, V depth complete at iterCap, G < H, dim O not ledgerD-tiny, J shelf-small, tile legal with tight values including north and south: a plateau for the tokens = values of tile exists.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "D = ledgerD",
+      "G < H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Minimum.lean (identify, plateau)"
+     },
+     "prerequisites": [
+      "target:5.16",
+      "target:5.17",
+      "target:5.18",
+      "target:5.19",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "roots",
+       "kind": "computation",
+       "statement": "score(n0, d0) = load(flow(north, south))."
+      }
+     ]
+    },
+    {
+     "id": "5.21",
+     "kind": "theorem",
+     "name": "Near.Label.energy",
+     "statement": "(a) h, l in Z, mass h - mass l >= 1/2, F >= 1/2. (b) near pairs at depth d closed under meet, join (depth + 1), raising depth, mixing; labels of depth d (tight, (a,a) near, kappa = 0); tokens labels; meets of labels of depth d < 5 labels of depth d + 1. (c) P, Qfee, slope, A, B in [0, 5 fineRate], volume, energy, pexcess: energy(s) + pexcess(x) <= energy(x) + 2 rent for x near at depth 5; A(1 - mass a) <= energy(x) for tight a >= x1; B mass a <= energy(x) for tight a <= x2; energy(a,a) = A(1 - mass a) + B mass a for labels; P, Qfee submodular on Z; energy submodular on near pairs of depth < 5.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "a plateau (h, l, kappa, Z) for tokens T, D = ledgerD, F = flow(h, l), s = (h, l)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Orbit.lean (Near, Near.inf, Near.sup, Near.mix, Label, Label.inf, flow_big); X/Transport/Energy.lean (P, Qfee, slope, A, B, volume, energy, strong, excess, tangent, diagonal, discard_left, discard_right, price_comp, comp)"
+     },
+     "prerequisites": [
+      "target:5.16",
+      "target:5.17",
+      "target:5.19"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "numbers",
+       "kind": "computation",
+       "statement": "mass h >= 0.999, mass l <= 0.001, F >= 0.998."
+      },
+      {
+       "name": "tariff_identity",
+       "kind": "computation",
+       "statement": "tariff(y) - tariff(x) + fineRate (y-x)^2 = slope(x)(y-x)."
+      }
+     ]
+    },
+    {
+     "id": "5.22",
+     "kind": "theorem",
+     "name": "protocol",
+     "statement": "For labels a, b, c of depth 2: narrow, wide, span, jam, extra, tf; pexcess(span) + pexcess(jam) <= A(1 - mass(a join b join c)) + B mass(a meet b) + B mass((a join b) meet c) + 6 rent.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "a plateau (h, l, kappa, Z) for tokens T, D = ledgerD, F = flow(h, l), s = (h, l)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Network.lean (narrow, wide, span, jam, extra, tollFree, launch, narrow_bill, wide_bill, rebate, protocol)"
+     },
+     "prerequisites": [
+      "target:5.21"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three_lines",
+       "kind": "computation",
+       "statement": "three lines of a plane: both sides of the modular identity carry masses 3/2."
+      }
+     ]
+    },
+    {
+     "id": "5.23",
+     "kind": "theorem",
+     "name": "drop",
+     "statement": "drop(x) = 1 - flow(x)/F, coef = (1+F)/F in [0,3], strict, trimBy. For QS_100 <= T <= QS_509999900: (a) drop(x) <= coef(A(P x1 - P h) + B(Qfee x2 - Qfee l) + 2 rent), and val drop(x) <=_T 0 when pexcess(x) is T-tiny; (b) labels with T-tiny 1 - mass(a join b join c), mass(a meet b), mass((a join b) meet c) give val drop(strict) <=_T 0; (c) drop(trimBy a) <= res_G(Q_0) mass a + 6 rent and val drop(trimBy a) <=_T Q_0 val mass a.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "a plateau (h, l, kappa, Z) for tokens T, D = ledgerD, F = flow(h, l), s = (h, l)",
+      "QS_100 <= T <= QS_509999900"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Descent.lean (drop, coef, coef_range, pay, budget, fair, strict, channel, trimBy, charge_len, len_price)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:5.19",
+      "target:5.21",
+      "target:5.22"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coef_range",
+       "kind": "computation",
+       "statement": "coef = 3 at F = 1/2, < 2.003 for F >= 0.998."
+      }
+     ]
+    },
+    {
+     "id": "5.24",
+     "kind": "theorem",
+     "name": "window.image.loss",
+     "statement": "(a) (l, h join l) is a window with sector (l.hi, h.lo join l.hi) and dim space = D(h.lo, l.hi) > 0. (b) image(x) = down((h meet x).lo) monotone legal, up(image x) = (h meet x).lo join l.hi <= (l join x).hi, image(south) = bottom, image(north) = top, live for tight x. (c) up(y) <= k.hi gives dim y + D(h.lo, k.hi) <= dim space; u.lo <= up(y) gives D(u.lo, l.hi) <= dim y. (d) loss(x) = dim space - D(x1.lo, x2.hi): dim image a <= loss(trimBy a); cover and intersection bounds by loss(strict); val(loss/dim space) =_G val drop for x near at depth 5.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "a plateau (h, l, kappa, Z) for tokens T, D = ledgerD, F = flow(h, l), s = (h, l)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Reading.lean (window, sector, space, room, image, image_mono, read, image_live, image_south, image_north, leaf, payLow, payHigh); X/Transport/Capacity.lean (loss, len_loss, cover_loss, intersection_loss, space_pos, loss_ratio)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:5.16",
+      "target:5.21",
+      "target:5.22",
+      "target:5.23",
+      "roadmap:ExtractionOfGaussianFlags §2.3",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ends",
+       "kind": "non-example",
+       "statement": "image(south) = bottom, image(north) = top; down((h join x).lo) would send south to top."
+      }
+     ]
+    },
+    {
+     "id": "5.25",
+     "kind": "theorem",
+     "name": "length_and_cut_rules",
+     "statement": "QS_100 <= T <= QS_509999900. (a) for a token a, val(dim image a/dim space) <=_T Q_0 val mass a. (b) for labels as in 5.23(b) the cover and intersection defects of the images are T-tiny relative to dim space. (c) (x+y)/z T-tiny iff x/z, y/z are (x, y >= 0); the corresponding rules for apart, bad and apart of passes. (d) tokens south, a, a', b, b', c with bad of passes T-tiny relative to dim O give bad of images T-tiny relative to dim space.",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "a plateau (h, l, kappa, Z) for tokens T, D = ledgerD, F = flow(h, l), s = (h, l)",
+      "QS_100 <= T <= QS_509999900"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Capacity.lean (len_rule, direct_rule); X/Transport/Tiny.lean (tiny_fork, tiny_apart, tiny_bad, tiny_apart_pass); X/Transport/Clean.lean (apart_rule, bad_rule)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:5.21",
+      "target:5.23",
+      "target:5.24",
+      "roadmap:ExtractionOfGaussianFlags §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nonnegativity",
+       "kind": "non-example",
+       "statement": "x = 1, y = -1, z = 1."
+      },
+      {
+       "name": "apart_lines",
+       "kind": "computation",
+       "statement": "complementary lines: apart = 0; a line with itself: apart = 2."
+      }
+     ]
+    },
+    {
+     "id": "5.26",
+     "kind": "theorem",
+     "name": "chart.carry.carries",
+     "statement": "D = ledgerD, V depth complete at iterCap, G < H, dim O not ledgerD-tiny, I shelf-small, n a size at ledgerD. (a) legal ready clean lists x(i) of size n: some token predicate containing south and all x(i)(j) admits a plateau. (b) legal X : I -> flags of O on [a, a+n], a H-moderate: a window w and legal Y on [a, a+n] of obj(w), dim obj(w) > 0, cuts live, Y a flag transfer of X with factor Q_0 at every T in [QS_100, QS_509999900]. (c) O equipped for P gives Carries(O, P) (ExtractionOfGaussianFlags §2.7(e)).",
+     "hypotheses": [
+      "v a vertical arrow from V (length category E at H) to O (length category C at G) at control scale D <= G <= H",
+      "D = ledgerD",
+      "G < H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Transport/Cargo.lean (chart, carry, Equipped.carries)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:2.6",
+      "target:5.20",
+      "target:5.24",
+      "target:5.25",
+      "roadmap:ExtractionOfGaussianFlags §2.3",
+      "roadmap:ExtractionOfGaussianFlags §2.4",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:ExtractionOfGaussianFlags §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_flags",
+       "kind": "degenerate",
+       "statement": "I empty: tiles south and north, a plateau and a window still exist."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§2.7"
+   ],
+   "what": "bands, tight sectors and their closure (2.3(a), (d)), vertical arrows with bound and width (2.3(b)), windows and live cuts (2.3(c)), stacks (2.4), recipients and equipment and the constants ledgerD, iterCap (2.5 and Conventions), Writes, apart, bad, literals, flag transfer and Carries (2.7(c)-(e))"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§4.11"
+   ],
+   "what": "lattice programs and depth completeness, with reindexing, cases and substitution"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11"
+   ],
+   "what": "transfer, testable types and probes, plots and legality, closure rules"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§4.10",
+    "§4.11",
+    "§4.12",
+    "§4.13",
+    "§5.14"
+   ],
+   "what": "comparison relations, scales, R_G, res, legal residue families, extrema and selections, internal means, residue sums, telescoping, the sequences Q_i, QS_i, Slack_i, Cloud_i"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.4",
+    "§2.7",
+    "§2.8",
+    "§3.9",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.16"
+   ],
+   "what": "length categories, dim, leakage, Sub X, isomorphisms, subobjects as objects, products and joins"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§3.8",
+    "§3.9",
+    "§3.11"
+   ],
+   "what": "flags, cutwise operations, +, shift and scale, frames and codes, the joint frame, X + Y = Y + X"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§4.12",
+    "§4.13",
+    "§4.14"
+   ],
+   "what": "integral flags, step families, floors, the distance d and mid, sectors with obj, up, down, through"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIII",
+   "what": "Gossip (4.15(c)) and propagation over a moderate range (1.2(d))"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIV",
+   "what": "Writes (3.11), Gossip (4.15(c)-(d)) and Carries (5.26(c)) for the first half of the extraction theorem"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "names 3.11 and 5.26 in prose as where Writes and Carries are proved"
+  }
+ ],
+ "gaps": []
+}
