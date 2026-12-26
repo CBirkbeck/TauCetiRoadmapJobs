@@ -1,0 +1,47 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExtractionOfGaussianFlagsPartVI~1",
+  "head": "fe954addcfabe05075ae7a66ae42549429e2dd97",
+  "pr": 9390,
+  "folder": "ExtractionOfGaussianFlagsPartVI",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Sample 1.1, 1.3, 2.4, 2.6, 2.7, 3.8-3.11, 4.12-4.14, 5.15-5.17: every declaration named in the 17 OAI26lib locator blocks found in its file (56 files at 25d68c0, no sorry or axiom), key statements read; 10 OAI26TSF page locators and Cha06 Theorem 1.1 verified. Supplier citations: 112 needs citations, 60 resolved (ExtractionOfGaussianFlags at #9330 head, PartIV at #9337 head, HyperfiniteLengthCategories family in accepted board designs), 52 to ExtractionOfGaussianFlagsPartV resolve to nothing (R01, re-raised RT~1b/F01). Automatic checks: worker gate all passed; own runs depcheck 0 problems, sections 0 findings (unsigned citations unread), signs 0. Suggested.lean and the PolyaUrns addition elaborate with sorry only; one-tactic probe fails; ramp values proved in Lean. Supplier addition PolyaUrnsAndExchangeableSequences 1.6 reviewed: true, not a duplicate of Tau Ceti. Filed text: 17 sections, no departure. Scope line: possibly out of scope for headline 2.5(f) only.",
+  "text": "cfaad5b035f62e9f",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Every layer from 1.3 on rests on ExtractionOfGaussianFlagsPartV, which exists nowhere: 52 needs citations name sections that no roadmap defines",
+    "where": "design ExtractionOfGaussianFlagsPartV and place it before this roadmap in the merge order",
+    "raised": "PRREVIEW-ExtractionOfGaussianFlagsPartVI~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N01: the signs can be added only after these six roadmaps have folders in the content repository, as the note itself says (\"once those roadmaps have folders\").",
+    "where": "folders of HyperfiniteLengthCategories, its Parts II, III, IV and VI, and ExtractionOfGaussianFlagsPartV, first",
+    "raised": "PRREVIEW-ExtractionOfGaussianFlagsPartVI~1"
+   },
+   {
+    "id": "D03",
+    "severity": "",
+    "title": "N02: in `TauCetiRoadmap/PolyaUrnsAndExchangeableSequences/README.md` §1.6, three names need their namespaces: - `ExchangeableAt` should read `TauCeti.Probability.ExchangeableAt` (Tau Ceti `Probability",
+    "where": "PolyaUrnsAndExchangeableSequences §1.6, in this pull request's supplier folder",
+    "raised": "PRREVIEW-ExtractionOfGaussianFlagsPartVI~1"
+   },
+   {
+    "id": "D04",
+    "severity": "",
+    "title": "N03: in `TauCetiRoadmap/PolyaUrnsAndExchangeableSequences/README.md` §1.6, the sentence \"No separate source: derived from the exchangeability of the draws.\" should leave the *Needs:* paragraph, for ex",
+    "where": "PolyaUrnsAndExchangeableSequences §1.6, in this pull request's supplier folder",
+    "raised": "PRREVIEW-ExtractionOfGaussianFlagsPartVI~1"
+   }
+  ]
+ }
+}
