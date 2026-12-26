@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~21",
+  "head": "3420867d9f88e1484c614fcfd725099785ba9d5e",
+  "pr": 9170,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 73c8dcc. Checked: folder diff empty; supplier changes since 73c8dcc (DerivedDeRhamCohomology 0.27(b) and consumer entry, LocalFieldsRamificationPartII 5.7 and lists) against the three supplier citations of 8.5, all still state what is used; adversarial rows computed for 8.5(a) via DerivedDeRhamCohomology 0.27(c) and for the new consumer entry; title and description read against the head and against #9181 at its head (one small correction: DefectOfValuedFields 8.5 is a third colliding id); all automatic checks passed, none set aside; direct elaboration 16 sorry warnings and nothing else; dependency check 0 problems; section check 0 findings; three format notes carried, two on untouched text.",
+  "text": "69f092b24ab839d2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3420867d9f88e1484c614fcfd725099785ba9d5e",
+   "head": "3420867d9f88e1484c614fcfd725099785ba9d5e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
