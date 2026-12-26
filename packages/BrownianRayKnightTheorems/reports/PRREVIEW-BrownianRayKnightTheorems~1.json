@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BrownianRayKnightTheorems~1",
+  "head": "778edbfd46d8d73a742937702075b83ce97df422",
+  "pr": 8421,
+  "folder": "BrownianRayKnightTheorems",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (mainstream mathematics). All 11 sampled targets recomputed (constants, Tanaka forms, degenerate cases) and checked against Mörters–Peres (author copy), Aïdékon–Hu–Shi (arXiv v1) and Zeitouni's notes, all read through the sources service, which recorded the three entries in the package manifest. 39 supplier citations to StochasticCalculus resolved on main; 10 pinned declarations opened. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning. One P2 finding: a false sentence in the Conventions about invariance of IsBESQLaw under versions. Not verified: Shiga–Watanabe 1973, the PaperLib statements, the journal venue of Aïdékon–Hu–Shi.",
+  "text": "6468966e49117d7d",
+  "supplier_gaps": "add"
+ }
+}
