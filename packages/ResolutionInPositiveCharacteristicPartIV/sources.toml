@@ -14,6 +14,7 @@ fetched_at = "2026-12-25T11:31:49Z"
 sha256 = "9e049a9736e132651825fec04a9c45a0c7ab9a67b7315e8d2be366e4b91b7e28"
 licence_class = "author-page"
 status = "certified"
+version_note = "Commit 25d68c071b4859f800ddbe07a3d51f37830104d2 of github.com/openai/math (the merge of its update of 19 December 2026, committed 2026-12-20), folder lean/OAI, Apache-2.0; machine-written, not refereed; cited as text, nothing built."
 accessed = "2026-12-25"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/42226#issuecomment-8064532132"
 cited_for = ["1.1-8.3: the file and declaration locators of every section of Layers 1-8", "9.1 and 9.2: the named statements and their status", "Exact supplier contracts, PadicFunctionalAnalysis §1.5: the shear in NA/NormedSpace/Basis.lean"]

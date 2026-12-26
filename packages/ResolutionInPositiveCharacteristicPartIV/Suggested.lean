@@ -27,7 +27,8 @@ diagonal data and defect fields.
 
 Stated: p-bases of small distortion (§3.3), presentations of the values of a polynomial (§4.3),
 splitting of characters of retract subgroups (§4.4(b)), unipotent descent (§5.3(a)), the norm gap
-(§5.5(a)), integral ratios (§5.6(b)) and the strict bound from the absence of potent arcs (§7.3).
+(§5.5(a)), integral ratios (§5.6(b)), the algebraically closed ambient field with a diagonal datum
+(§6.4) and the strict bound from the absence of potent arcs (§7.3).
 The two named statements of Layer 9, the emptiness of defect fields (§9.1) and the potent-arc
 theorem (§9.2), are defined as propositions; no theorem of this file asserts them.
 
@@ -354,6 +355,20 @@ def DiagonalDatum.DiagonalStable {Z : Type*} [NormedField Z] (Φ : DiagonalDatum
     (D : Subfield Z) : Prop :=
   ∀ x y, Φ.IsDiagonal x y → (∀ᶠ m in hyperfilter ℕ, x m ∈ D) → ∀ᶠ i in Φ.filter, y i ∈ D
 
+/-- **An algebraically closed ambient field with a diagonal datum** (§6.4). For a complete,
+nontrivially normed, ultrametric field `F` there are, in the universe of `F`, a complete,
+algebraically closed, ultrametric normed field `Z`, subfields `E ⊆ Ω` of `Z`, a diagonal datum on
+`Z` and an isometric ring isomorphism `F ≅ E` such that `E ⊆ Ω` is a metric ultrapower and `Ω` is
+diagonal-stable. These are the ambient data of a defect field (§7.1), so the statement also shows
+that the definitions behind them can be met together. -/
+theorem exists_isMetricUltrapower_diagonalStable {F : Type u} [NontriviallyNormedField F]
+    [IsUltrametricDist F] [CompleteSpace F] :
+    ∃ (Z : Type u) (_ : NormedField Z) (_ : IsUltrametricDist Z) (_ : IsAlgClosed Z)
+      (_ : CompleteSpace Z) (E Ω : Subfield Z) (hEΩ : E ≤ Ω) (Φ : DiagonalDatum Z)
+      (φ : F ≃+* E), Isometry φ ∧ IsMetricUltrapower (Subfield.inclusion hEΩ) ∧
+        Φ.DiagonalStable Ω := by
+  sorry
+
 /-! ## Layer 7: Defect fields -/
 
 /-- A defect field of p-degree `n` in `Z` (§7.1). -/
@@ -396,7 +411,9 @@ algebraically closed, ultrametric of characteristic `p`, with a defect field of 
 `b` of length `n`, and `σ : L → B(L)` a ring map (written as a ring map into `L⟦T⟧` with every
 coefficient of `σ(x)` of norm at most `‖x‖^(p^e)`) with constant term `x^(p^e)`, Tate on the
 coordinates, constant in reduction on the markers and twisted in reduction at the `b_i`. Then
-`σ` is Tate everywhere and within some `c < 1` of `x ↦ x^(p^e)`. -/
+`σ` is Tate everywhere and within some `c < 1` of `x ↦ x^(p^e)`. Once the named statement
+`EmptinessOfDefectFields` (§9.1) holds, no such `D` exists and this statement is vacuous; it is a
+step of the route of §9.1 and is proved without it. -/
 theorem DefectField.exists_strict_bound_of_frobenius_twist {p : ℕ} [Fact p.Prime] {n : ℕ}
     {Z : Type u} [NormedField Z] [IsUltrametricDist Z] [CharP Z p] [CompleteSpace Z]
     [IsAlgClosed Z] (D : DefectField p n Z) (L : Subfield Z) [CompleteSpace L]

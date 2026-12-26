@@ -39,6 +39,8 @@ The headline theorems:
   at the `b_i`, is Tate everywhere and within some `c < 1` of the constant motion.
 
 The emptiness of defect fields and the potent-arc theorem are named statements, never asserted.
+The bound above is a step of the route to the first; it is proved without it, and once the first
+holds it is vacuous.
 
 Tau Ceti's unitriangular group, bounded power series and p-bases are the carriers.
 MetricUltraproductsOfNormedRings supplies metric ultrapowers, saturation and the distortion of
@@ -144,8 +146,10 @@ data of a coordinate basis. Layer 9 states the two named statements.
   (`exists_isPBasis_hasDistortionLE_append`), 4.3 (`exists_isAnisotropicPresentation_presents`),
   4.4(b) (`RetractSubgroup.Character.exists_splitting`), 5.3(a)
   (`exists_frameOver_mul_inv_of_woundStabilizer`), 5.5(a) (`exists_norm_gap`), 5.6(b)
-  (`exists_integral_ratio`) and 7.3 (`DefectField.exists_strict_bound_of_frobenius_twist`), and
-  defines the two named statements 9.1 (`EmptinessOfDefectFields`) and 9.2 (`PotentArcTheorem`) as
+  (`exists_integral_ratio`) and 7.3 (`DefectField.exists_strict_bound_of_frobenius_twist`). It
+  states 6.4 (`exists_isMetricUltrapower_diagonalStable`) too: its data are the ambient data of a
+  defect field, so it tests that the definitions behind them can be met together. It defines the
+  two named statements 9.1 (`EmptinessOfDefectFields`) and 9.2 (`PotentArcTheorem`) as
   propositions that no theorem asserts. Its definitions are those these statements need, named at
   their sections below. Two headlines are not stated there: 7.2, since neither pinned library has
   inseparably defectless valued fields, and 8.3(i), since neither has the action of frames on
@@ -278,7 +282,7 @@ Let `R` be an ultrametric normed commutative ring with `‖1‖ ≤ 1`. `B(R)` (
 ultrametric normed ring, complete when `R` is; `C : R → B(R)` is the constant map, an isometric
 ring map, and the constant term `a₀ : B(R) → R` is contractive. A series is *polynomial* if almost
 all its coefficients vanish; polynomial series are Tate, and the Tate series form a closed subring
-of `B(R)` on which the norm is the Gauss norm of RestrictedPowerSeries §0.1. For `‖f‖ ≤ 1` let
+of `B(R)` on which the norm is the Gauss norm of RestrictedPowerSeries §1.1. For `‖f‖ ≤ 1` let
 `red(f) ∈ κ_R[[T]]` be the series of the residues of the coefficients of `f`. Prove (OAI26lib,
 NA/BoundedSeries/Basic.lean: BoundedSeries, C, constantCoeff; NA/BoundedSeries/TateSubring.lean:
 polynomialSubring, IsPolynomial, tateSubring, IsTate; NA/BoundedSeries/CoefficientReduction.lean:
@@ -459,7 +463,8 @@ group `ℝ_(>0)` is p-divisible when it has all radii, and (b) for finite p-rank
 group `ℝ_(>0)` of the statement that maximal fields are inseparably defectless, read through
 valuation p-bases (compare DefectOfValuedFields §§2.3 and 2.5).
 
-*Needs:* 3.1; MetricUltraproductsOfNormedRings §5.4; Tau Ceti `TauCeti.SphericallyCompleteSpace`,
+*Needs:* 3.1; MetricUltraproductsOfNormedRings §5.4; DefectOfValuedFields §§2.3 and 2.5
+(comparison); Tau Ceti `TauCeti.SphericallyCompleteSpace`,
 `Submodule.exists_infDist_eq_dist_of_sphericallyComplete`, `TauCeti.IsPBasis`,
 `TauCeti.exists_isPBasis_of_isPIndependent`.
 
@@ -565,10 +570,10 @@ exists_tate_perturbation):
   `‖g(x_i) − f(x_i)‖ ≤ r·‖x_i‖` for every `i`, where `r ≥ 0`, then `dist(g, f) ≤ a·r`.
 - (b) *Uniqueness.* If moreover `g(x_i) = f(x_i)` for every `i`, then `g = f`.
 - (c) *Existence.* Let `A` be complete, `f : E → A` contractive, and `Y_i ∈ A` with
-  `‖Y_i − f(x_i)‖ ≤ r·‖x_i‖`, where `a²r < 1`. Some contractive `g` has `g(x_i) = Y_i` and
-  `dist(g, f) ≤ a·r`. If `e : A → A′` is a contractive ring map with `e(Y_i) = e(f(x_i))` for every
-  `i`, `g` can be chosen with `e ∘ g = e ∘ f`. For `a = 1`, any `Y_i` with `‖Y_i − f(x_i)‖ < ‖x_i‖`
-  serve, with `dist(g, f) < 1`.
+  `‖Y_i − f(x_i)‖ ≤ r·‖x_i‖`, where `r ≥ 0` and `a²r < 1`. Some contractive `g` has
+  `g(x_i) = Y_i` and `dist(g, f) ≤ a·r`. If `e : A → A′` is a contractive ring map with
+  `e(Y_i) = e(f(x_i))` for every `i`, `g` can be chosen with `e ∘ g = e ∘ f`. For `a = 1`, any `Y_i`
+  with `‖Y_i − f(x_i)‖ < ‖x_i‖` serve, with `dist(g, f) < 1`.
 - (d) *Lifts to bounded series.* Let `x` have distortion `1`, `f : E → A` be contractive, and
   `Y_i ∈ B(A)` have constant term `f(x_i)` and norm at most `‖x_i‖`. There is exactly one ring map
   `g : E → A[[T]]` with constant term `f` and `g(x_i) = Y_i`; it takes values in `B(A)` and is
@@ -576,9 +581,9 @@ exists_tate_perturbation):
   family of `S` that is *p-spanning*: every element of `S` is a p-sum `Σ_e c_e^p z^e` with
   `c_e ∈ S`. Two ring maps `S → B(A)` with the same constant term that agree on `z` are equal.
 - (e) *Motions.* For `A = M` complete and `f` a motion of `E` in `M` that is Tate everywhere, Tate
-  values `Y_i` with the constant terms of the `f(x_i)` and `‖Y_i − f(x_i)‖ ≤ r·‖x_i‖`, `a²r < 1`,
-  give by (c), applied in the closed subring of Tate series with `e` the constant term, a motion
-  `g` that is Tate everywhere, has `g(x_i) = Y_i` and lies within `a·r < 1` of `f`.
+  values `Y_i` with the constant terms of the `f(x_i)` and `‖Y_i − f(x_i)‖ ≤ r·‖x_i‖`, `r ≥ 0`,
+  `a²r < 1`, give by (c), applied in the closed subring of Tate series with `e` the constant term,
+  a motion `g` that is Tate everywhere, has `g(x_i) = Y_i` and lies within `a·r < 1` of `f`.
 
 Route.
 
@@ -615,6 +620,10 @@ p-basis.
 - *The norm bound is needed in (d).* For `E = A = 𝔽_p((t))`, `x = (t)`, `f` the identity and
   `Y = t + T`, of norm `1 > ‖t‖`, the unique ring map with `t ↦ t + T` sends `t⁻¹` to
   `Σ_m (−1)^m t^(−1−m) T^m`, whose coefficients are unbounded: it does not take values in `B(A)`.
+- *`r ≥ 0` is needed in (c) and (e).* A perfect `E` has the empty p-basis, of distortion `1`. With
+  `r = −1` the conditions on the `Y_i` are empty and `a²r = −1 < 1`, yet no map has
+  `dist(g, f) ≤ −1`. For a nonempty p-basis the condition `‖Y_i − f(x_i)‖ ≤ r·‖x_i‖`, with
+  `x_i ≠ 0`, already forces `r ≥ 0`.
 
 *Status:* (a), (b) and the uniqueness in (d) are T1, and (c) and the existence in (d) are T2,
 outlined along OAI26lib.
@@ -660,8 +669,9 @@ orthonormal p-basis `(s)`; the incomplete field `𝔽_p(t, s)`, with no p-basis 
 
 3.1 uses DerivedDeRhamCohomology §0.23, MetricUltraproductsOfNormedRings §6.5 and
 PadicDifferentialEquationsAndRigidCohomology §RD.0.48. 3.2 uses 3.1, MetricUltraproductsOfNormedRings
-§5.4 and Tau Ceti's best approximations over spherically complete fields. 3.3 uses 3.1. 3.4 uses
-3.1 and 3.2. 3.5 uses 2.1, 2.2 and 3.1. 3.6 uses 2.2, 3.3 and 3.5.
+§5.4 and Tau Ceti's best approximations over spherically complete fields, and is compared with
+DefectOfValuedFields §§2.3 and 2.5. 3.3 uses 3.1. 3.4 uses 3.1 and 3.2. 3.5 uses 2.1, 2.2 and 3.1.
+3.6 uses 2.2, 3.3 and 3.5.
 
 ## Layer 4: Additive presentations and characters of unitriangular groups
 
@@ -789,7 +799,7 @@ Route (outline).
 Lean: `Presents`, `exists_isAnisotropicPresentation_presents` (the algebras in the universe of
 `k`).
 
-*Needs:* 4.1, 4.2; AdditivePolynomialsAndWoundUnipotentGroups §3.6; Mathlib `MvPolynomial`,
+*Needs:* 4.1; AdditivePolynomialsAndWoundUnipotentGroups §3.6; Mathlib `MvPolynomial`,
 `AddSubgroup`.
 
 **Checks.**
@@ -854,7 +864,7 @@ anisotropy over `𝔽_p(t^(1/p))`; the characters `g ↦ g₀₁` and `g ↦ g�
 ### Dependencies
 
 4.1 uses AdditivePolynomialsAndWoundUnipotentGroups §§1.1 and 3.6, DerivedDeRhamCohomology §0.23 and
-Tau Ceti's p-bases. 4.2 uses 4.1. 4.3 uses 4.1, 4.2 and AdditivePolynomialsAndWoundUnipotentGroups
+Tau Ceti's p-bases. 4.2 uses 4.1. 4.3 uses 4.1 and AdditivePolynomialsAndWoundUnipotentGroups
 §3.6. 4.4 uses 1.1, 4.1, 4.2 and 4.3.
 
 ## Layer 5: Frame actions, wound reduction and unipotent descent
@@ -978,7 +988,7 @@ Tits' lemma (AdditivePolynomialsAndWoundUnipotentGroups §3.6) is the known inpu
 Lean: `IsDescentDiagram`, `exists_frameOver_mul_inv_of_woundStabilizer` (frames over a subring
 written by their entries, 1.1).
 
-*Needs:* 1.1, 4.1, 4.2, 4.4, 5.1, 5.2.
+*Needs:* 1.1, 4.1, 4.2, 4.4, 5.1, 5.2; AdditivePolynomialsAndWoundUnipotentGroups §3.6.
 
 **Checks.**
 
@@ -1054,7 +1064,8 @@ Route (outline).
 Lean: `exists_norm_gap`, for (a), with the p-basis of `κ_K` given by integral lifts `z_i` and the
 image in `κ_L` read as the residues of the `f(z_i)`.
 
-*Needs:* 1.2, 1.3, 4.1, 5.3, 5.4; MetricUltraproductsOfNormedRings §§1.2 and 2.1.
+*Needs:* 1.2, 1.3, 4.1, 5.3, 5.4; MetricUltraproductsOfNormedRings §§1.2 and 2.1;
+AdditivePolynomialsAndWoundUnipotentGroups §§6.5 and 9.1 (comparison).
 
 **Checks.**
 
@@ -1114,8 +1125,10 @@ action, with none for `n ≥ 2`; the descent diagram of 5.3(b) for a subalgebra 
 ### Dependencies
 
 5.1 uses 1.1, 1.3 and 2.1. 5.2 uses 1.3, 5.1 and AdditivePolynomialsAndWoundUnipotentGroups §5.1.
-5.3 uses 1.1, 4.1, 4.2, 4.4, 5.1 and 5.2. 5.4 uses 3.1, 3.2, 3.4, 4.1, 5.2 and 5.3. 5.5 uses 1.2, 1.3,
-4.1, 5.3, 5.4 and MetricUltraproductsOfNormedRings §§1.2 and 2.1. 5.6 uses 1.2, 5.2, 5.3 and 5.5;
+5.3 uses 1.1, 4.1, 4.2, 4.4, 5.1, 5.2 and AdditivePolynomialsAndWoundUnipotentGroups §3.6. 5.4
+uses 3.1, 3.2, 3.4, 4.1, 5.2 and 5.3. 5.5 uses 1.2, 1.3, 4.1, 5.3, 5.4 and
+MetricUltraproductsOfNormedRings §§1.2 and 2.1, and is compared with
+AdditivePolynomialsAndWoundUnipotentGroups §§6.5 and 9.1. 5.6 uses 1.2, 5.2, 5.3 and 5.5;
 its second Check also uses 1.3.
 
 ## Layer 6: Potent arcs, metric ultrapowers and diagonal data
@@ -1278,6 +1291,8 @@ bounded and, for representatives `v_n` of the `x_n`, the sequences `m ↦ v_(i(m
 for `Φ`-most `i`. Every subfield of `Z` cut out by a condition on representatives, `Ω` among them,
 is then diagonal-stable.
 
+Lean: `exists_isMetricUltrapower_diagonalStable`, with `F ≅ E` an isometric ring isomorphism.
+
 *Needs:* 6.2, 6.3; MetricUltraproductsOfNormedRings §§2.4, 5.1, 5.5 and 6.1; Mathlib
 `AlgebraicClosure`, `spectralNorm.normedField`, `isNonarchimedean_spectralNorm`,
 `spectralNorm_extends`.
@@ -1325,6 +1340,10 @@ that:
 - `F ⊆ Ω` is a metric ultrapower (6.2), and `Ω` is diagonal-stable (6.3);
 - the `μ_j` lie in the subring `k[t]` generated by `k` and the `t_i`, and their residues form a
   p-basis of `κ_F`.
+
+The name is OAI26lib's. It is unrelated to the independent defect fields of
+DefectOfValuedFields §7.1, which are a class of valued fields; a defect field here is a
+configuration of subfields inside `Z`.
 
 Derived notions, for a finite family `X` in `Z` and a subfield `D`: `k[X]` is the subring generated by
 `k` and `X`; `D̂` is the closure of the field generated by `D` and `t_1, …, t_n`, so that `k̂ = F`. `X`
@@ -1424,6 +1443,9 @@ the image, under the `p^e`-th power applied to coefficients, of some series over
 is Tate for every `x ∈ L`, and some `c` with `0 < c < 1` has
 `‖σ(x) − C(x^(p^e))‖ ≤ c·‖x‖^(p^e)` for every `x` (OAI26lib, AR/StrictDisplacement.lean:
 exists_strict_bound_of_frobenius_twist; NA/ContractiveRadius.lean: exists_boundary_rescaling).
+
+Once the named statement 9.1 holds, no defect field exists in such a `Z` and the statement is
+vacuous. It is a step of the route of 9.1, and its own route does not use 9.1.
 
 Route (outline).
 
@@ -1525,7 +1547,8 @@ coordinates of the Grassmannian are signed maximal minors (AlgebraicModuliForAri
 among word values, with tensor indices in place of increasing ones, with marks, slot equations and
 the dual frame action, is this roadmap's.
 
-*Needs:* 1.1, 5.1; Mathlib `Matrix.det`, `Matrix.adjugate`, `Matrix.cramer`.
+*Needs:* 1.1, 5.1; AlgebraicModuliForArithmeticGeometry §1.3 (comparison); GroebnerGeometry §5.2
+(comparison); Mathlib `Matrix.det`, `Matrix.adjugate`, `Matrix.cramer`.
 
 **Checks.**
 
@@ -1663,9 +1686,10 @@ The grids of 8.2, Checks; the Plücker data of the line of relations of `(1, Y_1
 
 ### Dependencies
 
-8.1 uses 1.1, 5.1 and Mathlib's determinants and adjugates. 8.2 uses 1.1, 3.1, Tau Ceti's p-bases,
-the Cartier coefficients of ResolutionInPositiveCharacteristicPartV §2.1 and the shear form of
-orthogonalisation, PadicFunctionalAnalysis §1.5, which this roadmap adds at the end of
+8.1 uses 1.1, 5.1 and Mathlib's determinants and adjugates, and is compared with
+AlgebraicModuliForArithmeticGeometry §1.3 and GroebnerGeometry §5.2. 8.2 uses 1.1, 3.1, Tau Ceti's
+p-bases, the Cartier coefficients of ResolutionInPositiveCharacteristicPartV §2.1 and the shear
+form of orthogonalisation, PadicFunctionalAnalysis §1.5, which this roadmap adds at the end of
 PadicFunctionalAnalysis Layer 1. 8.3 uses 3.4, 7.1, 8.1, 8.2 and
 ResolutionInPositiveCharacteristicPartV §2.1.
 
@@ -1696,10 +1720,10 @@ where full residue rank contradicts (defect).
 
 - For `n = 0` the statement holds outright: (defect) fails for the empty family (7.1, Checks).
 
-*Status:* a named statement, proved in the collection's Lean development (a closed term at
-the locator above, in the import closure of RES/Graded/AffineResolution.lean of OAI26lib); its route
-is ResolutionInPositiveCharacteristicPartVII's, with ResolutionInPositiveCharacteristicPartVI.
-Nothing here asserts it.
+*Status:* a named statement, proved in OAI26lib (a closed term at the locator above, in the
+import closure of RES/Graded/AffineResolution.lean); its route is
+ResolutionInPositiveCharacteristicPartVII's, with ResolutionInPositiveCharacteristicPartVI. Nothing
+here asserts it.
 
 ### 9.2 The potent-arc theorem
 
@@ -1726,9 +1750,9 @@ field (7.1), against DE_p.
 - *Spherically complete fields are excluded.* By 3.2(b), a spherically complete `F` with all radii has
   residue p-rank equal to `n`, so the hypothesis fails for it.
 
-*Status:* a named statement, proved in the collection's Lean development (a closed term at
-the locator above, in the import closure of RES/Graded/AffineResolution.lean of OAI26lib); its route
-is ResolutionInPositiveCharacteristicPartVII's. Nothing here asserts it.
+*Status:* a named statement, proved in OAI26lib (a closed term at the locator above, in the
+import closure of RES/Graded/AffineResolution.lean); its route is
+ResolutionInPositiveCharacteristicPartVII's. Nothing here asserts it.
 
 ### Examples
 
@@ -1778,7 +1802,7 @@ It leaves to named owners:
 
 - *The unitriangular group and its base change* are Tau Ceti's
   (`TauCeti.upperUnitriangularGroup`, `TauCeti.UpperUnitriangularGroup.map`), as
-  ProfiniteCohomologyPartII §§1.1 and 1.3 use them; the collection's own structure is not stated
+  ProfiniteCohomologyPartII §§1.1 and 1.3 use them; the structure of OAI26lib is not stated
   again.
 - *Bounded and Tate series* are Tau Ceti's `PowerSeries.HasGaussNorm.subring` and Mathlib's
   `PowerSeries.IsRestricted`; Gauss norms, series on the open disc and the reduction of Tate series
@@ -1896,9 +1920,10 @@ It leaves to named owners:
 
 ### From TauCetiRoadmap.DefectOfValuedFields
 
-- §1.1: the fundamental inequality `Σ e·f ≤ [L : K]`, with a single prolongation for purely
-  inseparable `L/K`.
+- §1.1: the fundamental inequality `Σ e·f ≤ [L : K]` over the prolongations; 7.2 uses its term for
+  the one prolongation given by the norm, `e·f ≤ [L : K]`.
 - §2.1: inseparably defectless fields.
+- §2.3: maximal valued fields are defectless, the comparison for 3.2.
 - §2.5: for `[K : K^p]` finite, `K` is inseparably defectless exactly when
   `[K : K^p] = (Γ : pΓ)·[κ : κ^p]`.
 
@@ -1913,8 +1938,9 @@ It leaves to named owners:
 
 ### From TauCetiRoadmap.ProfiniteCohomologyPartII
 
-- §§1.1 and 1.3: the unitriangular group over a commutative ring and its base change, through Tau
-  Ceti's group and map.
+- §§1.1 and 1.3: the factorisation of `U_(n+1)(R)` into elementary matrices and the adjacent
+  quotient. Both work with Tau Ceti's group, and §1.3 with its map too, as 1.1 does; the group
+  and the map themselves are the Tau Ceti declarations above.
 
 ### From TauCetiRoadmap.RestrictedPowerSeries
 
@@ -1963,9 +1989,9 @@ It leaves to named owners:
 ## References
 
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository
-  `openai/math`, folder `lean/OAI`, commit 25d68c0 (the update of December 19, 2026), Apache-2.0,
-  machine-written and not refereed. The sections above name, for each statement, the file and the
-  declarations; no manuscript of the collection states this material. Files cited:
+  `openai/math`, folder `lean/OAI`, commit 25d68c0, Apache-2.0, machine-written and not refereed.
+  The sections above name, for each statement, the file and the declarations; no preprint of the
+  release states this material. Files cited:
   `LinearAlgebra/Unitriangular/{Basic, Norm, Congruence, CoefficientReduction, Character, Degree}`;
   `Analysis/Nonarchimedean/{ContractiveHom, ContractiveHom/Metric, ContractiveRadius, PotentArc,
   BoundedSeries/Basic, BoundedSeries/TateSubring, BoundedSeries/CoefficientReduction,
