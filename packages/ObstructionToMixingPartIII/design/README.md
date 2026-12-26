@@ -12,7 +12,7 @@ ObstructionToMixing supplies stages, steps, media, the palette, the decoding aut
 
 ## How to read the build
 
-Below, Layer 0 states two general tools: idempotent endomorphisms in a length category, and the proportionality of bounded additive invariant residue functions to internal size. Layers 1–3 are finite mathematics for one stage p: Layer 1 defines phase shifts, recipes and their tables, the rotor, and proves the square law and the momentum law; Layer 2 builds the activation test of a step, a valid panel whose ready table agrees with the bare table on the test inputs; Layer 3 places the palette in bands with ferries, builds the amplifier and the mural, and proves the intertwining of band shifts and the tails of the palette. Layers 4–6 take an internal stage p ∈ ★(Stage) and read Layers 1–3 through the quotation ★, their statements holding internally by transfer: Layer 4 defines consoles, makes masks into subobjects and proves that every seat has the length of its stake; Layer 5 defines tracks, the rig, the laser and the harness of a step, and synthesises one recipe for all steps; Layer 6 builds the cube of a running recipe, fixes the constants, the clock and the environment, proves the veto and compares the part with the manuscript. The order is forced by these dependencies.
+Below, Layer 0 states two general tools: idempotent endomorphisms in a length category, and the proportionality of bounded additive invariant residue functions to internal size. Layers 1–3 are finite mathematics for one stage p: Layer 1 defines phase shifts, recipes and their tables, the rotor, and proves the square law and the momentum law; Layer 2 builds the activation test of a step, a valid panel whose ready table agrees with the bare table on the test inputs; Layer 3 places the palette in bands with ferries, builds the amplifier and the mural, and proves the intertwining of band shifts and the tails of the palette. Layers 4–6 take an internal stage p ∈ ★(Stage) and read Layers 1–3 through the quotation ★, their statements holding internally by transfer: Layer 4 defines consoles, makes masks into subobjects and proves that every seat has the length of its stake; Layer 5 defines tracks, the rig, the laser and the harness of a step, and synthesises one recipe for all steps; Layer 6 builds the cube of a running recipe, fixes the constants, the clock and the environment, proves the veto and compares the part with the manuscript. Of this order, the dependencies force Layer 1 before Layers 2 and 3, Layer 0 before Layer 4, Layers 1–4 before Layer 5 and Layer 5 before Layer 6; Layers 2 and 3 are independent of each other, and Layer 4 is independent of Layers 1–3.
 
 ## Conventions
 
@@ -53,6 +53,7 @@ Below, Layer 0 states two general tools: idempotent endomorphisms in a length ca
   | momenta q, r, v (§§4, 5) | μ, ξ, ξ′ | a clock's q_c; recipes |
   | clock(h), h : EjS_2 ≤ G | clock_G | — |
   | a clock's L, g, q, S, M, N, d | L_c, g_c, q_c, S_c, M_c, N_c, d_c = res q_c | the stage's L, N; the environment's M, d |
+  | a net p, in edge(p, F) (§21(b)) | a net χ | the stage p; switches π |
   | n = 2^bit (§20) | n, in 6.20–6.21 only | the stage's n, written n_p from Layer 4 on (a live stage has ★n_p = N0 = n^128) |
 
   N stays the stage's real n and Nbar = ★N its internal reading; the hyperreal L of 6.20–6.21 is never a stage's L, which is written L_p. chip(u) (4.11) is not a chip of ObstructionToMixing §1.3.
@@ -64,7 +65,7 @@ Below, Layer 0 states two general tools: idempotent endomorphisms in a length ca
   - *none.* ℤ ∪ {none} is the type of options of integers; turn(none, x, y) = 0 and glue(w, none) = none.
 - **The internal reading.** From 4.11 on, p ∈ ★(Stage) is an internal stage (HyperfiniteLengthCategories §2.4), G a scale, kx a signature at G, C a length category at G with signature kx (HyperfiniteLengthCategoriesPartIII §2.4) and V an object of C. The objects of Layers 1–3 are read through the quotation ★ (HyperfiniteLengthCategories §2.5): ★(table(r, f)) for internal r and f, ★Seat(m) for an internal node mask m, and so on; a hypothesis written ★(…) is an internal statement, and every statement of Layers 1–3 holds of the internal objects by transfer.
 - **Words with other meanings.** A *recipe* is a map from flashes and two digits to ℤ ∪ {none}, not a recipe of any other roadmap. A *rig* is SamplingFromExpandingNets §1.4's, not the rig of a context of ActivationOfProjectedProductsPartII. The *laser* of a step (5.16) is SamplingFromExpandingNets' laser of the step's rig, not the boxes of a step of ObstructionToMixing §3.14. A *stock*, a *mask* and a *payload* are SimultaneousArithmeticRealization's and ObstructionToMixingPartII's, not those of RestrictionSpacesOfStations or of PressureLawsAndTaggedPacketsPartXII; *switches* are ObstructionToMixingPartII §4.17's partial bijections of slots, not the gates of ControlledPermutationNetworks. A *console* (4.11) and a *track* (5.14) are this roadmap's; a console is not the console of a desk of PressureLawsAndTaggedPacketsPartV, and the *rotor* (1.3) is not the rotor of RestrictionSpacesOfStationsPartVI. A *cube* is ObstructionToMixing §2.9's. *Ready* is SimultaneousArithmeticRealization §1.2(e)'s. A *band* (3.8) is an interval of digits.
-- **Formal statements.** The companion Lean file states, against the pinned Mathlib alone, the phase-shift calculus 1.1(a)–(c) on Fin half with Mathlib's `Int.negOnePow` and options of integers, and the Euclidean band facts 3.8(b) on ℕ, with only the definitions these statements need. Every other statement needs the stock of a stage with its tables (ObstructionToMixingPartII, SimultaneousArithmeticRealization) or internal types, transfer, legality, the residue fields R_G and length categories at a scale (HyperfiniteLengthCategories and its Parts II and III), carriers neither pinned library has; the veto 6.21, the block 6.19(f), the lengths of seats 4.13(c)–(d), the synthesis 5.18(e) and the general sections 0.23 and 0.24 are stated in this README only. In a formalisation, the clock of 6.20(b) is a structure whose proof fields are proved, never left open, and the veto quantifies over the actions of a stock and over every clock with the data of clock_G.
+- **Formal statements.** The companion Lean file states no theorem. Its module docstring names each headline as not statable at the pins, with the carriers it lacks: the veto 6.21 and the block 6.19(f) need the stock of a stage with its tables and readiness (ObstructionToMixingPartII, SimultaneousArithmeticRealization), clocks, nets and ports (SamplingFromExpandingNets) and length categories at a scale (HyperfiniteLengthCategoriesPartIII); the lengths of seats 4.13(c)–(d), with the proportionality 0.24 behind them, need the stock of a stage, internal types, transfer and legality (HyperfiniteLengthCategories), the residue fields R_G (HyperfiniteLengthCategoriesPartII) and length categories. The calculus of 1.1 and the Euclidean facts of 3.8(b) are statable against Mathlib but are not headlines, and stay in this README with every other statement. In a formalisation, the clock of 6.20(b) is a structure whose proof fields are proved, never left open, and the veto quantifies over the actions of a stock and over every clock with the data of clock_G.
 
 ## Layer 0: Idempotents in a length category and proportionality to internal size
 
@@ -156,7 +157,7 @@ Route (T1). Euclidean division: if y ∈ Ph and y + half·k = x + a with k ∈ �
 - (b) Unfold turn. turn(t + a, x, spin_a(y)) is nonzero exactly when spin_a(y) = spin_(a+t)(x) = spin_a(spin_t(x)), that is y = spin_t(x), and then twist_(a+t)(x) = twist_a(spin_t(x))·twist_t(x) by (a). turn(t + a, x, y) is nonzero exactly when y = spin_t(spin_a(x)), and twist_(t+a)(x) = twist_t(spin_a(x))·twist_a(x).
 - (c) glue is symmetric because + is. For w = t and v = u integers, y = spin_t(x) and z = spin_u(y) = spin_(u+t)(x), with twist_u(y)·twist_t(x) = twist_(u+t)(x) by (a); otherwise both sides are 0. The last clause takes y = spin_t(x).
 
-*Needs:* Mathlib `Int.ediv_emod_unique''`, `Int.negOnePow`, `Int.negOnePow_add`, `Option.bind`, `Option.map`, `Fin`.
+*Needs:* Mathlib `Int.ediv_emod_unique''`, `Int.negOnePow`, `Int.negOnePow_add`; Lean core `Option.bind`, `Option.map`, `Fin`.
 
 Locators: OAI26lib Geo/Reel.lean (spin, carry, twist, spin_val, spin_carry, spun, spin_zero, twist_zero, spin_half, spin_period, spin_add, twist_add, spin_neg_spin, spin_inj, turn, turn_ne, turn_single, turn_trit, turn_spin, spin_turn, glue, glue_comm, turn_glue, turn_both).
 
@@ -204,14 +205,14 @@ Prove:
 - (a) rotor_a is a scalar (SimultaneousArithmeticRealization §1.2(a)); rotor_0 = identity = rotor_(2·half·a); rotor_half = −identity; and rotor_(a+b) = mul(rotor_a, rotor_b).
 - (b) pre(table(r, f), rotor_a) = table(offset(r, a), f) = post(rotor_a, table(r, f)).
 - (c) table(filter(r, ψ ∨ ψ′), f) = table(filter(r, ψ), f) + table(filter(r, ψ′), f) for disjoint predicates ψ and ψ′; filter(r, true) = r; table(filter(r, false), f) = 0; and slice(tint(r, k), f) = offset(slice(r, f), k(f)).
-- (d) If P rotates, rotor_a(z, x) ≠ 0 and P(x), then P(z). Seat(m) rotates for every node mask m closed under change of phase; so do Seat(input f), Seat(output f) and Seat(head f) (ObstructionToMixingPartII §§3.14 and 4.20).
+- (d) If P rotates, rotor_a(z, x) ≠ 0 and P(x), then P(z). Seat(m) rotates for every node mask m (ObstructionToMixingPartII §3.13) closed under change of phase; so do Seat(input f), Seat(output f) and Seat(head f) (ObstructionToMixingPartII §§3.14 and 4.20).
 
 Route (T1).
 - (a) roll_a is a bijection of the slots with inverse roll_(−a) (1.1(a)), and it keeps the cell of a slot, which does not read the phase (ObstructionToMixingPartII §2.9), hence its colour (ObstructionToMixingPartII §2.10): each row and each column of rotor_a has one entry ±1, between slots of one colour. The identities are 1.1(a) entrywise.
 - (b) pre(G, rotor_a)(z, x, ℓ) = G(z, roll_a(x), ℓ)·twist_a(ph x). Residence and tapes, hence Path and jump, do not read phases, and 1.1(b) gives turn(w, spin_a(ph x), ph z)·twist_a(ph x) = turn(w + a, ph x, ph z). For post, roll_a is onto, and turn(w + a, x, spin_a(y)) = twist_a(y)·turn(w, x, y).
 - (c), (d) By cases; input, output and head are clips of boards (ObstructionToMixingPartII §4.20), which read lanes and not phases.
 
-*Needs:* 1.1; 1.2; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 2.10; ObstructionToMixingPartII 3.14; ObstructionToMixingPartII 4.20; SimultaneousArithmeticRealization 1.2.
+*Needs:* 1.1; 1.2; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 2.10; ObstructionToMixingPartII 3.13; ObstructionToMixingPartII 3.14; ObstructionToMixingPartII 4.20; SimultaneousArithmeticRealization 1.2.
 
 Locators: OAI26lib Geo/Rotor.lean (Node.set, Slot.set, Slot.roll, Slot.unroll, Slot.roll_add, roll_surj, rotor, hit, edge, scalar, zero, period, half, add); Geo/Loop.lean (offsets, filters, slices, tints and rotating scopes).
 
@@ -257,7 +258,7 @@ Prove:
 - (d) Let U and W be predicates on nodes. If, for all nodes c, c′ and flashes y with U(c) and ψ(y), the bounds |posX_f(c)_i − (posZ_f(c′)_i + posY(y)_i)| ≤ s² for every i give W(c′), then Missing(restrict(¬focus(Seat(output f), W), table(filter(solo(f, κ), ψ), f), focus(Seat(input f), U))) (SimultaneousArithmeticRealization §1.2(b), ObstructionToMixingPartII §4.17).
 
 Route.
-- (a), (b) (T2). The bounds on boosted points (ObstructionToMixing §4.21(b)) and on η (ObstructionToMixingPartII §2.10(a)). For (b), the pins (SimultaneousArithmeticRealization §1.6(f)) give Pinned(brick y, ξ); the strip estimate (if |x − a·c| ≤ a·w/2, |a − 1| ≤ ε/s, |c| ≤ M² and 1/M ≤ w ≤ s^1000, then |x − c| ≤ w/2 + 1/M², because |(a − 1)·c| and |(a − 1)·w| are at most 1/M³) is applied to the three momenta; then divide by total > 0, with the library's side condition width_s/2 + width_t/2 + grain/2 + 3/M² ≤ total·s², width, total and grain being those of ObstructionToMixingPartII §§2.8 and 2.10.
+- (a), (b) (T2). The bounds on boosted points (ObstructionToMixing §4.21(b)) and on η (ObstructionToMixingPartII §2.10(a)). For (b), the pins (SimultaneousArithmeticRealization §1.6(f)) give Pinned(brick y, ξ); the strip estimate (if |x − a·c| ≤ a·w/2, |a − 1| ≤ ε/s, |c| ≤ M² and 1/M ≤ w ≤ s^1000, the widths of a good cell (SimultaneousArithmeticRealization §1.1(c)), then |x − c| ≤ w/2 + 1/M², because |(a − 1)·c| and |(a − 1)·w| are at most 1/M³) is applied to the three momenta; then divide by total > 0, with the library's side condition width_s/2 + width_t/2 + grain/2 + 3/M² ≤ total·s², width, total and grain being those of ObstructionToMixingPartII §§2.8 and 2.10.
 - (c) (T1). By cases on the definitions of solo and filter, with 1.2(b) and the reading of input and output as clips of the boards of f (ObstructionToMixingPartII §4.20).
 - (d) (T1). A nonzero entry of the corner restriction is an edge of (c) with U at the source node and ¬W at the target node; (b) applies to the cones of Missing at that edge and gives W at the target node, a contradiction.
 
@@ -269,7 +270,7 @@ Locators: OAI26lib Geo/Speed.lean (positions, the coordinate bounds and the spee
 
 **Checks.**
 
-- *The strip estimate at its extreme.* With a = 1 + ε/s, c = M², w = 1/M and x = a·c + a·w/2: |x − c| = w/2 + (ε/s)·(M² + w/2). In a valid environment s ≥ M^(−1/1000) (from s^(−1000) ≤ zmin ≤ M) and ε ≤ M^(−10), so (ε/s)·M² ≤ M^(−7) and |x − c| ≤ w/2 + 2·M^(−7) ≤ w/2 + 1/M². With |a − 1| ≤ s in place of ε/s, the same x has |x − c| ≥ s·M² − 1, far above w/2 + 1/M².
+- *The strip estimate at its extreme.* With a = 1 + ε/s, c = M², w = 1/M and x = a·c + a·w/2: |x − c| = w/2 + (ε/s)·(M² + w/2). In a valid environment s ≥ M^(−1/1000) (from s^(−1000) ≤ zmin ≤ M) and ε ≤ M^(−10) (from ε·M^10 ≤ 1), both clauses of validity (SimultaneousArithmeticRealization §1.1(a)), so (ε/s)·M² ≤ M^(−7) and |x − c| ≤ w/2 + 2·M^(−7) ≤ w/2 + 1/M². With |a − 1| ≤ s in place of ε/s, the same x has |x − c| ≥ s·M² − 1, far above w/2 + 1/M².
 - *Tones shift solo tables.* For κ′ = κ + 1 on every flash and ψ = true, (c) and 1.3(b) give table(solo(f, κ′), f) = pre(table(solo(f, κ), f), rotor_1): raising every tone by one phase rotates the source phase by one.
 
 ### Examples
@@ -278,7 +279,7 @@ At half = 2 the phase shifts are the signed permutations of {0, 1} given by X^a 
 
 ### Dependencies
 
-1.1 uses Mathlib's Euclidean division in ℤ, `Int.negOnePow` and options. 1.2 uses 1.1, ObstructionToMixing 5.24; ObstructionToMixing 5.26; ObstructionToMixing 5.27; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 2.10; SimultaneousArithmeticRealization 1.2. 1.3 uses 1.1, 1.2, ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 2.10; ObstructionToMixingPartII 3.14; ObstructionToMixingPartII 4.20; SimultaneousArithmeticRealization 1.2. 1.4 uses 1.1, 1.2, ObstructionToMixing 5.26; ObstructionToMixing 5.27; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 2.10; SimultaneousArithmeticRealization 1.1; SimultaneousArithmeticRealization 1.2; SimultaneousArithmeticRealization 1.6. 1.5 uses 1.1, 1.2, ObstructionToMixing 4.21; ObstructionToMixing 5.27; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.10; ObstructionToMixingPartII 4.17; ObstructionToMixingPartII 4.20; SimultaneousArithmeticRealization 1.1; SimultaneousArithmeticRealization 1.2; SimultaneousArithmeticRealization 1.6.
+1.1 uses Mathlib's Euclidean division in ℤ and `Int.negOnePow`, and the options of Lean core. 1.2 uses 1.1, ObstructionToMixing 5.24; ObstructionToMixing 5.26; ObstructionToMixing 5.27; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 2.10; SimultaneousArithmeticRealization 1.2. 1.3 uses 1.1, 1.2, ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 2.10; ObstructionToMixingPartII 3.13; ObstructionToMixingPartII 3.14; ObstructionToMixingPartII 4.20; SimultaneousArithmeticRealization 1.2. 1.4 uses 1.1, 1.2, ObstructionToMixing 5.26; ObstructionToMixing 5.27; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 2.10; SimultaneousArithmeticRealization 1.1; SimultaneousArithmeticRealization 1.2; SimultaneousArithmeticRealization 1.6. 1.5 uses 1.1, 1.2, ObstructionToMixing 4.21; ObstructionToMixing 5.27; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.10; ObstructionToMixingPartII 4.17; ObstructionToMixingPartII 4.20; SimultaneousArithmeticRealization 1.1; SimultaneousArithmeticRealization 1.2; SimultaneousArithmeticRealization 1.6.
 
 ## Layer 2: The activation test of a step
 
@@ -358,9 +359,9 @@ Prove:
 
 Route (T1).
 - (a) Writing then reading returns the key (ObstructionToMixing §5.26), which is below j + w ≤ n by the cylinder, and wipe(a, ·) does not change under the write, so the new tape is On u by the cylinder; reading back gives key − j + i = read(a, tape x), and writing the old value back restores the tape. The cell of a stage slot reads its board, layer and grid cell, never its lane (ObstructionToMixingPartII §2.9).
-- (b) Euclidean division in ℕ (Mathlib `Nat.div_add_mod`, `Nat.div_lt_iff_lt_mul`, `Nat.div_mul_le_self`).
+- (b) Euclidean division in ℕ (Lean core `Nat.div_add_mod`, `Nat.div_lt_iff_lt_mul`, `Nat.div_mul_le_self`).
 
-*Needs:* ObstructionToMixing 5.26; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 4.17; Mathlib `Nat.div_add_mod`, `Nat.div_lt_iff_lt_mul`, `Nat.div_mul_le_self`.
+*Needs:* ObstructionToMixing 5.26; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 4.17; Lean core `Nat.div_add_mod`, `Nat.div_lt_iff_lt_mul`, `Nat.div_mul_le_self`.
 
 Locators: OAI26lib Geo/Band.lean (band, ribbon, FitsBand, change, key, go, the ferry, and the Euclidean band facts).
 
@@ -438,7 +439,7 @@ The ferry of a board along a block from band 0 to band j·C; the amplifier of a 
 
 ### Dependencies
 
-3.8 uses ObstructionToMixing 5.26; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 4.17, and Mathlib's Euclidean division in ℕ. 3.9 uses 1.2, 1.3, 1.5 and 3.8, ObstructionToMixing 3.15; ObstructionToMixing 5.26; ObstructionToMixingPartII 4.16; ObstructionToMixingPartII 4.17; ObstructionToMixingPartII 4.20. 3.10 uses 1.2 and 3.8, ObstructionToMixing 2.8; ObstructionToMixing 3.15; ObstructionToMixing 5.24; ObstructionToMixing 5.26; ObstructionToMixingPartII 4.17; ObstructionToMixingPartII 4.20.
+3.8 uses ObstructionToMixing 5.26; ObstructionToMixingPartII 2.8; ObstructionToMixingPartII 2.9; ObstructionToMixingPartII 4.17, and the Euclidean division in ℕ of Lean core. 3.9 uses 1.2, 1.3, 1.5 and 3.8, ObstructionToMixing 3.15; ObstructionToMixing 5.26; ObstructionToMixingPartII 4.16; ObstructionToMixingPartII 4.17; ObstructionToMixingPartII 4.20. 3.10 uses 1.2 and 3.8, ObstructionToMixing 2.8; ObstructionToMixing 3.15; ObstructionToMixing 5.24; ObstructionToMixing 5.26; ObstructionToMixingPartII 4.17; ObstructionToMixingPartII 4.20.
 
 ## Layer 4: Consoles, masks as subobjects and the lengths of seats
 
@@ -464,7 +465,7 @@ Locators: OAI26lib Geo/Console.lean (model, host, Console with the fields hostAc
 
 **Checks.**
 
-- *No 2-torsion is used for the zeros.* chip(0) = 0 follows from additivity alone, in every abelian group of maps; the hypothesis ker(id + id) = ⊥ enters only through the beats of 5.15(b).
+- *No 2-torsion is used for the zeros.* chip(0) = 0 follows from additivity alone, in every abelian group of maps; the hypothesis ker(id + id) = ⊥ enters through the beats of 5.15(b) and the clause (separated) of the cube in 6.19(e).
 - *The zero object.* V = 0 has dim V = 0, so it carries no console, although every action on it is active (all kernels are ⊥ = ⊤): the condition dim V = 1 is what makes the veto speak about objects of length 1.
 
 ### 4.12 Masks as subobjects; wiring
@@ -498,7 +499,7 @@ Locators: OAI26lib Geo/Window.lean (proj, view, legal_proj, legal_view, proj_top
 
 ### 4.13 Switches and the lengths of seats
 
-For an internal switch π (ObstructionToMixingPartII §4.17) put liftS(π) = chip(★op π) and backS(π) = chip(★op(rev π)); for an internal node mask m put seats(m) = view(★Seat m) (ObstructionToMixingPartII §3.14).
+For an internal switch π (ObstructionToMixingPartII §4.17) put liftS(π) = chip(★op π) and backS(π) = chip(★op(rev π)); for an internal node mask m (ObstructionToMixingPartII §3.13) put seats(m) = view(★Seat m) (ObstructionToMixingPartII §3.14).
 
 Prove:
 
@@ -513,9 +514,9 @@ Route (T1).
 - (d) The walk W of ObstructionToMixingPartII §3.15 is ready, so play(W) is injective; its nonzero entries join a hub slot and a stage slot of one node. So if every such edge from a scope P lands in a scope Q, dim view(P) = dim play(W)(view P) ≤ dim view(Q) (4.12(d), HyperfiniteLengthCategoriesPartIII §3.13(a)). Applied both ways, view(★Seat m) and the view of the hub slots with node in m have equal dimension, and the latter is view(★roof(load m)) (ObstructionToMixingPartII §4.18); applied to all slots, the stage slots and the hub slots have views of equal dimension adding to dim V (4.12(b)). Put μ(b) = dim view(★roof b) for internal baskets b, the internal subsets of the internal type of shares (ObstructionToMixingPartII §4.18). μ is legal and bounded by dim V; additive, since Adds gives disjoint roofs uniting to the roof of the union (4.12(b)); and invariant under internal permutations of the shares, since baskets of equal size have a switch between their roofs (ObstructionToMixingPartII §4.18, transferred) and (b) applies. By 0.24, μ(b) = res(|b|ₕ/|shares|ₕ)·μ(all) with μ(all) = dim V/2, that is μ(b) = dim V·res(★density(b)), as density(b) = #b/(2·#shares). Finally density(load m) = stake(m) (ObstructionToMixingPartII §4.18).
 - (c) (d) with dim V = 1.
 
-*Needs:* 0.24; 4.11; 4.12; ObstructionToMixingPartII 3.14; ObstructionToMixingPartII 3.15; ObstructionToMixingPartII 4.16; ObstructionToMixingPartII 4.17; ObstructionToMixingPartII 4.18; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13.
+*Needs:* 0.24; 4.11; 4.12; ObstructionToMixingPartII 3.13; ObstructionToMixingPartII 3.14; ObstructionToMixingPartII 3.15; ObstructionToMixingPartII 4.16; ObstructionToMixingPartII 4.17; ObstructionToMixingPartII 4.18; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13.
 
-Locators: OAI26lib Geo/Cars.lean (liftS, backS and their laws, switches preserve dim); Geo/Attic.lean (seats, hubDim, walk_le, loaded, hub_all, size, sized). (d) is written here: the library proves the case dim V = 1 for a console, and its route reads dim V only through hub_all.
+Locators: OAI26lib Geo/Cars.lean (liftS, backS and their laws, switches preserve dim); Geo/Attic.lean (seats, hubDim, walk_le, loaded, hub_all, bounded, size, sized). (d) is written here: the library proves the case dim V = 1 for a console, and its route reads dim V through hub_all (the two views add to 1) and through the bound of the deficit, bounded (hubDim ≤ 1).
 
 Comparison: OAI26TSF §12.4.2, the paragraph "Lengths of repeated copies" (p. 345), obtains the lengths of repeated copies by doubling modulo the count with weights 2^(−i) and errors that are negligible in its sense; here the lengths are exact (6.22).
 
@@ -532,7 +533,7 @@ A console of an internal stage on an object of length 1; the views of the stage 
 
 ### Dependencies
 
-4.11 uses ObstructionToMixingPartII 1.1; ObstructionToMixingPartII 2.10; SimultaneousArithmeticRealization 1.2; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13. 4.12 uses 0.23 and 4.11, ObstructionToMixingPartII 4.17; SimultaneousArithmeticRealization 1.2; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12. 4.13 uses 0.24, 4.11 and 4.12, ObstructionToMixingPartII 3.14; ObstructionToMixingPartII 3.15; ObstructionToMixingPartII 4.16; ObstructionToMixingPartII 4.17; ObstructionToMixingPartII 4.18; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13.
+4.11 uses ObstructionToMixingPartII 1.1; ObstructionToMixingPartII 2.10; SimultaneousArithmeticRealization 1.2; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13. 4.12 uses 0.23 and 4.11, ObstructionToMixingPartII 4.17; SimultaneousArithmeticRealization 1.2; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12. 4.13 uses 0.24, 4.11 and 4.12, ObstructionToMixingPartII 3.13; ObstructionToMixingPartII 3.14; ObstructionToMixingPartII 3.15; ObstructionToMixingPartII 4.16; ObstructionToMixingPartII 4.17; ObstructionToMixingPartII 4.18; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13.
 
 ## Layer 5: Tracks, rigs, lasers and synchronisation
 
@@ -600,7 +601,7 @@ Prove, under a track:
 
 - (a) poseX_f reads keep(f)(τ) on good(f) within reso, for every design τ (SamplingFromExpandingNets §1.3(c)).
 - (b) cols(f) ≤ rate(f)·Rows.
-- (c) dim view(★Seat m) = res(★stake m) for every internal node mask m, and dim X(f) ≤ gap(62).
+- (c) dim view(★Seat m) = res(★stake m) for every internal node mask m (ObstructionToMixingPartII §3.13), and dim X(f) ≤ gap(62).
 - (d) rig(f) has a laser with parameters (reso, rate(f), gap(99)), masks keep(f) and good set good(f) (SamplingFromExpandingNets §1.4(b)).
 
 Route (T1).
@@ -609,7 +610,7 @@ Route (T1).
 - (c) 4.13(c); ★stake(input f) ≤ Abar/Rows = Abar^(−63) ≤ Abar^(−62) (ObstructionToMixingPartII §4.20(b)).
 - (d) Every coordinate is at most 5 ≤ reso (1.5(a)); dim X(f) ≤ gap(62) ≤ 1 ≤ res(reso); 1/8 ≤ rate(f) ≤ 1 (ObstructionToMixing §3.15); coverage by 2.7(b). Loss: Seat(input f) is the disjoint union of focus(Seat(input f), ok) and Seat(lost(suite f)) (2.7(b)), so dim X(f) − dim zoom(input, good(f)) = res(★stake(lost(suite f))) ≤ res(Abar^(−100)) ≤ gap(99) (ObstructionToMixingPartII §4.21(d)); and zoom(input, keep(f)(τ)) ⊓ ker bare(τ) = ⊥, since its image under the inclusion lies in view(★Seat(ret_x(suite(f)_τ))) ⊓ ker run(note(f, 0, all), f), which is ⊥ by 4.12(e) and 2.7(a), the table of note(f, 0, all) being bare(f).
 
-*Needs:* 1.5; 2.7; 4.12; 4.13; 5.14; 5.15; ObstructionToMixing 3.15; ObstructionToMixing 4.21; ObstructionToMixingPartII 4.20; ObstructionToMixingPartII 4.21; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 2.6; SamplingFromExpandingNets §1.3; SamplingFromExpandingNets §1.4.
+*Needs:* 1.5; 2.7; 4.12; 4.13; 5.14; 5.15; ObstructionToMixing 3.15; ObstructionToMixing 4.21; ObstructionToMixingPartII 3.13; ObstructionToMixingPartII 4.20; ObstructionToMixingPartII 4.21; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 2.6; SamplingFromExpandingNets §1.3; SamplingFromExpandingNets §1.4.
 
 Locators: OAI26lib Geo/Kine.lean (rate, keep, good, reads, cols_rate, weight, view_dim, loss_dim, input_dim, laser_ker, laser).
 
@@ -684,7 +685,7 @@ A track of a live internal stage with meter clock_G (6.20(e)); the rig of a step
 
 ### Dependencies
 
-5.14 uses 1.3, 1.4, 4.11 and 4.12, ObstructionToMixing 1.1; ObstructionToMixing 3.14; ObstructionToMixing 3.15; ObstructionToMixing 4.21; ObstructionToMixing 5.24; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.7, and SamplingFromExpandingNets §1.1. 5.15 uses 1.3, 1.5, 4.12 and 5.14, HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.14, and SamplingFromExpandingNets §§1.3 and 1.4. 5.16 uses 1.5, 2.7, 4.12, 4.13, 5.14 and 5.15, ObstructionToMixing 3.15; ObstructionToMixing 4.21; ObstructionToMixingPartII 4.20; ObstructionToMixingPartII 4.21; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 2.6, and SamplingFromExpandingNets §§1.3 and 1.4. 5.17 uses 3.9, 4.12, 4.13, 5.15 and 5.16, HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.14; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 4.17, and SamplingFromExpandingNets §1.5. 5.18 uses 1.3, 3.9 and 5.14–5.17, HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 5.18, and SamplingFromExpandingNets §§1.5, 1.6, 1.7 and 4.21.
+5.14 uses 1.3, 1.4, 4.11 and 4.12, ObstructionToMixing 1.1; ObstructionToMixing 3.14; ObstructionToMixing 3.15; ObstructionToMixing 4.21; ObstructionToMixing 5.24; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.7, and SamplingFromExpandingNets §1.1. 5.15 uses 1.3, 1.5, 4.12 and 5.14, HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.14, and SamplingFromExpandingNets §§1.3 and 1.4. 5.16 uses 1.5, 2.7, 4.12, 4.13, 5.14 and 5.15, ObstructionToMixing 3.15; ObstructionToMixing 4.21; ObstructionToMixingPartII 3.13; ObstructionToMixingPartII 4.20; ObstructionToMixingPartII 4.21; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 2.6, and SamplingFromExpandingNets §§1.3 and 1.4. 5.17 uses 3.9, 4.12, 4.13, 5.15 and 5.16, HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.14; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 4.17, and SamplingFromExpandingNets §1.5. 5.18 uses 1.3, 3.9 and 5.14–5.17, HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 5.18, and SamplingFromExpandingNets §§1.5, 1.6, 1.7 and 4.21.
 
 ## Layer 6: The cube of a running recipe and the veto
 
@@ -698,7 +699,7 @@ Fix a track. Put prize = ★coin and mist = ★streak (ObstructionToMixingPartII
 
 - (a) 0 ≤ prize ≤ 1 and 1/Abar^5 ≤ mist ≤ 1; dim store(s) = res(★stake(scene s)); |dim store(s) − res(prize)| ≤ res(mist)·res(Nbar)²; if n_fog(s) = 0, |dim store(s) − res(prize)| ≤ res(mist)/res(Nbar); and if n_fog(s) = spec, |dim store(s) − (res(prize) − res(mist)·res(★count(s)))| ≤ res(mist)/res(Nbar).
 - (b) march(r, s, i) maps store(s) into store(push(s, i, 1)), and march(r, push(s, i, 1), j)∘march(r, s, i) = march(r, push(s, j, 1), i)∘march(r, s, j) for two distinct pending hues i and j.
-- (c) If Running(r), then gap(19) + gap(30) ≤ toll, and dim store(push(s, i, 1)) − dim march(r, s, i)(store s) ≤ toll for every pending i.
+- (c) If Running(r), then gap(19) + gap(30) ≤ toll, hence loss(r, f) + gap(30) ≤ toll for every internal step f, and dim store(push(s, i, 1)) − dim march(r, s, i)(store s) ≤ toll for every pending i.
 - (d) If Running(r), red is pending at s and n_blue(s) = 0, the red step f = move(s, red) gives a pack of avatar(r) at s (ObstructionToMixing §2.9) with toss(i, k) = liftS(★toss(i, k)) along blue, read(i) = backS(★toss(i, 0)) and clip = proj(★tail(f)) (3.10).
 - (e) If Running(r), avatar(r) with these fields is a cube on (p, V).
 - (f) *Block.* If the meter is fast and Sampling(meter, V) holds, then Port(meter, V) fails (SamplingFromExpandingNets §§1.6(c) and 1.7(a)).
@@ -706,7 +707,7 @@ Fix a track. Put prize = ★coin and mist = ★streak (ObstructionToMixingPartII
 Route (T1).
 - (a) For the ordinary constants N and A, streak = coin·signal with A^(−3) ≤ coin ≤ 1 and signal = (log 2)³/(2·N^40) (ObstructionToMixing §1.6, ObstructionToMixingPartII §4.16(c)), so 1 ≥ streak ≥ 0.166·N^(−1540) ≥ N^(−2500) = A^(−5); transfer. dim store(s) by 5.16(c); the three stake estimates of ObstructionToMixingPartII §4.19, transferred, read in R_G with residues of moderate quantities, as Nbar = q_c^128 is moderate.
 - (b) The nonzero entries of a table of move(s, i) land at slots resident on push(s, i, 1) (1.2), so 4.12(d) applies; pushing one hue keeps the other pending, and two pending hues give a diamond (ObstructionToMixing §§5.24 and 5.27(b)); then 5.14(b).
-- (c) toll ≥ res(Abar)^(−5)/res(Nbar)^200 = res(Nbar)^(−2700) ≥ res(Nbar)^(−9500) + res(Nbar)^(−15000) = gap(19) + gap(30). For f = move(s, i), head(f) ≤ store(s), and ★stake(scene f.t) ≤ ★stake(head f) + Abar^(−30) (ObstructionToMixingPartII §4.20(c)) gives dim store(push(s, i, 1)) ≤ dim head(f) + gap(30); since dim run(r, f)(head f) = dim head(f) − loss(r, f) (HyperfiniteLengthCategoriesPartIII §3.12(c)), dim store(push(s, i, 1)) − dim march(r, s, i)(store s) ≤ gap(30) + loss(r, f) ≤ toll.
+- (c) toll ≥ res(Abar)^(−5)/res(Nbar)^200 = res(Nbar)^(−2700) ≥ res(Nbar)^(−9500) + res(Nbar)^(−15000) = gap(19) + gap(30), and loss(r, f) ≤ gap(19) under Running(r) gives loss(r, f) + gap(30) ≤ toll. For f = move(s, i), head(f) ≤ store(s), and ★stake(scene f.t) ≤ ★stake(head f) + Abar^(−30) (ObstructionToMixingPartII §4.20(c)) gives dim store(push(s, i, 1)) ≤ dim head(f) + gap(30); since dim run(r, f)(head f) = dim head(f) − loss(r, f) (HyperfiniteLengthCategoriesPartIII §3.12(c)), dim store(push(s, i, 1)) − dim march(r, s, i)(store s) ≤ gap(30) + loss(r, f) ≤ toll.
 - (d) The clauses of a pack: the tosses keep store(s) and read(i)∘toss(i, 0) = clip, read(i)∘toss(j, 0) = 0 for i ≠ j, by 3.10(d) and 4.13(a); the miss: store(s) ⊓ ker clip ≤ head(f) (3.10(c), 4.12(b)), so store(s) ⊓ ker march(r, s, red) ⊓ ker clip ≤ head(f) ⊓ ker run(r, f), of dimension at most loss(r, f) ≤ toll; naturality for k < ★full(blue) by 3.10(e) and 4.12(c).
 - (e) The clauses of a cube: (moderate) Nbar = q_c^128 is moderate and infinite; (separated) ker(id + id) = ⊥ from the console; (positive) res(mist) ≥ res(Abar)^(−5) > 0; (legal) by 4.11 and the legality of run; (fixed) march is id off the pending hues; (sends) and (square) by (b); (short) by (c), the signal over pop^200 being toll with pop = res(Nbar); (rough), (clear) and (mist) by (a); (pack) by (d).
 - (f) 5.18(e) gives a running recipe, (e) a cube, and no cube exists (ObstructionToMixing §2.12(c)).
@@ -759,7 +760,7 @@ Locators: OAI26lib Geo/Base.lean (bit, n, N0, ballast and their arithmetic); Geo
 Let L ∈ ℝˢ, e an internal environment and S an internal stock with the number d_e of e (SimultaneousArithmeticRealization §1.1(e), read internally).
 
 - (a) *Activity.* For an action ρ of S on an object V (ObstructionToMixingPartII §1.1), Active(L, ρ) means ker ρ.gate(g) = ⊥ for every internal table g of S with ★(Ready(1/L, g)) for e; Ready and its activation objects are those of SimultaneousArithmeticRealization §1.2(d)–(e) and ActivationOfProjectedProductsPartII §4.14(a), (c).
-- (b) *The veto.* Veto(L, e, S) means: for every scale G with EjS_2 ≤ G, every signature kx at G, every length category C at G with signature kx, every object V of C with dim V = 1 and ker(id_V + id_V) = ⊥, and every action ρ of S on V with Active(L, ρ), Port(clock_G, V) fails. That is, there are no testable nonempty internal types I and J and h′, s′ ∈ ℕˢ with 2^50 ≤ h′ ≤ n, 2^40·s′ ≤ h′, |I|ₕ = 2^h′ and |J|ₕ = 2^s′, together with a net with vertices I and seeds J expanding on V at res n, that is, with variance(F) ≤ₐ_(res n) 100·edge(π, F) for every legal family F of flags of V within [0, 1] (SamplingFromExpandingNets §1.6).
+- (b) *The veto.* Veto(L, e, S) means: for every scale G with EjS_2 ≤ G, every signature kx at G, every length category C at G with signature kx, every object V of C with dim V = 1 and ker(id_V + id_V) = ⊥, and every action ρ of S on V with Active(L, ρ), Port(clock_G, V) fails. That is, there are no testable nonempty internal types I and J and h′, s′ ∈ ℕˢ with 2^50 ≤ h′ ≤ n, 2^40·s′ ≤ h′, |I|ₕ = 2^h′ and |J|ₕ = 2^s′, together with a net χ with vertices I and seeds J expanding on V at res n, that is, with variance(F) ≤ₐ_(res n) 100·edge(χ, F) for every legal family F of flags of V within [0, 1] (SamplingFromExpandingNets §1.6).
 - (c) Can(L, e) means: some internal stock S with the number d_e has ★Fits(e, S) (every cell and every brick good, the tag H of every cell 0, the shift at H of every brick 0, a slot, and at most M colours, labels and slots: SimultaneousArithmeticRealization §1.1(e)) and Veto(L, e, S).
 - (d) *The goal.* Can(L, env(L)) for every L ∈ ℝˢ with Large(L) (6.20).
 - (e) NeedsSampling means: Sampling(c, V) (SamplingFromExpandingNets §1.7(a)) for every scale G, signature kx, length category C at G with signature kx, clock c of G and object V of C.
@@ -788,16 +789,16 @@ Locators: OAI26lib Geo/Goal.lean (Active, Veto, Can, Goal); Geo/Relative.lean (N
 
 ### 6.22 What the manuscript states
 
-OAI26TSF Theorem 12.9 "Obstruction to mixing" (pp. 338–339) is proved in its §12.4.2 "Realizing the kernel diagram by boxes" (pp. 341–348), with Lemma 12.12 "The obstruction for binary idempotents" (p. 340), Theorem 12.3 "Vertical flux" (p. 329) and Theorems 11.23 "Design for reverse convolution" (p. 315) and 11.24 "Rank alternative" (p. 316). The manuscript states Theorem 12.9 as follows, in this roadmap's words: one standard rule, applied internally at an infinite d, yields boxes and multipliers of bounded log count, a mass unit in (0, 1] and a nonempty list of primitive stacks, each of volume between 99 and 101 and of bounded log count, such that, under the hypotheses of its Theorem 12.3, every representation by scalar and gate arrows forming legal families and satisfying its matrix identities up to errors negligible in rank admits, for every internal family of permutation graphs on bit strings up to the length ⌈d^0.000001⌉ with few seed bits, a graph and a primitive violating the graph inequality with constant 100, and yields the vertical realisation of its Theorem 12.3. The differences, one line each:
+OAI26TSF Theorem 12.9 "Obstruction to mixing" (pp. 338–339) is proved in its §12.4.2 "Realizing the kernel diagram by boxes" (pp. 341–348), with Lemma 12.12 "The obstruction for binary idempotents" (p. 340), Theorem 12.3 "Vertical flux" (p. 329) and Theorems 11.23 "Design for reverse convolution" (p. 315) and 11.24 "Rank alternative" (p. 316). Its bounds are written with e_j = exp((log d)^j), d being the manuscript's own parameter, not the d of an environment here (its §8.1, p. 167); at an infinite d every e_j is infinite, so none of them is a standard bound. The manuscript states Theorem 12.9 as follows, in this roadmap's words: one standard rule, applied internally at an infinite d, yields boxes and multipliers of log count at most e_13, a mass unit in (0, 1] whose logarithm has absolute value at most e_19, and a nonempty list of at most e_28 primitive stacks, each of volume between 99 and 101 and of log count at most e_21, such that, under the hypotheses of its Theorem 12.3, every representation by scalar and gate arrows forming legal families and satisfying its matrix identities up to errors negligible in rank admits, for every internal family of permutation graphs on the bit strings of each length up to H0 = ⌈d^0.000001⌉ whose seeds have at most H0/(log d)^10 fair bits, a graph and a primitive violating the graph inequality with constant 100, and yields the vertical realisation of its Theorem 12.3. The differences, one line each:
 
 - *Conclusion.* 6.21(b) excludes every expanding net at every admissible size 2^50 ≤ h′ ≤ n with 2^40·s′ ≤ h′; the manuscript concludes a violation for some graph of a family, together with the vertical realisation, which the collection's library does not state.
 - *Hypotheses.* Exact action laws and Active, against identities up to negligible rank errors and full-rank tests; dim V = 1 and ker(id + id) = ⊥; the lengths of masks are derived (4.13(c)), not assumed.
-- *Parameters.* q = n and d = res n at scales G ≥ EjS_2, Large(L) and env(L); the manuscript's explicit bounds on log counts and masses and its persistence under elementary extensions have no counterpart.
+- *Parameters.* q_c = n and d_c = res n at scales G ≥ EjS_2, Large(L) and env(L); the manuscript's bounds e_13, e_19, e_21 and e_28 on log counts, the mass unit and the number of stacks, and its persistence under elementary extensions, have no counterpart.
 - *Obstruction.* Lemma 12.12, on tagged decompositions of 𝔽₂³ in a ℚ-linear abelian category, against the cube obstruction of ObstructionToMixing §2.12(c).
 - *Lengths of repeated copies* (p. 345): doubling modulo the count with weights 2^(−i) and errors negligible in the manuscript's sense, against 4.13(c) with 0.24: advance by a basket and a bounded legal arithmetic progression, with exact lengths.
-- *One matrix for all occurrences of a bit* (p. 346): interpolation in a sample point and a triangular rank average, against 5.18: rotor phases a·num + b·num², synchrony and a legal union bound.
-- *Ranks per step.* The manuscript applies its Theorem 11.24 to the steps of one of boundedly many layers chosen by a potential; the library applies the sampling property with the rig and the laser of each step, and has no potential.
-- *Overflow.* Overflow rows with normal and overflow arrows, against the head and tail of the palette and packs of n^130 tosses (3.10, 6.19(d)).
+- *One matrix for all occurrences of a bit* (p. 346): interpolation in a sample point between 1 and d^110 and a triangular rank average, against 5.18: rotor phases a·num + b·num², synchrony and a legal union bound.
+- *Ranks per step.* The manuscript makes its construction in T = ⌈e_8⌉ layers (§12.4.2, p. 341), an infinite number at an infinite d, and applies its Theorem 11.24 to the steps of one of them chosen by a potential; the library applies the sampling property with the rig and the laser of each step, and has no potential.
+- *Overflow.* The J − 2I overflow rows of the manuscript's matrix (I its columns, J the rows a context takes), read by an overflow arrow beside the normal arrow (the paragraph "Commutativity of the completion maps", p. 347), against the head and tail of the palette and packs of n^130 tosses (3.10, 6.19(d)).
 - *Gates.* Step gates of linear forms with coefficients in {−1, 0, 1}, against tables of recipes with entries in {−1, 0, 1}, whose nonzero sign is the parity of the wrap of the phase (1.1–1.2).
 
 *Status:* comparison; it states nothing.
@@ -838,7 +839,7 @@ Section 0.23 belongs with the maps, images and kernels of HyperfiniteLengthCateg
 It leaves to named roadmaps, and states none of:
 
 - stages, steps and their blocks and rises, the palette, tiles, regular suites, the decoding automaton and scores, media, lanes, cylinders, diamonds and passes, boards and pushes, the unit, signal and count, cubes and the cube obstruction: stated by ObstructionToMixing §§1.1, 1.6, 2.8, 2.9, 2.12, 3.13–3.15, 3.17, 3.18, 4.19–4.22, 5.24, 5.26 and 5.27;
-- actions of a stock on an object, pieces and valid panels, weights, layers, nodes, slots, cells and the stock of a stage with its fit, masks, parades, the walk, stakes, coin and streak, switches, diag and restrict, baskets, the stakes of scenes, clips and heads, balance and the chosen suite: stated by ObstructionToMixingPartII §§1.1, 1.3, 1.4, 2.8–2.10, 3.14, 3.15 and 4.16–4.21;
+- actions of a stock on an object, pieces and valid panels, weights, layers, nodes, slots, cells and the stock of a stage with its fit, masks with their share counts, parades, the walk, stakes, coin and streak, switches, diag and restrict, baskets, the stakes of scenes, clips and heads, balance and the chosen suite: stated by ObstructionToMixingPartII §§1.1, 1.3, 1.4, 2.8–2.10, 3.13–3.15 and 4.16–4.21;
 - environments, cells, bricks, stocks and Fits, tables, signed cell tables, scalars, mul, post, pre, Missing, Vote, the square law, sectors, activation problems of tables, readiness, and pins: stated by SimultaneousArithmeticRealization §§1.1, 1.2 and 1.6;
 - activation problems, matrix certificates and activation, and the knots of a uniform grid: stated by ActivationOfProjectedProductsPartII §4.14;
 - clocks, beats, screens, readers, rigs and lasers, plays, choirs, menus and solving, nets, expansion and ports, the sampling and synchrony properties with echoes, and the synchrony theorem: stated by SamplingFromExpandingNets §§1.1 and 1.3–1.7 and §4.21;
@@ -846,7 +847,7 @@ It leaves to named roadmaps, and states none of:
 - internal types, transfer and the quotation ★, internal maps and predicates, internal cardinality and idx, testable types, and legality: stated by HyperfiniteLengthCategories §§2.4, 2.5, 3.6–3.8 and 4.9–4.11;
 - the relations ≼, ≺ and ≤ₐ, scales with moderate and tiny elements, the residue field R_G and res, legal residue families and small types, extrema and legal selections, residue sums and averages, telescoping, the collection's sequences of scales with EjS_2 and the horizon, and internal permutations: stated by HyperfiniteLengthCategoriesPartII §§1.1, 1.2, 2.6, 2.7, 3.8, 4.12, 4.13 and 5.14;
 - signatures, length categories at a scale, objects and subobjects with their dimension, maps, images and kernels, rank–nullity, injective maps, subobjects as objects, hyperfinite products and sums with single, eval and copi, the dimension of a product, and telescoping of maps: stated by HyperfiniteLengthCategoriesPartIII §§1.2, 2.4, 3.9, 3.12–3.14, 4.15–4.17 and 5.18;
-- Euclidean division, signs (−1)^k, options, subsets of a given size and bijections of finite types of equal cardinality: already in the library (Mathlib, Exact supplier contracts below).
+- Euclidean division, signs (−1)^k, options, subsets of a given size and bijections of finite types of equal cardinality: already in the library (Mathlib and the Lean core it builds on, Exact supplier contracts below).
 
 This roadmap constructs no length category at a scale; the veto holds in every one, at every scale at least EjS_2. It does not prove the activity of an action, which the roadmaps applying the veto supply, nor the sampling property, which it takes from SamplingFromExpandingNetsPartII. OAI26TSF Theorem 12.9 and the vertical realisation of its Theorem 12.3 are compared in 6.22, not stated: the manuscript's form has approximate matrix identities and a conclusion this roadmap does not treat.
 
@@ -854,8 +855,8 @@ This roadmap constructs no length category at a scale; the veto holds in every o
 
 ### From Mathlib
 
-- `Int.ediv_emod_unique''` (a/b = q and a mod b = r if and only if r + b·q = a with 0 ≤ r < |b|, for b ≠ 0), `Int.negOnePow` (the sign (−1)^k as a unit of ℤ), `Int.negOnePow_add`, `Fin`, `Option.bind`, `Option.map`: 1.1.
-- `Nat.div_add_mod`, `Nat.div_lt_iff_lt_mul`, `Nat.div_mul_le_self` (Euclidean division of naturals): 3.8(b).
+- `Int.ediv_emod_unique''` (a/b = q and a mod b = r if and only if r + b·q = a with 0 ≤ r < |b|, for b ≠ 0), `Int.negOnePow` (the sign (−1)^k as a unit of ℤ), `Int.negOnePow_add`, and, from Lean core, `Fin`, `Option.bind`, `Option.map`: 1.1.
+- From Lean core, `Nat.div_add_mod`, `Nat.div_lt_iff_lt_mul`, `Nat.div_mul_le_self` (Euclidean division of naturals): 3.8(b).
 - `Finset.exists_subset_card_eq` (a finite set of at least n elements has a subset of exactly n elements) and `Fintype.equivOfCardEq` (finite types of equal cardinality are in bijection): 0.24, read internally by transfer.
 
 ### From Tau Ceti
@@ -882,6 +883,7 @@ No declaration of the pinned Tau Ceti is used.
 - §1.3: pieces, goodness, splitting, panels and their validity, packs and packed pieces (2.6, 2.7).
 - §1.4: weights (2.6(b)).
 - §§2.8–2.10: layers, nodes, shares, forks, batches, hub and stage slots, ν(s), level, total and width; paint, the hub and stage cells with Apart boxes of distinct grid cells; flashes, cables, flash bricks, η and o, the stock of a stage and Fits(e(p), stock(p)) (Layers 1–2, 4.11, 6.21).
+- §3.13: masks, the sets of nodes, with their share counts (1.3, 4.13, 5.16).
 - §3.14: Seat(X), parades and their ready tables, equal to the star on the seat inputs (1.3, 2.7, 4.13).
 - §3.15: the walk, ready at 1/L, whose nonzero entries join a hub slot and a stage slot of one node (4.13).
 - §4.16: stakes, scenes, coin and streak, with stake(all) = 1/2, stake = sh/(2·#shares) and the bounds on coin (3.9(c), 4.13, 6.19).
@@ -948,5 +950,5 @@ No declaration of the pinned Tau Ceti is used.
 
 ## References
 
-- [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, preprint, 2026, in the authors' repository openai/math at commit 25d68c0. Machine-written and not refereed. Theorem 11.23 (p. 315); Theorem 11.24 (p. 316); Theorem 12.3 (p. 329); Theorem 12.9 (pp. 338–339); Lemma 12.12 (p. 340); §12.4.2 (pp. 341–348), with its paragraphs "Lengths of repeated copies" (p. 345) and "One matrix for all occurrences of a bit" (p. 346). Compared only (4.13, 5.18, 6.22).
+- [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, preprint, 2026, in the authors' repository openai/math at commit 25d68c0. Machine-written and not refereed. §8.1 (p. 167); Theorem 11.23 (p. 315); Theorem 11.24 (p. 316); Theorem 12.3 (p. 329); Theorem 12.9 (pp. 338–339); Lemma 12.12 (p. 340); §12.4.2 (pp. 341–348), with its paragraphs "Lengths of repeated copies" (p. 345) "One matrix for all occurrences of a bit" (p. 346) and "Commutativity of the completion maps" (p. 347). Compared only (4.13, 5.18, 6.22).
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, folder lean/OAI of openai/math at commit 25d68c0. Machine-written and not refereed. The files under lean/OAI/NumberTheory/EllipticRank named at each section: Geo/Reel, Recipe, Glide, Rotor, Loop, Overpass, Cross, Speed, Solo, Beam, Farm, Cast, Shine, Scenes, Parade, Strobe, Band, Mural, Parallel, Trail, Console, Window, Wiring, Cars, Attic, Dial, Lens, Aperture, Loupe, Kine, Harness, Codec, Select, Rainbow, Sync, Avatar, Haze, Halt, Pocket, Assemble, Base, Clock, Env, Realize, Relative and Goal, and Production.

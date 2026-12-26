@@ -217,6 +217,7 @@
       "roadmap:ObstructionToMixingPartII §2.8",
       "roadmap:ObstructionToMixingPartII §2.9",
       "roadmap:ObstructionToMixingPartII §2.10",
+      "roadmap:ObstructionToMixingPartII §3.13",
       "roadmap:ObstructionToMixingPartII §3.14",
       "roadmap:ObstructionToMixingPartII §4.20",
       "roadmap:SimultaneousArithmeticRealization §1.2"
@@ -624,12 +625,13 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "Geo/Cars.lean; Geo/Attic.lean (seats, walk_le, loaded, hub_all, size, sized); (d) written here"
+      "where": "Geo/Cars.lean; Geo/Attic.lean (seats, walk_le, loaded, hub_all, bounded, size, sized); (d) written here"
      },
      "prerequisites": [
       "target:0.24",
       "target:4.11",
       "target:4.12",
+      "roadmap:ObstructionToMixingPartII §3.13",
       "roadmap:ObstructionToMixingPartII §3.14",
       "roadmap:ObstructionToMixingPartII §3.15",
       "roadmap:ObstructionToMixingPartII §4.16",
@@ -760,6 +762,7 @@
       "target:5.15",
       "roadmap:ObstructionToMixing §3.15",
       "roadmap:ObstructionToMixing §4.21",
+      "roadmap:ObstructionToMixingPartII §3.13",
       "roadmap:ObstructionToMixingPartII §4.20",
       "roadmap:ObstructionToMixingPartII §4.21",
       "roadmap:HyperfiniteLengthCategories §2.5",
@@ -876,7 +879,7 @@
      "id": "6.19",
      "kind": "theorem",
      "name": "Track.block",
-     "statement": "Prize, mist and store lengths; marches and their squares; toll bounds; packs; avatar(r) of a running recipe is a cube on (p, V); block: a fast meter with Sampling(meter, V) refutes Port(meter, V).",
+     "statement": "Prize, mist and store lengths; marches and their squares; toll bounds (gap(19) + gap(30) <= toll, hence loss(r, f) + gap(30) <= toll for a running r); packs; avatar(r) of a running recipe is a cube on (p, V); block: a fast meter with Sampling(meter, V) refutes Port(meter, V).",
      "hypotheses": [
       "a track"
      ],
@@ -1058,6 +1061,7 @@
     "§2.8",
     "§2.9",
     "§2.10",
+    "§3.13",
     "§3.14",
     "§3.15",
     "§4.16",
@@ -1067,7 +1071,7 @@
     "§4.20",
     "§4.21"
    ],
-   "what": "actions of a stock, panels, the stock of a stage, parades, the walk, stakes, switches, baskets, clips and heads, the chosen suite"
+   "what": "actions of a stock, panels, the stock of a stage, masks, parades, the walk, stakes, switches, baskets, clips and heads, the chosen suite"
   },
   {
    "roadmap": "SimultaneousArithmeticRealization",
