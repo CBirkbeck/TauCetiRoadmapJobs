@@ -1,16 +1,17 @@
 {
  "review": {
-  "status": "accepted",
+  "status": "needs_changes",
   "reviewer": "independent-review-PRREVIEW-ReducibleNonnegativeMatrices~1",
   "head": "9848f5506b96e7e3389b6fbd7a63cb464a8bff52",
   "pr": 4671,
   "folder": "ReducibleNonnegativeMatrices",
-  "date": "2026-12-08",
-  "findings": 0,
-  "blocking": 0,
-  "corrections": 2,
-  "format_notes": 2,
-  "notes": "Full review. All 13 sampled targets and all 16 Lean statements recomputed on degenerate cases; 3.2 re-proved independently; 3.1 and 3.3 tested exactly on 3,000 random matrices. 39 library declarations opened at the pins; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; dependency check 0 problems; automatic checks all passed. No source text (S, HS, G) could be read legally: 0 of 32 locators checked, wording and arrangement not compared; flagged to the human reviewers.",
-  "text": "20e88291f13eba42"
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full read-only review of all 13 sampled sections and 16 theorem signatures; exact adversarial computations on 15 matrices. All automatic checks passed, including targeted build and supplier-gap check. Independent dependency check: 152 roadmaps, 783 edges, 0 problems. Original Lean elaboration passed with only 16 sorry warnings; all 26 actual declaration types checked, no lost necessary binder; one-tactic probes closed 0/16. Main, open-roadmap and board ownership searches completed. Seven distinct Schneider locators read; Gantmacher text and full Hershkowitz–Schneider proofs unavailable through approved access. Section checker unavailable. Two P2 findings concern proof-route assertions; one core metadata correction. No previous review or filed text.",
+  "text": "20e88291f13eba42",
+  "supplier_gaps": "add"
  }
 }
