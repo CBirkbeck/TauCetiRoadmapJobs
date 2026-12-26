@@ -16,7 +16,8 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/42335#issuecomment-8064533664"
-cited_for = ["Final targets T1-T16 (filed §§1-16)", "the five statements owed to Part IV §14 and used by Part VII: filed §§5, 7, 12, 15, 16"]
+cited_for = ["README 1.1-10.4: the locator of every section (filed §§1-16)", "the five statements used by ResolutionInPositiveCharacteristicPartVII: README 4.3, 5.4, 8.4, 10.3, 10.4 (filed §§5, 7, 12, 15, 16)"]
+version_note = "openai/math commit 25d68c0 (update of December 19, 2026), folder lean/OAI; Apache-2.0; files cited by path and declaration"
 
 [[source]]
 id = "Stacks"
@@ -32,4 +33,4 @@ sha256 = "856da50cae9411e01c683df56750faea38b462d72af89293b720aa428459989e"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["SchemeAndStackFoundations §0.35, the section this roadmap adds on idempotents of tensor products over a field and geometric connectedness (definition and comparison)"]
+cited_for = ["SchemeAndStackFoundations §0.32, the section this roadmap adds to Layer 0 on idempotents of tensor products over a field and geometric connectedness (Definition 10.48.3; Lemmas 10.48.2 and 10.48.6 as comparisons)"]

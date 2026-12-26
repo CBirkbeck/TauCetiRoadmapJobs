@@ -1,0 +1,46 @@
+{
+ "additions": [
+  {
+   "slug": "pcii-superdiagonal-quotients",
+   "supplier": "ProfiniteCohomologyPartII",
+   "layer": "Layer 1: unitriangular quotients and Dwyer's criteria",
+   "id": "1.7",
+   "title": "Superdiagonal quotients over a multiplicatively closed subgroup"
+  },
+  {
+   "slug": "asii-product-seminorm-any-field",
+   "supplier": "AdicSpacesPartII",
+   "layer": "Layer R0: morphisms and admissible affinoid products",
+   "id": "R0.23",
+   "title": "the product seminorm over an arbitrary nonarchimedean field"
+  },
+  {
+   "slug": "tba-nonarchimedean-pushouts",
+   "supplier": "TropicalAndBerkovichArithmetic",
+   "layer": "Layer 0: Berkovich spectra and analytic comparison",
+   "id": "0.33",
+   "title": "Nonarchimedean contractive pushouts"
+  },
+  {
+   "slug": "ssf-idempotents-tensor-products",
+   "supplier": "SchemeAndStackFoundations",
+   "layer": "Layer 0: schemes and morphisms",
+   "id": "0.32",
+   "title": "Idempotents of tensor products over a field and geometric connectedness"
+  },
+  {
+   "slug": "dvf-separably-closed-subfields",
+   "supplier": "DefectOfValuedFields",
+   "layer": "Layer 4: completions of valued fields of arbitrary height",
+   "id": "4.2",
+   "title": "Relatively separably closed subfields of henselian fields"
+  },
+  {
+   "slug": "ddr-pbasis-lifting-prank",
+   "supplier": "DerivedDeRhamCohomology",
+   "layer": "Layer 0: André–Quillen criteria and local differential algebra",
+   "id": "0.27",
+   "title": "Lifting along a p-basis and the p-rank in algebraic extensions"
+  }
+ ]
+}
