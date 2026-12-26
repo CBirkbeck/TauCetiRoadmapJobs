@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalAndLocalRegisters~1",
+  "head": "53ac7d23c7eb71e46d700c276733e580fad355ee",
+  "pr": 9167,
+  "folder": "GlobalAndLocalRegisters",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample of 15 sections (1.1-1.4, 2.5, 2.6, 3.7-3.10, 4.11, 4.12, 5.13-5.15) checked against the 27 cited OAI26lib files at 25d68c0 (no sorry/axiom/native_decide; all named declarations found, statements matched) and 24 OAI26TSF locators at printed pages; supplier addition DeligneWeightsAndPurity 0.20 checked against ECD Rem. 4.3 p. 20, Stacks 09GU/09GV/030F/030M and the pinned Mathlib/Tau Ceti names of its route; adversarial table with computed instances for every sampled section, the four headlines and 0.20. 122 cross-roadmap Needs items resolved: 43 at open heads (SFP a3ca37f, PL 4300cfd, PLIV 9924448, RSS 6d21986) and this head, 79 against the accepted board designs of HyperfiniteLengthCategories I, II, III, V (no PR; left to the human reviewers). Automatic checks all passed and were rerun: dependency check 148 roadmaps/761 edges/0 problems, section check 0 findings; Suggested.lean elaborates with sorry as the only warning; #check types match README 1.1(b),(d); one-tactic probes (simp, exact?, aesop) close none of the 4 theorems. Parser probe: the unsigned HyperfiniteLengthCategories ids are read as nothing now and as that roadmap's sections once it is in the tree (format note only). Copy scan: none. Filed text: 16 sections, no departures. Scope: in scope by maintainers' decision 1.",
+  "text": "511f188157096ee9",
+  "supplier_gaps": "add"
+ }
+}
