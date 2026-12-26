@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AbelianCategoriesWithLengthPartII"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. M3 of the filing. Printed page numbers equal the page positions (running head read on p. 530). Same file (same sha256) as the key OAI26RHE of ArithmeticTensorProductFormula and its parts. Compared only; no statement of this roadmap rests on it."
+locator_scheme = "theorem"
+locator = "Definition 5.2 'Coherent arithmetic category' (p. 488); Definition 5.5 'Integral maps and positive primitive formulas' (p. 489); unnumbered paragraph 'Transport on intervals' (pp. 505–506); Definition 5.58 'Strong extension' with the remark after it (p. 529); Definition 5.64 'Rank categories and their extensions' with the remark after it (p. 535); Definition 6.64 'State on the local category' (p. 589)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T18:00:18Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1", "2", "4", "5"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by BSD/RADCOM/Cat/Builder/Extend.lean; the other 29 files named were read at the same commit (no sorry, no axiom). Read as text; cited by file and declaration name. The library calls an additive category with cuts a Sheet."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/Cat: Maps/{Defs, Basic, Link, PP, Total}.lean (1); Builder/{Wires, Test, WireTests, WireAction, WireUnique, Extend}.lean (2); ElCopy.lean, SubTransfer.lean, FactorIso.lean (3); LocLen/{Strict, Defs, SES}.lean, Length/{MapDefs, Map}.lean (4); Maps/{Reflection, Sub, Exact, RegPP, TotalReflection}.lean (5); located, not restated: Length/{Basic, Build}.lean (Part I), BSD/RADCOM/C03/Coh/{Defs, Map}.lean (Map.lean theorem reflects_of_full, for the converse in 5), HeckeWeil/AR/{SortMetric, Rank}.lean (the library's route in 4(a))"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/Builder/Extend.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/Builder/Extend.lean"
+fetched_at = "2026-12-26T18:00:59Z"
+sha256 = "ec32d6a048afb71d2e73d5c90638ac27f44e59a8139b32ce10ce0ad588a22b30"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1", "2", "3", "4", "5"]
