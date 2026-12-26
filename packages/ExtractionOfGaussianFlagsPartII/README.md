@@ -86,7 +86,7 @@ For a size n at G, ZSeg(0, n) is small at G and nonempty; sizes are closed under
 
 *Proof route.* (a) Σ_(i∈[n]) (f(i + 1) − f(i)) = f(n) − f(0) over [n], which is small at G (HyperfiniteLengthCategoriesPartII §§4.12(a) and 4.13(e), at the scale H); every term has a G-tiny positive part, so the sum has one too (HyperfiniteLengthCategoriesPartII §4.13(b), at the ambient scale H with the smaller scale G). On ℤˢ, compose with the shift by 0. (b) [n + 1] is small at G, hence testable (HyperfiniteLengthCategoriesPartII §2.7(d)); a legal selection of maximisers on [n + 1] × I (HyperfiniteLengthCategoriesPartII §3.8(f)) composed with stamp_n. (c) With i from (b), p = f(t, i(t)) bounds f(t, ·), so the legal g(t) = f(t, i(t)) has g(t + 1) ≲ g(t) for t < n, and (a) gives g(t) ≲ g(0) ≲ 0. (d) (c) at the scale G, where ≲ is ≤, for f(t, j) − a − res_G(min(t, n))·r, using res_G(t + 1) = res_G(t) + 1.
 
-*Needs:* 1.1 (for the second Check only); the sections of HyperfiniteLengthCategoriesPartII that the Dependencies of this layer list for this section.
+*Needs:* 1.1 (for the second Check only); the sections of HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
 
 **Checks.**
 
@@ -102,7 +102,7 @@ The constant families satisfy every clause of 1.2 with equality; at the least sc
 
 ### Dependencies
 
-1.1 uses ExtractionOfGaussianFlags §2.5 (the constants ledgerD and iterCap and the facts (C2) and (C4) of its Conventions) and HyperfiniteLengthCategoriesPartII §§1.2, 2.7 and 5.14; 1.2 uses HyperfiniteLengthCategoriesPartII §§2.7, 3.8, 4.12 and 4.13. The second Check of 1.2 alone uses 1.1(g). The first Check of 1.2 alone uses HyperfiniteLengthCategories §4.13.
+1.1 uses ExtractionOfGaussianFlags §2.5 (the constants ledgerD and iterCap and the facts (C2) and (C4) of its Conventions) and HyperfiniteLengthCategoriesPartII §§1.2, 2.7 and 5.14; 1.2 uses HyperfiniteLengthCategoriesPartII §§2.7, 3.8, 4.12 and 4.13 and HyperfiniteLengthCategoriesPartVI §4.12. The second Check of 1.2 alone uses 1.1(g). The first Check of 1.2 alone uses HyperfiniteLengthCategories §4.13.
 
 ## Layer 2: Tight sectors, lists and flag addition
 
@@ -158,7 +158,7 @@ A *list* is a map x : ℤˢ → sectors. It is *ready of size n* (n ∈ ℤˢ) i
 
 *Proof route.* (a) x(max(n + 1, i)) ≤ x(i) ≤ x(min(0, i)). (b) The laws of residue sums, termwise (HyperfiniteLengthCategoriesPartII §4.12(b)). (c) For 0 < i ≤ n, toll x(i) = bill(x, i) − bill(x, i − 1) ≤ bill(x, n) by (b), and 2.3(a); outside (0, n] the list is north or south, which are tight. Conversely each term of the bill of a clean list has a G-tiny value, and a residue sum over the G-small ZSeg(0, N) of such terms has one too (HyperfiniteLengthCategoriesPartII §4.13(b)).
 
-*Needs:* §§1.2 and 2.3; the sections of HyperfiniteLengthCategoriesPartII that the Dependencies of this layer list for this section.
+*Needs:* §§1.2 and 2.3; the sections of HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
 
 **Checks.**
 
@@ -237,7 +237,7 @@ The identity arrow of an object to itself at one scale (ExtractionOfGaussianFlag
 
 ### Dependencies
 
-2.3 uses ExtractionOfGaussianFlags §2.3, HyperfiniteLengthCategories §§2.5 and 4.10, HyperfiniteLengthCategoriesPartII §4.13 and HyperfiniteLengthCategoriesPartIII §§2.7, 2.8, 3.9, 3.14 and 4.16; 2.4 uses 2.3, ExtractionOfGaussianFlags §§2.3, 2.4 and 2.5, GlobalAndLocalRegisters §4.11, HyperfiniteLengthCategoriesPartIII §§2.8 and 3.13 and HyperfiniteLengthCategoriesPartVI §4.14; 2.5 uses 1.2, 2.3 and HyperfiniteLengthCategoriesPartII §§4.12 and 4.13; 2.6 uses 1.2, 2.3, 2.5, ExtractionOfGaussianFlags §2.3 and HyperfiniteLengthCategoriesPartVI §4.12; 2.7 uses 2.3, 2.5, 2.6, HyperfiniteLengthCategoriesPartIV §1.4 and HyperfiniteLengthCategoriesPartVI §4.12; 2.8 uses 1.2, 2.3, 2.5 and 2.7.
+2.3 uses ExtractionOfGaussianFlags §2.3, HyperfiniteLengthCategories §§2.5 and 4.10, HyperfiniteLengthCategoriesPartII §4.13 and HyperfiniteLengthCategoriesPartIII §§2.7, 2.8, 3.9, 3.14 and 4.16; 2.4 uses 2.3, ExtractionOfGaussianFlags §§2.3, 2.4 and 2.5, GlobalAndLocalRegisters §4.11, HyperfiniteLengthCategoriesPartIII §§2.8 and 3.13 and HyperfiniteLengthCategoriesPartVI §4.14; 2.5 uses 1.2, 2.3, HyperfiniteLengthCategoriesPartII §§4.12 and 4.13 and HyperfiniteLengthCategoriesPartVI §4.12; 2.6 uses 1.2, 2.3, 2.5, ExtractionOfGaussianFlags §2.3 and HyperfiniteLengthCategoriesPartVI §4.12; 2.7 uses 2.3, 2.5, 2.6, HyperfiniteLengthCategoriesPartIV §1.4 and HyperfiniteLengthCategoriesPartVI §4.12; 2.8 uses 1.2, 2.3, 2.5 and 2.7. The second Check of 2.5 alone uses ExtractionOfGaussianFlags §2.3, for its identity arrow. The second Check of 2.7 alone uses HyperfiniteLengthCategoriesPartIV §3.11.
 
 ## Layer 3: Iteration and exact prefix sums
 
@@ -255,7 +255,7 @@ Let W be an object of a length category at a scale K, Bit = ★(Bool) with the e
 
 *Proof route.* (a) A read has lo = w(r(p), off) ⊓ w(r(p), on) and hi = w(r(p), on), both programs; constants, ⊓, ⊔, reindexing and cases are the statement of GlobalAndLocalRegisters §4.11; a join has lo = ⋁ lo ⊓ ⋁ hi and hi = ⋁ hi. (b) Depth completeness on the testable I × Bit, from (i, b) ↦ x_i.lo or x_i.hi as b is off or on, with the program taking the lo or the hi part of f by cases on b; y is gath of the run, and pair(x.lo, x.hi) = x (2.3(c)). (c) form is a join of cases of north, south and (read ⊓ north) ⊔ south, so (a) applies; run (b) on I × ZSeg(0, N) with fetch, and read off the lists with 2.6(a): fetch(n(t), ·) is ready of size n(t), and it returns a list ready of size n(t) unchanged.
 
-*Needs:* §§2.3, 2.5 and 2.6; GlobalAndLocalRegisters §4.11; the sections of HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section.
+*Needs:* §§2.3, 2.5 and 2.6; GlobalAndLocalRegisters §4.11; the sections of HyperfiniteLengthCategoriesPartIII and HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
 
 **Checks.**
 
@@ -272,11 +272,11 @@ Let V be depth complete at d, I testable, len ≤ d G-moderate, N and m sizes at
 
 *Proof route.* 3.9(c) from nil with f(t, i, z) = merge(x(t, i), z(i)), a join of constants ⊓ fetches, ready of size m + n(t) by 2.7(a). Clean: bill(y(a + 1, i), n(a + 1)) ≲ bill(x(a, i), m) + bill(y(a, i), n(a)) ≲ bill(y(a, i), n(a)) by 2.8 and 2.5(c); 1.2(a) up to t ≤ len gives bill(y(t, i), n(t)) ≲ bill(nil, 0) = 0, and 2.5(c) gives cleanliness. The induction runs over the residue sum of 1.2(a), not over the external predicate "clean".
 
-*Needs:* §§1.2, 2.5, 2.7, 2.8 and 3.9; GlobalAndLocalRegisters §4.11.
+*Needs:* §§1.2, 2.5, 2.7, 2.8 and 3.9; GlobalAndLocalRegisters §4.11; the sections of HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
 
 **Checks.**
 
-- *Lists of size zero.* For m = 0 every x(t, i) is nil, merge(nil, z) = z (2.7, Checks), and y(t, i) = nil for every t.
+- *Lists of size zero.* For m = 0 every x(t, i) is nil, merge(nil, z) = z (2.7, Checks), and y(t, i) = nil for every t ≤ len.
 
 Status: T1. Locator: OAI26lib, X/DAG/Prefix.lean (accum); proved in the collection's Lean development.
 
@@ -288,7 +288,7 @@ Status: T1. Locator: OAI26lib, X/DAG/Prefix.lean (accum); proved in the collecti
 
 *Proof route.* (a) Put a(t) = min(t, l)·r and n(t) = 2a(t). 2.6(e), for the size 2r, the offset −r and the index type I × [l + 1] (testable by 1.2(b)), gives lists z(i, s) reading F(i, s) at (2r, −r); put x(t, i) = z(i, stamp_l(t)). 3.10, with len = l, m = 2r and N = 2lr, gives y. Then X(i, t) = decode(y(min(t, l), i), −a(min(t, l))) (2.6(c)) is read by y(t, i) at (n(t), −a(t)) for t ≤ l, and is on [−lr, lr]; X(i, 0) = 0 by 2.6(b), as y(0, i) = nil; by 2.7(b), y(t + 1, i) reads F(i, t) + X(i, t) at (n(t + 1), −a(t + 1)), so X(i, t + 1) = F(i, t) + X(i, t) = X(i, t) + F(i, t) by 2.6(b) and HyperfiniteLengthCategoriesPartIV §3.11(a). (b) For a stack W, 2.4(c) gives an object depth complete at iterCap with a vertical arrow onto W at ledgerD; iterCap is G-moderate as ledgerD ≤ G (1.1(a)); then (a) with d = iterCap.
 
-*Needs:* §§1.1, 1.2, 2.4, 2.6, 2.7 and 3.10; GlobalAndLocalRegisters §4.11; the sections of ExtractionOfGaussianFlags and HyperfiniteLengthCategoriesPartIV that the Dependencies of this layer list for this section.
+*Needs:* §§1.1, 1.2, 2.4, 2.6, 2.7 and 3.10; GlobalAndLocalRegisters §4.11; the sections of ExtractionOfGaussianFlags, HyperfiniteLengthCategoriesPartIV and HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
 
 **Checks.**
 
@@ -305,7 +305,7 @@ For the identity arrow of an object O to itself at one scale with O depth comple
 
 ### Dependencies
 
-3.9 uses 2.3, 2.5, 2.6, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategoriesPartIII §4.16; 3.10 uses 1.2, 2.5, 2.7, 2.8, 3.9 and GlobalAndLocalRegisters §4.11; 3.11 uses 1.1, 1.2, 2.4, 2.6, 2.7, 3.10, ExtractionOfGaussianFlags §§2.4, 2.5 and 2.7, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategoriesPartIV §3.11.
+3.9 uses 2.3, 2.5, 2.6, GlobalAndLocalRegisters §4.11, HyperfiniteLengthCategoriesPartIII §4.16 and HyperfiniteLengthCategoriesPartVI §4.12; 3.10 uses 1.2, 2.5, 2.7, 2.8, 3.9, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategoriesPartVI §4.12; 3.11 uses 1.1, 1.2, 2.4, 2.6, 2.7, 3.10, ExtractionOfGaussianFlags §§2.4, 2.5 and 2.7, GlobalAndLocalRegisters §4.11, HyperfiniteLengthCategoriesPartIV §§1.4 and 3.11 and HyperfiniteLengthCategoriesPartVI §4.12.
 
 ## Layer 4: Midpoints to any precision
 
@@ -366,7 +366,7 @@ Status: T1. Locator: OAI26lib, X/DAG/Coins.lean (Coins, testable, bit, flip, kee
 
 *Proof route.* (a) Take an internal g with g =ₐ_(v(H)) val f (HyperfiniteLengthCategoriesPartII §3.8(f)), z = max(g, 0) and β(i) = ∫z(i, ·) d unif(S), the internal mean under the uniform probability of S (HyperfiniteLengthCategoriesPartII §4.10(b)), legal in i (HyperfiniteLengthCategoriesPartII §4.10(d)); β ≥ 0 and β(i) =ₐ_(v(H)) val avg_s f(i, s) (HyperfiniteLengthCategoriesPartII §§4.11(d) and 4.12(d)), so β(i) is G-tiny; c(i) = √(β(i) + ε_G) (HyperfiniteLengthCategoriesPartII §3.8(a)) is positive and G-tiny with β ≤ c²; ok(i, s) holds when z(i, s) ≤ c(i). The pointwise inequality c·[z > c] ≤ z, with the monotonicity and homogeneity of the internal mean (HyperfiniteLengthCategoriesPartII §4.10(d)), bounds the internal mean π(i) of [z(i, ·) > c(i)] by c·π ≤ β ≤ c², so π ≤ c is G-tiny, and the average, whose value is π up to a G-tiny error (HyperfiniteLengthCategoriesPartII §4.11(d)), is 0; on ok, f ≲ z ≤ c ≲ 0. (b) 1.2(c) for f(t, i) = avg_s bill(y(t, i, s), m): clean at t = 0 (2.5(c)); 4.12(b) with the flip law gives bill(y(t + 1, i, s), m) + bill(y(t + 1, i, flip_t s), m) ≲ bill(y(t, a(t, i), s), m) + bill(y(t, b(t, i), s), m); average (the maximum over s of the left side minus the right side is attained, HyperfiniteLengthCategoriesPartII §3.8(e), and is ≲ 0, so averaging keeps ≲) and reindex by the bijection flip_t (HyperfiniteLengthCategoriesPartII §4.12(d)). Then (a) on [n + 1] × I with stamp_n, and 2.5(c). (c) Encode X (2.6(e)); take a trail (4.13(c)) and ok from (b); put z(t, i, s) = y(min(t, n), i, s) if ok(t, i, s), else x(i), and Y = decode(z, o) (2.6(c)), with Y(0) = X by 2.6(b). With r(s) = [not ok(t, a(t, i), s)] + [not ok(t, b(t, i), s)] + [not ok(t + 1, i, s)], avg r = 0; where r < 1, 4.12(c) applies; with M the maximal distance over s (HyperfiniteLengthCategoriesPartII §3.8(e)), avg d ≤ √(dim O) + max(M − √(dim O), 0)·avg r.
 
-*Needs:* §§1.2, 2.5, 2.6, 4.12 and 4.13; GlobalAndLocalRegisters §4.11; the sections of HyperfiniteLengthCategoriesPartII that the Dependencies of this layer list for this section.
+*Needs:* §§1.2, 2.5, 2.6, 4.12 and 4.13; GlobalAndLocalRegisters §4.11; the sections of HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
 
 **Checks.**
 
@@ -413,7 +413,7 @@ Let K be a linearly ordered field and M a type. A *midpoint pseudometric* on M w
 
 **Checks.**
 
-- *Normed spaces and CAT(0) spaces.* A normed space over ℝ with μ(x, y) = (x + y)/2 is an instance. So is a CAT(0) space with μ(x, y) the point at time 1/2 of a geodesic segment from x to y: the midpoint inequality is `TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace` at t = 1/2.
+- *Normed spaces and CAT(0) spaces.* A normed space over ℝ with μ(x, y) = (x + y)/2 is an instance: the midpoint inequality is Mathlib `dist_midpoint_midpoint_le`, which holds in every seminormed space over ℝ. So is a CAT(0) space with μ(x, y) the point at time 1/2 of a geodesic segment from x to y: the midpoint inequality is `TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace` at t = 1/2.
 - *A common seed is no substitute.* In ℝ with μ(x, y) = (x + y)/2, take S = I = {1, …, 10}, n = 1, a = b = id, x₀ = 0, and Y(1, i, s) = 10 for s = i and 0 otherwise. The hypothesis holds with r = 1, each average being 10/10. One seed s₀ for every time and vertex has error 10 > 5 = (1 + 4n)·r at the vertex i = s₀. The route's choice avoids it: g(1, i, i) = 9 and g(1, i, s) = 1 for s ≠ i, so σ(1, i) ≠ i, with error 0 at every vertex.
 - *One seed.* For S a point, σ is constant and the bound holds with the factor 1.
 - *The factor 1/2 of the midpoint inequality.* On ℝ the sum μ(x, y) = x + y satisfies |μ(x, y) − μ(a, b)| ≤ |x − a| + |y − b| but not the midpoint inequality: at x = 1 and y = a = b = 0 the left side is 1 and (d(x, a) + d(y, b))/2 = 1/2. With the factor 1 in place of 1/2, the induction of the route gives, for a = b = id, only avg_s g(t, i, s) ≤ (2^(t+1) − 2)·r, against 2t·r.
@@ -429,7 +429,7 @@ Flags of an object whose only subobjects are ⊥ and ⊤ (as a line is among the
 
 ### Dependencies
 
-4.12 uses 1.2, 2.5, 2.6, 2.7, 2.8, HyperfiniteLengthCategoriesPartIV §§1.4, 3.8 and 3.9 and HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13; 4.13 uses 1.1, 2.5, 3.9, 4.12, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategories §2.5; 4.14 uses 1.2, 2.5, 2.6, 4.12, 4.13, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategoriesPartII §§3.8, 4.10, 4.11 and 4.12; 4.15 uses 1.1, 1.2, 2.4, 4.13, 4.14, ExtractionOfGaussianFlags §§2.4 and 2.5, GlobalAndLocalRegisters §4.11, HyperfiniteLengthCategoriesPartII §3.8, HyperfiniteLengthCategoriesPartIV §1.4 and HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13; 4.27 uses only Mathlib.
+4.12 uses 1.2, 2.5, 2.6, 2.7, 2.8, HyperfiniteLengthCategoriesPartIV §§1.4, 3.8 and 3.9 and HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13; 4.13 uses 1.1, 2.5, 3.9, 4.12, GlobalAndLocalRegisters §4.11 and HyperfiniteLengthCategories §2.5; 4.14 uses 1.2, 2.5, 2.6, 4.12, 4.13, GlobalAndLocalRegisters §4.11, HyperfiniteLengthCategoriesPartII §§3.8, 4.10, 4.11 and 4.12 and HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13; 4.15 uses 1.1, 1.2, 2.4, 4.13, 4.14, ExtractionOfGaussianFlags §§2.4 and 2.5, GlobalAndLocalRegisters §4.11, HyperfiniteLengthCategoriesPartII §3.8, HyperfiniteLengthCategoriesPartIV §1.4 and HyperfiniteLengthCategoriesPartVI §§4.12 and 4.13; 4.27 uses only Mathlib.
 
 ## Layer 5: The vertical channel
 
@@ -707,6 +707,7 @@ Compared only, never used: the submodular minimisers of GraphConnectivityAndFlow
 - `Finite.exists_min` (`Mathlib/Data/Fintype/Lattice.lean`): a function from a finite nonempty type to a linear order attains its minimum; used in 4.27.
 - `Finset.sum_comm` (`Mathlib/Algebra/BigOperators/Group/Finset/Sigma.lean`): exchange of two finite sums; used in 4.27.
 - `Real.log_le_sub_one_of_pos` (`Mathlib/Analysis/SpecialFunctions/Log/Basic.lean`): log x ≤ x − 1 for x > 0; transferred to ℝˢ in 5.19(a).
+- `dist_midpoint_midpoint_le` (`Mathlib/Analysis/Normed/Affine/AddTorsor.lean`): in a seminormed space over ℝ, the distance between the midpoints of (p₁, p₂) and (p₃, p₄) is at most (d(p₁, p₃) + d(p₂, p₄))/2; named in a Check of 4.27, not used by its route.
 
 ### From Tau Ceti
 
@@ -749,14 +750,14 @@ Compared, not applied: `TauCeti.IsSubmodular.isSublattice_minimizers` (`TauCeti/
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartIV
 
-- §§1.2–1.4: flags, cuts, "within [a, b]", +, shift and scale, with (X + Y)_t ≤ c exactly when X_a ⊓ Y_b ≤ c for t ≤ a + b (2.7, 4.12, 4.15).
+- §§1.2–1.4: flags, cuts, "within [a, b]", +, shift and scale, with (X + Y)_t ≤ c exactly when X_a ⊓ Y_b ≤ c for t ≤ a + b (2.7, 3.11, 4.12, 4.15).
 - §§3.8 and 3.9: frames and codes, the codes of shifts, and the joint frame of two flags (4.12).
 - §3.11(a): X + Y = Y + X and 0 + X = X (2.7, 3.11).
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartVI
 
-- §4.12: ZSeg(a, b), integral flags on [a, b], step families, the formula (X + Y)_z = ⋁_i X_i ⊓ Y_(z−i), floors, and d through codes, with d(floor X, X)² ≤ dim V (2.6, 2.7, 4.12, 4.15, 5.26).
-- §4.13(a)–(b): d is a pseudometric with d(X + Z, Y + W) ≤ d(X, Y) + d(Z, W) and d(scale(X, a), scale(Y, a)) = max(res a, 0)·d(X, Y) (its (a)); mid(X, Y) = scale(X + Y, 1/2) (its (b)) (4.12, 4.15).
+- §4.12: ZSeg(a, b), integral flags on [a, b], step families, the formula (X + Y)_z = ⋁_i X_i ⊓ Y_(z−i), floors, and d through codes, with d(floor X, X)² ≤ dim V (1.2, 2.5, 2.6, 2.7, 3.9, 3.10, 3.11, 4.12, 4.14, 4.15, 5.26).
+- §4.13(a)–(b): d is a pseudometric with d(X + Z, Y + W) ≤ d(X, Y) + d(Z, W) and d(scale(X, a), scale(Y, a)) = max(res a, 0)·d(X, Y) (its (a)); mid(X, Y) = scale(X + Y, 1/2) (its (b)) (4.12, 4.14, 4.15).
 - §4.14(a): sectors, obj, up, down, through(a, b) = (a.hi, b.lo ⊔ a.hi) with dim obj(through(a, b)) = D(b.lo, a.hi) and up(down U) = (U ⊓ hi) ⊔ lo (2.4, 5.24).
 
 ## References

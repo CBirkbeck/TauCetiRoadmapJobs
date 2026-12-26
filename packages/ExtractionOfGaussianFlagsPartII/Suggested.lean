@@ -33,9 +33,9 @@ Not statable at the pins:
   (ExtractionOfGaussianFlags §§2.3–2.5) and depth completeness (GlobalAndLocalRegisters §4.11);
   none of these is in Mathlib or Tau Ceti.
 * *Gossip* (README 4.15(c)–(d)): besides those carriers, it needs the residue field `R_G` of a
-  scale (HyperfiniteLengthCategoriesPartII §2.6), the named size `iterCap`
-  (HyperfiniteLengthCategoriesPartII §5.14), and the distance and midpoints of flags
-  (HyperfiniteLengthCategoriesPartVI §4.13).
+  scale (HyperfiniteLengthCategoriesPartII §2.6), the named size `iterCap` = Slack_680000000
+  (ExtractionOfGaussianFlags, Conventions; HyperfiniteLengthCategoriesPartII §5.14 for Slack_i),
+  and the distance and midpoints of flags (HyperfiniteLengthCategoriesPartVI §4.13).
 * *Carrying flags and Carries* (README 5.26(c)): besides those carriers, it needs recipients,
   windows and live cuts, and flag transfers (ExtractionOfGaussianFlags §§2.3 and 2.5–2.7), with the
   scales `QS_i` and the bound `Cloud_685000000` (HyperfiniteLengthCategoriesPartII §5.14).
