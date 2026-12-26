@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartVII~3",
+  "head": "a24b44ab7ddb6494cbd533c83f99d1998dece15b",
+  "pr": 9143,
+  "folder": "ResolutionInPositiveCharacteristicPartVII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 21 changed lines since fe5e756. Checked: the two changed passages (Conventions paragraph on formal statements, module docstring) against the companion Lean file of ResolutionInPositiveCharacteristicPartIV at its open head (same pins, carriers with real bodies, 74 lines, §§6.2, 6.3, 7.1, 9.1), and a test statement of 5.4 on copies of those carriers, which elaborates. Previous small corrections C01-C03 repaired; N01 deferred (D01 stands). Title and description read against the head: one small correction (the description still names a DerivedDeRhamCohomology §0.27 of Part VI's pull request, which that pull request has removed). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning. No sampled section falls in the changed passages. Scope: in scope by maintainers' decision 1, line carried.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "N01: §0.27 of `TauCetiRoadmap/DerivedDeRhamCohomology/README.md` should name `isPBasis_iInf_of_directed` after its clause (1) and `isPBasis_iInf_frobeniusChain` after its clause (2).",
+    "where": "DerivedDeRhamCohomology README §0.27, this pull request's supplier addition",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristicPartVII~2"
+   }
+  ],
+  "text": "63184a57b6437b2a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a24b44ab7ddb6494cbd533c83f99d1998dece15b",
+   "head": "a24b44ab7ddb6494cbd533c83f99d1998dece15b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "537bcacdb9b20cbe",
+   "to": "63184a57b6437b2a"
+  }
+ }
+}
