@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~37",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since ff00df2: the one changed sentence of PS.1.9 (h⁰ of finite étale F-schemes) repairs the previous N01 and was checked against the section's route and Checks; the 9 supplier citations of PS.1.9 resolved; previous N02 carried as a format note; the seeded sample lies outside the change; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; the worker's automatic checks all passed; pull request text checked against the head; fingerprint kinds not verifiable.",
+  "text": "58b6276a13c6d11c",
+  "supplier_gaps": "add"
+ }
+}
