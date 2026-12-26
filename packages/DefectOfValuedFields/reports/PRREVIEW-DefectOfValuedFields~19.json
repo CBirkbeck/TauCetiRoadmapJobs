@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~19",
+  "head": "776b120afa3b927b0b0db5d6cc0034548ec7dfc4",
+  "pr": 9181,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 11 changed lines since dbf164f: the previous R01 (double ownership of the comparison of §8.5) is repaired by attributing it to clause (c) of the supplier's section, read at the supplier's open head; the changed §8.5 statement, its derivation, its Needs line and the changed supplier-contract sentence were checked against that clause and §8.1 (K10b (1.2) opened); four instances computed; pull-request text read against the head; automatic checks all passed (targeted build, dependency check 0 problems, section check 0 findings, supplier-gap check); Suggested.lean unchanged, elaborates with 15 sorry warnings only; deferred D01, D02, D03 stand; two format notes on untouched text carried.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of #9170 and this pull request merges second has to renumber its §8.5 of DefectOfValuedFields (with the \"README §8.5(b)\" reference in the docstring of its appended Lean theorem) and eve",
+    "where": "renumbering at the rebase of whichever of #9170 and this pull request merges second",
+    "raised": "PRREVIEW-DefectOfValuedFields~13"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: either this branch is rebased on #9170 (first in the merge order), with §2.7 then citing #9170's §8.5 for the definition and the existence criterion and keeping (a), (b) and (d), or #9170's Defec",
+    "where": "rebase this branch on #9170, or #9170's §8.5 cites §2.7 here",
+    "raised": "PRREVIEW-DefectOfValuedFields~13"
+   },
+   {
+    "id": "D03",
+    "severity": "",
+    "title": "C01: Refresh the five editorial destinations for Layer 8 and §§8.1–8.4 in `goals/fingerprint-changes/DefectOfValuedFields-bc7bad19.toml` and remove the stale DerivedDeRhamCohomology §0.27 references f",
+    "where": "goals/fingerprint-changes/DefectOfValuedFields-bc7bad19.toml",
+    "raised": "PRREVIEW-DefectOfValuedFields~18"
+   }
+  ],
+  "text": "6f15415aa8d1ca53",
+  "supplier_gaps": "add"
+ }
+}
