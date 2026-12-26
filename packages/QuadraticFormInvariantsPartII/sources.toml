@@ -171,3 +171,22 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-07"
 cited_for = ["6.0", "6.4"]
+
+[[source]]
+id = "adh"
+authors = "Matthias Aschenbrenner, Lou van den Dries, Joris van der Hoeven"
+title = "Asymptotic Differential Algebra and Model Theory of Transseries"
+year = 2017
+venue = "Ann. of Math. Studies vol. 195, Princeton University Press, Princeton 2017"
+arxiv = "1509.02588v7"
+locator_scheme = "theorem"
+locator = "Proposition 3.3.8 with Lemma 3.3.9, p. 117 (proof p. 118)"
+url = "https://arxiv.org/abs/1509.02588v7"
+fetched_from = "https://arxiv.org/pdf/1509.02588v7"
+fetched_at = "2026-12-26T06:33:36Z"
+sha256 = "2991ed89913265aaa7d3f1b1192c1c9f50110f52890a5f42ad5359c9dfc843da"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v7 (2 January 2025). Statement and page numbers are those printed in this copy; its printed page is its file page minus 18. The Princeton edition was not read, so the roadmap cites this copy's numbers."
+cited_for = ["6.6"]

@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariantsPartII~15",
+  "head": "83bf1ceb76012f4e57fa4c4603496fb1b6a3bf4c",
+  "pr": 8690,
+  "folder": "QuadraticFormInvariantsPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 57 changed lines since 15e52f0. Checked the added section 6.6 and its Lean theorem bijective_residue_iff_maximal: statement, route and four Checks recomputed; ADH Proposition 3.3.8 with Lemma 3.3.9 read at the locator; Mathlib and Tau Ceti declarations opened at the pins; duplication searched by object; dependency check 0 problems, section check 0 findings, sign check 0 problems; Suggested.lean elaborates with sorry the only warning (20); one-tactic probe does not close the theorem. The folder is unchanged since the previously reviewed head; its three small corrections stand (lists not recording the addition; two on untouched text). None of the 15 seeded-sample targets lies in the change.",
+  "text": "3cf2f62d7089d33f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "83bf1ceb76012f4e57fa4c4603496fb1b6a3bf4c",
+   "head": "e0e2a1fb8dd2cc5d887871cdc988ded9d503860a",
+   "findings": 1,
+   "lines": 7,
+   "folders": [
+    "QuadraticFormInvariantsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
