@@ -25,7 +25,7 @@ Stated below:
   keep the ledger feasible through `R`.
 * Trees of local responses (README §3.14(a)): for a good clock, a ledger feasible through
   `reach(r₀ + k)` has prefix-monotone extensions, feasible through `3`, that respond at tier `r₀`
-  to every query bundle of every list of length at most `k`.
+  to every query bundle below `N` of every list of length at most `k`.
 
 The coordinate forms of the two theorems above on desks (README §§2.12(b) and 3.14(b)) are these
 statements for the space `X → ℝ` with the coordinate queries; they are README targets.
@@ -101,8 +101,8 @@ least `1 + e` times what its challengers cost (README §1.2(b)). -/
 def Claims (G : ChallengeGame I C) (w : I → C → ℝ) (a : I → C) : Prop :=
   (1 + G.e) * G.riv w a ≤ G.inc w a
 
-/-- **The sparse obstruction** (README §1.8(c); OAI26lib, `P/Round.lean`, obstruct). In a
-challenge game with a nonempty set of candidates, if `2M < (1 + e)^T`, some docket of at most
+/-- **The sparse obstruction** (README §1.8(c); OAI26lib, `EllipticRank/Particle/Round.lean`,
+obstruct). In a challenge game with a nonempty set of candidates, if `2M < (1 + e)^T`, some docket of at most
 `R^(2+20T)` rows has no cost table in range claiming at all of its rows. Neither the number of
 tasks nor the number of candidates enters the bound. -/
 theorem exists_sparse_obstruction [Nonempty C] (G : ChallengeGame I C) {T : ℕ}
@@ -138,7 +138,8 @@ def FeasibleThrough (Ω : Set E) (L : Set (Set E)) (n : ℕ) : Prop :=
 def comparisonCell (e : ℝ) (f g : E →ᴬ[ℝ] ℝ) : Set E :=
   {x | f x ≤ (1 + e) * g x}
 
-/-- **The selection lemma** (README §2.12(a); coordinate form OAI26lib, `P/Picks.lean`, picks).
+/-- **The selection lemma** (README §2.12(a); coordinate form OAI26lib,
+`EllipticRank/Particle/Picks.lean`, picks).
 Let `Ω` be a compact convex subset of a real vector space `E` carrying a topology, `L` a ledger
 of closed convex cells, `I` a finite set of tasks, `C` a nonempty set of candidates and
 `key i c` a continuous affine cost query for each task and candidate. If `(e, M, #I, R)` is a
@@ -218,7 +219,8 @@ def RespondsAt (Ω : Set E) (c : Clock) (Base L : Set (Set E)) (n : ℕ) (q : Qu
     Answered Ω L c.e μ ∨ ∃ B : Set (Set E), IsLedger B ∧ Base ⊆ B ∧
       FeasibleThrough Ω B (c.reach n) ∧ Pins Ω B q.queries v ∧ Broken Ω B c.M μ
 
-/-- **Trees of responses** (README §3.14(a); coordinate form OAI26lib, `P/Tree.lean`, tree).
+/-- **Trees of responses** (README §3.14(a); coordinate form OAI26lib,
+`EllipticRank/Particle/Tree.lean`, tree).
 Let `Ω` be a compact convex subset of a real vector space carrying a topology, `c` a good
 clock, `Base ⊆ L` with `L` a ledger feasible through `reach(r₀ + k)`. There is a map `F` from
 finite lists of query bundles to ledgers containing `L`, increasing along prefixes, such that for
