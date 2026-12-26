@@ -1,0 +1,10 @@
+# Review of AbelianKacMoodyCategorifications (pull request #9332 at 8574235)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the personal-mathematics test fails for part of the roadmap. Four stated targets (the relative projective cover of §2.1, the deformed nilHecke quotients and new-dot formula of §2.3, the bubble formula on cyclotomic modules of §3.2) cite only arXiv:2612.41395 (Brundan–Savage–Webster, submitted 24 December 2026, no journal) and the repository `bwebste/KleshchevMartinLean`; the pull request's author is `bwebste`. The field, the headline targets and the fit pass.
+
+Field: representation theory (categorical Kac–Moody actions), mathematics. Headline sources, venues as the arXiv records or the README's references give them: Chuang–Rouquier, Ann. of Math. 167 (2008); Brundan–Davidson, Contemp. Math. 683 (2017); Brundan–Savage–Webster, Selecta Math. 26 (2020), journal reference on arXiv:1907.11988; their update, J. Pure Appl. Algebra 230 (2026); Losev, Math. Z. 274 (2013); Webster, Compos. Math. 151 (2015). Layer 4 rests on Webster's arXiv:1603.06311v4, not yet published; its arXiv comment says it is to appear in J. London Math. Soc. (publisher's page not checked). Authors matching the pull request's author: Webster, in all of the Webster and Brundan–Savage–Webster items; only arXiv:2612.41395 and the repository lack a refereed version. Those four targets also credit Boehmler–Marczinzik, a Hexagon preprint of 13 December 2026 on a host that is not a refereed venue. I found no refereed source for the new-dot formula or the cyclotomic bubble formula as stated. Line of research served: Heisenberg and Kac–Moody categorification (Selecta 2020). Lowest rung: Mathlib abelian and linear categories and the pinned Tau Ceti finite comodule category; eight supplier roadmaps are on main.
+
+## For the human reviewers
+
+- Does the roadmap belong as it stands? Its headline layers rest on refereed literature, but §§2.1, 2.3 and 3.2 add targets whose only source is the pull request author's two-day-old preprint arXiv:2612.41395 and his repository.
