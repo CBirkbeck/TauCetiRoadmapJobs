@@ -1,102 +1,103 @@
-# Review of LagrangeAndMarkovSpectra (pull request #4838 at 443fb28)
+# Review of LagrangeAndMarkovSpectra (pull request #4838 at baf8214)
 
 **Verdict:** accepted
 
-**Summary.** Accepted: no statement, Check or worked example was found false, every sampled locator in Gyoda, Zhang and Matheus supports the statement it is cited for, and the Lean file elaborates with `sorry` as its only warning. There are four small corrections (the recovery of the digits of `cfValue a` is used by three routes and stated nowhere; the route of 1.1 is circular as worded; one Check quotes a supplier beyond its range; one prior-work pointer cannot be followed) and five format notes, none blocking. Four points are left for the human reviewers: the omission of Hall's ray, the preprint status of the main source, the order of Layers 1–3 and 5 against that source, and three names shared with outside formalisations.
+**Summary.** Accepted: no statement, Check or worked example was found false. Every sampled locator in Gyoda, Zhang and Matheus supports the statement it is cited for, every numerical Check was recomputed and agrees, and `Suggested.lean` elaborates at the pins with `sorry` as its only warning. There are four small corrections (the `core` key, a slip in the continuity route of 1.1, an incomplete Check in 5.4, and the size of what the route of 5.1 leaves unstated) and two format notes, none blocking. Four points are left for the human reviewers: the omission of Hall's ray, the preprint status of the main source, the order of the layers against that source, and three names shared with outside formalisations.
 
-## C01 — Three routes use that the partial quotients of `cfValue a` are `a`, and no target states it
+## C01 — `metadata.toml` does not say that the roadmap is core
 
-An implementer of 2.7, 3.4 or 4.2 needs the converse of 1.2: for `a` with `a (k + 1) ≥ 1`, `⌊cfValue a⌋ = a 0` and `partQuot (cfValue a) k = a (k + 1)`. The route of 2.7 (line 301) puts `α = [0; b₁, b₂, …]` and then applies 2.4 to the partial quotients `bₙ` of `α`; the route of 3.4 (line 411) says "every `b` arises from `θ = [b₀; b₁, …]` and `η = [b₋₁; b₋₂, …]` by 1.1", which needs `biDigits θ η = b`; 4.2 (line 478) takes "the purely periodic irrational with that period". Target 1.1 states convergence, the recursion, the bounds, irrationality and continuity, and 1.2 states only the other direction (`ξ` is the value of its own digits).
+The file holds the one line `topic = "math.NT"`. The repository's README ("Say whether it is core") asks a number-theory roadmap for a second line `core = true`; without it, workers that choose among the core roadmaps pass this one over. The two closest roadmaps on main, RotationDiscrepancy and Equidistribution, both carry the line. Add `core = true` after the topic.
 
-The fact follows from the bounds and the recursion of 1.1 by induction, so nothing is false. The smallest change is one more clause in 1.1 (or 1.2) stating it, with the locator Gyoda, Theorem 2.3.4 (the two maps are mutually inverse), and "1.1" in the routes then points at a stated result.
+## C02 — The continuity route of 1.1 puts two sequences in an interval that only one of them determines
 
-## C02 — The route of 1.1 derives irrationality from uniqueness and the strict bounds from irrationality
+In the route of 1.1 (lines 102–104), two admissible sequences that agree on the indices `0, …, n` are said to "have values in the same interval between consecutive convergents, of length `1/(qₙ qₙ₊₁)`". They share the convergents up to the `n`-th, but `qₙ₊₁ = aₙ₊₁qₙ + qₙ₋₁` depends on the entry `a (n + 1)`, on which they may differ, so the interval between the `n`-th and `(n + 1)`-th convergents is not common to both. The interval they do share is the one between the `(n − 1)`-th and `n`-th convergents, of length `1/(qₙ₋₁ qₙ) ≤ 1/((n − 1)n)`. Writing that interval makes the sentence true; the conclusion (continuity on the admissible sequences) is unchanged.
 
-As worded (lines 88–91), the route goes round: irrationality is "against uniqueness (Gyoda, Theorem 2.3.4)", and the bounds are "strict by irrationality". But uniqueness of the expansion needs `⌊cfValue a⌋ = a 0`, that is the strict bound `cfValue a < a 0 + 1`; and Gyoda's Theorem 2.3.4 comes after irrationality and uses it (its map `F` is defined into `ℝ \ ℚ`, and its proof uses Lemma 2.3.5).
+## C03 — The second Check of 5.4 does not yet show that the bound `3` cannot be raised
 
-Either order works without the circle. Strictness comes directly from the value lying strictly between consecutive convergents (this is the proof of Gyoda's Lemma 2.3.5); the digits of `cfValue a` are then `a` (C01), the expansion does not terminate, and `GenContFract.terminates_iff_rat` gives irrationality. Or cite Gyoda's own argument for irrationality inside Theorem 2.3.2, which uses the convergent error bound and no uniqueness.
+The Check (line 607) infers "the bound `3` cannot be raised" from `3 ∈ 𝓛` alone. That needs one more fact: no quadratic irrational has Lagrange value `3`, so an irrational with `L = 3` is not quadratic. The fact holds: by 2.8 with Gyoda's Theorem 3.3.5 a quadratic value is `√(t² ∓ 4)/F` with integers `t` and `F ≥ 1`, and `t² ∓ 4 = 9F²` means `(t − 3F)(t + 3F) = ±4`, whose only integer solutions have `F = 0`. One clause saying so completes the Check.
 
-## C03 — The Check of 2.5 quotes ProbabilisticAndMetricNumberTheory 4.10 for every irrational `ξ`; that target is stated for `0 < x < 1`
+## C04 — The route of 5.1 rests on three chapters of the source that no target states
 
-The Check (lines 264–266) says that with `bounded_partial_denominators_iff_badlyApproximable` "this says that, for irrational `ξ`, `L(ξ) < ⊤` exactly when the partial quotients are bounded". The supplier's 4.10 reads "For irrational 0<x<1, the native partial denominators of GenContFract.of x are bounded if and only if BadlyApproximable x". The conclusion is true for every irrational `ξ`, but the reduction to `ξ − ⌊ξ⌋` (both sides are unchanged by an integer translation) is not in 4.10. Say "for irrational `ξ` in `(0, 1)`", or add the translation in a clause.
+The *Needs:* line of 5.1 lists 2.8, 3.4 and three Tau Ceti declarations, but its route takes from Gyoda the Farey labelling (Definition 5.3.6), the Cohn matrix `C_t = F_{S(t)}` (Theorem 7.4.9) with trace `3m_t` and lower-left entry `m_t` (Theorem 7.2.1), and the minimality of that entry among the cyclic shifts, which Gyoda's proof of Theorem 8.1.1 obtains from the length results Theorems 6.2.7 and 6.2.15. I read these statements and the proof of Theorem 8.1.1: the route describes them correctly, and the statement of 5.1 is supported. But these are Chapters 5 to 7 of the source, so most of the work behind Markov's theorem is carried by one route sentence and is invisible to anyone who schedules from the *Needs:* lines. The same holds, to a lesser degree, for 5.2 (mechanical words: Lemma 8.3.13, Propositions 8.2.8 and 8.3.15).
 
-## C04 — The mirror named for the Hall's-ray credit cannot be opened; the original repository can
+The author may prefer to leave this as it is, since a route is not binding. If not, the smallest change would be one further section in Layer 5, before 5.1, stating at `(k₁, k₂, k₃) = (0, 0, 0)` what 5.1 uses: for every Markov number `m` there is a finite sequence `S` of positive integers with `tr F_S = 3m` and `(F_S)₂₁ = m`, and `m` is the least lower-left entry among the cyclic shifts of `S`.
 
-The Prior work entry (lines 715–716) and the description say that K-Yamada-2002/hall-ray was "read in the mirror competemath/tengoku at commit `4278ae6…`, folder `Tengoku/HallRay`". That repository answered "Not Found" on 2026-12-09, so a reader cannot check the credit there. The original repository at commit `a584e5620124` has both statements: `hall_ray : Set.Ici (6 : ℝ) ⊆ spectrum` in `HallRay/Theorems/HallRay.lean` and `hall_C4` in `HallRay/Cantor/Hall.lean`, without `sorry` in those files. Cite those two paths and drop the mirror, in the README and in the description.
+## N01 — `TauCeti.BinaryQuadraticForm.T_smul` is a statement about integral forms
 
-## N01 — Process wording in four docstrings and one README sentence
+The Check of 3.3 and the supplier contract quote it beside the real forms of this roadmap. At the pin it is stated for `TauCeti.BinaryQuadraticForm ℤ` and `ModularGroup.T`. The form of the Check, `x² − xy − y²`, is integral, so the Check is right (`f(x − y, y) = x² − 3xy + y²`); "for integral forms" in the contract line would say what the declaration covers.
 
-The docstrings of the four copied definitions (`partQuot`, `convNum`, `convDen`, `convErr`) end "to be replaced by that roadmap's or Tau Ceti's declaration", and Scope and ownership ends "No roadmap on main or open pull request is named as a consumer" (line 633). Both describe a state of the repository at a date. "Copied verbatim from …" alone, and "No consumer is named", say the same without it.
+## N02 — The *Needs:* line of 5.4 does not list 3.5
 
-## N02 — Three dependency summaries omit Layer 1
-
-The opening guide (line 31) says Layers 4 and 5 rest on Layers 2 and 3, and the Dependencies of Layer 5 say "Layers 2–4", but 4.2 and 5.4 list 1.3 in their *Needs:* lines. The Dependencies of Layer 2 name no Layer 1 item, nor RotationDiscrepancy 1.1 (`partQuot`, used in 2.3, 2.4 and 2.8), nor ProbabilisticAndMetricNumberTheory 4.10 (the Check of 2.5).
-
-## N03 — The docstring of `spectra_below_three` promises more than the statement
-
-It says `3` "is a limit of smaller elements of both"; the statement, like 5.3 in the README, has `3 ∈ closure (lagrangeSpectrum ∩ Iio 3)` only. (The other half is true by 5.2.) Align the docstring, or add the conjunct.
-
-## N04 — Two route sentences would be clearer
-
-In 3.4 (line 406) "up to a positive factor that cancels in the quotient": a canonical reduced form is a nonzero multiple `c` of `(x − θy)(x + y/η)`, with `c < 0` allowed (for example `−(x² − xy − y²)`); what cancels is `|c|`, by which both `√D` and `inf |f|` scale. In 5.2, step 2, "blocks `11` and `22` of even lengths" reads better as "runs of `1`s and of `2`s, each of even length" (Gyoda, Theorem 8.3.6).
-
-## N05 — For the next pin: Tau Ceti main already has the four copied definitions and half of 1.2
-
-On Tau Ceti main, after the pin, `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Convergents.lean` declares `Real.partQuot`, `Real.convNum`, `Real.convDen`, `Real.convErr` and `Real.one_le_partQuot`. Nothing changes at this pin; when it moves, the copies become imports and the first clause of 1.2 cites `Real.one_le_partQuot`.
+The route of 5.4 applies the classification "to the limits of shifted tails", which is the construction in the route of 3.5 (Gyoda, Proposition 3.2.3 and Theorem 3.2.4). 5.2 already needs 3.5, so no order changes; listing 3.5 on the line of 5.4 would match the route.
 
 ## Verified sound
 
 | Statement | Instances tried | Values computed | Result | Change |
 |---|---|---|---|---|
-| 1.1 `cfValue_spec` | `a = 1`; `a = 2`; `a = 0` | `φ`; `1 + √2`; all convergents `0` (junk). `qₙ ≥ n` gives interval `≤ 1/n²` | true | C01, C02 |
-| 1.2 `complete_quotients` | `φ`, `√2`, `1/2`, negative `ξ` | digits `1`, `2`; `1/2` gives `(2, 0, 0, …)`; `⌊ξ⌋ + 1/[a₁; …]` holds for `ξ < 0` | true; Gyoda 2.3.3, 2.3.4 | none |
-| 1.3 Lagrange's theorem | `√2`, `1 + √3`, `e` | `[1; 2̄]`; `[2; 1, 2, …]`, root of `X² − 2X − 2`; `e` digits unbounded | true; Gyoda 2.5.3 (1), 2.5.4 | none |
-| 2.1 `lagrangeValue` | `q = 0`; rational; `e` | term `⊤` once; `⊤`; Perron value `19.0266` at digit `18` | definition as intended | none |
-| 2.2 approximation reading | `φ`, `2/2` against `1/1`; `L = 1` | `2.472 = 4 × 0.618`; set infinite (Dirichlet) | true both directions | none |
-| 2.3 Perron's identity | `√3 + 1/7`, `n = 0…5`; `φ`, `n = 0` | `n = 2`: both sides `0.0058911727347…`; shifted tail off by `0.8601` at `n = 3`; `0.381966` both | true, index pinned | none |
-| 2.4 Perron's formula | `√2`; `(11 + √221)/10 = [2; 1, 1, 2, 2, …]` | `√8`; sup of Perron values `√221/5` to 79 digits | true; Gyoda 3.1.3 (`λₙ = αₙ₊₁ + qₙ₋₁/qₙ`), Matheus Prop 21 | none |
-| 2.5 finiteness | rational `r`; `√2`; `e` | `⊤`, not badly approximable; finite; `⊤` | true; Tau Ceti definition read at the pin | C03 |
-| 2.6 invariance | `√3 + 1/7` and two images (det `1`, `−1`); `2φ` | period length 30 in all three, max `169.740979141749`; `L(2φ) = 2√5 ≠ √5` | true; Gyoda 3.3.1 | none |
-| 2.7 `lagrangeSpectrum_eq` | constant `1` | `ℓₙ = φ + 1/φ = √5` | true; Gyoda Cor 3.1.6, Lemma 3.1.7 | C01 |
-| 2.8 periodic case | period `(2, 2, 1, 1)`; `(1, 2)`; `n % k` for `n < 0` | `√221/5` (trace `15`, `F₂₁ = 5`); `√12`; `Int.emod` is `≥ 0` | true; Gyoda 3.3.3, 3.3.4 | none |
-| 3.1 `markovValue` | `⟨1, −1, −1⟩`; `⟨5, 11, −5⟩`; `xy`; `D ≤ 0` | `√5`; `D = 221`, min `5` at `(1, 0)`, `(−13, 5)`; `⊤`; `0/x = 0`, `0/0 = 0` | junk values as stated | none |
-| 3.2 admissibility | `x² − 2y²`; `x² − y²`; `a = 0` | admissible; zero `(1, 1)`; zero `(1, 0)` | true both directions | none |
-| 3.3 invariance | `T` on `⟨1, −1, −1⟩`; non-indefinite `f` | `⟨1, −3, 1⟩`, `D = 5`; `iInf` over a permuted set, unchanged | true for every `f` | none |
-| 3.4 bi-infinite formula | `(x − θy)(x + y/η)` | coefficients `⟨1, 1/η − θ, −θ/η⟩`; `D = (θ + 1/η)² = ℓ₀²`; roots irrational | true; Gyoda 4.3.3, 4.3.4 | C01, N04 |
-| 3.5 `𝓛 ⊆ 𝓜` | periodic examples | `L = S(b)` on `(2, 2, 1, 1)` | true; Gyoda 3.2.5, 4.3.4; Zhang 43, 47 | none |
-| 4.1 closedness | `√(9m² − 4)/m → 3` | entries `< y + 1` so `≤ ⌊y⌋ + 1`; limit `c` has `ℓ₀(c) = y`, `ℓₙ(c) ≤ y` | true; Zhang 45, 46, 47 | none |
-| 4.2 closure of quadratic values | quadratic `L` is `√(t² ∓ 4)/F₂₁` | never `3`, so `3` is a limit only | true; Zhang 46 | C01 |
-| 5.1 Markov values | `m = 1, 2, 5, 13, 29, 34, 194` | sup of Perron values minus `√(9m² − 4)/m`: `≤ 10⁻⁷⁹` each; `m = 0` gives `0` | true; Gyoda 8.1.1, 8.1.2 | none |
-| 5.2 Markov's theorem | `(1*, 2, 2, 1*)`; period `(1, 2)` | `2 + 1/φ² + 1/φ = 3`; `√12 > 3` | true; Gyoda 8.3.1 | N04 |
-| 5.3 bottom of the spectra | `m = 13, 29`; Vieta at the least coordinate | `2.99604`, `2.99921`; `3x₁x₂ − x₀ > x₂` | true | N03 |
-| 5.4 `L < 3` forces quadratic | `√3` | `L = √12 > 3`, converse fails | true; Gyoda 8.3.16 | none |
+| 1.1 `cfValue_spec` | `a = 1`; `a = 2`; `a = 0`; `a 0 = 0`; shift | `φ`; `1 + √2`; junk; value in `(0, 1)`, floor `0`; shifted head `a 1 ≥ 1` so `1/cfValue` defined | true; Gyoda 2.3.2, 2.3.4, 2.3.5, 2.4.5 read | C02 (route only) |
+| 1.2 `complete_quotients` | `φ`; `√2`; `1/2`; negative `ξ` | digits `1`; `2`; `(2, 0, …)` excluded by `Irrational`; `⌊ξ⌋ : ℤ` cast, tail `> 1` | true; Gyoda 2.3.3, 2.3.4 | none |
+| 1.3 Lagrange's theorem | `√2`; `1 + √3`; `e` | `[1; 2̄]`; `[2; 1, 2, …]`, `(1+√3)² − 2(1+√3) − 2 = 0`; digits unbounded | true; Gyoda 2.5.3 (1), 2.5.4 | none |
+| 2.1 definitions | `q = 0`; rational; `e` | one term `⊤`; `⊤` at every multiple of the denominator; Perron value `19.02659` at digit `18` | as intended; Matheus Definitions 4, 6 | none |
+| 2.2 approximation reading | `φ` with `2/2`, `1/1`; `L` above and below the `limsup` | `2.4721 = 4 × 0.6180`; set infinite below, finite above | true; Gyoda Definition 3.1.1 | none |
+| 2.3 Perron's identity | `√3 + 1/7 = [1; 1, 6, 1, 168, …]`, `n = 0..5`; `φ`, `n = 0` | both sides `0.12509204957398`, `0.87048957087499`, `0.0058911727347104`, `0.86602552240502`, …; shifted tail off by `0.8601` at `n = 3`; `0.381966…` both | true; index pinned; Matheus Proposition 21 | none |
+| 2.4 Perron's formula | `√2`; period `(2, 2, 1, 1)` after `0, 3, 1`; `1 + √3`; `2φ` | `2.82842712`; max over `60 ≤ n < 100` is `2.97321374946 = √221/5`; `3.46410161514 = √12`; `4.472135955 = 2√5` | true; Gyoda 3.1.3 (`λₙ = αₙ₊₁ + 1/βₙ`, README index shifted by one) | none |
+| 2.5 finiteness | rational; `√2`; `e` | `⊤` and not badly approximable (definition at the pin includes `Irrational`); finite; `⊤` | true both ways | none |
+| 2.6 invariance | `√3 + 1/7`, `(2ξ+1)/(ξ+1)`, `(ξ+2)/(ξ+1)`; `2φ` | period length `30` for all three (pre-periods `1, 3, 1`), max Perron value `169.7409791417` each; `2√5 ≠ √5` | true; Gyoda 3.3.1 | none |
+| 2.7 `lagrangeSpectrum_eq` | constant `1`; error bound | `ℓₙ = φ + 1/φ = √5`; `1/((n−1)(2n−3)) ≤ 1/(n(n−1))` for `n ≥ 3` | true; Gyoda Corollary 3.1.6, Lemma 3.1.7 | none |
+| 2.8 periodic case | `(2, 2, 1, 1)` from `N = 2`; `k` not least; `n < 0` in `n % k` | `√221/5` (difference `< 10⁻¹⁵⁰`); `(1, 1)` gives `√5`; `Int.emod ≥ 0` | true; Gyoda 3.3.3, 3.3.4 | none |
+| 3.1 definitions | `⟨1,−1,−1⟩`; `⟨1,−2,−1⟩`; `⟨5,11,−5⟩`; `xy`; `D ≤ 0` | minima `1`, `1`, `5` over `|x|,|y| ≤ 80`, `D = 5, 8, 221`; `⊤`; `0` | as intended; Gyoda Definition 4.1.1, Matheus Definition 8 | none |
+| 3.2 `isAdmissibleForm_iff` | `x² − 2y²`; `x² − y²`; `a = 0`; `c = 0` | admissible; zero `(1, 1)`, root `1`; zero `(1, 0)`; root `0`, zero `(0, 1)` | true both ways; Gyoda 4.1.2–4.1.4 | none |
+| 3.3 `markovValue_smul` | `T` on `⟨1,−1,−1⟩`; reflection | `f(x − y, y) = ⟨1, −3, 1⟩`, `D = 5`; `(x, y) ↦ (x, −y)` permutes lattice points | true; Gyoda 4.2.1, 4.3.1 | N01 |
+| 3.4 bi-infinite formula | expansion of the product; `biDigits` at `n = −1, −2` | `⟨1, 1/η − θ, −θ/η⟩`, `√D = θ + 1/η = ℓ₀`; `⌊η⌋₊`, `partQuot η 0` | true; Gyoda 4.3.3, 4.3.4 | none |
+| 3.5 `𝓛 ⊆ 𝓜` | periodic examples | `L = S(b) = √221/5` on `(2, 2, 1, 1)` | true; Gyoda 3.2.5, 4.3.4; Zhang 43, 47 | none |
+| 4.1 closedness | `S(b⁽ʲ⁾) → y` | entries `< S < y + 1`, so `≤ ⌊y⌋ + 1`; `ℓ₀(c) = y`, `ℓₙ(c) ≤ y` | true; Zhang 45, 47 | none |
+| 4.2 closure of quadratic values | value `3` | `(t − 3F)(t + 3F) = ±4` forces `F = 0`: a limit, never a quadratic value | true; Zhang 46 (read through Definition 14 and its proof) | C03 |
+| 5.1 Markov values | `m = 1, 2, 5, 13, 29, 34, 194` with the README's periods; `m = 0` | sup of Perron values minus `√(9m² − 4)/m` below `10⁻¹²⁵` in all seven; `0` | true; Gyoda 8.1.1, 8.1.2, 7.2.1, 7.4.9 read | C04 |
+| 5.2 Markov's theorem | `(1*, 2, 2, 1*)`; period `(1, 2)` | `[2; 2, 1̄] + [0; 1̄] = 3.00000000000`; `√12 > 3` | true; Gyoda 8.3.1, 8.3.2, 8.3.4, 8.3.6, 8.3.7 | none |
+| 5.3 bottom of the spectra | `m = 1, 2, 5, 13, 29`; `x₀ ≤ x₁ ≤ x₂` | `2.23607, 2.82843, 2.97321, 2.99605, 2.99921`; `3x₁x₂ − x₀ ≥ 2x₂ > x₂` | true | none |
+| 5.4 `L < 3` forces quadratic | `√3` | `L = √12 > 3`, converse fails | true; Gyoda 8.3.16 and its proof | C03, N02 |
+
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| 2.5 (Check), Layer 2 Dependencies, supplier contracts | ProbabilisticAndMetricNumberTheory §4.10 | yes, on main | yes: `bounded_partial_denominators_iff_badlyApproximable`, for irrational `0 < x < 1` | used in a Check only |
+| Scope and ownership | ClassicalArithmeticCompletion 4.3, 4.22, 4.23, 4.92, 4.100, 4.101 | yes, six headings on main | yes: Markoff surface, positive triples, Vieta moves, Markoff's theorem, tree, coprimality | ownership statement; the layers use the pinned names |
+| Scope and ownership | GeometryOfNumbersAndQuadraticArithmetic | yes, on main | yes | no section cited, none needed |
 
 Downstream use: Markov's theorem (5.2, the README's capstone), 4 clauses: `lagrangeSpectrum` → 2.1; `markovSpectrum` → 3.1 on `TauCeti.BinaryQuadraticForm ℝ`; `markovNumbers` → 5.1 on `TauCeti.positiveMarkoffTriples`; `markovNumberValue` → 5.1. In `Suggested.lean`.
-Downstream use: Perron's formula (2.4), 4 clauses: `lagrangeValue` → 2.1; tail `cfValue (partQuot ξ (n + 1 + ·))` → 1.1 with the copied `partQuot`; `convDen` → copied from Equidistribution; irrationality → hypothesis. In `Suggested.lean`; coercions elaborate to real division.
+Downstream use: Perron's formula (2.4), 4 clauses: `lagrangeValue` → 2.1; the tail `cfValue (Real.partQuot ξ (n + 1 + ·))` → 1.1 with Tau Ceti's `Real.partQuot`; `Real.convDen` → Tau Ceti; irrationality → hypothesis. In `Suggested.lean`.
 Downstream use: closedness (4.1), 2 clauses: both spectra → 2.1, 3.1; topology of `ℝ` → Mathlib. In `Suggested.lean`.
 
-- Source locators checked against the text: 50 in Gyoda (Chapters 1–5, 7, 8), 8 in Zhang (Definitions 13, 14, Lemmas 41, 44, Theorems 43, 45, 46, Corollary 47), 6 in Matheus.
-- Library declarations opened at the pin: 9 in Mathlib (`GenContFract`, `convs`, `determinant`, `of_convergence`, `of_one_le_get?_partDen`, `exists_int_eq_of_partDen`, `terminates_iff_rat`, `Real.exists_rat_eq_convergent`, Hurwitz), 19 in Tau Ceti (all of the supplier contract).
-- Cross-roadmap citations resolved on main: RotationDiscrepancy 1.1, Equidistribution Layer 3 (four copies identical, two Check citations), ProbabilisticAndMetricNumberTheory 4.10, ClassicalArithmeticCompletion 4.3, 4.22, 4.23, 4.92, 4.100, 4.101, GeometryOfNumbersAndQuadraticArithmetic.
-- Outside credits opened at their commits: atlas-lean, PaperLib (two files), Rule30PrizeKit, hall-ray, verify-freiman-constant: 17 names found as described.
-- Dependency check: `depcheck: 48 roadmaps, 177 edges, 0 problem(s)`; no change outside the folder.
-- Elaboration: 21 `sorry` warnings, nothing else. The file has no `variable` line, so no binder can be lost; `#check @name` on ten statements showed the intended coercions.
-- One-tactic probe (`rfl`, `simp`, `infer_instance`, `simp_all`): none of the 21 theorems closes. No duplicate in the pinned libraries.
-- Automatic checks: all passed at this head.
+- Source locators read against the text: 50 in Gyoda (Chapters 1–8), 7 in Zhang (Definitions 13, 14, Lemmas 41, 44, Theorems 43, 45, Corollary 47; Theorem 46 through its proof), 5 in Matheus (Definitions 4, 6, 8, Proposition 21, (1.4)–(1.5)). All 15 sampled targets are covered.
+- Library declarations opened at the pins: 7 in Mathlib and 22 in Tau Ceti, each in the file the supplier contract names; `TauCeti.BadlyApproximable`, `Real.partQuot`, `Real.convDen`, `Real.convErr`, `TauCeti.positiveMarkoffTriples`, `eval_smul` and `T_smul` read in full.
+- Duplication by object: no Lagrange or Markov value, spectrum, infinite continued-fraction value, complete quotient, Perron identity or periodicity theorem in the pinned Mathlib or Tau Ceti.
+- Cross-roadmap citations resolved on main: 8 (table above). Dependency check: `depcheck: 155 roadmaps, 801 edges, 0 problem(s)`; no change outside the folder.
+- Elaboration: 21 `sorry` warnings and nothing else. The file has no `variable` line, so no binder can be lost; the 35 elaborated types were compared with the README statements, no change.
+- One-tactic probe (`rfl`, `simp`, `infer_instance`, `simp_all`, `norm_num`): none of the 21 theorems closes.
+- Outside credits: 18 of the 19 names of the Prior work section found at the commits given (8 files opened); `HallRay.hall_ray` is `Set.Ici (6 : ℝ) ⊆ spectrum` and both hall-ray files are free of `sorry`.
+- Headline theorems (Perron's formula, the bi-infinite descriptions and `𝓛 ⊆ 𝓜`, closedness, Markov's theorem): all stated in `Suggested.lean`. Automatic checks: all passed at this head.
 
-Overlap check: read Equidistribution, RotationDiscrepancy, SturmianWordsAndThreeDistances, MaximallyEvenSetsAndWellFormedScales, DimensionOfMeasuresAndDigitSets; nothing shared. Equidistribution 3.2 uses the convergent-error identity inside a route and has no target for it; mechanical words (Sturmian 3.2, 4.2) appear here only in the route of 5.2.
+Overlap check: read RotationDiscrepancy, Equidistribution, MaximallyEvenSetsAndWellFormedScales, DimensionOfMeasuresAndDigitSets, and HilbertModularSurfaces §2.2; nothing shared. RotationDiscrepancy and Equidistribution own the partial quotients and convergent data that the pinned Tau Ceti declares and this roadmap imports; HilbertModularSurfaces §2.2 treats the minus (Hirzebruch–Jung) continued fraction, a different expansion from the regular one of 1.3.
 
-Source independence: 14 passages compared with 3 sources, none shared; largest share Gyoda, 53 of 71 source citations; contents compared with Gyoda: independent (Layers 1–3 and 5 draw on Chapters 2–4 and 8 in that order, with different scopes; the order is forced by the *Needs:* lines of 2.3, 3.4 and 3.5).
+Filed text: none found.
 
-Research link: Markov's theorem (1879–80) and Perron's formula (1921) in the form of Gyoda 2026, whose generalized Markov spectra extend 5.1–5.2; closedness as in Zhang 2024 after Cusick–Flahive 1989; the Lagrange and Markov spectra studied dynamically in Matheus 2017. Rests on the README's sources, which were read.
+Source independence: 19 passages compared with 3 sources, none shared; largest share Gyoda, 76 of 93 numbered locators in the layers; contents compared with Gyoda: independent (Layers 1, 2, 3, 5 draw on Chapters 2, 3, 4, 8 in that order, which the *Needs:* lines of 2.3, 3.4 and 5.2 force; the scopes differ: 2.2 and 2.5 are the roadmap's own, 3.5 is taken from Chapter 3, Layer 4 is from Zhang, Chapters 5–7 give no layer).
+
+Research link: Markov's theorem (1879–80) and Perron's formula (1921), as in Cusick–Flahive 1989 and Gyoda 2026, whose generalized Markov spectra extend 5.1–5.2; closedness as in Zhang 2024 after Cusick–Flahive; the dynamical study of the spectra in Matheus 2018 (Moreira's dimension results). Rests on the README's sources, which were read.
+
+Scope: mainstream mathematics — number theory. Headline targets are in Cusick–Flahive, The Markoff and Lagrange Spectra, AMS Mathematical Surveys and Monographs 30, 1989 (library and AMS catalogue records), and Matheus, Springer Lecture Notes in Mathematics 2213, 2018, pp. 259–291 (publication record); Gyoda and Zhang are arXiv preprints restating them. No cited author matches the pull request's author.
+
+## Filed text
+
+Filed text: none found.
 
 ## Not verifiable
 
+- Gyoda arXiv:2609.28097v1: the text read is v2 (14 December 2026), the version the archive now serves; every number the README cites has the cited content there.
+- Zhang, Theorem 46: the text read is an OCR and the line of the statement is garbled; it was read through Definition 14 and its proof.
 - Cusick–Flahive, Chapter 3, Theorem 2 (cited in 4.2 through Zhang): the book was not read; Zhang's proof of Theorem 46 names it.
-- Zhang, Theorem 46: the text is an OCR of a scan and the line of the statement is garbled; it was read through Definition 14 and its proof.
-- The mirror competemath/tengoku (C04): not reachable. The original repository was read instead.
-- Outside files not opened: `NLagrangeSpectrumDivisibility.lean` and the wishlist of atlas-lean, the formal-papers-2022 and formal-papers-2025 files named in the description, the two PaperLib Markoff files, the file of `Freiman.ray_subset_markov_of_check`.
-- The numerical windows of the Checks of 2.4, 2.8 and 3.4 (`2000 ≤ q < 60000`, `60 ≤ n < 100`, `|y| ≤ 3000`) were not rerun as written; the suprema over the periods were recomputed to 79 digits instead.
+- `Freiman.ray_subset_markov_of_check` in K-Yamada-2002/verify-freiman-constant: the repository has 20 files under `Lean/Freiman` at the commit and the README names none; not opened.
+- The section check is unavailable in this checkout and was not run; the *Needs:* lines were read by hand (no cycle: 4.1 needs 4.2, 5.3 needs 4.1, nothing needs a later section otherwise).
+- That no Lean development anywhere proves Markov's theorem on the spectra: a negative that was not checked beyond the repositories the README names.
 
 ## Source issues
 
@@ -104,7 +105,7 @@ Research link: Markov's theorem (1879–80) and Perron's formula (1921) in the f
 
 ## For the human reviewers
 
-- Scope. Hall's lemma and Hall's ray are left out because K-Yamada-2002/hall-ray proves them, on its own carrier `spectrum` (`HallRay/Theorems/HallRay.lean`). No Tau Ceti roadmap or library states `[6, ∞) ⊆ 𝓛` (README, Scope and ownership).
-- Scope. The main source, Gyoda arXiv:2609.28097v1 (2026), is a preprint with 53 of 71 source citations. Its Chapters 3 and 4 say they follow Aigner 2013 and Reutenauer 2019; the subject is classical.
-- Arrangement. Layers 1, 2, 3, 5 draw on Gyoda's Chapters 2, 3, 4, 8 in that order. Layer 4 is from Zhang; 3.5 is from Chapter 3; Chapters 5–7 are cited by statement only.
-- Licence. Three names coincide with outside files the README credits: `cfValue` (Rule30PrizeKit, `Lagrange.lean`, on `ℕ → ℤ`), `markovValue` and `markovSpectrum` (verify-freiman-constant, `Lean/Berstein/Markov.lean`, on bi-infinite sequences). The statements differ in carrier and form.
+- Scope. Hall's lemma and Hall's ray are left out because K-Yamada-2002/hall-ray proves them on its own carrier (`HallRay/Theorems/HallRay.lean`); that library is no dependency, and no Tau Ceti roadmap states `[6, ∞) ⊆ 𝓛` (README, Scope and ownership).
+- Scope. The main source, Gyoda arXiv:2609.28097 (2026), is a preprint carrying 76 of 93 numbered locators; the README cites no refereed text directly. The theorems are classical (Cusick–Flahive, AMS 1989).
+- Arrangement. Layers 1, 2, 3, 5 draw on Gyoda's Chapters 2, 3, 4, 8 in that order; the route of 5.2 lists the propositions of Gyoda's Section 8.3 in the order of its proof.
+- Licence. Three names coincide with outside files the README credits: `cfValue` (Rule30PrizeKit, `equivalents/Rule30Equivalents/Lagrange.lean`), `markovValue` and `markovSpectrum` (verify-freiman-constant, `Lean/Berstein/Markov.lean`). Carriers and statements differ.
