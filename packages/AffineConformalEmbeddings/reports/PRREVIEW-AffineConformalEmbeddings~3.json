@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AffineConformalEmbeddings~3",
+  "head": "c768c6454780572a1a731f28ab3464c1393c2c33",
+  "pr": 7705,
+  "folder": "AffineConformalEmbeddings",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 82 changed lines since 09f294e. Previous R01 repaired: 4.2 cites FiniteTypeAVOARealization 0.5, read at the head of #6778, whose hypotheses (commutative algebra, injective unit, trivial twist, any category of ordinary modules) cover the use; no cycle. C01, N01, N02 repaired; C02 partly (2.3 still has no source, now a format note). Five new source locators read against the texts (Adamovic-Perse section 2, Biswas-Mukhopadhyay 2.2, Lin-Zheng 4.1, AKMPP Theorem 3.1 and tables, Lin-Wang-Zheng proof of Theorem 2.1) with central charges and indices recomputed; the pinned declaration named in the new docstring opened. Automatic checks: none failed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with three sorry warnings only. The pull request's text agrees with the head.",
+  "text": "024990e5d5aa38ef",
+  "supplier_gaps": "add"
+ }
+}
