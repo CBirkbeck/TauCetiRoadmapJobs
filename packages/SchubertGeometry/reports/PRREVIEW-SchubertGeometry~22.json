@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchubertGeometry~22",
+  "head": "0f7e6170dd2496e6baf5a8b9f32f4344061fd9cd",
+  "pr": 8424,
+  "folder": "SchubertGeometry",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 22 changed lines since ff027a9; checked R01 and the three nonblocking remarks, changed native ideal-sheaf and quotient-rank descriptions, four supplier citations, editorial fingerprints, overlap and PR text. Computed finite-field and dual-number witnesses. All automatic checks passed; independently reran dependency and section checks and Lean elaboration (five sorry warnings only). All 15 seeded targets and five Lean declarations are unchanged. Weyman section 4.3 remains unverified.",
+  "text": "9789e7a3cb236f59",
+  "supplier_gaps": "add"
+ }
+}
