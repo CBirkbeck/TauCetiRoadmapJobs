@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FatouComponentsOfRationalMaps~8",
+  "head": "cc81febc85f77af153f51e724d4e5c6b92b2f356",
+  "pr": 7280,
+  "folder": "FatouComponentsOfRationalMaps",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 10d2611; checked the pull request's title and description against the folder's change (11 insertions, 4 deletions in README §0.1 and a Check of §5.1) and the diffstat (22 roadmap files, 6 Lean files); the two fingerprint kinds; 3 Tau Ceti declarations at the pin; 8 ArithmeticDynamics citations; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 14 sorry warnings and no error; every automatic check passed; no source text opened (no changed passage carries a locator).",
+  "text": "2a7f813f7963a846",
+  "supplier_gaps": "add"
+ }
+}
