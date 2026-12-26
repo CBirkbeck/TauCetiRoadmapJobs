@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BastianiCalculus~1",
+  "head": "b9e7456b7d89c79660b9914d7a96ccbb1191b01f",
+  "pr": 8212,
+  "folder": "BastianiCalculus",
+  "date": "2026-12-26",
+  "findings": 14,
+  "blocking": 14,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full-folder review: all 15 seeded targets examined; GN26 and Nee06 read, native Mathlib locators checked, unavailable primary texts disclosed. Original Lean elaboration, 101 named signature checks, one-tactic probes and two omitted-headline probes completed. Dependency check: 157 roadmaps, 812 edges, zero problems; section check: zero findings. Targeted build and supplier-gap checks reported no failure. Read closest main/open scopes and resolved supplier citations. No worktree edits.",
+  "text": "808ef53a19f59d97",
+  "supplier_gaps": "add"
+ }
+}
