@@ -23,7 +23,8 @@ The headline theorems of the roadmap are these three.
   `ledgerD ≤ G ≤ H`), then `Output(P)`.
 * *Rounding averaged over shifted grids* (README 2.5(f)): for an integer `S ≥ 1`, a nondecreasing
   1-Lipschitz `c : ℝ → ℝ` and every real `a`, the mean over `k < S` of
-  `(c ⌊a + k/S⌋ - c (ramp S (a + k/S)))²` is at most `(c (⌊a⌋ + 1) - c ⌊a⌋)/S ≤ 1/S`.
+  `(c ⌊a + k/S⌋ - c (ramp S (a + k/S)))²` is at most `(c (⌊a⌋ + 1) - c ⌊a⌋)/S`, which is at
+  most `1/S`.
 
 Not statable at the pins: the extraction theorem and the second half, and with them every
 statement of Layers 1–5 of the README other than 2.5(f). Their carriers are the hyperfinite
@@ -49,24 +50,24 @@ namespace TauCetiRoadmap.ExtractionOfGaussianFlagsPartVI
 /-! ## Layer 2: Rounding averaged over grid shifts -/
 
 /-- README 2.5: the soft rounding with `S` steps,
-`ramp S x = max ⌊x⌋ (⌊x⌋ + 1 + S·(x - ⌊x⌋ - 1))`. It equals the floor `⌊x⌋` on the first
-`1 - 1/S` of each unit interval and then rises linearly with slope `S`, reaching `⌊x⌋ + 1` at the
-next integer; for `S = 1` it is the identity. -/
+`ramp S x = max ⌊x⌋ (⌊x⌋ + 1 + S·(x - ⌊x⌋ - 1))`. For `S ≥ 1` it equals the floor `⌊x⌋` on
+the first `1 - 1/S` of each unit interval and then rises linearly with slope `S`, reaching
+`⌊x⌋ + 1` at the next integer; for `S = 1` it is the identity. The formula also accepts `S = 0`,
+where it gives `⌊x⌋ + 1` everywhere; the theorem below assumes `1 ≤ S`. -/
 def ramp (S : ℕ) (x : ℝ) : ℝ :=
   max (⌊x⌋ : ℝ) (⌊x⌋ + 1 + S * (x - ⌊x⌋ - 1))
 
 /-- README 2.5(f), *rounding averaged over shifted grids*: for an integer `S ≥ 1`, a nondecreasing
 `c : ℝ → ℝ` with `c y - c x ≤ y - x` for `x ≤ y`, and every real `a`, the mean over the `S`
 equally spaced shifts `a + k/S`, `k < S`, of the squared difference between `c` at the floor and
-`c` at the soft rounding `ramp S` is at most `(c (⌊a⌋ + 1) - c ⌊a⌋)/S`, which is at most `1/S`.
-The route: on each shift the squared difference is at most the increment of `c ∘ ⌊·⌋` from that
-shift to the next, and these increments telescope. -/
+`c` at the soft rounding `ramp S` is at most `(c (⌊a⌋ + 1) - c ⌊a⌋)/S`; by the Lipschitz bound
+this is at most `1/S`. The route: on each shift the squared difference is at most the increment
+of `c ∘ ⌊·⌋` from that shift to the next, and these increments telescope. -/
 theorem mean_sq_floor_sub_ramp_le (S : ℕ) (hS : 1 ≤ S) (c : ℝ → ℝ) (hc : Monotone c)
     (hlip : ∀ x y : ℝ, x ≤ y → c y - c x ≤ y - x) (a : ℝ) :
     (S : ℝ)⁻¹ * ∑ k ∈ Finset.range S,
         (c (⌊a + (k : ℝ) / S⌋ : ℝ) - c (ramp S (a + (k : ℝ) / S))) ^ 2
-        ≤ (c ((⌊a⌋ : ℝ) + 1) - c (⌊a⌋ : ℝ)) / S ∧
-      (c ((⌊a⌋ : ℝ) + 1) - c (⌊a⌋ : ℝ)) / S ≤ 1 / S := by
+        ≤ (c ((⌊a⌋ : ℝ) + 1) - c (⌊a⌋ : ℝ)) / S := by
   sorry
 
 end TauCetiRoadmap.ExtractionOfGaussianFlagsPartVI

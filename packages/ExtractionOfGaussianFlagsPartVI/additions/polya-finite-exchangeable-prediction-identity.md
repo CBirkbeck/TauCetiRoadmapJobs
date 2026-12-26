@@ -27,7 +27,7 @@ expectation (`MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq`). The last t
 by conditioning on `ℐ` and, for the past, by the tower property
 (`MeasureTheory.condExp_condExp_of_le`).
 
-*Needs:* Mathlib `MeasurableSpace.invariants`, `MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq`,
+*Needs:* 1.2 (for the urn of the Checks); Mathlib `MeasurableSpace.invariants`, `MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq`,
 `MeasureTheory.condExp_condExp_of_le`; Tau Ceti `ExchangeableAt`,
 `condExp_comp_ae_eq_of_pair_law_eq`. No separate source: derived from the exchangeability of the
 draws.
