@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HomogeneousBorelWeilBott~1",
+  "head": "ff027a955e31dacc7d37ab28d73148c2f2fe3051",
+  "pr": 8424,
+  "folder": "HomogeneousBorelWeilBott",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 15 targets plus the five headline theorems: 53 source locators read in 12 sources (Andersen 1979b and 1983, Andersen-Kulkarni, Andersen's survey, Jantzen 1985, Demazure 1968, Stacks, Alexandre, Ananyevskiy-Samokhin, Tits, Snowden-Wiles, Franjou-van der Kallen), all agreeing; Andersen 1979a and Weyman could not be read. Adversarial table of 24 rows with computed values. 69 cross-roadmap section citations resolved. Dependency check 0 problems, section check 0 findings. Suggested.lean elaborates with 57 sorry warnings and nothing else; one-tactic probe closes none of the 57 open theorems. At least 37 Tau Ceti declarations named in the README are on Tau Ceti's main but not at the pinned commit (small correction, flagged to the human reviewers).",
+  "text": "5151703fcab22ef8",
+  "supplier_gaps": "add"
+ }
+}
