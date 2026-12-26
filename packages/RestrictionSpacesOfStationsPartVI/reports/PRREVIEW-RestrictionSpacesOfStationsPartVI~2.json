@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RestrictionSpacesOfStationsPartVI~2",
+  "head": "befb4d3c68976917f892b2d87d4721c44611ed56",
+  "pr": 9166,
+  "folder": "RestrictionSpacesOfStationsPartVI",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "No finding. Same head as the previous review; its correction to the description is unrepaired and carried as C01 (four suppliers without a pull request are prerequisites, not consumers) and C02 (the build gives no sorry warning; Suggested.lean declares nothing). N01: RestrictionSpacesOfStationsPartV is now open as #9182, so its ids can carry the section sign; all resolve there. 15 sampled sections and 4 headlines match the collection's library; 31 sections match the filed text.",
+  "text": "463558839c241150",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "befb4d3c68976917f892b2d87d4721c44611ed56",
+   "head": "befb4d3c68976917f892b2d87d4721c44611ed56",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
