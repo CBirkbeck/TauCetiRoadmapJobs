@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExtractionOfGaussianFlagsPartIV~2",
+  "head": "82f4fb3c575325c95000b5343cc5a45d45113daf",
+  "pr": 9337,
+  "folder": "ExtractionOfGaussianFlagsPartIV",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Second full review at an unchanged head. Seeded sample 0.22, 2.2, 2.3, 2.5-2.7, 3.8, 4.11-4.14, 5.15-5.18 recomputed and read against the 34 cited library files at commit 25d68c0 (170 declaration names, no sorry or axiom) and the 9 manuscript locators; headlines 0.21, 0.22, 5.19(b), 6.20 and the supplier addition ProjectiveConfigurationTheorems 1.4 recomputed; 134 supplier citations resolved (44 read at the clause); filed text of board issue 42166 compared, no departure. Automatic checks all pass (dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only); none set aside. The earlier small correction on the description is unrepaired and repeated.",
+  "text": "5369ab5faba8e701",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "82f4fb3c575325c95000b5343cc5a45d45113daf",
+   "head": "82f4fb3c575325c95000b5343cc5a45d45113daf",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
