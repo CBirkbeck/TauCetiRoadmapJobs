@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "QuantitativeEquipartition"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 4.6.2.1, paragraph 'Repetition and conditional entropy' (pp. 178-179), Definition 4.49 (p. 178), Example 4.50 (p. 178)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T20:03:44Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder of the December 19, 2026 edition, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages read from the running heads (p. 178 and p. 179 checked; printed page = page position). Cited by section, definition, example and page, never by lines of the extracted text. Comparison only (Section 6 of the roadmap): no statement of the roadmap is the manuscript's. Same key as in the other packages of this family."
+cited_for = ["Scope", "4", "6"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Leaf: Prob, ProbPi, RV, Entropy, Channel (1); Gibbs (2); Fano, Mismatch, Sample, Shunt (3); lean/OAI/NumberTheory/EllipticRank/XTR/AEP: TV (1), Couple (3), Data, Sizing, Typical, Greedy, Harvest, Refine (4), Bundle, Studio, Align (5); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/AEP/Bundle.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/AEP/Bundle.lean"
+fetched_at = "2026-12-26T20:04:20Z"
+sha256 = "386b116cd3ddd75c798280cb61734f6fc1e9ee6ae666ab33c978f0b50f33543d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/XTR/AEP/Bundle.lean; Align, Data, Studio, Refine, Typical, Couple, TV (XTR/AEP) and Shunt, Gibbs, Mismatch (RankCircuits/Leaf) were read at the same commit through the sources service. Filed line numbers are file lines. Consulted as text, not built; cited by path and declaration name. Same key as in the other packages of this family."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6"]
