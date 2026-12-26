@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealSemisimpleLieGroups~12",
+  "head": "e035924751461a8f8eb083df6226934ac751c20a",
+  "pr": 8513,
+  "folder": "RealSemisimpleLieGroups",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 44 changed lines since ee76a09. Checked: the previous R01 (Jordan decomposition target now in Suggested.lean, elaborates, 13 sorry warnings only, agrees with README 2.6 and Kostant Prop. 2.1, not closed by rfl/simp/infer_instance), C01, C02 and N01 repaired; C03 deferred as D01; C04 carried as a small correction on untouched text. Seeded sample where it falls in the change: 2.6 and 5.8 (Kostant1973 Prop. 2.1 p. 419, Qui02 II.2.4-II.2.5 read at their locators). Mathlib names opened at the pin. Automatic checks all passed; dependency check 0 problems; section check 0 findings; pull request text agrees with the head.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: Rebase #8513 onto #6774, preserving its quaternionic-hyperbolic §5.8, renumber this addition to the next free §5.9, and update its references in `TauCetiRoadmap/NonpositiveCurvatureAndDiscreteGro",
+    "where": "rebase after #6774 and update NonpositiveCurvatureAndDiscreteGroupsDictionary citations",
+    "raised": "PRREVIEW-RealSemisimpleLieGroups~11"
+   }
+  ],
+  "text": "551f55b9acd3ef8e",
+  "supplier_gaps": "add"
+ }
+}
