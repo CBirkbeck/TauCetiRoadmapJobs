@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~190",
+  "head": "8574235a620e6ce256d885e76e887bbecf5540fe",
+  "pr": 9332,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 46 changed lines since f248789. Checked the new section 10E statement by statement (decomposition of dominant weights, Frobenius twists, Curtis, Steinberg, restriction to G_r) with computed instances for SL2, GL_n, PGL2, tori and rank 0; its Needs line against 9C, 10A, 10A.1 and 10B; Jantzen Part I chapters 8-9 in the 1985 preprint and the attributions of Part II 3.15-3.16 in Riche's lectures (Part II itself not readable); duplication on main, in open pull requests and at the pins; placement and the kept record; the description. Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 15 sorry warnings only. One finding (P2): the simply-connected-derived-group hypothesis is imposed on twists, Curtis and Steinberg, which hold for every split connected reductive group. None of the 15 seeded sample sections lies in the change.",
+  "text": "fcdae9545d914319",
+  "supplier_gaps": "add"
+ }
+}
