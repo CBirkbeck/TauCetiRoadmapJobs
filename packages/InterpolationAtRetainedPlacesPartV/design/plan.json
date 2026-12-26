@@ -136,7 +136,7 @@
      "tests": [
       {
        "name": "Order zero",
-       "statement": "At m = 0 the natural subtraction gives m − 1 = 0 and the factor m − (m − 1) = 0, so (a) says the probe of order 0 costs nothing; indeed Hit of order 0 asks Deep_0, which always holds (PressureLawsAndTaggedPackets §1.4)."
+       "statement": "At m = 0 the natural subtraction gives m − 1 = 0 and the factor m − (m − 1) = 0, so the route of (a) gives the cost 0, at most the bound mass(k)·μ_b·μ that (a) states; indeed Hit of order 0 asks Deep_0, which always holds (PressureLawsAndTaggedPackets §1.4)."
       },
       {
        "name": "No widening",
@@ -393,7 +393,7 @@
       },
       {
        "name": "A negative control",
-       "statement": "For w = 1, p = 2 and j = 2 the hypothesis fails (3 > 2·log 2 ≈ 1.386294), and the entries −2 and 2, both of absolute value ≤ e, agree modulo 4: the digits do not determine the tape, so (b) cannot hold without w + 2 ≤ j·log p."
+       "statement": "For w = 1, p = 2 and j = 2 the hypothesis fails (3 > 2·log 2 ≈ 1.386294), and the entries −2 and 2, both of absolute value ≤ e, agree modulo 4: the digits do not determine the tape, so the route of (b) breaks without w + 2 ≤ j·log p."
       }
      ]
     },
