@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticJetMatrixKitsPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Lemma 24.5 'Clearing denominators in the evaluation matrices' (p. 539); Lemma 24.11 'An integral inverse on a common germ' (p. 542); Lemma 24.13 'One polynomial for all parameter substitutions' (p. 544); Lemma 24.14 'The loss of rows at an unramified place' (p. 545); Definition 25.3 'Coarse and formal tests' (p. 546); Section 26.4, Definition 26.7 'Floor on the coarse packet' and Lemma 26.8 'Varying the centers' (p. 569, proof pp. 570–572)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T12:40:19Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 539, 569, 570, 571). M2 of the filing; used for comparisons only (the closing comparisons of 1.1(g), 1.2(d)–(e), 2.3(a), (c)–(d) and 3.4)."
+cited_for = ["1", "2", "3"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaFiniteness/Jets: Fixture, Forward, Stamp, StampDisk, Paid, Reparam, Label, Postage (Section 1.1); Calibration, Tests, Sides (1.2); TransferTrack, GaugePath, Translation (2.3); Wheel, Mount, Collect, Pricing, Drive, Turn, Extras, Walk, Legs, Finish, RowCert, PShift, RamBridge, PairBridge, Bridges, with ShaFiniteness/Activation/Filler (3.4); Complete (3.5). Located, not restated: Jets/ArchKit, Jets/MatrixKit, Jets/Pool, Jets/Copy, ShaFiniteness/ActData, ShaFiniteness/Op/Port, ShaFiniteness/Op/Exponent, ShaFiniteness/FS/Branch, ShaFiniteness/Gauge/Basic, ShaFiniteness.lean, RankCircuits/Place/Complete"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Jets/Complete.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Jets/Complete.lean"
+fetched_at = "2026-12-26T12:40:25Z"
+sha256 = "a8a1ccbd9b49f73378d8e2916f2bf8f3d7008a1fe868d02a709ec948a3597e78"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaFiniteness/Jets/Complete.lean; the other files named in the locator were read at the same commit, each through the sources service. Read as text and cited by file and declaration name; nothing was built. None of the restated files contains sorry or an axiom."
+cited_for = ["1", "2", "3"]
