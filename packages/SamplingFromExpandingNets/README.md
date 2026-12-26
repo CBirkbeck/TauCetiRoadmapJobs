@@ -6,7 +6,9 @@ line Re s = 1 (ZerosOfEllipticLFunctions) and the rank equals the order of vanis
 L-function at s = 1 (RankAndOrderOfVanishing); for an abelian variety over a number field, the
 Tate–Shafarevich group is finite (TateShafarevichFiniteness). In the source collection's formal
 development each of these uses a sampling theorem, which SamplingFromExpandingNetsPartII, the second
-part of this roadmap, proves from the expanding nets, gossip and synchrony built here.
+part of this roadmap, proves from the expanding nets and gossip built here and the Fourier bound
+for short convolutions of Layer 4. Synchrony serves ObstructionToMixingPartIII, through which the
+sampling theorem reaches those results.
 
 The setting is the universe of the HyperfiniteLengthCategories family: a scale G of the
 hyperreals with residue field G.R, a length category C at G with dimensions in G.R, and the flags
@@ -407,7 +409,7 @@ Status: definitions. Locator: OAI26lib, SAM/Port.lean (Net, variance, edge, Expa
 
 Sampling(c, V) holds for every scale, signature, length category, clock and object: this is the
 sampling theorem, proved in the collection's Lean development and stated in the second part of
-this roadmap. Synchrony(c, C) is proved in 4.21.
+this roadmap, SamplingFromExpandingNetsPartII §4.19(b). Synchrony(c, C) is proved in 4.21.
 
 *Needs:* 1.1, 1.3, 1.4, 1.5 and 1.6; HyperfiniteLengthCategoriesPartII 4.12;
 HyperfiniteLengthCategoriesPartII 5.14; HyperfiniteLengthCategoriesPartIII 4.16.
@@ -722,7 +724,8 @@ at nil, to y(p) at cons(j, left, p), to y′(p) at cons(j, right, p) and to 0 on
 works at s + 1. (b) Transport the families: unchanged; through the endomorphism; x on the paths
 with one fixed letter and 0 elsewhere.
 
-*Needs:* HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 4.11;
+*Needs:* HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6;
+HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 1.2;
 HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.12;
 HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16.
 
@@ -881,7 +884,8 @@ shrink, cost), SAM/Decouple.lean (sq_ravg, variance_bound, diagonal, decouple).
   HyperfiniteLengthCategoriesPartIV 3.11; HyperfiniteLengthCategoriesPartVI 3.10.
 - 2.12: 2.8; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIV 1.2;
   HyperfiniteLengthCategoriesPartIV 1.4.
-- 2.13: HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 4.11;
+- 2.13: HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6;
+  HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 1.2;
   HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.12;
   HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16.
 - 2.14: 1.1, 1.2, 2.8, 2.12 and 2.13; HyperfiniteLengthCategoriesPartII 4.13;
@@ -967,7 +971,8 @@ Let ω ∈ G.R.
   each s < k some entry a and some balanced g : D →ᵢ keys have Y_0(write(x, a, e)) = Y_0(x) and
   Y_(s+1)(write(x, a, e)) = gossip(move(p, κ)(g(e)), Y_s(x)); and some entry a and some balanced
   g : D →ᵢ [k] × U × I have Z(write(x, a, e)) = (i′ ↦ Y_s(x)(u, i, i′)) for g(e) = (s, u, i). If κ
-  expands on V at ω and 32,000,000 ≤ res k, then
+  expands on V at ω, 32,000,000 ≤ res k, and the decks and the trails of length k over the keys are
+  testable, then
   `(1/48)·avg_x price(stroll_k(move(p, κ)), Y_0(x)) ≤ₐ_ω avg_x price(p, Z(x))`.
 
 *Proof route.* (a) 2.8(a) at a = 1/2 gives variance(Y_0) ≤ 2·variance(Y_s) + 16·gap(Y_s, Y_0); averaging,
@@ -979,7 +984,7 @@ So V₀ ≤ₐ_ω 48R̄ + 32Ē_s and avg price = V₀ − 100Ē_s ≤ₐ_ω 48R�
 gossip law of move(p, κ); the second gives avg_x price(p, Z(x)) = avg_x avg_s R(s, x) with
 R(s, x) = avg_u avg_i price(p, i′ ↦ Y_s(x)(u, i, i′)); 3.16(d) gives the hypothesis of (a).
 
-*Needs:* 1.2, 2.8, 2.9 and 3.16; HyperfiniteLengthCategoriesPartII 4.12.
+*Needs:* 1.2, 1.6, 2.8, 2.9, 2.11 and 3.16; HyperfiniteLengthCategoriesPartII 4.12.
 
 **Checks.**
 
@@ -1011,9 +1016,9 @@ Status: T1. Locator: OAI26lib, SAM/Power.lean (Wind.discount, Seat, seatVal, Blo
   at level i (time 0) form a block (3.17(b)) of the tile of (net_i, κ).
 - **(c)** Let g be balanced. Then price(net_(i+1), F) = price(stroll_k(move(net_i, κ)), F) on
   W_(i+1). Put alarm(i) = avg_x price(net_i, w ↦ Y(x)(i, 0, w)) for the gates Y of (b). If κ expands on
-  V at d and 32,000,000 ≤ res k, then (1/48)·alarm(i + 1) ≤ₐ_d alarm(i) for i < h; if moreover h ≼ L,
-  every W_i, i ≤ h, is testable and the decks of length h(k + 1) over the dice are testable, then
-  alarm(h) ≤ₐ_d 0.
+  V at d, 32,000,000 ≤ res k and the decks of length h(k + 1) over the dice are testable, then
+  (1/48)·alarm(i + 1) ≤ₐ_d alarm(i) for every i < h with W_i and W_(i+1) testable; if moreover h ≼ L
+  and every W_i, i ≤ h, is testable, then alarm(h) ≤ₐ_d 0.
 - **(d)** *The tower expands.* If the clock is fast, g is balanced, κ expands on V at d, dim V ≼_d 1,
   32,000,000 ≤ res k, k ≼ 1, h ≼ L, every W_i (i ≤ h) is testable and the decks of length h(k + 1)
   over the dice are testable, then net_h expands on V at d.
@@ -1025,9 +1030,11 @@ Status: T1. Locator: OAI26lib, SAM/Power.lean (Wind.discount, Seat, seatVal, Blo
 *Proof route.* (b) The ranks drop along each gate: (i + 1, s′, ·) with s′ ≤ k ranks below (i, 0, ·).
 The gossip clause comes from the step at entry (h − i − 1)(k + 1) + s with the balanced key, the pick
 from the step at entry (h − i − 1)(k + 1) + k with mid(Z, Z) = Z. (c) variance is invariant under
-W_(i+1) ≅ tile, and edge under reseeding by g (2.11(b)); then 3.17(b). Put f(r) = alarm(h − r):
-(1/48)·f(r) ≤ₐ_d f(r + 1), so by 2.10(a), res((1/48)^h)·alarm(h) ≤ₐ_d alarm(0) ≤ 0, as W_0 is a point
-(variance 0); by 2.10(b), with h ≼ L, res((1/48)^h) > 0 and 1 ≼_d res((1/48)^h), so alarm(h) ≤ₐ_d 0. (d)
+W_(i+1) ≅ tile, and edge under reseeding by g (2.11(b)); then 3.17(b), whose trails of length k
+over the keys are testable as a factor of the testable U through the balanced g (1.2(a)). Put
+f(r) = alarm(h − r): (1/48)·f(r) ≤ₐ_d f(r + 1), so by 2.10(a), res((1/48)^h)·alarm(h) ≤ₐ_d
+alarm(0) ≤ 0, as W_0 is a point (variance 0); by 2.10(b), with h ≼ L, res((1/48)^h) > 0 and
+1 ≼_d res((1/48)^h), so alarm(h) ≤ₐ_d 0. (d)
 For F on W_h legal and within [0, 1], run the gates from F(w) at the states (h, 0, w) (2.14(c), with
 h(k + 1) ≼ L ≤ t as k is finite); the start clause and 2.11(b) give alarm(h) =ₐ_d price(net_h, F) ≤ₐ_d 0.
 (e) The port gives U with h₀ bits, J with s bits, s ≤ h₀/2^40, and κ expanding; U and J are tiny. For
@@ -1037,7 +1044,7 @@ k = 2^25 = 33,554,432; tickets have 25 + (s + 3)·2^25 ≤ h₀/2^15 + h₀/2^23
 2^50 ≤ h₀), so a balanced g : U →ᵢ tickets exists; dice are slim, and decks of length h(k + 1) ≼ q⁶
 over them are testable; by (d), (W_h, U, net_h) is a site.
 
-*Needs:* 1.1, 1.2, 1.6, 2.10, 2.11, 2.14, 3.16 and 3.17.
+*Needs:* 1.1, 1.2, 1.6, 2.9, 2.10, 2.11, 2.14, 3.16 and 3.17.
 
 **Checks.**
 
@@ -1076,8 +1083,8 @@ SAM/Supply.lean (Site, Supply, Port.supply).
 ### Dependencies
 
 - 3.16: 1.2, 1.6, 2.8 and 2.11.
-- 3.17: 1.2, 2.8, 2.9 and 3.16; HyperfiniteLengthCategoriesPartII 4.12.
-- 3.18: 1.1, 1.2, 1.6, 2.10, 2.11, 2.14, 3.16 and 3.17.
+- 3.17: 1.2, 1.6, 2.8, 2.9, 2.11 and 3.16; HyperfiniteLengthCategoriesPartII 4.12.
+- 3.18: 1.1, 1.2, 1.6, 2.9, 2.10, 2.11, 2.14, 3.16 and 3.17.
 
 ExpanderConstructions §§2.2, 3.1, 3.2 and 4.1 and MetricPoincareInequalities §§3.8, 3.9, 4.11 and
 4.12 are named for comparison only.
@@ -1244,9 +1251,10 @@ ConvolutionLayersAdjointsAndSpectra §2.1 are named for comparison only.
 ## Downstream consumers
 
 - SamplingFromExpandingNetsPartII proves the sampling property 1.7(a) for every scale, signature,
-  length category, clock and object. It uses Layer 1, 2.8 (with (b) and (d)), 2.9, 2.10(b), 2.11(a),
-  2.14 (with (b)), 2.15(a)–(d), 3.18(e) and 4.19–4.21, and compares its 1.5 with the λ = 1 clause
-  of SamplingAndDiscreteFourierAnalysis §2.5(i).
+  length category, clock and object (SamplingFromExpandingNetsPartII §4.19(b), the sampling
+  theorem). It uses Layer 1, 2.8 (with (b) and (d)), 2.9, 2.10(b), 2.11(a), 2.14 (with (b)),
+  2.15(a)–(d), 3.18(e), 4.19 and 4.20, and compares its 1.5 with the λ = 1 clause of
+  SamplingAndDiscreteFourierAnalysis §2.5(i).
 - ObstructionToMixingPartIII uses 1.1, 1.3–1.7 and 4.21: synchrony for its slices, rigs and lasers for
   its rotor.
 - ExtractionOfGaussianFlags starts its extraction theorem from the failure of a port and uses 1.1 and
