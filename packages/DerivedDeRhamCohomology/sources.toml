@@ -51,3 +51,19 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-10"
 cited_for = ["0.26"]
+
+[[source]]
+id = "StacksAlg"
+authors = "The Stacks Project Authors"
+title = "The Stacks Project, Chapter 10: Commutative Algebra"
+year = 2026
+locator_scheme = "tag"
+locator = "Lemma 10.44.2, Tag 030W, p.103"
+url = "https://stacks.math.columbia.edu/download/algebra.pdf"
+fetched_from = "https://stacks.math.columbia.edu/download/algebra.pdf"
+fetched_at = "2026-12-26T17:23:48Z"
+sha256 = "505a6a9af56d29be53dc2544ef6fd049338f42d21304d53c7dbd3b3c9e527b00"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["0.27"]
