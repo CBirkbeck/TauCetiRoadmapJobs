@@ -1,0 +1,1195 @@
+{
+ "roadmap": "ObstructionToMixingPartIII",
+ "title": "Obstruction to mixing, part III: recipes, the realisation and the veto",
+ "parent": "ObstructionToMixing",
+ "summary": "Proves the veto: given the sampling property for every scale, signature, length category, clock and object, every large hyperreal L has an internal stock fitting env(L) such that no active action of it on an object of length 1 without 2-torsion, in a length category at any scale at least EjS_2, carries an expanding net of the sizes of Port(clock_G, V). Built from recipes of signed phase shifts and their tables (square and momentum laws), the activation test of a step, bands and the amplifier, consoles with seat lengths, the rig, laser and harness of each step, synchronisation, and the cube of a running recipe refuted by ObstructionToMixing 2.12(c). End goals served: ZerosOfEllipticLFunctions, RankAndOrderOfVanishing, TateShafarevichFiniteness, through InterpolationAtRetainedPlacesPartV, VerticalFluxReductionPartII-III and RestrictionToSynchronizedIntervalsPartVIII.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Idempotents in a length category and proportionality to internal size",
+   "targets": [
+    {
+     "id": "0.23",
+     "kind": "theorem",
+     "name": "LengthCategory.idempotent_range_ker",
+     "statement": "For idempotent e on an object V of a length category at a scale: x in range e iff e x = x; ker e = range(id - e); range e meet ker e = bot; range e join ker e = top; dim range e + dim ker e = dim V. Commuting idempotents: range(e f) = range e meet range f. Idempotents with e f = f e = 0: e + f idempotent, ranges join, meet bot, dims add.",
+     "hypotheses": [
+      "G a scale, C a length category at G, V an object of C",
+      "e, f : V -> V maps"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; general form of Geo/Window.lean (proj_proj, proj_mem, mem_view, view_inf, view_sup, view_disj, dim_add, view_not, mem_not)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "gap:idempotents-in-length-categories"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_idempotents",
+       "kind": "degenerate",
+       "statement": "e = id and e = 0 give (top, bot) and (bot, top)"
+      },
+      {
+       "name": "commutation_needed",
+       "kind": "non-example",
+       "statement": "on Q^2, e(a,b) = (a,0), f(a,b) = (a,a): ranges meet in 0 but range(e f) = Q(1,0)"
+      },
+      {
+       "name": "both_orthogonalities",
+       "kind": "non-example",
+       "statement": "e(a,b) = (a,0), f(a,b) = (0,a+b): e f = 0, f e /= 0, e + f not idempotent"
+      }
+     ]
+    },
+    {
+     "id": "0.24",
+     "kind": "theorem",
+     "name": "residue_measure_eq_density",
+     "statement": "A bounded legal map mu from the internal predicates on an internally finite internal type A to R_G, additive on disjoint unions and invariant under internal permutations, satisfies mu(s) = res(|s|/|A|) * mu(A).",
+     "hypotheses": [
+      "G a scale, A internally finite",
+      "mu legal, |mu| <= b",
+      "mu additive on disjoint s, t",
+      "mu(sigma s) = mu(s) for internal permutations sigma"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; general form of Geo/Attic.lean (large_int, bounded_arith, deficit, bounded, adds, twin, advance, deficit_zero)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "mathlib:Finset.exists_subset_card_eq",
+      "mathlib:Fintype.equivOfCardEq",
+      "gap:proportionality-to-internal-size"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "invariance_needed",
+       "kind": "non-example",
+       "statement": "on A = [2], mu(s) = [0 in s] is additive and bounded but mu({1}) = 0 /= 1/2"
+      },
+      {
+       "name": "converse",
+       "kind": "characterisation",
+       "statement": "s -> res(|s|/|A|) x is legal, bounded, additive and invariant"
+      },
+      {
+       "name": "singleton_weighs_zero",
+       "kind": "computation",
+       "statement": "|A| not moderate: mu({a}) = res(1/|A|) mu(A) = 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Recipes on a stage",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "PhaseShift.spin_add",
+     "statement": "Phase shifts on Ph = {0,...,half-1}: spin_a(x) = (x+a) mod half, carry_a(x) = floor((x+a)/half), twist_a = (-1)^carry, turn and glue. (a) spin_0 = id, twist_0 = 1, spin_half = id, twist_half = -1, spin and twist periodic of period 2 half, the cocycle laws, spin_a bijective with inverse spin_(-a); (b) the support, single-valuedness and two shift laws of turn, |turn| <= 1; (c) glue symmetric, turn multiplicative along glue with a midpoint.",
+     "hypotheses": [
+      "half >= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Reel.lean (spin, carry, twist, spin_add, twist_add, turn, turn_spin, spin_turn, glue, turn_glue, turn_both)"
+     },
+     "prerequisites": [
+      "mathlib:Int.ediv_emod_unique''",
+      "mathlib:Int.negOnePow",
+      "mathlib:Int.negOnePow_add",
+      "mathlib:Option.bind",
+      "mathlib:Option.map",
+      "mathlib:Fin"
+     ],
+     "api": [
+      {
+       "name": "negacyclic",
+       "role": "classification",
+       "statement": "X^a X^x = twist_a(x) X^(spin_a x) in Z[X]/(X^half + 1) (comparison only)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_phase",
+       "kind": "degenerate",
+       "statement": "half = 1: spin_a = 0, twist_a(0) = (-1)^a"
+      },
+      {
+       "name": "wrap",
+       "kind": "computation",
+       "statement": "half = 2: spin_1(1) = 0, twist_1(1) = -1; the cyclic shift fails twist_half = -1"
+      },
+      {
+       "name": "floor_not_truncation",
+       "kind": "non-example",
+       "statement": "half = 2, carry_(-1)(0) = -1; truncation breaks the cocycle law at a = -1, b = 1, x = 1"
+      },
+      {
+       "name": "shift_law",
+       "kind": "computation",
+       "statement": "half = 3, w = a = 1, x = 2: both sides of turn(w+a, x, spin_a y) = -1"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "Recipe.table",
+     "statement": "Recipes r : flashes x N x N -> Z or none; Path, jump and table(r, f). table(r, f) is a signed cell table of the stock of p; a nonzero entry has a flash label y with Path, jump = a in Z and ph z = spin_a(ph x); Path gives equal passes.",
+     "hypotheses": [
+      "p a stage, f a step"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Recipe.lean; Geo/Glide.lean (Resident, Flash.Valid, strip, strip_brick, strip_cell)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ObstructionToMixing §5.24",
+      "roadmap:ObstructionToMixing §5.26",
+      "roadmap:ObstructionToMixing §5.27",
+      "roadmap:ObstructionToMixingPartII §2.8",
+      "roadmap:ObstructionToMixingPartII §2.9",
+      "roadmap:ObstructionToMixingPartII §2.10",
+      "roadmap:SimultaneousArithmeticRealization §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_recipe",
+       "kind": "degenerate",
+       "statement": "r = none gives the zero table"
+      },
+      {
+       "name": "zero_recipe",
+       "kind": "computation",
+       "statement": "r = 0 gives entries 0 and 1 joining slots of one phase"
+      },
+      {
+       "name": "cables",
+       "kind": "computation",
+       "statement": "every cable label has entry 0"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Recipe.rotor_mul",
+     "statement": "rotor_a is a scalar with rotor_0 = identity = rotor_(2 half a), rotor_half = -identity, rotor_(a+b) = mul(rotor_a, rotor_b); pre(table(r,f), rotor_a) = table(offset(r,a), f) = post(rotor_a, table(r,f)); filter, slice and tint laws; rotating scopes, including the seats of input, output and head.",
+     "hypotheses": [
+      "p a stage, f a step, r a recipe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Rotor.lean (Slot.roll, rotor, scalar, period, half, add); Geo/Loop.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ObstructionToMixingPartII §2.8",
+      "roadmap:ObstructionToMixingPartII §2.9",
+      "roadmap:ObstructionToMixingPartII §2.10",
+      "roadmap:ObstructionToMixingPartII §3.14",
+      "roadmap:ObstructionToMixingPartII §4.20",
+      "roadmap:SimultaneousArithmeticRealization §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_phase",
+       "kind": "degenerate",
+       "statement": "half = 1: rotor_a = (-1)^a identity"
+      },
+      {
+       "name": "twist_at_source",
+       "kind": "computation",
+       "statement": "half = 2: pre(table, rotor_1) at source phase 0 equals turn(1, 0, 1) = 1; twist at the target phase would give -1"
+      },
+      {
+       "name": "filters_split",
+       "kind": "characterisation",
+       "statement": "table(r) = table(filter(r, psi)) + table(filter(r, not psi))"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Recipe.square",
+     "statement": "For recipes r, r' and a diamond (f, g, f', g'): Square(table(r', g'), table(r, f), table(r, f'), table(r', g)).",
+     "hypotheses": [
+      "p a stage",
+      "(f, g, f', g') a diamond of ObstructionToMixing 5.27"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Glide.lean; Geo/Overpass.lean; Geo/Cross.lean (Cross, tally, vote, Cross.flip, tally_flip, square)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ObstructionToMixing §5.26",
+      "roadmap:ObstructionToMixing §5.27",
+      "roadmap:ObstructionToMixingPartII §2.8",
+      "roadmap:ObstructionToMixingPartII §2.9",
+      "roadmap:ObstructionToMixingPartII §2.10",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_step_coefficient",
+       "kind": "computation",
+       "statement": "turn(b, m, z) turn(a, x, m) = turn(a+b, x, z)"
+      },
+      {
+       "name": "no_flash",
+       "kind": "degenerate",
+       "statement": "no flash of the id of f: both composites vanish"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "Recipe.speed",
+     "statement": "(a) |posX|, |posZ| <= 5, |posY| <= 1; (b) speed: |posX_f(x)_i - (posZ_f(z)_i + posY(y)_i)| <= s^2 on ballast axes along a Path in the cones; (c) offset law and support of solo tables; (d) Missing for the corner restriction of a solo table when the momentum bounds force W.",
+     "hypotheses": [
+      "p a stage, f a step",
+      "(b): Path, |eta| <= 1, the three cones, (mu+xi)_* = 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Speed.lean; Geo/Solo.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ObstructionToMixing §4.21",
+      "roadmap:ObstructionToMixing §5.27",
+      "roadmap:ObstructionToMixingPartII §2.8",
+      "roadmap:ObstructionToMixingPartII §2.10",
+      "roadmap:ObstructionToMixingPartII §4.17",
+      "roadmap:ObstructionToMixingPartII §4.20",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "strip_extreme",
+       "kind": "computation",
+       "statement": "a = 1 + eps/s, c = M^2, w = 1/M: |x - c| <= w/2 + 2 M^-7"
+      },
+      {
+       "name": "tones_shift",
+       "kind": "characterisation",
+       "statement": "table(solo(f, kappa+1)) = pre(table(solo(f, kappa)), rotor_1)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The activation test of a step",
+   "targets": [
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Beam.lamp_valid",
+     "statement": "The beam of a batch is good and beams of distinct batches split; farms under a cylinder have nu^d freq members and weight freq total^d/level^(d+8); the lamp is a valid panel for the beam, with the tile load, row, room, interchange and selection clauses.",
+     "hypotheses": [
+      "f a step, sigma a design, b a batch"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Beam.lean; Geo/Farm.lean; Geo/Cast.lean; Geo/Shine.lean; Geo/Scenes.lean; Geo/Parade.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "roadmap:ObstructionToMixing §3.15",
+      "roadmap:ObstructionToMixing §3.17",
+      "roadmap:ObstructionToMixing §3.18",
+      "roadmap:ObstructionToMixing §4.19",
+      "roadmap:ObstructionToMixing §4.22",
+      "roadmap:ObstructionToMixing §5.26",
+      "roadmap:ObstructionToMixing §5.27",
+      "roadmap:ObstructionToMixingPartII §1.3",
+      "roadmap:ObstructionToMixingPartII §1.4",
+      "roadmap:ObstructionToMixingPartII §2.8",
+      "roadmap:ObstructionToMixingPartII §2.9",
+      "roadmap:ObstructionToMixingPartII §2.10",
+      "roadmap:ObstructionToMixingPartII §4.20",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_farm",
+       "kind": "degenerate",
+       "statement": "P false: 0 members, weight 0"
+      },
+      {
+       "name": "sign_of_normY",
+       "kind": "computation",
+       "statement": "normY(d) + normZ(a+d) = normX(a); the opposite sign of normY depends on d"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Parade.test_gate",
+     "statement": "(a) Some table g and scope Q have Ready(1/L, g) and restrict(Q, bare(f), Seat(ret_x sigma)) = pre(g, diag(Seat(ret_x sigma))); (b) the reading of keepX, Good and the decoding automaton on seats.",
+     "hypotheses": [
+      "f a step, sigma a design"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Parade.lean; Geo/Strobe.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "target:2.6",
+      "roadmap:ObstructionToMixing §3.18",
+      "roadmap:ObstructionToMixing §4.20",
+      "roadmap:ObstructionToMixing §4.21",
+      "roadmap:ObstructionToMixingPartII §1.3",
+      "roadmap:ObstructionToMixingPartII §3.14",
+      "roadmap:ObstructionToMixingPartII §4.17",
+      "roadmap:ObstructionToMixingPartII §4.20",
+      "roadmap:ObstructionToMixingPartII §4.21",
+      "roadmap:SimultaneousArithmeticRealization §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bare_not_toned",
+       "kind": "non-example",
+       "statement": "a solo table with tones /= 0 moves phases and disagrees with the star"
+      },
+      {
+       "name": "beta_fraction",
+       "kind": "computation",
+       "statement": "1/8 <= beta <= 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Bands, the amplifier and tails",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "Band.ferry",
+     "statement": "Ferries between bands of digits along a block keep cells, phases and residence and are inverse switches; Euclidean band facts: band(i w, w, k) gives floor(k/w) = i; k < m w gives band(floor(k/w) w, w, k) and floor(k/w) < m; i w + w <= m w for i < m.",
+     "hypotheses": [
+      "u a board, a a block, FitsBand at both bands"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Band.lean"
+     },
+     "prerequisites": [
+      "roadmap:ObstructionToMixing §5.26",
+      "roadmap:ObstructionToMixingPartII §2.8",
+      "roadmap:ObstructionToMixingPartII §2.9",
+      "roadmap:ObstructionToMixingPartII §4.17",
+      "mathlib:Nat.div_add_mod",
+      "mathlib:Nat.div_lt_iff_lt_mul",
+      "mathlib:Nat.div_mul_le_self"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "band",
+       "kind": "computation",
+       "statement": "w = 3, k = 7: floor = 2, band(6, 3, 7)"
+      },
+      {
+       "name": "width_zero",
+       "kind": "degenerate",
+       "statement": "band(i, 0, k) never holds"
+      },
+      {
+       "name": "order_of_subtraction",
+       "kind": "non-example",
+       "statement": "(j - i) + read in N truncates: i = 5, j = 0, read = 6"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Amp.plug_identity",
+     "statement": "Block form of amp; the plugs' sources and targets; stake(head f) = cols stake(input f); post(op(rev plugZ i), pre(table(amp(f, lambda), f), op(plugX j))) = table(solo(f, lambda(i, j)), f); slice(mural Lambda, f) = amp(f, Lambda f).",
+     "hypotheses": [
+      "f a step, lambda a stanza"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Mural.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.5",
+      "target:3.8",
+      "roadmap:ObstructionToMixing §3.15",
+      "roadmap:ObstructionToMixing §5.26",
+      "roadmap:ObstructionToMixingPartII §4.16",
+      "roadmap:ObstructionToMixingPartII §4.17",
+      "roadmap:ObstructionToMixingPartII §4.20"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "block_form",
+       "kind": "computation",
+       "statement": "C = 2, R = 3: amp(y, 3, 6) = solo(lambda(2, 1))(y, 1, 0)"
+      },
+      {
+       "name": "one_column",
+       "kind": "degenerate",
+       "statement": "cols = 1: stake(head) = stake(input)"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Band.intertwine",
+     "statement": "The intertwining criterion pre(g, op pi) = post(op pi', g); ferries of compatible blocks commute with tables; scene seats outside the tail lie in the head; tosses and their naturality along a pushed hue.",
+     "hypotheses": [
+      "f a step, j /= f.i, i < pack"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Parallel.lean; Geo/Trail.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.8",
+      "roadmap:ObstructionToMixing §2.8",
+      "roadmap:ObstructionToMixing §3.15",
+      "roadmap:ObstructionToMixing §5.24",
+      "roadmap:ObstructionToMixing §5.26",
+      "roadmap:ObstructionToMixingPartII §4.17",
+      "roadmap:ObstructionToMixingPartII §4.20"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_switches",
+       "kind": "degenerate",
+       "statement": "op of empty switches is 0"
+      },
+      {
+       "name": "tail_small",
+       "kind": "computation",
+       "statement": "(I - good)/I <= n^-130"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Consoles, masks as subobjects and the lengths of seats",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "definition",
+     "name": "Console",
+     "statement": "A console on (p, V): an action rho of host(p) on V with injective gates at internal tables ready at 1/L_p, dim V = 1 and ker(id + id) = bot; chip and play with their laws.",
+     "hypotheses": [
+      "p an internal stage, G a scale, C a length category at G, V an object of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Console.lean (Console, chip, play, ready, chip_mul, post, pre, silent, square)"
+     },
+     "prerequisites": [
+      "roadmap:ObstructionToMixingPartII §1.1",
+      "roadmap:ObstructionToMixingPartII §2.10",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "api": [
+      {
+       "name": "chip_zero",
+       "role": "law",
+       "statement": "chip(0) = 0 by additivity"
+      },
+      {
+       "name": "play_post",
+       "role": "law",
+       "statement": "play(post(u, f)) = chip u o play f"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zeros_without_2torsion",
+       "kind": "degenerate",
+       "statement": "chip(0) = chip(0) + chip(0)"
+      },
+      {
+       "name": "zero_object",
+       "kind": "non-example",
+       "statement": "V = 0 has dim 0 and carries no console"
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "Console.view_calculus",
+     "statement": "proj(P) = chip(diag P), view(P) = range proj(P): the proj/view calculus, wiring identities, images of views under Missing, and view P meet ker play f = bot for a restriction equal to a ready table on P.",
+     "hypotheses": [
+      "a console on (p, V)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Window.lean; Geo/Wiring.lean"
+     },
+     "prerequisites": [
+      "target:0.23",
+      "target:4.11",
+      "roadmap:ObstructionToMixingPartII §4.17",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "gap:idempotents-in-length-categories"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "stage_and_hub",
+       "kind": "computation",
+       "statement": "view(stage) + view(hub) dims add to 1"
+      },
+      {
+       "name": "disjointness",
+       "kind": "non-example",
+       "statement": "P = Q = all: 1 /= 2"
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "Console.seat_length",
+     "statement": "liftS and backS laws; switches preserve dim; (c) dim seats(m) = res(stake m); (d) for every active action of host(p) on any object V, dim seats(m) = dim V res(stake m).",
+     "hypotheses": [
+      "a console on (p, V); for (d) an active action on any V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Cars.lean; Geo/Attic.lean (seats, walk_le, loaded, hub_all, size, sized); (d) written here"
+     },
+     "prerequisites": [
+      "target:0.24",
+      "target:4.11",
+      "target:4.12",
+      "roadmap:ObstructionToMixingPartII §3.14",
+      "roadmap:ObstructionToMixingPartII §3.15",
+      "roadmap:ObstructionToMixingPartII §4.16",
+      "roadmap:ObstructionToMixingPartII §4.17",
+      "roadmap:ObstructionToMixingPartII §4.18",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "gap:proportionality-to-internal-size"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "all_and_none",
+       "kind": "degenerate",
+       "statement": "m = all: dim V/2; m empty: 0"
+      },
+      {
+       "name": "additivity",
+       "kind": "compatibility",
+       "statement": "disjoint masks: lengths add, as in 4.12(b)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Tracks, rigs, lasers and synchronisation",
+   "targets": [
+    {
+     "id": "5.14",
+     "kind": "theorem",
+     "name": "Track.constants",
+     "statement": "A track: a clock c of G with Nbar = q_c^128, (2 half) = N_c, s^2 <= 1/M_c. Its constants (Rows = q^4096000, reso, tests, breadth, |Steps| <= Abar^3, small types); run legal, additive, squaring around diamonds; wave laws with wave(N_c n) = id and wave(N_c/2) = -id.",
+     "hypotheses": [
+      "an internal stage with a console"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Dial.lean; Geo/Lens.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:4.11",
+      "target:4.12",
+      "roadmap:ObstructionToMixing §1.1",
+      "roadmap:ObstructionToMixing §3.14",
+      "roadmap:ObstructionToMixing §3.15",
+      "roadmap:ObstructionToMixing §4.21",
+      "roadmap:ObstructionToMixing §5.24",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:SamplingFromExpandingNets §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponents",
+       "kind": "computation",
+       "statement": "128*500*64 = 4096000; 128*1500 = 192000"
+      },
+      {
+       "name": "half_infinite",
+       "kind": "non-example",
+       "statement": "half = 1 would give N_c = 2"
+      }
+     ]
+    },
+    {
+     "id": "5.15",
+     "kind": "theorem",
+     "name": "Track.rig",
+     "statement": "zoom is a screen; wave is a beat on V and on views of rotating scopes; the momentum law; rig(f) is a rig from X(f) to Z(f) with coordinates Axes and designs [tests].",
+     "hypotheses": [
+      "a track"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Aperture.lean; Geo/Loupe.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "target:4.12",
+      "target:5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:SamplingFromExpandingNets §1.3",
+      "roadmap:SamplingFromExpandingNets §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tolerance_direction",
+       "kind": "compatibility",
+       "statement": "s^2 <= 1/M_c puts the s^2-ball inside the 1/M_c-ball"
+      },
+      {
+       "name": "designs_irrelevant",
+       "kind": "degenerate",
+       "statement": "bare map = corestriction of play(bare f)"
+      }
+     ]
+    },
+    {
+     "id": "5.16",
+     "kind": "theorem",
+     "name": "Track.laser",
+     "statement": "poseX_f reads keep(f) on good(f) within reso; cols f <= rate(f) Rows; dim seats = res(stake), dim X(f) <= gap(62); rig(f) has a laser with parameters (reso, rate(f), gap(99)).",
+     "hypotheses": [
+      "a track"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Kine.lean (reads, cols_rate, view_dim, loss_dim, input_dim, laser_ker, laser)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.7",
+      "target:4.12",
+      "target:4.13",
+      "target:5.14",
+      "target:5.15",
+      "roadmap:ObstructionToMixing §3.15",
+      "roadmap:ObstructionToMixing §4.21",
+      "roadmap:ObstructionToMixingPartII §4.20",
+      "roadmap:ObstructionToMixingPartII §4.21",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:SamplingFromExpandingNets §1.3",
+      "roadmap:SamplingFromExpandingNets §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gap_exponents",
+       "kind": "computation",
+       "statement": "res(Abar) = d_c^64000; gap(62) = d_c^-3968000"
+      },
+      {
+       "name": "coverage_content",
+       "kind": "compatibility",
+       "statement": "rate >= 1/8"
+      }
+     ]
+    },
+    {
+     "id": "5.17",
+     "kind": "theorem",
+     "name": "Track.harness",
+     "statement": "harness(f) injective with range head(f); the readout identity; dim(head meet ker sing(f, verse Gamma)) <= dim ker run_(cols f)(rig f, Gamma).",
+     "hypotheses": [
+      "a track, Gamma a choir of Rows rows"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Harness.lean; Geo/Codec.lean"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "target:4.12",
+      "target:4.13",
+      "target:5.15",
+      "target:5.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:SamplingFromExpandingNets §1.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_column",
+       "kind": "degenerate",
+       "statement": "cols = 1: harness is an embedding onto head with rank dim X"
+      }
+     ]
+    },
+    {
+     "id": "5.18",
+     "kind": "theorem",
+     "name": "Track.synthesize",
+     "statement": "(a) a solving menu gives Lambda with dim(head meet ker sing(f, Lambda f)) <= gap(25); (b) slice, tapestry and rainbow identities; (c) avg loss of rainbows <= gap(24); (d) the averaging selection over small I and testable J for legal F >= 0; (e) synthesis: fast c with Sampling(c, V) and Port(c, V) gives r with loss(r, f) <= gap(19) for every f.",
+     "hypotheses": [
+      "a track with meter c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Select.lean (select); Geo/Rainbow.lean; Geo/Sync.lean (loss, synthesize)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.9",
+      "target:5.14",
+      "target:5.15",
+      "target:5.16",
+      "target:5.17",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §5.18",
+      "roadmap:SamplingFromExpandingNets §1.5",
+      "roadmap:SamplingFromExpandingNets §1.6",
+      "roadmap:SamplingFromExpandingNets §1.7",
+      "roadmap:SamplingFromExpandingNets §4.21"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "arithmetic_a",
+       "kind": "computation",
+       "statement": "gap(35) + gap(29) + gap(50) <= gap(25)"
+      },
+      {
+       "name": "margin",
+       "kind": "characterisation",
+       "statement": "gap(25) = d_c^-1600000 is not tiny at d_c"
+      },
+      {
+       "name": "one_choice",
+       "kind": "degenerate",
+       "statement": "J a point: F <= gamma gives F <= res|I| gamma"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The cube of a running recipe and the veto",
+   "targets": [
+    {
+     "id": "6.19",
+     "kind": "theorem",
+     "name": "Track.block",
+     "statement": "Prize, mist and store lengths; marches and their squares; toll bounds; packs; avatar(r) of a running recipe is a cube on (p, V); block: a fast meter with Sampling(meter, V) refutes Port(meter, V).",
+     "hypotheses": [
+      "a track"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Avatar.lean; Geo/Haze.lean; Geo/Halt.lean; Geo/Pocket.lean; Geo/Assemble.lean (buildCube, block)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.10",
+      "target:4.11",
+      "target:4.12",
+      "target:4.13",
+      "target:5.14",
+      "target:5.16",
+      "target:5.18",
+      "roadmap:ObstructionToMixing §1.6",
+      "roadmap:ObstructionToMixing §2.8",
+      "roadmap:ObstructionToMixing §2.9",
+      "roadmap:ObstructionToMixing §2.12",
+      "roadmap:ObstructionToMixing §5.24",
+      "roadmap:ObstructionToMixing §5.27",
+      "roadmap:ObstructionToMixingPartII §4.16",
+      "roadmap:ObstructionToMixingPartII §4.19",
+      "roadmap:ObstructionToMixingPartII §4.20",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:SamplingFromExpandingNets §1.6",
+      "roadmap:SamplingFromExpandingNets §1.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "toll_exponents",
+       "kind": "computation",
+       "statement": "res(Nbar)^-2700 >= res(Nbar)^-9500 + res(Nbar)^-15000"
+      },
+      {
+       "name": "streak_numbers",
+       "kind": "computation",
+       "statement": "(log 2)^3/2 = 0.1665; 0.1665 N^-1540 >= N^-2500"
+      },
+      {
+       "name": "agreement_with_cube",
+       "kind": "compatibility",
+       "statement": "rough, clear, mist, short of the cube are (a) and (c)"
+      }
+     ]
+    },
+    {
+     "id": "6.20",
+     "kind": "theorem",
+     "name": "clock_fast",
+     "statement": "bit, n, N0, ballast, period; clock_G is a fast clock of every G >= EjS_2; Large(Ej_j) for standard j > 4; realisation of a live internal stage with L_p = L and e_p = env(L); a live stage has a track with meter clock_G.",
+     "hypotheses": [
+      "G a scale with EjS_2 <= G; L with Large(L)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Base.lean; Geo/Clock.lean (clock, room, phase_bound); Geo/Env.lean; Geo/Realize.lean (Live, realize); Geo/Relative.lean (Live.track)"
+     },
+     "prerequisites": [
+      "target:5.14",
+      "roadmap:ObstructionToMixing §1.1",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:SamplingFromExpandingNets §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "least_exponent",
+       "kind": "computation",
+       "statement": "640000000 <= 611 * 2^20 = 640679936, 610 * 2^20 < 640000000"
+      },
+      {
+       "name": "horizon_constant",
+       "kind": "non-example",
+       "statement": "with 2^14 in place of 2^20, 11/2^14 > 57/100000"
+      },
+      {
+       "name": "large_exists",
+       "kind": "degenerate",
+       "statement": "Ej_5 is large"
+      }
+     ]
+    },
+    {
+     "id": "6.21",
+     "kind": "theorem",
+     "name": "relative",
+     "statement": "Active(L, rho), Veto(L, e, S), Can(L, e), Goal and NeedsSampling; NeedsSampling implies Goal, and with SamplingFromExpandingNetsPartII 4.19(b) the Goal holds.",
+     "hypotheses": [
+      "for the theorem: NeedsSampling"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Geo/Goal.lean (Active, Veto, Can, Goal); Geo/Relative.lean (NeedsSampling, relative); Production.lean (production)"
+     },
+     "prerequisites": [
+      "target:4.11",
+      "target:6.19",
+      "target:6.20",
+      "roadmap:ObstructionToMixingPartII §1.1",
+      "roadmap:ObstructionToMixingPartII §2.10",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:SamplingFromExpandingNets §1.1",
+      "roadmap:SamplingFromExpandingNets §1.6",
+      "roadmap:SamplingFromExpandingNets §1.7",
+      "roadmap:SamplingFromExpandingNetsPartII §4.19"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "port_sizes",
+       "kind": "degenerate",
+       "statement": "2^50 <= h' <= n is a nonempty range"
+      },
+      {
+       "name": "activity_real",
+       "kind": "compatibility",
+       "statement": "an active action has injective play(walk)"
+      },
+      {
+       "name": "length_one",
+       "kind": "non-example",
+       "statement": "dim V = 2: the avatar's rough clause fails"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ObstructionToMixing",
+   "sections": [
+    "§1.1",
+    "§1.6",
+    "§2.8",
+    "§2.9",
+    "§2.12",
+    "§3.13",
+    "§3.14",
+    "§3.15",
+    "§3.17",
+    "§3.18",
+    "§4.19",
+    "§4.20",
+    "§4.21",
+    "§4.22",
+    "§5.24",
+    "§5.26",
+    "§5.27"
+   ],
+   "what": "stages, boards, cubes and the cube obstruction, the palette, tiles, suites, the decoding automaton, scores, steps, media, diamonds and passes"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartII",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§3.14",
+    "§3.15",
+    "§4.16",
+    "§4.17",
+    "§4.18",
+    "§4.19",
+    "§4.20",
+    "§4.21"
+   ],
+   "what": "actions of a stock, panels, the stock of a stage, parades, the walk, stakes, switches, baskets, clips and heads, the chosen suite"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.6"
+   ],
+   "what": "environments, cells, bricks, stocks, Fits, tables, scalars, Missing, Vote, Square, Ready, pins"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§4.14"
+   ],
+   "what": "activation problems, activation at (M, c), knots"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11"
+   ],
+   "what": "internal types, transfer, internal maps, idx, testable types, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§4.12",
+    "§4.13",
+    "§5.14"
+   ],
+   "what": "orders of magnitude, scales, R_G and res, small types, extrema, residue sums, telescoping, EjS_j, horizon, internal permutations"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§1.2",
+    "§2.4",
+    "§3.9",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17",
+    "§5.18"
+   ],
+   "what": "length categories, subobjects, maps, rank-nullity, subobjects as objects, products, sums, copi, telescoping of maps"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§4.21"
+   ],
+   "what": "clocks, beats, screens, readers, rigs, lasers, menus, nets, Port, Sampling, echoes, Synchrony and the synchrony theorem"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNetsPartII",
+   "sections": [
+    "§4.19"
+   ],
+   "what": "the sampling theorem, which is NeedsSampling"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "what": "the goal 6.21(d) via the theorem of 6.21 with 6.21(e); the veto 6.21(b)"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "the veto 6.21(b) and the theorem of 6.21"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartIII",
+   "what": "clock and constants 6.20, 6.20(a); activity 6.21(a); the veto 6.21(b)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "the goal of 6.21 in its chain"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "idempotents-in-length-categories",
+   "title": "Idempotent endomorphisms of an object of a length category at a scale",
+   "neededBy": [
+    "4.12"
+   ],
+   "detail": "Ranges and kernels of idempotents, commuting idempotents and orthogonal idempotents, with dimensions; the general form of the proj/view calculus. Its owner by subject is HyperfiniteLengthCategoriesPartIII (maps, images and kernels), which is not on main; it is planned here as 0.23.",
+   "needs": "The calculus of idempotent endomorphisms (range, kernel, meets, joins, dimensions) in a length category at a scale.",
+   "supplier": "ObstructionToMixingPartIII",
+   "section": "Layer 0: Idempotents in a length category and proportionality to internal size (0.23)"
+  },
+  {
+   "slug": "proportionality-to-internal-size",
+   "title": "Bounded legal additive invariant residue functions are proportional to internal size",
+   "neededBy": [
+    "4.13"
+   ],
+   "detail": "mu(s) = res(|s|/|A|) mu(A) for a bounded legal mu on the internal subsets of an internally finite A, additive and invariant under internal permutations. Its owner by subject is HyperfiniteLengthCategoriesPartII (residue sums and telescoping), which is not on main; it is planned here as 0.24.",
+   "needs": "The proportionality of bounded legal additive permutation-invariant residue functions on internal subsets to internal density.",
+   "supplier": "ObstructionToMixingPartIII",
+   "section": "Layer 0: Idempotents in a length category and proportionality to internal size (0.24)"
+  }
+ ]
+}
