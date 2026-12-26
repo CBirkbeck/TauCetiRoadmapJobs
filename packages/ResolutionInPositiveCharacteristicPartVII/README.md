@@ -222,10 +222,14 @@ map from a field to `Z` *lands in a level over `D`* if its image lies in some le
 
 Route (outline):
 
-1. *(a), (g)* `D` is complete for a rank-one valuation, hence henselian, and the norm of `Z`
-   restricts on the finite extension `M` to the unique extension of that of `D` (Mathlib
-   `spectralNorm_unique`), which every `γ ∈ Gal(M/D)` preserves; `M` is finite-dimensional over the
-   complete `D`, hence complete. For integral `x`, `|γ(x) − x| ≤ 1`; so a level is exactly a Galois
+1. *(a), (g)* `D` is complete for a valuation of rank at most one, hence henselian. If the norm of
+   `D` is nontrivial, the norm of `Z` restricts on the finite extension `M` to the unique extension
+   of that of `D` (Mathlib `spectralNorm_unique`, stated for a nontrivially normed base). If it is
+   trivial, the norm of `M` is trivial: an element `y ≠ 0` of `M` with `|y| > 1` would make the
+   leading term of its equation over `D` strictly larger than the others, whose coefficients have
+   norm at most one, and the same holds for `y⁻¹`. Either way every `γ ∈ Gal(M/D)` preserves the
+   norm of `M`; `M` is finite-dimensional over the complete `D`, hence complete. For integral `x`,
+   `|γ(x) − x| ≤ 1`; so a level is exactly a Galois
    extension whose inertia group is trivial. By LocalFieldsRamificationPartII §2.2 the inertia
    subgroup fixes the maximal unramified subextension, and by its §2.3 that subextension is all of
    `M` exactly when `M/D` is unramified.
@@ -426,11 +430,21 @@ ResolutionInPositiveCharacteristicPartIV 7.1.
 
 - *The chain is decreasing.* For `Z` complete and the coordinate bases `(t; Ω)` and `(t; F)` of a
   defect field (ResolutionInPositiveCharacteristicPartIV §7.1, Checks, and the definition of `F`), the
-  intersection `F` is again one, as (a) says for the chain `Ω ⊇ F ⊇ F ⊇ ⋯`.
+  intersection `F` is again one, as (a) says for the chain `Ω ⊇ F ⊇ F ⊇ ⋯`. This only shows that (a)
+  agrees with the definition of `F`, whose intersection is a member of the chain.
+- *The intersection need not be a member.* The p-basis step of (a) on a chain with no last member:
+  take `t, u_0, u_1, …` algebraically independent over `𝔽_p` and `P_i` the perfect closure of
+  `𝔽_p(u_i, u_(i+1), …)`. Each `P_i(t)` has p-basis `(t)`, its p-th powers being `P_i(t^p)`, of
+  index `p`; `u_i ∈ P_i(t) ∖ P_(i+1)(t)`, as `u_i` is transcendental over `𝔽_p(t, u_(i+1), …)`, over
+  which `P_(i+1)(t)` is algebraic. The intersection is `𝔽_p(t)`, again with p-basis `(t)`: an element
+  of every `P_i(t)`, written `g/h` with `h` monic and coprime to `g` over `P_i`, is so written over
+  `P_0`, where that form is unique, so the coefficients of `g` and `h` lie in every `P_i`; and
+  `⋂_i P_i = 𝔽_p`, an element of `P_0` lying in the perfect closures of `𝔽_p(u_0, …, u_N)` and of
+  `𝔽_p(u_(N+1), …)` for some `N`, which meet in `𝔽_p`.
 - *Finiteness is needed in (b).* For `Z` complete, as in (b), `Ω` has full residue rank: it is
   spherically complete with all radii and p-basis `t`, so `κ_Ω` has p-rank `n`
-  (ResolutionInPositiveCharacteristicPartIV §3.2(b)). `F ⊆ Ω` does not, `F̂ = F` and `κ_F` having fewer than `n` p-independent elements by the clause
-  (defect); consistently, `Ω` is not finite over `F`.
+  (ResolutionInPositiveCharacteristicPartIV §3.2(b)). `F ⊆ Ω` does not: `F̂ = F`, and `κ_F` has fewer
+  than `n` p-independent elements by the clause (defect); consistently, `Ω` is not finite over `F`.
 
 *Status:* (a)–(c) T1 with the section added to DerivedDeRhamCohomology.
 
@@ -1603,7 +1617,10 @@ Route (outline, along OAI26lib):
    exists_residue_valuation; compare the composed valuations of LocalFieldsRamificationPartII §5.1).
 3. *The p-basis.* Elements `t` whose values form a basis of the value group of `m`, and units `Y`
    lifting a p-basis of `κ_m`, form a p-basis `x = (t, Y)` of `K` orthogonal for `m` (clauses (b) and
-   (d) of *valuation p-bases*).
+   (d) of *valuation p-bases*). Clause (b) makes the family p-independent; it has
+   `rank Γ_m + trdeg_k κ_m` members, `κ_m` having p-rank `trdeg_k κ_m`, and this number is `trdeg_k K`
+   because `m` is Abhyankar (ResolutionInPositiveCharacteristicPartIII §1.2(a)), which is the p-rank
+   of `K` (clause (f) of *p-bases of rings*); so the family is a p-basis.
 4. *`w` is not Abhyankar*: otherwise the lifts could be chosen orthogonal for `w`, `x` would be
    orthogonal for `v` (clause (d) of *valuation p-bases*), and `v` would be Abhyankar
    (ResolutionInPositiveCharacteristicPartIII §2.3).
@@ -1940,7 +1957,8 @@ beyond 5.4, 6.1 and 7.3.
   separable extension as the sum over embeddings into an algebraically closed field),
   `Lagrange.interpolate`, `Matrix.det_vandermonde`.
 - *Analysis.* `ContractingWith`, `ContractingWith.fixedPoint` (the contraction principle),
-  `spectralNorm_unique` (uniqueness of the extension of a complete norm to a finite extension),
+  `spectralNorm_unique` (uniqueness of the extension of a complete nontrivial ultrametric norm to an
+  algebraic extension; 1.2 treats a trivially normed base directly),
   `DenselyNormedField`, `isUltrametricDist_iff_forall_norm_natCast_le_one`.
 - *Filters and recurrence.* `Ultrafilter`, `mapClusterPt_iff_ultrafilter`,
   `mapClusterPt_one_atTop_pow` (in a compact group the powers of an element cluster at the

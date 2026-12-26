@@ -18,7 +18,7 @@ The statement is made for absolute values: for a valued field of greater height 
 coarsening of height one, when there is one, whose absolute value defines the same topology and so
 the same closed subfields. For an ultrametric `F` it also follows from Krasner's lemma over a henselian
 field (§4.1), applied over the closure of `S` in the completion of `F`, which is complete of height
-one, hence henselian, and meets `F` in `S`, the conjugates of `x` over it being among the roots of `P`;
+at most one, hence henselian, and meets `F` in `S`, the conjugates of `x` over it being among the roots of `P`;
 the form here asks nothing of `B`, of completeness or of the kind of absolute value, and gives one `ε`
 for all `S`. Mathlib's Krasner lemma (`IsKrasner`, with the instance `IsKrasner.of_completeSpace`)
 asks a complete, nontrivially normed, ultrametric base and bounds the distance by the other conjugates.

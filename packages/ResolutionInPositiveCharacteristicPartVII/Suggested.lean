@@ -34,8 +34,8 @@ ResolutionInPositiveCharacteristicPartIV §6.1. The other three are not statable
   MetricUltraproductsOfNormedRings Layer 3) and a diagonal datum on the ambient field
   (ResolutionInPositiveCharacteristicPartIV §6.3). Neither is in Mathlib or Tau Ceti at the pins,
   and the ultrapower is a construction whose normed-field structure is itself a theorem.
-* *Potent extensions of function fields* needs the graded ring `⊕_γ {v ≥ γ}/{v > γ}` of the
-  valuation of a normed field and its transcendence degree over `k`
+* *Potent extensions of function fields* needs the graded ring `⊕_γ {v ≤ γ}/{v < γ}` of the log
+  valuation `v = log ‖·‖` of a normed field and its transcendence degree over `k`
   (ResolutionInPositiveCharacteristicPartIII §1.2); the pins have no graded ring of a valuation.
 * *Abhyankar equality from the coarsening* needs the log valuations with values in the hyperreals
   of ResolutionInPositiveCharacteristicPartIII and their Abhyankar property (again through the
