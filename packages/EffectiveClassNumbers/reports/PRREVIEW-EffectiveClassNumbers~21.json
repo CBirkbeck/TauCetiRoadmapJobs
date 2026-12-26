@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveClassNumbers~21",
+  "head": "a634f0032f047ec256bdc7ce5a482b127b55b685",
+  "pr": 4629,
+  "folder": "EffectiveClassNumbers",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 6 changed lines since ff00df2: three citations of EllipticCurveModularity in README.md (lines 515, 1173, 1175) now carry §R29.4.3 and §R29.4.4, repairing the previous C01; both sections opened at this head and state what is used; point counts recomputed for E5077, 37a1 and 11a1; no seeded target in a changed passage; pull request text checked against the head; dependency check (0 problems), section check (0 findings) and the elaboration of Suggested.lean (sorry warnings only) pass; fingerprint kinds not verifiable; three format notes carried over, two on untouched text.",
+  "text": "06aec8e0ec5de693",
+  "supplier_gaps": "add"
+ }
+}
