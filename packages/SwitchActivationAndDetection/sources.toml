@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SwitchActivationAndDetection"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 580-589 and 589-595). M2 of the filing; comparisons only. The filing's 'l.' numbers are not locators."
+locator_scheme = "theorem"
+locator = "Section 27 'Counting common sections to bound the pairing' (pp. 580-589): Lemma 27.2 (p. 580); Definitions 27.3, 27.5, Lemma 27.4 and (27.2) (p. 581); Theorem 27.6 with (27.3)-(27.5) (p. 582); Lemma 27.8 with (27.6)-(27.7) (p. 583); Definition 27.10 and Section 27.4 (p. 584); Lemma 27.11 (p. 585); (27.10)-(27.11) (p. 586); (27.12) (p. 588). Section 28 'The gain in the pairing from repeated translations' (pp. 589-595): Definition 28.1 and (28.1) (p. 589); Definition 28.3 (p. 590); (28.5) and Theorem 28.4 (p. 591); Lemma 28.5 with (28.6)-(28.8) (p. 592); the joint convexity of the cost (p. 593); superadditivity and the four-point bound in the proof of Theorem 28.4 (p. 594)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T16:59:22Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1", "2", "3", "4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaFiniteness/Cross/Theory.lean; the other files named were read at the same commit. Read as text; cited by file and declaration name."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: ShaFiniteness/Cross/{Mesh, Scan, Bar, Sweep, Rebate, Stability, Budget, Comparison, Dose, Cost, Run, Path, Section, Flag, Reference, Readout, Signal, Estimates, Ready, Accounting, Gate, Transport, Theory, Proof}.lean; ShaFiniteness/Activation/Route.lean; ShaFiniteness/Terminal/{Link, Stage, Loss, Short, Winnable, Renew, Interpolate, Probe, Switch}.lean; ShaAV/SF/Terminal/Tail.lean; consulted for the forms taken, not restated: ShaFiniteness/Flags/{Basic, Maps, Push, Lives, Simple, Convex, Levels, Meter, Ch}.lean, ShaFiniteness/FS/{BranchAPI, BAction}.lean, ShaFiniteness/Op/Script.lean, ShaFiniteness/Tensor/Tree.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Cross/Theory.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Cross/Theory.lean"
+fetched_at = "2026-12-26T17:02:58Z"
+sha256 = "834cc839414e0b9546b4f991693871f55b138e9b1ce332731716f357ea788df8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1", "2", "3", "4"]
