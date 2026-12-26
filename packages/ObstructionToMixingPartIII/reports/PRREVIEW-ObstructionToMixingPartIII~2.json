@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ObstructionToMixingPartIII~2",
+  "head": "d0478994832140d54db4e0511318f7defb9a1026",
+  "pr": 9311,
+  "folder": "ObstructionToMixingPartIII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full review at an unchanged head. Earlier findings: R01 and R02 not repaired, deferred (D01, D02, both stand); C01 repaired in the description. Sample: 0.24, 1.1-1.5, 3.8, 3.9, 4.12, 4.13, 5.16, 5.18, 6.20, 6.21, 6.22 and the headlines, checked against OAI26lib (Geo/Reel, Recipe, Glide, Rotor, Loop, Cross, Overpass, Speed, Solo, Cast, Beam, Band, Mural, Console, Window, Wiring, Cars, Attic, Dial, Kine, Select, Rainbow, Sync, Base, Clock, Env, Realize, Goal, Relative) and OAI26TSF (printed pages 167, 315, 316, 328, 329, 338-341, 345-347); all locators hold and no statement or Check was found false. Automatic checks: none failed; dependency check 158 roadmaps, 830 edges, 0 problems; section check 0 findings; Suggested.lean elaborates with no message and declares nothing. 200 Needs-line supplier citations resolved: 66 at open heads, 121 only in board texts, 13 of SimultaneousArithmeticRealization with no text (D01); 134 unsigned (D02). Filed text: 22 sections, no departure. Scope: in scope by maintainers' decision 1.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "The tables, readiness and Fits that every layer and the veto are written in belong to SimultaneousArithmeticRealization, which has no text anywhere a supplier may be",
+    "where": "SimultaneousArithmeticRealization needs an accepted design, a merge-order place and a pull request",
+    "raised": "PRREVIEW-ObstructionToMixingPartIII~1"
+   },
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "The supplier citations of five roadmaps lack the section sign, so the project's tools cannot read 134 supplier edges and the section check passes although none of these suppliers is in the repository",
+    "where": "pull requests adding the five suppliers; then their ids take the section sign",
+    "raised": "PRREVIEW-ObstructionToMixingPartIII~1"
+   }
+  ],
+  "text": "33899a2745026b47",
+  "supplier_gaps": "add"
+ }
+}
