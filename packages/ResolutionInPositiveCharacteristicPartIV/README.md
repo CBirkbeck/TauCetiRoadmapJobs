@@ -1031,17 +1031,24 @@ WoundReduction.exists_norm_gap; AR/CoarseReduction.lean: asymptoticBall, smallId
 
 Route (outline).
 
-1. *Dominance of principal terms.* Let `a_ij ∈ O_K`, `j ≤ d_i`, be such that the reductions of the
-   leading terms, `Σ_i ā_(i,d_i) y_i^(p^(d_i))`, vanish on `κ_K^τ` only at `0`. Then in an ultrametric
-   field `L ⊇ K`, an integral value of `Σ_i Σ_(j ≤ d_i) a_ij z_i^(p^j)` forces every `z_i` integral:
-   a coordinate of norm `> 1` would, after scaling by the largest one, give a nonzero zero of the
-   reduced leading terms; over `κ_L` the leading terms stay anisotropic by 4.1(b). This is the
-   argument of the hypersurface case in the routes of AdditivePolynomialsAndWoundUnipotentGroups
-   §§6.5 and 9.1, here for leading terms anisotropic after reduction, over any ultrametric field.
+1. *Dominance of principal terms.* Let `L` be an ultrametric normed field and `a_ij ∈ O_L`,
+   `j ≤ d_i`, be such that the reductions of the leading terms, `Σ_i ā_(i,d_i) y_i^(p^(d_i))`,
+   vanish on `κ_L^τ` only at `0`. Then an integral value of `Σ_i Σ_(j ≤ d_i) a_ij v_i^(p^j)`, with
+   `v ∈ L^τ`, forces every `v_i` integral: if some `‖v_i‖ > 1`, divide the sum by `v_t^(p^(d_t))`,
+   where `‖v_t‖^(p^(d_t))` is the largest of the `‖v_i‖^(p^(d_i))` and `d_t` is largest among the
+   indices attaining it; the residue of the quotient is `0` and is the value of the reduced leading
+   terms at a tuple whose `t`-th entry is `1`. Anisotropy is asked over `κ_L` itself. For a
+   contractive `f : K → L` and coefficients `f(a_ij)` with `a_ij ∈ O_K` lifting an anisotropic
+   presentation over `κ_K`, it follows by 4.1(b) when the image of the p-basis `z` of `κ_K` in `κ_L`
+   is p-independent; anisotropy over `κ_K` alone does not give it (Checks). This is the argument of
+   the hypersurface case in the routes of AdditivePolynomialsAndWoundUnipotentGroups §§6.5 and 9.1,
+   here for leading terms anisotropic after reduction.
 2. If no `Δ` works, frames `g_m` over fields `L_m` with `‖g_m‖ → 1`, not integral, with `g_m·f_m(x)`
    integral, define a frame over the coarse reduction of `(L_m)`. 5.3(b) over `κ_K`, with `B` the
-   classes of integral sequences, whose test holds by step 1, makes it a frame over `B`; so `g_m` is
-   integral for large `m`.
+   classes of integral sequences, makes it a frame over `B`; so `g_m` is integral for large `m`. The
+   test of 5.3(b) holds by step 1 in each `L_m`: the image of `z` in `κ_(L_m)` is p-independent, so
+   by 4.1(b) the leading terms of an anisotropic presentation over `κ_K` stay anisotropic over
+   `κ_(L_m)`.
 3. (b) is (a) with `z = b̄`, by 5.4(c).
 
 Lean: `exists_norm_gap`, for (a), with the p-basis of `κ_K` given by integral lifts `z_i` and the
@@ -1054,6 +1061,13 @@ image in `κ_L` read as the residues of the `f(z_i)`.
 - *Wound reduction is needed.* For the trivial action of `U_2` and any integral `x`, and any `Δ > 1`,
   a field `L` with an element `c` of norm in `(1, Δ]` gives the non-integral frame `e₀₁(c)` with
   `‖e₀₁(c)‖ ≤ Δ` and `e₀₁(c)·x = x` integral.
+- *Anisotropy over `κ_K` does not pass to an extension.* Let `K = 𝔽_p(s)((t))` and
+  `L = 𝔽_p(u)((t))` with `u^p = s` and `‖t‖ = 1/2`, and `f` the inclusion. The leading terms of
+  `(X^p, −sX^p)` are anisotropic over `κ_K = 𝔽_p(s)`: a zero `(y_1, y_2) ≠ 0` has `y_2 ≠ 0` and
+  makes `s = (y_1/y_2)^p` a p-th power. Yet `v = (u/t, 1/t)` gives `v_1^p − s v_2^p = 0`, integral,
+  with `‖v_1‖ = ‖v_2‖ = 2`; this holds for `p = 2` too. Step 1 does not apply over `κ_L = 𝔽_p(u)`,
+  where `(u, 1)` is a zero of the leading terms, and `f` is not among the maps of (a): the image
+  `u^p` of the p-basis `(s)` of `κ_K` is a p-th power in `κ_L`.
 
 *Status:* T2.
 
