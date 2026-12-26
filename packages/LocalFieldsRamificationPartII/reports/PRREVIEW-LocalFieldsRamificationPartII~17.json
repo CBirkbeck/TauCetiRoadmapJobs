@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalFieldsRamificationPartII~17",
+  "head": "73c8dcc53500f3a6100516879e452392570d6e0e",
+  "pr": 9170,
+  "folder": "LocalFieldsRamificationPartII",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 81 changed lines since f4e66f8; checked the supplier addition §5.7 (clauses (a)-(e), route, four Checks with computed values), the added downstream-consumer line against ResolutionInPositiveCharacteristicPartIII §§1.2, 3.5, 3.6, 4.1, the citation of ClassicalAdicEtaleCohomology §5.3 on main, the competing §5.7 additions of #8690 and #9181, and KKV16 and Temkin 2017 locators that §§5.1, 5.3 and 5.7 rest on; seeded sample lies outside the change. R01 (P2): clause (e) and exists_gaussValuation_weight restate Tau Ceti's Valuation.gauss; probe proves the target in six lines with Mathlib Valuation.extendToLocalization. Automatic checks all passed; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only.",
+  "text": "db71b45326609aff",
+  "supplier_gaps": "add"
+ }
+}
