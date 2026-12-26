@@ -1,0 +1,68 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ReshetikhinTuraevSurgeryInvariants"
+
+[[source]]
+id = "SozerVirelizier"
+arxiv = "2401.10587v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.1"
+url = "https://arxiv.org/abs/2401.10587v1"
+fetched_from = "https://arxiv.org/pdf/2401.10587v1"
+fetched_at = "2026-12-26T04:03:53Z"
+sha256 = "545c6e8a83e31706c5693dee9d8322be761fc01ecdb7f5c8df575ac9f0611479"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Roberts"
+arxiv = "math/9812086v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/math/9812086v1"
+fetched_from = "https://arxiv.org/pdf/math/9812086v1"
+fetched_at = "2026-12-26T04:04:54Z"
+sha256 = "f273fb8a1fb60fa4242f872f2425d181d984b278c8b48186a18ac662063833c1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
+
+[[source]]
+id = "TuraevVirelizier"
+authors = "Vladimir Turaev, Alexis Virelizier"
+title = "On two approaches to 3-dimensional TQFTs"
+year = 2010
+arxiv = "1006.3501v4"
+locator_scheme = "section"
+locator = "§11.1"
+url = "https://arxiv.org/abs/1006.3501v4"
+fetched_from = "https://arxiv.org/pdf/1006.3501v4"
+fetched_at = "2026-12-26T04:06:06Z"
+sha256 = "dc2d1b4a05ffd3eb4644ebd7fdac3e6a3928457e136837f1197f2abb82f3e218"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v4"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Kirby"
+authors = "Robion Kirby"
+title = "A calculus for framed links inS 3"
+year = 1978
+venue = "Inventiones Mathematicae 45"
+doi = "10.1007/BF01406222"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0045/LOG_0009.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0045/LOG_0009.pdf"
+fetched_at = "2026-12-26T04:17:03Z"
+sha256 = "d136321b46f6af53d52a0e7e5f7d3971420fba7f8c3479b0c2f4210c7a773718"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["0.2"]
