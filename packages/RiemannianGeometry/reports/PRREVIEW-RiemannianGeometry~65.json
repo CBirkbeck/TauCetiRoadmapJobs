@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiemannianGeometry~65",
+  "head": "b3580306e32692e966706c551003aa3676f58537",
+  "pr": 9035,
+  "folder": "RiemannianGeometry",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 55 changed lines since 2115292. Checked the added section 1.4 (definition, conjugation, naturality, scaling, both directions of the holonomy principle, three Checks) by computation; its three SmoothBundlesConnections citations (B3.3, B5.0, B5.2) and the cited passages of sections 1.2 and 1.3 opened; one source locator (Nicolaescu 3.3.2) verified; duplication searched in the pinned libraries, main and open heads; dependency check and section check 0 problems; Suggested.lean elaborates with sorry the only warning; all automatic checks passed, none set aside; previous review's small correction and format notes not repaired and carried, none blocking.",
+  "text": "1f2321da3e59087f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b3580306e32692e966706c551003aa3676f58537",
+   "head": "21b1eb51999995dfc25396eeaf58f37251b1aa4d",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "RiemannianGeometry"
+   ],
+   "corrections": true,
+   "onto": "8e7203f2c2c939e260686274da80a754802e5423"
+  }
+ }
+}
