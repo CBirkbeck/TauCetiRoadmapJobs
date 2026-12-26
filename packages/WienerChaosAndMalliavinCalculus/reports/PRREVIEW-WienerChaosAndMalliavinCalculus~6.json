@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WienerChaosAndMalliavinCalculus~6",
+  "head": "67bd1fc88f1e8ee01b64a378ba1c067f811229b5",
+  "pr": 8629,
+  "folder": "WienerChaosAndMalliavinCalculus",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 55 changed lines since 2c7145c. Checked: the previous review's R01 (repaired: the Itô integral is stated as a divergence, the only one under the generation hypothesis), C01 (partly repaired), N01 (repaired); the rewritten statement, route and two Checks of §7.4 recomputed (16 table rows with values); its four StochasticCalculus citations (§§3.2, 3.3, 5.4, 6.4) read on main; the four added supplier-contract entries; the consumer's use in MathematicalQuantumTheoryDictionary §3.2; the pull request's description against the head. Sample: only §7.4 falls in the change and it carries no locator; the five cited books cannot be read legally. Automatic checks all pass at this head; dependency check 0 problems; section check 0 findings; citation signs 0 problems; Suggested.lean elaborates with 45 sorry warnings only. Four small corrections (two on untouched text) and two format notes (untouched text); no finding.",
+  "text": "f0a233927df5670a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "67bd1fc88f1e8ee01b64a378ba1c067f811229b5",
+   "head": "506f2c75b930ba5e74165080f3f66f7aba0e46ad",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "WienerChaosAndMalliavinCalculus"
+   ],
+   "corrections": true,
+   "onto": "3a80953a98b8956a5e9f872e248e927815728faf"
+  }
+ }
+}
