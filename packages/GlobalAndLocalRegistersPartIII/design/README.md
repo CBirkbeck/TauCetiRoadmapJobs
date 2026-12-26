@@ -181,7 +181,7 @@ Comparison. SimultaneousFeasibilityOfPrices §5.18(c) bounds the cold step at a 
 **Checks.**
 
 - *Degenerate values.* At a = 0, (a) reads |fare_p(v, step 0)| ≤ 0, the zero law of LocalCore; at err = 0 it is the identity fare_p(v, step a) = a·Σ_i rate_p(slot i).
-- *The sign of a.* At a = −1, (a) puts fare_p(v, step(−1)) within err of −Σ_i rate_p(slot i), a value ≤ 0; Invariant agrees, since scene(step(−1)) ≤ scene(step 0), as ex(−1, f) ≤ ex(0, f), and fare_p(v, step 0) = 0.
+- *The sign of a.* At a = −1, (a) reads |fare_p(v, step(−1)) + Σ_i rate_p(slot i)| ≤ err. The hypotheses of (a) do not make the centre −Σ_i rate_p(slot i) nonpositive, Local being a law at c alone: over the alphabet {0, 1} at every slot, the table equal to −1 at the queries whose context has one slot and to 0 at all others, with c of two slots, satisfies LocalCore(p, c) (every value at c is 0) and Local(p, c, 2), as 0 ≤ 2 − s₁ − s₂ for |s₁|, |s₂| ≤ 1; its singleton rates are −1, the centre is 2, and (a) reads |0 − 2| ≤ 2. For the tables p_w of the price reader the singleton rates are ≥ 0 at every world (1.4, Checks), so the centre is ≤ 0; and Invariant with the zero law, both from Blanket, gives fare_(p_w)(v, step(−1)) ≤ fare_(p_w)(v, step 0) = 0, since scene(step(−1)) ≤ scene(step 0), as ex(−1, f) ≤ ex(0, f).
 - *Hot and cold agree on steps.* By (b), fare_ω(step(c, v, 1)) = rate_ω(c) at every mode v, cold or hot.
 
 ### 2.6 Records
@@ -354,7 +354,7 @@ Locators: OAI26lib FP/Bed.lean (beds, Bed, Bed.stage, Bed.start, Bed.Clamp, Bed.
 
 **Checks.**
 
-- *A late bed needs a moderate shift.* For a ready x, late(x, Γ) has a sound stage but starts s + Γ, which are not moderate, so it is not ready.
+- *A late bed needs a moderate shift.* For a ready x whose stage has at least one slot, late(x, Γ) has a sound stage but starts s + Γ, which are not moderate (were s and s + Γ both moderate, so would be their difference Γ), so it is not ready. A bed with the empty stage has no start to test: it is ready, and so is late(x, d) for every d, so readiness does not force the shift to be moderate.
 - *Shifts leave rates.* rate_ω(late(x, d)) = rate_ω(x) for every d, the stage being unchanged; gross values move instead (4.15(b)).
 
 ### 3.12 Links and admissible links

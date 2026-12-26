@@ -165,7 +165,7 @@
      ],
      "tests": [
       {"name": "a = 0 and err = 0", "kind": "degenerate", "statement": "a = 0 is the zero law; err = 0 gives the exact identity"},
-      {"name": "sign of a", "kind": "computation", "statement": "at a = −1 the fare is within err of −Σ rate, ≤ 0, as Invariant also gives"},
+      {"name": "sign of a", "kind": "computation", "statement": "at a = −1 the fare is within err of −Σ rate; Local at c alone allows a positive centre (table −1 on one-slot contexts, 0 elsewhere, two slots, err = 2); for the price reader's tables the singleton rates are ≥ 0 and Invariant with the zero law gives fare(step(−1)) ≤ 0"},
       {"name": "hot and cold steps", "kind": "computation", "statement": "fare_ω(step(c, v, 1)) = rate_ω(c) at every mode"}
      ]
     },
@@ -331,7 +331,7 @@
       {"name": "ready", "role": "definition", "statement": "sound stage, moderate starts"}
      ],
      "tests": [
-      {"name": "late by Γ", "kind": "non-example", "statement": "late(x, Γ) has a sound stage but is not ready"},
+      {"name": "late by Γ", "kind": "non-example", "statement": "for a ready x with a nonempty stage, late(x, Γ) has a sound stage but is not ready; a bed with the empty stage stays ready after every shift"},
       {"name": "shifts leave rates", "kind": "computation", "statement": "rate(late(x, d)) = rate(x)"}
      ]
     },
