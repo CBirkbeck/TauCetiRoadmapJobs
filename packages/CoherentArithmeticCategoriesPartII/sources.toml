@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CoherentArithmeticCategoriesPartII"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. M3 of the filing. Printed page numbers equal the page positions (running head read on p. 489). Same file (same sha256) as the key OAI26RHE of AbelianCategoriesWithLengthPartII and TensorAbelianEnvelopesPartIII. Compared only; no statement of this roadmap rests on it. Its equations (5.2) and (5.3) are equations of Lemma 5.4, not items of this roadmap."
+locator_scheme = "theorem"
+locator = "Definition 5.3 'Saturation and rational intervals' (p. 488); Lemma 5.4 'Integral calculus' with its equations (5.2), (5.3) (p. 489); Definition 5.6 'Pole degree' with the text after it (pp. 489–490); Definition 5.8 'Slope transform' (p. 490); Definition 5.12 'Semistability' with the paragraph after it (p. 493); Definition 5.13 'Tensor compatibility' (p. 493)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T23:23:00Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1", "2", "3", "5"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by BSD/RADCOM/C03/Coh/Domain.lean (pole_eq, integral_comp_iff, pole_comp, pole_add; no sorry, no axiom). Also read at the same commit, no sorry and no axiom: C03/Coh/{Saturation (supermod), Band (d_band, d_bandForm), Rational, Gap, Roof}.lean and C03/Slope/{CohDefs (D, slope, TensorCompat, Semi, Neutral), CohLaw}.lean. Read as text; cited by file and declaration name. The library calls an additive category with cuts a Sheet and a coherent arithmetic category a Coh."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C03: Coh/{Saturation, Plus, Gap}.lean (1); Coh/{Integral, IntAdd, Interval, IntervalIntegral, Band}.lean (2); Coh/{Domain, Rational}.lean (3); Coh/{Band, Gap}.lean (4); Coh/{Roof, Force}.lean, Slope/{CohDefs, CohLaw}.lean (5)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Coh/Domain.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Coh/Domain.lean"
+fetched_at = "2026-12-26T23:23:56Z"
+sha256 = "5aefa4f5ecc3325681ee05d998cb3e19bf9dbfcc17fb2a39e19a0c829fec345a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1", "2", "3", "4", "5"]
