@@ -109,3 +109,20 @@ status = "certified"
 accessed = "2026-11-16"
 version_note = "arXiv v2"
 cited_for = ["8.24"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project"
+year = 2026
+locator_scheme = "tag"
+locator = "Fields, Lemma 9.26.3 (030F), Lemma 9.10.5 (09GU), Lemma 9.10.6 (09GV) and Lemma 9.27.3 (030M)"
+url = "https://stacks.math.columbia.edu/tag/030F"
+fetched_from = "https://stacks.math.columbia.edu/download/fields.pdf#nameddest=030F"
+fetched_at = "2026-12-26T10:59:01Z"
+sha256 = "3fde1674e6fb9a36978636b120189f3b8ecfdffd0b84862fff969bb5b83ff5d1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Chapter Fields PDF as served on 2026-12-26; cited by tag, with the lemma numbers of the online chapter 9."
+cited_for = ["0.20"]
