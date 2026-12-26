@@ -634,7 +634,7 @@ Route: A is Noetherian. Let q be a prime of A avoiding a mark z.
 **Checks.**
 
 - *The cusp, p = 2.* For the marked cusp of 7.1, S = {((t³), t²)} works: the frame is homogeneous and W-orthogonal (3.5, 3.6's Checks), and depth 0 forces x(t) = 0, so tilt_x(t²) = 2 = W(t²).
-- *Depth 0 is needed.* At x = −ε·ord_t, of depth 2ε, every homogeneous denominator d for (A, (t³)) lies in (t², t³), as d = 1 fails, so x(d) < 0 and tilt_x(d) < W(d). Off depth 0 the frames come from SR_k (8.3).
+- *Depth 0 is needed.* At x = −ε·ord_t, of depth 2ε, every nonzero homogeneous denominator d for (A, (t³)) is c·t^a with c ≠ 0 and a ≥ 2: d = d·C_0(1) lies in A, and a = 0 fails as C_0(t²) = t ∉ A. So x(d) = −a·ε < 0 and tilt_x(d) = a − a·ε < a = W(d). (The zero denominator has tilt_x(0) = W(0) = ⊥.) Off depth 0 the frames come from SR_k (8.3).
 
 ### 8.3 The finite frame cover, given SR_k
 
