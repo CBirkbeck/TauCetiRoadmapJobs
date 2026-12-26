@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-AssemblyMapsAndNovikovConjecture~1",
+  "head": "abb9c6378ef2fe8f423e66592198b372b807d182",
+  "pr": 8319,
+  "folder": "AssemblyMapsAndNovikovConjecture",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0. Checked the new-roadmap status, headline source attribution, Hexagon publication policy and record, formalization ownership, published background venues, library contact and scope decision 1. The seeded source sample, adversarial pass, automatic checks and Lean elaboration were not reviewed or run because the scope gate failed.",
+  "text": "e6979d29805376b7",
+  "supplier_gaps": "add"
+ }
+}
