@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometryPartII~26",
+  "head": "85e340b0fe2f08ad9607495be7743d7fa7a688f7",
+  "pr": 8589,
+  "folder": "AlgebraicModuliForArithmeticGeometryPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 16 changed lines since 6b03e1e: the previous R01 (G_m or G_a in the affine part N, route of 2.13 (i)) is repaired; the new derivation was computed in both characteristics and each new supplier citation (ReductiveGroups Layer 5 and 4.3, AdditivePolynomialsAndWoundUnipotentGroups 4.3, GroupSchemesOverABase 4.5 for Cartier's theorem) opened on main; the added list lines and the 13 editorial fingerprint entries read; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; the description agrees with the head. One small correction and one format note carried, both on untouched text.",
+  "text": "df758a0ed542d34b",
+  "supplier_gaps": "add"
+ }
+}
