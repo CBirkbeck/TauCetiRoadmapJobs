@@ -658,7 +658,7 @@
       {
        "name": "one subobject",
        "kind": "degenerate",
-       "statement": "#ι = 1: r ≤ D(X, Y) ≤ dim X ≤ dim D"
+       "statement": "#ι = 1: the bound reads r − e ≤ dim D; the hypotheses give the stronger r ≤ D(X, Y) ≤ dim X ≤ dim D (r = e = dim D = 1: 0 ≤ 1 and 1 ≤ 1)"
       }
      ]
     },

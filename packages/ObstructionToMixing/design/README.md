@@ -234,7 +234,7 @@ Route (T1).
 
 *Needs:* 1.2; 1.3; 1.4; Mathlib `one_add_mul_le_pow`.
 
-Locators: OAI26lib Geo/Price.lean (lanes, price, toll, tax, ratio, one_toll, one_tax, ratio_toll, toll_01, tax_01, price_le, loss, path_loss, one_loss, clear_loss, fog_loss, fog_lead). OAI26TSF §12.4.2 (p. 342) gives the mass of a lane as a constant times a power of √d·PQ, of ε and of BR with exponent p + 2, p = d + g and g the number of tag coordinates; the exponent d + 8 here corresponds to six tags and the 2.
+Locators: OAI26lib Geo/Price.lean (lanes, price, toll, tax, ratio, one_toll, one_tax, ratio_toll, toll_01, tax_01, price_le, loss, path_loss, one_loss, clear_loss, fog_loss, fog_lead). OAI26TSF §12.4.2 (p. 342) gives the mass of a lane as a constant times (√d·PQ)^(−p−2)·ε^g·(BR)^d, where p = d + g and g is the number of tag coordinates: the box width BR enters with exponent d and the radius √d·PQ with exponent −(p + 2). The exponents d of B and d + 8 of P in the price are these two at six tag coordinates, where p + 2 = d + 8.
 
 *Status:* T1.
 
@@ -260,7 +260,7 @@ Route (T1). A move whose price ratio is at least 1 − a with 2a ≤ 1 gives Clo
 
 *Needs:* 0.28; 1.3; 1.4; 1.5; 1.7.
 
-Locators: OAI26lib Geo/Tuning.lean (clear, unit, signal, base, near_clear, near_unit, base_price, price_le, lanes_load, count, count_erase, signal_eq, lead_fog). OAI26TSF §12.4.2, the paragraph on the volume lost on completing the spectator block (p. 342), states a drop of jh/2 + o(h) with j = 3 at the terminal node; here the fog plays the spectator and the drop is signal·count, with count = 48 at the terminal board (2.8(c)).
+Locators: OAI26lib Geo/Tuning.lean (clear, unit, signal, base, near_clear, near_unit, base_price, price_le, lanes_load, count, count_erase, signal_eq, lead_fog). OAI26TSF §12.4.2, the paragraph on the volume lost on completing the spectator block (pp. 342–343), states a drop of jh/2 + o(h) with j = 3 at the terminal node; here the fog plays the spectator and the drop is signal·count, with count = 48 at the terminal board (2.8(c)).
 
 *Status:* T1.
 
@@ -453,7 +453,7 @@ Locators: OAI26lib FW/Stencil.lean (finite_peel for (a); in the namespace Patter
 - *The constant.* 4096·(σ − 45076·δ) ≤ 2352·σ + 147·δ is 1744·σ ≤ (4096·45076 + 147)·δ = 184631443·δ, and 184631443/1744 ≈ 105866.65 < 10^6.
 - *No 2-torsion is needed.* decode(x)∘encode(x) = 2·id; if id + id = 0 on V, as for vector spaces over 𝔽₂, it is 0 and decode(x)(encode(x)(X)) = ⊥ ≠ X for X ≠ ⊥, so the diagonal clause of (b) and the bound D(X_x, Y_x) ≥ r fail.
 - *The pairs the code does not separate.* For x = (0, 0, 0) and y = (0, 0, 1), cross = 2 and decode(x)∘encode(y) = id; for y = (1, 1, 1), cross = 0 and the composite is −id; for y = (0, 1, 1), cross = 1 and it is 0. So the code separates exactly the non-orthogonal pairs, and the cube has to bound D(point(y), ink(red, x)) for the orthogonal ones, which it does through the boards pair(red, x, mark, y) that Compat admits for those pairs.
-- *(a) for one subobject.* For #ι = 1, (a) reads r ≤ dim D, and D(X, Y) ≤ dim X ≤ dim D (HyperfiniteLengthCategoriesPartIII §2.8(a)).
+- *(a) for one subobject.* For #ι = 1, (a) reads r − e ≤ dim D, and the hypotheses give the stronger bound r ≤ dim D: r ≤ D(X, Y) ≤ dim X ≤ dim D (HyperfiniteLengthCategoriesPartIII §2.8(a)). At r = e = dim D = 1 the first reads 0 ≤ 1 and the second 1 ≤ 1.
 
 ### Examples
 
@@ -959,5 +959,5 @@ No declaration of the pinned Tau Ceti is used.
 
 ## References
 
-- [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, preprint, 2026, in the authors' repository openai/math at commit 25d68c0. Machine-written and not refereed. Theorem 11.23 (p. 315); Theorem 12.9 (p. 338); Definition 12.10 (p. 339); Lemma 12.12 and Definition 12.13 (p. 340); §12.4.2 (pp. 341–343), with Definition 12.14 and the paragraphs on the widths and volumes of the boxes and on the volume lost on completing the spectator block (p. 342), and the paragraph on the convolution for a single bit (p. 343).
+- [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, preprint, 2026, in the authors' repository openai/math at commit 25d68c0. Machine-written and not refereed. Theorem 11.23 (p. 315); Theorem 12.9 (p. 338); Definition 12.10 (p. 339); Lemma 12.12 and Definition 12.13 (p. 340); §12.4.2 (pp. 341–343), with Definition 12.14 and the paragraph on the widths and volumes of the boxes (p. 342), the paragraph on the volume lost on completing the spectator block (pp. 342–343), and the paragraph on the convolution for a single bit (p. 343).
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, folder lean/OAI of openai/math at commit 25d68c0. Machine-written and not refereed. The files under lean/OAI/NumberTheory/EllipticRank named at each section: Geo/Envelope, Stage, Hierarchy, Shape, Chip, Pitch, Defect, Price, Tuning, Freq, Occupancy, Rise, Laser, Fraction, Funnels, Engine, Assign, Tiles, Retention, Sample, Clarity, Decoder, Tone, Score, Prism, Folio, Frames, Medium, Lanes, Swap and Fibers; FW/Board, Vertex, Cube, Ride, Joint, Face, Ink and Stencil; Housing/Basic, Ratio and Rate; XTR/Empirical; and, for the headline of ObstructionToMixingPartIII, Geo/Relative and Production.
