@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~32",
+  "head": "19f309cd9a93334982b219a6a67b07d8c78a20fa",
+  "pr": 9352,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "review of the change against main: 134 changed lines since 4dc9198. Checked the new Layer SR.6a (SR.6a.1-SR.6a.7), the overview, scope, supplier and reference lines; 17 source locators read in Lanard, Meyer-Solleveld, Eteve and Fu (all hold); DeBacker-Reeder not readable, 4 locators unverified; 15 supplier citations resolved at this head; adversarial table with computed values on G_m, GL_2, SL_2, a restriction torus and PGSp_4. None of the 15 seeded-sample targets lies in changed or affected text. Dependency check and section check run: 0 problems each; Suggested.lean (unchanged) elaborates with sorry the only warning; fingerprint kind editorial confirmed. One P2 finding: the hypothesis on G is stated inconsistently and narrowed to unramified groups in equal characteristic.",
+  "text": "59e60d8ea9a7b301",
+  "supplier_gaps": "add"
+ }
+}
