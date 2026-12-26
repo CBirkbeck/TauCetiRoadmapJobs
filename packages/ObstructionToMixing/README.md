@@ -34,7 +34,7 @@ Below, Layer 0 states two general tools: environments with the logarithmic compa
 - **Sources and statuses.** OAI26TSF is the manuscript, cited by printed numbers and pages, and compared only: no route takes an input from it. OAI26lib is its formal library at commit 25d68c0; a Locators line names files under lean/OAI/NumberTheory/EllipticRank (Geo/…, FW/…, HX/…, Housing/…, XTR/…), or gives a file's full path, and declarations in plain type, the library's names and not Lean names of this roadmap. Both texts are machine-written and unrefereed.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of the named roadmaps and earlier sections. *T2*: the statement is exact and the route names the library's steps in order. A section that only defines has status *definition*; 5.23 has status *T1 (algebra)*.
   - Every statement of 1.1–5.27 taken from the collection, and 0.28 and 2.30, has a declaration with a closed term at its locator and is proved in the collection's Lean development; none of the files named contains `sorry` or an axiom. Nothing is built here. The general forms 0.29, 2.12(d), 4.22(d), 5.26(e) and 5.27(d), the Checks and the worked values are written here, each with its own route.
-- **The stage and its constants.** From 1.1 on, p is a stage with its natural n and real L (1.1), and every constant is p's: N = n as a real, A = n^500, d = n^200, s = exp(−n^40), w = n^100, marker = n^120, spec = n^140, cat = n^90, and the environment e(p) with zmin = e^L, M = exp(L^20) and ε = exp(−L^30). These letters are reserved: a width, a tolerance or an index in a statement below never uses s, e or d for anything else, and where a general statement needs such a letter it uses ρ or η.
+- **The stage and its constants.** From 1.1 on, p is a stage with its natural n and real L (1.1), and every constant is p's: N = n as a real, A = n^500, d = n^200, s = exp(−n^40), w = n^100, marker = n^120, spec = n^140, cat = n^90, and the environment e(p) with zmin = e^L, M = exp(L^20) and ε = exp(−L^30). In every estimate, d is n^200 and a power of s is a power of exp(−n^40); e(p) is always this environment, and e^x the exponential. The letter s also names a shape, a board or a scene, and e the shape erase_i s in a route, the tolerance of the packing (0.29, 2.12(a)) and the extra register of 3.16, each where it is introduced; the widths and tolerances of the general statements of 1.7 are named ρ and η.
 - **Hues.** The hues are red, blue, mark and fog, with capacities full(red) = w, full(blue) = 47w, full(mark) = marker and full(fog) = spec. "Non-fog" means red, blue or mark.
 - **Citing the length-category roadmaps.** On the *Needs:* lines and in the Dependencies paragraphs, a section of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII or HyperfiniteLengthCategoriesPartIII is written as the roadmap's full name followed by the id of the section's heading there, one id per item (`HyperfiniteLengthCategoriesPartIII 3.12`); everywhere else it carries the section sign. Every such id is that roadmap's, never this roadmap's section of the same number.
 - **Knots.** For n ≥ 1, w ∈ ℝ and i < n, knot_n(w, i) = (i + 1/2)·w/n − w/2, the centres of n equal cells of [−w/2, w/2] (ActivationOfProjectedProductsPartII §4.14(e)). The subscript n names the number of cells, and each use below names it.
@@ -71,7 +71,7 @@ Route (T1). e^a ≥ 1 + a and e^(−a) ≥ 1 − a for every real a (Mathlib `Re
 
 Locators: OAI26lib Housing/Basic.lean (Env, Env.Valid); Housing/Ratio.lean (Up, Close, and in the namespaces Up and Close: right, lower, upper, widen, of_le, of_linear, refl, trans, mul, add, pow, pos, inv, sum, symm, of_abs, abs, div).
 
-This section belongs with the environments and the logarithmic comparison of SimultaneousArithmeticRealization §§1.1(a) and 1.3, which state them for that family; it is stated here because Layers 1, 3 and 4 use it.
+This section belongs with the environments and the logarithmic comparison that SimultaneousArithmeticRealization plans; it is stated here because Layers 1, 3 and 4 use it.
 
 *Status:* definitions; (c)–(e) T1.
 
@@ -146,7 +146,7 @@ Locators: OAI26lib Geo/Envelope.lean (envelope); Geo/Stage.lean (Stage, e, A, w,
 
 ### 1.2 Hues, shapes and moves
 
-A *shape* is a count n_i ∈ ℕ with n_i ≤ full_i for each hue i, such that some non-fog hue is full (n_i = full_i). Its bits are bits = Σ_i n_i − w, a natural number since a full non-fog hue has count at least w. For a hue i, finish_i sets n_i to full_i; erase_i sets n_i to 0 if the result is a shape and changes nothing otherwise. A *move* s → t along i by k ∈ ℕ is a pair of shapes with t_j = s_j for j ≠ i and t_i = s_i + k.
+The capacities satisfy w ≤ full_i ≤ spec for every hue i, and full_i ≤ marker for every non-fog hue i. A *shape* is a count n_i ∈ ℕ with n_i ≤ full_i for each hue i, such that some non-fog hue is full (n_i = full_i). Its bits are bits = Σ_i n_i − w, a natural number since a full non-fog hue has count at least w. For a hue i, finish_i sets n_i to full_i; erase_i sets n_i to 0 if the result is a shape and changes nothing otherwise. A *move* s → t along i by k ∈ ℕ is a pair of shapes with t_j = s_j for j ≠ i and t_i = s_i + k.
 
 Lean: `MixingHue`, `MixingStage.capacity`, `CountShape`, `CountShape.bitCount`, `CountShape.eraseAt` and `CountShape.IsMove`.
 
@@ -155,11 +155,11 @@ Prove:
 - (a) A move s → t along i by k has bits(t) = bits(s) + k, s_i + k ≤ full_i, k ≤ spec, s_i < full_i if k > 0, and t = s if k = 0.
 - (b) s → finish_i s is a move along i by full_i − s_i; erase_fog s → s is a move along fog by s_fog; and if s_i < full_i, then erase_i sets the count at i to 0 and erase_i s → s is a move along i by s_i.
 
-Route (T1). Sums over the four hues. erase_i keeps a full non-fog hue j ≠ i of s; such a j exists because either i = fog, or s_i < full_i and i is not the full hue.
+Route (T1). The capacities: w ≤ 47w ≤ n^20·w = marker ≤ spec, since 47 ≤ n^20 for n ≥ 2^40. Sums over the four hues. erase_i keeps a full non-fog hue j ≠ i of s; such a j exists because either i = fog, or s_i < full_i and i is not the full hue.
 
 *Needs:* 1.1; Mathlib `Finset.sum`.
 
-Locators: OAI26lib Geo/Shape.lean (Hue, full, Shape, bits, finish, erase, Move, Move.bits, Move.le, Move.lt, Move.k_le, Move.zero, finish_move, fog_move, erase_move in Geo/Pitch.lean).
+Locators: OAI26lib Geo/Shape.lean (Hue, full, full_lo, full_hi, full_mark, Shape, bits, finish, erase, Move, Move.bits, Move.le, Move.lt, Move.k_le, Move.zero, finish_move, fog_move, erase_move in Geo/Pitch.lean).
 
 *Status:* T1.
 
@@ -184,7 +184,7 @@ Prove:
 Route (T1).
 - (a) Laws of the exponential; q(k)^d = exp(k·log 2).
 - (b) e^a ≥ 1 + a, and |e^a − 1 − a| ≤ a² for |a| ≤ 1 (Mathlib `Real.abs_exp_sub_one_sub_id_le`), with path(spec) = log 2·N^(−60) ≤ 1; bias ≤ 2(log 2)²·N^(−180) + N^(−186) ≤ 10·path(cat) = 10·log 2·N^(−110).
-- (c) Σ_i x(n_i) ≤ 2·path(Σ_i n_i) ≤ 8·log 2·N^(−60) and ox ≤ log 2·N^(−100), so |Σ_i x(n_i) − ox| ≤ 8·log 2·N^(−60) + log 2·N^(−100) ≤ N^(−59), and likewise for B. A full non-fog hue i has x(n_i) ≥ path(w), so P ≥ 2 + path(w) − ox = 2 + 20·path(cat); it also has y(n_i) ≥ path(n_i) − path(n_i)² ≥ path(w) − path(cat) ≥ ox ≥ oy, since path(spec)² ≤ path(cat); so B ≤ 2.
+- (c) Σ_i x(n_i) ≤ 2·path(Σ_i n_i) ≤ 8·log 2·N^(−60) (each n_i ≤ full_i ≤ spec, 1.2) and ox ≤ log 2·N^(−100), so |Σ_i x(n_i) − ox| ≤ 8·log 2·N^(−60) + log 2·N^(−100) ≤ N^(−59), and likewise for B. A full non-fog hue i has x(n_i) ≥ path(w), so P ≥ 2 + path(w) − ox = 2 + 20·path(cat); it also has y(n_i) ≥ path(n_i) − path(n_i)² ≥ path(w) − path(cat) ≥ ox ≥ oy, since path(spec)² ≤ path(cat); so B ≤ 2.
 - (d) (a) at the hue i. For the defect, expand and use x(k) − y(k) = x(k)y(k). For reciprocity: if k = 0, then t = s and x(0) = 0, and both sides vanish. If k > 0, then s_i < full_i (1.2(a)), so e = erase_i s has count 0 at i (1.2(b)); with Q = q(s_i), P(s) = P(e) + x(s_i), B(s) = B(e) − y(s_i), P(t) = P(e) + x(s_i + k) and B(t) = B(e) − y(s_i + k), and expanding with 1/Q = 1 − y(s_i), the left side is (q(k) − 1)(1 − (P(e) − 1)(B(e) − 1)).
 
 *Needs:* 1.1; 1.2; Mathlib `Real.exp`, `Real.add_one_le_exp`, `Real.abs_exp_sub_one_sub_id_le`.
@@ -214,7 +214,7 @@ Route (T1).
 - (b) With dx = x(n_red) + x(n_blue) − ox and dy = y(n_red) + y(n_blue) − oy, the collision identity of 1.3(a) gives defect − pair − N^(−186) = (dx·dy − x(n_red)y(n_red) − x(n_blue)y(n_blue)) + (dx·y(n_mark) − drift·path(n_mark)) + (dy·x(n_mark) − drift·path(n_mark)). Here |dx|, |dy| ≤ 97·log 2·N^(−100), so the first term is at most N^(−198); |drift| ≤ 48·log 2·N^(−100) ≤ N^(−99) and |dx − drift|, |dy − drift| ≤ 2(48·log 2)²·N^(−200) + 30·log 2·N^(−110) ≤ N^(−109) (1.3(b)), so each other term is at most log 2·N^(−189) + (log 2)²·N^(−259) ≤ N^(−188); and N^(−198) + 2·N^(−188) ≤ N^(−187). The bounds on P and B: P − 2 = dx + x(n_mark) and 2 − B = dy + y(n_mark), with x(n_mark) ≤ 2·path(marker).
 - (c) Apply 1.3(d) to the move e → s along fog by s_fog, e = erase_fog s, which has count 0 at fog: defect(s) = defect(e) + y(k)(P(e) − 2) + x(k)(2 − B(e)) ≥ 0 by 1.3(c) and (b); and it is at most 2000·N^(−180) + 3000·log 2·N^(−140) ≤ N^(−139) by (b), k ≤ spec and 1.3(b).
 
-*Needs:* 1.3.
+*Needs:* 1.2; 1.3.
 
 Locators: OAI26lib Geo/Defect.lean (drift, pair, pair_nonneg, pair_hi, dx, dy, identity, estimate, nonneg, defect_rule).
 
@@ -240,7 +240,7 @@ Prove:
 Route (T1).
 - (a) 1 − toll = q(k)·(B(t)/B(s))·(P(s)/P(t)) by reciprocity (1.3(d)), 1 − tax = P(s)/P(t) by 1.3(d), and q(k)^d = 2^k; the signs by 1.3(c) and 1.4(c).
 - (b) For a, b ∈ [0, 1] and n, m ∈ ℕ: Bernoulli's inequality (1 − a)^n ≥ 1 − n·a gives loss = 1 − (1 − a)^n(1 − b)^m ≤ n·a + m·b; and (1 − a)^n(1 + n·a) ≤ ((1 − a)(1 + a))^n ≤ 1 gives (1 − a)^n ≤ 1 − n·a + (n·a)², so loss ≥ 1 − (1 − a)^n ≥ n·a − (n·a)².
-- (c) With P, B ∈ [3/2, 5/2], q(k) ≤ 1 + 2·path(spec) ≤ 101/100 and d·path(1) = log 2: for k = 1, (2·log 2/2.25)·N^(−139) + 7.5·N^(−200) ≤ N^(−138); for a non-fog move from a fog-free shape (k ≤ marker, 1.4(b)), 1233·N^(−60) + 7.5·N^(−80) ≤ N^(−59); for a fog move (k ≤ spec), 1233·N^(−40) + 7.5·N^(−60) ≤ 10^5·N^(−40). The fog lead: |loss − d·toll| ≤ (d·toll)² + 8·tax ≤ N^(−58); |4 − P(t)B(s)| ≤ 4.5·N^(−59); |x(k)·defect − path(k)·pair| ≤ 2000(log 2)²·N^(−300) + 2·log 2·N^(−246) ≤ 20·N^(−246) by 1.4(b); so |toll − path(k)·pair/4| ≤ N^(−245), and the error is at most N^(−58) + N^(200−245) ≤ N^(−44).
+- (c) With P, B ∈ [3/2, 5/2], q(k) ≤ 1 + 2·path(spec) ≤ 101/100 and d·path(1) = log 2: for k = 1, (2·log 2/2.25)·N^(−139) + 7.5·N^(−200) ≤ N^(−138); for a non-fog move from a fog-free shape (k ≤ full_i ≤ marker by 1.2, and 1.4(b)), 1233·N^(−60) + 7.5·N^(−80) ≤ N^(−59); for a fog move (k ≤ spec), 1233·N^(−40) + 7.5·N^(−60) ≤ 10^5·N^(−40). The fog lead: |loss − d·toll| ≤ (d·toll)² + 8·tax ≤ N^(−58); |4 − P(t)B(s)| ≤ 4.5·N^(−59); |x(k)·defect − path(k)·pair| ≤ 2000(log 2)²·N^(−300) + 2·log 2·N^(−246) ≤ 20·N^(−246) by 1.4(b); so |toll − path(k)·pair/4| ≤ N^(−245), and the error is at most N^(−58) + N^(200−245) ≤ N^(−44).
 
 *Needs:* 1.2; 1.3; 1.4; Mathlib `one_add_mul_le_pow`.
 
@@ -270,7 +270,7 @@ Route (T1). A move whose price ratio is at least 1 − a with 2a ≤ 1 gives Clo
 - (b) Both sides equal ((log 2)³/2)·(N^(−40) + (n_red + n_blue − w)·n_mark·N^(−260)), as w·marker = N^220; count does not read the fog.
 - (c) With e = erase_fog s, 1.5(c) and (b) give |1 − price(s)/price(e) − signal·count| ≤ N^(−44); |price(e)/unit − 1| ≤ N^(−57) by (a); and writing price/unit = r·(price(e)/unit) with r = price(s)/price(e) ∈ (0, 1], the error is at most N^(−44) + N^(−57) ≤ N^(−43).
 
-*Needs:* 0.28; 1.3; 1.4; 1.5; 1.7.
+*Needs:* 0.28; 1.2; 1.3; 1.4; 1.5; 1.7.
 
 Locators: OAI26lib Geo/Tuning.lean (clear, unit, signal, base, near_clear, near_unit, base_price, price_le, lanes_load, count, count_erase, signal_eq, lead_fog). OAI26TSF §12.4.2, the paragraph on the volume lost on completing the spectator block (pp. 342–343), states a drop of jh/2 + o(h) with j = 3 at the terminal node; here the fog plays the spectator and the drop is signal·count, with count = 48 at the terminal board (2.8(c)).
 
@@ -286,16 +286,16 @@ Locators: OAI26lib Geo/Tuning.lean (clear, unit, signal, base, near_clear, near_
 
 Prove:
 
-- (a) For a finite type α, freq is monotone, lies in [0, 1], is subadditive over ∨ and over ∃ (freq(∃b, P_b) ≤ Σ_b freq(P_b), with equality when the P_b are pairwise disjoint), satisfies freq(¬P) = 1 − freq(P) when α is nonempty, is invariant under bijections, and #α·freq(P) = #{x : P(x)}. These are Mathlib's laws of `Finset.dens`: `Finset.dens_le_dens`, `Finset.dens_le_one`, `Finset.dens_union_le`, `Finset.dens_biUnion_le`, `Finset.dens_biUnion`, `Finset.dens_filter_add_dens_filter_not_eq_dens` with `Finset.dens_univ`, `Finset.dens_map_equiv` and `Finset.card_mul_dens`. Prove the product formula, which Mathlib lacks: for a finite index type ι, finite types α_i and predicates P_i on α_i, the frequency over the functions f : ∀ i, α_i of "P_i(f_i) for every i" is Π_i freq(P_i).
+- (a) For a finite type α, freq is monotone, lies in [0, 1], is subadditive over ∨ and over ∃ (for b in a finite set B, freq(∃b ∈ B, P_b) ≤ Σ_(b∈B) freq(P_b), with equality when the P_b are pairwise disjoint), satisfies freq(¬P) = 1 − freq(P) when α is nonempty, is invariant under bijections, and #α·freq(P) = #{x : P(x)}. These are Mathlib's laws of `Finset.dens`: `Finset.dens_le_dens`, `Finset.dens_le_one`, `Finset.dens_union_le`, `Finset.dens_biUnion_le`, `Finset.dens_biUnion`, `Finset.dens_filter_add_dens_filter_not_eq_dens` with `Finset.dens_univ`, `Finset.dens_map_equiv` and `Finset.card_mul_dens`. Prove the product formula, which Mathlib lacks: for a finite index type ι, finite types α_i and predicates P_i on α_i, the frequency over the functions f : ∀ i, α_i of "P_i(f_i) for every i" is Π_i freq(P_i).
 - (b) Close(a, x, y) with a ≤ 1/2 gives y/2 ≤ x ≤ 2y. For z ≥ 0, Close(a, x, y) gives Close(a, z/x, z/y) and Close(a, x/z, y/z). If x ≥ 0, a ≤ 1 and 1 ≤ (a/2)·x, then Close(a, ⌊x⌋, x) and Close(a, ⌈x⌉, x).
 - (c) *Grid counts.* For reals l ≤ u and n ∈ ℕ, the number of i ∈ [0, n) with l ≤ i ≤ u is at most u − l + 1, and at least u − l − 1 when −1 < l and u < n. Hence, for n > 0, w > 0, ρ ≥ 0 and x ∈ ℝ: freq_(i<n)(|knot_n(w, i) − x| ≤ ρ/2) ≤ ρ/w + 1/n, and ≥ ρ/w − 1/n when |x| + ρ/2 ≤ w/2. Over the grid [n]^m, for η with 1/n ≤ η·(ρ/w): Up(m·η, freq_(g∈[n]^m)(|knot_n(w, g_j) − x_j| ≤ ρ/2 for every j < m), (ρ/w)^m); and Close(m·η, the same frequency, (ρ/w)^m) when moreover 0 ≤ η ≤ 1, 1/n ≤ (η/2)·(ρ/w) and |x_j| + ρ/2 ≤ w/2 for every j.
 
 Route (T1).
 - (a) On an empty type freq is 0. On a nonempty type freq(True) = 1 gives the upper bound and the complement. The product formula: the set of such f is the product of the sets {P_i} (Mathlib `Fintype.card_piFinset`), and #(∀ i, α_i) = Π_i #α_i (Mathlib `Fintype.card_pi`).
 - (b) e^(1/2) < 2 and 0.28(c); the quotients by 0.28(d); and |⌊x⌋ − x| ≤ 1 ≤ (a/2)·x with 0.28(e).
-- (c) The integers of [l, u] are ⌈l⌉, …, ⌊u⌋. Their number differs from the length u − l by at most 1: SieveMethodsAndPrimePatterns §0.11a, Davenport's lattice-point estimate in dimension 1 with H = 1, applied to the closed interval [l, u]. Restricting to [0, n) only lowers the upper count, and loses no integer when −1 < l and u < n. |knot_n(w, i) − x| ≤ ρ/2 holds exactly when l ≤ i ≤ u with l = (x − ρ/2 + w/2)·n/w − 1/2 and u − l = ρ·n/w, and |x| + ρ/2 ≤ w/2 gives l ≥ −1/2 and u ≤ n − 1/2. The m-fold grid by the product formula of (a); then (1 + η)^m ≤ e^(m·η), 0.28(c) for the m-th power, and (1 − η/2)^(−1) ≤ 1 + η ≤ e^η for 0 ≤ η ≤ 1.
+- (c) The integers of [l, u] are ⌈l⌉, …, ⌊u⌋, and Mathlib `Int.card_Icc` counts them as ⌊u⌋ + 1 − ⌈l⌉ truncated at 0. Their number differs from the length u − l by at most 1: SieveMethodsAndPrimePatterns §0.11a, Davenport's lattice-point estimate in dimension 1 with H = 1, applied to the closed interval [l, u]. Restricting to [0, n) only lowers the upper count, and loses no integer when −1 < l and u < n. |knot_n(w, i) − x| ≤ ρ/2 holds exactly when l ≤ i ≤ u with l = (x − ρ/2 + w/2)·n/w − 1/2 and u − l = ρ·n/w, and |x| + ρ/2 ≤ w/2 gives l ≥ −1/2 and u ≤ n − 1/2. The m-fold grid by the product formula of (a); then (1 + η)^m ≤ e^(m·η), 0.28(c) for the m-th power, and (1 − η/2)^(−1) ≤ 1 + η ≤ e^η for 0 ≤ η ≤ 1.
 
-*Needs:* 0.28; SieveMethodsAndPrimePatterns §0.11a; ActivationOfProjectedProductsPartII §4.14(e); Mathlib `Finset.dens`, `Finset.dens_le_dens`, `Finset.dens_le_one`, `Finset.dens_union_le`, `Finset.dens_biUnion_le`, `Finset.dens_biUnion`, `Finset.dens_filter_add_dens_filter_not_eq_dens`, `Finset.dens_univ`, `Finset.dens_map_equiv`, `Finset.card_mul_dens`, `Fintype.card_piFinset`, `Fintype.card_pi`, `Int.floor`, `Int.ceil`.
+*Needs:* 0.28; SieveMethodsAndPrimePatterns §0.11a; ActivationOfProjectedProductsPartII §4.14(e); Mathlib `Finset.dens`, `Finset.dens_le_dens`, `Finset.dens_le_one`, `Finset.dens_union_le`, `Finset.dens_biUnion_le`, `Finset.dens_biUnion`, `Finset.dens_filter_add_dens_filter_not_eq_dens`, `Finset.dens_univ`, `Finset.dens_map_equiv`, `Finset.card_mul_dens`, `Fintype.card_piFinset`, `Fintype.card_pi`, `Int.floor`, `Int.ceil`, `Int.card_Icc`.
 
 Locators: OAI26lib Geo/Freq.lean (freq, freq_mono, freq_nonneg, freq_le_one, freq_or, freq_not, freq_exists_le, freq_exists_eq, freq_equiv, card_mul_freq, freq_pi); Housing/Rate.lean (coarse, div_left, div_right, floor, ceil); Geo/Occupancy.lean (fin_occ, knot_occ, knotOccUp, knotOccClose).
 
@@ -314,7 +314,7 @@ The least stage n = 2^40 with L = A^10000. The base shape, the clear shape and a
 
 ### Dependencies
 
-1.1 uses 0.28. 1.2 uses 1.1. 1.3 uses 1.1 and 1.2. 1.4 uses 1.3. 1.5 uses 1.2–1.4. 1.6 uses 0.28, 1.3–1.5 and 1.7(b). 1.7 uses 0.28, SieveMethodsAndPrimePatterns §0.11a (Davenport's estimate in dimension 1) and ActivationOfProjectedProductsPartII §4.14(e) (the knots).
+1.1 uses 0.28. 1.2 uses 1.1. 1.3 uses 1.1 and 1.2. 1.4 uses 1.2 and 1.3. 1.5 uses 1.2–1.4. 1.6 uses 0.28, 1.2–1.5 and 1.7(b). 1.7 uses 0.28, SieveMethodsAndPrimePatterns §0.11a (Davenport's estimate in dimension 1) and ActivationOfProjectedProductsPartII §4.14(e) (the knots).
 
 ## Layer 2: Boards, cubes and the cube obstruction
 
@@ -392,13 +392,13 @@ Prove:
 - (e) If n_red(s) = n_blue(s) = 0 and n_fog(s) = spec, then dim(drop(s, blue) ⊓ ker ride(s, red)) ≤ δ.
 
 Route (T1).
-- (a) pop = res(★N) is positive and infinite because ★N is moderate and infinite (HyperfiniteLengthCategoriesPartII §2.6(a)–(b)). ★full_i ≤ ★N^140 by transfer, and res is monotone and multiplicative on moderate elements. When i is not pending, push(s, i, 1) = s and edge(s, i) = id, and pushing does not change which other hues are pending (2.8(a)), so the three conditions hold trivially.
+- (a) pop = res(★N) is positive and infinite because ★N is moderate and infinite (HyperfiniteLengthCategoriesPartII §2.6(a)–(b)). ★full_i ≤ ★N^140 by transfer of full_i ≤ spec (1.2), and res is monotone and multiplicative on moderate elements. When i is not pending, push(s, i, 1) = s and edge(s, i) = id, and pushing does not change which other hues are pending (2.8(a)), so the three conditions hold trivially.
 - (b) Legality in (s, i) is 2.30(b), since ★full_i is G-moderate by (a) and push and edge are legal (2.9). HyperfiniteLengthCategoriesPartIII §5.20(a)–(c) with p = signal/pop^200 and n = ★full_i, whose residue is at most pop^141 by (a): res(n)·p ≤ signal/pop^59 ≤ δ. The two squares from §5.20(b), with the squares of (a) at the scenes push(s, i, k) as hypothesis, the family a_k = ride(push(s, i, k), j) of the second square being legal in k by 2.30(b), and the commutation of pushes (2.8(a)).
 - (c) Rank–nullity (HyperfiniteLengthCategoriesPartIII §3.12(c)) and (b); dim drop ≤ 2·signal·pop² + δ ≤ signal·pop³ by (rough). An element of drop(s, i) is sent by f into store t, and ride(t, i)∘f = g∘ride(s, i) kills it. The carriages by the squares of (b).
 - (d) HyperfiniteLengthCategoriesPartIII §5.19(b) with a constant score, U_i = f_i(H) and the maps g_i: U_j ≤ ker g_i for j ≠ i, dim g_i(U_i) = dim clip(H), and the join of the U_i lies in D, as each U_i does and the family U is legal with f (§4.16(d) there); the residue sum of a constant is res|I|ₕ times it (HyperfiniteLengthCategoriesPartII §4.12(b)).
 - (e) At a scene s′ = push(s, red, k) with k < ★w, red is pending, n_blue = 0 and n_fog = spec, so (pack) gives a pack. Its tosses preserve drop(s′, blue), by (c) and their commutation with the edges along blue (HyperfiniteLengthCategoriesPartIII §5.20(b)). For H = drop(s′, blue) ⊓ ker edge(s′, red), (d) with I = [★(n^130)], res|I|ₕ = pop^130, gives dim clip(H) ≤ signal·pop³/pop^130; H ⊓ ker clip has dimension at most signal/pop^200; so dim H ≤ signal/pop^120 by rank–nullity. Then HyperfiniteLengthCategoriesPartIII §5.20(c), its third bound, with U_k = drop(push(s, red, k), blue), the edges along red and n = ★w, res(★w) = pop^100: dim(drop(s, blue) ⊓ ker ride(s, red)) ≤ pop^100·signal/pop^120 ≤ δ.
 
-*Needs:* 2.8; 2.9; 2.30; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20.
+*Needs:* 1.2; 2.8; 2.9; 2.30; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20.
 
 Locators: OAI26lib FW/Ride.lean (fill, size, δ, sends_all, short_all, square_all, ride, legal_ride, ride_in, ride_short, ride_natural, ride_edge, ride_comm, drop, drop_bill, drop_bound, edge_drop, ride_drop); FW/Joint.lean (packed, pack_in, small_pack, joint_paid, joint).
 
@@ -501,7 +501,7 @@ The terminal board, one(i, x) and pair(i, x, j, y), with their counts 48, 1, 1 a
 
 ### Dependencies
 
-2.8 uses 1.2 and 1.6. 2.9 uses 1.1, 1.6 and 2.8, with internal types, transfer, [m], ℕˢ, ℝˢ and legality (HyperfiniteLengthCategories 2.4; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.7; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11), the relations ≺, moderate elements, R_G and res (HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.6), and signatures, length categories, objects, maps and endomorphisms (HyperfiniteLengthCategoriesPartIII 1.2; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13). 2.10 uses 2.8, 2.9 and 2.30, with HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20. 2.11 uses 1.6 and 2.8–2.10, with HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartIII 2.8; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.14. 2.12 uses 0.29 and 2.8–2.11, with HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.8; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13; HyperfiniteLengthCategoriesPartIII 3.14; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.17. 2.30 uses the internal types [m] (HyperfiniteLengthCategories 3.6), legality and its closure rules (HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.11), G-small types (HyperfiniteLengthCategoriesPartII 4.12), and signatures, length categories, relations, maps, bijections, hyperfinite products, peeling and iterated composites (HyperfiniteLengthCategoriesPartIII 1.2; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 3.11; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20).
+2.8 uses 1.2 and 1.6. 2.9 uses 1.1, 1.6 and 2.8, with internal types, transfer, [m], ℕˢ, ℝˢ and legality (HyperfiniteLengthCategories 2.4; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.7; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11), the relations ≺, moderate elements, R_G and res (HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.6), and signatures, length categories, objects, maps and endomorphisms (HyperfiniteLengthCategoriesPartIII 1.2; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13). 2.10 uses 1.2, 2.8, 2.9 and 2.30, with HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20. 2.11 uses 1.6 and 2.8–2.10, with HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartIII 2.8; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.14. 2.12 uses 0.29 and 2.8–2.11, with HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.8; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13; HyperfiniteLengthCategoriesPartIII 3.14; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.17. 2.30 uses the internal types [m] (HyperfiniteLengthCategories 3.6), legality and its closure rules (HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.11), G-small types (HyperfiniteLengthCategoriesPartII 4.12), and signatures, length categories, relations, maps, bijections, hyperfinite products, peeling and iterated composites (HyperfiniteLengthCategoriesPartIII 1.2; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 3.11; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.13; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 5.19; HyperfiniteLengthCategoriesPartIII 5.20).
 
 ## Layer 3: The one-bit step as a convolution of boxes
 
@@ -522,9 +522,9 @@ Prove:
 Route (T1).
 - (a) 1.3(b)–(d) and 1.5: x(1) and y(1) lie between path(1)/2 and 2·path(1) with path(1) = log 2/d, q(bit) ∈ [1, 101/100] and P, B ∈ [3/2, 5/2]; the ratio is the case k = 1 of 1.5(a), with 1 − tax = 1/(1 + t) and 1 − toll = q(1)·h/(1 + t); and α ≥ (1 + t)^8/4 from 2α/(1 + t)^8 ≥ 1/2.
 - (b) x(1) = q(1)·y(1); B/P ≥ 3/5; B ≤ 2 ≤ P; q ≤ 101/100.
-- (c) 1.1(c); cat + bit ≤ cat + spec ≤ d, and bits + 4cat ≤ 48w + marker + spec + 4cat ≤ d. Then lanes·(t/u)^d/I = lanes·(B/P)^d·2·4^bit/I ≤ 2·10^5·2^(bit − cat) (1.6(a)), which is at most s^90000·2^(cat + bit) because s^(−90000) ≤ 2^(0.9·cat) (1.1(c)).
+- (c) 1.1(c); cat + bit ≤ cat + spec ≤ d (bit ≤ full_i ≤ spec, 1.2), and bits + 4cat ≤ 48w + marker + spec + 4cat ≤ d. Then lanes·(t/u)^d/I = lanes·(B/P)^d·2·4^bit/I ≤ 2·10^5·2^(bit − cat) (1.6(a)), which is at most s^90000·2^(cat + bit) because s^(−90000) ≤ 2^(0.9·cat) (1.1(c)).
 
-*Needs:* 1.1; 1.3; 1.5; 1.6.
+*Needs:* 1.1; 1.2; 1.3; 1.5; 1.6.
 
 Locators: OAI26lib Geo/Rise.lean (Rise, Stage.width, bit, t, u, h, I, alpha, t_rule, u_rule, h_rule, P_mul, B_mul, price_ratio, alpha_rule, aspect, aspect_lo, aspect_hi, I_bound, reserve, lanes_bound). OAI26TSF §12.4.2, the paragraph on the convolution for a single bit (p. 343), has 1 + t = P′/P, 1 − u = B′/B and an active alphabet of size exp(c + w).
 
@@ -550,7 +550,7 @@ Route (T1).
 - (a) 0.28(d) for powers, with 2d·cut = 2·N^200·A^(−200) ≤ A^(−195).
 - (b) From the definitions; target = K·(u/t)·(1 + t)/h ≥ 2, so T ≥ 1 and T ≥ target − 1 ≥ target/2. rate − K/target ≤ K/(T·target) ≤ 2K/target² ≤ 2.42/K, while t/u − K/target = (t/u)·(t + u)/(1 + t) ≥ 0.011/d ≥ 3/A + 2.42/K; and rate ≥ K/target ≥ (3/5)·(11/12), as t + u ≤ 1/100.
 
-*Needs:* 0.28; 3.13.
+*Needs:* 0.28; 1.5; 3.13.
 
 Locators: OAI26lib Geo/Laser.lean (K, tests, samples, cut, band, swing, retained, band_rule, band_close, retained_close, retained_ge, bypass, zone, row, side, span, target, T, field, rate, row_split, side_K, side_volume, T_rule, field_div, field_width, joint_width, rate_le, rate_rule, bypass_rule).
 
@@ -585,7 +585,7 @@ A *turn* is take, keep or emit. For a rise and m ∈ ℕ put buckets(m) = ⌈rat
 
 The *register step* of a turn: the next main register is 2g + b for take, g for keep and ⌊g/2⌋ for emit, given a main value g and a bit b; the next extra register is ⌊a/2⌋ for take, a for keep and 2a + (g mod 2) for emit, given an extra value a and a main value g; and pair(τ, a, g) = (next main(τ, g, a mod 2), next extra(τ, a, g)). Put divby(i) = rate·width(i); ticket(i, σ, k) = k·width(i) + σ for k < K; stamp = ⌊ticket/divby⌋; digit = ticket mod buckets(width i); send(i, σ, k) = min(stamp, T − 1); and step(i, (m, e), k) = pair(mode i, e, digit(i, m, k)). A pair (m, e) is *live* at i if m < width(i) and e < depth(i).
 
-Lean: `RegisterTurn`, `OneBitRise.bucketCount`, `OneBitRise.turnAt`, `RegisterTurn.mainSize`, `RegisterTurn.extraSize`, `OneBitRise.mainWidth`, `OneBitRise.extraDepth`, `OneBitRise.modeAt`, `RegisterTurn.nextMain`, `RegisterTurn.nextExtra`, `RegisterTurn.regPair`, `OneBitRise.ticketOf`, `OneBitRise.sendOf`, `OneBitRise.digitOf` and `OneBitRise.regStep` (divby and stamp enter through send).
+Lean: `RegisterTurn`, `OneBitRise.bucketCount`, `OneBitRise.turnAt`, `RegisterTurn.mainSize`, `OneBitRise.mainWidth`, `OneBitRise.modeAt`, `RegisterTurn.nextMain`, `RegisterTurn.nextExtra`, `RegisterTurn.regPair`, `OneBitRise.ticketOf`, `OneBitRise.sendOf`, `OneBitRise.digitOf` and `OneBitRise.regStep` (divby and stamp enter through send).
 
 Prove:
 
@@ -628,7 +628,7 @@ Route (T1).
 - (b) Induction on i; 3.16(c).
 - (c) 3.16(d) backwards from i = d to i = 0, where reg(a, j, 0) = (0, a); the tails are live at d, so there are at most capacity(d) ≤ s^80000·I of them (3.16(a)).
 
-*Needs:* 3.13; 3.16.
+*Needs:* 3.13; 3.14; 3.16.
 
 Locators: OAI26lib Geo/Assign.lean (Pass, RID, YID, reg, state, assign, advance, probe, reg_live, state_zero, state_succ, state_prefix, assign_mono, assign_inj, Tail, tail, tail_inj, card_tail).
 
@@ -673,7 +673,7 @@ A rise along fog from a fog-free shape; its boxes zone, row, side, span and fiel
 
 ### Dependencies
 
-3.13 uses 1.1, 1.3, 1.5 and 1.6. 3.14 uses 0.28 and 3.13. 3.15 uses 0.28, 1.5, 1.7, 3.13 and 3.14. 3.16 uses 3.13–3.15 and Mathlib `Nat.ModEq.eq_of_abs_lt`. 3.17 uses 3.13 and 3.16. 3.18 uses 3.14, 3.16 and 3.17, with ActivationOfProjectedProductsPartII §4.14(e).
+3.13 uses 1.1, 1.2, 1.3, 1.5 and 1.6. 3.14 uses 0.28, 1.5 and 3.13. 3.15 uses 0.28, 1.5, 1.7, 3.13 and 3.14. 3.16 uses 3.13–3.15 and Mathlib `Nat.ModEq.eq_of_abs_lt`. 3.17 uses 3.13, 3.14 and 3.16. 3.18 uses 3.14, 3.16 and 3.17, with ActivationOfProjectedProductsPartII §4.14(e).
 
 ## Layer 4: Retention, regular suites, the decoding automaton and scores
 
@@ -692,7 +692,7 @@ Route (T1).
 - (a) 1.7(c) with η = s^350: d·η ≤ s^300, and 1/n ≤ s^450 ≤ (η/2)·band and ≤ (η/2)·side; the centres satisfy the bounds of 3.18(a). The x-tiles of distinct j are disjoint (3.18(b)), so 1.7(a) and 0.28(d) sum K^d comparisons, and K^d·side^d = retained·α (3.14(b)); then Close(A^(−195), retained·α, α).
 - (b) If x lies in the tile of j for σ, then |x_i − knot_K(band, j_i)| ≤ side/2 + A^(−495) + swing/2 ≤ swing·(1 + A^(−250))/2 (3.18(d)). Such j number at most e^(A^(−210))·(K·swing/band)^d (1.7(c) with η = A^(−240)), and for each, the frequency over σ is at most e^(A^(−210))·(side/swing)^d (1.7(c) over shift(σ), with 1/samples ≤ A^(−240)·side/swing). As K·side/band = h/(1 + t), the product is Up(2·A^(−210), ·, α); since 2·A^(−210) ≤ A^(−190)/2 and A^(−190) ≤ 1, 0.28(e) gives at most α·(1 + A^(−190)) ≤ α + A^(−185), using α ≤ 1.
 
-*Needs:* 0.28; 1.7; 3.13; 3.14; 3.18.
+*Needs:* 0.28; 1.7; 3.13; 3.14; 3.17; 3.18.
 
 Locators: OAI26lib Geo/Retention.lean (knots, Fine, z_retention, tile_retention, x_retention, x_retention_ge, window, candidate, candidate_sum, tile_upper, shift_retention_le).
 
@@ -716,7 +716,7 @@ Route (T1).
 - (a) log(bypass·n^d) ≤ (bits + 4cat)·log 2 + 10^4·d·N^40 ≤ A^47. Apply ApproximateNashEquilibria §3.1 (the sampling theorem) to the 2·#(Pass × [0, n)^d) functions f and 1 − f on Designs, f(σ) the indicator of keepX(σ, a, knots(1, g)), with x the uniform distribution on Designs, ε = A^(−47) and k = tests: log #J ≤ log 2 + A^47 < 2·A^400·A^(−94). The k-uniform x′ it gives is the law of a list S of k designs, and the one-sided bounds for f and for 1 − f give the two-sided bound.
 - (b) Put v(g) = freq_σ keepX(σ, a, knots(1, g)). Then v(g) ≤ α + A^(−185) (4.19(b)) and the average of v over g is at least α − A^(−185) (4.19(a), exchanging the averages). An uncovered g has v(g) < β + A^(−47), so α + A^(−185) − v(g) ≥ A^(−44), as A^(−44) + A^(−47) ≤ A^(−40). Averaging, A^(−44)·freq_g ¬Covered ≤ 2·A^(−185).
 
-*Needs:* 1.7; 3.15; 4.19; ApproximateNashEquilibria §3.1.
+*Needs:* 1.2; 1.5; 1.7; 3.13; 3.14; 3.15; 3.17; 3.18; 4.19; ApproximateNashEquilibria §3.1.
 
 Locators: OAI26lib Geo/Sample.lean (Atlas, log_card, Suite, Regular, regular, Covered, uncovered). The library proves (a) with its own sampling lemma XTR/Empirical.lean empirical, an exponential-potential argument for the same statement; the route above cites the sampling theorem where ApproximateNashEquilibria states it.
 
@@ -742,7 +742,7 @@ Route (T1).
 - (b) |4(probe(a, i) − probe(b, i))| ≤ |x_i − y_i| + 1/precision ≤ 1 + 1/precision < 4; Clear keeps x_i more than 1/precision away from both faces of the tile, so y_i is on the same side of each.
 - (c) The indices j of a partial scan agree below m (3.18(b)); a scan at i extends by the tile index of x_i, which y_i shares by (b), and the next state is advance with the common probe (3.17(a)).
 
-*Needs:* 1.7; 3.16; 3.17; 3.18; 4.19; 4.20.
+*Needs:* 1.7; 3.13; 3.14; 3.16; 3.17; 3.18; 4.19; 4.20.
 
 Locators: OAI26lib Geo/Clarity.lean (precision, StateSpace, Stamp, stamp_bound, Face, face_bound, faceLoc, Clear, Good, boosted, unclear, loss, boosted_bound, boosted_probe, robust); Geo/Decoder.lean (code, Partial, scan, partial_unique, scan_start, scan_final, extend, scan_next).
 
@@ -787,7 +787,7 @@ For a fine grid knots(1, g): the fraction kept by the x-tiles, close to α; a re
 
 ### Dependencies
 
-4.19 uses 0.28, 1.7, 3.13, 3.14 and 3.18. 4.20 uses 1.7, 3.15 and 4.19, with ApproximateNashEquilibria §3.1. 4.21 uses 1.7, 3.16–3.18, 4.19 and 4.20. 4.22 uses 1.1, 3.14 and 3.16–3.18, with ActivationOfProjectedProductsPartII §4.14(e).
+4.19 uses 0.28, 1.7, 3.13, 3.14, 3.17 and 3.18. 4.20 uses 1.2, 1.5, 1.7, 3.13–3.15, 3.17, 3.18 and 4.19, with ApproximateNashEquilibria §3.1. 4.21 uses 1.7, 3.13, 3.14, 3.16–3.18, 4.19 and 4.20. 4.22 uses 1.1, 3.14 and 3.16–3.18, with ActivationOfProjectedProductsPartII §4.14(e).
 
 ## Layer 5: Idempotent splittings, tapes, lanes and steps
 
@@ -824,7 +824,7 @@ Lean: `HueBlock`, `MixingStage.blockRank` and `GlyphBoard.blockAt`.
 
 Prove: the blocks of distinct pending hues of a board are compatible; boards and steps form finite types with 1 ≤ #boards ≤ A² and #steps ≤ A³; slide(f, j) is a step with id(slide(f, j)) = id(f) and target push(t, j, 1); and pushing j ≠ i keeps i pending and keeps block(·, i).
 
-Route (T1). The board with every hue full gives #boards ≥ 1. Boards embed in (counts ≤ spec, glyph)^4, so #boards ≤ ((N^140 + 1)·4096)^4 ≤ 2^52·N^560 ≤ N^1000 = A², as 2^52 ≤ N^440; a step is a board with one of four hues, so #steps ≤ 4A² ≤ A³. The slides by 2.8(a).
+Route (T1). The board with every hue full gives #boards ≥ 1. Boards embed in (counts ≤ spec, glyph)^4 (full_i ≤ spec, 1.2), so #boards ≤ ((N^140 + 1)·4096)^4 ≤ 2^52·N^560 ≤ N^1000 = A², as 2^52 ≤ N^440; a step is a board with one of four hues, so #steps ≤ 4A² ≤ A³. The slides by 2.8(a).
 
 *Needs:* 1.1; 1.2; 2.8; 3.13.
 
@@ -846,7 +846,7 @@ Prove: detect(g)(spread(h)(b)) = cross(g, h)·b; red(g) is an idempotent of mass
 
 Route (T1). Evaluate detect on the three coordinates; cross(g, h) ≡ 0 mod 2 for orthogonal glyphs, so red(g)∘red(h) = spread(g)∘(cross(g, h)·detect(h)) = 0; red(g)∘red(g) = 3·red(g) = red(g) in ZMod 2. Compatible blocks: same glyph for red and blue or blue and mark, where red(g)∘(id − red(g)) = 0; orthogonal glyphs for red and mark; and distinct hues act on distinct rows and on the last two factors for at most one of them. The masses by 5.23(b): 2^cat for the row, then 2^w, (2^47)^w, 2^w·2^(marker − w) or 2^spec for red, blue, mark and fog. #Space = 2^(4cat)·2^(48w)·2^(marker − w)·2^spec, and bits(blank) = 47w + marker + spec.
 
-*Needs:* 1.1; 1.5; 2.8; 3.13; 5.23; 5.24; Mathlib `ZMod`.
+*Needs:* 1.1; 1.2; 1.5; 2.8; 3.13; 5.23; 5.24; Mathlib `ZMod`.
 
 Locators: OAI26lib Geo/Frames.lean (Bit, Strip, Tape, spot, spread, detect, cross, detect_self, redLight, mass_redLight, card_tape, mass_other, orth, tapeLight, tape_apart, Row, Extras, Space, lights, lights_apart, lights_mass, space_card). OAI26TSF Definition 12.14 (p. 342) indexes lanes by the prefix bits and four catalyst registers of width d^0.59; here cat = d^0.45 and the blocks act by binary projections.
 
@@ -873,7 +873,7 @@ Prove:
 
 Route (T1). (a) 5.23(a)–(b) and 5.25: mass(lights(a)) = rank(a), and compatible blocks have apart lights. (b)–(c) From the axioms. (d) Among boards with #Lanes(s) ≠ lanes(s), one with the most bits is not blank, because Lanes(blank) is every tape and #tapes = lanes(blank); it has a pending hue, and the step along it doubles both sides ((c) and 1.5(a)), against the maximality. (e) The routes of (b)–(d) use only the axioms of a medium and its cardinality.
 
-*Needs:* 1.5; 2.8; 3.13; 5.23; 5.24; 5.25.
+*Needs:* 1.2; 1.5; 2.8; 3.13; 5.23; 5.24; 5.25.
 
 Locators: OAI26lib Geo/Medium.lean (Medium, hasMedium, medium, Celluloid, read, put, wipe, bound, put_read, put_put, read_put, wipe_eq_iff, Compat.apart, Compat.swap, Compat.read); Geo/Lanes.lean (On, Lane, Cylinder, split, pool, source, target, card_dbl, lanes_dbl, blank_card, card_lane). (e) is written here: the library chooses its medium from hasMedium, and its proofs of (b)–(d) use only the axioms.
 
@@ -897,7 +897,7 @@ Prove:
 
 Route (T1). The axioms of 5.26 and 5.26(d); (d) as in 5.26(e).
 
-*Needs:* 3.13; 3.14; 5.24; 5.26.
+*Needs:* 1.5; 3.13; 3.14; 3.17; 5.24; 5.26.
 
 Locators: OAI26lib Geo/Swap.lean (mix, read_mix, wipe_mix, Link, Compat.link, Compat.bridge, Diamond, make, flip, on_mix); Geo/Fibers.lean (Rest, card_rest, bypass_src, bypass_dst, number, chart, pass, pass_eq). (d) is written here.
 
@@ -914,7 +914,7 @@ The idempotents red(g) and id − red(g) on (𝔽₂^16)³; the tape space of a 
 
 ### Dependencies
 
-5.23 uses Mathlib's idempotent decomposition of modules and natural cardinality. 5.24 uses 1.1, 1.2, 2.8 and 3.13. 5.25 uses 1.1, 1.5, 2.8, 3.13, 5.23 and 5.24. 5.26 uses 1.5, 2.8, 3.13 and 5.23–5.25. 5.27 uses 3.13, 3.14, 5.24 and 5.26.
+5.23 uses Mathlib's idempotent decomposition of modules and natural cardinality. 5.24 uses 1.1, 1.2, 2.8 and 3.13. 5.25 uses 1.1, 1.2, 1.5, 2.8, 3.13, 5.23 and 5.24. 5.26 uses 1.2, 1.5, 2.8, 3.13 and 5.23–5.25. 5.27 uses 1.5, 3.13, 3.14, 3.17, 5.24 and 5.26.
 
 ## Downstream consumers
 
@@ -935,7 +935,7 @@ This roadmap owns:
 - retention under random translations, regular suites, clearance and the decoding automaton, tones, scores and the selection (Layer 4);
 - idempotent splittings of abelian groups with their writes and masses, blocks and steps, the tape space, media, lanes, diamonds and fibres (Layer 5).
 
-Section 0.28 belongs with the environments and the logarithmic comparison of SimultaneousArithmeticRealization §§1.1(a) and 1.3, section 0.29 with the laws of relative rank of ContinuousRankLatticesAndFiltrationsPartIII §2.3, read in an ordered abelian group as HyperfiniteLengthCategoriesPartIII §0.21 reads them, and section 2.30 with the iterated composites of HyperfiniteLengthCategoriesPartIII §5.20(a); this roadmap states them as its own sections.
+Section 0.28 belongs with the environments and the logarithmic comparison that SimultaneousArithmeticRealization plans, section 0.29 with the laws of relative rank of ContinuousRankLatticesAndFiltrationsPartIII §2.3, read in an ordered abelian group as HyperfiniteLengthCategoriesPartIII §0.21 reads them, and section 2.30 with the iterated composites of HyperfiniteLengthCategoriesPartIII §5.20(a); this roadmap states them as its own sections.
 
 It leaves to named roadmaps, and states none of:
 
@@ -948,14 +948,14 @@ It leaves to named roadmaps, and states none of:
 - Davenport's lattice-point estimate: stated by SieveMethodsAndPrimePatterns §0.11a;
 - densities of finite sets, Bernoulli's inequality, the exponential inequalities, the idempotent decomposition of a module, natural cardinality and congruences of natural numbers: already in the library (Mathlib, Exact supplier contracts below).
 
-This roadmap constructs no length category at a scale; the cube obstruction holds in every one. It does not treat the recipes, the realisation or the veto, which are ObstructionToMixingPartIII's, nor panel activation and stakes, which are ObstructionToMixingPartII's, nor the sampling property that the veto assumes. OAI26TSF Theorem 12.9 and Lemma 12.12 are compared, not stated: they are statements the manuscript makes about exact lengths in ℚ-linear abelian categories, and 2.12 is the collection's statement on the same subject.
+This roadmap constructs no length category at a scale; the cube obstruction holds in every one. It does not treat the recipes, the realisation or the veto, which are ObstructionToMixingPartIII's, nor panel activation and stakes, which are ObstructionToMixingPartII's, nor the sampling property that the veto assumes. OAI26TSF Lemma 12.12 and Theorem 12.9 are compared, not stated. The lemma is a statement about exact lengths in ℚ-linear abelian categories, and the cube obstruction 2.12 takes its place in the collection. The theorem, the manuscript's obstruction to mixing, which it proves through the lemma, is a statement of another kind: a rule giving internal boxes, a mass unit and primitive stacks, under which some graph violates the graph inequality. The collection's statement on its subject is the goal of the third part of the family (Downstream consumers above), not a statement of this roadmap.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
 - `Real.exp`, `Real.log`, `Real.exp_le_exp`, `Real.exp_log`, `Real.add_one_le_exp`, `Real.abs_exp_sub_one_sub_id_le` (|e^a − 1 − a| ≤ a² for |a| ≤ 1), `one_add_mul_le_pow` (Bernoulli's inequality, 1 + n·a ≤ (1 + a)^n for a ≥ −2): 0.28, 1.1, 1.3, 1.5.
-- `Finset.dens` and its laws `Finset.dens_le_dens`, `Finset.dens_le_one`, `Finset.dens_union_le`, `Finset.dens_biUnion_le`, `Finset.dens_biUnion`, `Finset.dens_filter_add_dens_filter_not_eq_dens`, `Finset.dens_univ` (on a nonempty type), `Finset.dens_map_equiv`, `Finset.card_mul_dens`; `Fintype.card_piFinset`, `Fintype.card_pi`; `Int.floor`, `Int.ceil`, `Nat.floor`, `Nat.ceil`: 1.7, 3.14–3.16.
+- `Finset.dens` and its laws `Finset.dens_le_dens`, `Finset.dens_le_one`, `Finset.dens_union_le`, `Finset.dens_biUnion_le`, `Finset.dens_biUnion`, `Finset.dens_filter_add_dens_filter_not_eq_dens`, `Finset.dens_univ` (on a nonempty type), `Finset.dens_map_equiv`, `Finset.card_mul_dens`; `Fintype.card_piFinset`, `Fintype.card_pi`; `Int.floor`, `Int.ceil`, `Int.card_Icc` (the number of integers in [a, b] is b + 1 − a truncated at 0), `Nat.floor`, `Nat.ceil`: 1.7, 3.14–3.16.
 - `Lattice`, `OrderBot`, `LinearOrder`, `IsOrderedAddMonoid`, `Finset.sum_range_id_mul_two`: 0.29.
 - `Nat.ModEq.eq_of_abs_lt` (congruent natural numbers whose difference is less than the modulus in absolute value are equal): 3.16(d).
 - `Real.exp`, `Real.log`, `Nat.floor`, `Nat.ceil`, `Nat.choose`, `Nat.card`, `Set.ncard`, `Fintype`, `Function.update`, `Monotone`, `Lattice`, `OrderBot`, `LinearOrder`, `IsOrderedAddMonoid`: the carriers of the statements of `Suggested.lean`.
@@ -1017,5 +1017,5 @@ No declaration of the pinned Tau Ceti is used.
 
 ## References
 
-- [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, preprint, 2026, in the authors' repository openai/math at commit 25d68c0. Machine-written and not refereed. Theorem 11.23 (p. 315) and §11.3.1 (p. 317); Theorem 12.9 (p. 338); Definition 12.10 (p. 339); Lemma 12.12 and Definition 12.13 (p. 340); §12.4.2 (pp. 341–343), with Definition 12.14 and the paragraph on the widths and volumes of the boxes (p. 342), the paragraph on the volume lost on completing the spectator block (pp. 342–343), and the paragraph on the convolution for a single bit (p. 343).
+- [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, preprint, 2026, in the authors' repository openai/math at commit 25d68c0. Machine-written and not refereed. Theorem 11.23 (p. 315) and §11.3.1 (pp. 316–317); Theorem 12.9 (p. 338); Definition 12.10 (p. 339); Lemma 12.12 and Definition 12.13 (p. 340); §12.4.2 (pp. 341–343), with Definition 12.14 and the paragraph on the widths and volumes of the boxes (p. 342), the paragraph on the volume lost on completing the spectator block (pp. 342–343), and the paragraph on the convolution for a single bit (p. 343).
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, folder lean/OAI of openai/math at commit 25d68c0. Machine-written and not refereed. The files under lean/OAI/NumberTheory/EllipticRank named at each section: Geo/Envelope, Stage, Hierarchy, Shape, Chip, Pitch, Defect, Price, Tuning, Freq, Occupancy, Rise, Laser, Fraction, Funnels, Engine, Assign, Tiles, Retention, Sample, Clarity, Decoder, Tone, Score, Prism, Folio, Frames, Medium, Lanes, Swap and Fibers; FW/Board, Vertex, Cube, Ride, Joint, Face, Ink and Stencil; HX/Advance; Housing/Basic, Ratio and Rate; XTR/Empirical; and, for the headline of ObstructionToMixingPartIII, Geo/Relative and Production; with lean/OAI/NumberTheory/RankCircuits/HX/Factor (2.30).

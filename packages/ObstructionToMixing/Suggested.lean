@@ -64,7 +64,7 @@ theorem packing_by_relative_rank {L Γ ι : Type*} [Lattice L] [OrderBot L]
 structure MixingStage where
   /-- The primary size. -/
   n : ℕ
-  /-- The number of phase positions. -/
+  /-- A natural number between `1` and `L`. -/
   half : ℕ
   /-- The auxiliary real parameter. -/
   L : ℝ
@@ -252,8 +252,7 @@ def GlyphTriple.agreement (a b : GlyphTriple) : ℕ :=
   (if a.1 = b.1 then 1 else 0) + (if a.2.1 = b.2.1 then 1 else 0) +
     (if a.2.2 = b.2.2 then 1 else 0)
 
-/-- Glyphs are orthogonal when they agree at an even number of coordinates other than three
-(README 2.8). -/
+/-- Glyphs are orthogonal when they agree at no coordinate or at exactly two (README 2.8). -/
 def GlyphTriple.IsOrthogonal (a b : GlyphTriple) : Prop :=
   a.agreement b = 0 ∨ a.agreement b = 2
 
@@ -349,23 +348,11 @@ def RegisterTurn.mainSize : RegisterTurn → ℕ → ℕ
   | .keep, m => m
   | .emit, m => (m + 1) / 2
 
-/-- `extra(τ, e)`: `⌊(e + 1)/2⌋`, `e` or `2e` (README 3.16). -/
-def RegisterTurn.extraSize : RegisterTurn → ℕ → ℕ
-  | .take, e => (e + 1) / 2
-  | .keep, e => e
-  | .emit, e => 2 * e
-
 /-- The widths of the schedule: `width(0) = A`, `width(i + 1) = main(turn(width i),
 buckets(width i))` (README 3.16). -/
 def OneBitRise.mainWidth {p : MixingStage} (r : OneBitRise p) : ℕ → ℕ
   | 0 => p.bigA
   | i + 1 => (r.turnAt (r.mainWidth i)).mainSize (r.bucketCount (r.mainWidth i))
-
-/-- The depths of the schedule: `depth(0) = bypass`, `depth(i + 1) = extra(turn(width i),
-depth i)` (README 3.16). -/
-def OneBitRise.extraDepth {p : MixingStage} (r : OneBitRise p) : ℕ → ℕ
-  | 0 => r.bypassCount
-  | i + 1 => (r.turnAt (r.mainWidth i)).extraSize (r.extraDepth i)
 
 /-- `mode(i) = turn(width i)` (README 3.16). -/
 def OneBitRise.modeAt {p : MixingStage} (r : OneBitRise p) (i : ℕ) : RegisterTurn :=
