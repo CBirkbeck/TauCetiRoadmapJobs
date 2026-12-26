@@ -1,73 +1,81 @@
-# Review of PlanarLinkagesAndPolygonSpaces (pull request #4790 at ccc4e6c)
+# Review of PlanarLinkagesAndPolygonSpaces (pull request #4790 at fc1d1cd)
 
-**Verdict:** needs changes
+**Verdict:** accepted
 
-**Summary.** Changes are needed for one false sentence: the description of the Peaucellier trace after the theorem of 3.2 gives one open segment at the boundary value `h = b − a`, where the trace is two. All nine stated theorems survived the adversarial pass (each recomputed on degenerate and boundary instances; none closes by one tactic), and `Suggested.lean` elaborates with `sorry` as its only warning. There is one small correction and two format notes. Kempe's lecture could not be read through a classified legal host, and the scope and the licence questions below are left to the human reviewers.
+**Summary.** Accepted: no finding. All nine theorems and the definitions were recomputed on degenerate and boundary instances and each route was read as a proof; none fails, and `Suggested.lean` elaborates with `sorry` as its only warning. There is one small correction (the `core` key of `metadata.toml`) and three format notes, none blocking. Kempe's lecture could not be read through a classified host, which leaves a licence question and an untested comparison for the human reviewers.
 
-## R01 (P2) — At `h = b − a` the Peaucellier trace is two open segments, not one
+## C01 — `metadata.toml` does not say that the roadmap is core
 
-In the paragraph after the theorem of 3.2 (`TauCetiRoadmap/PlanarLinkagesAndPolygonSpaces/README.md`, lines 340–344) the trace is said to be "one open segment if `b − a ≤ h < b + a`, two open segments … if `h < b − a` (that is, `2 dist O X > b + a`)". A reader who uses this classification gets the wrong number of pieces on the boundary case, and 3.4 inherits it through "As in 3.2".
+`TauCetiRoadmap/PlanarLinkagesAndPolygonSpaces/metadata.toml` holds the single line `topic = "math.MG"`. The roadmap builds geometry and topology (configuration spaces of polygons, inversion in a Euclidean plane), which the content repository's README lists among the core areas; the other `math.MG` roadmaps on main (CATZeroSpaces, AsymptoticDimension, FractalGeometry) carry `core = true` after the topic. Without the key, workers that choose a roadmap for themselves pass this one over. Add the line `core = true` after the topic.
 
-The theorem itself says the trace is the part of the line with `b − a < dist O Q < b + a`, strictly. When `h = b − a` the foot of the perpendicular is at distance exactly `b − a` from `O`, so it is excluded and the rest of the line inside the outer circle falls into two open segments. Instance: `a = 1`, `b = 2`, `O = (0, 0)`, `X = (3/2, 0)`. Then `h = 3/(2·3/2) = 1 = b − a`, the line is `x = 1`, and the trace is `{(1, y) | 0 < |y| < 2√2}`. Directly: `Q = (1, 0)` would need `P = inversion O √3 Q = (3, 0)`, at distance `3 = a + b` from `O`, which forces `A = B = (2, 0)`, excluded by the cell.
+## N01 — The citation of the supplier's section has no section sign
 
-The smallest change: "one open segment if `b − a < h < b + a`, two open segments symmetric about the foot of the perpendicular if `h ≤ b − a` (that is, `2 dist O X ≥ b + a`)".
+On the `*Needs:*` line of 1.3 (line 157) and in the Dependencies of Layer 1 (line 191) the supplier section is written `SwitchingGamesForestCountsAndBracedGrids 4.0`. The house form on those lines is the roadmap's name with a sign, `SwitchingGamesForestCountsAndBracedGrids §4.0`. The edge is read today (a single bare id after the name is kept), so nothing is lost; the sign makes it robust.
 
-## C01 — The supplier contract quotes `mfderiv_eq_fderiv` in a form the pinned Mathlib does not have
+## N02 — The definition sections carry no `*Needs:*` line, and 2.1 does not list them
 
-Under "From Mathlib" (line 504) the README gives the statement as `mfderiv 𝓘(𝕜, E) 𝓘(𝕜, E') f = fderiv 𝕜 f`. At the pin, `mfderiv_eq_fderiv` in `Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean` states `mfderiv% f x = (NormedSpace.fromTangentSpace (f x)).symm ∘L fderiv 𝕜 f x ∘L NormedSpace.fromTangentSpace x`. An implementer of 1.2 who rewrites with the quoted form will not find it. Surjectivity is unaffected, since the two outer maps are equivalences; quoting the pinned form, or saying "equal up to the identifications `NormedSpace.fromTangentSpace`", would make the contract exact.
+Sections 1.0, 2.0 and 3.0 have no `*Needs:*` line (1.0 and 3.0 need Mathlib only; 2.0 needs 1.0), and 2.1 lists only 1.1 although its statement is about `FullTurn` (2.0) and `closedPolygons` (1.0). A line on each would let the sections be scheduled from their stated needs.
 
-## N01 — The Check of 1.1 says "positivity" where the hypothesis is nonnegativity
+## N03 — Two references are published papers cited by their arXiv identifiers only, and the scope paragraph could name the use of Layer 3
 
-Line 104: the theorem assumes `ℓ i ≥ 0` and holds with zero lengths; the Check shows that negative lengths break it. "Nonnegativity of the lengths is needed" would match.
-
-## N02 — The README names no consumer
-
-There is no sentence saying what later work would state with these results (no downstream consumers, no motivating research statement beyond the "Not treated" list). For the downstream-use check the headline list of the summary was used instead. A line naming the intended use, for instance the component count for `n ≥ 5` or the universality theorem listed as outside, would tell a reader which statements the layers exist for.
+Farber–Schütz appeared in Geometriae Dedicata 125 (2007), 75–92, and Kapovich–Millson in Topology 41 (2002), 1051–1107; the References (lines 561 and 570) give only the arXiv versions that were read. Adding the journal data beside them would help a reader. Related: "Layer 3 stands alone" (line 487) undersells it. Kapovich–Millson (arXiv v1, §6.4 with Lemma 6.9, and §6.6) use the Peaucellier inversor and the straight-line linkage as building blocks of their Theorem A, and point out the degenerate realizations (coincident arms, folded rhombus) that the two nondegeneracy conditions of `IsPeaucellierCell` exclude. A clause saying so would name the research use of 3.1 and 3.2.
 
 ## Verified sound
 
 | Statement | Instances tried | Values computed | Result | Change |
 |---|---|---|---|---|
-| 1.0 `closedPolygons`, `IsGeneric` | `ι = ∅`; `ℓ = (0)`; `(1,1,1)`; `(1,2,3)` | `∅`: `J = ∅` gives `0 = 0`, not generic; `(0)`: median `∅`; `(1,1,1)`: signed sums odd; `(1,2,3)`: `1+2 = 3` | agrees with Conventions and Checks | none |
-| 1.1 `range_sum_mul_circle` | `ι = ∅`; `(1,1,3)`; `(1,2,3)`; `(−1)`; step (a) with `r=0,R=1,c=3` | `{0}` both sides; annulus `1 ≤ ‖z‖ ≤ 5`; inner radius `0`; circle vs `∅`; `Ann(2,4)` both sides | true; recursion for inner radius recomputed | N01 |
-| 1.2 `isRegularValue_closureMap_iff` | `ι = ∅`; `ℓ = (0)`; `(1)`; `(1,1)`; `(1,1,1,1)` at `(1,1,−1,−1)` | `∅`: `D: 0 → 0×ℂ` not onto, not generic; `(0)`: second component `0`; `(1)`: level empty, generic; `(1,1)`: median `{1}`; `D` misses `(0,1)`, hits `(0,i)` | iff holds both ways | none |
-| 1.2 consequence (manifold of dimension `n − 2`) | written against `TauCeti.isManifold_regularLevel` | elaborates with `hn : finrank ℝ (ι → ℂ) − finrank ℝ ((ι → ℝ) × ℂ) = card ι − 2`; `2n − (n+2)`; `n = 1`: level empty | statable as described | none |
-| 1.3 `finrank_infFlexes_cycleBar` | `n = 1`; `n = 2`; triangle; three collinear points `0,1,2`; unit square; `p0 = p1` example | hypothesis false; `4 − 1 = 3 = n+1`; `6 − 3 = 3`; `6 − 2 = 4 = n+1`; `8 − 4 = 4`; `8 − 3 = 5 ≠ 4` | true; annihilator argument rechecked | none |
-| 2.0 `FullTurn` / 2.1 `fullTurn_iff_grashof` | `ℓ = 0`; `(0,0,0,1)`; `(0,1,1,0)` pairs `(0,3)`, `(1,2)`; `(2,3,4,4)`; `(3,3,4,5)`; `(1,2,1,2)`; `(1,1,1,4)` | true/true; false/false (`2 ≤ 1` fails); true/true and false/false (`min = 1 ≠ 0`); `12 ≤ 13`, pair `(2,4)` yes, `(3,4)` no; `16 > 15`; `6 = 6`; `10 > 7` | iff holds; (★) derivation rechecked both ways | none |
-| 2.2 `card_connectedComponents_quadrilaterals` | `(1,1,1,4)`; `(1,1,1,3)`; `(2,3,4,4)`; `(3,3,4,5)`; `(1,1,1,1)`; `(1,2,1,2)`; `(1,1,2,2)` | `0` (empty); `1` (`8 < 6` false); `2` (`12 < 13`); `1`; `1` (three tori joined through pairing 12|34); `1`; `1` (`6 = 6`) | agrees with Farber–Schütz Example 2 for `n = 4`: two iff `{2,3}` long | none |
-| 3.0 / 3.1 `IsPeaucellierCell.eq_inversion` | folded rhombus and coincident-arm Checks; `P = Q`; `R < 0` | `(1+√3)² ≠ 2`; `inversion = (6/5, 3/5) ≠ (2,−1)`; `P = Q` fixed by inversion; only `R²` enters | true; both nondegeneracy fields needed | none |
-| 3.2 `peaucellierTrace_eq` | `X = O`; `a = 0`; `a=1,b=2`, `X=(1,0)`, `(2,0)`, `(3/2,0)` | both sides empty; both empty; `x = 3/2`, `|y| < 3√3/2`; `x = 3/4`, `√7/4 < |y| < √135/4`; `x = 1`, `0 < |y| < 2√2` (two segments) | theorem true; prose classification false at `h = b − a` | R01 |
-| 3.3 `IsAntiparallelogram.hart` | `t = 0`; parallelogram Check; `a = b` crossed example | `0 = 0`, `{A, A, C}` collinear; `−3/4 = (1/4)(1 − 4)`, not collinear; `P − O = t(D − B)`, `Q − O = (1−t)(C − A)` | true | none |
-| 3.4 `hartTrace_eq` | `X = O`; `a = 0`; `a = b` Check; bound `|σd₂ + d₁| < 2a` for `a > b` and `a < b` | both empty; both empty; `Q = O` in trace, excluded by RHS; endpoint values `±2a`, strict inside | true; construction of (⊇) recomputed | none |
-| Summary and pull-request text | headline list against layers; description against head | same hypotheses in each; 9 theorems, 10 definitions, 19 declarations; supplier declared | consistent | none |
+| 1.0 `closedPolygons`, `IsGeneric` | `ι = ∅`; `(0)`; `(1)`; `(1,2)`; `(1,2,3)` | `∅`: `J = ∅` gives `0 = 0`, not generic; `(0)`: not generic; `(1)`: `0 ≠ 1`, generic; `(1,2)`: generic; `1+2 = 3` median | as the Conventions say | none |
+| 1.1 `range_sum_mul_circle` | `ι = ∅`; `(c)`; `(0)`; `(1,1,3)`; `(1,2,3)`; `(−1)`; step (a) at `r = R = c = 1` and `w = 0, c = 0` | `{0}` both sides; circle `‖z‖ = c` both; `{0}`; `1 ≤ ‖z‖ ≤ 5`; inner radius `0`; circle vs `∅`; `Ann(0,2)`; `z = 0` needs `r ≤ 0`, holds | true; inner-radius recursion rederived | none |
+| 1.2 `isRegularValue_closureMap_iff` | `ι = ∅`; `(0)`; `(1)`; `(1,1)`; `(1,2)`; `(1,1,1,1)` at `(1,1,−1,−1)` | `D: 0 → ℂ` not onto / not generic; second component `0` / not generic; no zero / generic; zeros `z₂ = −z₁` collinear / median `{1}`; no zero / generic; second component imaginary, misses `(0,1)` | both directions hold | none |
+| 1.2 consequence | signature of `TauCeti.isManifold_regularLevel` read at the pin | needs `1 ≤ m`, `C^m` at level points, `IsRegularValue I 𝓘(ℝ, F) f c`, `finrank E − finrank F = n`; here `2n − (n+2)`; `n = 1`: level empty | as the contract says | none |
+| 1.3 `finrank_infFlexes_cycleBar` | `n = 1`; `n = 2`; triangle; unit square; `p0 = p1` example; coefficient of `u_v` | hypothesis false; rank `1`, `4 − 1 = 3 = n+1`; `6 − 3 = 3`; `8 − 4 = 4`; annihilator `ω₀` free, `8 − 3 = 5`; `ω_v e_v − ω_{v−1} e_{v−1}` | true | N01 |
+| 2.0 `FullTurn`, 2.1 `fullTurn_iff_grashof` | `ℓ = 0`; `(2,3,4,4)` pairs `1,3` and `2,3`; `(3,3,4,5)`; `(1,2,1,2)`; `(1,1,1,4)`; (★) both directions with ties | true / `0 ≤ 0`; `6 ≤ 7`, `1 ≤ 2` yes, `7 > 6` no; `16 > 15`; `6 = 6` yes; `10 > 7`; `2ℓ_j ≤ 2ℓ_r` gives `ℓ_j = s` | iff holds | N02 |
+| 2.2 `card_connectedComponents_quadrilaterals` | `(1,1,1,4)`; `(1,1,1,3)`; `(2,3,4,4)`; `(3,3,4,5)`; `(1,1,1,1)`; `(2,1,3,3/2)`; strictness of (★) case by case | `0`; `1` (`8 > 6`); `2` (`12 < 13`); `1`; `1` (three tori joined); `1` (`8 > 15/2`); equality in either forces `∑ℓ = 2(s+l)` | agrees with Farber–Schütz Example 2 at `n = 4` (two iff `{2,3}` long) | none |
+| 3.0 / 3.1 `IsPeaucellierCell.eq_inversion` | folded rhombus; coincident arms; `P = Q`; `R < 0` | `(1+√3)² ≠ 2`; `(6/5, 3/5) ≠ (2,−1)`; `‖P−O‖² = b² − a²`, fixed by inversion; only `(R/d)²` enters | true; both conditions needed; consistent with Kapovich–Millson Lemma 6.9 | none |
+| 3.2 `peaucellierTrace_eq` | `X = O`; `a = 0`; `a < 0`; `a=1, b=2` with `X = (1,0)`, `(2,0)`, `(3/2,0)` | both sides empty (three times); `x = 3/2`, `|y| < 3√3/2`; `x = 3/4`, `√7/4 < |y| < √135/4`; `x = 1`, `0 < |y| < 2√2` | true; classification by `h` correct, `h ≤ b − a ⟺ 2 dist O X ≥ b + a` | none |
+| 3.3 `IsAntiparallelogram.hart` | rectangle Check; `t = 0`; identities `P − O = t(D − B)`, `Q − O = (1−t)(C − A)` | `−3/4 = (1/4)(1 − 4)`, not collinear; `0 = 0`; polarization gives `2b² − 2a²`; `⟨B − D, w⟩ = 0` | true | none |
+| 3.4 `hartTrace_eq` | `X = O`; `a = 0`; `a = b` Check; `‖C − A‖ = a + b` and `|a − b|`; `|σd₂ + d₁| < 2a` for `a > b`, `a < b`; `‖B − C‖²` | both empty; both empty; `Q = O` in trace, excluded on the right; `A + C = B + D` in both; endpoint values `2a`, `±2a`, strict inside; `a² − σd₁d₂ = b²` | true; construction of (⊇) recomputed | none |
+| Pull request text | description against the head | 9 theorems, 10 definitions, 19 declarations; supplier declared; trace wording matches 3.2 and 3.4 | consistent | none |
 
-- Downstream use: closed polygons form a compact `(n − 2)`-manifold for generic `ℓ`, 5 clauses: level set → `closureMap` (1.2); regular value → 1.2; smoothness → route of 1.2 (polynomial map); charts and manifold → `TauCeti.regularLevelChartedSpace`, `TauCeti.isManifold_regularLevel`; dimension → `finrank` hypothesis `2n − (n + 2)`. Written out as a separate probe statement, which elaborates.
-- Downstream use: the Peaucellier–Lipkin pen traces exactly a set on a line, 4 clauses: cell → 3.0; trace set → `peaucellierTrace`; inversion → `EuclideanGeometry.inversion`; plane → `Fact (finrank ℝ V = 2)`. In `Suggested.lean`.
-- Downstream use: component count of the four-bar, 3 clauses: space → `closedPolygons`; count → `Nat.card (ConnectedComponents _)`; `s`, `l` → `Finset.inf'`, `Finset.sup'`. In `Suggested.lean`.
-- Source locators checked against the text: 6 (Farber–Schütz §1 definitions, manifold statement, Theorem 1, Example 2; He–Guest Proposition 1, §24 Proposition 8; Kapovich–Millson Theorems A and E), all as cited. Kempe: 4 locators not checked.
-- Library declarations opened at the pin: `TauCeti.IsRegularValue` (`TauCeti/Geometry/Manifold/RegularValue.lean`), `TauCeti.regularLevelChartedSpace`, `TauCeti.isManifold_regularLevel` (`TauCeti/Geometry/Manifold/RegularValue/Level.lean`); 17 Mathlib names of the contracts found in the files named, `mfderiv_eq_fderiv` in a different form (C01).
-- Cross-roadmap citations resolved: 1 (SwitchingGamesForestCountsAndBracedGrids 4.0 at its open head; `infFlexes` there is identical to the copy).
-- Dependency check output: `depcheck: 46 roadmaps, 162 edges, 0 problem(s)`; no UPWARD or CYCLE line. No change outside the roadmap folder.
-- Elaboration: `Suggested.lean` gives nine `declaration uses sorry` warnings and nothing else. One-tactic probe (`rfl`, `simp`, `infer_instance`, `constructor <;> simp`) on a copy: none of the nine closes. All 19 elaborated types compared with the README; no binder lost (`Fact (finrank ℝ V = 2)`, `NeZero n`, `DecidableEq ι` present).
-- Automatic checks: all passed on this head; none set aside.
-- Overlap check: read SwitchingGamesForestCountsAndBracedGrids, CATZeroSpaces; `infFlexes` is shared with SwitchingGamesForestCountsAndBracedGrids, which owns it (4.0) and from which it is copied with attribution; nothing else shared. Searches by object (Peaucellier, Grashof, polygon space, four-bar, inversor, linkage) over main and the open heads found no other owner.
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| 1.3 | SwitchingGamesForestCountsAndBracedGrids 4.0 | yes, at its open head (`### 4.0 Definitions`) | yes: `infFlexes p bar` as a submodule of `ι → ℝ × ℝ`; its `Suggested.lean` definition is identical to the copy | supplier is an open pull request adding a new roadmap, declared in the description |
 
-Source independence: 8 passages compared with 3 sources (Farber–Schütz, He–Guest, Kapovich–Millson), none shared; largest share Kempe, 4 of 10 locators, text and contents not read; contents compared with Farber–Schütz (§§1–6): independent.
+- Downstream use: the closed polygons with generic lengths form a compact `(n − 2)`-manifold, 5 clauses: level set → `closureMap` (1.2); regular value → 1.2; smoothness → route of 1.2 (polynomial map); atlas and manifold → `TauCeti.regularLevelChartedSpace`, `TauCeti.isManifold_regularLevel`; dimension → the `finrank` hypothesis with `2n − (n + 2)`.
+- Downstream use: the Peaucellier–Lipkin pen traces exactly a subset of a line, 4 clauses: cell → 3.0; trace → `peaucellierTrace`; inversion → Mathlib `EuclideanGeometry.inversion`; plane → `Fact (finrank ℝ V = 2)`. In `Suggested.lean`.
+- Downstream use: component count of the four-bar, 3 clauses: space → `closedPolygons`; count → `Nat.card (ConnectedComponents _)`; `s`, `l` → `Finset.inf'`, `Finset.sup'`. In `Suggested.lean`. The README names no consumer and says so in its scope section; the three statements were taken from its headline list.
+- Source locators checked against the text: Farber–Schütz §1 (definition of `M_ℓ`, generic, short/long/median, manifold statement, Theorem 1, Example 2: FarberSchutz2006 lines 18–41, 79–106, 130–154); Kapovich–Millson Theorems A and E (lines 48–54, 107–111), §6.4, Lemma 6.9, §6.6; He–Guest Proposition 1 and §24 Proposition 8 (partly, see below). Kempe: 4 locators not checked.
+- Library declarations opened at the pin: `TauCeti.IsRegularPoint`, `TauCeti.IsRegularValue` (`TauCeti/Geometry/Manifold/RegularValue.lean`), `TauCeti.regularLevelChartedSpace`, `TauCeti.isManifold_regularLevel` (`TauCeti/Geometry/Manifold/RegularValue/Level.lean`); `mfderiv_eq_fderiv`, `NormedSpace.fromTangentSpace`, `hasStrictFDerivAt_norm_sq`, `intermediate_value_Icc`, `IsPreconnected.image`, `IsPreconnected.union`, `isPreconnected_iUnion`, `ConnectedComponents`, `Real.continuous_sqrt`, `LinearMap.finrank_range_add_finrank_ker`, `Collinear`, `collinear_iff_of_mem`, `EuclideanGeometry.inversion`, `inversion_inversion`, `dist_inversion_center`, `inner_add_left`, `inner_sub_left`, each in the file the contract names and in the quoted form. No file of the pinned Mathlib or Tau Ceti mentions Peaucellier, Grashof, linkages or antiparallelograms.
+- Outside formalisations credited in the scope section: all 10 declaration names found in the named files at the named commits (google-deepmind/formal-papers `91adefe64`, jpbald93/LEAN-verification `b8b9b4a4`, facebookresearch/atlas-lean `9b10bd32`); the statements there are in other carriers and under other names than `Suggested.lean`.
+- Dependency check: `depcheck: 156 roadmaps, 808 edges, 0 problem(s)`; no UPWARD or CYCLE line. The section check is unavailable in this checkout. No change outside the roadmap folder.
+- Elaboration: `Suggested.lean` gives nine `declaration uses sorry` warnings and nothing else. One-tactic probe (`rfl`, `simp`, `infer_instance`, `constructor <;> simp`, `aesop`) on a copy: none of the nine closes. The 19 elaborated types were compared with the README; no binder lost.
+- Automatic checks: all passed at this head; none set aside.
+- Filed text: none found.
 
-Research link: 1.2 and 2.2 are the smoothness statement and the `n = 4` case of the component count in Farber–Schütz 2006 (§1, Example 2); Kapovich–Millson 1998 (Theorem E) is named as outside. Rests on the README's scope section and both texts as read.
+Overlap check: read DiscreteAndEuclideanGeometryDictionary, SwitchingGamesForestCountsAndBracedGrids, DelaunayTriangulations; `infFlexes` is shared with SwitchingGamesForestCountsAndBracedGrids, its owner (4.0), cited and copied with attribution (DiscreteAndEuclideanGeometryDictionary Layer 6 cites the same owner); nothing else shared.
+
+Source independence: 9 passages compared with 3 sources (Farber–Schütz, Kapovich–Millson, He–Guest), none shared; largest share Kempe, 4 of 9 in-text locators, text and contents not read; contents compared with Farber–Schütz (§§1–6, 3 locators): independent.
+
+Research link: 1.2 and 2.2 are the smoothness statement and the `n = 4` component count of Farber–Schütz 2007 (§1, Example 2); 3.1–3.2 are the Peaucellier inversor and straight-line linkage that Kapovich–Millson 2002 (§§6.4, 6.6) use toward Kempe's universality theorem. Rests on the README's scope section and both texts as read.
+
+Scope: mainstream mathematics — Farber–Schütz, Geom. Dedicata 125 (2007) and Kapovich–Millson, Topology 41 (2002), venues verified from bibliographic records, texts read on arXiv; Kempe, Macmillan 1877, as the README gives it. He–Guest (2.1) is an unpublished arXiv preprint, counted with these; no cited author is the pull request's author.
+
+## Filed text
+
+Filed text: none found.
 
 ## Not verifiable
 
-- Kempe, *How to Draw a Straight Line* (1877), Figs. 5–7 and 11–12, the lettering of Fig. 7 quoted in the examples of Layer 3 and the identity quoted in the References: the sources service does not classify the Project Gutenberg host, and no other copy was sought. The routes of 3.1–3.4 are complete in the README and were checked without it.
-- The outside Lean libraries named under "Prior formalization" (PaperLib, jpbald93/LEAN-verification, atlas-lean) were not opened; the declarations and commits listed there are unchecked.
+- Kempe, *How to Draw a Straight Line* (1877), Figs. 5–7 and 11–12, the lettering of Fig. 7 quoted in the examples of Layer 3 and the identity quoted in the References: the sources service gives the Project Gutenberg host no licence class, and no other copy was sought. The routes of 3.1–3.4 are complete in the README and were checked without it.
+- He–Guest, §24, Proposition 8: the text is an image scan and the recognised text loses the middle of the statement (HeGuest2023 lines 1602–1603), so whether its inequality is strict could not be read. What is legible (shortest plus longest, a neighbouring link, the condition `max + min` against the half-perimeter at line 1611) agrees with the README's attribution; 2.1 is proved in the README and does not rest on it.
+- The manifold consequence of 1.2 was not elaborated as a statement; the signature of the pinned theorem was read instead.
+- The section check is unavailable in this checkout and was not run.
 
 ## Source issues
 
-- **Misprint** in Farber–Schütz (arXiv:math/0609140v1) at §1, Example 2, p. 3: the source says the moduli space is empty exactly when no one-element subset is long; it should be nonempty exactly when no one-element subset is long; affects nothing.
+- **Misprint** in FarberSchutz2006 at §1, Example 2, p. 3: the source says the moduli space is empty exactly when no one-element subset is long; it should be nonempty exactly when no one-element subset is long; affects nothing.
 
 ## For the human reviewers
 
-- **Scope.** Layer 3 rests on one source, Kempe's 1877 public lecture; 2.1 cites an arXiv note (He–Guest, no journal given). Statements 1.1, 1.3, the converse of 2.1, 3.2 and 3.4 carry no source locator ("proved here"). No consumer is named.
-- **Licence.** Kempe's text was read by the author from Project Gutenberg (eBook #25155); the sources service has no licence class for that host.
-- **Not tested.** Kempe has the largest share of locators (4 of 10); its text was not read, so wording and arrangement were not compared with it.
-- **Licence.** The README lists three outside Lean libraries proving parts of 1.1, 1.3 and 3.1–3.2 (Apache-2.0, CC-BY-4.0, one with no licence stated); `Suggested.lean` was not compared with them.
+- **Licence.** Kempe's 1877 lecture was read by the author from Project Gutenberg (eBook #25155, per the pull request's description); the sources service has no licence class for that host.
+- **Not tested.** Kempe has the largest share of the in-text locators (4 of 9: 3.1, 3.2, 3.3 and the Layer 3 examples); its text was not read, so wording and arrangement were not compared with it.
