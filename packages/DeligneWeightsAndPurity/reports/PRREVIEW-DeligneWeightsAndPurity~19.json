@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneWeightsAndPurity~19",
+  "head": "e7d3cee951208d234a3c777e129294e9470fffee",
+  "pr": 9167,
+  "folder": "DeligneWeightsAndPurity",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since 7a5aaec. Checked: the previous review's R01 and N01 (both repaired); the three clauses, two Checks and route of the added section 0.20 by computation; its 15 library names by #check at the pins (Mathlib 9a422c5, Tau Ceti f98bd9c) and the cited term for #C_p = continuum by elaboration; its four Stacks tags against the text; both added list lines; the dependency check (0 problems), the section check (0 findings) and the elaboration of Suggested.lean (sorry warnings only). Of the seeded sample only 0.20 lies in the changed passages. One small correction (the consumer's README still describes clause (v) as the dropped dense-subset bound) and one format note.",
+  "text": "be2ced8eaba38e00",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e7d3cee951208d234a3c777e129294e9470fffee",
+   "head": "e7d3cee951208d234a3c777e129294e9470fffee",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: In `TauCetiRoadmap/GlobalAndLocalRegisters/README.md` at `e7d3cee`, four sentences still describe the dense-subset bound that §0.20 no longer states: - line 601 assigns \"the cardinality of a spac",
+    "where": "TauCetiRoadmap/GlobalAndLocalRegisters/README.md lines 601, 605, 680 and 687",
+    "raised": "PRREVIEW-DeligneWeightsAndPurity~19"
+   }
+  ]
+ }
+}
