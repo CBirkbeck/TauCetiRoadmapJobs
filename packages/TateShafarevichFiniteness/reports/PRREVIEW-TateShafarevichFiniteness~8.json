@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TateShafarevichFiniteness~8",
+  "head": "1cffb36db2722d65116345ff8d45e7fe7c569e63",
+  "pr": 9248,
+  "folder": "TateShafarevichFiniteness",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 85 changed lines since a0e4521. Checked: the move of the former 2.5 and 3.6 into an unnumbered Provenance section (statements word for word, cross-references rewritten and each resolved; layers identical to main, 39 insertions and 0 deletions against the merge base); the previous C01-C03 repaired, N01-N03 carried; the new Scope bullet and the two contract lines; 7 Mathlib and Tau Ceti declarations opened at the pins; 4 cross-roadmap citations resolved on main; title and description against the head. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with only 4 sorry warnings. One small correction: the pull request still carries a fingerprint record that classifies nothing at this head, against its description. Seeded sample: none of the sampled sections lies in the change.",
+  "text": "4542b726da9a5ad6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1cffb36db2722d65116345ff8d45e7fe7c569e63",
+   "head": "1cffb36db2722d65116345ff8d45e7fe7c569e63",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the pull request still adds `goals/fingerprint-changes/TateShafarevichFiniteness-c2372120.toml`, a record written for the earlier head.",
+    "where": "goals/fingerprint-changes/TateShafarevichFiniteness-c2372120.toml, deleted from the pull request",
+    "raised": "PRREVIEW-TateShafarevichFiniteness~8"
+   }
+  ]
+ }
+}
