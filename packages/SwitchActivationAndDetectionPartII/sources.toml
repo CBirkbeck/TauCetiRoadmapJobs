@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SwitchActivationAndDetectionPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 565, 566, 577, 578). M2 of the filing; comparisons only. The filing's 'l.' numbers are lines of the TeX source and are not locators."
+locator_scheme = "section"
+locator = "Section 26.2 'The degree of a flag under transport and specialization' (pp. 565–566): the paragraphs on the degree deficit functional, the d1 and d2 bounds and the transport by two automorphisms, before Lemma 26.5 (p. 566); Section 26.8 'Accounting for the shift from the charged reading' (pp. 577–580) with (26.11) (p. 578) and the complementary cuts of the opposite Gaussian flags (p. 578)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T17:15:10Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.10", "2.5", "3.8"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaFiniteness/Activation/Wedge.lean; the other 27 files named in the locator were read at the same commit through the sources service. Read as text; cited by file and declaration name; nothing was built."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: ShaFiniteness/Activation/{Wedge, Tally, Extract, Criterion, Perturb, Fresh, Channels, Safe, BlockCRT, Balance, Receipt, Transfer}.lean; ShaFiniteness/FS/{Proximity, Transport}.lean; ShaFiniteness/Chi/{Shield, Update, Track, Opp}.lean; ShaFiniteness/Gauge/Vane.lean; ShaFiniteness/Arch/Model.lean; located, not restated: ShaFiniteness/Gauge/Basic.lean, ShaFiniteness/Flags/{Push, GaussianClip, ChamberLevel}.lean, ShaFiniteness/Op/{CRT, Approx}.lean, HeckeWeil/AR/{WBT, ClipMetric}.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Activation/Wedge.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Activation/Wedge.lean"
+fetched_at = "2026-12-26T17:15:11Z"
+sha256 = "247746b7d13923e0e6ab7ac181bbb2eebe0cd62257745e5b8dba74cccdafef3c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.10", "2.5", "2.6", "2.7", "2.12", "3.8", "3.9", "4.11"]
