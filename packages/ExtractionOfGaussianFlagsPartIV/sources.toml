@@ -16,7 +16,7 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["Scope", "4", "7", "10", "11", "14", "16", "18", "20"]
+cited_for = ["Conventions", "2.4", "2.7", "3.10", "4.11", "4.14", "5.16", "5.18", "6.20"]
 version_note = "openai/math commit 25d68c0, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 352, 361-365 checked). Cited by number, paragraph title and page; comparison only."
 
 [[source]]
@@ -25,7 +25,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/EllipticRank/XTR: Grade/Pay (§1); Reef/{Surf, Ex, Drop} (§2); Reef/Ramp (§3); Reef/{Contest, Winner} (§4); Reef/{Zoom, Wake} (§5); Reef/{Route, Grid, Drag} (§6); Reef/Bundle (§7); Reef/Brake (§8); Reef/{Float, Center} (§9); Reef/Drop (§10); Reef/Two (§11); Reef/{Shoal, Mark, Overlap} (§12); Reef/{Trio, Beam} (§13); Reef/{Span, Chime} (§14); Reef/{Side, Splice, Roll} (§15); Reef/Pivot (§16); Reef/{Cool, Dock} (§17); Reef/{Reset, Locate} (§18); Reef/Produce (§19); Fields (§20); each section names its declarations"
+locator = "lean/OAI/NumberTheory/EllipticRank/XTR: Grade/Pay (1.1); Reef/{Surf, Ex, Drop} (2.2); Reef/Ramp (2.3); Reef/{Contest, Winner} (2.4); Reef/{Zoom, Wake} (2.5); Reef/{Route, Grid, Drag} (2.6); Reef/Bundle (2.7); Reef/Brake (3.8); Reef/{Float, Center} (3.9); Reef/Drop (3.10); Reef/Two (4.11); Reef/{Shoal, Mark, Overlap} (0.21, 4.12); Reef/{Trio, Beam} (0.22, 4.13); Reef/{Span, Chime} (4.14); Reef/{Side, Splice, Roll} (5.15); Reef/Pivot (5.16); Reef/{Cool, Dock} (5.17); Reef/{Reset, Locate} (5.18); Reef/Produce (5.19); Fields (6.20); each section names its declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Fields.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Fields.lean"
 fetched_at = "2026-12-22T17:44:56Z"
@@ -33,5 +33,5 @@ sha256 = "8a91c797a0d1b0d5752ee21619dc1914d275e61ec67ed9d9a04ab9a233d2a503"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+cited_for = ["0.21", "0.22", "1.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "3.8", "3.9", "3.10", "4.11", "4.12", "4.13", "4.14", "5.15", "5.16", "5.17", "5.18", "5.19", "6.20"]
 version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed; read as text, nothing built. Keyed by XTR/Fields.lean; the other files read at the same commit. Cite by file and declaration name, not line."
