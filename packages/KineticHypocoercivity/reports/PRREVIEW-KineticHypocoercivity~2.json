@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KineticHypocoercivity~2",
+  "head": "672a01f9f91af67d8dfe65567b415561dd5723de",
+  "pr": 8420,
+  "folder": "KineticHypocoercivity",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review: all 14 sampled sections; four primary arXiv texts; scope, source independence, ownership, supplier and downstream audits; all worker checks passed; dependency and section checks passed; original Lean elaboration and 35 signature checks passed; 16 one-tactic probes leave all targets admitted. Verified Bochner operator-norm error and loss of C² generality. HN and CG checked second-hand through GS16; originals paywalled.",
+  "text": "a88dd801c7e15e5f",
+  "supplier_gaps": "add"
+ }
+}
