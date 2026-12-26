@@ -1,0 +1,1036 @@
+{
+ "roadmap": "ExtractionOfGaussianFlags",
+ "title": "Extraction of Gaussian flags",
+ "parent": null,
+ "summary": "Part I of a family serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through VerticalFluxReduction and RestrictionToSynchronizedIntervals: powers and matrices of maps over hyperfinite index types and Gaussian hinge moments; vertical arrows, stacks, recipients, ray certificates and the statements of the two halves; the extraction theorem for Gaussian flags stated (proved in the later parts); templates, concerts and the stackable test, stated and proved by encoding flags on a fixed grid as tables of cuts.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Powers and matrices over hyperfinite index types; Gaussian hinge moments",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlags.matrix_entry",
+     "statement": "Powers X^I = Π_i X, U^I and f^I = block(i ↦ f) satisfy eval_i∘f^I = f∘eval_i, f^I∘single_i = single_i∘f, functoriality, additivity, and (f^I)⁻¹(V^I) = (f⁻¹V)^I, f^I(U^I) = f(U)^I, ker f^I = (ker f)^I, range f^I = (range f)^I. matrix(m) = Π_j copi(i ↦ m(j, i)) and entry(f)(j, i) = eval_j∘f∘single_i are mutually inverse, entry is additive, entry(id) is the identity matrix, entry(g∘f)(k, i) = Σ_j entry(g)(k, j)∘entry(f)(j, i), with the rules for powers and blocks. I ⊔ J = ★(I ⊕ J) and Reps(k) = ★(Σ_i [k(i)]) have the stated cardinalities, smallness and sum formulas (hsum_p a(index p) = hsum_i k(i)·a(i), and, if every k(i) is G-moderate, Σ_p f(index p) = Σ_i res(k(i))·f(i)). The seven isomorphisms of powers X^(I⊔J) ≅ X^I × X^J, X^(I×J) ≅ (X^J)^I, X^(Σ_i J_i) ≅ Π_i X^(J_i), (X × Y)^I ≅ X^I × Y^I, X^I ≅ X^J along an internal bijection, (X^I)^J ≅ (X^J)^I and X^pt ≅ X are legal with their evaluation formulas.",
+     "hypotheses": [
+      "C a length category at a scale G",
+      "I, J, K internal types small at G",
+      "A, B, m legal families",
+      "elements at a precision s with I small at s.q for the evaluation formula",
+      "every k(i) G-moderate for the smallness of Reps(k) and for the residue-sum formula over it"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/HX/Matrix.lean (pow, matrix, entry, entry_matrix, matrix_entry, entry_comp, matrix_comp); RC/Harp/Arity.lean (UnionObj, Reps, small_reps, hsum_reps, sum_reps); ER/HX/Biprod.lean (powSum, powProd, powSigma, prodPow, repow, powSwap, powUnit)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "mathlib:Fintype.sum_sum_type",
+      "mathlib:Finset.sum_sigma"
+     ],
+     "api": [
+      {
+       "name": "pow",
+       "role": "power of an object over a small type",
+       "statement": "X^I is the product of the constant family X over I"
+      },
+      {
+       "name": "matrix",
+       "role": "matrix of a legal family of maps",
+       "statement": "matrix(m) : ΠA → ΠB with entry(matrix m) = m"
+      },
+      {
+       "name": "entry",
+       "role": "entries of a map between products",
+       "statement": "entry(f)(j, i) = eval_j∘f∘single_i; matrix(entry f) = f"
+      },
+      {
+       "name": "Reps",
+       "role": "repetition type",
+       "statement": "if every k(i) is G-moderate, Σ_p f(index p) = Σ_i res(k(i))·f(i) for legal f"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one point",
+       "kind": "degenerate",
+       "statement": "for I = pt, X^pt ≅ X and a matrix over pt × pt is a single map"
+      },
+      {
+       "name": "empty index",
+       "kind": "degenerate",
+       "statement": "for I empty, X^I has only ⊥ = ⊤ and matrices through an empty middle index compose to 0"
+      },
+      {
+       "name": "repetitions",
+       "kind": "computation",
+       "statement": "k ≡ 0 gives the empty Reps; k ≡ 1 gives index bijective; I = {i₀}, k = 3 gives res(3)·f(i₀)"
+      },
+      {
+       "name": "moderate counts",
+       "kind": "non-example",
+       "statement": "at the least scale ⊥, I = pt and k(∗) = idx: Reps(k) has internal cardinality idx, is not small at ⊥, and has no residue sum, while res(idx)·f(∗) = 0; hsum_p a(index p) = idx·a(∗) still holds"
+      },
+      {
+       "name": "order of entries",
+       "kind": "non-example",
+       "statement": "with scalar matrices f = [[0,1],[0,0]], g = [[0,0],[1,0]], entry(g∘f) = g·f = [[0,0],[0,1]], not f·g = [[1,0],[0,0]]"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlags.gaussTail_neg_le",
+     "statement": "owe(σ, a) = ∫max(σx + a, 0)dγ and tail(σ, a) = (∫max(σx + a, 0)²dγ)^(1/2) for γ = gaussianReal 0 1; howe = ★owe, htail = ★tail; rowe, rtail their residues at a scale g. (a) 0 ≤ howe ≤ htail ≤ |σ| + |a|, both 1-Lipschitz for |σ − τ| + |a − b|, positively homogeneous, htail(0, a) = howe(0, a) = max(a, 0), htail(σ, a) ≤ exp(a + σ²). (b) val rtail(σ, a) − htail(val σ, val a) is g-tiny, res htail(σ, a) = rtail(res σ, res a) for g-moderate σ, a, rtail legal, likewise rowe; (a) without the exponential bound in R_g. (c) b > 0, σ ≼ b, a ≥ 0, b ≺ a give htail(σ, −a) ≺ b, and the residue form. (d) over ℝ: owe(σ, 0) = |σ|/√(2π), tail(σ, 0)² = σ²/2, and tail(σ, −a) ≤ b·exp(−a/b + (σ/b)²) for b > 0, a ≥ 0.",
+     "hypotheses": [
+      "σ, a, τ, b ∈ ℝˢ, t ≥ 0 in (a)",
+      "g a scale, σ, a ∈ R_g in (b)",
+      "b > 0, σ ≼ b, a ≥ 0, b ≺ a in (c)",
+      "b > 0, a ≥ 0 in the bound of (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Leaf/Normal.lean (owe, tail, owe_le_tail, tail_le, tail_lip, owe_lip, tail_scale, tail_exp); RC/Leaf/NormalResidue.lean (howe, htail, rowe, rtail, htail_exp, htail_ui, rtail_ui)"
+     },
+     "prerequisites": [
+      "gap:hinge-moments-real-random-variable",
+      "roadmap:StandardDistributions §1.10",
+      "mathlib:ProbabilityTheory.gaussianReal",
+      "mathlib:ProbabilityTheory.integral_id_gaussianReal",
+      "mathlib:ProbabilityTheory.variance_id_gaussianReal",
+      "mathlib:ProbabilityTheory.gaussianReal_map_neg",
+      "mathlib:Real.add_one_le_exp",
+      "tauceti:TauCeti.Probability.integral_abs_gaussianReal",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7"
+     ],
+     "api": [
+      {
+       "name": "gaussOwe",
+       "role": "real Gaussian hinge moment of order 1",
+       "statement": "owe(σ, a) = ∫max(σx + a, 0)dγ"
+      },
+      {
+       "name": "gaussTail",
+       "role": "real Gaussian hinge moment of order 2",
+       "statement": "tail(σ, a) = (∫max(σx + a, 0)²dγ)^(1/2)"
+      },
+      {
+       "name": "rtail",
+       "role": "residue of htail at a scale",
+       "statement": "rtail(σ, a) = res htail(val σ, val a), legal"
+      }
+     ],
+     "tests": [
+      {
+       "name": "values at (1, 0)",
+       "kind": "computation",
+       "statement": "owe(1, 0) = 1/√(2π) ≈ 0.39894 and tail(1, 0) = 1/√2 ≈ 0.70711"
+      },
+      {
+       "name": "tail(1, −1)",
+       "kind": "computation",
+       "statement": "tail(1, −1)² = 2Φ̄(1) − φ(1) ≈ 0.075340, tail(1, −1) ≈ 0.27448"
+      },
+      {
+       "name": "b ≺ a needed",
+       "kind": "non-example",
+       "statement": "htail(b, −b) ≈ 0.27448·b is not ≺ b"
+      },
+      {
+       "name": "square root needed",
+       "kind": "non-example",
+       "statement": "tail² is homogeneous of degree 2 and equals max(a, 0)² at σ = 0"
+      },
+      {
+       "name": "origin",
+       "kind": "degenerate",
+       "statement": "at σ = 0 the scaled bound reads max(−a, 0) = 0 ≤ b·e^(−a/b)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The statements: vertical arrows, recipients, ray certificates and the two headlines",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "ExtractionOfGaussianFlags.Vertical",
+     "statement": "A band at G on V is a legal slack from the sectors of V to R_H with G-tiny negative parts, submodular, with sectors south ≤ north of G-tiny slack; tight sectors lie between them with G-tiny slack. A vertical arrow from V to O at control scale D adds D ≤ G ≤ H, a map pass from sectors to Sub O legal on tight families, a lattice homomorphism on tight sectors, onto on legal families over testable types, a unit > 0 of R_H with val(D(north.lo, south.hi)/unit) D-moderate, and the width bound max(0, val(dim pass(b) − dim pass(a)) − val(D(b.lo, a.hi)/unit)) G-tiny for tight a ≤ b. A window is a pair of tight L ≤ L′ with val(dim pass(L′) − dim pass(L)) not D-tiny, object obj(through(L, L′)), and live subobjects x with a.lo ⊔ L.hi = up(x) for a tight a between L and L′. (d) Tight sectors form a sublattice containing south and north.",
+     "hypotheses": [
+      "D, G, H scales",
+      "C a length category at G, E at H",
+      "O ∈ C, V ∈ E",
+      "sectors ordered componentwise"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Vertical.lean (Band, Band.Tight, Vertical, Window, Window.obj, Window.Live)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14"
+     ],
+     "api": [
+      {
+       "name": "Band.Tight",
+       "role": "tight sectors",
+       "statement": "south ≤ a ≤ north and val slack(a) G-tiny; closed under ⊓ and ⊔ (d)"
+      },
+      {
+       "name": "Window.Live",
+       "role": "live subobjects of a window",
+       "statement": "x live iff a.lo ⊔ L.hi = up(x) for a tight a with L ≤ a ≤ L′"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity arrow",
+       "kind": "computation",
+       "statement": "G = H, E = C, slack = dim hi − dim lo, pass(u, u) = u, unit 1: width bound with equality, windows w/u with all subobjects live"
+      },
+      {
+       "name": "width uses lower ends",
+       "kind": "non-example",
+       "statement": "pass(a) = a.hi with all sectors tight fails the width bound at (⊥, ⊥) ≤ (⊥, ⊤)"
+      },
+      {
+       "name": "submodularity needed for (d)",
+       "kind": "non-example",
+       "statement": "slack 0, 0, 0 at a, b, a ⊓ b and 1 at a ⊔ b breaks tightness of a ⊔ b"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlags.Stack",
+     "statement": "W is a stack of O if obj(s) ≅ W for a sector s of O^I with I small at ledgerD and at G. (a) Injective f : W → V gives the sector (⊥, range f) with object ≅ W; surjective f : V → W gives (ker f, ⊤); the quotient s.hi → obj(s) is surjective and legal. (b) Stacks of O contain O and are closed under subobjects (injective maps in), quotients (surjective maps out), isomorphisms, obj of sectors, powers W^J and products Π_j obj(s_j) over J small at ledgerD and at G.",
+     "hypotheses": [
+      "O, W objects of a length category C at G",
+      "I, J small at ledgerD and at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/BaseSpec.lean (Stack); X/Stack.lean (Sector.of_mono, Sector.of_epi, proj_surjective, mono, epi, refl, iso, sector, power, sectors)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14"
+     ],
+     "api": [
+      {
+       "name": "Stack.power",
+       "role": "closure under powers",
+       "statement": "W stack of O and J small at ledgerD and G give W^J a stack of O"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one-point power",
+       "kind": "degenerate",
+       "statement": "O is a stack of O through I = pt and the full sector"
+      },
+      {
+       "name": "dimension of stacks",
+       "kind": "computation",
+       "statement": "dim obj(s) ≤ res(|I|ₕ)·dim O, so for dim O = 1 stacks have ledgerD-moderate dimension"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "ExtractionOfGaussianFlags.Equipped",
+     "statement": "A recipient on E is a predicate P(W, ok) on objects W of E and predicates ok on Sub W. O is equipped for P if ledgerD ≤ G < H and for every I small at ledgerD and G some V in E, depth complete at iterCap, has a vertical arrow to O^I at control scale ledgerD all of whose windows w satisfy P(obj w, live_w). O has no port if dim O = 1, id + id is injective on O, and some clock c at G with q moderate at ledgerD and v(ledgerD) ≼_q 1 has Port(c, O) false.",
+     "hypotheses": [
+      "C at G, E at H",
+      "O an object of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/BaseSpec.lean (ledgerD, iterCap, Recipient, Equipped); X/Input.lean (NoPort)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "roadmap:GlobalAndLocalRegisters §4.11",
+      "roadmap:SamplingFromExpandingNets §1.1",
+      "roadmap:SamplingFromExpandingNets §1.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [
+      {
+       "name": "NoPort",
+       "role": "absence of a port",
+       "statement": "dim O = 1, id + id injective, a clock of size v(ledgerD) at which Port fails"
+      }
+     ],
+     "tests": [
+      {
+       "name": "id + id over 𝔽₂",
+       "kind": "non-example",
+       "statement": "in vector spaces over 𝔽₂, id + id = 0 is injective only on 0, so no object of dimension 1 has no port"
+      },
+      {
+       "name": "clock size",
+       "kind": "computation",
+       "statement": "q = v(ledgerD)² meets the size condition; q = Q_509999999 does not, by (C1)"
+      },
+      {
+       "name": "strict G < H",
+       "kind": "degenerate",
+       "statement": "the identity arrow at G = H never equips"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "ExtractionOfGaussianFlags.RayCertificate",
+     "statement": "σ(v, w) = √(log 2·Σ_i (v_i − w_i)²). A ray certificate on V at accuracy f with radius r, n slots and menu m is a legal family F(v, l) of flags over temperatures and lanes with (zero) F(0, l) = 0, (box) box r, (law) val(avg_l tail(F(v, l), F(w, l), res a)²/dim V) =ₐ_v(f) htail(σ(v, w), a)² for f-moderate v, w, a, (cov) val(avg_l d(F(spin(g, v), relay(sew g) l), F(v, l))²/dim V) f-tiny, (keep+) and (keep−) at 1_s and 1_s^(−1) for menu elements preserving s or its complement. Output(P): for I of accuracy-moderate size and menus of accuracy-moderate log-size, some W, ok with P(W, ok), dim W > 0 and a ray certificate at accuracy with radius certRadius, lanes slots and menu m, all cuts ok. (c) bounds and stability of σ; (d) the type of lanes of lanes slots is testable for accuracy-moderate |I|ₕ.",
+     "hypotheses": [
+      "C at G, V ∈ C",
+      "I internally finite",
+      "f a scale, r ∈ ℝˢ, n ∈ ℕˢ, m a menu on I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/Cert.lean (Temp, tempZero, indicator, spin, sigma, Cert); X/Output.lean (accuracy, certRadius, lanes, Output); X/Sigma.lean; X/Lanes.lean (laneTest)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "gap:stop-loss-determination-higher-degree",
+      "mathlib:Finite.exists_max",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [
+      {
+       "name": "sigma",
+       "role": "Gaussian standard deviation of a displacement",
+       "statement": "σ(v, w) = √(log 2·Σ_i (v_i − w_i)²); A-moderate and stable under =ₐ_v(A) changes (c)"
+      },
+      {
+       "name": "Output",
+       "role": "output of a recipient",
+       "statement": "certificates at accuracy for all index sets and menus of the stated sizes"
+      }
+     ],
+     "tests": [
+      {
+       "name": "normalisation of σ",
+       "kind": "computation",
+       "statement": "σ((1, 0), (0, 1)) = √(2 log 2) ≈ 1.17741; σ(1, 0) = √(log 2) ≈ 0.83255 on one point"
+      },
+      {
+       "name": "law on the diagonal",
+       "kind": "characterisation",
+       "statement": "at w = v both sides are max(a, 0)² when dim V > 0 and f ≤ G; certificates need dim V > 0 and f ≤ G"
+      },
+      {
+       "name": "zero family",
+       "kind": "non-example",
+       "statement": "F ≡ 0 fails (law) at v = 1_({i}), w = 0, a = 0: 0 against (log 2)/2 ≈ 0.34657"
+      },
+      {
+       "name": "sharpness of (c)",
+       "kind": "computation",
+       "statement": "v = 1_I, w = 0 give σ² = log 2·|I|ₕ·(v_i − w_i)² for every i"
+      },
+      {
+       "name": "count of lanes",
+       "kind": "computation",
+       "statement": "|I|ₕ = 1, n slots: 4ⁿ = 2^(n·2) lanes"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "ExtractionOfGaussianFlags.Fields",
+     "statement": "LocStep(A, b) iff A = QS_i, b = Q_(i+2) for a standard 100 ≤ i ≤ 509999900. A located cube (W, X) for (D, L, T, steps, m): val dim W D-moderate and not D-tiny, X legal, X(S, ·) depends on the rows and positions in S only, X(∅, x) = 0, align-invariance under menu elements pure on S and sew-covariance under internal permutations up to T-tiny averaged squared distances, flatness at T against dim W, singletons not L-tiny, the growth bound (avg d²/dim W)² ≼_v(L) (|S|ₕ + 1)³, and excess at res b A-tiny for steps(A, b) with |S|ₕ A-moderate. Produces(O), Writes(O), flag transfer with apart and bad, Carries(O, P) and Fields(O, P) as stated. (g) residue integrals at two scales: (i) ≤ₐ_s comparison with factor L ≼_s 1; (ii) smallness transfer under val g ≼_s 1.",
+     "hypotheses": [
+      "C at G, E at H, O ∈ C, P a recipient on E",
+      "for (g): μ slim of moderate mass at G and H, s moderate at G and H, mass μ ≼_s 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "X/FirstSpec.lean (locPrice, locTier, rowCap, LocStep, Produces, Writes, Carries, Fields); X/Located.lean (Located); X/FlagTransfer.lean; X/Bad.lean; X/Cross.lean (reval_cross, reval_imp)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [
+      {
+       "name": "FlagTransfer",
+       "role": "transfer of lengths and bad configurations",
+       "statement": "len_Y ≤ₐ_v(T) L·len_X and bad_X T-tiny implies bad_Y T-tiny"
+      },
+      {
+       "name": "reval_imp",
+       "role": "smallness transfer of residue integrals",
+       "statement": "(g)(ii)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "LocStep ends",
+       "kind": "computation",
+       "statement": "LocStep(QS_100, Q_102) holds; LocStep(QS_99, Q_101) and LocStep(QS_100, Q_101) fail"
+      },
+      {
+       "name": "apart and bad in a plane",
+       "kind": "computation",
+       "statement": "apart(ℓ₁, ℓ₂) = 0, apart(ℓ₁, ℓ₁) = 2, bad(ℓ₁, ℓ₂, ℓ₁, ℓ₃, ⊤) = 0, bad(ℓ₁, ℓ₂, ℓ₁, ℓ₃, ⊥) = 1"
+      },
+      {
+       "name": "trivial transfer",
+       "kind": "degenerate",
+       "statement": "Y = X is a flag transfer of X with factor 1 at every scale"
+      },
+      {
+       "name": "bound on g needed in (g)(ii)",
+       "kind": "non-example",
+       "statement": "weights ε, 1, f = (1, 0), g = (res(1/ε), 0): ∫f = ε ≺ 1 but ∫g = 1"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlags.extraction",
+     "statement": "For all scales G, H, length categories C at G and E at H, objects O of C and recipients P on E: if O has no port and O is equipped for P, then Output(P).",
+     "hypotheses": [
+      "G, H scales; C at G, E at H with any signatures",
+      "O has no port (2.5(c))",
+      "O is equipped for P (2.5(b))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Solver.lean (Solver); X/Main.lean (solver)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.6",
+      "target:2.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.9",
+     "kind": "definition",
+     "name": "ExtractionOfGaussianFlags.Template",
+     "statement": "A template for C: a testable N with legal emit and penalty on tables N → Sub V, stable under hyperfinite products along an isomorphism with subadditive penalty (stack), and admitting for every recipient with an output an acceptable table of nonpositive penalty (lift). A concert: I of precision-moderate size with a menu of precision-moderate log-size; a book: a ray certificate at accuracy precision, radius certRadius, lanes slots and the menu. Forwarding of tables keeps ⊥, ⊤, order and normalised meet lengths through receipt. A template reads p if every legal table of penalty at most dim V/100 on V with dim V ≥ 1, forwarded to a legal table on an object of dimension 1 of a category at receipt, yields a book with a legal selector of its cuts. (e) The stackable test: for receipt ≤ G, every C at G and every concert p, some template for C reads p.",
+     "hypotheses": [
+      "C a length category at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Template.lean (Template); ER/Desk/Concert.lean (precision, Concert, Concert.Book); ER/Desk/Score.lean (receipt, Forwards, Reads, SheetMusic)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15"
+     ],
+     "api": [
+      {
+       "name": "Forwards",
+       "role": "forwarding of tables",
+       "statement": "bot, top, mono and the normalised meet lengths through receipt"
+      },
+      {
+       "name": "Reads",
+       "role": "reading of a concert",
+       "statement": "small penalty and forwarding yield a book with a legal selector"
+      }
+     ],
+     "tests": [
+      {
+       "name": "forwarding rescales",
+       "kind": "computation",
+       "statement": "at i = j, val dim y(i) =ₐ val(dim x(i)/dim V); (u, u′) to (ℓ, ℓ) fails on the meet: 0 against 1/2"
+      },
+      {
+       "name": "order clauses at receipt",
+       "kind": "characterisation",
+       "statement": "for W at the scale receipt the order, ⊥ and ⊤ clauses follow from the length clause"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Tables of cuts on a fixed grid; the proof of the stackable test",
+   "targets": [
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlags.round_cross_le",
+     "statement": "Cells of a grain s with left, right, width, mass and cellAt; integrals, cross and lift over cells; step flags steps(s, v). Picks, snap and rounding round(X, p) = steps(s, i ↦ X_(sample i)): round(X, p) = X on s, round(X, p)_t = X_(snap t), minimising picks lower cross and lift, fine grains give t − d ≤ snap t ≤ t + d and shift(X, −d) ≤ round(X, p) ≤ shift(X, d), rounding is monotone and commutes with ⊓, ⊔, cut maps; legal minimising picks exist. Meshes: line(a, r, n), uniform(a, b, n) and mesh(a, b, d) = uniform(a, b, max(⌈(b − a)/d⌉, 1)) with mesh (a, b, min(b − a, d/2), d) and at most (b − a)/d + 2 points.",
+     "hypotheses": [
+      "s a grain at G",
+      "a, r, b G-moderate, n G-moderate",
+      "d > 0 with 1/d G-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Cell.lean (cell, right, left, width, mass, cellAt); RC/Flags/Steps.lean; RC/Flags/Round.lean; RC/Flags/Mesh.lean"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.6"
+     ],
+     "api": [
+      {
+       "name": "cellAt",
+       "role": "the cell of a point",
+       "statement": "lo s < t ≤ hi s lies in cellAt(t), legal"
+      },
+      {
+       "name": "mesh",
+       "role": "uniform grain of a given fineness",
+       "statement": "mesh (a, b, min(b − a, d/2), d)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "three-point grain",
+       "kind": "computation",
+       "statement": "s = {0, 1/2, 1}: two cells of mass 1/2, Σ mass = 1"
+      },
+      {
+       "name": "rounding on the grain",
+       "kind": "degenerate",
+       "statement": "round(1_u, p) = 1_u for every pick of {0, 1/2, 1}"
+      },
+      {
+       "name": "mesh arithmetic",
+       "kind": "computation",
+       "statement": "mesh(0, 1, 3/10): n = 4, width 1/4, 5 points; mesh(0, 1/5, 3/10): n = 1; a = b: n = 1, no cell"
+      },
+      {
+       "name": "max with 1 needed",
+       "kind": "non-example",
+       "statement": "n = ⌈(b − a)/d⌉ would be 0 at a = b"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlags.decode_encode",
+     "statement": "grid = line(−certRadius, step, 2·halfGrid) with mesh (−certRadius, certRadius, step, step), containing 0. Key = [count + 1], note(k) = −limit + k·step, find(x) clamped floor: |note k| ≤ limit, |x − note(find x)| ≤ step for precision-moderate x, exact at 0, ±1; Key, I, Pad and types of cardinality at most exp(x), x receipt-moderate, are testable; play and the key rounding commute with spin and approximate within precision. decode, encode and emit on tables indexed by Note = (Pad × lanes) × (Pitch × Bit): decode(encode X) = X for legal sheets on grid vanishing at play(v) = 0; emit(u)(choose(v, l, a)) = decode(u)(v, l)_a.",
+     "hypotheses": [
+      "receipt ≤ G",
+      "p a concert on I with menu m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "M/Grid.lean (step, limit, price, halfGrid, grid, count, Key, note, find, Pad, play, round, exact_play); M/Write.lean (Pitch, weight, Slot, level, Note, set, decode, encode, emit, id_decode, choose, key_emit)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.9",
+      "target:3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2"
+     ],
+     "api": [
+      {
+       "name": "find",
+       "role": "key rounding of a hyperreal",
+       "statement": "note(find x) ≤ x < note(find x) + step for precision-moderate x"
+      },
+      {
+       "name": "decode",
+       "role": "flags from a table",
+       "statement": "decode(u)(v, l) lies on grid; decode∘encode = id on admissible sheets"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ends of the grid",
+       "kind": "computation",
+       "statement": "top point −certRadius + 2·halfGrid·step = certRadius; k = halfGrid gives 0"
+      },
+      {
+       "name": "key rounding",
+       "kind": "computation",
+       "statement": "find(0) = count/2, note 0; find(1) = count/2 + Q_508500000, note 1; x < −limit clamps to 0"
+      },
+      {
+       "name": "vanishing at play 0 needed",
+       "kind": "non-example",
+       "statement": "a sheet with X(round 0, l) = const_1 is changed by decode∘encode"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlags.fine_put_le",
+     "statement": "queue = m ∪ {sew f}, Trial testable; permitted, ideal, hear, report, defect, charge with price = Q_502925000, and fine(X) the largest charge (0 for illegal X): legal, every charge ≤ fine, fine ≤ z when every charge is ≤ z. For an isomorphism e : Π_i A_i ≅ V over a small type and legal tables u_i: decode(put(e, u)) is the move of the product of the decodes, emit(put(e, u)) = e(Π_i emit(u_i)), report and defect add, charge and fine are subadditive.",
+     "hypotheses": [
+      "receipt ≤ G",
+      "p a concert",
+      "an index type small at G and legal families in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "M/Audition.lean (permitted, ideal, hear, report, charge, fine, allowed); M/Stack.lean (put, emit_put, fine_put)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.6",
+      "target:3.11",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [
+      {
+       "name": "fine",
+       "role": "penalty maximum of a sheet",
+       "statement": "the largest charge over all trials"
+      },
+      {
+       "name": "put",
+       "role": "product of tables along an isomorphism",
+       "statement": "fine(decode put(e, u)) ≤ Σ_i fine(decode u_i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "permitted trials",
+       "kind": "computation",
+       "statement": "(off, 1, v, w) permitted; (off, sew f, v, w) not for f ≠ id; (on, 1, v, v) permitted"
+      },
+      {
+       "name": "size of queue",
+       "kind": "computation",
+       "statement": "|I|ₕ = 2, m = {1}: two elements, below 5 and 2e⁴ ≈ 109.2"
+      },
+      {
+       "name": "empty product",
+       "kind": "degenerate",
+       "statement": "over an empty index every charge is 0 and fine = 0 = Σ_∅"
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlags.printed_lift",
+     "statement": "(a) In an arena at G, for X, Y of box S, X′, Y′ within ±Δ shifts, 0 ≤ Δ ≤ S, |a| ≤ S, |a − b| ≤ Δ: |tail(X, Y, a)² − tail(X′, Y′, b)²| ≤ 40·S·Δ·μ. (b) closeness and |hear − hear′| ≤ 80·res(certRadius)·res(step)·dim V, accuracy-close lane averages. (c) printed certificates: decode∘encode fixes them, reports match ideal within accuracy at permitted trials, charges ≤ 0. (d) Lift: Output(P) gives an acceptable legal table u with fine(decode u) ≤ 0.",
+     "hypotheses": [
+      "receipt ≤ G",
+      "p a concert",
+      "P a recipient on C with Output(P) in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "M/Tune.lean (shake_tail, Close, shake_avg); M/Lift.lean (printed, printed_charge, printed_lift)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.6",
+      "target:2.9",
+      "target:3.10",
+      "target:3.11",
+      "target:3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10"
+     ],
+     "api": [
+      {
+       "name": "Close",
+       "role": "closeness of flags",
+       "statement": "box certRadius and fine point within ±res(step) shifts"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant points",
+       "kind": "computation",
+       "statement": "X = c(S), Y = c(−S), shifts by Δ, b = S + Δ: difference (18SΔ + 9Δ²)μ ≤ 27SΔμ ≤ 40SΔμ"
+      },
+      {
+       "name": "Δ = 0",
+       "kind": "degenerate",
+       "statement": "(a) reads 0 ≤ 0"
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "ExtractionOfGaussianFlags.stackable_test",
+     "statement": "(a) hear(b, res note(k), X, Y)/dim V = Σ_i priceTag(b, k, i)·portion(X, Y, i) for flags on grid. (b) Agreement of both-statistics through receipt gives agreement of hears and reports through receipt. (c) fine ≤ dim V/100 implies playing; a playing legal sheet of box certRadius vanishing at round 0 gives a book F(v, l) = X(round v, l). (d) Reading through forwarding. (e) The stackable test holds with the template transcript(C, p): N = Note, emit, penalty(u) = fine(decode u).",
+     "hypotheses": [
+      "receipt ≤ G",
+      "C a length category at G",
+      "p a concert"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "M/Echo.lean (both, portion, priceTag, hear_calc, cross_report); M/Read.lean (Plays, plays_of_fine, toBook, read); X/Music.lean (transcript, reads, sheet_music)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.6",
+      "target:2.9",
+      "target:3.11",
+      "target:3.12",
+      "target:3.13",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12"
+     ],
+     "api": [
+      {
+       "name": "transcript",
+       "role": "the template proving the stackable test",
+       "statement": "tables over Note with emit = encode∘decode and penalty = fine∘decode"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant flags",
+       "kind": "computation",
+       "statement": "dim 1, X = const_x, Y = const_y: the single tile (x, y) gives max(x − y + c, 0)² and (x − y)²"
+      },
+      {
+       "name": "top of the grid",
+       "kind": "degenerate",
+       "statement": "the cut at certRadius + 1 is ⊥"
+      },
+      {
+       "name": "threshold",
+       "kind": "computation",
+       "statement": "fine ≤ dim V/100 gives |defect|/dim V ≤ 1.01/Q_502925000, precision-tiny"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "internal types, transfer, internal maps and hyperreal arithmetic, testable types, legality and legal selection"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§4.10",
+    "§4.11",
+    "§4.12",
+    "§5.14"
+   ],
+   "what": "orders of magnitude, scales, residue fields, small types, extrema, residue integrals and sums, the fixed sequences of scales"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§1.2",
+    "§2.4",
+    "§2.7",
+    "§3.9",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "signatures, length categories, subobjects, leakage, maps, isomorphisms, quotients and hyperfinite products"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§3.10"
+   ],
+   "what": "grains, flags, operations on flags, layer integrals, frames and the joint frame"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.5",
+    "§2.7",
+    "§3.9",
+    "§3.10",
+    "§4.11",
+    "§4.12",
+    "§4.13",
+    "§4.14"
+   ],
+   "what": "arenas, hinge functionals and fine points of flags, products of flags, integral flags, excess, flatness, tapes and lanes, sectors"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "sections": [
+    "§1.1",
+    "§1.6"
+   ],
+   "what": "clocks, nets, expansion and ports"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§4.11"
+   ],
+   "what": "depth completeness"
+  },
+  {
+   "roadmap": "MetricPoincareInequalities",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Poincaré constant of a kernel, compared only"
+  },
+  {
+   "roadmap": "StandardDistributions",
+   "sections": [
+    "§1.10",
+    "§1.13"
+   ],
+   "what": "Gaussian moments; the added section on hinge moments of a real random variable"
+  },
+  {
+   "roadmap": "StochasticOrders",
+   "sections": [
+    "§4.1",
+    "§4.7"
+   ],
+   "what": "stop-loss form of the increasing convex order; the added section on determination by stop-loss transforms of a higher degree"
+  },
+  {
+   "roadmap": "MeansMajorizationAndDiscreteInequalities",
+   "sections": [
+    "§6.1"
+   ],
+   "what": "the convex order on the line, cited in the route of the StochasticOrders addition"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartII",
+   "what": "proves Writes and Carries; uses 2.3–2.5, 2.7(c)–(e), 2.8, 2.9(e), 3.14(e)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIII",
+   "what": "raw cube from a failed Poincaré inequality; uses 2.4, 2.5, 2.7(f), 2.8, 2.9(e), 3.14(e)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIV",
+   "what": "proves Produces and the first half; uses 2.4, 2.5(b)–(c), 2.7(a), (b), (f), 2.8, 2.9(e), 3.14(e)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartV",
+   "what": "menus, random 0/1 maps, rays; uses 1.2, 2.7(d), 2.7(g)(i), 2.8, 2.9(e), 3.14(e)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartVI",
+   "what": "proves the second half and the extraction theorem; uses 1.2, 2.4–2.7, 2.9(e), 3.14(e)"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "what": "takes 2.8 as input; uses 1.1, 2.4(a)"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "uses 1.1, 2.8, 2.9(a)"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartIII",
+   "what": "uses 1.1, 2.3, 2.5, 2.6, 2.8, 2.9(a)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "uses 2.6, 2.9(b), 3.10"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+   "what": "takes the stackable test 2.9(e), 3.14(e) as a hypothesis"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+   "what": "uses 1.1(a)–(b)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "uses 2.8, 2.9(c), 2.9(e), 3.14(e)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "hinge-moments-real-random-variable",
+   "title": "Hinge moments of a real random variable",
+   "neededBy": [
+    "1.2"
+   ],
+   "detail": "Let X be a real random variable on a probability space with E|X|^p < ∞, 1 ≤ p < ∞, and h_p(σ, a) = (E max(σX + a, 0)^p)^(1/p). Then h_p ≥ 0; h_p(tσ, ta) = t·h_p(σ, a) for t ≥ 0; h_p(σ + τ, a + b) ≤ h_p(σ, a) + h_p(τ, b); h_p is nondecreasing in a; h_p(0, a) = max(a, 0); h_p(σ, a) ≤ |σ|·‖X‖_p + |a| and |h_p(σ, a) − h_p(τ, b)| ≤ |σ − τ|·‖X‖_p + |a − b|; h_1 ≤ h_p; if E e^(pσX) < ∞, h_p(σ, a) ≤ e^a·(E e^(pσX))^(1/p). For X of law gaussianReal 0 1: ‖X‖_1 = √(2/π) ≤ 1, ‖X‖_2 = 1, E e^(2σX) = e^(2σ²), so h_1 ≤ h_2 ≤ |σ| + |a|, both 1-Lipschitz, h_2(σ, a) ≤ e^(a + σ²). Route: Minkowski (MeasureTheory.eLpNorm_add_le) with max(x + y, 0) ≤ max(x, 0) + max(y, 0); homogeneity pointwise; the bounds by subadditivity both ways; Hölder (MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le); max(y, 0) ≤ e^y. Filed with this roadmap; StandardDistributions Layer 1 ends at §1.12, so the section is StandardDistributions §1.13.",
+   "needs": "StandardDistributions states the absolute and central moments of the real Gaussian (§1.10) but no hinge moment E max(σX + a, 0)^p of a real random variable.",
+   "supplier": "StandardDistributions",
+   "section": "Layer 1: complete the elementary theory of existing distributions"
+  },
+  {
+   "slug": "stop-loss-determination-higher-degree",
+   "title": "Determination by stop-loss transforms of a higher degree",
+   "neededBy": [
+    "2.6"
+   ],
+   "detail": "Let n ≥ 1 and μ, ν laws on ℝ with finite n-th moments. If ∫max(x − t, 0)^n dμ = ∫max(x − t, 0)^n dν for every t ∈ ℝ, then μ = ν. Route: Φ_k′ = −k·Φ_(k−1) for 2 ≤ k ≤ n by dominated convergence (bound k(|x| + |t| + 1)^(k−1)); descending to degree one; then the stop-loss form and antisymmetry of the increasing convex order (StochasticOrders §4.1), or the layer-cake formula MeasureTheory.Integrable.integral_max_sub_zero_eq_integral_measureReal_Ioi. Filed with this roadmap for the Remark of 2.6, on no route. StochasticOrders Layer 4 ends at §4.5 and HyperfiniteLengthCategoriesPartVI, earlier in the merge order, adds §4.6 there, so this section is StochasticOrders §4.7.",
+   "needs": "StochasticOrders §4.1 and MeansMajorizationAndDiscreteInequalities §6.1 state the determination of a law by its stop-loss transforms of degree one only.",
+   "supplier": "StochasticOrders",
+   "section": "Layer 4: Convex-type orders and martingale couplings"
+  }
+ ]
+}
