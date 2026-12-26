@@ -2,15 +2,16 @@
  "review": {
   "status": "needs_changes",
   "reviewer": "independent-review-PRREVIEW-CombinatorialConvexPolytopes~1",
-  "head": "e4e47fd9307ec769e17aeb9dd9d491a3fcffb458",
+  "head": "4eecc1cd079542784ef724a5d0da0d9e605711a4",
   "pr": 4859,
   "folder": "CombinatorialConvexPolytopes",
-  "date": "2026-12-09",
-  "findings": 1,
-  "blocking": 1,
-  "corrections": 3,
-  "format_notes": 3,
-  "notes": "Full review. All 14 sampled targets instantiated on degenerate and small cases and every Check recomputed (octahedron shelling count 4224 re-enumerated); no false statement found. One P2: the Euler relation for polytopes is owned both by RandomTessellations 3.1 on main and by 2.1. Sources: 8 locators read and confirmed in Hlineny, Gallier and Pak; Ziegler's notes (half the locators), Bruggesser-Mani and McMullen not readable from a legal place and listed in needs-references. 24 Mathlib declarations and the supplier's IsEulerian and dehnSommerville resolved at the pins and at the open head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 14 theorems.",
-  "text": "4d910383cef85cf0"
+  "date": "2026-12-26",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review of all 14 sampled targets and 30 signatures. All reported automatic checks passed; independent dependency check 156 roadmaps, 808 edges, 0 problems. Section check unavailable. Direct Lean elaboration succeeded with 14 sorry warnings; one-tactic probes and singleton boundary probe completed. Exact tests on 17 models, 13773 intervals and 4440 diamonds, plus exhaustive shellings. Hlineny, Gallier and Pak checked; Ziegler, Bruggesser-Mani and McMullen text access incomplete. Ownership finding against RandomTessellations 3.1; three false boundary assertions in proof prose.",
+  "text": "2b4ef4aeb6c6bb14",
+  "supplier_gaps": "add"
  }
 }

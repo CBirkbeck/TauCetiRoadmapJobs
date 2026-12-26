@@ -1,92 +1,129 @@
-# Review of CombinatorialConvexPolytopes (pull request #4859 at e4e47fd)
-
+# Review of CombinatorialConvexPolytopes (pull request #4859 at 4eecc1c)
 **Verdict:** needs changes
 
-**Summary.** Changes are needed for one reason: the Euler relation for polytopes has two owners, RandomTessellations 3.1 on main and 2.1 here, and the Scope section says so without settling it. No stated result was found false: every statement was instantiated on degenerate and small cases (empty set, point, segment, polygons, cube, octahedron, cross-polytope, cyclic polytopes) and the Checks recomputed, and `Suggested.lean` elaborates with `sorry` as its only warning. There are three small corrections and three format notes, none blocking. Three of the six sources (Ziegler's lecture notes, which carry half the locators, Bruggesser–Mani and McMullen) could not be read from a legal place, which is left to the human reviewers.
+**Summary.** Changes are needed: three proof passages fail on empty faces or the first shelling facet, and the independent Euler–Poincaré target duplicates RandomTessellations §3.1. The stated Lean targets elaborate, and the computed examples support their formulas. There are two small corrections and no format notes. Three source texts remain unavailable; in particular, a human must arrange the wording and contents comparison against Ziegler's notes.
 
-## R01 (P2) — The Euler relation for polytopes is owned twice: by RandomTessellations 3.1 on main and by 2.1 here
+## R01 (P2) — The interval-dimension formula is wrong when the lower face is empty.
 
-An implementer cannot tell which roadmap the relation is built in, and a roadmap on main keeps an ownership claim that this text overrides without a citation in either direction. RandomTessellations on main lists, under "Owned here" in its Scope, "the Euler relation for polytopes as a prose target (3.1)", and its 3.1 uses it as a route input for `incidenceNumber_euler`. The Scope section here says both "This roadmap owns: … the Euler–Poincaré relation (2.1)" (line 422) and "RandomTessellations 3.1 owns the Euler relation for polytopes as a prose target … and 2.1 is that relation" (lines 438–442), and files RandomTessellations under "Consumers", although RandomTessellations cites no section of this roadmap (no roadmap on main or in an open pull request does).
+The route in §1.2, `TauCetiRoadmap/CombinatorialConvexPolytopes/README.md:103`, cannot use “dimension `dim F - dim G - 1`” for the explicitly included case `G = ∅`. The conventions at lines 42–44 assign the empty face dimension zero. For a segment F, the formula therefore gives zero, whereas `[∅, F]` has four elements and is the face lattice of a one-dimensional segment; a point's face lattice has two elements.
 
-A roadmap on main is earlier than an open one, so the sentence that must change is here. The smallest change: in Scope, name RandomTessellations 3.1 as the owner on main of the relation for polytopes in Euclidean space `Eucl d` (an unstated route input there), and say in one clause how 2.1 differs and why it is kept: it is the statement for hulls of finite sets in any finite-dimensional real normed space, counted by `faceNumber`, with its own route (Hliněný's induction), and it specialises to the Euclidean count because for a polytope the nonempty exposed faces are compact. Drop "Consumers." as the label for RandomTessellations. Handing the prose target over to 2.1 is a revision of RandomTessellations, not part of this pull request.
+State that `[∅, F]` is the face lattice of F itself. Apply the displayed quotient-dimension formula to nonempty strict lower faces, and treat `G = F` as the one-element lattice of the empty polytope. This changes the route, not the graded-lattice target.
 
-## C01 — `CombinatoriallyEquivalent` is declared in `Suggested.lean` and used by no statement
+## R02 (P2) — The Euler relation already has an owner on main.
 
-The Lean file is the acceptance test, and its definitions are those a stated theorem needs. `CombinatoriallyEquivalent` (line 58) occurs in no theorem of the file and in no target of the README; it appears only in Conventions and in the sentence about OrderAndChainPolytopes. Either state a target that uses it (for instance that `cyclicPolytope d T` and `cyclicPolytope d T'` are combinatorially equivalent when `|T| = |T'|`, which needs Gale evenness and so a new README target), or keep the notion in Conventions as prose and leave it out of the Lean file.
+Planning a second proof of the same Euler relation leaves two roadmaps owning it. `TauCetiRoadmap/RandomTessellations/README.md:349–352`, on main, expressly owns the polytope Euler relation as a prose target in §3.1. The ownership paragraph at `TauCetiRoadmap/CombinatorialConvexPolytopes/README.md:444–452` acknowledges this and then calls §2.1 “a separate statement” because it changes the ambient carrier, counting representation and proof route. Those changes do not define another theorem: finite-dimensional real normed spaces admit linear equivalences with Euclidean space, and the paragraph itself identifies its nonempty compact exposed faces with the faces counted here. On the cube both counts are `(8, 12, 6, 1)` and both Euler sums are `1`.
 
-## C02 — The predicate `IsEulerian` is cited as "EulerianPosetsAndCdIndex 2.1", where that README has zeta-polynomial reciprocity
+Keep RandomTessellations §3.1 as the owner. Replace §2.1's independent Euler-proof commitment and the separate-ownership claim with that citation, and specify the face-count transport needed to obtain this formulation. If the supplier needs a more general statement, append that statement in its appropriate layer in the same pull request and cite it. Preserve the section as the place where the downstream targets obtain the Euler relation.
 
-A reader who follows the citation (Conventions line 68, Layer 2 Dependencies line 265, the supplier contract line 554) finds in §2.1 of the supplier the reciprocity `Z(P, −x) = (−1)^n Z(P, x)`; the predicate is defined in its Conventions (the bullet "Eulerian") and declared as `IsEulerian` in its `Suggested.lean`, whose docstring carries the tag 2.1. The declaration at the supplier's head agrees with the copy here character for character, and `dehnSommerville` agrees with the quoted contract. Cite "EulerianPosetsAndCdIndex, Conventions (Eulerian), `IsEulerian`" for the predicate; 2.2 for `dehnSommerville` is right as it stands.
+## R03 (P2) — A point has a proper face but no facet under these definitions.
 
-## C03 — The description calls three roadmaps "verified consumers"; none of them cites this roadmap
+The route of §3.1 starts with “A proper face lies in a facet” (`TauCetiRoadmap/CombinatorialConvexPolytopes/README.md:281`). This excludes an allowed input: for the simplicial polytope `P = {v}`, its empty face is proper, but `IsFacet P F` requires `faceDim F + 1 = 0`, which no natural number satisfies. A Lean probe using the actual definitions verified that the empty set is a proper face of a singleton and that a singleton has no facet.
 
-"It supplies three verified consumers: RandomTessellations 3.1 …; EulerianPosetsAndCdIndex …; and OrderAndChainPolytopes" reads as if those roadmaps depend on this one. At their present texts RandomTessellations owns its Euler relation itself (R01), EulerianPosetsAndCdIndex lists polytope face lattices under "Not treated here", and OrderAndChainPolytopes 1.1 names facets and face lattices without a supplier. Text that would be right: "Three roadmaps state or use these notions without a carrier for them: …; none cites this roadmap yet."
+Handle the empty face directly, with its empty affinely independent vertex family and rank zero. Then use the facet argument for a nonempty proper face. The theorem's present generality can stay.
 
-## N01 — The bracketed labels "[New.]" and "[Upstreaming.]" are not defined in the README
+## R04 (P2) — The first shelling facet must be exempt from the nonempty-intersection condition.
 
-They end every target's statement, and their meaning (no Lean proof in an outside library, or proved in PaperLib or atlas-lean) is given only in the pull request's description. One sentence in Conventions or at the head of "Prior formalization" would define them.
+The claimed equivalence with `IsShelling` fails at the first facet: §3.4 says that “each facet meets the union of the earlier ones in a nonempty union of its own facets” (`TauCetiRoadmap/CombinatorialConvexPolytopes/README.md:348–350`). In a clockwise shelling of a square, the first edge meets the empty preceding union in the empty set. Every nonempty union of that edge's facets contains an endpoint. The actual Lean definition, at `Suggested.lean:75–78`, imposes its intersection condition only when an earlier index exists.
 
-## N02 — Three places describe a future edit rather than a fact
+Change “each facet” to “each facet after the first”. Keep the first facet's empty restriction set, which supplies the contribution to `h₀`.
 
-"copied in `Suggested.lean`" with "to be replaced by that declaration" (Layer 2 Dependencies, the supplier contract for 2.1, and the docstring of `IsEulerian`) will be out of date once the supplier's module can be imported. "The same predicate as `IsEulerian` of EulerianPosetsAndCdIndex, restated here because a roadmap's module is not importable" says the same without a tense.
+## C01 — The core classification is missing.
 
-## N03 — References lists Pak's Theorem 25.1, which no layer cites
+`TauCetiRoadmap/CombinatorialConvexPolytopes/metadata.toml:1` contains only `topic = "math.CO"`. This roadmap builds convex geometry and combinatorics, so add `core = true`; otherwise workers selecting core roadmaps pass it over.
 
-Only Theorems 8.1 and 25.3 are used (3.3 and 2.5). Either cite 25.1 where it is used or drop it from the entry.
+## C02 — The description still calls roadmaps on main open pull requests.
+
+The description says “EulerianPosetsAndCdIndex (an open pull request, declared below)” and “OrderAndChainPolytopes (open pull request by Jin-Cheng Guu)”. Both folders are present on main, and the former's Conventions and §2.2 already provide the cited contracts. Say “EulerianPosetsAndCdIndex on main” and “OrderAndChainPolytopes §1.1”. Likewise remove the obsolete parenthesis at `TauCetiRoadmap/CombinatorialConvexPolytopes/README.md:455`. The title and description otherwise correctly identify this as a new roadmap; no existing sections or declarations were removed.
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed on each side | Result | Change |
+The headline targets are the face lattice and vertex figures (§§1.1–1.3), Euler and the Eulerian property (§§2.1–2.2), three-dimensional bounds and angle identities (§§2.3–2.5), simplicial faces, both Dehn–Sommerville forms and shellings (§§3.1–3.4), and cyclic polytopes and the upper bound theorem (§§3.5–3.6). All fourteen have signatures. The following computations test the definitions, each target and every finding; they do not certify the inaccessible source locators.
+
+| Statement | Instances tried | Computed left side / construction | Computed right side / comparison | Result; change |
 |---|---|---|---|---|
-| 1.1 `faces_spec` | `∅`; point; face `∅` of a face | `faces ∅ = {∅}` (proved in a scratch file); `conv ∅ = ∅`; faces of `∅` are `{∅}` | holds | none |
-| 1.2 `face_graded` | `∅ < {v}`; square, vertex to `P` | ranks `0 < 1`; rank gap `3 − 1 = 2`, two edges between | holds | none |
-| 1.3 `vertexFigure_faces` | `P = {v}` with `l = 0, c = −1`; `F = {v}`, edge, `P` | `Q = ∅`; ranks `0+1 = 1`, `1+1 = 2`, `dim P + 1`; `G = ∅` only from `{v}` | holds | none |
-| 2.1 `euler_poincare` | point, segment, polygon, cube, 4-cross-polytope, `∅` | `1`; `2−1`; `n−n+1`; `8−12+6−1`; `8−24+32−16+1`; `∅` gives `0 ≠ 1` (excluded) | holds | R01 on ownership |
-| 2.1 route, `d ≥ 3` | Hliněný §3, charges (8), (9) | `(−1)^{k+1} + 2·(½ + ½(−1)^k) + 0 = 1`; hypotheses dims `k−1, k` as cited | agrees with source | none |
-| 2.2 `isEulerian_face` | `∅`; octahedron `[v, P]`; `F = ∅` case of route | `μ = 1`; `1−4+4−1 = 0`; `1 − Σ(−1)^k f_k(G) = 0` | holds | C02 on the citation |
-| 2.3 3-polytope bounds | tetrahedron, cube, square pyramid | `(6≤6, 4≤4, 6≤6, 4≤4)`; `(12<18, 6<12, 12=12, 8=8)`; `(8<9, 5<6)` twice | holds; equality cases match | none |
-| 2.4 polygon angle sum | triangle, square, hexagon; `F ⊆ {v}` | `π`, `2π`, `6·2π/3 = 4π = (6−2)π`; `sSup ∅ = 0` | holds | none |
-| 2.5 Descartes | cube, tetrahedron, octahedron, prism; route | `8·π/2`; `4·π`; `6·2π/3`; `6·2π/3`; `2π(f_0 − f_1 + f_2) = 4π` | holds; Pak Thm 25.3 states it | none |
-| 3.1 `properFace_simplex` | point (`F = ∅`); segment; polygon edge; `S = ∅` | no facet needed; `conv ∅ = ∅`, rank `0 = |S|`; edge rank `2 = |S|` | holds | none |
-| 3.2 `hVector_symm` | `∅`, point, segment, `n`-gon, octahedron, 4-cross-polytope | `(1)`; `(1)`; `(1,1)`; `(1,n−2,1)`; `(1,3,3,1)`; `(1,4,6,4,1)` | holds | none |
-| 3.2 route | supplier 2.2 with `n = d+1`, `W_i = f_{i−1}` | `g(X−1) = (−1)^d g(−X)`; both `x^d H(1/x)` and `H(x)` equal `(1−x)^d g(x/(1−x))` | holds | none |
-| 3.3 simple Dehn–Sommerville | cube `k = 0..3`; segment `k = 1`; point; `∅` | `1=1`, `−3=−3`, `3=3`, `−1=−1`; `−1=−1`; `1=1`; `0=0` | holds; equals Pak Thm 8.1 | none |
-| 3.4 `shelling` | square, pentagon, tetrahedron, octahedron (enumerated); segment | `16 = 4·2²`, `40 = 5·2³`, `24`, `4224` shellings; segment has none (so `d ≥ 2`) | holds | none |
-| 3.5 `cyclicPolytope_spec` | `d = 0, 1` with `|T| = d+1`; `d = 2`; `C(6,3)`, `C(8,4)`, `C(9,6)` | `h = (1)`; `(1,1)`; `(1,n−2,1)`; `(1,3,3,1)`; `f = (8,28,40,20)`; `f = (9,36,84,117,90,30)` | holds | none |
-| 3.6 `upperBound` | `∅`, point, segment, `n`-gon, octahedron, 4-cross-polytope | `1≤1`; `1≤1`; `2≤(n−1)(n−2)`; `3≤3, 6≤12, 3≤15`; `(1,4,6,4,1) ≤ (1,4,10,4,1)` | holds; `h`-bound equals Gallier Thm 7.14 | none |
-| 3.6 route, first relation | octahedron, `P/v` a square | `6·1 = 3+3`; `6·2 = 6+6`; `6·1 = 3+3` | holds | none |
-| Conventions: simple and simplicial | `∅`, point, segment, polygon | no facets, no vertices; `0` edges `= 0`; `1 = 1`; `2 = 2` | as stated | none |
+| `IsConvexPolytope` | Empty set; interval; entire real line | Empty hull; hull of `{0,1}`; finite real hull bounded | `∅`; `[0,1]`; ℝ unbounded | First two satisfy; line excluded |
+| `faces` | Square edge; square diagonal; empty polytope | Maximizers of x-coordinate give edge; diagonal midpoint interior; only empty subset | Edge exposed; diagonal not exposed; `faces ∅ = {∅}` | Correct distinction |
+| `faceDim` | Empty set, point, segment, square | Vector-span ranks `0,0,1,2` | Declared dimensions `0,0,1,2` | Correct; R01 concerns its use |
+| `faceRank` | Empty set, vertex, edge, square | `0,1,2,3` | Maximal-chain positions `0,1,2,3` | Correct empty-face shift |
+| `faceNumber` | Empty set; square; out-of-range index | `f(∅)=(0)`; square `(4,4,1)`; `f₃=0` | Nonempty faces by dimension: `0`; `4,4,1`; none | Correct |
+| `IsFacet` | Square; point | Four edges; no nonempty face with dimension plus one zero | Four codimension-one faces; zero facets | Correct; R03 |
+| `Face` | Point and square | `2` and `10` subsets with inclusion order | Empty/whole point; empty, four vertices, four edges, square | Correct carrier |
+| `IsSimplicialPolytope` | Tetrahedron, octahedron, cube, point | Facet vertex counts `3,3,4,none` | Affinely independent: true, true, false, vacuous | Correct distinction |
+| `IsSimplePolytope` | Cube, octahedron, triangular prism, point | Edges per vertex `3,4,3,0` | Dimensions `3,3,3,0` | True, false, true, true |
+| `hVector` | Square; cube; empty set | `(1,2,1)`; `(1,5,−1,1)`; `(1)` | Binomial transform of `(4,4,1)`; `(8,12,6,1)`; `(0)` | Correct; cube symmetry correctly fails |
+| `IsShelling` | Square clockwise order; opposite edges first | Each later edge meets prior boundary at endpoints; disjoint second edge has no ridge | First order true; opposite-first false | Correct; R04 concerns prose |
+| `restrictionCard` | Clockwise square shelling | Sizes `0,1,1,2` | Counts by size `(1,2,1)` | Correct |
+| `momentCurve` | d=0; d=3, t=−2 | Empty tuple; `(−2,4,−8)` | Powers starting at one | Correct signs and indexing |
+| `cyclicPolytope` | d=1, T={0,1,2}; d=0, singleton T | Segment `[0,2]`; one point | Two vertices, not three; dimension zero | §3.5 excludes the first vertex claim |
+| `interiorAngle` | Singleton; square vertex; square interior | `sup ∅=0`; `π/2`; `π` | Degenerate value; right angle; opposite rays | Correct; vertex hypothesis matters |
+| `IsEulerian` | Segment face lattice; three-element chain | Endpoint Möbius values `1`; `0` | Rank-two sign `1`; `1` | Segment satisfies; chain fails |
+| §1.1 `faces_spec` | Segment; square; cube | Vertex counts `2,4,8`; face totals `4,10,28` | Hull recovers each face; face intersections stay among listed faces | Compatible with all clauses |
+| §1.2 `face_graded` | Square; four-cube | Ranks `0…3`, `0…5`; `8`, `248` rank-two intervals | Each cover increment `1`; every such interval has `2` intermediates | Target passes |
+| §1.2 interval route | G=∅, F=segment | Claimed dimension `1−0−1=0` | Actual quotient lattice has `4` elements, dimension `1` | False; R01 |
+| §1.3 `vertexFigure_faces` | Cube at origin; octahedron at e₁; point | Triangle `(3,3,1)`; square `(4,4,1)`; empty section | Faces through vertex have shifted ranks `0…3`; point rank `1→0` | Correct correspondence |
+| §2.1 `euler_poincare` | Point, segment, tetrahedron, cube, octahedron, empty set | `1`; `2−1`; `4−6+4−1`; `8−12+6−1`; `6−12+8−1`; `0` | `1,1,1,1,1`; empty excluded | Formula passes; ownership R02 |
+| §2.2 `isEulerian_face` | Square bottom-to-top; cube vertex-to-top; empty lattice | Möbius values `−1,−1,1` | Rank-difference signs `−1,−1,1` | All 13,773 sampled intervals agree |
+| §2.3 three-dimensional bounds | Cube; octahedron; square pyramid | Cube `12≤18,6≤12,12≤12,8≤8`; octahedron `12≤12,8≤8,12≤18,6≤12` | Simple equality only; simplicial equality only; pyramid `5<6` both ways | Bounds and both converses pass |
+| §2.4 polygon angle sum | Equilateral triangle; square; regular hexagon | `3(π/3)=π`; `4(π/2)=2π`; `6(2π/3)=4π` | `(3−2)π`; `(4−2)π`; `(6−2)π` | Correct |
+| §2.5 Descartes | Regular tetrahedron; cube; octahedron; right equilateral prism | `4π`; `8(π/2)`; `6(2π/3)`; `6(2π/3)` | `4π` in every case | Correct normalization |
+| §3.1 `properFace_simplex` | Tetrahedron triangle; square edge; point's empty face | Subset-hull ranks `0,1,2,3`; `0,1,2`; `0` | Subset cardinalities; empty family independent | Target passes; route R03 |
+| §3.2 `hVector_symm` | Octahedron; four-cross-polytope; empty polytope | `(1,3,3,1)`; `(1,4,6,4,1)`; `(1)` | Reversed vectors identical | Correct |
+| §3.3 simple Dehn–Sommerville | Cube; four-cube; triangular prism; segment | `(1,−3,3,−1)`; `(1,−4,6,−4,1)`; `(1,−2,2,−1)`; `(1,−1)` | Identical vectors from the opposite sums | Correct for every k |
+| §3.4 `shelling` | Square, pentagon, tetrahedron, octahedron | `16,40,24,4224` shellings; restriction counts `(1,2,1),(1,3,1),(1,1,1,1),(1,3,3,1)` | Respective h-vectors; all `4,5,4,6` vertices admit star-first orders | Target passes |
+| §3.4 first-facet route | First square edge | Intersection with preceding union `∅`; restriction size `0` | Nonempty union of endpoint facets has cardinality ≥1 | False equivalence; R04 |
+| §3.5 `cyclicPolytope_spec` | C(6,3); C(8,4); C(8,5); C(9,6) | h=`(1,3,3,1);(1,4,10,4,1);(1,3,6,6,3,1);(1,3,6,10,6,3,1)` | Binomial formula gives exactly those vectors | Correct |
+| §3.6 `upperBound` | Octahedron; four-cross-polytope; empty set; point | Octahedron `3≤3,6≤12,3≤15`; four-cross h=`(1,4,6,4,1)`; both d=0 cases `h₀=1` | Four-dimensional bound `(1,4,10,4,1)`; d=0 bound `1` | Correct, including truncated subtraction |
+| §3.6 face comparison | Four-cross-polytope against C(8,4); j>4 | `(8,24,32,16,1)`; `0` | `(8,28,40,20,1)`; `0` | Coordinatewise inequality |
+| Layer 3 example | C(7,4) | f=`(7,21,28,14,1)`; h=`(1,3,6,3,1)` | `21=C(7,2)`; cyclic bound attained | Correct |
 
-- Source locators read at the text and found to support the statements: 8 (Hliněný §3 with (8), (9); Gallier Thms 7.4, 7.8, Cor 7.5(2), Props 7.9, 7.10; Pak Thms 8.1, 25.3). Not readable: Ziegler (18 numbered results), Bruggesser–Mani (4), McMullen (3 page ranges).
-- Library declarations opened at the pin: 24 Mathlib names of the supplier contract, all present (`IsExposed` in `Mathlib/Analysis/Convex/Exposed.lean` with `B.Nonempty → ∃ l : StrongDual 𝕜 E, …`, so `∅` and `A` are exposed and nothing forces closedness; `IsExposed.sInter` takes a `Finset`); `TauCeti.IsConvexPolyhedron` in `TauCeti/Analysis/Convex/Polyhedron/Basic.lean`; no polytope faces in the pinned Tau Ceti.
-- Cross-roadmap citations resolved: 6 (EulerianPosetsAndCdIndex `IsEulerian` and 2.2 `dehnSommerville` at its open head; RandomTessellations 3.1 and its Scope; IntegralGeometryOfConvexBodies "beyond scope" list; OrderAndChainPolytopes 1.1; ConvexAnalysisAndDuality 1.3). All quotations are verbatim.
-- Automatic checks: all passed. Dependency check: `depcheck: 48 roadmaps, 176 edges, 0 problem(s)`; no UPWARD or CYCLE line.
-- Elaboration: `lake env lean` on `Suggested.lean` gives 14 `sorry` warnings and nothing else. One-tactic probe (`simp`, `rfl`, `infer_instance`) on a scratch copy: none of the 14 theorems closes. Elaborated types of all 31 declarations compared with the README: they agree; `IsEulerian` keeps neither `[Fintype P]` nor `[BoundedOrder P]`, as the supplier's declaration does, which changes no statement.
-- Downstream use: Euler relation for RandomTessellations 3.1, 4 clauses: polytope → `IsConvexPolytope`; `k`-faces → `faceNumber` (same exposed, nonempty, `finrank (vectorSpan)` conditions; compactness from 1.1); range `k ≤ d` → `faceDim`; identity → 2.1.
-- Downstream use: face lattice Eulerian for EulerianPosetsAndCdIndex, 4 clauses: carrier → `Face P`; `Fintype`, `BoundedOrder`, `GradeMinOrder ℕ` with grade `faceRank` → built from 1.1 and 1.2 (route of 3.2); predicate → supplier's `IsEulerian`; conclusion → 2.2. The supplier's `dehnSommerville` specialised to `Face P` elaborates in a scratch file with exactly these instance arguments.
-- Downstream use: upper bound theorem, 5 clauses: simplicial → `IsSimplicialPolytope`; `d` → `faceDim`; `n` → `ncard` of `extremePoints`; comparison polytope → `cyclicPolytope d T`, `|T| = n`; inequality → 3.6 (from 3.2, 3.4, 3.5).
+Additional face-vector computations were `f(C(8,5))=(8,28,52,50,20,1)`, `f(C(9,6))=(9,36,84,117,90,30,1)`, and `f([0,1]⁴)=(16,32,24,8,1)`. Their alternating sums are respectively `1,1,1`; their face-rank Möbius signs and diamonds agree with the targets.
 
-Overlap check: read EulerianPosetsAndCdIndex, MobiusFunctionsOfLattices, DelaunayTriangulations, UnimodularTriangulationsAndKnudsenMumfordWaterman, BernsteinKushnirenkoRootCounts, IntegerPolyhedraAndTotalUnimodularity, and RandomTessellations; shared objects: the predicate `IsEulerian` and Dehn–Sommerville for Eulerian posets, owner EulerianPosetsAndCdIndex (cited); the Euler relation for polytopes, owned by RandomTessellations 3.1 on main and by 2.1 here (R01); BernsteinKushnirenkoRootCounts has its own one-line predicate for nonempty polytopes in `Fin n → ℝ` and no faces, so no second owner of a result; nothing else shared.
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| 2.2; Layer 2 Dependencies | EulerianPosetsAndCdIndex, Conventions (Eulerian) | Yes, main README:58–60 and Suggested.lean:60 | Yes | Same Möbius-sign predicate; the face grading is supplied here |
+| 3.2; Layer 3 Dependencies | EulerianPosetsAndCdIndex 2.2 | Yes, main README:164–169 and Suggested.lean:73 | Yes | Requires Eulerianity and Boolean proper lower intervals; supplied by §§2.2 and 3.1 |
 
-Source independence: 8 passages compared with 3 sources (Hlineny2016, Gallier2008, Pak2009), none shared (the route of 2.5 is not Pak's, and that of 3.2 is not Gallier's); largest share ZieglerDiscGeoI, 12 of 24 citation sites; its text and table of contents could not be read, so contents were not compared with it.
+Downstream use: Eulerian face lattice, five clauses: polytope and exposed faces → §1.1; rank/finite grading → §1.2; vertex-figure reduction → §1.3; Euler sums → §2.1, ownership repair R02; Möbius recurrence and predicate → Mathlib `IncidenceAlgebra.mu_eq_neg_sum_Ico_of_ne` and EulerianPosetsAndCdIndex Conventions. The Lean theorem explicitly retains all order instances and the grade comparison.
 
-Research link: 3.6 is McMullen's upper bound theorem (McMullen 1970), proved through line shellings (Bruggesser–Mani 1971); 2.2 supplies polytope face lattices to the Eulerian-poset theory (Stanley, Bayer–Billera, Bayer–Klapper) of EulerianPosetsAndCdIndex. Rests on the README's references and Gallier §7.4.
+Downstream use: Descartes' theorem, four clauses: finite-dimensional real inner-product ambient space → Mathlib instances and explicit Lean binders; three-dimensional polytope and facet incidences → §§1.1–1.2; polygon interior-angle sums → §2.4; total defect equals 4π → §2.5 with the Euler input of §2.1. The nested finite-support sums are over vertices and incident facets.
+
+Downstream use: simplicial upper bound, six clauses: finite simplicial polytope and its vertex count → §§1.1 and 3.1; h-vector → Conventions; symmetry → §3.2 and EulerianPosetsAndCdIndex §2.2; vertex-star shellings and restriction counts → §3.4; comparison cyclic polytope → §3.5; inequalities for all allowed k and every face index j → §3.6. All clauses occur in the elaborated signatures; the d=0 and out-of-range face indices were tested separately.
+
+- Source sample: all 14 requested targets examined; 8 cited loci checked in 3 readable texts, plus Gallier Definition 7.5 and Proposition 7.7. Hliněný §3, pp. 4–6; Gallier Theorem 7.4, p. 117, Corollary 7.5, p. 119, Theorem 7.8, p. 127, Propositions 7.9–7.10, pp. 130–132; Pak Theorem 8.1, pp. 72–73, and Theorem 25.3, p. 242. Other requested locators are listed below as unverified.
+- Native-library comparison: opened exposed-face operations in `Mathlib/Analysis/Convex/Exposed.lean:55–140`, extreme-point hull containment in `Extreme.lean:293`, finite-hull compactness in `Topology.lean:367`, affine-independent rank in `Mathlib/LinearAlgebra/AffineSpace/FiniteDimensional.lean:171`, Möbius recurrence in `Mathlib/Combinatorics/Enumerative/IncidenceAlgebra.lean:383–388`, triangle-angle identities in `Mathlib/Geometry/Euclidean/Triangle.lean:316,369`, and `TauCeti/Analysis/Convex/Polyhedron/Basic.lean:56`; none provides the fourteen combined targets.
+- Ownership: read all 6 distinct closest-roadmap scopes, both RegularCellComplexes heads, the EulerianPosetsAndCdIndex revision, and 4 additional named boundary roadmaps; searched main, open work and board packages by object. Resolved both supplier contracts on main; R02 is the confirmed duplicate.
+- External provenance: read 8 cited PaperLib files at `91adefe`, Kalai's Euler proof at `41deb21`, and 3 atlas-lean files at `3641e5c`; verified the displayed statements and relevant ambient/full-dimension hypotheses. No proof code was imported or executed.
+- Automatic checks: all reported checks passed, including the targeted build, dependency check and supplier-gap check; no failed check was set aside. Independent dependency run: `depcheck: 156 roadmaps, 808 edges, 0 problem(s)`. The section check is unavailable in this checkout.
+- Lean verification: direct elaboration succeeded with precisely 14 `sorry` warnings; checked all 30 elaborated types. No required theorem binder disappeared. `IsEulerian` drops unused finiteness/boundedness binders exactly as its supplier does; its use here retains them explicitly. All 14 targets resisted `simp`, `rfl` and `infer_instance`; inspected library near-matches supplied no single-lemma proof. The singleton-facet boundary probe elaborated.
+- Computation: 17 rational-coordinate models, 13,773 intervals and 4,440 diamond intervals; all advertised shelling counts recomputed by exhaustive enumeration. No target was replaced by a computational claim; these are review tests only.
+- Filed text: none found.
+
+Overlap check: read EulerianPosetsAndCdIndex (main and #6810), DelaunayTriangulations (#4857), RegularCellComplexes (#7635 and #7637), DiscreteAndEuclideanGeometryDictionary (#7843 and its package), UnimodularTriangulationsAndKnudsenMumfordWaterman, and LatticePointEnumeration. Eulerian-poset Dehn–Sommerville belongs to EulerianPosetsAndCdIndex; regular-cell shellings to RegularCellComplexes; finite-point triangulations to DelaunayTriangulations; polygon boundary/incircle and parallelohedron results to the dictionary; lattice triangulations and lattice-point enumeration to their respective roadmaps. This roadmap owns exposed-polytope face theory and its polytope-specific shelling/counting statements. Separately, RandomTessellations owns the Euler relation (R02); ConvexAnalysisAndDuality owns Minkowski–Weyl. No second copy, dropped cited id or competing edit of this folder was found.
+
+Source independence: 13 passages compared with 3 readable sources; no unforced shared wording found. Ziegler [Z] has the largest share, 19 of 34 full locator occurrences in target prose, excluding the reference-list recap and inline repetitions. Gallier's and Pak's contents do not determine these three layers. Ziegler's text and contents were unavailable, so independence against that source remains unverified.
+
+Research link: shellings, Dehn–Sommerville and cyclic face numbers supply the extremal face-number theory culminating in McMullen's upper bound theorem (1970). Gallier §7.4, pp. 130–132, and [McMullen's publisher abstract](https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/S0025579300002850) substantiate that connection; the roadmap's last layer explicitly targets it.
+
+Scope: mainstream mathematics — convex geometry/combinatorics; Ziegler (Springer, 1995), Federico (Springer, 1982), Bruggesser–Mani (Math. Scand. 29, 1971), McMullen (Mathematika 17, 1970), Hliněný (Springer, EuroComb 2021). Publisher pages and Hliněný's bibliography verify venues. The cited Gallier, Pak and Ziegler manuscripts present this published theory.
+
+Scope evidence: the targets are mathematical theorems about finite convex hulls, face incidence and extremal face counts. Published coverage is verified through [Ziegler's monograph](https://link.springer.com/book/10.1007/978-1-4613-8431-1), [Federico's treatment of Descartes](https://link.springer.com/book/10.1007/978-1-4612-5759-2), [Bruggesser–Mani's journal record](https://journals.msp.org/mscand/article/view/2310), McMullen's record above, and Hlineny2016, bibliography item 4, p. 6. The manuscripts' authors and the named repository owners are distinct from brettkoonce; no target is presented as that contributor's new mathematics. The lowest layer directly extends pinned `convexHull`, `IsExposed`, `extremePoints` and `vectorSpan`, so it meets the existing library without an intervening foundational programme. The standard extremal theory supplies the importance-and-fit connection. No maintainers' exception was needed.
 
 ## Not verifiable
 
-- ZieglerDiscGeoI (Lemma 2.23, Props 2.25, 2.26, 2.30, 2.32, Cor 2.27, Thms 2.36, 2.43, Cors 2.44, 2.45, Lemma 2.41, Cor 3.59, Thm 3.73, Def 3.77, Lemmas 3.89, 3.90): the host of the cited URL is in no licence class and the URL does not show an author's page; text requested.
-- BruggesserMani1971 (Lemma 2, Proposition 2 and Corollary, Proposition 3): the journal's landing page is on a host in no licence class; text requested.
-- McMullen1970 (pp. 181–183): publisher page refused (HTTP 403); text requested. The inequality of 3.6 and the formula of 3.5 were checked by computation only.
-- The declaration names and commits quoted from outside Lean repositories in "Prior formalization" (PaperLib, kalai-three-pow-five, atlas-lean, proof_arena, the AFP entry): no copy was read.
+- Ziegler2013, all cited locators in §§1.1–1.3, 2.3, 3.1 and the routes of §§2.1, 3.3–3.6: the sources service could not certify the cited FU Berlin wiki URL as an author page; text and contents were not retrieved, and no alternative host was sought.
+- BruggesserMani1971, Lemma 2, Proposition 2 and its Corollary, Proposition 3: official publisher metadata was readable, but the sources service could not retrieve/classify the full text; Gallier independently verifies the shelling statements used in §3.4.
+- McMullen1970, pp. 181–183 and the proof of Lemma 3: DOI resolution reached a Wiley HTTP 403; the publisher abstract verifies the result's scope, not those proof steps.
+- The section check is unavailable because this checkout lacks `.github/scripts/check_sections.py`; no replacement checker was written.
+- External-provenance claims not fully certified: PaperLib's rank-three face polynomial, asymptotic bound/pulling and sphere/Gauss–Bonnet files; XTRose29's contest solution; Isabelle's AFP proof. The attempted Gauss–Bonnet module path returned 404 and repository-tree retrieval did not complete. These are not treated as pinned suppliers or as verified absence claims.
 
 ## Source issues
 
-- **Misprint** in Gallier2008 at §7.4, before Definition 7.6, printed page 130: the source says that for 3-polytopes `f_1 ≤ 6n − 3`; it should be `f_1 ≤ 3n − 6`; affects nothing.
-- **Misprint** in Gallier2008 at the proof of Corollary 7.5(2), printed page 119: the source describes a point beyond `v` through facets "containing x", the outside point; it should be facets containing `v`; affects nothing.
+- **Misprint** in Gallier2008 at Corollary 7.5(2), proof, p. 119: the source classifies supporting facets by whether they contain the exterior point x; it should classify them by whether they contain the vertex v; affects the proof.
+- **Error** in Gallier2008 at Corollary 7.5(1), p. 119: the source permits any two prescribed facets as first and last, without requiring them distinct; it should require distinct facets when the polytope has more than one facet; affects nothing.
+- **Misprint** in Gallier2008 at Theorem 7.8, proof, p. 127: the source reverses the set difference describing the complementary restriction set; it should take the facet's vertices minus the original restriction set; affects the proof.
+- **Misprint** in Gallier2008 at §7.4, three-dimensional bounds, p. 130: the source displays the edge bound 6n−3 and claims simplicial equality; it should give the sharp edge bound 3n−6; affects nothing.
+- **Error** in Gallier2008 at Proposition 7.9, p. 130: the source says all sampled moment-curve points are vertices without a dimension restriction; it should restrict that assertion to d≥2 or n=d+1; affects nothing.
 
 ## For the human reviewers
 
-- Not tested: Ziegler's notes carry half the locators (12 of 24 citation sites) and are unpublished preliminary lecture notes on a university course wiki; neither wording nor arrangement was compared with them.
-- Licence: the cited copies of Ziegler's notes (FU Berlin wiki) and of Bruggesser–Mani (`journals.msp.org`) are on hosts the sources service could not classify.
-- Licence: the README (Scope, "Relation to PaperLib") says `faceRank` and the condition of `IsShelling` coincide in content with definitions of google-deepmind/formal-papers (Apache-2.0); that repository was not read, so the Lean was not compared with it.
-- Scope: R01 turns on a rule of precedence; whether the Euler relation should instead move from RandomTessellations to this roadmap is a decision about a roadmap on main.
+- Ziegler [Z] supplies the largest locator share, but its text and contents were unavailable. Arrange a legally readable copy and the outstanding wording/arrangement comparison; Bruggesser–Mani and McMullen also need source-text verification.
