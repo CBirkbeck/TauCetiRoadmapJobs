@@ -5,12 +5,13 @@
   "head": "f01ad0d9bdc155fa0078be2997b28bf978499044",
   "pr": 3904,
   "folder": "TransferMatrixMethod",
-  "date": "2026-12-06",
+  "date": "2026-12-26",
   "findings": 0,
   "blocking": 0,
-  "corrections": 2,
-  "format_notes": 0,
-  "notes": "Full review. All 9 theorems and every README Check recomputed by exact brute force on the literal Lean definitions (Layer 2: named examples plus 120 random weighted instances; Layer 3: 150 random sets, 100 reduced; Layer 4: 300 random sets), no failure. Noonan-Zeilberger read at pp. 4-9, 5 locators agree. Stanley EC1 (17 of 21 page locators) could not be read through the sources service: its locators, wording and contents are not verified and are flagged to the human reviewers. 17 library declarations opened at the pins; 8 cross-roadmap citations resolved on main; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none; depcheck 0 problems; automatic checks all passed, none set aside. Two small corrections: freeHull/productsOf coincide with Mathlib Language kstar/pow; SchurWeyl 7.8 on main states Newton's recurrence over every commutative ring.",
-  "text": "1e88a42d0c18ba35"
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (enumerative combinatorics; Stanley EC1, CUP 2012; Noonan-Zeilberger, J. Difference Equ. Appl. 1999). All 9 theorems and every README Check recomputed by exact brute force on the literal Lean definitions with random integer weights (Layer 2: 339 cases; Layer 3: 120 sets, 84 reduced; Layer 4: every set of at most 3 words of length at most 3 over 1 and 2 letters), no failure; negative controls fail as stated. Noonan-Zeilberger read at 6 locators; Stanley not readable through the sources service (Not verifiable). 18 library declarations opened at the pins; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none; dependency check 0 problems; section check unavailable in this checkout; automatic checks all passed. Small corrections: Mathlib Language.kstar/pow/IsRotated not cited; SchurWeyl 7.8 states Newton's recurrence over commutative rings; PlaneTreesAndDissections copies freeHull and IsVeryPure; unused finiteness in isVeryPure_iff; core key missing.",
+  "text": "1e88a42d0c18ba35",
+  "supplier_gaps": "add"
  }
 }
