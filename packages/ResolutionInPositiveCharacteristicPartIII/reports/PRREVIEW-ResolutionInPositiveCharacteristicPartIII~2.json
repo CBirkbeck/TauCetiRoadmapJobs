@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartIII~2",
+  "head": "09aa2c4856c580f4ef63040e907c88d5025e0fc1",
+  "pr": 9170,
+  "folder": "ResolutionInPositiveCharacteristicPartIII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review; the folder is unchanged since c1192f0 (only DefectOfValuedFields changed). Seeded sample of 15 sections plus 4.2 and 4.4 read against 53 declarations in 23 files of OAI26lib at commit 25d68c0; adversarial table of 20 rows with computed values; 24 needs citations and 9 comparison citations resolved on main, at this head and at the open heads of the suppliers and consumers; Suggested.lean elaborated (4 sorry warnings only), signatures compared, one-tactic probe closes none of the 4 theorems; dependency check 0 problems, section check 0 findings, all automatic checks passed; filed text compared in 19 sections, no departure; scope in scope by maintainers' decision 1.",
+  "text": "3c53c7e0fae4c39d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "09aa2c4856c580f4ef63040e907c88d5025e0fc1",
+   "head": "73c8dcc53500f3a6100516879e452392570d6e0e",
+   "findings": 3,
+   "lines": 0,
+   "folders": [
+    "DefectOfValuedFields",
+    "DerivedDeRhamCohomology",
+    "LocalFieldsRamificationPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
