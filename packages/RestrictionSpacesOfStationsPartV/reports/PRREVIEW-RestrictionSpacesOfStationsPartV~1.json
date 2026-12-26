@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RestrictionSpacesOfStationsPartV~1",
+  "head": "6bc38e1385836ca0253627e143da61733e7a2111",
+  "pr": 9182,
+  "folder": "RestrictionSpacesOfStationsPartV",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Sample: 0.22, 0.23, 1.2-1.6, 2.7, 2.9, 3.10, 3.12, 3.13, 3.15, 4.19, 4.20 read beside OAI26lib at 25d68c0 (all 22 Locators lines, about 650 names, found in 116 cached files with no sorry, axiom or native_decide); Provenance locators checked in OAI26TSF pp. 436-441 and OAI26BSD pp. 52-53, 104-105; every numerical Check recomputed. 142 Needs citations resolved (PressureLawsAndTaggedPackets, its PartIII, RestrictionSpacesOfStations, its PartIII and PartIV at open heads; HyperfiniteLengthCategories, its PartII and RestrictionSpacesOfStationsPartII at accepted board designs). Filed text: 21 sections, no departure. Automatic checks all passed; depcheck rerun 151 roadmaps, 783 edges, 0 problems; section check rerun 0 findings; Suggested.lean elaborates with three sorry warnings only, one-tactic probes fail, weightedLength_add proved in 10 lines. Scope: decision 1.",
+  "text": "6119d2db189198e9",
+  "supplier_gaps": "add"
+ }
+}
