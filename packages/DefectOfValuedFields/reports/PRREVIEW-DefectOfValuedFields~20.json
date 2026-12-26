@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~20",
+  "head": "a24b44ab7ddb6494cbd533c83f99d1998dece15b",
+  "pr": 9143,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since dc779b7. Checked: the pull request's title and description against this head and against the heads of the other open pull requests that change this folder (the order for this folder is now stated; previous C01 repaired); §4.3 recomputed on a new instance (Q_5, x = sqrt(-1), K = 2, eps = 1/6); Mathlib IsKrasner opened at the pin; dependency check 0 problems, section check 0 findings, supplier-gap check passed, Suggested.lean elaborates with sorry the only warning (15). No target of the seeded sample falls in a changed passage. Two format notes on untouched text carried over.",
+  "text": "537bcacdb9b20cbe",
+  "supplier_gaps": "add"
+ }
+}
