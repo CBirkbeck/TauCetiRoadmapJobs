@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OcneanuRigidity~17",
+  "head": "7906e4fff18f8a28249ce816c137eb8a6b03cbff",
+  "pr": 6725,
+  "folder": "OcneanuRigidity",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 127 changed lines since ccec213: section 1.9 and its reference entry read in full; all five previous remarks (R01, C01, C02, N01, N02) repaired; both mate formulas typed by hand for a general monoidal functor, the C3 Check recomputed, three probe statements for the relative centre elaborated at the pin; Turaev-Virelizier arXiv:1208.5696v1 sections 2.3 and 4.2 read at their printed pages; seven pinned declarations opened; consumers' citations of 1.9 resolved; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean unchanged and elaborates with sorry only; one small correction (mapExactPairing is Tau Ceti's, not Mathlib's).",
+  "text": "31797bef0e9bdaec",
+  "supplier_gaps": "add"
+ }
+}
