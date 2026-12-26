@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RealSemisimpleLieGroups~11",
+  "head": "ee76a096a2f67a94c32846257df6061869e6339d",
+  "pr": 8513,
+  "folder": "RealSemisimpleLieGroups",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 86 changed lines since 3842257; checked added sections 2.6 and 5.8, their seeded source locators, every added statement and Check, prior remarks, record preservation, supplier citations, open/main/pinned-library ownership, downstream uses, PR description, and changed-source wording. All supplied automatic checks passed; independent dependency and section checks and Lean elaboration passed. Full Jordan decomposition signature elaborates but is absent (P2). 22 existing signatures checked; 12 one-tactic probes found no padding. Published Quint text and uncertified Knapp remain unverified.",
+  "text": "4ef413494753cbd7",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: Rebase #8513 onto #6774, preserving its quaternionic-hyperbolic §5.8, renumber this addition to the next free §5.9, and update its references in `TauCetiRoadmap/NonpositiveCurvatureAndDiscreteGro",
+    "where": "rebase after #6774 and update NonpositiveCurvatureAndDiscreteGroupsDictionary citations",
+    "raised": "PRREVIEW-RealSemisimpleLieGroups~11"
+   }
+  ]
+ }
+}
