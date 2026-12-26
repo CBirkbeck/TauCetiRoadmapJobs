@@ -112,7 +112,7 @@ Locators: OAI26lib Housing/Closure.lean (edge_mul, edge_post, edge_pre, place, r
 
 **Checks.**
 
-- *Sums of scalars leave the class.* identity + identity has the entry 2 on the diagonal, so it is not a scalar; this is why the additivity of 1.1 is asked only where the sum is again a scalar.
+- *Sums of scalars leave the class.* For a stock with at least one slot x, identity + identity has the entry 2 at (x, x), whose absolute value exceeds 1, so it is not a scalar; this is why the additivity of 1.1 is asked only where the sum is again a scalar. On a stock with no slot the only matrix is 0, and identity + identity = 0 is a scalar.
 - *The colour clause in products.* If u is a scalar and v the matrix with the single entry v(1, 0) = 1 between slots of different colours, then mul(u, v) need not be a scalar: for u = identity it is v, whose nonzero entry joins two colours; (c) asks both factors to be scalars.
 
 ### 1.3 Pieces, panels and packs
@@ -472,7 +472,7 @@ Locators: OAI26lib Geo/Walk.lean (march, walk, walk_ready, walk_edge).
 
 ### Examples
 
-The march and its walk; a parade whose star is a drum line between two halls; the bridge given by the padded piece of a parade.
+The march and its walk; the packed line from attic(j, {u}) to hall(j, u) (3.13(b) and 3.11(c)); the bridge given by the padded piece of a parade.
 
 ### Dependencies
 

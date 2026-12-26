@@ -102,7 +102,7 @@
       {
        "name": "sum_not_scalar",
        "kind": "non-example",
-       "statement": "identity + identity has a diagonal entry 2 and is not a scalar."
+       "statement": "For a stock with at least one slot, identity + identity has a diagonal entry 2 and is not a scalar; on a stock with no slot it is 0, a scalar."
       },
       {
        "name": "colour_clause",
