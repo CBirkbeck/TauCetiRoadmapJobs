@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-NearbyCyclesAndCentralSheaves~2",
+  "head": "a2a5ef8ca3680911a17cd0f3a66c14a7cb5ab9f9",
+  "pr": 9115,
+  "folder": "NearbyCyclesAndCentralSheaves",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review. Scope tests made on the whole README; headline sources read in arXiv copies (Gaitsgory math/9912074v4, Arkhipov-Bezrukavnikov math/0201073v6, ALWY 2311.04043v5, AGLR 2201.01234v2, Fu 2610.16445v1, Fargues-Scholze 2102.13459v4). Failing test: headline theorem 6 (7.3) is unconditional where its only source, an unpublished 2026 preprint, assumes hyperbolic localization for twisted sheaves (Assumption 4.3.1); the G_m theorem of 12.4 has no source. No findings, adversarial table or corrections were written.",
+  "text": "ccb0f7c11386f350",
+  "supplier_gaps": "add"
+ }
+}
