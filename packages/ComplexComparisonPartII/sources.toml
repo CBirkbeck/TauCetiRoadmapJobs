@@ -239,3 +239,21 @@ status = "certified"
 accessed = "2026-12-10"
 version_note = "arXiv v1"
 cited_for = ["C5.8"]
+
+[[source]]
+id = "shen-yu-grauert"
+authors = "Shu Shen, Jianqing Yu"
+title = "Grauert's direct image theorem via superconnections and desingularizations"
+year = 2025
+arxiv = "2511.12211v1"
+locator_scheme = "theorem"
+locator = "Theorem 0.1"
+url = "https://arxiv.org/abs/2511.12211v1"
+fetched_from = "https://arxiv.org/pdf/2511.12211v1"
+fetched_at = "2026-12-26T17:06:54Z"
+sha256 = "68f3148ab9fc7b26e7184cd248e73a762d494a087ef18e7694f6899abfd6366e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["C1.10"]
