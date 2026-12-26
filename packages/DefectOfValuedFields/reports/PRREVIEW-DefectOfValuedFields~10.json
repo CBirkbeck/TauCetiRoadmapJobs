@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~10",
+  "head": "973b775fc40d9986ba0a8a9460a037100397ae09",
+  "pr": 9165,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 29 changed lines since 8afd7be. Checked the one added supplier section, 4.2 (relatively separably closed subfields of henselian fields): its statement, three-step route and three Checks recomputed on Q_p with the algebraic elements of Q_p, a rank-two composite Q_p((t)), the trivial valuation, a non-dense subfield of Q_p((t)), and p = 2, 3, 5. Its supplier citation, LocalFieldsRamificationPartII 4.1 (continuity of roots), resolved on main. The consumer's use in ResolutionInPositiveCharacteristicPartVI 5.4 is covered. Duplication searched on main, at the open heads and in the pinned Mathlib and Tau Ceti: no other owner. A Lean probe of 4.2 elaborates; Suggested.lean is unchanged and elaborates with sorry the only warning. Dependency check (0 problems), section check (0 findings) and supplier-gap check (0) run; all automatic checks pass. Seeded sample: only 4.2 falls in the change, and it has no locator. One small correction (the open ResolutionInPositiveCharacteristicPartVII pull request inserts 4.3 at the same place, and no order is stated) and four format notes, two carried on untouched text.",
+  "text": "52f7a563c781bf11",
+  "supplier_gaps": "add"
+ }
+}
