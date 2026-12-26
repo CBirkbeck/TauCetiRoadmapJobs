@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymbolicMethodAndCombinatorialClasses~9",
+  "head": "3c9d4af982c14b070a97641a68cf8d89cc7db161",
+  "pr": 8013,
+  "folder": "SymbolicMethodAndCombinatorialClasses",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 67 changed lines since 65875e2. Checked: the four restated Lean statements of 2.4 and 2.7 (coe_ratFunc, ratFunc_eq, frac_eq, ratFunc_negSeries) on computed instances, frac_eq by a full Lean proof at the pins, a one-tactic probe on all four, README against Lean; the reworded 6.6 corollary and the new consumer entry against NoPatchRuleByDiagonalizationPartVI 3.2; the supplier citations of 2.4, 2.7 and 4.4 resolved on main; the fingerprint record (2.4 and 2.7 strengthened, 4.4 editorial: agreed); the title and description against the head. Automatic checks all passed at this head; dependency check 0 problems, section check 0 findings; elaboration 0 errors, 67 sorry warnings. Seeded sample: 2.4 and 6.6 fall in changed text, no locator changed. Small corrections: LatticePointEnumeration on main names the two removed definitions; a bare (3.2) in the consumer entry; one clause of the description against the record. ratFunc_eq not proved in Lean (hand argument only).",
+  "text": "a6c8a0d8bbcad3b1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3c9d4af982c14b070a97641a68cf8d89cc7db161",
+   "head": "911a5612bb73288d227fa20bda70eb35c8f9df19",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "SymbolicMethodAndCombinatorialClasses"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "45e0a2383da093a5",
+   "to": "a6c8a0d8bbcad3b1"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: LatticePointEnumeration on main still names `Sequences.IsRational.ratFunc` and `MvPowerSeries.IsRational.frac` as declarations of this roadmap's §2.4, and it has to stop.",
+    "where": "LatticePointEnumeration README line 878 and its Suggested.lean docstrings",
+    "raised": "PRREVIEW-SymbolicMethodAndCombinatorialClasses~9"
+   }
+  ]
+ }
+}
