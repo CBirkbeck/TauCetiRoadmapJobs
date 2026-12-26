@@ -43,7 +43,8 @@ The headline theorems, each not statable at the pins for the reason above:
 
 * **The veto** (README 6.21): if the sampling property holds for every scale, signature, length
   category, clock and object, then for every hyperreal `L` with `0 < L`, `1 ≺_(Ej_4) L` and
-  `log L ≺ n`, some internal stock fitting the environment `env(L)` has the property that for
+  `log L ≺ n`, where `n = 2^bit` is the infinite power of two of README 6.20, some internal stock
+  fitting the environment `env(L)` has the property that for
   every scale `G ≥ EjS_2`, every length category at `G`, every object `V` with `dim V = 1` and
   `ker(id + id) = ⊥` and every action of the stock on `V` whose gates at the tables ready at
   tolerance `1/L` are injective, the port of the clock of `G` fails on `V`; with the sampling
