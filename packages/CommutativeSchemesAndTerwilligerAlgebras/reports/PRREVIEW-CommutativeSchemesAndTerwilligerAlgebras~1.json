@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CommutativeSchemesAndTerwilligerAlgebras~1",
+  "head": "5cfec45efbeaeedd245547dfbc332cd5c622e116",
+  "pr": 8494,
+  "folder": "CommutativeSchemesAndTerwilligerAlgebras",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full folder review: 32 numbered sections, 57 signature checks, 25 one-tactic probes, exact finite adversarial computations and 17 supplier-section citations. All worker checks and independent elaboration, dependency and section checks passed. The 15 BBIT sample locators could not be certified because its text was unavailable; public contents and two supplementary arXiv texts were read. Findings: diameter-zero Hamming identities and source-derived Layer 2 arrangement.",
+  "text": "dd6158887aa273e3",
+  "supplier_gaps": "add"
+ }
+}
