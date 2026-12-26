@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystals~18",
+  "head": "4032e91ff88bfe417e14f84ee6c51375d7483f9a",
+  "pr": 9029,
+  "folder": "VectorBundlesAndIsocrystals",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 3 changed lines since 333c0ed. Recomputed the corrected ring of the relative annulus (bounded-coefficient description, density, independence of R+ and the pseudo-uniformizer) and the new Check (endpoint norms, distance at least 1 from bounded expansions, negative controls); read Kedlaya-Liu Definition 5.1.1; resolved the 6 supplier citations of the changed section on main and read the consumers in RelativeFarguesFontaine and RelativeFarguesFontainePartII; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; fingerprint record strengthened is the right kind. One small correction: the Check needs the norm on R multiplicative at the pseudo-uniformizer.",
+  "text": "362fe90b3b6f79d9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4032e91ff88bfe417e14f84ee6c51375d7483f9a",
+   "head": "615af3c6c274f8e3b7d6be241a321a8aef97c45e",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "VectorBundlesAndIsocrystals"
+   ],
+   "corrections": true
+  }
+ }
+}
