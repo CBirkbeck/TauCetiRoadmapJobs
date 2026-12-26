@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvexAnalysisAndDuality~12",
+  "head": "4c3750b641608fa4a8e8cc5ccf03552321e42df2",
+  "pr": 8975,
+  "folder": "ConvexAnalysisAndDuality",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 75 changed lines since eb438f8. Checked: the added section 1.5 (both statements, both routes against the pinned Mathlib separation theorems, the Gordan bullet, five Checks, all computed), the two Lean signatures against the prose, the added downstream-consumer line against SimultaneousFeasibilityOfPrices 4.16 and 4.17(d)(i), duplication in the pinned libraries and in roadmaps on main and open, the earlier review's remarks. Automatic checks: all passed; dependency check 0 problems, section check 0 findings, no supplier gap; elaboration 0 errors, 50 sorry warnings; one-tactic probe closes neither new theorem. No target of the seeded sample lies in changed text.",
+  "text": "c7bcee923e898583",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4c3750b641608fa4a8e8cc5ccf03552321e42df2",
+   "head": "2c1a1af3b5978e801933dbb02e93bdf0e1ff278d",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ConvexAnalysisAndDuality"
+   ],
+   "corrections": true,
+   "onto": "a3ca37f21c7aeae7b13e5b28d2578cb37dfb9cf3"
+  }
+ }
+}
