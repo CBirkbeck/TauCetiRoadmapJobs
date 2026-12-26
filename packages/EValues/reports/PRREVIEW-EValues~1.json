@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-EValues~1",
+  "head": "8d744520377448f1119134f095f43aea8f5a6c46",
+  "pr": 9237,
+  "folder": "EValues",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only. Read README.md and Suggested.lean in full; read Larsson-Ramdas-Ruf (arXiv:2402.18810v4) for its sections, Lemmas 2.9-2.10 and section 6; verified its venue from the DOI record; read the header and docstring of Statlib/EValues/Divergence.lean at the cited commit; two web searches for divergences between sets of measures built from e-variables found no refereed source. Personal-mathematics test fails for the Layer 5 headline; no maintainers' decision covers it. No other step of the review was done.",
+  "text": "09ddad9b3d1d2fc7",
+  "supplier_gaps": "add"
+ }
+}
