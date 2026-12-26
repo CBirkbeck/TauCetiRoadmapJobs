@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KacMoodyPartII~27",
+  "head": "5145ba6ec77ddf4c8868e299dc7a36eb0b5681b4",
+  "pr": 8000,
+  "folder": "KacMoodyPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since b9dd876. Checked: the previous review's R01 and C01 (both repaired); every changed statement of 1.1 and 1.5 recomputed in characteristic 0 and 2 (non-example, classification with only the trivial sign in characteristic two, automatic diagonalizability of K_y on the integer span of the d_i h_i outside characteristic two, the unipotent counterexample, uniqueness of weight and sign, the adjoint A1 Check); Kashiwara 1993 section 1.3 and (4.1.2) read; QuantumEnvelopingAlgebras 1.1 and 2.3 and the consumer QuantumGroupsAtRootsOfUnity resolved on main; fingerprint record (1.1 and 1.5 editorial, correct); title and description against the head; dependency check 0 problems, section check 0 findings, supplier gaps none, all automatic checks passed; Suggested.lean elaborates with 14 sorry warnings only. One small correction on untouched text (unsigned supplier ids on the Needs lines of 1.1 and 1.5). Banff could not be reread this round (no usable text layer); its locators are untouched by the change.",
+  "text": "3329828b78ba6695",
+  "supplier_gaps": "add"
+ }
+}
