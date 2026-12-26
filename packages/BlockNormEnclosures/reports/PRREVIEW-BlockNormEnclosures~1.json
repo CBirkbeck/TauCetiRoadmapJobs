@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-BlockNormEnclosures~1",
+  "head": "50e5297c765613dc2d9c2cfa9d394df1012e0958",
+  "pr": 8072,
+  "folder": "BlockNormEnclosures",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0. Checked field, sole source access and publication evidence, author/owner identity, research fit, pinned Mathlib starting point, and maintainer decision 1. Source fetch returned HTTP 404. Seeded locator sample, adversarial pass, automatic-check assessment, and elaboration were not performed because scope failed.",
+  "text": "9b36d2828f8f68d6",
+  "supplier_gaps": "add"
+ }
+}
