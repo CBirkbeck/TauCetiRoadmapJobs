@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Resultants~2",
+  "head": "231998be4bb38c82a4f9f7bb8ad49c9564fa236f",
+  "pr": 8345,
+  "folder": "Resultants",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings R01-R03 repaired. Scope check passed (mainstream mathematics). Seeded sample of 15 targets plus the four headlines and the Lean statements computed at degenerate cases (adversarial table, 27 rows). 17 source locators read in 6 open sources (Crainic, Jiang, Buse, Groh-Zach, Hartshorne, Stacks); Weyman, GKZ, Knudsen-Mumford, Jouanolou, Deligne, Demazure, Bruns-Vetter, Mukai not readable. Every library name on a Needs line or in the contracts searched at the pinned Tau Ceti and Mathlib: 3 absent (R01). 17 supplier citations and 14 boundary sections resolved on main; MultivariateResultantsAndDiscriminants and HomogeneousBorelWeilBott read at their open heads (R02: one statement of section 0.1 owned twice). Suggested.lean elaborates with sorry as the only warning, no set_option; one-tactic probe closes none of the 19 sorried statements. Dependency check 0 problems, section check 0 findings; targeted build and supplier-gap check did not fail. Two scanner results set aside as false positives (TeX syntax inside fenced blocks; four Tau Ceti names read as the roadmap's own).",
+  "text": "8ef1176d0c0a7818",
+  "supplier_gaps": "add"
+ }
+}
