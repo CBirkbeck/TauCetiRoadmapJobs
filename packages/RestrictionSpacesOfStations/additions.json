@@ -1,0 +1,25 @@
+{
+  "additions": [
+    {
+      "slug": "torsion-lengths-type-bm",
+      "supplier": "ClassicalArithmeticCompletion",
+      "layer": "Layer 3: polynomial and matrix arithmetic",
+      "id": "3.68",
+      "title": "Torsion lengths and modules of type (B^m) over a principal ideal domain"
+    },
+    {
+      "slug": "row-sum-size-over-number-field",
+      "supplier": "RestrictionSpacesOfStations",
+      "layer": "Layer 1: numbers, fields and parameters",
+      "id": "1.20",
+      "title": "The row-sum size of a matrix over a number field"
+    },
+    {
+      "slug": "coordinates-against-conjugates",
+      "supplier": "RestrictionSpacesOfStations",
+      "layer": "Layer 1: numbers, fields and parameters",
+      "id": "1.21",
+      "title": "Coordinates in a basis against conjugates; the regular representation"
+    }
+  ]
+}
