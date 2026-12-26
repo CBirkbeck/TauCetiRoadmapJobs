@@ -29,7 +29,7 @@ Layer 1 defines the arithmetic data of a run and what is built over them: views,
   | §29, its theorem | 5.36 | the stock theorem |
   | — | 1.2(c) | the count of retained places for every number field |
 
-- **The family's suppliers.** Every supplier is cited by the ids of its own sections, whose minor id is the number by which the family cites the section and whose major id is the layer holding it. InterpolationAtRetainedPlaces (Part I) numbers its sections 1.1–1.4, 2.5–2.11, 3.12–3.14, 4.15, 5.16–5.19 and 6.20–6.21, so that the family's §13(a) of Part I is InterpolationAtRetainedPlaces §3.13(a). The other suppliers translate as follows.
+- **The family's suppliers.** Every supplier is cited by the ids of its own sections, whose minor id is the number by which the family cites the section and whose major id is the layer holding it. InterpolationAtRetainedPlaces (Part I) numbers its sections 1.1–1.4, 2.5–2.11, 3.12–3.14, 4.15, 5.16–5.19 and 6.20–6.21, with one further section 5.22 outside the family's numbering, so that the family's §13(a) of Part I is InterpolationAtRetainedPlaces §3.13(a). The other suppliers translate as follows.
 
   | Cited in the family as | Section of the supplier | Subject |
   | --- | --- | --- |
@@ -60,7 +60,7 @@ Layer 1 defines the arithmetic data of a run and what is built over them: views,
   - *logUnit rounds down.* logUnit(10) = ⌊10/log 2⌋ = ⌊14.427…⌋ = 14, and 14·log 2 ≈ 9.704 lies in [10 − 1, 10], as 2.11 states.
   - *Boxes use the floor.* box_ε(x) = ⌊x/ε⌋: at ε = 1/2, box(−0.4) = −1 and box(0.4) = 0; truncation toward 0 would give both 0 although 0.4 − (−0.4) = 0.8 > ε (3.19).
   - *tix is never 0.* tix = (n + 1)^(−2) is 1 at n = 0 and 1/4 at n = 1.
-- **Formal statements.** The roadmap's Lean file is to state, against the pinned Mathlib alone and under names that the formal library does not use, the statements of this roadmap that need no carrier of another roadmap: the count of retained places 1.2(c); letters, forms and common denominators 3.16(a), with act the matrix action on O_K^L; the minimax selection of 3.18 as a lemma over a finite nonempty U with reals e_u, h_u and a predicate standing for Print(·, tix); the finiteness 3.19(a), with the clearing condition of RestrictionSpacesOfStations §1.2 written out as a simple definition; the box lemma of 3.19(b); and blurring, 4.22(c). Every other statement needs internal types and scales, frames, theaters, desks or station parameters, carriers of other roadmaps and not of the pinned libraries, and is stated in this README only.
+- **Formal statements.** The roadmap's Lean file is to state, against the pinned Mathlib alone and under names that the formal library does not use, the headline statements of this roadmap that need no carrier of another roadmap: the count of retained places 1.2(c), and the finiteness 3.19(a), with the clearing condition of RestrictionSpacesOfStations §1.2 written out as a simple definition. Its module docstring names the other headlines as not statable at the pins, with the carriers they lack: the premises 2.13 (internal types and scales, dials, stocks, theaters, hosts and the veto); Retail and the item of least regret 3.18, with the Retail of program(z, b) in 3.19(b) and the choreography 3.19(c) (flyers of a scenery, SKUs with their stripes, items and Print, SimultaneousArithmeticRealization §3.12); and the four supplies 4.27 (setups, desks, tags and SKUs). These carriers belong to other roadmaps and not to the pinned libraries. The forms and common denominators of 3.16(a), the box lemma of 3.19(b), blurring 4.22(c) and every other statement are stated in this README only.
 - **Universes.** Number fields, lanes, labels and index sets lie in the lowest universe; internal types are those of the lowest internal universe, as in the library.
 
 ## Layer 1: stage data, sceneries, productions and playhouses
@@ -327,7 +327,7 @@ Locators: OAI26lib AM/Premises.lean (Scenery.Privileges, Premises, premises).
 
 ### 2.14 Booking
 
-For a scenery, a *page* is a positive cell U of the momentum space of wf (1.5; PressureLawsAndTaggedPackets §1.1) together with k ∈ ℕ, labelled (wf, U, k). These pages form a type of level 5 (GlobalAndLocalRegisters §1.1), injecting into the real-valued maps on a countable set; the spines of the ink (GlobalAndLocalRegisters §1.2(b), (d)) take at every place the pages as keys (level 6), this labelling, and A_inf (GlobalAndLocalRegisters §1.1(c); PressureLawsAndTaggedPackets §1.4) as value group.
+For a scenery, a *page* is a positive cell U of the momentum space of wf (1.5; PressureLawsAndTaggedPackets §1.1) together with k ∈ ℕ, labelled (wf, U, k). The momentum space has level 5 (GlobalAndLocalRegisters §1.1), injecting into the real-valued maps on a countable set; the pages therefore have level 6, a page being a subset of the momentum space with a natural number (GlobalAndLocalRegisters §1.1(b)); the spines of the ink (GlobalAndLocalRegisters §1.2(b), (d)) take at every place the pages as keys, this labelling, and A_inf (GlobalAndLocalRegisters §1.1(c); PressureLawsAndTaggedPackets §1.4) as value group.
 
 **Theorem.** Assume WAPI. Audience (SimultaneousArithmeticRealization §3.15(e)) and a house of the theater of a program p give an inked production with program p.
 
@@ -744,7 +744,7 @@ card(s, x, y, A) = ★(the flyer with x at the pad 0 and 0 at the other pads, ou
 - Size(x), Size(y) and Handy(A) give ★(room(d, tab) for some d) for card(s, x, y, A); with Spot(s) they also give Fit.
 - Under OffBook and PrismAPI: Size(x) gives Stock(x, 0) for cube(x), so ★U is nonempty (take x = 0); Spot(s), Size(x), Size(y) and Handy(A) give Stock(x + y − μ, fare(tab)) for card(s, x, y, A).
 - The widths, the cheap families, and the live and plus slots of raw(v) (RestrictionSpacesOfStationsPartII §§1.1, 1.2 and 5.19) are Size, Handy and Spot respectively.
-- A client c (RestrictionSpacesOfStationsPartIII §2.9(b)) and a cart filled at c give Fit, and a cart that is clear or has c.s dyadic and ★room(1, c.y); for p in the prime menu, a coupon (5.32) gives ★cash; cash(cart) = cashBound(c); and with NilSale (5.32), Stock(earn, cashBound(c)).
+- A client c (RestrictionSpacesOfStationsPartIII §2.9(b)) and a cart filled at c give Fit, and a cart that is clear or has c.s dyadic and ★room(1, c.y); for p in the prime menu, a coupon (5.32) gives ★cash; cash(cart) = cashBound(c); and, under OffBook and PrismAPI, with NilSale (5.32), Stock(earn, cashBound(c)).
 
 Route (T2). commonPrice < 2·master·n gives the denominator (RestrictionSpacesOfStations §1.2(c)); a bought family is 0, or booked with c.x + htB ≤ c.y and blurred by p^m for m ≤ booking (RestrictionSpacesOfStationsPartIII §2.9(b)); then 5.31.
 
@@ -878,7 +878,7 @@ This roadmap does not treat Delivered, the premiere, the sections of a run, the 
 
 ### From TauCetiRoadmap.RestrictionSpacesOfStations
 
-§1.1 (rowHt and logHouse, with logHouse(x) ≤ r exactly when every |σ(x)| ≤ e^r), §1.2 (clearing prices; (c) commonPrice(A) < r gives one nonzero algebraic integer clearing every A_j at r), §1.4 (kits), §1.5 (station fields with dg, rd, kitCost, Ram, num(p); dg ≥ 1), §1.6 (stamps and slots; (b) n·s.t ≤ m(n) < n·s.t + 1, μ/b ≤ ν ≤ μ/a, s.t·ν/2 ≤ self ≤ 2s.t²/a), §1.7 (settings (c), fit and station parameters (d), area).
+§1.1 (rowHt and logHouse, both ≥ 0, with logHouse(x) ≤ r exactly when r ≥ 0 and every |σ(x)| ≤ e^r), §1.2 (clearing prices; (c) commonPrice(A) < r gives one nonzero algebraic integer clearing every A_j at r), §1.4 (kits), §1.5 (station fields with dg, rd, kitCost, Ram, num(p); dg ≥ 1), §1.6 (stamps and slots; (b) n·s.t ≤ m(n) < n·s.t + 1, μ/b ≤ ν ≤ μ/a, s.t·ν/2 ≤ self ≤ 2s.t²/a), §1.7 (settings (c), fit and station parameters (d), area).
 
 ### From TauCetiRoadmap.RestrictionSpacesOfStationsPartII
 

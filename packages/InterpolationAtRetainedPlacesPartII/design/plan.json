@@ -478,7 +478,7 @@
      "id": "2.14",
      "kind": "theorem",
      "name": "booking_inked",
-     "statement": "Pages (positive cells of the momentum space of wf with k ∈ ℕ), level 5; spines of the ink. Under WAPI, Audience and a house of the theater of a program p give an inked production with program p (T1 given cited).",
+     "statement": "Pages (positive cells of the momentum space of wf with k ∈ ℕ); the momentum space has level 5, so the pages have level 6; spines of the ink. Under WAPI, Audience and a house of the theater of a program p give an inked production with program p (T1 given cited).",
      "hypotheses": [
       "WAPI",
       "Audience",
@@ -1154,7 +1154,7 @@
      "id": "5.33",
      "kind": "theorem",
      "name": "cards_cubes_carts",
-     "statement": "card, cube, tab = 3·master, Spot, Size, Handy, cart. Size, Size, Handy ⇒ ★room(d, tab) and with Spot Fit; under OffBook and PrismAPI cube(x) has Stock(x, 0) (so ★U nonempty), cards Stock(x + y − μ, fare(tab)); widths, cheap families, live and plus slots are Size, Handy, Spot; clients and filled carts give Fit, clear or booked carts, ★cash, cash = cashBound(c), and with NilSale Stock(earn, cashBound(c)) (T2).",
+     "statement": "card, cube, tab = 3·master, Spot, Size, Handy, cart. Size, Size, Handy ⇒ ★room(d, tab) and with Spot Fit; under OffBook and PrismAPI cube(x) has Stock(x, 0) (so ★U nonempty), cards Stock(x + y − μ, fare(tab)); widths, cheap families, live and plus slots are Size, Handy, Spot; clients and filled carts give Fit, clear or booked carts, ★cash, cash = cashBound(c), and under OffBook and PrismAPI with NilSale Stock(earn, cashBound(c)) (T2).",
      "hypotheses": [
       "OffBook",
       "PrismAPI"
