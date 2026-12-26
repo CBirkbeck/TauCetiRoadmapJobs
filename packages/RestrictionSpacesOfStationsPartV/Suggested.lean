@@ -10,15 +10,11 @@ The roadmap is `README.md`; this file is not the roadmap. It states, against the
 Tau Ceti and each with `sorry`, the roadmap's headline theorems that are statable there, with the two
 definitions they need.
 
-Stated here (README Layer 0):
-
-* weighted lengths of finite families of submodules (README 0.22): the weighted length
-  `weightedLength` is additive along a chain whose ends are commensurable
-  (`weightedLength_add`, 0.22(a)), monotone between commensurable families for nonnegative weights
-  (`weightedLength_le_of_commensurable`, 0.22(c)), and turns pull-backs into push-forwards
-  (`weightedLength_comap_eq_map`, 0.22(e)); the weighted debt `weightedDebt` is additive along
-  commensurable families (`weightedDebt_add`, 0.22(f));
-* the telescoping estimate over a geometric mesh (`telescoping_geometricMesh`, README 0.23).
+Stated here (README Layer 0): weighted lengths of finite families of submodules (README 0.22).
+The weighted length `weightedLength` is additive along a chain whose ends are commensurable
+(`weightedLength_add`, 0.22(a)) and monotone between commensurable families for nonnegative weights
+(`weightedLength_le_of_commensurable`, 0.22(c)); the weighted debt `weightedDebt` is additive along
+commensurable families (`weightedDebt_add`, 0.22(f)).
 
 Not statable at the pins:
 
@@ -80,18 +76,6 @@ theorem weightedLength_le_of_commensurable {C : Type*} [Fintype C] {R : C → Ty
     weightedLength w X Y ≤ weightedLength w W Z := by
   sorry
 
-/-- README 0.22(e): for every real weight and every family `r = (r_c)` of `R_c`-linear maps
-`M_c → N_c`, `vol_w(r^*(Y), X) = vol_w(Y, r_*(X))`, where `r^*(Y)_c = r_c⁻¹(Y_c)` and
-`r_*(X)_c = r_c(X_c)`. -/
-theorem weightedLength_comap_eq_map {C : Type*} [Fintype C] {R : C → Type*} [∀ c, Ring (R c)]
-    {M : C → Type*} [∀ c, AddCommGroup (M c)] [∀ c, Module (R c) (M c)]
-    {N : C → Type*} [∀ c, AddCommGroup (N c)] [∀ c, Module (R c) (N c)]
-    (w : C → ℝ) (r : (c : C) → M c →ₗ[R c] N c)
-    (X : (c : C) → Submodule (R c) (M c)) (Y : (c : C) → Submodule (R c) (N c)) :
-    weightedLength w (fun c => (Y c).comap (r c)) X =
-      weightedLength w Y (fun c => (X c).map (r c)) := by
-  sorry
-
 /-- README 0.22(f): for every real weight, if `X_c, Y_c` and `Y_c, Z_c` are commensurable at every
 `c`, then `debt_w(X, Y) + debt_w(Y, Z) = debt_w(X, Z)`. -/
 theorem weightedDebt_add {C : Type*} [Fintype C] {R : C → Type*} [∀ c, Ring (R c)]
@@ -100,19 +84,6 @@ theorem weightedDebt_add {C : Type*} [Fintype C] {R : C → Type*} [∀ c, Ring 
     (hXY : ∀ c, (X c).toAddSubgroup.Commensurable (Y c).toAddSubgroup)
     (hYZ : ∀ c, (Y c).toAddSubgroup.Commensurable (Z c).toAddSubgroup) :
     weightedDebt w X Y + weightedDebt w Y Z = weightedDebt w X Z := by
-  sorry
-
-/-- README 0.23, telescoping over a geometric mesh: let `δ > 0`, let `pt(z) = exp(z·δ)` for
-`z ∈ ℤ`, and let `0 < α ≤ β`. If `f` is nondecreasing on `(0, ∞)` and `e` bounds every increment
-`f(pt(z + 1)) − f(pt(z))` with `pt(z + 1) ≥ α`, then `f(β) − f(α)` minus the sum of the increments
-over the mesh intervals strictly inside `(α, β)` (the `z` with `α < pt(z)` and `pt(z + 1) < β`, a
-finite set) lies in `[0, 2e]`. -/
-theorem telescoping_geometricMesh (δ : ℝ) (hδ : 0 < δ) (α β : ℝ) (hα : 0 < α) (hαβ : α ≤ β)
-    (f : ℝ → ℝ) (hf : MonotoneOn f (Set.Ioi 0)) (e : ℝ)
-    (he : ∀ z : ℤ, α ≤ Real.exp (((z : ℝ) + 1) * δ) →
-      f (Real.exp (((z : ℝ) + 1) * δ)) - f (Real.exp ((z : ℝ) * δ)) ≤ e) :
-    f β - f α - ∑ᶠ z ∈ {z : ℤ | α < Real.exp ((z : ℝ) * δ) ∧ Real.exp (((z : ℝ) + 1) * δ) < β},
-        (f (Real.exp (((z : ℝ) + 1) * δ)) - f (Real.exp ((z : ℝ) * δ))) ∈ Set.Icc 0 (2 * e) := by
   sorry
 
 end TauCetiRoadmap.RestrictionSpacesOfStationsPartV
