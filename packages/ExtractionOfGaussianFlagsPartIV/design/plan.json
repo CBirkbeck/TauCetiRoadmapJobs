@@ -36,7 +36,8 @@
       "tauceti:TauCeti.ConvexSubgroup.quotientLinearOrder",
       "tauceti:TauCeti.ConvexSubgroup.quotientIsOrderedMonoid",
       "mathlib:Multiplicative",
-      "mathlib:IsModularLattice"
+      "mathlib:IsModularLattice",
+      "mathlib:Antisymmetrization"
      ],
      "api": [
       {
@@ -292,6 +293,7 @@
      "prerequisites": [
       "target:2.2",
       "target:2.3",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
@@ -343,6 +345,7 @@
       "target:2.2",
       "target:2.3",
       "target:2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
       "roadmap:HyperfiniteLengthCategoriesPartVI §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
@@ -369,7 +372,7 @@
      "id": "2.6",
      "kind": "theorem",
      "name": "drag",
-     "statement": "Grids w = (site, on, iota); block, push, move, read, write. (a) read balanced, read(write x) = x, |block S| = |S||on|, block empty = empty, Rect preserved, move/sew/align identities, push focused. (b) For families reading their masks, smallness of energies at focused permutations gives it at pure ones. (c) drag(X)(S,x) = X(block S, write x): legal, reads masks, ex/D/Gamma at blocks, perm and gate transported.",
+     "statement": "Grids w = (site, on, iota); block, push, move, read, write. (a) read balanced, read(write x) = x, |block S| = |S||on|, block empty = empty, Rect preserved, move/sew/align identities, push focused. (b) For families reading their masks and a permutation sigma pure on S, smallness of the energy of sigma in case sigma is focused on S gives smallness of the energy of the same sigma. (c) drag(X)(S,x) = X(block S, write x): legal, reads masks, ex/D/Gamma at blocks, perm and gate transported.",
      "hypotheses": [
       "internal types A,K,B,R,I",
       "w a grid"
@@ -605,6 +608,8 @@
       "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
       "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
       "mathlib:IsModularLattice",
       "mathlib:Prod.instLattice",
@@ -690,6 +695,7 @@
       "target:2.2",
       "target:4.12",
       "target:4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
       "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
      ],
      "api": [],
