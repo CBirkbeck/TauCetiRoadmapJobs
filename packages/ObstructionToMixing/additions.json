@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "environments-and-logarithmic-comparison",
+      "supplier": "ObstructionToMixing",
+      "layer": "Layer 0: Logarithmic comparison and packing by relative rank",
+      "id": "0.28",
+      "title": "Environments and logarithmic comparison"
+    },
+    {
+      "slug": "packing-by-relative-rank",
+      "supplier": "ObstructionToMixing",
+      "layer": "Layer 0: Logarithmic comparison and packing by relative rank",
+      "id": "0.29",
+      "title": "Packing by relative rank"
+    }
+  ]
+}
