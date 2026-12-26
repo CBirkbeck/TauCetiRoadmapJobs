@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~52",
+  "head": "f01f9a376de0edd384624abafee54a7c3eac6188",
+  "pr": 8864,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 29 changed lines since f679ba1: the widened base of 6.16 (G-ring local rings), its new citations of SchemeAndStackFoundations 0.21 and 0.31 and of TauCeti.Henselization.completionEquiv (opened at the pin), the Layer 6 Dependencies sentence, the contract paragraph and the consumer entry; 8 supplier citations resolved; 22 editorial fingerprint entries read; title and description checked against the head (one count off); no seeded-sample target in the changed passages; automatic checks all passed, dependency and section checks rerun with 0 problems, Suggested.lean elaborates with sorry the only warning.",
+  "text": "55d8dbb5a9a92d16",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f01f9a376de0edd384624abafee54a7c3eac6188",
+   "head": "f01f9a376de0edd384624abafee54a7c3eac6188",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "10e4b754b6a8477d",
+   "to": "55d8dbb5a9a92d16"
+  }
+ }
+}
