@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FluidMechanicsAndKineticTheoryDictionary~3",
+  "head": "36458f857285601c4f1641f9e6364db72fdf1f03",
+  "pr": 8428,
+  "folder": "FluidMechanicsAndKineticTheoryDictionary",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 34 changed lines since af8355a: the four small corrections of the previous round verified repaired (hard-sphere Check of 6.1 recomputed, 1.837430 in both representations; BGSS23 (1.2.2), (1.3.4), (6.1.3) read at printed pp. 4, 6, 58; fourteen arXiv versions compared with the texts read); format note N01 carried; title and description checked against the head and the diff against the base, nothing contradicted; dependency check 0 problems, section check 0 findings, no supplier gap, Suggested.lean elaborates with four sorry warnings only; the outside-folder flag on IncompressibleFluids 4.2 set aside as a false positive; none of the fifteen sampled targets lies in a changed passage.",
+  "text": "035f571ae9d79cfa",
+  "supplier_gaps": "add"
+ }
+}
