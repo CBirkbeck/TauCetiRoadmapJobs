@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "OppositeLengthCategories"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/Cat: Back/Defs.lean (Mirror, Mirror.Laws, MirrorExists, BackKit, BackKit.Laws, BackKit.pick, backKit, BackAPI, Back); Builder/Opposite.lean (Opposite.seed, Opposite.weakPB, Opposite.cos, Opposite.arr_surj, Opposite.arr_inj, Opposite.flip_bij, Opposite.exists_simulation); Builder/Mirror.lean (Builder.mirrorExists); Builder/Simulation.lean (Seed.WeakPB.exists_simulation); Back/Mirror.lean; Back/API.lean (Arr.perp_im, dist_perp, lipschitz_perp, dist_orth, lipschitz_orth, Apart.back, back_map_le_iff); Back/Wt.lean; Back/Kit.lean (Mirror.kit, Mirror.kit_laws, BackAPI.proved); lean/OAI/NumberTheory/BSD/RADCOM/Join/Part21.lean (Join.Sheet.MirrorExists, Join.Sheet.BackAPI, Join.Mix.PacketAPI)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/Back/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/Back/Defs.lean"
+fetched_at = "2026-12-26T23:10:55Z"
+sha256 = "0eccded544695d5fc3f62f84d7d31015224af25996d29d1bf26a6e24b977be23"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection (AbelianCategoriesWithLength and its parts, TensorAbelianEnvelopes). Keyed by Cat/Back/Defs.lean; Cat/Builder/Opposite.lean, Cat/Builder/Mirror.lean, Cat/Builder/Simulation.lean, Cat/Back/Mirror.lean, Cat/Back/API.lean, Cat/Back/Kit.lean, Cat/Back/Wt.lean and Join/Part21.lean were read at the same commit through the same service, and the filed line ranges of all of them match that commit. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Section 5.7, Proposition 5.50 (Opposite convention) and its proof (pp. 521-523), with equation (5.19) (p. 522); Proposition 6.14 (Reversal), p. 550, which restates it"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T23:13:33Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; the same file (same sha256) and key as OAI26RHE in the AbelianCategoriesWithLength package. Printed page numbers equal the page positions (checked from the running heads at pp. 521, 522, 550). Compared only (section 1); no statement rests on it."
+cited_for = ["1"]
