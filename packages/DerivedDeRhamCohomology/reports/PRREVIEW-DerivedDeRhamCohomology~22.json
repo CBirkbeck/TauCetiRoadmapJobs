@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~22",
+  "head": "0051fba6a2f94c9e30c34ec38be88ac4eaa92579",
+  "pr": 9165,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 26 changed lines since 8afd7be. The one added section, §0.27 (p-rank in finite and algebraic extensions), was read whole: statement, route, Needs line and Check, with computed instances. The 9 library names it uses were opened at the pins. The §0.27 additions of #7897, #9170, #9143 and #9181 were read at their heads. Finding R01 (P2): §0.27 restates clause (f) of *p-bases of rings*, which ResolutionInPositiveCharacteristicPartII adds to the same layer and which merges first; ResolutionInPositiveCharacteristicPartVII already cites clause (f). Corrections: C01, the description is ahead of this head; C02, five open PRs add a §0.27; C03, untouched text: §0.23 and two Suggested.lean theorems are proved in Tau Ceti at the pin. Dependency check 0 problems; section check 0 findings; no supplier gap. Suggested.lean, unchanged by the PR, elaborates with sorry the only warning; a Lean probe states §0.27. The seeded sample lies outside the changed passage and was not rechecked. One check on undeclared names was set aside as a false positive (a pinned Tau Ceti name). Filed text: none.",
+  "text": "5f4ef7b4415367a6",
+  "supplier_gaps": "add"
+ }
+}
