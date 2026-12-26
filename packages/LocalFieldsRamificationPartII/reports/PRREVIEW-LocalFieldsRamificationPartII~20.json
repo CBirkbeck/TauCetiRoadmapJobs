@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalFieldsRamificationPartII~20",
+  "head": "9d9565749b866fa93544141ac76b89269ac56222",
+  "pr": 9170,
+  "folder": "LocalFieldsRamificationPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 109 changed lines since f4e66f8. Checked the supplier addition 5.7 (clauses (a)-(e), route, four Checks), the four added list entries and the new declaration valueGroup_eq_sup_zpowers_of_gauss against sections 5.1 and 5.3, ClassicalAdicEtaleCohomology 5.3, ResolutionInPositiveCharacteristicPartIII, kkv16 (definition (8), Corollary 2.2, Lemma 2.1) and ten pinned Mathlib and Tau Ceti declarations. The earlier finding R01 is repaired; the seeded sample lies outside the change. Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only, one-tactic probe does not close the new target. Four small corrections (Layer 5 Dependencies, kkv16 reference locators, two other adders of 5.7, inherited gaps in untouched text), none blocking.",
+  "text": "e1ebb7c59a5e5060",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9d9565749b866fa93544141ac76b89269ac56222",
+   "head": "3420867d9f88e1484c614fcfd725099785ba9d5e",
+   "findings": 3,
+   "lines": 7,
+   "folders": [
+    "LocalFieldsRamificationPartII"
+   ],
+   "corrections": true,
+   "onto": "b3595c410ebd6784f51f3ddd518c7860cb47621a"
+  }
+ }
+}
