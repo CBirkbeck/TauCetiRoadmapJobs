@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrincipalDiagonalHopfLiftings~6",
+  "head": "d71c4d61a9b7f8749ddcc6a720ab9e2720ae2c18",
+  "pr": 6833,
+  "folder": "PrincipalDiagonalHopfLiftings",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01 (non-colinear simultaneous scalar shift) and N01 repaired; the A2 fifth-root Check recomputed by hand against AAG (1.7) and Theorem 3.1 of Lifting via cocycle deformation. All 15 sampled targets and the remaining three sections checked against the texts of AGI, AAG, Distinguished pre-Nichols algebras, Lifting via cocycle deformation and On Nichols algebras of diagonal type; all 44 inventory rows match. 21 supplier citations resolved on main or at the open heads. Automatic checks all passed; dependency check (0 problems) and section check (0 findings) run again; all four Lean files elaborate without error or warning (one ring_nf suggestion). Bergman and Schauenburg originals not read. Scope: mainstream, venues verified in DOI registry records.",
+  "text": "0678c36cdd5737e5",
+  "supplier_gaps": "add"
+ }
+}
