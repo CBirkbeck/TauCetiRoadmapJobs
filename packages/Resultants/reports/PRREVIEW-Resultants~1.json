@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Resultants~1",
+  "head": "fa208ebcd8714e629c23ade5a058fad437c1b154",
+  "pr": 8345,
+  "folder": "Resultants",
+  "date": "2026-12-26",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (mainstream; no source by the pull request's author). Seeded sample of 15 targets: source locators read for [Cr], [Ji], [Bu], [GZ], [St] 00N0 and 062D, [Ha]; [W], [GKZ], [KM], [J], [BV], [Del], [D], [M] could not be read legally and are listed as not verifiable. Adversarial table of 27 rows with computed values; 17 supplier citations resolved on main; library names checked at the pinned Tau Ceti (f98bd9c) and Mathlib, 5 absent. Dependency check 0 problems, section check 0 findings, targeted build passes with the set_option in place; a scratch copy without it fails at two places. One-tactic probe: none of the 19 sorried statements closes. Overlap read against MultivariateResultantsAndDiscriminants (open), HomogeneousBorelWeilBott (open) and three roadmaps on main. One automatic check (TeX syntax) set aside as a false positive. No filed text.",
+  "text": "fcd3c85dddf6634a",
+  "supplier_gaps": "add"
+ }
+}
