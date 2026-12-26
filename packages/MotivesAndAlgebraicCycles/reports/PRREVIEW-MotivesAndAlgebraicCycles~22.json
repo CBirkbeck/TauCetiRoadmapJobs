@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivesAndAlgebraicCycles~22",
+  "head": "7eb372a633d6e33a6e278fa0b509cf0ff32ff17c",
+  "pr": 8864,
+  "folder": "MotivesAndAlgebraicCycles",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 28 changed lines since 9b8bfb4. Checked the added supplier section 7.28: every step of its route and its three Checks recomputed; its three supplier citations (SchemeAndStackFoundations 2.11 and 2.15, EtaleCohomologyFoundations F.3) opened on main; the pinned Tau Ceti theorem on H^2 of Zhat opened; the consumer DivisorClassesOnSurfacesOverFiniteFieldsPartIII 5.1 and the nearest open statements compared; placement and numbering; no list line added. Seeded sample: none of the 15 targets lies in changed or affected text. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning. Same head as the previous review: its two small corrections and two format notes stand.",
+  "text": "81510531bc04fb6a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7eb372a633d6e33a6e278fa0b509cf0ff32ff17c",
+   "head": "f13a632a8bb5f7f3a4ff93760942262e91ae9246",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "MotivesAndAlgebraicCycles"
+   ],
+   "corrections": true,
+   "onto": "f679ba13244fd30b702eef4b0f931b772bca3a0c"
+  }
+ }
+}
