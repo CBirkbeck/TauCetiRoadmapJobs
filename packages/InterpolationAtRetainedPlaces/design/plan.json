@@ -254,7 +254,7 @@
      "statement": "(a) under the flow laws ent_c(f) <= sum_i ent_c(f(.)(i)), the deck form, and a column with ent x/#I <= ent column_i; (b) Sink(x, M, u) and its consequences ent(m q) <= u, ent x/#I <= u and Quote_m(q, b/#I, 2(u - ent x/#I)); (c) Envelope(r, R, M, u), loads with floor, price and deck; (d) under Grading and Envelope a load has Sink, and its shard is accepted, sprig of a column, with floor <= ent, ent(n shard) <= u and the quote.",
      "hypotheses": [
       "flow laws (a), (b); Grading (d)",
-      "I finite",
+      "I any set; I finite for (a) and for the total and quote bounds of (b); I finite nonempty for loads",
       "M a natural number"
      ],
      "locator": {
@@ -314,6 +314,8 @@
      },
      "prerequisites": [
       "mathlib:Nat.ceil",
+      "mathlib:Nat.le_ceil",
+      "mathlib:Nat.ceil_lt_add_one",
       "mathlib:Real.exp",
       "mathlib:Real.log",
       "mathlib:Int.eq_zero_of_dvd_of_natAbs_lt_natAbs"
@@ -347,9 +349,10 @@
      "id": "2.8",
      "kind": "theorem",
      "name": "cube",
-     "statement": "Small(f, w, d): |f(a)_i| <= w on the support. (a) monotone, map, 0, sums with e^(max+1), multiples, and ent d <= #I (w + 2) for f injective, w >= 0; (b) Box, embed, and for a good flow the cube packet with budget 0, entropy #I log side(w) >= #I w, support the boxed set and Small(e, e^w).",
+     "statement": "Small(f, w, d): |f(a)_i| <= w on the support. (a) monotone, map, 0, sums with e^(max+1), multiples, and ent d <= #I (w + 2) for I finite, f injective, w >= 0; (b) for I finite: Box, embed, and for a good flow the cube packet with budget 0, entropy #I log side(w) >= #I w, support the boxed set and Small(e, e^w).",
      "hypotheses": [
-      "A abelian group, I finite, f a homomorphism",
+      "A, B abelian groups, I any set, f : A -> Z^I a homomorphism",
+      "I finite for the entropy clause of (a) and for (b)",
       "F good for (b)"
      ],
      "locator": {
@@ -366,7 +369,7 @@
       {
        "name": "ent_le",
        "role": "entropy of small decks",
-       "statement": "Small(f, e^w, d), f injective, w >= 0 give ent d <= #I (w + 2)"
+       "statement": "I finite, Small(f, e^w, d), f injective, w >= 0 give ent d <= #I (w + 2)"
       }
      ],
      "tests": [
@@ -379,6 +382,11 @@
        "name": "cube over Z",
        "kind": "computation",
        "statement": "support {0, 1, 2}, entropy log 3 >= 1"
+      },
+      {
+       "name": "infinite coordinates",
+       "kind": "computation",
+       "statement": "I = N, A = Z, f(a)(i) = a: point(1) is Small(f, 1), point(1) + point(1) = point(2) is Small(f, 2)"
       }
      ]
     },
@@ -1018,7 +1026,7 @@
       {
        "name": "mass 0",
        "kind": "non-example",
-       "statement": "a colour of mass 0 gives infinitely many codes"
+       "statement": "a colour of mass 0 gives infinitely many codes of volume 0, so of volume <= x for every x >= 0"
       },
       {
        "name": "dyadic(0)",

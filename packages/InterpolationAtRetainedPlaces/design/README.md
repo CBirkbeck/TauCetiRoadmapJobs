@@ -7,7 +7,7 @@ Its objects live over a number field K of degree D = [K : ℚ], a finite set L o
 Its headline theorems:
 - *The entropy ceiling.* Let K be Galois, P a setup over K with Harvest, k a kit of K with surcharge o, s_i (i ∈ I) stamps with pairwise ordered bands and thicknesses t_i ≤ b, n ∈ ℕ and w ≥ 0. If f : α → O_K^L is a map on a desk x whose kit coordinates are at most e^w in absolute value and every lane of f is tagged by every hue of every s_i, then H_x(f) ≤ C·(max(0, w − n·Σ_i t_iℓ_i) + o + 100·log(4 + o + w + 2·#I·(nb + 1))), ℓ_i the logarithmic length of the band of s_i.
 - *The spin.* If P has Grading and the packet estimates Packets(P, c), K is Galois, L is nonempty, the order m of a stamp s at n is positive, w ≥ 10 and g ≥ 1, then for all reals u, v some desk carries injective blocks of rod pairs bounded by e^u and e^v and of pads tagged by the hues of s, with entropy per block at least C·(u + v + D·w − m·ℓ_s − D·m·e^(−g)) and height per block at most C times the duty of the packet estimates.
-- *The discount.* Let K be Galois, A an atlas of meshes and prisms at (K, p, n, b) with b ≥ 0, P a setup over K with the pressure laws, s a stamp with s.b ≤ b, M an integral family of L × L matrices indexed by Gal(K/ℚ), realised at every chip by a family r of linear maps, and X a land containing the canonical berth of s and its preimage under r, and containing p^m and U^dusk times the separated berth. Then at every embedding v of K into ℂ_p, reading m base-p digits of the kit coordinates of a masked signal at depth 2bn costs at most 2bn·m·log p·D²·#L minus fee(v) − lint, where fee(v) is the length of X over the separated berth summed over the cells of the mesh with the weights 1/a_i − 1/b_i, and lint = D²·#L·m·(2bn·log p + 1)·e^(−n).
+- *The discount.* Let K be Galois, A an atlas of meshes and prisms at (K, p, n, b) with b ≥ 0, P a setup over K with the pressure laws, s a stamp with s.b ≤ b, M an integral family of L × L matrices indexed by Gal(K/ℚ), realised at every chip by a family r of linear maps, and X a land containing the canonical berth of s and its preimage under r, and containing p^m and U^dusk times the separated berth. Then at every embedding v of K into ℂ_p, reading m base-p digits of the kit coordinates of a masked signal at depth 2bn costs at most 2bn·m·log p·D²·#L − fee(v) + lint, where fee(v) is the length of X over the separated berth summed over the cells of the mesh with the weights 1/a_i − 1/b_i, and lint = D²·#L·m·(2bn·log p + 1)·e^(−n).
 - *The dial.* For a wise restriction system (X, r) over the slots of a station and a live slot s, the maps dial(s)(x) form a radial view on [s.a, s.b] whose rank at a notch x is the dimension of X at the part of s below x; if dim X(t) = k·res μ_t for every slot t ≤ s, the slice over every cell (x, y) of s has rank k·res μ_s(x, y).
 
 PressureLawsAndTaggedPackets supplies setups, flows, tags, Grading, Harvest and the packet estimates, and its Parts III, IV, V and XI the prisms with the proof of PrismAPI, the calculus of the flow laws and tilings, decks, and the calculus of tags with reveals, merges and copies of batches; RestrictionSpacesOfStations with its Parts II, IV and V supplies kits, stamps, slots, radial views and quotes, coordinates and surcharges, the lattices of a prism, and atlases, lands, berths and notes; SimultaneousArithmeticRealizationPartII supplies the packets of a flow and the entropy preorder on decks; SimultaneousFeasibilityOfPrices and GlobalAndLocalRegisters supply palettes, registers, ores and mills.
@@ -50,7 +50,7 @@ Below, Layer 1 builds marks, shades, dyes, the hue and the dye mask; Layer 2 the
   - *notch*: a notch of a slot (4.15) is a point of its band; the notches of RestrictionSpacesOfStationsPartII §1.6 are other objects.
   - *Homonyms in other roadmaps*: the dyes, hues, marks and paints on fair boats of RestrictionSpacesOfStationsPartVI, the shaded letters and dyes of SimultaneousArithmeticRealizationPartIII, the sinks, loads, dyes, spins and cubes of batches of PressureLawsAndTaggedPacketsPartXII and the condition Cube(w) of PressureLawsAndTaggedPackets §1.10, the envelopes of the ArithmeticTensorProductFormula family, and the rich spaces of HyperfiniteLengthCategoriesPartV are other objects. The packet estimates Packets(P, c) of PressureLawsAndTaggedPackets §2.12 are a condition on a setup; the packets of a flow are desks with injective signals.
 - **Junk values.** ⌊n/0⌋ = 0 (integer division) and log 0 = 0 (Mathlib's `Real.log`); side(x) = 1 for x ≤ 0; ent x/#I is used with I nonempty; a maximum over Gal is over a nonempty set.
-- **Formal statements.** The companion Lean file states, against the pinned Mathlib alone, the integer boxes of 2.7 (side, X, In, (a) and (b)), the granules of 2.11(a), and the finiteness of codes of bounded volume of 6.20(a) for a finite type of colours with positive masses. The common denominators of 1.2(a) and 3.14(a) are applications of Mathlib `IsLocalization.exist_integer_multiples_of_finite` and `exists_integral_multiples`, which 1.2 and 3.14 cite; the Lean file does not restate them. The other headlines (the ceiling 2.9(b), the coat 2.10(c), the spin 3.13(b), the dial 4.15(b)–(c), the value 5.18(b), the discount 5.19, the price 5.22 and 6.21(a)) are about setups, flows, desks, prisms, lattices of a prism, length categories at a scale and palettes, which are in neither the pinned Mathlib nor the pinned Tau Ceti; the module docstring names them as not statable.
+- **Formal statements.** The companion Lean file states, against the pinned Mathlib alone, the counting bounds 2.7(b) with the definition side they use, the granules of 2.11(a), and the finiteness of codes of bounded volume of 6.20(a) for a finite type of colours with positive masses. The common denominators of 1.2(a) and 3.14(a) are applications of Mathlib `IsLocalization.exist_integer_multiples_of_finite` and `exists_integral_multiples`, which 1.2 and 3.14 cite, and the facts 2.7(a) follow from Mathlib `Nat.le_ceil`, `Nat.ceil_lt_add_one` and `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs` with the monotonicity of exp and log, as 2.7 says; the Lean file does not restate them. The other headlines (the ceiling 2.9(b), the coat 2.10(c), the spin 3.13(b), the dial 4.15(b)–(c), the value 5.18(b), the discount 5.19, the price 5.22 and 6.21(a)) are about setups, flows, desks, prisms, lattices of a prism, length categories at a scale and palettes, which are in neither the pinned Mathlib nor the pinned Tau Ceti; the module docstring names them as not statable.
 
 ## Layer 1: marks and the tag dye
 
@@ -212,13 +212,13 @@ Locators: OAI26lib Fr/Packet.lean (Sprig, sprig_merge, clasp, meld, route, slice
 
 ### 2.6 Columns, sinks, envelopes and loads
 
-Let F be a flow, I a finite set, A a type in (a) and an abelian group from the deck clauses on, and column_i : A^I → A the evaluation at i.
+Let F be a flow, I a set (finite where a clause says so), A a type in (a) and an abelian group from the deck clauses on, and column_i : A^I → A the evaluation at i.
 
 **Statement.**
 
-(a) Under the flow laws: ent_c(f) ≤ Σ_i ent_c(f(·)(i)) for every context c and f : Ω_c → A^I; for a deck x over A^I, ent x ≤ Σ_i ent map(x, column_i); and if I is nonempty, some i has ent x/#I ≤ ent map(x, column_i).
+(a) Under the flow laws, for I finite: ent_c(f) ≤ Σ_i ent_c(f(·)(i)) for every context c and f : Ω_c → A^I; for a deck x over A^I, ent x ≤ Σ_i ent map(x, column_i); and if I is nonempty, some i has ent x/#I ≤ ent map(x, column_i).
 
-(b) For a deck x over A^I, M ∈ ℕ and u ∈ ℝ, Sink(x, M, u) means: ent(Σ_(j∈J) map(x, column_(k_j))) ≤ u for every finite set J with #J ≤ M + 1 and every k : J → I, the sums of decks being independent sums. Then q ≤ map(x, column_i) (SimultaneousArithmeticRealizationPartII §1.1(b)) and m ≤ M + 1 give ent(m·q) ≤ u. Under the flow laws, for I nonempty: ent x/#I ≤ u; and if m ≤ M, x has budget b (SimultaneousArithmeticRealizationPartII §1.1(a)), q ≤ map(x, column_i) and ent x/#I ≤ ent q, then Quote_m(q, b/#I, 2(u − ent x/#I)) (RestrictionSpacesOfStations §4.15(a)).
+(b) For a deck x over A^I, M ∈ ℕ and u ∈ ℝ, Sink(x, M, u) means: ent(Σ_(j∈J) map(x, column_(k_j))) ≤ u for every finite set J with #J ≤ M + 1 and every k : J → I, the sums of decks being independent sums. Then q ≤ map(x, column_i) (SimultaneousArithmeticRealizationPartII §1.1(b)) and m ≤ M + 1 give ent(m·q) ≤ u. Under the flow laws, for I finite and nonempty: ent x/#I ≤ u; and if m ≤ M, x has budget b (SimultaneousArithmeticRealizationPartII §1.1(a)), q ≤ map(x, column_i) and ent x/#I ≤ ent q, then Quote_m(q, b/#I, 2(u − ent x/#I)) (RestrictionSpacesOfStations §4.15(a)).
 
 (c) For a mark r with values in A and R ⊆ A, Envelope(r, R, M, u) means: H_x(Σ_(j∈J) f_j) ≤ u for every finite set J with #J ≤ M + 1, every desk x on a type α and all f_j : α → A with r(x, f_j) and values in R. A *load* of (r, R) is a finite nonempty set I of blocks, a desk x on α and f : α → A^I with r(x, f(·)(i)) and f(a)(i) ∈ R for all i and a; its *floor* is H_x(f)/#I, its *price* ht_x/#I and its *deck* mk(single x, 0, f).
 
@@ -253,12 +253,12 @@ For x ∈ ℝ, side(x) = ⌈e^x⌉ ∈ ℕ (Mathlib `Nat.ceil`), X(x) = {0, …,
 (b) Let I be finite, α finite and nonempty, and f : α → ℤ^I injective. If |f(a)_i − f(b)_i| < e^x for all a, b and i, then log #α ≤ #I·log side(x). If x ≥ 0 and |f(a)_i| ≤ e^x for all a and i, then log #α ≤ #I·(x + 2).
 
 Route (T1).
-- (a) The ceiling; e^x + 1 ≤ e^(x+1) since e^x·(e − 1) ≥ 1 for x ≥ 0; the last clause: d divides m − n and |m − n| < d, so m − n = 0 (Mathlib `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs`).
+- (a) The ceiling: e^x ≤ side(x) (Mathlib `Nat.le_ceil`) and side(x) < e^x + 1 (Mathlib `Nat.ceil_lt_add_one`, e^x ≥ 0); e^x + 1 ≤ e^(x+1) since e^x·(e − 1) ≥ 1 for x ≥ 0; the last clause: d divides m − n and |m − n| < d, so m − n = 0 (Mathlib `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs`).
 - (b) a ↦ (f(a)_i mod side(x))_i is injective by the last clause of (a), the differences being below e^x ≤ side(x), so #α ≤ side(x)^#I. For the second bound, |f(a)_i − f(b)_i| ≤ 2e^x < e^(x+1); apply the first at x + 1, with log side(x + 1) ≤ x + 2.
 
 Classification: counting the points of a box through residues, elementary. M2 Definition 8.12 (p. 172) takes as box the integer points of [0, e^u)^d with e^u a positive integer; X(x) has ⌈e^x⌉ points and is that box for d = 1 when e^x is an integer.
 
-*Needs:* Mathlib `Nat.ceil`, `Real.exp`, `Real.log`, `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs`.
+*Needs:* Mathlib `Nat.ceil`, `Nat.le_ceil`, `Nat.ceil_lt_add_one`, `Real.exp`, `Real.log`, `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs`.
 
 Locators: OAI26lib Re/Tin.lean (side, X, In, mod_inj, log_card, log_card_le).
 
@@ -271,13 +271,13 @@ Locators: OAI26lib Re/Tin.lean (side, X, In, mod_inj, log_card, log_card_le).
 
 ### 2.8 Small decks and cubes
 
-Let F be a flow, A an abelian group, I finite and f : A → ℤ^I a homomorphism. For a deck d over A and w ∈ ℝ, Small(f, w, d) means |f(a)_i| ≤ w for every a in the support of d and every i.
+Let F be a flow, A and B abelian groups, I a set (finite where a clause says so) and f : A → ℤ^I a homomorphism. For a deck d over A and w ∈ ℝ, Small(f, w, d) means |f(a)_i| ≤ w for every a in the support of d and every i.
 
 **Statement.**
 
-(a) Small is monotone in w; Small(g ∘ p, w, d) holds exactly when Small(g, w, map(d, p)); Small(f, 0, 0); Small(f, w, d) and Small(f, z, d′) give Small(f, w + z, d + d′), hence Small(f, e^w, d) and Small(f, e^z, d′) give Small(f, e^(max(w, z) + 1), d + d′); Small(f, w, d) gives Small(f, n·w, n·d) for n ∈ ℕ; Small(f, e^w, d) and n ≤ e^x give Small(f, e^(w + x), n·d). Under the flow laws, if f is injective, w ≥ 0 and Small(f, e^w, d), then ent d ≤ #I·(w + 2).
+(a) Small is monotone in w; for homomorphisms p : A → B and g : B → ℤ^I, Small(g ∘ p, w, d) holds exactly when Small(g, w, map(d, p)); Small(f, 0, 0); Small(f, w, d) and Small(f, z, d′) give Small(f, w + z, d + d′), hence Small(f, e^w, d) and Small(f, e^z, d′) give Small(f, e^(max(w, z) + 1), d + d′); Small(f, w, d) gives Small(f, n·w, n·d) for n ∈ ℕ; Small(f, e^w, d) and n ≤ e^x give Small(f, e^(w + x), n·d). Under the flow laws, if I is finite, f is injective, w ≥ 0 and Small(f, e^w, d), then ent d ≤ #I·(w + 2).
 
-(b) Let e : A → ℤ^I be an additive bijection. Box(e, w, a) means In(w, e(a)_i) for every i; embed(b) = e⁻¹(i ↦ b_i), for b : I → X(w), is injective, and the boxed a are its values. If F is good (SimultaneousArithmeticRealizationPartII §1.1(d)), cube(F, e, w) is the packet whose desk is that of a fresh packet on X(w)^I and whose signal is embed composed with the fresh packet's signal; its deck has budget 0, entropy #I·log side(w) ≥ #I·w, support the boxed set, and Small(e, e^w, ·).
+(b) Let I be finite and e : A → ℤ^I an additive bijection. Box(e, w, a) means In(w, e(a)_i) for every i; embed(b) = e⁻¹(i ↦ b_i), for b : I → X(w), is injective, and the boxed a are its values. If F is good (SimultaneousArithmeticRealizationPartII §1.1(d)), cube(F, e, w) is the packet whose desk is that of a fresh packet on X(w)^I and whose signal is embed composed with the fresh packet's signal; its deck has budget 0, entropy #I·log side(w) ≥ #I·w, support the boxed set, and Small(e, e^w, ·).
 
 Route (T1).
 - (a) The supports of map and + (PressureLawsAndTaggedPacketsPartV §1.1(b)–(c)); e^w + e^z ≤ 2e^max(w, z) ≤ e^(max(w, z) + 1); induction on n; n·e^w ≤ e^(x + w). Entropy: ent d ≤ log #support(d) (PressureLawsAndTaggedPacketsPartV §1.2(b)) and 2.7(b) on the support.
@@ -292,6 +292,7 @@ Locators: OAI26lib Re/Capacity.lean (Small and its laws, ent_le, embed, Box, cub
 **Checks.**
 - *The exponent step.* At w = z = 3, e³ + e³ ≈ 40.171 ≤ e⁴ ≈ 54.598; the law without the + 1 fails whenever w = z, since 2e^w > e^w.
 - *A cube over ℤ.* For A = ℤ, I a point, e = id and w = 1, the cube has support X(1) = {0, 1, 2}, entropy log 3 ≈ 1.098612 ≥ 1, and Small(id, e, ·), as 2 < e.
+- *Infinitely many coordinates.* For I = ℕ, A = ℤ and f(a)(i) = a for every i, the point deck at 1 has Small(f, 1, ·), every coordinate giving |1| ≤ 1, and the sum of two such decks, of support {1} + {1} = {2} (PressureLawsAndTaggedPacketsPartV §1.1(c)), has Small(f, 2, ·), as the sum law says; only the entropy clause and (b), which count #I, ask I finite.
 
 ### 2.9 The entropy ceiling of tagged trimmed signals
 
@@ -730,7 +731,7 @@ Locators: OAI26lib ER/Flux/Rich.lean (RichAt, Rich); ER/Flux/Broad.lean (dyadic,
 
 **Checks.**
 - *Codes of a computed grid.* For two colours with masses 1/2 and 1/3, m = 1 + 2 + 3 = 6, and the codes of volume at most 1 are eight: the empty code, two of one slot, four of two slots and the code with three slots of mass 1/3, all with n ≤ x·m = 6.
-- *Positive masses are needed.* A colour of mass 0 gives codes of every length and volume 0, infinitely many of volume at most x.
+- *Positive masses are needed.* A colour of mass 0 gives codes of every length and volume 0, so infinitely many of volume at most x for every x ≥ 0.
 - *The smallest dyadic roll.* dyadic(0) is {0} × {0, 1}, with #Ω = 2 = 2^1, and 2·E f(β) = f(0) + f(1).
 
 ### 6.21 Pools, paints and product ores
@@ -807,7 +808,7 @@ Boundaries:
 - `IsLocalization.exist_integer_multiples_of_finite` (a finite family of fractions has a common denominator in the submonoid) (1.2(a)).
 - `exists_integral_multiples` (for a finite set of a finite extension of the fraction field of a domain A, a nonzero y ∈ A with every y·x integral), `Ideal.absNorm_mem` (the absolute norm of an ideal lies in it) (3.14(a)).
 - `IsGalois.card_aut_eq_finrank` (#Gal(K/ℚ) = [K : ℚ] for K Galois), `NumberField.Embeddings.card` (#Arch K = [K : ℚ]) (2.9, 2.10, 5.19).
-- `Nat.ceil`, `Real.exp`, `Real.log` (with log 0 = 0), `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs` (d | n and |n| < |d| give n = 0), `Real.log_le_sub_one_of_pos` (log x ≤ x − 1) (2.7, 2.11, 5.22).
+- `Nat.ceil`, `Nat.le_ceil` (a ≤ ⌈a⌉), `Nat.ceil_lt_add_one` (⌈a⌉ < a + 1 for a ≥ 0), `Real.exp`, `Real.log` (with log 0 = 0), `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs` (d | n and |n| < |d| give n = 0), `Real.log_le_sub_one_of_pos` (log x ≤ x − 1) (2.7, 2.11, 5.22).
 - `Algebra.TensorProduct.basis` (R ⊗ O_K is free over R on 1 ⊗ a basis of O_K) (5.22).
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPackets
