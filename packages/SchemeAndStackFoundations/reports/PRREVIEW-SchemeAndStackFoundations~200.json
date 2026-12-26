@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~200",
+  "head": "f01f9a376de0edd384624abafee54a7c3eac6188",
+  "pr": 8864,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 38 changed lines since 7eb372a: the changed passages of README sections 2.26, 2.28 and 3.9 recomputed and their nine Tau Ceti declarations opened at the pin; previous small corrections C01-C04 and C07 repaired, C05 and C06 deferred (D01, D02), N01 carried; title and description read against the head; automatic checks all passed, dependency check 0 problems, section check 0 findings, elaboration with sorry as the only warning (67); no seeded-sample target falls in the changed passages.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C05: the collisions are real.",
+    "where": "rebase of the later of two pull requests sharing an id",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~192"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C06: confirmed at the head of #7690 (ResolutionInPositiveCharacteristic).",
+    "where": "§3.9 cites §0.32 after #7690 merges",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~192"
+   }
+  ],
+  "text": "b09807c3be3bb5d1",
+  "supplier_gaps": "add"
+ }
+}
