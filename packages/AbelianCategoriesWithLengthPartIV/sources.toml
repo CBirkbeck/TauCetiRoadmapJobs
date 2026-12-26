@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AbelianCategoriesWithLengthPartIV"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/Cat/UP: Spec.lean (HonestMeets, Fits, FitsArr, FitsCut, Data, Model, UPTheory) (1); FitsCut.lean (FitsCut.cover, FitsCut.induction_sup), Basic.lean, Algebra.lean (1); Seed.lean (aeSetoid, CutFam, v, piece_le, value_strict, piece_gc, seed, modular, nullity, top_zero) (2); Existence.lean (Presents, image, spec, honest, upTheory), Defs.lean (exists_model, UP.model), Service.lean (3); lean/OAI/NumberTheory/HeckeWeil/AR/Gap.lean (gap_nonneg, gap_triangle, gap_sort) (2); located, not restated: Cat/Defs.lean (Arr.comp, the Add instance, Reg, Coker), Cat/Builder Seed, Display, DisplayAPI, SeedPullback, Simulation, Charge (Parts I, III), Cat/LocLen/SES (Part II), Hub/Spine.lean (lowerShort), HasOrder.lean (HasOrder, LowerShort), C03/Limit/Ultra.lean and C03/Limit/Defs.lean (4)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/UP/Existence.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/UP/Existence.lean"
+fetched_at = "2026-12-26T19:31:56Z"
+sha256 = "b43e787b6545ce6fe8e19d5988fd4a32c3a521d7504a2a278cd4d3e79336fed6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the packages of AbelianCategoriesWithLength and its Parts II and III. Keyed by Cat/UP/Existence.lean, the existence of rank ultraproducts (the closed term upTheory). The other files named in the locator were read at the same commit through the same service; none has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by file and declaration name only."
+cited_for = ["1", "2", "3", "4"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definition 5.41 'Rank ultraproduct' (pp. 507-508); Lemma 5.76 'The ultraproduct of rank categories' (p. 543); Definition 6.27 'Rank categories' (p. 555); Definition 6.28 'Rank ultraproduct' (p. 556)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T19:35:50Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; M3 of the filing; the same file (same sha256) and key as OAI26RHE in the packages of AbelianCategoriesWithLength and its Parts II and III. Printed page numbers equal the page positions (running heads read on pp. 508 and 556). Compared only, in the comparison with the Serre quotient; no statement of this roadmap rests on it."
+cited_for = ["4"]
+
+[[source]]
+id = "Stacks02MS"
+authors = "The Stacks project authors"
+title = "The Stacks project"
+year = 2026
+venue = "Online, open repository; chapter Homological Algebra"
+locator_scheme = "tag"
+locator = "Tag 02MS (chapter Homological Algebra, Lemma 10.6: the quotient of an abelian category by a Serre subcategory, exact, essentially surjective, with kernel the subcategory, and its universal property)"
+url = "https://stacks.math.columbia.edu/tag/02MS"
+fetched_from = "https://stacks.math.columbia.edu/download/homology.pdf#nameddest=02MS"
+fetched_at = "2026-12-26T19:36:03Z"
+sha256 = "e3769333c8c353d518a4b70e5439638287d73d615bb482b22efcc6626fe7af35"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Classical background for the Serre quotient of the comparison layer; Mathlib's CategoryTheory.ObjectProperty.SerreClassLocalization.abelian carries the attribute stacks 02MS. Background only; the route uses the Mathlib declarations."
+cited_for = ["4"]
