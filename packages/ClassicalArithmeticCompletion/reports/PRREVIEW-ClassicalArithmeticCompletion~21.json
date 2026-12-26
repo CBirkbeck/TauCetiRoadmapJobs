@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalArithmeticCompletion~21",
+  "head": "6d21986e887bc61a7efb8a76cee810c42614c12c",
+  "pr": 9131,
+  "folder": "ClassicalArithmeticCompletion",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 32 changed lines since f72d124. Checked the one supplier addition, section 3.68: its four clauses, route and four Checks recomputed on instances; both Conrad locators read at the author's page; ten cited library declarations and three further Tau Ceti declarations opened at the pins; placement, numbering and form of the addition; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; all automatic checks passed. The seeded sample lies outside the change. One small correction (route re-derives two pinned Tau Ceti facts), four format notes (three on untouched text).",
+  "text": "3e6a23716ba65706",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6d21986e887bc61a7efb8a76cee810c42614c12c",
+   "head": "cbeab32288ae86e8c931cfdba9a5d159f0a01f30",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "ClassicalArithmeticCompletion"
+   ],
+   "corrections": true
+  }
+ }
+}
