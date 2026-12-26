@@ -1,0 +1,88 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "VariationalInequalities"
+
+[[source]]
+id = "C"
+authors = "Mourad Choulli"
+title = "Boundary value problems for elliptic partial differential equations"
+year = 2019
+arxiv = "1912.05497v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.2"
+url = "https://arxiv.org/abs/1912.05497v2"
+fetched_from = "https://arxiv.org/pdf/1912.05497v2"
+fetched_at = "2026-12-26T15:05:10Z"
+sha256 = "111342338527820d97e1d75e1dfeab2a163c0001e7034418dc9ed0fcb756fc7b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v2"
+cited_for = ["2.1"]
+
+[[source]]
+id = "AN"
+authors = "Sina Arefizadeh, Angelia Nedić"
+title = "On Non-Monotone Variational Inequalities"
+year = 2025
+arxiv = "2510.02724v1"
+locator_scheme = "theorem"
+locator = "Lemma 1"
+url = "https://arxiv.org/abs/2510.02724v1"
+fetched_from = "https://arxiv.org/pdf/2510.02724v1"
+fetched_at = "2026-12-26T15:05:18Z"
+sha256 = "57edc936fc465308ce583b893c432b761f5e9e83735a65b90a79f25c20ee0e0f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["1.1"]
+
+[[source]]
+id = "L"
+authors = "Szilárd László"
+title = "Existence of solutions of inverted variational inequalities"
+year = 2013
+venue = "Carpathian Journal of Mathematics, Vol. 28, No. 2, pp. 271-278 (2012)"
+arxiv = "1311.0497v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.2"
+url = "https://arxiv.org/abs/1311.0497v1"
+fetched_from = "https://arxiv.org/pdf/1311.0497v1"
+fetched_at = "2026-12-26T15:05:31Z"
+sha256 = "0416b0ada46c6807aeb2e8b173232285a3688cbe9987fec922e4560f26e43d95"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["1.1"]
+
+[[source]]
+id = "G"
+authors = "Pascal Gourdel, Cuong Le Van, Ngoc-Sang Pham, Cuong Tran Viet"
+title = "Hartman-Stampacchia theorem, Gale-Nikaido-Debreu lemma, and Brouwer and Kakutani fixed-point theorems"
+year = 2026
+arxiv = "2604.05603v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://arxiv.org/abs/2604.05603v1"
+fetched_from = "https://arxiv.org/pdf/2604.05603v1"
+fetched_at = "2026-12-26T15:05:41Z"
+sha256 = "0e79a9c201a76c97a591841b71ca2817a327e07499cf26e31d6e854705d68206"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["3.1"]
+
+[[source]]
+id = "O"
+locator_scheme = "page"
+locator = "slides 3-14"
+url = "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/522279c2bc2c195a7fd395eb60eff69e_MIT6_254S10_lec07.pdf"
+fetched_from = "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/522279c2bc2c195a7fd395eb60eff69e_MIT6_254S10_lec07.pdf"
+fetched_at = "2026-12-26T15:06:19Z"
+sha256 = "c02946aaf9df9892b693a6a6dc2717908a35d2d1513420c74665e53bdd410000"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["5.1"]
