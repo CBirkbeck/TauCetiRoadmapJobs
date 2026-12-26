@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "QDifferenceIsomonodromy"
+
+[[source]]
+id = "BvP"
+authors = "Tom Bridgeland, Marius van der Put"
+title = "Riemann-Hilbert for linear q-difference equations"
+year = 2026
+arxiv = "2612.33045v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.11"
+url = "https://arxiv.org/abs/2612.33045v1"
+fetched_from = "https://arxiv.org/pdf/2612.33045v1"
+fetched_at = "2026-12-26T16:09:56Z"
+sha256 = "ada85cd00957e27911c1535832348beb81159c57e7031b09efef7fbdbdc1f29d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1"
+cited_for = ["5.7"]
