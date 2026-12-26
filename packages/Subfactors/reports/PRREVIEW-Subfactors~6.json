@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Subfactors~6",
+  "head": "f80640e935348ff2e44f858d4f759e9e8c37ec86",
+  "pr": 8629,
+  "folder": "Subfactors",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 72 changed lines since 2c7145c. The folder is byte-identical to the head the previous review read (the only change since is in QuantumFoundations). Re-verified section 2.7: five Hiai locators read at the text (arXiv:2004.02383v1), five VonNeumannAlgebras citations (11.2, 11.3, 11.4, 11.6, 11.7) resolved on main, the three Checks and the routes recomputed on matrix examples; of the seeded sample only 2.7 falls in the change. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning (two declarations), no change outside the pull request's own folders, no fingerprint change. Five small corrections (three on the change, two on untouched text), none blocking; one licence question for the human reviewers.",
+  "text": "f0a233927df5670a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f80640e935348ff2e44f858d4f759e9e8c37ec86",
+   "head": "3a80953a98b8956a5e9f872e248e927815728faf",
+   "findings": 3,
+   "lines": 18,
+   "folders": [
+    "Subfactors"
+   ],
+   "corrections": true,
+   "onto": "9554a5933981e6e74048a28fbb2faf22313090f7"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the Scope and ownership sentence at line 1664 (\"The only von Neumann algebra statements planned here are two that VonNeumannAlgebras does not make, both in 2.5: …\") is out of date now that 2.7 pl",
+    "where": "a separate pull request revising Subfactors' Scope and ownership after this one merges",
+    "raised": "PRREVIEW-Subfactors~6"
+   }
+  ]
+ }
+}
