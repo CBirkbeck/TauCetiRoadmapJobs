@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeaklyCompactCardinals~1",
+  "head": "3c8c8fb2f6a53c4a28b3ebd201ba51b35cac5069",
+  "pr": 8423,
+  "folder": "WeaklyCompactCardinals",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 13 sampled targets recomputed mathematically (degenerate cases, routes, Checks); Sierpinski 1933 read at its locator; Monk's notes unreachable (host timed out), so its locators are under Not verifiable. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 14 sorry warnings only; one-tactic probe closes none; 23 library declarations resolved by #check at the pins; supplier sections of MeasurableCardinalsAndUltrapowers resolved on main. One P2: the Conventions' claim that Fodor's lemma applies for every regular kappa fails at aleph_0.",
+  "text": "16694d65390dd648",
+  "supplier_gaps": "add"
+ }
+}
