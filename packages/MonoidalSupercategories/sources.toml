@@ -1,0 +1,42 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MonoidalSupercategories"
+
+[[source]]
+id = "BE"
+authors = "Jonathan Brundan, Alexander P. Ellis"
+title = "Monoidal supercategories"
+year = 2016
+venue = "Comm. Math. Phys. 351 (2017), 1045-1089"
+doi = "10.1007/s00220-017-2850-9"
+arxiv = "1603.05928v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.9"
+url = "https://arxiv.org/abs/1603.05928v3"
+fetched_from = "https://arxiv.org/pdf/1603.05928v3"
+fetched_at = "2026-12-26T22:17:52Z"
+sha256 = "d86237eefeaf8ff09637f44f04322ab6a15354f1756955ac943edb4b9b3d56f0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v3"
+cited_for = ["Layer 1"]
+
+[[source]]
+id = "BSW-F"
+authors = "Jonathan Brundan, Alistair Savage, Ben Webster"
+title = "Foundations of Frobenius Heisenberg categories"
+year = 2020
+venue = "Journal of Algebra 578 (2021), 115-185"
+doi = "10.1016/j.jalgebra.2021.02.025"
+arxiv = "2007.01642v3"
+locator_scheme = "section"
+locator = "§2"
+url = "https://arxiv.org/abs/2007.01642v3"
+fetched_from = "https://arxiv.org/pdf/2007.01642v3"
+fetched_at = "2026-12-26T22:18:06Z"
+sha256 = "0a4771eb1d1997c2ba67b79d4877d599ca2748ce8b73c8ef8bd946791506e89a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v3"
+cited_for = ["Layer 4"]
