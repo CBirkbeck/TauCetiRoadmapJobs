@@ -1,0 +1,1555 @@
+{
+ "roadmap": "SimultaneousNearMinimizers",
+ "title": "Simultaneous near minimizers",
+ "parent": null,
+ "summary": "A selection lemma for convex systems feasible through few constraints, proved from a sparse obstruction in a challenge game, with responses to all short lists of queries at once and an explicit schedule; applied in the bounded universe of HyperfiniteLengthCategories, it proves without hypothesis that the selection oracle of HyperfiniteLengthCategoriesPartV is ready, an input of the collection's proofs of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through InterpolationAtRetainedPlaces, RestrictionToSynchronizedIntervalsPartVIII and ExistenceOfInitialSquares.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The challenge game and its sparse obstruction",
+   "targets": [
+    {
+     "id": "1.1.a",
+     "kind": "theorem",
+     "name": "uniform_perm_and_card_bind",
+     "statement": "E_(avg_A)[f ∘ π] = E_(avg_A)[f] for a permutation π of a finite nonempty A; #supp bind(μ, ν) ≤ #supp μ · n when every ν_i has at most n support points.",
+     "hypotheses": [
+      "A finite nonempty",
+      "#supp ν_i ≤ n for all i"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Basic.lean: card_bind, fair, fair_perm"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10(a)",
+      "mathlib:Equiv.sum_comp"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1.b",
+     "kind": "theorem",
+     "name": "exists_thin",
+     "statement": "Thinning: for a probability P on a type I and finitely many tests f_k (k ∈ K), some probability Q has supp Q ⊆ supp P, #supp Q ≤ #K + 1 and E_Q[f_k] = E_P[f_k] for every k.",
+     "hypotheses": [
+      "P a finite-support probability on I",
+      "K finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Thin.lean: thin"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10(a)",
+      "mathlib:eq_pos_convex_span_of_mem_convexHull",
+      "mathlib:AffineIndependent.card_le_finrank_succ"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "thin_no_tests",
+       "kind": "degenerate",
+       "statement": "For K empty, Q is a single Dirac law at a point of supp P."
+      },
+      {
+       "name": "thin_bound_attained",
+       "kind": "non-example",
+       "statement": "P = ½δ_0 + ½δ_2 with the test f(i) = i needs two atoms: no Dirac law on supp P has mean 1."
+      }
+     ]
+    },
+    {
+     "id": "1.1.c",
+     "kind": "construction",
+     "name": "productLaw",
+     "statement": "The product law ⊗x of a finite family of probabilities x_i on a nonempty C: weight ∏_i x_i(a_i) at rows a with a_i ∈ supp x_i, 0 elsewhere. It is a probability, supported on rows with a_i ∈ supp x_i, and satisfies resampling: if x and y agree off i, E_(⊗x)[f] = E_(c∼x_i)[E_(a∼⊗y)[f(a[i ↦ c])]] for every f. Hence every family has a joint law joint(x) = ⊗x with these properties.",
+     "hypotheses": [
+      "I finite",
+      "C nonempty",
+      "x_i probabilities on C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Joint.lean: partial_joint, joint, resample, supported (joint by choice; the explicit product law is this roadmap's)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10(a)",
+      "mathlib:Finset.prod_univ_sum",
+      "mathlib:Fintype.piFinset"
+     ],
+     "api": [
+      {
+       "name": "productLaw_eval",
+       "role": "evaluation",
+       "statement": "E_(⊗x)[g] = Σ over rows with a_i ∈ supp x_i of ∏_i x_i(a_i)·g(a)."
+      },
+      {
+       "name": "productLaw_prod",
+       "role": "structure",
+       "statement": "E_(⊗x)[a ↦ ∏_i g_i(a_i)] = ∏_i E_(x_i)[g_i]."
+      },
+      {
+       "name": "productLaw_marginal",
+       "role": "compatibility",
+       "statement": "The image of ⊗x under a ↦ a_i is x_i; the product of Dirac laws is the Dirac law at the row."
+      },
+      {
+       "name": "productLaw_resample",
+       "role": "characterisation",
+       "statement": "Resampling identity at every task i for families agreeing off i."
+      }
+     ],
+     "tests": [
+      {
+       "name": "productLaw_computed",
+       "kind": "computation",
+       "statement": "For x_1 = ½δ_0 + ½δ_1 and x_2 = ⅓δ_0 + ⅔δ_1, the row (1, 1) has weight ⅓."
+      },
+      {
+       "name": "diagonal_coupling_fails_resampling",
+       "kind": "non-example",
+       "statement": "The diagonal coupling of two fair coins has the right marginals, but for f = [a_1 = a_2] it gives 1 on the left of the resampling identity and ½ on the right."
+      }
+     ]
+    },
+    {
+     "id": "1.2.a",
+     "kind": "definition",
+     "name": "Budget",
+     "statement": "(e, M, n, R) is a budget if 0 < e ≤ 1, 1 ≤ M, 2 ≤ R, n ≤ R and 16·n·M ≤ e·R.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Game.lean: Budget"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "budget_48",
+       "kind": "computation",
+       "statement": "(1, 1, 3, 48) is a budget and (1, 1, 3, 47) is not."
+      }
+     ]
+    },
+    {
+     "id": "1.2.b",
+     "kind": "definition",
+     "name": "ChallengeGame",
+     "statement": "A challenge game: finite nonempty tasks I, nonempty candidates C, a budget (e, M, #I, R), and challenges ch(a, i), finite-support measures on C with at most R support points and Σ_i mass ch(a, i) = 1; cost tables, tables in range ([1, M]), hit, incurred cost inc, rival cost riv, claims ((1 + e)·riv ≤ inc), lots, lot sequences and plans.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Game.lean: Game, Box, hit, incur, rival, Claim"
+     },
+     "prerequisites": [
+      "target:1.1.c",
+      "target:1.2.a"
+     ],
+     "api": [
+      {
+       "name": "hit_le_one",
+       "role": "bounds",
+       "statement": "0 ≤ hit(i, a) ≤ 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "claim_direction",
+       "kind": "characterisation",
+       "statement": "One task, M = 2, e = 1/2, R = 64: the table with w(c₁) = 2, w(c₂) = 1 claims at the row c₁ challenged by δ_(c₂); the exchanged table does not."
+      },
+      {
+       "name": "M_one_never_claims",
+       "kind": "degenerate",
+       "statement": "For M = 1 the only table in range is 1, and it never claims."
+      }
+     ]
+    },
+    {
+     "id": "1.2.c",
+     "kind": "theorem",
+     "name": "Q_identities",
+     "statement": "Q(y, i, c) = E_(a∼joint y)[hit(i, a[i ↦ c])] lies in [0, 1]; E_(y_i)[Q(y, i, ·)] = E_(joint y)[hit(i, ·)]; Q(x, i, ·) = Q(y, i, ·) if x, y agree off i; E_(joint y)[inc(w, ·)] = Σ_i E_(y_i)[Q(y, i, ·)·w(i, ·)].",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Game.lean: Q, eval_Q, eq_Q, incur_joint"
+     },
+     "prerequisites": [
+      "target:1.1.c",
+      "target:1.2.b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Q_one_task",
+       "kind": "degenerate",
+       "statement": "For one task, Q(y, 1, c) = hit(1, c) whatever y is."
+      }
+     ]
+    },
+    {
+     "id": "1.3.a",
+     "kind": "construction",
+     "name": "referenceFlow",
+     "statement": "Arrivals arr(D, i) = bind(D, a ↦ ch(a, i)); rise(x, D, i, μ) = (1 − Q(x, i, ·))·μ + arr(D, i); the reference flow ξ (ξ_0 = δ_(c₀), ξ_(t+1,i) = rise(ξ_t, joint ξ_t, i, ξ_(t,i))) consists of probabilities; q_t, dense_t; presented flows fl for sequences of plans.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Flow.lean: arrivals, rise, eval_rise, advance, x, float"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.2.c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "presented_flow_drifts",
+       "kind": "non-example",
+       "statement": "For D_0 = δ_a, fl_(1,i) has mass 1 − E_(dense_0)[hit(i, ·)] + hit(i, a), not 1 in general."
+      }
+     ]
+    },
+    {
+     "id": "1.3.b",
+     "kind": "theorem",
+     "name": "card_float",
+     "statement": "#supp rise(x, D, i, μ) ≤ #supp μ + #supp D·R, and #supp fl_(t,i) ≤ 1 + t·d·R for t ≤ R when #supp D_t ≤ d for t < R.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Flow.lean: card_rise, card_float"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.3.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3.c",
+     "kind": "theorem",
+     "name": "due",
+     "statement": "For t, i and f : C → ℝ there are tests F_s on rows such that every sequence of plans matching them against dense_s for s < t has E_(fl_(t,i))[f] = E_(ξ_(t,i))[f].",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Flow.lean: due"
+     },
+     "prerequisites": [
+      "target:1.3.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3.d",
+     "kind": "theorem",
+     "name": "bill_laws",
+     "statement": "bill(y, w) = Σ_(t<R) Σ_i E_(y_(t,i))[q_t(i, ·)·w(i, ·)] is monotone in w; equals R·z at constant tables when the integrals of q_t match; and bill(y, w) ≤ Σ_(t<R) E_(D_t)[riv(w, ·)] + n·M when y = fl below R and w is in range.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Bill.lean: bill, bill_mono, bill_flat, bill_float"
+     },
+     "prerequisites": [
+      "target:1.2.c",
+      "target:1.3.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4.a",
+     "kind": "definition",
+     "name": "Certified",
+     "statement": "y is certified (B, N) if supports below R have at most N points and a docket of at most N rows makes every table in range claiming at all its rows have bill ≤ R·B; the game can (B, H) if all finite families of tests are matched by a lot sequence certified (B, (#K + 1)·H).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Certificate.lean: Cert, Can"
+     },
+     "prerequisites": [
+      "target:1.3.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4.b",
+     "kind": "theorem",
+     "name": "can_start",
+     "statement": "The game can (M + 1/2, R).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Certificate.lean: can_zero"
+     },
+     "prerequisites": [
+      "target:1.1.b",
+      "target:1.3.d",
+      "target:1.4.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4.c",
+     "kind": "theorem",
+     "name": "finish",
+     "statement": "If the game can (B, H) with B < 1, some docket of at most 2H rows has no table in range claiming at all its rows.",
+     "hypotheses": [
+      "B < 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Certificate.lean: finish"
+     },
+     "prerequisites": [
+      "target:1.3.d",
+      "target:1.4.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "B_one_no_contradiction",
+       "kind": "non-example",
+       "statement": "At B = 1 the chain reads R ≤ bill ≤ R, no contradiction."
+      }
+     ]
+    },
+    {
+     "id": "1.5.a",
+     "kind": "theorem",
+     "name": "line_incidence",
+     "statement": "On V = (ℤ/R³ℤ)² with slopes S = {0, …, R² − 1} and line(b, u, i) = u + (slot i, b·slot i): lines are injective in i, permutations in u, and two lines of different slopes through v at task i meet only at v.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Design.lean: line, line_inj, ray_at, incident"
+     },
+     "prerequisites": [
+      "target:1.2.b",
+      "mathlib:ZMod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "modulus_R_cubed_needed",
+       "kind": "non-example",
+       "statement": "For the budget (1, 1, 3, 48), slopes 1152 and 0 and slots 0, 2 give (b − b′)·2 = R²: modulo R² the lines would meet off v, modulo R³ they do not."
+      }
+     ]
+    },
+    {
+     "id": "1.5.b",
+     "kind": "definition",
+     "name": "Panel",
+     "statement": "Panels (a lot sequence at each vertex), sight and exhibit = joint(sight).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Panel.lean: Panel, sight, exhibit, through"
+     },
+     "prerequisites": [
+      "target:1.1.c",
+      "target:1.5.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5.c",
+     "kind": "theorem",
+     "name": "install",
+     "statement": "If the game can (B, H), a panel with y(v) = ξ can be changed at v alone to a certified (B, (R²·#K + 1)·H) lot sequence while keeping the integrals of finitely many tests against every exhibit.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Panel.lean: install"
+     },
+     "prerequisites": [
+      "target:1.1.c",
+      "target:1.4.a",
+      "target:1.5.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5.d",
+     "kind": "definition",
+     "name": "Diagonal",
+     "statement": "err, cross terms, diagonal panels (cross = 0 for different slopes), vw(d, H) = (R²·(d + n·R²) + 1)·H, and panels tested by F.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Panel.lean: err, cross, cross_comm, polar, eval_polar, Diagonal, vertexWidth, Tested"
+     },
+     "prerequisites": [
+      "target:1.5.b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_panel_diagonal",
+       "kind": "degenerate",
+       "statement": "The panel equal to ξ everywhere is diagonal, with err = 0 and exhibits dense_t."
+      }
+     ]
+    },
+    {
+     "id": "1.5.e",
+     "kind": "theorem",
+     "name": "exists_panel",
+     "statement": "If the game can (B, H), for finite K and F some panel is diagonal and tested by F with every vertex certified (B, vw(#K, H)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Panel.lean: polar_step, panel"
+     },
+     "prerequisites": [
+      "target:1.5.c",
+      "target:1.5.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.6.a",
+     "kind": "theorem",
+     "name": "offset_bounds",
+     "statement": "For a diagonal panel and t < R: E[off²] ≤ 1/R² and E[off·w] ≤ M/R for tables in range.",
+     "hypotheses": [
+      "y diagonal",
+      "w in range"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Energy.lean: err_bound, offset, variance, error"
+     },
+     "prerequisites": [
+      "target:1.5.d",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10(a)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.6.b",
+     "kind": "theorem",
+     "name": "exposure",
+     "statement": "If bill(y(v), w) ≤ R·B for every vertex, then Σ_(t<R) E_(pool(y,t))[inc(w, ·)] ≤ R·B + n·M.",
+     "hypotheses": [
+      "y diagonal",
+      "w in range"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Energy.lean: pool, eval_pool, exposure"
+     },
+     "prerequisites": [
+      "target:1.2.c",
+      "target:1.6.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.7.a",
+     "kind": "theorem",
+     "name": "scatter",
+     "statement": "A plan whose rows take values in a finite s ⊆ C is matched, on finitely many tests and on inc(w, ·) for every w, by a plan with at most #K + n·#s + 1 support points.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Scatter.lean: scatter"
+     },
+     "prerequisites": [
+      "target:1.1.b",
+      "target:1.2.b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "every_plan_finitely_many_values",
+       "kind": "characterisation",
+       "statement": "The rows of supp P take values in s = {a_i : a ∈ supp P, i ∈ I}, #s ≤ n·#supp P, so (a) applies to every plan; for the pool, #s ≤ R⁶·n·vw(#K, H) whatever the size of its support."
+      },
+      {
+       "name": "incidence_tests_needed",
+       "kind": "non-example",
+       "statement": "One task, C = ℕ, K = ∅, P = ½δ_0 + ½δ_2: the tests [a = 0], [a = 2] force D = P; δ_0 meets §1.1(b) with no test but has incurred cost w(1, 0) ≠ (w(1, 0) + w(1, 2))/2 when w(1, 0) ≠ w(1, 2)."
+      }
+     ]
+    },
+    {
+     "id": "1.7.b",
+     "kind": "theorem",
+     "name": "present",
+     "statement": "If the game can (B, H): plans D_t with at most rw(#K, H) support points matching tests against dense_t, and a docket of at most dw(#K, H) rows on which claiming tables have (1 + e)·Σ E_(D_t)[riv] ≤ R·B + n·M.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Scatter.lean: keys, keys_pool, card_keys, tested_pool, rowWidth, docketWidth, present"
+     },
+     "prerequisites": [
+      "target:1.5.e",
+      "target:1.6.b",
+      "target:1.7.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.7.c",
+     "kind": "theorem",
+     "name": "widths",
+     "statement": "For k, H ≥ 1 and d = R·n·k: dw(d, H) ≤ k·H·R²⁰ and 1 + R·rw(d, H)·R ≤ k·H·R²⁰.",
+     "hypotheses": [
+      "k ≥ 1",
+      "H ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Widths.lean: widths"
+     },
+     "prerequisites": [
+      "target:1.7.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.8.a",
+     "kind": "theorem",
+     "name": "round_step",
+     "statement": "If H ≥ 1 and the game can (z + 1/2, H), it can (z/(1 + e) + 1/2, H·R²⁰).",
+     "hypotheses": [
+      "H ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Round.lean: reduce, step"
+     },
+     "prerequisites": [
+      "target:1.3.b",
+      "target:1.3.c",
+      "target:1.3.d",
+      "target:1.7.b",
+      "target:1.7.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.8.b",
+     "kind": "theorem",
+     "name": "many_rounds",
+     "statement": "The game can (M/(1 + e)^T + 1/2, R^(1+20T)) for every T.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Round.lean: many_rounds"
+     },
+     "prerequisites": [
+      "target:1.4.b",
+      "target:1.8.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.8.c",
+     "kind": "theorem",
+     "name": "sparse_obstruction",
+     "statement": "If 2M < (1 + e)^T, some docket of at most R^(2+20T) rows has no cost table in range claiming at all its rows.",
+     "hypotheses": [
+      "2M < (1 + e)^T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Round.lean: obstruct"
+     },
+     "prerequisites": [
+      "target:1.4.c",
+      "target:1.8.b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "T_zero_never",
+       "kind": "degenerate",
+       "statement": "2M < 1 fails for M ≥ 1, so T ≥ 1; for e = M = 1 the least T is 2 and the bound is R^42."
+      }
+     ]
+    },
+    {
+     "id": "1.8.d",
+     "kind": "theorem",
+     "name": "elementary_obstruction",
+     "statement": "If M < (1 + e)^T, the rows reached from any row by fewer than n·T moves (to a[i ↦ c] with c ∈ supp ch(a, i)), at most (n·R + 1)^(n·T) of them, form a docket at which no table in range claims at all rows.",
+     "hypotheses": [
+      "M < (1 + e)^T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Round.lean (the module of 1.8(a)–(c)); clause (d) is written here with a complete route"
+     },
+     "prerequisites": [
+      "target:1.2.b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bounds_compared",
+       "kind": "computation",
+       "statement": "n = 3, R = 48, e = M = 1: (c) gives 48^42 ≈ 4·10^70 rows, (d) gives 145^3 ≈ 3·10^6; for n = 100, R = 1600, (d) gives 160001^100, far above 1600^42."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Feasible systems and the selection lemma",
+   "targets": [
+    {
+     "id": "2.9.a",
+     "kind": "definition",
+     "name": "Desk.Deduces",
+     "statement": "On a real vector space E with a topology: cells (closed convex sets), ledgers, desks (compact convex Ω), locus(s) = Ω ∩ ⋂ s compact convex, L ⊢_n P, and feasibility through n.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Ledger.lean: Point, Cell, Ledger, Desk, locus, Ded, Viable, compact_locus, convex_locus (coordinate setting; the general setting is this roadmap's)"
+     },
+     "prerequisites": [
+      "mathlib:IsCompact.inter_right",
+      "mathlib:ContinuousAffineMap"
+     ],
+     "api": [
+      {
+       "name": "locus_anti",
+       "role": "monotonicity",
+       "statement": "locus is antitone in the set of cells."
+      },
+      {
+       "name": "feasible_zero_iff",
+       "role": "characterisation",
+       "statement": "L is feasible through 0 iff Ω is nonempty."
+      }
+     ],
+     "tests": [
+      {
+       "name": "three_intervals",
+       "kind": "computation",
+       "statement": "Ω = [0, 3], L = {[0,1],[1,2],[2,3]}: feasible through 1, not 2; L ⊢_1 (x ≤ 1)."
+      }
+     ]
+    },
+    {
+     "id": "2.9.b",
+     "kind": "theorem",
+     "name": "Deduces_rules",
+     "statement": "Monotonicity in L, n and P; pairing with n + m cells; gathering with #s·n cells; axioms with one cell; feasibility passes to smaller n and gives a point with P.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Ledger.lean: Ded.implies, Ded.mono, Ded.weaken, Viable.weaken, Viable.here, Viable.witness, Ded.pair, gather, ax"
+     },
+     "prerequisites": [
+      "target:2.9.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.9.c",
+     "kind": "theorem",
+     "name": "Deduces_of_not_feasible",
+     "statement": "If L ∪ {c_j} is not feasible through n, L ⊢_n (some c_j, j ∈ s, misses x) for some s with #s ≤ n; for one cell, L ⊢_n (x ∉ c).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Ledger.lean: fail, fail_one"
+     },
+     "prerequisites": [
+      "target:2.9.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.9.d",
+     "kind": "theorem",
+     "name": "coordinate_setting",
+     "statement": "In the coordinate setting E = ℝ^X, cells, desks, deduction and feasibility are those of (a), and (b)–(c) hold.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Ledger.lean"
+     },
+     "prerequisites": [
+      "target:2.9.b",
+      "target:2.9.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.10.a",
+     "kind": "theorem",
+     "name": "exists_pin",
+     "statement": "For a finite set s of continuous affine queries, a ledger feasible through (#s + 1)·n extends to a ledger feasible through n that pins s at some v ∈ ℝ^s.",
+     "hypotheses": [
+      "L feasible through (#s + 1)·n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Pin.lean: Pins, pin (coordinate form; the general form is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:2.9.b",
+      "target:2.9.c",
+      "mathlib:IsCompact.image",
+      "mathlib:Convex.helly_theorem_compact'"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pin_empty",
+       "kind": "degenerate",
+       "statement": "For s = ∅, L′ = L."
+      },
+      {
+       "name": "pin_forced",
+       "kind": "computation",
+       "statement": "Ω = [0, 2], L = {[0,1],[1,2]}: the only pin value keeping feasibility through 2 is 1."
+      }
+     ]
+    },
+    {
+     "id": "2.10.b",
+     "kind": "theorem",
+     "name": "exists_pin_coord",
+     "statement": "Coordinate form: a ledger on a desk in ℝ^X feasible through (#s + 1)·n, s ⊆ X finite, extends to one feasible through n pinning s at some v ∈ ℝ^X.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Pin.lean: pin"
+     },
+     "prerequisites": [
+      "target:2.10.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.11.a",
+     "kind": "theorem",
+     "name": "exists_separating_probability",
+     "statement": "If L is feasible through n and L ⊢_n (p(x)_i > 0 for some i), for p : E → ℝ^I continuous affine and I finite, then L ⊢_n (E_π[p(x)] > 0) for some probability π on I.",
+     "hypotheses": [
+      "L feasible through n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Separate.lean: separate (coordinate form; the general form is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:2.9.a",
+      "roadmap:ConvexAnalysisAndDuality §1.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10(e)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "feasibility_needed",
+       "kind": "non-example",
+       "statement": "If L ⊢_n false, the hypothesis holds for I empty, where no probability exists."
+      }
+     ]
+    },
+    {
+     "id": "2.11.b",
+     "kind": "theorem",
+     "name": "exists_separating_probability_coord",
+     "statement": "Coordinate form: the same for continuous linear p : ℝ^X → ℝ^I.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Separate.lean: separate"
+     },
+     "prerequisites": [
+      "target:2.11.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.12.a",
+     "kind": "theorem",
+     "name": "exists_selection",
+     "statement": "Selection lemma: for a desk in E, finite I, nonempty C, key : I × C → queries, 2M < (1 + e)^T and (e, M, #I, R) a budget, a ledger L feasible through R^(7+20T) with L ⊢_(2R) (key(i, c)(x) ∈ [1, M]) for all i, c has a choice a : I → C with L ∪ {cmp_e(key(i, a_i), key(i, c))} feasible through R.",
+     "hypotheses": [
+      "2M < (1 + e)^T",
+      "(e, M, #I, R) a budget",
+      "L feasible through R^(7+20T)",
+      "L ⊢_(2R) (key(i, c)(x) ∈ [1, M]) for all i, c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Picks.lean: compares, split, clip, contest, picks (coordinate form; the general form is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.2.b",
+      "target:1.8.c",
+      "target:2.9.b",
+      "target:2.9.c",
+      "target:2.11.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "common_point",
+       "kind": "degenerate",
+       "statement": "If all cells of L meet, any a nearly minimising the costs at a common point serves."
+      },
+      {
+       "name": "one_task_direction",
+       "kind": "characterisation",
+       "statement": "At a single point with costs 1 and 3 and e = ½, the cheaper candidate is selected; the reversed comparison cells would select the dearer one."
+      }
+     ]
+    },
+    {
+     "id": "2.12.b",
+     "kind": "theorem",
+     "name": "exists_selection_coord",
+     "statement": "Coordinate form of the selection lemma, with key : I × C → X and cmp_e(f, g) = {x : x_f ≤ (1 + e)·x_g}.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Picks.lean: picks"
+     },
+     "prerequisites": [
+      "target:2.12.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.12.c",
+     "kind": "theorem",
+     "name": "exists_selection_elementary",
+     "statement": "Selection with the elementary obstruction: with the data of (a) or of the coordinate form (b), M < (1 + e)^T in place of 2M < (1 + e)^T and L feasible through R⁵·(#I·R + 1)^(#I·T) in place of R^(7+20T), some a : I → C makes L ∪ {cmp_e(key(i, a_i), key(i, c))} feasible through R; in particular under 2M < (1 + e)^T.",
+     "hypotheses": [
+      "M < (1 + e)^T",
+      "(e, M, #I, R) a budget",
+      "L feasible through R⁵·(#I·R + 1)^(#I·T)",
+      "L ⊢_(2R) (key(i, c)(x) ∈ [1, M]) for all i, c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Picks.lean (the module of 2.12(a)–(b)); clause (c) is written here with a complete route"
+     },
+     "prerequisites": [
+      "target:1.2.b",
+      "target:1.8.d",
+      "target:2.9.b",
+      "target:2.9.c",
+      "target:2.11.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lengths_compared",
+       "kind": "computation",
+       "statement": "#I = 1, R = 16, e = M = 1, T = 2: (c) asks 16⁵·17² = 303,038,464 against 16^47 in (a); #I = 100, R = 1600: (c) asks 1600⁵·160001^200 ≈ 7·10^1056 against 1600^47 ≈ 3.9·10^150."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Responses and the schedule",
+   "targets": [
+    {
+     "id": "3.13.a",
+     "kind": "definition",
+     "name": "Clock.reach",
+     "statement": "Clocks (e, M, T, N, r), good clocks, reach(n) = r^((9+20T)^n); for a good clock reach is monotone, r ≤ reach(n), (e, M, k, reach(n)) is a budget and (k + 1)·reach(n)^(7+20T) ≤ reach(n + 1) for k ≤ N.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Clock.lean: Clock, OK, span, span_mono, room, budget, split"
+     },
+     "prerequisites": [
+      "target:1.2.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "good_clock_computed",
+       "kind": "computation",
+       "statement": "(1, 1, 2, 1, 16) is good, with reaches 16, 16^49, 16^2401."
+      },
+      {
+       "name": "reach_exponent",
+       "kind": "non-example",
+       "statement": "(9 + 20T)·n in place of (9 + 20T)^n gives 16^98 instead of 16^2401 at n = 2."
+      }
+     ]
+    },
+    {
+     "id": "3.13.b",
+     "kind": "definition",
+     "name": "Responds",
+     "statement": "Menus (sets of queries), query bundles (s, m) and the order, answered and broken menus, responses at tier n over Base; responses persist for larger ledgers, smaller tiers and smaller bundles.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Response.lean: Query, Below, Answer, Break, Response, Pins.lift, Response.lift (coordinate form)"
+     },
+     "prerequisites": [
+      "target:2.9.b",
+      "target:2.10.a",
+      "target:3.13.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tiers_go_down",
+       "kind": "characterisation",
+       "statement": "A response at tier n is one at every tier k ≤ n, not at higher tiers."
+      }
+     ]
+    },
+    {
+     "id": "3.13.c",
+     "kind": "theorem",
+     "name": "exists_response",
+     "statement": "For a good clock, Base ⊆ L and L feasible through reach(n + 1), every query bundle below N has an extension Z ⊇ L feasible through reach(n) responding to it at tier n over Base.",
+     "hypotheses": [
+      "clock good",
+      "Base ⊆ L",
+      "L feasible through reach(n + 1)",
+      "(s, m) below N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Response.lean: safe, respond (coordinate form; the general form is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:2.9.c",
+      "target:2.10.a",
+      "target:2.12.a",
+      "target:3.13.a",
+      "target:3.13.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.13.d",
+     "kind": "theorem",
+     "name": "exists_response_coord",
+     "statement": "Coordinate form of (b)–(c), with menus predicates on X and X nonempty.",
+     "hypotheses": [
+      "X nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Response.lean: respond"
+     },
+     "prerequisites": [
+      "target:3.13.b",
+      "target:3.13.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.14.a",
+     "kind": "theorem",
+     "name": "exists_tree",
+     "statement": "For a good clock, Base ⊆ L and L feasible through reach(r₀ + k), a map F from lists of query bundles to ledgers, with L ⊆ F(l), monotone along prefixes, and F(l) feasible through 3 and responding at tier r₀ over Base to every bundle of l below N, for lists of length at most k.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Tree.lean: tree (coordinate form; the general form is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:3.13.c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tree_k_zero",
+       "kind": "degenerate",
+       "statement": "For k = 0 the tree is constant, F ≡ L, feasible through 3 as r ≥ 3."
+      }
+     ]
+    },
+    {
+     "id": "3.14.b",
+     "kind": "theorem",
+     "name": "exists_tree_coord",
+     "statement": "Coordinate form of (a), with X nonempty.",
+     "hypotheses": [
+      "X nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Tree.lean: tree"
+     },
+     "prerequisites": [
+      "target:3.13.d",
+      "target:3.14.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.15.a",
+     "kind": "theorem",
+     "name": "sched_good",
+     "statement": "sched(p, n) = (1/p², exp p, ⌈8p³⌉, n², n⁶) is good when p ≥ 2, n ≥ 16 and exp p ≤ n.",
+     "hypotheses": [
+      "p ≥ 2",
+      "n ≥ 16",
+      "exp p ≤ n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Schedule.lean: schedule, days, schedule_ok"
+     },
+     "prerequisites": [
+      "target:3.13.a",
+      "mathlib:Real.one_sub_inv_le_log_of_pos",
+      "mathlib:Real.log_le_sub_one_of_pos",
+      "mathlib:Real.add_one_le_exp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sched_2_16",
+       "kind": "computation",
+       "statement": "sched(2, 16) = (1/4, e², 64, 256, 16⁶) is good: 2e² ≈ 14.78 < 1.25^64 ≈ 1.6·10⁶."
+      }
+     ]
+    },
+    {
+     "id": "3.15.b",
+     "kind": "theorem",
+     "name": "scheduled",
+     "statement": "For k ≥ 1 and H ≥ ⌈exp⁴(1000k)⌉, with l = log log H, u = log log l, p = max(2, exp(l/u)) and n = H^k: sched(p, n) is good and reach(2k)·n ≤ exp(exp((17/16)·l)).",
+     "hypotheses": [
+      "k ≥ 1",
+      "⌈exp⁴(1000k)⌉ ≤ H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Schedule.lean: scheduled"
+     },
+     "prerequisites": [
+      "target:3.15.a",
+      "mathlib:Real.add_one_le_exp",
+      "mathlib:Nat.ceil"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Readiness of the selection oracle",
+   "targets": [
+    {
+     "id": "4.16.a",
+     "kind": "construction",
+     "name": "ticketDesk",
+     "statement": "For readers of worlds of tickets: a linear clamp onto bounded readers fixing them, bounds b_f, run_p(w) = (f ↦ p − clamp(f)(w)) and the compact convex box desk_p containing every run_p(w); every statement holds for each choice.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Tickets.lean: bounded, clamp, clamp_bounded, clamp_eq, run, desk, mem_domain"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1(a)",
+      "target:2.9.a",
+      "mathlib:LinearMap.exists_leftInverse_of_injective",
+      "mathlib:isCompact_Icc"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "clamped_evaluation",
+       "kind": "characterisation",
+       "statement": "The form of run_p(w) is f ↦ clamp(f)(w): evaluation at w on bounded readers only."
+      }
+     ]
+    },
+    {
+     "id": "4.16.b",
+     "kind": "theorem",
+     "name": "form_of_mem_cell",
+     "statement": "For x in the closed convex hull of run_p(A), f ↦ p − x_f is a form supported on A.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Tickets.lean: filterCell, realizes"
+     },
+     "prerequisites": [
+      "target:4.16.a",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1(a)",
+      "mathlib:closedConvexHull",
+      "mathlib:isClosed_closedConvexHull",
+      "mathlib:convex_closedConvexHull"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.16.c",
+     "kind": "theorem",
+     "name": "holding_ledger",
+     "statement": "The holding ledger hold(p, W, N) of the cells holds(t), #t ≤ N: any L containing it deduces with one cell that f ↦ p − x_f is a form supported on {w : #w ≤ W, t ⊆ w}, and if n·N ≤ W it is feasible through n on desk_p.",
+     "hypotheses": [
+      "n·N ≤ W for the feasibility"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Tickets.lean: holds, base, honored, feasible"
+     },
+     "prerequisites": [
+      "target:2.9.b",
+      "target:4.16.b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "too_few_tickets",
+       "kind": "non-example",
+       "statement": "For W < N, holds(t) with #t = N is empty, so the holding ledger is not feasible through 1."
+      }
+     ]
+    },
+    {
+     "id": "4.17.a",
+     "kind": "definition",
+     "name": "capacity",
+     "statement": "scrolls(h), capacity (represented at a first stage by budget), queue(j) at the bare stage of j; std(n) ≤ capacity for all n and ★(f(capacity)) ≤ idx for all f : ℕ → ℕ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NS/ShelfQueue.lean: scrolls, queue, capacity, repr_queue, repr_capacity, capacity_large, capacity_small"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §1.1",
+      "roadmap:HyperfiniteLengthCategories §1.3",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "target:4.17.d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "capacity_infinite_small",
+       "kind": "characterisation",
+       "statement": "capacity exceeds every std(n) and is at most idx."
+      }
+     ]
+    },
+    {
+     "id": "4.17.b",
+     "kind": "theorem",
+     "name": "queue_bounds",
+     "statement": "queue(j) has length at most capacity and scrolls of length at most horizonN; queue(i) is a prefix of queue(j) for i ≤ j.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NS/ShelfQueue.lean: queue_short, queue_bound, queue_mono"
+     },
+     "prerequisites": [
+      "target:4.17.a",
+      "target:4.17.d",
+      "roadmap:HyperfiniteLengthCategories §1.1",
+      "roadmap:HyperfiniteLengthCategories §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "queue_zero_empty",
+       "kind": "degenerate",
+       "statement": "queue(0) is the empty list."
+      }
+     ]
+    },
+    {
+     "id": "4.17.c",
+     "kind": "theorem",
+     "name": "queue_hits",
+     "statement": "Every internal letter lies in the flattening of queue(j) for some plane stage j.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NS/ShelfQueue.lean: queue_hits"
+     },
+     "prerequisites": [
+      "target:4.17.a",
+      "target:4.17.d",
+      "roadmap:HyperfiniteLengthCategories §1.1",
+      "roadmap:HyperfiniteLengthCategories §1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.17.d",
+     "kind": "theorem",
+     "name": "two_stage_transfer",
+     "statement": "If x ∈ αˢ and y ∈ βˢ are represented at stages i and j by a and b, then ★(p(x, y)) holds iff p(a(trim_i w), b(trim_j w)) for most index points w.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NS/ShelfQueue.lean: test₂"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §1.3",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.18.a",
+     "kind": "theorem",
+     "name": "size_bounds",
+     "statement": "size = horizonN^capacity, dial = ★(sched(precision, size)): fitting internal finite sets have at most size elements, horizonN ≤ size, dial is good and reach(2·capacity)·size ≤ width internally.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Params.lean: size, dial, size_bound, horizon, window"
+     },
+     "prerequisites": [
+      "target:3.15.b",
+      "target:4.17.a",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.18.b",
+     "kind": "theorem",
+     "name": "exists_decode",
+     "statement": "Reader queries have level of cardinality 34, so some map from letters onto reader queries exists; bundles of a scroll contain each decoded query below n and are below n² for scrolls of length at most n.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Scroll.lean: exists_decode, decode, decode_onto, smallMail, bundle, bundle_contains, bundle_below"
+     },
+     "prerequisites": [
+      "target:3.13.d",
+      "roadmap:GlobalAndLocalRegisters §1.1",
+      "roadmap:HyperfiniteLengthCategories §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "levels_computed",
+       "kind": "computation",
+       "statement": "Tickets 32, worlds 32, readers 33, menus 34, reader queries 34."
+      }
+     ]
+    },
+    {
+     "id": "4.19.def",
+     "kind": "definition",
+     "name": "Trail",
+     "statement": "For a parameter triple (ν, ρ, γ): admissible clocks c = (ρ^(−2), γ, T, N, r), good internally, with size² ≤ N and reach_c(2·capacity)·size ≤ ν; origin = ★hold(ρ, ν, size); reachˢ; trails of reserve r along the plane stages.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Trail.lean: Book, incl, origin, desk, viable, cost, response, Trail (at dial; the admissible clock is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:3.13.d",
+      "target:4.16.c",
+      "target:4.18.a",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "admissible_constants",
+       "kind": "characterisation",
+       "statement": "An internal clock with M ≠ γ or e ≠ ρ^(−2) is not admissible: breaks and Wins would be read at other constants."
+      }
+     ]
+    },
+    {
+     "id": "4.19.a",
+     "kind": "theorem",
+     "name": "exists_trail_of",
+     "statement": "An internal ledger containing origin and feasible through reachˢ(r + capacity) starts a trail of reserve r.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Trail.lean: messages, trail"
+     },
+     "prerequisites": [
+      "target:3.14.b",
+      "target:4.17.b",
+      "target:4.17.c",
+      "target:4.18.b",
+      "target:4.19.def",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.19.b",
+     "kind": "theorem",
+     "name": "exists_trail",
+     "statement": "Some trail of reserve capacity exists.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Trail.lean: first"
+     },
+     "prerequisites": [
+      "target:4.16.c",
+      "target:4.19.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.19.c",
+     "kind": "theorem",
+     "name": "dial_admissible",
+     "statement": "dial is an admissible clock for (width, precision, ceiling), and (a)–(b) hold at the collection's triple.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Trail.lean: trail, first"
+     },
+     "prerequisites": [
+      "target:4.18.a",
+      "target:4.19.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.20.a",
+     "kind": "theorem",
+     "name": "trail_knows",
+     "statement": "A trail responds to fitting bundles, knows pins of fitting sets, has a common internal point for any three known events, and its residuals agree with known pins.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Observe.lean: Knows, query, pinned, learns, consistent3, atExists, residual, exactCost, at_pin"
+     },
+     "prerequisites": [
+      "target:2.9.b",
+      "target:4.18.a",
+      "target:4.19.def",
+      "roadmap:HyperfiniteLengthCategories §1.1",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.20.b",
+     "kind": "theorem",
+     "name": "trail_observer",
+     "statement": "eval(f) = ρ − residual(f) is an observer with fullness True at (ν, ρ, γ).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Observe.lean: observer (at the collection's triple)"
+     },
+     "prerequisites": [
+      "target:4.16.c",
+      "target:4.20.a",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.20.c",
+     "kind": "theorem",
+     "name": "trail_observer_collection",
+     "statement": "At the collection's triple, eval(f) = precision − residual(f) is an observer with fullness True.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Observe.lean: observer"
+     },
+     "prerequisites": [
+      "target:4.19.c",
+      "target:4.20.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.21.a",
+     "kind": "theorem",
+     "name": "ready_of_admissible",
+     "statement": "At a parameter triple with an admissible clock, some observer with fullness True satisfies the specification, so ready holds there.",
+     "hypotheses": [
+      "an admissible clock for (ν, ρ, γ)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Ready.lean: lost, won, Trail.loses, Trail.wins, Won, Escape, reply, witness, Trail.spec (at the collection's triple)"
+     },
+     "prerequisites": [
+      "target:3.13.b",
+      "target:4.19.a",
+      "target:4.19.b",
+      "target:4.20.a",
+      "target:4.20.b",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "answer_direction",
+       "kind": "computation",
+       "statement": "precision = 10, evaluations 9 and 5: the member with value 9 is selected (1 ≤ 1.01·5), the other would need 5 ≤ 1.01·1."
+      }
+     ]
+    },
+    {
+     "id": "4.21.b",
+     "kind": "theorem",
+     "name": "ready",
+     "statement": "Headline: at the collection's triple (width, precision, ceiling) some observer with fullness True satisfies the specification of HyperfiniteLengthCategoriesPartV §1.2(c); so ready holds, with no hypothesis.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P/Ready.lean: ready (the headline)"
+     },
+     "prerequisites": [
+      "target:4.19.c",
+      "target:4.21.a"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ConvexAnalysisAndDuality",
+   "sections": [
+    "§1.5"
+   ],
+   "what": "strict separation of a compact convex set from the closed negative orthant by a probability vector (second statement), for 2.11"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.13"
+   ],
+   "what": "the collection's samples, stages and capture; the bounded universe, representation, transfer and ★; internal maps, idx, hyper arithmetic, horizonN; std(n) < horizonN"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§4.10"
+   ],
+   "what": "≼_g and the horizon H; finite-support measures and probabilities with bind, images, densities, uniform laws, exchange of integrations, Cauchy–Schwarz and Finsupp weights"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "tickets, worlds, readers, forms, menus, fitting sets, the collection's triple, the window and Wins; observers, nearness, the specification and ready"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "levels of cardinality and their rules, for coding reader queries by letters"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "§21 (4.21): readiness, through the delivery theorem of its Part III"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "what": "§21 (4.21), in its scope"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "what": "§21 (4.21): Ready, one hypothesis of its headline Delivered"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIV",
+   "what": "§21 (4.21), in its scope"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "what": "§21 (4.21), in its scope"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "§21 (4.21), through Delivered"
+  },
+  {
+   "roadmap": "ExistenceOfInitialSquares",
+   "what": "§21 (4.21), in the steps of its headline term"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "§17 and §17(d) (4.17): the shelf queue, capture and the two-stage transfer"
+  }
+ ],
+ "gaps": []
+}
