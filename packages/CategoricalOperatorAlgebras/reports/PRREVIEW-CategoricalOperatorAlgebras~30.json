@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CategoricalOperatorAlgebras~30",
+  "head": "fde872214022bbfa29d19aabc322e14f2ccbcfff",
+  "pr": 8038,
+  "folder": "CategoricalOperatorAlgebras",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 6 changed lines since f7f90fd: the functoriality bullet of CA2e (previous C01 repaired; recomputed on Hilb(Z/2)->Hilb(Z/4), the fibre functor and complex conjugation; checked against PivotalSpherical 9.2 and TauCeti.DaggerTensorFunctor at the pin). Title and description checked against the head: one omission (another open change inserts a CA2d in this folder, no order stated), a small correction. Seeded sample: no target. Automatic checks all passed; depcheck 0 problems; sections 0 findings; Suggested.lean elaborates with no output and declares nothing. Fingerprint of CA2 recorded strengthened, correct.",
+  "text": "6776339c43046813",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fde872214022bbfa29d19aabc322e14f2ccbcfff",
+   "head": "fde872214022bbfa29d19aabc322e14f2ccbcfff",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "f0910d90f311505b",
+   "to": "e1bd94305970657a"
+  }
+ }
+}
