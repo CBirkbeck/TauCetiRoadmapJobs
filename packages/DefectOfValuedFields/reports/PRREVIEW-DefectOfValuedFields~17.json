@@ -1,0 +1,43 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~17",
+  "head": "8031c1480319d1c420e58a630aa3a4b659db58e5",
+  "pr": 9181,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 147 changed lines since 2f47a83; §2.7 and §8.5 (statements, routes, Checks), the nine added list lines and both new Lean theorems recomputed, with the adversarial table; previous R01, C04, C05, N01 repaired, C03 partly, C01 and C02 deferred (D01, D02 stand); seven supplier citations resolved on main or at this head; K10a Theorem 3.5, BCK Definition 1.1 and Proposition 3.1, K10b Corollary 2.6 opened; none of the seeded sample lies in changed text; Suggested.lean elaborates with sorry as the only warning, one-tactic probes fail; dependency check 0 problems, section check 0 findings, automatic checks all passed",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of #9170 and this pull request merges second has to renumber its §8.5 of DefectOfValuedFields (with the \"README §8.5(b)\" reference in the docstring of its appended Lean theorem) and eve",
+    "where": "renumbering at the rebase of whichever of #9170 and this pull request merges second",
+    "raised": "PRREVIEW-DefectOfValuedFields~13"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: either this branch is rebased on #9170 (first in the merge order), with §2.7 then citing #9170's §8.5 for the definition and the existence criterion and keeping (a), (b) and (d), or #9170's Defec",
+    "where": "rebase this branch on #9170, or #9170's §8.5 cites §2.7 here",
+    "raised": "PRREVIEW-DefectOfValuedFields~13"
+   }
+  ],
+  "text": "a9dc672c483c0d4c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8031c1480319d1c420e58a630aa3a4b659db58e5",
+   "head": "7ed56ea9ae771f65ef44f3e1d23b8c62ff307171",
+   "findings": 3,
+   "lines": 11,
+   "folders": [
+    "DefectOfValuedFields"
+   ],
+   "corrections": true
+  }
+ }
+}
