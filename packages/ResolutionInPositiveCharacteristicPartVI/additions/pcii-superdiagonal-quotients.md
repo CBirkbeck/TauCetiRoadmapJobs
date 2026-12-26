@@ -11,7 +11,8 @@ for `j − i ≤ d` both `k − i` and `j − k` lie strictly between `0` and `d
 `S·S ⊆ S`; inverses by induction on the distance, from `g·g⁻¹ = 1`; the elementary matrices
 `e_{i,i+d}(r)` lie in `G_d(S)` and give surjectivity.
 *Needs:* 1.1, 1.3; Tau Ceti `TauCeti.upperUnitriangularGroup`,
-`UpperUnitriangularGroup.superdiagonalSubgroup`, `TauCeti.UpperUnitriangularGroup.adjacentHom`.
+`TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup`,
+`TauCeti.UpperUnitriangularGroup.adjacentHom`.
 
 **Checks.**
 
