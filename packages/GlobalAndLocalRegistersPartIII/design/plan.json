@@ -1,0 +1,479 @@
+{
+ "roadmap": "GlobalAndLocalRegistersPartIII",
+ "title": "Global and local registers, part III",
+ "parent": "GlobalAndLocalRegisters",
+ "summary": "Supplier roadmap for the three results the source collection's assemblies reach from named inputs (zeros of elliptic L-functions on the central line, rank equal to order of vanishing, finiteness of Tate–Shafarevich groups), through GlobalAndLocalRegistersPartIV (market and motor of a lab) and GlobalAndLocalRegistersPartV (the delivery). This third part of GlobalAndLocalRegisters states the prices in the residue at an input z and an eye ω: scores and reads of bounded internal readers with their comparison, linear, pull-back, between, blend and sum rules; tokens, slots and sound stages; windows; rates of slots and stages; the step identity at one table and fares of internal tapes; records; the entropy h of exact reads with its bounds, scaling, injective case and gap monotonicity; projections of contexts, marginals and subadditivity, also at one table under LocalCore; variables with additive dawn tests and their four stitchings; beds, links, faces, admissible links and flat beds; tests on beds with gross values and prices, additive and monotone; invariance of prices under moderate shifts and the moderate-shift bound; the inequality for deleting an input and the substitution inequalities for admissible links, including the three-input form f − g + k into a flat bed.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Reading in the residue, stages and rates",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.ResidueRead",
+     "statement": "(a) score(r) = res(eval_ω r); r reads x ∈ R_G if r is bounded and eval_ω r ≈ val x; On(p) if some needed ticket t has p(w) at every internal world with Done(t, w); On(true). (b) If On(p) and r, s bounded with r ≤ₐ s on p then eval r ≤ₐ eval s; for reads, r ≤ₐ s or r ≤ s on p gives x ≤ y, r ≈ s or r = s on p gives x = y. (c) A read has moderate eval and score x; reads add and subtract; for moderate a, a·r reads res(a)·x and the constant a reads res(a); 0 reads 0; bounded r with moderate eval reads score(r); pull-back along ≈ on p with On(p); between: r ≤ t ≤ s on p with On(p) gives that t reads score(t). (d) For μ slim of moderate mass and r : I →ᵢ Read with r(i) reading f(i), blend(μ, r) reads ∫ᴿ f dμ; for small internally finite I, sum(r) = blend(count(I), r) reads Σ_i f(i); plots of reading readers give plots of residues.",
+     "hypotheses": ["z an input", "ω an eye", "p a property of internal worlds", "r, s, t internal readers"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Reads.lean (score, Reads, On, on_true, On.eval_ale, Reads.ale, Reads.le, Reads.aeq, Reads.eq, Reads.mod, Reads.score_eq, Reads.add, Reads.sub, Reads.mul, reads_const, reads_zero, reads_score, Reads.pull, reads_between, reads_blend, sumRead, reads_sum, plot_reads)"},
+     "prerequisites": [
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §2.6",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.4"
+     ],
+     "api": [
+      {"name": "score", "role": "definition", "statement": "score(r) = res(eval_ω r) ∈ R_G"},
+      {"name": "reads", "role": "definition", "statement": "r reads x iff r bounded and eval_ω r ≈ val x"},
+      {"name": "On", "role": "definition", "statement": "some needed ticket t has p(w) whenever Done(t, w)"},
+      {"name": "comparison", "role": "theorem", "statement": "1.1(b)"},
+      {"name": "calculus", "role": "theorem", "statement": "1.1(c): sums, differences, moderate multiples, constants, pull-back, between"},
+      {"name": "blends and sums", "role": "theorem", "statement": "1.1(d)"}
+     ],
+     "tests": [
+      {"name": "On(false) fails", "kind": "degenerate", "statement": "every needed ticket has a world with Done (GlobalAndLocalRegisters §2.6(b)), so On(false) fails"},
+      {"name": "scaling needs a moderate factor", "kind": "non-example", "statement": "the constant reader M is bounded but eval M = M is not moderate, so it reads nothing; res(M) = 0 is junk"},
+      {"name": "sum counts", "kind": "computation", "statement": "on a two-point small I with constant readers 1 and 2, sum reads 3 = res 1 + res 2; an average would give 3/2"}
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegistersPartIII.SoundStage",
+     "statement": "(a) Tok, Slot, Stage, Mode as transfers; depth, size = volume, Fits = Fits_M, Good, slot = key. (b) t active if depth(t) ≼ A, size(t) moderate and Fits(t); active tokens are good; a slot is awake if it is slot(t) for an active t. (c) A stage has an internally finite index type idx(c) and slots s_i(c); sound if idx(c) is small at G and every slot is awake; single(s) sound for awake s, c ⊔ d for sound c, d, Π_i c_i for small I and sound c_i.",
+     "hypotheses": ["z an input"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Context.lean (Tok, Slot, Mode, Stage, Tok.Active, Tok.Active.good, Slot.Awake, Stage.Sound, Stage.single, Stage.prod, Stage.pi, Stage.Sound.prod, Stage.sound_single, Stage.Sound.pi)"},
+     "prerequisites": [
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [
+      {"name": "active ⇒ good", "role": "theorem", "statement": "depth ≼ A gives depth < J by (S3)"},
+      {"name": "soundness of single, ⊔, Π", "role": "theorem", "statement": "1.2(c)"}
+     ],
+     "tests": [
+      {"name": "empty stage", "kind": "degenerate", "statement": "the stage with empty index type is sound"},
+      {"name": "the budget", "kind": "computation", "statement": "depth ≤ 2A gives depth ≼ A and depth < J; a good token of depth J is not active"}
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.SoundStage.onWindow",
+     "statement": "Window(F, c, w): some menu m has Prices(E, m, p_w), the slot list of c fits m, every slot of c is key(t) for some t ∈ m; then Local(p_w, c, 1/M). window(c, w) its transfer at z. For sound c: internally every slot of c is the key of a good token, card idx(c) ≤ M, the slot list has at most M^5 slots, and On(window(c)).",
+     "hypotheses": ["z an input", "c a sound stage"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Window.lean (Window, Window.db, window, Stage.Sound.pure, Stage.Sound.size, Stage.Sound.on)"},
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §2.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [
+      {"name": "Window gives Local", "role": "theorem", "statement": "Window(F, c, w) gives Local(p_w, c, 1/M)"}
+     ],
+     "tests": [
+      {"name": "empty stage", "kind": "degenerate", "statement": "the empty menu gives the window of the empty stage at every good world"},
+      {"name": "auxiliary slots", "kind": "non-example", "statement": "a context with an auxiliary slot has no window and is not sound"}
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.Stage.rate_add",
+     "statement": "(a) The reader of a slot s is w ↦ rate_(p_w)(s), bounded; rate_ω(s) its score. For every token t and every world of window(single(slot t)): 0 ≤ rate_(p_w)(slot t) ≤ size(t); the reader of an awake slot reads its rate, and 0 ≤ rate_ω(slot t) ≤ res(size t) for active t. (b) The rate reader of a stage is w ↦ Σ_i rate_(p_w)(s_i(c)); for sound c it reads rate_ω(c) = Σ_i rate_ω(s_i(c)); rate_ω(c ⊔ d) = rate_ω(c) + rate_ω(d) and rate_ω(Π_i c_i) = Σ_i rate_ω(c_i) for sound factors and small I.",
+     "hypotheses": ["z an input", "ω an eye"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Rates.lean (Slot.reader, Slot.rate, Tok.rate_margin, Slot.Awake.reads, Tok.Active.rate_nn, Tok.Active.rate_le, Stage.rateRead, Stage.rate, Stage.Sound.rate_reads, Stage.Sound.rate_prod, Stage.Sound.rate_pi)"},
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.4"
+     ],
+     "api": [
+      {"name": "rate of a slot", "role": "definition", "statement": "score of w ↦ rate_(p_w)(s)"},
+      {"name": "rate of a stage", "role": "definition", "statement": "score of w ↦ Σ_i rate_(p_w)(s_i(c))"}
+     ],
+     "tests": [
+      {"name": "volume 0", "kind": "computation", "statement": "an active token of volume 0 has rate 0"},
+      {"name": "empty stage", "kind": "degenerate", "statement": "the empty stage has rate 0"},
+      {"name": "lower bound needs no window", "kind": "characterisation", "statement": "Blanket with d = 0 forces p(c, none, 0, 0) = 0 at every world, so rates are ≥ 0 everywhere; only the upper bound uses the menu"}
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Tapes, records and entropy",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.Reel.fare_step",
+     "statement": "(a) For a table p with Local(p, c, err), every mode v and real a: |fare_p(v, step(a)) − a·Σ_i rate_p(slot i)| ≤ |a|·err. (b) A reel on a stage c at a mode v is an internal tape on c at the ports of v, with reader w ↦ fare_(p_w)(v, x) and fare_ω(x) its score; for sound c and moderate a, step(c, v, a) reads res(a)·rate_ω(c) and step(c, v, 0) reads 0. (c) Clamp, clean, good reels; a good reel reads its fare; good x, y on c at v with scene(x) ≤ scene(y) internally have fare_ω(x) ≤ fare_ω(y); step(c, v, a) is good for sound c and moderate a.",
+     "hypotheses": ["(a): alphabets α over W, a clock K, a table p, a context c with Local(p, c, err)", "(b)–(c): z an input, ω an eye"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Fare.lean (span, private; Reel, Reel.step, Reel.reader, Reel.fare, Reel.reads_step, Reel.Clamp, Reel.Clean, Reel.Good, Reel.Good.reads, Reel.Good.mono, Reel.good_step, Reel.fare_step, Reel.reads_zero)"},
+     "prerequisites": [
+      "target:1.1", "target:1.2", "target:1.3", "target:1.4",
+      "roadmap:GlobalAndLocalRegisters §1.2",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [
+      {"name": "reel", "role": "definition", "statement": "internal tape on a stage at the ports of a mode"},
+      {"name": "good reel", "role": "definition", "statement": "sound stage, clean, clamped by a moderate a"}
+     ],
+     "tests": [
+      {"name": "a = 0 and err = 0", "kind": "degenerate", "statement": "a = 0 is the zero law; err = 0 gives the exact identity"},
+      {"name": "sign of a", "kind": "computation", "statement": "at a = −1 the fare is within err of −Σ rate; Local at c alone allows a positive centre (table −1 on one-slot contexts, 0 elsewhere, two slots, err = 2); for the price reader's tables the singleton rates are ≥ 0 and Invariant with the zero law gives fare(step(−1)) ≤ 0"},
+      {"name": "hot and cold steps", "kind": "computation", "statement": "fare_ω(step(c, v, 1)) = rate_ω(c) at every mode"}
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.Record.stitch",
+     "statement": "(a) For good x, y at v, x ⊔ y is good and On(|reader(x ⊔ y) − reader(x) − reader(y)| ≤ 1/M); a good reel is clamped by M. (b) x records a if x is good and its reader reads a; good x records its fare; step(c, v, a) records res(a)·rate_ω(c). (c) Records determine fares; x ⊔ y records a + b; Same blocks give a = b; pointwise ≤ (=) of readers gives a ≤ b (a = b); internal ≤ of scenes on one stage gives a ≤ b; stitching: q records u and reader(x) ≤ reader(y) + reader(q) on window(c) give a ≤ b + u.",
+     "hypotheses": ["z an input", "ω an eye", "x, y reels at the same mode v"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Record.lean (Reel.prod, Reel.Good.clamp_M, Reel.Good.prod, Reel.Good.prod_on, Record, Reel.Good.record, Stage.Sound.step, Stage.Sound.zero, Record.fare, Record.prod, Record.same, Record.cmp, Record.same_read, Record.stitch, Record.mono)"},
+     "prerequisites": [
+      "target:1.1", "target:1.2", "target:1.3", "target:2.5",
+      "roadmap:GlobalAndLocalRegisters §1.2",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §2.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.9",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [
+      {"name": "record", "role": "definition", "statement": "x records a iff x good and reader(x) reads a"},
+      {"name": "products, Same, comparison, stitching", "role": "theorem", "statement": "2.6(c)"}
+     ],
+     "tests": [
+      {"name": "zero reel", "kind": "degenerate", "statement": "x ⊔ step(d, v, 0) records fare(x) + 0"},
+      {"name": "1/M vanishes in the residue", "kind": "characterisation", "statement": "readers add up to 1/M, records add exactly"},
+      {"name": "stitch with zero", "kind": "degenerate", "statement": "q = step(e, cold, 0) gives a ≤ b"}
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.ExactRead.entropy_le_rate",
+     "statement": "(a) Exact reads on a stage c, tap(f, v, a) (zero starts, test ex(a, f)), one(f) = tap(f, cold, 1), good for sound c and moderate a; h_ω(f) = fare_ω(one f). (b) For sound c: one(f) records h(f); 0 ≤ h(f) ≤ rate_ω(c); for moderate a ≥ 0, tap(f, cold, a) records res(a)·h(f) and fare_ω(tap(f, v, a)) ≤ res(a)·h(f) at every mode; for injective f, h(f) = rate_ω(c) and fare_ω(tap(f, v, a)) = res(max(a, 0))·rate_ω(c); for moderate a ≤ b, res(a)·h(f) − fare_ω(tap(f, v, a)) ≤ res(b)·h(f) − fare_ω(tap(f, v, b)).",
+     "hypotheses": ["z an input", "ω an eye", "c a sound stage", "f an exact read on c"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Scan.lean (Scan, Scan.tap, Scan.one, Scan.good, Scan.h, Scan.recOne, Scan.nn, Scan.le_rate, Scan.scaled, Scan.inj, Scan.step_like, Scan.cool, Scan.gap); OAI26TSF Definition 10.12, p. 278"},
+     "prerequisites": [
+      "target:1.1", "target:1.3", "target:1.4", "target:2.5", "target:2.6",
+      "roadmap:GlobalAndLocalRegisters §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.21",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.10",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [
+      {"name": "entropy", "role": "definition", "statement": "h_ω(f) = fare_ω(tap(f, cold, 1))"},
+      {"name": "bounds, scaling, injective case, gap", "role": "theorem", "statement": "2.7(b)"}
+     ],
+     "tests": [
+      {"name": "depth one, not zero", "kind": "non-example", "statement": "every tap at depth 0 has fare 0; an entropy at depth 0 would vanish identically"},
+      {"name": "constant reads", "kind": "degenerate", "statement": "h(constant) = 0"},
+      {"name": "one slot", "kind": "computation", "statement": "on single(s), h(id) = rate(s)"},
+      {"name": "negative depth", "kind": "computation", "statement": "injective f, a = −1: fare(tap) = res(0)·rate = 0"},
+      {"name": "gap at 0, 1", "kind": "characterisation", "statement": "the gap at a = 0, b = 1 is the hot-below-cold bound at depth 1"}
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.ExactRead.entropy_subadditive",
+     "statement": "(a) Projections of contexts over alphabets α along f : Ω_c → Ω_d (an injection of indices preserving slots and symbols); identities, composites, coordinate projections of ⊔ and Π, products and reindexings are projections; every projection factors through a reindexing to d ⊔ e. (b) A projection of a sound stage is sound. (c) If x is marginal to y along a projection, c sound, then h(x) = h(y). (d) For sound c: h(x) ≤ h(y) + h(z) when y, z determine x; h(x) ≤ Σ_i h(y_i) for a small internal family determining x; h is legal. (e) For a table p and a context c with LocalCore(p, c), maps x and y_i (i in a finite set s) on Ω_c with the y_i determining x: ent_p(c, x) ≤ Σ_(i∈s) ent_p(c, y_i); in particular the pair bound, ent ≤ 0 for constants and ent ≥ 0.",
+     "hypotheses": ["(a), (e): alphabets α over W, a clock K, a table p, contexts c, d", "(b)–(d): z an input, ω an eye, c a sound stage"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Project.lean (Ctx.Project, Project.refl, Project.comp, Project.fst, Project.snd, Project.proj, Project.prod, Project.of_reindex, Project.split); EllipticRank/FQ/Press/Marginal.lean (Stage.Sound.project, Scan.Marginal, Scan.marginal, local_pair and local_many private, Scan.pair_le, Scan.many_le, Scan.legal_h)"},
+     "prerequisites": [
+      "target:1.1", "target:1.2", "target:1.3", "target:2.6", "target:2.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.21",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.9",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.10",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "mathlib:Finset.induction_on"
+     ],
+     "api": [
+      {"name": "projection of contexts", "role": "definition", "statement": "2.8(a)"},
+      {"name": "marginal", "role": "definition", "statement": "x(a) = x(b) iff y(f a) = y(f b) along a projection f"},
+      {"name": "subadditivity at one table", "role": "theorem", "statement": "2.8(e)"}
+     ],
+     "tests": [
+      {"name": "empty family", "kind": "degenerate", "statement": "x constant, h(x) = 0; ent_p(c, x) = 0 under LocalCore"},
+      {"name": "y = z = x", "kind": "characterisation", "statement": "h(x) ≤ 2h(x), strict when h(x) > 0; ent_p ≥ 0 from LocalCore alone"},
+      {"name": "unread factor", "kind": "computation", "statement": "(a, b) ↦ y(b) on c ⊔ d has entropy h(y)"}
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Variables, links and admissibility",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegistersPartIII.Variable",
+     "statement": "(a) A variable over α: a context c, an abelian group A_x, code : Ω_c → A_x, peel : A_x → Ω_c with peel∘code = id, starts s on I_c, with dawn = reveals(s)∘peel additive at all ports; dawn∘code = reveals(s); Hom(x, y) additive maps; timely f: dawn_y∘f ≤ dawn_x; Clamp(x, H): |s_i| ≤ H, then dawn bounded by H. (b) x ⊔ y, Π_i x_i (finite I), late(x, d), play(x, t) with scene reveals(s) + t∘code; scene(play(late(x, d), t shifted d)) = scene(play(x, t)) shifted d; play(x ⊔ y, t∘pr₁ + u∘pr₂) = play(x, t) ⊔ play(y, u).",
+     "hypotheses": ["α alphabets over a type W"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Slab.lean (Slab, Slab.dawn, Slab.dawn_read, Slab.Timely, Slab.Clamp, Slab.prod, Slab.pi, Slab.late, Slab.play, Slab.scene_late, Slab.play_prod); OAI26TSF Definition 10.15, p. 281"},
+     "prerequisites": [
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.10",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "mathlib:AddCommGroup",
+      "mathlib:AddMonoidHom",
+      "mathlib:Function.LeftInverse"
+     ],
+     "api": [
+      {"name": "dawn test", "role": "definition", "statement": "reveals(s)∘peel, additive"},
+      {"name": "operations", "role": "construction", "statement": "⊔, Π, late, play with their dawn tests and scenes"}
+     ],
+     "tests": [
+      {"name": "two binary digits of ℤ/4", "kind": "non-example", "statement": "the dawn test is additive exactly when the low digit starts no earlier than the high digit"},
+      {"name": "identity coding", "kind": "compatibility", "statement": "zero starts and code = id give the play(t) of SimultaneousFeasibilityOfPrices §2.10(a)"}
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.Variable.stitch_twist",
+     "statement": "(a) Clamp(x, H) gives ex(−H, id) ≤ reveals(s_x). (b) For t on A_x × A_y, u on A_y and d ≥ 0, scene(play(x ⊔ y, t + u∘pr₂)) and the cold scene of 0_x ⊔ step_y(d) stitch to scene(play(x ⊔ late(y, d), t + (u shifted d)∘pr₂)). (c) If t is additive and bounded by B, Clamp(y, H) and B ≤ d − H, the same stitch to scene(play(x, t∘ι₁) ⊔ play(late(y, d), u shifted d)). (d) For f ∈ Hom(x, y), twist(f)(a, b) = b − f(a), mix(f) = twist(f)∘code; if t is additive on A_y bounded by B, Clamp(x, H), Clamp(y, K), f timely and max(K, B) − d ≤ −H, then scene(play(x, 0) ⊔ play(late(y, −d), t shifted −d)) and the cold scene of tap(d, mix f) stitch to scene(play(x ⊔ y, t∘twist f)).",
+     "hypotheses": ["x, y variables over α", "P ports"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Stitch.lean (Slab.ahead, Slab.wall_plain, Slab.wall, Slab.twist, Slab.mix, Slab.push); EllipticRank/LEX/Stitch.lean (Test.Stitch.left, Test.Stitch.carry)"},
+     "prerequisites": [
+      "target:3.9",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.21",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.10",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1"
+     ],
+     "api": [
+      {"name": "left and carry", "role": "lemma", "statement": "two consequences of the generating rule of stitching, in the route"}
+     ],
+     "tests": [
+      {"name": "(a) not ex(H, id)", "kind": "non-example", "statement": "one slot with start −H < 0: ex(H, id) ≤ reveals(s) fails"},
+      {"name": "(b) at d = 0", "kind": "degenerate", "statement": "the stitching of a tape with 0"}
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.Bed.Ready",
+     "statement": "Beds are internal variables over the token catalog; stage, starts, Clamp, ⊔, late, Π by transfer; ready: sound stage and moderate starts, then clamped by a moderate H. x ⊔ y ready for ready x, y; late(x, d) for ready x and moderate d; Π_i x_i for small I and ready x_i. rate_ω(x) = rate_ω(stage x); rate(late(x, d)) = rate(x); rate(x ⊔ y) = rate(x) + rate(y), rate(Π_i x_i) = Σ_i rate(x_i) for ready beds.",
+     "hypotheses": ["z an input", "ω an eye"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Bed.lean (Bed, Bed.stage, Bed.start, Bed.Clamp, Bed.Ready, Bed.Ready.bounds, Bed.Ready.prod, Bed.Ready.late, Bed.Ready.pi, Bed.rate, Bed.rate_late, Bed.rate_prod, Bed.rate_pi)"},
+     "prerequisites": [
+      "target:1.2", "target:1.4", "target:3.9",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [
+      {"name": "bed", "role": "definition", "statement": "internal variable over the token catalog"},
+      {"name": "ready", "role": "definition", "statement": "sound stage, moderate starts"}
+     ],
+     "tests": [
+      {"name": "late by Γ", "kind": "non-example", "statement": "for a ready x with a nonempty stage, late(x, Γ) has a sound stage but is not ready; a bed with the empty stage stays ready after every shift"},
+      {"name": "shifts leave rates", "kind": "computation", "statement": "rate(late(x, d)) = rate(x)"}
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.Link.Admissible",
+     "statement": "(a) Links (internal additive maps), 0, identity, composition, fst, snd, pair, twist, timeliness; faces (timely, compatible with a projection of contexts); mix(f) the read (a, b) ↦ code_y(b) − f(code_x(a)) on stage(x ⊔ y). (b) f admissible: x, y ready, f timely, h(mix f) ≤ rate_ω(y). (c) fst, snd faces; identity timely; f admissible and g a face from a ready bed give f∘g admissible; 0 admissible between ready beds; h(g∘mix f) = h(mix(g∘f)) for a face g; f : x → y ⊔ w admissible when fst∘f and snd∘f are; pair(f, g) admissible for admissible f, g.",
+     "hypotheses": ["z an input", "ω an eye", "x, y, w beds"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Sink.lean (Link, Link.twist, Link.Timely, Link.Face, Link.mix, Link.Sink, Link.face_fst, Link.face_snd, Link.timely_refl, Link.Sink.pre, Link.sink_zero, Link.aspect_price, Link.sink_prod, Link.Sink.pair); OAI26TSF Definition 10.16, p. 281"},
+     "prerequisites": [
+      "target:2.7", "target:2.8", "target:3.9", "target:3.11",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1"
+     ],
+     "api": [
+      {"name": "admissible link", "role": "definition", "statement": "ready ends, timely, h(mix f) ≤ rate(y)"},
+      {"name": "closure", "role": "theorem", "statement": "3.12(c)"}
+     ],
+     "tests": [
+      {"name": "zero link", "kind": "computation", "statement": "h(mix 0) = h(code_y) = rate(y): equality"},
+      {"name": "rate of the target", "kind": "non-example", "statement": "with rate(x ⊔ y) as bound every timely link would be admissible"}
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.Bed.Flat",
+     "statement": "ev_i : Π_j y_j → y_i is a face; for small I, ready x and admissible ev_i∘f for all i, f : x → Π_j y_j is admissible. x is flat if its identity is admissible. A face from a ready bed into a flat bed is admissible; x ⊔ y and Π_i x_i (small I) are flat when the factors are. The rate is legal on ready beds.",
+     "hypotheses": ["z an input", "ω an eye"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Mirror.lean (Bed.legal_rate', Link.proj, Link.face_proj, Link.sink_pi, Bed.Mirror, Bed.Mirror.face, Bed.Mirror.prod, Bed.Mirror.pi); OAI26TSF Definition 10.13, p. 279"},
+     "prerequisites": [
+      "target:1.1", "target:1.4", "target:2.8", "target:3.9", "target:3.11", "target:3.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [
+      {"name": "flat bed", "role": "definition", "statement": "identity admissible"}
+     ],
+     "tests": [
+      {"name": "empty product", "kind": "degenerate", "statement": "Π over the empty index is flat with rate 0"},
+      {"name": "faces into a flat bed", "kind": "computation", "statement": "fst : x ⊔ y → x admissible for flat x, ready y"}
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Tests on beds and their prices",
+   "targets": [
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.BedTest.price_mono",
+     "statement": "(a) Tests on a bed x at v (internal tests on A_x), play(t), gross(t) = fare(play t), price(t) = gross(t) − gross(0), reader; clear (additive, qualified) and good (x ready, clear, bounded by a moderate H). (b) For good t, play(t) records gross(t) and the reader reads price(t); 0 good on ready x; good tests closed under + and pull-back along links from ready beds; price(0) = 0; t ≤ u gives price(t) ≤ price(u); price(t) ≥ 0. (c) t ⊠ s = t∘fst + s∘snd; gross and price additive, gross(0 on x ⊔ y) = gross(0 on x) + gross(0 on y).",
+     "hypotheses": ["z an input", "ω an eye", "x a bed", "v a mode"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Song.lean (Song, Song.pull, Song.play, Song.gross, Song.price, Song.Clear, Song.Good, Song.Good.play, Song.good_zero, Song.Good.add, Song.Good.pull, Song.Good.reads, Song.price_zero, Song.Good.mono, Song.Good.nn, Song.prod, Song.gross_prod, Song.gross_zero_prod, Song.price_prod)"},
+     "prerequisites": [
+      "target:1.1", "target:2.5", "target:2.6", "target:3.9", "target:3.11", "target:3.12",
+      "roadmap:GlobalAndLocalRegisters §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1"
+     ],
+     "api": [
+      {"name": "gross value and price", "role": "definition", "statement": "gross(t) = fare(play t), price(t) = gross(t) − gross(0)"},
+      {"name": "good test", "role": "definition", "statement": "ready bed, additive, qualified, moderately bounded"}
+     ],
+     "tests": [
+      {"name": "gross carries the starts", "kind": "computation", "statement": "gross(0 on late(x, d)) = gross(0 on x) + res(d)·rate(x)"},
+      {"name": "test on one factor", "kind": "computation", "statement": "price(t∘fst) = price(t)"}
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.BedTest.price_late",
+     "statement": "(a) late(t, d) = t shifted d on late(x, d), good for good t and moderate d; T and the cold step(c, d) stitch to T shifted d. (b) gross(late(t, d)) = gross(t) + res(d)·rate(x), price(late(t, d)) = price(t) for good t and moderate d. (c) good t, u, tiny d ≥ 0, t ≤ u shifted d internally: price(t) ≤ price(u). (d) good t, u, moderate d ≥ 0, t ≤ u shifted d internally: price(t) ≤ price(u) + res(d)·rate(x).",
+     "hypotheses": ["z an input", "ω an eye", "x a bed", "v a mode"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Tempo.lean (Song.late, Song.Good.late, give private, Song.gross_late, Song.price_late, Song.tiny; (d) inside the proof of Song.tiny); OAI26TSF law 3 (readiness rule), p. 279"},
+     "prerequisites": [
+      "target:1.3", "target:2.5", "target:2.6", "target:3.9", "target:3.10", "target:3.11", "target:4.14",
+      "roadmap:GlobalAndLocalRegisters §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.21",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.10",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [
+      {"name": "late test", "role": "construction", "statement": "t shifted by d on late(x, d)"},
+      {"name": "moderate shift bound", "role": "theorem", "statement": "4.15(d)"}
+     ],
+     "tests": [
+      {"name": "(d) sharp", "kind": "computation", "statement": "zero starts, u = ex(0, id), t = ex(1, id), d = 1: rate(x) ≤ 0 + rate(x)"},
+      {"name": "(d) needs moderate d", "kind": "non-example", "statement": "d = Γ would give rate(x) ≤ 0 through the junk res(Γ) = 0"},
+      {"name": "(c) from (d)", "kind": "degenerate", "statement": "tiny d; t = u, d = 0"}
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIII.BedTest.price_substitute",
+     "statement": "ι₁ = pair(id, 0). (a) x ready, t good on x ⊔ y, u good on y: price(t∘ι₁) + price(u) ≤ price(t + u∘snd). (b) x, y ready, t good on x ⊔ y: price(t∘ι₁) ≤ price(t). (c) f : x → y admissible, t good on y: price(t∘twist f) ≤ price(t). (d) f : x → y admissible, t good on y: price(t∘f) ≤ price(t). (e) f, g, k : x → y admissible, y flat, t good on y: price(t∘(f − g + k)) ≤ price(t).",
+     "hypotheses": ["z an input", "ω an eye", "x, y beds", "v a mode"],
+     "locator": {"source": "OAI26lib", "where": "EllipticRank/FQ/Press/Shear.lean (Link.inl, Song.triangle, Song.restrict, Song.augment, Song.dpi, Link.tern, Song.tern); OAI26TSF Section 10.2.3, p. 283"},
+     "prerequisites": [
+      "target:1.3", "target:2.6", "target:2.7", "target:3.10", "target:3.11", "target:3.12", "target:3.13", "target:4.14", "target:4.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [
+      {"name": "deleting an input", "role": "theorem", "statement": "4.16(a)–(b)"},
+      {"name": "substitution", "role": "theorem", "statement": "4.16(c)–(e)"}
+     ],
+     "tests": [
+      {"name": "(a) at t = 0", "kind": "degenerate", "statement": "price(u) ≤ price(0 ⊠ u) = price(u)"},
+      {"name": "(b) on the first factor", "kind": "computation", "statement": "t = s ⊠ 0: price(s) ≤ price(s)"},
+      {"name": "(c) at f = 0", "kind": "degenerate", "statement": "twist(0) = snd: both sides price(t)"},
+      {"name": "(d) at f = 0", "kind": "degenerate", "statement": "t∘0 ~ 0: 0 ≤ price(t)"},
+      {"name": "(e) at g = k and g = 0", "kind": "characterisation", "statement": "g = k gives (d); g = 0 gives price(t∘(f + k)) ≤ price(t) without admissibility of f + k"}
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {"roadmap": "GlobalAndLocalRegisters", "sections": ["Conventions", "§1.2", "§1.3", "§2.5", "§2.6"], "what": "eyes; qualified tests and admits(book, v); price readers, frames, requested tickets, capped quotes; inputs; needed tickets, Done, worlds of a needed ticket, the evaluation rule"},
+  {"roadmap": "HyperfiniteLengthCategories", "sections": ["§2.4", "§2.5", "§3.6", "§3.7", "§3.8", "§4.9", "§4.10", "§4.11", "§4.12"], "what": "internal types, transfer and ★, internal maps and finiteness, testable types, plots and legality"},
+  {"roadmap": "HyperfiniteLengthCategoriesPartII", "sections": ["§1.1", "§1.2", "§2.6", "§2.7", "§3.8", "§4.10", "§4.11", "§4.12"], "what": "orders of magnitude, scales, moderate and tiny, R_G with val and res, legal residue families and small types, moderate bounds of legal families, finite-support measures, residue integrals and sums"},
+  {"roadmap": "HyperfiniteLengthCategoriesPartV", "sections": ["§1.1", "§1.2", "§1.3", "§1.4"], "what": "worlds and internal readers, observers and ready, the master oracle, the evaluation calculus and blends"},
+  {"roadmap": "SimultaneousFeasibilityOfPrices", "sections": ["§1.1", "§1.2", "§1.21", "§1.3", "§1.4", "§1.5", "§1.7", "§2.9", "§2.10"], "what": "contexts, tables, ent and rate; tokens and the token catalog; stitching; Invariant, LocalCore, Local; blocks and cost; scales; menus, Clamp, Blanket, Prices, joints, Adds, tickets; Same and taps; tapes, scenes, stitching facts, fare laws, clamps"},
+  {"roadmap": "ActivationOfProjectedProducts", "sections": ["§2.3"], "what": "stitching of tests (clause (d)) and its passage to larger tests, pull-backs, shifts and sums"},
+  {"roadmap": "PressureLawsAndTaggedPackets", "sections": ["§1.6"], "what": "ports, reads, tests, determination, Can and the order ≤"},
+  {"roadmap": "PressureLawsAndTaggedPacketsPartIV", "sections": ["§1.1"], "what": "bounded, shifted and additive tests; the calculus of ≤ (clause (o))"}
+ ],
+ "consumers": [
+  {"roadmap": "GlobalAndLocalRegistersPartIV", "what": "the forge: the charge of a guard, the market and the motor of a lab, on reads, stages, records, projections and marginals, variables, beds, admissible links and flat beds, prices, shifts, deletion and substitution (1.1, 1.2, 2.6, 2.8, 3.9, 3.11–3.13, 4.14–4.16) and the rules (R1)–(R2)"},
+  {"roadmap": "GlobalAndLocalRegistersPartV", "what": "the kiln: the construction of a delivery, on reads, sound stages, windows, rates, fares, records, entropy and subadditivity, beds and flat beds (1.1–1.4, 2.5–2.8, 3.11, 3.13)"}
+ ],
+ "gaps": []
+}

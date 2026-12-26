@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal the page positions (checked on pp. 277, 280 and 283). Same key and file as in the SimultaneousFeasibilityOfPrices and ActivationOfProjectedProducts manifests."
-cited_for = ["Scope", "7", "9", "12", "13", "15", "16", "17"]
+cited_for = ["Summary", "2.7", "2.8", "3.9", "3.12", "3.13", "4.15", "4.16", "Relation to the manuscript"]
 
 [[source]]
 id = "OAI26lib"
@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/EllipticRank/FQ/Press: Reads (1), Context (2), Window (3), Rates (4), Fare (5), Record (6), Scan (7), Project and Marginal (8), Slab (9), Stitch (10), Bed (11), Sink (12), Mirror (13), Song (14), Tempo (15), Shear (16); each section names its file and declarations"
+locator = "lean/OAI/NumberTheory/EllipticRank/FQ/Press: Reads (1.1), Context (1.2), Window (1.3), Rates (1.4), Fare (2.5), Record (2.6), Scan (2.7), Project and Marginal (2.8), Slab (3.9), Stitch (3.10), Bed (3.11), Sink (3.12), Mirror (3.13), Song (4.14), Tempo (4.15), Shear (4.16); lean/OAI/NumberTheory/EllipticRank/LEX/Stitch.lean (Test.Stitch.left, Test.Stitch.carry; 3.10); each section names its file and declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/FQ/Press/Shear.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/FQ/Press/Shear.lean"
 fetched_at = "2026-12-22T15:28:41Z"
@@ -34,5 +34,5 @@ sha256 = "14626c164aa30c26723a0e3a8493d4ffe193078230a2c6b0d131f266521832ea"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0. Keyed by FQ/Press/Shear.lean; the other sixteen files of FQ/Press were read at the same commit through the sources service. Consulted as text, not built; cited by path and declaration name. Same key as in the SimultaneousFeasibilityOfPrices and ActivationOfProjectedProducts manifests (keyed there by another file of the same commit)."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by FQ/Press/Shear.lean; the other sixteen files of FQ/Press, and EllipticRank/LEX/Stitch.lean for the stitching rules left and carry, were read at the same commit through the sources service. Consulted as text, not built; cited by path and declaration name. Same key as in the SimultaneousFeasibilityOfPrices and ActivationOfProjectedProducts manifests (keyed there by another file of the same commit)."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "2.8", "3.9", "3.10", "3.11", "3.12", "3.13", "4.14", "4.15", "4.16"]
