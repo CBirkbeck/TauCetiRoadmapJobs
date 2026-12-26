@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~32",
+  "head": "068e2f6f64007c3a8b414f2e7bced5444e58c92a",
+  "pr": 6769,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 379b3f9: the Needs line of 5.4, the Dependencies paragraph of Layer 5, the module docstring and one comment of Suggested.lean; previous C01-C03, N01, N02 repaired, N03 carried as an offer; no statement or declaration changed; automatic checks all passed, dependency check 0 problems, section check 0 findings, elaboration 13 sorry warnings and no error; fingerprint record (4 units, editorial) read at both ends; pull request text read against the head; seeded sample does not fall in the changed passages.",
+  "text": "29792cb4c998becc",
+  "supplier_gaps": "add"
+ }
+}
