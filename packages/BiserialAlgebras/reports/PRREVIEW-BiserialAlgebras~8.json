@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BiserialAlgebras~8",
+  "head": "d130ecf4c2a00b97d24bdd65ae7aadc6984bc478",
+  "pr": 9357,
+  "folder": "RepresentationTheory/BiserialAlgebras",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "review of the change against main: 198 changed lines since 83b55e7. Checked sections 4.3-4.12, the new worked examples and the three new Lean declarations with computed instances (A2, A3, Kronecker over a field and over the reals, the commutative diamond, two-cycles, truncated polynomial rings); sampled targets 4.3, 4.5, 4.7, 4.8, 4.10 in the change and 4.1, 4.2 as affected text; sources read: BR87 pp.162-173 (OCR scan), CPS Definition 3.1 and Theorems A-E, STV Lemma 5.2 and Theorem 5.1; Kr91 and CB89M paywalled, not read. Every supplier citation of the changed sections resolved on main: one does not state what is used (R01, QuiverRepresentations Layer 3 for bound representations). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with ten sorry warnings only. Fingerprint kinds agree with the text. One source issue (CPS Theorem D in characteristic dividing t).",
+  "text": "565e42b6aebc9c63",
+  "supplier_gaps": "add"
+ }
+}
