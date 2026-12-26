@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneWeightsAndPurity~21",
+  "head": "26b4db1e640ea69b9ef9afc7835f18b7e0f9321e",
+  "pr": 7284,
+  "folder": "DeligneWeightsAndPurity",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 26b4db1; checked the pull request's title and description against the head and against the folder's one-sentence change against main (Downstream consumers now cites AutomorphicLFunctionsAndLocalFactors §§AL.3.10.14–AL.3.10.15, both resolved at this head); §7.8 recomputed on four instances and read against WII (3.3.1); dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with 5 sorry warnings only; fingerprint kinds not verifiable (no report); the seeded sample lies in untouched text and was not re-read",
+  "text": "b991cab0c4621944",
+  "supplier_gaps": "add"
+ }
+}
