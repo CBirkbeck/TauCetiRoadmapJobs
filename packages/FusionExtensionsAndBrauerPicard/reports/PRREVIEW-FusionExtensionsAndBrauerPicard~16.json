@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FusionExtensionsAndBrauerPicard~16",
+  "head": "770e4e738336a97cdd21e4d0b372d7f6f0e54aed",
+  "pr": 6862,
+  "folder": "FusionExtensionsAndBrauerPicard",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 142 changed lines since 93fc6e5; checked the five previous remarks (R01 not repaired, the rest repaired), the changed passages of 1.7-1.10 with every new DN locator against arXiv v1, the congruence presentation of 1.10 and the Checks of 1.9 recomputed (the C4 congruence of the 1.9 Check is false), the supplier citations, the pull request's text; section check fails with six real UNRESOLVED lines, dependency check clean, Suggested.lean elaborates with no warning",
+  "text": "6d5ae0e128c840aa",
+  "supplier_gaps": "add"
+ }
+}
