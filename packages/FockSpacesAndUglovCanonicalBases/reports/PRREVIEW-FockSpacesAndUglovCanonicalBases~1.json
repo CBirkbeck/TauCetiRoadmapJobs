@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FockSpacesAndUglovCanonicalBases~1",
+  "head": "8574235a620e6ce256d885e76e887bbecf5540fe",
+  "pr": 9332,
+  "folder": "FockSpacesAndUglovCanonicalBases",
+  "date": "2026-12-26",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Scope check passed (mainstream; Uglov, Birkhauser 2000, verified via Crossref). All 15 sampled targets checked against Uglov arXiv v1 at their locators (31 locators); every Check recomputed. 11 supplier citations resolved against the cited sections (CyclotomicHeckeAlgebras at this head). Dependency check 0 problems, section check 0 findings; no build because the folder has no Suggested.lean (R01). R02: mutual supply with CyclotomicHeckeAlgebras section 3.4 as changed by this pull request. README Lean block elaborated alone. Frenkel Thm 1.6 and RSVV Thm 7.3 not read.",
+  "text": "fcdae9545d914319",
+  "supplier_gaps": "add"
+ }
+}
