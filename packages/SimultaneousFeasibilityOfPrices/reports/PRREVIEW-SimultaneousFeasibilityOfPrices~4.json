@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SimultaneousFeasibilityOfPrices~4",
+  "head": "2c1a1af3b5978e801933dbb02e93bdf0e1ff278d",
+  "pr": 8975,
+  "folder": "SimultaneousFeasibilityOfPrices",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since a3ca37f; this round read the pull request's title and description against the head (C01: the Validation paragraph says the diff has no path outside the roadmap folder, but two files of ConvexAnalysisAndDuality change; C02: 1.21 and Scope describe ActivationOfProjectedProducts 2.3(d) as stating stitching for an exact second test, while at the head of its pull request the definition is for any ports). Checked: the one sentence of ConvexAnalysisAndDuality 1.5 changed since a3ca37f, with computed instances; the 1.5 additions of the two other pull requests; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with two sorry warnings only. D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The overlap is real, but nothing in this roadmap's files settles it: whichever of the two pull requests merges second has to settle it in ConvexAnalysisAndDuality.",
+    "where": "ConvexAnalysisAndDuality §1.5, when the second of #8496 and #8975 merges",
+    "raised": "PRREVIEW-SimultaneousFeasibilityOfPrices~1"
+   }
+  ],
+  "text": "b9564b64b852ee65",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c1a1af3b5978e801933dbb02e93bdf0e1ff278d",
+   "head": "b287ea0ad1d0ed455bfec3390f6e537ad2a82657",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "SimultaneousFeasibilityOfPrices"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4fe97e4a53e7d760",
+   "to": "b9564b64b852ee65"
+  }
+ }
+}
