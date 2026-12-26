@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-SolitaryWavesAndBlowUp~8",
+  "head": "2b27fe4c36bbcecacc690ab1b670ed2bb5430244",
+  "pr": 8073,
+  "folder": "SolitaryWavesAndBlowUp",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 149 changed lines since 126e8f7; scope of new sections 6.5–6.6 checked against their stated provenance, literature searches and pinned library contact. Stopped at step 0: personal-source additions without established refereed support. Seeded sample, automatic checks and elaboration not reviewed because the scope check stopped the review.",
+  "text": "f9b1ff8a321f3295",
+  "supplier_gaps": "add"
+ }
+}
