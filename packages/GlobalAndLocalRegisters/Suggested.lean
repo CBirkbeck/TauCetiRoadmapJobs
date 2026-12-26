@@ -9,13 +9,16 @@ The roadmap is `README.md`; this file is not the roadmap. It states, against the
 and Tau Ceti and each with `sorry`, the headline theorems of the README that are statable at the
 pins, with the one definition they need.
 
-Stated here (README 1.1, levels of cardinality): the level of cardinality of a type, `HasLevel`,
-written with the beth numbers; the closure of a level under dependent sums (`HasLevel.sigma`,
-which contains the binary sums and products of README 1.1(b)); and the step from level `n` to
-level `n + 1` for function types (`HasLevel.arrow`). The clauses of README 1.1(b) for lists and
-sets of subsets, and the levels of `ℂ_p` in README 1.1(c), follow in one step from Mathlib's
-cardinal arithmetic and from Tau Ceti's bound of a second-countable space by `𝔠`; they are README
-targets only.
+Stated here (README 1.1, levels of cardinality): the general form of README 1.1(d), for an
+infinite cardinal `κ`, in its clauses for dependent sums (`mk_sigma_le_of_aleph0_le`, which
+contains the binary sums and products) and for function types
+(`mk_arrow_le_two_power_of_aleph0_le`); the level of cardinality of a type, `HasLevel`, written
+with the beth numbers; and the case `κ = ℶ_n` of the two clauses, the form the later layers use:
+the closure of a level under dependent sums (`HasLevel.sigma`) and the step from level `n` to
+level `n + 1` for function types (`HasLevel.arrow`) of README 1.1(b). The clauses of README
+1.1(b) and 1.1(d) for lists, multisets, subtypes, images, preimages and sets of subsets, and the
+levels of `ℂ_p` in README 1.1(c), follow in one step from Mathlib's cardinal arithmetic and from
+Tau Ceti's bound of a second-countable space by `𝔠`; they are README targets only.
 
 Not statable at the pins:
 
@@ -51,6 +54,24 @@ universe u v
 
 /-! ## Layer 1: levels of cardinality and price readers -/
 
+/-- README 1.1(d), dependent sums: let `κ` be an infinite cardinal. If the index type `α` and
+every fibre `β a` have at most `κ` elements (after lifting to a common universe), so does the
+dependent sum `Σ a, β a`; with two-element and constant index families this gives the sums
+`α ⊕ β` and products `α × β`. -/
+theorem mk_sigma_le_of_aleph0_le {α : Type u} {β : α → Type v} {κ : Cardinal.{max u v}}
+    (hκ : Cardinal.aleph0 ≤ κ) (hα : Cardinal.lift.{v} (Cardinal.mk α) ≤ κ)
+    (hβ : ∀ a, Cardinal.lift.{u} (Cardinal.mk (β a)) ≤ κ) :
+    Cardinal.mk (Σ a, β a) ≤ κ := by
+  sorry
+
+/-- README 1.1(d), function types: let `κ` be an infinite cardinal. If `α` and `β` have at most
+`κ` elements (after lifting to a common universe), then `α → β` has at most `2 ^ κ` elements. -/
+theorem mk_arrow_le_two_power_of_aleph0_le {α : Type u} {β : Type v} {κ : Cardinal.{max u v}}
+    (hκ : Cardinal.aleph0 ≤ κ) (hα : Cardinal.lift.{v} (Cardinal.mk α) ≤ κ)
+    (hβ : Cardinal.lift.{u} (Cardinal.mk β) ≤ κ) :
+    Cardinal.mk (α → β) ≤ 2 ^ κ := by
+  sorry
+
 /-- README 1.1: a type `α` has *level of cardinality* `n` when it has at most `ℶ_n` elements,
 `ℶ_0 = ℵ₀` and `ℶ_(n+1) = 2^ℶ_n`. By README 1.1(e) this is the family's condition
 `#α ≤ #Alphabet_n` for the iterated power sets `Alphabet_n` of `ℕ` (HyperfiniteLengthCategories
@@ -60,12 +81,14 @@ def HasLevel (α : Type u) (n : ℕ) : Prop :=
 
 /-- README 1.1(b): if the index type `α` and every fibre `β a` have level `n`, so does the
 dependent sum `Σ a, β a`; with two-element and constant index families this gives the sums
-`α ⊕ β` and products `α × β`. OAI26lib, EllipticRank/FQ/ShelfSpace.lean (`Space.sigma`). -/
+`α ⊕ β` and products `α × β`. This is `mk_sigma_le_of_aleph0_le` at `κ = ℶ_n`.
+OAI26lib, EllipticRank/FQ/ShelfSpace.lean (`Space.sigma`). -/
 theorem HasLevel.sigma {α : Type u} {β : α → Type v} {n : ℕ} (hα : HasLevel α n)
     (hβ : ∀ a, HasLevel (β a) n) : HasLevel (Σ a, β a) n := by
   sorry
 
-/-- README 1.1(b): if `α` and `β` have level `n`, then `α → β` has level `n + 1`.
+/-- README 1.1(b): if `α` and `β` have level `n`, then `α → β` has level `n + 1`. This is
+`mk_arrow_le_two_power_of_aleph0_le` at `κ = ℶ_n`, as `2 ^ ℶ_n = ℶ_(n+1)`.
 OAI26lib, EllipticRank/FQ/ShelfSpace.lean (`Space.arrow`). -/
 theorem HasLevel.arrow {α : Type u} {β : Type v} {n : ℕ} (hα : HasLevel α n)
     (hβ : HasLevel β n) : HasLevel (α → β) (n + 1) := by

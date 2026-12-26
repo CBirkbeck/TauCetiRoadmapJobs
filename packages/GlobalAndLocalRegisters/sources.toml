@@ -33,7 +33,7 @@ sha256 = "938f93c77087c19823da87b600deed04da29120b27dc18e6bcdb2fc0fc13669e"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/FQ/Delivery.lean; the 25 further files of the locator were read at the same commit through the same service, and the filed line ranges in them enclose the declarations they name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line. Same key as in the HyperfiniteLengthCategories, SimultaneousFeasibilityOfPrices and RestrictionSpacesOfStations manifests."
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/FQ/Delivery.lean; the 26 further files of the locator (23 restated and 3 located only) were read at the same commit through the same service, and the filed line ranges in them enclose the declarations they name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line. Same key as in the HyperfiniteLengthCategories, SimultaneousFeasibilityOfPrices and RestrictionSpacesOfStations manifests."
 cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "3.7", "3.8", "3.9", "3.10", "4.11", "4.12", "5.13", "5.14", "5.15"]
 
 [[source]]
