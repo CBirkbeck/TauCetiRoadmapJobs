@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecoratedRadoGroups~6",
+  "head": "e17330e560a9c80b72932b2979b3fed504728134",
+  "pr": 8019,
+  "folder": "DecoratedRadoGroups",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 34 changed lines since d6212b7. Every changed locator (KP section 3 after (3.1), section 4.1 before Prop. 4.5, proof of Prop. 4.14, Def. 3.1, Prop. 4.5) read in arXiv:2301.10342v1; seeded sample checked where it falls in the change (3.1, 4.5, 5.10); Math. Z. text not readable (paywall), listed under Not verifiable. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 20 sorry warnings only; 41 fingerprint transitions correctly editorial; nothing else changed outside the folder; description agrees with the head.",
+  "text": "a7941778c83e7267",
+  "supplier_gaps": "add"
+ }
+}
