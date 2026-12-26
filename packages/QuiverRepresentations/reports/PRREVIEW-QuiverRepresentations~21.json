@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuiverRepresentations~21",
+  "head": "c03606983917eabfcc30348a145246fb982104bc",
+  "pr": 8817,
+  "folder": "RepresentationTheory/QuiverRepresentations",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 44 changed lines since 174e751. Checked: the added section 0.2 (definition, m-adic statements, the homomorphism argument, three Checks) recomputed on one loop, two loops, A2 and the empty quiver; its five Derksen-Weyman-Zelevinsky locators read in arXiv:0704.0649v4; its four Tau Ceti carriers opened and elaborated at the pin; the two added list lines (consumer sentence, reference entry) against the consumer's Needs lines and the section's citations; record against the merge base (nothing removed); duplication audit across main, open pull requests and the pins (no other owner); dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with four sorry warnings only; automatic checks all passed. Of the seeded sample only 0.2 lies in changed text. No filed text.",
+  "text": "e6b5352f8ebcd9ca",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c03606983917eabfcc30348a145246fb982104bc",
+   "head": "400e0d2f2e4cd63e01794186fb563dc47aaac328",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "RepresentationTheory/QuiverRepresentations"
+   ],
+   "corrections": true
+  }
+ }
+}
