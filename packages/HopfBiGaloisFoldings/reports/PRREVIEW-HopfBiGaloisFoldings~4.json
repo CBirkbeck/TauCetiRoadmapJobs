@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HopfBiGaloisFoldings~4",
+  "head": "57dc96f771418f0a9d302cd5c0fb4e9938a2bd36",
+  "pr": 6838,
+  "folder": "HopfBiGaloisFoldings",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 67 changed lines since b69b321. Checked: the previous finding R01 (repaired; grouplikes of k^K and the commutator-block quotient recomputed on S3, C3, A5) and the previous small corrections and format notes (repaired); the changed passages of sections 0.3, 1.3, 1.4, 2.4, 3.1, 3.3, 3.4, the worked examples, the scope section and the supplier contract; the seven supplier citations of the changed sections, HopfCentralQuotients 0.1 at its open head; L and ALS at the standing field, Remark 3.9 and section 6.3. One new finding (P2): the first worked example lost its nonabelian qualifier and is false for abelian K. Lentner's thesis could not be read (host not classified by the sources service): its locators are listed as not verifiable. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with three sorry warnings only.",
+  "text": "8fea536f11e8dc55",
+  "supplier_gaps": "add"
+ }
+}
