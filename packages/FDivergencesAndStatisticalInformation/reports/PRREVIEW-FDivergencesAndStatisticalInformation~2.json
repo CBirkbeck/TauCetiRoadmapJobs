@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-FDivergencesAndStatisticalInformation~2",
+  "head": "8d744520377448f1119134f095f43aea8f5a6c46",
+  "pr": 9237,
+  "folder": "FDivergencesAndStatisticalInformation",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only: the four scope tests. Field, published mathematics and importance pass (venues of Liese-Vajda 2006, van Erven-Harremoes 2014 and Sason-Verdu 2016 verified from DBLP and the arXiv pages). The personal-mathematics test fails for section 4.5 target 3, sourced only to the pull request author's unpublished note; no maintainers' decision covers it. README and Suggested.lean were read in full; no other step of the review was made, and no automatic check was weighed.",
+  "text": "09ddad9b3d1d2fc7",
+  "supplier_gaps": "add"
+ }
+}
