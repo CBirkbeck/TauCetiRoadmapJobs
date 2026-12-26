@@ -144,13 +144,13 @@ Route. (b) Apply §1.1(b) to ξ_(t,i) with the #K + 1 tests q_t(i, ·) and f_k(t
 
 The collection's Lean development proves (b)–(c) and states (a) (OAI26lib, `P/Certificate.lean`: Cert, Can, can_zero, finish).
 
-*Needs:* §§1.1 and 1.3.
+*Needs:* §§1.1–1.3.
 
 *Status:* definitions and T1.
 
 **Checks.**
 
-- *B < 1 cannot be weakened to B ≤ 1.* At B = 1 the chain of (c) reads R ≤ bill(y, w) ≤ R, which is no contradiction.
+- *The route of (c) needs B < 1.* At B = 1 the chain of (c) reads R ≤ bill(y, w) ≤ R, which is no contradiction.
 
 ### 1.5 Lines of slopes and panels
 
@@ -193,7 +193,7 @@ Route. (a) err² ≤ 1, as Q and q_t lie in [0, 1]. E[off²] = avg_b (Σ_d cross
 
 The collection's Lean development proves (a)–(b) (OAI26lib, `P/Energy.lean`: err_bound, offset, variance, error, pool, eval_pool, exposure).
 
-*Needs:* §§1.2 and 1.5; HyperfiniteLengthCategoriesPartII 4.10.
+*Needs:* §§1.2, 1.3 and 1.5; HyperfiniteLengthCategoriesPartII 4.10.
 
 *Status:* T1.
 
@@ -215,7 +215,7 @@ Route. (a) On such rows inc(w, a) = Σ_i Σ_(c∈s) [a_i = c]·hit(i, a)·w(i, c
 
 The collection's Lean development proves (a)–(c) (OAI26lib, `P/Scatter.lean`: scatter, keys, keys_pool, card_keys, tested_pool, rowWidth, docketWidth, present; `P/Widths.lean`: widths).
 
-*Needs:* §§1.1, 1.5 and 1.6.
+*Needs:* §§1.1–1.6.
 
 *Status:* T1.
 
@@ -242,14 +242,14 @@ The collection's Lean development proves (a)–(c) (OAI26lib, `P/Round.lean`: re
 
 *Relation.* The bound of (c) has the exponent 2 + 20T, in which neither n nor the number of candidates occurs, while (d) has n in the exponent; 2.12 and 3.13 apply (c) with up to N tasks and with the candidates an arbitrary set. Carathéodory's theorem (§1.1(b)) and the sampling theorem of ApproximateNashEquilibria §3.1 thin one law against a finite family of functions, exactly and up to a given error respectively; against all cost tables in range that family is indexed by I × C, and C may be infinite. The proof of OAI26BSD Lemma 3.27 (pp. 47–49) reaches its contradiction through Brouwer's fixed point theorem applied to a product law P with AP = BP (p. 47); here the rounds of (a) divide the bound by 1 + e.
 
-*Needs:* §§1.3, 1.4 and 1.7.
+*Needs:* §§1.2–1.4 and 1.7.
 
 *Status:* T1.
 
 **Checks.**
 
 - *T = 0 never applies.* 2M < (1 + e)^0 = 1 fails for M ≥ 1, so (c) needs T ≥ 1. For e = 1 and M = 1 the least T is 2, as 2 < 4, giving at most R^42 rows.
-- *The two bounds, compared.* For n = 3, R = 48, e = 1, M = 1 and T = 2, (c) gives 48^42 ≈ 4·10^70 rows and (d), which needs only M < (1 + e)^T with T = 1, gives (145)^3 ≈ 3·10^6 rows; for n = 100 and R = 1600 with the same e, M, T, (d) gives (160001)^(100), far above (c)'s 1600^42 ≈ 4·10^134. The bound of (c) does not grow with n.
+- *The two bounds, compared.* For n = 3, R = 48, e = 1, M = 1 and T = 2, (c) gives 48^42 ≈ 4·10^70 rows and (d), which needs only M < (1 + e)^T with T = 1, gives (145)^3 ≈ 3·10^6 rows; for n = 100 and R = 1600 with the same e and M, (d), again at T = 1, gives (160001)^(100), far above (c)'s 1600^42 ≈ 4·10^134. The bound of (c) does not grow with n.
 
 ### Examples
 
@@ -258,7 +258,7 @@ The collection's Lean development proves (a)–(c) (OAI26lib, `P/Round.lean`: re
 
 ### Dependencies
 
-1.1 needs HyperfiniteLengthCategoriesPartII 4.10 and Mathlib. 1.2 needs 1.1. 1.3 needs 1.1 and 1.2. 1.4 needs 1.1 and 1.3. 1.5 needs 1.1–1.4. 1.6 needs 1.2, 1.5 and HyperfiniteLengthCategoriesPartII 4.10. 1.7 needs 1.1, 1.5 and 1.6. 1.8 needs 1.3, 1.4 and 1.7.
+1.1 needs HyperfiniteLengthCategoriesPartII 4.10 and Mathlib. 1.2 needs 1.1. 1.3 needs 1.1 and 1.2. 1.4 needs 1.1–1.3. 1.5 needs 1.1–1.4. 1.6 needs 1.2, 1.3, 1.5 and HyperfiniteLengthCategoriesPartII 4.10. 1.7 needs 1.1–1.6. 1.8 needs 1.2–1.4 and 1.7.
 
 ## Layer 2: Feasible systems and the selection lemma
 
@@ -399,7 +399,7 @@ The collection's Lean development proves (a)–(d) in the coordinate setting (OA
 **Checks.**
 
 - *A good clock, computed.* (1, 1, 2, 1, 16) is good: (1, 1, 1, 16) is a budget (16·1·1 ≤ 16), 16 ≥ 3 and 2 < 2² = 4. Its reaches are 16, 16^49 and 16^2401.
-- *Tiers go down, not up.* A break witnessed by B feasible through reach(n) is a break at every tier k ≤ n, as reach(k) ≤ reach(n); the converse fails, so a response at tier n is a response at all lower tiers and not at higher ones.
+- *Tiers go down, not up.* A break witnessed by B feasible through reach(n) is a break at every tier k ≤ n, as reach(k) ≤ reach(n); the converse fails, so a response at tier n is a response at all lower tiers and not necessarily at higher ones.
 - *Empty menus.* An empty menu asks nothing: the response condition is on nonempty menus only, and §2.12 needs nonempty candidate sets.
 
 ### 3.14 Trees of responses
@@ -519,13 +519,13 @@ The collection's Lean development proves (a)–(b), with decode fixed by choice 
 
 *Relation.* OAI26BSD Theorem 3.26 (p. 46) assumes feasibility through an infinite S, log N ≤ (log S)^a and log M and 1/ε subpower at log S, and (3.9) takes 1/ε = log M = e_(.9); here the holding ledger of tickets is feasible through reach(2·capacity) because reach(2·capacity)·size ≤ width, with M = ceiling, ε = precision^(−2) and N = size².
 
-*Needs:* §§3.13, 3.15 and 4.17; HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.7, HyperfiniteLengthCategories 3.8 and HyperfiniteLengthCategories 4.13; HyperfiniteLengthCategoriesPartII 1.1 and HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartV 1.1; GlobalAndLocalRegisters 1.1.
+*Needs:* §§3.13, 3.15 and 4.17; HyperfiniteLengthCategories 1.1, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.7, HyperfiniteLengthCategories 3.8 and HyperfiniteLengthCategories 4.13; HyperfiniteLengthCategoriesPartII 1.1 and HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartV 1.1; GlobalAndLocalRegisters §1.1.
 
 *Status:* T1.
 
 **Checks.**
 
-- *The levels, computed.* Tickets 32, worlds 32, ℝ at most 1, readers 33 (maps from worlds to ℝ), menus 34 (sets of readers), reader queries 34. A menu is any set of readers, not a finite one, which is why reader queries sit at level 34 and not 33.
+- *The levels, computed.* Tickets 32, worlds 32, ℝ 32 (it has every level ≥ 1), readers 33 (maps from worlds to ℝ), menus 34 (sets of readers), reader queries 34. A menu is any set of readers, not a finite one, which is why reader queries sit at level 34 and not 33.
 - *Bundles of the empty scroll.* bundle_n(empty scroll) is (∅, ∅), below every n.
 
 ### 4.19 Trails
@@ -574,7 +574,7 @@ The collection's Lean development proves (c) (OAI26lib, `P/Observe.lean`: Vector
 **Checks.**
 
 - *Residuals are consistent with pins.* If t knows the pins of s at v and of s′ at v′, then v_f = v′_f for f ∈ s ∩ s′: a common point of the two known events gives both values.
-- *Fullness True needs the holding ledger.* Without the clause origin ⊆ stage(j), internal ledgers pinning every reader at the point run_ρ(w₀) of one internal world w₀ would qualify, and their residual observer would be f ↦ clamp(f)(w₀), evaluation at w₀ on bounded readers; by the Check of HyperfiniteLengthCategoriesPartV §1.2 such an evaluation is an observer with fullness False only. The holding ledger forces support on the worlds of at most ν tickets containing each fitting world.
+- *Fullness True needs the holding ledger.* With the empty ledger in place of origin, both in the clause origin ⊆ stage(j) and as the ledger over which responses are taken, the internal ledgers whose one cell is the point run_ρ(w₀) of one internal world w₀ would qualify: such a ledger pins every internal finite set of readers at the values of that point and is itself feasible through every n, so a nonempty menu with a member f whose coordinate x_f there lies outside (1, γ) is broken in it, and any other nonempty menu is answered in it, its coordinates there being at least 1 > 0. Their residual observer would be f ↦ clamp(f)(w₀), evaluation at w₀ on bounded readers; by the Check of HyperfiniteLengthCategoriesPartV §1.2 such an evaluation is an observer with fullness False only. Dropping the clause origin ⊆ stage(j) alone does not admit these ledgers: for an internal ticket a ∉ w₀ and the bounded reader f equal to ρ + 5 at w₀ and to 0 at every other world, the reader query with no readers and the one menu {f} gets no response, since {f} is not answered (x_f = −5 at the point, and −5 > −5·(1 + ρ^(−2))), and it is broken in no ledger containing origin and feasible through 2, as x_f = ρ on the cell holds({a}) of origin and ρ ∈ (1, γ), the triple having ρ ≥ 2 and γ ≥ 2ρ. The holding ledger forces support on the worlds of at most ν tickets containing each fitting world.
 
 ### 4.21 Readiness of the selection oracle
 
@@ -604,7 +604,7 @@ The collection's Lean development proves (b) (OAI26lib, `P/Ready.lean`: lost, wo
 
 ### Dependencies
 
-4.16 needs 2.9, HyperfiniteLengthCategoriesPartV 1.1 and Mathlib. 4.17 needs HyperfiniteLengthCategories 1.1, HyperfiniteLengthCategories 1.3, HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategories 3.7 and HyperfiniteLengthCategories 3.8. 4.18 needs 3.13, 3.15, 4.17, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.7, HyperfiniteLengthCategories 3.8, HyperfiniteLengthCategories 4.13, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartV 1.1 and GlobalAndLocalRegisters 1.1. 4.19 needs 2.9, 3.13, 3.14, 4.16, 4.17, 4.18, HyperfiniteLengthCategories 1.1, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6 and HyperfiniteLengthCategoriesPartV 1.1. 4.20 needs 2.9, 4.16, 4.18, 4.19, HyperfiniteLengthCategories 1.1, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategoriesPartV 1.1 and HyperfiniteLengthCategoriesPartV 1.2. 4.21 needs 3.13, 4.19, 4.20, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategoriesPartV 1.1 and HyperfiniteLengthCategoriesPartV 1.2.
+4.16 needs 2.9, HyperfiniteLengthCategoriesPartV 1.1 and Mathlib. 4.17 needs HyperfiniteLengthCategories 1.1, HyperfiniteLengthCategories 1.3, HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategories 3.7 and HyperfiniteLengthCategories 3.8. 4.18 needs 3.13, 3.15, 4.17, HyperfiniteLengthCategories 1.1, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.7, HyperfiniteLengthCategories 3.8, HyperfiniteLengthCategories 4.13, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartV 1.1 and GlobalAndLocalRegisters §1.1. 4.19 needs 2.9, 3.13, 3.14, 4.16, 4.17, 4.18, HyperfiniteLengthCategories 1.1, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6 and HyperfiniteLengthCategoriesPartV 1.1. 4.20 needs 2.9, 4.16, 4.18, 4.19, HyperfiniteLengthCategories 1.1, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategoriesPartV 1.1 and HyperfiniteLengthCategoriesPartV 1.2. 4.21 needs 3.13, 4.19, 4.20, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategoriesPartV 1.1 and HyperfiniteLengthCategoriesPartV 1.2.
 
 ## Downstream consumers
 
@@ -640,7 +640,7 @@ The two-stage transfer of §4.17(d) is stated in the collection's universe, wher
 
 - `Mathlib/Analysis/Convex/Caratheodory.lean`: `eq_pos_convex_span_of_mem_convexHull` (a point of the convex hull of s is a positive convex combination of an affinely independent finite family in s), for §1.1(b).
 - `Mathlib/LinearAlgebra/AffineSpace/FiniteDimensional.lean`: `AffineIndependent.card_le_finrank_succ` (an affinely independent family in a space of finite dimension d has at most d + 1 members), for §1.1(b).
-- `Mathlib/Algebra/BigOperators/Ring/Finset.lean`: `Finset.prod_univ_sum` (a product over a finite type of sums is the sum over `Fintype.piFinset` of products), for §1.1(c); `Mathlib/Data/Fintype/Pi.lean`: `Fintype.piFinset`; `Equiv.sum_comp` (reindexing a sum over a finite type by an equivalence), for §1.1(a).
+- `Mathlib/Algebra/BigOperators/Ring/Finset.lean`: `Finset.prod_univ_sum` (a product over a finite type of sums is the sum over `Fintype.piFinset` of products), for §1.1(c); `Mathlib/Data/Fintype/Pi.lean`: `Fintype.piFinset`; `Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean`: `Equiv.sum_comp` (reindexing a sum over a finite type by an equivalence, the additive form of `Equiv.prod_comp`), for §1.1(a).
 - `Mathlib/Data/ZMod/Defs.lean`: `ZMod`, the torus of §1.5(a).
 - `Mathlib/Topology/Compactness/Compact.lean`: `IsCompact.inter_right` (a compact set meets a closed set in a compact set) and `IsCompact.image` (continuous images of compact sets are compact), for §§2.9(a) and 2.10; `Mathlib/Topology/Order/Compact.lean`: `isCompact_Icc`, with the instance making closed boxes of ℝ^X compact, for §4.16(a).
 - `Mathlib/Topology/Algebra/ContinuousAffineMap.lean`: `ContinuousAffineMap`, the queries of Layers 2 and 3.
@@ -648,7 +648,7 @@ The two-stage transfer of §4.17(d) is stated in the collection's universe, wher
 - `Mathlib/Analysis/Convex/Radon.lean`: `Convex.helly_theorem_compact'` (in a Hausdorff real space of finite dimension d, a family of compact convex sets any at most d + 1 of which meet has a common point), for §2.10.
 - `Mathlib/Analysis/Convex/Topology.lean`: `closedConvexHull`, `isClosed_closedConvexHull`, `convex_closedConvexHull`, for §4.16(b).
 - `Mathlib/LinearAlgebra/Basis/VectorSpace.lean`: `LinearMap.exists_leftInverse_of_injective` (an injective linear map between vector spaces has a linear left inverse), for §4.16(a).
-- `Mathlib/Analysis/Complex/Exponential.lean`: `Real.add_one_le_exp`; `Mathlib/Analysis/SpecialFunctions/Log/Basic.lean`: `Real.one_sub_inv_le_log_of_pos` (1 − 1/x ≤ log x for x > 0) and `Real.log_le_sub_one_of_pos` (log x ≤ x − 1 for x > 0); `Nat.ceil`; for §3.15.
+- `Mathlib/Analysis/Complex/Exponential.lean`: `Real.add_one_le_exp`; `Mathlib/Analysis/SpecialFunctions/Log/Basic.lean`: `Real.one_sub_inv_le_log_of_pos` (1 − 1/x ≤ log x for x > 0) and `Real.log_le_sub_one_of_pos` (log x ≤ x − 1 for x > 0); `Mathlib/Algebra/Order/Floor/Defs.lean`: `Nat.ceil`; for §3.15.
 
 ### From TauCetiRoadmap.ConvexAnalysisAndDuality
 

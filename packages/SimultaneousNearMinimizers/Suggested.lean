@@ -27,8 +27,8 @@ Stated below:
   `reach(r₀ + k)` has prefix-monotone extensions, feasible through `3`, that respond at tier `r₀`
   to every query bundle of every list of length at most `k`.
 
-The coordinate forms of the README (§§2.12(b) and 3.14(b)) are these statements for the space
-`X → ℝ` with the coordinate queries; they are README targets.
+The coordinate forms of the two theorems above on desks (README §§2.12(b) and 3.14(b)) are these
+statements for the space `X → ℝ` with the coordinate queries; they are README targets.
 
 Headline theorem of the README that is not statable at the pins:
 
