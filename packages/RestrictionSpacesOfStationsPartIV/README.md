@@ -31,7 +31,7 @@ Below, Layer 0 states lattice modes, tensor units and universal orders; Layer 1 
   | §§18–21 | 5.18–5.21 | two shifts; one realisation at two shifts; cables and lifted units; trims and the boost |
   | §22 | Provenance | the manuscripts compared |
 
-  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The clause letters are those of the family's citations; the clauses 1.3(g) and the primed clauses (1.3(e′), 3.11(b′), …) lie outside that numbering, and so does section 0.23, whose minor id is the first after the family's §22.
+  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The clause letters are those of the family's citations; the clauses 1.3(g) and 2.8(e) and the primed clauses (1.3(e′), 3.11(b′), …) lie outside that numbering, and so does section 0.23, whose minor id is the first after the family's §22.
 - **The prism.** K is a number field in the lowest universe, n_K = [K : ℚ], and Gal(K/ℚ) is the group of ℚ-automorphisms of K (for K not Galois, its automorphism group). p is a prime, v : K → ℂ_p a ring map (ℂ_p is Mathlib's `PadicComplex`, with |p| = 1/p) and J ∈ ℤ. The shifts are the integers j ≤ J, and the nodes are the pairs i = (j, σ) with shift(i) = j and colour(i) = σ ∈ Gal(K/ℚ). A prism P at (v, J) is that of PressureLawsAndTaggedPacketsPartIII §3.7: a local domain R with maximal ideal m_R, u ∈ R, a real μ, a ring map map from R to A_inf, naturals e_j and elements Ξ_j ∈ R for the shifts, elements β(i) of T = R ⊗_ℤ O_K and naturals c(i, k) for the nodes, with ζ_j = ghost_j ∘ map : R → ℂ_p, eval_(j,σ)(x ⊗ a) = ζ_j(x)·v(σa) and q = #(R/m_R). This roadmap uses these of its conditions:
   - *base:* q > 1; p and u are prime elements of R, neither divides the other, and m_R = (p, u);
   - *mesh:* μ > 0, and e_j > 0 with e_j·μ = p^(−j)·log p for every shift j;
@@ -360,7 +360,7 @@ Route (T1).
 
 Known, cited. For submodules S, S′ of a module M over any ring, 0 → M/(S ∩ S′) → M/S × M/S′ → M/(S + S′) → 0, with a ↦ (a, a) and (a, b) ↦ a − b, is exact (Tau Ceti `Submodule.shortExact_quotientInfSupShortComplex`; for ideals the first map is Mathlib's `Ideal.quotientInfToPiQuotient`, injective). Modulo I(xy), (b) is its case M = T, S = (x), S′ = (y): (x) ∩ (y) = (xy), since for a multiple yt of y lying in (x), ι(x) | ι(y)·ι(t) gives ι(x) | ι(t) by coprimality and then x | t by 1.5(c); F/I(xy) = F/I(x) × F/I(y) (2.7), lat(x)/I(x) = T/(x) and lat(xy)/I(xy) = T/(xy) (1.5(c)), and the image of T/(xy) in T/(x) × T/(y) has index #T/(x, y).
 
-*Needs:* §§1.1, 1.2, 1.5, 2.6 and 2.7; Mathlib `Localization.Away`, `Ideal.quotientInfRingEquivPiQuotient`; Tau Ceti `Submodule.shortExact_quotientInfSupShortComplex`.
+*Needs:* §§1.1, 1.2, 1.4, 1.5, 2.6 and 2.7; Mathlib `Localization.Away`, `Ideal.quotientInfRingEquivPiQuotient`; Tau Ceti `Submodule.shortExact_quotientInfSupShortComplex`.
 
 Locators: OAI26lib RL/Double.lean (double, lat_double, on_double, goes, lands, onto, rix_double, joint, rix_relax).
 
@@ -408,7 +408,7 @@ The cuts cut(x, 1) = lat(x) and cut(x, x) = I(x); the relaxed lattice of Ξ_j an
 
 ### Dependencies
 
-2.6 needs 1.1, 1.2, 1.4 and 1.5. 2.7 needs 1.3, 1.4, 1.5 and Mathlib's Chinese remainder theorem. 2.8 needs 1.1, 1.2, 1.5, 2.6 and 2.7, and its clause (e) Mathlib's Chinese remainder theorem and Tau Ceti's exact Mayer–Vietoris sequence of two submodules. 2.9 needs 1.1, 1.2, 1.3, 1.4 and 2.6.
+2.6 needs 1.1, 1.2, 1.4 and 1.5. 2.7 needs 1.3, 1.4, 1.5 and Mathlib's Chinese remainder theorem. 2.8 needs 1.1, 1.2, 1.4, 1.5, 2.6 and 2.7, and its clause (e) Mathlib's Chinese remainder theorem and Tau Ceti's exact Mayer–Vietoris sequence of two submodules. 2.9 needs 1.1, 1.2, 1.3, 1.4 and 2.6.
 
 ## Layer 3: branch powers, interpolation, separation and the ratio lattice
 
@@ -422,7 +422,7 @@ Let P be a prism at (v, J), j a shift and m ∈ ℕ. For σ ∈ Gal(K/ℚ): the 
 
 Route (T1). 1.3(a), 1.5(b) and 2.7; induction over s with 2.7(b). e_τ ≡ 0 mod O_τ, hence modulo B_σ for τ ≠ σ, and e_σ ≡ 1 mod B_σ.
 
-*Needs:* §§1.3, 1.5 and 2.7.
+*Needs:* §§1.3, 1.4, 1.5 and 2.7.
 
 Locators: OAI26lib RL/Colors.lean (B, prod_B, B_dvd, clean_B, fork_B, combine_B, other, projector, fork_other, mul_other, stitch, stitch_eq, stitch_at).
 
@@ -454,7 +454,7 @@ Route (T1).
 - (c) Induction on s, with r = 0 for s empty. Adding t: take r for s, a, b for y_t by (b), f_t′ = β(g(t′))^(m_t′), and d = Π f_t′ over the t′ ∈ s with y_t′ ≠ y_t. Each such g(t′) ≠ g(t) has c(g(t), g(t′)) = 0 by coherence, so f_t is coprime to d·a by (a): u·f_t + w·d·a = 1. Put r′ = r + w·d·(b − a·r). Modulo f_t: ι(r′) ≡ ι(r) + ι(w·d·a)·(κ(y_t) − ι(r)) ≡ κ(y_t). Modulo f_t′ for t′ ∈ s: either y_t′ = y_t and the correction is ≡ ι(w·d·a)·(κ(y_t) − κ(y_t′)) = 0, or f_t′ | d.
 - (b′), (c′) PrismAPI holds (PressureLawsAndTaggedPacketsPartIII §3.8, whose clause on local fractions rests on the integral weak approximation of PressureLawsAndTaggedPacketsPartIII §3.6(c)); then (b), (c).
 
-*Needs:* §§1.3 and 1.5; PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
+*Needs:* §§1.3, 1.4 and 1.5; PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
 
 Locators: OAI26lib RL/Interpolate.lean (cop_beta, cop_beta_unit, IntegralNode, node_den, interpolate).
 
@@ -462,7 +462,7 @@ Locators: OAI26lib RL/Interpolate.lean (cop_beta, cop_beta_unit, IntegralNode, n
 
 **Checks.**
 
-- *Coherence is needed.* For K = ℚ and shifts j ≠ k, c(j, k) = e_(max(j,k)) > 0, and (Ξ_j, Ξ_k) = (Ξ_j, U^(e_(max(j,k)))) lies in the maximal ideal (p, u) of T = R: Ξ_j and Ξ_k are not coprime, so (a) needs c(i, k) = 0, and the values at two overlapping nodes must agree in (c).
+- *Coherence is needed.* For K = ℚ and shifts j ≠ k, c(j, k) = e_(max(j,k)) > 0, and (Ξ_j, Ξ_k) = (Ξ_j, U^(e_(max(j,k)))) lies in the maximal ideal (p, u) of T = R: Ξ_j and Ξ_k are not coprime, so (a) needs c(i, k) = 0, and the values at two overlapping nodes must agree in (c). The values 0 at the node of shift j and 1 at that of shift k, with exponents 1, have no interpolant: by 1.5(c) it would give Ξ_j | r and Ξ_k | r − 1, so 1 ∈ (Ξ_j, Ξ_k) ⊆ (p, u). Not every incoherent pair of values fails: the values 0 and p, which differ too, are interpolated with exponents 1 by r = g·Ξ_j for any g, h ∈ R with p = g·Ξ_j + h·Ξ_k, which exist as p ∈ (Ξ_j, U^(e_j)) ⊆ (Ξ_j, U^(e_(max(j,k)))) = (Ξ_j, Ξ_k) (1.3(b), and e_(max(j,k)) ≤ e_j by 1.3(d)).
 
 ### 3.12 The separated lattice and representatives
 
@@ -484,7 +484,7 @@ Route (T1).
 - (c) 3.11(c) at one node, resp. at the nodes (j, σ) for all σ with the values y(σ) and exponent m; then 3.10 and 1.5(e).
 - (c′) 3.11(c′) in place of 3.11(c).
 
-*Needs:* §§1.5, 2.6, 3.10 and 3.11.
+*Needs:* §§1.4, 1.5, 2.6, 3.10 and 3.11.
 
 Locators: OAI26lib RL/Sep.lean (sep, mem_sep, lat_sep, on_sep, stitch_sep, sep_iff, sep_scale, sep_pad, Represents, portray, represents_portray, κ_lat_beta, Represents.mem_sep, Represents.mem_lat).
 
@@ -522,7 +522,7 @@ Route (T1).
 
 Known, compared. The route of PressureLawsAndTaggedPacketsPartIII §3.8 obtains the overlap sum from the discriminant. Its classical counterpart, not used here, is the different exponent of a monogenic extension of local fields as the valuation of the derivative of the minimal polynomial at the generator, the sum of the valuations of the differences from the other conjugates: the different is owned by the completed roadmap LocalFieldsRamification (its contract *Different and discriminant*), and the monogenic formula is Tau Ceti `TauCeti.natCast_differentExponent_eq_addVal_aeval_derivative_minpoly`.
 
-*Needs:* §§1.1, 1.2, 1.3, 2.6, 2.8, 3.10 and 3.12; PressureLawsAndTaggedPacketsPartIII §3.7; Mathlib `Nat.ceil`.
+*Needs:* §§1.1, 1.2, 1.3, 1.4, 2.6, 2.8, 3.10 and 3.12; PressureLawsAndTaggedPacketsPartIII §3.7; Mathlib `Nat.ceil`.
 
 Locators: OAI26lib RL/Conduct.lean (clearance, conduct_c, conduct_single, conduct_many, conduct), RL/SepGap.lean (contact, contact_insert, mult_rest, sep_sq, linked_sep, contact_mass, gap_sep).
 
@@ -564,7 +564,7 @@ The branch projectors over the rationals (one colour, e_σ ≡ 1); the gap of se
 
 ### Dependencies
 
-3.10 needs 1.3, 1.5 and 2.7. 3.11 needs 1.3, 1.5 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8; its primed clauses are the ones that need PressureLawsAndTaggedPacketsPartIII §3.8. 3.12 needs 1.5, 2.6, 3.10 and 3.11. 3.13 needs 1.1, 1.2, 1.3, 2.6, 2.8, 3.10, 3.12 and PressureLawsAndTaggedPacketsPartIII §3.7. 3.14 needs 1.3, 1.4, 1.5 and 3.12.
+3.10 needs 1.3, 1.4, 1.5 and 2.7. 3.11 needs 1.3, 1.4, 1.5 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8; its primed clauses are the ones that need PressureLawsAndTaggedPacketsPartIII §3.8. 3.12 needs 1.4, 1.5, 2.6, 3.10 and 3.11. 3.13 needs 1.1, 1.2, 1.3, 1.4, 2.6, 2.8, 3.10, 3.12 and PressureLawsAndTaggedPacketsPartIII §3.7. 3.14 needs 1.3, 1.4, 1.5 and 3.12.
 
 ## Layer 4: matrix maps on lanes, cabins and letters
 
@@ -652,7 +652,7 @@ Route (T1).
 - (e) By 4.15(b) it suffices that A_(rs)·P_X(a) ⊆ P_X(a). If shape(a) ≥ 1: A_(rs) ∈ sep(j_X, m_X) (3.12(c)) and 4.16(a). If M is inertia-coherent: c((j, σ), (j, τ)) > 0 gives, by the colour condition of the prism with m = 0 (PressureLawsAndTaggedPacketsPartIII §3.7), |v(τx) − v(σx)| < 1 whenever |v(σx)| ≤ 1, so τσ^(−1) is inertial and M(τ) = M(σ); then A_(rs) ∈ lat(c_X) (3.12(c)) and 2.6(a), as P_X(a) ⊇ g_X.
 - (e′) 3.12(c′) in place of 3.12(c).
 
-*Needs:* §§1.5, 2.6, 3.10, 3.12, 4.15 and 4.16; PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
+*Needs:* §§1.1, 1.4, 1.5, 2.6, 3.10, 3.12, 4.15 and 4.16; PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
 
 Locators: OAI26lib RR/Dock/Letter.lean (Letter, poem, letter_poem, letter_zero, letter_float, add, sub, mul, mono, agree, stable).
 
@@ -669,7 +669,7 @@ Masts M(ℓ, e) for ℓ ≠ p, which fix every lattice; the cabins of order 0, w
 
 ### Dependencies
 
-4.15 needs 1.1, 1.4 and PressureLawsAndTaggedPacketsPartIII §3.7. 4.16 needs 0.23, 1.1, 1.2, 1.3, 1.4, 1.5, 2.6, 3.12, 3.13 and 3.14. 4.17 needs 1.5, 2.6, 3.10, 3.12, 4.15, 4.16 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
+4.15 needs 1.1, 1.4 and PressureLawsAndTaggedPacketsPartIII §3.7. 4.16 needs 0.23, 1.1, 1.2, 1.3, 1.4, 1.5, 2.6, 3.12, 3.13 and 3.14. 4.17 needs 1.1, 1.4, 1.5, 2.6, 3.10, 3.12, 4.15, 4.16 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
 
 ## Layer 5: two shifts and the lift of units
 
@@ -704,7 +704,7 @@ Route (T1). *Room:* for e > 0 and d + e·m ≤ e·n, k = n − m satisfies d ≤
 - Last clause: π ∈ (X_(j_Y)^f, X_(j_X)) (1.3(e)), and 1.2(c) (exponents n and m_X, power m_X + n) gives π^(m_X+n) ∈ (c_Y, c_X); if n < m_X, X_(j_X) ∈ (X_(j_Y)^f, π) and 1.2(c) (exponents n and m_X − n, power m_X) give c_X ∈ (c_Y, π^(m_X−n)); then 2.6(b).
 - (c′) (c) and 1.3(g).
 
-*Needs:* §§1.2, 1.3, 1.5, 2.6, 2.7, 2.8 and 4.16.
+*Needs:* §§1.1, 1.2, 1.3, 1.4, 1.5, 2.6, 2.7, 2.8 and 4.16.
 
 Locators: OAI26lib RR/Lens/Side.lean (lock, slit, polar, SplitJoint, lock_swap, lock_off, slit_off, split_off, split_of, lock_vol, slits_u, room_left, box_below, slit_lo, slit_layer), RR/Lens/Lock.lean (lock_coat, slit_upper, slit_lower).
 
@@ -717,7 +717,7 @@ Locators: OAI26lib RR/Lens/Side.lean (lock, slit, polar, SplitJoint, lock_swap, 
 
 ### 5.19 One realisation at two shifts
 
-Let K be Galois and P a prism at (v, J).
+Let K be Galois, P a prism at (v, J) and Λ a finite type.
 
 **Statement.**
 
@@ -739,7 +739,7 @@ Route (T1).
 
 Known: (a) is the iterate of the defining congruence of a Frobenius element, written out here; Tau Ceti `IsArithFrobAt.mk_pow_smul` is the same induction for an arithmetic Frobenius element acting on a residue ring S/Q, and (a) is its reading on O_v for Frob_v.
 
-*Needs:* §§1.3, 3.11, 4.15 and 4.17; PressureLawsAndTaggedPacketsPartIII §§3.6, 3.7 and 3.8.
+*Needs:* §§1.1, 1.3, 1.4, 2.6, 3.11, 4.15, 4.16 and 4.17; PressureLawsAndTaggedPacketsPartIII §§3.6, 3.7 and 3.8.
 
 Locators: OAI26lib RR/Lens/Common.lean (frob_power, collide_val, common), with RankCircuits/Place/Inertia.lean (pad_frob_iter, padAV_smul_pow) for the induction of (a), run in O_K modulo the prime of v and then passed to O_v.
 
@@ -777,7 +777,7 @@ Route (T1).
 - (e) (d) gives r; |v(τ(f(τ)))| = 1 for every τ, so r is a unit by (b); then (a).
 - (d′), (e′) 3.11(c′) in place of 3.11(c).
 
-*Needs:* §§0.23, 1.5 and 3.11; PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
+*Needs:* §§0.23, 1.4, 1.5 and 3.11; PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
 
 Locators: OAI26lib RR/Compass/Signal.lean (eval_iff, unit_of_code, cable, cable_lift, liftUnit, lift_at).
 
@@ -809,7 +809,7 @@ Route (T1).
 - (c) The universal order at the ring F, the ideal ρ·F and the units ξ_a. Second: by 3.10 work modulo β(j_X, σ)^(min(h, m_X)) for each σ, where V ≡ κ(W(σ)) and D_k·κ(W(σ)) = diag(ξ^k), and apply the first with ρ = ι(β(j_X, σ)). Third: r = V·, and by 4.15(b) it suffices that min(m, max(n + h, 1)) ≤ min(h, m) + min(m, max(n, 1)) with m = m_X: for n ≥ 1, min(m, n + h) ≤ min(m, h) + min(m, n); for n = 0, min(m, max(h, 1)) ≤ min(h, m) + min(m, 1).
 - (b′), (c′) 5.20(e′) in place of 5.20(e).
 
-*Needs:* §§0.23, 3.10, 4.15, 4.16, 4.17 and 5.20.
+*Needs:* §§0.23, 1.1, 1.4, 1.5, 3.10, 3.12, 4.15, 4.16, 4.17 and 5.20.
 
 Locators: OAI26lib RR/Compass/Outer.lean (outer, whirl, trimNib, trim_cancel, trim_preserves, whirl_ok, outer_ratio), RR/Compass/Boost.lean (order_here, boost, spring, boost_ghost).
 
@@ -826,7 +826,7 @@ The joint lattice and the node cut of two cabins of order 1 over the rationals; 
 
 ### Dependencies
 
-5.18 needs 1.2, 1.3, 1.5, 2.6, 2.7, 2.8 and 4.16. 5.19 needs 1.3, 3.11, 4.15, 4.17 and PressureLawsAndTaggedPacketsPartIII §§3.6, 3.7 and 3.8. 5.20 needs 0.23, 1.5, 3.11 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8. 5.21 needs 0.23, 3.10, 4.15, 4.16, 4.17 and 5.20.
+5.18 needs 1.1, 1.2, 1.3, 1.4, 1.5, 2.6, 2.7, 2.8 and 4.16. 5.19 needs 1.1, 1.3, 1.4, 2.6, 3.11, 4.15, 4.16, 4.17 and PressureLawsAndTaggedPacketsPartIII §§3.6, 3.7 and 3.8. 5.20 needs 0.23, 1.4, 1.5, 3.11 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8. 5.21 needs 0.23, 1.1, 1.4, 1.5, 3.10, 3.12, 4.15, 4.16, 4.17 and 5.20.
 
 ## Provenance
 
@@ -848,8 +848,9 @@ The library's files, under RL and RR, are named in the Locators of each section,
 ## Downstream consumers
 
 A citation "§n" or "§n(x)" of this roadmap in the other parts of the family refers to the section with minor id n (Conventions).
+- *RestrictionSpacesOfStationsPartII* is to use the lattice modes, tensor lifts, tensor units at p and universal orders (0.23), with the subring that the tensor lifts form (0.23(a)), in its modes, its gauge law and its integrality of tensor lifts.
 - *RestrictionSpacesOfStationsPartV* is to read the hot operations of a station as intervals between these lattices: it uses the laws of indices, lengths and gaps (1.1, 1.1(d)), the localised ring and congruences (1.4(a)–(c), 1.5, 1.5(c)–(d)), the canonical, cut and relaxed lattices with forks (2.6–2.8, 2.7(b)–(c), 2.8(a)), crates (2.9(a)–(c)), the conductor bound, the gap of separation and the ratio lattice (3.13(c), 3.13(e), 3.14(a)–(b)), matrix maps and masts (4.15(b)–(c)), cabins, power lattices and steps (4.16(a), (c), (d)), letters (4.17), the bounds of two shifts (5.18(a)–(c)) and the trim matrix, whirls and the boost (5.21).
-- *RestrictionSpacesOfStationsPartVI* is to use the polar of two cabins (2.7), one realisation at two shifts (5.19(c)) and, through RestrictionSpacesOfStationsPartV, the trim matrix (5.21).
+- *RestrictionSpacesOfStationsPartVI* is to use the focus of a forking pair (2.7), one realisation at two shifts (5.19(c)) and, through RestrictionSpacesOfStationsPartV, the trim matrix (5.21).
 - *InterpolationAtRetainedPlaces* (its Part I) is to use the transfer of relative indices (1.1), the localised ring (1.4, 1.4(a)), congruences, canonical lattices and forks (1.5, 2.6, 2.7), crates (2.9), stitching (3.10), the separated lattice (3.12, 3.12(a)), matrix maps (4.15), cabins (4.16) and letters (4.17).
 - Roadmaps that need relative indices of submodules, lengths normalised by a mesh, or counts of quotients of a commutative ring by two elements may cite 1.1 and 1.2, which are stated for every module and every commutative ring.
 
