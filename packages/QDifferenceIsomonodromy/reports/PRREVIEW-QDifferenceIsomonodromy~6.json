@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QDifferenceIsomonodromy~6",
+  "head": "800dd69a016a2a66b8b05c5142f2cd3df81e3b99",
+  "pr": 8219,
+  "folder": "QDifferenceIsomonodromy",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 637 changed lines since 1b3a0e3. Scope check passed (additions are the statements of the Bridgeland-van der Put preprint arXiv:2612.33045v1, read in full; its notions are in refereed literature). All 20 BvP locators checked; every added or changed statement and Check recomputed (0.6, 3.5, 3.9-3.11, 5.0-5.4, 5.7-5.9, 6.8). One finding (P2): the abelian-category statement of 0.6 lacks the hypothesis that q has infinite order (false at q = 1). Sampled targets in changed text: 3.5, 3.11, 5.0, 5.2, 5.9 (0.1, 0.5 changed by a library line only). 14 supplier citations of changed sections resolved on main; 12 library declarations opened at the pins. Merge base compared with head layer by layer: nothing removed, four statements moved to 5.8 and 6.8. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with two sorry warnings; a scratch proof derives sylvester_existsUnique from the pinned Matrix.bijective_sylvesterMap_iff. Fingerprint record: 64 editorial and 9 strengthened, all consistent with the text. Locators kept from main in changed sections were not reopened. Two of the five small corrections concern untouched text.",
+  "text": "4bd676ed7fd7d109",
+  "supplier_gaps": "add"
+ }
+}
