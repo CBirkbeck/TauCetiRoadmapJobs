@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.NumberTheory.Padics.Complex
 public import Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
@@ -12,9 +11,11 @@ pins, with the one definition they need.
 
 Stated here (README 1.1, levels of cardinality): the level of cardinality of a type, `HasLevel`,
 written with the beth numbers; the closure of a level under dependent sums (`HasLevel.sigma`,
-which contains the binary sums and products of README 1.1(b)) and lists (`HasLevel.list`); the
-step from level `n` to level `n + 1` for sets of subsets and function types (`HasLevel.set`,
-`HasLevel.arrow`); and the levels of `ℂ_p` (`hasLevel_padicComplex`, README 1.1(c)).
+which contains the binary sums and products of README 1.1(b)); and the step from level `n` to
+level `n + 1` for function types (`HasLevel.arrow`). The clauses of README 1.1(b) for lists and
+sets of subsets, and the levels of `ℂ_p` in README 1.1(c), follow in one step from Mathlib's
+cardinal arithmetic and from Tau Ceti's bound of a second-countable space by `𝔠`; they are README
+targets only.
 
 Not statable at the pins:
 
@@ -64,27 +65,10 @@ theorem HasLevel.sigma {α : Type u} {β : α → Type v} {n : ℕ} (hα : HasLe
     (hβ : ∀ a, HasLevel (β a) n) : HasLevel (Σ a, β a) n := by
   sorry
 
-/-- README 1.1(b): if `α` has level `n`, so does `List α`; the bound uses `ℵ₀ ≤ ℶ_n`.
-OAI26lib, EllipticRank/FQ/ShelfSpace.lean (`Space.list`). -/
-theorem HasLevel.list {α : Type u} {n : ℕ} (h : HasLevel α n) : HasLevel (List α) n := by
-  sorry
-
-/-- README 1.1(b): if `α` has level `n`, then `Set α` has level `n + 1`.
-OAI26lib, EllipticRank/FQ/ShelfSpace.lean (`Space.set`). -/
-theorem HasLevel.set {α : Type u} {n : ℕ} (h : HasLevel α n) : HasLevel (Set α) (n + 1) := by
-  sorry
-
 /-- README 1.1(b): if `α` and `β` have level `n`, then `α → β` has level `n + 1`.
 OAI26lib, EllipticRank/FQ/ShelfSpace.lean (`Space.arrow`). -/
 theorem HasLevel.arrow {α : Type u} {β : Type v} {n : ℕ} (hα : HasLevel α n)
     (hβ : HasLevel β n) : HasLevel (α → β) (n + 1) := by
-  sorry
-
-/-- README 1.1(c): for every prime `p`, the field `ℂ_p` of `p`-adic complex numbers has every
-level `n ≥ 1`; it has `𝔠 = ℶ_1` elements (DeligneWeightsAndPurity §0.20(v)).
-OAI26lib, EllipticRank/FQ/GhostSpace.lean (`Space.cp`). -/
-theorem hasLevel_padicComplex (p : ℕ) [Fact p.Prime] {n : ℕ} (hn : 1 ≤ n) :
-    HasLevel (PadicComplex p) n := by
   sorry
 
 end TauCetiRoadmap.GlobalAndLocalRegisters

@@ -51,9 +51,9 @@ Let Alphabet_n be the alphabets of HyperfiniteLengthCategories §1.1(a): Alphabe
 
 (a) n ↦ #Alphabet_n is monotone and ℵ₀ ≤ #Alphabet_n for every n. A type of level n has every level m ≥ n. Countable types have every level, and ℝ has every level ≥ 1.
 
-(b) If α and β have level n, then so do α ⊕ β, α × β, List α, Multiset α, every subtype of α, every γ with a surjection α → γ or an injection γ → α, and Σ_(x∈α) f(x) when every f(x) has level n. Set α and α → β have level n + 1. The clauses for dependent sums, lists, sets of subsets and function types are `HasLevel.sigma`, `HasLevel.list`, `HasLevel.set` and `HasLevel.arrow`; binary sums and products are the dependent sums over a two-element and over a constant family.
+(b) If α and β have level n, then so do α ⊕ β, α × β, List α, Multiset α, every subtype of α, every γ with a surjection α → γ or an injection γ → α, and Σ_(x∈α) f(x) when every f(x) has level n. Set α and α → β have level n + 1. The clauses for dependent sums and function types are `HasLevel.sigma` and `HasLevel.arrow`; binary sums and products are the dependent sums over a two-element and over a constant family.
 
-(c) For every prime p, ℂ_p has every level ≥ 1 (`hasLevel_padicComplex`), and A_inf = W(ℂ_p) (PressureLawsAndTaggedPackets §1.4) has every level ≥ 2.
+(c) For every prime p, ℂ_p has every level ≥ 1, and A_inf = W(ℂ_p) (PressureLawsAndTaggedPackets §1.4) has every level ≥ 2.
 
 (d) *General form.* Let κ be an infinite cardinal, and say that a type α is *of size at most κ* if #α ≤ κ (after lifting). If α and β are of size at most κ, then so are α ⊕ β, α × β, List α, Multiset α, every subtype of α, every γ with a surjection α → γ or an injection γ → α, and Σ_(x∈α) f(x) when every f(x) is of size at most κ; moreover #Set α ≤ 2^κ and #(α → β) ≤ 2^κ.
 
@@ -69,7 +69,7 @@ Route.
 - (e) Induction on n: #Alphabet_0 = #ℕ = ℵ₀ = ℶ_0, and #Alphabet_(n+1) = #Set Alphabet_n = 2^ℶ_n = ℶ_(n+1).
 - (f) #(ℤ → ℂ_p) = 𝔠^ℵ₀ = 𝔠 = ℶ_1, and A_inf injects into ℤ → ℂ_p as in (c).
 
-*Needs:* HyperfiniteLengthCategories 1.1; PressureLawsAndTaggedPackets §1.4; DeligneWeightsAndPurity §0.5; DeligneWeightsAndPurity Layer DWP.0 (its section on cardinalities through dense subsets, isomorphisms extending two embeddings and fixed fields of automorphism groups); Mathlib `Cardinal.beth`, `Cardinal.beth_zero`, `Cardinal.beth_succ`, `Cardinal.mk_set`, `Cardinal.cantor`, `Cardinal.mk_nat`, `Cardinal.mk_real`, `Cardinal.mk_le_aleph0`, `Cardinal.add_le_of_le`, `Cardinal.mul_le_of_le`, `Cardinal.mk_sigma`, `Cardinal.sum_le_sum`, `Cardinal.mk_list_le_max`, `Cardinal.mk_le_of_surjective`, `Cardinal.mk_le_of_injective`, `Cardinal.power_le_power_left`, `Cardinal.mk_arrow`, `Cardinal.continuum_power_aleph0`, `Function.graph_injective`, `PadicComplex`.
+*Needs:* HyperfiniteLengthCategories 1.1; PressureLawsAndTaggedPackets §1.4; DeligneWeightsAndPurity §0.5; DeligneWeightsAndPurity Layer DWP.0 (its section on cardinalities through dense subsets, isomorphisms extending two embeddings and fixed fields of automorphism groups, which this roadmap adds); Mathlib `Cardinal.beth`, `Cardinal.beth_zero`, `Cardinal.beth_succ`, `Cardinal.mk_set`, `Cardinal.cantor`, `Cardinal.mk_nat`, `Cardinal.mk_real`, `Cardinal.mk_le_aleph0`, `Cardinal.add_le_of_le`, `Cardinal.mul_le_of_le`, `Cardinal.mk_sigma`, `Cardinal.sum_le_sum`, `Cardinal.mk_list_le_max`, `Cardinal.mk_le_of_surjective`, `Cardinal.mk_le_of_injective`, `Cardinal.power_le_power_left`, `Cardinal.mk_arrow`, `Cardinal.continuum_power_aleph0`, `Function.graph_injective`, `PadicComplex`.
 
 Locators: OAI26lib FQ/ShelfSpace.lean (Space, Space.mono', Space.infinite, Space.mono, Space.countable, Space.real_one, Space.real, Space.sum, Space.prod, Space.sigma, Space.surj, Space.inj, Space.subtype, Space.list, Space.multiset, Space.set, Space.arrow) and FQ/GhostSpace.lean (Space.cp, Space.ainf), for types of the lowest universe; the library counts levels by iterated power sets of ℕ and does not use the name ℶ_n. Clauses (d), (e) and (f) are written here. DeligneWeightsAndPurity §0.20 states clause (v) and its companions (vi) and (vii) in a generality the library does not state; RC/EC/Extend.lean has their cases mk_Cp (#ℂ_p = 𝔠), extend_pair_inj (clause (vi) for a countable K and κ = 𝔠) and exists_of_fixed (clause (vii) for a countable k and L = ℂ), used by the collection outside this roadmap. OAI26TSF §10.2.1 (p. 277) places its data in fixed levels of the cumulative hierarchy below a limit level.
 
@@ -112,7 +112,7 @@ Locators: OAI26lib FQ/Frame.lean (Admits, Qualified, Book, admits), FQ/Qualified
 
 **Checks.**
 
-- *The empty book.* For the book false everywhere the qualified tests are the exact tests, and a spine with Key empty is a spine of it; a probe read is qualified for book exactly when book holds of its label.
+- *The empty book.* For the book false everywhere the qualified tests are the exact tests, and a spine with Key empty is a spine of it; a probe read is admitted for book exactly when book holds of its label.
 - *A line through fibres.* On Ω = {0, 1, 2} with f the parity map (0, 2 ↦ 0 and 1 ↦ 1), the fibre map sends 0 and 2 to {0, 2} and 1 to {1}; ex(d, fibre map) and ex(d, f) determine each other at depth d, so T ≤ {r} ≤ T in (c) although the two maps have different codomains (Set Ω and {0, 1}).
 - *(e) needs Invariant.* Tables carry no laws (SimultaneousFeasibilityOfPrices §1.1(d)). The table equal to 0 at the queries render(c) and to 1 elsewhere violates the second clause of Invariant, and at a qualified query q whose context is not the context of a family Fin n → W it takes the value 1, while every code c gives p(render c) = 0.
 
@@ -128,7 +128,7 @@ Fix a palette P (SimultaneousFeasibilityOfPrices §1.6(c)), an extra E and a boo
 
 Route (T1). (b) The block of u satisfies Clamp(·, d) for that d, and Blanket bounds |cost| by d·M^20 at every mode (SimultaneousFeasibilityOfPrices §1.7(b)); Cap (SimultaneousFeasibilityOfPrices §1.7(f)) gives the bounds on spend.
 
-*Needs:* §1.2; SimultaneousFeasibilityOfPrices §§1.2, 1.5, 1.6 and 1.7; HyperfiniteLengthCategoriesPartV 1.1.
+*Needs:* §1.2; SimultaneousFeasibilityOfPrices §§1.2, 1.5, 1.6 and 1.7; HyperfiniteLengthCategoriesPartV 1.1; SimultaneousFeasibilityOfPrices §1.3 (for the first Check only).
 
 Locators: OAI26lib FQ/Frame.lean (Requested, Reader, Reader.quote, Reader.spend, Reader.fresh, Reader.ask, Frame), FQ/Good.lean (Frame.Good) and FQ/Bounded.lean (Capped, Reader.quote_capped, Reader.fresh_capped, Reader.spend_capped). OAI26TSF §10.2.1, after Definition 10.11 "Tests at a volume unit" (p. 278), lets a raw answer function supply internal real representatives, and §10.3 (p. 290) takes the local answer function of §7.3.2 (Definition 7.5, p. 130); the price reader is the library's object for it.
 
@@ -172,7 +172,7 @@ The levels of ℕ, ℝ, ℂ_p, A_inf, Set ℝ and ℕ → ℝ (1.1); the empty b
 
 ### Dependencies
 
-1.1 needs HyperfiniteLengthCategories 1.1, PressureLawsAndTaggedPackets §1.4 and DeligneWeightsAndPurity §§0.5 and 0.20; its clauses (d) and (e) need Mathlib only. 1.2 needs 1.1, PressureLawsAndTaggedPackets §1.6, PressureLawsAndTaggedPacketsPartIV §1.1 and SimultaneousFeasibilityOfPrices §§1.1 and 1.3. 1.3 needs 1.2, HyperfiniteLengthCategoriesPartV 1.1 and SimultaneousFeasibilityOfPrices §§1.2, 1.5, 1.6 and 1.7. 1.4 needs 1.1–1.3, HyperfiniteLengthCategoriesPartV 1.1 and SimultaneousFeasibilityOfPrices §§1.1, 1.2, 1.4, 1.6 and 1.7.
+1.1 needs HyperfiniteLengthCategories 1.1, PressureLawsAndTaggedPackets §1.4 and DeligneWeightsAndPurity §§0.5 and 0.20; its clause (d) needs Mathlib only, and its clause (e) needs Mathlib and the alphabets. 1.2 needs 1.1, PressureLawsAndTaggedPackets §1.6, PressureLawsAndTaggedPacketsPartIV §1.1 and SimultaneousFeasibilityOfPrices §§1.1 and 1.3. 1.3 needs 1.2, HyperfiniteLengthCategoriesPartV 1.1 and SimultaneousFeasibilityOfPrices §§1.2, 1.5, 1.6 and 1.7, and SimultaneousFeasibilityOfPrices §1.3 for its first Check. 1.4 needs 1.1–1.3, HyperfiniteLengthCategoriesPartV 1.1 and SimultaneousFeasibilityOfPrices §§1.1, 1.2, 1.4, 1.6 and 1.7.
 
 ## Layer 2: inputs and evaluation
 
@@ -231,7 +231,7 @@ Route (T1).
 - (d) (b) and (c) at the ticket of the empty menu; the second clause by (b) for −f; then compose with the hypothesis by transitivity of ≤ₐ.
 - (e) The routes of (b)–(d) use the eye only through the monotonicity of HyperfiniteLengthCategoriesPartV §1.4(d), which needs that the fullness hold, and use width only through width ≤ M in (a); with ν ≤ M in place of width ≤ M, Good({x}, w) gives card w ≤ ν ≤ M.
 
-*Needs:* §§1.3 and 2.5; SimultaneousFeasibilityOfPrices §1.7; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartV 1.1; HyperfiniteLengthCategoriesPartV 1.2; HyperfiniteLengthCategoriesPartV 1.4.
+*Needs:* §§1.3 and 2.5; SimultaneousFeasibilityOfPrices §1.7; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartV 1.1; HyperfiniteLengthCategoriesPartV 1.2; HyperfiniteLengthCategoriesPartV 1.4; SimultaneousFeasibilityOfPrices §1.5 (for the second Check only).
 
 Locators: OAI26lib FQ/Good.lean (Frame.smallMenu, Frame.Good, Input.Tickets, Input.Needs, Input.Done, Input.Good, Input.emptyTicket, good_iff, needs_empty, honored, optimistic_on, eval_on, eval_mono, optimistic, pessimistic, eval_le, le_eval). The library states (b)–(d) for every eye of type Oracle.Eye and uses the input's field ready only to discharge the fullness; clause (e) is written here. OAI26TSF §10.2.1, after Definition 10.11 (p. 278), asks answers on families of queries to have internal representatives; the library compares one eye with the good worlds.
 
@@ -240,7 +240,7 @@ Locators: OAI26lib FQ/Good.lean (Frame.smallMenu, Frame.Good, Input.Tickets, Inp
 **Checks.**
 
 - *A good world is produced, not assumed.* No hypothesis asks for a good world; (d) produces one, through the contradiction in the route of (b).
-- *1/M is tiny.* M ≥ Γ > v(G)^n for every standard n, so 1/M < v(G)^(−n); with only Γ > 1, 1/M could be a positive standard real, and (b) would give ω.eval f ≤ f(w) + 1/M only.
+- *1/M is tiny.* M ≥ Γ > v(G)^n for every standard n, so 1/M < v(G)^(−n). That 1/M is infinitesimal needs no field of this kind: M ≥ Γ ≥ L ≥ l ≥ J (SimultaneousFeasibilityOfPrices §1.5(a)–(b), transferred) and J is infinite (2.5). What 1 ≺_v(G) Γ adds is tininess at G. Without it, G could be the scale of M (HyperfiniteLengthCategoriesPartII §1.2(b), when M is below the horizon), at which L, being at most M, is moderate as an input asks; then 1/M ≥ v(G)^(−n) for some standard n, so 1/M is not tiny at G, and (b) would give ω.eval f < f(w) + 1/M only.
 - *The fullness is needed.* Evaluation at the empty world, f ↦ f(blank), is an observer with fullness False (HyperfiniteLengthCategoriesPartV §1.2, Checks). For the bounded internal reader equal to 0 at the worlds w with Done(t, w) and to 1 elsewhere, (b) would assert 1 ≤ₐ 0 whenever Done(t, blank) fails; so (b)–(d) need the observer's fullness to hold, as (e) asks.
 
 ### Examples
@@ -249,7 +249,7 @@ The tickets of the empty menu, needed at every input (2.6); the discount d = 1/l
 
 ### Dependencies
 
-2.5 needs 1.3, SimultaneousFeasibilityOfPrices §§1.5 and 1.6, HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.8, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartII 4.12, HyperfiniteLengthCategoriesPartV 1.1 and HyperfiniteLengthCategoriesPartV 1.2. 2.6 needs 1.3, 2.5, SimultaneousFeasibilityOfPrices §1.7, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartV 1.1, HyperfiniteLengthCategoriesPartV 1.2 and HyperfiniteLengthCategoriesPartV 1.4.
+2.5 needs 1.3, SimultaneousFeasibilityOfPrices §§1.5 and 1.6, HyperfiniteLengthCategories 2.4, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategories 3.8, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartII 4.12, HyperfiniteLengthCategoriesPartV 1.1 and HyperfiniteLengthCategoriesPartV 1.2. 2.6 needs 1.3, 2.5, SimultaneousFeasibilityOfPrices §1.7, HyperfiniteLengthCategories 2.5, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartV 1.1, HyperfiniteLengthCategoriesPartV 1.2 and HyperfiniteLengthCategoriesPartV 1.4, and SimultaneousFeasibilityOfPrices §1.5 for its second Check.
 
 ## Layer 3: registers, signature, bundles, namings and commands
 
@@ -304,8 +304,8 @@ Locators: OAI26lib FQ/Ops.lean (want, eval, single, tuple, diag, subtotal, legal
 
 **Checks.**
 
-- *subtotal, computed.* For I = [2], p the predicate {0} and a register a, subtotal_p(x_0, x_1) = x_0 and codiag(x_0, x_1) = x_0 + x_1; the identity subtotal_(p+1) = eval_1 + subtotal_p reads x_0 + x_1 = x_1 + x_0. The plausible rule subtotal_(p+i) = subtotal_p would give codiag = subtotal_∅ = 0, contradicting codiag∘single_0 = id.
-- *Why the arities are small.* For the internally infinite ℕˢ, many(i ↦ a) is the empty register, so eval_0 = 0 and eval_0∘diag = id fails for a nonzero register a: ℕˢ cannot be an arity.
+- *subtotal, computed.* For I = [2], p the predicate {0} and a register a with at least one slot, so that its signal group Sig(a) is nonzero (the modulus of the grid is > 1), subtotal_p(x_0, x_1) = x_0 and codiag(x_0, x_1) = x_0 + x_1; the identity subtotal_(p+1) = eval_1 + subtotal_p reads x_0 + x_1 = x_1 + x_0. The plausible rule subtotal_(p+i) = subtotal_p would give codiag = subtotal_∅ = 0, contradicting codiag∘single_0 = id, which is not 0 on Sig(a). At a register without slots, such as the empty register, Sig(a) = 0, every arrow into it is 0, and the two rules cannot be told apart.
+- *Why the arities are small.* For the internally infinite ℕˢ, many(i ↦ a) is the empty register, so eval_0 = 0 and eval_0∘diag = id fails for a register a with Sig(a) ≠ 0: ℕˢ cannot be an arity.
 - *Single and evaluation.* For I = [2], eval_0∘single_0 is the identity of w(0) and eval_1∘single_0 = 0, as coherence asks for j ≠ i.
 
 ### 3.9 Bundles, capacity, cost and entropy readers
@@ -398,7 +398,7 @@ Route (T1). Induction on programs. Reindexing: reads and constants compose with 
 
 Comparison. The case rule is the selector (a ∧ v) ∨ (¬a ∧ u) of BooleanCircuitsAndBitArithmetic (Conventions, "Selectors"), read in the bounded lattice Sub V with ⊤ and ⊥ for 1 and 0; reindexing and substitution are, for terms, the renaming of inputs and the composition of its §§1.2 and 1.3. No statement of that roadmap is applied: programs have values in Sub V, internal index types and joins over small types; depth completeness asks for a legal solution of a layered recursion (the form of its §3.4) over an internal number D of layers; and the compilers of 4.12 are predicates with closure axioms and depth budgets, not circuits.
 
-*Needs:* HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 4.16.
+*Needs:* HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategories 4.13 (for the third Check only); HyperfiniteLengthCategoriesPartIII 2.6 (for the third Check only).
 
 Locators: OAI26lib ER/XTR/Iter.lean (Schematic, IDC, Schematic.legal, Schematic.reindex, Schematic.ite, Schematic.subst). The library calls a program a Schematic and depth completeness IDC. OAI26TSF §10.2.2 (p. 281) solves the local equations of an internal acyclic diagram of depth Mid by one legal family; in the library depth completeness is a field of the mill (5.13(ii)).
 
@@ -424,7 +424,7 @@ Fix a signature K at G and length categories C, H at G with signature K, with a 
 - (sparse) over a probe P with a legal, Fast(d, Z) gives Z legal;
 - (bot) for legal a over a probe, the family ⊥ is fast at the budget 0;
 
-and, for internal g : I → P, legal wires a, b and arrows f over P, and zones U(i) of a(g(i)) with Fast(d, U):
+and, for internal g : I → P, legal wires a, b and legal arrows f over P, and zones U(i) of a(g(i)) with Fast(d, U):
 - (prod) Fast(d, V) gives Fast(d + 4, U × V);
 - (image, kernel) i ↦ U(i).image f(g(i)) and i ↦ ker(U(i), f(g(i))) are fast at d + 4;
 - (window) for legal families V ≤ W of zones of a over P with V(g(i)) ≤ U(i) ≤ W(g(i)) for all i, Readout(i ↦ dim U(i), (i, x) ↦ dim V(g(i)) ≤ x ≤ dim W(g(i)));
@@ -438,7 +438,7 @@ and, for internal g : I → P, legal wires a, b and arrows f over P, and zones U
 
 (f) A *compiler pairing* for (C, H, red, ht), with red_p : zones of C → zones of H for p in an internal type L and ht : zones of C → R_G, consists of a cold compiler of C and a hot compiler of H such that, for internal g, legal a and a family U fast for the cold compiler at a budget d: the reductions i ↦ red_(l(g(i)))(U(i)) are fast for the hot compiler at 0 for every legal l : P → L, and Readout(i ↦ ht(U(i)), (i, x) ↦ x ≥ 0).
 
-*Needs:* HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartV 1.1; HyperfiniteLengthCategoriesPartV 1.2; HyperfiniteLengthCategoriesPartV 1.3; HyperfiniteLengthCategoriesPartV 3.11; RestrictionSpacesOfStations 2.8.
+*Needs:* HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 2.6; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartV 1.1; HyperfiniteLengthCategoriesPartV 1.2; HyperfiniteLengthCategoriesPartV 1.3; HyperfiniteLengthCategoriesPartV 3.11; RestrictionSpacesOfStations 2.8; HyperfiniteLengthCategoriesPartV 1.4 (for the first Check only).
 
 Locators: OAI26lib ER/Low/Compiler.lean (Readout, Compiler with the fields mono, pull, piece, split, sparse, bot, prod, imageKer, pi, window; Catalog; Cold; Hot; Pairing). OAI26TSF Definition 10.10 "Wire tokens and the two bounds on expressions" (p. 278) bounds depth, log tree size and log volume in Full and Base syntax, and §10.2.2 (p. 281) says that a projection adds at most five levels. Difference: the library indexes fastness by depth budgets, each product, image, kernel and hyperfinite product adding 4, and asks a readout of lengths and heights. OAI26TSF §§10.2–10.3 have no numbered statement for the readout or the pairing: §10.2.1, after Definition 10.11 (p. 278), asks that test values and heights be legal on internal families of queries, with internal real representatives; Theorem 10.14 (p. 280) states that the length of a legal family is represented by an internal family; and §10.3 (p. 292) says that the two syntaxes do not depend on its changes of scale.
 
@@ -456,7 +456,7 @@ Depth completeness at 0 for every object, and the selector of two programs (4.11
 
 ### Dependencies
 
-4.11 needs HyperfiniteLengthCategories 3.8, HyperfiniteLengthCategories 4.11, HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartIII 2.4, HyperfiniteLengthCategoriesPartIII 3.9 and HyperfiniteLengthCategoriesPartIII 4.16. 4.12 needs HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategories 3.8, HyperfiniteLengthCategories 4.9, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartII 2.6, HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartIII 2.4, HyperfiniteLengthCategoriesPartIII 4.15, HyperfiniteLengthCategoriesPartV 1.1, HyperfiniteLengthCategoriesPartV 1.2, HyperfiniteLengthCategoriesPartV 1.3, HyperfiniteLengthCategoriesPartV 3.11 and RestrictionSpacesOfStations 2.8.
+4.11 needs HyperfiniteLengthCategories 3.8, HyperfiniteLengthCategories 4.11, HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartIII 2.4, HyperfiniteLengthCategoriesPartIII 3.9 and HyperfiniteLengthCategoriesPartIII 4.16, and HyperfiniteLengthCategories 4.13 and HyperfiniteLengthCategoriesPartIII 2.6 for its third Check. 4.12 needs HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategories 3.8, HyperfiniteLengthCategories 4.9, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartII 2.6, HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartIII 2.4, HyperfiniteLengthCategoriesPartIII 2.6, HyperfiniteLengthCategoriesPartIII 4.15, HyperfiniteLengthCategoriesPartV 1.1, HyperfiniteLengthCategoriesPartV 1.2, HyperfiniteLengthCategoriesPartV 1.3, HyperfiniteLengthCategoriesPartV 3.11 and RestrictionSpacesOfStations 2.8, and HyperfiniteLengthCategoriesPartV 1.4 for its first Check.
 
 ## Layer 5: the delivery class
 
@@ -480,7 +480,7 @@ A *mill* of z is a gauge with:
 
 (vi) (cash) if Ω, the sample space of the roll, is small at G, x ∈ Ore(fog) is fine and Accept(x, test, S), then for every zone U of src in C, with y = ask(U, zone(x), test): val(lip·dim U − 2·lip·y − (1 + δ)·ht U) ≤ₐ S.
 
-*Needs:* §§2.5, 3.7, 3.8, 3.9 and 4.11; RestrictionSpacesOfStations 5.17; SimultaneousFeasibilityOfPrices §1.6; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.6; HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartV 1.3.
+*Needs:* §§2.5, 3.7, 3.8, 3.9 and 4.11; RestrictionSpacesOfStations 5.17; SimultaneousFeasibilityOfPrices §1.6; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.6; HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartV 1.3; RestrictionSpacesOfStations 5.19 (for the third Check only).
 
 Locators: OAI26lib FQ/Mill.lean (Input.Gauge, meanRoll, Accept, gaugeAsk, Mill with the fields δ_eq, lip_eq, idc, browse, legal_browse, enum_all, vol_bound, ingot, legal_ingot, proj_ingot, prod_ingot, dim_ingot, ht_ingot, fee_ingot, cash; legal_meanRoll). The library calls zone(x) the ingot of x. OAI26TSF §10.2.2, "Subobjects of registers and their quotients", after Theorem 10.14 (p. 280): a register has its capacity as length and a subobject the entropy of a representing token; the height inequalities that §10.2.1 requires after Definition 10.13 (p. 279) have their counterpart in the gauge (Relation to the manuscript, difference (3)). (vi) is the hypothesis that OAI26TSF §10.1.1 states after Definition 10.4 "Score on one register" (p. 273): a table S bounds from above every boosted score −(1 + δ)h(X) + L|X| − 2L·mean|fX + N|, there with δ = 1/E_15 and the join fX + N where the library has the image of U × N; §10.3 (p. 292) verifies it for the registers of Theorem 10.14.
 
@@ -521,7 +521,7 @@ and, for x clear for r, without validity:
 
 (x) for every internal predicate mask on places and every zone W ≤ red_p(zone x) of H, (W ⊓ mute_p(x, blind(r, mask))) ⊔ (W ⊓ mute_p(x, blind(r, flip mask))) = W.
 
-*Needs:* §§3.10 and 5.13; RestrictionSpacesOfStations 2.8; RestrictionSpacesOfStations 5.17; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 2.6.
+*Needs:* §§3.10 and 5.13; §2.6 (for the first Check only); RestrictionSpacesOfStations 2.8; RestrictionSpacesOfStations 5.17; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 2.6; SimultaneousFeasibilityOfPrices §§1.3 and 1.7 (for the first Check only); RestrictionSpacesOfStations 5.18 (for the third Check only).
 
 Locators: OAI26lib FQ/Plant.lean (Plant with the fields clear_prod, mute, legal_mute, mute_le, mute_price, mute_zero, mute_add, mute_stereo, mute_wait, mute_tap, mute_split). OAI26TSF §10.2.2 (p. 279, and after Definition 10.15, p. 281): at a place, the observation relation of an additive test is a subobject whose colength equals its value; stacking tests takes intersections of these relations; Definition 10.19 "Reduction on a bar" (p. 282); Definition 10.20 "Projection deficit" (p. 283). Differences: the library's observation zone lies in the reduction of the zone of x at a label, and its colength there is the metered price, weighted over the places of the label's group.
 
@@ -549,7 +549,7 @@ Route (T1). Moderate elements at G are moderate at G′ (HyperfiniteLengthCatego
 
 The construction of a delivery, with no hypothesis, belongs to GlobalAndLocalRegistersPartV (the family's §16(d) of that Part); what it proves are the propositions among the fields of (a)–(d), of 5.13–5.14 and of 4.12.
 
-*Needs:* §§2.5, 3.7, 3.8, 3.9, 4.12, 5.13 and 5.14; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 2.6; HyperfiniteLengthCategoriesPartIII 4.15.
+*Needs:* §§2.5, 3.7, 3.8, 3.9, 4.12, 5.13 and 5.14; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.4; HyperfiniteLengthCategoriesPartIII 2.6; HyperfiniteLengthCategoriesPartIII 4.15; SimultaneousFeasibilityOfPrices §1.1 (for the second Check only).
 
 Locators: OAI26lib FQ/Chute.lean (Zoom, Zoom.high, Zoom.up, Zoom.legal_up, Zoom.fine_up, Zoom.fold, Zoom.spread, Zoom.legal_fold, Zoom.legal_spread, Zoom.many_val, Zoom.fold_spread, Zoom.spread_fold, Zoom.eval_fold, Chute with the fields drop, legal_drop, dim_drop, ht_drop, onto, drop_image, drop_ker, drop_prod, drop_ingot, drop_bot, drop_sup, drop_inf, drop_pi) and FQ/Delivery.lean (Yield, Delivery). OAI26TSF Theorem 10.14 (p. 280) is the manuscript's statement; §§10.2–10.3 have no numbered statement for zooms and chutes, and §10.3 (p. 292) describes the passage to lower scales (Relation to the manuscript, difference (5)).
 
@@ -567,7 +567,7 @@ The trivial zoom with the identity chute (5.15); the zero command at a clear bun
 
 ### Dependencies
 
-5.13 needs 2.5, 3.7, 3.8, 3.9, 4.11, RestrictionSpacesOfStations 5.17, SimultaneousFeasibilityOfPrices §1.6, HyperfiniteLengthCategoriesPartII 2.6, HyperfiniteLengthCategoriesPartII 4.12, HyperfiniteLengthCategoriesPartIII 2.6, HyperfiniteLengthCategoriesPartIII 2.7 and HyperfiniteLengthCategoriesPartV 1.3. 5.14 needs 3.10, 5.13, RestrictionSpacesOfStations 2.8, RestrictionSpacesOfStations 5.17, HyperfiniteLengthCategoriesPartIII 2.4 and HyperfiniteLengthCategoriesPartIII 2.6. 5.15 needs 2.5, 3.7, 3.8, 3.9, 4.12, 5.13, 5.14, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartII 4.12, HyperfiniteLengthCategoriesPartIII 2.4, HyperfiniteLengthCategoriesPartIII 2.6 and HyperfiniteLengthCategoriesPartIII 4.15.
+5.13 needs 2.5, 3.7, 3.8, 3.9, 4.11, RestrictionSpacesOfStations 5.17, SimultaneousFeasibilityOfPrices §1.6, HyperfiniteLengthCategoriesPartII 2.6, HyperfiniteLengthCategoriesPartII 4.12, HyperfiniteLengthCategoriesPartIII 2.6, HyperfiniteLengthCategoriesPartIII 2.7 and HyperfiniteLengthCategoriesPartV 1.3, and RestrictionSpacesOfStations 5.19 for its third Check. 5.14 needs 3.10, 5.13, RestrictionSpacesOfStations 2.8, RestrictionSpacesOfStations 5.17, HyperfiniteLengthCategoriesPartIII 2.4 and HyperfiniteLengthCategoriesPartIII 2.6. Its first Check also needs 2.6 and SimultaneousFeasibilityOfPrices §§1.3 and 1.7, and its third Check RestrictionSpacesOfStations 5.18. 5.15 needs 2.5, 3.7, 3.8, 3.9, 4.12, 5.13, 5.14, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartII 4.12, HyperfiniteLengthCategoriesPartIII 2.4, HyperfiniteLengthCategoriesPartIII 2.6 and HyperfiniteLengthCategoriesPartIII 4.15, and SimultaneousFeasibilityOfPrices §1.1 for its second Check.
 
 ## Relation to the manuscript
 
@@ -639,7 +639,7 @@ This roadmap does not treat the manuscript's abelian categories, its two syntaxe
 - Conventions: index types of the lowest universe (Conventions above).
 - §1.2: knobs, coherence and signatures at G (3.8).
 - §2.4: length categories at G with wires, arrows, zones, image, kernel and product zones (4.11, 4.12, 5.14, 5.15).
-- §§2.6, 2.7, 3.9: the lattice of zones, dim and its laws, objects and their subobjects Sub V (4.11, 5.13–5.15).
+- §§2.6, 2.7, 3.9: the lattice of zones, dim and its laws, objects and their subobjects Sub V (4.11, 4.12, 5.13–5.15).
 - §§4.15, 4.16: hyperfinite products of zones and joins over small index types (4.11, 4.12, 5.15).
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartV
@@ -647,16 +647,16 @@ This roadmap does not treat the manuscript's abelian categories, its two syntaxe
 - §1.1: tickets in Alphabet_32, worlds, readers, internal readers, fitting sets with internal singletons fitting, and the collection's parameter triple with width (1.3–2.6, 4.12).
 - §1.2: observers with a fullness, "near ω" and the proposition ready (2.5, 2.6, 4.12).
 - §1.3: the master oracle (4.12, 5.13).
-- §1.4: bounded readers, the linearity and normalisation of evaluation, and monotonicity of evaluation along Good(s, w) for a fitting s when the fullness holds (2.6, 3.10).
+- §1.4: bounded readers, the linearity and normalisation of evaluation, and monotonicity of evaluation along Good(s, w) for a fitting s when the fullness holds (2.6, 3.10); normalisation is also used in a Check of 4.12.
 - §3.11(b): boxed families (4.12).
 
 ### From TauCetiRoadmap.SimultaneousFeasibilityOfPrices
 
-- §1.1: grids, shapes, labels, Hom, vol and its additivity on products and indexed products, slot lists, contexts, clocks, queries, tables and ent (1.2, 1.4, 3.7, 3.9).
+- §1.1: grids, shapes, labels, Hom, vol and its additivity on products and indexed products, slot lists, contexts, clocks, queries, tables and ent (1.2, 1.4, 3.7, 3.9); that masses are ≥ 0 is also used in a Check of 5.15.
 - §1.2: tokens, forks, the token catalog and offer (1.3, 1.4).
 - §1.3: reindexings and Invariant (1.2); the zero law of LocalCore (§1.3(c)) is used in Checks of 1.3 and 5.14 only.
 - §1.4: blocks, bundles with x.ctx and x.l, and the prices full, diff, proj, rebate, minusK, minusI (1.4, 3.9).
-- §1.5: the scale of a palette and its inequalities (1.3, 2.5).
+- §1.5: the scale of a palette and its inequalities (1.3, 2.5); its chain l ≤ L ≤ G ≤ M is also used in a Check of 2.6.
 - §1.6: rolls, coupons with ask, and palettes with rate, cost and accept (1.3, 1.4, 2.5, 3.9, 5.13).
 - §1.7: menus, extras, Clamp, Blanket, Prices, Cut, trades, Cap, joints, tickets, Holds and the contract (1.3, 1.4, 2.6); Prices at a menu (§1.7(c)) also in a Check of 5.14.
 
@@ -683,6 +683,6 @@ This roadmap does not treat the manuscript's abelian categories, its two syntaxe
 
 - [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, OpenAI Math Release preprint, edition of December 19, 2026, in the authors' repository openai/math at commit 25d68c0 (Apache License 2.0), machine-written and not refereed: §7.3.2 and Definition 7.5 (p. 130); §7.3.3 (p. 131); §10.1.1 (p. 271) and Definition 10.4 with the table hypothesis after it (p. 273); §10.2.1 and Definition 10.8 (p. 277); Definitions 10.9–10.12 (p. 278); Definition 10.13 with the requirements after it, and §10.2.2 (p. 279); Theorem 10.14 "Categories of global and local registers" (p. 280) and the paragraphs after it (pp. 280–281); Definition 10.15 (p. 281); Definition 10.19 (p. 282); Definition 10.20 (p. 283); §10.3 (pp. 290–292). Compared only; no route uses it.
 - [OAI26lib] OpenAI, formal library of the repository openai/math, folder lean/OAI/NumberTheory, at commit 25d68c0 (Apache License 2.0), machine-written and not refereed, consulted as text and cited by file and declaration: EllipticRank/FQ/ShelfSpace.lean, GhostSpace.lean, Frame.lean, Qualified.lean, Narrow.lean, Countable.lean, Digest.lean, Reader.lean, Input.lean, Good.lean, Bounded.lean, Carrier.lean, Ops.lean, Wire.lean, IndexLaw.lean, Ore.lean, Voice.lean, Commands.lean, Mill.lean, Plant.lean, Chute.lean, Delivery.lean; EllipticRank/XTR/Iter.lean; EllipticRank/Low/Compiler.lean. Located only: EllipticRank/FQ/Finish.lean (the construction of a delivery, FQ.delivery), EllipticRank/Particle/Ready.lean (the proof of ready, Oracle.ready) and RankCircuits/EC/Extend.lean (the cases of the added clauses that the library has: mk_Cp, extend_pair_inj, exists_of_fixed).
-- [Stacks] The Stacks project authors, *The Stacks project*, chapter Fields: Tags 09GU and 09GV (extension of embeddings into an algebraic closure; uniqueness of algebraic closures), 030F (transcendence bases exist and have one cardinality), 030M (for a normal extension, the fixed field of the automorphism group is purely inseparable). Cited for DeligneWeightsAndPurity §0.20.
+- [Stacks] The Stacks project authors, *The Stacks project*, chapter Fields: Tags 09GU and 09GV (extension of embeddings into an algebraic closure; uniqueness of algebraic closures), 030F (transcendence bases exist and have one cardinality), 030M (a normal algebraic extension is Galois over a purely inseparable subextension, which its proof takes to be the fixed field of the automorphism group). Cited for DeligneWeightsAndPurity §0.20.
 - [ECD] Peter Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343v4, Remark 4.3 (p. 20): the bound λ^ω for the cardinality of a complete ring with a dense subalgebra of cardinality λ, by Cauchy sequences. Cited for DeligneWeightsAndPurity §0.20.
 - Mathlib and Tau Ceti at the pinned commits: the declarations named under Exact supplier contracts.
