@@ -30,10 +30,7 @@ Not statable at the pins:
   (RestrictionSpacesOfStations Layer 2);
 * the facts on factories (README 3.16(b)) lack, beyond these, station parameters
   (RestrictionSpacesOfStations Layer 1), gauges (RestrictionSpacesOfStations Layer 5), and the
-  motors, sheets, printings and pages that README Layers 1–3 build on them;
-* the comparison of kit coordinates with conjugates (README 1.3(b), (c)) lacks the kits of
-  RestrictionSpacesOfStations Layer 1 and, for (c), the internal types and transfer of
-  HyperfiniteLengthCategories.
+  motors, sheets, printings and pages that README Layers 1–3 build on them.
 
 None of these carriers is in Mathlib or Tau Ceti at the pins, and this file imports no roadmap's
 file.
