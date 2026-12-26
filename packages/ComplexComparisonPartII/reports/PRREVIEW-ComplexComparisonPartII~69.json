@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexComparisonPartII~69",
+  "head": "4113bcab4ddfb0029d8ed1cca4b87b28a0a3ad77",
+  "pr": 9035,
+  "folder": "ComplexComparisonPartII",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 31 changed lines since 2115292. Checked the added section C-1.6 (definition, three facts, three Checks, all recomputed; adversarial table of 10 rows), its one supplier citation (ComplexKahlerGeometry 3.4) and the consumer's use, the pinned Tau Ceti and Mathlib declarations it names, a probe of the manifold clause against the pins, duplication against main, the open pull requests and the pins, the merge-base record (no layer or line removed), and the pull request's text. Automatic checks all passed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry the only warning. The 15 seeded targets lie in untouched text. No filed text.",
+  "text": "1f2321da3e59087f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4113bcab4ddfb0029d8ed1cca4b87b28a0a3ad77",
+   "head": "8e7203f2c2c939e260686274da80a754802e5423",
+   "findings": 3,
+   "lines": 31,
+   "folders": [
+    "ComplexComparisonPartII"
+   ],
+   "corrections": true,
+   "onto": "c683c513f2d24dddd167c8e7f0ce922da478acd1"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: when this pull request is rebased onto SeveralComplexVariablesDictionary's (#8696, first in the merge order), its addition becomes §C-1.7 of `TauCetiRoadmap/ComplexComparisonPartII/README.md`, an",
+    "where": "renumbering at the rebase onto SeveralComplexVariablesDictionary, with RicciFlatManifoldsAndSpecialHolonomyDictionary's citations",
+    "raised": "PRREVIEW-ComplexComparisonPartII~69"
+   }
+  ]
+ }
+}
