@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Trusses~4",
+  "head": "e9e7c3b90218466560aa27f0a1ecbb4ace11c026",
+  "pr": 7636,
+  "folder": "Trusses",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 22 changed lines since 03955a3: R01 (normality up to isomorphism) verified repaired in sections 2.3, 3.1 and 3.2; the changed statements and the new Renaming Check recomputed on small instances (7 table rows); one small correction (the gloss of normality lacks 'labelled'); description checked against the head; all automatic checks passed, dependency and section checks rerun with 0 problems, Suggested.lean (unchanged) elaborates with sorry warnings only; no source, section or target added, so the Scope and Research link lines are carried from the previous report.",
+  "text": "4e565d635acc2fa6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e9e7c3b90218466560aa27f0a1ecbb4ace11c026",
+   "head": "f696f40e0e6d500b3c1ce3b038119a67c9e1a3f4",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "Trusses"
+   ],
+   "corrections": true
+  }
+ }
+}
