@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityPartIIGL2TypeAbelianVarieties~16",
+  "head": "a634f0032f047ec256bdc7ce5a482b127b55b685",
+  "pr": 4629,
+  "folder": "EllipticCurveModularityPartIIGL2TypeAbelianVarieties",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 5 changed lines since 279a23c: the two changed citations of section 4.5 resolved against EllipticCurveModularity R29.4.3 at this head (it proves the level equals the conductor; values for 11a1 and 37a1 computed); metadata core key checked against main; scope check made in full (venues read from Crossref and Numdam); automatic checks all passed, dependency check rerun (152 roadmaps, 799 edges, 0 problems), Suggested.lean elaborates with three sorry warnings only; title and description read against the head; the section check timed out on rerun and the fingerprint report was unavailable (both under Not verifiable); no source locator in the changed lines, seeded sample outside them.",
+  "text": "58b6276a13c6d11c",
+  "supplier_gaps": "add"
+ }
+}
