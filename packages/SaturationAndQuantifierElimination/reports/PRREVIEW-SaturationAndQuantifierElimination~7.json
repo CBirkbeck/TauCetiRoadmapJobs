@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SaturationAndQuantifierElimination~7",
+  "head": "280cdfa7ca55d44e7a2ca45f75d9557efc91b9d7",
+  "pr": 9181,
+  "folder": "SaturationAndQuantifierElimination",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 85 changed lines since 2f47a83; checked the supplier addition 3.5 (statement, routes and three Checks computed on degenerate and separating instances), its placement and id, its needs line, and its three Lean declarations (#check @ binders against the README, one-tactic probe fails, instantiation of (iii) at Hyperreal elaborates); duplication against Mathlib, Tau Ceti and ValuationsOfOrderedFields, NonstandardExtensionsAndTransfer, ResolutionInPositiveCharacteristicPartIII/PartV (none); consumer ResolutionInPositiveCharacteristicPartII 1.2 covered by 3.5(i),(iii); elaboration with sorry warnings only; dependency check 0 problems; section check 0 findings; one form check set aside as false positive (untouched text); seeded sample outside the change not checked (3.5 cites no source); venues of Robinson-Zakon and Marker verified",
+  "text": "6f15415aa8d1ca53",
+  "supplier_gaps": "add"
+ }
+}
