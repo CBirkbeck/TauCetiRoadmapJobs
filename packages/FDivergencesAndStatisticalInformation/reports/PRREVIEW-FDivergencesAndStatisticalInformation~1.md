@@ -1,0 +1,10 @@
+# Review of FDivergencesAndStatisticalInformation (pull request #9236 at e237581)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the test of personal mathematics fails. §4.5 target 3 (Jensen–Shannon bounded by Hellinger divergences), also a declaration of `Suggested.lean`, is attributed to "Degenne" and sourced only to an unpublished "note" by R. Degenne, the pull request's author; a web search for its title found no published version. §§3.6, 5.5, 6.3 and 6.4 cite no source besides Statlib, a repository whose listed authors include the pull request's author. The field, the other headline sources and the fit pass.
+
+Field: statistics and information theory, with theorems (`metadata.toml`: `math.ST`). Headline sources, venues verified: Liese–Vajda, IEEE Trans. Inform. Theory 52 (2006), 4394–4412 (Crossref record), for §3.5; van Erven–Harremoës, arXiv:1206.2459, DOI 10.1109/TIT.2014.2320500 (arXiv page: to appear in IEEE Trans. Inform. Theory), for §§5.3, 5.4, 5.6, 5.7; Sason–Verdú for §2.8 (venue not checked). Authors against the pull request's author `RemyDegenne`: the Degenne note (References; §4.5 target 3, `jensenShannon_le_hellingerDiv`) matches; Statlib (github.com/stat-lib/statlib, Apache 2.0, no paper named on its page), whose file headers the README credits to Rémy Degenne, Lorenzo Luccioli and Gaëtan Serré, is the only origin the README gives for the Bayes-risk bounds of §3.6, the exact Rényi chain rule of §5.5, the left and right f-mutual informations of §6.3 and the Fano bound of §6.4; refereed statements of these may exist, the README cites none. Line of research: f-divergences and statistical information (Liese–Vajda 2006), Rényi divergences (van Erven–Harremoës 2014). Lowest rung: close to the libraries; the pinned Mathlib has `klDiv`, `etvDist`, `bayesRisk`, `riskIncrease`, the pinned Tau Ceti `hellingerIntegral`, `renyiDiv`, `klBin`.
+
+## For the human reviewers
+
+- Whether the roadmap belongs in the project as it stands: its subject is refereed mainstream mathematics, but §4.5 target 3 rests on the pull request author's unpublished note, and §§3.6, 5.5, 6.3, 6.4 cite only the author's Statlib repository.
