@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TateShafarevichFiniteness~6",
+  "head": "a0e45218448caa416f752735a072939aea86f1e2",
+  "pr": 9248,
+  "folder": "TateShafarevichFiniteness",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 46 changed lines since bd054d8. Checked the new sections 2.5 and 3.6 against OAI26lib at openai/math 25d68c0: all 53 cited files exist, 52 read at the named declarations, class arguments, universe levels and bounds (no discrepancy). Checked the Mathlib and Tau Ceti names at the pins and the cited sections on main (SelmerIwasawaCohomology 2.12a, AbelianSchemesAndArithmeticModuli A6.4/A6.5, RiemannHypothesisStatementsAndConsequences 9.9). Built an adversarial table of 13 rows with computed instances. Read the 11 editorial fingerprint entries against the base (editorial holds), the title and description against the head (one wrong sentence), and the previous report's C01 (repaired) and N01 (untouched, carried). Seeded sample checked where it falls in the changed passages (2.5, 3.6). Automatic checks all passed; rerun gate OK, dependency check 0 problems, section check 0 findings; Suggested.lean (unchanged) elaborates with only four sorry warnings. Corrections: 2.5 and 3.6 plan no work although they are scheduled units; description calls (i) of 2.1 the period bound; 3.6 points to a missing Scope entry.",
+  "text": "004dba57240c1914",
+  "supplier_gaps": "add"
+ }
+}
