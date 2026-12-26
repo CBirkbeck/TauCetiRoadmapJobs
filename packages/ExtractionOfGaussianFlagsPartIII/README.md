@@ -119,7 +119,7 @@ Status: T1; (f) written here. Locator: OAI26lib, Current/Energy.lean (e, e_via, 
 
 ### 1.4 Energies of column flips and column renamings
 
-Let U and R be internally finite internal types with Tape(U, R) testable, and X : Tape(U, R) → flags of V. For tapes a and x, flip(a)(x) = x ⊕ a (entrywise exclusive or), an involution; the *column flip* cflip(i, u) flips column i by the packet u on R; column(i, x) is column i of x; for p ∈ HPerm(U), ren(p) = align(sew p), so that ren(p)(x)(r, p(i)) = x(r, i), ren(pq) = ren(p)∘ren(q) and cflip(p(i), u) = ren(p)∘cflip(i, u)∘ren(p)⁻¹; flip_S(a) flips by a on the columns of an internal finite subset S of U, and flip_s(a) does so for an internal predicate s.
+Let U and R be internal types with Tape(U, R) testable, and X : Tape(U, R) → flags of V. For tapes a and x, flip(a)(x) = x ⊕ a (entrywise exclusive or), an involution; the *column flip* cflip(i, u) flips column i by the packet u on R; column(i, x) is column i of x; for p ∈ HPerm(U), ren(p) = align(sew p), so that ren(p)(x)(r, p(i)) = x(r, i), ren(pq) = ren(p)∘ren(q) and cflip(p(i), u) = ren(p)∘cflip(i, u)∘ren(p)⁻¹; flip_S(a) flips by a on the columns of an internal finite subset S of U, and flip_s(a) does so for an internal predicate s.
 
 (a) E_X(cflip(p(i), u)) ≤ 6E_X(ren p) + 4E_X(cflip(i, u)).
 
@@ -137,6 +137,7 @@ Let U and R be internally finite internal types with Tape(U, R) testable, and X 
 
 - *The empty set of columns.* S = ∅ gives flip_S(a) = 1, and (b) gives the bound res(0)·b = 0 = E_X(1).
 - *One bit.* For |U|ₕ = |R|ₕ = 1 the tapes are the two bits 0, 1; variance(X) = e(X_0, X_1)/2, and avg_a E_X(flip a) = (E_X(1) + E_X(swap))/2 = e(X_0, X_1)/2, as (c) says.
+- *Columns or rows need not be finite.* If R is nonempty, u ↦ (the tape with every row u) embeds the packets on U into Tape(U, R), and i ↦ (the packet that is 1 exactly at i) embeds U into the packets, so testability of Tape(U, R) makes U internally finite; symmetrically, if U is nonempty it makes R internally finite. What the statement admits beyond internally finite U and R is the case of R empty or U empty: for U = ℕˢ and R empty, or U empty and R = ℕˢ, Tape(U, R) has one element and every energy is 0: in the first, (a) reads 0 ≤ 0; in the second, U is small at G, (b) reads 0 ≤ 0 and (c), with S = ∅ = U, reads 0 = 0.
 
 Status: T1. Locator: OAI26lib, Current/Flip.lean (flip, single, column, ren, ren_column, ren_mul, single_rename, mask, flipIn, flipIn_apply, flipPart, cost_single, cost_flip, cost_mask, cost_all); Current/Grain.lean (grain, isolate, strip, grain_mean, flatten, grain_total); proved in the collection's Lean development.
 
@@ -206,7 +207,7 @@ Propagation (ExtractionOfGaussianFlagsPartII §1.2(d)) from u(0)·T(0) = N·W gi
 **Checks.**
 
 - *The arithmetic of the potential.* With u(t) = N + 20t, one step adds 20T(t) ≤ N·E(t)/5 + W/50 and removes at least N·E(t)/2, and 1/5 < 1/2 is what makes the step cost at most W; at t = n the weight is 21N, so T(n) ≤ 2W/21 ≈ 0.0952W, and 4·2/21 + 6/50 + 12/10000 = 0.502152 < 1.
-- *The weight is needed.* With the constant weight u ≡ N, the steps only give T(n) ≤ T(0) + res(n)·4ε, and 1.6(d) then reads W ≤ 4W + 0.12W + 0.0012W, which is no contradiction.
+- *The weight is needed.* With the constant weight u ≡ N, the steps only give T(n) ≤ T(0) + res(n)·4ε, and 1.6(d) then reads W ≤ 4(W + 0.0004W) + 0.12W + 0.0012W = 4.1228W, which is no contradiction.
 - *The smallest walk.* For n = 1, u(0) = N = 1 and u(1) = 21, and the route reads 21·T(1) ≤ 2W.
 
 Comparison: MetricPoincareInequalities §3.9(c)(iv) is the witness form of a Poincaré inequality along a lazy walk for maps from a finite state space into a CN space, with the constants 16 and 3; here the walk is the n-step right lazy walk of a random permutation, the constants are 50 and 100, distances lie in R_G, midpoints carry errors and the variance must not be negligible; the route is a potential argument with the weight N + 20t.
