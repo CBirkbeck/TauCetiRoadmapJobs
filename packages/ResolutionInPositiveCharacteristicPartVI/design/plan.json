@@ -406,8 +406,7 @@
       "roadmap:ResolutionInPositiveCharacteristicPartIV §1.2",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §5.2",
-      "gap:tba-nonarchimedean-pushouts",
-      "gap:ddr-pbasis-lifting-prank"
+      "gap:tba-nonarchimedean-pushouts"
      ],
      "api": [],
      "tests": [
@@ -448,8 +447,7 @@
       "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §5.2",
-      "gap:tba-nonarchimedean-pushouts",
-      "gap:ddr-pbasis-lifting-prank"
+      "gap:tba-nonarchimedean-pushouts"
      ],
      "api": [],
      "tests": [
@@ -597,8 +595,7 @@
       "tauceti:TauCeti.IsPBasis.finrank_fieldRange_frobenius",
       "mathlib:algebraicClosure",
       "mathlib:Module.finrank_mul_finrank",
-      "mathlib:frobenius",
-      "gap:ddr-pbasis-lifting-prank"
+      "mathlib:frobenius"
      ],
      "api": [],
      "tests": [
@@ -1179,8 +1176,7 @@
       "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §8.1",
       "roadmap:ResolutionInPositiveCharacteristicPartIV §8.3",
-      "mathlib:Matrix.cramer",
-      "gap:ddr-pbasis-lifting-prank"
+      "mathlib:Matrix.cramer"
      ],
      "api": [
       {
@@ -1593,20 +1589,6 @@
    "supplier": "DefectOfValuedFields",
    "section": "Layer 4: completions of valued fields of arbitrary height",
    "detail": "Planned as §4.2 at the end of Layer 4, whose only section is §4.1. **Addition: §4.2, relatively separably closed subfields of henselian fields.** A new section at the\n  end of Layer 4, after §4.1. Let `(M, W)` be a henselian valued field of any height (for instance\n  complete of height one) and `K ⊆ M` a subfield separably closed in `M`: every element of `M`\n  separable algebraic over `K` lies in `K` (for instance `K` relatively algebraically closed in `M`).\n  Prove: `K` and its closure `K̄` in `M` are henselian, and `K̄` is separably closed in `M`. With\n  `M = K̂` in height one this is the converse of the fourth bullet of §4.1: a field separably closed\n  in its henselian completion is henselian.\n\n  Route: a simple root in `M` of a monic polynomial over the valuation ring of `K` with a simple\n  residue root is separable over `K`, so lies in `K`: `K` is henselian. For a monic `f` over the\n  valuation ring of `K̄` with a simple residue root, the roots in `K` of monic polynomials over `K`\n  approaching `f` converge to the root of `f` in `M` (continuity of roots, §4.1), which thus lies in\n  `K̄`. For `x ∈ M` separable over `K̄` with minimal polynomial `f`, a monic `g` over `K` of the same\n  degree close to `f` is separable and has a root `β` close to `x`; Krasner's lemma over the\n  henselian `K̄` gives `x ∈ K̄(β)`, the degrees give `β ∈ K̄(x) ⊆ M`, so `β ∈ K` and `x ∈ K̄`.\n\n  **Checks.**\n\n  - For `M = ℚ_p` and `K = ℚ_p ∩ ℚ̄`, relatively algebraically closed, `K` is henselian and `K̄ = ℚ_p`.\n  - *The hypothesis is needed.* For `p` odd, `ℚ ⊆ ℚ_p` is not separably closed in `ℚ_p`:\n    `√(1 + p) ∈ ℚ_p ∖ ℚ`; and `ℚ` is not henselian.\n  - *Henselian, not complete.* `ℚ((t))` with the composite valuation of §4.1, Checks, is complete and\n    not henselian, so it is not an admissible `M`.\n\n  *Needs* of the added section: §4.1; LocalFieldsRamificationPartII §4.1; Mathlib\n  `HenselianLocalRing`. Used in 5.4. OAI26lib: RT/CompletedClosure.lean, for `K` relatively\n  algebraically closed in a field complete for a nontrivial real absolute value."
-  },
-  {
-   "slug": "ddr-pbasis-lifting-prank",
-   "title": "Lifting along a p-basis and the p-rank in algebraic extensions",
-   "neededBy": [
-    "4.2",
-    "4.3",
-    "5.4",
-    "9.2"
-   ],
-   "needs": "DerivedDeRhamCohomology §0.23 treats p-bases of fields and the dimension of differentials, but not the lifting of ring maps along a p-basis through a surjection with Frobenius-killed, nilpotent or complete kernel (in particular into power series), nor the invariance of [K : K^p] under finite extensions and the behaviour of p-bases in algebraic extensions.",
-   "supplier": "DerivedDeRhamCohomology",
-   "section": "Layer 0: André–Quillen criteria and local differential algebra",
-   "detail": "Planned as §0.27 at the end of Layer 0, whose last section on main is §0.26. **Addition: §0.27, lifting along a p-basis and the p-rank in algebraic extensions.** A new section\n  at the end of Layer 0, after §0.26. Let `K` be a field of characteristic `p` and\n  `x = (x_i)_(i∈I)` a p-basis of `K` (§0.23; `I` may be infinite). Prove:\n\n  - (a) *Lifting.* Let `σ : S → T` be a surjective map of commutative rings with `p = 0` in `S`,\n    whose kernel `J` is killed by Frobenius (`j^p = 0` for every `j ∈ J`), or nilpotent, or such that\n    `S` is `J`-adically complete and separated. For every ring map `f : K → T` and all `y_i ∈ S` with\n    `σ(y_i) = f(x_i)` there is exactly one ring map `g : K → S` with `σ∘g = f` and `g(x_i) = y_i` for\n    every `i`. In particular, for a ring map `f : K → A` with `p = 0` in `A` and power series\n    `y_i ∈ A[[T_1, …, T_s]]` with constant terms `f(x_i)`, exactly one ring map\n    `K → A[[T_1, …, T_s]]` has constant term `f` and sends every `x_i` to `y_i`.\n  - (b) *Finite extensions.* For a finite extension `L/K`, `[L : L^p] = [K : K^p]`, the two being\n    finite or infinite together.\n  - (c) *Algebraic extensions.* Let `L/K` be algebraic and `[K : K^p] = p^r` finite. Every\n    p-independent family of `L` has at most `r` members, and a finite p-basis of `K` that is\n    p-independent in `L` is a p-basis of `L`.\n\n  Route: (a) When `J` is killed by Frobenius, the `p`-th power of a lift to `S` of an element of `T`\n  does not depend on the lift. Put `g(Σ_e c_e^p x^e) = Σ_e ĉ_e^p·y^e`, with `ĉ_e` a lift of\n  `f(c_e)`: it is additive, as the coefficients `c_e` are, and multiplicative, since a product of\n  p-monomials is rewritten with the `x_i^p` and `y_i^p` is the `p`-th power of a lift of `f(x_i)`;\n  `σ∘g = f`, and a second such map agrees with `g` on the `p`-th powers, the `p`-th powers of two\n  lifts being equal, and on `x`. A nilpotent `J` is handled along the tower\n  `S/J^(p^(k+1)) → S/J^(p^k)`, whose kernels are killed by Frobenius, and a complete `J` by the limit\n  of that tower; power series are the case `J = (T_1, …, T_s)`. (b) Frobenius is an isomorphism\n  `L → L^p` carrying `K` onto `K^p`, so `[L^p : K^p] = [L : K]`, and the tower law for\n  `K^p ⊆ L^p ⊆ L` and `K^p ⊆ K ⊆ L` gives `[L : L^p]·[L : K] = [L : K]·[K : K^p]`. (c) A\n  p-independent `y_1, …, y_m` of `L` stays p-independent in `L′ = K(y)`, as `L′^p ⊆ L^p`; its `p^m`\n  p-monomials are independent over `L′^p`, and `m ≤ r` by (b). For `u ∈ L` and `L′ = K(u)`, the\n  `p^r` p-monomials of the p-basis are independent over `L′^p` and `[L′ : L′^p] = p^r` by (b), so\n  they span `L′`, and `u ∈ L^p(x)`.\n\n  **Checks.**\n\n  - *A value.* For `K = 𝔽_p(t)`, `x = (t)`, `S = K[ε]/(ε²)`, `σ` the reduction modulo `ε` and\n    `y = t + ε`, the lift of the identity is `c ↦ c + (dc/dt)·ε`: a ring map, `d/dt` being a\n    derivation, which fixes `K^p`, where `d/dt` vanishes, and sends `t` to `t + ε`.\n  - *The hypothesis on the kernel is needed in (a).* For `S = K × K`, `T = K`, `σ` the first\n    projection (kernel `J = 0 × K` with `J² = J`: not nilpotent, not killed by Frobenius, and `S` not\n    separated for it), `f` the identity and the lift `(t, 0)` of `t`, no `g` exists: its second\n    component would be a ring map of the field `K` killing `t ≠ 0`.\n  - *p-independence in `L` is needed in (c).* For `K = 𝔽_p(t)` and `L = K(t^(1/p))`,\n    `[L : L^p] = p = [K : K^p]`, as (b) says, but `t = (t^(1/p))^p` lies in `L^p`, so `(t)` is not\n    p-independent in `L` and not a p-basis of `L`; `(t^(1/p))` is one.\n\n  *Needs* of the added section: §0.23; Tau Ceti `TauCeti.IsPBasis`,\n  `TauCeti.IsPBasis.finrank_fieldRange_frobenius`; Mathlib `frobenius`, `Module.finrank_mul_finrank`,\n  `rank_mul_rank`, `IsAdicComplete`, `MvPowerSeries`. Used in 4.2, 4.3, 5.4 and 9.2. OAI26lib:\n  AR/FrameRatios.lean (the uniqueness of lifts into power series, in the proof of perturb)."
   }
  ]
 }
