@@ -1,79 +1,91 @@
 # Review of RobustStabilityOfPolynomialFamilies (pull request #4789 at acc1f1f)
-
 **Verdict:** accepted
 
-**Summary.** Accepted: every statement was recomputed on degenerate and separating instances and every route was read as a proof, and no statement, Check or route step was found false; `Suggested.lean` elaborates with `sorry` as its only warning and agrees with the README. There are one small correction and three format notes, none blocking. The locators into Stefan–Welters–Elsinger were checked against the text; the locators into Bhattacharyya–Chapellat–Keel could not be checked, because the chapter files the README cites could not be read from a place classified as legal. That, the status of that host, and the scope are left to the human reviewers.
+**Summary.** Accepted: no finding. Every statement was recomputed (the four and eight Kharitonov patterns, the rectangles for both signs of `ω`, the Wronskian sign, the segment lemma with a degree gap, both tube lemmas, the routes of 2.4 and 3.2) and `Suggested.lean` elaborates with `sorry` as its only warning. There are two small corrections and three format notes, none blocking. For a human: the text of BCK, which carries most of the locators, could not be read through a place the sources service accepts, so its locators and the wording and arrangement against it are unchecked; the supplier RouthHurwitzAndStablePolynomials is itself still an open pull request and must merge first.
 
-## C01 — The Conventions say that every theorem of Layers 2 and 3 other than convexity assumes ordered bounds, but the tube lemmas of 2.3 have no bounds at all
+## C01 — 2.4 cites SW Theorem 1 without saying that the source has no hypothesis `n ≥ 1`
 
-In the Conventions (line 61) the sentence "The theorems of Layers 2 and 3 other than convexity assume `lo k ≤ hi k` for `k ≤ n`" covers 2.3, whose two statements are about positive pairs and mention neither `lo`, `hi` nor `n`; in `Suggested.lean` the two tube lemmas indeed carry no such hypothesis. A reader matching the conventions to the statements looks for a hypothesis that is not there. Saying "The theorems of 2.1, 2.2, 2.4 and Layer 3 other than convexity" makes the sentence true.
+A reader who opens SW finds Theorem 1 stated for every order `n`, with only "`a⁻ₙ ≠ 0` or `a⁺ₙ ≠ 0`", and cannot tell from the locator in 2.4 (line 324, "SW Theorem 1, which allows `0 ∈ [lo n, hi n]`") whether `n ≥ 1` is a restriction of the roadmap or a repair of the source. It is a repair: for `n = 0`, `lo 0 = -1`, `hi 0 = 1` the source's statement fails (the family contains `0`, the Kharitonov polynomials are `±1`), which is the roadmap's own second Check of 2.4. Adding to the parenthesis "stated there for every `n`; it fails for `n = 0`, see the Checks" would make the locator exact.
 
-## N01 — One sentence of the Scope describes a state of the library after the pin
+## C02 — Complex Hurwitz stability is defined here although RouthHurwitzAndStablePolynomials says it owns Hurwitz stability of polynomials
 
-"Tau Ceti's current main branch, past the pin, has Hermite–Biehler entire functions …" (Scope, lines 492–494) is dated by its own wording and cannot be checked at the pinned commit. If the warning about the name is wanted, it would read timelessly as "Hermite–Biehler entire functions in de Branges' sense are a different notion, which this roadmap does not use".
+`IsComplexHurwitzStable` (1.1, line 69) is a general notion, of which the supplier's real predicate is the special case (the Conventions say so, and `Iff.rfl` proves it). The supplier's scope paragraph claims "Hurwitz and Schur stability of polynomials" but its 1.1 defines the predicate for `ℝ[X]` only, so a reader of the two scope sections cannot tell which roadmap owns the complex notion. Since the supplier is still an open pull request, the definition rightly stays here; one sentence in "Scope and ownership" saying that it belongs with RouthHurwitzAndStablePolynomials Layer 1 and is stated here because that roadmap defines the real case only would settle it.
 
-## N02 — The `*Needs:*` lines of 2.4 and 3.2 omit the bilinearity of the Wronskian that their routes use
+## N01 — Supplier sections on `*Needs:*` lines carry no `§`
 
-Step 4 of 2.4 and the route of 3.2 expand the Wronskian by Mathlib's `Polynomial.wronskianBilin`, which the supplier contracts list for 2.4 and 3.2 but the two `*Needs:*` lines do not; 3.2 also reuses step 4 of 2.4 without listing it.
+`RouthHurwitzAndStablePolynomials 1.1` (lines 191, 379; also 201) and `RouthHurwitzAndStablePolynomials 3.1` (line 315) are written without a sign, and this roadmap has sections 1.1 and 3.1 of its own, so a tool reading the line can take the id for this roadmap's. Write `RouthHurwitzAndStablePolynomials §1.1`, `RouthHurwitzAndStablePolynomials §3.1`.
 
-## N03 — Four declarations of `Suggested.lean` are routine support statements
+## N02 — "Tau Ceti's current main branch, past the pin" (line 492) dates the text
 
-`convex_intervalFamily`, `boxVertex_mem_intervalFamily`, `convex_complexIntervalFamily` and `complexBoxVertex_mem_complexIntervalFamily` are not among the headlines the module docstring lists. None closes with one tactic (`simp` with the definitions unfolded, `aesop` and `fun_prop` all fail on them), so they are not padding in the strict sense; they would sit equally well in the README alone.
+The sentence describes the library at the time of writing rather than at the pin. "A later Tau Ceti has …" or dropping "current" keeps the warning about the name `TauCeti.IsHermiteBiehler` without the date.
+
+## N03 — The `*Needs:*` line of 3.1 and the Dependencies paragraph of Layer 3 disagree, and the module docstring describes a catalogue
+
+Line 438 lists "2.1 (the same argument)"; line 478 says 3.1 uses the arguments of 2.1 and 2.2. If these are reused arguments rather than prerequisites, say so outside the `*Needs:*` line; otherwise list both. Separately, the module docstring of `Suggested.lean` says the file "states suggested forms of the roadmap's definitions and theorems"; the house form is that it states the headline theorems against the pinned APIs.
+
+## Supplier citations
+
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| 1.3 | RouthHurwitzAndStablePolynomials 1.1 | yes, at the head of its open pull request | yes: stable, positive leading coefficient ⇒ `0 < p.coeff k` for `k ≤ natDegree p` | used after the sign normalisation, as the route says |
+| 2.3 | RouthHurwitzAndStablePolynomials 3.1 | yes | yes: the definition of `IsPositivePair`; the copy in `Suggested.lean` is identical character for character | |
+| 2.4 | RouthHurwitzAndStablePolynomials 1.1 | yes | yes, same statement | the Checks also use its 2.4 (cubic and quartic criteria), found with the inequalities quoted |
+
+Dependency check: `depcheck: 156 roadmaps, 808 edges, 0 problem(s)`. The section check is unavailable in this checkout and was not run.
+
+Overlap check: read RouthHurwitzAndStablePolynomials (the only close roadmap, open); it lists "Kharitonov's theorem on interval polynomials" as not treated and owns real Hurwitz stability, Stodola's condition, positive pairs and Hermite–Biehler, all cited here; complex Hurwitz stability is the one shared notion (C02). A search of all open and merged roadmaps for Kharitonov, boundary crossing, zero exclusion, segment lemma and interval polynomials found no other owner.
+
+## Filed text
+
+Filed text: none found.
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed | Result |
-|---|---|---|---|
-| 1.1 boundary crossing | `a > b`; `a = b`; `n = 0`, `p t = 1 - t`; SW Example 2 on `[0,1]` | Empty/one-point interval: first alternative. `p 1 = 0`: root `ω i` at `t = 1`. Example 2: root `1/(1-(2t-1)²) ≥ 1`, top coefficient `0` at `t = 0` | True; hypothesis needed |
-| 1.1 route | steps 1–4 against the two pinned lemmas | Degree `= n` near `a` and near `t* < b`; degree `≤ n`, `p t* ≠ 0` at `t*`: hypotheses of both lemmas met on the subtype | Sound |
-| 1.2 axis parts | `X+1`; `X-1`; `X²+X+1`; `X+1+i`; `iX+i`; `1` | `(h,g)`: `(1,X)`, `(-1,X)`, `(1-X²,X)`, `(1,X+1)`, `(-X,1)`, `(1,0)` | Identity holds |
-| 1.2 Wronskian positive | same six | `W = 1`, `-1` (unstable), `1+x²`, `1`, `1`, `0` (degree 0) | True; degree hypothesis needed |
-| 1.3 segment lemma | BCK Ex. 2.5 cubics; `(X+1, -X-2)`; `(X+1, 1)`; `(1, (X+1)³)`; `p = q`; `(1, X²+X+1)` | Determinant `ω(-2u²+3u-2)`, discriminant `-7`; `δ_(1/3) = X/3`, determinant `ω`; `-ω`; at `ω = √3`: `P = 1`, `Q = -8`, all three conditions hold and `δ_s` unstable for `s > 8/9`; no `ω`; determinant `ω` | Both directions agree |
-| 2.1 Kharitonov patterns | residues `(m, m+1)`, `m = 0..3` | `m=0`: `ll, lh, hl, hh`; `m=1`: `lh, hh, ll, hl`; `m=2`: `hh, hl, lh, ll`; `m=3`: `hl, ll, hh, lh` | All four choices each time |
-| 2.2 rectangle | `n = 0`; `ω = -1`, `lo=(0,0)`, `hi=(0,1)`; `lo=(0,1)`, `hi=(1,0)`, `ω=0` | `[lo 0, hi 0] × {0}`; `Im K₄(-i) = -1 < 0`: empty rectangle, `X(-i) = -i`; empty family against `[0,1] × {0}` | True; both hypotheses needed |
-| 2.3 right tube lemma | `h = X+1`, `g₁ = X+2`, `g₂ = 2`, `g = X/2+2`; `g = (X²+4X+5)/2` between `1` and `3` on `[-1,0]` only; `a = 0` | Points `-4 < -1`: pair. `g(-5) = 5 > 3`, no real root: not a pair. Constants of sign `s` | True; half-line needed |
-| 2.3 left tube lemma | `b = 0`; `deg hᵢ ∈ {b, b+1}` mixed | `h(0)` sign `s`, `h(y_k)` sign `s(-1)^k`: `b` roots, one more below `y_b` when the top coefficient is nonzero | True |
-| 2.3 definition | count of points assigned to `h`, `g` | `⌈N/2⌉ ≤ a`, `⌊N/2⌋ ≤ b`, sum `a+b`: equalities, so `a = b` or `b+1`, all roots listed | Definition determines the object |
-| 2.4 Kharitonov | SW Ex. 1; `n=0`, `[-1,1]`; `n=1`, top `{0}`; `n=1`, `lo=(1,0)`, `hi=(2,1)`; `lo n < 0 < hi n` | `120<1840`, `60<2000`, `5140<20976`, `3256<11400`; `K = ±1` stable, `0` in family; `K = -1,-1,1,1`, `0` in family; `K = 1, 1+X, 2, 2+X` all stable; coefficients at `n-1` both positive and negative: impossible | True; `n ≥ 1` and top `≠ {0}` needed |
-| 2.4 route | steps 1–5 | `K_j ↦ -K_(5-j)` (`{2,3}↔{0,1}`, `{1,2}↔{0,3}`); top coefficient `≥ (1-t) hi n`; constant case: Wronskian `= φ ·` positive, then `H(ω) ≥ lo 0 > 0` | Sound |
-| 3.1 table | `Re`, `Im` of `c_k iᵏ`, `k = 0..3`, both signs of `ω` | `Re: a,-b,-a,b`; `Im: b,a,-b,-a`. Minimisers give `K₁⁺ = ({2,3},{1,2})`, `K₁⁻ = ({1,2},{2,3})`; all eight entries rederived | Table correct |
-| 3.1 real bounds | `S` sets of both rows | `+`: `K₁,K₂,K₃,K₄`; `-`: `K₂,K₁,K₄,K₃` | As stated |
-| 3.2 complex theorem | `n = 0`; Check with `lo=(-2-2i,-2)`, `hi=(-1-2i,-2+i)` | Nonzero constants both sides. `Re(c₀ conj c₁)`: positive four `2,2,2,2`; negative four `4,4,0,0`; root of `(-1-2i)+(-2+i)X` is `-i` | True; negative polynomials needed |
-| Copied definitions | compared with the supplier at its head `f0f1abc` | `IsHurwitzStable`, `IsPositivePair`: bodies identical | No drift |
-| C01 | 2.3 against the Conventions | No `lo`, `hi`, `n` in either tube lemma | Correction |
+| statement | instances tried | values computed | result | change |
+|---|---|---|---|---|
+| 1.1 boundary crossing | `a > b`; `a = b`; `p t = 1 - t`, `n = 0`; SW Example 2 | empty interval: first alternative vacuous; `p 1 = 0` has every `ω i` as root; Example 2 root `1/(1-(2t-1)²) ≥ 1`, top coefficient `0` at `t = 0` | true; route steps 1–4 match the two Tau Ceti lemmas' hypotheses (`degree = d` near the point, resp. `natDegree ≤ d`, `F x₀ ≠ 0`) | none |
+| 1.2 axis parts, Wronskian | `X+1`; `X²+X+1`; `X-1`; `1` | `W = 1`; `(1-x²)·1-(-2x)x = 1+x²`; `-1`; `0`; `Im 1/(x-w) = Im w/‖x-w‖²`, roots of `p(iX)` have `Im w > 0` | true; sign agrees with Mathlib `wronskian a b = a b' - a' b` | none |
+| 1.3 segment lemma | Example 2.5; `X+1, -X-2`; `X+1, 1`; `X³+X²+2X+1` with `q = 1` (degree gap 3); `p = q` | `-2u²+3u-2`, disc `-7`; `det = ω ≠ 0` but `δ_(1/3) = X/3`; `det = -ω`; gap case: `det = 0` at `ω = √2`, `Re P Re Q = -1`, `Im P Im Q = 0`, and `δ_(1/2) = ½(X²+2)(X+1)` | true in both directions | none |
+| 2.1 families, Kharitonov polynomials | residues `(m, m+1)`, `m = 0..3`; SW (2) | each pair of positions takes all four choices; SW order is `K₁, K₃, K₄, K₂` as stated | consistent; Lean sets `{2,3},{1,2},{0,3},{0,1}` match | none |
+| 2.2 rectangle | termwise min/max; `n = 0`; `ω = -1` and unordered-bounds Checks | min of Re at `lo₀, hi₂`, of Im at `lo₁, hi₃` = `K₁`; max = `K₄`; `n = 0`: `[lo 0, hi 0] × {0}`; `Im K₄(-i) = -1 < 0` | true; both Checks true | none |
+| 2.3 tube lemmas | `h = X+1, g₁ = X+2, g₂ = 2, g = X/2+2`; `g = (X²+4X+5)/2`; `a = 0`; `b = 0`; mixed degrees `a-1`, `a` | points `-4 < -1`; `g(-5) = 5 > 3`, no real root; constants: `g` bounded on a half-line hence constant; top coefficient `0` or of sign `s` in each case | true; squeeze bound and root counts check in all four degree cases | none |
+| 2.4 Kharitonov with degree drop (headline) | SW Example 1; `n = 0`, `[-1,1]`; `n = 1`, top `{0}`; `n = 1`, `lo = (1,0)`, `hi = (2,1)`; `n = 1`, `lo = (-1,-1)`, `hi = (1,1)` | `120 < 1840`, `60 < 2000`, `5140 < 20976`, `3256 < 11400`; both negative controls give stable `K_j` and member `0`; `1, 1+X, 2, 2+X` stable and family stable; `K₂ = -1+X` unstable, member `0` unstable | true; steps 1–5 checked (`K_j ↦ -K_(5-j)`; signs via Stodola; step 5 Wronskian `φ·hi 1·H(ω)`) | none |
+| 3.1 complex boxes, rectangles | `c_k iᵏ` for `k % 4 = 0..3`; `ω ≥ 0` and `ω ≤ 0`; real bounds | Re: `a, -b, -a, b`; Im: `b, a, -b, -a`; minimisers give `({2,3},{1,2})` and `({1,2},{2,3})`, maximisers the complements; all eight `(S,T)` recomputed and equal to the table and to the Lean file; real bounds give `K₁..K₄` and `K₂,K₁,K₄,K₃` | true | none |
+| 3.2 eight-polynomial theorem (headline) | the Check with `lo = (-2-2i, -2)`, `hi = (-1-2i, -2+i)`; `n = 0` | positive four: `Re(c₀ conj c₁) = 2, 2, 2, 2`; negative: `4, 4, 0, …` with root `-i`; `n = 0`: nonzero constants | true; route checked (degree exactly `n`, axis parts shared pairwise as polynomials) | none |
 
-- Source locators checked against the text: 9, all in SW (Lemma 2, Example 2, Lemma 4, (2), Corollaries 1 and 2, Theorem 1, Example 1, §4); SW line 191 also names BCK Theorem 1.4 as the boundary crossing theorem.
-- Library declarations opened at the pins: `Polynomial.eventually_rel_roots_norm_sub_lt` (`TauCeti/Analysis/Polynomial/ContinuityOfRoots/Basic.lean`), `TauCeti.eventually_exists_isRoot_norm_sub_lt` (`…/Approximation.lean`), and the 13 Mathlib names of the contracts by `#check`; `Polynomial.wronskian a b = a * derivative b - derivative a * b`.
-- Cross-roadmap citations resolved: 5 of 5 in RouthHurwitzAndStablePolynomials at its open head (1.1 definition, 1.1 Stodola, 2.4 cubic and quartic, 3.1, 3.2); its convention `a₀ Xⁿ + ⋯ + aₙ` and its "Not treated: Kharitonov's theorem" confirmed.
-- Elaboration: `Suggested.lean` gives 15 `sorry` warnings and nothing else; no `variable` block, so no binder can be lost; `IsHurwitzStable p ↔ IsComplexHurwitzStable (p.map (algebraMap ℝ ℂ))` holds by `Iff.rfl`.
-- One-tactic probes: 8 attempts on 5 statements (the four of N03 and `eval_ofReal_mul_I`), none closes.
-- Dependency check: `depcheck: 46 roadmaps, 162 edges, 0 problem(s)`; no UPWARD or CYCLE line. Automatic checks: all passed.
-- Changes outside the folder: none. Ownership against open pull requests: searched all open heads and main for Kharitonov, interval families, boundary crossing and complex Hurwitz stability; no other owner.
-- Description against the head: 15 theorems, 12 definitions, supplier and sources as stated; no sentence contradicted.
+- Downstream use: Kharitonov's theorem (2.4), 6 clauses: Hurwitz stability → RouthHurwitzAndStablePolynomials 1.1 (copied definition); interval family → 2.1; Kharitonov polynomials → 2.1; `n ≥ 1` → statement; ordered bounds → statement; top interval not `{0}` → statement. All in `Suggested.lean`.
+- Downstream use: the eight-polynomial theorem (3.2), 5 clauses: complex stability → 1.1; complex family and the eight vertices → 3.1; ordered bounds and leading box without `0` → statement. All in `Suggested.lean`.
+- Source locators checked against the text: 9 in SW (Lemma 2, Lemma 4, Corollaries 1 and 2, Theorem 1, Examples 1 and 2, display (2), Section 4; SW lines 113–122, 139–141, 153–170, 193–234, 285–321, 329–358, 361–399); 0 in BCK.
+- Library declarations opened at the pins: 16, all found with the stated hypotheses (`Polynomial.eventually_rel_roots_norm_sub_lt` in `TauCeti/Analysis/Polynomial/ContinuityOfRoots/Basic.lean`, `TauCeti.eventually_exists_isRoot_norm_sub_lt` in `…/Approximation.lean`, `Polynomial.wronskian`, `wronskianBilin`, `wronskian_add_left`, `Splits.eval_eq_prod_roots`, `Splits.eval_derivative`, `IsAlgClosed.splits`, `Complex.mem_reProdIm`, `Polynomial.degreeLE`, `intermediate_value_Icc`, `Polynomial.card_roots'`, `isEquivalent_atBot_lead`, `eventually_atBot_not_isRoot`, `Convex`, `Complex.reProdIm`). No declaration on Hurwitz stability or Kharitonov exists in either pinned library.
+- Cross-roadmap citations resolved: 6 (supplier 1.1 definition and Stodola, 2.4 cubic and quartic, 3.1, 3.2), at the head of the supplier's open pull request.
+- Elaboration: `Suggested.lean` elaborates, `sorry` the only warning; no `set_option`, no sorry'd data; all 12 definitions have bodies. One-tactic probes (`simp` with the definitions) on the two convexity statements, the two vertex-membership statements and `eval_ofReal_mul_I` did not close; `IsHurwitzStable p ↔ IsComplexHurwitzStable (p.map _)` is `Iff.rfl`, as the Conventions say, and is not a declaration of the file. Elaborated signatures compared with the README: no lost binder, generality equal.
+- External formalisation: the PaperLib file named in the README was opened; `rotRealPart`, `rotImagPartNeg`, `wronskian_rot_eval_pos` (hypothesis `0 < natDegree`) and `isComplexHurwitzStable_iff_hermiteBiehler` are there as described.
+- Automatic checks: all passed at this head; the pull request changes nothing outside the folder; `metadata.toml` has `topic = "math.OC"` and no `core` key, as for a control-theory roadmap.
+- Filed text: none found.
+- Pull request text: 15 theorems, 12 definitions, the supplier dependency and the list of targets agree with the head.
 
-Downstream use: Kharitonov's theorem (2.4, from the Summary), 6 clauses: interval family → 2.1; Kharitonov polynomials → 2.1; Hurwitz stability → RouthHurwitzAndStablePolynomials 1.1 (copied definition); `n ≥ 1`, ordered bounds, top interval `≠ {0}` → hypotheses of 2.4; proof inputs → 1.1 (pinned Tau Ceti), 1.2 (Mathlib Wronskian), 2.2, supplier 1.1 Stodola; Lean → `forall_mem_intervalFamily_isHurwitzStable_iff`, elaborates.
+Source independence: 8 passages compared with 1 source (SW), none shared; largest share BCK, 22 of 32 source mentions; contents compared with SW Sections 2–4: independent; BCK's text and table of contents could not be read, so neither wording nor arrangement was compared with it.
 
-Downstream use: eight-polynomial theorem (3.2, from the Summary), 5 clauses: complex family and its eight vertices → 3.1; complex stability → 1.1; ordered bounds, leading box without `0` → hypotheses of 3.2; proof inputs → 1.1, 1.2, 3.1; Lean → `forall_mem_complexIntervalFamily_isComplexHurwitzStable_iff`, elaborates.
+Research link: Kharitonov (1978) for interval polynomials and its complex extension; the degree-drop case as in Hernandez–Dormido (1996) and Stefan–Welters–Elsinger (2025), whose Wronskian proof the routes follow; rests on the README's citations and on SW, which was read.
 
-Overlap check: read RouthHurwitzAndStablePolynomials (the only roadmap on the three lists); shared objects are `IsHurwitzStable` and `IsPositivePair`, owner RouthHurwitzAndStablePolynomials, copied and cited here; Kharitonov's theorem is owned here and listed there as not treated.
-
-Source independence: 14 passages compared with 1 source (SW), none shared beyond formulas; largest share BCK, 22 of 32 source mentions, whose text and table of contents could not be read; contents compared with SW §§2–4: independent (the layers merge and reorder its preliminaries and add 1.3, 2.3 and Layer 3).
-
-Research link: 2.4 is Kharitonov's theorem (1978) in the degree-drop form proved by Stefan, Welters and Elsinger (2025) by a Wronskian argument; their introduction places it in the theory of stable polynomials and Hermite–Biehler-type results. Rests on SW §1, not on the README.
+Scope: mainstream mathematics — Kharitonov, Differ. Uravn. 14(11), 1978 (journal page read); Bhattacharyya–Chapellat–Keel, Prentice Hall PTR, 1995 (library record); Hernandez–Dormido, IEEE Trans. Automat. Control 41(7), 1996 (SW's bibliography). SW is an unpublished arXiv preprint; no cited author matches the pull request's author.
 
 ## Not verifiable
 
-- Every BCK locator (Theorems 1.4, 1.6, 1.8, 5.1, 5.2, 6.1; Lemmas 1.1, 2.3, 2.4, 2.8, 5.1, 5.2; Property 1.2; Example 2.5; (5.2), (5.9)–(5.10), (5.17)–(5.20); §§2.5–2.6, 5.5, 5.8): the chapter files the README cites were not accepted as an author's page, and no other legal copy was looked for. The statements of 1.3, 2.3, 3.1 and 3.2, which cite BCK alone, were checked as mathematics from the routes written in the README.
-- The claims about PaperLib and RealRooted in the Scope (declaration names, commits, sign conventions): the repositories were not opened.
-- The claim about Tau Ceti past the pin (`TauCeti.IsHermiteBiehler`): not checkable at the pin.
+- Every BCK locator (Theorems 1.4, 1.6, 1.8, 5.1, 5.2, 6.1; Property 1.2; Lemmas 1.1, 2.3, 2.4, 2.8, 5.1, 5.2; (2.44), (2.47), (5.2), (5.9)–(5.10), (5.17)–(5.20); Example 2.5; §§2.5–2.6, 5.2, 5.5, 5.8; Figure 5.3) and the statements about what BCK assumes ("for `p, q` of equal degree", "stable polynomials of equal degree", "its proof there is sketched"): the sources service does not accept the chapter host as an author's page, and no other legal copy was found. The mathematics of 1.3, 2.3, 3.1 and 3.2 was checked independently of the source.
+- The RealRooted declarations and the body of PaperLib's `IsComplexHurwitzStable` and `interlacingWronskian` (other files than the one opened).
+- That a later Tau Ceti has `TauCeti.IsHermiteBiehler`: not at the pin, where the name is absent, as the README says.
+- The section check: unavailable in this checkout.
 
 ## Source issues
 
-- **Error** in SW at Corollary 1 and Theorem 1, printed pages 7 and 4: the source says that for order zero, stable Kharitonov polynomials and positive upper bound force a positive lower bound, and that the theorem holds for every order; it should be restricted to order at least one, since for the interval `[-1, 1]` the Kharitonov constants are stable and the family contains zero; affects a stated result.
+- **Error** in SW at Theorem 1 and Corollary 1, printed pages 4 and 7: the source says the theorem holds for every order `n`, and that for `n = 0` stable Kharitonov polynomials with positive upper bound force a positive lower bound; it should be assumed that `n ≥ 1` (for `n = 0` with bounds `-1, 1` the family contains the zero polynomial); affects a stated result.
+- **Misprint** in SW at Corollary 1, printed page 7: the source says the lower bounds `a⁻ⱼ` are positive "for all i"; it should be for all `j = 0, …, n - 1`; affects nothing.
+- **Misprint** in SW at reference [2], printed page 10: the source says the 1929 Proc. R. Soc. paper on stability of small motions is by Alexander and Jolly; it should be Frazer and Duncan, as its own footnote 4 on page 5 says; affects nothing.
 
 ## For the human reviewers
 
-- **Licence.** The References (README lines 575–577) cite BCK through chapter files on a Texas A&M faculty host whose path is the initials `spb`; the host could not be classified as the first author's page.
-- **Not tested.** BCK has the largest share of the locators (22 of 32 mentions); neither the wording nor the arrangement of the roadmap was compared with it.
-- **Scope.** The two sources are a 1995 textbook and an arXiv preprint (2502.14754v1); the degree-drop form of 2.4 is located only in the preprint, which attributes it to Mori–Kokame (1992) and Hernandez–Dormido (1996), not read.
-- **Licence.** The README (Scope, line 521) says `IsComplexHurwitzStable` shares its name with a declaration of google-deepmind/formal-papers (Apache-2.0) and differs in its body; the repository was not opened.
+- Not tested: BCK carries 22 of the README's 32 source mentions and its text could not be read; wording and arrangement were compared with SW only. The README gives the chapters at a Texas A&M address under `spb/books/robustcontrol/`.
+- Licence: `axisRe`, `axisIm` and `wronskian_axisRe_axisIm_pos` restate, in another shape, `rotRealPart`, `rotImagPartNeg` and `wronskian_rot_eval_pos` of google-deepmind/formal-papers (`PaperLib/Analysis/Complex/FrankRouthHurwitz/HermiteBiehler.lean`, Apache-2.0); the README says so at lines 508–526.
+- The supplier RouthHurwitzAndStablePolynomials is an open pull request by the same author and is not yet in the merge order; this roadmap cannot merge before it.
+- Not tested: the README says 1.3 and 2.3 weaken the hypotheses of BCK's lemmas; the README's proofs were checked, BCK's own hypotheses were not read.
