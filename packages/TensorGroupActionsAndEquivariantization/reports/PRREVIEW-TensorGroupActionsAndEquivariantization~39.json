@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~39",
+  "head": "5f35275dc289a61a396b980f80f0a974b9ddf064",
+  "pr": 7931,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 309 changed lines since 19322f3. The previous review's R01, C01-C04 and N01-N04 are repaired. Checked: the new comparison of D_L with the L-modules of TannakianCategories 4.1 and the new transfer statements of 5.3 (recomputed), the crossed-system identification of 5.5(a) against TauCeti.CrossedSystem, 19 named Mathlib and Tau Ceti declarations by #check at the pins, eleven EGa locators and pages against arXiv v2, TannakianCategories 4.1 and 4.3 on main, the seeded targets 5.1, 5.2, 5.4, 5.5, 5.6. Dependency check 0 problems, section check 0 findings, elaboration exit 0 with three sorry warnings, 18 fingerprint transitions correctly editorial. One small correction: the description does not name the new supplier TannakianCategories.",
+  "text": "03f1b30356d3995d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5f35275dc289a61a396b980f80f0a974b9ddf064",
+   "head": "5f35275dc289a61a396b980f80f0a974b9ddf064",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
