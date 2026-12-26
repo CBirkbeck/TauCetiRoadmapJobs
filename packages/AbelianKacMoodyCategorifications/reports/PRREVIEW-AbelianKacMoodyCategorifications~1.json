@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-AbelianKacMoodyCategorifications~1",
+  "head": "8574235a620e6ce256d885e76e887bbecf5540fe",
+  "pr": 9332,
+  "folder": "AbelianKacMoodyCategorifications",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only: the four scope tests, with the README read in full and the arXiv records of 1603.06311, 1907.11988 and 2612.41395 and the Hexagon page opened. The personal-mathematics test fails for the targets sourced only to arXiv:2612.41395 and the author's repository; no maintainers' decision covers it. No other step was made; the folder has no Suggested.lean at this head, and the automatic checks did not run.",
+  "text": "fcdae9545d914319",
+  "supplier_gaps": "add"
+ }
+}
