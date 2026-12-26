@@ -1,0 +1,1466 @@
+{
+ "roadmap": "InterpolationAtRetainedPlacesPartIII",
+ "title": "Interpolation at retained places, part III — racks, the hall, the target and its premiere, strict entropy bounds and the contracts of a run",
+ "parent": "InterpolationAtRetainedPlaces",
+ "summary": "Third of five parts restating the source collection's formal construction of interpolation data at all retained places, which serves zeros of elliptic L-functions on the central line, rank equal to analytic order, and finiteness of Tate–Shafarevich groups. It builds integer tables and racks, the action of signed cell tables and scalars on the hall through rank criteria, states the target Delivered and reduces it to six named hypotheses (the premiere), proves the strict entropy bound with its tube steps and its consequences for released albums and sharp masks, and states the contracts Span, Guard and Launch of a run.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Integer matrices of a kit and block arrows of a view",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "intTable",
+     "statement": "The integer table table(A) of A in K^(LxL) is the integer matrix of coord_L ∘ act(A) ∘ coord_L⁻¹; it is the unique integer matrix M with M·coord_L(x) = coord_L(act(A)x), equals table(coeff A), is a homomorphism of ℤ-algebras on integral matrices (the image under Matrix.compAlgEquiv of the matrix of regular representations), and table(m·1) = m·1. At station parameters an integer grid matrix represents A iff A is OK and table(A) = M, and table(natMat d) = d·1; for a grid motor, strut(table A) = track(A), slide(d) = track(natMat d), strut(0) = 0, strut(M − N) = strut M − strut N and strut(d·M) = slide(d)∘strut(M) = strut(M)∘slide(d).",
+     "hypotheses": [
+      "K a number field, L finite, k a kit of K",
+      "(b)–(c): station parameters; g a grid motor"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/GridOps.lean (table, table_coord, table_eq, table_one, table_add, table_mul, table_nat, represents_iff, table_natMat, strut_table, slide_track, strut_zero, strut_sub, strut_smul)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §1.4",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStations §1.21",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "mathlib:LinearMap.toMatrix'",
+      "mathlib:Algebra.leftMulMatrix",
+      "mathlib:Algebra.leftMulMatrix_mulVec_repr",
+      "mathlib:AlgHom.mapMatrix",
+      "mathlib:Matrix.compAlgEquiv"
+     ],
+     "api": [
+      {
+       "name": "table_coord",
+       "role": "evaluation",
+       "statement": "table(A)·coord_L(x) = coord_L(act(A)x)"
+      },
+      {
+       "name": "table_eq",
+       "role": "characterisation",
+       "statement": "an integer matrix with the coordinate identity is table(A)"
+      },
+      {
+       "name": "table_mul",
+       "role": "structure",
+       "statement": "table(AB) = table(A)·table(B) for integral A, B"
+      }
+     ],
+     "tests": [
+      {
+       "name": "table of i",
+       "kind": "computation",
+       "statement": "over ℚ(i) with kit (1, i), table(i) = [[0, −1], [1, 0]] and its square is table(−1)"
+      },
+      {
+       "name": "integrality needed",
+       "kind": "non-example",
+       "statement": "over ℚ, table(1/2) = 0 while table(1/2 + 1/2) = 1 and table(2·(1/2)) = 1"
+      },
+      {
+       "name": "represent needs OK",
+       "kind": "non-example",
+       "statement": "M = 0 satisfies the coordinate identity for (1/2) but (1/2) is not OK"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "chassisOfView",
+     "statement": "At a view v of a playhouse: Chorus = [Ej_12]; wire(v, solo) = rawWire, wire(v, big) = Π_Chorus rawWire; bank(v, r, M) is the scenery's strut at ★M (solo) or its block arrow (big), unital, additive, multiplicative and legal; gauge(v) is the mill of fuel(v) as a gauge with δ = res(1/Ej_15), lip = res(Ej_16); chassis(v, r) has track(A) = bank(v, r, table A) and unit 1 (solo) or res(Ej_12) (big), and gridMotor(v, r) is a grid motor; raw(v) has mesh parameters, val δ ≺ 1 at Ej_12 and rolls is moderate at the finish scale.",
+     "hypotheses": [
+      "z a playhouse, v a view, r a rack"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Rack.lean (Rack, Chorus, rawWire, strut, wire, bank, chassis, gridMotor); Amb/Gauge.lean (gauge, pairing, δ, lip); Amb/Tuning.lean (Playhouse.mesh, mesh_finish)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §4.12",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:GlobalAndLocalRegisters §5.15",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.8"
+     ],
+     "api": [
+      {
+       "name": "bank laws",
+       "role": "structure",
+       "statement": "bank(v, r, ·) is unital, additive and multiplicative"
+      },
+      {
+       "name": "gridMotor",
+       "role": "compatibility",
+       "statement": "gridMotor(v, r) is a grid motor on chassis(v, r)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit counts copies",
+       "kind": "computation",
+       "statement": "the product zone of a legal family has dimension the residue sum of the dimensions, so the product of Ej_12 copies of a zone of dimension m has dimension res(Ej_12)·m; product zones only: the diagonal of K × K has dimension 1, not 1 + 1"
+      },
+      {
+       "name": "rebate small",
+       "kind": "characterisation",
+       "statement": "val δ = 1/Ej_15 lies below every standard power of 1/Ej_12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Rank criteria in a length category and the action of tables and scalars on the hall",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "rankEcho",
+     "statement": "For a query L on a whole object V: RankEcho(L; X, Y; a, b, c, d) and x ∈ X give answer(x) ∈ Y; the queries mask, add, shift(s, t), square give (a × b)(X) ≤ Y, c = a + b, s∘a = b∘t, c∘a = d∘b; dim twice(s)(X × X) ≤ dim X gives (s × s)(X) ≤ X; dim X ≤ dim V ≤ dim fst X makes X a graph; dim V ≤ dim snd(graph a) + e gives dim ker a ≤ e.",
+     "hypotheses": [
+      "C a length category at a scale G",
+      "V a whole object of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ar/Chime.lean (Du, Chime, Echo, answer, Echo.mem); Ar/Alto.lean (mask, add, slide, square, twice, isGraph, active)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "target:2.29"
+     ],
+     "api": [
+      {
+       "name": "answer",
+       "role": "evaluation",
+       "statement": "answer(x) = ξx + ja(i) + jb(j) + jc(k) + jd(l)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "add on a line",
+       "kind": "non-example",
+       "statement": "over a field K of characteristic ≠ 2, on V = K with a = b = id, c = 0 the answer at (1, 1) is (0, 2) and the report has rank 6 > 5, so RankEcho(add) fails; over 𝔽₂ the rank is 5, RankEcho holds and c = a + b"
+      },
+      {
+       "name": "kernel bound sharp",
+       "kind": "degenerate",
+       "statement": "for a = 0 the hypothesis reads dim V ≤ e and dim ker 0 = dim V"
+      },
+      {
+       "name": "mask on the diagonal",
+       "kind": "computation",
+       "statement": "RankEcho(mask; graph id, graph id) gives a = b"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "links",
+     "statement": "Links f∘a = b∘f, their calculus (composition, cancellation along an injection, products, invariant subobjects, surjective transport of graphs, weights); repetition many(a) over a G-small index with dim ker many(a) = res|I|ₕ·dim ker a and repeated actions; keys, stable subobjects and the pull-back of an action along an injection with dim ker pullback(k) ≤ dim ker α(k).",
+     "hypotheses": [
+      "C a length category at G",
+      "I G-small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ar/Legato.lean (Links); Ar/Repeat.lean (many, kernel_many); Ar/Subaction.lean (Key, atKey, Stable, pullback, ker_pullback_le)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:ObstructionToMixingPartII §1.1"
+     ],
+     "api": [
+      {
+       "name": "pullback",
+       "role": "universal property",
+       "statement": "i∘pullback(k) = α(k)∘i"
+      }
+     ],
+     "tests": [
+      {
+       "name": "surjectivity needed",
+       "kind": "non-example",
+       "statement": "0 links 0 to id on K but (0 × 0)(graph 0) ≠ graph id"
+      },
+      {
+       "name": "empty index",
+       "kind": "degenerate",
+       "statement": "for I empty both sides of the kernel formula are 0"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "voicesAtGoodWorlds",
+     "statement": "extra(x)(menu) is convex, so Prices gives Direct and Voice; at a good world of a production's frame, Direct and Voice hold at the reader's table, rates are bounded by the frame's plus 1/M_I, and the chorus and PlainSum identities hold; audits of a mill: e(x, f) ≲ val c at good worlds gives dim(zone(x).image f) ≤ c, and conversely.",
+     "hypotheses": [
+      "x a cast with Meets",
+      "w good",
+      "m a mill, x fine"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Gate/Unwrap.lean (convex_extra, unwrap); Ar/Broadcast.lean (db, voice, on_rate, on_chorus, on_plain); Ar/Audition.lean (dim_image_le, le_dim_image)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealization §3.14",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:GlobalAndLocalRegisters §2.6",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.3",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.7",
+      "mathlib:convexHull_min"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "convex combination",
+       "kind": "characterisation",
+       "statement": "affine clauses are closed under (p + q)/2; a nonlinear clause would not be"
+      },
+      {
+       "name": "two audits pin the dimension",
+       "kind": "characterisation",
+       "statement": "e ≈ val c at every good w gives dim = c"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "construction",
+     "name": "hallAndBooth",
+     "statement": "inscription(X) = zone(note X) with val dim ≈ rate(X) and val ht ≲ cost(X); the hall is the zone object of fst(inscription(full)), whole, of dimension res(volume) and height 0; lines; the booth pick_0(num hall) with part_j, returnTo_j, part_j∘returnTo_j = id, the tuple of parts bijective, res(pad)·dim booth = dim hall and dim booth = res(width).",
+     "hypotheses": [
+      "z an airy performance",
+      "m a mill of its input"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ar/Hall.lean (inscription, hall, dim_hall, ht_hall, line, dim_line); Ar/Booth.lean (booth, solo, returnTo, solos_bijective, dim_booth)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.5",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.7"
+     ],
+     "api": [
+      {
+       "name": "dim_hall",
+       "role": "evaluation",
+       "statement": "dim hall = res(volume)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one pad",
+       "kind": "degenerate",
+       "statement": "for pad = 1 the booth is the hall"
+      },
+      {
+       "name": "section not inverse",
+       "kind": "non-example",
+       "statement": "for pad = 2, returnTo_0∘part_0 is not the identity"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "playKernel",
+     "statement": "For a valid signed cell table a, line(gate a) is a graph and play(a) is its map (0 otherwise); button and channel are byMap of slot and lane; Ready(tol, a), 0 ≤ tol moderate give dim ker play(a) ≤ res(tol)·dim hall.",
+     "hypotheses": [
+      "z, m as in 2.6"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ar/Solo.lean (gate_isGraph, play, play_active, button)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tolerance 0",
+       "kind": "degenerate",
+       "statement": "Ready(0, a) makes play(a) injective"
+      },
+      {
+       "name": "junk excluded",
+       "kind": "non-example",
+       "statement": "invalid tables have play = 0, excluded by Ready giving Valid"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "echoesOfPerformance",
+     "statement": "Echoes of the tuned lyric at every good world give RankEcho on the lines, and on the graphs of play.",
+     "hypotheses": [
+      "z, m as in 2.6",
+      "a, b, c, d valid"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ar/Genre.lean (tune, chord); Ar/Tune.lean (Echo); Ar/Ensemble.lean (chorus, pulse, ensemble, quartet)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "roadmap:SimultaneousArithmeticRealization §3.14",
+      "roadmap:GlobalAndLocalRegisters §5.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants agree",
+       "kind": "compatibility",
+       "statement": "4·vol(S) of the lyric's Echo becomes 4·dim hall through dim hall = res(volume)"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "operatorLaws",
+     "statement": "play is additive on valid sums, satisfies the square law, post- and pre-composition with button, commutes with channels and vanishes on Missing; button is unital, multiplicative, additive and commutes with channels; under Sharp(u) both keep line(mask u).",
+     "hypotheses": [
+      "z, m as in 2.6"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ar/Round.lean; Ar/Steps.lean; Ar/Prelude.lean; Ar/Curtain.lean"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §3.14",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "square law at zero",
+       "kind": "degenerate",
+       "statement": "Square(0,0,0,0) and play(0) = 0 are consistent; play(0) = id would break Missing"
+      },
+      {
+       "name": "post order",
+       "kind": "characterisation",
+       "statement": "play(post(u, a)) = button(u)∘play(a), button on the left"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "construction",
+     "name": "concertRecital",
+     "statement": "The concert (scalar = button, gate = play) is an action of the stock on the hall, its strikes commute with channels, keep sharp lines and have graphs of height 0; the recital, pulled back to the booth, is linked to the concert by part_i and returnTo_i, commutes with the struts of the booth, and Ready(tol, a) gives dim ker(recital gate a) ≤ res(tol)·dim booth; the home objects and tops of a view and rack are whole, contain every zone, have height 0 and dimension unit·res(width).",
+     "hypotheses": [
+      "z, m as in 2.6",
+      "for (c): a playhouse, a view and a rack"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ar/Concert.lean; Ar/Recital.lean; Ar/Home.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.4",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "roadmap:ObstructionToMixingPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pad nonzero",
+       "kind": "degenerate",
+       "statement": "the kernel bound divides by res(pad) > 0, pad = Ej_14"
+      },
+      {
+       "name": "top of big rack",
+       "kind": "computation",
+       "statement": "dim top(v, big) = res(Ej_12)·res(width)"
+      }
+     ]
+    },
+    {
+     "id": "2.29",
+     "kind": "theorem",
+     "name": "isGraph_of_dim",
+     "statement": "For objects X, Y of a length category at a scale and a relation R from X to Y: dim R ≤ dim X ≤ dim dom R gives that R is the graph of a map X → Y.",
+     "hypotheses": [
+      "C a length category at a scale",
+      "R a relation from X to Y"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ar/Alto.lean (isGraph, which is 2.3(d) for whole V); general form written here"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "gap:graph-criterion-length-categories"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "both hypotheses needed",
+       "kind": "non-example",
+       "statement": "in vector spaces, K × K has full domain but dim 2 > 1, and 0 × K has dim 1 but domain 0; neither is a graph"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The interpolation target and its reduction to six hypotheses",
+   "targets": [
+    {
+     "id": "3.11",
+     "kind": "definition",
+     "name": "Delivered",
+     "statement": "Scope laws make a grid motor a grid action; showpieces (liners, printings, scope laws, Pages and PlusPage at every view and rack), their readiness (Canopy, Sale, Watered), souvenirs, Imprint, Signed (four clauses), Premiere (readiness, signature and Veto(Ej_20)), and Delivered: ∃ K0 ≥ 10^12 ∀ soundstage s with s.K0 = ★K0 and an internal square root of −1 ∃ playhouse z ∃ showpiece b with soundstage(z) = s, Premiere(b) and Gauges(plates_b(mid, big)).",
+     "hypotheses": [
+      "z a playhouse"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Showpiece.lean; Amb/Souvenirs.lean; Amb/Premiere.lean; Amb/Delivered.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:ObstructionToMixingPartIII §6.21",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.7",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.8",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.9",
+      "roadmap:HyperfiniteLengthCategories §3.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quantifier order",
+       "kind": "characterisation",
+       "statement": "one K0 for all soundstages, ∃K0 ∀s, not ∀s ∃K0"
+      },
+      {
+       "name": "square root of −1",
+       "kind": "non-example",
+       "statement": "a soundstage over the transfer of ℚ(√−3) is not quantified over"
+      },
+      {
+       "name": "Imprint inclusion",
+       "kind": "degenerate",
+       "statement": "⊥ and the full product satisfy the big-rack clause"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "premiere",
+     "statement": "Under WAPI: a playhouse with Provisions carries the veto; Virtuosity(P); and the goal of the mixing obstruction, Audience, Hospitality, some K0 ≥ 10^12 with Uniform(K0), Ready, a delivery and a predicate P with Choreography(P) and Virtuosity(P) give Delivered; (a′)–(c′) without WAPI.",
+     "hypotheses": [
+      "WAPI (primed forms without it)",
+      "the six hypotheses",
+      "Choreography(P)",
+      "Virtuosity(P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Amb/Rehearsal.lean (playhouse_veto, Virtuosity, premiere)"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.4",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.8",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.13",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.14",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.15",
+      "roadmap:InterpolationAtRetainedPlacesPartII §3.19",
+      "roadmap:ObstructionToMixingPartIII §6.21",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:SimultaneousArithmeticRealization §4.16",
+      "roadmap:SimultaneousArithmeticRealization §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2",
+      "roadmap:GlobalAndLocalRegisters §5.15",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "vacuous predicate",
+       "kind": "non-example",
+       "statement": "P ≡ false satisfies Virtuosity but not Choreography once a scenery with Premises exists"
+      },
+      {
+       "name": "constant of the fees",
+       "kind": "compatibility",
+       "statement": "the K0 of Delivered is that of Uniform(K0), ≥ 10^12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Strict entropy bounds for signals tagged at the cores of stamps",
+   "targets": [
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "dialInequalities",
+     "statement": "For a dial (n, N, ε): 0 < ε ≤ n^(−100); ε ≤ 1/4; N(nN + 1)ε ≤ 1; N + 7 + N² + 2nN²N^(−100) ≤ nN^(−10); 100e^(−N²) ≤ ε²/(1 + ε²)·ε^101.",
+     "hypotheses": [
+      "a dial: N ≥ 10^6, N^10000 ≤ n ≤ H, H^10000 ≤ 1/s, ε ≤ s^(10^6), (log 1/ε)^10000 ≤ N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ac/Wharf.lean (bound, small, beat, room, wage)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "log bound used",
+       "kind": "non-example",
+       "statement": "ε = e^(−N³) violates (e)"
+      },
+      {
+       "name": "least N",
+       "kind": "computation",
+       "statement": "at N = 10^6, (d) needs n ≥ 2·10^78, far below N^10000"
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "strictEntropyBound",
+     "statement": "η²/(1 + η²)·wt_K·H_x(f) ≤ #J·100·e^(−w) for f tagged by a separated family e with conjugates ≤ e^B, breadth(e)·η ≤ 1, ℓ(e)·η ≤ 1, w ≥ 1 and B + 7 + w ≤ ℓ(e); 4.14′ without PrismAPI, WAPI and the prime number theorem.",
+     "hypotheses": [
+      "K Galois",
+      "P a setup with Laws",
+      "PrismAPI, WAPI, the qualitative prime number theorem (4.14′ without)",
+      "0 < η ≤ 1/4",
+      "B ≥ 0",
+      "w ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ac/Mortality.lean (low_strict_sep, low_strict); DT/Soil.lean (soil_palette, fresh_tag); DT/Offer.lean (Offer.collection)"
+     },
+     "prerequisites": [
+      "target:4.28",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §3.6",
+      "mathlib:ge_of_tendsto",
+      "mathlib:Real.tendsto_exp_atTop",
+      "mathlib:Chebyshev.isEquivalent_theta_id",
+      "mathlib:Asymptotics.IsEquivalent.comp_tendsto",
+      "gap:offers-on-tubes-and-moves"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no lanes",
+       "kind": "degenerate",
+       "statement": "J empty: H = 0 and 0 ≤ 0"
+      },
+      {
+       "name": "strict vs harvest",
+       "kind": "computation",
+       "statement": "over ℚ, one entry of order 26 on (1, 2), η = 1/32, B = 0, w = 10: wt·H ≤ 102500·e^(−10)·#J ≈ 4.6535·#J against Harvest's ≈ 387.17·#J (never below 138.63·#J); at η = 1/4 and w = 10 no family qualifies (ℓ ≤ 4 against ℓ ≥ 17)"
+      },
+      {
+       "name": "room forces entries",
+       "kind": "degenerate",
+       "statement": "B + 7 + w ≤ ℓ(e) gives ℓ(e) ≥ 8"
+      },
+      {
+       "name": "tube area",
+       "kind": "computation",
+       "statement": "a·μ_tube = η²/(1 + η²): 1/17 at η = 1/4 and 1/65 at η = 1/8, for every t"
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "stillBound",
+     "statement": "Cores of ringed stamps, Hears and Soft (Soft below fold gives 0); Reach and the profiles of the cores (breadth ≤ N(nN + 1), separated, n(x − 2N²trim) ≤ ℓ); under PrismAPI, WAPI and Laws, Reach, surcharge ≤ N, Hears and Soft give H_d(f) ≤ rods·ε^101; (c′) without PrismAPI and WAPI.",
+     "hypotheses": [
+      "z a scenery with dial (n, N, ε)",
+      "for (c): PrismAPI, WAPI, Laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ac/Whisper.lean; Ac/Reverb.lean; Ac/Still.lean"
+     },
+     "prerequisites": [
+      "target:4.13",
+      "target:4.14",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:InterpolationAtRetainedPlaces §1.3",
+      "roadmap:InterpolationAtRetainedPlaces §2.9",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "computed core",
+       "kind": "computation",
+       "statement": "((1, 2), 1) at trim 0.1: core ≈ (1.105171, 1.809675), ℓ ≈ 0.493147"
+      },
+      {
+       "name": "not ringed",
+       "kind": "non-example",
+       "statement": "band (1, 1.2) at trim 0.1 is not ringed"
+      },
+      {
+       "name": "Soft below fold",
+       "kind": "degenerate",
+       "statement": "x < fold forces the letter 0"
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "quietSongs",
+     "statement": "#(L × Arch K) = rods; ε^100 ≤ mass(aperture); attendance·par = E(r), attendance·rent = Z(r), attendance > 0; the seatwise entropy bound ent_c(f)/E(r) ≤ x; quiet songs H_d(f)/E(r) ≤ 1/n; (d′) without PrismAPI and WAPI.",
+     "hypotheses": [
+      "z a scenery, r a shard",
+      "(c): the flow laws",
+      "(d): PrismAPI, WAPI, Laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ac/CastingCall.lean; Ac/HouseQuiet.lean"
+     },
+     "prerequisites": [
+      "target:4.15",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealization §2.10",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:InterpolationAtRetainedPlaces §2.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.2",
+      "mathlib:NumberField.Embeddings.card"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "count for ℚ(i)",
+       "kind": "computation",
+       "statement": "#L = 3 gives rods = 6"
+      },
+      {
+       "name": "one slot",
+       "kind": "computation",
+       "statement": "attendance(one) = 2N·ω(c) and attendance·par = E(one)"
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "recordingsAndShades",
+     "statement": "record∘replay = id, replay(0) = 0, album injective with coordinates the lifts; Timbre and Within and their laws, the timbre cap ent_c(f)/E(r) ≤ (x + 2)/n under Laws, tone gives Timbre; sing, drive (exact action on wires) with ring laws, shade and its laws under PrismAPI; (c′) without PrismAPI, the hues of InterpolationAtRetainedPlaces §1.3(b) and the crayons of InterpolationAtRetainedPlaces §1.4 taken at the proof of PrismAPI (PressureLawsAndTaggedPacketsPartIII §3.8).",
+     "hypotheses": [
+      "z a scenery, r a shard"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ac/Tape.lean; Ac/Sings.lean; Ac/Timbre.lean"
+     },
+     "prerequisites": [
+      "target:4.16",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §1.3",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:InterpolationAtRetainedPlaces §1.1",
+      "roadmap:InterpolationAtRetainedPlaces §1.3",
+      "roadmap:InterpolationAtRetainedPlaces §1.4",
+      "roadmap:InterpolationAtRetainedPlaces §2.7",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §3.16",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "mathlib:ZMod.valMinAbs",
+      "mathlib:ZMod.coe_valMinAbs",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℤ/4 residues",
+       "kind": "computation",
+       "statement": "replay sends 0,1,2,3 to 0,1,2,−1"
+      },
+      {
+       "name": "Within sum",
+       "kind": "computation",
+       "statement": "Within(0,s), Within(0,t) give Within(1, s + t) but not Within(0, s + t)"
+      },
+      {
+       "name": "drive exact",
+       "kind": "non-example",
+       "statement": "act through integral entries would break drive(AB) = drive(A)∘drive(B): (1/2)·2"
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "releasedAlbums",
+     "statement": "Curtained, letters, Released (tone, Within at n(span − fold), tags of the form at the core); Curtained, Print and tuning give Released; flicker and its marks under PrismAPI; the shortfall rate(p) ≤ H_p(entrance)/E(r) + 1/n, the cap and the peak rate(p) ≤ Σ x_j + pad·2/n + 1/n; (c′), (d′) without PrismAPI and WAPI.",
+     "hypotheses": [
+      "f a flyer of z",
+      "(d): PrismAPI, WAPI, Laws, Curtained, t_f ≤ N, y ≤ t_f·ℓ(s_f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ac/Released.lean; Ac/Cutout.lean"
+     },
+     "prerequisites": [
+      "target:4.15",
+      "target:4.16",
+      "target:4.17",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:InterpolationAtRetainedPlaces §1.1",
+      "roadmap:InterpolationAtRetainedPlaces §1.4",
+      "roadmap:InterpolationAtRetainedPlaces §2.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §3.16",
+      "roadmap:InterpolationAtRetainedPlacesPartII §3.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "silent pads",
+       "kind": "degenerate",
+       "statement": "span(a) = 0 forces the album at a to vanish"
+      },
+      {
+       "name": "peak at one pad",
+       "kind": "computation",
+       "statement": "pad = 1, x_0 = 0 gives rate(p) ≤ 3/n"
+      }
+     ]
+    },
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "sharpMasks",
+     "statement": "At a playhouse with OffBook, under PrismAPI and WAPI: the high scenery is Curtained; Keeps, Fit, y ≤ μ and total ≤ e give Sharp_v(k) with limit total + |Pod|ₕ·2/n + 1/n; cube and card keys are sharp; 4.19′ without PrismAPI and WAPI.",
+     "hypotheses": [
+      "z a playhouse with OffBook",
+      "PrismAPI, WAPI (4.19′ without)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ac/Credits.lean (curtain, Keeps.sharp, cube_sharp, card_sharp)"
+     },
+     "prerequisites": [
+      "target:4.18",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.29",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.30",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.33",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.34"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cube at 0",
+       "kind": "degenerate",
+       "statement": "cube(0) is sharp with limit (2·Ej_14 + 1)/n"
+      }
+     ]
+    },
+    {
+     "id": "4.28",
+     "kind": "theorem",
+     "name": "offersAndMoves",
+     "statement": "Offers of rate r on a band in a colour; under PrismAPI and the prime number theorem, for a separated family with breadth·η ≤ 1 and ℓ·η ≤ 1 some colour has an offer of rate (ℓ(e) − 6)e^t on tube(−t) for all large t; under WAPI and Laws an offer gives a move: a carried desk with tags on the band, entropy loss ≤ #J·ℓ_b and slippage ≤ #J·100e^(−w)/a.",
+     "hypotheses": [
+      "K Galois",
+      "(b): PrismAPI, the qualitative prime number theorem",
+      "(c): WAPI, Laws(P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DT/Offer.lean (Offer, Move, Offer.move, Offer.collection); DT/Soil.lean (soil_pay, floor_le, soil_palette)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §3.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §3.6",
+      "gap:offers-on-tubes-and-moves"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "floor at η = 1/4",
+       "kind": "computation",
+       "statement": "bill = 1.1875 ≤ 1.25 and bill·(ℓ − 6) < ℓ − 4η·breadth at ℓ = breadth = 4"
+      },
+      {
+       "name": "scale of the rate",
+       "kind": "characterisation",
+       "statement": "both the offered rate and the move condition scale as 1/a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Panels, cables and the contracts of a run",
+   "targets": [
+    {
+     "id": "5.20",
+     "kind": "construction",
+     "name": "panelsAndCues",
+     "statement": "Panels (single and product) with ears, record, replay and struts; socks and spools with (spool(a))_a an isomorphism and the replay formula; cues, masked keys, lots, floors, calls and hearing; projections onto masked keys give tuned packets.",
+     "hypotheses": [
+      "P a production"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ga/Panel.lean; Ga/Cue.lean"
+     },
+     "prerequisites": [
+      "target:4.17",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:GlobalAndLocalRegisters §3.9",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "single panel",
+       "kind": "degenerate",
+       "statement": "for T a point the sock is the pair register"
+      },
+      {
+       "name": "table key not a cue",
+       "kind": "non-example",
+       "statement": "a bundle with a table key is not Cue"
+      }
+     ]
+    },
+    {
+     "id": "5.21",
+     "kind": "construction",
+     "name": "runsCablesFeeds",
+     "statement": "Runs, strings, units res(strings) > 0, paths, socks of volume strings·2·volume, spools, lots, cables, pull, push, both; feeds and their closure under products, combine and gather, with zone laws.",
+     "hypotheses": [
+      "z a playhouse, v a view, r a rack"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ga/Run.lean; Ga/Cable.lean; Ga/Feed.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.20",
+      "roadmap:GlobalAndLocalRegisters §3.7",
+      "roadmap:GlobalAndLocalRegisters §3.9",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.8",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.29"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sock volume",
+       "kind": "computation",
+       "statement": "solo rack: Sock has volume 2·volume = rate(full)"
+      }
+     ]
+    },
+    {
+     "id": "5.22",
+     "kind": "theorem",
+     "name": "bareReads",
+     "statement": "Bare(x): Cue and at most M^5 slots; bare reads equal the physical price, e(x, f)(w) = heardEnt(x, f); feeds are bare; val dim(zone(x).image f) ≈ heard(x, f).",
+     "hypotheses": [
+      "an input with a mill"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ga/Readout.lean; Ga/Listener.lean"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:5.20",
+      "target:5.21",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §2.6",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit of entropy",
+       "kind": "compatibility",
+       "statement": "n·ent divided by Z(r) = n·E(r) is ent/E(r)"
+      }
+     ]
+    },
+    {
+     "id": "5.23",
+     "kind": "theorem",
+     "name": "tapped",
+     "statement": "Pins killed by a left-invertible family are 0; Tapped(U, f) gives dim f(U) = dim U, passes to reductions, and commutes with them; spools vanishing off here give Tapped(U, pull).",
+     "hypotheses": [
+      "a run"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ga/Tapped.lean"
+     },
+     "prerequisites": [
+      "target:5.20",
+      "target:5.21",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero zone",
+       "kind": "degenerate",
+       "statement": "Tapped(⊥, f) holds for every f"
+      },
+      {
+       "name": "tapping needed",
+       "kind": "non-example",
+       "statement": "f = 0 is not tapped on a nonzero zone with a nonzero spool"
+      }
+     ]
+    },
+    {
+     "id": "5.24",
+     "kind": "theorem",
+     "name": "sectionContract",
+     "statement": "Axes and the clamped plain liner; Starry and Span; cable floors and heights; under Starry, tapped axes and pair zones with pairzone ≤ axis(x) × axis(y) and unit·(res x + res y − res μ_s) ≤ dim pairzone; 5.24′ without PrismAPI.",
+     "hypotheses": [
+      "PrismAPI (5.24′ without)",
+      "OffBook"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ga/Span.lean; Ga/BoxOffice.lean; Ga/Reel.lean"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "target:5.21",
+      "target:5.23",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.2",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.8",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.9",
+      "roadmap:InterpolationAtRetainedPlacesPartII §3.17",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.29",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.33",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.34",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "clamp",
+       "kind": "degenerate",
+       "statement": "x ≤ 0 gives the liner axis(0), which is ⊥ under Starry (dim axis(0) = unit·res(0) = 0)"
+      },
+      {
+       "name": "pair zone at y = μ_s",
+       "kind": "computation",
+       "statement": "the lower bound is unit·res x"
+      }
+     ]
+    },
+    {
+     "id": "5.25",
+     "kind": "theorem",
+     "name": "coldContract",
+     "statement": "The carousel and cart zones; Colored (five clauses); Guard; under NilSale the cart print and cart height, and under Starry tapped carts, cartzone ≤ (Π_Quota axis(c.x)) × axis(c.y) and the cart zone dimension bound; 5.25′ without PrismAPI.",
+     "hypotheses": [
+      "PrismAPI (5.25′ without)",
+      "OffBook",
+      "NilSale, Starry where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ga/ColorGuard.lean; Ga/Wheelhouse.lean"
+     },
+     "prerequisites": [
+      "target:5.24",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.29",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.32",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.33",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.34",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty cart",
+       "kind": "degenerate",
+       "statement": "the zero cart is filled; under ColdPage br(c.s, 0) = 0 and its maskCols is Π V(c.x) × ker ev"
+      },
+      {
+       "name": "quota count",
+       "kind": "computation",
+       "statement": "the bound counts Ej_14 input sections"
+      }
+     ]
+    },
+    {
+     "id": "5.26",
+     "kind": "definition",
+     "name": "Ledger",
+     "statement": "boat(p, k) = (plates(p), k); Launch(run): Provisions, Starry and Colored(p) give buoyant data k with Fair(boat(p, k)); Ledger: Regatta and, for every run with OffBook, Span, Guard and Launch; the three page fields of Fair are those of Colored(p).",
+     "hypotheses": [
+      "PrismAPI",
+      "WAPI for (b)–(c)",
+      "OffBook"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Ga/TicketHall.lean (boat, Launch, Hall)"
+     },
+     "prerequisites": [
+      "target:5.24",
+      "target:5.25",
+      "roadmap:RestrictionSpacesOfStationsPartVI §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartVI §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartVI §1.4",
+      "roadmap:InterpolationAtRetainedPlacesPartII §2.15",
+      "roadmap:InterpolationAtRetainedPlacesPartII §5.28",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pages not asked twice",
+       "kind": "characterisation",
+       "statement": "Colored supplies SectionPage, ColdPage, PlusPage; Launch the twenty further fields"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§1.8",
+    "§1.9",
+    "§2.1",
+    "§2.3",
+    "§2.5",
+    "§2.6"
+   ],
+   "what": "setups, desks, flows, tags, WAPI, Grading, Laws, entries and Harvest"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.7",
+    "§3.8",
+    "§4.9"
+   ],
+   "what": "PrismAPI, its proof, WAPI from it"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§3.4",
+    "§3.6"
+   ],
+   "what": "primes in windows, the shadow bound and the harvest"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§4.12"
+   ],
+   "what": "internal types, transfer, internal maps, packing"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§4.12",
+    "§5.14"
+   ],
+   "what": "scales, residues, small types, residue sums, scale sequences"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.4",
+    "§2.7",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§4.15",
+    "§4.17"
+   ],
+   "what": "length categories, objects, relations, maps, products, weights"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "the proposition Ready"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.4",
+    "§1.6",
+    "§1.7",
+    "§1.21",
+    "§3.13",
+    "§5.17",
+    "§5.18"
+   ],
+   "what": "kits, stamps, station parameters, regular representation, whole objects, gauges"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§3.13",
+    "§3.16",
+    "§4.18",
+    "§5.19"
+   ],
+   "what": "widths, matrices, coordinates, chassis, printings, pages, Gauges, PlusPage"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.12"
+   ],
+   "what": "grids, grid motors and actions, column masks, quotes and carts, Sale, Watered"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartVI",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§5.31"
+   ],
+   "what": "boats, Fair, Regatta and its proof"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§2.5",
+    "§2.6",
+    "§3.7",
+    "§3.9",
+    "§3.10",
+    "§4.12",
+    "§5.13",
+    "§5.15"
+   ],
+   "what": "inputs, good worlds, registers, readers, mills, deliveries"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§1.2",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§3.13",
+    "§3.14",
+    "§3.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "signed cell tables, dials, theaters, voices, Audience, Hospitality, Uniform"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.7"
+   ],
+   "what": "Blanket and Prices"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "types on stations and their capacity"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "actions of a stock on an object"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartIII",
+   "sections": [
+    "§6.21"
+   ],
+   "what": "the veto and the goal"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4",
+    "§2.6",
+    "§2.7",
+    "§2.9",
+    "§6.21"
+   ],
+   "what": "marks, hues, crayons, subadditivity, integer boxes, profiles, orePi"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§1.8",
+    "§1.9",
+    "§2.13",
+    "§2.14",
+    "§2.15",
+    "§3.16",
+    "§3.17",
+    "§3.19",
+    "§5.28",
+    "§5.29",
+    "§5.30",
+    "§5.32",
+    "§5.33",
+    "§5.34"
+   ],
+   "what": "stage data, playhouses, premises, flyers, choreography, OffBook, keys"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIV",
+   "what": "proves Span and Guard; uses 1.1, 3.11(a), 4.15–4.19, 5.20–5.25"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "what": "proves Launch and Virtuosity and applies the premiere 3.12(c) to obtain Delivered"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+   "what": "names Delivered (3.11(f))"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+   "what": "uses table(natMat d) = d·1 (1.1(b))"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVII",
+   "what": "names the colouring of 5.25(b)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "uses 1.2, 2.4, 2.6(d), 2.10, 3.11, 3.12"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "offers-on-tubes-and-moves",
+   "title": "Offers on tubes and moves as stated clauses",
+   "neededBy": [
+    "4.14",
+    "4.28"
+   ],
+   "detail": "The route of the harvest in PressureLawsAndTaggedPacketsPartIV §3.6(b) uses offers on short tubes and moves across them inline; 4.14 needs them as statements. PressureLawsAndTaggedPacketsPartIV is an open pull request, so the statements are planned here in a section of their own, 4.28, which says that they belong in that section.",
+   "needs": "The offers of rate (ℓ(e) − 6)e^t on tube(−t) for all large t and the moves that carry tags across a tube are not stated as clauses by any roadmap on main.",
+   "supplier": "InterpolationAtRetainedPlacesPartIII",
+   "section": "§4.28 (belongs with PressureLawsAndTaggedPacketsPartIV §3.6)"
+  },
+  {
+   "slug": "graph-criterion-length-categories",
+   "title": "The dimension criterion for graphs in a length category",
+   "neededBy": [
+    "2.3",
+    "2.29"
+   ],
+   "detail": "HyperfiniteLengthCategoriesPartIII §3.11 states graphs by the elementwise criterion; the dimension criterion dim R ≤ dim X ≤ dim dom R is not stated there, and that roadmap is a board design, not on main; it is stated here in a section of its own, 2.29, which says that it belongs in Layer 3 of HyperfiniteLengthCategoriesPartIII beside §3.11 there.",
+   "needs": "A relation R between objects of a length category with dim R ≤ dim X ≤ dim dom R is a graph: this criterion is not stated by a roadmap on main.",
+   "supplier": "InterpolationAtRetainedPlacesPartIII",
+   "section": "§2.29 (belongs with HyperfiniteLengthCategoriesPartIII §3.11)"
+  }
+ ]
+}
