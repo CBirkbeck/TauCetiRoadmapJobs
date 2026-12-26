@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KLRAlgebras~15",
+  "head": "a5bf1cb6e227ea5d5f267c135357b9b703bd4286",
+  "pr": 8023,
+  "folder": "KLRAlgebras",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 26 changed lines since d6212b7. Checked the three changed passages (overview supplier sentence, §6.2 isomorphism item, Scope and ownership) against KacMoodyPartII §§1.2, 5.2, 5.3, 5.5 at this head and on main; the previous review's C01 is repaired; 9 Kang-Kashiwara locators of §6.2 (seeded sample) read in arXiv 1102.4677v4; adversarial table with computed ranks in A1 and A2; fingerprint record (22 units editorial) read and agreed; dependency check 0 problems, section check 0 findings, no supplier gap; Suggested.lean elaborates, sorry the only warning. Two form scans set aside as false positives (a TODO describing Mathlib's file; five names of an external formalization).",
+  "text": "cc43a812f4d30448",
+  "supplier_gaps": "add"
+ }
+}
