@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~30",
+  "head": "a2a5ef8ca3680911a17cd0f3a66c14a7cb5ab9f9",
+  "pr": 9115,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 35 changed lines since f810aee. Checked: the new target iwahori-hecke-centre-coefficients of SR.1.5 (statement, every proof step, the second embedding, three Checks, all recomputed); the changed sentence of iwahori-hecke-centre; the consumer citation in NearbyCyclesAndCentralSheaves 6.1; [HKP] read at four locators, [Lus89] not readable; no seeded-sample target in the changed text; dependency check and section check clean; Suggested.lean elaborates with 12 sorry warnings; fingerprint kind strengthened is right; one automatic check of form failed (TeX-style subscripts), raised as a format note.",
+  "text": "ccb0f7c11386f350",
+  "supplier_gaps": "add"
+ }
+}
