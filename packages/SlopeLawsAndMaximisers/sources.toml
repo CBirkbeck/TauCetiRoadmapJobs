@@ -1,0 +1,57 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SlopeLawsAndMaximisers"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C03/Slope: LawDefs.lean, Law.lean, LawConv.lean, LawTail.lean, LawTopology.lean, LawWasserstein.lean; lean/OAI/NumberTheory/HeckeWeil/AR/StrikeExist.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Slope/LawDefs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Slope/LawDefs.lean"
+fetched_at = "2026-12-26T20:54:12Z"
+sha256 = "5caf067947e1ebca0820753a3c9fe7c5aa9f2a115cffcd54eb623cf1c602bea3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by C03/Slope/LawDefs.lean; Law.lean, LawConv.lean, LawTail.lean, LawTopology.lean, LawWasserstein.lean of the same folder and HeckeWeil/AR/StrikeExist.lean were read at the same commit through the same service. Consulted as text, not built; cited by folder, file and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definition 5.8 and Lemma 5.9 (pp. 490-491) with the two sentences after its proof (p. 491); Example 5.60 and Definition 5.61 (p. 531)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T20:58:16Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; the same file (same sha256) and key as OAI26RHE in the other packages of this collection. Printed page numbers equal the page positions (checked at pp. 490, 491, 531). Compared only; no statement rests on it."
+cited_for = ["1", "2", "4", "6"]
+
+[[source]]
+id = "HR12"
+authors = "Francis Hirsch; Bernard Roynette"
+title = "A new proof of Kellerer's theorem"
+year = 2012
+venue = "ESAIM: Probability and Statistics 16 (2012), 48-60"
+doi = "10.1051/ps/2011164"
+locator_scheme = "theorem"
+locator = "Propositions 2.1 and 2.2 (pp. 50-51), Proposition 2.3 (p. 51)"
+url = "http://www.numdam.org/item?id=PS_2012__16__48_0"
+fetched_from = "https://www.numdam.org/item/10.1051/ps/2011164.pdf"
+fetched_at = "2026-12-26T20:59:53Z"
+sha256 = "3854e477b09373d2f3ded782f17038f7aec2faa960ec3eee877575c131b5ff1b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Published version read on Numdam; printed page numbers read from the running heads (p. 50 for Propositions 2.1-2.2, p. 51 for Proposition 2.3). Proposition 2.1 is the classical characterisation of call functions of integrable probability laws (with uniqueness); comparison and background for section 2(g) and for sections 5-6."
+cited_for = ["2", "5", "6"]
