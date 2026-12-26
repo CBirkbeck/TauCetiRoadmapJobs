@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MinimalCostLifts"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 5.13 'Cost of a lift' (p. 317); Proposition 5.14 'Minimization of the cost of a lift', Definition 5.15 'Penalized displacement at time τ' and Proposition 5.16 'Moreau envelope of the displacement' (p. 318)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T19:33:50Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 317 and 318). Cited by printed number and page, never by the filed PDF-text line numbers. M1; comparisons only (Manuscript lines), never an input of a route."
+cited_for = ["2", "4", "6", "7"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: Flags/Reads.lean, Flags/Envelope.lean, Backpost/Track.lean, Backpost/Tube.lean, Backpost/Couples.lean, Tunnel/Bar.lean, Tunnel/Margin.lean, Tunnel/Gantry.lean, Tunnel/Subway.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Tunnel/Gantry.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Tunnel/Gantry.lean"
+fetched_at = "2026-12-26T19:34:17Z"
+sha256 = "e4dcb80434cbb1a1f8c6c7891378e94b7a16fbedc4a855c8d73ada56b9669b36"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Tunnel/Gantry.lean (the theorem on lifts of least cost); the eight other restated files were read at the same commit through the sources service. Consulted as text, nothing built; cited by file path and declaration name."
+cited_for = ["1", "2", "3", "4", "5", "6", "7"]
