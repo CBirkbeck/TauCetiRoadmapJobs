@@ -7,8 +7,10 @@ import Mathlib.Algebra.Group.Hom.Defs
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 headline theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`,
-together with the few definitions they need. None of the five headline theorems is statable at the
-pins, so nothing is stated here; each remains a target of the README:
+together with the few definitions they need. None of the headline theorems is statable at the pins,
+so nothing is stated here; each remains a target of the README. They are listed below in five
+items: the four headings of the README's Summary, with its first heading, entropy, split into the
+bounds and subadditivity:
 
 * the entropy of exact reads (README 2.7(b)): for an input `z`, an eye `ω`, a sound stage `c` and
   an exact read `f` on `c`, the cold tap of `f` at depth one records `h(f)`, `0 ≤ h(f) ≤ rate(c)`
