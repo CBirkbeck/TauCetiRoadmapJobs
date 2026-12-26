@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RestrictionSpacesOfStationsPartIV~2",
+  "head": "e5203ebd600f260ac63328f15f7feb50748a48cf",
+  "pr": 9137,
+  "folder": "RestrictionSpacesOfStationsPartIV",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full review at the same head as the previous acceptance. All 15 seeded targets and 22 target-locator paragraphs checked against OAI26lib; manuscript provenance and 22 filed sections compared. 97 adversarial rows, 13 Needs supplier citations, ownership and source-independence audits. Supplied automatic checks all passed, including targeted build and supplier-gap check; independent dependency and section checks passed. Suggested.lean and three-signature, one-tactic, unit-counterexample and supplier-carrier probes elaborated with only intended sorry warnings. R01: the Check in 2.7 incorrectly excludes unit self-forks.",
+  "text": "bb4ccad2402f62b3",
+  "supplier_gaps": "add"
+ }
+}
