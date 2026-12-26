@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SamplingFromExpandingNets~1",
+  "head": "095dbb599c61c9a4935c14540adf51b0cb3d8179",
+  "pr": 9158,
+  "folder": "SamplingFromExpandingNets",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample 1.2, 1.3, 1.5, 1.6, 1.7, 2.8, 2.9, 2.12, 2.13, 2.14, 3.16, 3.17, 3.18, 4.19, 4.21 checked against OAI26lib (30 SAM files at 25d68c0, every Locator declaration found, no sorry) and OAI26TSF (9 locators, printed pages 294-346); adversarial pass on all 21 sections with computed Checks; 88 Needs citations resolved against the accepted HyperfiniteLengthCategories designs and LogVolumes at its open head; gate, dependency check (0 problems), section check (0 findings) and supplier-gap check (0) rerun, all pass; Suggested.lean elaborates with no output and declares nothing (headlines not statable at the pins, docstring correct); filed text: 21 sections, no departures. Both corrections concern the PR description.",
+  "text": "dd2b21c85c044e5b",
+  "supplier_gaps": "add"
+ }
+}
