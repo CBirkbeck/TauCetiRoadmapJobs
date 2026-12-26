@@ -626,6 +626,7 @@ RestrictionSpacesOfStations
 GlobalAndLocalRegisters
 ExtractionOfGaussianFlags
 ExtractionOfGaussianFlagsPartII
+ExtractionOfGaussianFlagsPartIV
 GlobalAndLocalRegistersPartIII
 SimultaneousNearMinimizers
 RestrictionSpacesOfStationsPartII
