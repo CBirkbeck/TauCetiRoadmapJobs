@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RegularizedOptimalTransport~1",
+  "head": "49b9a343dfcb16e2128b12c8bc16b874652bb0b5",
+  "pr": 9345,
+  "folder": "RegularizedOptimalTransport",
+  "date": "2026-12-26",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Scope check passed (first form). README read whole and every Check and explicit constant recomputed. Seeded sample of 15 sections checked against 11 fetched sources (90 locators, all at the stated numbers and pages; two errors of one source recorded). Suggested.lean elaborated at the pins (209 sorry warnings, no error); three probe files elaborated (junk values of a real bounded infimum and of Metric.diam, one-tactic probes, the notation without set_option). Dependency check and section check: no problem. Supplier contracts: all 112 library names resolve at the pins; 27 cross-roadmap section ids resolved on main. Findings: R01 (P1) real infimum over the support is 0; R02 (P1) Metric.diam of unbounded cells; R03 (P2) set_option six times; R04 (P2) the f-divergence is owned by the open roadmap FDivergencesAndStatisticalInformation. One automatic check set aside as a false positive (a Tau Ceti declaration read as the roadmap's own). Not read: the stability paper, Gonzalez-Sanz-Nutz-Stromme, Wiesel-Xu (outside the sample).",
+  "text": "065b23299090c6f3",
+  "supplier_gaps": "add"
+ }
+}
