@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialLinearPredictionAndLikelihood~4",
+  "head": "82b40e504d2ebdc963c694feb7ad5caa75c3d50b",
+  "pr": 7134,
+  "folder": "SpatialLinearPredictionAndLikelihood",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since d6212b7. The change deletes one neighbour bullet on StationaryTimeSeriesAndLinearPrediction (not on main, its pull request closed); no other mention remains, no heading, layer or Lean declaration changes. Checked: the cited statement 1.1 on a stationary series (n = 1) and its numerical Check (0.197376 against 0.19738); elaboration of Suggested.lean (51 sorry warnings, nothing else); dependency check 0 problems; section check 0 findings; no change outside the pull request's own folders and record; no fingerprint change in this folder; pull request text agrees with the head. Seeded sample: no target in changed or affected text; no cited source readable legally. One automatic check set aside (section comment over the #check block).",
+  "text": "0ab78be06cf21acb",
+  "supplier_gaps": "add"
+ }
+}
