@@ -16,7 +16,7 @@
      "id": "0.27",
      "kind": "theorem",
      "name": "LengthCategory.Zone.secondIso",
-     "statement": "For zones Y, T of a wire A of a length category at a scale: the map Y/(Y ⊓ T) → (Y ⊔ T)/T of the identity is bijective; dim((Y ⊔ T)/T) = dim Y − dim(Y ⊓ T); if Y ⊓ T = ⊥, the map Y → (Y ⊔ T)/T of the identity is bijective. Belongs with HyperfiniteLengthCategoriesPartIII Layer 3 beside its 3.14.",
+     "statement": "For zones Y, T of a wire A of a length category at a scale: the map Y/(Y ⊓ T) → (Y ⊔ T)/T of the identity is bijective; dim((Y ⊔ T)/T) = dim Y − dim(Y ⊓ T); if Y ⊓ T = ⊥, the map Y → (Y ⊔ T)/T of the identity is bijective. Belongs with HyperfiniteLengthCategoriesPartIII Layer 3 beside its §3.14.",
      "hypotheses": [
       "C a length category at a scale G",
       "Y, T zones of a wire A of C"
@@ -215,7 +215,7 @@
      "name": "Run.duet / Run.smash / Run.Scored",
      "statement": "duet(k, l) = combine(lot k, lot l); smash(a, M) = ★zip(here, a, M); Scored(M, u) = ★Budgeted(M, u). (a) smash(a, M) sends zone(duet(cubeKey x, k)) onto axis(x) ⊔ strut(M)(spool(a)(cable k)). (b) Size x, an advert g printed at k, Scored(M, u) and width_g(a) + u/n ≲ x give dim(axis(x) ⊔ strut(M)(spool(a)(cable k))) ≤ unit·res x. (c) gloss M u-scoped gives Scored(M, u); Scored(1, 0). (d) Size x gives dim axis(x) ≤ unit·res x; axis(0) = ⊥.",
      "hypotheses": [
-      "z a run (InterpolationAtRetainedPlacesPartIII 5.21) with PrismAPI and OffBook"
+      "z a run (InterpolationAtRetainedPlacesPartIII §5.21) with PrismAPI and OffBook"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -247,11 +247,11 @@
      "name": "Run.axis_dim",
      "statement": "(a) Size x, Size y, m > 0, x ≤ logSize m and y + logSize m ≤ widthTape + 1/n give heard(clips(x, y), smash(here, m·1)) = heard(clips(x, y), id) and unit·res x + unit·res y ≤ dim(axis(x) ⊔ slide(m)(axis(y))). (b) Size x gives dim axis(x) = unit·res x. (c) For every run with OffBook: 6·master + 2 ≤ widthTape; in particular 2·master ≤ widthTape and 2·master + 1 ≤ widthTape.",
      "hypotheses": [
-      "z a run (InterpolationAtRetainedPlacesPartIII 5.21) with PrismAPI and OffBook; OffBook only in (c)"
+      "z a run (InterpolationAtRetainedPlacesPartIII §5.21) with PrismAPI and OffBook; OffBook only in (c)"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "Sec/ThroughSlot.lean: empty_cube_width, masterFits, clips, head_clear, pair_through; Sec/NightSky.lean: axis_dim"
+      "where": "Sec/ThroughSlot.lean: empty_cube_width, masterFits (the weaker 2·master ≤ widthTape), clips, head_clear, pair_through; Sec/NightSky.lean: axis_dim; clause (c) written here"
      },
      "prerequisites": [
       "target:1.3",
@@ -283,7 +283,7 @@
      "name": "Run.axis_track / Run.axis_pair",
      "statement": "(a) Size y, g printed at k, Scored(M, u), width_g(a) + u/n ≲ y: strut(M)(spool(a)(cable k)) ≤ axis(y). (b) Size x, Size y, Scored(M, u), x + u/n ≲ y: strut(M)(axis x) ≤ axis y; x ≲ y gives axis x ≤ axis y. (c) z is Starry. (d) Strip x gives Size x. (e) The run's grid motor is a scope law on its sheets. (f) Size x, Size y, OK A, x + ht A ≲ y: track(A)(axis x) ≤ axis y. (g) Size x, Size y, m > 0, logSize m ≈ x: dim axis x + dim axis y ≤ dim(axis x ⊔ track(natMat m)(axis y)).",
      "hypotheses": [
-      "z a run (InterpolationAtRetainedPlacesPartIII 5.21) with PrismAPI and OffBook"
+      "z a run (InterpolationAtRetainedPlacesPartIII §5.21) with PrismAPI and OffBook"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -463,7 +463,7 @@
      "name": "Run.span",
      "statement": "The sections theorem. For a run z with PrismAPI and OffBook: (a) Bound holds for the run's sheets, with liner v(x) = axis(min(bar, max(0, x))); (b) Span(z): z is Starry, the run's grid motor is a scope law whose grid action has Canopy at rolls, and some printing of the sheets satisfies SectionPage.",
      "hypotheses": [
-      "z a run (InterpolationAtRetainedPlacesPartIII 5.21) with PrismAPI and OffBook"
+      "z a run (InterpolationAtRetainedPlacesPartIII §5.21) with PrismAPI and OffBook"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -683,7 +683,7 @@
      "name": "Bench.playback",
      "statement": "(a) a ∈ axis(x) gives eventually a projection onto lot(cubeKey x) reading a through pull, Short for Size x. (b) echo is eventually additive on axis(x). (c) Pass(x, y, A): eventually echo(s, track A(a)) = tint(s, vert A)(echo(s, a)). (d) CardSound(s, u, v, A) = Spot s, Size u, Size v, Handy A; for projections onto lot(cardKey(s, u, v, A)), pull∘g and push∘g are Short, late desks wash the stripe, echo(s, push) = tint(s, A)(echo(s, pull)), and points of pairzone(s, u, v, A) have eventually echo(s, p₂) = tint(s, A)(echo(s, p₁)). (e) With A = 1, Off conditions give wash(d, s, dye f) for Short f.",
      "hypotheses": [
-      "z a run (InterpolationAtRetainedPlacesPartIII 5.21) with PrismAPI and OffBook"
+      "z a run (InterpolationAtRetainedPlacesPartIII §5.21) with PrismAPI and OffBook"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -1268,7 +1268,7 @@
     "2.9",
     "0.27"
    ],
-   "detail": "HyperfiniteLengthCategoriesPartIII has quotients (its 3.14), modularity (2.7(d)) and the dimension criterion for bijectivity (3.13(a)) but does not state that Y/(Y ⊓ T) → (Y ⊔ T)/T is bijective. That roadmap is not on main, so the statement is planned here as 0.27, a section of this roadmap that says it belongs beside HyperfiniteLengthCategoriesPartIII 3.14.",
+   "detail": "HyperfiniteLengthCategoriesPartIII has quotients (its §3.14), modularity (its §2.7(d)) and the dimension criterion for bijectivity (its §3.13(a)) but does not state that Y/(Y ⊓ T) → (Y ⊔ T)/T is bijective. That roadmap is not on main, so the statement is planned here as 0.27, a section of this roadmap that says it belongs beside HyperfiniteLengthCategoriesPartIII §3.14.",
    "needs": "For zones Y, T of a wire of a length category at a scale, the map Y/(Y ⊓ T) → (Y ⊔ T)/T of the identity is bijective and dim((Y ⊔ T)/T) = dim Y − dim(Y ⊓ T).",
    "supplier": "InterpolationAtRetainedPlacesPartIV",
    "section": "Layer 0: The second isomorphism theorem in a length category (0.27)"
