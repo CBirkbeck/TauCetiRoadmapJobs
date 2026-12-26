@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GSp4NonregularModularityLifting~21",
+  "head": "26b4db1e640ea69b9ef9afc7835f18b7e0f9321e",
+  "pr": 7284,
+  "folder": "GSp4NonregularModularityLifting",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since b41d2ab; checked: the folder is unchanged; the six supplier citations of the pull request's ten lines re-resolved at this head (AutomorphicLFunctionsAndLocalFactors §AL.4.2.1; ModularityAndLanglandsExtensions §§3.2, 3.5(vii), 3.9, 3.26, whose folder changed only in §§3.4 and 3.8); title and description read against the head, nothing contradicted; three adversarial rows with computed values; worker's checks all passed; Suggested.lean elaborates with no output; dependency check 0 problems; section check 0 findings; fingerprint kinds not verifiable; one small correction on untouched text (twelve inherited supplier gaps).",
+  "text": "e580fc60394efe53",
+  "supplier_gaps": "add"
+ }
+}
