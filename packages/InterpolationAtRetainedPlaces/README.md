@@ -36,6 +36,7 @@ Below, Layer 1 builds marks, shades, dyes, the hue and the dye mask; Layer 2 the
 - **Setups and flows.** Setups P over (K, S), desks, the alphabet of a desk, H_x(f), e_x = H_x(id), ht_x, Carries, Dom, Vanish, Tag, PowerTag and batches are those of PressureLawsAndTaggedPackets §§1.5, 1.9 and 1.10; reads, tests, exact(d, f), contexts, the costs Q, ent and the flow laws those of PressureLawsAndTaggedPackets §§1.6–1.8; entries, separated families and Tagged those of PressureLawsAndTaggedPackets §2.6. Decks with mk, map, prod, point, support, + and ent are those of PressureLawsAndTaggedPacketsPartV §1.1 and §1.2; a *packet* p of a flow is a desk d_p with an injective signal σ_p, with deck p̄ (SimultaneousArithmeticRealizationPartII §1.1(c)), and the preorder x ≤ y on decks and budgets are those of SimultaneousArithmeticRealizationPartII §1.1(a)–(b). "Under" is RestrictionSpacesOfStations §4.16(a).
 - **Bands and stamps, with a witness.** A band b = (a, b) has 0 < a < b, ℓ_b = log(b/a) and μ_b = 1/a − 1/b (PressureLawsAndTaggedPackets, Conventions). A stamp s (RestrictionSpacesOfStations §1.6) has a band (a_s, b_s) with b_s ≤ 2a_s, a thickness t_s > 0 and the order m_s(n) = ⌈n·t_s⌉; ℓ_s is the ℓ of its band and μ_b(s) = 1/a_s − 1/b_s the μ of its band. In Layer 4, μ_s is RestrictionSpacesOfStations' fine length t_s·ℓ_s and μ_s(l, r) its form on a cell. Witness: for the band (1, 2) with thickness 1/2, ℓ_s = log 2 ≈ 0.693147, μ_b(s) = 1/2, the fine length is μ_s ≈ 0.346574, and m_s(3) = ⌈3/2⌉ = 2.
 - **Lattices of a prism.** For a prism P at (v, J) (PressureLawsAndTaggedPacketsPartIII §3.7), T = R ⊗ O_K, π = p ⊗ 1, U = u ⊗ 1, F = T[1/(πU)] with ι : T → F and κ : K → F, O = ι(T), congruence modulo an element and I(x), canonical lattices lat(x), branch powers, stitching st, separated lattices sep(j, m), cabins X = (j, m) with code c_X, branch powers β_X(σ) = β(j, σ)^m and ghost lattice g_X, realisations of branch messages, and len are those of RestrictionSpacesOfStationsPartIV; its crate C(k, d) = p^k·O + U^d·O is written crate(k, d) here, C being D·#L.
+- **Hyperfinite notation.** In 4.15 and 6.21, ℝˢ is the standard internal type of ℝ, ★ the quotation, and internal types, families and predicates, legality and packing are those of HyperfiniteLengthCategories (its Conventions, §§2.4 and 2.5 and §§4.9–4.12); scales, the order ≼ of magnitudes, moderate and tiny elements, the residue field R_G with val and res, and small types are those of HyperfiniteLengthCategoriesPartII (its Conventions, §§1.2, 2.6 and 2.7).
 - **Words with other meanings.** Each is fixed here by its place.
   - *palette*: the palettes of SimultaneousFeasibilityOfPrices §1.6(c) (Layer 6). The library calls two other objects palette: the mark of a family of shades on wires (1.4), written wire(sh) here, and the dual of the hearing of the standard payload (5.16), written coef(h, w) here.
   - *coupon*: the coupons of SimultaneousFeasibilityOfPrices §1.6(b) (Layer 6, the manuscript's demands) and the *mesh coupons* of 5.22, which the library and the route of PressureLawsAndTaggedPacketsPartIV §3.7 call coupons.
@@ -48,9 +49,9 @@ Below, Layer 1 builds marks, shades, dyes, the hue and the dye mask; Layer 2 the
   - *m, K, C*: m is a mark in Layer 1 and the order m_s(n) or the number of digits in Layers 3 and 5; the mill of GlobalAndLocalRegisters §5.13 is written 𝔪; the submodule of F^L in 5.18 is written Θ; the length category of 4.15 is written ℒ. In Layer 6, L, G, M and dust are the numbers of the scale of a palette (SimultaneousFeasibilityOfPrices §1.5), not lanes.
   - *pane*: the panes of 5.16 are those of RestrictionSpacesOfStationsPartV §1.1, a pair (k_D, d_D) of naturals, written with the index D so that k stays the kit.
   - *notch*: a notch of a slot (4.15) is a point of its band; the notches of RestrictionSpacesOfStationsPartII §1.6 are other objects.
-  - *Homonyms in other roadmaps*: the dyes, hues, marks and paints on fair boats of RestrictionSpacesOfStationsPartVI, the shaded letters and dyes of SimultaneousArithmeticRealizationPartIII, the sinks, loads, dyes, spins and cubes of batches of PressureLawsAndTaggedPacketsPartXII and the condition Cube(w) of PressureLawsAndTaggedPackets §1.10, the envelopes of the ArithmeticTensorProductFormula family, and the rich spaces of HyperfiniteLengthCategoriesPartV are other objects. The packet estimates Packets(P, c) of PressureLawsAndTaggedPackets §2.12 are a condition on a setup; the packets of a flow are desks with injective signals.
+  - *Homonyms in other roadmaps*: the dyes, hues, marks and paints on fair boats of RestrictionSpacesOfStationsPartVI, the shaded letters and dyes of SimultaneousArithmeticRealizationPartIII, the shards of SimultaneousArithmeticRealizationPartII (finite nonempty sets of repetitions, compared through lifts in its §2.3; the shard of a load in 2.6(d) is a packet), the sinks, loads, dyes, spins and cubes of batches of PressureLawsAndTaggedPacketsPartXII and the condition Cube(w) of PressureLawsAndTaggedPackets §1.10, the envelopes of the ArithmeticTensorProductFormula family, and the rich spaces of HyperfiniteLengthCategoriesPartV are other objects. The packet estimates Packets(P, c) of PressureLawsAndTaggedPackets §2.12 are a condition on a setup; the packets of a flow are desks with injective signals.
 - **Junk values.** ⌊n/0⌋ = 0 (integer division) and log 0 = 0 (Mathlib's `Real.log`); side(x) = 1 for x ≤ 0; ent x/#I is used with I nonempty; a maximum over Gal is over a nonempty set.
-- **Formal statements.** The companion Lean file states, against the pinned Mathlib alone, the counting bounds of 2.7(b) with the side they use (`side`, `log_card_le_mul_log_side`, `log_card_le_mul_add_two`), the separation of granules of 2.11(a) with the chunk (`chunk`, `eq_of_chunk_eq_of_modEq`), and the finiteness of codes of bounded volume of 6.20(a) for a finite type of colours with positive masses (`finite_setOf_codeVolume_le`). The common denominators of 1.2(a) and 3.14(a) are applications of Mathlib `IsLocalization.exist_integer_multiples_of_finite` and `exists_integral_multiples`, which 1.2 and 3.14 cite, and the facts 2.7(a) follow from Mathlib `Nat.le_ceil`, `Nat.ceil_lt_add_one` and `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs` with the monotonicity of exp and log, as 2.7 says; the Lean file does not restate them. The other headlines (the ceiling 2.9(b), the masked cap and the coat 2.10(b)–(c), the direct load 3.12(d), the spin 3.13(b), the dial 4.15(b)–(c), the value 5.18(b), the discount 5.19, the price 5.22 and the product of ores 6.21(a)) are about setups, flows, desks, prisms, lattices of a prism, length categories at a scale, registers and palettes, which are in neither the pinned Mathlib nor the pinned Tau Ceti; the module docstring names them as not statable.
+- **Formal statements.** The companion Lean file states, against the pinned Mathlib alone, two statements of the roadmap that are statable at the pins, both auxiliary bounds on its own integer boxes and chunks: the first counting bound of 2.7(b) with the side it uses (`side`, `log_card_le_mul_log_side`) and the separation of granules of 2.11(a) with the chunk (`chunk`, `eq_of_chunk_eq_of_modEq`). The second bound of 2.7(b) follows from the first, as 2.7 says, and is a target of the README only. The common denominators of 1.2(a) and 3.14(a) are applications of Mathlib `IsLocalization.exist_integer_multiples_of_finite` and `exists_integral_multiples`, which 1.2 and 3.14 cite, and the facts 2.7(a) follow from Mathlib `Nat.le_ceil` and `Nat.ceil_lt_add_one` and Lean core `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs` with the monotonicity of exp and log, as 2.7 says; the Lean file does not restate them. None of the headlines is statable at the pins: the ceiling 2.9(b), the spin 3.13(b), the discount 5.19 and the dial 4.15(b)–(c), like the masked cap and the coat 2.10(b)–(c), the direct load 3.12(d), the value 5.18(b), the price 5.22, the finiteness of codes 6.20(a) and the product of ores 6.21(a), are about setups, flows, desks, prisms, lattices of a prism, grids and their codes, length categories at a scale, registers and palettes, which are in neither the pinned Mathlib nor the pinned Tau Ceti; the module docstring names them as not statable.
 
 ## Layer 1: marks and the tag dye
 
@@ -164,7 +165,7 @@ Route (T1).
 - (c) act(A) ∘ spray ∘ u is a function of u and vanishes (PressureLawsAndTaggedPacketsPartXI §1.2(d)), so by 1.1(a) the mark at (u, v) is the crayon at spray ∘ v; then (a).
 - The primed clauses: the same routes with 1.3(b′) in place of 1.3(b).
 
-*Needs:* §§1.1, 1.2 and 1.3; PressureLawsAndTaggedPacketsPartXI §1.2.
+*Needs:* §§1.1, 1.2 and 1.3; PressureLawsAndTaggedPacketsPartIII §3.7; PressureLawsAndTaggedPacketsPartXI §1.2; RestrictionSpacesOfStations §1.6.
 
 Locators: OAI26lib Fr/Crayon.lean (SpectrumWire, palette, crayon, crayon_mono, spray, spray_iff, act, maskMap, dyeMask, act_palette, act_crayon, dyeMask_vanish).
 
@@ -180,7 +181,7 @@ Clearing (1/2, 1/3) over ℚ by 6 and by 12 (1.2); the trivial hue at n = 0 (1.3
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §§1.5 and 1.9 and SimultaneousArithmeticRealizationPartII §1.1. 1.2 needs 1.1 and PressureLawsAndTaggedPackets §1.9. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPackets §§1.4, 1.5, 1.9, 2.1 and 2.6, PressureLawsAndTaggedPacketsPartIII §§3.7, 3.8 and 4.9, PressureLawsAndTaggedPacketsPartXI §1.1 and RestrictionSpacesOfStations §1.6; its primed clauses are the ones that need PressureLawsAndTaggedPacketsPartIII §3.8. 1.4 needs 1.1, 1.2, 1.3 and PressureLawsAndTaggedPacketsPartXI §1.2.
+1.1 needs PressureLawsAndTaggedPackets §§1.5 and 1.9 and SimultaneousArithmeticRealizationPartII §1.1. 1.2 needs 1.1 and PressureLawsAndTaggedPackets §1.9. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPackets §§1.4, 1.5, 1.9, 2.1 and 2.6, PressureLawsAndTaggedPacketsPartIII §§3.7, 3.8 and 4.9, PressureLawsAndTaggedPacketsPartXI §1.1 and RestrictionSpacesOfStations §1.6; its primed clauses are the ones that need PressureLawsAndTaggedPacketsPartIII §3.8. 1.4 needs 1.1, 1.2, 1.3, PressureLawsAndTaggedPacketsPartIII §3.7, PressureLawsAndTaggedPacketsPartXI §1.2 and RestrictionSpacesOfStations §1.6.
 
 ## Layer 2: packet operations and entropy bounds
 
@@ -218,7 +219,7 @@ Let F be a flow, I a set (finite where a clause says so), A a type in (a) and an
 
 (a) Under the flow laws, for I finite: ent_c(f) ≤ Σ_i ent_c(f(·)(i)) for every context c and f : Ω_c → A^I; for a deck x over A^I, ent x ≤ Σ_i ent map(x, column_i); and if I is nonempty, some i has ent x/#I ≤ ent map(x, column_i).
 
-(b) For a deck x over A^I, M ∈ ℕ and u ∈ ℝ, Sink(x, M, u) means: ent(Σ_(j∈J) map(x, column_(k_j))) ≤ u for every finite set J with #J ≤ M + 1 and every k : J → I, the sums of decks being independent sums. Then q ≤ map(x, column_i) (SimultaneousArithmeticRealizationPartII §1.1(b)) and m ≤ M + 1 give ent(m·q) ≤ u. Under the flow laws, for I finite and nonempty: ent x/#I ≤ u; and if m ≤ M, x has budget b (SimultaneousArithmeticRealizationPartII §1.1(a)), q ≤ map(x, column_i) and ent x/#I ≤ ent q, then Quote_m(q, b/#I, 2(u − ent x/#I)) (RestrictionSpacesOfStations §4.15(a)).
+(b) For a deck x over A^I, M ∈ ℕ and u ∈ ℝ, Sink(x, M, u) means: ent(Σ_(j∈J) map(x, column_(k_j))) ≤ u for every finite set J with #J ≤ M + 1 and every k : J → I, the sums of decks being independent sums. If Sink(x, M, u), then q ≤ map(x, column_i) (SimultaneousArithmeticRealizationPartII §1.1(b)) and m ≤ M + 1 give ent(m·q) ≤ u. If Sink(x, M, u), then under the flow laws, for I finite and nonempty: ent x/#I ≤ u; and if m ≤ M, x has budget b (SimultaneousArithmeticRealizationPartII §1.1(a)), q ≤ map(x, column_i) and ent x/#I ≤ ent q, then Quote_m(q, b/#I, 2(u − ent x/#I)) (RestrictionSpacesOfStations §4.15(a)).
 
 (c) For a mark r with values in A and R ⊆ A, Envelope(r, R, M, u) means: H_x(Σ_(j∈J) f_j) ≤ u for every finite set J with #J ≤ M + 1, every desk x on a type α and all f_j : α → A with r(x, f_j) and values in R. A *load* of (r, R) is a finite nonempty set I of blocks, a desk x on α and f : α → A^I with r(x, f(·)(i)) and f(a)(i) ∈ R for all i and a; its *floor* is H_x(f)/#I, its *price* ht_x/#I and its *deck* mk(single x, 0, f).
 
@@ -231,7 +232,7 @@ Route (T1).
 
 Classification: (a) is subadditivity of the flow entropy over a finite family, from the binary law of PressureLawsAndTaggedPacketsPartIV §1.1(f); its counterpart for Shannon entropy, EntropyAndSourceCoding §1.1, is compared only.
 
-*Needs:* §§1.1 and 2.5; PressureLawsAndTaggedPackets §§1.8 and 2.3; PressureLawsAndTaggedPacketsPartIV §1.1; PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2; RestrictionSpacesOfStations §§4.15 and 4.16; SimultaneousArithmeticRealizationPartII §§1.1 and 1.2.
+*Needs:* §§1.1 and 2.5; PressureLawsAndTaggedPackets §§1.7, 1.8 and 2.3; PressureLawsAndTaggedPacketsPartIV §1.1; PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2; RestrictionSpacesOfStations §§4.15 and 4.16; SimultaneousArithmeticRealizationPartII §§1.1 and 1.2.
 
 Locators: OAI26lib Fr/Shard.lean (subarray, column, subcolumns, big_column, Sink, Envelope, Load with floor, price, deck, shard and quote).
 
@@ -252,15 +253,15 @@ For x ∈ ℝ, side(x) = ⌈e^x⌉ ∈ ℕ (Mathlib `Nat.ceil`), X(x) = {0, …,
 
 (b) Let I be finite, α finite and nonempty, and f : α → ℤ^I injective. If |f(a)_i − f(b)_i| < e^x for all a, b and i, then log #α ≤ #I·log side(x). If x ≥ 0 and |f(a)_i| ≤ e^x for all a and i, then log #α ≤ #I·(x + 2).
 
-In the companion Lean file side is `side`, and the two bounds of (b) are `log_card_le_mul_log_side` and `log_card_le_mul_add_two`.
+In the companion Lean file side is `side`, and the first bound of (b) is `log_card_le_mul_log_side`.
 
 Route (T1).
-- (a) The ceiling: e^x ≤ side(x) (Mathlib `Nat.le_ceil`) and side(x) < e^x + 1 (Mathlib `Nat.ceil_lt_add_one`, e^x ≥ 0); e^x + 1 ≤ e^(x+1) since e^x·(e − 1) ≥ 1 for x ≥ 0; the last clause: d divides m − n and |m − n| < d, so m − n = 0 (Mathlib `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs`).
+- (a) The ceiling: e^x ≤ side(x) (Mathlib `Nat.le_ceil`) and side(x) < e^x + 1 (Mathlib `Nat.ceil_lt_add_one`, e^x ≥ 0); e^x + 1 ≤ e^(x+1) since e^x·(e − 1) ≥ 1 for x ≥ 0; the last clause: d divides m − n and |m − n| < d, so m − n = 0 (Lean core `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs`).
 - (b) a ↦ (f(a)_i mod side(x))_i is injective by the last clause of (a), the differences being below e^x ≤ side(x), so #α ≤ side(x)^#I. For the second bound, |f(a)_i − f(b)_i| ≤ 2e^x < e^(x+1); apply the first at x + 1, with log side(x + 1) ≤ x + 2.
 
 Classification: counting the points of a box through residues, elementary. M2 Definition 8.12 (p. 172) takes as box the integer points of [0, e^u)^d with e^u a positive integer; X(x) has ⌈e^x⌉ points and is that box for d = 1 when e^x is an integer.
 
-*Needs:* Mathlib `Nat.ceil`, `Nat.le_ceil`, `Nat.ceil_lt_add_one`, `Real.exp`, `Real.log`, `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs`.
+*Needs:* Mathlib `Nat.ceil`, `Nat.le_ceil`, `Nat.ceil_lt_add_one`, `Real.exp`, `Real.log`; Lean core `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs`.
 
 Locators: OAI26lib Re/Tin.lean (side, X, In, mod_inj, log_card, log_card_le).
 
@@ -285,7 +286,7 @@ Route (T1).
 - (a) The supports of map and + (PressureLawsAndTaggedPacketsPartV §1.1(b)–(c)); e^w + e^z ≤ 2e^max(w, z) ≤ e^(max(w, z) + 1); induction on n; n·e^w ≤ e^(x + w). Entropy: ent d ≤ log #support(d) (PressureLawsAndTaggedPacketsPartV §1.2(b)) and 2.7(b) on the support.
 - (b) 2.7(a); the fresh packet of a good flow has a surjective signal, height 0 and e = log #(X(w)^I); a packet's deck has ent = e(d_p) and support the range of its signal (SimultaneousArithmeticRealizationPartII §1.1(c)).
 
-*Needs:* §2.7; PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2; SimultaneousArithmeticRealizationPartII §1.1.
+*Needs:* §2.7; PressureLawsAndTaggedPackets §§1.7 and 1.8; PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2; SimultaneousArithmeticRealizationPartII §1.1.
 
 Locators: OAI26lib Re/Capacity.lean (Small and its laws, ent_le, embed, Box, cube, ent_cube, support_cube, small_cube).
 
@@ -322,6 +323,7 @@ Locators: OAI26lib Fr/Ceiling.lean (Trim, profiles, sep_profiles, ell_profiles, 
 - *A computed profile.* For K = ℚ(i) (D = 2), the stamps ((1, 1.5), t = 1/2) and ((1.5, 2), t = 1), whose bands are ordered, and n = 4: m = (2, 4), ℓ(profiles) = 2·log 1.5 + 4·log(4/3) ≈ 1.961659, equal to n·Σ_i t_iℓ_i because both n·t_i are integers; breadth = 6 ≤ #I·(nb + 1) = 10 for b = 1.
 - *Ordered bands are needed.* For the bands (1, 1.6) and (1.4, 2) the entries of one colour have overlapping bands, the profile is not separated, and Harvest does not apply.
 - *No stamps.* For I empty, ℓ = breadth = 0 and the ceiling is the untagged bound C·(w + o + 100·log(4 + o + w)) of Harvest; at w = 0 and o = 1 it is C·slush(n, b, 0, 0, 1) = C·(1 + 100·log 5) ≈ 161.943791·C for every n and b, while one stamp, at n = 3 and b = 1, raises the slush to slush(3, 1, 1, 0, 1) = 1 + 100·log 13 ≈ 257.494936.
+- *All three terms at work.* For one stamp ((1, 2), t = 1), n = 2, b = 1, w = 2 and surcharge o = 1, the maximum is 2 − 2·log 2 ≈ 0.613706 and slush(2, 1, 1, 2, 1) = 1 + 100·log 13 ≈ 257.494936, so the ceiling is ≈ 258.108642·C; without the factor n in n·Σ_i t_iℓ_i the maximum would be 2 − log 2 ≈ 1.306853.
 
 ### 2.10 Masked caps and the coat
 
@@ -343,7 +345,7 @@ Route (T1).
 - (c) A sum of #J ≤ M + 1 ≤ e^d masked maps is masked (1.1(a)) and has Bounds(k, u + d, v + d) by (a); then (b) at u + d and v + d.
 - (b′), (c′) The same routes with 1.4(c′).
 
-*Needs:* §§1.1, 1.4, 2.6, 2.8 and 2.9; PressureLawsAndTaggedPackets §2.3; PressureLawsAndTaggedPacketsPartIV §1.1; PressureLawsAndTaggedPacketsPartV §1.2; PressureLawsAndTaggedPacketsPartXI §1.2; Mathlib `NumberField.Embeddings.card`.
+*Needs:* §§1.1, 1.4, 2.6, 2.8 and 2.9; PressureLawsAndTaggedPackets §§2.3 and 2.6; PressureLawsAndTaggedPacketsPartIII §3.7; PressureLawsAndTaggedPacketsPartIV §1.1; PressureLawsAndTaggedPacketsPartV §1.2; PressureLawsAndTaggedPacketsPartXI §1.2; RestrictionSpacesOfStations §§1.4 and 1.6; RestrictionSpacesOfStationsPartII §1.3; Mathlib `NumberField.Embeddings.card`.
 
 Locators: OAI26lib Fr/Coat.lean (Rod, Fits, Bounds, fits_sum, trim_cap, cap, masked_cap, coat).
 
@@ -386,7 +388,7 @@ The slices of a packet by 0 and by the identity (2.5); the diagonal deck with tw
 
 ### Dependencies
 
-2.5 needs 1.1, PressureLawsAndTaggedPackets §2.3, PressureLawsAndTaggedPacketsPartV §1.1, PressureLawsAndTaggedPacketsPartXI §1.2, RestrictionSpacesOfStations §§4.14 and 4.16 and SimultaneousArithmeticRealizationPartII §§1.1 and 1.2. 2.6 needs 1.1, 2.5, PressureLawsAndTaggedPackets §§1.8 and 2.3, PressureLawsAndTaggedPacketsPartIV §1.1, PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2, RestrictionSpacesOfStations §§4.15 and 4.16 and SimultaneousArithmeticRealizationPartII §§1.1 and 1.2. 2.7 needs only the libraries. 2.8 needs 2.7, PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2 and SimultaneousArithmeticRealizationPartII §1.1. 2.9 needs 1.3, PressureLawsAndTaggedPackets §2.6, RestrictionSpacesOfStations §§1.4 and 1.6 and RestrictionSpacesOfStationsPartII §1.3. 2.10 needs 1.1, 1.4, 2.6, 2.8, 2.9, PressureLawsAndTaggedPackets §2.3, PressureLawsAndTaggedPacketsPartIV §1.1, PressureLawsAndTaggedPacketsPartV §1.2 and PressureLawsAndTaggedPacketsPartXI §1.2. 2.11 needs 2.7, PressureLawsAndTaggedPackets §§1.6, 1.8 and 2.3 and PressureLawsAndTaggedPacketsPartIV §1.1.
+2.5 needs 1.1, PressureLawsAndTaggedPackets §2.3, PressureLawsAndTaggedPacketsPartV §1.1, PressureLawsAndTaggedPacketsPartXI §1.2, RestrictionSpacesOfStations §§4.14 and 4.16 and SimultaneousArithmeticRealizationPartII §§1.1 and 1.2. 2.6 needs 1.1, 2.5, PressureLawsAndTaggedPackets §§1.7, 1.8 and 2.3, PressureLawsAndTaggedPacketsPartIV §1.1, PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2, RestrictionSpacesOfStations §§4.15 and 4.16 and SimultaneousArithmeticRealizationPartII §§1.1 and 1.2. 2.7 needs only the libraries. 2.8 needs 2.7, PressureLawsAndTaggedPackets §§1.7 and 1.8, PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2 and SimultaneousArithmeticRealizationPartII §1.1. 2.9 needs 1.3, PressureLawsAndTaggedPackets §2.6, RestrictionSpacesOfStations §§1.4 and 1.6 and RestrictionSpacesOfStationsPartII §1.3. 2.10 needs 1.1, 1.4, 2.6, 2.8, 2.9, PressureLawsAndTaggedPackets §§2.3 and 2.6, PressureLawsAndTaggedPacketsPartIII §3.7, PressureLawsAndTaggedPacketsPartIV §1.1, PressureLawsAndTaggedPacketsPartV §1.2, PressureLawsAndTaggedPacketsPartXI §1.2, RestrictionSpacesOfStations §§1.4 and 1.6 and RestrictionSpacesOfStationsPartII §1.3. 2.11 needs 2.7, PressureLawsAndTaggedPackets §§1.6, 1.8 and 2.3 and PressureLawsAndTaggedPacketsPartIV §1.1.
 
 ## Layer 3: tagged batches from the packet estimates
 
@@ -419,7 +421,7 @@ Route (T1 given the cited statements).
 
 Comparison: M2 recalls before Definition 8.14 (p. 173) a one-record estimate, with e ≥ du − mλ − ϵdm and a height bound with the terms 12mR, Cm·log(2/λ) and (u + B)/(mϵλ), for each sector mass and on average; here the error is D·m·e^(−g), the discriminant term discFactor(m)·R_K/2, the remainder c·g⁶/ℓ_s, with no sector and no average.
 
-*Needs:* §§1.3, 1.4, 2.6, 2.7 and 2.10; PressureLawsAndTaggedPackets §§1.10 and 2.12; PressureLawsAndTaggedPacketsPartIII §4.9; PressureLawsAndTaggedPacketsPartIV §4.8; PressureLawsAndTaggedPacketsPartXI §§1.1 and 1.3; RestrictionSpacesOfStations §1.4; RestrictionSpacesOfStationsPartII §1.3.
+*Needs:* §§1.3, 1.4, 2.6, 2.7 and 2.10; PressureLawsAndTaggedPackets §§1.10, 2.3 and 2.12; PressureLawsAndTaggedPacketsPartIII §§3.7 and 4.9; PressureLawsAndTaggedPacketsPartIV §4.8; PressureLawsAndTaggedPacketsPartXI §§1.1 and 1.3; RestrictionSpacesOfStations §§1.4 and 1.6; RestrictionSpacesOfStationsPartII §1.3.
 
 Locators: OAI26lib Fr/Swatch.lean (duty, bill, Swatch, rad_le, mono_paint, all_paint, Swatch.copy, align, direct_load); RC/Analytic/Box.lean (rad_bound).
 
@@ -427,7 +429,7 @@ Locators: OAI26lib Fr/Swatch.lean (duty, bill, Swatch, rad_le, mono_paint, all_p
 
 **Checks.**
 - *The radius for ℚ(i).* The basis (1, i) has |σ(b_τ)| = 1, so B = 0 and (a) gives r ≤ 20; its Hartley matrix is ((1, 1), (1, −1)), the basis tiling has radius 1 + (1 + 1) = 3, and r ≤ 4.
-- *The discriminant factor.* discFactor(m) = 1 for m = 1, 2, 4 and 4 for m = 3 (PressureLawsAndTaggedPackets §2.12, Checks), so the branch duty at m = 3 carries the term 3·2R_K.
+- *The discriminant factor.* discFactor(m) = 1 for m = 1, 2, 4 and 4 for m = 3 (PressureLawsAndTaggedPackets §2.12), so the branch duty at m = 3 carries the term 3·2R_K.
 - *Per lane against per desk.* For #I = 3 blocks, #L = 2 and a desk height 12, the price is 12/3 = 4 = #L·(12/6), the per-lane height times #L.
 
 ### 3.13 Wheels and the spin
@@ -452,7 +454,7 @@ Route (T1).
 - (b) 3.12(b) gives for each σ a swatch a_σ; 3.12(c) gives batches b_σ with lanes J × L and Copy(a_σ, b_σ), swatches again; (a) over J at u and at v gives desks x and y. The wheel has the desk pair(pair(x, y), Π_σ d(b_σ)) (PressureLawsAndTaggedPacketsPartXI §1.2(b)), rods from x and y and pads from the b_σ, tags along the carries of the product and the merges (1.3(b)). Its entropy is e_x + e_y + Σ_σ e(d(b_σ)), with e(d(b_σ))/#J = #L·e_(b_σ) ≥ #L·(D·w − bill(s, n, g, D)) summed over the D colours; its height is at most ht_x + ht_y + Σ_σ ht(d(b_σ)) ≤ Σ_σ ht(d(b_σ)), with ht(d(b_σ))/#J = #L·h_(b_σ) ≤ #L·dutyB(k, s, n, c, g, w).
 - (b′) The same route with 3.12(c′).
 
-*Needs:* §§1.3, 2.7, 2.8, 2.10 and 3.12; PressureLawsAndTaggedPackets §2.3; PressureLawsAndTaggedPacketsPartXI §§1.2 and 1.3.
+*Needs:* §§1.3, 2.7, 2.8, 2.10 and 3.12; PressureLawsAndTaggedPackets §§2.3 and 2.12; PressureLawsAndTaggedPacketsPartIII §3.7; PressureLawsAndTaggedPacketsPartXI §§1.2 and 1.3; RestrictionSpacesOfStations §§1.4 and 1.6; RestrictionSpacesOfStationsPartII §1.3.
 
 Locators: OAI26lib Fr/Spin.lean (Wheel, dutyB, Wheel.Ready, rod_block, spin).
 
@@ -470,9 +472,9 @@ A *fork* is A : Gal → K^(L×L). For d ∈ ℕ, Denom(A, d) means d > 0 and eve
 
 (a) If every A(σ) is integral, Denom(A, 1); every fork has Denom(A, d) for some d.
 
-(b) Denom(A, d) gives twist(A, d, σ)(p) = d·maskMap(A)(p)(σ) in K^L. Under PrismAPI and K Galois, dyeMask(n, s, A)(x, f) holds exactly when Tagged_x(entry(n, s, σ), a ↦ twist(A, d, σ)(f(a))_i) holds for all σ and i.
+(b) Denom(A, d) gives twist(A, d, σ)(p) = d·maskMap(A)(p)(σ) in K^L. If Denom(A, d), then under PrismAPI and K Galois, dyeMask(n, s, A)(x, f) holds exactly when Tagged_x(entry(n, s, σ), a ↦ twist(A, d, σ)(f(a))_i) holds for all σ and i.
 
-(b′) The second sentence of (b) holds without assuming PrismAPI.
+(b′) The second sentence of (b) holds without assuming PrismAPI: if Denom(A, d) and K is Galois, the equivalence holds.
 
 (c) Denom(A, d) gives v + g + 10 ≤ flare(k, A, d, g, u, v); flare(k, A, 1, g, u, v) = max(u + max_σ rowHt(A(σ)), v) + 2·surcharge(k) + g + 10; and Bounds(k, u, v)(p) gives Fits(k, flare(k, A, d, g, u, v) − g − 4, twist(A, d, σ)(p)).
 
@@ -482,7 +484,7 @@ Route (T1).
 - (c) log d ≥ 0 and surcharge(k) ≥ 0. With q = flare − g − 10: |coord(d·p₂)| ≤ d·e^v = e^(v + log d) ≤ e^q; |coord(act(d·A(σ))(p₁))| ≤ e^(u + rowHt(d·A(σ)) + 2·surcharge(k)) ≤ e^q (RestrictionSpacesOfStationsPartII §1.3(b)); the sum is at most 2e^q ≤ e^(q + 6) = e^(flare − g − 4).
 - (b′) The same route with 1.4(c′).
 
-*Needs:* §§1.2 and 1.4; RestrictionSpacesOfStations §1.1; RestrictionSpacesOfStationsPartII §1.3; Mathlib `exists_integral_multiples`, `Ideal.absNorm_mem`.
+*Needs:* §§1.2 and 1.4; PressureLawsAndTaggedPacketsPartIII §3.7; RestrictionSpacesOfStations §§1.1, 1.4 and 1.6; RestrictionSpacesOfStationsPartII §1.3; Mathlib `exists_integral_multiples`, `Ideal.absNorm_mem`.
 
 Locators: OAI26lib Fr/Twist.lean (Fork, Denomu, one_denom, exists_denomu, twist, twist_tag, flare, flare_one, twist_size).
 
@@ -491,6 +493,7 @@ Locators: OAI26lib Fr/Twist.lean (Fork, Denomu, one_denom, exists_denomu, twist,
 **Checks.**
 - *A computed twist.* Over ℚ with one lane, A = (1/2) and the kit of cost 0 (surcharge 1): Denom(A, 1) fails and Denom(A, 2) holds; twist(A, 2, id)(p₁, p₂) = 2p₂ − p₁; flare(k, A, 2, 0, 0, 0) = log 2 + 2 + 10 ≈ 12.693147; Bounds(k, 0, 0) allows p₁, p₂ ∈ {−1, 0, 1}, whose twists lie in [−3, 3], inside e^(flare − 4) ≈ 5961.9.
 - *The denominator is needed before act.* act reads the non-integral entry 1/2 as 0 (RestrictionSpacesOfStationsPartII §1.3, Checks), so act(A(σ)) itself would forget the fork; the twist is taken at d·A(σ), where act is multiplication.
+- *Denom is needed in the equivalence of (b).* Over ℚ with one lane and A = (1/2), take d = 1, where Denom(A, 1) fails: twist(A, 1, id)(p₁, p₂) = p₂, act reading 1/2 as 0. For f = (u, 0) with u : α → ℤ, the right side is the tag of the zero map, which always holds, while the left side is shade(hue(n, s, id))(x, −u/2), that is hue(n, s, id)(x, u) by 1.2(b) with the clearing 2 and the dye law at −1 (1.3(b′)); without Denom(A, d) the equivalence would make every integer map tagged at every order. At d = 2 the twist of (u, 0) is −u, and both sides are hue(n, s, id)(x, u).
 
 ### Examples
 
@@ -498,7 +501,7 @@ The radius of ℚ(i), at most 4 (3.12); the fresh desk at w = 2.5 and at w = −
 
 ### Dependencies
 
-3.12 needs 1.3, 1.4, 2.6, 2.7, 2.10, PressureLawsAndTaggedPackets §§1.10 and 2.12, PressureLawsAndTaggedPacketsPartIII §4.9, PressureLawsAndTaggedPacketsPartIV §4.8, PressureLawsAndTaggedPacketsPartXI §§1.1 and 1.3, RestrictionSpacesOfStations §1.4 and RestrictionSpacesOfStationsPartII §1.3; its primed clauses are the ones that need PressureLawsAndTaggedPacketsPartIII §4.9. 3.13 needs 1.3, 2.7, 2.8, 2.10, 3.12, PressureLawsAndTaggedPackets §2.3 and PressureLawsAndTaggedPacketsPartXI §§1.2 and 1.3. 3.14 needs 1.2, 1.4, RestrictionSpacesOfStations §1.1 and RestrictionSpacesOfStationsPartII §1.3.
+3.12 needs 1.3, 1.4, 2.6, 2.7, 2.10, PressureLawsAndTaggedPackets §§1.10, 2.3 and 2.12, PressureLawsAndTaggedPacketsPartIII §§3.7 and 4.9, PressureLawsAndTaggedPacketsPartIV §4.8, PressureLawsAndTaggedPacketsPartXI §§1.1 and 1.3, RestrictionSpacesOfStations §§1.4 and 1.6 and RestrictionSpacesOfStationsPartII §1.3; its primed clauses are the ones that need PressureLawsAndTaggedPacketsPartIII §4.9. 3.13 needs 1.3, 2.7, 2.8, 2.10, 3.12, PressureLawsAndTaggedPackets §§2.3 and 2.12, PressureLawsAndTaggedPacketsPartIII §3.7, PressureLawsAndTaggedPacketsPartXI §§1.2 and 1.3, RestrictionSpacesOfStations §§1.4 and 1.6 and RestrictionSpacesOfStationsPartII §1.3. 3.14 needs 1.2, 1.4, PressureLawsAndTaggedPacketsPartIII §3.7, RestrictionSpacesOfStations §§1.1, 1.4 and 1.6 and RestrictionSpacesOfStationsPartII §1.3.
 
 ## Layer 4: radial views from wise restriction systems
 
@@ -577,7 +580,7 @@ Route.
 
 Comparison: M2 Definition 8.20 (p. 176) and §8.2.5 price joint equations on rectangles of digits by rows of Witt scalars; here a coefficient row annihilates every heard payload modulo the pane.
 
-*Needs:* PressureLawsAndTaggedPackets §§1.4 and 1.5; PressureLawsAndTaggedPacketsPartIII §3.7; PressureLawsAndTaggedPacketsPartIV §3.7 (the pane and probe data of its route); PressureLawsAndTaggedPacketsPartXI §1.1; RestrictionSpacesOfStationsPartIV §§1.1, 1.4, 1.5 and 2.9; RestrictionSpacesOfStationsPartV §1.1.
+*Needs:* PressureLawsAndTaggedPackets §§1.4 and 1.5; PressureLawsAndTaggedPacketsPartIII §3.7; PressureLawsAndTaggedPacketsPartIV §3.7; PressureLawsAndTaggedPacketsPartXI §1.1; RestrictionSpacesOfStationsPartIV §§1.1, 1.4, 1.5 and 2.9; RestrictionSpacesOfStationsPartV §1.1.
 
 Locators: OAI26lib RP/Blend.lean (palette, dual_palette, heard_iff, hears_iff, blend); RP/HueLink.lean (flare, overcast, undercast, of_wave, of_blend); RP/Reel.lean (heard_u, played_lo, played_hi); RP/Salvage.lean (salvage); RP/ScalarHit.lean (hit_zero, hit_smul) and RC/W/Slope.lean (World.Hit.add); the objects RP/{Ray, Wave, Extend, Value}.lean and Re/Local/{Annex, Dual}.lean.
 
@@ -644,7 +647,7 @@ Locators: OAI26lib RM/Braid.lean (braid, braid_sep, weave, weave_in, weave_cost,
 
 ### 5.19 Discounts
 
-Let K be Galois, k a kit and L finite. For a prime p, m ∈ ℕ, z : Gal → O_K^L and σ ∈ Gal, read(k, p, m, z, σ)_(l,τ) = coord_L(z(σ))_(l,τ) mod p^m ∈ ℤ/p^m. For a band s, n ∈ ℕ, A : Gal → K^(L×L), a desk x on α and z : α → (Gal → O_K^L), Masked(s, n, A, x, z) means: some u, y : α → O_K^L have PowerTag(σ, s, n, x, a ↦ z(a)(σ)_i + y(a)_i − act(A(σ))(u(a))_i) (PressureLawsAndTaggedPackets §1.9) for all σ and i. Discount(P, k, s, n, p, A, h, m, saving) means: some function ρ on the embeddings v : K → ℂ_p has saving ≤ Σ_v wt·ρ(v) and, for every v, every desk x, every z with Masked(s, n, A, x, z) and every test t, Q_x((p, v), 0, t + exact(h, read ∘ z)) ≤ Q_x((p, v), 0, t) + h·m·log p·D²·#L − ρ(v).
+Let K be Galois, k a kit and L finite. In this section P is a setup over K, not the prism fixed for the layer; the prisms are those of the atlas, P_v = P_c at each embedding v and chip c = (v, i) (RestrictionSpacesOfStationsPartV §1.1). For a prime p, m ∈ ℕ, z : Gal → O_K^L and σ ∈ Gal, read(k, p, m, z, σ)_(l,τ) = coord_L(z(σ))_(l,τ) mod p^m ∈ ℤ/p^m. For a band s, n ∈ ℕ, A : Gal → K^(L×L), a desk x on α and z : α → (Gal → O_K^L), Masked(s, n, A, x, z) means: some u, y : α → O_K^L have PowerTag(σ, s, n, x, a ↦ z(a)(σ)_i + y(a)_i − act(A(σ))(u(a))_i) (PressureLawsAndTaggedPackets §1.9) for all σ and i. Discount(P, k, s, n, p, A, h, m, saving) means: some function ρ on the embeddings v : K → ℂ_p has saving ≤ Σ_v wt·ρ(v) and, for every v, every desk x, every z with Masked(s, n, A, x, z) and every test t, Q_x((p, v), 0, t + exact(h, read ∘ z)) ≤ Q_x((p, v), 0, t) + h·m·log p·D²·#L − ρ(v).
 
 **Statement (discount).** Let A be an atlas at (K, p, n, b) (RestrictionSpacesOfStationsPartV §1.1(a)) with b ≥ 0, P a setup over K with Laws(P) (PressureLawsAndTaggedPackets §2.5), s a stamp with s.b ≤ b, and M : Gal → K^(L×L) with every M(σ) integral. Assume:
 1. r is a pen on L (RestrictionSpacesOfStationsPartV §2.7) with Note(s, r, M) (RestrictionSpacesOfStationsPartV §3.16, the message being M at every embedding);
@@ -654,11 +657,11 @@ Let K be Galois, k a kit and L finite. For a prime p, m ∈ ℕ, z : Gal → O_K
 
 Then Discount(P, k, band of s, m_s(n), p, M, 2bn, m, saving).
 
-Route (T1 given the cited statements). Put ρ(v) = fee(v) − lint; Σ_v wt = 1 gives the first condition. For v, x and z masked by (u, y), form the mesh coupon (5.22) at the mesh of A, at P_v, for the world x_(p,v), m digits and depth 2bn, of the map z read on Gal × L, with the value len_(v,i)(X, B_s(sep)) at the cell i, so that the coupon's sum is fee(v). Each value comes from 5.18(b) at the room of s at the chip (v, i) (RestrictionSpacesOfStationsPartV §3.10): lat and sep are there the berths B_s(canon) and B_s(sep), the letter is r_(v,i) by Note, the conditions p^m·sep ⊆ X and U^dusk·sep ⊆ X are hypothesis 3, and the divisibility comes from the power tag. At a chip lit by s, s.b ≤ b puts the cell, scaled by the shift of the room, inside the band of s, and the divisibility is the tag on that slab (PressureLawsAndTaggedPacketsPartIII §4.9(a); OAI26lib Chip.tag_div); at an unlit chip the order of the room is 0. The price of the coupon (5.22, which states as a theorem the coupon bound of the route of PressureLawsAndTaggedPacketsPartIV §3.7) bounds the cost by #(Gal × L × Arch K)·m·(2bn·log p·(1 + err) + μ_v) − fee(v), the exact read of read ∘ z lying below that of the digits of the coordinates; #(Gal × L × Arch K) = D²·#L, and err, μ_v ≤ e^(−n) give D²·#L·m·(2bn·log p·(1 + err) + μ_v) ≤ 2bn·m·log p·D²·#L + lint.
+Route (T1 given the cited statements). Put ρ(v) = fee(v) − lint; Σ_v wt = 1 gives the first condition. For v, x and z masked by (u, y), form the mesh coupon (5.22, with the setup P in place of G, F′ = K and v′ = v) at the mesh of A, at the prism P_v, for the world x_(p,v), m digits and depth 2bn, of the map z read on Gal × L, with the value len_(v,i)(X, B_s(sep)) at the cell i, so that the coupon's sum is fee(v). Each value comes from 5.18(b) at the room of s at the chip (v, i) (RestrictionSpacesOfStationsPartV §3.10): lat and sep are there the berths B_s(canon) and B_s(sep), the letter is r_(v,i) by Note, the conditions p^m·sep ⊆ X and U^dusk·sep ⊆ X are hypothesis 3, and the divisibility comes from the power tag. At a chip lit by s, s.b ≤ b puts the cell, scaled by the shift of the room, inside the band of s, and the divisibility is the tag on that slab (PressureLawsAndTaggedPacketsPartIII §4.9(a); OAI26lib Chip.tag_div); at an unlit chip the order of the room is 0. The price of the coupon (5.22, which states as a theorem the coupon bound of the route of PressureLawsAndTaggedPacketsPartIV §3.7) bounds the cost by #(Gal × L × Arch K)·m·(2bn·log p·(1 + err) + μ_v) − fee(v), the exact read of read ∘ z lying below that of the digits of the coordinates; #(Gal × L × Arch K) = D²·#L, and err, μ_v ≤ e^(−n) give D²·#L·m·(2bn·log p·(1 + err) + μ_v) ≤ 2bn·m·log p·D²·#L + lint.
 
 Comparison: M2 Theorem 8.19 (p. 175) subtracts Σ_v n_v gap_v, gap_v being the cokernel length of Definition 8.16 (p. 174) integrated against dr/r² over the shell (1, p); here the saving fee(v) sums over the cells of the mesh the length of X over the separated berth times ∫ dr/r² over the cell, in the localised ring of the prism.
 
-*Needs:* §§5.18 and 5.22; PressureLawsAndTaggedPackets §§1.9 and 2.5; PressureLawsAndTaggedPacketsPartIII §4.9; PressureLawsAndTaggedPacketsPartIV §3.7 (the coupon bound of its route); RestrictionSpacesOfStationsPartII §1.3; RestrictionSpacesOfStationsPartV §§1.1, 1.2, 1.6, 2.7, 2.8, 3.10 and 3.16; Mathlib `IsGalois.card_aut_eq_finrank`, `NumberField.Embeddings.card`.
+*Needs:* §§5.18 and 5.22; PressureLawsAndTaggedPackets §§1.9 and 2.5; PressureLawsAndTaggedPacketsPartIII §4.9; PressureLawsAndTaggedPacketsPartIV §3.7; RestrictionSpacesOfStations §§1.4 and 1.6; RestrictionSpacesOfStationsPartII §1.3; RestrictionSpacesOfStationsPartV §§1.1, 1.2, 1.6, 2.7, 2.8, 3.10 and 3.16; Mathlib `IsGalois.card_aut_eq_finrank`, `NumberField.Embeddings.card`.
 
 Locators: OAI26lib Re/Sale.lean (read, Masked, Discount); RM/Price.lean (lint, dusk, discount).
 
@@ -672,14 +675,14 @@ Locators: OAI26lib Re/Sale.lean (read, Masked, Discount); RM/Price.lean (lint, d
 
 Let g be a mesh of the shell (1, p) with N cells, err = e^δ − 1 and cells i with endpoints a_i < b_i (RestrictionSpacesOfStationsPartV §1.1), and depth(P, h, i) = ⌈b_i·h/μ⌉ its ceiling depth there. For a frame E, k_D ∈ ℕ and h ∈ ℝ, the *scanner* of (g, P, E, k_D, h) has at the cell i the pane D_i = (k_D, depth(P, h, i)) and the ray (D_i, E, (a_i, b_i)). For a world w at p on a finite α, L finite, f : α → O_K^L and r ∈ ℝ, a *mesh coupon* Coupon(g, P, w, k_D, h, f, r) is a frame E and reals ρ_i, one for each cell i, with Value(D_i, w, E, (a_i, b_i), f, ρ_i) (5.16) for every cell i and r ≤ Σ_i (1/a_i − 1/b_i)·ρ_i; the endpoints a_i, b_i stay those of the cell, and the values ρ_i are chosen independently of them. For a ℤ-basis (b_ι)_(ι ∈ B) of O_K, dig_k ∘ f : α → (ℤ/p^(k_D))^(L × B) reads every basis coordinate of every lane of f modulo p^(k_D).
 
-**Statement (price).** Let G be a setup over a number field F whose flow satisfies the flow laws (PressureLawsAndTaggedPackets §1.8) and which has Probing (PressureLawsAndTaggedPackets §2.2), x a desk of G on α, v : F → ℂ_p, (b_ι)_(ι ∈ B) a ℤ-basis of O_K and h ≥ 0. If Coupon(g, P, x_(p,v), k_D, h, f, r), then for every test t on α:
+**Statement (price).** Let G be a setup over a number field F′ whose flow satisfies the flow laws (PressureLawsAndTaggedPackets §1.8) and which has Probing (PressureLawsAndTaggedPackets §2.2), x a desk of G on α, v′ : F′ → ℂ_p, (b_ι)_(ι ∈ B) a ℤ-basis of O_K and h ≥ 0; the setup's field F′ and its embedding v′ are independent of K and of the embedding v of the prism P, which is the layer's prism, and only the prime p is shared. If Coupon(g, P, x_(p,v′), k_D, h, f, r), then for every test t on α:
 
-    Q_x((p, v), 0, t + exact(h, dig_k ∘ f)) ≤ Q_x((p, v), 0, t) + #(L × B)·k_D·(h·log p·(1 + err) + μ) − r.
+    Q_x((p, v′), 0, t + exact(h, dig_k ∘ f)) ≤ Q_x((p, v′), 0, t) + #(L × B)·k_D·(h·log p·(1 + err) + μ) − r.
 
 Route (T2, the library's steps).
 1. The scanner has fit h: b_i·h ≤ depth(P, h, i)·μ at every cell (RestrictionSpacesOfStationsPartV §1.1(c)), which is Reach(h) for each ray.
 2. T is free over R on 1 ⊗ (b_ι) (Mathlib `Algebra.TensorProduct.basis`); the value X_i of each cell, read in these coordinates, is an R-submodule Y_i of R^(L × B) containing floor_(D_i)(L × B), with len(Y_i, R^(L × B)) = len(X_i, T^L) (RestrictionSpacesOfStationsPartIV §1.1(a)).
-3. Each ray hears its module: dual(Y_i) ⊆ hears(h, x_(p,v), coordinates of f), by waves(f) ∈ extend(X_i) and 5.16(a), (c) (RP/Wave.lean, Ray.hear_extended).
+3. Each ray hears its module: dual(Y_i) ⊆ hears(h, x_(p,v′), coordinates of f), by waves(f) ∈ extend(X_i) and 5.16(a), (c) (RP/Wave.lean, Ray.hear_extended).
 4. The scanner's rebate: under the flow laws and Probing, reading the digits costs, against every test, at most Σ_i (1/a_i − 1/b_i)·(len(floor_(D_i)(L × B), R^(L × B)) − len(Y_i, R^(L × B))), the probes of a cell costing at most the mass of the cell times the widened length (RP/Scan.lean, tune and price; RP/Tune.lean; RP/Pays.lean).
 5. len(floor_(D_i)(L × B), R^(L × B)) = #(L × B)·k_D·depth(P, h, i)·μ, as #R/𝔡 = q^(k_D·depth) (RestrictionSpacesOfStationsPartIV §2.9(b)); and Σ_i (1/a_i − 1/b_i)·depth(P, h, i)·μ ≤ Σ_i (1/a_i − 1/b_i)·(b_i·h + μ) = h·N·err + μ·(1 − 1/p) ≤ h·log p·(1 + err) + μ, since b_i/a_i = 1 + err and N·(e^δ − 1) ≤ N·δ·e^δ = log p·(1 + err).
 6. Each ρ_i ≤ len(X_i, T^L) = len(Y_i, R^(L × B)), and r ≤ Σ_i (1/a_i − 1/b_i)·ρ_i.
@@ -702,11 +705,11 @@ The pane with k_D = 0, whose values are the ρ ≤ 0 (5.16); cabins of order 0, 
 
 ### Dependencies
 
-5.16 needs PressureLawsAndTaggedPackets §§1.4 and 1.5, PressureLawsAndTaggedPacketsPartIII §3.7, PressureLawsAndTaggedPacketsPartIV §3.7, PressureLawsAndTaggedPacketsPartXI §1.1, RestrictionSpacesOfStationsPartIV §§1.1, 1.4, 1.5 and 2.9 and RestrictionSpacesOfStationsPartV §1.1. 5.17 needs 5.16, PressureLawsAndTaggedPacketsPartIII §§3.7 and 4.9 and RestrictionSpacesOfStationsPartIV §§1.4, 1.5, 2.6, 2.7, 2.9, 3.10, 3.12, 4.15, 4.16 and 4.17. 5.18 needs 5.16, 5.17 and RestrictionSpacesOfStationsPartIV §§1.1, 1.4, 1.5, 3.10, 3.12, 4.15, 4.16 and 4.17. 5.22 needs 5.16, PressureLawsAndTaggedPackets §§1.4, 1.5, 1.6, 1.7, 1.8 and 2.2, PressureLawsAndTaggedPacketsPartIII §3.7, RestrictionSpacesOfStationsPartIV §§1.1 and 2.9 and RestrictionSpacesOfStationsPartV §1.1. 5.19 needs 5.18, 5.22, PressureLawsAndTaggedPackets §§1.9 and 2.5, PressureLawsAndTaggedPacketsPartIII §4.9, PressureLawsAndTaggedPacketsPartIV §3.7, RestrictionSpacesOfStationsPartII §1.3 and RestrictionSpacesOfStationsPartV §§1.1, 1.2, 1.6, 2.7, 2.8, 3.10 and 3.16.
+5.16 needs PressureLawsAndTaggedPackets §§1.4 and 1.5, PressureLawsAndTaggedPacketsPartIII §3.7, PressureLawsAndTaggedPacketsPartIV §3.7, PressureLawsAndTaggedPacketsPartXI §1.1, RestrictionSpacesOfStationsPartIV §§1.1, 1.4, 1.5 and 2.9 and RestrictionSpacesOfStationsPartV §1.1. 5.17 needs 5.16, PressureLawsAndTaggedPacketsPartIII §§3.7 and 4.9 and RestrictionSpacesOfStationsPartIV §§1.4, 1.5, 2.6, 2.7, 2.9, 3.10, 3.12, 4.15, 4.16 and 4.17. 5.18 needs 5.16, 5.17 and RestrictionSpacesOfStationsPartIV §§1.1, 1.4, 1.5, 3.10, 3.12, 4.15, 4.16 and 4.17. 5.22 needs 5.16, PressureLawsAndTaggedPackets §§1.4, 1.5, 1.6, 1.7, 1.8 and 2.2, PressureLawsAndTaggedPacketsPartIII §3.7, RestrictionSpacesOfStationsPartIV §§1.1 and 2.9 and RestrictionSpacesOfStationsPartV §1.1. 5.19 needs 5.18, 5.22, PressureLawsAndTaggedPackets §§1.9 and 2.5, PressureLawsAndTaggedPacketsPartIII §4.9, PressureLawsAndTaggedPacketsPartIV §3.7, RestrictionSpacesOfStations §§1.4 and 1.6, RestrictionSpacesOfStationsPartII §1.3 and RestrictionSpacesOfStationsPartV §§1.1, 1.2, 1.6, 2.7, 2.8, 3.10 and 3.16.
 
 ## Layer 6: rich palettes and product ores
 
-In this layer L, G, M and dust are the numbers of the scale of a palette (SimultaneousFeasibilityOfPrices §1.5), not lanes.
+In this layer L, G, M and dust are the numbers of the scale of a palette (SimultaneousFeasibilityOfPrices §1.5), not lanes. In 6.20(b)–(d) the palette is palette(x) of a cast x, whose scale is the scale I of the dial of the script's stage, and M_I is the number M of that scale; g(one) and Pair(one) are the grid and the register pair of the stage at a one-point shard, U_t and roll_t the set U and the roll of the script t, and request(r, j, S), award(j), win(j) and score(j) the coupon of a demand, the award, the winning key and the score of a cast, all in the notation of SimultaneousArithmeticRealization §§2.7, 2.8, 3.12 and 3.13.
 
 ### 6.20 Rich palettes and broad scripts
 
@@ -715,8 +718,6 @@ Fix a palette 𝒫 (SimultaneousFeasibilityOfPrices §1.6(c)) and an extra E (Si
 **Statement.**
 
 (a) For a grid whose masses are all positive, the codes of volume at most x are finitely many. dyadic(bits) is the roll Ω = {0, …, 2^bits − 1} × {0, 1} with fair bit the second coordinate; #Ω = 2^(bits + 1).
-
-In the companion Lean file the finiteness of (a) is `finite_setOf_codeVolume_le`, a code being written out as a length n with a colouring Fin n → C.
 
 (b) For a stage t (SimultaneousArithmeticRealization §2.8), the small codes, the codes of g(one) of volume at most M_I, are finitely many. A *line* over (U, roll), U a type, consists of n ≤ M_I, a noise list {1, …, n} → U ⊔ {none}, a small code src, small codes dst(j) for j in the roll, and homomorphisms src × Π_(i≤n) Pair(one) → dst(j); a line has the data of a demand (SimultaneousArithmeticRealization §3.12(c)); and for U finite the lines are finitely many.
 
@@ -769,7 +770,7 @@ The eight codes of volume at most 1 for the masses 1/2 and 1/3, and dyadic(0) (6
 
 ### Dependencies
 
-6.20 needs SimultaneousFeasibilityOfPrices §§1.1, 1.4, 1.5, 1.6 and 1.7; and SimultaneousArithmeticRealization §§2.8, 3.12, 3.13 and 3.15. 6.21 needs 6.20; GlobalAndLocalRegisters §§2.5, 3.7, 3.8, 3.9 and 5.13; HyperfiniteLengthCategories §§4.9, 4.10, 4.11 and 4.12; HyperfiniteLengthCategoriesPartII §§2.7 and 4.12; HyperfiniteLengthCategoriesPartIII §§2.7, 3.12, 4.15 and 4.17; and SimultaneousFeasibilityOfPrices §1.4.
+6.20 needs SimultaneousFeasibilityOfPrices §§1.1, 1.4, 1.5, 1.6 and 1.7; and SimultaneousArithmeticRealization §§2.7, 2.8, 3.12, 3.13 and 3.15. 6.21 needs 6.20; GlobalAndLocalRegisters §§2.5, 3.7, 3.8, 3.9 and 5.13; HyperfiniteLengthCategories §§4.9, 4.10, 4.11 and 4.12; HyperfiniteLengthCategoriesPartII §§2.7 and 4.12; HyperfiniteLengthCategoriesPartIII §§2.7, 3.12, 4.15 and 4.17; and SimultaneousFeasibilityOfPrices §1.4.
 
 ## Downstream consumers
 
@@ -794,7 +795,7 @@ This roadmap owns:
 It cites and does not restate:
 - setups, desks, worlds, tags, PowerTag, flows, tests, the flow laws, batches, entries, Harvest, Grading, Laws, Probing and the packet estimates (PressureLawsAndTaggedPackets §§1.3–1.10, 2.1–2.3, 2.5, 2.6 and 2.12); prisms, PrismAPI and its proof, branch kernels, the tag rule and WAPI (PressureLawsAndTaggedPacketsPartIII §§3.7, 3.8 and 4.9); the consequences of the flow laws and tilings (PressureLawsAndTaggedPacketsPartIV §§1.1 and 4.8) and the rebates, whose route holds the pane and probe data and the coupon bound (PressureLawsAndTaggedPacketsPartIV §3.7); decks and their entropy (PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2); the calculus of tags, reveals, merges, Out, Copy and spreads (PressureLawsAndTaggedPacketsPartXI §§1.1–1.3);
 - sizes and rowHt, kits, stamps, slots, cells and restrictions, station parameters, radial views, sized views, kernels, quotes and "under" (RestrictionSpacesOfStations §§1.1, 1.4, 1.6, 1.7, 3.11, 3.12 and 4.14–4.16); live slots, coordinates, act and the surcharge (RestrictionSpacesOfStationsPartII §§1.1 and 1.3); lengths, the localised ring, congruences, canonical lattices, forks, crates, stitching, separated lattices, matrix maps, cabins and realisations (RestrictionSpacesOfStationsPartIV §§1.1, 1.4, 1.5, 2.6, 2.7, 2.9, 3.10, 3.12 and 4.15–4.17); atlases, meshes, panes and scanners, lands, req, pens, winds, rooms, berths and notes (RestrictionSpacesOfStationsPartV §§1.1, 1.2, 1.6, 2.7, 2.8, 3.10 and 3.16);
-- budgets, the entropy preorder, packets of a flow, good flows, independent products and blocks (SimultaneousArithmeticRealizationPartII §§1.1 and 1.2); stages, demands, scripts, casts, Meets, Direct and extra(x) (SimultaneousArithmeticRealization §§2.8, 3.12, 3.13 and 3.15);
+- budgets, the entropy preorder, packets of a flow, good flows, independent products and blocks (SimultaneousArithmeticRealizationPartII §§1.1 and 1.2); dials, stages, demands, scripts, casts, Meets, Direct and extra(x) (SimultaneousArithmeticRealization §§2.7, 2.8, 3.12, 3.13 and 3.15);
 - grids, shapes, codes, bundles and product bundles, scales, rolls, coupons, palettes, menus, extras and tables (SimultaneousFeasibilityOfPrices §§1.1 and 1.4–1.7); inputs, registers, many, the signature, Ore, fine, cap and mills (GlobalAndLocalRegisters §§2.5, 3.7–3.9 and 5.13);
 - legality and internal families (HyperfiniteLengthCategories §§4.9–4.12); scales, moderate elements, mids, residue fields, small types and residue sums (HyperfiniteLengthCategoriesPartII §§1.2, 1.4, 2.6, 2.7 and 4.12); length categories, zones, binary products, kernels, rank–nullity, bijective maps, hyperfinite products and their dimensions (HyperfiniteLengthCategoriesPartIII §§2.4, 2.7, 3.10, 3.12, 3.13, 4.15 and 4.17).
 
@@ -815,21 +816,21 @@ Boundaries:
 - `IsLocalization.exist_integer_multiples_of_finite` (a finite family of fractions has a common denominator in the submonoid) (1.2(a)).
 - `exists_integral_multiples` (for a finite set of a finite extension of the fraction field of a domain A, a nonzero y ∈ A with every y·x integral), `Ideal.absNorm_mem` (the absolute norm of an ideal lies in it) (3.14(a)).
 - `IsGalois.card_aut_eq_finrank` (#Gal(K/ℚ) = [K : ℚ] for K Galois), `NumberField.Embeddings.card` (#Arch K = [K : ℚ]) (2.9, 2.10, 5.19).
-- `Nat.ceil`, `Nat.le_ceil` (a ≤ ⌈a⌉), `Nat.ceil_lt_add_one` (⌈a⌉ < a + 1 for a ≥ 0), `Real.exp`, `Real.log` (with log 0 = 0), `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs` (d | n and |n| < |d| give n = 0), `Real.log_le_sub_one_of_pos` (log x ≤ x − 1) (2.7, 2.11, 5.22).
+- `Nat.ceil`, `Nat.le_ceil` (a ≤ ⌈a⌉), `Nat.ceil_lt_add_one` (⌈a⌉ < a + 1 for a ≥ 0), `Real.exp`, `Real.log` (with log 0 = 0), `Real.log_le_sub_one_of_pos` (log x ≤ x − 1) (2.7, 2.11, 5.22); and, from Lean core, which Mathlib imports, `Int.eq_zero_of_dvd_of_natAbs_lt_natAbs` (d | n and |n| < |d| give n = 0) (2.7).
 - `Algebra.TensorProduct.basis` (R ⊗ O_K is free over R on 1 ⊗ a basis of O_K) (5.22).
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPackets
 
 - §§1.3–1.5: signal models and the cut law, ghost sequences, signals and branch ideals, worlds, Hit, Tag and Carries (1.1, 1.3, 5.16, 5.22).
-- §§1.6–1.8: reads, tests, exact(d, f), flows, contexts, Q, ent and the flow laws, among them Q(v, 0, exact(d, f)) ≤ d·ent(f) and ent ≤ rangeLog (2.6, 2.11, 5.22).
+- §§1.6–1.8: reads, tests, exact(d, f), flows, contexts, Q, ent and the flow laws, among them Q(v, 0, exact(d, f)) ≤ d·ent(f) and ent ≤ rangeLog (2.6, 2.8, 2.11, 5.22).
 - §1.9: setups, desks with finite nonempty alphabets, H_x, e_x, ht_x, Dom, Vanish, PowerTag (1.1–1.3, 5.19). §1.10: batches over K with lanes, h and e per lane (3.12).
-- §2.1: the world rules, the tag rule and WAPI (1.3). §2.2: Probing (5.22). §2.3: Grading with its fresh desks, merge, image, kernel and block clauses (2.5, 2.6, 2.10, 2.11, 3.13). §2.5: Laws (5.19).
-- §2.6: entries, separated families, Tagged, and Harvest with its second clause wt·H_x(f) ≤ #J·(max(0, B − ℓ(e)) + 100·log(4 + B + breadth(e) + ℓ(e))) (1.3, 2.9).
-- §2.12: discFactor, r_K and the packet estimates Packets(P, c) with the branch clause and the clause for all colours (3.12).
+- §2.1: the world rules, the tag rule and WAPI (1.3). §2.2: Probing (5.22). §2.3: Grading with its fresh desks, merge, image, kernel and block clauses (2.5, 2.6, 2.10, 2.11, 3.12, 3.13). §2.5: Laws (5.19).
+- §2.6: entries, separated families, Tagged, and Harvest with its second clause wt·H_x(f) ≤ #J·(max(0, B − ℓ(e)) + 100·log(4 + B + breadth(e) + ℓ(e))) (1.3, 2.9, 2.10).
+- §2.12: discFactor, r_K and the packet estimates Packets(P, c) with the branch clause and the clause for all colours (3.12, 3.13).
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartIII
 
-- §3.7: prisms at (v, J) with their conditions and consequences (β(i) prime, integers prime to p units), and the statement PrismAPI (1.3, 5.16–5.18, 5.22).
+- §3.7: prisms at (v, J) with their conditions and consequences (β(i) prime, integers prime to p units), and the statement PrismAPI (1.3, 1.4, 2.10, 3.12–3.14, 5.16–5.18, 5.22).
 - §3.8: PrismAPI holds (the primed clauses).
 - §4.9(a)–(d): the branch kernels and products of powers of branch elements, the tag rule and WAPI under PrismAPI, and WAPI (1.3, 3.12, 5.17, 5.19).
 
@@ -851,14 +852,14 @@ Boundaries:
 
 ### From TauCetiRoadmap.RestrictionSpacesOfStations
 
-- §1.1: rowHt and integral matrices (3.14). §1.4: kits with |σ(b_τ)| ≤ e^cost (2.9, 3.12). §1.6: stamps, orders, slots, cells, fine lengths and restrictions (1.3, 2.9, 4.15). §1.7: station parameters and roofs (4.15).
+- §1.1: rowHt and integral matrices (3.14). §1.4: kits with |σ(b_τ)| ≤ e^cost (2.9, 2.10, 3.12–3.14, 5.19). §1.6: stamps, orders, slots, cells, fine lengths and restrictions (1.3, 1.4, 2.9, 2.10, 3.12–3.14, 4.15, 5.19). §1.7: station parameters and roofs (4.15).
 - §3.11: radial views, slices and their ranks, resolutions of the identity; §3.12: sized views (4.15).
 - §4.14(a): kernels of decks; §4.15(a): quotes; §4.16: "under" and its link with Dom (2.5, 2.6).
 
 ### From TauCetiRoadmap.RestrictionSpacesOfStationsPartII
 
 - §1.1: live slots, liveness of smaller slots, moderation of their parameters (4.15).
-- §1.3: coeff and act, coord_L, the surcharge log D + cost + 1 and its three size bounds (2.9, 2.10, 3.12, 3.14, 5.19).
+- §1.3: coeff and act, coord_L, the surcharge log D + cost + 1 and its three size bounds (2.9, 2.10, 3.12–3.14, 5.19).
 
 ### From TauCetiRoadmap.RestrictionSpacesOfStationsPartIV
 
@@ -873,7 +874,7 @@ Boundaries:
 
 ### From TauCetiRoadmap.SimultaneousArithmeticRealization
 
-- §2.8: stages, g(r), Pair(r) and positive masses; §3.12: demands, scripts, request(r, j, S); §3.13: casts, Meets, palette(x), Direct; §3.15: extra(x) (6.20).
+- §2.7: dials, with the scale I, its number M written M_I, and dust; §2.8: stages, g(r), Pair(r) and positive masses; §3.12: demands, scripts, request(r, j, S); §3.13: casts, Meets, palette(x), Direct; §3.15: extra(x) (6.20).
 
 ### From TauCetiRoadmap.SimultaneousArithmeticRealizationPartII
 
