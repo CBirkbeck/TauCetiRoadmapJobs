@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IncompressibleFluids~7",
+  "head": "af8355a4fa15c36eeecbf1700f1f1d00ada299c8",
+  "pr": 8428,
+  "folder": "IncompressibleFluids",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 63 changed lines since 5006ff2. Checked: the added section 4.5 (scaling law, orientation of the circulation, both Checks recomputed), the previous finding R01 (repaired), the rewrapped bullet of 4.2 and its editorial fingerprint record, the reworded scope bullet, the consumer's citation of 4.5, the pull request text; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning. One small correction in untouched text (a Tau Ceti declaration name in 3.4).",
+  "text": "035f571ae9d79cfa",
+  "supplier_gaps": "add"
+ }
+}
