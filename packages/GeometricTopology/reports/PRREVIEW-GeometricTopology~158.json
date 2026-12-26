@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~158",
+  "head": "bbe1e2848dbb606d4a36920ac372d3e1c18b685b",
+  "pr": 6794,
+  "folder": "GeometricTopology",
+  "date": "2026-12-26",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 118 changed lines since c27207d; checked both added sections, all their source locators, local prerequisites, consumer interfaces, earlier findings, record preservation, fingerprints and overlap. Seeded targets are untouched and unaffected. All supplied automatic checks passed; dependency and section reruns pass; direct Lean elaboration and all 40 genuine signature checks pass with only sorry warnings. Three findings: identifier reuse, missing sewing ray matching, and missing sphere marking convention.",
+  "text": "320cf6d319aa7f4c",
+  "supplier_gaps": "add"
+ }
+}
