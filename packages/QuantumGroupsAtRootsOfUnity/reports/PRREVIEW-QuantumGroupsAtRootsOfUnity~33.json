@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~33",
+  "head": "6d26c89e657319fab4f179a5ecde29efd21926ba",
+  "pr": 8001,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 15 changed lines since b9dd876; the two rewritten bullets of 1.7 and the new Check over Q(v) recomputed by hand; every passage citing 1.7 and the consumers SpidersAndWebs 1.4 and QuantumGroupModularData 3.1 read; 1.7's two supplier citations resolved on main; all automatic checks passed (dependency check 0 problems, section check 0 findings); Suggested.lean elaborates with only sorry warnings; fingerprint record (strengthened) right; no source opened, the change adds no locator",
+  "text": "66137166676cae83",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6d26c89e657319fab4f179a5ecde29efd21926ba",
+   "head": "6cbc6f9575d71f6e6646ec71c498f9193b312d3e",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "QuantumGroupsAtRootsOfUnity"
+   ],
+   "corrections": true
+  }
+ }
+}
