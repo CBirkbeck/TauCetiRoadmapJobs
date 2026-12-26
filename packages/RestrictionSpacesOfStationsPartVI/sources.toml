@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (heads of pp. 399, 402, 439-442 checked). Same key as Parts I-IV. Comparison only."
-cited_for = ["Summary", "1.1", "1.2", "1.4", "4.17", "4.20", "4.22", "Scope and ownership"]
+cited_for = ["1.1", "1.2", "1.4", "4.17", "4.20", "4.22", "Downstream consumers", "Scope and ownership"]
 
 [[source]]
 id = "OAI26BSD"
@@ -52,4 +52,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed. Keyed by Basin/Regatta.lean; the other files of the locator read at the same commit. Cite by file and declaration name. Same key as Parts I-IV."
-cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "3.12", "3.13", "3.14", "3.15", "3.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22", "4.23", "5.24", "5.25", "5.26", "5.27", "5.28", "5.29", "5.30", "5.31"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "3.12", "3.13", "3.14", "3.15", "3.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22", "4.23", "5.24", "5.25", "5.26", "5.27", "5.28", "5.29", "5.30", "5.31", "Scope and ownership"]
