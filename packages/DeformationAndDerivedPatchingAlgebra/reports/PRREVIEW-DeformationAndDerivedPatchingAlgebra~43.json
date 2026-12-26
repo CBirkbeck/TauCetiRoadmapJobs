@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~43",
+  "head": "0391487c24fa4d6ac29cf3fa19f3b8d3b6311635",
+  "pr": 8265,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since cf28db7. The added section 7.11 (length test for freeness) recomputed on 19 instances; its eight Mathlib declarations opened at the pin; duplication searched in the roadmaps, Mathlib and Tau Ceti; consumer citations read; dependency check 0 problems, section check 0 findings, automatic checks all passed, Suggested.lean elaborates with 18 sorry warnings only. No seeded target lies in changed text. One small correction (Tau Ceti finite case not named), one format note on untouched text.",
+  "text": "30cd87e9a6fbdea0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0391487c24fa4d6ac29cf3fa19f3b8d3b6311635",
+   "head": "633831db98bad8388205535a9c3f6904f291bf80",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebra"
+   ],
+   "corrections": true
+  }
+ }
+}
