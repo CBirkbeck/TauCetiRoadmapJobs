@@ -1,0 +1,59 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BrownianMap"
+
+[[source]]
+id = "U"
+authors = "Jean-François Le Gall"
+title = "Uniqueness and universality of the Brownian map"
+year = 2011
+venue = "Annals of Probability 2013, Vol. 41, No. 4, 2880-2960"
+doi = "10.1214/12-AOP792"
+arxiv = "1105.4842v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1105.4842v2"
+fetched_from = "https://arxiv.org/pdf/1105.4842v2"
+fetched_at = "2026-12-26T03:53:47Z"
+sha256 = "f11c8d45b23d817557c44194f7cbf232da8248e025adc27c19c661eb2f627c5e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v2"
+cited_for = ["6.3"]
+
+[[source]]
+id = "L"
+authors = "Jean-Francois Le Gall"
+title = "The topological structure of scaling limits of large planar maps"
+year = 2006
+doi = "10.1007/s00222-007-0059-9"
+arxiv = "math/0607567v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.4"
+url = "https://arxiv.org/abs/math/0607567v2"
+fetched_from = "https://arxiv.org/pdf/math/0607567v2"
+fetched_at = "2026-12-26T03:53:56Z"
+sha256 = "71e512973ee1c45ef4a568c9f1ecc4455de57d18d4ccc46bad22a97ae3beb2ae"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v2"
+cited_for = ["3.3"]
+
+[[source]]
+id = "G"
+authors = "Jean-Francois Le Gall"
+title = "Geodesics in large planar maps and in the Brownian map"
+year = 2008
+arxiv = "0804.3012v2"
+locator_scheme = "theorem"
+locator = "Theorem 7.4"
+url = "https://arxiv.org/abs/0804.3012v2"
+fetched_from = "https://arxiv.org/pdf/0804.3012v2"
+fetched_at = "2026-12-26T03:54:08Z"
+sha256 = "a256ac0c91874499dabb83e5ee6df09e09f8eb87b68c2b7da8d597e3f202eca4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v2"
+cited_for = ["4.2"]
