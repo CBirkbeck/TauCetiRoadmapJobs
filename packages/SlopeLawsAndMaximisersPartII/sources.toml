@@ -1,0 +1,73 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SlopeLawsAndMaximisersPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C03/Slope: DegDefs.lean (Deg, Law, Good, FullOn, Increment, score, H, Opt, slope, hi, lo), Transform.lean (Feasible, H facts, tangent_H, isClosed_opt, opt_limit, H_eq_of_scores), Ops.lean (operations, Usc), Sorted.lean (Sortable, ClosedLaw, RelativeLaw, sort, opt_le, IicComplete), Attainment.lean (countable_not_diff, exists_opt_diff, hi_spec, lo_spec, secant_bounds, hasDerivAt_H), Optimizer.lean (exists_cone, H_tail, SortLe, Increment.sortLe, H_zero_iff), Slope.lean (Feasible.slope_law, lower_iff_opt, upper_iff_opt), Heat.lean (Step, step, schedule, Process, limit); lean/OAI/NumberTheory/BSD/RADCOM/Pressure/Defs.lean (Pens, loss, Weak, P, clamped, pinCost)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Slope/DegDefs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Slope/DegDefs.lean"
+fetched_at = "2026-12-26T21:16:32Z"
+sha256 = "fa99f2f849e90f658e0775f422b28579de62ed49cae06a83da6060b0c8e9ae35"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by C03/Slope/DegDefs.lean; Transform, Ops, Sorted, Attainment, Optimizer, Slope and Heat in C03/Slope and Pressure/Defs.lean were read at the same commit through the same service, and every filed line locator of the target matches a declaration there. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Section 5.2 opening and Definition 5.8 (p. 490); Lemma 5.9 with (5.4) (pp. 490-492); (5.5) and Lemma 5.11 (p. 492); Proposition 5.27 (p. 498); (5.22) (p. 529); Definitions 10.11 and 10.12 with (10.3), (10.4) (p. 935)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T21:19:54Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; M3 of the filing; the same file (same sha256) and key as OAI26RHE in the AbelianCategoriesWithLength packages. Printed page numbers equal the page positions (running heads read on pp. 490 and 935). Compared only; no statement of this roadmap rests on it."
+cited_for = ["1", "3", "4", "5", "6"]
+
+[[source]]
+id = "Cor18"
+authors = "Christophe Cornut"
+title = "On Harder-Narasimhan filtrations and their compatibility with tensor products"
+year = 2018
+venue = "Confluentes Mathematici 10 (2018), no. 2, 3-49"
+doi = "10.5802/cml.49"
+arxiv = "1703.08047v2"
+locator_scheme = "section"
+locator = "2.4.1 (semi-stability of an interval), 2.4.3 (Proposition 12, the Harder-Narasimhan filtration of a degree function on a modular lattice of finite length)"
+url = "https://hal.science/hal-01494169/document"
+fetched_from = "https://hal.science/hal-01494169/document"
+fetched_at = "2026-12-26T21:18:09Z"
+sha256 = "fb6efcd989be92851d82beebc4a86724d1716ce5e158d61fafc29b87fce04e0c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "HAL hal-01494169 (the authors' deposit, same text as arXiv 1703.08047v2); numbering of that version, where the proposition of 2.4.3 is Proposition 12 (M3 cites it as Proposition 2.12). The same key as Cor18 in the HyperfiniteLengthCategoriesPartIV package. Classical comparison for the finite-length case of Layers 2 and 3; no statement rests on it."
+cited_for = ["4", "5"]
+
+[[source]]
+id = "HN75"
+authors = "G. Harder, M. S. Narasimhan"
+title = "On the cohomology groups of moduli spaces of vector bundles on curves"
+year = 1975
+venue = "Mathematische Annalen 212 (1975), 215-248"
+doi = "10.1007/BF01357141"
+locator_scheme = "section"
+locator = "1.3"
+url = "https://doi.org/10.1007/BF01357141"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text, as M3 cites it (M3 Section 5.2: Section 1.3, Proposition 1.3.4 and Lemmas 1.3.5-1.3.7). Comparison only."
+cited_for = ["4"]
