@@ -1,16 +1,17 @@
 {
  "review": {
-  "status": "accepted",
+  "status": "scope_check",
   "reviewer": "independent-review-PRREVIEW-ExplicitExpLogBounds~1",
-  "head": "b381954be7208225c8cfc704f62a8536b67b956a",
+  "head": "51c9cfb3a23f0b0cc76bc4b64baddb16327a9676",
   "pr": 4798,
   "folder": "ExplicitExpLogBounds",
-  "date": "2026-12-08",
+  "date": "2026-12-26",
   "findings": 0,
   "blocking": 0,
-  "corrections": 3,
-  "format_notes": 2,
-  "notes": "Full review. All eight sampled targets (1.1, 1.2, 1.3, 2.1, 3.1, 4.1, 4.2, 4.3) cite no source and are proved in the README: each route was checked step by step and each statement recomputed (degenerate cases, grids, every Check value). DLMF 4.5 read at its equations (4.5.1-4.5.16). 54 cited library declarations opened at the pins; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 9 theorems; automatic checks all passed; dependency check 0 problems. Third-party Lean repositories and post-pin library claims not verifiable.",
-  "text": "fe7bc29130d766a7"
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review: the tests of published mathematics and of importance and fit fail, and no maintainers' decision covers them. Evidence gathered for the scope check: DLMF 1.4.35-1.4.36 and 4.5.1-4.5.16 read at their equations; the README's sources and cited repositories compared with the pull request's author; roadmaps on main and open pull requests searched for a consumer (none cites this roadmap); one refereed survey requested through the sources service and not readable. The automatic checks all passed at this head; no finding, small correction or format note was written.",
+  "text": "a03e625ab18243b9",
+  "supplier_gaps": "add"
  }
 }
