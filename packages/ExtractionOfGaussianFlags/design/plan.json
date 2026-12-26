@@ -29,13 +29,20 @@
       "where": "ER/HX/Matrix.lean (pow, matrix, entry, entry_matrix, matrix_entry, entry_comp, matrix_comp); RC/Harp/Arity.lean (UnionObj, Reps, small_reps, hsum_reps, sum_reps); ER/HX/Biprod.lean (powSum, powProd, powSigma, prodPow, repow, powSwap, powUnit)"
      },
      "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.4",
       "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
       "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
       "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
@@ -112,6 +119,7 @@
       "mathlib:Real.add_one_le_exp",
       "tauceti:TauCeti.Probability.integral_abs_gaussianReal",
       "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.7",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
@@ -184,11 +192,14 @@
       "where": "X/Vertical.lean (Band, Band.Tight, Vertical, Window, Window.obj, Window.Live)"
      },
      "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.4",
       "roadmap:HyperfiniteLengthCategories §3.8",
       "roadmap:HyperfiniteLengthCategories §4.9",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
       "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
@@ -241,6 +252,7 @@
       "target:1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
       "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
@@ -333,13 +345,18 @@
       "target:1.2",
       "gap:stop-loss-determination-higher-degree",
       "mathlib:Finite.exists_max",
+      "roadmap:HyperfiniteLengthCategories §2.4",
       "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
       "roadmap:HyperfiniteLengthCategories §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
       "roadmap:HyperfiniteLengthCategoriesPartVI §2.5",
       "roadmap:HyperfiniteLengthCategoriesPartVI §3.9",
       "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
@@ -488,6 +505,8 @@
       "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
       "roadmap:HyperfiniteLengthCategoriesPartIII §4.15"
      ],
@@ -720,6 +739,7 @@
       "target:3.10",
       "target:3.11",
       "target:3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
       "roadmap:HyperfiniteLengthCategoriesPartVI §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartVI §1.2",
       "roadmap:HyperfiniteLengthCategoriesPartVI §2.5",
@@ -773,6 +793,7 @@
       "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
       "roadmap:HyperfiniteLengthCategoriesPartIV §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
       "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
@@ -810,13 +831,17 @@
   {
    "roadmap": "HyperfiniteLengthCategories",
    "sections": [
+    "§2.4",
     "§2.5",
+    "§3.6",
+    "§3.7",
     "§3.8",
     "§4.9",
+    "§4.10",
     "§4.11",
     "§4.12"
    ],
-   "what": "universe, transfer, testable types, legality and legal selection"
+   "what": "internal types, transfer, internal maps and hyperreal arithmetic, testable types, legality and legal selection"
   },
   {
    "roadmap": "HyperfiniteLengthCategoriesPartII",
@@ -836,6 +861,8 @@
   {
    "roadmap": "HyperfiniteLengthCategoriesPartIII",
    "sections": [
+    "§1.2",
+    "§2.4",
     "§2.7",
     "§3.9",
     "§3.12",
@@ -845,7 +872,7 @@
     "§4.16",
     "§4.17"
    ],
-   "what": "length categories, subobjects, leakage, maps, isomorphisms, quotients and hyperfinite products"
+   "what": "signatures, length categories, subobjects, leakage, maps, isomorphisms, quotients and hyperfinite products"
   },
   {
    "roadmap": "HyperfiniteLengthCategoriesPartIV",
