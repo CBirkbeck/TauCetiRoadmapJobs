@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~22",
+  "head": "2a39658e29dcac0844676b5510eaec9e2d1533b5",
+  "pr": 9181,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 776b120; checked the title and description against the 107-line base diff, previous remarks and deferred findings, changed supplier interfaces, fingerprints, and outside-folder scope; computed witnesses for sections 2.7(a) and 8.5; reopened K10b (1.2); worker targeted build and supplier-gap check passed; dependency and section checks rerun with zero problems; Lean elaborated with only 15 sorry warnings; two outside-folder reports for the separately reviewed SaturationAndQuantifierElimination folder set aside as false positives.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of #9170 and this pull request merges second has to renumber its §8.5 of DefectOfValuedFields (with the \"README §8.5(b)\" reference in the docstring of its appended Lean theorem) and eve",
+    "where": "renumbering at the rebase of whichever of #9170 and this pull request merges second",
+    "raised": "PRREVIEW-DefectOfValuedFields~13"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: either this branch is rebased on #9170 (first in the merge order), with §2.7 then citing #9170's §8.5 for the definition and the existence criterion and keeping (a), (b) and (d), or #9170's Defec",
+    "where": "rebase this branch on #9170, or #9170's §8.5 cites §2.7 here",
+    "raised": "PRREVIEW-DefectOfValuedFields~13"
+   },
+   {
+    "id": "D03",
+    "severity": "",
+    "title": "C01: Refresh the five editorial destinations for Layer 8 and §§8.1–8.4 in `goals/fingerprint-changes/DefectOfValuedFields-bc7bad19.toml` and remove the stale DerivedDeRhamCohomology §0.27 references f",
+    "where": "goals/fingerprint-changes/DefectOfValuedFields-bc7bad19.toml",
+    "raised": "PRREVIEW-DefectOfValuedFields~18"
+   }
+  ],
+  "text": "4b6359fcb74639ab",
+  "supplier_gaps": "add"
+ }
+}
