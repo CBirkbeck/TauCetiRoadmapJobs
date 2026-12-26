@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeavyTrafficLimitsOfSingleServerQueues~1",
+  "head": "099981cb9cab7f3dff1852fa7dbde60365fcc299",
+  "pr": 8414,
+  "folder": "HeavyTrafficLimitsOfSingleServerQueues",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Scope check passed (probability; Kingman 1962 and Iglehart-Whitt 1970 venues read on publisher pages). Seeded sample 1.1-3.5: all nine statements recomputed on degenerate cases and README Checks; source locators checked in Boon-Janssen-van Leeuwaarden (arXiv:2206.09844v1) and Varma et al. (arXiv:2607.22618v2), one locator wrong (C01); Harrison not readable. 21 library declarations opened at the pins; 15 supplier sections of 4 roadmaps resolved on main, copied definitions compared. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes no theorem. No filed text.",
+  "text": "3c77ee6880ad90c1",
+  "supplier_gaps": "add"
+ }
+}
