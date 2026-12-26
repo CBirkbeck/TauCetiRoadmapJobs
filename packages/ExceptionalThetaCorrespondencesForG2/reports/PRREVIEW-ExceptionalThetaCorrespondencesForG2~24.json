@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExceptionalThetaCorrespondencesForG2~24",
+  "head": "26b4db1e640ea69b9ef9afc7835f18b7e0f9321e",
+  "pr": 7284,
+  "folder": "ExceptionalThetaCorrespondencesForG2",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 26b4db1; checked the pull request's title and description against the folder's six citation substitutions (no contradiction, nothing unstated); resolved AutomorphicLFunctionsAndLocalFactors §AL.3.8.1 and §AL.4.1.1 on main and at head; all automatic checks passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no output; no seeded target in a changed passage; fingerprint kinds not verifiable (no worker report); one inherited small correction (twelve supplier requests) and one inherited format note, both on untouched text.",
+  "text": "b991cab0c4621944",
+  "supplier_gaps": "add"
+ }
+}
