@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TransienceOfInfiniteNetworksAndTrees~6",
+  "head": "4dfbc6a82c4b25d308b6526c70505e3e3c070a6d",
+  "pr": 9245,
+  "folder": "TransienceOfInfiniteNetworksAndTrees",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 485 changed lines since 6aa40bf. Checked: the seven restated statements of Layers 1-2, the new route of 1.4 and the routes of 1.5 recomputed; all new Checks recomputed (star of rays, star); 14 Lyons-Peres locators read in the text (seeded sample 1.1-3.3 included); 19 library declarations opened at the pins; 2 supplier citations resolved on main; fingerprint record read (13 strengthened, 4 editorial, kinds right); Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes none of the nine; dependency check 0 problems, section check 0 findings; all automatic checks passed; pull request text agrees with the head.",
+  "text": "5f1bbc2b89bcc02f",
+  "supplier_gaps": "add"
+ }
+}
