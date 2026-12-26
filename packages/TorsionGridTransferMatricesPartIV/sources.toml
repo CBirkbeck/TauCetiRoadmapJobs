@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TorsionGridTransferMatricesPartIV"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Lemma 24.11 'An integral inverse on a common germ' (p. 542); Theorem 24.12 'Simultaneous paths' (p. 543); Lemma 24.13 'One polynomial for all parameter substitutions' (p. 544); Lemma 24.14 'The loss of rows at an unramified place' (p. 545); Definition 25.3 'Coarse and formal tests' (pp. 546–547); §25.2 'Bounding the evaluation matrices in a common frame' (p. 548), display (25.5) (p. 549); §25.3 'Approximating jets at a complex place' (pp. 550–553), displays (25.6) (p. 550), (25.7) (p. 551), (25.8) (p. 552)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T16:45:00Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 542–546 and 548–552). M2 of the filing; used for the comparisons of 2.2 and 3.3 only. The filed l.N numbers are not locators."
+cited_for = ["2", "3"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaAV/MX: Draw.lean, Assembly/API.lean, Loc/{Hermitian, Padding, Peaks, Cutoff, Rank, Packet, Rows, Criteria, Config, Margins, Kit}.lean, Bridge/{Newton, Plate, OnPlate, Frame, Interpolate, Spans, Proof}.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/MX/Assembly/API.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/MX/Assembly/API.lean"
+fetched_at = "2026-12-26T16:45:53Z"
+sha256 = "1741fcea0606c34c33e77494a25356e68fb228e3ab05da229257394334291b4c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaAV/MX/Assembly/API.lean; the other 19 files named in the locator were read at the same commit through the sources service. Read as text; cited by file and declaration name; nothing was built."
+cited_for = ["1", "2", "3"]
