@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~90",
+  "head": "cf6e8432e3197c962777d290a33214d4c20f8119",
+  "pr": 7831,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 3f88161. Checked: the changed Needs line of the 7B cyclic computation against the section's text and the pinned Tau Ceti declarations (both directions of the norm criterion computed over R and Q_2; milestone 3 needed for the converse), the order of the milestones (acyclic), the editorial classification of 7B, the description (both small corrections of the previous review repaired), three EKM locators; automatic checks all passed, section check 0 findings, dependency check 0 problems, Suggested.lean elaborates with no output. Two format notes on untouched text carried over.",
+  "text": "0b5c6f012e3740f2",
+  "supplier_gaps": "add"
+ }
+}
