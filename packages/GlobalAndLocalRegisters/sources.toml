@@ -33,7 +33,7 @@ sha256 = "938f93c77087c19823da87b600deed04da29120b27dc18e6bcdb2fc0fc13669e"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/FQ/Delivery.lean; the 25 further files of the locator were read at the same commit through the same service, and the filed line ranges in them enclose the declarations they name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line. Same key as in the HyperfiniteLengthCategories, SimultaneousFeasibilityOfPrices and RestrictionSpacesOfStations manifests."
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/FQ/Delivery.lean; the 26 further files of the locator (23 restated and 3 located only) were read at the same commit through the same service, and the filed line ranges in them enclose the declarations they name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line. Same key as in the HyperfiniteLengthCategories, SimultaneousFeasibilityOfPrices and RestrictionSpacesOfStations manifests."
 cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "3.7", "3.8", "3.9", "3.10", "4.11", "4.12", "5.13", "5.14", "5.15"]
 
 [[source]]
@@ -42,7 +42,7 @@ authors = "The Stacks project authors"
 title = "The Stacks project, chapter Fields"
 year = 2026
 locator_scheme = "tag"
-locator = "Tags 09GU and 09GV (extension of embeddings into an algebraic closure; uniqueness of algebraic closures), 030F (transcendence bases exist and have one cardinality), 030M (fixed field of the automorphisms of a normal extension is purely inseparable)"
+locator = "Tags 09GU and 09GV (extension of embeddings into an algebraic closure; uniqueness of algebraic closures), 030F (transcendence bases exist and have one cardinality), 030M (a normal algebraic extension is Galois over a purely inseparable subextension, the fixed field of its automorphism group)"
 url = "https://stacks.math.columbia.edu/download/fields.pdf"
 fetched_from = "https://stacks.math.columbia.edu/download/fields.pdf"
 fetched_at = "2026-12-25T03:47:35Z"
@@ -51,7 +51,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Chapter Fields as downloaded on the access date; cited by tag, which is stable across versions (the tags read in the text are Lemma 10.5 = 09GU, Lemma 10.6 = 09GV, Lemma 26.3 = 030F, Lemma 27.3 = 030M of the chapter)."
-cited_for = ["1.1", "DeligneWeightsAndPurity Layer DWP.0 addition (vi), (vii)"]
+cited_for = ["DeligneWeightsAndPurity §0.20 (vi), (vii)", "Exact supplier contracts (DeligneWeightsAndPurity)"]
 
 [[source]]
 id = "ECD"
@@ -69,4 +69,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "arXiv v4, read and cited by its own numbering and printed page."
-cited_for = ["1.1", "DeligneWeightsAndPurity Layer DWP.0 addition (v)"]
+cited_for = ["DeligneWeightsAndPurity §0.20 (v)", "Exact supplier contracts (DeligneWeightsAndPurity)"]
