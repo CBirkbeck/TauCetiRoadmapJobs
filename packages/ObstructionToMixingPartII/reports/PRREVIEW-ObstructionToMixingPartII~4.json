@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ObstructionToMixingPartII~4",
+  "head": "d6a9503c96edcdc7a10821fc848f4a65b23570ee",
+  "pr": 9331,
+  "folder": "ObstructionToMixingPartII",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full re-review. Previous R01 and C01 repaired. All 15 seeded sections and the remaining new sections 0.30 and 0.33 checked against 41 library files at commit 25d68c0 and the manuscript at its printed pages; 82 needs-line supplier citations resolved at five open heads; Mathlib names opened at the pin; Checks and numerical steps recomputed (adversarial table). Automatic checks all passed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with no output and declares nothing. Filed text: 22 sections compared, no departure. Scope in scope by maintainers' decision 1.",
+  "text": "4928076b78e28b7f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d6a9503c96edcdc7a10821fc848f4a65b23570ee",
+   "head": "d9348c3de16b1cba090159ecb344027b7c442634",
+   "findings": 3,
+   "lines": 8,
+   "folders": [
+    "ObstructionToMixingPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
