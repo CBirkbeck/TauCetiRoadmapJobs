@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RestrictionToSynchronizedIntervalsPartV~2",
+  "head": "0973ba4db3fc9e99c27531ec660e7c49fce688b2",
+  "pr": 9491,
+  "folder": "RestrictionToSynchronizedIntervalsPartV",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read. Sample: all ten sections 1.1-2.10; every statement, route and Check recomputed (28-row adversarial table). 256 declaration names of the ten Locators lines found in their 25 OAI26lib files at 25d68c0, 34 statements compared; manuscript locators (OAI26TSF Thm 16.13, 16.4.2, 16.4.3, Thm 18.10(3); OAI26BSD Thm 3.80, 3.7.5) confirmed with printed pages. 114 supplier citations resolved (open heads of RestrictionSpacesOfStations and Parts II, III, RestrictionToSynchronizedIntervalsPartIII; board designs of HyperfiniteLengthCategories and Parts II, III, VI). Mathlib and Tau Ceti declarations opened at the pins. Automatic checks all passed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates silently and declares nothing. Filed text: 15 sections compared, no departure. Scope: in scope by maintainers' decision 1. Corrections: two on the pull request's description, one wrong clause number (HotPage (10) for (1)) in the route of the 2.9 Preliminaries.",
+  "text": "dc8cf7db7139d737",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0973ba4db3fc9e99c27531ec660e7c49fce688b2",
+   "head": "24c338669bbb15aaa0b9dace0b291b8726091abc",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "RestrictionToSynchronizedIntervalsPartV"
+   ],
+   "corrections": true
+  }
+ }
+}
