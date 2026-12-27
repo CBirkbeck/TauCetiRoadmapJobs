@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalLanglandsCorrespondenceForG2~21",
+  "head": "26b4db1e640ea69b9ef9afc7835f18b7e0f9321e",
+  "pr": 7284,
+  "folder": "LocalLanglandsCorrespondenceForG2",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since b41d2ab. Checked: the folder is identical to b41d2ab; of the four READMEs changed outside the folder only ModularityAndLanglandsExtensions is cited here, and its cited sections (3.8, 3.17, 3.25, 5.1) still state what is used; 14 supplier section ids re-resolved at this head; one adversarial row computed (Satake bound in the route of 8.1); title and description read against the folder's change (20 lines of narrowed citations) and found to agree; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 3 sorry warnings only; all automatic checks passed. No seeded-sample target lies in a changed passage. Carried: one small correction on untouched text (24 inherited supplier contracts) and one format note. Fingerprint kinds not verifiable.",
+  "text": "b991cab0c4621944",
+  "supplier_gaps": "add"
+ }
+}
