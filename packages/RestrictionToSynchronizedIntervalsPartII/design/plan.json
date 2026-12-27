@@ -2,7 +2,7 @@
  "roadmap": "RestrictionToSynchronizedIntervalsPartII",
  "title": "Restriction to synchronized intervals, part II: filings, docks, the sound scan and the statement of the arrangement",
  "parent": "RestrictionToSynchronizedIntervals",
- "summary": "States the arrangement of the family (one constant k >= 10^12; for every filing with K0 = *k and every concert, a dock on the filing's parameters with an album and a history) and every object it mentions: internal residues and matrices, fixed sizes, racks, decks, packets, the block action, cells and their information bounds; payloads over every ring and moves acting on actors; the station field of an elliptic environment with the root-discriminant bound and staffs; the camp, the high slot and the lane layout; filings, docks and archives; fluency and the sound scan; the stage of a filing. It serves the zeros and rank results for elliptic curves over Q and finiteness of Tate-Shafarevich groups through RestrictionToSynchronizedIntervalsPartVIII.",
+ "summary": "States the arrangement of the family (one constant k >= 10^12; for every filing with K0 = *k and every concert, a dock on the filing's parameters with an album and a history) and every object it mentions: internal residues and matrices, fixed sizes, racks, decks, packets, the block action, cells and their information bounds; payloads over every ring and moves acting on actors; the station field of an elliptic environment and staffs, with the filed clauses under the class PlaceAPI; the camp, the high slot and the lane layout; filings, docks and archives; fluency and the sound scan; the stage of a filing. It serves the zeros and rank results for elliptic curves over Q and finiteness of Tate-Shafarevich groups through RestrictionToSynchronizedIntervalsPartVIII.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -50,6 +50,11 @@
        "name": "n = 0",
        "kind": "degenerate",
        "statement": "Z/0 = *Z and G_0 = *T^2 are not internally finite; their internal cardinalities are the junk 0"
+      },
+      {
+       "name": "testability needs internal finiteness",
+       "kind": "non-example",
+       "statement": "Z/0, like N^s, has internal cardinality 0 <=_H 1 but is not internally finite, hence not testable; [0], [1], [H] are testable"
       }
      ]
     },
@@ -719,6 +724,61 @@
     {
      "id": "3.8.c",
      "kind": "theorem",
+     "name": "job_unram_of_placeAPI",
+     "statement": "Given PlaceAPI (the collection's class of nine statements on places of number fields, (I) among them): for every job j of E and prime p not in B, p does not divide disc S_k.",
+     "hypotheses": [
+      "PlaceAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (job_unram, under PlaceAPI); RC/Place/API.lean (the class PlaceAPI)"
+     },
+     "prerequisites": [
+      "target:3.8.g"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.d",
+     "kind": "theorem",
+     "name": "field_rd_ram_of_placeAPI",
+     "statement": "Given PlaceAPI: rd(field E) is moderate at QS_200 and Ram(p) implies p in *B.",
+     "hypotheses": [
+      "PlaceAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (field_rd, field_ram, under PlaceAPI); RC/Place/API.lean (the class PlaceAPI)"
+     },
+     "prerequisites": [
+      "target:3.8.h"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.e",
+     "kind": "theorem",
+     "name": "staffed_of_placeAPI",
+     "statement": "Given PlaceAPI and Calibrates: E has a staff.",
+     "hypotheses": [
+      "PlaceAPI",
+      "Calibrates"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (staffed, under PlaceAPI and Calibrates)"
+     },
+     "prerequisites": [
+      "target:3.8.i"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.g",
+     "kind": "theorem",
      "name": "job_unram_of_inertia",
      "statement": "Given the inertia criterion (I) for Galois number fields: for every job j of E and prime p not in B, p does not divide disc S_k.",
      "hypotheses": [
@@ -726,7 +786,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "RC/Archive/Field.lean (job_unram, under PlaceAPI); RC/Place/API.lean (unram_iff)"
+      "where": "RC/Archive/Field.lean (job_unram, whose proof uses of PlaceAPI only unram_iff); RC/Place/API.lean (unram_iff)"
      },
      "prerequisites": [
       "target:3.8.a",
@@ -737,7 +797,7 @@
      "tests": []
     },
     {
-     "id": "3.8.d",
+     "id": "3.8.h",
      "kind": "theorem",
      "name": "field_rd_ram_of_places",
      "statement": "Given (I) and the root-discriminant bound (R): rd(field E) is moderate at QS_200 and Ram(p) implies p in *B.",
@@ -747,10 +807,10 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "RC/Archive/Field.lean (field_rd, field_ram, under PlaceAPI); RC/Place/API.lean (rdLog_le)"
+      "where": "RC/Archive/Field.lean (field_rd, field_ram, whose proofs use of PlaceAPI only unram_iff and rdLog_le); RC/Place/API.lean (unram_iff, rdLog_le)"
      },
      "prerequisites": [
-      "target:3.8.c",
+      "target:3.8.g",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
       "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
       "roadmap:RestrictionSpacesOfStations §1.5"
@@ -759,7 +819,7 @@
      "tests": []
     },
     {
-     "id": "3.8.e",
+     "id": "3.8.i",
      "kind": "theorem",
      "name": "staffed_of_places",
      "statement": "Given (I), (R) and Calibrates: E has a staff.",
@@ -770,49 +830,15 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "RC/Archive/Field.lean (staffed)"
+      "where": "RC/Archive/Field.lean (staffed, whose proof uses of PlaceAPI only unram_iff and rdLog_le)"
      },
      "prerequisites": [
-      "target:3.8.d",
+      "target:3.8.h",
       "target:3.8.b",
       "roadmap:RestrictionSpacesOfStations §1.4"
      ],
      "api": [],
      "tests": []
-    },
-    {
-     "id": "3.8.f",
-     "kind": "theorem",
-     "name": "rootDiscr_le",
-     "statement": "For a number field K Galois over Q and a finite set s of primes outside which K is unramified: R_K = log|disc K|/[K:Q] <= log[K:Q] + sum_(p in s) log p.",
-     "hypotheses": [
-      "K Galois over Q",
-      "every prime outside s unramified in K"
-     ],
-     "locator": {
-      "source": "Serre1981",
-      "where": "§1.4, Proposition 6, p. 130"
-     },
-     "prerequisites": [
-      "roadmap:ExplicitNumberFields §0.7",
-      "mathlib:NumberField.discr",
-      "mathlib:NumberField.not_dvd_discr_iff_isUnramifiedIn",
-      "mathlib:IsGalois",
-      "mathlib:Module.finrank"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "s must contain ramified primes",
-       "kind": "non-example",
-       "statement": "Q(sqrt -7): R = (log 7)/2 ~ 0.973 > log 2 = the bound with s empty; with s = {7} the bound is ~ 2.639"
-      },
-      {
-       "name": "Q(zeta_8)",
-       "kind": "computation",
-       "statement": "R = 2 log 2 <= 3 log 2"
-      }
-     ]
     },
     {
      "id": "3.8.c_prime",
@@ -825,7 +851,7 @@
       "where": "RC/Archive/Field.lean (job_unram); RC/Place/Complete.lean (placeAPI, unram_iff_inertia)"
      },
      "prerequisites": [
-      "target:3.8.c",
+      "target:3.8.g",
       "roadmap:RestrictionSpacesOfStationsPartIII §0.14"
      ],
      "api": [],
@@ -835,19 +861,31 @@
      "id": "3.8.d_prime",
      "kind": "theorem",
      "name": "field_rd_ram",
-     "statement": "rd(field E) is moderate at QS_200 and Ram(p) implies p in *B (no hypothesis).",
+     "statement": "rd(field E) is moderate at QS_200 and Ram(p) implies p in *B (no hypothesis): (h) with (I) from RSS-III 0.14(a)(iii) and (R) from ExplicitNumberFields 0.7 at the base Q.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
       "where": "RC/Archive/Field.lean (field_rd, field_ram); RC/Place/Complete.lean (placeAPI, PadTrace.rd_bound)"
      },
      "prerequisites": [
-      "target:3.8.d",
-      "target:3.8.f",
-      "roadmap:RestrictionSpacesOfStationsPartIII §0.14"
+      "target:3.8.h",
+      "roadmap:ExplicitNumberFields §0.7",
+      "roadmap:RestrictionSpacesOfStationsPartIII §0.14",
+      "mathlib:NumberField.not_dvd_discr_iff_isUnramifiedIn"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "(R): s must contain ramified primes",
+       "kind": "non-example",
+       "statement": "Q(sqrt -7): R = (log 7)/2 ~ 0.973 > log 2 = the bound with s empty; with s = {7} the bound is ~ 2.639"
+      },
+      {
+       "name": "(R) against Serre's bound",
+       "kind": "computation",
+       "statement": "Q(i), s = {2}: R = log 2 ~ 0.693 <= (1/2) log 2 + log 2 ~ 1.040 <= 2 log 2; Q(zeta_8): R = 2 log 2 <= (3/4) log 2 + log 4 ~ 1.906 <= 3 log 2"
+      }
+     ]
     },
     {
      "id": "3.8.e_prime",
@@ -862,7 +900,7 @@
       "where": "RC/Archive/Field.lean (staffed); RC/Place/Complete.lean (placeAPI)"
      },
      "prerequisites": [
-      "target:3.8.e",
+      "target:3.8.i",
       "target:3.8.c_prime",
       "target:3.8.d_prime"
      ],
@@ -1031,7 +1069,7 @@
       "roadmap:RestrictionSpacesOfStationsPartII §3.13",
       "roadmap:RestrictionSpacesOfStationsPartII §3.16",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
-      "roadmap:RestrictionToSynchronizedIntervals 4.12"
+      "roadmap:RestrictionToSynchronizedIntervals §4.12"
      ],
      "api": [],
      "tests": []
@@ -1065,7 +1103,7 @@
      "prerequisites": [
       "target:3.11.a",
       "target:3.10.b",
-      "roadmap:RestrictionToSynchronizedIntervals 4.12",
+      "roadmap:RestrictionToSynchronizedIntervals §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
      ],
      "api": [],
@@ -1110,6 +1148,11 @@
        "name": "empty index",
        "kind": "degenerate",
        "statement": "for I empty every fluency is 0"
+      },
+      {
+       "name": "joint rank, not sum of ranks",
+       "kind": "computation",
+       "statement": "vector-space model, two rays: both id k -> k give product map x -> (x, x) of rank 1 (sum of ranks 2); the two coordinate projections k^2 -> k give rank 2"
       }
      ]
     },
@@ -1178,7 +1221,7 @@
      },
      "prerequisites": [
       "target:4.12.b",
-      "roadmap:RestrictionToSynchronizedIntervals 5.15",
+      "roadmap:RestrictionToSynchronizedIntervals §5.15",
       "roadmap:RestrictionSpacesOfStationsPartII §3.16",
       "roadmap:RestrictionSpacesOfStationsPartII §4.18",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
@@ -1202,7 +1245,7 @@
       "target:4.14.a",
       "target:3.11.a",
       "target:3.10.b",
-      "roadmap:RestrictionToSynchronizedIntervals 6.18",
+      "roadmap:RestrictionToSynchronizedIntervals §6.18",
       "roadmap:ExtractionOfGaussianFlags §2.9"
      ],
      "api": [],
@@ -1303,11 +1346,11 @@
   {
    "roadmap": "RestrictionToSynchronizedIntervals",
    "sections": [
-    "4.12",
-    "5.15",
-    "6.18"
+    "§4.12",
+    "§5.15",
+    "§6.18"
    ],
-   "what": "stations, anchorages and pocket scales; scopes, kit parts and renders; albums"
+   "what": "pocket scales, anchorages and stations (§4.12(a), (c)); scopes, drop, kit parts and renders (§5.15(a), (c)); albums (§6.18)"
   },
   {
    "roadmap": "InterpolationAtRetainedPlacesPartII",
@@ -1354,10 +1397,6 @@
   {
    "roadmap": "RestrictionToSynchronizedIntervalsPartVII",
    "what": "ray and fluency (4.12(a)); proves the sound scan for its rolling family"
-  },
-  {
-   "roadmap": "LocalDifferentsThroughEmbeddings",
-   "what": "the root-discriminant bound 3.8(f)"
   }
  ],
  "gaps": []
