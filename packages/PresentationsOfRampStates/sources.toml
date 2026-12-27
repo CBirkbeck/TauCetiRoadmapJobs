@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PresentationsOfRampStates"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 4.45 (pp. 171–172; item 2 on joint states with rows p. 172, item 3 'Presentations and invariance' p. 172); Section 4.6.2.5 (p. 186; a plane rotation as three elementary shears); Definition 4.66 (p. 205); Theorem 4.74 (p. 207; invariance under lifts of live rotations); Theorem 4.75 with 'Distances and laws' (1) (p. 209); Section 4.7.2.2 (pp. 216–218) and Definition 4.82 (p. 216)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T18:50:28Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 171, 172, 186, 187, 205, 207, 209, 216, 217 and 218 checked). The printed numbers of Theorems 4.45, 4.74, 4.75, Definitions 4.66, 4.82 and Sections 4.6.2.5, 4.7.2.2 agree with the filing. Same key and file as in the FrobeniusShearsOnGrids, SimultaneousTranslatedFlags and EllipticCurveEnvironments manifests. Comparison only (the section Relation to the manuscript), never a route input."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits, by path and declaration name: Marker/SyncMetric, Marker/Plane, Marker/Score, Marker/Variation, Marker/Amplify, Marker/Shear, Marker/Orbit, Marker/Cross, Marker/Passage, Marker/Slide (restated)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Marker/Cross.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Marker/Cross.lean"
+fetched_at = "2026-12-27T18:48:53Z"
+sha256 = "b8b41dcdb91c6fb89327d3e9f026051a083fe174a84fbdbfff53a0a8d70c7b90"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Marker/Cross.lean; the other nine restated files (Marker/SyncMetric, Marker/Plane, Marker/Score, Marker/Variation, Marker/Amplify, Marker/Shear, Marker/Orbit, Marker/Passage, Marker/Slide) and the support files they import that the filing names (Flags/Iso, Marker/Linear, Marker/Live, Marker/Dilation, Marker/Follow, Igneous/Giant), with Marker/Realizes, were read at the same commit through the same service; none contains sorry, an axiom, admit or native_decide. Consulted as text, nothing built; cited by path and declaration name, never by line. Same key as in the FrobeniusShearsOnGrids, SimultaneousTranslatedFlags and EllipticCurveEnvironments manifests."
+cited_for = ["Layer 1", "Layer 2"]
