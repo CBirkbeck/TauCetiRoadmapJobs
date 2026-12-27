@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SemiclassicalAnalysis~3",
+  "head": "4e3348c799458e697a543e66d47a50d01c144b7e",
+  "pr": 7689,
+  "folder": "SemiclassicalAnalysis",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 86 changed lines since c76164b. Checked: the repairs of R01 (time-dependent proof route of 4.2, recomputed from the README's conventions, with its new Check) and R02 (Check of 3.2), and of C01-C04 and N02; the changed passages of the Conventions and of 1.1, 1.3, 2.1, 5.3, 5.4, 6.2, 7.1 against the Lean signatures; the pull request text against the head. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning (14 theorems); the only automatic check failing is TeX-style syntax (format note N01). Seeded sample checked where it falls in the changed passages (1.1, 1.3, 3.2, 5.3, 5.4); Zworski and four other sources remain unreadable, so their locators are unverified and left to the human reviewers.",
+  "text": "dca218d5f9db5bba",
+  "supplier_gaps": "add"
+ }
+}
