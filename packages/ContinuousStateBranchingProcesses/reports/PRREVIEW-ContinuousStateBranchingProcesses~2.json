@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ContinuousStateBranchingProcesses~2",
+  "head": "4208bc0085487f2a9fe6378d2e05be14bcfb5c96",
+  "pr": 9550,
+  "folder": "ContinuousStateBranchingProcesses",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01 and C01 repaired. All 12 sampled sections and every Lean statement recomputed on explicit instances; 18 supplier citations resolved on main; CPU Corollary 7 read at its locator, K (9 locators) paywalled and not read. Suggested.lean elaborates with sorry only, 36 signatures checked, one-tactic probe closes none of 19 theorems. Dependency check 0 problems, section check 0 findings; the import of a supplier roadmap's module is a format note.",
+  "text": "e6d206a3cddbc2a4",
+  "supplier_gaps": "add"
+ }
+}
