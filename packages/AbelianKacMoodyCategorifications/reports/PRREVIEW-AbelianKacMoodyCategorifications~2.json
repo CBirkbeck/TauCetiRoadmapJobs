@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-AbelianKacMoodyCategorifications~2",
+  "head": "f76d94476f563b151baea8a3acae65eec6d8994c",
+  "pr": 9589,
+  "folder": "AbelianKacMoodyCategorifications",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only: the scope check was made afresh and fails the personal-mathematics test, so no other step was done. Checked: README and Suggested.lean read in full; venues from the arXiv records of eight cited works; arXiv:1603.06311v4 section 2.1 (standing hypotheses), arXiv:2612.41395 Lemmas 4.1-4.3 and Corollary 4.4, and Rouquier arXiv:1112.3619 section 4.4.4 Lemma 4.27 opened at their locators; the ten suppliers found on main; maintainers' decision 1 weighed and found not to cover. The automatic checks all passed at this head; none was set aside.",
+  "text": "91880078b07a6989",
+  "supplier_gaps": "add"
+ }
+}
