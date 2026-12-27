@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousVerticalRestriction"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§3.3.1.5, the item on the remote interval (p. 37); the paragraph before Definition 4.12 on the unramified primes outside the exceptional set, and Definition 4.13 (p. 122); Theorem 4.14 (p. 123); §5.2.1 (p. 316); Definition 5.11 and Proposition 5.12 (p. 317)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T14:07:34Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 37, 122, 123, 316, 317). Cited by printed number and page, never by a line of a text extraction. Same key and file as in the RestrictionSpacesOfStations manifests. Comparisons only, never a route input."
+cited_for = ["1", "2"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: Pas/Block/Bundle, Pas/Block/Inside (Layer 1, filed §§1–2); Archive/Clones, Archive/Lane, Archive/Lift, Archive/Palette (filed §§3–6); Crystal/Iris, Crystal/Neutral, Crystal/Cab (filed §§7–9); Pas/Cockpit/Pilot (filed §10); Crystal/Headlight, Crystal/Ride, Crystal/Tether, Crystal/Fleet, Crystal/Convoy (filed §§11–15); each section names its file and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Crystal/Ride.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Crystal/Ride.lean"
+fetched_at = "2026-12-27T14:07:35Z"
+sha256 = "da21f62ca81c13926afc68bbb21f9543c0caa3e5794dd974e9a0e904e39c11f5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Crystal/Ride.lean; the other fourteen restated files of the locator were read at the same commit through the sources service, and every declaration the filing locates in them lands on its declaration there. Read as text, nothing built; cited by file path and declaration name."
+cited_for = ["1", "2"]
