@@ -916,7 +916,7 @@
    "sections": [
     "§0.5"
    ],
-   "what": "(ii), (iv): extension of embeddings of countable subfields to isomorphisms of algebraically closed fields of cardinality 𝔠"
+   "what": "(ii): extension of embeddings of countable subfields to isomorphisms of algebraically closed fields of cardinality 𝔠 (1.2(b)); (iv), moving a transcendental, is the case K = ℚ of 1.1(b), named there for comparison"
   },
   {
    "roadmap": "PadicPeriodRings",
@@ -1002,11 +1002,11 @@
   },
   {
    "roadmap": "EllipticCurveTorsorPoints",
-   "what": "Notation, Layers 1–2, 3.5(d), 3.6, 3.7(b), the class (statement 1, statement 8), 3.8(d), 3.8(i), 4.11, 4.12"
+   "what": "Conventions, Layers 1–2, 3.5(d), 3.6, 3.7(b), the class (statement 1, statement 8), 3.8(d), 3.8(i), 4.11, 4.12"
   },
   {
    "roadmap": "AmbientAbelianVarieties",
-   "what": "Notation, 1.1(d), 1.2(a), 4.11(a), 4.12(b)–(c)"
+   "what": "Conventions, 1.1(d), 1.2(a), 4.11(a), 4.12(b)–(c)"
   },
   {
    "roadmap": "ArcsAndDiscsOnAmbientAbelianVarieties",
@@ -1014,7 +1014,7 @@
   },
   {
    "roadmap": "SmallSectionsOnAmbientAbelianVarieties",
-   "what": "Notation, 1.1(d), 1.2(d), 2.3(a), 2.4, 3.5(d), statement 1, 3.9(a), 4.12(c)"
+   "what": "Conventions, 1.1(d), 1.2(d), 2.3(a), 2.4, 3.5(d), statement 1, 3.9(a), 4.12(c)"
   },
   {
    "roadmap": "EllipticCurveEnvironmentsPartII",
@@ -1034,8 +1034,8 @@
     "3.6",
     "3.8"
    ],
-   "detail": "GlobalFields §0.4 has the places w above a locally compact place v of K in a finite extension L, L ⊗ K_v ≅ Π L_w and the norm formula, but no count of the embeddings of L into an algebraically closed complete field above a place. Mathlib has the count only at infinite places of a number field with Ω = ℂ (NumberField.InfinitePlace.card_filter_mk_eq); Tau Ceti has, for a number field into a normed ℚ_p-algebra, the induced prime, the norm formula ‖x‖_w = ‖τ(x)‖^(n_w) and the continuous extension (RingHom.padicPrime, RingHom.norm_pow_localDegree, RingHom.adicCompletionExtension) and the existence of one embedding into PadicAlgCl p above each prime (TauCeti.exists_ringHom_padicAlgCl_padicPrime_eq). The addition, the filed (A1): for L/K finite separable, v locally compact and Ω algebraically closed complete with a continuous K_v → Ω, the K-embeddings L → Ω inducing w | v number n_w = [L_w : K_v], each extends uniquely to a continuous K_v-embedding L_w → Ω, and ‖x‖_w = |τ(x)|^(c·n_w) with ‖y‖_v = |y|^c on K_v. Route: uniform continuity and extension to L_w; L_w/K_v finite separable of degree n_w has n_w embeddings into Ω; the unique extension |N_(L_w/K_v)(·)|^(1/n_w); §§0.3–0.4 for the exponent and the norm formula. Checks: ℚ(i) over ℚ at 2, 3, 5 into ℂ_p and at the complex place into ℂ.",
-   "needs": "The number of K-embeddings of a finite separable L into an algebraically closed complete field Ω inducing a place w above a locally compact place v is [L_w : K_v], each extends continuously to L_w, and ‖x‖_w = |τ(x)|^(c·n_w).",
+   "detail": "GlobalFields §0.4 has the places w above a locally compact place v of K in a finite extension L, the map L ⊗ K_v → Π L_w (onto, with the nilradical as kernel, an isomorphism when L/K is separable) and the norm formula, but no count of the embeddings of L into an algebraically closed complete field above a place. Mathlib has the count only at infinite places of a number field with Ω = ℂ (NumberField.InfinitePlace.card_filter_mk_eq); Tau Ceti has, for a number field into a normed ℚ_p-algebra, the induced prime, the norm formula ‖x‖_w = ‖τ(x)‖^(n_w) and the continuous extension (RingHom.padicPrime, RingHom.norm_pow_localDegree, RingHom.adicCompletionExtension) and the existence of one embedding into PadicAlgCl p above each prime (TauCeti.exists_ringHom_padicAlgCl_padicPrime_eq). The addition, the filed (A1): for L/K finite, v locally compact and Ω algebraically closed complete with a continuous K_v → Ω, the K-embeddings L → Ω inducing w | v number n_w = [L_w : K_v] when L/K is separable, each extends uniquely to a continuous K_v-embedding L_w → Ω, and ‖x‖_w = |τ(x)|^(c·n_w) with ‖y‖_v = |y|^c on K_v. Route: uniform continuity and extension to L_w; for the count alone, L/K separable makes L_w/K_v finite separable of degree n_w, with n_w embeddings into Ω; the unique extension |N_(L_w/K_v)(·)|^(1/n_w), separable or not; §§0.3–0.4 for the exponent and the norm formula. Checks: ℚ(i) over ℚ at 2, 3, 5 into ℂ_p and at the complex place into ℂ; the purely inseparable 𝔽_2(s), s² = t, over 𝔽_2(t) at a monic irreducible P: one embedding, n_w = 2, ‖P(s)‖_w = |τ(P(s))|².",
+   "needs": "For a finite extension L/K, the K-embeddings of L into an algebraically closed complete field Ω inducing a place w above a locally compact place v each extend continuously to L_w and satisfy ‖x‖_w = |τ(x)|^(c·n_w), and when L/K is separable they number [L_w : K_v].",
    "supplier": "GlobalFields",
    "section": "Layer 0: places and absolute values on a field (new §0.5, after §0.4)"
   }
