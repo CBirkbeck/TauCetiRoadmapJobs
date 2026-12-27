@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleHomotopyTypes~14",
+  "head": "3b35981cc49e9a516d342fa46616644141b5469f",
+  "pr": 6898,
+  "folder": "EtaleHomotopyTypes",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 3b35981. Checked: the pull request's title and description against the head (every sentence about EtaleHomotopyTypes holds; the earlier correction on SchemeAndStackFoundations §1.33 is repaired; one validation sentence omits the fingerprint record, C02); the five supplier citations of §5.4 on main; the fingerprint record (five units, editorial, right); two Checks of §5.4 recomputed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning. The outside-folder check on SchemeAndStackFoundations is set aside (the pull request's own folder, reviewed separately). D01 stands. Seeded sample: no sampled target lies in a changed passage.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: in a revision pull request of EtaleHomotopyTypes, §2.2 (README lines 256–262) has to state, as a step of its route, or cite, the following fact.",
+    "where": "a revision pull request of EtaleHomotopyTypes, at its §2.2",
+    "raised": "PRREVIEW-EtaleHomotopyTypes~12"
+   }
+  ],
+  "text": "8cfc271666e7719a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3b35981cc49e9a516d342fa46616644141b5469f",
+   "head": "3b35981cc49e9a516d342fa46616644141b5469f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a48fd2e6ec748e4f",
+   "to": "8cfc271666e7719a"
+  }
+ }
+}
