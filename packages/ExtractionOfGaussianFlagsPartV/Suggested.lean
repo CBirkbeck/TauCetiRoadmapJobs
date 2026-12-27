@@ -146,12 +146,13 @@ theorem expected_cost_zeroOneMap {k V Ω : Type*} [DivisionRing k] [AddCommGroup
 /-! ## Layer 4: one-step Gaussian expansions -/
 
 /-- README 4.24: the Gaussian hinge `owe(s, x) = E max(sZ + x, 0)`, `Z` standard Gaussian
-(ExtractionOfGaussianFlags §1.2). -/
+(ExtractionOfGaussianFlags §1.2, where the Lean file of that roadmap names it `gaussOwe`). -/
 def owe (s x : ℝ) : ℝ :=
   ∫ z, max (s * z + x) 0 ∂gaussianReal 0 1
 
 /-- README 4.24: the Gaussian squared hinge `φ_s(x) = E max(sZ + x, 0)²`, `Z` standard Gaussian
-(`tail(s, x)²` of ExtractionOfGaussianFlags §1.2). -/
+(`tail(s, x)²` of ExtractionOfGaussianFlags §1.2, the square of `gaussTail` in the Lean file of
+that roadmap). -/
 def hingeSq (s x : ℝ) : ℝ :=
   ∫ z, max (s * z + x) 0 ^ 2 ∂gaussianReal 0 1
 
