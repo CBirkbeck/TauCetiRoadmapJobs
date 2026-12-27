@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ConcreteFusionCategories~8",
+  "head": "7c57c2a70dce8b1f3af7c006b81366df51a4e036",
+  "pr": 6862,
+  "folder": "ConcreteFusionCategories",
+  "date": "2026-12-27",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 0171cef. Checked: previous finding R01 (not repaired: section 2.3 cites TensorMoritaAndCentres §1.3, absent from main, present only at the head of open #6631); dependency check (0 problems); section check (1 UNRESOLVED, real, is R01); elaboration of Suggested.lean (clean, no declarations); the 5-line change outside the folder in FusionExtensionsAndBrauerPicard and its citation of §§2.1, 2.3; title and description against the head; adversarial rows computed for the §2.3 alpha-induction characters and exact sequence.",
+  "text": "32e7d38248b7032a",
+  "supplier_gaps": "add"
+ }
+}
