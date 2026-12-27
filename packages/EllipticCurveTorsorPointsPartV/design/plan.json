@@ -1,0 +1,1273 @@
+{
+ "roadmap": "EllipticCurveTorsorPointsPartV",
+ "title": "Elliptic curve torsor points, part V: one Galois field for all requests, and the reduction of finite Tate–Shafarevich groups over ℚ to seeds",
+ "parent": "EllipticCurveTorsorPoints",
+ "summary": "Last part of the EllipticCurveTorsorPoints family. End goal: finiteness of Tate–Shafarevich groups of abelian varieties over number fields (TateShafarevichFiniteness), reached here for elliptic curves over ℚ given one named hypothesis (H2) by composing the approximation theorem of EllipticCurveTorsorPointsPartIV with the reduction to unbounded periods of EllipticCurveTorsorPoints. States arenas, switches, realisation, prepared offsets and SeedOutput (Layer 1); the starter field, requests, timing and encodings (Layer 2); one Galois field for all request fields with a unit, the batch, fresh primes, the reduction subgroup, a torsion pole and the Galois action on Γ, headline Wide (Layer 3); terms, tables, stamps, the catalog and events (Layer 4); realisation and the reduction to seeds, per curve and for all curves, landing on Tau Ceti's Ш given (H2) (Layer 5). (H2) stays a hypothesis.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Arenas, switches and prepared offsets",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "EllipticCurveTorsorPointsPartV.Arena",
+     "statement": "(a) cap = 2^(100A t) = X^200000; Ind = {∗} ⊔ {0..cap−1}; d_F = r^5; level(∗) = d_F, level(k) = D; allowance(∗) = X^22, allowance(k) = X^(−50B). (b) An arena for E, u and a Galois number field K: a good prime p with P ≤ log p ≤ 2P and Unram(K, p); a square root of −1 in K; θ ∈ K with |v(θ)| = 1 at every finite embedding and |v(θ)| ≤ exp(1) at every archimedean one; a finite set exc of primes, all primes outside it good, Σ_(q∈exc) diffLog(K, q) ≤ L²; E[D] ⊆ E(K) with an isomorphism ι : Γ → E[D]; b₁₅ ∈ E(K) of order 15; action : Gal(K/ℚ) → Aut(Γ) with action(σ) = action(τ) whenever στ⁻¹ is inertial at some v ∈ FinEmb(K, q), q ∉ exc. (c) gauge h(σ) = σ⁻¹θ; hot primes; avoidance of the pole places (δ_e(2^k z) = 1 at pads over p and the hot primes, every k); following at (v, τ); lightness Σ_(q∈s) diffLog(K, q)·μ_q ≤ P^A over finite sets s of hot primes.",
+     "hypotheses": [
+      "E a metrized theta model",
+      "u a parameter",
+      "K ∈ Amb a number field, Galois over ℚ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Jets/Arena.lean: Param.cap, Param.Index, Param.dF, Param.lvl, Param.allowance, Arena, Arena.h, Arena.Hot, Arena.Avoid, Arena.Follows, Arena.Light"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.2",
+      "roadmap:AbelianTorsorPointsPartV §1.1",
+      "roadmap:EllipticCurveEnvironments §1.1",
+      "roadmap:EllipticCurveEnvironments §4.11",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:PressureLawsAndTaggedPackets Conventions",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII Conventions",
+      "mathlib:IsGalois",
+      "mathlib:NumberField",
+      "mathlib:Polynomial",
+      "mathlib:Nat.Primes"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Arena.gauge",
+       "role": "definition",
+       "statement": "h(σ) = σ⁻¹(θ) ∈ K"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Arena.Hot",
+       "role": "definition",
+       "statement": "q ∉ exc and Unram(K, q) fails"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Arena.Avoid",
+       "role": "definition",
+       "statement": "δ_e(2^k·z) = 1 for every pad e at p or at a hot prime and every k ∈ ℕ"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Arena.Follows",
+       "role": "definition",
+       "statement": "the interpolation predicate of 1.1(c) at (v, τ)"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Arena.Light",
+       "role": "definition",
+       "statement": "the weighted fraction of varying embeddings over hot primes is at most P^A"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_arena_over_rat",
+       "kind": "non-example",
+       "statement": "an arena over K forces ℚ(i) ⊆ K and ℚ(E[D]) ⊆ K; no arena over ℚ"
+      },
+      {
+       "name": "two_power_torsion_never_avoids",
+       "kind": "degenerate",
+       "statement": "if 2^k z = 0 then δ_e(2^k z) = 0 ≠ 1; a variant with k = 0 only accepts a point of order 2"
+      },
+      {
+       "name": "theta_one",
+       "kind": "non-example",
+       "statement": "θ = 1 satisfies the arena's conditions on θ; opening is asked by readiness"
+      },
+      {
+       "name": "light_without_hot_primes",
+       "kind": "degenerate",
+       "statement": "if K is unramified outside exc every family is light"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "EllipticCurveTorsorPointsPartV.Switch",
+     "statement": "A switch with markers M over an arena: integers β_i(m) with |β_i(m)| ≤ r; points z_i(σ) ∈ E(K) with height ≤ allowance(i); a finite-order b ∈ E(K) with b and every b + level(i)·z_i(σ) avoiding the pole places; (z_i) light; at every hot q, v, τ, i: z_i constant on the σ with στ⁻¹ inertial at v, or z_i follows at (v, τ). Hits t : Ind → Γ at (v, σ): some pad e at p with e|_K = v∘σ has δ_e(z_i(σ) − ι(t_i)) < 1 for all i. Can shift with tags a : M → Y and targets sh : M → Γ: hits some t and some χ : Y → Γ has sh(m) = action(σ)(−Σ_i β_i(m) t_i) + χ(a(m)).",
+     "hypotheses": [
+      "an arena over K with prime p",
+      "M a type, Y a set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Jets/Arena.lean: Switch, Switch.Hit, Switch.CanShift"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.2",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveEnvironments §4.11",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Switch.Hit",
+       "role": "definition",
+       "statement": "reduction agreement of all z_i(σ) with ι(t_i) at one pad over v∘σ"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Switch.CanShift",
+       "role": "definition",
+       "statement": "hitting with a tag-dependent correction χ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_marker",
+       "kind": "non-example",
+       "statement": "for one marker, shifting equals hitting (χ constant); an additive χ would fail"
+      },
+      {
+       "name": "equal_tags",
+       "kind": "characterisation",
+       "statement": "equal tags force equal corrected shifts"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "EllipticCurveTorsorPointsPartV.SeedOutput",
+     "statement": "(a) cited: VPlace(K, p) of LocalDifferentsThroughEmbeddingsPartIII §2.9(a) for the arena's K and p. (b) A switch realises ev ⊆ FinEmb(K, p) with targets sh and tags a if [K:ℚ] ≤ #ev·2X^40 and for every v ∈ ev a set A of branches with #A ≥ (1 − 1/X)#Gal(K/ℚ) has: the switch can shift at (v, σ) with tags a(mk(v∘σ)) and targets sh(v); realisation passes to finer tags a′ with a(c)(m) = f_c(a′(c)(m)). (c) Offsets o : VPlace(K, p) → Γ^d; target v ↦ (m ↦ horiz(o(mk v), x(m)) + [ℓ]b(m)γ); prepared: for every edge ε, γ, type M and x, y, b some switch realises, for each ℓ, some ev with that target and the tags tag(o(c), ε, x(m), y(m), b(m)). (d) SeedOutput(E, u): some Galois number field K ∈ Amb, arena over K and prepared offsets.",
+     "hypotheses": [
+      "E a metrized theta model",
+      "u a parameter"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Switches.lean: Switch.Realizes, Switch.Realizes.mono, Arena.Offsets, Arena.target, Arena.Prepared, SeedOutput; ShaFiniteness/Op/VPlace.lean (located)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §2.9",
+      "roadmap:AbelianTorsorPointsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPackets Conventions"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Switch.Realizes",
+       "role": "definition",
+       "statement": "mass and branch condition of 1.3(b)"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Switch.Realizes.mono",
+       "role": "theorem",
+       "statement": "realisation passes to finer tags"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Arena.Prepared",
+       "role": "definition",
+       "statement": "prepared offsets of 1.3(c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_ev",
+       "kind": "degenerate",
+       "statement": "the empty set never realises: [K:ℚ] ≥ 1"
+      },
+      {
+       "name": "finest_tags",
+       "kind": "characterisation",
+       "statement": "tags a′(c)(m) = m are finer than every a; realisation passes from a to a′ and not back"
+      },
+      {
+       "name": "vplace_qi",
+       "kind": "computation",
+       "statement": "VPlace of ℚ(i): two places of weight 1/2 at 5, one of weight 1 at 2 and at 3"
+      },
+      {
+       "name": "no_markers",
+       "kind": "degenerate",
+       "statement": "for M empty shifting is hitting"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The starter field, requests, timing and encodings",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.exists_suitable",
+     "statement": "starter(E) = ℚ(E[15]) ⊔ ℚ(i); S is suitable if 5 ∈ S and every q ∉ S is good with Unram(starter(E), q); some finite S is suitable.",
+     "hypotheses": [
+      "E a metrized theta model"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Starter.lean: starter, starter_grid, starter_I, Suitable, exists_suitable"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveTorsorPoints §3.9",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:EllipticCurveEnvironments §4.11"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.starter",
+       "role": "definition",
+       "statement": "ℚ(E[15]) ⊔ ℚ(i), a number field with E[15] ⊆ E(starter(E))"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Suitable",
+       "role": "definition",
+       "statement": "5 ∈ S, good and Unram(starter(E), ·) outside S"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cm_curve",
+       "kind": "computation",
+       "statement": "for y² = x³ − x, {2, 3, 5} is suitable and every suitable set contains 2, 3, 5"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.scale_bounds",
+     "statement": "Cited (AbelianTorsorPointsPartVI §3.7, for the d and Γ of u): jobs (ε, γ), requests {0..d−1} ⊔ jobs, scale(i) = 2^i, scale(ε, γ) = Σ ε_i 2^i; scale ≠ 0 and |scale| < 2^d.",
+     "hypotheses": [
+      "u a parameter"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Cube.lean: Job, Requests, scale, scale_bounds (located)"
+     },
+     "prerequisites": [
+      "roadmap:AbelianTorsorPointsPartVI §3.7",
+      "roadmap:EllipticCurveTorsorPoints §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sharp_bound",
+       "kind": "computation",
+       "statement": "the all-ones edge has scale 2^d − 1; for d = 3 the 26 edges have scales ±1..±7"
+      },
+      {
+       "name": "zero_edge",
+       "kind": "non-example",
+       "statement": "the zero map has scale 0, excluded since 0·T has period 1"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "EllipticCurveTorsorPointsPartV.Timing",
+     "statement": "timing(S, u, p, m): p ∉ S, P ≤ log p ≤ 2P, p ≤ m, P^101 ≤ log m ≤ P^103.",
+     "hypotheses": [
+      "S a finite set of primes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Timing.lean: Timing"
+     },
+     "prerequisites": [
+      "target:2.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6.b",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.Timing.input",
+     "statement": "If timing(S, u, p, m), T is a twist of period m killed by m and ρ is a request, then Input(E, S, u, p, m, scale(ρ)·T).",
+     "hypotheses": [
+      "timing(S, u, p, m)",
+      "period(T) = m",
+      "T killed by m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Timing.lean: Timing.input"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.5",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:EllipticCurveTorsorPoints §4.14",
+      "roadmap:EllipticCurveTorsorPoints §3.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponent",
+       "kind": "computation",
+       "statement": "log(2^d P^(10B)) = X^10000 log 2 + 2·10^11 log X ≤ X^10100 = P^101"
+      }
+     ]
+    },
+    {
+     "id": "2.6.c",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.timing",
+     "statement": "For finite S and Q holding for all large u: for all large m there are u with Q(u) and a prime p with timing(S, u, p, m).",
+     "hypotheses": [
+      "S a finite set of primes",
+      "Q holds for all large u"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Timing.lean: timing (private dyadic, pick_prime)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "mathlib:Nat.exists_prime_lt_and_le_two_mul_eventually",
+      "mathlib:Nat.floor",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "t_at_least_102",
+       "kind": "computation",
+       "statement": "10200(t+1) ≤ 10300t holds at t = 102 and fails at t = 101"
+      },
+      {
+       "name": "bertrand_range",
+       "kind": "computation",
+       "statement": "⌈e^7⌉ = 1097 ≥ 512"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.encoding",
+     "statement": "(a) For d, W, r and finite abelian Γ: rows (i, c, t) with |c| ≤ W; a family encodes if every (x, y) ∈ Box × Γ is Σ β_k(c_k·o(i_k)), Σ β_k t_k with |β_k| ≤ r for all o; an encoding for u (cap rows) exists. (b) Keys: for a job j = (ε, γ) and markers x, y, b there are β_i(m), |β_i(m)| ≤ r, with horiz(o, x(m)) + [ℓ]b(m)γ = Σ_i β_i(m) hor_j(o, ℓ)(i) and tag(o, ε, x(m), y(m), b(m)) = Σ_i β_i(m) ver_j(o)(i).",
+     "hypotheses": [
+      "u a parameter"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Encoding.lean: Row, Encodes, Encoding, encoding; ShaFiniteness/Spec/Keys.lean: Job.shift, Encoding.hor, Encoding.ver, Encoding.keys"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.5",
+      "roadmap:AbelianTorsorPointsPartV §1.1",
+      "roadmap:EllipticCurveTorsorPoints §1.1"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Encodes",
+       "role": "definition",
+       "statement": "the encoding property of a finite family of rows, for any d, W, r and finite abelian Γ"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Encoding.keys",
+       "role": "theorem",
+       "statement": "every horizontal target and tag is an integral combination of hor_j and ver_j with coefficients ≤ r"
+      }
+     ],
+     "tests": [
+      {
+       "name": "row_count",
+       "kind": "computation",
+       "statement": "d·n + 200Bt ≤ X^10001·6000100 + 4·10^10·X ≤ X^200000 = cap"
+      },
+      {
+       "name": "zero_markers",
+       "kind": "degenerate",
+       "statement": "x = 0, y = 0: β = 0 except β_∗ = b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "One Galois field for all requests",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.trinomial_laws",
+     "statement": "Cited (LocalDifferentsThroughEmbeddingsPartIII §3.10(a)–(e)): roots of x^n = w x + 1 are carried by ring maps, exist in alg, are bounded by exp(1) in ℂ and are units, unique within distance < 1, in ℂ_p; the simultaneous uniformiser of a Galois number field at a finite set of primes.",
+     "hypotheses": [
+      "as stated there"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Trinomial.lean, ShaFiniteness/Spec/Uniform.lean (located)"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §3.10"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.calm_theta",
+     "statement": "Cited (LocalDifferentsThroughEmbeddingsPartIII §3.11(a)–(b)): calm extensions keep rad, opening and Unram and lower diffLog; for every Galois K₀ and finite T a Galois K₁ ⊇ K₀ calm over K₀ on T with θ ∈ K₁ opening K₁ on T, |e(θ)| = 1 at all pads, |g(θ)| ≤ exp(1).",
+     "hypotheses": [
+      "K₀ Galois over ℚ",
+      "T finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Theta.lean: Calm, Opens, Calm.rad_eq, Calm.opens, Calm.unram, Calm.cost, theta (located)"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §3.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.batch_bound",
+     "statement": "Cited (LocalDifferentsThroughEmbeddingsPartIII §3.12): batch(starter(E), (F_i)) = hull of the compositum is Galois and contains all; diffLog(batch, q) ≤ 2c when c bounds the local differents at q; unramified at q when all are.",
+     "hypotheses": [
+      "(F_i) a finite family of number fields in Amb"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Closure.lean: batch, base_le, batch_le, batch_bound, batch_unram (located)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §3.12",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.fresh",
+     "statement": "For finite S ⊆ T there is a prime l ∉ T, l > 2, with diffLog(ℚ(E[l^k]), q) ≤ fee(S, q) = log q + log((b_S(b_S + 2))²) for every k and q ∈ S, b_S = Π_(q∈S) q.",
+     "hypotheses": [
+      "S ⊆ T finite sets of primes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Fresh.lean: fee, fresh; ShaFiniteness/Twist/GridBounds.lean: diffLog_gridField_pow"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveTorsorPoints §3.9",
+      "roadmap:EllipticCurveTorsorPoints §3.11",
+      "mathlib:Nat.forall_exists_prime_gt_and_modEq",
+      "mathlib:Matrix.card_GL_field",
+      "mathlib:ZMod"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.fee",
+       "role": "definition",
+       "statement": "fee(S, q) = log q + log(a_S²)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "S_2_3",
+       "kind": "computation",
+       "statement": "S = {2,3}: a = 48, l = 2311, v(v+2) = 5340720 = 48·111265, #GL₂(ℤ/2311) = 28510953055200 divides (v(v+2))²·l with quotient 2312"
+      },
+      {
+       "name": "k_zero",
+       "kind": "degenerate",
+       "statement": "k = 0: ℚ(E[1]) = ℚ has diffLog 0"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.avoid_pair",
+     "statement": "near(e) = {ρ_e < 1} is a subgroup, red_e the quotient map. (a) red_e x = red_e y iff ρ_e(x − y) < 1. (b) p ∤ n, x ∈ E[n] ⇒ ord(red_e x) = ord x. (c) finite algebraic Z and finite S give n₀ bounding ord(red_e z) at pads over S. (d) l ≠ l′ primes > 2, ord x = l^(n₀), ord y = l′^(n₀), ord(red_e z) ≤ n₀ ⇒ ρ_e(2^k(x + y + z)) = 1 for every k.",
+     "hypotheses": [
+      "e a pad at a prime p (q in (d))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Reduction.lean: near, red, red_eq_zero, red_eq, red_order, red_bound, red_all; ShaFiniteness/Spec/Avoid.lean: grid_of_order, avoid_pair"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.2",
+      "roadmap:EllipticCurveTorsorPoints §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "mathlib:AddSubgroup",
+      "mathlib:QuotientAddGroup.mk'",
+      "mathlib:addOrderOf"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.near",
+       "role": "definition",
+       "statement": "the subgroup {P : ρ_e(P) < 1} of T²"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.red",
+       "role": "definition",
+       "statement": "the quotient map T² → T²/near(e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "p_divides_n",
+       "kind": "non-example",
+       "statement": "y² = x³ + x at 3: a point of order 3 with |x|_3 = 3^(1/4) lies in near(e), so (b) needs p ∤ n"
+      },
+      {
+       "name": "l_prime_two",
+       "kind": "non-example",
+       "statement": "with l′ = 2, q = l = 3, x of order 3 in near(e), y of order 2, z = 0: ρ_e(2(x + y)) < 1"
+      },
+      {
+       "name": "n0_zero",
+       "kind": "degenerate",
+       "statement": "n₀ = 0 forces red_e(z) of infinite order and the conclusion holds"
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.pole",
+     "statement": "L Galois, S, T finite with every q ∉ S good, Z finite algebraic ⇒ K ⊇ L Galois and b ∈ E(K) of finite order: K calm over L on T ∖ S; diffLog(K, q) ≤ diffLog(L, q) + 2 fee(S, q) on S; δ_e(2^k(b + z)) = 1 for z ∈ Z, q ∉ S with q ∈ T or K ramified at q, every pad e at q and every k.",
+     "hypotheses": [
+      "L ∈ Amb a number field Galois over ℚ",
+      "S, T finite sets of primes",
+      "every prime outside S good",
+      "Z finite, algebraic"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Pole.lean: calm_sup, normal_sup, pole"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "target:3.11",
+      "target:3.12",
+      "roadmap:EllipticCurveTorsorPoints §3.9",
+      "roadmap:EllipticCurveTorsorPoints §3.10",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:EllipticCurveEnvironments §1.1",
+      "mathlib:IsGalois"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_fresh_primes",
+       "kind": "non-example",
+       "statement": "one fresh prime does not suffice at the pads over l (3.12 first Check)"
+      },
+      {
+       "name": "empty_data",
+       "kind": "degenerate",
+       "statement": "Z, T empty: avoidance still at primes outside S ramified in K"
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.action_eq",
+     "statement": "(a) cited LocalDifferentsThroughEmbeddingsPartIII §2.9(c): lifts from inertia. (b) action(σ) = ι⁻¹∘(above(σ)·)∘ι; ι(action(σ)t) = above(σ)·ι(t); for good q and στ⁻¹ inertial at v ∈ FinEmb(K, q), action(σ) = action(τ).",
+     "hypotheses": [
+      "K Galois over ℚ with E[D] ⊆ E(K)",
+      "ι : Γ ≅ E[D]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Action.lean: gridAuto, action, action_def, action_eq; ShaFiniteness/Spec/Lifts.lean (located)"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §2.9",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:EllipticCurveTorsorPoints §2.2",
+      "roadmap:EllipticCurveTorsorPoints §3.9",
+      "roadmap:EllipticCurveTorsorPoints §3.10",
+      "roadmap:EllipticCurveEnvironments §4.11"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.action",
+       "role": "definition",
+       "statement": "the transported Galois action on Γ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "homomorphism",
+       "kind": "characterisation",
+       "statement": "action(στ) = action(σ)∘action(τ), action(1) = id"
+      },
+      {
+       "name": "lift_independence",
+       "kind": "characterisation",
+       "statement": "another family of lifts gives the same action"
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "definition",
+     "name": "EllipticCurveTorsorPointsPartV.Wide",
+     "statement": "(a) source fields: E[D] ⊆ E(F), Unram(F, p), log[F:ℚ] ≤ P^110, R_F ≤ P^900, localDiff(F, e) ≤ L√L over S. (b) centered arenas (ι = mark, mark(action(σ)t) = above(σ)·mark(t)); ready fields (F ⊆ K, R_F ≤ P^900, at hot q where F ramifies θ opens K and diffLog(K, q) ≤ 2(log q + P^110)); poles. (c) Wide(E, S, u).",
+     "hypotheses": [
+      "E, S, u"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Stage.lean: Source, mark, Centered, Ready, Pole, Wide"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:EllipticCurveEnvironments §1.1"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.mark",
+       "role": "definition",
+       "statement": "Γ → E[D], (i, j) ↦ [(i/D, j/D)]"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Centered",
+       "role": "definition",
+       "statement": "ι = mark and the action is transported Galois action"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Ready",
+       "role": "definition",
+       "statement": "readiness of a field in an arena"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Wide",
+       "role": "definition",
+       "statement": "the stage"
+      }
+     ],
+     "tests": [
+      {
+       "name": "centered_trivial_action",
+       "kind": "non-example",
+       "statement": "the trivial action is centered only if ℚ(E[D]) = ℚ"
+      },
+      {
+       "name": "nonempty_family",
+       "kind": "degenerate",
+       "statement": "without a source field nothing puts E[D] into E(K)"
+      }
+     ]
+    },
+    {
+     "id": "3.15.d",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.wide",
+     "statement": "If S is suitable for E, Wide(E, S, u) holds for all large u.",
+     "hypotheses": [
+      "S suitable for E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Stage.lean: wide (private starter_exc, room)"
+     },
+     "prerequisites": [
+      "target:3.15",
+      "target:2.4",
+      "target:3.9",
+      "target:3.10",
+      "target:3.13",
+      "target:3.14",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §3.9",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3",
+      "roadmap:EllipticCurveEnvironments §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "room",
+       "kind": "computation",
+       "statement": "2·L^(7/4) + L ≤ L² at L = 256: 33024 ≤ 65536"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Terms, tables, the catalog and events",
+   "targets": [
+    {
+     "id": "4.16",
+     "kind": "definition",
+     "name": "EllipticCurveTorsorPointsPartV.Term",
+     "statement": "A term (T, hor, ver); arg(g) = ver − g⁻¹∗hor; z(σ) = arg(above σ); lies over F if hor ∈ T(F); proper for (u, Z, K, i) if ver ∈ T(K), height(arg g) ≤ allowance(i), level(i)·arg(g) ∈ Z for all g.",
+     "hypotheses": [
+      "E a metrized theta model"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Term.lean: Term, Term.arg, Term.z, Term.Proper, Term.Over"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Term.arg",
+       "role": "definition",
+       "statement": "ver − g⁻¹∗hor"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Term.Over",
+       "role": "definition",
+       "statement": "hor ∈ T(F)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant_term",
+       "kind": "computation",
+       "statement": "trivial twist, hor = ver = P ∈ E(K): arg(g) = 0 for g fixing K, z(σ) = P − σ⁻¹(P)"
+      }
+     ]
+    },
+    {
+     "id": "4.16.a",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.Term.Over.movement",
+     "statement": "Over K: z(σ) = arg(g) for g covering σ, z(σ) ∈ E(K) when proper. Over F ⊆ K, στ⁻¹ inertial at e|_K and z(σ) ≠ z(τ): some g ∈ inertia e does not fix F.",
+     "hypotheses": [
+      "K Galois over ℚ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Term.lean: Over.mem, Over.lift, Over.movement"
+     },
+     "prerequisites": [
+      "target:4.16",
+      "target:3.14",
+      "roadmap:EllipticCurveTorsorPoints §3.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.16.b",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.Term.Over.pay",
+     "statement": "Over F ready in the arena, q hot, varying term at e: diffLog(K, q) ≤ P^111·localDiff(F, e).",
+     "hypotheses": [
+      "F ready",
+      "q hot"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Light.lean: Term.Over.pay"
+     },
+     "prerequisites": [
+      "target:4.16.a",
+      "target:3.15",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "payment_inequality",
+       "kind": "computation",
+       "statement": "2(log q + P^110) ≤ P^111 (log q)/2 for P ≥ 8/log 2; fails with P^110 on the right"
+      }
+     ]
+    },
+    {
+     "id": "4.16.c",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.light",
+     "statement": "Terms over at most d + 1 ready fields give a light family.",
+     "hypotheses": [
+      "each term over one of at most d + 1 ready fields"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Light.lean: sum_diffLog_le, light"
+     },
+     "prerequisites": [
+      "target:4.16.b",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "light_exponent",
+       "kind": "computation",
+       "statement": "P^111·(d + 1)·P^900 ≤ 2P^1111 ≤ P^2000"
+      }
+     ]
+    },
+    {
+     "id": "4.16.d",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.Term.Over.follows",
+     "statement": "Over K with θ opening K at q: z follows at every (v, τ). Over a ready F at a hot q: constant on inertia classes or follows.",
+     "hypotheses": [
+      "K Galois"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Follow.lean: Term.Over.follows_open, Term.Over.follows"
+     },
+     "prerequisites": [
+      "target:4.16.a",
+      "target:3.9",
+      "target:3.14",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §2.9",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §3.11",
+      "roadmap:EllipticCurveTorsorPoints §3.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.Table.shift",
+     "statement": "(a) a pole, at most d + 1 ready fields, proper terms over them and |β| ≤ r give a switch with table (t, β). (b) stamps red_e(P − ctr_T(e)) = red_e(mark x) transport to e∘above(σ) with offset action(σ)⁻¹x in a centered arena. (c) table, centered arena, stamps of verticals at e∘above(σ) and horizontals at e, tag = Σβμ, sh = Σβν ⇒ can shift at (e|_K, σ).",
+     "hypotheses": [
+      "arena centered in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Table.lean: Table, Pole.table, Stamp, Stamp.transfer, vertical_res, Table.shift"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.12",
+      "target:3.15",
+      "target:4.16.c",
+      "target:4.16.d",
+      "roadmap:EllipticCurveTorsorPoints §2.3",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §2.9"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartV.Stamp",
+       "role": "definition",
+       "statement": "red_e(P − ctr_T(e)) = red_e(mark x)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "stamp_unique_offset",
+       "kind": "characterisation",
+       "statement": "at a good prime a stamp has one offset (3.12(b), p ∤ D)"
+      },
+      {
+       "name": "trivial_branch",
+       "kind": "degenerate",
+       "statement": "σ = 1 moves a stamp to a pad with the same restriction"
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "definition",
+     "name": "EllipticCurveTorsorPointsPartV.Catalog",
+     "statement": "targetHeight; catalogs (twist killed by its period, fields F_i, points P_i ∈ (scale(i)T)(F_i) of bounded height, an encoding); rated at p (Often rates of stamps); Supplied(E, S, u). (c) the terms of a job and the finite algebraic set Z_C.",
+     "hypotheses": [
+      "E, u"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Catalog.lean: targetHeight, Catalog, Rates, Catalog.Rated, Supplied; ShaFiniteness/Spec/Terms.lean: terms, allArgs, finite_allArgs"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:3.15",
+      "target:4.16",
+      "target:4.17",
+      "roadmap:EllipticCurveTorsorPoints §3.7",
+      "roadmap:EllipticCurveTorsorPoints §4.14",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §2.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.18.b",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.supplied",
+     "statement": "Approx and S suitable ⇒ Supplied(E, S, u) for all large u; Approx holds by EllipticCurveTorsorPointsPartIV §5.21.",
+     "hypotheses": [
+      "Approx (EllipticCurveTorsorPoints §3.13(d))",
+      "S suitable for E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Catalog.lean: supplied"
+     },
+     "prerequisites": [
+      "target:4.18",
+      "target:2.6.b",
+      "target:3.12",
+      "target:2.7",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:EllipticCurveTorsorPointsPartIV §5.21"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.18.d",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.Catalog.proper",
+     "statement": "F_i ⊆ K and E[D] ⊆ E(K) ⇒ every term of every job is proper for (u, Z_C, K, k).",
+     "hypotheses": [
+      "every F_i ⊆ K",
+      "E[D] ⊆ E(K)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Heights.lean: Catalog.proper"
+     },
+     "prerequisites": [
+      "target:4.18",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveTorsorPoints §3.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ordinary_heights",
+       "kind": "computation",
+       "statement": "X-exponent of W²P²/D² is −39987999600 ≤ −2·10^10; 4/D ≤ X^(−50B)"
+      },
+      {
+       "name": "coarse_heights",
+       "kind": "computation",
+       "statement": "d²/D = X^(20000 − 2·10^10) ≤ 1; 2(1 + X^20√X) ≤ X^22"
+      }
+     ]
+    },
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.event",
+     "statement": "(a)–(b) cited LocalDifferentsThroughEmbeddingsPartIII §§2.8(c), 2.9(d). (c) f with Often(K, 1 − P^(−100)), g with Often(K, X^(−40)) and shifting on f(e) ∧ g(e) ∧ f(e∘above σ) ⇒ realisation. (d) stamps scale and shift; success and flash give stamps of all verticals and horizontals. (e) a rated catalog gives offsets with success Often(K, 1 − P^(−100)) and flashes Often(K, X^(−40)).",
+     "hypotheses": [
+      "K Galois over ℚ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Events.lean: event (both, every, branches located); ShaFiniteness/Spec/Stamps.lean: Stamp.scale, Stamp.offset, Catalog.Success, Catalog.Flash, Success.ver, Success.hor, Rated.flash, Rated.success"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.7",
+      "target:3.12",
+      "target:4.17",
+      "target:4.18",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §2.8",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §2.9",
+      "roadmap:EllipticCurveTorsorPoints §2.3",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPoints §4.14",
+      "roadmap:EllipticCurveTorsorPointsPartIII §3.11",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "frequencies",
+       "kind": "computation",
+       "statement": "X^(−40) − X^(−10000) ≥ X^(−40)/2; 1 − P^(−100) ≥ 1 − 1/X"
+      },
+      {
+       "name": "scale_zero",
+       "kind": "degenerate",
+       "statement": "n = 0 gives the empty stamp 0 of (0·T, 0)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The reduction to seeds",
+   "targets": [
+    {
+     "id": "5.20.a",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.realize",
+     "statement": "Centered arena, catalog rated at its prime, pole for Z_C, all F_i ready ⇒ SeedOutput(E, u).",
+     "hypotheses": [
+      "arena centered",
+      "catalog rated at the arena's prime",
+      "pole for Z_C",
+      "every F_i ready"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Main.lean: realize (private)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.7",
+      "target:4.17",
+      "target:4.18",
+      "target:4.18.d",
+      "target:4.19"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.20.b",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.reduceToSeed",
+     "statement": "(H1) Approx and (H2) for every metrized theta model E SeedOutput(E, u) fails for all large u ⇒ (LE): Ш_loc(W/ℚ) finite for every Weierstrass curve W over ℚ with nonzero discriminant.",
+     "hypotheses": [
+      "(H1) Approx",
+      "(H2) ∀ E, eventually ¬SeedOutput(E, u)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Main.lean: reduceToSeed"
+     },
+     "prerequisites": [
+      "target:5.20.c",
+      "roadmap:EllipticCurveTorsorPoints §4.17",
+      "roadmap:EllipticCurveTorsorPoints §4.15",
+      "roadmap:EllipticCurveTorsorPoints §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "b_from_c",
+       "kind": "characterisation",
+       "statement": "every W has a frame on some E (EllipticCurveTorsorPoints §4.15(b)); (b) is the conjunction of (c)"
+      }
+     ]
+    },
+    {
+     "id": "5.20.c",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.reduceToSeed_curve",
+     "statement": "For one E: eventually ¬SeedOutput(E, u) ⇒ ∃ N, ∀ m ≥ N, no twist of E of period m is killed by m; hence finitely many classes of twists and Ш_loc(W/ℚ) finite for every W framed on E.",
+     "hypotheses": [
+      "eventually ¬SeedOutput(E, u) for this E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Spec/Main.lean: reduceToSeed (its route is per curve)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.6.c",
+      "target:3.15.d",
+      "target:4.18.b",
+      "target:5.20.a",
+      "roadmap:EllipticCurveTorsorPoints §4.14",
+      "roadmap:EllipticCurveTorsorPoints §4.16",
+      "roadmap:EllipticCurveTorsorPoints §4.17",
+      "roadmap:EllipticCurveTorsorPointsPartIV §5.21"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "divisibility",
+       "kind": "computation",
+       "statement": "periods < N divide N!; for N = 4 a class of period 3 has 24·x = 0"
+      }
+     ]
+    },
+    {
+     "id": "5.20.d",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartV.finite_sha_of_seed",
+     "statement": "(H2) ⇒ (LE) and Tau Ceti's WeierstrassCurve.sha of every Weierstrass curve over ℚ with nonzero discriminant is finite.",
+     "hypotheses": [
+      "(H2)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Statement.lean: MainStatement (located); ShaFiniteness.lean: main (located)"
+     },
+     "prerequisites": [
+      "target:5.20.b",
+      "roadmap:EllipticCurveTorsorPointsPartIV §5.21",
+      "roadmap:EllipticCurveTorsorPoints §4.16",
+      "tauceti:WeierstrassCurve.sha"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EllipticCurveTorsorPoints",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§3.6",
+    "§3.7",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.13",
+    "§4.14",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "parameters, points over subfields, transport of ρ, heights, twists, orbits, division fields with inertia and ramification, Input/Fine/Approx, classes and periods, frames, Ш_loc, (LE) and Tau Ceti's Ш (4.16(g)), bounded periods and the reduction to unbounded periods"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartIII",
+   "sections": [
+    "§3.11"
+   ],
+   "what": "transport of ρ between pads with one absolute value (3.11(e))"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartIV",
+   "sections": [
+    "§5.21"
+   ],
+   "what": "the approximation property holds"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddings",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3",
+    "§2.4",
+    "§3.8"
+   ],
+   "what": "fields inside ℂ, restrictions, hull, pads and transport, local differents, ur, inertia, inertial elements, cofiniteness of Unram, R_K as a sum of diffLog, the class of place data (3.8(g))"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddingsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "laws of local differents and consequences, inertia orbits ((b), (f), (i)), the laws hold"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddingsPartIII",
+   "sections": [
+    "§2.8",
+    "§2.9",
+    "§3.10",
+    "§3.11",
+    "§3.12"
+   ],
+   "what": "Often, places above p, covering and above, lifts from inertia, branches, unit trinomial, simultaneous uniformiser, calm extensions and opening units with integral interpolation, the batch"
+  },
+  {
+   "roadmap": "AbelianTorsorPointsPartV",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "base parameter, horiz, edges, tags"
+  },
+  {
+   "roadmap": "AbelianTorsorPointsPartVI",
+   "sections": [
+    "§3.7"
+   ],
+   "what": "jobs, requests, scale bounds"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironments",
+   "sections": [
+    "§1.1",
+    "§4.11"
+   ],
+   "what": "grids, good primes, metrized theta models, δ"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironmentsPartII",
+   "sections": [
+    "§2.7",
+    "§4.14"
+   ],
+   "what": "the disc function ρ and δ = ρ at good primes"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironmentsPartIII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "ρ = 1 on torsion of order prime to p (1.1(e))"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "Conventions"
+   ],
+   "what": "R_K, Arch K, finite places"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "Conventions",
+    "§3.6"
+   ],
+   "what": "Unram, diffLog"
+  }
+ ],
+ "consumers": [],
+ "gaps": []
+}
