@@ -3,7 +3,7 @@ pseudometric on `X` with values in a linearly ordered field `K` whose points `p 
 (`0 ≤ t ≤ 1`) satisfy the CAT(0) inequality at every `z`, let `L` be convex along these points and
 `wᵢ ≥ 0`. If `b` minimizes `G_x(y) = L(y) + ½ ∑ wᵢ d(y, xᵢ)²`, then
 `G_x(b) + (∑ wᵢ)/2 · d(y, b)² ≤ G_x(y)` for every `y`. -/
-theorem TauCetiRoadmap.CATZeroSpaces.penalisedBarycentre_gap {K X ι : Type*} [Field K]
+theorem TauCetiRoadmap.CATZeroSpaces.penalizedBarycenter_gap {K X ι : Type*} [Field K]
     [LinearOrder K] [IsStrictOrderedRing K] [Fintype ι] (d : X → X → K)
     (d_nonneg : ∀ x y, 0 ≤ d x y) (d_self : ∀ x, d x x = 0) (d_comm : ∀ x y, d x y = d y x)
     (d_triangle : ∀ x y z, d x z ≤ d x y + d y z) (p : K → X → X → X)
@@ -17,9 +17,9 @@ theorem TauCetiRoadmap.CATZeroSpaces.penalisedBarycentre_gap {K X ι : Type*} [F
       L y + (∑ i, w i * d y (x i) ^ 2) / 2 := sorry
 
 /-- 3.5 Penalised barycentres with values in an ordered field, the Lipschitz bound: in the setting
-of `penalisedBarycentre_gap`, if `b` minimizes `G_x` and `b'` minimizes `G_x'`, for the same `L`
+of `penalizedBarycenter_gap`, if `b` minimizes `G_x` and `b'` minimizes `G_x'`, for the same `L`
 and weights, then `(∑ wᵢ) d(b, b') ≤ ∑ wᵢ d(xᵢ, x'ᵢ)`. -/
-theorem TauCetiRoadmap.CATZeroSpaces.penalisedBarycentre_dist_le {K X ι : Type*} [Field K]
+theorem TauCetiRoadmap.CATZeroSpaces.penalizedBarycenter_dist_le {K X ι : Type*} [Field K]
     [LinearOrder K] [IsStrictOrderedRing K] [Fintype ι] (d : X → X → K)
     (d_nonneg : ∀ x y, 0 ≤ d x y) (d_self : ∀ x, d x x = 0) (d_comm : ∀ x y, d x y = d y x)
     (d_triangle : ∀ x y z, d x z ≤ d x y + d y z) (p : K → X → X → X)

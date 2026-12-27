@@ -23,13 +23,12 @@ square-root map, finitely many inputs and weights `wᵢ ≥ 0` of total `1`):
   (`PairLawCone.IsBest.le_of_forall_le`);
 * *stable updates* (README 0.22(a)): a choice of best points is a stable update
   (`PairLawCone.isStableUpdate_of_isBest`), and a stable update moves shifts to the weighted mean
-  shift (`PairLawCone.IsStableUpdate.shift_eq`), does not increase the hinge functional `owe`
-  beyond its weighted mean (`PairLawCone.IsStableUpdate.owe_le`) and does not increase norms
-  beyond their weighted mean (`PairLawCone.IsStableUpdate.norm_le`).
+  shift (`PairLawCone.IsStableUpdate.shift_eq`) and does not increase the hinge functional `owe`
+  beyond its weighted mean (`PairLawCone.IsStableUpdate.owe_le`).
 
 The structures `JointLaw` and `PairLawCone` restate the definitions of
 HyperfiniteLengthCategoriesPartVI §0.17, which owns them; the derived operations (`zero`, `tr`,
-`shift`, `seg`, `dist`, `norm`, `owe`) are those defined there. This file imports no roadmap's
+`shift`, `seg`, `dist`, `owe`) are those defined there. This file imports no roadmap's
 file, and neither pinned library has pair-law cones.
 
 Not statable at the pins:
@@ -177,9 +176,6 @@ def shift (C : PairLawCone K P) (X : P) (a : K) : P := X + C.const a
 def dist (C : PairLawCone K P) (X Y : P) : K :=
   C.sqrt (C.pair X X + C.pair Y Y - 2 * C.pair X Y)
 
-/-- The norm `norm X = d(X, 0)`. -/
-def norm (C : PairLawCone K P) (X : P) : K := C.dist X C.zero
-
 /-- The hinge functional `owe(X, Y, a) = tr(shift(X, a) ⊔ Y) − tr Y`. -/
 def owe (C : PairLawCone K P) (X Y : P) (a : K) : K := C.tr (C.shift X a ⊔ Y) - C.tr Y
 
@@ -277,11 +273,6 @@ theorem IsStableUpdate.owe_le {C : PairLawCone K P} {ι : Type*} [Fintype ι] {w
     (hw : IsWeights w) {U : (ι → P) → P} (hU : C.IsStableUpdate w U) (X Y : ι → P)
     (a : ι → K) :
     C.owe (U X) (U Y) (∑ i, w i * a i) ≤ ∑ i, w i * C.owe (X i) (Y i) (a i) := sorry
-
-/-- README 0.22(a): `norm U(X) ≤ ∑ᵢ wᵢ norm Xᵢ` for a stable update `U`. -/
-theorem IsStableUpdate.norm_le {C : PairLawCone K P} {ι : Type*} [Fintype ι] {w : ι → K}
-    (hw : IsWeights w) {U : (ι → P) → P} (hU : C.IsStableUpdate w U) (X : ι → P) :
-    C.norm (U X) ≤ ∑ i, w i * C.norm (X i) := sorry
 
 end PairLawCone
 

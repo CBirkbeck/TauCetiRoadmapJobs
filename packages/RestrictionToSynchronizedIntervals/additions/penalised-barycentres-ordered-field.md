@@ -8,10 +8,11 @@ Throughout, `K` is a linearly ordered field, `d` is a pseudometric on a set `X` 
 `wᵢ ≥ 0` be weights on a finite index type with `W = ∑ wᵢ`, and for a family `x = (xᵢ)` of points
 put `G_x(y) = L(y) + ½ ∑ wᵢ d(y, xᵢ)²`.
 
-- Prove `penalisedBarycentre_gap`: if `b` minimizes `G_x`, then `G_x(b) + (W/2) d(y, b)² ≤ G_x(y)`
-  for every `y ∈ X`. So, if `W > 0`, two minimizers of `G_x` are at distance `0`.
-- Prove `penalisedBarycentre_dist_le`: if `b` minimizes `G_x` and `b'` minimizes `G_x'`, for the
-  same `L` and weights, then `W d(b, b') ≤ ∑ wᵢ d(xᵢ, x'ᵢ)`.
+Prove `penalizedBarycenter_gap`: if `b` minimizes `G_x`, then `G_x(b) + (W/2) d(y, b)² ≤ G_x(y)`
+for every `y ∈ X`. So, if `W > 0`, two minimizers of `G_x` are at distance `0`.
+
+Prove `penalizedBarycenter_dist_le`: if `b` minimizes `G_x` and `b'` minimizes `G_x'`, for the
+same `L` and weights, then `W d(b, b') ≤ ∑ wᵢ d(xᵢ, x'ᵢ)`.
 
 (Proved here.) At `K = ℝ`, with `p_t(x, y)` the points of geodesic segments and `L = 0`, the
 second statement is the Lipschitz bound of barycentres in 3.4, and the first is the variance
@@ -29,11 +30,22 @@ and, for `ε > 0`, `t = min(ε/(k + 1), 1/2)`, Mathlib's `le_of_forall_pos_le_ad
 minimizers `b, b'` with `W > 0` give `G_x(b) + (W/2) d(b', b)² ≤ G_x(b') ≤ G_x(b)`, so
 `d(b, b') = 0`. Second statement: add the first statement for `x` at `y = b'` and for `x'` at
 `y = b`; `L` cancels and
-`W d(b, b')² ≤ ½ ∑ wᵢ (d(b', xᵢ)² + d(b, x'ᵢ)² − d(b, xᵢ)² − d(b', x'ᵢ)²)`. Reshetnyak's
-inequality for `d` at `(b', b, xᵢ, x'ᵢ)`, which the hypothesis on the points gives through the
-triangle inequality alone (the section on metrics with values in an ordered field at the end of
-Layer 1, its clause (ii)), bounds each bracket by `2 d(b, b') d(xᵢ, x'ᵢ)`. Divide by `d(b, b')`
-when it is positive; when it is `0` the left side is `0` and the right side is `≥ 0`.
+`W d(b, b')² ≤ ½ ∑ wᵢ (d(b', xᵢ)² + d(b, x'ᵢ)² − d(b, xᵢ)² − d(b', x'ᵢ)²)`. Each bracket is at
+most `2 d(b, b') d(xᵢ, x'ᵢ)`, by Reshetnyak's inequality for `d` at
+`(a₁, a₂, a₃, a₄) = (b', b, xᵢ, x'ᵢ)`, which the hypothesis on the points and the triangle
+inequality give: for any four points `a₁, a₂, a₃, a₄ ∈ X`, with `dⱼₖ = d(aⱼ, aₖ)`, it reads
+`d₁₃² + d₂₄² ≤ d₁₄² + d₂₃² + 2 d₁₂ d₃₄`. If `d₁₂ = 0`, the triangle inequality gives `d₁₃ = d₂₃`
+and `d₁₄ = d₂₄`; if `d₃₄ = 0`, it gives `d₁₃ = d₁₄` and `d₂₃ = d₂₄`; in both cases the inequality is
+an equality. Otherwise put `η = d₁₂/(d₁₂ + d₃₄)`, which lies in `(0, 1)`, `q = p_η(a₂, a₄)`,
+`u = d(a₁, q)` and `v = d(q, a₃)`. Then `d₁₃² ≤ (u + v)² ≤ u²/η + v²/(1 − η)`, by the triangle
+inequality and because the difference of the last two is `(u(1 − η) − vη)²/(η(1 − η)) ≥ 0`. The
+hypothesis on the points at `z = a₁` and at `z = a₃` gives
+`u² ≤ (1 − η) d₁₂² + η d₁₄² − η(1 − η) d₂₄²` and `v² ≤ (1 − η) d₂₃² + η d₃₄² − η(1 − η) d₂₄²`, so
+`d₁₃² ≤ ((1 − η)/η) d₁₂² + d₁₄² + d₂₃² + (η/(1 − η)) d₃₄² − d₂₄²`, and with this `η` the first and
+the fourth term are each `d₁₂ d₃₄`. This is the route of Reshetnyak's inequality in 1.3, with the
+point `p_η(a₂, a₄)` in place of a point of a geodesic segment. Summing the brackets with the weights
+`wᵢ ≥ 0` gives `W d(b, b')² ≤ d(b, b') ∑ wᵢ d(xᵢ, x'ᵢ)`; divide by `d(b, b')` when it is positive;
+when it is `0` the left side of the second statement is `0` and the right side is `≥ 0`.
 
 **Checks.**
 
@@ -45,6 +57,9 @@ when it is positive; when it is `0` the left side is `0` and the right side is `
 - The weights are not normalized: on `ℝ` with `L = 0`, the weights `(1, 1)` at `x = (0, 2)` and
   `x' = (0, 4)` have the minimizers `1` and `2`, and the second statement reads
   `2 · 1 ≤ 0 + 2`, an equality; the bound `d(b, b') ≤ ∑ wᵢ d(xᵢ, x'ᵢ)/W` is the normalized form.
+- Reshetnyak's inequality in the route, computed: on `ℝ` with `p_t(x, y) = (1 − t)x + ty`, the
+  points `(a₁, a₂, a₃, a₄) = (0, 1, 3, 2)` give `d₁₃² + d₂₄² = 9 + 1 = 10` and
+  `d₁₄² + d₂₃² + 2 d₁₂ d₃₄ = 4 + 4 + 2 = 10`, an equality, while dropping the term `2 d₁₂ d₃₄`
+  would give the false `10 ≤ 8`.
 
-*Needs:* Layer 1 (its section on metrics with values in an ordered field, clause (ii)); Mathlib
-`le_of_forall_pos_le_add`.
+*Needs:* Mathlib `le_of_forall_pos_le_add`.
