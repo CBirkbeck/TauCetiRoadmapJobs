@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InterpolationAtRetainedPlacesPartII~3",
+  "head": "a2333eb9872aec8186369b813fd9ecd176a260b1",
+  "pr": 9347,
+  "folder": "InterpolationAtRetainedPlacesPartII",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 6 changed lines since 28ed0ab: the three changed consumer bullets checked id by id against every citation of this roadmap at the open heads of InterpolationAtRetainedPlacesPartIII, PartIV and PartV (previous C02 repaired); the 20 citations in the changed lines resolved; the title and the description's prose and summary block read against the head (previous C01 repaired, nothing contradicted or unstated); none of the 15 sampled sections lies in the changed passage; all automatic checks passed, dependency check (0 problems) and section check (0 findings) rerun, Suggested.lean elaborates with sorry as the only warning; deferred finding D01 stands; two format notes (needs lines without ids, stale generated depends-on block).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "The 34 citations of SimultaneousArithmeticRealization, on which every layer rests, point to a roadmap that is not on main, not in an open pull request and not in the merge order",
+    "where": "the board: SimultaneousArithmeticRealization's accepted design, its merge-order line before this roadmap, its pull request",
+    "raised": "PRREVIEW-InterpolationAtRetainedPlacesPartII~1"
+   }
+  ],
+  "text": "f89ddc766eb2ab74",
+  "supplier_gaps": "add"
+ }
+}
