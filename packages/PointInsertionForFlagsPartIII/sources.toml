@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PointInsertionForFlagsPartIII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 7.29 with (7.7) and Example 7.30 (p. 452); §7.5.8 (pp. 464–465); §7.5.9 with Definitions 7.42–7.43 (pp. 465–467); §§7.5.10–7.5.12 with Definitions 7.44–7.45 and (7.9) (pp. 467–475); Lemma 3.19 (p. 38)"
+version_note = "Printed page numbers equal page positions in this edition; cited by printed number and page, never by lines of a text of the PDF"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T14:24:26Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["2", "4", "7"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/MW: restated Kite/Basic, Kite/Charges, Kite/Quad, Kite/Root, Kite/Split, Kite/Pencil, Kite/Sample and Desk/Levy; located only Kite/Stair, Kite/Code, Desk/Repair, Mill/Stairs, Mill/Bill, Stage/Height, Rotor/Stock, Rotor/Roll, Rotor/Flight and Rotor/Exact; each section names its files and declarations"
+version_note = "Commit 25d68c0; cited by file and declaration name, never by line"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/MW/Kite/Basic.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/MW/Kite/Basic.lean"
+fetched_at = "2026-12-27T14:24:34Z"
+sha256 = "4f20d603af642b8a81d2f4f4c0b959ab0e13345b4d6a48c8cf35bdeca87d2575"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4", "5", "6", "7"]
