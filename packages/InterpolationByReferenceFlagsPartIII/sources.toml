@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "InterpolationByReferenceFlagsPartIII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 7.11 (p. 431); Theorem 7.12 (p. 432); Definition 7.14 (p. 433); Definition 7.17 (pp. 435-436); Section 7.4.3 (p. 440); Section 7.4.4 (p. 441)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T14:27:09Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 431, 432, 434, 436). Cited by printed number and page, for comparisons only (the Classification of 2.3, the Relation of 3.4, the Classification of 3.5, the Relation of 4.6); the text-line numbers of the filed issue are the filer's and are not used."
+cited_for = ["2.3", "3.4", "3.5", "4.6"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/SQ/Meter/{Lattice, Telescope, Dial, Beat, Span, Strip, Cut, Clamp, Junction, Kinetic, Recoil}.lean; each item names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Meter/Cut.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Meter/Cut.lean"
+fetched_at = "2026-12-27T14:27:10Z"
+sha256 = "bc4858ae0f6624e052be5e27e17e51398907a7aa29a7b3cb525a9803c885c8c1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by SQ/Meter/Cut.lean; the other ten files of the locator were read at the same commit through the sources service. Read as text, nothing built; none of the eleven files contains sorry, an axiom or native_decide. Cited by folder, file and declaration name, never by line."
+cited_for = ["1.1", "1.2", "2.3", "3.4", "3.5", "4.6"]
