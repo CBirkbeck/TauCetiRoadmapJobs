@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UnicoherentSpaces~2",
+  "head": "44b024cb028815c73fc68ad68c0d62b3a944a6b3",
+  "pr": 9267,
+  "folder": "UnicoherentSpaces",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 97 changed lines since 8460ea7. R01 repaired: the two absent Tau Ceti names are gone; the two frontier facts of 2.1 were recomputed from the pinned TauCeti.frontier_connectedComponentIn_subset_compl_interior and Mathlib nonempty_frontier_iff, both opened at the pins. Earlier C01, C02 repaired, N01 largely. Changed statements 2.4 (no s.Nonempty) and 5.1 (any x) recomputed on degenerate cases and compared with their elaborated types. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 53 sorry warnings only, no change outside the folder, no fingerprint change. New Stone (1949) locators not verifiable (publisher refused, HTTP 403); formal-papers file fetched and its five cited names confirmed; topology-by-example declaration not located. Seeded sample checked where it falls in the changed passages (2.4, 2.5, and the Stone locators for 1.2, 1.3, 5.2). Instance-sorry check set aside as a false positive (Prop-valued class). Two format notes: process wording in the new References entry; the Needs line of 2.4.",
+  "text": "cb66898da23db9ae",
+  "supplier_gaps": "add"
+ }
+}
