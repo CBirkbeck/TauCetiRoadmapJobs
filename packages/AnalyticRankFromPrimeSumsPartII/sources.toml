@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AnalyticRankFromPrimeSumsPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions. The sentence on supersingular primes before Definition 2.5 and Definition 2.5 on p. 15; Theorem 2.8 on p. 17; Section 2.5 from p. 20, with (2.9) on p. 20; the proof of Theorem 1.2 on p. 21; bibliography items [15] (Elkies) on p. 894 and [36] (the companion preprint on the Riemann hypothesis for elliptic curves) on p. 895, named as printed and not consulted. Same key as in AnalyticRankFromPrimeSums, RankAndOrderOfVanishing and ZerosOfEllipticLFunctions."
+locator_scheme = "theorem"
+locator = "Definition 2.5 with the sentence before it; Theorem 2.8; Section 2.5 with (2.9); proof of Theorem 1.2"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T12:58:06Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "5"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0. The fetched file is RankCircuits/Analytic/HW.lean (Tests, arithmetic_of_window). The other files restated, read at the same commit through the same service: RankCircuits/Window/Echo/Approx.lean, Sparse.lean, Pair.lean; Window/End/Gaps.lean, Cancel.lean, Polar.lean, Hot.lean, Large.lean; Window/Lap/Exponential.lean, Law.lean, Cut.lean, Scalar.lean, Short.lean, End.lean; Analytic/HW/Lap.lean, Table.lean, Euler.lean, Continue.lean, Mass.lean, Scalar.lean; and, for definitions used, Analytic/DirSeries.lean, Analytic/PNT.lean, Analytic/HW/Local.lean, Radial.lean, Model.lean, Analytic/Zeta/Xi.lean, Formula.lean, Edge.lean and EC/Atlas.lean. Every declaration the filed Source lines name sits at the line given there. Consulted as text, not built; cited by path and declaration name. Same key as in AnalyticRankFromPrimeSums, RankAndOrderOfVanishing and ZerosOfEllipticLFunctions."
+locator_scheme = "section"
+locator = "folder lean/OAI/NumberTheory/RankCircuits: Window/Echo/{Approx,Sparse,Pair}.lean, Window/End/{Gaps,Cancel,Polar,Hot,Large}.lean, Window/Lap/{Exponential,Law,Cut,Scalar,Short,End}.lean, Analytic/HW/{Lap,Table,Euler,Continue,Mass,Scalar}.lean, Analytic/HW.lean; by path and declaration"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Analytic/HW.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Analytic/HW.lean"
+fetched_at = "2026-12-27T13:02:27Z"
+sha256 = "64ea9dbadd7fb95c65f37c46e3df2aebe5376da8aade97de1c4f0541f611eff5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4", "5"]
