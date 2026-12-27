@@ -628,6 +628,7 @@ VerticalFluxReduction
 ExtractionOfGaussianFlagsPartII
 ExtractionOfGaussianFlagsPartIII
 ExtractionOfGaussianFlagsPartIV
+ExtractionOfGaussianFlagsPartV
 ExtractionOfGaussianFlagsPartVI
 GlobalAndLocalRegistersPartIII
 SimultaneousNearMinimizers
