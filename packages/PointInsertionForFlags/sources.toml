@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PointInsertionForFlags"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§7.5.6 with Definition 7.37 (p. 460) and Definition 7.38 (p. 461); §7.5.7 with Definition 7.39 (p. 461), Definitions 7.40 and 7.41 (p. 462), the paragraph on disjoint supports (p. 463) and the display on excess intersection (p. 463); §7.5.8 (pp. 464–465), with the pencil complex and its two cuts (pp. 464–465) and (7.8) (p. 465); Lemma 3.19 (p. 38)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T13:28:51Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 38, 460, 461, 464). Cited by printed number and page, for comparisons only; the text-line numbers of the filed issue (l.22009 and the like) are the filer's own and are not used."
+cited_for = ["6.13"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/MW/{Average, Dial, Past, Shade, Duplex, VerPrice}.lean, MW/Ticket/{Book, Ticket, Cut, Penalty, Diamond, Batch, Span, Pencil}.lean, MW/Joint/{TicketJoin, Stack, Cube}.lean and RankCircuits/SQ/Bill.lean; cited by folder, file and declaration name"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/MW/Ticket/Book.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/MW/Ticket/Book.lean"
+fetched_at = "2026-12-27T13:30:41Z"
+sha256 = "54f0a0db9f943cc73fbcebaf92cbdca1ef5cc363e9f32645def2500d54bb49de"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by MW/Ticket/Book.lean; the other sixteen MW files and SQ/Bill.lean were read at the same commit through the sources service. None contains sorry, admit, axiom or native_decide. Read as text, nothing built; cited by folder, file and declaration name, never by line."
+cited_for = ["1.1", "1.2", "2.3", "2.4", "2.5", "3.6", "3.7", "3.8", "4.9", "4.10", "4.11", "5.12"]
