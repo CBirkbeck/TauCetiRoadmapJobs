@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FrobeniusShearsOnGrids"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 4.63 (p. 198); Section 4.7.2.2 (p. 216); Section 4.7.2.11 (from p. 245); Section 4.7.2.12 (p. 250); Definition 4.120 and Theorem 4.121 (p. 286; clause (1) of Theorem 4.121 on p. 287)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T16:58:28Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 198, 216, 245, 250, 286 and 287 checked). The printed numbers of Theorems 4.63 and 4.121, Definition 4.120 and Sections 4.7.2.2, 4.7.2.11 and 4.7.2.12 agree with the filing. Same key and file as in the SimultaneousTranslatedFlags, SimultaneousTranslatedFlagsPartII and EllipticCurveEnvironments manifests. Comparison only (the section Relation to the manuscript), never a route input."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits, by path and declaration name: Marker/Linear, Marker/Dilation, Marker/Live, Marker/Realizes, Marker/Follow, SPD/Berth, Grid/SPD, HGridMap (restated)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Marker/Realizes.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Marker/Realizes.lean"
+fetched_at = "2026-12-27T17:03:19Z"
+sha256 = "417b297528af2269d94dd84dba5f14db2d0a2724dc34bf91290b84e3ddd0c149"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Marker/Realizes.lean; the other seven restated files (Marker/Linear, Marker/Dilation, Marker/Live, Marker/Follow, SPD/Berth, Grid/SPD, HGridMap) and the support files they import (Marker/Magnitude, Marker/Move, Marker/Plumb, Marker/Panels, SPD/Basic, SPD/Block, SPD/Topology, SPD/Metric, SPD/Chord, HPerm, HGrid, Igneous/Rack, Grid/Real, NSA/Analytic, Freeze/Frames) were read at the same commit through the same service; none contains sorry or an axiom. Consulted as text, nothing built; cited by path and declaration name, never by line. Same key as in the SimultaneousTranslatedFlags, SimultaneousTranslatedFlagsPartII and EllipticCurveEnvironments manifests."
+cited_for = ["Layer 1", "Layer 2"]
