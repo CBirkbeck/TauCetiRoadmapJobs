@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~31",
+  "head": "2a39658e29dcac0844676b5510eaec9e2d1533b5",
+  "pr": 9181,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-26",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 7699a7e; checked: the previous small correction (repaired), the pull request's title and description against this head (one out-of-date validation sentence, C01), the three citations of §0.27 at main and at the heads of #7897 and #9170, #9143's citation of clause (f), the dependency check (0 problems), the section check (0 findings), the elaboration of Suggested.lean (8 sorry warnings only), one adversarial row with computed values; the seeded sample has no target in a changed passage; the outside-folder check's two hits concern SaturationAndQuantifierElimination, not this folder",
+  "text": "2916e253c1d4cdc0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2a39658e29dcac0844676b5510eaec9e2d1533b5",
+   "head": "2a39658e29dcac0844676b5510eaec9e2d1533b5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4b6359fcb74639ab",
+   "to": "2916e253c1d4cdc0"
+  }
+ }
+}
