@@ -28,7 +28,8 @@ they occur.
 
 Stated here: the class of laws of local differents, `Pads` (§1.1(a)), and the theorem `pads` that
 it holds (§1.3); the contact formula at a uniformiser, with the existence of a uniformiser
-(§1.2(a)–(b)); the identification of the orbit size with the ramification index and of the local
+(§1.2(a)–(b)), and its two lower bounds, on each cost and on the local different (§1.2(b)); the
+identification of the orbit size with the ramification index and of the local
 different with the sum of contacts (§1.2(b′)(i)); the sharp extension bound (§1.2(e)); the sum
 formula for the discriminant (§1.2(g)); and the last break (§1.2(h)). Every headline of the
 roadmap is statable at the pins; the consequences of §1.1(c), the fibres, averages and
@@ -174,6 +175,24 @@ theorem localDiff_eq_finsum_cost (p : ℕ) [Fact p.Prime] (K : IntermediateField
       ∀ x : 𝓞 K, ‖e ((x : K) : ℂ)‖ = (p : ℝ) ^ (-((idx p K e : ℝ)⁻¹)) →
         localDiff p K e = ∑ᶠ a : inertia p e ⧸ stab p K e,
           -Real.log ‖e ((x : K) : ℂ) - e ((a.out : ℂ ≃ₐ[ℚ] ℂ) ((x : K) : ℂ))‖ := by
+  sorry
+
+/-- **§1.2(b), the lower bound on a cost.** For a uniformiser `x ∈ 𝓞 K` of `K` at `e`
+(`‖e x‖ = rad(K, e)`) and an element `g` of `inertia e` that does not fix `K`, the cost
+`-log ‖e x - e (g x)‖` of the coset `g·stab(K, e) ≠ 1` is at least `(log p)/idx(K, e)` (OAI26lib
+SF/Pad/Contact.lean, cost_lb). -/
+theorem log_div_idx_le_neg_log_norm_sub (p : ℕ) [Fact p.Prime] (K : IntermediateField ℚ ℂ)
+    [FiniteDimensional ℚ K] (e : ℂ ≃+* ℂ_[p]) (x : 𝓞 K)
+    (hx : ‖e ((x : K) : ℂ)‖ = (p : ℝ) ^ (-((idx p K e : ℝ)⁻¹)))
+    (g : ℂ ≃ₐ[ℚ] ℂ) (hg : g ∈ inertia p e) (hgK : g ∉ K.fixingSubgroup) :
+    Real.log p / (idx p K e : ℝ) ≤ -Real.log ‖e ((x : K) : ℂ) - e (g ((x : K) : ℂ))‖ := by
+  sorry
+
+/-- **§1.2(b), the lower bound on the local different.** The local different `localDiff(K, e)`
+vanishes or is at least `(log p)/2` (OAI26lib SF/Pad/Contact.lean, diff_lb). -/
+theorem localDiff_eq_zero_or_log_div_two_le (p : ℕ) [Fact p.Prime] (K : IntermediateField ℚ ℂ)
+    [FiniteDimensional ℚ K] (e : ℂ ≃+* ℂ_[p]) :
+    localDiff p K e = 0 ∨ Real.log p / 2 ≤ localDiff p K e := by
   sorry
 
 /-- **§1.2(b′)(i), the orbit size is the ramification index.** `idx(K, e) = e_𝔭`, the ramification

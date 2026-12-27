@@ -65,10 +65,10 @@ III §6, Proposition 13; IV §1, Propositions 2 and 4.)
   `e(F′/K) ≥ r`. If `F/K` is unramified, then `e(F′/K) = r` and `ν(F′/K) = ν(F′/F)` by (i) and
   (ii). For `F′` inside a finite Galois `N/K` with groups `G`, `G_i` and `U = Gal(N/F′)`, the
   fixed field of `G_0·U` is unramified over `K` (§3a.1) and `F′` is totally ramified over it, of
-  degree `#G_0/#(G_0 ∩ U)`. Over nonarchimedean local fields the two outer bounds are Tau Ceti's
+  degree `#G_0/#(G_0 ∩ U)`. Over nonarchimedean local fields the first two bounds are Tau Ceti's
   `TauCeti.ramificationIndex_sub_one_le_differentExponent` and
-  `TauCeti.differentExponent_le_ramificationIndex_sub_one_add_natCastValuation` divided by the
-  ramification index.
+  `TauCeti.differentExponent_le_ramificationIndex_sub_one_add_natCastValuation` for `F′/F`
+  divided by `e(F′/K)`.
 - (iv) The formula of (ii) for `F ⊆ N` over the base `K`, where `e(N/K) = #G_0`, the residue
   field being perfect (§3a.1). `F₁F₂` is fixed by `U₁ ∩ U₂`, and `G_i ∖ (U₁ ∩ U₂)` is the union
   of `G_i ∖ U₁` and `G_i ∖ U₂`; take for `N` a Galois closure of `F₁F₂`. For a Galois extension
