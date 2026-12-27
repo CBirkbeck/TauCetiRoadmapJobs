@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GeometryOfPositiveForms"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 4.6.3 'Integer frames for changes of marker coordinates' and Theorem 4.63 'Integer frames' (p. 198), clause (2) only"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T00:08:49Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 198 and 199 read). Theorem 4.63 and Section 4.6.3 carry the numbers the filing gives. Comparison only (filed Section 9(d)), never a route input. Same key and file as in the EllipticCurveEnvironments manifests."
+cited_for = ["9"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits, by path and declaration name: NSA/Near; SPD/Basic, SPD/Chord, SPD/Metric, SPD/Topology, SPD/Block, SPD/Order, SPD/Arrow, SPD/Binary, SPD/Double, SPD/Horo (ray_le, exists_expand, horo_le), SPD/Chamber, SPD/HChamber, SPD/Charge; Frames/Ambient, Frames/Domain, Frames/Basis (basis_spd, basis), Frames/Split, Frames/Packing, Frames/Minimum, Frames/Cast, Frames/Expand, Frames/Volume, Frames/Round, Frames/Size (radius, bins, length), Frames/Ensemble (Bounded, slack, Follows, Ensemble, exists_ensemble)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SPD/Horo.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SPD/Horo.lean"
+fetched_at = "2026-12-27T00:09:07Z"
+sha256 = "465e5126975da7d982ff82a27c0168b1c37e57083598f582b2ec4af18e5100b0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/SPD/Horo.lean; Frames/Ensemble.lean, Frames/Basis.lean, Frames/Size.lean and NSA/Near.lean were read at the same commit through the same service. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same key as in the EllipticCurveEnvironments and NonstandardExtensionsAndTransfer manifests."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+[[source]]
+id = "Sey93"
+authors = "M. Seysen"
+title = "Simultaneous reduction of a lattice basis and its reciprocal basis"
+year = 1993
+venue = "Combinatorica 13 (1993), no. 3, 363–376"
+doi = "10.1007/BF01202355"
+locator_scheme = "page"
+locator = "pp. 363–376 (the article as a whole; comparison only)"
+url = "https://doi.org/10.1007/BF01202355"
+licence_class = "none"
+status = "uncertified"
+version_note = "Paywalled; cited by its locator without the text. Metadata (title, author, volume, issue, pages, year) checked against the Crossref record of the DOI. The manuscript's reference [41]; the filing uses it for comparison with addition A2 (Section 7) only."
+cited_for = ["7"]
