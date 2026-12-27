@@ -8,9 +8,9 @@ import Mathlib.Order.ModularLattice
 **This file is not the roadmap.** The roadmap is `README.md` in this folder. This file states the
 roadmap's headline theorems that are statable against the pinned Mathlib and Tau Ceti, each with
 `sorry`, with only the definitions they need. None of the headline theorems is statable at the
-pins, so the file declares nothing; each remains a target of the README. Its one import provides
-Mathlib's modular lattices (`IsModularLattice`), the structure that the zones of a length category
-carry and that the length of tight sectors makes exact.
+pins, so the file declares nothing; each remains a target of the README. Its one import pins
+Mathlib's `IsModularLattice`, the law that the zones of a length category satisfy
+(HyperfiniteLengthCategoriesPartIII §2.7(d)); no declaration of this file uses it.
 
 Not statable at the pins:
 

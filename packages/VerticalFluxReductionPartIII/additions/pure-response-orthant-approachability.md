@@ -8,7 +8,9 @@ finiteness, no mixing), and `u : C → X → ℝ` with `|u c x| ≤ R` for all `
   `K : ℕ` there are responses `c : Fin K → C` with `Σ_x ((Σ_k u (c k) x)⁺)² ≤ K n R²`;
 - **histograms suffice** (`pureResponse_of_histogram`): for `M : ℕ` with `M ≥ 1`, if every
   `h : X → ℕ` with `Σ_x h x = M` has a response `c` with `Σ_x h x · u c x ≤ −n R`, then every
-  weight `w ≥ 0` has a response `c` with `Σ_x w x · u c x ≤ 0`.
+  weight `w ≥ 0` has a response `c` with `Σ_x w x · u c x ≤ 0`. The hypothesis `M ≥ 1` makes
+  the scaling `μ` of the route positive; at `M = 0` the implication holds only trivially (last
+  Check).
 
 The first is proved by induction on `K`, choosing the next response for the weight
 `w = (S_K)⁺` with `S_K = Σ_{k<K} u (c k)`: coordinatewise

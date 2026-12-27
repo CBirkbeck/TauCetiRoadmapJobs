@@ -34,7 +34,7 @@ Below, Layer 1 normalises the potential of the band by its throughput: slack, le
   | EjS_10 | of(Ej_10) | errors of peaks and of rated berths |
   | EjS_14 | of(Ej_14) | safe cuts |
   | EjS_17 | of(Ej_17) | synchronized cuts (4.17) |
-  | tier_n | res(Ej_n) ∈ R_G | the thresholds of slips and losses (4.13–4.17) |
+  | tier_n | res(Ej_n) ∈ R_G | tier_6 in the gain of the band (1.1(b), the unit of 1.3); the thresholds of slips and losses (4.13–4.17) |
   | Pad, Round, Big, Page | [EjN_6], [EjN_10], [EjN_12], [EjN_19] | arities of slips and of test pages (4.15–4.17) |
   | iterCap | Slack_680000000 ≼ A (the regime) | depth of completeness in equipment (2.9(d)) |
 
@@ -69,7 +69,7 @@ Below, Layer 1 normalises the potential of the band by its throughput: slack, le
   - *Codes are read upward.* A cut U of tray^I codes x when reveal(U) = env(x); witness: ⊥ codes s^I and ⊤ codes n^I (2.4(b)), not the reverse.
 - **Legality and junk values.** Statements carry the library's legality hypotheses (HyperfiniteLengthCategories §4.9), and a family obtained from legal families by legal operations is legal (HyperfiniteLengthCategories §4.11); the routes do not repeat it. Division in R_G is total with x/0 = 0; length(x) is the residue at EjS_5 of val level(x), which is 0 when level(x) is not moderate at EjS_5; the compiled scalars and gates of 3.12(b) are 0 off the scalars and the signed cell tables; alarm(β, φ) is β when φ attains no maximum (4.14(a)); a listing repeats one fixed test on a histogram whose total is not EjN_19 (4.16(a)). A statement that needs smallness, legality or tightness says so.
 - **Universe levels.** Index types and wires are internal types of the lowest universe, as in the collection's Lean development (OAI26lib, ER/Flux/Stratum.lean).
-- **Statuses and the collection's proofs.** Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of the named roadmaps and earlier sections, every inequality written out. No deep term occurs: readiness (ObstructionToMixingPartII §0.24(e)) reaches the activation certificates of ActivationOfProjectedProductsPartII §4.14 inside its definition, and only "a ready table is a signed cell table" is used. Every statement of 1.1–4.18 has a declaration with a closed term in the collection's Lean development (OAI26lib, folder lean/OAI/NumberTheory at commit 25d68c0, ER = EllipticRank) and is proved there; its files and declarations are named at the section in plain type, as the library's names and not as Lean names of this roadmap. The Checks, the witnesses of the Conventions and the classification lines are written here. OAI26TSF (M2) and OAI26BSD (M1) are cited by printed number and page and are compared, never used. All three texts are machine-written and unrefereed.
+- **Statuses and the collection's proofs.** Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of the named roadmaps and earlier sections, every inequality written out. No deep term occurs: readiness (ObstructionToMixingPartII §0.24(e)) reaches the activation certificates of ActivationOfProjectedProductsPartII §4.14 inside its definition, and only "a ready table is a signed cell table" is used. Every statement of 1.1–4.18 other than the closing sentence of 3.11(d) has a declaration with a closed term in the collection's Lean development (OAI26lib, folder lean/OAI/NumberTheory at commit 25d68c0, ER = EllipticRank) and is proved there; its files and declarations are named at the section in plain type, as the library's names and not as Lean names of this roadmap. The Checks, the witnesses of the Conventions, the classification lines and that closing sentence, which assembles the laws of compile proved there into a homomorphism of semirings, are written here. OAI26TSF (M2) and OAI26BSD (M1) are cited by printed number and page and are compared, never used. All three texts are machine-written and unrefereed.
 - **Formal statements.** Plates, strictifications, length categories, legality, residue fields, mills, jobs, berths, page bands, templates, stocks and their actions are planned in VerticalFluxReduction, VerticalFluxReductionPartII, HyperfiniteLengthCategories and its Parts II, III and VI, GlobalAndLocalRegisters, ExtractionOfGaussianFlags and ObstructionToMixingPartII, and are in neither pinned library. The roadmap's Lean file therefore states no theorem; its module docstring names as not statable at the pins the reduction (4.18), the deliveries (4.13(b)), the compiled action and the veto (3.11, 3.12), the length of tight strata (1.2(d)) and the mixing (4.17), with the carriers each lacks. Once the carriers exist, 4.18 is an implication between two propositions: VerticalFluxReduction's "every plate has a strictification" and ExtractionOfGaussianFlags' extraction theorem imply VerticalFluxReductionPartII's flux theorem. The file declares no sorry'd data and sets no option.
 
 ## Layer 1: Near-maximal sectors of a band and their length
@@ -356,7 +356,7 @@ Route (T1).
 - (b) F(n) = (F∘back)(n^pt) with F∘back a move from deck_pt to deck_A; the splice exchange of (n^pt, s^A) (1.2(a)) and 1.2(c) make F(n) ⊔ s^A crisp, and so is its meet with n^A.
 - (c) 2.8(b) and 2.7(c): an element y = run_p(α)(F(x) + u) + u′ of the lower cut of run_p(α)(track F) ⊔ s^B is H(f x) + run_p(α)(u) + u′ with f(x) ∈ n.lo ((a), n guarded), all three terms lying in track(H).lo ((a), (b)). Onto: y ∈ (n.lo)^pt is run_p(α)(F(back y)). Kernel: by 2.8(b) its dimension is length(track(F) ⊓ run_p(α)⁻¹(s^pt)); there y = F(x) + u has eye(f x) ∈ (s.lo)^pt, so x ∈ s.lo by (a) (s guarded), y ∈ (s.lo)^A, and 1.3(b) against s^A gives length ≤ length(s^A) = 0.
 
-*Needs:* 1.2, 1.3, 2.7 and 2.8; VerticalFluxReduction 1.1; VerticalFluxReductionPartII 1.2, VerticalFluxReductionPartII 3.9 and VerticalFluxReductionPartII 5.18; HyperfiniteLengthCategoriesPartIII 1.1, HyperfiniteLengthCategoriesPartIII 2.7 and HyperfiniteLengthCategoriesPartIII 3.12.
+*Needs:* 1.2, 1.3, 2.7, 2.8 and 2.9; VerticalFluxReduction 1.1; VerticalFluxReductionPartII 1.2, VerticalFluxReductionPartII 3.9 and VerticalFluxReductionPartII 5.18; HyperfiniteLengthCategoriesPartIII 1.1, HyperfiniteLengthCategoriesPartIII 2.7 and HyperfiniteLengthCategoriesPartIII 3.12.
 
 **Checks.**
 
@@ -382,7 +382,7 @@ Route (T1).
 - (c) run_p(⟨α, γ⟩)∘F = pair(eye, eye∘f)∘g by (a); 3.10(c) puts act(⟨α, γ⟩)(y) in Γ(f); then (b) and 2.8(a).
 - (d) Every element of the stone is act(α)(y) with y in a trace (3.10(c)); (c) with g = id; for f + g and f∘g, the pointers pair(pair(eye, eye∘f), eye∘g) and pair(pair(eye, eye∘g), eye∘f∘g) carry arrows reading id, f, g, respectively id, g, f∘g, and act is additive (2.8(a)). Doubling: compile(id + id) = id + id, and ker(id_V + id_V) = ⊥ because p is a job (VerticalFluxReductionPartII §3.9(a)).
 
-*Needs:* 2.8 and 3.10; VerticalFluxReduction 1.2; VerticalFluxReductionPartII 3.9.
+*Needs:* 2.8, 2.9 and 3.10; VerticalFluxReduction 1.2; VerticalFluxReductionPartII 3.9.
 
 **Checks.**
 
@@ -390,7 +390,7 @@ Route (T1).
 - *The identity and zero, from the traces.* run_p(snd)∘pair(eye, 0) = 0, the zero pointer, so 3.10(c) with f = id gives act(snd)(Γ(0)) ≤ trace(0) = ⊥ (3.10, Checks) and compile(0) = 0; likewise run_p(fst − snd)∘pair(eye, eye) = eye − eye = 0 gives act(fst) = act(snd) on Γ(id), act being additive (2.8(a)), and compile(id) = id.
 - *Injectivity needs the small kernel.* compile(0) = 0 is not injective on the stone, of dimension 1, and dim ker 0 = dim V is not tiny at EjS_8; the hypothesis of (b) excludes it.
 
-Status: T1. Locator: OAI26lib, ER/Flux/Fork.lean (fork, fork_passable, fork_fst, fork_eta); ER/Flux/Compile.lean (plot, graph, chart, compile, compile_inj, at_graph, compute); ER/Flux/Law.lean (readout, compile_id, compile_zero, compile_add, compile_comp, stone_double); proved in the collection's Lean development.
+Status: T1. Locator: OAI26lib, ER/Flux/Fork.lean (fork, fork_passable, fork_fst, fork_eta); ER/Flux/Compile.lean (plot, graph, chart, compile, compile_inj, at_graph, compute); ER/Flux/Law.lean (readout, compile_id, compile_zero, compile_add, compile_comp, stone_double, compile_congr); proved in the collection's Lean development.
 
 Comparison: OAI26TSF Theorem 12.3 (p. 329), its first bullet. Here compile acts on mobile endomorphisms of the one object V, injectivity comes from a kernel tiny at EjS_8, and no bound rank compile(f) ≤ rank f is stated.
 
@@ -426,7 +426,7 @@ The trace of eye, which is the whole stone; the compiled graphs Γ(id) and Γ(0)
 
 ### Dependencies
 
-3.10 uses 1.2, 1.3, 2.7 and 2.8, VerticalFluxReduction 1.1, VerticalFluxReductionPartII 1.2, VerticalFluxReductionPartII 3.9 and VerticalFluxReductionPartII 5.18, and HyperfiniteLengthCategoriesPartIII 1.1, HyperfiniteLengthCategoriesPartIII 2.7 and HyperfiniteLengthCategoriesPartIII 3.12. 3.11 uses 2.8 and 3.10, VerticalFluxReduction 1.2, and VerticalFluxReductionPartII 3.9. 3.12 uses 2.9 and 3.11, ObstructionToMixing §0.28, ObstructionToMixingPartII §§0.23, 0.24, 1.1 and 1.2, ObstructionToMixingPartIII §§6.20 and 6.21, ExtractionOfGaussianFlags §2.5, SamplingFromExpandingNets §§1.1 and 1.6, VerticalFluxReductionPartII 1.1, VerticalFluxReductionPartII 1.2 and VerticalFluxReductionPartII 3.9, and HyperfiniteLengthCategoriesPartII 5.14.
+3.10 uses 1.2, 1.3, 2.7, 2.8 and 2.9, VerticalFluxReduction 1.1, VerticalFluxReductionPartII 1.2, VerticalFluxReductionPartII 3.9 and VerticalFluxReductionPartII 5.18, and HyperfiniteLengthCategoriesPartIII 1.1, HyperfiniteLengthCategoriesPartIII 2.7 and HyperfiniteLengthCategoriesPartIII 3.12. 3.11 uses 2.8, 2.9 and 3.10, VerticalFluxReduction 1.2, and VerticalFluxReductionPartII 3.9. 3.12 uses 2.9 and 3.11, ObstructionToMixing §0.28, ObstructionToMixingPartII §§0.23, 0.24, 1.1 and 1.2, ObstructionToMixingPartIII §§6.20 and 6.21, ExtractionOfGaussianFlags §2.5, SamplingFromExpandingNets §§1.1 and 1.6, VerticalFluxReductionPartII 1.1, VerticalFluxReductionPartII 1.2 and VerticalFluxReductionPartII 3.9, and HyperfiniteLengthCategoriesPartII 5.14.
 
 ## Layer 4: Deliveries for every test page, mixing over test pages, and the reduction
 
@@ -465,10 +465,10 @@ Comparison: OAI26TSF Theorem 12.3 (p. 329), the end of "Lifting cuts to the orig
 
 Route (T1).
 - (a) If N is empty, alarm(β, φ) = β and the bounds on the members are vacuous. If N is nonempty, a legal family on the testable N attains its maximum (HyperfiniteLengthCategoriesPartII §3.8(e)); for a maximising index i, alarm(β, φ) = max(β, φ(i)), which gives the criterion, and legal maximising selections exist (HyperfiniteLengthCategoriesPartII §3.8(f)).
-- (b) Closure rules; sectors and tables of cuts are browsable (VerticalFluxReductionPartII §4.16(c)).
+- (b) Closure rules. Browsable: the sectors of V^I and the tables N → Sub V^I, N being testable (ExtractionOfGaussianFlags §2.9(a)), form browsable types, and so does their product (VerticalFluxReductionPartII §4.16(c)); the legal map (σ, w) ↦ (σ, i ↦ down_σ(w(i))) from that product to the slips at I reaches every legal slip (σ, u), at w = i ↦ up_σ(u(i)), because down_σ(up_σ U) = U (HyperfiniteLengthCategoriesPartVI §4.14(a)); so the slips at I, its image, are browsable (VerticalFluxReductionPartII §4.16(c)).
 - (c) The family (deck_J)_(i∈I) packs into deck_J′ along an injective ι (VerticalFluxReductionPartII §3.10(d) and (f)); σ = ι(Π_i σ_i); the pavilion (VerticalFluxReduction §2.5(d)) gives g : Π_i obj(σ_i) ≅ obj(σ) with up(g(Π_i U_i)) = ι(Π_i up(U_i)); y = (σ, k ↦ g(Π_i u_i(k))). The stacking axiom of θ (ExtractionOfGaussianFlags §2.9(a)) gives the penalty and the emits, hence signal_k(y) = ι(Π_i signal_k(x_i)); price_j and −security are scores, additive along packings (VerticalFluxReductionPartII §§3.10(d) and 3.11(a)–(b)); the width by the dimension of products (HyperfiniteLengthCategoriesPartIII §4.17(c)) and injectivity of ι. The second claim is the first with I = pt.
 
-*Needs:* ExtractionOfGaussianFlags §2.9; VerticalFluxReduction 2.5; VerticalFluxReductionPartII 3.9, VerticalFluxReductionPartII 3.10, VerticalFluxReductionPartII 3.11 and VerticalFluxReductionPartII 4.16; HyperfiniteLengthCategoriesPartII 3.8 and HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 4.17.
+*Needs:* ExtractionOfGaussianFlags §2.9; VerticalFluxReduction 2.5; VerticalFluxReductionPartII 3.9, VerticalFluxReductionPartII 3.10, VerticalFluxReductionPartII 3.11 and VerticalFluxReductionPartII 4.16; HyperfiniteLengthCategoriesPartII 3.8 and HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 4.17; HyperfiniteLengthCategoriesPartVI 4.14.
 
 **Checks.**
 
@@ -522,7 +522,7 @@ Route (T1).
 **Checks.**
 
 - *Listing a histogram.* For two tests j₁, j₂ and a histogram c with c(j₁) + c(j₂) = M, the listing L(c) has c(j₁) entries j₁ and c(j₂) entries j₂, so hsum_(i∈Page) u(c, L(c)(i)) = c(j₁)·u(c, j₁) + c(j₂)·u(c, j₂), the histogram-weighted payoff of the response c.
-- *The rounds are enough.* With R = Ej_8 the bound of the property gives at most (Ej_10·|tests|ₕ)^(1/2)·Ej_8 per test, which is below Ej_10/Ej_9 because Ej_10 exceeds |tests|ₕ·Ej_8²·Ej_9² + 2·Ej_9 by (Z1) and (Z2); with Ej_9 rounds instead of Ej_10 the same bound would read Ej_9^(1/2)·|tests|ₕ^(1/2)·Ej_8, larger than Ej_9/Ej_9 = 1, and the comparison would fail.
+- *The rounds are enough.* With R = Ej_8 the bound of the property gives at most (Ej_10·|tests|ₕ)^(1/2)·Ej_8 per test, which is below Ej_10/Ej_9 because Ej_10 exceeds |tests|ₕ·Ej_8²·Ej_9² + 2·Ej_9 by (Z1) and (Z2): Ej_10 rounds meet the threshold tier_10/tier_9 of (c) as stated. They are not the least number that serves the mixing. After r rounds the stacked slip has width at least r/Ej_8, and the route of 4.17(c) needs the bound (r·|tests|ₕ)^(1/2)·Ej_8 to lie below 4·Ej_5^(−k)·r/Ej_8, that is |tests|ₕ·Ej_8⁴·Ej_5^(2k) ≤ 16·r. Ej_9 rounds satisfy this by (Z1) and (Z2). With Ej_7 rounds the guaranteed width Ej_7/Ej_8 is tiny, below the dimension 1 that an answer asks, and |tests|ₕ·Ej_8⁴·Ej_5^(2k) ≤ 16·Ej_7 fails, since Ej_8 > 16·Ej_7 by (Z1).
 
 Status: T1. Locator: OAI26lib, ER/Flux/Sessions.lean (File, Deck, Strategy, strategy, few, sessions, rounds); the finite form of the approachability statement, for C the histograms of total M: ER/Flux/Game.lean (round_counts, pick, play, strategy; Mathlib only); proved in the collection's Lean development.
 
@@ -580,7 +580,7 @@ A delivery on a window of vertical(A); the padding of a slip to Pad; a listing o
 
 ### Dependencies
 
-4.13 uses 1.1, 1.2, 1.3, 2.6, 2.9 and 3.12, ExtractionOfGaussianFlags §§2.3, 2.5, 2.6, 2.8 and 2.9, VerticalFluxReduction 3.7, VerticalFluxReductionPartII 3.11, VerticalFluxReductionPartII 5.18 and VerticalFluxReductionPartII 5.19, HyperfiniteLengthCategoriesPartII 5.14, and HyperfiniteLengthCategoriesPartVI 4.14. 4.14 uses ExtractionOfGaussianFlags §2.9, VerticalFluxReduction 2.5, VerticalFluxReductionPartII 3.9, VerticalFluxReductionPartII 3.10, VerticalFluxReductionPartII 3.11 and VerticalFluxReductionPartII 4.16, HyperfiniteLengthCategoriesPartII 3.8 and HyperfiniteLengthCategoriesPartII 4.12, and HyperfiniteLengthCategoriesPartIII 4.17. 4.15 uses 1.3, 4.13 and 4.14, VerticalFluxReductionPartII 1.1, VerticalFluxReductionPartII 1.2, VerticalFluxReductionPartII 3.9 and VerticalFluxReductionPartII 3.11, and HyperfiniteLengthCategoriesPartII 2.6, HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartII 5.14. 4.16 uses 4.14 and 4.15, RegretMinimizationAndEquilibria §1.6, VerticalFluxReductionPartII 1.2 and VerticalFluxReductionPartII 4.16, HyperfiniteLengthCategories 2.5, and HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartII 5.14. 4.17 uses 4.14, 4.15 and 4.16, VerticalFluxReductionPartII 1.1, VerticalFluxReductionPartII 1.2, VerticalFluxReductionPartII 1.3 and VerticalFluxReductionPartII 3.11, and HyperfiniteLengthCategoriesPartII 5.14. 4.18 uses 4.13 and 4.17, InterpolationAtRetainedPlaces §6.21, ExtractionOfGaussianFlags §2.8, VerticalFluxReduction 3.7, and VerticalFluxReductionPartII 1.3, VerticalFluxReductionPartII 2.8 and VerticalFluxReductionPartII 3.9.
+4.13 uses 1.1, 1.2, 1.3, 2.6, 2.9 and 3.12, ExtractionOfGaussianFlags §§2.3, 2.5, 2.6, 2.8 and 2.9, VerticalFluxReduction 3.7, VerticalFluxReductionPartII 3.11, VerticalFluxReductionPartII 5.18 and VerticalFluxReductionPartII 5.19, HyperfiniteLengthCategoriesPartII 5.14, and HyperfiniteLengthCategoriesPartVI 4.14. 4.14 uses ExtractionOfGaussianFlags §2.9, VerticalFluxReduction 2.5, VerticalFluxReductionPartII 3.9, VerticalFluxReductionPartII 3.10, VerticalFluxReductionPartII 3.11 and VerticalFluxReductionPartII 4.16, HyperfiniteLengthCategoriesPartII 3.8 and HyperfiniteLengthCategoriesPartII 4.12, HyperfiniteLengthCategoriesPartIII 4.17, and HyperfiniteLengthCategoriesPartVI 4.14. 4.15 uses 1.3, 4.13 and 4.14, VerticalFluxReductionPartII 1.1, VerticalFluxReductionPartII 1.2, VerticalFluxReductionPartII 3.9 and VerticalFluxReductionPartII 3.11, and HyperfiniteLengthCategoriesPartII 2.6, HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartII 5.14. 4.16 uses 4.14 and 4.15, RegretMinimizationAndEquilibria §1.6, VerticalFluxReductionPartII 1.2 and VerticalFluxReductionPartII 4.16, HyperfiniteLengthCategories 2.5, and HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartII 5.14. 4.17 uses 4.14, 4.15 and 4.16, VerticalFluxReductionPartII 1.1, VerticalFluxReductionPartII 1.2, VerticalFluxReductionPartII 1.3 and VerticalFluxReductionPartII 3.11, and HyperfiniteLengthCategoriesPartII 5.14. 4.18 uses 4.13 and 4.17, InterpolationAtRetainedPlaces §6.21, ExtractionOfGaussianFlags §2.8, VerticalFluxReduction 3.7, and VerticalFluxReductionPartII 1.3, VerticalFluxReductionPartII 2.8 and VerticalFluxReductionPartII 3.9.
 
 ## Downstream consumers
 
@@ -595,7 +595,7 @@ It leaves to other roadmaps, by section:
 - the universe, transfer, testable types and retracts onto probes, legality and its closure rules: HyperfiniteLengthCategories §§2.5, 3.8 and 4.9–4.12;
 - orders of magnitude, scales, moderate and tiny elements, residue fields, small types, extrema of legal families, residue sums, telescoping and the collection's sequences of scales: HyperfiniteLengthCategoriesPartII §§1.1, 1.2, 2.6, 2.7, 3.8, 4.12, 4.13 and 5.14;
 - precisions, zones and leakage, objects, cuts and hulls, maps with images, preimages and rank–nullity, injective and surjective maps, subobjects as objects and quotients, hyperfinite products and their dimension: HyperfiniteLengthCategoriesPartIII §§1.1, 2.7, 3.9, 3.12–3.14, 4.15 and 4.17;
-- sectors with obj, up and through: HyperfiniteLengthCategoriesPartVI §4.14;
+- sectors with obj, up, down and through: HyperfiniteLengthCategoriesPartVI §4.14;
 - integer matrices and their action on powers, integer wires and the signature sig(D) with ψ_W, operations on sectors, envelopes, subquotient presentations and the pavilion, plates, strictifications, the strictification theorem and what a strictification identifies: VerticalFluxReduction §§1.1, 1.2, 2.5 and 3.7;
 - the regime, requests, synchronized subobjects and good maps, valid requests, setups, answers and the flux theorem, the prediction of heights, jobs, berths, moves, scores and packings, prices, leakage, security, test pages and rated berths, potentials and peaks, tinyHorizon, browsable types and choice, guarded sectors and page bands, and the band theorem: VerticalFluxReductionPartII §§1.1–1.3, 2.8, 3.9–3.11, 4.12, 4.16, 5.18 and 5.19;
 - powers and their isomorphisms, slack bands, vertical arrows and windows, recipients, equipment and the absence of a port, outputs, the extraction theorem and templates: ExtractionOfGaussianFlags §§1.1, 2.3, 2.5, 2.6, 2.8 and 2.9;
@@ -645,7 +645,7 @@ It does not prove the strictification theorem, which VerticalFluxReduction §3.7
 
 ### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartVI
 
-- §4.14: sectors, obj, up, through, and dim obj(through(a, b)) = D(b.lo, a.hi) (§4.14(a)).
+- §4.14: sectors, obj, up, down, through, and dim obj(through(a, b)) = D(b.lo, a.hi) and down(up U) = U (§4.14(a)).
 
 ### From TauCetiRoadmap.VerticalFluxReduction
 
@@ -702,7 +702,7 @@ It does not prove the strictification theorem, which VerticalFluxReduction §3.7
 ### From TauCetiRoadmap.RegretMinimizationAndEquilibria
 
 - §1.5: Blackwell approachability with mixed strategies, compared with §1.6.
-- §1.6, approaching the nonpositive orthant with pure responses, the last section of its Layer 1: for a finite nonempty set X with n elements, any set C of responses and payoffs u : C × X → ℝ bounded by R in absolute value, (i) if every nonnegative weight w on X has a response c with Σ_x w(x)·u(c, x) ≤ 0, then for every K ∈ ℕ some K responses c_1, …, c_K have Σ_x max(Σ_(k≤K) u(c_k, x), 0)² ≤ K·n·R²; and (ii) for a natural number M ≥ 1, the hypothesis of (i) holds as soon as every h : X → ℕ with Σ_x h(x) = M has a response c with Σ_x h(x)·u(c, x) ≤ −n·R. 4.16(a) applies its transfer, with the histograms of total EjN_19 as responses; OAI26lib, ER/Flux/Game.lean (round_counts, pick, play, strategy) proves that case.
+- §1.6, approaching the nonpositive orthant with pure responses, the last section of its Layer 1: for a finite nonempty set X with n elements, any set C of responses and payoffs u : C × X → ℝ bounded by R in absolute value, (i) if every nonnegative weight w on X has a response c with Σ_x w(x)·u(c, x) ≤ 0, then for every K ∈ ℕ some K responses c_1, …, c_K have Σ_x max(Σ_(k≤K) u(c_k, x), 0)² ≤ K·n·R²; and (ii) for a natural number M ≥ 1, the hypothesis of (i) holds as soon as every h : X → ℕ with Σ_x h(x) = M has a response c with Σ_x h(x)·u(c, x) ≤ −n·R (at M = 0 the implication holds only trivially, its hypothesis forcing R = 0 and u = 0). 4.16(a) applies its transfer, with the histograms of total EjN_19 as responses; OAI26lib, ER/Flux/Game.lean (round_counts, pick, play, strategy) proves that case.
 
 ## References
 

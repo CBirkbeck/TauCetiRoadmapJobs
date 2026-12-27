@@ -13,7 +13,8 @@ theorem TauCetiRoadmap.RegretMinimizationAndEquilibria.pureResponse_approach
 
 /-- 1.6: histograms suffice. For `M ≥ 1`, if every `h : X → ℕ` of total `M` has a response `c`
 with `Σ_x h x · u c x ≤ -n R`, then every nonnegative weight has a response whose weighted payoff
-is at most `0`. -/
+is at most `0`. The hypothesis `1 ≤ M` makes the scaling `M / Σ_x w x` of the proof positive; at
+`M = 0` the implication holds only trivially, its hypothesis forcing `R = 0` and `u = 0`. -/
 theorem TauCetiRoadmap.RegretMinimizationAndEquilibria.pureResponse_of_histogram
     {X C : Type*} [Fintype X] [Nonempty X] (u : C → X → ℝ) {R : ℝ}
     (hu : ∀ c x, |u c x| ≤ R) {M : ℕ} (hM : 1 ≤ M)
