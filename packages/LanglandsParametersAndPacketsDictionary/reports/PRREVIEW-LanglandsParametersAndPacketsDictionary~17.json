@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParametersAndPacketsDictionary~17",
+  "head": "8e921e30ed781290f27f0f93617dc10965c289c8",
+  "pr": 9352,
+  "folder": "LanglandsParametersAndPacketsDictionary",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 19f309c; checked: the title and description sentence by sentence against the head (needs lines, supplier sections, Suggested.lean diffs, the count of 126 recorded units), the supplier sections Layer 8 cites where the pull request changed them (DeligneLusztigTheory 3.1, SmoothRepresentationsOfLocalGroups SR.6a), three recomputed rows, the layers against the merge base, the fingerprint record; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no warning; two format notes carried over",
+  "text": "2270101f0df5051b",
+  "supplier_gaps": "add"
+ }
+}
