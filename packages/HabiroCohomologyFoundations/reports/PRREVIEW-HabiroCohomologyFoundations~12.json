@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HabiroCohomologyFoundations~12",
+  "head": "9817abc72c4d433797b0120a913ee10b7e933a5d",
+  "pr": 9430,
+  "folder": "HabiroCohomologyFoundations",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 7 changed lines since d163a5c. Checked: the corrected expansion of 1.7 recomputed on Z_p[x], J=(x), with delta(x)=0,1,x at p=2,3,5 (iterates up to 3, truncated in h), all coefficients within the stated bounds; QH Remark A.7, Lemmas A.5, A.6, 3.29, 4.27 read at their locators; supplier citations of 1.7 resolved on main; dependency check 0 problems, section check 0 findings, no new supplier gap (5 inherited, one small correction on untouched text); Suggested.lean elaborates with sorry warnings only; fingerprint record strengthened, correct. No seeded-sample target lies in the changed or affected text.",
+  "text": "6b19d65c61e9a069",
+  "supplier_gaps": "add"
+ }
+}
