@@ -16,8 +16,8 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 74, 75, 92, 94, 96, 98, 100). Cited by printed number and page, not by PDF-text or build/main.tex lines. M1; comparisons only (Manuscript lines), never an input of a route."
-cited_for = ["4", "5", "6", "12", "15", "17", "18"]
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 74, 75, 92, 94, 96, 98, 100). Cited by printed number and page, not by PDF-text or build/main.tex lines. M1; comparisons only, never an input of a route."
+cited_for = ["2.4", "2.5", "2.6", "4.12", "5.15", "6.17", "6.18"]
 
 [[source]]
 id = "OAI26lib"
@@ -35,4 +35,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Desk/Luxury.lean; the 30 other restated or located files were read at the same commit through the sources service. Consulted as text, nothing built; cited by file path and declaration name."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
+cited_for = ["0.19", "0.20", "0.21", "0.22", "0.23", "1.1", "1.2", "2.3", "2.4", "2.5", "2.6", "3.7", "3.8", "3.9", "3.10", "4.11", "4.12", "5.13", "5.14", "5.15", "5.16", "6.17", "6.18"]
