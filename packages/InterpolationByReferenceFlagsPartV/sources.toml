@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "InterpolationByReferenceFlagsPartV"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 7.12 (p. 432); Definition 7.15 (p. 434) and the bar-depth bound at the top of p. 435; Definition 7.22 (p. 444); Definition 7.23 (p. 445); Section 7.4.6, the erasure as a sum over routed edges (p. 446)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T15:37:50Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 432-435 and 444-446). Cited by printed number and page, for comparisons only (the Relations of 1.1, 2.4, 4.7 and 5.10); the text-line numbers of the filed issue are the filer's and are not used."
+cited_for = ["1.1", "2.4", "4.7", "5.10"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/SQ/Route/{Socket, Arc, Reserve, Witness, Signal, Link, Polar, Carriage, Canal, Pool, Routes}.lean and RC/Lens/HitCost.lean; each item names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Route/Socket.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Route/Socket.lean"
+fetched_at = "2026-12-27T15:37:59Z"
+sha256 = "c44195353776cc6d9df06e0be8c6a65b13a64bde326d3b05ae093de6101f39f9"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by SQ/Route/Socket.lean; the other ten Route files and Lens/HitCost.lean were read at the same commit through the sources service. Read as text, nothing built; none of the twelve files contains sorry, an axiom or native_decide. Cited by folder, file and declaration name, never by line."
+cited_for = ["1.1", "1.2", "2.3", "2.4", "3.5", "3.6", "4.7", "4.8", "5.9", "5.10"]
