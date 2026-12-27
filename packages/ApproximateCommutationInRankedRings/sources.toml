@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ApproximateCommutationInRankedRings"
+
+[[source]]
+id = "AC19"
+authors = "Pere Ara, Joan Claramunt"
+title = "Sylvester matrix rank functions on crossed products"
+year = 2019
+arxiv = "1902.06476v1"
+locator_scheme = "theorem"
+locator = "Definition 2.1 (p. 3)"
+url = "https://arxiv.org/abs/1902.06476v1"
+fetched_from = "https://arxiv.org/pdf/1902.06476v1"
+fetched_at = "2026-12-27T13:51:31Z"
+sha256 = "6654c4bcf84dab1f34a3cd13f2ea3d894c82c9f95ec40da47f062e9e7d47ab7e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "arXiv v1, the version the filing cites and the version read; Definition 2.1 on printed p. 3 (page foot read). Source of the words pseudo-rank function on a regular ring (values in [0, 1], rk 0 = 0, rk 1 = 1, (R2), (R3)) used in 1.1(a); comparison of words only, no route input. Same key and entry as in ProjectionValuedMeasuresOnRankedRings."
+cited_for = ["1.1"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by C08/Approx/Ring.lean; Cut, CutFacts, Mix, Kernel, Amplify, Correct, Repair, Readout, Graph, Web, Predict, Grid and Tune (.lean, same folder) were read at the same commit through the sources service. No sorry, admit or axiom in the fourteen files; they import Mathlib and one another only. Read as text, nothing built; cited by folder, file and declaration name (Lab, Cells, Code, HasCodes, Kernel.bound, Seed.amplify, Seed.star, Sound.correct, joint_bound, shadow, Web.exists_hits, Law.predict, Grid.exists_grid, Grid.decode, Tune.exists_tune, Tune.rule), never by line in the roadmap. Same key as in ProjectionValuedMeasuresOnRankedRings and RankAndOrderOfVanishing."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C08/Approx: Ring, Cut, CutFacts, Mix, Kernel, Amplify, Correct, Repair, Readout, Graph, Web, Predict, Grid, Tune"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C08/Approx/Ring.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C08/Approx/Ring.lean"
+fetched_at = "2026-12-27T13:53:11Z"
+sha256 = "c5bada26323e2d335a0e17673c7d932f0c23910c7d517013f39b2f4065a07c49"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read). Definition 12.8 (finite measurement) on p. 761; Section 12.3 (prescribing measurements on a graph) pp. 762-765; Section 12.4 (comparison of measurements at two vertices) pp. 765-766, with (12.6) on p. 765; Section 12.5 (commuting operators from polynomial evaluation) pp. 766-769, with (12.7) on p. 768. Comparison only (M1 of the filing). Same key as in AnalyticRankFromPrimeSums and RankAndOrderOfVanishing."
+locator_scheme = "section"
+locator = "Definition 12.8 (p. 761); Sections 12.3-12.5 (pp. 762-769), with (12.6) and (12.7)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T13:56:24Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["11"]
