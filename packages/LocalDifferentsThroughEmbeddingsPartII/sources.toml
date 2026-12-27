@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf, commit 25d68c0, Apache-2.0; machine-written, not refereed. Same file (sha256) and key as the other roadmaps of the family. Printed page numbers equal page positions (running heads checked: p. 21). Cite printed numbers only, never lines of build/main.tex."
-cited_for = ["Relation to the manuscript", "1.2", "RamificationOfCompleteDiscretelyValuedFields §4a.4"]
+cited_for = ["Relation to the manuscript", "1.2"]
 
 [[source]]
 id = "OAI26lib"
@@ -45,7 +45,7 @@ year = 1979
 venue = "Graduate Texts in Mathematics"
 doi = "10.1007/978-1-4757-5673-9"
 locator_scheme = "chapter"
-locator = "Ch. I §6, Proposition 18; Ch. III §4; Ch. III §6, Proposition 13; Ch. IV §1, Propositions 2–4"
+locator = "Ch. I §6, Proposition 18; Ch. III §4; Ch. III §6, Proposition 13; Ch. IV §1, Propositions 2 and 4"
 url = "https://doi.org/10.1007/978-1-4757-5673-9"
 licence_class = "none"
 status = "uncertified"
