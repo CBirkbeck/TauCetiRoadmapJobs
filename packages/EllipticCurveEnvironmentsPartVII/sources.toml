@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticCurveEnvironmentsPartVII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 3.6 and Theorem 3.7 'Elliptic transfer' (i), (iii) (p. 25) and (iv) (p. 26); Definition 3.9 (p. 32); Definition 3.20 and Lemma 3.21 (p. 40); Definition 3.22 and Lemma 3.23 (p. 42); Definition 3.84 (p. 112); Definition 4.1 (p. 118); Definitions 4.2 and 4.3 (p. 119); Definition 7.39 (p. 461); Definition 7.41 (p. 462); Definition 7.42 (p. 465)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T11:54:43Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 25, 26, 32, 40, 42, 112, 118, 119, 461, 462 and 465 read). Every printed number the filing names exists with the title it gives. Same key and file as in the EllipticCurveEnvironments manifest. Comparison only (the section Relation to the manuscript), never a route input."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits, by path and declaration name: EC/Palette, EC/Paint, EC/Wash (1.1); EC/Depth, EC/Temper, EC/Dilute, EC/Spray, EC/Budget (2.2); EC/Fourier, EC/Localize (3.3); Spectral/Spectrum, Spectral/Kernel, Spectral/Fourier, Spectral/Change, Freeze/Keys, EC/Detector, EC/ChipLift (4.4); Place/Complete (the instance of the class of place data, located only); Mist/Absolute (a tactic file's class, named only)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Palette.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Palette.lean"
+fetched_at = "2026-12-27T11:54:44Z"
+sha256 = "c46515400f67b067dd0a11885daf51ab384119809543f45187ea550a36f00b3d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/EC/Palette.lean; the 16 further restated files and the two located files were read at the same commit through the same service. Every filed line range lies inside its file and every filed declaration name is at the line given, except that the private abbreviation Haze sits two lines above the line the filing gives for it. None of the seventeen restated files contains sorry, admit, an axiom or native_decide, and none carries a copyright line; their direct imports outside the list are exactly the seventeen support files the filing names. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same repository and commit as the OAI26lib entries of the other EllipticCurveEnvironments manifests."
+cited_for = ["1.1", "2.2", "3.3", "4.4"]
