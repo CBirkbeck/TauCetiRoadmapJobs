@@ -1,0 +1,1110 @@
+{
+ "roadmap": "VerticalFluxReductionPartII",
+ "title": "Vertical flux reduction, part II",
+ "parent": "VerticalFluxReduction",
+ "summary": "Supplier roadmap for the vertical flux reduction of VerticalFluxReductionPartIII, which the formal proofs of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness apply. It states the flux theorem with every definition (regimes, charge, requests, valid requests, setups, answers), proves its first conjunct, the prediction of heights by a global predictor built from three bids, and proves the band theorem: under a regime every test page of a job has a page band. On the way it builds the calculus of charge for every weight, scores along moves, tilted potentials and their peaks, comparator sweeps along signed shift systems, saturation for continuum families on tiny types, and the joint choice of peaks at every tilt; it adds to GraphConnectivityAndFlows a section on tilted maximisers of a supermodular function and invariant minimisers.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Requests and the statement of the flux theorem",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "VerticalFluxReductionPartII.Request",
+     "statement": "(a) A regime for an input z: EjS_50 ≤ G, Ej_15 ≤ l, L EjS_16-moderate, |Ω|ₕ = EjN_30, Slack_680000000 ≼ A; under a regime Big = [EjN_12] is G-small. (b) charge(U) = ht(zone U); X bare if ht(num X) = ht(den X) = 0; f clean if its graph has charge 0; pigmented zones (yields of paints of the pool) and plain objects. (c) A request: an object V, keepers keep_i : V → V, a G-small K, tests j with src_j, tube_j : src_j → V^K, rate_j, target_j ∈ R_G. (d) tubePow_j = exchange ∘ tube_j^I, pull_j(Y) = tubePow_j⁻¹(Y^K), price_j(Y) = charge(pull_j ⊥) − charge(pull_j Y) − rate_j·dim Y; synchronized Y: charge(Y) and every spill(keep_i^I, Y) EjS_17-tiny; good endomorphisms; total = V^Big.",
+     "hypotheses": [
+      "z an input with scale G (GlobalAndLocalRegisters §2.5)",
+      "m a mill of z with cold category C (GlobalAndLocalRegisters §5.13)",
+      "r a pool of z (InterpolationAtRetainedPlaces §6.21)",
+      "I G-small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Request.lean (Regime, Bare, Clean, Pigment, Plain, charge, tubePow, probe, fee, Request, spill, price, Sync, Good, total)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §3.7",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "roadmap:ExtractionOfGaussianFlags §1.1"
+     ],
+     "api": [
+      {
+       "name": "price_bot",
+       "role": "evaluation",
+       "statement": "price_j(⊥) = 0 for every test j and every G-small I."
+      },
+      {
+       "name": "big_small",
+       "role": "structure",
+       "statement": "Under a regime, Big is G-small."
+      }
+     ],
+     "tests": [
+      {
+       "name": "prices at the bottom",
+       "kind": "degenerate",
+       "statement": "price_j(⊥) = 0; the variant without the term charge(pull_j ⊥) gives −charge(pull_j ⊥), not 0 when the kernel pull_j(⊥) has positive charge."
+      },
+      {
+       "name": "order of the exchange",
+       "kind": "computation",
+       "statement": "For K = I = {0, 1}, pull_j(Y) = {x : for every k, (tube_j(x_i)_k)_i ∈ Y}."
+      },
+      {
+       "name": "bare objects of the trivial gauge",
+       "kind": "non-example",
+       "statement": "For ht = dim only the zero object is bare."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "VerticalFluxReductionPartII.Request.Valid",
+     "statement": "(a) Validity of a request for a pool: V bare, dim V EjS_5-moderate and not EjS_5-tiny; keepers EjS_18-small, K EjS_14-small, tests SlackS_550000000-small and nonempty; legal data; 0 < target_j EjS_5-moderate and not EjS_5-tiny, rate_j EjS_14-moderate, tube_j surjective, src_j bare; price_j(⊤) ≤ (target_j/1000)·dim(total) and price_j(Y) ≤ₐ[EjS_10] price_j(Y′) for synchronized Y ≤ Y′ in Sub(total); V plain; legal families of paints reading den(src_j), the zones of the graphs of the keepers and of the tubes. (b) A setup: an internal environment e, an internal stock S on its number, a hyperreal L′ with Veto(L′, e, S), an action of S on V with good scalars and gates, dim ker gate(g) EjS_8-tiny for ready g at 1/L′, and id_V + id_V injective.",
+     "hypotheses": [
+      "z with a regime",
+      "a a request on m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Request.lean (Valid, 24 fields); F/Target.lean (Request.Setup)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:ObstructionToMixingPartII §1.1",
+      "roadmap:ObstructionToMixingPartIII §6.21",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:SamplingFromExpandingNets §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bare objects have synchronized ends",
+       "kind": "degenerate",
+       "statement": "If V is bare, ⊥ and ⊤ of total are synchronized, so validity gives 0 ≤ₐ[EjS_10] price_j(⊤)."
+      },
+      {
+       "name": "validity excludes the zero object",
+       "kind": "non-example",
+       "statement": "dim 0 is EjS_5-tiny, so no request on 0 is valid."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.fluxTheorem",
+     "statement": "(a) Answer(a, t): a sector s of total and a legal u : N → Sub obj(s) with s.lo, s.hi synchronized, price_j(s.hi) − price_j(s.lo) ≤ 10·target_j·dim obj(s) for every test j, 1 ≤ dim obj(s), up_s(emit(u)(i)) synchronized for every i, penalty(u) ≤ dim obj(s)/100. (b) The flux theorem (stated here; proved in VerticalFluxReductionPartIII §18): (P) Prediction(m, r) for every input, mill and pool; and (A) under a regime, every request valid for a pool with a setup has Answer(a, t) for every template t for C.",
+     "hypotheses": [
+      "(P): z an input, m a mill, r a pool, no regime",
+      "(A): z with a regime, a valid for r with a setup, t a template for C (ExtractionOfGaussianFlags §2.9(a))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Target.lean (Request.Answer, Theorem); term F/Main.lean (reduction), VerticalFluxReductionPartIII's; comparison OAI26TSF Theorem 12.3 (p. 329), Proposition 18.3 (p. 477), Theorem 18.5 (p. 484), OAI26BSD Theorem 3.65 (p. 88)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "roadmap:ExtractionOfGaussianFlags §2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "answers are not empty",
+       "kind": "non-example",
+       "statement": "The sector (⊥, ⊥) meets every clause except 1 ≤ dim obj(s)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Charge, bids and the prediction of heights",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.charge_calculus",
+     "statement": "(a) charge ≥ 0, Lipschitz charge(U) ≤ charge(V) + lip·travel(U, V), submodular, additive on ×, Π and powers (charge(U^I) = res|I|ₕ·charge(U)); products and powers of bare objects are bare, and charge(⊥) = charge(⊤) = 0 on them. (b) For f spelled or clean, charge(U ⊓ f⁻¹V) + charge(f(U) ⊔ V) ≤ charge(U) + charge(V); a clean f has charge(⊤_X) = 0 = charge(⊥_Y), charge(f(U)) ≤ charge(U) (equality and X bare if f injective), charge(f⁻¹V) ≤ charge(V) (equality and Y bare if f surjective); spelled maps between bare objects are clean. (c) Closure of clean maps between bare objects and of charge-0 subobjects. (d) The same for every weight w with a Lipschitz constant c ≥ 0.",
+     "hypotheses": [
+      "I G-small; A, B legal families",
+      "for (d): w a weight (HyperfiniteLengthCategoriesPartIII §4.17), c ≥ 0 with w(U) ≤ w(V) + c·travel(U, V)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Charge.lean (charge_nonneg, charge_change, charge_submod, charge_prod, charge_pi, charge_pow, Bare.*, charge_spell, Clean.*, Washed); F/Clean.lean; (d) written here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:VerticalFluxReduction §2.3",
+      "roadmap:VerticalFluxReduction §2.4",
+      "roadmap:VerticalFluxReduction §2.6"
+     ],
+     "api": [
+      {
+       "name": "Clean.zero",
+       "role": "constructor",
+       "statement": "0 and the identity between bare objects are clean."
+      }
+     ],
+     "tests": [
+      {
+       "name": "the zero weight and the dimension",
+       "kind": "degenerate",
+       "statement": "w = 0: every map clean; w = dim, c = 1: w-bare objects are 0."
+      },
+      {
+       "name": "the Lipschitz constant",
+       "kind": "non-example",
+       "statement": "For w = dim, c = 1 works and c = 0 fails at (⊤, ⊥)."
+      },
+      {
+       "name": "equality needs injectivity",
+       "kind": "non-example",
+       "statement": "The zero map between bare objects has charge(0(U)) = 0 < charge(U) when charge(U) > 0."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.sandwich_tender",
+     "statement": "(a) Backed(S, x, k): every form supported on {w : card w ≤ M, k ∈ w} has 2L·E_t σ(e(x × y, test_t)) ≤ L·(cap x + 1/M) − cost x + dust − S; Posted(S): accept of the coupon (a, b, y, c, test, S) and Backed for a one-slot x and a ticket k; RichAt(E, (a, b, y, c, test, 0)) gives Posted(S) for some S. (b) bid(y, test), a chosen real with Posted whenever possible; posted under richness and volume bounds G_P. (c) For an input with Ω G-small, a mill and fine eligible y: Sandwich(tender(y, test)), i.e. tender is G-moderate, bscore(U, 1 + δ) ≤ res tender for every zone U, and res tender ≤ bscore(W, 1) for some W, with bscore(y, test, U, ρ) = lip·dim U − 2·lip·mean_t dim((U × zone y).image test_t) − ρ·ht U.",
+     "hypotheses": [
+      "F a frame (GlobalAndLocalRegisters §1.3(c)) with extra E",
+      "a, b, c shapes, y a bundle on b, coupon tests test_t",
+      "(c): Ω G-small, y fine and eligible for r"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Quote.lean (Cert, Posted, posted_of_richAt); F/Master.lean (Sandwich, sandwich); F/Normalize.lean (bid, posted_bid, tender, Eligible, sandwich_tender); T2"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §3.7",
+      "roadmap:GlobalAndLocalRegisters §3.9",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:InterpolationAtRetainedPlaces §6.20",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "mathlib:convexHull",
+      "mathlib:convexHull_min"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the boosted score at ⊥",
+       "kind": "computation",
+       "statement": "bscore(⊥, ρ) = −2·lip·mean_t dim test_t(⊥ × zone y)."
+      },
+      {
+       "name": "the two boosts",
+       "kind": "characterisation",
+       "statement": "bscore(U, 1 + δ) ≤ bscore(U, 1), so the two halves are compatible."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.aware",
+     "statement": "(a) 2·dim throw(U × N) = travel(U, f(ker(N, g))) + dim U + dim g(N) + dim (f, g)(N) for throw(u, n) = (u + f n, g n). (b) ink = (tender(blank g) + tender(blank joint))/2 − tender(shear) is G-moderate and Aware(mist, res ink): res ink ≤ (1 + δ)·ht U + lip·mean_i travel(U, mist_i) for every U, and ht W + lip·mean_i travel(W, mist_i) ≤ res ink for some W, with mist_i = f_i(ker(zone y, g_i)). (c) The identity of (a) for finite-dimensional vector spaces.",
+     "hypotheses": [
+      "U a zone of A, N of B, f : B → A, g : B → D arrows",
+      "(b): z, m as in 2.5(c), y fine and eligible, f_i, g_i internal (i ∈ Ω)",
+      "(c): finite-dimensional vector spaces over a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Stamp.lean (dim_throw, ink, mist, Aware, aware); (c) written here"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:VerticalFluxReduction §2.4",
+      "roadmap:VerticalFluxReduction §2.6",
+      "mathlib:Submodule.finrank_sup_add_finrank_inf_eq",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a shear in the plane",
+       "kind": "computation",
+       "statement": "U = 0, N = K, f = id: g = 0 gives 2 = 1 + 0 + 0 + 1, g = id gives 2 = 0 + 0 + 1 + 1."
+      },
+      {
+       "name": "the factor 2",
+       "kind": "non-example",
+       "statement": "At U = N = K, f = id, g = 0 the left side without the factor 2 is 1 ≠ 2."
+      },
+      {
+       "name": "f = 0",
+       "kind": "degenerate",
+       "statement": "With every f_i = 0, Aware(⊥, v) forces v = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.approved",
+     "statement": "(a) Legal paint operations map, constrain, prod, join, inside, meet, fresh, blank and pi with their yields. (b) Coatings (paints yielding the zone of a subobject) and canvases, built for products, powers, images, preimages and graphs. (c) Approved(N, v): v ≤ expense_N(U) + δ·charge U for every U and expense_N(W) ≤ v for some W, with expense_N(U) = charge U + lip·mean_i travel(U, N_i); on a bare X, Approved(N, approval(d)) for every legal family of coatings d_i of N_i.",
+     "hypotheses": [
+      "paints of r into registers",
+      "(c): Ω G-small, X bare"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Paint.lean; F/Noise.lean; F/Shade.lean; F/Approve.lean (cost, Approved, approval, approved)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:GlobalAndLocalRegisters §3.7",
+      "roadmap:GlobalAndLocalRegisters §3.8",
+      "roadmap:GlobalAndLocalRegisters §3.9",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "roadmap:VerticalFluxReduction §2.3",
+      "roadmap:VerticalFluxReduction §2.4",
+      "roadmap:VerticalFluxReduction §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the blank paint",
+       "kind": "degenerate",
+       "statement": "Approval of the coatings of ⊥ on a bare X is 0."
+      },
+      {
+       "name": "why hull",
+       "kind": "characterisation",
+       "statement": "The zone winner is replaced by its hull, a subobject of no larger charge and travel."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.prediction",
+     "statement": "For every input z, mill m and pool r, Prediction(m, r): with p = ★predict, predict(d) = (bid(batch, id × lock) + bid(batch, id × (out, lock)))/2 − bid(batch, throw(out, lock)), every register B and paint d of r into B have a = ★p(B, d) G-moderate with ht(yield d) ≤ res a ≤ (1 + δ)·ht(yield d). No regime.",
+     "hypotheses": [
+      "z an input, m a mill of z, r a pool of z"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Predict.lean (white, predict, prediction); comparison OAI26TSF §10.1.2 and Definitions 10.2–10.4 (pp. 273–274)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "roadmap:RestrictionSpacesOfStations §5.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "height zero",
+       "kind": "degenerate",
+       "statement": "ht(yield d) = 0 forces res a = 0."
+      },
+      {
+       "name": "the lower bound needs the Lipschitz clause",
+       "kind": "characterisation",
+       "statement": "The lower clause of Aware bounds res a below by ht W + lip·travel(W, yield d) for some W; only the gauge's Lipschitz bound turns this into res a ≥ ht(yield d)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Scores along moves",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "VerticalFluxReductionPartII.Berth",
+     "statement": "(a) A job: a request, a pool for which it is valid, and id_V + id_V injective; keepers and tests are G-small. (b) A berth: an object X with keepers keep_i : X → X, sources src_j with surjective tube_j : src_j → X^K, X and every src_j bare, legal; base and the powers a^I. (c) A move f : a → b: clean, commuting with the keepers, with clean lifts g_j on the sources; identities, 0, composites, sums, good endomorphisms, eval_i, single_i and act(F) for F ∈ Mat_D(I, J) are moves.",
+     "hypotheses": [
+      "z with a regime",
+      "I G-small; D ≤ G a scale, I, J D-small for act"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Seat.lean (Job, Seat, base, Seat.pow, deck, Moves); F/Moves.lean (eval, single, actZ, add)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:VerticalFluxReduction §1.1",
+      "roadmap:VerticalFluxReduction §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K empty",
+       "kind": "degenerate",
+       "statement": "For K = ∅ a move is a clean map commuting with the keepers."
+      },
+      {
+       "name": "orientation of act",
+       "kind": "computation",
+       "statement": "act([[0, 1], [0, 0]])(x₀, x₁) = (x₁, 0), not (0, x₀)."
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.Score",
+     "statement": "A score: a legal form with v(a, ⊥) = 0 and v(a, U) + v(b, V) ≤ v(a, U ⊓ f⁻¹V) + v(b, f(U) ⊔ V) for every move f. (a) Supermodular on each berth, v(a, U) ≤ v(a, U ⊓ ker f) + v(b, f(U)); closed under sums, nonnegative multiples, quotients (by 0: zero) and residue sums; ρ·dim (every ρ) and −charge are scores. (b) Retractions r∘s = id with s(r(U)) ≤ U split v. (c) v(a^I, U) ≤ Σ_i v(a, fragment_i U). (d) Packings are additive and injective; v(a^I, U^I) = res|I|ₕ·v(a, U). (e) Embeddings preserve v; a^I embeds in a^J if |I|ₕ ≤ |J|ₕ. (f) (base^J)_(i∈I) packs into base^H if |I|ₕ·|J|ₕ ≤ |H|ₕ.",
+     "hypotheses": [
+      "p a job; berths a, b",
+      "I, J, H G-small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Score.lean; F/Split.lean; F/Packing.lean; F/Embed.lean; F/Slots.lean"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:VerticalFluxReduction §1.1",
+      "roadmap:VerticalFluxReduction §2.4",
+      "roadmap:VerticalFluxReduction §2.5"
+     ],
+     "api": [
+      {
+       "name": "dim_rate",
+       "role": "constructor",
+       "statement": "ρ·dim is a score for every ρ ∈ R_G."
+      },
+      {
+       "name": "minus_charge",
+       "role": "constructor",
+       "statement": "−charge is a score."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dimension, either sign",
+       "kind": "characterisation",
+       "statement": "ρ·dim satisfies the score inequality with equality for ρ < 0, 0, > 0."
+      },
+      {
+       "name": "a non-score",
+       "kind": "non-example",
+       "statement": "−(dim)² fails supermodularity on two lines of a plane: −2 ≤ −4 is false."
+      },
+      {
+       "name": "fragments add up",
+       "kind": "compatibility",
+       "statement": "For v = dim, (c) is an equality."
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.rated",
+     "statement": "(a) leak_i = spill(keep_i, ·), tc_j(U) = tube_j⁻¹(U^K), price_j; price_j and −leak_i are scores, price_j(⊥) = 0 = leak_i(⊥) = leak_i(⊤) ≤ leak_i. (b) deficit = tier_21·charge + 2·lip·tier_20·leaks, security = deficit/tier_19, safe subobjects (security EjS_14-moderate): −security is a score, safe subobjects closed under ⊓, ⊔, safe subobjects of base^I synchronized. (c) A test page d : Page → tests with denom, rate(d), testCost, sf = −deficit/denom and pr = Σ_i price_(d_i)/denom: denom > 0, denom/tier_19 EjS_5-moderate and not EjS_5-tiny, rate(d)/denom EjS_14-moderate, sf and pr scores, sf ≤ 0, sf(⊤) = 0, safety ⇔ sf EjS_14-moderate. (d) Rated berths; base and base^I (|I|ₕ ≤ EjN_12) are rated; pr(⊤) ≤ dim/1000, pr monotone up to EjS_10 on safe subobjects, 0 ≤ₐ pr(⊤), moderateness bounds.",
+     "hypotheses": [
+      "p a job, a a berth, d a test page"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Price.lean; F/Security.lean; F/Bounds.lean; F/Menu.lean (Menu, denom, testCost, rate, B, D); F/Rated.lean; F/Cap.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "target:3.9",
+      "target:3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:VerticalFluxReduction §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "leaks at the ends",
+       "kind": "computation",
+       "statement": "leak(⊥) = leak(⊤) = 0; the coordinate swap of K² has leak 1 at an axis."
+      },
+      {
+       "name": "constant page",
+       "kind": "computation",
+       "statement": "For d_i = j, denom = tier_19·target_j and pr = price_j/target_j."
+      },
+      {
+       "name": "security witness",
+       "kind": "non-example",
+       "statement": "security ≤ 1 gives charge ≤ Ej_19/Ej_21, EjS_20-tiny; without the tiers only charge ≤ tier_19."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Peaks at every tilt",
+   "targets": [
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.Peak",
+     "statement": "(a) left_t, right_t, pot_t(x) = left_t(x.lo) + right_t(x.hi): scores, pot_t(⊥) = 0, pot_t = pot_s − (t − s)·mass, pot_0 ≤ pr(x.hi), pot_0(⊤) = pr(⊤), supermodular, subadditive over fragments, multiplicative on powers, additive on packings, spliced along moves. (b) Peaks at t: pot_t(y) ≤ₐ[EjS_10] pot_t(x) for every y; stable under ≥ₐ, ≥ₐ 0, powers over EjS_10-small I. (c) pot_t(x) + pot_s(y) + (t − s)·tl(f(x), y) ≤ pot_t(x ⊓ f⁻¹y) + pot_s(f(x) ⊔ y). (d) For peaks x at t and y at s: s ≤ t gives x ⊔ y a peak at s; s < t with t − s not EjS_10-tiny gives tl(x, y), tl(f(x), y) EjS_10-tiny. (e) On rated berths: safety from moderate potential, ⊤ a peak at 0, t·mass(x) ≤ₐ dim/1000, left_t(w.lo) ≤ₐ left_t(x.lo) for w ≤ x.",
+     "hypotheses": [
+      "p a job, d a test page, a, b berths, t, s ∈ R_G",
+      "(e): a rated, t ≥ 0 where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Potential.lean (left, right, pot, pot_splice, Peak); F/Peak.lean (cross, adjust, drop, safe_of_pot, peak_zero, mass_tilt, left_mono)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:VerticalFluxReduction §2.5",
+      "gap:tilted-maximisers"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the sign of the tilt",
+       "kind": "computation",
+       "statement": "Chain 0 < 1 < 2, μ = 0, 1, 2, w = 0, 3/2, 2: maximisers of w − t·μ are 2, 1, 0 at t = 0, 1, 2."
+      },
+      {
+       "name": "comparable sectors",
+       "kind": "degenerate",
+       "statement": "For x ≤ y, (c) is an equality."
+      },
+      {
+       "name": "⊤ at 0 and not at 1/10",
+       "kind": "non-example",
+       "statement": "The mass clause fails for ⊤ at t = 1/10 when dim is not EjS_10-tiny."
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.tariff",
+     "statement": "(a) Molds and folds, with the folds between associations, a^(I⊔J) and a^I × a^J, a^(I×J) and (a^J)^I, a^I and a^J for |I|ₕ = |J|ₕ. (b) Presentations travel(cut x, N_t) = s_t(x) + c_t, additive, pulled back along folds. (c) travel(U × V, graph f) = dim U + dim V − 2·dim(U ⊓ f⁻¹V) + dim X; = travel(U, f⁻¹V) + dim Y for surjective f; travel(U × U, graph g) = 2·spill(g, U) + dim X. (d) Single(a, N, v) and Board(r, a). (e) The tray tray_I with tariff(ρ, σ, ω); (Tariff) for |I|ₕ = EjN_21, testable T and 0 ≤ τ_t ≤ 1, ρ, σ_t, ω_t with lip·ρ/denom =ₐ[EjS_14] 1, lip·σ_t/denom =ₐ τ_t, lip·ω_t/denom =ₐ τ_t + rate(d)/denom such that tray_I presents the tariffs. (f) The identities of (c) for finite-dimensional vector spaces.",
+     "hypotheses": [
+      "p a job with pool r, d a test page",
+      "(f): finite-dimensional vector spaces over a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Fold.lean; F/Offer.lean (travel_graph, travel_graph_epi, travel_graph_guard); F/Offers.lean; F/Fill.lean; F/Board.lean (Solo, Board); F/Layout.lean (Trial, tray, tariff, layout); (f) written here"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.4",
+      "target:2.7",
+      "target:3.9",
+      "target:3.11",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:VerticalFluxReduction §2.3",
+      "roadmap:VerticalFluxReduction §2.4",
+      "mathlib:LinearMap.graph",
+      "mathlib:Submodule.finrank_sup_add_finrank_inf_eq",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "graph travel on a line",
+       "kind": "computation",
+       "statement": "f = id on K: U = V = K gives 1 = 1; U = 0, V = K gives 2 = 2."
+      },
+      {
+       "name": "the spill form",
+       "kind": "computation",
+       "statement": "Swap on K², U an axis: 4 = 2·1 + 2; g = 0 on K: 1 = 2·0 + 1."
+      },
+      {
+       "name": "surjectivity",
+       "kind": "non-example",
+       "statement": "f = 0 : K → K, U = V = 0: 1 ≠ 2."
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.orbit",
+     "statement": "(a) Sweeps: depth q ≼ A G-moderate, spelled injective s_g, low_k, mate_k, braid with their laws; the comparator step cs_k. (b) expense1_N is submodular; on bare X, expense_(s⁻¹N)(U) = mean_a expense1_N(s_a U). (c) (Orbit) On bare X some V fixed by every s_g has expense1_N(V) ≤ expense_(s⁻¹N)(U). (d) Board(r, a) for a mold whose cuts are exactly the subobjects fixed by every s_g, on a bare X with a canvas.",
+     "hypotheses": [
+      "X an object; Ω G-small in (b)–(d)",
+      "(c), (d): X bare"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Sweep.lean (Sweep, submod, tick, braid_tick, mean_select, Fixed, cost_pull, orbit, board)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.7",
+      "target:4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:GlobalAndLocalRegisters §4.11",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "roadmap:VerticalFluxReduction §2.3",
+      "roadmap:VerticalFluxReduction §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one comparator",
+       "kind": "computation",
+       "statement": "Ω = {0, 1}, q = 1: cs_0(ℓ₁, ℓ₂) = (0, ℓ₁ ⊔ ℓ₂)."
+      },
+      {
+       "name": "travel to a fixed subobject",
+       "kind": "non-example",
+       "statement": "travel(·, ℓ₃) is strictly submodular on two other lines: 2 < 4."
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.bitShiftSystem",
+     "statement": "(a) Signed shift systems on (Ω, I) of depth q: mute, surjective src_a, low, mate, braid with the sweep laws except the one on s, src and mute composition laws, isolate, transit and separate; pullback along bijections of Ω. (b) For 2 + 2n ≤ q, Ω = 𝔽₂^q carries one with I = 𝔽₂^n: mute(b, a, i) iff a_b + σ(a)·i = 1, src_a(i) = i + π(a), low_k(a) iff a_k = 0, mate_k adds e_k, braid(g, k, a) adds g + (σ(a)·π(g))(e_0 + e_1) to the bits of index ≥ k. (c) Rows and swings are spelled and injective, swing(braid(g, 0, a)) = swing(g)∘swing(a), products U^I × (S^I × R) are fixed; with id_V + id_V injective and I nonempty every fixed T is such a product; for q G-moderate with q ≼ A the swings form a sweep.",
+     "hypotheses": [
+      "(b): naturals n, q with 2 + 2n ≤ q",
+      "(c): w internal on G-small Ω, I; V, Z objects"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Rotor.lean (Rotor, BitRotor.delta, braid, flip, flip_start, flips); F/Wheel.lean (row, swing, fixed_swing, Wheel.sweep); F/Fixed.lean (unfold_swing)"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:VerticalFluxReduction §2.3",
+      "roadmap:VerticalFluxReduction §2.4",
+      "mathlib:ZMod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth 2, one slot",
+       "kind": "degenerate",
+       "statement": "q = 2, n = 0: braid(g, 0, a) = a + g, swings the four sign patterns."
+      },
+      {
+       "name": "the correction term",
+       "kind": "non-example",
+       "statement": "q = 4, n = 1, a = (0, 0, 1, 0), g = (0, 0, 0, 1): braid = (1, 1, 1, 1), mute(0, ·, i) iff i = 0; without the term it would hold at i = 1."
+      },
+      {
+       "name": "doubling is needed",
+       "kind": "non-example",
+       "statement": "On an 𝔽₂-object the diagonal {(x, (x, 0))} is fixed by every swing and is not a product."
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.strongSaturation",
+     "statement": "(a) tinyHorizon = ★rootCount(idx): n^(idx+1) ≤ horizonN gives n ≤ tinyHorizon, tinyHorizon ≤ horizonN, internally finite types of size ≤ tinyHorizon are testable, n ≤ Cloud_2 gives n ≤ tinyHorizon; the shelf grid covers the internal letters by maps indexed by ℕ → ℕ. (b) (Saturation) continuum families of internal predicates on an internally finite I with |I|ₕ ≤ tinyHorizon with the finite intersection property have a common point; (Selection); (Listing). (c) Browsable types and their closure; Sub X, sectors, I → Sub X are browsable. (d) (Choice) for browsable α, |I|ₕ ≤ tinyHorizon, legal loss with pointwise legal zeros and ε > 0: a legal f with loss(i, f i) ≤ ε.",
+     "hypotheses": [
+      "I internally finite with |I|ₕ ≤ tinyHorizon",
+      "ε > 0 in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/NSA/StrongSat.lean (tinyHorizon, strong_sat, shelf_cover, squeeze, standard_book); F/Tiny.lean (tiny_of_cloud); F/Atlas.lean (Browsable, choose, cuts); (b) T2"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §1.1",
+      "roadmap:HyperfiniteLengthCategories §1.2",
+      "roadmap:HyperfiniteLengthCategories §1.3",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategories §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:SimultaneousNearMinimizers §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "small counts",
+       "kind": "computation",
+       "statement": "rootCount(0) = 3, rootCount(1) = 1; 1 ≤ tinyHorizon."
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.quiver",
+     "statement": "(a) free_τ(U, V) = sf(U) + sf(V) + pr(V) − travel(U, V) − τ·(dim U + dim V); free_τ on a sector is pot_τ; free_τ(U, V) ≤ pot_τ(sorted(U, V)) + pr(V) − pr(U ⊔ V); on rated berths with τ ≥ 0 safety and peaks from free energy. (b) invoice = heat + lip·spend, Numbers, Tendered; invoice/denom = testCost(⊥)/denom − free_τ + three coefficient terms; =ₐ[EjS_10] under Numbers; (Peak) tendered invoices within 1 give peaks. (c) (Quiver) For T internally finite with |T|ₕ ≤ tinyHorizon and legal 0 ≤ τ_t ≤ 1, some legal family x_t has x_t a peak at τ_t on base for every t.",
+     "hypotheses": [
+      "p a job, d a test page, a a berth",
+      "(c): T internally finite, |T|ₕ ≤ tinyHorizon, τ legal in [0, 1]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Free.lean; F/Invoice.lean (heat, invoice, Numbers, Quoted, Quoted.peak); F/Tilt.lean; F/Quiver.lean (Lanes, quiver); comparison OAI26TSF Theorem 10.7 (p. 274), §10.1.3 (p. 275)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.10",
+      "target:3.11",
+      "target:4.12",
+      "target:4.13",
+      "target:4.14",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "free energy of a sector",
+       "kind": "compatibility",
+       "statement": "For U ≤ V, free_τ(U, V) = pot_τ(U, V)."
+      },
+      {
+       "name": "exact numbers",
+       "kind": "degenerate",
+       "statement": "With exact Numbers, invoice/denom = testCost(⊥)/denom − free_τ."
+      },
+      {
+       "name": "the tolerance",
+       "kind": "characterisation",
+       "statement": "1/denom ≤ Ej_5^k/Ej_19 is EjS_10-tiny; a tolerance tier_19 would not be."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Bands",
+   "targets": [
+    {
+     "id": "5.18",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.select",
+     "statement": "(a) Guarded sectors (tl(f(x), x) EjS_8-tiny for every move base → base) and page bands (s ≤ n, t ∈ [0, 1], n a peak at t, floor pot_t(n) − pot_t(s) ≤ₐ[EjS_10] (mass n − mass s)/tier_6, gain (mass n − mass s)/8 + dim V/(40·tier_6) ≤ left_t(n.lo) − left_t(s.lo), n and s guarded). (b) Anchors; ⊤ anchored at 0; peaks with a lower-tilt predecessor of no larger mass are anchored. (c) credit_t(x) = left_t(x.lo) + 2t·dim V − mass(x)/8, credit_0(⊤) = (3/4)·dim V, credit_u(s) < credit_0(⊤) for peaks at u ∈ [1/10, 1/5]. (d) (Select) a credit drop between anchors at tilts 1/(20·tier_6) ≤ u − t ≤ 1/tier_6 gives the page band (s ⊔ x, s, t). (e) (Chain) a legal chain of anchors with t_0 = 0, x_0 = ⊤, steps in [1/(20·tier_6), 1/tier_6], t ≤ 1/5 and t_(EjN_6) ≥ 1/10 gives a page band.",
+     "hypotheses": [
+      "p a job, d a test page, peaks on base"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Band.lean (Guarded, Band, Anchored, anchor_zero, Peak.anchor, credit, credit_zero, credit_late, select, chain)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.9",
+      "target:3.11",
+      "target:4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:VerticalFluxReduction §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the credit witness",
+       "kind": "computation",
+       "statement": "credit_0(⊤) = 0.75·dim V; the bounds at u = 1/10 and 1/5 are 0.20775·dim V and 0.403375·dim V, and the uniform bound of the route is 0.40875·dim V < 0.75·dim V."
+      },
+      {
+       "name": "the tilt gap",
+       "kind": "characterisation",
+       "statement": "u = t gives no margin dim V/(40·tier_6)."
+      },
+      {
+       "name": "guarded",
+       "kind": "non-example",
+       "statement": "(ℓ, ℓ) with a move sending ℓ to ℓ′ ≠ ℓ has tl = 2, not guarded."
+      }
+     ]
+    },
+    {
+     "id": "5.19",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartII.bandTheorem",
+     "statement": "(a) tick(j, k) = (j′ + k′/(2·tier_9))/(10·tier_6) with clipped j′, k′: tick(0, 0) = 0, 0 ≤ tick ≤ 1/5, tick(EjN_6, k) ≥ 1/10, k-steps 1/(20·tier_6·tier_9) not EjS_10-tiny, j-steps in [1/(20·tier_6), 1/tier_6]. (b) (Schedule) a legal family of peaks at every tick. (c) (Quiet) a minimal mass drop over EjN_9 steps is EjS_8-negligible. (d) (Itinerary) legal anchors along the mesh. (e) (The band theorem) every test page of a job has a page band. (f) The bounds of (a) for tick(j, k) = (min(j, N) + min(k, M)/(2M))/(10N) over ℝ, N, M ≥ 1.",
+     "hypotheses": [
+      "p a job, d a test page",
+      "(f): naturals N, M ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "F/Mesh.lean (tick, tick_zero, tick_bounds, schedule, quiet, itinerary, band); (f) written here; comparison OAI26TSF §12.1.1 (p. 328), §12.2 (pp. 330–331), Definition 12.5 (p. 333)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.16",
+      "target:4.17",
+      "target:5.18",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the mesh at N = M = 1",
+       "kind": "computation",
+       "statement": "tick = 0, 1/20, 1/10, 3/20; k-step 1/20; j-steps in [1/20, 1]."
+      },
+      {
+       "name": "the clip",
+       "kind": "non-example",
+       "statement": "Without min(j, N), tick(3, 0) = 3/10 > 1/5 at N = 1."
+      },
+      {
+       "name": "the quiet step",
+       "kind": "computation",
+       "statement": "Equal drops Δ over N steps give Δ ≤ 2·dim V/N."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "VerticalFluxReduction",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§2.6"
+   ],
+   "what": "Mat_D, pick, act; spellings; travel, sorting, splice, tails and fragments; sector operations with mass and tl; weight inequalities. §3.7(c) named in the status of 1.3(b) only."
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "Universe, index set with rootCount, transfer, internal types, testable types, legality, countable saturation."
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§4.12",
+    "§4.13",
+    "§5.14"
+   ],
+   "what": "Scales, R_G, small types, extrema, residue sums, telescoping, the scales Ej_n, Slack_n, Cloud_n."
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "Zones, objects, subobjects, graphs, maps, products, sums, weights."
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4"
+   ],
+   "what": "Forms supported on worlds, the master oracle, realisation."
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§4.14"
+   ],
+   "what": "Sectors, obj, up."
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§1.3",
+    "§2.5",
+    "§3.7",
+    "§3.8",
+    "§3.9",
+    "§4.11",
+    "§5.13"
+   ],
+   "what": "Frames, inputs, registers, ores with cap, cost and the entropy reader, depth completeness, mills."
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "sections": [
+    "§6.20",
+    "§6.21"
+   ],
+   "what": "RichAt; pools, paints, yields, Prediction(m, r)."
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7"
+   ],
+   "what": "Shapes, bundles, scales of a palette, coupons, accept, extras, blanket, prices."
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "Environments, stocks, scalars, signed cell tables, Ready."
+  },
+  {
+   "roadmap": "ObstructionToMixingPartII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Actions of a stock on an object."
+  },
+  {
+   "roadmap": "ObstructionToMixingPartIII",
+   "sections": [
+    "§6.21"
+   ],
+   "what": "Activity and the veto."
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§4.14"
+   ],
+   "what": "Activation problems and certificates (inside Ready)."
+  },
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "sections": [
+    "§1.6"
+   ],
+   "what": "Nets and ports (inside the veto)."
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§5.17"
+   ],
+   "what": "Gauges: ht a weight with the Lipschitz bound."
+  },
+  {
+   "roadmap": "SimultaneousNearMinimizers",
+   "sections": [
+    "§4.17"
+   ],
+   "what": "The shelf queue, capacity and capture."
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§1.1",
+    "§2.9"
+   ],
+   "what": "Powers and their isomorphisms; templates. §2.8 named in the status of 1.3(b) only."
+  },
+  {
+   "roadmap": "GraphConnectivityAndFlows",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "Submodularity on lattices and the sublattice of minimisers; receives the added §4.5 (gap tilted-maximisers)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "VerticalFluxReductionPartIII",
+   "what": "Takes the flux theorem 1.3(b) as its goal; uses 1.1–1.3, 2.8, 3.9–3.11, 4.12, 4.16, 5.18 and 5.19(e)."
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+   "what": "The flux theorem 1.3(b) as a hypothesis of its arrangement."
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "Names 4.12 and the tilted-maximiser section added to GraphConnectivityAndFlows."
+  },
+  {
+   "roadmap": "TateShafarevichFiniteness",
+   "what": "Through VerticalFluxReductionPartIII, whose reduction its formal proof applies."
+  },
+  {
+   "roadmap": "RankAndOrderOfVanishing",
+   "what": "Through VerticalFluxReductionPartIII."
+  },
+  {
+   "roadmap": "ZerosOfEllipticLFunctions",
+   "what": "Through VerticalFluxReductionPartIII."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "tilted-maximisers",
+   "title": "Tilted maximisers of a supermodular function; invariant minimisers",
+   "neededBy": [
+    "4.12"
+   ],
+   "detail": "GraphConnectivityAndFlows §4.1 states submodularity on lattices and the sublattice of minimisers (TauCeti.IsSubmodular.isSublattice_minimizers), the exact one-function case. The added section §4.5 states, for a lattice L, a linearly ordered field K, w : L → K supermodular, μ : L → K modular and monotone, and w_θ = w − θ·μ: (i) w_t(a) + w_s(b) + (t − s)(μ(a ⊔ b) − μ(b)) ≤ w_t(a ⊓ b) + w_s(a ⊔ b); (ii) for s ≤ t, an ε-maximiser a of w_t and an ε′-maximiser b of w_s, a ⊔ b is an (ε + ε′)-maximiser of w_s, a ⊓ b one of w_t, (t − s)(μ(a ⊔ b) − μ(b)) ≤ ε + ε′, and μ(a ⊔ b) − μ(b) ≤ (ε + ε′)/(t − s) if s < t; (ii′) the same with J-maximisers for a convex subgroup J of K, with (t − s)(μ(a ⊔ b) − μ(b)) ∈ J; (iii) for s < t and μ strictly monotone every maximiser of w_t lies below every maximiser of w_s; (iv) for a group acting by lattice automorphisms with finite orbits and a submodular invariant f, the join of the orbit of a minimiser is an invariant minimiser; (v) (i), the division-free (ii) and (ii′) hold over any linearly ordered commutative ring, and (iv) needs only a finite orbit of the given minimiser. Routes and Checks as in the README's contract. 4.12(c)–(d) apply (i) and (ii′) with J the elements of R_G of EjS_10-tiny value.",
+   "needs": "A statement of approximate maximisers of a supermodular function minus a multiple of a modular monotone one at two tilts, with errors uniform or in a convex subgroup, their order across tilts, and invariant minimisers of a finite orbit.",
+   "supplier": "GraphConnectivityAndFlows",
+   "section": "Layer 4: the structure of minimum cuts"
+  }
+ ]
+}
