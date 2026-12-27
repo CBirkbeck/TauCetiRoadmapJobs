@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovProcesses~8",
+  "head": "7b178a3c41f367d1918cd4682b87cd0165af873c",
+  "pr": 8420,
+  "folder": "MarkovProcesses",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since 672a01f; checked both inherited jump-SDE pointers and the PR-owned kinetic pointer, previous remarks, generator and martingale witnesses, ownership and PR text. No seeded source target changed. Worker automatic checks inspected; dependency and section checks passed; targeted build, direct elaboration and 26 signature queries passed. One untouched import-format note; TeX scan false positives verified.",
+  "text": "01eed8d779d67e04",
+  "supplier_gaps": "add"
+ }
+}
