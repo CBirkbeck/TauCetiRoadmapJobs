@@ -17,10 +17,14 @@ Not statable at the pins:
   length categories at a scale with their objects, elements at a precision, relations, maps and
   dimensions with values in the residue field R_G (HyperfiniteLengthCategoriesPartIII, with the
   scales and R_G of HyperfiniteLengthCategoriesPartII).
-* *Cold balance* (README 1.5(b)): the rank of the joint evaluation of a G-small family of pairwise
-  apart live slots is unit·min(res x, Σ_i res μ_(s_i)). It lacks, beyond these, slots and their
-  fine lengths (RestrictionSpacesOfStations), and station plates with their sections, evaluations
-  and residue sums (RestrictionSpacesOfStationsPartII, HyperfiniteLengthCategoriesPartII).
+* *Cold balance* (README 1.5(b)): for plates with dim V(x) = unit·res x on widths, evaluations
+  commuting with the cold restrictions and with the inclusions of sections, and the joint
+  evaluation of every G-small legal family of pairwise apart live slots onto at the widths whose
+  residue is the residue sum of their fine lengths, the rank of the joint evaluation of every such
+  family at every width x is unit·min(res x, Σ_i res μ_(s_i)). It lacks, beyond these, slots and
+  their fine lengths (RestrictionSpacesOfStations), and station plates with their sections,
+  evaluations and residue sums (RestrictionSpacesOfStationsPartII,
+  HyperfiniteLengthCategoriesPartII).
 * *Exact balance* (README 2.8(f)): for rooted plain plates, a synchronized cut U and
   0 ≤ x ≤ ledge, the arc projection maps the binding into itself, onto a subobject of dimension
   B·mass(U)·res x·res share(p, a, b). It lacks, beyond these, rolling actions and free bars
