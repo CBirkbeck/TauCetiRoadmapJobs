@@ -21,7 +21,7 @@ Not statable at the pins:
   (HyperfiniteLengthCategories and HyperfiniteLengthCategoriesPartII), and the ring `Z_G` with its
   action on objects (VerticalFluxReduction).
 * the pencil inequality in a strict calculus (README 0.20(a)): for matrices `A`, `B`, scalars
-  `c i` whose differences act injectively on the points and subspaces `S`, `X`,
+  `c i` whose differences act injectively on the module of points and subspaces `S`, `X`,
   `(N - 1) * rel (B S) X ≤ Σ i, rel ((A + c i • B) S) X` and the same for `A`. It lacks strict
   submodule calculi with their points and relative values (DimensionModulesAndDefinableSubspaces).
 * the vanishing of readings (README 2.11): a runner into a torsion-free object that obeys the

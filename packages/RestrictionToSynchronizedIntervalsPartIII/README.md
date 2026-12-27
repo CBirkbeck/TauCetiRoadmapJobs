@@ -74,7 +74,7 @@ Below, Layer 0 proves the pencil inequality for strict submodule calculi and for
 - **Junk values.** ⌊x⌋_ℕ is the natural floor, 0 for x < 0, so cursor(x) = 1 for x < (log 2)/n; log 0 = 0, so logSize(0) = 0; res sends non-moderate elements to 0; #I − 1 = −1 for empty I, and every statement that needs I nonempty says so; den(b, n, d) of 2.11 is computed in R_G, vanishes at n = 2 and n = 3, and is used only for b, n ≥ 100, where it is positive; in(s, w) of 4.14(d) takes a fixed index when no index has side s and code w reversed; pack(…, z, …) of 2.8 reads z = 0 as the sample at infinity.
 - **Universe levels.** Index types are internal types of the lowest universe; probes are of the fixed level of HyperfiniteLengthCategories §3.8(b).
 - **Statuses and the collection's proofs.** Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of the named roadmaps and earlier sections. *Definitions*: the section defines. Every statement of 1.1–5.18 except those written here has a declaration with a closed term in the collection's Lean development (OAI26lib, lean/OAI/NumberTheory at commit 25d68c0, abbreviated ER = EllipticRank and RC = RankCircuits) and is proved there; its files and declarations are named at the section, in plain type, as the library's names and not as Lean names of this roadmap. The library calls a torsion-free object Flat, a ℤˢ-module structure a Turnstile, a module structure over the integer grid a Paddle, a partial permutation a Mic and a hyperletter a Hy Letter. Written here, and not the collection's: 0.20, the clauses 1.5(c), 4.14(e) and 4.15(f), the arithmetic of the routes that the library's tactics close without display, every Check and every comparison. OAI26TSF (M2) and OAI26BSD (M1) are cited by printed number and page and are compared, never used. All three texts are machine-written and unrefereed.
-- **Formal statements.** Length categories at a scale, internal types, legality and the residue fields R_G are the objects of HyperfiniteLengthCategories and its Parts II and III, and strict calculi those of DimensionModulesAndDefinableSubspaces; neither pinned library has them. The roadmap's Lean file states against the pinned Mathlib the one headline theorem statable there, the pencil inequality for linear maps of vector spaces (0.20(b)), as `pencil_rank_sum_direction` and `pencil_rank_sum_offset`. Its module docstring names as not statable at the pins the pencil inequality in a length category (1.4(c)) and in a strict calculus (0.20(a)), the vanishing of readings (2.11), stability under every grid matrix (4.15(e)–(f)), and the exact length and the dial theorem (5.18(b) and (d)), with the carriers each lacks. The layout identities 4.14(e) over a semiring are statable with Mathlib's `PEquiv.toMatrix` but are elementary identities on the way to 4.15, not headline theorems, and stay targets of this README. The file declares no sorry'd data and sets no option.
+- **Formal statements.** Length categories at a scale, internal types, legality and the residue fields R_G are the objects of HyperfiniteLengthCategories and its Parts II and III, and strict calculi those of DimensionModulesAndDefinableSubspaces; neither pinned library has them. The roadmap's Lean file states against the pinned Mathlib the one headline theorem statable there, the pencil inequality for linear maps of vector spaces (0.20(b)), as `pencil_rank_sum_direction` and `pencil_rank_sum_offset`. Its module docstring names as not statable at the pins the pencil inequality in a length category (1.4(c)) and in a strict calculus (0.20(a)), the vanishing of readings (2.11), stability under every grid matrix (4.15(e)–(f)), and the exact length and the dial theorem (5.18(b) and (d)), with the carriers each lacks. The layout identities 4.14(e) over a semiring are statable with Mathlib's `PEquiv.toMatrix`, and the urn inequality 1.6(b) over an ordered field, but both are elementary steps on the way to 4.15 and 2.10, not headline theorems, and stay targets of this README. The file declares no sorry'd data and sets no option.
 
 ## Layer 0: The pencil inequality in a strict calculus
 
@@ -84,7 +84,7 @@ The pencil inequality of 1.2 and 1.4 has a form for strict submodule calculi, th
 
 This section belongs in DimensionModulesAndDefinableSubspaces §4.6, as a clause (g) "Pencils", after the clause (f) on length functions that VerticalFluxReduction §0.15 places there.
 
-Let M be a strict calculus over a commutative ring R (DimensionModulesAndDefinableSubspaces §2.1) whose arity one has a least subspace, so that every arity has its least subspace ⊥ and images tA and kernels A ∩ ker t are defined (DimensionModulesAndDefinableSubspaces §3.4), and let W be its module of points (DimensionModulesAndDefinableSubspaces §2.4). Let A and B be κ × ι matrices over R, N ≥ 1, and c_1, …, c_N ∈ R such that multiplication by c_i − c_j is injective on W for i ≠ j; put P_i = A + c_i·B.
+Let M be a strict calculus over a commutative ring R (DimensionModulesAndDefinableSubspaces §2.1) whose arity one has a least subspace, so that every arity has its least subspace ⊥ and images tA and kernels A ∩ ker t are defined (DimensionModulesAndDefinableSubspaces §3.4), and let W be its module of points (DimensionModulesAndDefinableSubspaces §2.3), which represents M through the points of its subspaces (DimensionModulesAndDefinableSubspaces §2.4). Let A and B be κ × ι matrices over R, N ≥ 1, and c_1, …, c_N ∈ R such that multiplication by c_i − c_j is injective on W for i ≠ j; put P_i = A + c_i·B.
 
 (a) For subspaces S of arity ι and X of arity κ:
 
@@ -96,15 +96,15 @@ If arity one has a greatest subspace too, then (N − 1)·val₀(B⊤) ≤ Σ_i 
 
 Route (T1).
 - (a) Compute with points (DimensionModulesAndDefinableSubspaces §§2.4 and 3.4). Put Y_i = P_iS + X = P_iS ⊔ X and W_k = Y_1 ⊓ ⋯ ⊓ Y_k. Let j ≤ k < i and let x be a point of S with P_ix a point of W_k. Then (c_i − c_j)Bx = P_ix − P_jx is a point of Y_j. For c = c_i − c_j, the matrix c·1 lies in hom(Y_j, Y_j), a submodule containing 1 (DimensionModulesAndDefinableSubspaces §1.1, (P1)), so cY_j ≤ Y_j (DimensionModulesAndDefinableSubspaces §3.4(c)); the points of Y_j ∩ ker(c·1) are the points of Y_j killed by c, which are 0, so that kernel is ⊥ (DimensionModulesAndDefinableSubspaces §2.4(c)); rank–nullity (DimensionModulesAndDefinableSubspaces §4.6(b), which needs only the least subspace) gives val₀(cY_j) = val₀(Y_j), and strictness gives cY_j = Y_j (DimensionModulesAndDefinableSubspaces §4.1(a)). So the point (c_i − c_j)Bx of Y_j is c times a point of Y_j, and injectivity of c makes Bx a point of Y_j. Hence Bx is a point of W_k, and so is Ax = P_ix − c_iBx. So S ∩ P_i⁻¹W_k ≤ S ∩ E⁻¹W_k for E = A and E = B. From (P6) and modularity (DimensionModulesAndDefinableSubspaces §§1.1 and 4.1(a)) and tS + Q = tS ⊔ Q (DimensionModulesAndDefinableSubspaces §3.4(c)), rel(tS, Q) = val S − val(S ∩ t⁻¹Q); so rel(ES, W_k) ≤ rel(P_iS, W_k) ≤ rel(Y_i, W_k), the last by monotonicity of rel in its first argument. The rules of relative rank (DimensionModulesAndDefinableSubspaces §4.1(b)) with X ≤ W_k give rel(ES, X) ≤ rel(ES, W_k) + rel(W_k, X) and rel(Y_i, X) = rel(Y_i, W_k) + rel(Y_i ⊓ W_k, X), so rel(ES, X) + rel(Y_i ⊓ W_k, X) ≤ rel(Y_i, X) + rel(W_k, X). With i = k + 1, Y_(k+1) ⊓ W_k = W_(k+1); summing over k = 1, …, N − 1 telescopes to (N − 1)·rel(ES, X) + rel(W_N, X) ≤ Σ_i rel(Y_i, X), and rel(Y_i, X) = rel(P_iS, X) by modularity; drop rel(W_N, X) ≥ 0. With ⊤ as well, take S = ⊤ and X = ⊥: rel(E⊤, ⊥) = val₀(E⊤).
-- (b) Every A + c_iB maps V into range A + range B, which is finite-dimensional, so V′ may be replaced by it without changing a rank. Then (a) in the field calculus of K (DimensionModulesAndDefinableSubspaces, Conventions), with V = K^ι and V′ = K^κ through bases: its module of points is K, c_i − c_j is invertible, and val₀(E⊤) = rank E.
+- (b) Every A + c_iB maps V into range A + range B, which is finite-dimensional, so V′ may be replaced by it without changing a rank. Then (a) in the field calculus of K (DimensionModulesAndDefinableSubspaces, Conventions), with V = K^ι and V′ = K^κ through bases: its module of points (DimensionModulesAndDefinableSubspaces §2.3) is a K-vector space, on which each c_i − c_j, a nonzero element of K, acts invertibly and so injectively; and val₀(E⊤) = rank E.
 
-*Needs:* DimensionModulesAndDefinableSubspaces §§1.1, 2.1, 2.4, 3.1, 3.4, 4.1 and 4.6.
+*Needs:* DimensionModulesAndDefinableSubspaces §§1.1, 2.1, 2.3, 2.4, 3.1, 3.4, 4.1 and 4.6.
 
 **Checks.**
 
 - *Equality.* In the field calculus of K, at arity N, take B = 1 and A = −diag(c_1, …, c_N) with distinct c_i. Each P_i = diag(c_i − c_1, …, c_i − c_N) has rank N − 1, and (N − 1)·val₀(B⊤) = (N − 1)N = Σ_i (N − 1): the inequality for B is attained.
 - *Two parameters.* For N = 2 the claim for B reads rel(BS, X) ≤ rel(P_1S, X) + rel(P_2S, X); in the field calculus at S = ⊤ and X = ⊥ it is rank B ≤ rank P_1 + rank P_2, the subadditivity of rank applied to (c_1 − c_2)B = P_1 − P_2.
-- *Injectivity is needed.* In the ℤ/4 calculus over ℤ (val half the length), take arity one, A = 0, B = 1, c_1 = 0 and c_2 = 2, so that multiplication by c_2 − c_1 = 2 is not injective on the points ℤ/4. Then (N − 1)·val₀(B⊤) = 1, while val₀(P_1⊤) + val₀(P_2⊤) = val₀(0) + val₀(2·ℤ/4) = 0 + 1/2: the inequality fails.
+- *Injectivity is needed.* In the ℤ/4 calculus over ℤ (val half the length), take arity one, A = 0, B = 1, c_1 = 0 and c_2 = 2, so that multiplication by c_2 − c_1 = 2 is not injective on the module of points W: the matrix 4·1 maps ⊤₁ = ℤ/4 into ⊥₁ = 0, so 4W = 0 (DimensionModulesAndDefinableSubspaces §§2.4(b) and 3.4(a)); W ≠ 0, since the three subspaces 0, 2·ℤ/4 and ℤ/4 of arity one have distinct points (DimensionModulesAndDefinableSubspaces §2.4(c)); and were 2 injective on W, 2·(2w) = 0 would give 2w = 0 and then w = 0 for every w. Then (N − 1)·val₀(B⊤) = 1, while val₀(P_1⊤) + val₀(P_2⊤) = val₀(0) + val₀(2·ℤ/4) = 0 + 1/2: the inequality fails.
 - *Distinct scalars are needed in (b).* For V = V′ = K, A = 0, B = id and c_1 = c_2 = 0, (2 − 1)·rank B = 1 while rank(0) + rank(0) = 0; with c = (0, 1) instead, 1 ≤ 0 + 1 holds.
 
 Comparison: in a length category the same inequality, for leakage and for ranks, is 1.2(b)–(d) and 1.4(c); a length category is not a strict calculus (HyperfiniteLengthCategoriesPartIII §2.7, comparison), and those sections are proved by the same route in the calculus of HyperfiniteLengthCategoriesPartIII. Tau Ceti has rank bounds along a pencil of another kind: a bound rank(A + tB) ≤ p at infinitely many t holds at every t (`Matrix.rank_add_smul_le_of_infinite`, `LinearMap.finrank_range_add_smul_le_of_infinite`, in TauCeti/LinearAlgebra/Matrix/Rank/Pencil.lean). Those carry a bound on single members from infinitely many parameters to all of them; 0.20(b) bounds the sum of the ranks at N distinct parameters by the rank of A or of B, which they do not give.
@@ -117,7 +117,7 @@ The field calculus of K, with pencils A + c_iB of N × N matrices; the ℤ/4 cal
 
 ### Dependencies
 
-0.20 uses DimensionModulesAndDefinableSubspaces §§1.1, 2.1, 2.4, 3.1, 3.4, 4.1 and 4.6.
+0.20 uses DimensionModulesAndDefinableSubspaces §§1.1, 2.1, 2.3, 2.4, 3.1, 3.4, 4.1 and 4.6.
 
 ## Layer 1: Pencils of maps and their rank sums; sums, walks and slopes
 
@@ -190,7 +190,7 @@ Route (T1).
 - (a) a ↦ scalar(X, a) is a ring homomorphism into the endomorphisms, natural in X (VerticalFluxReduction §1.1(b)); proj : X → X/U commutes with scalars and kills exactly U (HyperfiniteLengthCategoriesPartIII §3.14(a)), so proj(a·x) = a·proj(x) = 0 for x ∈ U.
 - (b) Componentwise for products and powers (HyperfiniteLengthCategoriesPartIII §4.15(b)); for U by injectivity of inc; an injective endomorphism is bijective (HyperfiniteLengthCategoriesPartIII §3.13(a)), so a· is onto X; on X/U, a· is onto (lift through proj and divide in X), hence bijective (HyperfiniteLengthCategoriesPartIII §3.13(a)); the last claim through proj.
 
-*Needs:* VerticalFluxReduction 1.1; HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 3.14 and HyperfiniteLengthCategoriesPartIII 4.15.
+*Needs:* ExtractionOfGaussianFlags §1.1; VerticalFluxReduction 1.1; HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 3.14 and HyperfiniteLengthCategoriesPartIII 4.15.
 
 **Checks.**
 
@@ -321,7 +321,7 @@ Pencils A + c_i·id of diagonal maps of K^n; rows and columns of a pencil; the r
 
 ### Dependencies
 
-1.1 uses HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartII 4.13 and HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.14 and HyperfiniteLengthCategoriesPartIII 4.15. 1.2 uses 1.1, HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 3.14, HyperfiniteLengthCategoriesPartIII 4.15 and HyperfiniteLengthCategoriesPartIII 4.17. 1.3 uses VerticalFluxReduction 1.1 and HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 3.14 and HyperfiniteLengthCategoriesPartIII 4.15. 1.4 uses 1.2, 1.3, ExtractionOfGaussianFlags §1.1, HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 4.15, HyperfiniteLengthCategoriesPartIII 4.16 and HyperfiniteLengthCategoriesPartIII 4.17. 1.5 uses 1.3, 1.4, ExtractionOfGaussianFlags §1.1 and HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.14 and HyperfiniteLengthCategoriesPartIII 4.15, HyperfiniteLengthCategoriesPartIII 4.16 and HyperfiniteLengthCategoriesPartIII 4.17. 1.6 uses HyperfiniteLengthCategories 2.5 and HyperfiniteLengthCategories 3.8 and HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartII 3.8 and HyperfiniteLengthCategoriesPartII 4.12. 1.7 uses HyperfiniteLengthCategories 2.5 and HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategories 3.7 and HyperfiniteLengthCategories 3.8, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartII 2.6, HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartII 3.8 and HyperfiniteLengthCategoriesPartII 4.12 and RestrictionToSynchronizedIntervals 4.12.
+1.1 uses HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartII 4.13 and HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.14 and HyperfiniteLengthCategoriesPartIII 4.15. 1.2 uses 1.1, HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 3.14, HyperfiniteLengthCategoriesPartIII 4.15 and HyperfiniteLengthCategoriesPartIII 4.17. 1.3 uses ExtractionOfGaussianFlags §1.1, VerticalFluxReduction 1.1 and HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 3.14 and HyperfiniteLengthCategoriesPartIII 4.15. 1.4 uses 1.2, 1.3, ExtractionOfGaussianFlags §1.1, HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 4.15, HyperfiniteLengthCategoriesPartIII 4.16 and HyperfiniteLengthCategoriesPartIII 4.17. 1.5 uses 1.3, 1.4, ExtractionOfGaussianFlags §1.1 and HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.14 and HyperfiniteLengthCategoriesPartIII 4.15, HyperfiniteLengthCategoriesPartIII 4.16 and HyperfiniteLengthCategoriesPartIII 4.17. 1.6 uses HyperfiniteLengthCategories 2.5 and HyperfiniteLengthCategories 3.8 and HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartII 3.8 and HyperfiniteLengthCategoriesPartII 4.12, and Mathlib `Finset.sum_range_succ` and `Finset.sum_range_succ'`. 1.7 uses HyperfiniteLengthCategories 2.5 and HyperfiniteLengthCategories 3.6, HyperfiniteLengthCategories 3.7 and HyperfiniteLengthCategories 3.8, HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartII 2.6, HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartII 3.8 and HyperfiniteLengthCategoriesPartII 4.12 and RestrictionToSynchronizedIntervals 4.12.
 
 ## Layer 2: Readings of integer letters and their vanishing
 
@@ -337,7 +337,7 @@ A runner reads integer letters, arrays indexed by pairs of bit words, as maps, a
 
 Route (T1). A zero matrix has rank 0 (HyperfiniteLengthCategoriesPartIII §5.18(a)). Doubling: 1.5(a), block form, with r_b(i) = 2i + b and c_b(j) = 2j + b, as unfold(F)(2i + s, 2j + t) = bit(F(i, j), s, t) (transfer, HyperfiniteLengthCategories §2.5), and the rule of recovery for the entries.
 
-*Needs:* 1.4; 1.5; ExtractionOfGaussianFlags §1.1; HyperfiniteLengthCategories 2.4 and HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartIII 5.18.
+*Needs:* 1.3; 1.4; 1.5; ExtractionOfGaussianFlags §1.1; HyperfiniteLengthCategories 2.4 and HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartIII 5.18.
 
 **Checks.**
 
@@ -419,7 +419,7 @@ A runner reading letters as constant maps; the doubled block of one letter; the 
 
 ### Dependencies
 
-2.8 uses 1.4, 1.5, ExtractionOfGaussianFlags §1.1, HyperfiniteLengthCategories 2.4 and HyperfiniteLengthCategories 2.5 and HyperfiniteLengthCategoriesPartIII 5.18. 2.9 uses 1.3, 1.4, 1.5 and 2.8. 2.10 uses 1.3, 1.4, 1.6, 2.8, 2.9 and HyperfiniteLengthCategoriesPartII 3.8 and HyperfiniteLengthCategoriesPartII 4.12. 2.11 uses 1.3, 1.6, 2.10, HyperfiniteLengthCategoriesPartII 1.2 and HyperfiniteLengthCategoriesPartII 2.7 and HyperfiniteLengthCategoriesPartIII 5.18.
+2.8 uses 1.3, 1.4, 1.5, ExtractionOfGaussianFlags §1.1, HyperfiniteLengthCategories 2.4 and HyperfiniteLengthCategories 2.5 and HyperfiniteLengthCategoriesPartIII 5.18. 2.9 uses 1.3, 1.4, 1.5 and 2.8. 2.10 uses 1.3, 1.4, 1.6, 2.8, 2.9 and HyperfiniteLengthCategoriesPartII 3.8 and HyperfiniteLengthCategoriesPartII 4.12. 2.11 uses 1.3, 1.6, 2.10, HyperfiniteLengthCategoriesPartII 1.2 and HyperfiniteLengthCategoriesPartII 2.7 and HyperfiniteLengthCategoriesPartIII 5.18.
 
 ## Layer 3: Stability under all hyperintegers
 
@@ -465,7 +465,7 @@ Route (T1).
 
 **Checks.**
 
-- *A split, computed.* For k = 0, m = samples(0) = 4, j = 0 and e = tower(0) = 2: B = 16, and x = 50 < 4m·tower(1) = 64 splits as 50 mod 16 = 2 and ⌊50/16⌋ = 3; the children 2 + 3i (i < 4) are 2, 5, 8 and 11, all below 4me = 32.
+- *A split, computed.* For k = 1, m = samples(1) = 8, j = 0 < k and e = tower(0) = 2: B = 2m·e = 32, and x = 100 < 4m·tower(1) = 128 splits as 100 mod 32 = 4 and ⌊100/32⌋ = 3; the children 4 + 3i (i < 8) are 4, 7, 10, …, 25, all below 4me = 64. At k = 0 no level j < k exists, and the descent forks nothing.
 - *Reduction modulo N.* If act(5) = 0, then −7 = 3 + 5·(−2) gives act(−7) = act(3).
 
 Classification: the x with act(x)(U) ≤ U are closed under sums and products, so for standard x the claim is immediate from act(1) = id; for hyperintegers that induction is not available, and the descent of 3.12 replaces it.
@@ -502,7 +502,7 @@ Route (T1).
 - (a) 2^k ≤ |I| < 2^(k+1) (Mathlib `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`), and I ≅ words ⊔ [|I| − 2^k], the second summand embedded into the words.
 - (b)–(e) Entrywise from the formula for M_μ·A·M_νᵀ, which holds over every semiring (the lemmas cited ask a `NonAssocSemiring`): each entry of either side is a sum with at most one nonzero term, a product of 0/1 entries with one entry of A or M. flip(d, s, a) sets bit d, keeps low(d) and has high(d, point i) = a·high(d + 1, i); end(s) matches the sector s with the primary sector by code.
 
-*Needs:* RestrictionSpacesOfStations §1.3; Mathlib `Matrix`, `PEquiv`, `PEquiv.toMatrix`, `PEquiv.toMatrix_mul_apply`, `PEquiv.mul_toMatrix_apply`, `PEquiv.toMatrix_symm`, `Nat.log`, `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`.
+*Needs:* 2.8; RestrictionSpacesOfStations §1.3; Mathlib `Matrix`, `PEquiv`, `PEquiv.toMatrix`, `PEquiv.toMatrix_mul_apply`, `PEquiv.mul_toMatrix_apply`, `PEquiv.toMatrix_symm`, `Nat.log`, `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`.
 
 **Checks.**
 
@@ -535,7 +535,7 @@ Route (T1). It is written for (f); (a)–(e) are its case I = coords, the intege
 
 **Checks.**
 
-- *Counting paddles.* For |coords| = 5, depth = 2 and the menu has 8·3 = 24 entries: 8 entries with e = depth (M_end(s) and its transpose for each s, each listed for both values of a, which does not enter; M_end(false), the diagonal projector onto the indices of side false, is its own transpose, so these 8 entries are 3 matrices) and 16 entries with e < depth, the 8 bit flips flip(e, s, a) and their transposes.
+- *Counting paddles.* For |coords| = 6 (three lanes over a station field of degree 2; |coords| = |L|·#arch(k) is always even, the station field being totally complex, RestrictionSpacesOfStations §1.7(b)), depth = ⌊log₂ 6⌋ = 2 and the menu has 8·3 = 24 entries: 8 entries with e = depth (M_end(s) and its transpose for each s, each listed for both values of a, which does not enter; M_end(false), the diagonal projector onto the indices of side false, is its own transpose, so these 8 entries are 3 matrices) and 16 entries with e < depth, the 8 bit flips flip(e, s, a) and their transposes.
 - *Storing is the vanishing of the strain.* For M = 1, strain(1) = proj∘inc = 0, and 1 stores every U; for X = K² (with the dimension), U a line and M a matrix moving U, proj∘M∘inc is a nonzero map U → X/U.
 - *The coordinates of a station need not be small.* coords = L × arch(k) with L of any size, so |coords| need not be G-moderate; (f) asks only that I be internally finite, as the readiness of depth(I) is what the route uses. A form of (f) for G-small I would not contain (e).
 
@@ -545,11 +545,11 @@ Status: T1. Locator: OAI26lib, ER/Dense/Paddle.lean (depth, layouts, spot, paddl
 
 ### Examples
 
-Layouts of five points with two bits; the 24 paddles of a station with five coordinates; the strain of a matrix that moves a line of K².
+Layouts of five points with two bits; the 24 paddles of a station with six coordinates; the strain of a matrix that moves a line of K².
 
 ### Dependencies
 
-4.14 uses RestrictionSpacesOfStations §1.3 and Mathlib. 4.15 uses 1.3, 2.8, 2.11, 3.13, 4.14, RestrictionSpacesOfStations §§1.3 and 1.7, RestrictionSpacesOfStationsPartII §1.3, RestrictionSpacesOfStationsPartIII §2.7, HyperfiniteLengthCategories 2.5 and HyperfiniteLengthCategoriesPartIII 3.14.
+4.14 uses 2.8, RestrictionSpacesOfStations §1.3 and Mathlib. 4.15 uses 1.3, 2.8, 2.11, 3.13, 4.14, RestrictionSpacesOfStations §§1.3 and 1.7, RestrictionSpacesOfStationsPartII §1.3, RestrictionSpacesOfStationsPartIII §2.7, HyperfiniteLengthCategories 2.5 and HyperfiniteLengthCategoriesPartIII 3.14.
 
 ## Layer 5: The tape as digits; exact length
 
@@ -566,12 +566,12 @@ Let z be plain plates (RestrictionSpacesOfStationsPartII §2.7). A *marquee* of 
 (c) For U ∈ Sub V(1), spread(U) = digits(U^[W]) is legal and monotone in U; dim spread(U) = W·dim U; height(spread U) = 0 if height(U) = 0; digits(a) ∈ spread U if and only if every a_i ∈ U; spread U = ⋁_(i<W) bar(i)(U), and bar(i)(U) ≤ spread U for every i; an endomorphism f of the hub with (f∘bar(i))(U) ≤ spread U for every i < W keeps spread U; and every move(i) keeps spread U.
 
 Route (T1).
-- The canopy: wheel(base^W) = slide(base^W) = 0, the kernel of slide(base^(W−1)) on V(1) is ⊥, and 1 ≺_v(d) W (InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartIII §1.1(b)–(c)).
+- The canopy: wheel(base^W) = slide(base^W) = 0, the kernel of slide(base^(W−1)) on V(1) is ⊥, 1 ≺_v(d) W, and W is moderate at G, so that 1.7(a) applies at n = W and [W] is G-small (InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartIII §1.1(b)–(c)).
 - (a) 1.7(a) for F(i) = −dim move(i)(U): some i < W has W·(F(i + 1) − F(i)) ≤ F(W) − F(0) ≤ dim U. range bar(W − 1) ≤ move(i)(U) ⊓ ker move(1), since W − 1 = i + j with j < W and move(1)∘bar(W − 1) = 0; so rank–nullity for move(1) on move(i)(U) (HyperfiniteLengthCategoriesPartIII §3.12(c)) gives dim V(1) ≤ F(i + 1) − F(i).
 - (b) HyperfiniteLengthCategoriesPartIII §3.13(a) with (a) and dim V(1)^[W] = W·dim V(1) (HyperfiniteLengthCategoriesPartIII §4.17(d)); bijective as dim hub ≤ W·unit = W·dim V(1), by the canopy and SectionPage (2).
 - (c) Images under the injective digits; digits is spelled by descending arrows (VerticalFluxReduction §2.3), images do not raise the height, a weight (RestrictionSpacesOfStations §5.19(a); HyperfiniteLengthCategoriesPartIII §4.17(a)), and height(U^[W]) = W·height(U); images of products under copi are joins (HyperfiniteLengthCategoriesPartIII §4.16(d)).
 
-*Needs:* 1.7; 4.15; InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartIII §1.1; RestrictionSpacesOfStations §§3.13 and 5.19; RestrictionSpacesOfStationsPartII §§1.4, 2.7 and 3.8; RestrictionSpacesOfStationsPartIII §2.7; VerticalFluxReduction 2.3; HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 4.16 and HyperfiniteLengthCategoriesPartIII 4.17.
+*Needs:* 1.7; 4.15; ExtractionOfGaussianFlags §1.1; InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartIII §1.1; RestrictionSpacesOfStations §§3.13 and 5.19; RestrictionSpacesOfStationsPartII §§1.4, 2.7 and 3.8; RestrictionSpacesOfStationsPartIII §2.7; VerticalFluxReduction 2.3; HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 4.16 and HyperfiniteLengthCategoriesPartIII 4.17.
 
 **Checks.**
 
@@ -598,7 +598,7 @@ Route (T1).
 - (c) SectionPage (6), the marquee's table clause (5.16), and table(natMat i) = i·1 (InterpolationAtRetainedPlacesPartIII §1.1(b)).
 - (d) If a·b = 0 with 0 ≠ a ∈ Z_G, then c = a² is a positive G-moderate hypernatural and vx(x, x, natMat c)b = 0 (enter is injective, and wheel(c) = scalar(hub, c) by 3.13(a)); SectionPage (9) at (0, x, x, c), where logSize(c) ≈ 0, makes (u, v) ↦ vx(0, x, 1)u + vx(x, x, natMat c)v injective on V(0) × V(x), so b = 0. The hub: digits is onto (5.16(b)) and commutes with scalars (1.3(a)), and V(1)^[W] is torsion-free (1.3(b)).
 
-*Needs:* 1.3; 3.13; 5.16; InterpolationAtRetainedPlacesPartIII §1.1; RestrictionSpacesOfStations §1.7; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 2.7 and 3.8.
+*Needs:* 1.3; 3.13; 5.16; InterpolationAtRetainedPlacesPartII §1.9; InterpolationAtRetainedPlacesPartIII §1.1; RestrictionSpacesOfStations §1.7; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 2.7 and 3.8.
 
 **Checks.**
 
@@ -625,7 +625,7 @@ Route (T1).
 - (c) parcel(U^[ports]) = reach(U, ports); M stores spread U by 5.16(c), as act(M)∘bar(i) = move(i)∘enter(ports)∘h. Notches: 2^(2^j) = 2^(logUnit·a)·2^(2^j mod logUnit), and logSize(notch j) ≤ logSize(base) =ₐ 1, so 1 + logSize(notch j) ≲ 2 ≤ w.
 - (d) The paddles store spread U by (c), as act(paddle e)∘enter(1) = enter(ports)∘ad(e). Every hyperinteger: 3.13(b) on the torsion-free hub (5.17(d)), as act(tower(j)·1) = move(a)∘wheel(notch j) keeps spread U by (c) and 5.16(c), and N = base^W has wheel(N) = 0 and N = 2^(logUnit·W) ≤ 2^(2^k) = tower(k). So spread U is loaded, and 4.15(e) applies.
 
-*Needs:* 1.7; 3.12; 3.13; 4.15; 5.16; 5.17; InterpolationAtRetainedPlacesPartII §1.9; RestrictionSpacesOfStationsPartII §§1.1 and 3.8; RestrictionSpacesOfStationsPartIII §§1.3 and 2.10.
+*Needs:* 1.7; 2.11; 3.12; 3.13; 4.15; 5.16; 5.17; ExtractionOfGaussianFlags §1.1; InterpolationAtRetainedPlacesPartII §1.9; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 2.7 and 3.8; RestrictionSpacesOfStationsPartIII §§1.3, 2.7 and 2.10; HyperfiniteLengthCategoriesPartIII 4.15, HyperfiniteLengthCategoriesPartIII 4.16 and HyperfiniteLengthCategoriesPartIII 4.17.
 
 **Checks.**
 
@@ -634,7 +634,7 @@ In a marquee n, loft and W are infinite; the first three Checks compute the same
 - *Notches, computed.* At n = 10, logUnit = ⌊10/log 2⌋ = 14; for j = 4, 2^j = 16, notch(4) = 2^(16 mod 14) = 4 and a = ⌊16/14⌋ = 1, so tower(4) = 2^16 = 65536 = (2^14)^1·2^2 = base·notch(4). Reading the exponent of a notch as 2^j itself, with no reduction modulo logUnit, would give notch(4) = 65536 = tower(4), whose logSize is not below 1, and the Pass of (c) would fail.
 - *Ports, computed.* For loft = 3, ports = ⌈9⌉ + 2 = 11, between loft² + 2 = 11 and loft² + 3 = 12; for loft = 2.5, ports = ⌈6.25⌉ + 2 = 9, between 8.25 and 9.25.
 - *The dial bound.* logUnit·W ≤ 2^k gives N = base^W = 2^(logUnit·W) ≤ 2^(2^k) = tower(k), the bound 3.13(b) asks of N; at logUnit = 14 and W = 3, k = 6 suffices (42 ≤ 64) and k = 5 does not (42 > 32).
-- *A bounded function additive along a rotation.* For x = 1/3, the walk f(i) = i/3 mod 1 returns to 0 at i = 3, and lag(0) = 3·lag(1/3) forces lag(1/3) = 0 exactly; the sandwich of 1.7(a) does the same for every tip x, where no exact return need occur.
+- *A bounded function additive along a rotation.* For x = 1/3, the walk 0, 1/3, 2/3, 1 by steps of 1/3 reaches the width 1 at i = 3, so lag(1) = lag(0) + 3·lag(1/3), and lag(0) = lag(1) = 0 by (a) forces lag(1/3) = 0 exactly; the sandwich of 1.7(a) does the same for every tip x, where no exact return need occur.
 - *The zero cut.* U = ⊥ is full (spread ⊥ = ⊥ is stored by every map), and dim reach(⊥, x) = 0 = res(x)·0.
 
 Classification: a bounded function additive along a rotation orbit vanishes (elementary).
@@ -647,7 +647,7 @@ The bars and digits of a marquee; the reaches of the zero cut; the arithmetic of
 
 ### Dependencies
 
-5.16 uses 1.7, 4.15, InterpolationAtRetainedPlacesPartII §1.9, InterpolationAtRetainedPlacesPartIII §1.1, RestrictionSpacesOfStations §§3.13 and 5.19, RestrictionSpacesOfStationsPartII §§1.4, 2.7 and 3.8, RestrictionSpacesOfStationsPartIII §2.7, VerticalFluxReduction 2.3 and HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 4.16 and HyperfiniteLengthCategoriesPartIII 4.17. 5.17 uses 1.3, 3.13, 5.16, InterpolationAtRetainedPlacesPartIII §1.1, RestrictionSpacesOfStations §1.7 and RestrictionSpacesOfStationsPartII §§1.1, 1.2, 2.7 and 3.8. 5.18 uses 1.7, 3.12, 3.13, 4.15, 5.16, 5.17, InterpolationAtRetainedPlacesPartII §1.9, RestrictionSpacesOfStationsPartII §§1.1 and 3.8 and RestrictionSpacesOfStationsPartIII §§1.3 and 2.10.
+5.16 uses 1.7, 4.15, ExtractionOfGaussianFlags §1.1, InterpolationAtRetainedPlacesPartII §1.9, InterpolationAtRetainedPlacesPartIII §1.1, RestrictionSpacesOfStations §§3.13 and 5.19, RestrictionSpacesOfStationsPartII §§1.4, 2.7 and 3.8, RestrictionSpacesOfStationsPartIII §2.7, VerticalFluxReduction 2.3 and HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 4.16 and HyperfiniteLengthCategoriesPartIII 4.17. 5.17 uses 1.3, 3.13, 5.16, InterpolationAtRetainedPlacesPartII §1.9, InterpolationAtRetainedPlacesPartIII §1.1, RestrictionSpacesOfStations §1.7 and RestrictionSpacesOfStationsPartII §§1.1, 1.2, 2.7 and 3.8. 5.18 uses 1.7, 2.11, 3.12, 3.13, 4.15, 5.16, 5.17, ExtractionOfGaussianFlags §1.1, InterpolationAtRetainedPlacesPartII §1.9, RestrictionSpacesOfStationsPartII §§1.1, 1.2, 2.7 and 3.8, RestrictionSpacesOfStationsPartIII §§1.3, 2.7 and 2.10 and HyperfiniteLengthCategoriesPartIII 4.15, HyperfiniteLengthCategoriesPartIII 4.16 and HyperfiniteLengthCategoriesPartIII 4.17.
 
 ## What the manuscripts state
 
@@ -656,7 +656,7 @@ OAI26TSF §17, "Elementary tests for matrix invariance" (from p. 455), is the ma
 1. OAI26TSF Theorem 17.15 (Matrix invariance, Dense; p. 467) assumes a second additive cut, inside the original one, that bounds the logarithms of the lane counts, contains log G, log b and log H, and is such that the square of each of its elements lies in the original cut. On that second cut it states an equivalence: a cut on a tape with hidden coordinates numbered by address bits is natural exactly when projectors and partial flips of address bits, and multiplications by powers of two from width one to width two, preserve it. This roadmap states one direction only, for the integer grid on lanes × embeddings laid out with a full primary sector, from the paddles (4.15) and from the tower scalars reached through small notches (5.18(c)–(d)).
 2. OAI26TSF derives Theorem 17.15 from Lemma 17.11 (One diagonal layer; p. 463), a factorisation of a direct sum of copies of a matrix into sparse layers and one diagonal layer, which the manuscript states. No section here states it; the route here is the vanishing of readings (2.8–2.11), from rank sums of pencils (1.2–1.5) and an improvement walk (1.6(c)).
 3. OAI26BSD Definition 3.62 (Leakage under a matrix; p. 85), |AU| − |U ∩ AU|, is loss(U, A) = D(A(U), U) of 3.12.
-4. Of OAI26TSF Theorem 17.17(i) (Synchronization; p. 472), this part has the length proportional to width and the splitting of two widths for full cuts (5.18(b)). Definition 17.16 (Passing the tests on the tape; p. 472) and the rest of Theorem 17.17(i) are compared by RestrictionToSynchronizedIntervalsPartIV; Theorem 17.17(ii) (repetition of the tape and change of lane index) and (iii) (actions with a spectator index) are not stated in this part, and the manuscript states them.
+4. Of OAI26TSF Theorem 17.17(i) (Synchronization; p. 472), this part has the length proportional to width and the splitting of two widths for full cuts (5.18(b)). Definition 17.16 (Passing the tests on the tape; p. 472) and the rest of Theorem 17.17(i) are compared in section 17 of RestrictionToSynchronizedIntervalsPartIV, in the family's numbering; Theorem 17.17(ii) (repetition of the tape and change of lane index) and (iii) (actions with a spectator index) are not stated in this part, and the manuscript states them.
 5. In its proof of Theorem 17.15 (pp. 468–469), OAI26TSF obtains invariance under every scalar from a substitution estimate for multiaffine polynomials in the bits of the scalar, comparing interpolation at q + 1 points with a Taylor expansion and losing a factor (q + 1)/q per replaced variable, which the manuscript states. The route here is the descent along forks (3.12) through towers of scalars (3.13).
 
 ## Downstream consumers
@@ -687,7 +687,7 @@ It leaves to other roadmaps, by section:
 - section maps, the integer grid with gloss, scoping, grid motors and grid actions, and restrict: RestrictionSpacesOfStationsPartIII §§1.3, 2.7 and 2.10;
 - logUnit(n), base(n), slide and the canopy: InterpolationAtRetainedPlacesPartII §1.9;
 - integer tables of a kit, with table(natMat d) = d·1: InterpolationAtRetainedPlacesPartIII §1.1;
-- strict submodule calculi, their points, subspaces, relative values and the dimension formulas: DimensionModulesAndDefinableSubspaces §§1.1, 2.1, 2.4, 3.1, 3.4, 4.1 and 4.6;
+- strict submodule calculi, their module of points and the points of subspaces, subspaces, relative values and the dimension formulas: DimensionModulesAndDefinableSubspaces §§1.1, 2.1, 2.3, 2.4, 3.1, 3.4, 4.1 and 4.6;
 - pocket scales: RestrictionToSynchronizedIntervals §4.12(a).
 
 It does not treat the hearing of slot evaluations, branch stability, guards, radix synchronization and the probe law, which RestrictionToSynchronizedIntervalsPartIV states; it does not state the pages of plates, the section page being a hypothesis wherever it occurs; and it does not state the manuscripts' factorisation into one diagonal layer or their substitution estimate, compared above. Partial permutation matrices and their products are Mathlib's (`PEquiv.toMatrix`), and torsion-free modules are Mathlib's `Module.IsTorsionFree`, compared in 1.3. Rank bounds along a pencil at infinitely many parameters are Tau Ceti's (`LinearMap.finrank_range_add_smul_le_of_infinite`), another statement than 0.20(b), compared in 0.20.
@@ -732,7 +732,7 @@ It does not treat the hearing of slot evaluations, branch stability, guards, rad
 
 ### From TauCetiRoadmap.ExtractionOfGaussianFlags
 
-- §1.1(a)–(b): powers X^I, U^I, f^I, matrices of maps and their entries, with the composition of entries (1.4, 1.5, 2.8).
+- §1.1(a)–(b): powers X^I, U^I, f^I, matrices of maps and their entries, with the composition of entries (1.3, 1.4, 1.5, 2.8, 5.16, 5.18).
 
 ### From TauCetiRoadmap.VerticalFluxReduction
 
@@ -749,7 +749,7 @@ It does not treat the hearing of slot evaluations, branch stability, guards, rad
 ### From TauCetiRoadmap.RestrictionSpacesOfStationsPartII
 
 - §1.1: widths, roomy and loft (5.17, 5.18(c)).
-- §1.2: mat, natMat, logSize, Pass and ≲, with the bounds of §1.2(c) (5.17).
+- §1.2: mat, natMat, logSize, Pass and ≲, with the bounds of §1.2(c) (5.17, 5.18).
 - §1.3: coords = L × arch(k) (4.15).
 - §1.4: track, sheets, the sections V(x), height and unit (5.16).
 - §2.7: plates with vx (5.16–5.18).
@@ -758,12 +758,12 @@ It does not treat the hearing of slot evaluations, branch stability, guards, rad
 ### From TauCetiRoadmap.RestrictionSpacesOfStationsPartIII
 
 - §1.3(c): Pass(x, y, 1) gives vx(x, y, 1) injective (5.18(b)).
-- §2.7(a)–(c): the integer grid with gloss and scoping, grid motors with strut, grid actions (4.15, 5.16).
+- §2.7(a)–(c): the integer grid with gloss and scoping, grid motors with strut, grid actions (4.15, 5.16, 5.18).
 - §2.10: restrict(U, x), the hull of a zone in V(x) (5.18).
 
 ### From TauCetiRoadmap.InterpolationAtRetainedPlacesPartII
 
-- §1.9: logUnit(n), base(n), slide and Canopy(g, W) (5.16, 5.18).
+- §1.9: logUnit(n), base(n), slide and Canopy(g, W), whose clauses include that W is moderate at G (5.16–5.18).
 
 ### From TauCetiRoadmap.InterpolationAtRetainedPlacesPartIII
 
@@ -775,7 +775,7 @@ It does not treat the hearing of slot evaluations, branch stability, guards, rad
 
 ### From TauCetiRoadmap.DimensionModulesAndDefinableSubspaces
 
-- §§1.1, 2.1, 2.4, 3.1, 3.4, 4.1 and 4.6: submodule and strict calculi with (P0)–(P6), the representation by points, the lattice of subspaces, least subspaces with images and kernels, relative values with the rules of relative rank, and rank–nullity relative to ⊥ (§4.6(b)); all for 0.20. 0.20 is stated in this roadmap, as a section of its own, and belongs in §4.6 as clause (g).
+- §§1.1, 2.1, 2.3, 2.4, 3.1, 3.4, 4.1 and 4.6: submodule and strict calculi with (P0)–(P6), the module of points W = F/N (§2.3), the representation by points, the lattice of subspaces, least subspaces with images and kernels, relative values with the rules of relative rank, and rank–nullity relative to ⊥ (§4.6(b)); all for 0.20. 0.20 is stated in this roadmap, as a section of its own, and belongs in §4.6 as clause (g).
 
 ## References
 
