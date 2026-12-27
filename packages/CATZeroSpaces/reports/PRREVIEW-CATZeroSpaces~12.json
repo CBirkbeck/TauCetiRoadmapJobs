@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CATZeroSpaces~12",
+  "head": "25ea784a1c2a2a46321acd274a849f478722f94c",
+  "pr": 9486,
+  "folder": "CATZeroSpaces",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 99 changed lines since 2995feb. Checked the added 3.5 and its two Lean theorems (statements, route including Reshetnyak's inequality for field-valued pseudometrics, four Checks, comparisons with 3.2, 3.4 and the pinned Tau Ceti resolvent, placement and numbering) with computed instances; of the 15 sampled targets only 3.5 lies in the change and it cites no source. Elaboration: 22 sorry warnings only; one-tactic probes close neither new theorem. Dependency check 0 problems, section check 0 findings, every automatic check passed. Small corrections: no fingerprint record for CATZeroSpaces.0 (strengthened), no stated order with #9380, two on untouched text.",
+  "text": "c554136ba2c29eaa",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "25ea784a1c2a2a46321acd274a849f478722f94c",
+   "head": "25ea784a1c2a2a46321acd274a849f478722f94c",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: a new file under `goals/fingerprint-changes/` (for example `goals/fingerprint-changes/CATZeroSpaces-0ab085de.toml`) has to classify the transition of `CATZeroSpaces.0` (`from_fp = \"1f54d1009557\"`",
+    "where": "goals/fingerprint-changes/ record classifying CATZeroSpaces.0 as strengthened",
+    "raised": "PRREVIEW-CATZeroSpaces~12"
+   }
+  ]
+ }
+}
