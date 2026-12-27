@@ -1,0 +1,57 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "StabilityOfCocyclesOnExchangeableArrays"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions. Lemma 12.7 (Realization of a limiting cocycle) on p. 759; Section 12.7 (An exact cocycle by spectral projection) on pp. 771-774, with (12.10) on p. 771, (12.11) on p. 772 and (12.12) on p. 773; reference [47] on p. 895. Consulted for the manuscript's account only: no statement of the roadmap rests on it. Same key as in RankAndOrderOfVanishing."
+locator_scheme = "section"
+locator = "Section 12.7 with (12.10)-(12.12); Lemma 12.7"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T12:47:47Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["7"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0. The fetched file is Sync.lean; SyncAve.lean, SyncQuad.lean, SyncInit.lean, SyncMeasure.lean and SyncProof.lean of the same folder were read at the same commit through the same service. None of the six contains sorry, admit, axiom or native_decide, and the file and line locators of the filed text agree with them. Consulted as text, not built; cited by path and declaration name. Same key as in RankAndOrderOfVanishing."
+locator_scheme = "section"
+locator = "folder lean/OAI/NumberTheory/BSD/RADCOM/C08/Split: Sync.lean, SyncAve.lean, SyncQuad.lean, SyncInit.lean, SyncMeasure.lean, SyncProof.lean; by path and declaration (headline unitary_alignable in SyncProof.lean)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C08/Split/Sync.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C08/Split/Sync.lean"
+fetched_at = "2026-12-27T12:48:30Z"
+sha256 = "e41c25a19af2b90e5039efa9f2ab7af3b35829affb14d4f6c9a9a9b559aacc17"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4", "5", "6"]
+
+[[source]]
+id = "Sin11"
+authors = "Amit Singer"
+title = "Angular Synchronization by Eigenvectors and Semidefinite Programming"
+year = 2009
+venue = "arXiv preprint; published in Applied and Computational Harmonic Analysis 30 (2011), 20-36"
+arxiv = "0905.3174v2"
+locator_scheme = "section"
+locator = "Section 7"
+url = "https://arxiv.org/abs/0905.3174v2"
+fetched_from = "https://arxiv.org/pdf/0905.3174v2"
+fetched_at = "2026-12-27T12:55:46Z"
+sha256 = "ab50b7286631a097b62382104fb1548518b7d19d62691579afa2e2cad31e29cb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "arXiv v2 (20 Nov 2009), whose section numbering the manuscript OAI26BSD says it follows; Section 7 is Summary and Further Applications. Background for the manuscript's account only: nothing in the roadmap rests on it."
+cited_for = ["7"]
