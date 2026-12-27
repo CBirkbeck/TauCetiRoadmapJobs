@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HeightBoundedTensorPrices"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definition 3.1 (p. 113); Theorem 3.5 with inequality (3.1) (p. 114); Theorem 3.43 (p. 156); Section 3.3.2 with Definition 3.44 (p. 157); Section 3.3.7 (p. 169); Proposition 4.115 (p. 439) and the end of its proof in Section 4.38 (p. 440)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T13:59:14Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0. Same file (same sha256) as the key OAI26RHE of ArithmeticTensorProductFormula, its Part X and PressureLawsAndTaggedPackets. The printed page number in each running head equals the page position (checked at pp. 114, 157, 439). Cited by printed number only; compared only (the comparisons of the sections on boards, the height condition and almanacs, and one Check of the section on means); no statement rests on it."
+cited_for = ["1.1", "1.2", "2.3", "3.5"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C02/TPM: Sigma, Defs, Basic, Thermal, Spine, Geometry, Lists, Seed, Quote, Ice, Limits, IceLimits, Almanac, Ledger; located only: BSD/RADCOM/Join/Part03, HeckeWeil/T (API, Defs, Norm/Op, Core/Fold, Cloud/Support), Transcendence/Arith/Place/Padic, Transcendence/Tensor/Layout, Transcendence/Schanuel/TensorPrice/Tensor, ExtendedRiemannHypothesis/Price/Joint/Split"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C02/TPM/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C02/TPM/Defs.lean"
+fetched_at = "2026-12-27T13:59:43Z"
+sha256 = "73670d75beb92c85139170cb70bacf351f54f1effacbb752cca1c12345835a4e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, the commit of the key OAI26lib in ArithmeticTensorProductFormulaPartX and PressureLawsAndTaggedPacketsPartII. The fetched file is TPM/Defs.lean; TPM/Sigma.lean, Spine.lean, Seed.lean and Almanac.lean were read at the same commit through the same service. The other files named are cited at their declarations and were not read at triage. Read as text, not built; cited by path and declaration name only. Apache-2.0."
+cited_for = ["1.1", "1.2", "2.3", "2.4", "3.5"]
