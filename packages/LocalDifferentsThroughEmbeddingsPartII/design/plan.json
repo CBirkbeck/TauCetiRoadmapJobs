@@ -217,7 +217,7 @@
       {
        "name": "radius witness",
        "kind": "computation",
-       "statement": "Q(i) at 2: idx = 2, rad = 2^(-1/2) = |e(1 + i)|; the variant p^(-idx) = 1/4 is wrong"
+       "statement": "Q(i) at 2: idx = 2, rad = 2^(-1/2) = |e(1 + i)|; the variant p^(-idx) gives 1/4 = |e(4)|, a value of |e(.)| on Q(i) but not the largest below 1, since 1/4 < 2^(-1/2) < 1"
       },
       {
        "name": "rationals",
@@ -288,7 +288,7 @@
      "id": "1.2.b_prime",
      "kind": "theorem",
      "name": "idx_eq_ramificationIdx",
-     "statement": "Let 𝔭 be the prime of O_K below e and K0 the maximal unramified subextension of K_e/ℚ_p. (i) idx(K, e) = e_𝔭 = [K_e : K0]; rad(K, e) is the absolute value of a uniformiser of K_e; extension of emb(a) to K_e is a bijection from Orbit(K, e) onto the K0-embeddings K_e -> ℂ_p; for every v : K -> ℂ_p, localDiffAt(v) = Σ_w contact(v, w) over all ring maps w; so localDiff(K, e) = Σ_a cost(a) = d(K_e) log p = (v_𝔭(𝔇_K)/e_𝔭) log p. (ii) diffLog(K, p) = Σ_(𝔭|p) (e_𝔭 f_𝔭/[K:ℚ]) (v_𝔭(𝔇_K)/e_𝔭) log p.",
+     "statement": "Let 𝔭 be the prime of O_K below e and K0 the maximal unramified subextension of K_e/ℚ_p. (i) idx(K, e) = e_𝔭 = [K_e : K0]; rad(K, e) is the absolute value of a uniformiser of K_e; extension of emb(a) to K_e is a bijection from Orbit(K, e) onto the K0-embeddings K_e -> ℂ_p; for every v : K -> ℂ_p, localDiffAt(v) = Σ_w contact(v, w) over all ring maps w; so localDiff(K, e) = Σ_a cost(a) = d(K_e) log p = (v_𝔭(𝔇_K)/e_𝔭) log p.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -301,8 +301,6 @@
       "roadmap:LocalDifferentsThroughEmbeddings §2.3",
       "roadmap:LocalDifferentsThroughEmbeddings §2.4",
       "target:1.2.a",
-      "target:1.2.g",
-      "roadmap:LocalDifferentsThroughEmbeddings §3.6",
       "roadmap:RamificationOfCompleteDiscretelyValuedFields §3a.1",
       "roadmap:PadicPeriodRings §0.5",
       "roadmap:PadicPeriodRings §1.1",
@@ -492,6 +490,26 @@
        "statement": "at 23: 0 + (log 23)/2 + (log 23)/2 = log 23 = -log‖-23‖_23, mean (log 23)/3 = diffLog"
       }
      ]
+    },
+    {
+     "id": "1.2.b_prime_ii",
+     "kind": "theorem",
+     "name": "diffLog_eq_sum_primes",
+     "statement": "With e_𝔭, f_𝔭 the ramification index and residue degree of a prime 𝔭 of O_K above p and 𝔇_K the different of O_K over ℤ: (ii) diffLog(K, p) = Σ_(𝔭|p) (e_𝔭 f_𝔭/[K:ℚ]) (v_𝔭(𝔇_K)/e_𝔭) log p.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Definition 2.7 (p. 20), whose δ(H) is this sum over the primes q; argued here, by dividing (g) by [K : ℚ]"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "target:1.2.b_prime",
+      "target:1.2.g",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII Conventions"
+     ],
+     "api": [],
+     "tests": []
     },
     {
      "id": "1.2.h",
@@ -788,7 +806,7 @@
     "1.2.h",
     "1.3"
    ],
-   "detail": "Normalised differents of finite separable extensions. K complete for a discrete valuation v_K with v_K(K^×) = ℤ and perfect residue field; finite extensions inside a fixed separable closure; d(F) = δ_F/e_F, d(F'/F) = v_F'(𝔇_(F'/F))/e_F'. (i) d(F''/F) = d(F''/F') + d(F'/F). (ii) d(F'/F) >= 0 with equality iff F'/F unramified; d(FE) = d(F) for E/K finite unramified. (iii) F'/F totally ramified of degree r: (r-1)/e_F' <= d(F'/F) <= (r-1)/e_F' + v_K(r) <= 1 + v_K(r); if F/K unramified and r >= 2, d(F') = d(F'/F) >= 1 - 1/r >= 1/2; d(F') >= 1/2 for every ramified F'. (iv) N/K finite Galois, group G, lower groups G_i, U <= G fixing F: d(F) = (1/#G_0) Σ_(i>=0)(#G_i - #(G_i ∩ U)); hence d(F1F2) <= d(F1) + d(F2). (v) if F ⊆ N and d(F) > 0, some g in G_0 does not fix F and d(F) <= 2 d(F') for every F' ⊆ F not fixed by g. (vi) U <= U' <= G with fixed fields F ⊇ F', O_F = O_K[y], O_F' = O_K[y'], σ in G \\ U': v_N(σy' - y') = Σ v_N(ρy - y) over the cosets ρU contained in σU'. Routes: (i) transitivity of the trace and of the different (Mathlib differentIdeal_eq_differentIdeal_mul_differentIdeal); (ii) Hilbert's formula for N/F and N/F' with the lower groups of a subgroup (RamificationOfCompleteDiscretelyValuedFields §3a.1); (iii) Eisenstein generator and the valuations of the terms of f'(π); (iv) (ii) over K with e_N = #G_0, and complements of an intersection; (v) the last index j with G_j not in U and #(G_i ∩ U') <= #G_i/2; (vi) Tau Ceti TauCeti.IsLocalRing.addVal_smul_sub_eq_finsum_lowerIndex_of_adjoin_eq_top for U and U' and the coset decomposition. Sources: Serre, Local Fields, Ch. III §4, Ch. III §6 Prop. 13, Ch. I §6 Prop. 18, Ch. IV §1 Props. 2-4; OAI26TSF §2.2, pp. 20-21 for (iv)-(v) over ℚ_q.",
+   "detail": "Normalised differents of finite separable extensions. K complete for a discrete valuation v_K with v_K(K^×) = ℤ and perfect residue field; finite extensions inside a fixed separable closure; d(F) = δ_F/e_F, d(F'/F) = v_F'(𝔇_(F'/F))/e_F'. (i) d(F''/F) = d(F''/F') + d(F'/F). (ii) d(F'/F) >= 0 with equality iff F'/F unramified; d(FE) = d(F) for E/K finite unramified. (iii) F'/F totally ramified of degree r: (r-1)/e_F' <= d(F'/F) <= (r-1)/e_F' + v_K(r) <= 1 + v_K(r); if F/K unramified and r >= 2, d(F') = d(F'/F) >= 1 - 1/r >= 1/2; d(F') >= 1/2 for every ramified F'. (iv) N/K finite Galois, group G, lower groups G_i, U <= G fixing F: d(F) = (1/#G_0) Σ_(i>=0)(#G_i - #(G_i ∩ U)); hence d(F1F2) <= d(F1) + d(F2). (v) if F ⊆ N and d(F) > 0, some g in G_0 does not fix F and d(F) <= 2 d(F') for every F' ⊆ F not fixed by g. (vi) U <= U' <= G with fixed fields F ⊇ F', O_F = O_K[y], O_F' = O_K[y'], σ in G \\ U': v_N(σy' - y') = Σ v_N(ρy - y) over the cosets ρU contained in σU'. Routes: (i) transitivity of the trace and of the different (Mathlib differentIdeal_eq_differentIdeal_mul_differentIdeal); (ii) Hilbert's formula for N/F and N/F' with the lower groups of a subgroup (RamificationOfCompleteDiscretelyValuedFields §3a.1); (iii) Eisenstein generator and the valuations of the terms of f'(π); (iv) (ii) over K with e_N = #G_0, and complements of an intersection; at a prime of a Galois extension of number fields the formula with its denominator cleared is Tau Ceti IsDedekindDomain.HeightOneSpectrum.ramificationIdx_mul_multiplicity_differentIdeal_fixedField; (v) the last index j with G_j not in U and #(G_i ∩ U') <= #G_i/2; (vi) Tau Ceti TauCeti.IsLocalRing.addVal_smul_sub_eq_finsum_lowerIndex_of_adjoin_eq_top for U and U' and the coset decomposition. Sources: Serre, Local Fields, Ch. III §4, Ch. III §6 Prop. 13, Ch. I §6 Prop. 18, Ch. IV §1 Props. 2-4; OAI26TSF §2.2, pp. 20-21 for (iv)-(v) over ℚ_q.",
    "needs": "RamificationOfCompleteDiscretelyValuedFields states no relative normalised different over a perfect-residue complete base, no subadditivity under composita, no last-break comparison and no displacement identity for two nested subgroups.",
    "supplier": "RamificationOfCompleteDiscretelyValuedFields",
    "section": "Layer 4a: the absolute upper filtration over a perfect residue field"
