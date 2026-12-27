@@ -97,7 +97,12 @@ def payloadMat {I K R : Type*} [Ring R] [Fintype I] [DecidableEq I] [Fintype K] 
 decidable equality, `payloadMat` is multiplicative and injective, and its image is the set of
 `M ∈ GL(I ⊔ K, R)` whose lower left block is `0` and whose lower right block is `1`. For
 `R = ℤ` this is README 2.6(b); for one-point `I` and `K` it is Tau Ceti's
-`TauCeti.GL2Mirabolic.affineGroupMulEquiv` for the mirabolic subgroup of `GL₂(R)`. -/
+`TauCeti.GL2Mirabolic.affineGroupMulEquiv` for the mirabolic subgroup of `GL₂(R)`, and for
+`I = Fin n` and one-point `K` it is, after reindexing `Fin n ⊕ Unit` as `Fin (n + 1)`, Tau Ceti's
+`TauCeti.leftCornerGL` with `TauCeti.leftCornerGL_mul_leftCornerGL`, `TauCeti.leftCornerGL_inj`
+and `TauCeti.range_uncurry_leftCornerGL`. The image is the subgroup
+`TauCeti.columnRowFixingSubgroup R ∅ (Set.range Sum.inr)` of matrices fixing the standard rows
+indexed by `K`; `TauCeti.affineGroup R I K` is the transposed family `[g, 0; u, 1]`. -/
 theorem payloadMat_mul_injective_range {I K R : Type*} [Ring R] [Fintype I] [DecidableEq I]
     [Fintype K] [DecidableEq K] :
     (∀ s t : Payload I K R, payloadMat (s * t) = payloadMat s * payloadMat t) ∧
