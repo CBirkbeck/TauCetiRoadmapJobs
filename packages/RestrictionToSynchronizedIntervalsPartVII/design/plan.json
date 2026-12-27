@@ -1,0 +1,1314 @@
+{
+ "roadmap": "RestrictionToSynchronizedIntervalsPartVII",
+ "title": "Restriction to synchronized intervals, part VII: the rebased trial, its pages and totality, good cuts, ranks and the prices of rebasing",
+ "parent": "RestrictionToSynchronizedIntervals",
+ "summary": "Part VII of the restriction to synchronized intervals, which serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through RestrictionToSynchronizedIntervalsPartVIII. For rooted station plates and every span of synchronised cuts it builds the rebased plates on the interval, proves their nine pages and totality, descends grid actions and good cuts, bounds ranks on three complementary intervals by the rank on the whole, proves the gain law, the mesh law, the mesh sale and the upgrade, and assembles the rolling family with its soundness and sound scan: the contracts of rebasing of RestrictionSpacesOfStationsPartIII.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The rebased system",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "RebasedTrial.hotObjects",
+     "statement": "(a) For a sector σ = (lo, hi) of an object X of a length category, tab(σ) = (obj(σ), stone(σ)) and stone(σ) frames obj(σ) as hi/lo; the empty quotient of X is the zero object with the zero trace, of dimension 0. (b) Pairs(s, t, p): Pairing(s, t, p, k) for some k ∈ ℕˢ. (c) (Y′(s, p, m), ry(s, p, m)) is tab(knot(L, s, p, m), knot(U, s, p, m)) for live s and p in the menu, the empty quotient of Y(s, p, m) for live s and p off the menu, and (Vy′(μ_s, p), 0) for s not live; (Y₂′(s, p), ry₂(s, p)) is tab(knot₂(L, s, p), knot₂(U, s, p)) or the empty quotient; (Lens′(s, t, p), rl(s, t, p)) is tab(glaze(L, s, t, p), glaze(U, s, t, p)) under Pairs(s, t, p) or the empty quotient. (d) For live s and p in the menu, Frames(ry(s, p, m), knot(L, s, p, m), knot(U, s, p, m)) for every m and Frames(ry₂(s, p), knot₂(L, s, p), knot₂(U, s, p)); Pairing(s, t, p, k) gives Frames(rl(s, t, p), glaze(L, s, t, p), glaze(U, s, t, p)).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Tablet.lean (tablet, emptyTablet, tablet_frames, dim_empty, Params.Wraps, yTab, y₂Tab, lensTab, ry, ry₂, rl, fy, fy₂, fl)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-bindings",
+      "gap:rtsi6-lengths"
+     ],
+     "api": [
+      {
+       "name": "frames",
+       "role": "presentation",
+       "statement": "(d): the three traces frame the rebased hot objects as quotients of the U-bindings by the L-bindings."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_span",
+       "kind": "degenerate",
+       "statement": "For L = U every rebased hot object has dimension 0, matching the free bars of mass a·res μ_s = 0."
+      },
+      {
+       "name": "not_live_window",
+       "kind": "non-example",
+       "statement": "For s not live, Y′(s, p, m) is the window Vy′(μ_s, p), of dimension B·a·res(clamp μ_s) for p in the menu; the empty quotient there would break HotPage (18) for z_b when a > 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "RebasedTrial.sectionTraces",
+     "statement": "rx(x) = stitch(restrict(U, x)) from V(x) to V′(x); rf₂(x, p) = stitch(bind₂(U, p, x)); rf(x, p) is rf₂(x, p) restricted to the films and pushed along (proj(x, p), proj′(x, p)). For slim x: (a) Anchor(rx(x), restrict(L, x), restrict(U, x)), hence Frames; (b) for p in the menu, Anchor(rf₂(x, p), bind₂(L, p, x), bind₂(U, p, x)); (c) for p in the menu, Frames(rf(x, p), bind(L, p, x), bind(U, p, x)) and Ported(rf₂(x, p), rf(x, p), proj(x, p), proj′(x, p)).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5",
+      "x slim: 0 ≤ x ≤ ledge"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Slit.lean (rx, rf₂, rf, ax, fx, af₂, ff₂, slice, ff)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.20",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-guards",
+      "gap:rtsi5-bindings"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dimension",
+       "kind": "compatibility",
+       "statement": "dim V′(x) = dim restrict(U, x) − dim restrict(L, x) = a·res x, the value of 2.6(a)."
+      },
+      {
+       "name": "clamp",
+       "kind": "non-example",
+       "statement": "At x = 2·ledge, a width of z, dim V′(x) = a·res(ledge) while dim restrict(U, x) − dim restrict(L, x) = 2a·res(ledge): the frame needs x slim."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "RebasedTrial.sight_shine",
+     "statement": "Sight(s, t, s′, t′, p): for some k, Pairing(s, t, p, k), s′ ≤ s, t′ ≤ t and Pairing(s′, t′, p, k). Shines(s, t, p, A, A′): for some k, Pairing(s, t, p, k), A, A′ OkLocal and coherent, A(v, σ) = A′(v, asHigh(v, k, σ)). For a cold zone T with Sync(z, T): Sight gives focus(s, t, s′, t′, p)(glaze(T, s, t, p)) ≤ glaze(T, s′, t′, p); Shines gives beam(s, t, p, A, A′)(glaze(T, s, t, p)) ≤ glaze(T, s, t, p).",
+     "hypotheses": [
+      "z plain plates with Rooted(z)",
+      "T a cold zone of the lane wire with Sync(z, T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Sight.lean (Sight, Shines, focus, beam)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.15",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "gap:rtsi5-bindings",
+      "gap:rtsi6-rows-flights-sky",
+      "gap:rtsi6-lengths"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reflexive_sight",
+       "kind": "degenerate",
+       "statement": "Pairing gives Sight(s, t, s, t, p), focus(s, t, s, t, p) = id by LensPage (1), (11) and HotPage (2), and the inclusion is an equality."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "construction",
+     "name": "RebasedTrial.trays",
+     "statement": "allot(j, m) = j if Board(m) and Sit(j), else 0; tray′(s, p, j, m) = down_(ry₂(s, p))(tray(s, p, allot(j, m), m)); pour′(s, p, j, m) the etched map of pour(s, p, allot(j, m), m) under 's live and p in the menu'; cost′(s, p, m) = dim tray′(s, p, 0, m) − (3/4)·dim Y₂′(s, p) for live s and p in the menu, else 0. (a) allot(j, m) is a Seat of z. (b) For a Seat j and a valid m of z_b, allot(j, m) = j. (c) For Sync(z, T), live s and p in the menu, drip(pour(s, p, allot(j, m), m), knot₂(T, s, p)) = knot(T, s, p, m). (d) For live s and p in the menu, Ported(ry₂(s, p), ry(s, p, m), pour(s, p, allot(j, m), m), pour′(s, p, j, m)).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Basin.lean (allot, allot_seat, allot_eq, drip_allot, basin, spill, flood, pour_port)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.20",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-guards",
+      "gap:rtsi5-bindings"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "factor_three_quarters",
+       "kind": "non-example",
+       "statement": "tray′(s, p, 0, canon) = Im_(B/2)(Y₂′) has dimension (3/4)·dim Y₂′, so cost′(s, p, canon) = 0; with 1/2 in place of 3/4 the cost at canon would be (B/2)·a·res μ_s."
+      },
+      {
+       "name": "cost_ends",
+       "kind": "computation",
+       "statement": "A full tray gives cost′ = (B/2)·a·res μ_s and a zero tray −(3B/2)·a·res μ_s."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "construction",
+     "name": "RebasedTrial.printing",
+     "statement": "Each of the twenty maps vx′, vy′, vy₂′, ev′, br′, resX′, rad′, ey′, resY′, radY′, fly′, ey₂′, ver₂′, res₂′, cut′, arc′, lo′, hi′, focus′, beam′ of z_b is etch(source, target, φ, P, h) with the traces and guards of the table of 1.5; the rebased printing has z's permit, Y′, Y₂′, Lens′, tray′, pour′, cost′ and these maps. (a) Under each P, Preserves(source, target, φ). (b) Sends(source, target, φ, φ′) under the conditions of z_b (Pass, CheapB, validity, widths of z_b, Pairs, Sight, Shines). (c) For live s, p in the menu, a Seat j and valid m of z_b, Ported(ry₂(s, p), ry(s, p, m), pour(s, p, j, m), pour′(s, p, j, m)).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Etch.lean (fx_mu, etch_vx, …, etch_beam); RB/Print.lean (printing, paper, the twenty sends lemmas, port)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-guards",
+      "gap:rtsi5-bindings",
+      "gap:rtsi6-rows-flights-sky",
+      "gap:rtsi6-lengths"
+     ],
+     "api": [
+      {
+       "name": "sends",
+       "role": "descent",
+       "statement": "(b): every operation of z descends to the corresponding operation of z_b under the conditions of z_b."
+      }
+     ],
+     "tests": [
+      {
+       "name": "count",
+       "kind": "computation",
+       "statement": "3 + 4 + 4 + 3 + 2 + 4 = 20 maps; with the permit, Y′, Y₂′, Lens′, tray′, pour′ and cost′, the 27 operations of a printing."
+      },
+      {
+       "name": "off_guard",
+       "kind": "degenerate",
+       "statement": "For slim x > y + 1, Hatch(x, y, 1) fails and vx′(x, y, 1) = 0, while Pass(x, y, 1) fails in z_b."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The nine pages and totality",
+   "targets": [
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "RebasedTrial.sectionPage",
+     "statement": "(a) For slim x, dim V′(x) = a·res x. (b) SectionPage(z_b).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Sections.lean (dim_slim, instance sections)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-guards",
+      "gap:rtsi5-bindings"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit",
+       "kind": "compatibility",
+       "statement": "dim V′(1) = a, the unit of the rebased sheets."
+      },
+      {
+       "name": "clamp_bound",
+       "kind": "degenerate",
+       "statement": "At x = 2·ledge, dim V′(x) = a·res(ledge) ≤ a·B: clause (3) holds at every x by the clamp."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "RebasedTrial.coldPage",
+     "statement": "(a) For a trace r, a radial view P of X on [α, β] and a legal family Q of endomorphisms of X′ with Sends(r, r, P(ξ), Q(ξ)) for all ξ: Q is a radial view on [α, β], and Frames(r, L₀, U₀) gives dim range slice(Q, ξ, η) = dim slice(P, ξ, η)(U₀) − dim slice(P, ξ, η)(L₀) for ξ ≤ η. (b) For a G-small I, a width x of z_b and a legal family of live pairwise apart slots s_i with res x = Σ_i res μ_(s_i), Π_i ev′(s_i, x) is surjective. (c) resX′(s, t)∘ev′(s, x) = ev′(t, x) for live s, t ≤ s, widths x of z_b; ev′(s, y)∘vx′(x, y, 1) = ev′(s, x) for widths x ≤ y of z_b. (d) ColdPage(z_b).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Frost.lean (fan, Frames.shade, evap, band, swing, instance cold)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "target:2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:RestrictionSpacesOfStations §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-bindings"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_slot",
+       "kind": "degenerate",
+       "statement": "For I empty, res x = 0 and the empty product is the zero object; ColdPage (2) of z_b reads 0 = a·min(res x, 0)."
+      },
+      {
+       "name": "trivial_frame",
+       "kind": "degenerate",
+       "statement": "If L₀ = U₀ both sides of the dimension formula of (a) vanish."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "RebasedTrial.flightPage",
+     "statement": "(a) In a length category with rolls, Mounts(id_X, g, π, π′) for wraps π : S → Y, π′ : T → Z of one length B gives dim Z − dim range g = dim T − dim S. (b) FlightPage(z_b). For live s and p in the menu: (c) Free(Y₂′(s, p), 2B, a·res μ_s), every pour′(s, p, j, m) is a wrap of length B, and cost′(s, p, m) = dim tray′(s, p, 0, m) − (3B/2)·a·res μ_s; (d) for valid m, m′ of z_b, Free(Y′(s, p, m), B, a·res μ_s), and Sub(s, p, m, m′) gives the descent of changeY, range changeY′ = down(range changeY), Mounts(id, changeY′, pour′(s, p, j, m), pour′(s, p, j, m′)) for Seats j of z_b, and dim Y′(s, p, m′) − dim range changeY′ = dim tray′(s, p, j, m′) − dim tray′(s, p, j, m) = cost′(s, p, m′) − cost′(s, p, m); (e) without Sub, dim tray′(s, p, j, m′) − dim tray′(s, p, j, m) = cost′(s, p, m′) − cost′(s, p, m).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Invoice.lean (Mounts.cost, instance flight, double_free, wraps, ledger, short_free, sends_change, spills, fee, invoice, change_range, tray_diff)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.20",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-bindings",
+      "gap:rtsi6-rows-flights-sky",
+      "gap:rtsi6-lengths"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mount_rule_Z_p4",
+       "kind": "computation",
+       "statement": "X = ℤ/p⁴, B = 2, S = pX, T = X with the crop projections: dim Z − dim range g = 2 − 1 = 1 = 4 − 3."
+      },
+      {
+       "name": "cost_formula",
+       "kind": "compatibility",
+       "statement": "(3/4)·2B·a·res μ_s = (3B/2)·a·res μ_s."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "RebasedTrial.calibration",
+     "statement": "(a) load(−e) is moderate at d iff load(e) is; fare(p, −e) = −fare(p, e); a Seat j makes unwind(p, j, canon) valid. For live s, p in the menu: (b) for valid m and a Seat e ∈ ℕˢ of z_b, cost′(s, p, m) − cost′(s, p, twist(m, e)) = a·res(fare(p, e)·ν_s) and cost′(s, p, twist(m, −e)) = cost′(s, p, m) + a·res(fare(p, e)·ν_s); (c) for valid m and e ∈ ℤˢ with load(e) moderate at basic, cost′(s, p, twist(m, e)) = cost′(s, p, m) − a·res(fare(p, e)·ν_s); (d) for a Seat j of z_b, tray′(s, p, j, unwind(p, j, canon)) = Im_(B/2)(Y₂′(s, p)) of dimension (3B/2)·a·res μ_s, cost′(s, p, canon) = 0, and dim tray′(s, p, j, m) = (3B/2)·a·res μ_s + cost′(s, p, m) − c₀ with c₀ = a·res(fare(q, j)·ν_s) if p = q and 0 otherwise.",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Calibration.lean (mod_load_neg, neg_fare, safe_unwind, positive, negative, twist_rate, loose, loose_dim, cost_zero, basin_dim)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi6-rows-flights-sky",
+      "gap:rtsi6-lengths"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "positive_shift_shrinks",
+       "kind": "non-example",
+       "statement": "cost′(twist(canon, e)) = −a·res(fare·ν) ≤ 0; with the opposite sign the range of changeY′ would exceed its target."
+      },
+      {
+       "name": "agrees_with_definition",
+       "kind": "compatibility",
+       "statement": "At j = 0, (d) is the definition of cost′ rearranged."
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "RebasedTrial.hotPage",
+     "statement": "For live s, p in the menu and valid m of z_b: (a) down_(ry(s, p, m))(Im_τ(Y(s, p, m))) = Im_τ(Y′(s, p, m)) for every τ ∈ R; (b) powY(s, p, m, e) descends to powY′(s, p, m, e) for e ∈ ℕˢ; (c) for τ < B with Im_τ(Y) ≤ range powY, range powY′ = down(range powY), and the same for every Seat e of z; (d) range powY ≤ Im_τ(Y) gives range powY′ ≤ Im_τ(Y′), and Im_τ(Y) ≤ range powY gives Im_τ(Y′) ≤ range powY′; (e) HotPage(z_b).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Suffix.lean (rollY, sends_pow, strict_pow, pow_down, into_roll, suffix); RB/Ember.lean (instance ember)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5",
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-bindings",
+      "gap:rtsi6-lengths"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tau_zero",
+       "kind": "degenerate",
+       "statement": "At τ = 0, (a) reads down(Y) = Y′."
+      },
+      {
+       "name": "tau_large",
+       "kind": "degenerate",
+       "statement": "For τ ≥ B both sides of (a) are 0."
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "RebasedTrial.trayPage",
+     "statement": "(a) For live s, p in the menu and wide x of z_b, ey₂′(s, p, x) is surjective and the zone of its kernel is red₂(p, zone of ker ev′(s, x)). (b) TrayPage(z_b).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Spout.lean (scope, instance spout)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "target:2.8",
+      "target:2.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-bindings"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dimensions",
+       "kind": "compatibility",
+       "statement": "dim ker ey₂′(s, p, x) = 2B·(a·res x − a·res μ_s) = dim V₂′(x, p) − dim Y₂′(s, p)."
+      }
+     ]
+    },
+    {
+     "id": "2.12",
+     "kind": "theorem",
+     "name": "RebasedTrial.edgePage",
+     "statement": "For live s and p in the menu: (a) valid m, m′ of z_b and Flies(s, p, m, m′, A) give a Seat e of z_b with Sky(s, p, vertical(p, powMat(p, e))·A); (b) Sky(s, p, A) makes fly₂(s, p, A) descend along (ry₂, ry₂) to some f, and every such f mounts fly′(s, p, m, m′, A) between the pours; (c) dim edge′(s, t, p, m) = B·(a·res μ_s − a·res μ_t) for t ≤ s and every m; (d) fly′(s, p, m, m′, A)(edge′(s, t, p, m)) ≤ edge′(s, t, p, m′) for t ≤ s, valid m, m′ and Flies; (e) EdgePage(z_b).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5",
+      "ω an air of z with AirPage(ω); fly₂ its maps"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Tide.lean (raise, sends_air, pour_air, coast, edge_air, edge_all, instance tide)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.8",
+      "target:2.10",
+      "roadmap:RestrictionSpacesOfStations §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.20",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-bindings",
+      "gap:rtsi6-rows-flights-sky"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "t_equals_s",
+       "kind": "degenerate",
+       "statement": "dim edge′(s, s, p, m) = 0, res₂′(s, s, p) being the identity."
+      }
+     ]
+    },
+    {
+     "id": "2.13",
+     "kind": "theorem",
+     "name": "RebasedTrial.maskPage",
+     "statement": "(a) Sends(r, s, f, f′) gives Sends(r, s, −f, −f′). For live s, wide x, y and CheapB A of z_b: (b) row(s, x, y, A) descends to row′ along (couple(rx(x), rx(y)), rx(μ_s)) and MM′(s, x, y, A) is the zone of down(ker row); (c) for p in the menu with FliesB(s, p, canon, canon, A), red₂(p, MM′) is the zone of down(ker row₂) and every descent f of fly₂(s, p, atPrime(p, A)) has shadow′ ≤ graph f. (d) For widths x, y of z_b, a Seat e with Sky(s, p, vertical(p, powMat(p, e))·atPrime(p, A)) and f a descent of its air map, f(u) = ver₂′(s, p, powMat(p, e))(v) for (u, v) in shadow′(s, p, x, y, A). (e) MaskPage(z_b).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5",
+      "ω an air of z with AirPage(ω); fly₂ its maps"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Shade.lean (Sends.neg, sends_row, lay, lift_MM, clear_shadow); RB/Emits.lean (muted, emits, instance masks)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "target:2.10",
+      "target:2.11",
+      "target:2.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi6-rows-flights-sky"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.14",
+     "kind": "theorem",
+     "name": "RebasedTrial.lensPage",
+     "statement": "(a) Sends(r, s, f, f′), Frames(r, L₀, U₀), Frames(s, K₀, V₀) and K₀ ⊓ f(E) ≤ f(L₀ ⊓ E) give down_r(E) ⊓ ker f′ ≤ down_r(E ⊓ ker f). (b) Under Pairing(s, t, p, k): ker lo′ = down(ker lo); ker hi′ = down(ker hi); for w ≤ s with the band of s, ker lo′ ⊓ ker resY′(s, w, p, canon) ≤ down(ker lo ⊓ ker resY(s, w, p, canon)); for a width x of z_b with (s.t + t.t)·log p = x, ⟨ey′(s, p, x), ey′(t, p, x)⟩(range arc′(p, x, s.a)(s.b)) = ker copair(lo′, −hi′). (c) For plain plates, Pairing(s, t, p, k) and e ∈ ℕˢ with fare(p, e) ≲ (s.t − t.t/p^k)·log p, e is a Seat. (d) LensPage(z_b).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Glass.lean (Sends.kernel_within, lo_ker, hi_ker, layer_kernel, paired, hi_safe, instance glass)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.15",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi6-lengths"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "hypothesis_needed",
+       "kind": "non-example",
+       "statement": "k², L₀ = K₀ = k·e₁, f(e₁) = 0, f(e₂) = e₁, f′ = 0, E = k·e₂: down(E) ⊓ ker f′ is the whole quotient while E ⊓ ker f = 0; K₀ ⊓ f(E) ≰ f(L₀ ⊓ E)."
+      }
+     ]
+    },
+    {
+     "id": "2.15",
+     "kind": "theorem",
+     "name": "RebasedTrial.digitPage",
+     "statement": "For p in the menu and widths x, α of z_b with α ≲ x: (a) cut′(p, x, α)∘vy′(p, α, x, 1) = id and cut′(p, x, α)∘cut′(p, w, x) = cut′(p, w, α) for a width w with x ≲ w; (b) preimages of roll images of Vy′(α, p) under arc′∘cut′ are the descents of those under arc∘cut; (c) for live s and h moderate at G, the two comparisons of that preimage with ey′(s, p, x)⁻¹(Im_(res h)(Y′)) and with ey′(s, p, x)⁻¹(range powY′(s, p, canon, e) ⊔ Im_(res h)(Y′)) under the stated inequalities; (d) DigitPage(z_b).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/FullRead.lean (cut_vy, cut_comp, down_read, suffix_rolls, full_read); RB/Datum.lean (instance digit)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "target:2.7",
+      "target:2.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.14",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-guards",
+      "gap:rtsi5-bindings",
+      "gap:rtsi6-lengths"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.16",
+     "kind": "theorem",
+     "name": "RebasedTrial.total",
+     "statement": "(a) |cost′(s, p, m)| ≤ a·B² for all s, p, m. (b) Total(z_b). (c) For a linearly ordered field K and a, μ, B, T ∈ K with 0 ≤ a, 0 ≤ μ, 2μ ≤ B and 0 ≤ T ≤ 2B·a·μ: |T − (3/4)·(2B·a·μ)| ≤ a·B².",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Total.lean (fee_bound, total); (c) is this roadmap's"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "target:1.5",
+      "target:2.6",
+      "target:2.8",
+      "target:2.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.11",
+      "gap:rtsi5-descent-calculus"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_mu_le_B_needed",
+       "kind": "non-example",
+       "statement": "a = μ = B = 1, T = 0: |0 − 3/2| = 3/2 > 1 = a·B²."
+      },
+      {
+       "name": "ends",
+       "kind": "computation",
+       "statement": "With B = 2μ: T = 0 gives 3aμ², T = 2Baμ gives aμ², both ≤ 4aμ² = aB²."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Grids, good cuts and ranks",
+   "targets": [
+    {
+     "id": "3.17",
+     "kind": "theorem",
+     "name": "RebasedTrial.goodCuts",
+     "statement": "Let g be a grid action on the sheets of z with b g-stable. (a) The grid motor of g is a grid action g_b on the rebased sheets. (b) RadixSync(g, W, L) and RadixSync(g, W, U) give Bounded(z_b, g_b, W, U). (c) For a cold zone T with L ≤ T ≤ U and a width x of z_b: zone restrict′(T, x) = zone restrict(T, x) ⊔ L; restrict′(T, x) = down_(rx(x))(restrict(T, x)); dim restrict′(T, x) = dim restrict(T, x) − dim restrict(L, x); mass′(T) = mass T − mass L; with Sync(z, T) and p in the menu, onDouble′ and onMiddle′ of restrict′(T, x) are the descents of bind₂(T, p, x) and bind(T, p, x). (d) RadixSync(g, W, T) with L ≤ T ≤ U gives GoodCut(z_b, g_b, T).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5",
+      "g a grid action on the sheets of z with b g-stable",
+      "W ∈ ℕˢ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Strata.lean (grid, bounded, zone_stripe, stripe, stripe_dim, stripe_mass, stripe₂, stripe_vy, cuts)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.11",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-bindings"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ends_of_interval",
+       "kind": "degenerate",
+       "statement": "T = L gives restrict′ = ⊥ and mass′ = 0; T = U gives restrict′ = V′(x) and mass′ = a."
+      }
+     ]
+    },
+    {
+     "id": "3.18",
+     "kind": "theorem",
+     "name": "RebasedTrial.ranks",
+     "statement": "(a) For Frames(r, L₀, U₀) and maps f : X → Y, f′ : X′ → Y′ with f′(x′) = 0 whenever x ~_r x′ and f(x) = 0: rank f′ ≤ D(U₀, ker f) − D(L₀, ker f). (b) For live s, p in the menu, G-small I, legal t_i ≤ s and A_i with Flies(s, p, canon, canon, A_i): fluency(z_b, s, p, t, A) ≤ spread_b(ker Π_i ray(s, p, t_i, A_i)). (c) For every span b there are spans b⁻, b⁺ with unit = a + amount(b⁻) + amount(b⁺) and spread_b(ker f) + spread_(b⁻)(ker f) + spread_(b⁺)(ker f) ≤ rank f for every map f : Y(s, p, canon) → Y.",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Current.lean (Frames.rank_stripe, current, fill)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "gap:rtsi2-fluency",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi6-lengths"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "vector_space_equality",
+       "kind": "computation",
+       "statement": "k², f the first coordinate, U₀ = k·e₁, L₀ = 0: rank f′ = 1 = D(U₀, ker f) − D(L₀, ker f)."
+      },
+      {
+       "name": "vector_space_zero",
+       "kind": "degenerate",
+       "statement": "U₀ = k·e₂ forces f′ = 0 and the bound is 0."
+      },
+      {
+       "name": "amounts_telescope",
+       "kind": "computation",
+       "statement": "mass L + (mass U − mass L) + (unit − mass U) = unit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Prices",
+   "targets": [
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "RebasedTrial.guardZone",
+     "statement": "(a) For plain plates, p in the menu and subobjects E, F of V(x) with onDouble(p, E ⊓ F) = onDouble(p, E) ⊓ onDouble(p, F): onDouble(p, E ⊔ F) = onDouble(p, E) ⊔ onDouble(p, F). For rooted z: (b) Pass(x, y, A) and vx(x, y, A)(E) ⊔ F = S give D(onDouble(p, S), vy₂(p, x, y, A)(onDouble(p, E)) ⊔ onDouble(p, F)) ≤ (1 + δ)(height E + height F); (c) powMat(p, e) is Full; (d) Sync(z, T) gives height(restrict(T, x)) = 0 and onDouble(p, ev(s, y)⁻¹(restrict(T, μ_s))) = ey₂(s, p, y)⁻¹(knot₂(T, s, p)) for live s, p in the menu, wide y; (e) guard_b(s, y) = ev(s, y)⁻¹(restrict(L, μ_s)) ⊓ restrict(U, y), and vx(μ_s, y, A)(restrict(U, μ_s)) ⊔ guard_b(s, y) = restrict(U, y) for live s, a width y, Pass(μ_s, y, A), A Full; (f) res((y − μ_s)·ν_s)·a ≤ (1 + δ)·height(guard_b(s, y)) for live s and wide y.",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/BillBase.lean (onDouble_sup, vx_rebate, Params.full_powMat, flat_restrict, ev_red, guard, guard_gen, guard_floor)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi5-bindings",
+      "gap:rtsi6-rows-flights-sky",
+      "gap:rtsi6-lengths"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nonzero_scalar",
+       "kind": "non-example",
+       "statement": "powMat(p, 0) = 1 is Full; scalar(0) = 0 is not."
+      }
+     ]
+    },
+    {
+     "id": "4.20",
+     "kind": "theorem",
+     "name": "RebasedTrial.heightRules",
+     "statement": "Plain plates. (a) For f : X → Y with a spelling: height(E ⊓ f⁻¹F) + height(f(E) ⊔ F) ≤ height E + height F. (b) f : X → Z, g : Y → Z, spelled i with g∘i = f, P ≤ Q in Z, E ≤ X with f(E) = Q: height(f⁻¹P ⊓ E) − height E ≤ height(g⁻¹P) − height(g⁻¹Q). (c) f, g : X → Z, spelled i : X → X with g∘i = f, f onto, P′ ≤ P, any Q: height(g⁻¹P) − height(g⁻¹Q) ≤ height(f⁻¹P) − height(f⁻¹Q) + (height(g⁻¹P′) − height(f⁻¹P′)). (d) emitCart(c, f) = emitCols(c.s, c.x, c.y, f); emitCart(c, f)∘inr = ev(c.s, c.y); surjective for rooted z, live c.s, wide c.y. (e) height(guard_b(c.s, c.y)) ≤ costCart(c, f, L) − costCart(c, f, U) for rooted z, live c.s, wide c.y and every cart f. (f) (a)–(c) for every weight w of the cold category.",
+     "hypotheses": [
+      "z plain plates; rooted with Quota G-small in (d)–(e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Segment.lean (spell_rule, segment_rule, columns_rule, emitCart, emitCart_last, emitCart_surj, guard_cart); (f) is this roadmap's"
+     },
+     "prerequisites": [
+      "target:4.19",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:VerticalFluxReduction §2.3",
+      "gap:rtsi5-bindings"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dim_equality",
+       "kind": "compatibility",
+       "statement": "For w = dim, (a) is an equality by rank–nullity."
+      },
+      {
+       "name": "f_equals_g",
+       "kind": "degenerate",
+       "statement": "With f = g and i = id, (c) is an equality."
+      }
+     ]
+    },
+    {
+     "id": "4.21",
+     "kind": "theorem",
+     "name": "RebasedTrial.meshLaw",
+     "statement": "(a) The quote with slot band (1, 2), thickness 1 and c.x = c.y = floorWide is a client. (b) For a natural N > 0 and reals 0 ≤ x, y ≤ N with ⌊xN⌋₊ ≡ ⌊yN⌋₊ mod N² + 1: |x − y| ≤ 1/N. (c) With mesh parameters some quote sheet is a net. (d) μ_s·ν_s ≤ 2·self_s for every slot s. (e) Mesh parameters give the mesh law. (f) For naturals N > 0, M > N² and reals 0 ≤ x, y ≤ N with ⌊xN⌋₊ ≡ ⌊yN⌋₊ mod M: |x − y| < 1/N. (g) 2·(N² + 1)⁵ ≤ N¹¹ for naturals N ≥ 64. (h) For reals t, ν ≥ 0 and 0 < ℓ ≤ log 2: (t·ℓ)·ν ≤ 2·(t·ν·log(2/ℓ)).",
+     "hypotheses": [
+      "z station parameters; mesh parameters in (c) and (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Mesh.lean (client_exists, Raster, pixel, prox_std, prox, seatOf, Roster, roster_size, net_exists, slot_waste, MeshParameters.law); (f)–(h) are this roadmap's"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13",
+      "mathlib:Nat.floor_le",
+      "mathlib:Int.natCast_floor_eq_floor",
+      "mathlib:Int.abs_sub_lt_one_of_floor_eq_floor",
+      "mathlib:Real.log_two_gt_d9",
+      "mathlib:Nat.mod_eq_of_lt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "separation_example",
+       "kind": "computation",
+       "statement": "N = 2, M = 5, x = 0.3, y = 0.45: equal floors 0 and |x − y| = 0.15 < 1/2."
+      },
+      {
+       "name": "modulus_N_squared_fails",
+       "kind": "non-example",
+       "statement": "N = 2, M = 4, x = 0, y = 2: residues 0 ≡ 4 mod 4 but |x − y| = 2."
+      },
+      {
+       "name": "count_threshold",
+       "kind": "computation",
+       "statement": "N = 64: 2·4097⁵ ≈ 2.31·10¹⁸ ≤ 2⁶⁶; N = 2: 6250 > 2048."
+      },
+      {
+       "name": "client_slot",
+       "kind": "computation",
+       "statement": "Band (1, 2), thickness 1: μν ≈ 0.3466 ≤ 2·self ≈ 1.0597."
+      }
+     ]
+    },
+    {
+     "id": "4.22",
+     "kind": "theorem",
+     "name": "RebasedTrial.gainLaw",
+     "statement": "(a) a ≤ unit. (b) With Quota G-small, watered z satisfy GainLaw(z): 0 ≤ₐ_(Ej_12) val gain(c, f) for every span b, client c and cart f filled at c.",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Gain.lean (Span.amount_le, Watered.gainLaw)"
+     },
+     "prerequisites": [
+      "target:4.19",
+      "target:4.20",
+      "target:4.21",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_span",
+       "kind": "degenerate",
+       "statement": "b = (U, U): gain = 0."
+      },
+      {
+       "name": "whole_wire",
+       "kind": "computation",
+       "statement": "b = (⊥, top): a = unit, so (a) is attained."
+      }
+     ]
+    },
+    {
+     "id": "4.23",
+     "kind": "theorem",
+     "name": "RebasedTrial.meshSale",
+     "statement": "(a) unplug_i = id − single_i∘eval_i, plugOff_i = (unplug_i∘fst, snd), spelled; copair(−copi g, v)∘plugOff_i = copair(−copi f, v) when f_i = 0 and g_j = f_j for j ≠ i. (b) replace(f, i, A)(i) = A; emitCart(c, f)∘(single_i∘fst, snd) = row(c.s, c.x, c.y, f(i)); emitCart(c, replace(f, i, A))∘plugOff_i = emitCart(c, f) for f(i) = 0. (c) helm_b(c, A) = row⁻¹(restrict(L, μ)) ⊓ (restrict(U, c.x) × restrict(U, c.y)), and height(helm_b(c, A)) ≤ costCart(c, f, L) − costCart(c, f, U) + (costCart(c, replace(f, i, A), ⊥) − costCart(c, f, ⊥)). (d) For a client c, a > 0, 1 ≼_(Ej_12) val a, b paying c, A bought at c and v ≤ height(helm_b(c, A)): val(v/a) ≤ₐ_(Slack_600000000) limit(c). (e) Sends(r, s, f, f′) and Frames(s, K₀, V₀) give ker f′ = down_r(f⁻¹K₀). (f) height(MM′(c.s, c.x, c.y, A)) ≤ height(helm_b(c, A)) for live c.s, wide c.x, c.y and CheapB A of z_b. (g) If b mints Ψ, MeshSale(z_b, Ψ).",
+     "hypotheses": [
+      "z plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b))",
+      "b = (L, U) a span of z: cold zones L ≤ U of the lane wire with Sync(z, L), Sync(z, U)",
+      "a = amount(b) = mass U − mass L",
+      "z_b the rebased sheets of b with the printing of 1.5",
+      "Quota G-small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Replace.lean (unplug, plugOff, plugSpell, off_eq, Params.replace_self, emitCart_one, emitCart_replace, helm, helm_cart, helm_paid); RB/Value.lean (Sends.porthole, value, sale)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "target:2.13",
+      "target:4.19",
+      "target:4.20",
+      "target:4.21",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.11",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13",
+      "roadmap:VerticalFluxReduction §2.3",
+      "gap:rtsi5-descent-calculus",
+      "gap:rtsi6-rows-flights-sky"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_coordinate",
+       "kind": "degenerate",
+       "statement": "I a point: plugOff = (0, snd) and both sides are copair(0, v)."
+      },
+      {
+       "name": "not_kernel_rule",
+       "kind": "non-example",
+       "statement": "In the example of 2.14, down(f⁻¹K₀) = ker f′ while down(ker f) = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.24",
+     "kind": "theorem",
+     "name": "RebasedTrial.upgrade",
+     "statement": "(a) Wants(s, x, y, A): A = 0, or A = booked(A′) with s dyadic, OkB(A′) and x + htB(A′) + logSize(bookingNum) ≲ y. (b) |u − x| ≤ 1/quoteMesh, |v − (y + 8/quoteMesh)| ≤ 1/quoteMesh and x + α + γ ≲ y at v(EjS_54) give u + α + γ + 1/Ej_0 ≤ v. (c) For a net Ψ of station parameters with G = SlackS_600000000, sharp = EjS_54, not roomy, s live, x, y wide, 1 ≼_v(G) μ_s and Wants(s, x, y, A), some c′ = ask(j) has Peer(s, c′.s), x ≈_G c′.x, y ≈_G c′.y, c′.x, c′.y wide and A bought at c′. (d) Plain plates with Pages, G = SlackS_600000000, sharp = EjS_54, not roomy and unit = 1 satisfy Upgrade(z). (e) For reals with N > 0, |u − x| ≤ 1/N, |v − (y + 8/N)| ≤ 1/N, x + α + γ − y ≤ 1/N and 0 ≤ ε ≤ 1/N: u + α + γ + ε ≤ v.",
+     "hypotheses": [
+      "as stated in each clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Upgrade.lean (Wants, buy_gap, Net.fills, upgrade); (e) is this roadmap's"
+     },
+     "prerequisites": [
+      "target:4.21",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.11",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13",
+      "gap:rtsi4-peers-and-masks"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "instance",
+       "kind": "computation",
+       "statement": "N = 100, x = 1, u = 1.01, α + γ = 0.5, y = 1.51, v = 1.58, ε = 0.01: 1.52 ≤ 1.58."
+      },
+      {
+       "name": "shift_needed",
+       "kind": "non-example",
+       "statement": "Without the shift 8/N: x = y, u = x + 1/N, v = y − 1/N, ε = 1/N gives u + ε > v."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The rolling family",
+   "targets": [
+    {
+     "id": "5.25",
+     "kind": "theorem",
+     "name": "RebasedTrial.rollSound",
+     "statement": "For rooted z: (a) roll(z) gives each span b the printing of 1.5, the Pages of 2.6–2.15, the totality of 2.16 and the grid actions g_b of 3.17(a) with strut(g_b) = strut(g); (b) roll(z) is sound (RestrictionSpacesOfStationsPartIII §2.13(b)); (c) roll(z) passes the sound scan (RestrictionToSynchronizedIntervalsPartII §4.12(b)).",
+     "hypotheses": [
+      "z plain plates with Rooted(z)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Roll.lean (roll, roll_sound, roll_soundScan)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "target:2.11",
+      "target:2.12",
+      "target:2.13",
+      "target:2.14",
+      "target:2.15",
+      "target:2.16",
+      "target:3.17",
+      "target:3.18",
+      "target:4.23",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13",
+      "gap:rtsi2-fluency"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_span",
+       "kind": "degenerate",
+       "statement": "For b = (U, U) the trial is the zero trial, its fluency and spread_b vanish, and the scan reduces to b⁻ = (⊥, U), b⁺ = (U, top)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "transfer; legality and its closure rules"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§4.12",
+    "§5.14"
+   ],
+   "what": "orders of magnitude and scales; res and val; small types; residue sums; the sequences Slack_i, Ej_j"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.4",
+    "§2.7",
+    "§2.8",
+    "§3.9",
+    "§3.10",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "length categories at a scale, zones, modularity, leakage, maps, rank–nullity, quotients, products, weights"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§4.14"
+   ],
+   "what": "sectors"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "sections": [
+    "§2.3"
+   ],
+   "what": "spellings of maps"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.6",
+    "§1.7",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§3.11",
+    "§5.17",
+    "§5.19"
+   ],
+   "what": "slots, station parameters, rolls and free bars, radial views, gauges and heights"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§1.6",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§3.15",
+    "§3.16",
+    "§5.19",
+    "§5.20"
+   ],
+   "what": "widths, matrices, sheets and sections, modes, printings, the nine pages and the price page, the air, drips, mounts and wraps"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§2.11",
+    "§2.12",
+    "§2.13"
+   ],
+   "what": "consequences of the pages; the contracts of rebasing with their constants"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "5.25(a)–(c) (its §5.19, the soundness of the rolling), 4.21(e) (its §3.10), 4.22(b) (its §3.12), 4.24(d) (its §4.18)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "what": "prose: the contracts of its §§2.12–2.13 proved for rebased plates"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "rtsi5-descent-calculus",
+   "title": "Traces, frames and the descent of subobjects and maps",
+   "neededBy": [
+    "1.1",
+    "1.2",
+    "1.4",
+    "1.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "3.17",
+    "3.18",
+    "4.19",
+    "4.23"
+   ],
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartV §§1(a)–(c), 2(a)–(d), 3(a)–(d), 4(a)–(b) and 5(a)–(b) (ids §§1.1–1.5 by that part's numbering) for traces, matching, partial traces, Frames, down_r with its dimension formulas, Sends, Preserves and the etched map with the rules of descent, restriction, couples, many targets, stitches, anchors and stones, ports, rolls and wraps under descent, the hem rule and the cold balance. That part is a board target with no design, in no pull request and not in the merge order, so the section check cannot resolve the citations. The citations are carried as filed; RestrictionToSynchronizedIntervalsPartV owns the statements and must precede this roadmap in the merge order.",
+   "needs": "In every length category at a scale: traces, partial traces and Frames with the dimension of descents, Sends and Preserves with the etched map and the rules of RestrictionToSynchronizedIntervalsPartV §§1.1–1.5.",
+   "supplier": "RestrictionToSynchronizedIntervalsPartVII",
+   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartV Layer 1 (§§1.1–1.5), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation of RestrictionToSynchronizedIntervalsPartV §§1.1–1.5 stands"
+  },
+  {
+   "slug": "rtsi5-guards",
+   "title": "Slim widths and the guards of rebasing",
+   "neededBy": [
+    "1.2",
+    "1.4",
+    "1.5",
+    "2.6",
+    "2.15"
+   ],
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartV §6(c)–(d) (id §2.6): Slim, Near, Hatch, ListB, Board and Sit, each implied by the corresponding condition of the rebased sheets and implying that of z, and widths and ≲ of z_b being those of z. Same sequencing as rtsi5-descent-calculus.",
+   "needs": "The guards of rebasing between the settings of rooted plates and of their rebased sheets (RestrictionToSynchronizedIntervalsPartV §2.6(c)–(d)).",
+   "supplier": "RestrictionToSynchronizedIntervalsPartVII",
+   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartV Layer 2 (§2.6), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
+  },
+  {
+   "slug": "rtsi5-bindings",
+   "title": "Bindings of a synchronised cut and the consequences of Sync",
+   "neededBy": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.15",
+    "3.17",
+    "4.19",
+    "4.20"
+   ],
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartV §7 (opening statements, Definition, (a)–(b)), §8(f), §9 (preliminaries, Definition, (a)–(e)) and §10(c)–(d) (ids §§2.7–2.10): bind₂, bind, knot₂, knot, their freeness and monotonicity, and the image, kernel, drip, prefix-split and tightness identities that Sync gives for each operation of the printing. Same sequencing as rtsi5-descent-calculus.",
+   "needs": "For plates with the pages and a synchronised cold zone T, the bindings of T and the identities of RestrictionToSynchronizedIntervalsPartV §§2.7–2.10 for every operation of the printing.",
+   "supplier": "RestrictionToSynchronizedIntervalsPartVII",
+   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartV Layer 2 (§§2.7–2.10), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
+  },
+  {
+   "slug": "rtsi6-rows-flights-sky",
+   "title": "Rows, shadows, the flight calculus and the sky",
+   "neededBy": [
+    "1.3",
+    "1.5",
+    "2.8",
+    "2.9",
+    "2.12",
+    "2.13",
+    "4.19",
+    "4.23"
+   ],
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartVI §§1–3, 6, 10(d) and 11 (ids §§1.1–1.11): the toll row and row₂ with the row identities of Sync, shadows and the shadow push, wind₂, the flight calculus on hot slots, liftBill, the sky and the local covariance of slot bindings. That part is a board target with no design, in no pull request and not in the merge order. The citations are carried as filed; RestrictionToSynchronizedIntervalsPartVI owns the statements and must precede this roadmap in the merge order.",
+   "needs": "For rooted plates with an air carrying the air page: rows and row₂, shadows, wind₂, the flight calculus and the sky with the statements of RestrictionToSynchronizedIntervalsPartVI §§1.1–1.11 that the routes cite.",
+   "supplier": "RestrictionToSynchronizedIntervalsPartVII",
+   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartVI Layer 1 (§§1.1–1.11), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
+  },
+  {
+   "slug": "rtsi6-lengths",
+   "title": "Saturation, spreads, joints, lens bindings and power costs",
+   "neededBy": [
+    "1.1",
+    "1.3",
+    "1.5",
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.14",
+    "2.15",
+    "3.18",
+    "4.19"
+   ],
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartVI §§12(b), 13(b), 14(b)–(d), 15(a), (e), 16(b), (d) and 17(b) (ids §§2.12–2.17): suffix saturation of free bars, spreads and the synchronised zero cut, joints, glaze and the lens identities, the half-power inclusion and the power cost, the wind gap. Same sequencing as rtsi6-rows-flights-sky.",
+   "needs": "The length identities of RestrictionToSynchronizedIntervalsPartVI §§2.12–2.17 for synchronised cuts of rooted plates.",
+   "supplier": "RestrictionToSynchronizedIntervalsPartVII",
+   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartVI Layer 2 (§§2.12–2.17), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
+  },
+  {
+   "slug": "rtsi4-peers-and-masks",
+   "title": "Peers and the masks under peers and moves",
+   "neededBy": [
+    "4.24"
+   ],
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartIV §§7–8 (ids §§3.7–3.8): MM(s, x, y, 0) and its height, MM unchanged under moves of the widths by amounts ≈ 0 at v(G), the peer relation with its estimates, and MM unchanged under peers. That part is a board target with no design, in no pull request and not in the merge order; it owns the statements and must precede this roadmap.",
+   "needs": "For plates with the pages: the mask identities of RestrictionToSynchronizedIntervalsPartIV §3.7(b), (d) and the peer relation with RestrictionToSynchronizedIntervalsPartIV §3.8(b)–(c).",
+   "supplier": "RestrictionToSynchronizedIntervalsPartVII",
+   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartIV Layer 3 (§§3.7–3.8), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
+  },
+  {
+   "slug": "rtsi2-fluency",
+   "title": "Rays, fluency and the sound scan",
+   "neededBy": [
+    "3.18",
+    "5.25"
+   ],
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartII §12 (id §4.12): ray(s, p, t, A), the fluency as a rank, and the sound scan of a rolling family. That part is a board target with no design, in no pull request and not in the merge order; it owns the definitions and must precede this roadmap.",
+   "needs": "The definitions of rays, fluency and the sound scan (RestrictionToSynchronizedIntervalsPartII §4.12).",
+   "supplier": "RestrictionToSynchronizedIntervalsPartVII",
+   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartII Layer 4 (§4.12), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
+  }
+ ]
+}
