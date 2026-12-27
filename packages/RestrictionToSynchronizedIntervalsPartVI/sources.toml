@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 443, 451, 452, 453, 455, 467, 469, 476). Cited by printed number and page, never by build/main.tex line. M2; comparisons only (§18), never an input of a route."
-cited_for = ["18"]
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 443, 451, 452, 453, 455, 467, 469, 476). Cited by printed number and page, never by build/main.tex line. M2; comparisons only (the section Comparison with the manuscripts), never an input of a route."
+cited_for = ["Comparison with the manuscripts"]
 
 [[source]]
 id = "OAI26BSD"
@@ -34,8 +34,8 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 86, 102, 103). M1; named in the comparison of §18 only."
-cited_for = ["18"]
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 86, 102, 103). M1; named in the section Comparison with the manuscripts only."
+cited_for = ["Comparison with the manuscripts"]
 
 [[source]]
 id = "OAI26lib"
@@ -53,4 +53,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/Rebase/Global.lean; the 20 other restated files were read at the same commit through the sources service. Consulted as text, nothing built; cited by file path and declaration name."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11", "2.12", "2.13", "2.14", "2.15", "2.16", "2.17"]
