@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ApproximateCommutationInRankedRingsPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by C08/Approx/Stock.lean; Test and Quality (.lean, same folder) are the other restated files, and the application files Comm, Template, Scene, Decision and Achieve, with Solve (Part II), Shadow and Web, are named. All were read at the same commit through the sources service. No sorry, admit or axiom in Stock, Test or Quality; they import Mathlib and, in a chain, Solve, Stock and Test only. Read as text, nothing built; cited by folder, file and declaration name (Stock, Solution.stock, Stock.amplify, Stock.error, Stock.star, Grid.code, Grid.value, Layout, Stock.test, Stock.test_low, Stock.cap, Stock.score, Stock.quality), never by line in the roadmap. Same key as in ApproximateCommutationInRankedRings, ApproximateCommutationInRankedRingsPartII, ProjectionValuedMeasuresOnRankedRings and RankAndOrderOfVanishing."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C08/Approx: Stock, Test, Quality; named: Comm, Template, Scene, Decision, Achieve, Solve, Shadow, Web"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C08/Approx/Stock.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C08/Approx/Stock.lean"
+fetched_at = "2026-12-27T15:08:21Z"
+sha256 = "dce63a441bbbacc8e57c86d497d1a5d1f96456e867523fdb49698c307a6717a1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4", "5"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 769, 770 and 771). Section 12.6 (joint labels on ordered pairs) pp. 769-771: Definition 12.11 (vertices and tests of ordered pairs) on p. 769; the path of four links, the commutation of tests with disjoint additional objects, the rational combination of four operators, the Fitting-type limit decomposition and (12.9) on p. 770; the grouping into at most N^5 groups and the loss of at most 4N^5 times the largest relative rank on pp. 770-771. Comparison only (M1 of the filing, Section 5). Same key as in ApproximateCommutationInRankedRings, ApproximateCommutationInRankedRingsPartII and RankAndOrderOfVanishing."
+locator_scheme = "section"
+locator = "Section 12.6 (pp. 769-771), with Definition 12.11 (p. 769) and (12.9) (p. 770)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T15:24:51Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["5"]
