@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticCurveEnvironmentsPartV"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 2.1 'A weighted sum over prime powers' (p. 15); 'Proof of Theorem 1.2' (p. 21); Lemma 3.11 'Common field and normalized frames' and its proof (p. 32)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T11:31:29Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math at commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked at pp. 15, 21, 32). Comparison only."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/EC, by path and declaration name: Euclidean, Rational, Tune, Prepare, SeedHeight (Layer 1); Growth, Inertia, Tower (Layer 2); Cos, Twist, BuildEnv, Existence (Layer 3, with existence in Existence.lean); Hasse (the collection's Hasse bound, cited for 3.3(a) only); Atlas (Admissible, Existence, Env, Base, the statement 3.3(d)(v) proves)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Euclidean.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Euclidean.lean"
+fetched_at = "2026-12-27T11:31:30Z"
+sha256 = "66e05cdf60fea6c32563d91449c156d0ba5ba403f7d90e4d8babfa69a252c730"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/EC/Euclidean.lean; the other files of the locator were read at the same commit through the sources service. Cited by path and declaration name, never by line. None of the twelve restated files contains sorry or an axiom."
+cited_for = ["Conventions", "1.1", "1.1a", "2.2", "3.3", "Relation to the manuscript"]
