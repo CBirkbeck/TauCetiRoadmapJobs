@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BrownianMap~3",
+  "head": "d1bbbe876e039fcfb7fbaa03e8b0461b8499bc0e",
+  "pr": 7914,
+  "folder": "BrownianMap",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 7 changed lines since 2d5b586. Checked: the previous R01 (the PositiveLabelledTrees import now resolves; Suggested.lean elaborates at the head, exit 0, 42 sorry warnings, nothing else) and C01 (the three added locators, U Proposition 3.2 (i)-(iii) and (iv) and G Lemma 5.1 with (10), read in the sources and recomputed); the supplier citations of the changed sections 2.3, 4.2, 5.1 on main; the dependency check (0 problems) and the section check (0 findings); no change outside the folder against main; the pull request's text against the head. Three format notes carried (TeX delimiters, proof-route statements in the Lean file, imports of other roadmaps' Lean files). One automatic form check set aside as a false positive (two supplier names in code font).",
+  "text": "21172d611ebb7fe0",
+  "supplier_gaps": "add"
+ }
+}
