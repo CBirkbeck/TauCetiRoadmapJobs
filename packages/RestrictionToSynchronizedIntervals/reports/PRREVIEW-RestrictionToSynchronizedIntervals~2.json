@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RestrictionToSynchronizedIntervals~2",
+  "head": "25ea784a1c2a2a46321acd274a849f478722f94c",
+  "pr": 9486,
+  "folder": "RestrictionToSynchronizedIntervals",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (no change): its C01-C03 and N01 unrepaired and repeated; one new small correction (unused IsWeights hypothesis in two Lean theorems) and one new format note. Sample: the 15 seeded targets against 22 OAI26lib files and OAI26BSD Definitions 3.58, 3.59, 3.63, 3.64, 3.69, 3.71 and section 3.6.2.5; all Checks and routes of Layer 0 and both supplier additions (CATZeroSpaces 3.5, GraphConnectivityAndFlows 4.5) recomputed. Automatic checks all passed; dependency check 0 problems and section check 0 findings on rerun; Suggested.lean and CATZeroSpaces' Suggested.lean elaborate with sorry as the only warning; one-tactic probe closed none of the 8 theorems. Filed text: 18 sections and additions A1, A2 compared, no departure. HyperfiniteLengthCategories family read only as accepted board designs.",
+  "text": "c554136ba2c29eaa",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "25ea784a1c2a2a46321acd274a849f478722f94c",
+   "head": "0bd4f27bba32c6f3b776922de7aaf00d81f2da1d",
+   "findings": 4,
+   "lines": 22,
+   "folders": [
+    "RestrictionToSynchronizedIntervals"
+   ],
+   "corrections": true,
+   "onto": "4b990e91c798593977590de7f67af28d82ca0bb1"
+  }
+ }
+}
