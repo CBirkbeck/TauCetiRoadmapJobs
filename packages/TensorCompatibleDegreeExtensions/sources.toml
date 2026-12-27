@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TensorCompatibleDegreeExtensions"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definition 5.30 (pp. 499-500), Definition 5.31 and Proposition 5.32 (p. 500), Definition 5.38 (pp. 506-507), Theorem 5.39 with the hypotheses before it (p. 507), the paragraph 'Adjoining tensor factors of slope zero' and Definition 5.40 (p. 507)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T14:46:34Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; M3 of the filing; the same file (same sha256) and key as OAI26RHE in the packages of SlopeLawsAndMaximisers and AbelianCategoriesWithLengthPartIII. Printed page numbers equal the page positions (running heads read on pp. 500 and 507). Compared only: the comparison paragraphs of sections 1, 2, 4 and 5 cite it; no statement of this roadmap rests on it."
+cited_for = ["1", "2", "4", "5"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C03/Carpet: Defs, Standard, Studio, Map, Block, Cylinder, Grid, Embedding (sections 1-5); located, not restated: Cat/Builder/Seed and PreaddPlus, C03/Slope/DegDefs and LawDefs, HeckeWeil/AR/LatticeDefs (RankLat), ShaFiniteness/Flags/Interval"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Carpet/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Carpet/Defs.lean"
+fetched_at = "2026-12-27T14:46:44Z"
+sha256 = "f0027c9c97847336467d3575dc349959d10520187b51545a291da5993b227d62"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by C03/Carpet/Defs.lean, which holds the definitions and the class of the extension statement; the other seven Carpet files and the located files were read at the same commit through the same service, and none of the eight Carpet files has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by folder, file and declaration name only."
+cited_for = ["1", "2", "3", "4", "5"]
