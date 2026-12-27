@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FrobeniusShearsOnGridsPartVI"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 3.15 (p. 37); Definition 4.120 and Theorem 4.121 (p. 286); Section 4.12.1, opening the proof of Theorem 4.121 (p. 287; the proof ends on p. 298); Theorem 5.18 (p. 319) and Section 5.3.6 (p. 332); Proposition 6.16 (p. 373) and Section 6.3.5 (pp. 388-389)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T18:24:18Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 37, 286, 287, 319, 332, 373 and 388 checked). The printed numbers of Definitions 3.15 and 4.120, Theorems 4.121 and 5.18, Proposition 6.16 and Sections 4.12.1, 5.3.6 and 6.3.5 agree with the filing. Same key and file as in the FrobeniusShearsOnGrids (Parts I-IV), SimultaneousTranslatedFlags and EllipticCurveEnvironments manifests. Comparison only (the section Relation to the manuscript), never a route input."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Freeze, by file and declaration name: LoomPlot, Winder, Shuttle, Dock, FrostCost, Freight, Cargo, Clearance, Boarding, PassageFare (restated); Place/Complete (placeAPI) for the instance of the class of place data"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Freeze/LoomPlot.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Freeze/LoomPlot.lean"
+fetched_at = "2026-12-27T18:24:26Z"
+sha256 = "f54332380bbd776a3ced142a0c77ff4f7d26510bf297657d8c07733ac0c14e9e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed; the ten restated files carry no copyright line. Keyed by RankCircuits/Freeze/LoomPlot.lean; the other nine restated files (Freeze/Winder, Shuttle, Dock, FrostCost, Freight, Cargo, Clearance, Boarding, PassageFare) and the support files Place/Complete, Archive/Frequency, Archive/Palette, Archive/Lift, Freeze/Price, Freeze/Torch and Freeze/Wind were read at the same commit through the same service; none contains sorry, admit, an axiom or native_decide. Consulted as text, nothing built; cited by path and declaration name, never by line. Same key as in the FrobeniusShearsOnGrids (Parts I-IV), SimultaneousTranslatedFlags and EllipticCurveEnvironments manifests."
+cited_for = ["Layer 1", "Layer 2", "Layer 3", "Layer 4", "Layer 5", "Layer 6", "Layer 7", "Layer 8", "Layer 9", "Layer 10"]
