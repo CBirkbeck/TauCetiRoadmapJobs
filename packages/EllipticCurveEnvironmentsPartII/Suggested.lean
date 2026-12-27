@@ -17,7 +17,8 @@ Stated here:
   a nonarchimedean absolute value and a Weierstrass curve `y² = x³ + ax + b` over `K` with
   `|a|, |b| ≤ 1`, the disc function `ρ(0) = 0`, `ρ(P) = max(1, |x(P)|)^(−1/2)` on Mathlib's group
   of points satisfies `ρ(P + Q) ≤ max(ρ(P), ρ(Q))` (`discFunction_add_le_max`), so that every
-  closed ball `{ρ ≤ r}` with `r ≥ 0` is a subgroup (`exists_addSubgroup_carrier_discFunction_le`).
+  closed ball `{ρ ≤ r}` with `r ≥ 0` is a subgroup (its corollary,
+  `exists_addSubgroup_carrier_discFunction_le`).
   No condition on the discriminant, the characteristic or completeness is imposed.
 
 Not statable at these pins: the other headline theorems of the roadmap are statements about the
@@ -68,7 +69,9 @@ theorem discFunction_add_le_max {K : Type*} [Field K] [DecidableEq K] (v : Absol
 
 /-- README 2.7a(i): under the hypotheses of `discFunction_add_le_max`, for every real `r ≥ 0` the
 closed ball `{P : ρ(P) ≤ r}` of the disc function is a subgroup of the group of points of `W`
-over `K`. For `r ≥ 1` it is the whole group; for complete discretely valued `K` with
+over `K`. It is the corollary of `discFunction_add_le_max`: the ball contains `0` as
+`ρ(0) = 0 ≤ r`, and it is closed under negation as `ρ(−P) = ρ(P)`, negation keeping `x(P)`.
+For `r ≥ 1` it is the whole group; for complete discretely valued `K` with
 uniformiser `π`, `k ≥ 1` and `r = |π|^k` it is the set of points that are `0` or have
 `|x(P)| ≥ |π|^(−2k)`. -/
 theorem exists_addSubgroup_carrier_discFunction_le {K : Type*} [Field K] [DecidableEq K]
