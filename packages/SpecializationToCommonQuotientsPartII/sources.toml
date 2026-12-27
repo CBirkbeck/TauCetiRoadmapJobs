@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SpecializationToCommonQuotientsPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 7.2 (p. 417); Definitions 7.3 and 7.5 (p. 418); Definition 7.6 and the prime estimate after it (p. 419); the standing assumptions and the choice of scales of §7.2 (p. 420); Proposition 7.7 (1)–(4) (p. 421); Definition 7.16 and the score before it (p. 435); §7.4.5 (p. 442); Definitions 7.22 (p. 444) and 7.23 (p. 445); §7.6.5 (p. 486); inequality (7.13) of §7.6 (p. 492)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T12:42:08Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 417–421, 435, 442, 444, 445, 486, 492). Cited by printed number and page for comparisons only; the filed issue's text-line numbers are the filer's and are not used."
+cited_for = ["1", "2", "3", "4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/SQ/{Setup, Geometry, Wide, Coat, Rate, Other, Deck, Sampling/Register, CorrectionSetup, Portal, Slot, Act, Read, Branch, Pole, Bill, PortLeak, AutBudget, VerBill, Passage, Carrier, Clean, Tight, Optics, Portrait, Command, Project, SourceVer}.lean and RankCircuits/Lens/Horizontal.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Setup.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Setup.lean"
+fetched_at = "2026-12-27T12:43:44Z"
+sha256 = "008faa9da37732bae2240d5793cb6c11dd8a915bdfb1bb22cc7eb8aa874a9a67"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by SQ/Setup.lean; the other 27 SQ files and Lens/Horizontal.lean were read at the same commit through the sources service. Read as text, nothing built; cited by folder, file and declaration name, never by line."
+cited_for = ["1", "2", "3", "4", "5"]
