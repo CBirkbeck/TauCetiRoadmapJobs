@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SmoothedRampStates"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 4.40 (p. 170), Definition 4.46 and Lemma 4.47 (p. 173), Definition 4.48 (p. 177), the paragraph on described readings after Definition 4.53 and Definitions 4.54, 4.55 (p. 181)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T17:19:06Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder of the December 19, 2026 edition, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages read from the running heads (pp. 170, 173, 177 and 181 checked; printed page = page position). The filing's 'l.' numbers are positions in the filer's own extraction and are not locators: cite by definition, lemma and printed page. Comparison only (filed §11(b)): no statement of the roadmap is the manuscript's. Same key as in the other packages of this family."
+cited_for = ["Scope", "11"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank: Brief/Def (1), Brief/Star (2), Brief/Small and Oscillator/Terse (3), Brief/Capture (4); lean/OAI/NumberTheory/RankCircuits: Leaf/Tree (5), Leaf/Descent (6, 7), Leaf/Pairing (8), Ramp/Tagged (9), Ramp/HChannel and Ramp/Relates (10), NSA/Runtime (vocabulary of 2); for the uses of 11(a), Ramp/Design, Ramp/Distribution, Ramp/Clock, Ramp/Beacon, Ramp/Arm and EllipticRank/Oscillator/Clay/Budget; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Brief/Capture.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Brief/Capture.lean"
+fetched_at = "2026-12-27T17:19:33Z"
+sha256 = "d33d555bb4ab0a94650ffdaedfb7f2b2a2a74609621e280677e0d7064e606ee5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/Brief/Capture.lean; the other seventeen files named in the locator were read at the same commit through the sources service (author-page), none containing sorry, axiom or native_decide. Filed line numbers are file lines. Consulted as text, not built; cited by path and declaration name, never by line. Same key as in the other packages of this family."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
