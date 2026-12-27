@@ -1,0 +1,57 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "InterpolationByReferenceFlags"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "the paragraph after Example 2.2 (pp. 13-14); Definition 4.13 (p. 122); Theorem 4.14, its local comparison (L) (p. 123); Definition 4.21 (p. 131); Section 5.3.1 (p. 320); Theorem 7.12 (p. 432); Section 7.4 with Definition 7.14 (p. 433) and the paragraphs after it (p. 434)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T12:52:35Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 14, 123, 434). Cited by printed number and page, for comparisons only; the bracketed text-line numbers of the filed issue are the filer's and are not used."
+cited_for = ["Summary", "Conventions", "1.2", "2.8", "3.11", "3.12", "4.17", "4.18"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/WFlags/{Basic, Lift, Degree, Cap, Reserve, Dye, Wear}.lean, Assembly/Nudge.lean, Weave/{Tail, Weft, Density, Rate, Metric, Equivariant}.lean, SQ/{ND, Distribution, Canvas, Proportion, Metric, Travel, Net}.lean, Pool/{Hits, Flags, Volume, Dilation, Ratio, Tiny, Length, Rebate}.lean; each item names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/WFlags/Degree.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/WFlags/Degree.lean"
+fetched_at = "2026-12-27T12:53:15Z"
+sha256 = "9cb710c8874e9a6de78339c12282d0e5ccb61af5b107a3b116d2cb1dafe38fcc"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by WFlags/Degree.lean; the other 28 files listed in the locator were read at the same commit through the sources service. Read as text, nothing built; cited by folder, file and declaration name, never by line."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "2.6", "2.7", "2.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "4.15", "4.16", "4.17", "4.18"]
+
+[[source]]
+id = "Cor18"
+authors = "C. Cornut"
+title = "On Harder-Narasimhan filtrations and their compatibility with tensor products"
+year = 2018
+venue = "Confluentes Mathematici 10"
+doi = "10.5802/cml.49"
+locator_scheme = "theorem"
+locator = "Proposition 12 (Section 2.4.3, p. 15 of the HAL deposit)"
+url = "https://hal.science/hal-01494169v2"
+fetched_from = "https://hal.science/hal-01494169/document"
+fetched_at = "2026-12-27T12:59:04Z"
+sha256 = "fb6efcd989be92851d82beebc4a86724d1716ce5e158d61fafc29b87fce04e0c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "HAL hal-01494169 version 2, the author's deposit of the Confluentes Mathematici article; it numbers propositions consecutively, and the proposition that M1 cites as [11, Proposition 2.12] is its Proposition 12 in Section 2.4.3. Comparison only, in the Relation of 1.2; no statement of it is used."
+cited_for = ["1.2"]
