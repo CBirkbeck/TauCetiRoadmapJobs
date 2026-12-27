@@ -49,7 +49,8 @@ join is one; an automorphism permutes the orbit and keeps finite joins, so it fi
 (v) No step divides except the last inequality of (ii), and only (iv) uses a finite orbit, that of
 the given minimiser.
 
-The targets of this section are the five clauses above. The exact case at one tilt
+The targets of this section are the six clauses above, (v) giving the generality in which (i),
+(ii), (ii′) and (iv) hold. The exact case at one tilt
 (`s = t`, `ε = ε′ = 0`) of (ii) is the uncrossing of §4.1 (`TauCeti.IsSubmodular.isMinOn_sup_inf`)
 applied to `−w_t`.
 

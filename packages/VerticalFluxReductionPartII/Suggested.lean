@@ -29,9 +29,10 @@ pinned Mathlib nor the pinned Tau Ceti:
   (GlobalAndLocalRegisters §§1.3, 2.5, 3.7–3.9, 4.11 and 5.13), and pools, paints, their yields
   and the statement `Prediction(m, r)` (InterpolationAtRetainedPlaces §§6.20 and 6.21);
 * shapes, bundles, coupons and palettes (SimultaneousFeasibilityOfPrices §§1.1 and 1.4–1.7);
-* environments, stocks, signed cell tables, scalars and readiness
-  (SimultaneousArithmeticRealization §§1.1 and 1.2), actions of a stock
-  (ObstructionToMixingPartII §1.1) and the veto (ObstructionToMixingPartIII §6.21);
+* environments (ObstructionToMixing §0.28), stocks, signed cell tables, scalars and readiness
+  (ObstructionToMixingPartII §§0.23 and 0.24), which belong with SimultaneousArithmeticRealization
+  Layer 1, actions of a stock (ObstructionToMixingPartII §1.1) and the veto
+  (ObstructionToMixingPartIII §6.21);
 * powers of objects and templates (ExtractionOfGaussianFlags §§1.1 and 2.9).
 
 Mathlib's `Hyperreal` is the ultrapower of `ℝ` along a hyperfilter on `ℕ`. It has no internal
