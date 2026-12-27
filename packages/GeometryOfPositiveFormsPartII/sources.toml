@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GeometryOfPositiveFormsPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 7.5.1: Theorem 7.29 'Point insertion' with the barycenter inequality (7.7), Example 7.30 'Two opposite insertions', Definition 7.31 'Moreau envelope and calibration' and Corollary 7.32 'Calibration of shifted height' (all p. 452); Section 7.5.13 'The quadratic term in the height of a translated flag' (pp. 475-477), with the supporting inequality (7.10) (p. 476) and the induction 'Adding one column' (p. 477)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T10:56:21Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 452, 453, 476 and 477 read). The theorem, example, definition, corollary, section and equation numbers are those the filing gives; the filing's line numbers refer to build/main.tex of the same folder and are not used in the roadmap. Comparison only (filed Sections 7, 8, 11), never a route input. Same key and file as in the GeometryOfPositiveForms manifest."
+cited_for = ["7", "8", "11"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits, by path and declaration name: Assembly/Param (Param, dsq, chord, J, L, shear, step, detour, exists_cheap); Assembly/Cone (shoot, horizontal); Assembly/Flats (flat, exists_flat_generic, chart_J); Assembly/Exhaust (Shadow, Shadow.exhaust_null, Shadow.exhaust_cone); Assembly/Angular (Profile, parallel, Profile.angular); MW/Tango/Chip (sum_force); MW/Tango/Burst (Doublet, Supports, Setup, burst); MW/Tango/Market (Market, Epigraph, Bid, Post, Post.parity, slope_blend, extend); MW/Tango/Panel (Patch, bid); MW/Tango/Step (velocity_sq); MW/Tango/Tango (Wheel, Wheel.tango); MW/Tango/Camera (marker_dsq, Geometry, tangent); located, not restated: SPD/Metric (defect, dsq_le_defect, defect_le, overlap, logm), SPD/Binary, SPD/Chord, MW/Wheel/Ring"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/MW/Tango/Tango.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/MW/Tango/Tango.lean"
+fetched_at = "2026-12-27T11:00:28Z"
+sha256 = "849db98e328fdda19f71322f38b745187e40a8a9ef2d887eb8b2164e14328222"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/MW/Tango/Tango.lean; the other fifteen files named in the locator were read at the same commit through the same service. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same key as in the GeometryOfPositiveForms manifest."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
