@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ClippedMotionOfFlagsPartIII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "openai/math commit 25d68c0, Apache-2.0; machine-written, not refereed; the filing's M1. Printed page numbers equal page positions. Theorem 6.8, pp. 356-358 (parts (1)-(2) on p. 357, first two paragraphs of the proof on p. 358). Section 6.4.2, pp. 399-405: Definition 6.52 on p. 400, Definition 6.53 on p. 401, Lemma 6.55 on p. 402, start of a round on p. 403, time steps, round duration, references, comparators and the switch on p. 404, the mixed term on pp. 404-405, the substep sum, the factor two and the end of the proof of Theorem 6.8(2) on p. 405. The filing's 'l.N' locators are not reproduced in the roadmap. Same key as in ClippedMotionOfFlags and its Part II, CalibrationOfShiftedHeight and QuadraticDistanceLattices. Compared only (filed section 10), never a route input."
+locator_scheme = "theorem"
+locator = "Theorem 6.8; Section 6.4.2 with Definitions 6.52, 6.53 and Lemma 6.55"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T18:57:01Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0. The fetched file is RankCircuits/Torque/Ballet/Session.lean. Read at the same commit through the same service: RankCircuits/Torque/Ballet/{Alignment, Kick, Run, Budget, Spots, Keys, Threshold, Chain, Finale}.lean, RankCircuits/Torque/Sticky/Rank.lean and RankCircuits/Assembly/Price.lean. None contains sorry, an axiom, admit or native_decide. Each of the filed file:line locators stands on the declaration it names or on the last line of a cited range. Consulted as text, not built; cited by path and declaration name. Same key as in ClippedMotionOfFlags and its Part II, CalibrationOfShiftedHeight and QuadraticDistanceLattices."
+locator_scheme = "section"
+locator = "folder lean/OAI/NumberTheory/RankCircuits/Torque/Ballet: Alignment, Kick, Run, Budget, Spots, Keys, Threshold, Session, Chain; by file and declaration"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Torque/Ballet/Session.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Torque/Ballet/Session.lean"
+fetched_at = "2026-12-27T18:57:08Z"
+sha256 = "441477f8427855835efb18ed4f971e287263007ee1d357562ca60ca2d317eed5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "2.8", "2.9"]
