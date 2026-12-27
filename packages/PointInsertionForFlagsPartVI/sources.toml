@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PointInsertionForFlagsPartVI"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Lemma 3.19 (p. 38, argument to p. 40); Definition 3.20 and Lemma 3.21 (p. 40); Definition 3.84 with (3.11) (p. 112); Theorem 7.29 with (7.7) (p. 452); §7.5.2 with Definition 7.33 (p. 453); §7.5.3 (p. 454) with Definition 7.36 (p. 455); the paragraph on disjoint supports in §7.5.7 (p. 463); the use of the Bézout identities of Lemma 3.19 in §7.5.8 (p. 464); (7.8) (p. 465); §§7.5.2–7.5.12 (pp. 453–475)"
+version_note = "Printed page numbers equal page positions in this edition; cited by printed number and page, never by lines of a text of the PDF"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T16:52:56Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["10"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: restated Rich/Minimax, Rich/Stable, Rich/Epi, Spectral/Coupons, Spectral/Stacks, Spectral/Separate, Spectral/Color, Spectral/Price, MW/Stage/Tariff and MW/Stage/Split; located for the routes NSA/MaxRange, NSA/Horizon, NSA/Solo, Rich/Optimization, Rich/Box, Flags/Loss, Flags/Curvature, Spectral/Codes, Spectral/Monomials, Spectral/Series, Spectral/Fund, Spectral/Test, Spectral/Drop, Freeze/SpectrumWard, Grid/Adelic, Place/API, Place/Complete and Square/Fields; located for the uses MW/Stage/Coach, MW/Stage/Ship, MW/Stage/CRT, MW/Rotor/Koszul and MW/Cabinet/Quiet, Ratio and Table; each section names its files and declarations"
+version_note = "Commit 25d68c0; cited by file and declaration name, never by line"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Rich/Minimax.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Rich/Minimax.lean"
+fetched_at = "2026-12-27T16:52:56Z"
+sha256 = "8851bb2bd1b371598ba2b655f16be9f81a3903288a79835f793eb8c861f7dad7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
