@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CalibrationOfShiftedHeightPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 118, 119, 125; pp. 430 and 452 as in the base roadmap's manifest). Definition 4.1 on p. 118; Definitions 4.2 and 4.3 and the paragraph after Definition 4.3 on p. 119; Theorem 4.16 on p. 125; Definition 7.8 and Proposition 7.9 on p. 430; Definition 7.31 and Corollary 7.32 on p. 452. Same key as in CalibrationOfShiftedHeight. Compared in the section on the manuscript (filed section 13) only, never a route input."
+locator_scheme = "theorem"
+locator = "Definitions 4.1-4.3; Theorem 4.16; Definition 7.8; Proposition 7.9; Definition 7.31; Corollary 7.32"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T18:05:54Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["13"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0. The fetched file is RankCircuits/Pas/Cockpit/Hawser.lean. Manifest.lean, Archive.lean, Trio.lean and Cold.lean of RankCircuits/Pas/Cockpit, Grab.lean, Height.lean, Gauge.lean, Cab.lean, Post.lean, Boot.lean and Coupon.lean of RankCircuits/Assembly, and EllipticRank/Down/Activate.lean were read at the same commit through the same service; none contains sorry, an axiom or native_decide, and every declaration named in the filed text stands where the filing says. Consulted as text, not built; cited by path and declaration name. Same key as in CalibrationOfShiftedHeight."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: Pas/Cockpit/Hawser, Manifest, Archive, Trio, Cold; Assembly/Grab, Height, Gauge, Cab, Post, Boot, Coupon; lean/OAI/NumberTheory/EllipticRank/Down/Activate; by path and declaration"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Pas/Cockpit/Hawser.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Pas/Cockpit/Hawser.lean"
+fetched_at = "2026-12-27T18:06:24Z"
+sha256 = "46cf132edb8c19d89998cd5d1699c4c92917a70b04980cc65fa4fe62833e88ef"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["0.14", "1.1", "1.2", "1.3", "1.4", "1.5", "2.6", "2.7", "2.8", "3.9", "3.10", "3.11", "3.12"]
