@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TuraevViroCentreComparison~3",
+  "head": "930351e06a4518cbe5e47b182e320d9f1a78132d",
+  "pr": 6718,
+  "folder": "TuraevViroCentreComparison",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 930351e; checked title and description against the head and base diff, previous remarks, metadata and both Lean signatures; seven unchanged seeded targets retain the prior source review. Recomputed range transport and rank-invariance examples. Full gate, dependency and section checks passed; direct Lean elaboration and signature probe passed without warnings; supplied targeted build passed. No changes outside the folder. Prior source-access limitations retained.",
+  "text": "dbe8b3d407ff2dad",
+  "supplier_gaps": "add"
+ }
+}
