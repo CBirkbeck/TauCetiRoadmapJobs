@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PolyaUrnsAndExchangeableSequences~8",
+  "head": "fe954addcfabe05075ae7a66ae42549429e2dd97",
+  "pr": 9390,
+  "folder": "PolyaUrnsAndExchangeableSequences",
+  "date": "2026-12-26",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 70 changed lines since c456863. Checked the added section 1.6 (statement, route, Needs line, five Checks with exact values, the urn Check on all 68 orbit events for n <= 4) and its Lean theorem (elaborated signature matches the README; Suggested.lean elaborates with 17 sorry warnings only). Opened the Tau Ceti and Mathlib declarations it cites at the pins. Checked ownership against the completed Exchangeability roadmap, Tau Ceti SampleMean.lean and the consumer ExtractionOfGaussianFlagsPartVI, which cites 1.6 four times, in no route. R01: 1.6 is not needed by this urn roadmap and not owned by it. Dependency check 0 problems; section check 0 findings; supplier gaps 0; supplier-addition placement accepted; the TeX scan hit is a wrapped code span (set aside). Untouched locators spot-checked: Pemantle Thm 2.1 and Lemma 2.5 (2.5), Polya pp. 135-136, Wagenmakers-Zabell-Gronau eq. (1).",
+  "text": "cfaad5b035f62e9f",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Section 1.6 is a general lemma of finite exchangeability that this urn roadmap does not need and does not own, and its only consumer uses it in no route, so it is not a supplier addition",
+    "where": "ExtractionOfGaussianFlagsPartVI README: drop its four citations of PolyaUrnsAndExchangeableSequences §1.6",
+    "raised": "PRREVIEW-PolyaUrnsAndExchangeableSequences~8"
+   }
+  ]
+ }
+}
