@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "penalised-barycentres-ordered-field",
+      "supplier": "CATZeroSpaces",
+      "layer": "Layer 3: convex sets, minimizers, projections and barycentres",
+      "id": "3.5",
+      "title": "Penalised barycentres with values in an ordered field"
+    },
+    {
+      "slug": "monotone-minimisers",
+      "supplier": "GraphConnectivityAndFlows",
+      "layer": "Layer 4: the structure of minimum cuts",
+      "id": "4.5",
+      "title": "Monotone minimizers"
+    }
+  ]
+}
