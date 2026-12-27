@@ -1,0 +1,797 @@
+{
+ "roadmap": "LocalDifferentsThroughEmbeddingsPartII",
+ "title": "Local differents through embeddings, part II: the laws of local differents and root discriminants",
+ "parent": "LocalDifferentsThroughEmbeddings",
+ "summary": "Second part of LocalDifferentsThroughEmbeddings, serving the finiteness of Tate–Shafarevich groups of abelian varieties over number fields (TateShafarevichFiniteness). For a number field K ⊆ ℂ and a field isomorphism e : ℂ → ℂ_p it states the class of thirteen laws of the local differents localDiff(K, e) = d(K_e)·log p and of log root discriminants, the inertia orbit of e|_K with its uniformisers, contacts, fibres, the sharp extension bound, averages, the sum formula for the discriminant, the last break and representatives, and the theorem that the class holds. Its routes rest on a section on normalised differents over a complete discretely valued base with perfect residue field added to RamificationOfCompleteDiscretelyValuedFields Layer 4a.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "the laws of local differents",
+   "targets": [
+    {
+     "id": "1.1.a",
+     "kind": "definition",
+     "name": "Pads",
+     "statement": "The class of laws of local differents: the proposition that, for all number fields K, L in Amb, primes p, pads e at p and g in AutC, laws 1-13 hold: 1. some x in K has 0 < |e(x)| < 1 and |e(y)| <= |e(x)| for every y in K with |e(y)| < 1; 2. if g in inertia e, x in padAlg e and |e(x)| <= 1, then |e(gx - x)| < 1; 3. localDiff(K, e) >= 0; 4. if every g in inertia e fixing K fixes L, then localDiff(L, e) <= localDiff(K, e) (no inclusion assumed); 5. localDiff(K, e) = 0 iff every g in inertia e fixes K; 6. localDiff(K ⊔ L, e) <= localDiff(K, e) + localDiff(L, e); 7. if K ⊆ L, d in ℕ and [L:ℚ] <= d[K:ℚ], then localDiff(L, e) <= localDiff(K, e) + log p + log d; 8. localDiff(g(K), e) = localDiff(K, e∘g); 9. if K is Galois over ℚ, localDiff(K, e) = diffLog(K, p); 10. Unram(K, p) iff localDiff(K, e') = 0 for every pad e' at p; 11. R_(K⊔L) <= R_K + R_L; 12. for finite S and c : primes -> ℝ, if localDiff(L, e') <= localDiff(K, e') + c(q) for q in S and every pad e' at q, and localDiff(L, e') <= localDiff(K, e') for q not in S, then R_L <= R_K + Σ_(q in S) c(q); 13. R_(g(K)) = R_K.",
+     "hypotheses": [
+      "K, L number fields in Amb (subfields of ℂ finite over ℚ)",
+      "p prime, e : ℂ ≃+* ℂ_p a pad at p",
+      "g a field automorphism of ℂ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/API.lean, class Pads (fields uniformizer ... rdLog_map)"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "roadmap:PressureLawsAndTaggedPackets Conventions",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII Conventions",
+      "mathlib:PadicComplex",
+      "mathlib:IntermediateField",
+      "mathlib:NumberField.rootDiscr",
+      "mathlib:NumberField.discr"
+     ],
+     "api": [
+      {
+       "name": "law 1",
+       "role": "field",
+       "statement": "1. some x in K has 0 < |e(x)| < 1 and |e(y)| <= |e(x)| for every y in K with |e(y)| < 1"
+      },
+      {
+       "name": "law 2",
+       "role": "field",
+       "statement": "2. if g in inertia e, x in padAlg e and |e(x)| <= 1, then |e(gx - x)| < 1"
+      },
+      {
+       "name": "law 3",
+       "role": "field",
+       "statement": "3. localDiff(K, e) >= 0"
+      },
+      {
+       "name": "law 4",
+       "role": "field",
+       "statement": "4. if every g in inertia e fixing K fixes L, then localDiff(L, e) <= localDiff(K, e) (no inclusion assumed)"
+      },
+      {
+       "name": "law 5",
+       "role": "field",
+       "statement": "5. localDiff(K, e) = 0 iff every g in inertia e fixes K"
+      },
+      {
+       "name": "law 6",
+       "role": "field",
+       "statement": "6. localDiff(K ⊔ L, e) <= localDiff(K, e) + localDiff(L, e)"
+      },
+      {
+       "name": "law 7",
+       "role": "field",
+       "statement": "7. if K ⊆ L, d in ℕ and [L:ℚ] <= d[K:ℚ], then localDiff(L, e) <= localDiff(K, e) + log p + log d"
+      },
+      {
+       "name": "law 8",
+       "role": "field",
+       "statement": "8. localDiff(g(K), e) = localDiff(K, e∘g)"
+      },
+      {
+       "name": "law 9",
+       "role": "field",
+       "statement": "9. if K is Galois over ℚ, localDiff(K, e) = diffLog(K, p)"
+      },
+      {
+       "name": "law 10",
+       "role": "field",
+       "statement": "10. Unram(K, p) iff localDiff(K, e') = 0 for every pad e' at p"
+      },
+      {
+       "name": "law 11",
+       "role": "field",
+       "statement": "11. R_(K⊔L) <= R_K + R_L"
+      },
+      {
+       "name": "law 12",
+       "role": "field",
+       "statement": "12. for finite S and c : primes -> ℝ, if localDiff(L, e') <= localDiff(K, e') + c(q) for q in S and every pad e' at q, and localDiff(L, e') <= localDiff(K, e') for q not in S, then R_L <= R_K + Σ_(q in S) c(q)"
+      },
+      {
+       "name": "law 13",
+       "role": "field",
+       "statement": "13. R_(g(K)) = R_K"
+      }
+     ],
+     "tests": [
+      {
+       "name": "laws 6 and 7 on Q(sqrt2) ⊆ Q(zeta8) at 2",
+       "kind": "computation",
+       "statement": "localDiff = (3/2) log 2 and 2 log 2; law 7 with d = 2 allows 3.5 log 2, (A2)(iii) with r = 2 gives 2.75 log 2; law 6 for Q(i), Q(sqrt2): 2 log 2 <= log 2 + (3/2) log 2"
+      },
+      {
+       "name": "law 9 needs Galois",
+       "kind": "non-example",
+       "statement": "for the cubic field of discriminant -23 at 23, localDiff is 0 over the unramified prime and (log 23)/2 over the ramified one, while diffLog = (log 23)/3"
+      },
+      {
+       "name": "law 4 without inclusion",
+       "kind": "computation",
+       "statement": "K = Q(i), L = Q(sqrt-5) at 2: sqrt5 in ur e, L ⊆ K ⊔ ur e, localDiff(L, e) = log 2 <= log 2 = localDiff(K, e)"
+      },
+      {
+       "name": "law 11 strict and equality",
+       "kind": "computation",
+       "statement": "Q(i) and Q(sqrt2): 2 log 2 < log 2 + (3/2) log 2; Q(i) and Q(sqrt5), coprime discriminants: equality (log 400)/4 = (log 4)/2 + (log 5)/2"
+      },
+      {
+       "name": "unramified prime",
+       "kind": "degenerate",
+       "statement": "Q(sqrt-3) at 2: sqrt-3 = 2 zeta3 + 1 lies in ur e and localDiff = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1.c",
+     "kind": "theorem",
+     "name": "Pads.localDiff_mono",
+     "statement": "Under the class: localDiff(L, e) <= localDiff(K, e) if L ⊆ K or L ⊆ K ⊔ padQ e; Unram(K, p) iff every element of inertia e' fixes K for every pad e' at p; if localDiff(L, e') <= localDiff(K, e') for every pad e' at p and Unram(K, p) then Unram(L, p); Unram passes to subfields, composita and images g(K); localDiff(ℚ, e) = 0 and localDiff(K, e) <= log p + log[K:ℚ]; if localDiff(L, e') <= localDiff(K, e') for all primes and pads then R_L <= R_K, in particular for L ⊆ K.",
+     "hypotheses": [
+      "the class Pads"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/API.lean, namespace Pads: localDiff_mono, localDiff_local, unram_iff_inertia, unram_le, unram_mono, unram_sup, unram_map, localDiff_bot, localDiff_bound, rdLog_mono_of_localDiff, rdLog_mono"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "roadmap:PressureLawsAndTaggedPackets Conventions",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII Conventions",
+      "tauceti:TauCeti.NumberField.rootDiscr_le_of_extension"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bound is not log p",
+       "kind": "non-example",
+       "statement": "Q(zeta8) at 2: localDiff = 2 log 2 <= log 2 + log 4, while the variant localDiff <= log p fails"
+      }
+     ]
+    },
+    {
+     "id": "1.2.defs",
+     "kind": "definition",
+     "name": "Orbit",
+     "statement": "For a number field K in Amb and a pad e at p: stab(K, e) = inertia e ∩ Aut(ℂ/K); Orbit(K, e) = inertia e / stab(K, e) (left cosets, with the action g·(h stab) = gh stab); emb(a) = (e∘g)|_K for a = g stab; idx(K, e) = #Orbit(K, e) (finite); rad(K, e) = p^(-1/idx(K, e)); cost(a) = contact(e|_K, emb a); for stab(L, e) <= stab(K, e), the restriction Orbit(L, e) -> Orbit(K, e) and rel(L, K, e) = index of stab(L, e) in stab(K, e).",
+     "hypotheses": [
+      "K, L number fields in Amb",
+      "e a pad at p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Orbit.lean (stab, Orbit, emb, idx); SF/Pad/Radius.lean (rad); SF/Pad/Contact.lean (cost); SF/Pad/Fiber.lean (restrict, rel)"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "mathlib:Subgroup.index",
+      "mathlib:Subgroup.relIndex",
+      "mathlib:Subgroup.relIndex_mul_index"
+     ],
+     "api": [
+      {
+       "name": "emb injective",
+       "role": "structure",
+       "statement": "a ↦ emb(a) is injective, and emb(1) = e|_K"
+      },
+      {
+       "name": "idx finite and positive",
+       "role": "structure",
+       "statement": "idx(K, e) <= [K:ℚ] and idx(K, e) >= 1; rad(K, e)^idx(K, e) = 1/p and 0 < rad(K, e) < 1"
+      },
+      {
+       "name": "stab antitone",
+       "role": "functoriality",
+       "statement": "K ⊆ L implies stab(L, e) <= stab(K, e)"
+      },
+      {
+       "name": "cost of 1",
+       "role": "evaluation",
+       "statement": "cost(1) = 0 and cost(a) >= 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "idx is a ramification index",
+       "kind": "non-example",
+       "statement": "Q(i) at 5 (split): idx = 1 and rad = 1/5; the reading idx = [K:ℚ] = 2 gives rad = 5^(-1/2), not a value of |e(.)| on Q(i)"
+      },
+      {
+       "name": "radius witness",
+       "kind": "computation",
+       "statement": "Q(i) at 2: idx = 2, rad = 2^(-1/2) = |e(1 + i)|; the variant p^(-idx) = 1/4 is wrong"
+      },
+      {
+       "name": "rationals",
+       "kind": "degenerate",
+       "statement": "stab(ℚ, e) = inertia e, Orbit(ℚ, e) is a point, idx = 1, rad = 1/p"
+      }
+     ]
+    },
+    {
+     "id": "1.2.a",
+     "kind": "theorem",
+     "name": "exists_uniform_and_cluster_iff",
+     "statement": "Some x in O_K has |e(x)| = rad(K, e); every x in K·ur e with |e(x)| < 1 has |e(x)| <= rad(K, e); a ring map w : K -> ℂ_p has |w(x) - e(x)| < 1 for all x in O_K iff w = emb(a) for some a in Orbit(K, e).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Radius.lean, exists_uniform, le_rad, cluster_iff; SF/Pad/North.lean, cluster, residue"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.6",
+      "roadmap:PadicPeriodRings §0.5",
+      "roadmap:PadicPeriodRings §1.1",
+      "gap:normalised-differents-perfect-residue"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.b",
+     "kind": "theorem",
+     "name": "localDiff_eq_sum_cost",
+     "statement": "localDiff(K, e) = Σ_(a in Orbit(K, e)) cost(a), with cost(a) = -log|e(x) - e(gx)| for every uniformiser x of K at e and a = g stab; cost(1) = 0; cost(a) >= (log p)/idx(K, e) for a ≠ 1; localDiff(K, e) = 0 iff Orbit(K, e) is a point, and >= (log p)/2 otherwise.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Contact.lean, Uniform.cost, cost_one, cost_lb, diff_eq, diff_lb, diff_zero_iff"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.a",
+      "target:1.2.b_prime"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tame prime attains the bounds",
+       "kind": "computation",
+       "statement": "Q(sqrt3) at 3: idx = 2, nontrivial cost (log 3)/2 = (log 3)/idx, localDiff = (log 3)/2"
+      },
+      {
+       "name": "wild orbit",
+       "kind": "computation",
+       "statement": "Q(zeta8) at 2: costs (1/2, 1, 1/2) log 2 for a = 3, 5, 7, sum 2 log 2 = (8/4) log 2"
+      }
+     ]
+    },
+    {
+     "id": "1.2.b_prime",
+     "kind": "theorem",
+     "name": "idx_eq_ramificationIdx",
+     "statement": "Let 𝔭 be the prime of O_K below e and K0 the maximal unramified subextension of K_e/ℚ_p. (i) idx(K, e) = e_𝔭 = [K_e : K0]; rad(K, e) is the absolute value of a uniformiser of K_e; extension of emb(a) to K_e is a bijection from Orbit(K, e) onto the K0-embeddings K_e -> ℂ_p; for every v : K -> ℂ_p, localDiffAt(v) = Σ_w contact(v, w) over all ring maps w; so localDiff(K, e) = Σ_a cost(a) = d(K_e) log p = (v_𝔭(𝔇_K)/e_𝔭) log p. (ii) diffLog(K, p) = Σ_(𝔭|p) (e_𝔭 f_𝔭/[K:ℚ]) (v_𝔭(𝔇_K)/e_𝔭) log p.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Defs.lean, padContact, localDiffAt, localDiff (the library's contact-sum definition); argued here"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.a",
+      "target:1.2.g",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.6",
+      "roadmap:RamificationOfCompleteDiscretelyValuedFields §3a.1",
+      "roadmap:PadicPeriodRings §0.5",
+      "roadmap:PadicPeriodRings §1.1",
+      "gap:normalised-differents-perfect-residue",
+      "mathlib:conductor_mul_differentIdeal",
+      "mathlib:conductor_eq_top_of_adjoin_eq_top",
+      "tauceti:TauCeti.localRootDiscrExp_eq_differentExponent_div_ramificationIndex",
+      "tauceti:IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_adicCompletionIntegers",
+      "tauceti:IsDedekindDomain.HeightOneSpectrum.differentExponent_adicCompletion_eq_multiplicity_differentIdeal",
+      "tauceti:TauCeti.IsLocalRing.adjoin_eq_top_of_span_eval_eq_maximalIdeal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Q(i) at 2",
+       "kind": "compatibility",
+       "statement": "idx = e_𝔭 = 2, localDiff = log 2 = (2/2) log 2 = TauCeti.localRootDiscrExp Q_2 Q_2(i) times log 2"
+      }
+     ]
+    },
+    {
+     "id": "1.2.c",
+     "kind": "theorem",
+     "name": "card_fiber_eq_rel",
+     "statement": "If stab(L, e) <= stab(K, e): every a in Orbit(K, e) has exactly r = rel(L, K, e) elements over it; r idx(K, e) = idx(L, e); rad(L, e)^r = rad(K, e); r <= n when K ⊆ L and [L:ℚ] <= n[K:ℚ]. Classical comparison: some finite unramified U/ℚ_p in ℂ_p has K_e U ⊆ L_e U, both totally ramified over U; for every such U, r = [L_e U : K_e U]; for K ⊆ L this is e(L_e/K_e).",
+     "hypotheses": [
+      "stab(L, e) <= stab(K, e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Fiber.lean, card_fiber, rel_mul, rad_rel, rel_bound; argued here for the comparison"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.b_prime",
+      "gap:normalised-differents-perfect-residue"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.d",
+     "kind": "theorem",
+     "name": "sum_cost_fiber",
+     "statement": "Under stab(L, e) <= stab(K, e): Σ_(b over a) cost_L(b) = cost_K(a) for a ≠ 1, and localDiff(L, e) = localDiff(K, e) + Σ_(b over 1) cost_L(b).",
+     "hypotheses": [
+      "stab(L, e) <= stab(K, e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Relative.lean, sum_cost_fiber, localDiff_tower"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.a",
+      "target:1.2.b",
+      "target:1.2.c",
+      "gap:normalised-differents-perfect-residue",
+      "tauceti:TauCeti.IsLocalRing.addVal_smul_sub_eq_finsum_lowerIndex_of_adjoin_eq_top"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tower Q(sqrt2) ⊆ Q(zeta8) at 2",
+       "kind": "computation",
+       "statement": "cost_K(a) = (3/2) log 2 = (1/2 + 1) log 2 over a; over 1 the cost (1/2) log 2; localDiff(L) = 2 log 2"
+      }
+     ]
+    },
+    {
+     "id": "1.2.e",
+     "kind": "theorem",
+     "name": "extension_rel",
+     "statement": "Under stab(L, e) <= stab(K, e), with r = rel(L, K, e): localDiff(L, e) <= localDiff(K, e) + log p - log‖r‖_p; for a uniformiser x of L at e and F = Π_(b over 1)(X - e(g_b x)), the fibre sum over 1 equals -log|F'(e(x))|, and ‖r‖_p p^(-1) <= |F'(e(x))|.",
+     "hypotheses": [
+      "stab(L, e) <= stab(K, e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Extension.lean, relative_log, derivative_le, extension_rel"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.c",
+      "target:1.2.d",
+      "gap:normalised-differents-perfect-residue"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Q ⊆ Q(i) at 2",
+       "kind": "computation",
+       "statement": "r = 2, fibre cost log 2, bound log 2 <= 0 + log 2 - log‖2‖_2 = 2 log 2; |F'(e(1+i))| = 1/2 >= 1/4"
+      }
+     ]
+    },
+    {
+     "id": "1.2.e_prime",
+     "kind": "theorem",
+     "name": "diffLog_le_of_isGalois_via_extension",
+     "statement": "Second route (argued here) to statement 7 of LocalDifferentsThroughEmbeddings §3.8(b): for L Galois over ℚ, (e) at ℚ ⊆ L with idx(L, e) dividing [L:ℚ] and localDiff(L, e) = diffLog(L, p) (all images of L coincide, and (g)) gives diffLog(L, p) <= log p - log‖[L:ℚ]‖_p; statement 8 there follows with LocalDifferentsThroughEmbeddings §3.8(c).",
+     "hypotheses": [
+      "L Galois over ℚ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Place/Wild.lean, diff_bound (the library's trace proof, for comparison) and nat_log_sum"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.b",
+      "target:1.2.e",
+      "target:1.2.g",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.f",
+     "kind": "theorem",
+     "name": "diffLog_avg_up",
+     "statement": "For a ring map i : K -> L, diffLog(K, p) is the mean over the ring maps w : L -> ℂ_p of localDiffAt(w∘i); diffLog(K ⊔ L, p) <= diffLog(K, p) + diffLog(L, p); if localDiff(K, e') <= localDiff(L, e') + c for every pad e' at p, then diffLog(K, p) <= diffLog(L, p) + c.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Global.lean, diffLog_avg_up, diffLog_sup, diffLog_le"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.g",
+      "gap:normalised-differents-perfect-residue",
+      "roadmap:PressureLawsAndTaggedPackets Conventions",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII Conventions"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.g",
+     "kind": "theorem",
+     "name": "discr_sum",
+     "statement": "-log‖disc K‖_p = Σ_(v : K -> ℂ_p) localDiffAt(v); hence diffLog(K, p) is the mean of localDiffAt over the [K:ℚ] ring maps, and p ∤ disc K iff every localDiffAt(v) = 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Discr.lean, discr_sum, diffLog_avg (route through SF/Pad/Columns.lean and SF/Pad/Det.lean)"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.b_prime",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.6",
+      "mathlib:NumberField.absNorm_differentIdeal",
+      "tauceti:TauCeti.localRootDiscrExp_nonneg",
+      "roadmap:PressureLawsAndTaggedPackets Conventions",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII Conventions"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cubic field of discriminant -23",
+       "kind": "computation",
+       "statement": "at 23: 0 + (log 23)/2 + (log 23)/2 = log 23 = -log‖-23‖_23, mean (log 23)/3 = diffLog"
+      }
+     ]
+    },
+    {
+     "id": "1.2.h",
+     "kind": "theorem",
+     "name": "last_break",
+     "statement": "If localDiff(L, e) ≠ 0, some g in inertia e does not fix L and localDiff(L, e) <= 2 localDiff(K', e) for every number field K' ⊆ L not fixed by g.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Join.lean, last_break"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.b_prime",
+      "gap:normalised-differents-perfect-residue"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Q(zeta8) at 2",
+       "kind": "computation",
+       "statement": "g = sigma_5 (largest cost) fixes Q(i), moves Q(sqrt2) and Q(sqrt-2), each with localDiff (3/2) log 2: 2 log 2 <= 3 log 2"
+      }
+     ]
+    },
+    {
+     "id": "1.2.i",
+     "kind": "theorem",
+     "name": "rep_spec",
+     "statement": "For K any subfield of ℂ (number field for the norm clause), loc(K, e) = K ⊔ ur e and rep_a a chosen element of the coset a: z in K·ur e iff every element of stab(K, e) fixes z; for z in K·ur e, rep_a z = gz if a = g stab, rep_1 z = z, rep_(g·a) z = g(rep_a z); for K a number field |e(rep_a z)| = |e(z)|.",
+     "hypotheses": [
+      "K any subfield of ℂ, except in the norm clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Orbit.lean, mem_loc, rep, rep_mk, rep_one, rep_smul, rep_norm"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.j",
+     "kind": "theorem",
+     "name": "Uniform.inj",
+     "statement": "If x in K·ur e and |e(x)| = rad(K, e), the rep_a x for a in Orbit(K, e) are pairwise distinct.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Radius.lean, Uniform, Uniform.inj"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.a",
+      "target:1.2.i"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs the radius",
+       "kind": "non-example",
+       "statement": "x = 2 in Q(i) at 2 has |e(2)| = 1/2 < rad and rep_a 2 = 2 for both cosets"
+      }
+     ]
+    },
+    {
+     "id": "1.2.k",
+     "kind": "theorem",
+     "name": "Uniform.expand",
+     "statement": "If x is as in (j), y in K·ur e and |e(y)| <= 1, some P in ℂ[X] with |e(c)| <= 1 for every coefficient c has P(rep_a x) = rep_a y for every a.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Expansion.lean, Uniform.expand"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.a",
+      "target:1.2.i",
+      "target:1.2.j",
+      "mathlib:Lagrange.interpolate"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.l",
+     "kind": "theorem",
+     "name": "Uniform.cost",
+     "statement": "If x is as in (j), cost(a) = -log|e(x) - e(rep_a x)| for every a in Orbit(K, e).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Contact.lean, Uniform.cost; SF/Pad/Expansion.lean, Uniform.distance_le"
+     },
+     "prerequisites": [
+      "target:1.2.defs",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "target:1.2.a",
+      "target:1.2.b",
+      "target:1.2.i",
+      "target:1.2.k",
+      "mathlib:Polynomial.sub_dvd_eval_sub"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "pads",
+     "statement": "The class of laws of local differents holds: laws 1-13 of 1.1(a) hold for all number fields K, L in Amb, primes p, pads e at p and g in AutC; hence every consequence of 1.1(c) holds without hypothesis.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Pad/Global.lean, theorem pads (closed term)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.c",
+      "target:1.2.a",
+      "target:1.2.b",
+      "target:1.2.b_prime",
+      "target:1.2.c",
+      "target:1.2.e",
+      "target:1.2.f",
+      "target:1.2.g",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:PadicPeriodRings §0.5",
+      "gap:normalised-differents-perfect-residue",
+      "tauceti:TauCeti.localRootDiscrExp_nonneg",
+      "tauceti:TauCeti.localRootDiscrExp_eq_zero_iff",
+      "tauceti:TauCeti.maximalUnramifiedExtension_eq_adjoin",
+      "tauceti:TauCeti.mem_maximalUnramifiedExtension_of_pow_eq_one",
+      "tauceti:IntermediateField.le_maximalUnramifiedExtension_iff",
+      "tauceti:RingEquiv.rootDiscr_eq",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "roadmap:PressureLawsAndTaggedPackets Conventions",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII Conventions"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "every law on Q(sqrt2) ⊆ Q(zeta8) at 2",
+       "kind": "computation",
+       "statement": "laws 3, 4, 5, 7, 9, 10 evaluated: (3/2) log 2 <= 2 log 2, diffLog(Q(zeta8), 2) = 2 log 2"
+      },
+      {
+       "name": "law 12 with equality",
+       "kind": "computation",
+       "statement": "K = ℚ, L = Q(i), S = {2}, c(2) = log 2: R_(Q(i)) = log 2 = 0 + log 2"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddings",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3",
+    "§2.4",
+    "§3.6",
+    "§3.8",
+    "§3.9"
+   ],
+   "what": "subfields of ℂ and their automorphisms, pads, padQ, padAlg, transport, contacts, localDiffAt = d(K_v) log p, ur, inertia and its surjection onto the inertia group of ℚ_p, the count (A1) of embeddings above a place, the class of place data (statement 7, and R_K = Σ diffLog in (c)), the prime and residue map of an embedding"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "Conventions"
+   ],
+   "what": "n_K and R_K = log|disc K|/n_K"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "Conventions",
+    "§3.6"
+   ],
+   "what": "Unram and diffLog; uniformising elements above p (3.6(d′)) and the integral form of weak approximation (3.6(c))"
+  },
+  {
+   "roadmap": "RamificationOfCompleteDiscretelyValuedFields",
+   "sections": [
+    "§3a.1",
+    "§4a.3",
+    "§4a.4"
+   ],
+   "what": "lower ramification groups, groups of a subgroup, monogenicity, Hilbert's formula; completed unramified base change; and the added §4a.4 (A2) on normalised differents"
+  },
+  {
+   "roadmap": "PadicPeriodRings",
+   "sections": [
+    "§0.5",
+    "§1.1"
+   ],
+   "what": "inertia as the residue-trivial automorphisms; isometric Galois action on ℂ_p"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "AbelianTorsorPointsPartII",
+   "what": "laws 1 and 2, 1.3"
+  },
+  {
+   "roadmap": "AbelianTorsorPointsPartIII",
+   "what": "1.3"
+  },
+  {
+   "roadmap": "AbelianTorsorPointsPartIV",
+   "what": "laws 11 and 13, 1.3"
+  },
+  {
+   "roadmap": "AbelianTorsorPointsPartV",
+   "what": "1.1, 1.3"
+  },
+  {
+   "roadmap": "AbelianTorsorPointsPartVI",
+   "what": "1.1, 1.3, 1.2(b), (f), (k)"
+  },
+  {
+   "roadmap": "AmbientAbelianVarietiesPartIII",
+   "what": "law 2, 1.3"
+  },
+  {
+   "roadmap": "AmbientAbelianVarietiesPartV",
+   "what": "laws 4, 7, 12, 1.1(c), 1.3"
+  },
+  {
+   "roadmap": "SmallSectionsOnAmbientAbelianVarietiesPartIII",
+   "what": "laws 2, 4, 5, 7, 8, 9, 10, 12, 1.1(c), 1.3, 1.2(a)-(d), (i)-(l), 1.2(b′)(i)"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPoints",
+   "what": "laws 2 and 9, 1.1(c), 1.3"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartII",
+   "what": "the class and 1.3"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartIII",
+   "what": "the class and 1.3"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartIV",
+   "what": "laws 1, 3, 4, 6, 7, 8, 10, 11, 12, 13, 1.1(c), 1.3"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartV",
+   "what": "laws 2, 3, 4, 8, 9, 10, 1.1(c), 1.3, 1.2(a), (b), (b′)(i), (f), (h), (i), (k)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "normalised-differents-perfect-residue",
+   "title": "Normalised differents of finite separable extensions (the addition (A2))",
+   "neededBy": [
+    "1.2.a",
+    "1.2.b_prime",
+    "1.2.c",
+    "1.2.d",
+    "1.2.e",
+    "1.2.f",
+    "1.2.h",
+    "1.3"
+   ],
+   "detail": "Normalised differents of finite separable extensions. K complete for a discrete valuation v_K with v_K(K^×) = ℤ and perfect residue field; finite extensions inside a fixed separable closure; d(F) = δ_F/e_F, d(F'/F) = v_F'(𝔇_(F'/F))/e_F'. (i) d(F''/F) = d(F''/F') + d(F'/F). (ii) d(F'/F) >= 0 with equality iff F'/F unramified; d(FE) = d(F) for E/K finite unramified. (iii) F'/F totally ramified of degree r: (r-1)/e_F' <= d(F'/F) <= (r-1)/e_F' + v_K(r) <= 1 + v_K(r); if F/K unramified and r >= 2, d(F') = d(F'/F) >= 1 - 1/r >= 1/2; d(F') >= 1/2 for every ramified F'. (iv) N/K finite Galois, group G, lower groups G_i, U <= G fixing F: d(F) = (1/#G_0) Σ_(i>=0)(#G_i - #(G_i ∩ U)); hence d(F1F2) <= d(F1) + d(F2). (v) if F ⊆ N and d(F) > 0, some g in G_0 does not fix F and d(F) <= 2 d(F') for every F' ⊆ F not fixed by g. (vi) U <= U' <= G with fixed fields F ⊇ F', O_F = O_K[y], O_F' = O_K[y'], σ in G \\ U': v_N(σy' - y') = Σ v_N(ρy - y) over the cosets ρU contained in σU'. Routes: (i) transitivity of the trace and of the different (Mathlib differentIdeal_eq_differentIdeal_mul_differentIdeal); (ii) Hilbert's formula for N/F and N/F' with the lower groups of a subgroup (RamificationOfCompleteDiscretelyValuedFields §3a.1); (iii) Eisenstein generator and the valuations of the terms of f'(π); (iv) (ii) over K with e_N = #G_0, and complements of an intersection; (v) the last index j with G_j not in U and #(G_i ∩ U') <= #G_i/2; (vi) Tau Ceti TauCeti.IsLocalRing.addVal_smul_sub_eq_finsum_lowerIndex_of_adjoin_eq_top for U and U' and the coset decomposition. Sources: Serre, Local Fields, Ch. III §4, Ch. III §6 Prop. 13, Ch. I §6 Prop. 18, Ch. IV §1 Props. 2-4; OAI26TSF §2.2, pp. 20-21 for (iv)-(v) over ℚ_q.",
+   "needs": "RamificationOfCompleteDiscretelyValuedFields states no relative normalised different over a perfect-residue complete base, no subadditivity under composita, no last-break comparison and no displacement identity for two nested subgroups.",
+   "supplier": "RamificationOfCompleteDiscretelyValuedFields",
+   "section": "Layer 4a: the absolute upper filtration over a perfect residue field"
+  }
+ ]
+}
