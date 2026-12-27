@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InterpolationAtRetainedPlaces~2",
+  "head": "0befce8a219e078ebfdf8011a0f3a49a96030b5e",
+  "pr": 9373,
+  "folder": "InterpolationAtRetainedPlaces",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change in the folder). Sample: 1.1-1.4, 2.6-2.8, 2.10, 2.11, 3.12, 3.14, 5.17, 5.18, 6.20, 6.21 and the four headlines (2.9(b), 3.13(b), 4.15, 5.19) against 26 files of OAI26lib at 25d68c0 and the manuscripts' locators; every numerical Check recomputed; 185 supplier citations resolved (180 by heading, 93 read for the use, 5 to SimultaneousArithmeticRealization unreadable); filed text, 21 sections, no departure. Automatic checks all passed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probes fail on both theorems. Two small corrections (description on off-main suppliers; Downstream consumers list) and one format note carried from the previous review, unrepaired. For humans: four suppliers without pull requests; Lean definitions coincide with the source library.",
+  "text": "081a68def5d8e6cc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0befce8a219e078ebfdf8011a0f3a49a96030b5e",
+   "head": "88480e41aee587742a445e9afbf5bfa96d8cf291",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "InterpolationAtRetainedPlaces"
+   ],
+   "corrections": true
+  }
+ }
+}
