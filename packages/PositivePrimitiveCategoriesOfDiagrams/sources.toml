@@ -1,0 +1,96 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PositivePrimitiveCategoriesOfDiagrams"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C06/PP: Defs, Basic, Transport, Cost (section 1); Formula (sections 2, 3); Raw, Abel (section 3); Fun, Rank (sections 4, 5); TensorDefs, Grid, Coherence (section 5)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C06/PP/TensorDefs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C06/PP/TensorDefs.lean"
+fetched_at = "2026-12-27T13:24:09Z"
+sha256 = "f7c63ceea3fa3114e603eed8fdc9c9dbd49f01bf9946722f7ee40f24736532dd"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by C06/PP/TensorDefs.lean (the class TensorTheory with fields free and tensor; Braid, Braid.Coherent, Braid.Strict, Braid.Grid). C06/PP/Abel.lean (lemma free, Raw.abel, Raw.result), C06/PP/Defs.lean (Shape, Rep.Valid, Tree, Wire, Test, cost, Free) and C06/PP/Raw.lean (Generated, Raw, raw) were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definitions 8.15, 8.16, 8.17 (pp. 832-833); proof of Proposition 8.18, paragraphs Minimizing ranks and Constructing the tensor product (p. 835); 5.10.3.1 with Definition 5.73 and the first paragraph of 5.10.3.2 (p. 540); Definition 5.64 (p. 535); Definitions 2.59 (p. 52), 5.5 (p. 489), 7.13 (p. 722)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T13:25:34Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; the same file (same sha256) and key as OAI26RHE in the other packages of this collection. Printed page numbers equal the page positions (running heads read). Proposition 8.18 is titled Transfer of an elliptic action; Minimizing ranks and Constructing the tensor product are paragraphs of its proof. Compared only (sections 2, 3, 5, 6); no statement rests on it."
+cited_for = ["2", "3", "5", "6"]
+
+[[source]]
+id = "BVP18"
+authors = "Luca Barbieri-Viale, Mike Prest"
+title = "Definable categories and T-motives"
+year = 2018
+venue = "Rend. Sem. Mat. Univ. Padova 139 (2018), 205-224"
+doi = "10.4171/RSMUP/139-8"
+arxiv = "1604.00153v2"
+locator_scheme = "section"
+locator = "the Theorem of the introduction; sections 1.2, 1.3 and 2.1"
+url = "https://arxiv.org/abs/1604.00153v2"
+fetched_from = "https://arxiv.org/pdf/1604.00153v2"
+fetched_at = "2026-12-27T13:26:26Z"
+sha256 = "a24c6c17f8b6903085dd459096f57f504a7b2e11b070334884563d538988e828"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Read as arXiv 1604.00153v2 (15 Apr 2016). In this version the main theorem (the universal abelian category Ab(D) of a quiver D, with a universal representation and the Serre quotient A(T) for a representation T) is an unnumbered Theorem of the introduction, proved in section 1.3; section 1.2 recalls Freyd's free abelian category and section 2.1 the definable additive categories with pp-pairs. M3 cites the published version as Theorem 1.1, p. 209, section 1.3 and section 2.1; cite by section, which agrees in both. Compared only (sections 2, 3)."
+cited_for = ["2", "3"]
+
+[[source]]
+id = "BVHP20"
+authors = "Luca Barbieri-Viale, Annette Huber, Mike Prest"
+title = "Tensor structure for Nori motives"
+year = 2020
+venue = "Pacific J. Math. 306 (2020), no. 1, 1-30"
+doi = "10.2140/pjm.2020.306.1"
+arxiv = "1803.00809v2"
+locator_scheme = "theorem"
+locator = "Propositions 1.4, 1.8, 1.10, 1.13; Definition 2.1; Theorems 2.9, 2.10"
+url = "https://arxiv.org/abs/1803.00809v2"
+fetched_from = "https://arxiv.org/pdf/1803.00809v2"
+fetched_at = "2026-12-27T13:26:20Z"
+sha256 = "91638d49bdb8fd32b5cedce223ebed7076720ce5617bbc2b03ffabdc7e5d93f4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Read as arXiv 1803.00809v2 (8 Nov 2019), the version revised for publication. Proposition 1.4 (exact extension of multiadditive functors to Freyd's category), 1.8 (its tensor product), 1.10, 1.13; Definition 2.1 (tensor quivers, with relations) and Theorems 2.9, 2.10 (the tensor structure on the universal abelian category of a tensor quiver and on that of a tensor representation). M3 cites section 1 with Propositions 1.4, 1.8, 1.10 and 1.13, which agree with this version. Compared only (section 5)."
+cited_for = ["5"]
+
+[[source]]
+id = "Gab62"
+authors = "Pierre Gabriel"
+title = "Des categories abeliennes"
+year = 1962
+venue = "Bull. Soc. Math. France 90 (1962), 323-448"
+locator_scheme = "chapter"
+locator = "Chapter III, section 1 (Categories quotient, p. 365)"
+url = "http://www.numdam.org/item/BSMF_1962__90__323_0/"
+fetched_from = "https://www.numdam.org/item/BSMF_1962__90__323_0.pdf"
+fetched_at = "2026-12-27T13:27:09Z"
+sha256 = "abf954b8f5dd3b3d8485492d96887573a88fe7911464ac82694b528966597ae2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Numdam scan with text layer; printed pages read from the running heads (Chapter III begins on p. 364, its section 1 on Serre quotient categories on p. 365). Compared only, for the Serre quotient of M3 Definition 5.73 (section 3); Mathlib's ObjectProperty.IsSerreClass and isoModSerre are the formal counterpart."
+cited_for = ["3"]
