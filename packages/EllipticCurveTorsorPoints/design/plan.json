@@ -1,0 +1,1031 @@
+{
+ "roadmap": "EllipticCurveTorsorPoints",
+ "title": "Elliptic curve torsor points: heights and twists on an elliptic curve over Q, the Tate-Shafarevich group inside classes of twists, and bounded periods",
+ "parent": null,
+ "summary": "Part I of the elliptic family serving finiteness of Tate-Shafarevich groups (TateShafarevichFiniteness) through EllipticCurveTorsorPointsPartIII-V: points over subfields, the Green function and canonical height of a metrized theta model, twists as cocycles on Aut(C) with centres and a real point, their fields, hardness, division and splitting fields, the approximation property (definition), classes and periods, frames, Sha_loc(W/Q) inside and onto the classes of twists, bounded periods and the reductions of (LE).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Parameters",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Param",
+     "statement": "A parameter is a base parameter t >= exp(10^100) with r = 2^t, X = r, h = log X, L = 100h, A = 2000, B = 2*10^8, the filter of large parameters (preimage under t of the filter at +infinity), constants a = 200, C = 2*10^7, and derived sizes P = X^100, D = 2^(100Bt) = P^B, d = 2^(10000t), W = 2^(6000100t), Gamma = (Z/D)^2, Box = maps {0..d-1} -> {0..W-1}, #Gamma = D^2 and g = log #Gamma = 200*B*h; all sizes positive and t, r, X, h, P, L tend to infinity along large parameters; on Gamma, horiz(q,x) = sum_i x_i q_i, an edge is a nonzero map {0..d-1} -> Z with values in {-1,0,1}, and tag(q,e,x,z,b) = sum_i (x_i + b e_i) q_i + z for 0 <= b < r.",
+     "hypotheses": [
+      "t natural number with t >= exp(10^100)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Base.lean (Param, large, D_eq, D_real, card_Γ, g_eq, tendsto_P, IsEdge, tag, horiz)"
+     },
+     "prerequisites": [
+      "mathlib:Real.tendsto_log_atTop",
+      "mathlib:tendsto_pow_atTop",
+      "mathlib:ZMod"
+     ],
+     "api": [
+      {
+       "name": "g_eq",
+       "role": "size",
+       "statement": "g = 200*B*h"
+      },
+      {
+       "name": "tag at b = 0",
+       "role": "evaluation",
+       "statement": "tag(q, e, x, z, 0) = horiz(q, x) + z"
+      }
+     ],
+     "tests": [
+      {
+       "name": "t = 1 arithmetic",
+       "kind": "computation",
+       "statement": "r = 2, D = 2^(2*10^10), g = 200*B*log 2"
+      },
+      {
+       "name": "D = P^B not X^B",
+       "kind": "non-example",
+       "statement": "log D = B*log P, a hundred times B*log X"
+      },
+      {
+       "name": "tag at b = 0",
+       "kind": "degenerate",
+       "statement": "tag(q,e,x,z,0) = horiz(q,x) + z for every edge e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Heights on a metrized theta model",
+   "targets": [
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Defined",
+     "statement": "E(K) = {P : g.P = P for all g fixing K} is a subgroup; P in E(K) iff x(P), y(P) in K; monotone in K; E(K) in E(alg) for number fields; every algebraic point lies in E(K) for a number field K; g.P algebraic iff P algebraic, g.P in E(g(K)) iff P in E(K); a point whose orbit under fixer alg lies in a finite set is algebraic; nP algebraic iff P algebraic (n >= 1); G_n is algebraic and torsion points are algebraic.",
+     "hypotheses": [
+      "E a metrized theta model",
+      "K, L subfields of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Green/Base.lean (Defined, Algebraic); SF/Green/Defined.lean"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:EllipticCurveEnvironments §1.1",
+      "roadmap:EllipticCurveEnvironments §3.10"
+     ],
+     "api": [
+      {
+       "name": "mem_defined",
+       "role": "characterisation",
+       "statement": "P in E(K) iff x(P), y(P) in K"
+      }
+     ],
+     "tests": [
+      {
+       "name": "2-torsion of y^2 = x^3 + 1",
+       "kind": "computation",
+       "statement": "x in {-1, (1 +- sqrt(-3))/2}: one point in E(Q), two in E(Q(sqrt(-3)))"
+      },
+      {
+       "name": "E(Q) is the rational points",
+       "kind": "compatibility",
+       "statement": "(2,3) on y^2 = x^3 + 1 lies in E(Q), of order 6"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "green",
+     "statement": "green_w(0) = 1, green_w(P) = delta_w(P) otherwise; green is even, 0 < green <= s_w and Z = green^2 max(1,|x|_w) lies in [1/s_w, s_w]; chord(P,Q) = lead(u+v)lead(u-v)/(lead(u)^2 lead(v)^2) at lifts is independent of lifts, nonzero, AutC-equivariant and in K for P, Q in E(K); exact law green(P+Q)green(P-Q) = |chord|_w green(P)^2 green(Q)^2; a quadratic function on an abelian group bounded above is <= 0; transport of green, delta, rho across automorphisms and worlds with Over K.",
+     "hypotheses": [
+      "E a metrized theta model",
+      "w, w' worlds",
+      "for (e): |g(z)|_w' = |z|_w on K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Green/Local.lean (green_le, chord, chord_ne, map_chord, chord_mem, green_chord, nonpos_of_quadratic, green_transport, green_wact, over_green, rho_wact)"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveEnvironments §2.5",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §4.11",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.8",
+      "roadmap:EllipticCurveEnvironmentsPartII §3.11",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.11",
+      "tauceti:TauCeti.QuadraticMap.map_nsmul_of_parallelogram"
+     ],
+     "api": [
+      {
+       "name": "green_wact",
+       "role": "transport",
+       "statement": "green at w.g of P equals green_w(g.P)"
+      },
+      {
+       "name": "over_green",
+       "role": "Over",
+       "statement": "w -> green_w(P) is Over K for P in E(K)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Q = 0",
+       "kind": "degenerate",
+       "statement": "chord(P,0) = 1 and (c) reads green^2 = green^2"
+      },
+      {
+       "name": "three-factor quotient depends on lifts",
+       "kind": "non-example",
+       "statement": "lead(u+v)/(lead(u)lead(v)) changes by phi(l,v) = i at l = (1,0), v = (0,1/2)"
+      },
+      {
+       "name": "rigidity needs quadraticity",
+       "kind": "non-example",
+       "statement": "the constant 1 is bounded and positive, not quadratic (2 != 4 at x = y = 0)"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "height",
+     "statement": "height(P) = -asum(w -> log green_w(P)); for algebraic P the function is field-finite; height is quadratic on E(alg), nonnegative, zero on torsion, invariant under AutC and torsion translation, with sqrt-triangle inequalities and the bounds for finite sums; height(0) = 0 and height(-P) = height(P) for all P.",
+     "hypotheses": [
+      "E a metrized theta model",
+      "P, Q algebraic",
+      "g in AutC"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Green/Height.lean (height_parallelogram, height_nonneg, height_auto, height_tors, quadratic_cauchy, sqrt_height_add, sqrt_height_sum, height_sum_le)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.12",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.8",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "gap:quadratic-cauchy-schwarz",
+      "mathlib:Finset.sum_mul_sq_le_sq_mul_sq"
+     ],
+     "api": [
+      {
+       "name": "quadratic_height",
+       "role": "structure",
+       "statement": "height is a quadratic function on E(alg)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Cauchy-Schwarz on Z",
+       "kind": "computation",
+       "statement": "q(n) = n^2: (2xy)^2 = 4x^2y^2"
+      },
+      {
+       "name": "nonnegativity needed",
+       "kind": "non-example",
+       "statement": "q(x,y) = x^2 - y^2: b = 0 > 4q(1,0)q(0,1) = -4"
+      },
+      {
+       "name": "torsion of y^2 = x^3 + 1",
+       "kind": "computation",
+       "statement": "(2,3) of order 6 and its double (0,1) have height 0"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "exists_depth",
+     "statement": "Some natural N > 0 has |N|_e s_e <= 1 at every finite world; for every pad e at p and n >= 1 some P in E(padQ e) has rho_e(P) = p^(-n); K is dense in K + padQ e for |e(.)| (LocalDifferentsThroughEmbeddings §2.3(f)).",
+     "hypotheses": [
+      "E a metrized theta model",
+      "e a pad at a prime p",
+      "n >= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Green/Clear.lean (clear_slack); SF/Pad/Sample.lean (exists_depth); SF/Pad/Dense.lean (padApprox)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.4",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.10",
+      "roadmap:EllipticCurveEnvironments §3.9",
+      "roadmap:EllipticCurveEnvironments §3.10",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth 1/5",
+       "kind": "computation",
+       "statement": "n = 1, p = 5: x(P) = 1/25, rho = 1/5"
+      },
+      {
+       "name": "clearing for y^2 = x^3 + 1",
+       "kind": "computation",
+       "statement": "bad primes 2, 3; N = 2^n 3^n; |N|_e = 1 = s_e over 5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Twists, their fields and the approximation property",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "Twist",
+     "statement": "A twist of E is a cocycle c : AutC -> T^2 with c(gh) = c(g) + g.c(h), algebraic values, vanishing on fixer K_T, centres ctr(e) at every pad with g.ctr(e o g) + c(g) = ctr(e) and g.ctr(e) + c(g) = ctr(e) for g fixing padQ e, and a real point; T(K), killed, hard, field_T; the twisted action g*P = g.P + c(g) is an action, with the laws of an action of a fixer and of centres; algebraic values and algebraic points.",
+     "hypotheses": [
+      "E a metrized theta model"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/Defs.lean (Twist, twist, Defined, Killed, Hard, field); SF/Twist/Basic.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3"
+     ],
+     "api": [
+      {
+       "name": "twist_zero",
+       "role": "evaluation",
+       "statement": "g*0 = c(g)"
+      },
+      {
+       "name": "ctr_mem_padAlg",
+       "role": "centres",
+       "statement": "ctr(e) in E(padAlg e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial twist",
+       "kind": "degenerate",
+       "statement": "c = 0, ctr = 0, P_inf = 0; T(K) = E(K)"
+      },
+      {
+       "name": "constant centres",
+       "kind": "non-example",
+       "statement": "c = 0 with ctr(e) = Q forces Q rational"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "finrank_field",
+     "statement": "For algebraic P: Stab(P) for *, P in T(K) iff fixer K <= Stab(P); field_T(K,P) is the least extension of K defining P with fixer K cap Stab(P), a number field if K is; #O_K(P) = [fixer K : fixer K cap Stab(P)] and [field_T(K,P):Q] = #O_K(P)[K:Q] <= #S[K:Q]; hull K as in LocalDifferentsThroughEmbeddings §1.2(e).",
+     "hypotheses": [
+      "T a twist",
+      "P algebraic",
+      "K a subfield (number field where said)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/Field.lean (fixer_field, ncard_orbit, finrank_field, finrank_field_le); SF/Twist/Hull.lean"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial twist at 0",
+       "kind": "degenerate",
+       "statement": "Stab = AutC, field = K, #O = 1"
+      },
+      {
+       "name": "2-torsion of y^2 = x^3 + 1",
+       "kind": "computation",
+       "statement": "field_T(Q,P) = Q(sqrt(-3)), #O = 2"
+      },
+      {
+       "name": "field of * not of the plain action",
+       "kind": "non-example",
+       "statement": "shift of the trivial twist by Q: field_T(Q,Q) = Q although x(Q) may be irrational"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "Hard.disjoint",
+     "statement": "For an r-hard twist: P in T(K) gives r <= [K:Q]; a finite orbit gives r <= #O_K(P)[K:Q]; if #A #B [K:Q] < r some g fixing K moves A off B.",
+     "hypotheses": [
+      "T r-hard",
+      "K a number field",
+      "A, B finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/Hard.lean (Hard.le_finrank, Hard.of_orbit, Hard.disjoint)"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "target:3.8d",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty sets",
+       "kind": "degenerate",
+       "statement": "A or B empty: hypothesis 0 < r, g = 1"
+      }
+     ]
+    },
+    {
+     "id": "3.8d",
+     "kind": "theorem",
+     "name": "exists_smul_not_mem_of_card_orbit_gt",
+     "statement": "If a group H acts on X and finite A, B in X have #(H.x) > #A #B for every x in A (infinite orbits allowed), some h in H has h.x not in B for every x in A.",
+     "hypotheses": [
+      "H a group acting on a set X",
+      "A, B finite subsets"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/Hard.lean (Hard.disjoint, the case of the twisted action)"
+     },
+     "prerequisites": [
+      "mathlib:Subgroup.exists_index_le_card_of_leftCoset_cover",
+      "mathlib:MulAction.index_stabilizer"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sharpness",
+       "kind": "non-example",
+       "statement": "Z/2 swapping {1,2}, A = {1}: B = {2} works, B = {1,2} has #A#B = 2 = orbit size and fails"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "gridField",
+     "statement": "Q(E[m]) generated by the coordinates of G_m: Q(E[m]) <= K iff G_m in E(K); monotone in m | n; g fixes it iff g fixes G_m; a number field, Galois, of degree dividing #GL_2(Z/m), so at most m^4.",
+     "hypotheses": [
+      "m >= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/Grid.lean (gridField_le, fixes_gridField, finrank_gridField_dvd, finrank_gridField_le, IsGalois)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.7",
+      "roadmap:EllipticCurveEnvironments §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "mathlib:Matrix.GeneralLinearGroup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m = 1",
+       "kind": "degenerate",
+       "statement": "Q(E[1]) = Q, #GL_2(Z/1) = 1"
+      },
+      {
+       "name": "y^2 = x^3 + 1, m = 2",
+       "kind": "computation",
+       "statement": "Q(sqrt(-3)), degree 2 divides 6"
+      },
+      {
+       "name": "m^4 not m^2",
+       "kind": "non-example",
+       "statement": "y^2 = x^3 + x + 1: Q(E[2]) of degree 6 > 4"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "rho_inertia",
+     "statement": "At a good prime p and a pad e at p: inertia moves points of E(padAlg e) inside the residue disc (rho_e(g.P - P) < 1); fixes algebraic P when g.P - P in G_m with p not dividing m; Q(E[m]) is unramified at p for p not dividing m; the twisted forms, and c vanishes on inertia when T is killed by m with p not dividing m.",
+     "hypotheses": [
+      "p good",
+      "e a pad at p",
+      "g in inertia e"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/Inertia.lean (rho_inertia, auto_inertia, unram_gridField, Twist.rho_inertia, Twist.twist_inertia, Twist.Killed.coc_inertia)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.6",
+      "target:3.9",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.10",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "P = 0",
+       "kind": "degenerate",
+       "statement": "rho_e(0) = 0 < 1"
+      }
+     ]
+    },
+    {
+     "id": "3.10e",
+     "kind": "theorem",
+     "name": "rho_inertia_of_not_dvd_disc",
+     "statement": "3.10(a)-(d) hold at every prime p not dividing Delta = -16(4a^3+27b^2); hence 3.11(d), 3.12(b) with p not dividing Delta in place of good, and 3.12(c)-(d) for S containing the primes dividing Delta.",
+     "hypotheses": [
+      "p a prime not dividing Delta"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/Inertia.lean (the good-prime case)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "y^2 = x^3 + x at 3",
+       "kind": "computation",
+       "statement": "4a^3+27b^2 = 4, Delta = -64, 3 does not divide Delta, 3 not good"
+      },
+      {
+       "name": "y^2 = x^3 + 1 at 3",
+       "kind": "non-example",
+       "statement": "4a^3+27b^2 = 27: 3 divides Delta, neither form applies"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "rdLog_gridField",
+     "statement": "[Q(E[m^k]):Q] divides [Q(E[m]):Q] m^t; for p not dividing m, diffLog(Q(E[m^k]),p) <= log p - log||[Q(E[m]):Q]||_p and localDiff <= log p + 4 log m; log[Q(E[m]):Q] <= 4 log m; for K Galois unramified outside S and the primes dividing m, R_K <= log[K:Q] + sum_S log p + log m; if every p outside S is good, R_(Q(E[m])) <= sum_S log p + 5 log m.",
+     "hypotheses": [
+      "m >= 1",
+      "S a finite set of primes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/GridBounds.lean (finrank_gridField_pow_dvd, diffLog_gridField_pow, localDiff_gridField_pow, rdLog_bound, rdLog_gridField)"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "target:3.10",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.2",
+      "roadmap:EllipticCurveEnvironmentsPartIII §2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m = 1",
+       "kind": "degenerate",
+       "statement": "R_Q = 0 <= sum_S log p"
+      },
+      {
+       "name": "Q(i)",
+       "kind": "computation",
+       "statement": "S = {2}, m = 1: log 2 <= 2 log 2"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "splitting",
+     "statement": "split_T(m) = field_T(Q(E[m]),0) is a number field defining 0 and G_m, fixed exactly by g fixing Q(E[m]) with c(g) = 0; if T is killed by m it is Galois of degree <= m^6, unramified at good p not dividing m, with R <= sum_S log p + 7 log m; for large u and Input, some number field L has 0 in T(L), G_M in E(L), adelicCost L <= P^210.",
+     "hypotheses": [
+      "T a twist",
+      "m >= 1",
+      "S finite containing the bad primes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/Zero.lean (galois_splitting, finrank_splitting, unram_splitting, rdLog_splitting); SF/Twist/ZeroCost.lean (zero_cost)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.7",
+      "target:3.9",
+      "target:3.10",
+      "target:3.11",
+      "target:3.13",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial twist",
+       "kind": "degenerate",
+       "statement": "split = Q(E[m])"
+      },
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "100*49 + 8 = 4908 < P^4"
+      }
+     ]
+    },
+    {
+     "id": "3.12d",
+     "kind": "theorem",
+     "name": "zero_cost_of_log_le",
+     "statement": "For S finite containing the bad primes, for all large u, every M >= 1 with log M <= P^103 and every twist T killed by M, some number field L has 0 in T(L), G_M in E(L) and adelicCost L <= P^210.",
+     "hypotheses": [
+      "S finite containing every bad prime",
+      "M >= 1",
+      "log M <= P^103",
+      "T killed by M"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/ZeroCost.lean (zero_cost, whose route uses only these hypotheses)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "M = 1",
+       "kind": "degenerate",
+       "statement": "c = 0, L = Q, adelicCost Q = 100 <= P^210"
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "definition",
+     "name": "Approx",
+     "statement": "Input(S,u,p,M,T): p not in S, P <= log p <= 2P, p <= M, log M <= P^103, T killed by M, T P^(10B)-hard; Fine(S,u,p,T,K,Q): Q in T(K), G_D in E(K), Unram(K,p), log[K:Q] <= P^110, R_K <= P^900, localDiff(K,e) <= L sqrt L at pads over S; Often_K(r,f): a finite set s of ring maps K -> C_p with r[K:Q] <= #s and f at every pad restricting into s; the approximation property (ordinary and switch points).",
+     "hypotheses": [
+      "S finite",
+      "u a parameter",
+      "p prime",
+      "T a twist"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Twist/Approx.lean (Input, Fine, Often, Approx)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:3.6",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:PressureLawsAndTaggedPackets Conventions",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII Conventions"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "r <= 0",
+       "kind": "degenerate",
+       "statement": "Often holds with s empty"
+      },
+      {
+       "name": "r = 1",
+       "kind": "characterisation",
+       "statement": "Often_K(1,f) is f at every pad at p"
+      },
+      {
+       "name": "exponents",
+       "kind": "computation",
+       "statement": "X^20 sqrt X = P^0.205, X^(-40) = P^(-0.4)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Classes, frames and the Tate-Shafarevich group",
+   "targets": [
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "period_dvd_orbit",
+     "statement": "Boundaries, Class(E) = all maps AutC -> T^2 modulo boundaries, class and period (additive order, 0 if infinite) of a twist; the period divides any finite orbit size, is >= 1, and bounds hardness; shift by an algebraic point keeps the class; a class killed by m has a representative killed by m; scaling multiplies classes and period(T) <= |n| period(nT) for n != 0.",
+     "hypotheses": [
+      "T a twist of E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Descent/Class.lean (Class, toClass, period, period_dvd_orbit, period_pos, hard, shift, toClass_shift, exists_killed, scale, period_le_scale)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.6",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial twist",
+       "kind": "degenerate",
+       "statement": "class 0, period 1"
+      },
+      {
+       "name": "n = 0",
+       "kind": "non-example",
+       "statement": "period(T) <= 0 would be false: n != 0 needed"
+      },
+      {
+       "name": "maps vs cocycles",
+       "kind": "compatibility",
+       "statement": "m[c] = 0 in Class(E) iff m c is a boundary iff m[c] = 0 in H^1"
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "exists_frame",
+     "statement": "A frame of W on a theta model is an additive bijection W(C) -> T^2 commuting with AutC; every Weierstrass curve over Q with nonzero discriminant has a frame on some metrized theta model.",
+     "hypotheses": [
+      "W a Weierstrass curve over Q with nonzero discriminant"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Descent/Frame.lean (PointsOf, Frame, exists_frame)"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveEnvironments §3.9",
+      "roadmap:EllipticCurveEnvironments §3.10",
+      "roadmap:EllipticCurveEnvironmentsPartII §3.13",
+      "roadmap:EllipticCurveEnvironmentsPartIII §3.10",
+      "roadmap:EllipticCurveEnvironmentsPartIII §3.11",
+      "roadmap:EllipticCurveEnvironmentsPartIII §3.13",
+      "roadmap:EllipticCurveEnvironmentsPartIII §4.17",
+      "mathlib:WeierstrassCurve.VariableChange"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "phi(0) = 0",
+       "kind": "degenerate",
+       "statement": "additivity"
+      }
+     ]
+    },
+    {
+     "id": "4.15c",
+     "kind": "theorem",
+     "name": "height_eq_canonicalHeight_div",
+     "statement": "For a metrized theta model E with integers a, b, a number field K in C and P in E(K), height(P) = canonicalHeight_K(Q_P)/(2[K:Q]) where Q_P is the point of y^2 = x^3 + ax + b over K with coordinates (x(P), y(P)) for P != 0, and the point at infinity for P = 0, and canonicalHeight_K is Tau Ceti's canonical height for the naive height of x.",
+     "hypotheses": [
+      "K a number field inside C",
+      "P in E(K)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Green/Height.lean (quadratic_height, the law used); identification written here"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.5",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.12",
+      "roadmap:EllipticCurveEnvironments §3.9",
+      "roadmap:EllipticCurveEnvironments §3.10",
+      "tauceti:WeierstrassCurve.Affine.canonicalHeightQuadratic_eq_iff",
+      "tauceti:NumberField.absLogHeight₁_eq_div",
+      "mathlib:WeierstrassCurve.Affine.Point.naiveHeight_eq_logHeight₁",
+      "mathlib:NumberField.absLogHeight₁"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "independent of K",
+       "kind": "compatibility",
+       "statement": "canonicalHeight_K(Q) = [K:Q] canonicalHeight_Q(Q) for rational Q"
+      },
+      {
+       "name": "torsion",
+       "kind": "computation",
+       "statement": "(2,3) on y^2 = x^3 + 1: both sides 0"
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "P = 0: Q_P is the point at infinity, not the pair (0, 0), which for a = 0, b = 1 has y^2 = 0 != 1 = x^3 + 1; both sides are 0"
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "liftH_twist",
+     "statement": "H^1(Q, W(Qbar)) with locally constant cocycles, local restrictions at R-bar and Qp-bar, Sha_loc(W/Q) and (LE); iota_j, rho_j and lambda_j : H^1 -> Class(E); lambda_j is injective and lambda_(j0)(Sha_loc) consists of classes of twists; if every metrized theta model has finitely many classes of twists then (LE).",
+     "hypotheses": [
+      "W elliptic over Q",
+      "phi a frame of W on E",
+      "j : Qbar -> C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Statement.lean (H1, localization, Sha, MainStatement); SF/Descent/Lift.lean (liftH_injective); SF/Descent/Local.lean (liftH_twist, reduceToTwists)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.6",
+      "target:4.14",
+      "target:4.15",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "mathlib:AlgebraicClosure",
+      "mathlib:krullTopology",
+      "mathlib:IsLocallyConstant",
+      "mathlib:PadicComplex"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero class",
+       "kind": "degenerate",
+       "statement": "0 lifts to the trivial class"
+      }
+     ]
+    },
+    {
+     "id": "4.16f",
+     "kind": "theorem",
+     "name": "liftH_range",
+     "statement": "lambda_j is an isomorphism onto the classes of algebraic cocycles vanishing on the fixer of a number field, and lambda_(j0) maps Sha_loc(W/Q) onto the classes of twists of E; so these form a subgroup and Sha_loc is finite iff E has finitely many classes of twists.",
+     "hypotheses": [
+      "W elliptic over Q",
+      "phi a frame"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Descent/Local.lean (liftH_twist, the inclusion; converse written here)"
+     },
+     "prerequisites": [
+      "target:4.16",
+      "roadmap:PadicPeriodRings §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no real point",
+       "kind": "non-example",
+       "statement": "the class of y^2 = -(x^4+1) is nonzero at R, its image is the class of no twist"
+      }
+     ]
+    },
+    {
+     "id": "4.16g",
+     "kind": "theorem",
+     "name": "sha_equiv_shaLoc",
+     "statement": "For W elliptic over Q, an isomorphism of the separable closure of Q with Qbar identifies Tau Ceti's degree-one Galois cohomology of W with H^1(Q, W(Qbar)) and WeierstrassCurve.sha W with Sha_loc(W/Q); under (LE), WeierstrassCurve.sha W is finite.",
+     "hypotheses": [
+      "W elliptic over Q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Comparator.lean (toSha, finite_tateShafarevich), located only"
+     },
+     "prerequisites": [
+      "target:4.16",
+      "target:4.16h",
+      "tauceti:WeierstrassCurve.sha",
+      "tauceti:WeierstrassCurve.mem_sha_iff",
+      "tauceti:WeierstrassCurve.pointRes",
+      "tauceti:TauCeti.AbsoluteGaloisGroup",
+      "tauceti:TauCeti.GlobalNumberFields.Place.Completion"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.16h",
+     "kind": "theorem",
+     "name": "shaLoc_indep",
+     "statement": "Sha_loc(W/Q) does not depend on the family of local embeddings, and 4.16(d)-(g) hold for every family and every R-embedding of R-bar into C.",
+     "hypotheses": [
+      "W elliptic over Q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Statement.lean (embedding, a fixed choice); SF/Descent/Local.lean (base)"
+     },
+     "prerequisites": [
+      "target:4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coboundary",
+       "kind": "computation",
+       "statement": "for a = dQ the two restrictions differ by the coboundary of j(tau Q - Q)"
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "reduceToUnbounded",
+     "statement": "Number fields in C of bounded degree and root discriminant are finitely many; for a number field K finitely many classes of twists killed by m with 0 in T(K); for every E and m >= 1 finitely many classes x of twists with m x = 0; if for every E there is N with no twist of period m >= N killed by m, then (LE).",
+     "hypotheses": [
+      "E a metrized theta model",
+      "m >= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Descent/Bounded.lean (finite_bounded_rdLog, finite_fixed, Twist.finite_period, reduceToUnbounded)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.6",
+      "target:3.12",
+      "target:4.14",
+      "target:4.16",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2",
+      "mathlib:NumberField.finite_of_discr_bdd"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m = 1",
+       "kind": "degenerate",
+       "statement": "only the class 0"
+      },
+      {
+       "name": "fields with |disc| <= 13",
+       "kind": "computation",
+       "statement": "Q and nine quadratic fields; Q(sqrt 17) excluded"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EllipticCurveEnvironments",
+   "sections": [
+    "Conventions",
+    "§1.1",
+    "§2.5",
+    "§2.6",
+    "§3.9",
+    "§3.10",
+    "§4.11"
+   ],
+   "what": "theta models, metrized theta models, grids, places of C, good primes"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironmentsPartII",
+   "sections": [
+    "§2.7",
+    "§2.8",
+    "§3.11",
+    "§3.13",
+    "§4.14"
+   ],
+   "what": "disc function, quadratic functions, transport ratio, existence of the metric datum, slack and estimates"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironmentsPartIII",
+   "sections": [
+    "§1.1",
+    "§2.9",
+    "§3.10",
+    "§3.11",
+    "§3.13",
+    "§4.17"
+   ],
+   "what": "separation of torsion, subgroups of finite index, short curve, changes of variables, short models"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddings",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3",
+    "§2.4",
+    "§3.5",
+    "§3.8",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "subfields of C, fixers, hull, actions of fixers, pads, inertia, local differents, worlds, asum"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddingsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "laws of local differents and their theorem; statements 7 and 8 without the class of place data"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "Conventions"
+   ],
+   "what": "R_K and finite places"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "Conventions"
+   ],
+   "what": "Unram and diffLog"
+  },
+  {
+   "roadmap": "PadicPeriodRings",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "extension of automorphisms of Qp-bar to C_p"
+  },
+  {
+   "roadmap": "HeightsRationalPointsAndObstructions",
+   "sections": [
+    "Layer 0 (planned section on Cauchy-Schwarz)"
+   ],
+   "what": "Cauchy-Schwarz for nonnegative quadratic functions on an abelian group (supplier addition)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartIII",
+   "what": "2.2-2.5, 3.6-3.7, 4.16(d)"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartIV",
+   "what": "1.1, 2.2-2.5, 3.6-3.8, 3.11-3.13, 4.16(d)"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartV",
+   "what": "1.1, 2.4, 3.6-3.7, 3.9-3.11, 3.13, 4.14, 4.16, 4.17(d)"
+  },
+  {
+   "roadmap": "AbelianTorsorPointsPartV",
+   "what": "1.1(a), 1.1(c), 3.13(c)"
+  },
+  {
+   "roadmap": "AmbientAbelianVarietiesPartV",
+   "what": "4.17(a); compares 3.6, 3.10, 3.12, 4.14"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "quadratic-cauchy-schwarz",
+   "title": "Cauchy-Schwarz for nonnegative quadratic functions on an abelian group",
+   "neededBy": [
+    "2.4"
+   ],
+   "detail": "For an abelian group G and q : G -> R with q(x+y) + q(x-y) = 2q(x) + 2q(y) and q >= 0, b(x,y) = q(x+y) - q(x) - q(y) satisfies b^2 <= 4 q(x) q(y) and sqrt q(x+y) <= sqrt q(x) + sqrt q(y). Route: b biadditive (Tau Ceti TauCeti.QuadraticMap.ofParallelogram), nonnegativity of q(mx + ny) gives a real quadratic polynomial nonnegative on Q, hence on R (Rat.denseRange_cast), and discrim_le_zero. The filing assigns it, as the addition to HeightsRationalPointsAndObstructions §0.21, to AmbientAbelianVarietiesPartIII §10, a roadmap not earlier in the merge order.",
+   "needs": "HeightsRationalPointsAndObstructions states the Neron-Tate pairing and its sum bound but no Cauchy-Schwarz inequality for a nonnegative real quadratic function on an abelian group.",
+   "supplier": "HeightsRationalPointsAndObstructions",
+   "section": "Layer 0: height classes, the Weil machine and canonical heights (a new section 0.36 at its end, after 0.35)"
+  }
+ ]
+}
