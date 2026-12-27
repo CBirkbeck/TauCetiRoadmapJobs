@@ -731,7 +731,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "RC/Archive/Field.lean (job_unram, under PlaceAPI); RC/Place/API.lean (the class PlaceAPI)"
+      "where": "RC/Archive/Field.lean (job_unram, under PlaceAPI); RC/Place/API.lean (the class PlaceAPI); RC/Place/Divisor.lean (the structure Divisor of its approximation statement)"
      },
      "prerequisites": [
       "target:3.8.g"
@@ -741,7 +741,12 @@
       {
        "name": "PlaceAPI approximation: targets agree at places with one absolute value",
        "kind": "non-example",
-       "statement": "Q(i), divisor 300 at both complex embeddings s, conj s (degree 300 > adelic cost 100(1 + log 2)^2 + log 2 ~ 287.37); targets 0 at s and N = 10^131 at conj s: |s(x)| <= e^300 and |conj s(x) - N| <= e^300 force N <= 2 e^300, but N/e^300 ~ 5.15; the compatibility condition on targets excludes them"
+       "statement": "Q(i), divisor 300 at both complex embeddings s, conj s and 0 at finite places (finite radii e^0 = 1 = |1|_v; degree 300 > adelic cost 100(1 + log 2)^2 + log 2 ~ 287.37); targets 0 at s and N = 10^131 at conj s: |s(x)| <= e^300 and |conj s(x) - N| <= e^300 force N <= 2 e^300, but N/e^300 ~ 5.15; the compatibility condition on targets excludes them"
+      },
+      {
+       "name": "PlaceAPI approximation: finite radii of a divisor are absolute values of elements of K",
+       "kind": "non-example",
+       "statement": "Q, a = 100.3 at the archimedean place, -0.01 at each of the 30 primes p <= 113, 0 elsewhere, all targets 0: finitely supported, consistent, degree 100 = adelic cost 100(1 + log 1)^2 + 0; a nonzero x would be an integer divisible by every p <= 113, so log|x| >= sum of log p ~ 107.07 > 100.3; e^(-0.01) ~ 0.990 lies strictly between 1/p and 1, is not |y|_p for y in Q, and the condition on finite radii excludes this divisor"
       }
      ]
     },
