@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LiftedTorsionGridInterpolationPartIII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q (December 19, 2026 edition)"
+year = 2026
+version_note = "OpenAI Math Release preprint, repository openai/math at commit 25d68c0; not peer reviewed; printed page numbers equal the PDF page positions"
+locator_scheme = "section"
+locator = "§4.10 (p. 272), §4.10.1 (pp. 272–273), Definition 4.112 (p. 273), Theorem 4.113 (p. 274) and its proof (pp. 274–279), Example 4.114 (p. 274), §4.10.2 (p. 274), §4.10.3 and Definition 4.115 (p. 276), Definition 4.116 (p. 277), Theorem 4.121 (p. 286) and its proof (pp. 287–298, the use of Hasse's bound on p. 287); bibliography entry [23]"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T17:34:08Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "openai/math, formal library lean/ (Lean 4 with Mathlib)"
+year = 2026
+version_note = "commit 25d68c0; machine-written, not refereed, read as text and not built"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: Crystal/Stave, Crystal/Bunch, Crystal/Crease (1.1); Pas/CRT, Crystal/Recess, Square/RowHt (1.2); Crystal/Vintage (2.3); Crystal/Bottle with Spectral/Color, Spectral/Coupons (2.4); Crystal/BottleUses (2.5); Crystal/Forecast (3.6); Place/Complete (placeAPI, through LocalDifferentsThroughEmbeddings 3.8); cited by path and declaration name"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Crystal/Vintage.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Crystal/Vintage.lean"
+fetched_at = "2026-12-27T17:34:14Z"
+sha256 = "79fcb9d0f9807748a4f7a2259c2595807f4aa40192a535d7b425229380a8e841"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1.1", "1.2", "2.3", "2.4", "2.5", "3.6"]
