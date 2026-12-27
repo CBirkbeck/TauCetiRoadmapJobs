@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GaugeChangeByExchangePartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definitions 4.12 and 4.13 (p. 122); Theorem 4.14, local comparison (L) (p. 123); the remark on positive length at the scale of normalisation before Definition 5.4 (p. 302); Section 5.1.2.1 (pp. 302-303); Section 6.2.1 with Definition 6.9, the paragraph after it and the statement of Proposition 6.10 (p. 359); Section 6.2.2.1 (pp. 361-363): ordinary and horizontal slot lengths (p. 362), the whole lens and the factor e^L < 2 (p. 363); the end of the proof of Proposition 6.10 (p. 372)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T19:22:36Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 122, 302, 372). Cited by printed number and page, for comparisons only; the text-line numbers of the filed issue come from the filer's own extraction and are not used. Same key and file as the family's other manifests (GaugeChangeByExchange, HorizontalLengthAndPrimeStencilsPartII)."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Pas/Delta/{Depth, Vault, Measure, Convex, Engrave}.lean (Layers 1-3) and Square/STA/{Slot, Paint}.lean (the legality of slot bundles, home and paint); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Pas/Delta/Depth.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Pas/Delta/Depth.lean"
+fetched_at = "2026-12-27T19:22:44Z"
+sha256 = "630fe6e2232153b2e6c37d562a854f859d9c1823a8bc28b8eed2b0340f89a827"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Pas/Delta/Depth.lean; the other six files listed in the locator were read at the same commit through the sources service. Read as text, nothing built; cited by folder, file and declaration name, never by line."
+cited_for = ["Layer 1", "Layer 2", "Layer 3"]
