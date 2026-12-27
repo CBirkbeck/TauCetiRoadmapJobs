@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevyFluctuationTheory~1",
+  "head": "51292b7bbe356782143d759aec41a6b9771581b3",
+  "pr": 9549,
+  "folder": "LevyFluctuationTheory",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. Scope: mainstream (Bertoin CUP 1996, Kyprianou Springer 2014; venues confirmed through Crossref). Seeded sample 1.1-3.4: every statement recomputed on linear drift and its dual, Brownian motion, Poisson, compensated Poisson and the stable case; all agree with README and Lean. Source locators (13, into two paywalled books) not verifiable against the texts. 20 supplier section citations in 7 roadmaps on main resolved and read. Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 32 sorry warnings only; one-tactic probes close nothing; signatures compared by #check. Only failing automatic checks are the TeX-delimiter scanners (format note). Overlap: none with open pull requests or main; PaperLib prior work opened, no reuse.",
+  "text": "80b63e63cacde30b",
+  "supplier_gaps": "add"
+ }
+}
