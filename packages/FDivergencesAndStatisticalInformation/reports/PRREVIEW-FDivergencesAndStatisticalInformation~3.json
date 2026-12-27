@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FDivergencesAndStatisticalInformation~3",
+  "head": "da7b5c807ed29a55893b2c080bbcd325fd2bd5f4",
+  "pr": 9237,
+  "folder": "FDivergencesAndStatisticalInformation",
+  "date": "2026-12-27",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "review of the change against main: 1873 changed lines since ef0d3d9. Scope check made (a maintainer has decided the pull request is in scope; the tests pass with section 4.5 target 3 now sourced to Cheng-Hirche-Rouze Lemma 3.7). README and Suggested.lean read in full; every numerical Check recomputed; adversarial table of 31 rows; 9 locators read in 5 sources (Sason-Verdu Thm 1; van Erven-Harremoes Thms 7, 28, 30, 32; Chen-Guntuboyina-Zhang Thm 3.2, Lemma 3.3; Gerchinovitz-Menard-Stoltz Cor 2; Cheng-Hirche-Rouze Lemma 3.7); Liese-Vajda, DeGroot, Csiszar and Polyanskiy-Wu not readable. Dependency check and section check: no problem. Suggested.lean elaborates with sorry warnings only; one-tactic probe run. Finding R01 (P2): section 6.3 target 3 omits that f is the Kullback-Leibler function. Automatic checks set aside: sorry in proof fields of nine definitions (all propositions, checked true); the fingerprint record outside the folder (required, identical to main). The folder at this head is byte-identical to main, where it landed with #9236.",
+  "text": "ab9a998b49f81487",
+  "supplier_gaps": "add"
+ }
+}
