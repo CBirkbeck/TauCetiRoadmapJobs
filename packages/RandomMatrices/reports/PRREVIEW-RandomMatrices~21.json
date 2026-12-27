@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomMatrices~21",
+  "head": "cc39791d45ac2c7ad8020472171246cd314e4659",
+  "pr": 9510,
+  "folder": "RandomMatrices",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 42 changed lines since 2aad708; checked seeded §2.7, its inequality, route, four Checks, supplier interface, ownership, prior corrections and PR description; compared Chatterjee Theorem 1.1 and §2; all automatic checks passed, dependency and section checks rerun, Suggested.lean and scratch signature elaborated.",
+  "text": "2faa6fe181de0630",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cc39791d45ac2c7ad8020472171246cd314e4659",
+   "head": "54153b3451514e5b4dd3fcf8fe0d454581bc3e3c",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "RandomMatrices"
+   ],
+   "corrections": true
+  }
+ }
+}
