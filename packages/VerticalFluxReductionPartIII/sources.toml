@@ -16,7 +16,7 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["Scope", "1", "2", "3", "5", "6", "8", "9", "11", "12", "13", "17", "18"]
+cited_for = ["1.1", "1.2", "1.3", "2.5", "2.6", "2.8", "2.9", "3.11", "3.12", "4.13", "4.17", "4.18"]
 version_note = "Folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 274, 329-335, 338, 477 and 484 checked). Cited by printed number, paragraph title and printed page, never by the lines of build/main.tex that the filing gives; comparison only, on no route."
 
 [[source]]
@@ -34,7 +34,7 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["6", "17", "18"]
+cited_for = ["2.6", "4.17", "4.18"]
 version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 88 and 91 checked). Comparison only, on no route."
 
 [[source]]
@@ -43,7 +43,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/EllipticRank/Flux: Stratum (§1); StratumOps (§2); Width (§3); Unwrap, Meet (§4); UnwrapMatrix, Meet (§5); Plate (§6); Pass (§§7-8); Vertical (§9); Track, Trace (§10); Fork, Compile, Law (§11); Action (§12); Delivery, Delivers (§13); Alarm, Slip, Reel (§14); Trial, Yield (§15); Sessions, Game (§16 and the addition to RegretMinimizationAndEquilibria §1.5); Answer (§17); Main, theorem reduction (§18); each section names its declarations"
+locator = "lean/OAI/NumberTheory/EllipticRank/Flux: Stratum (1.1); StratumOps (1.2); Width (1.3); Unwrap, Meet (2.4); UnwrapMatrix, Meet (2.5); Plate (2.6); Pass (2.7, 2.8); Vertical (2.9); Track, Trace (3.10); Fork, Compile, Law (3.11); Action (3.12); Delivery, Delivers (4.13); Alarm, Slip, Reel (4.14); Trial, Yield (4.15); Sessions, Game (4.16 and the planned section of RegretMinimizationAndEquilibria Layer 1); Answer (4.17); Main, theorem reduction (4.18); each section names its declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Flux/Main.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Flux/Main.lean"
 fetched_at = "2026-12-22T18:24:52Z"
@@ -51,5 +51,5 @@ sha256 = "15beb428ef94bc7f0abd6061ed762f8e759ac9daf6e2547350d587925ce03cba"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
-version_note = "openai/math commit 25d68c0, folder lean/OAI; Apache-2.0; machine-written, not refereed; read as text, nothing built. Keyed by Flux/Main.lean; the files Stratum, Width, Pass, Vertical, Compile, Action, Delivery, Sessions, Game and Answer were read at the same commit. Cite by file and declaration name, not by line."
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "3.10", "3.11", "3.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.18"]
+version_note = "openai/math commit 25d68c0, folder lean/OAI; Apache-2.0; machine-written, not refereed; read as text, nothing built. Keyed by Flux/Main.lean; the other 25 files of the locator were read at the same commit through the sources service. Cite by file and declaration name, not by line."
