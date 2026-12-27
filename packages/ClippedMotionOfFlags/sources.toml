@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ClippedMotionOfFlags"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. The filing's M1. Printed page numbers equal page positions (checked at pp. 356, 360 and 363). Theorem 6.8 (Local motion) pp. 356-358, parts (1)-(3) on p. 357; Lemma 6.12 p. 360; Section 6.2.2.2 (averaging one binary digit at a time) pp. 363-364; Section 6.4.2 (clipping the velocity by finite operations) pp. 399-405, with Definition 6.52 on p. 400. The filing's 'l.N' are lines of another text extraction of the PDF and are not reproduced in the roadmap. Same key as in CalibrationOfShiftedHeight, AnalyticRankFromPrimeSums and RankAndOrderOfVanishing. Compared in the section on the manuscript (filed section 14), never a route input."
+locator_scheme = "theorem"
+locator = "Theorem 6.8; Lemma 6.12; Section 6.2.2.2; Section 6.4.2 with Definition 6.52"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T18:06:43Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0. The fetched file is RankCircuits/Pas/Pack/Sort.lean. Read at the same commit through the same service: RankCircuits/Pas/Pack/{Parcel, Route}.lean, RankCircuits/Torque/Prism/{Parcel, Stripe, ParcelStripe, Rail, Teeth}.lean, RankCircuits/Torque/Game/{Jitter, Vote}.lean, RankCircuits/Assembly/{Register, Duo, DuoGrade, NearFlag, Grab, Paint}.lean and EllipticRank/Down/Lane.lean. None contains sorry, an axiom or native_decide; each of the 222 file:line locators of the filed text stands on the declaration it names. Consulted as text, not built; cited by path and declaration name. Same key as in CalibrationOfShiftedHeight, AnalyticRankFromPrimeSums, RankAndOrderOfVanishing and ZerosOfEllipticLFunctions."
+locator_scheme = "section"
+locator = "folder lean/OAI/NumberTheory/RankCircuits: Pas/Pack, Torque/Prism, Torque/Game, Assembly; EllipticRank/Down/Lane; by path and declaration"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Pas/Pack/Sort.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Pas/Pack/Sort.lean"
+fetched_at = "2026-12-27T18:07:36Z"
+sha256 = "d5d7ba9374c9ad14012328633b112066981b915d31af09f164c98015df3d690c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "3.6", "3.7", "3.8", "3.9", "4.10", "5.11", "5.12", "5.13"]
