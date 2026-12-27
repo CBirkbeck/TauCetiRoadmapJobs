@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InterpolationAtRetainedPlacesPartV~2",
+  "head": "71a381e03ec13cacf2ac34a782ee585766fcff77",
+  "pr": 9376,
+  "folder": "InterpolationAtRetainedPlacesPartV",
+  "date": "2026-12-27",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review at 71a381e. Earlier findings: C01-C03 repaired (description; InterpolationAtRetainedPlaces and Part IV citations signed, section check reads both, 0 findings); R01 partly repaired (the description discloses the wait) and raised again: SimultaneousArithmeticRealization (Part I) has no accepted design, no pull request and no merge-order line, yet carries Audience, Hospitality and Uniform(K0) of the headline 5.27(c) and the theater of every scenery (11 unsigned Needs items). Seeded sample of 15 (1.1, 1.3, 1.5, 2.8, 2.10, 3.12, 3.14, 3.15, 4.19, 4.21, 4.22, 5.23, 5.24, 5.25, 5.26) and the four headlines checked against OAI26lib at 25d68c0 (14 files opened) and the 9 manuscript locators (printed pages read). 4.20(f) and 4.21(e) proved in a Lean probe at the pinned Mathlib. Dependency check 168 roadmaps, 951 edges, 0 problems; section check 0 findings; a copy with all citations signed gives 45 UNRESOLVED (11 SimultaneousArithmeticRealization, 34 HyperfiniteLengthCategories I, II, III, V, which are accepted board designs). Suggested.lean elaborates with no message and declares nothing. 246 citation rows, 307 of 318 ids resolved. C01: the description says Part IV is in the merge-order paragraph, which lacks #9382. Filed text (board issue 41812): no departure. Scope: third form, decision 1.",
+  "text": "7ae3ae283ed8e8bc",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "The hypotheses Audience, Hospitality and Uniform(K0) of the performance, and the theater of every scenery, are defined only in SimultaneousArithmeticRealization, which has no text this roadmap can cit",
+    "where": "SimultaneousArithmeticRealization needs an accepted design, a merge-order line and a pull request",
+    "raised": "PRREVIEW-InterpolationAtRetainedPlacesPartV~2"
+   }
+  ]
+ }
+}
