@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RestrictionToSynchronizedIntervals~1",
+  "head": "25ea784a1c2a2a46321acd274a849f478722f94c",
+  "pr": 9486,
+  "folder": "RestrictionToSynchronizedIntervals",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 targets (0.19, 0.21, 0.22, 1.2, 2.3, 2.4, 2.5, 2.6, 3.8, 3.9, 4.11, 5.13, 5.15, 5.16, 6.18) checked against OAI26lib files and OAI26BSD Definitions 3.58-3.79, Theorem 3.75 and section 3.6.2.5 at printed pages; adversarial table with computed values for every sampled target, headline and both supplier additions (CATZeroSpaces 3.5, GraphConnectivityAndFlows 4.5); automatic checks all passed (dependency check rerun: 0 problems; section check rerun: 0 findings); Suggested.lean and CATZeroSpaces Suggested.lean elaborate with sorry only; one-tactic probe closed none; #check of 21 declarations matches the README; filed text 18 sections plus A1, A2 compared, no departures; HyperfiniteLengthCategories family checked against accepted board designs only.",
+  "text": "c554136ba2c29eaa",
+  "supplier_gaps": "add"
+ }
+}
