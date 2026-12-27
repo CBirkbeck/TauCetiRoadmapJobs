@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~33",
+  "head": "8e921e30ed781290f27f0f93617dc10965c289c8",
+  "pr": 9352,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 33 changed lines since 19f309c: R01 repaired (one hypothesis for SR.6a.1-SR.6a.4, checked against Lanard Theoreme 3.4.5), C01-C03 and N01-N03 repaired, N04 carried as a format note on untouched text; the re-pointed needs line of SR.6a.4 resolved against ReductiveGroupsPartII RG2.2.1-RG2.2.2; pull request text read against the head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; fingerprint kinds editorial confirmed; seeded sample lies outside the changed passages; DeBacker-Reeder not readable, locators unverified.",
+  "text": "2270101f0df5051b",
+  "supplier_gaps": "add"
+ }
+}
