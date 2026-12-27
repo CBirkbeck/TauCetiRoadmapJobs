@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConstructiveFieldTheoryPhi4~6",
+  "head": "8ad0c2801526755bad57aa4ae0f2f4e95943bc0d",
+  "pr": 9555,
+  "folder": "ConstructiveFieldTheoryPhi4",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 5 changed lines since dfa6cec. Checked: the new ReachabilityScheme field isProbabilityMeasure_rho and the new sentence of 7.2 against the Conventions; the description's counterexample recomputed against Mathlib's Measure.tilted; a Lean probe shows the class {2 dirac 0} now admits no scheme; affected passages 7.3, 7.4, 8.1, 8.2 and exists_reachableField re-evaluated; the strengthened fingerprint record for 7.2; sampled locators of 7.2 and 7.4 (Aizenman-Duminil-Copin Def. 1.1 and fn. 2, p. 4, (1.8) p. 3; Froehlich after (33), p. 13; Sokal 2.3 and Lemma 2.2, pp. 334-337; Simon Twelve Tales 3, pp. 23-24). Automatic checks: gate OK, depcheck 0 problems, section check 0 findings; lake env lean exit 0 with 29 sorry warnings only. One small correction (description overstates the counterexample's reach) and two untouched-text format notes carried from the earlier review.",
+  "text": "bf73caf1c6d35321",
+  "supplier_gaps": "add"
+ }
+}
