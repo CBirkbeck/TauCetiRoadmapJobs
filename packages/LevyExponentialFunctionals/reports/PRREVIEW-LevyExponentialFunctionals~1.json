@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevyExponentialFunctionals~1",
+  "head": "5ba652aa2cdabe9df5c17e9e26ec3acd2fb1bf87",
+  "pr": 9552,
+  "folder": "LevyExponentialFunctionals",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review: all nine seeded sections, four numbered source locators and additional published comparisons; 35 elaborated signatures, 20 one-tactic probes, three consumer probes and explicit adversarial values. Targeted build and dependency, section and supplier-gap checks have no substantive failure. Real form failures retained; none set aside.",
+  "text": "96126a1d88b8864e",
+  "supplier_gaps": "add"
+ }
+}
