@@ -189,7 +189,7 @@ Route (T1).
 
 **Checks.**
 
-- *run is additive because the patch uses f^E.* By (2), run(id + id) = run(id) + run(id) = 2·id_x. A variant that patched f as f × id on X^E = X × X (E = [2]) would not be additive: (id + id) × id differs from id × id + id × id = 2·(id × id) on the second factor, so its run of 2·id would not be 2·id_x.
+- *run is additive because the patch uses f^E.* By (2), run(id + id) = run(id) + run(id) = 2·id_x. A variant that patched f as f × id on X^E = X × X (E = [2]) would not be additive when X ≠ 0: (id + id) × id differs from id × id + id × id = 2·(id × id) on the second factor, the difference being 0 × (−id_X). When moreover val dim X is not tiny at G, the run of e_P∘(0 × (−id_X))∘e_P⁻¹ sends ⊤ to h_P.send(e_P(0 × X)) (1.2(c)), whose dimension agrees with dim e_P(0 × X) = dim X up to a tiny error at G (1.2(a); e_P is bijective), so that run is not 0 and the variant's run of 2·id is not 2·id_x. On X = 0 both patches are 0 and the variant is additive there.
 - *Inverses need f∘f′ = id_Y.* Take P = Q, f = g = id, f′ = 0 and g′ = id: g′∘g = id_x and Runs(P, P, id, id) hold, but Runs(P, P, 0, id) is false for x ≠ 0, since run(0) = 0 (2). The clause f∘f′ = id_Y, here id∘0 = 0 ≠ id, is what excludes it.
 - *Products of relays commute with eval.* For the product relay, run(fst)(a, b) = a: the patch of fst is fst because the exchange (X × Y)^E ≅ X^E × Y^E sends (x_e, y_e)_e to ((x_e)_e, (y_e)_e).
 
@@ -286,7 +286,7 @@ Route (T1 given cited).
 
 **Checks.**
 
-- *The chorus is a power, so listening is a coordinate.* For Chorus of two elements (a model of the type [Ej_12] at a finite size), M.V(x) = S.V(x) × S.V(x), listen_0 is the first projection, and for f = id, g = id and h = id the hypotheses of (d) hold, giving run(id) = id, as 1.3(b)(2) demands. For h = the swap of the two coordinates, listen_0∘h = listen_1 ≠ g∘listen_0 for g = id, and indeed the run of id is not the swap.
+- *The chorus is a power, so listening is a coordinate.* For Chorus of two elements (a model of the type [Ej_12] at a finite size), M.V(x) = S.V(x) × S.V(x), listen_0 is the first projection, and for f = id, g = id and h = id the hypotheses of (d) hold, giving run(id) = id, as 1.3(b)(2) demands. Let h be the swap of the two coordinates. Under the pages of S (InterpolationAtRetainedPlacesPartIII §3.11(b)), dim S.V(x) = res x, the solo unit being 1 (RestrictionSpacesOfStationsPartII §3.8, clause (2); InterpolationAtRetainedPlacesPartIII §1.2(c)). At x = 1, dim S.V(1) = 1, so S.V(1) has an element u ≠ 0, and listen_0∘h = listen_1 ≠ g∘listen_0 for g = id (at (u, 0) the two sides give 0 and u): the run of id is not the swap. At the width 0, dim S.V(0) = 0, so ⊤ = ⊥ in Sub S.V(0) (HyperfiniteLengthCategoriesPartIII §3.9(c)): listen_0 = listen_1 = 0, the swap is the identity, the hypotheses of (d) hold for it and the run of id is the swap. RestrictionSpacesOfStationsPartII §3.8 and HyperfiniteLengthCategoriesPartIII §3.9 are used by this Check only.
 - *The dimensions agree with the chorus factor.* By 1.3(b)(1), val dim U =ₐ val dim ρ(x).send(U) for U ∈ Sub H.V(x)^Chorus; at U = H.V(x)^Chorus, the left side is Ej_12·dim H.V(x) and the right side dim M.V(x) = res(Ej_12)·dim S.V(x) (InterpolationAtRetainedPlacesPartIII §2.10(c)), consistent with dim H.V(x) and dim S.V(x) agreeing up to a tiny error by 1.2(a) for solo(x).
 - *ad runs from width 1 to the port width.* ad(e) : V(1) → V(ports), so its run goes from ρ₁ to ρ_P, not from ρ_P to itself; a relay pair with equal widths would not even type the map.
 
@@ -399,7 +399,7 @@ Route.
 **Checks.**
 
 - *The roll count.* bits + 1 = Ejbits_30 = e^31 gives |Ω|ₕ = 2^(e^31) = Ej_30, which is moderate at EjS_50 (1 ≺_(Ej_30) Ej_50 gives Ej_30 ≤ Ej_50) and not at EjS_17; so Ω is small at the level of the high view and the regime's clause |Ω|ₕ = EjN_30 is the exact count, not a bound.
-- *A nonzero lock changes the yield.* With lock = 0 the kernel is the whole zone of the batch; for a lock equal to the identity of the pair wire the kernel would be ⊥ and the yield ⊥, not the pegs: (c) depends on lock = 0.
+- *A nonzero lock changes the yield.* With lock = 0 the kernel is the whole zone of the batch; for a lock equal to the identity of the pair wire the kernel would be ⊥ and the yield ⊥, which differs from the pegs at every κ with pegs(high, κ) ≠ ⊥: (c) depends on lock = 0. In a roost, κ = cube 1 is such a key: its peg, the first projection of its pegs, is H.v(1) (InterpolationAtRetainedPlacesPartIII §3.11(d), Signed, clause 1), which is not ⊥ since dim H.V(1) = 1 (3.11(a), quoted for this Check only). Where pegs(high, κ) = ⊥ the two yields agree.
 
 Status: definitions; (a) and (c) T1. Locator: OAI26lib, ER/Ambient/Pool.lean (regime, pool, paint, read_paint). These files contain no sorry.
 
@@ -429,7 +429,7 @@ Route.
 **Checks.**
 
 - *The gap of (d) needs e ≥ 3.* At e = 3: 1 + 2·3^14 = 9 565 939 < 3^15 = 14 348 907. At e = 2: 1 + 2·2^14 = 32 769 > 2^15 = 32 768, so the inequality fails by one; e = Qbits_(510000000) is infinite, and the step uses only e ≥ 3, which gives e^15 ≥ 3e^14 > 2e^14 + 1, and then 2·(2^(e^14))² < 2^(e^15) by Mathlib `pow_lt_pow_right₀`.
-- *The bid is scaled by the chorus.* bid = Ej_12·guess and guess ≈ costCart_H; a bid without the factor Ej_12 would approximate costCart_H, which differs from costCart_M by the factor Ej_12 (2.8(c)), and the saturation step, which compares costs at M, would fail.
+- *The bid is scaled by the chorus.* bid = Ej_12·guess and guess ≈ costCart_H; a bid without the factor Ej_12 would approximate costCart_H, which differs from costCart_M by the factor Ej_12 (2.8(c)): at a cart f, that bid and val costCart_M(c, f, ⊥) differ by (1 − 1/Ej_12)·val costCart_M(c, f, ⊥) up to an element ≺_(Ej_12) 1, so the saturation step, which compares costs at M, would fail wherever val costCart_M(c, f, ⊥) is not ≺_(Ej_12) 1. At a cart of cost 0 the two bids agree up to an element ≺_(Ej_12) 1.
 - *Bargain allows only small gains.* A cart with bid 5 whose one replacement has bid 5 + 1/Ej_13 satisfies the clause at that replacement, one with bid 5 + 2/Ej_13 does not; both differences are tiny against 1 at Ej_12, so either would pass saturation, and the bound 1/Ej_13 is chosen so that 2L < nδ holds with L = Ej_13 and n = Ej_14.
 - *The cash bound, computed.* With floor(c) = Slack_580000000 and target(c) = Slack_580000000, the mesh law allows cashBound(c) up to (1 + 10^(−4))·Slack_580000000 < 2·Slack_580000000.
 
@@ -616,7 +616,7 @@ Let z be a roost (so M is rooted, 3.10(a)), d a hit and r a rolling family of M 
 
 (b) scope is the scope (receipt, receipt ≤ EjS_17, h < receipt) of the parameters of the rebased plates (RestrictionToSynchronizedIntervals §5.15(a)); Tr is the trial of r at sp(d), that is the plates that r gives on sp(d).sheets (RestrictionSpacesOfStationsPartIII §2.13(a)); axis is the grid action of r on sp(d).sheets from the grid of lit.
 
-(c) If r is sound (RestrictionSpacesOfStationsPartIII §2.13(b)), the *trial ask* is the ask of RestrictionToSynchronizedIntervals §5.16(a) for (Tr, scope) with: the grid action axis; the pages and totality that r gives; W = rolls, which is moderate at receipt; top = U, for sp(d) = (L, U); boundedness from soundness; unit = amount(sp d) > 0; the clauses of (a); receipt < EjS_17; v(EjS_17) thin and receipt low (RestrictionToSynchronizedIntervalsPartIV §5.16(b); HyperfiniteLengthCategoriesPartV §1.1(c)); the compiler pairing(mid); and the menu index I_t with the menu cuts mc(i) of 4.16(d), den = L ≤ mc(i) ≤ U. Each mc(i) is a good cut of Tr for axis (RestrictionSpacesOfStationsPartIII §2.11(a)), and MeshSale(Tr, 𝔑) holds (RestrictionSpacesOfStationsPartIII §2.11(d)).
+(c) If r is sound (RestrictionSpacesOfStationsPartIII §2.13(b)), the *trial ask* is the ask of RestrictionToSynchronizedIntervals §5.16(a) for (Tr, scope) with: the grid action axis; the pages and totality that r gives; W = rolls, which is moderate at receipt; top = U, for sp(d) = (L, U); boundedness from soundness; unit = amount(sp d) > 0; the rate and compiler clauses of (a); receipt < EjS_17; v(EjS_17) thin and receipt low (RestrictionToSynchronizedIntervalsPartIV §5.16(b); HyperfiniteLengthCategoriesPartV §1.1(c)); the compiler pairing(mid); and the menu index I_t with the menu cuts mc(i) of 4.16(d), den = L ≤ mc(i) ≤ U. Each mc(i) is a good cut of Tr for axis (RestrictionSpacesOfStationsPartIII §2.11(a)), and MeshSale(Tr, 𝔑) holds (RestrictionSpacesOfStationsPartIII §2.11(d)).
 
 Route.
 - (a) T1 given cited. 0 ≤ log|L_M|ₕ ≤ Slack_640000000 ≤ Slack_600000000 (2.4(a); HyperfiniteLengthCategoriesPartII §5.14(d)). A = logHorizonCore and 1 ≺_(Slack_600000000) A (HyperfiniteLengthCategoriesPartII §5.14(c)–(d)). Watered M has val rate_M ≺_(Ej_12) 1 (RestrictionSpacesOfStationsPartIII §2.12(c)); Q_400000000 ≤ Q_(510000000) = Ej_0 ≤ Ej_12, so val rate_M ≺_h 1.
