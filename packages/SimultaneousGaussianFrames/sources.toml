@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousGaussianFrames"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Lemma 7.8 with (7.2) (p. 716); Lemma 7.32 with (7.17)-(7.19) (p. 739); Section 7.3 'Correlations of Gaussian frames' (p. 745): Definitions 7.35 and 7.36 with (7.26)-(7.28) (p. 746), Theorem 7.37 with (7.29) (p. 747); of the proof of Theorem 7.37 the paragraphs 'Refining at an optimum' (p. 747), 'Simultaneous refinement for finitely many flags' (p. 748), 'The Gaussian upper bound is attained' with (7.30), (7.31) (p. 749), 'Computation of the covariance' (p. 756) and 'Arbitrary parameters' (p. 757)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T12:01:59Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0. The same file (same sha256) and key as OAI26RHE in the packages of AbelianCategoriesWithLength and ArithmeticTensorProductFormula. Printed page numbers equal the page positions (running heads read on pp. 716, 739, 745-749, 756, 757). Compared only: the roadmap's statements are its own and rest on its routes, not on the manuscript."
+cited_for = ["1", "3", "4", "5", "6", "7", "8"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library of the OpenAI Math Release (Lean 4 with Mathlib), folder lean/"
+year = 2026
+venue = "Authors' repository openai/math, folder lean/; machine-written, not refereed"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C05/Frames: Defs.lean (Room, Arena, Arena.Move, Arena.Valid, Input, Output, Claim), Room.lean, Optimize.lean, RefineCharge.lean, Refine.lean, Plan.lean, Stats.lean, Calibration.lean, Axes.lean, Trace.lean, Resize.lean, Theorem.lean, Line.lean, LineCore.lean; C05/Gauss: Defs.lean, Quadratic.lean; C05/FrameBridge: Input.lean, Extraction.lean; C05/Law/Assemble.lean; C11/Cal/Planes/Sequence.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C05/Frames/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C05/Frames/Defs.lean"
+fetched_at = "2026-12-27T12:02:33Z"
+sha256 = "32b84dc46fe37c9d8d78b5e16c12f9e93668d7c45b428c7177def4b51d29c6e7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0 (lean/LICENSE). The url and sha256 are those of Frames/Defs.lean; the other files named in the locator were fetched from the same commit by the same service and read as text. Consulted for definitions and proof routes; nothing is built from it. Cited by folder, file and declaration name, never by line in the roadmap."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8"]
