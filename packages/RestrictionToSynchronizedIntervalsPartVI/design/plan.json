@@ -1,0 +1,897 @@
+{
+ "roadmap": "RestrictionToSynchronizedIntervalsPartVI",
+ "title": "Restriction to synchronized intervals, part VI: branch, vertical and local actions keep the slot bindings; saturation, spreads, joints, lenses and power costs",
+ "parent": "RestrictionToSynchronizedIntervals",
+ "summary": "Part VI of the family serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through RestrictionToSynchronizedIntervalsPartVII and PartVIII: stability of the double-bar slot binding of a synchronized cut under cheap branch actions, integral branch families and vertical matrices, and every local family integral at p; covariance of the slot bindings under every permitted flight; suffix saturation of free bars, spreads and an exactness criterion, the joint image, the lens binding and the power cost; sums of two units in semilocal rings.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Branch, vertical and local actions keep the slot bindings",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "relMap",
+     "statement": "(a) defect(f, x, y) = copair(−f∘x, y) has kernel (x × y)⁻¹(graph f) and image f(x(U)) ⊔ y(V) on U × V; dim U − dim(U ⊓ ker x) = dim x(U). (b) rel(s, x, y, A) = defect(br(s, A), ev(s, x), ev(s, y)) has kernel zone MM(s, x, y, A); rel₂(s, p, x, y, A) = defect(fly₂(s, p, atPrime(p, A)), ey₂(s, p, x), ey₂(s, p, y)). (c) For a width x, wide y and CheapB A, rel(s, x, y, A)(restrict(U, x) × restrict(U, y)) = restrict(U, μ_s). (d) For wide x, y, CheapB A with FliesB(s, p, canon, canon, A): red₂(p, zone(T ⊓ ker rel)) = zone(T₂ ⊓ ker rel₂) and fly₂(s, p, atPrime(p, A))(K₂(U)) ≤ K₂(U).",
+     "hypotheses": [
+      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z)).",
+      "(c) x a width, y wide, CheapB A",
+      "(d) x, y wide, CheapB A, FliesB(s, p, canon, canon, A)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Toll.lean (codim_ker, toll, toll_ker, toll_image, row, row_ker, row₂, Sync.row, row_sync, fly₂_branch)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §3.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9"
+     ],
+     "api": [
+      {
+       "name": "graph defect",
+       "role": "definition",
+       "statement": "defect(f, x, y)(u, v) = y(v) − f(x(u))"
+      },
+      {
+       "name": "relation maps",
+       "role": "definition",
+       "statement": "rel and rel₂ as in (b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero family",
+       "kind": "degenerate",
+       "statement": "A = 0: rel(s, x, y, 0)(u, v) = ev(s, y)v, kernel zone v(x) × zone ker ev(s, y) = MM(s, x, y, 0); fly₂(atPrime(p, 0)) = 0"
+      },
+      {
+       "name": "codimension extremes",
+       "kind": "degenerate",
+       "statement": "x = 0 and x injective"
+      },
+      {
+       "name": "wide y needed",
+       "kind": "non-example",
+       "statement": "x = y = 0 gives image ⊥ ≠ restrict(U, μ_s) when mass(U) > 0 and μ_s not tiny"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "shadow₂",
+     "statement": "shadow₂(s, p, x, y, A) = (ey₂(s, p, x) × ey₂(s, p, y))(hull of red₂(p, MM(s, x, y, A))). With ColdPage and SectionPage, live s, Pass(x, x′, 1), Pass(y, y′, P), CheapB A: (track(1) × track(P))(MM(s, x, y, A)) ≤ MM(s, x′, y′, vert(P)·A); with TrayPage and p in the menu, (u, v) ∈ shadow₂(s, p, x, y, A) gives (ver₂(s, p, 1)u, ver₂(s, p, P)v) ∈ shadow₂(s, p, x′, y′, vert(P)·A).",
+     "hypotheses": [
+      "plates z with ColdPage, SectionPage (and TrayPage for the second claim)",
+      "s live, Pass(x, x′, 1), Pass(y, y′, P), CheapB A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Shadow.lean (shadow, MM_push, shadow_push)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §3.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "wind₂",
+     "statement": "wind₂(s, p, e) = ver₂(s, p, powMat(p, e)). (a) OkLocal A gives Flies(s, p, canon, canon, vertical(p, powMat(p, sepBill(s, p)))·A). (b) fly₂(s, p, vertical(p, A)) = ver₂(s, p, A) for OK A; wind₂(0) = id, wind₂(e + e′) = wind₂(e)∘wind₂(e′). (c) bar² ≤ fare(p, e) gives wind₂(s, p, e + e) = 0. (d) Some G-moderate k has wind₂(s, p, k·n) = 0.",
+     "hypotheses": [
+      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z))."
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Wind.lean (wind₂, flies_cleared, air_vertical, air_power, wind₂_zero, wind₂_add, wind₂_deep, exists_stop)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9"
+     ],
+     "api": [
+      {
+       "name": "wind₂",
+       "role": "definition",
+       "statement": "wind₂(s, p, e) = ver₂(s, p, powMat(p, e)), a monoid map from (ℕˢ, +)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no vanishing at e = 0",
+       "kind": "non-example",
+       "statement": "bar² ≤ fare(p, 0) fails and wind₂(0 + 0) = id ≠ 0"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "two_units",
+     "statement": "(a) In a finite commutative ring in which 2 is a unit, every element is a sum of two units. (b) O_K/N·O_K is finite; a class lifts to b ∈ O_K with logHouse(b) ≤ log n_K + C₀ + log N (kit of cost C₀); congruence mod N·O_K is divisibility by N in O_K. (c) x = a + p^i·(p^j·b) with a, b ∈ O_K and logHouse(a) ≤ log n_K + C₀ + (i + j)·log p.",
+     "hypotheses": [
+      "(a) R finite commutative, IsUnit 2",
+      "(b)-(c) K a number field with a kit of cost C₀, N ≥ 1, p prime, i, j ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/SQ/Units.lean (two_units, Trunc, finite_trunc, trunc_lift, Agrees, agrees_quo); ER/Rebase/SplitKit.lean (trunc_entry)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §1.1",
+      "roadmap:RestrictionSpacesOfStations §1.4",
+      "mathlib:Finite.exists_ne_map_eq_of_infinite",
+      "mathlib:exists_max_ideal_of_mem_nonunits",
+      "mathlib:Ideal.finiteQuotientOfFreeOfNeBot",
+      "mathlib:isArtinian_of_finite",
+      "mathlib:Ideal.IsMaximal.coprime_of_ne",
+      "mathlib:Ideal.isCoprime_iff_sup_eq",
+      "mathlib:Ideal.quotientInfToPiQuotient_surj"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Z/45",
+       "kind": "computation",
+       "statement": "route's u and a − u units for all 45 residues"
+      },
+      {
+       "name": "Z/4",
+       "kind": "non-example",
+       "statement": "1 is not a sum of two units; Z/N works exactly for odd N < 80"
+      },
+      {
+       "name": "lift of 37 mod 10",
+       "kind": "computation",
+       "statement": "b = 7, logHouse 7 ≤ log 10"
+      }
+     ]
+    },
+    {
+     "id": "1.4(a′)",
+     "kind": "theorem",
+     "name": "exists_isUnit_add_isUnit_eq",
+     "statement": "In a commutative ring with finitely many maximal ideals, none of whose residue fields has exactly two elements, every element is a sum of two units; 1.4(a) is the case of a finite ring with 2 a unit.",
+     "hypotheses": [
+      "R commutative ring",
+      "Finite (MaximalSpectrum R)",
+      "no residue field R/m has exactly two elements"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/SQ/Units.lean two_units states the finite case 1.4(a); the general form and its route (Chinese remainder theorem) are this roadmap's"
+     },
+     "prerequisites": [
+      "mathlib:exists_max_ideal_of_mem_nonunits",
+      "mathlib:isArtinian_of_finite",
+      "mathlib:Ideal.IsMaximal.coprime_of_ne",
+      "mathlib:Ideal.isCoprime_iff_sup_eq",
+      "mathlib:Ideal.quotientInfToPiQuotient_surj"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "F4",
+       "kind": "computation",
+       "statement": "2 = 0 in F4, yet 0 = 1 + 1, 1 = ω + ω², ω = 1 + ω²"
+      },
+      {
+       "name": "F3[X]",
+       "kind": "non-example",
+       "statement": "X is not a sum of two units: finitely many maximal ideals needed"
+      },
+      {
+       "name": "F2",
+       "kind": "non-example",
+       "statement": "1 is not a sum of two units: residue field F2 excluded"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "peelCost",
+     "statement": "fieldCost = log dg + kitCost; peelCost(p, e) = (log |L|ₕ + fieldCost + (n + e)·log p)/n; liftPow(p, e, A) = vert(powMat(p, e))·A; Peels(p, e, A, A′). (a) OkB is kept by liftPow; OkB families peel, and have internal peeling sequences. (b) For rooted z, load(e) d-moderate, OkB A with htB A ≤ peelCost(p, e): CheapB A.",
+     "hypotheses": [
+      "station parameters z, internal prime p, e ∈ ℕˢ",
+      "(b) rooted z, p in the menu, load(e) d-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/SplitKit.lean (fieldCost, peelCost, liftPow, ok_liftPow, Peels, peel_step, peel_chain, cheap_peel)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "roadmap:RestrictionSpacesOfStations §1.1",
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1"
+     ],
+     "api": [
+      {
+       "name": "Peels",
+       "role": "definition",
+       "statement": "A′ = liftPow(p, e, F) with OkB F and A = C + liftPow(p, n, A′) with OkB C, htB C ≤ peelCost(p, e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero family",
+       "kind": "degenerate",
+       "statement": "Peels(p, e, 0, 0) since peelCost ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "branch₂",
+     "statement": "(a) V ≤ W ⊔ U gives D(V, U) ≤ D(W, U). (b) Winding down: G-moderate k, g(V) ≤ V, legal φ with φ(0) = id, φ(i + 1) = φ(i)∘g, φ(k) = 0, legal f with f(i) = t + g∘f(i + 1), t(U) ≤ V: f(0)(U) ≤ V. (c) branch₂(s, p, A) = fly₂(s, p, atPrime(p, A)) keeps K₂(U) for OkB A with FliesB(s, p, canon, canon, A); ver₂(s, p, A) keeps K₂(U) for OK A.",
+     "hypotheses": [
+      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z))."
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Global.lean (leak_pad, winddown, branch₂, Sync.branch₂, Sync.ver₂)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.5",
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "g(V) ≤ V needed",
+       "kind": "non-example",
+       "statement": "K² with g(e₁) = e₂, g(e₂) = 0: f(0)(U) = K·e₂ ⊄ V"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "count₂",
+     "statement": "mask(f) and vertical(p, natMat(i)) fly; count₂(s, p, i) = fly₂(s, p, vertical(p, natMat(i))). (a) count₂(1) = id, additive, and for G-moderate i keeps every subobject. (b) For G-moderate i > 0 injective; differences at distinct G-moderate arguments injective.",
+     "hypotheses": [
+      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z))."
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Count.lean (flies_mask, count₂, flies_nat, count₂_one, count₂_add, count₂_stable, count₂_inj, count₂_sub_inj)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "moderation needed",
+       "kind": "non-example",
+       "statement": "count₂(p^(k·n)) = wind₂(k·n) = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.8",
+     "kind": "theorem",
+     "name": "treeBound",
+     "statement": "(a) Interpolation trees on Card(λ, κ) for an abelian group with a predicate closed under x − y and x + k·y, |W| ≤ 2^λ. (b) Their internal form for local families at p with OKs roots; |Leaf(λ, κ)|ₕ ≤ (λ + 1)κ^λ. (c) Tree bound: testable I, small J, 0 < ω, ω + 1 < res|J|ₕ, steps (res|J|ₕ − 1)f(i) ≤ Σ_t f(c(t)) or f(i) ≤ 0 give f ≤ 0. (d) treeDepth = SlackN_4, fanOut = SlackN_3, Nodes, Fork: testability, room, moderation and the tree bound on Nodes.",
+     "hypotheses": [
+      "(b), (d) station parameters, internal prime p; rooted z for the second part of (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Arbor.lean (Card, table, grow, Leaf, level, size_leaf, OKs, OKs.okLocal, Params.grow); ER/Rebase/TreeZero.lean (tree_zero, depth, degree, Nodes, Fork, degree_pos, room, modest, small, level_bounds, Arbor.zero)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "mathlib:NumberField.Embeddings.card"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two-point tree",
+       "kind": "computation",
+       "statement": "children of the root are the constants x₁, x₂"
+      },
+      {
+       "name": "node count",
+       "kind": "computation",
+       "statement": "Card(2, 3) has 13 ≤ 27 nodes"
+      },
+      {
+       "name": "lower bound on |J|",
+       "kind": "non-example",
+       "statement": "J = [1] allows f(i₀) = 1 > 0"
+      }
+     ]
+    },
+    {
+     "id": "1.9",
+     "kind": "theorem",
+     "name": "cleared",
+     "statement": "cleared(s, p, a) = fly₂(s, p, vertical(p, powMat(p, sepBill(s, p)))·a). (a) cleared(a + c·a′) = cleared(a) + fly₂(c)∘cleared(a′). (b) cleared(atPrime(p, a)) keeps K₂(U) for OkB a; cleared(g) keeps K₂(U) for OKs g. (c) x = y + p^e·z with y ∈ O_K, |v(z)| ≤ 1; a = a₀ + vertical(p, powMat(p, e))·a₁ with OKs a₀, OkLocal a₁. (d) cleared(g) keeps K₂(U) for every OkLocal g.",
+     "hypotheses": [
+      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z))."
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Worlds.lean (cleared, cleared_line, Sync.cleared_branch, Sync.cleared_worlds); ER/Rebase/Approx.lean (approximate_digit, Params.approximate, Sync.cleared)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.6",
+      "target:1.7",
+      "target:1.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.6",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "3-adic approximation",
+       "kind": "computation",
+       "statement": "1/2 = 2 + 3·(−1/2); real rounding fails"
+      }
+     ]
+    },
+    {
+     "id": "1.10",
+     "kind": "theorem",
+     "name": "flightCalculus",
+     "statement": "Laws of changeY, fly, brY, verY and powY on hot slots: identities, compositions, additivity, oddness, commuting with radY and resY; verY at twists bijective; Sub(twist(m, e), m); range powY(m, e) = range changeY(twist(m, e), m); dim range powY(s, p, m, e) = unit·(B·res μ_s − res(fare(p, e)·ν_s)) for d-moderate load(e).",
+     "hypotheses": [
+      "plates with HotPage, FlightPage where said",
+      "s live, p in the menu, valid modes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Rectangle/Fly.lean (changeY_self … dim_powY)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity power",
+       "kind": "degenerate",
+       "statement": "e = 0 agrees with HotPage (1)"
+      },
+      {
+       "name": "sign",
+       "kind": "non-example",
+       "statement": "+ in place of − exceeds dim Y"
+      }
+     ]
+    },
+    {
+     "id": "1.11",
+     "kind": "theorem",
+     "name": "localCovariance",
+     "statement": "liftBill(s, p, m, m′) = sepBill(s, p) + gapBill(s, p, m′, m) is a Seat; Sky(s, p, a). (a) closure properties of the sky. (b) flights of sky families carry K_m(U) into K_m′(U). (c) verY(s, p, m, twist(m, e), powMat(p, e))(K_m(U)) = K_twist(m,e)(U). (d) Local covariance: Flies(s, p, m, m′, a) gives fly(s, p, m, m′, a)(K_m(U)) ≤ K_m′(U).",
+     "hypotheses": [
+      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z)).",
+      "valid m, m′"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Sky.lean (liftBill, seat_liftBill, Sky, sky_cleared, sky_pow, sky_res, climb, Sync.fly_sky, Sync.twist_pow, Sync.fly)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.6",
+      "target:1.9",
+      "target:1.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.20",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9"
+     ],
+     "api": [
+      {
+       "name": "Sky",
+       "role": "definition",
+       "statement": "Flies(s, p, canon, canon, a) and fly₂(s, p, a) keeps K₂(U) for every synchronized U"
+      }
+     ],
+     "tests": [
+      {
+       "name": "twist by zero",
+       "kind": "degenerate",
+       "statement": "(c) at e = 0 agrees with verY(m, m, 1) = id"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Saturation, spreads, joints, lenses and power costs",
+   "targets": [
+    {
+     "id": "2.12",
+     "kind": "theorem",
+     "name": "suffixSaturation",
+     "statement": "(a) D(ker f, Im_t X) = D(Ker_t Y, range f) + depth_X(t) − depth_Y(t); for X, Y free of length β, mass k, Im_c(Y) ≤ range f gives ker f ≤ Im_(β−c)(X). (b) For U, V free of length β, mass m, f(U) ≤ V: f⁻¹V ≤ U ⊔ Im_(β−c)X; tiling D(V, f(Q)) = D(V, range f) + D(U, Q) for Im_(β−c)X ≤ Q; for c < β saturation f(U) = V ⊓ range f, f⁻¹V = ker f ⊔ U.",
+     "hypotheses": [
+      "length category with a rolling action",
+      "free bars as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/BarSaturation.lean (suffix_index, ker_suffix, proj_rollIm, preimage_suffix, saturation, saturated_preimage, tiling)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStations §2.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "classical model",
+       "kind": "compatibility",
+       "statement": "finite abelian 2-groups with ρ_t = 2^t: all claims computed"
+      },
+      {
+       "name": "c < β needed",
+       "kind": "non-example",
+       "statement": "(Z/4)², f = second projection, U, V the factors"
+      }
+     ]
+    },
+    {
+     "id": "2.13",
+     "kind": "theorem",
+     "name": "spread",
+     "statement": "(a) U ≤ V, V ⊓ Q ≤ R: D(V, R) − D(U, R) ≤ D(V, Q) − D(U, Q); rolled form δ(v − u) ≤ D(V, Q) − D(U, Q). (b) The zero cut is synchronized with mass 0; amount ≥ 0; spr_b(E) = D(K_m(U₁), E) − D(K_m(U₀), E). (c) Superadditivity over a split cell. (d) Exactness criterion: D(⊤, E) = unit·k and amount(b)·k ≤ spr_b(E) for all spans give D(K_m(U), E) = mass(U)·k.",
+     "hypotheses": [
+      "(c), (d) rooted z, Sync(z, U)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Spread.lean (spread_anti, spread_roll, restrict_bot, mass_bottom, empty_sync, Span.spread, amount_nonneg, split_spread, Sync.exact_if_spread)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.10"
+     ],
+     "api": [
+      {
+       "name": "spr_b",
+       "role": "definition",
+       "statement": "spread across a span"
+      }
+     ],
+     "tests": [
+      {
+       "name": "V ⊓ Q ≤ R needed",
+       "kind": "non-example",
+       "statement": "line, U = ⊥, V = Q = X, R = ⊥"
+      },
+      {
+       "name": "largest cut",
+       "kind": "compatibility",
+       "statement": "K_m(V) = ⊤ and the criterion is its hypothesis"
+      }
+     ]
+    },
+    {
+     "id": "2.14",
+     "kind": "theorem",
+     "name": "joint",
+     "statement": "(a) Projected free bars; saturation inside a free bar. (b) Pairing gives equal ratios, ℓ_s = ℓ_t, and Im_(B/2) of the product in ker copair(lo, −hi). (c) Arc images of bind are free of mass mass(U)·res(x·share). (d) Joint image: ⟨ey(s, p, x), ey(t, p, x)⟩(arc(p, x, s.a)(s.b)(bind(U, p, x))) = (K_s(U) × K_t(U)) ⊓ ker copair(lo, −hi) at x = (s.t + t.t)·log p.",
+     "hypotheses": [
+      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z)).",
+      "Pairing(s, t, p, k)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Joint.lean (free_projected, sub_saturation, Pairing.ratioBands, Pairing.bands, half_joint, Sync.arc_free, Sync.joint)"
+     },
+     "prerequisites": [
+      "target:2.12",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStations §2.10",
+      "roadmap:RestrictionSpacesOfStations §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.15",
+      "roadmap:RestrictionToSynchronizedIntervals §4.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.6",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.8",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pairing at 2",
+       "kind": "computation",
+       "statement": "bands (1, 2), (2, 4)"
+      },
+      {
+       "name": "P(U) ≤ U needed",
+       "kind": "non-example",
+       "statement": "(Z/4)², U = ⟨(1, 2)⟩, P second projection"
+      }
+     ]
+    },
+    {
+     "id": "2.15",
+     "kind": "theorem",
+     "name": "glaze",
+     "statement": "angle_b(s, t, p) = spr_b(ker lo(s, t, p)); glaze(U, s, t, p) = lo(s, t, p)(K_s(U)). (a) Restriction of lens kernels, leak identity, freeness of lens strata. (b) Stratum gap. (c) Slopes on an interval. (d) Lower bounds of the angle. (e) hi(K_t(U)) = glaze and dim glaze = mass(U)·res(s.t·ν_t·log p).",
+     "hypotheses": [
+      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z)).",
+      "Pairing(s, t, p, k)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Layer.lean, Slope.lean, Glaze.lean"
+     },
+     "prerequisites": [
+      "target:2.13",
+      "target:2.14",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStations §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.10"
+     ],
+     "api": [
+      {
+       "name": "glaze",
+       "role": "definition",
+       "statement": "the lens binding, monotone in U"
+      }
+     ],
+     "tests": [
+      {
+       "name": "linear slack fails",
+       "kind": "non-example",
+       "statement": "f = (γ − C)x"
+      },
+      {
+       "name": "largest cut",
+       "kind": "compatibility",
+       "statement": "dim Lens = unit·res(s.t·ν_t·log p), LensPage (3)"
+      }
+     ]
+    },
+    {
+     "id": "2.16",
+     "kind": "theorem",
+     "name": "powCost",
+     "statement": "(a) Tilt: D(V, range g) = D(U, range f) under the half-bar conditions. (b) Half-bar inclusions for powY and changeY, restriction of ranges. (c) Ratio bound amount(b)·res(fare(p, e)·ν_s) ≤ spr_b(range powY). (d) Power cost: D(K_m(U), range powY(s, p, m, e)) = mass(U)·res(fare(p, e)·ν_s).",
+     "hypotheses": [
+      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z)).",
+      "valid modes, Seat e"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/Ratio.lean (tilt, pow_half, res_pow, change_half, Span.ratio_bound, Sync.pow_cost)"
+     },
+     "prerequisites": [
+      "target:1.10",
+      "target:1.11",
+      "target:2.12",
+      "target:2.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tilt needs Im_(β/2) ≤ range h",
+       "kind": "non-example",
+       "statement": "h = 0 in (Z/4)²"
+      },
+      {
+       "name": "e = 0 and largest cut",
+       "kind": "degenerate",
+       "statement": "both sides 0; reduces to 1.10(d)"
+      }
+     ]
+    },
+    {
+     "id": "2.17",
+     "kind": "theorem",
+     "name": "cropGap",
+     "statement": "(a) D(drip(π, U), range g) − D(drip(π, L), range g) ≤ D(U, L ⊔ range f) under Mounts(f, g, π, π), S = Im_δ(X). (b) Wind gap: res(fare(p, e)·ν_s)·amount(b) ≤ D(K₂(U₁), K₂(U₀) ⊔ range wind₂(s, p, e)).",
+     "hypotheses": [
+      "rolling action, free bars",
+      "(b) rooted z, span b, Seat e"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Rebase/CropGap.lean (crop_gap, Span.wind_gap)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.16",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.20",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "classical model",
+       "kind": "compatibility",
+       "statement": "(Z/8)², 9000 cases"
+      },
+      {
+       "name": "e = 0",
+       "kind": "degenerate",
+       "statement": "both sides 0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5"
+   ],
+   "what": "transfer"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§4.12",
+    "§4.13",
+    "§5.14"
+   ],
+   "what": "scales, residue fields, small and testable types, maxima, residue sums, monotone legal families, slack numbers"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§2.22",
+    "§3.9",
+    "§3.12",
+    "§3.13",
+    "§3.14"
+   ],
+   "what": "zones, leakage, objects, maps, rank–nullity, subobjects as objects"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§3.11",
+    "§5.17",
+    "§5.18"
+   ],
+   "what": "sizes, kits, station fields and parameters, rolls, free bars, projectors, reductions"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§1.6",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§3.15",
+    "§3.16",
+    "§5.19",
+    "§5.20"
+   ],
+   "what": "plates, pages by clause, air page, drips and mounts"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.6",
+    "§2.10",
+    "§2.12"
+   ],
+   "what": "integrality at a prime, section maps, branch actions, flight predicate calculus, Sync, Rooted, spans"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.6"
+   ],
+   "what": "integral weak approximation, §3.6(c) second sentence"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "sections": [
+    "§4.11"
+   ],
+   "what": "free bars on products"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "pencils of maps in leakage form, 1.2(d)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIV",
+   "sections": [
+    "§3.7"
+   ],
+   "what": "membership in MM"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartV",
+   "sections": [
+    "§1.4",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.10"
+   ],
+   "what": "crop form of drips, shares, bindings, heat, slot bindings, radial families"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVII",
+   "what": "1.1, 1.1(c), 1.1(d), 1.2, 1.6, 1.10, 1.10(d), 1.11, 1.11(d), 2.12(b), 2.13, 2.13(b), 2.14, 2.14(c), 2.15, 2.15(e), 2.16, 2.16(b), 2.16(d), 2.17(b)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "through RestrictionToSynchronizedIntervalsPartVII"
+  }
+ ],
+ "gaps": []
+}
