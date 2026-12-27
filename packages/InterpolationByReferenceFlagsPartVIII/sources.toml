@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "InterpolationByReferenceFlagsPartVIII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 7.12 with display (7.4) (p. 432); Definition 7.14 (p. 433) and the replacement of the tests by the ideal targets on ordinary crossings at the top of p. 435; Section 7.4.3 (pp. 439-441); Section 7.4.4 (pp. 441-442); Section 7.4.5 with Definitions 7.20 and 7.21 (pp. 442-443); Definitions 7.22 (p. 444) and 7.23 (p. 445); Section 7.4.6 (pp. 445-447); Section 7.4.7 (pp. 447-448); Section 7.4.8 with the final identity and the passage to (7.4) (pp. 448-450)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T16:45:23Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 432, 435, 440, 448 and 450). Cited by printed number and page, for comparisons only (the Relations of 1.1-5.10); the text-line numbers of the filed issue are the filer's and are not used."
+cited_for = ["1.1", "1.2", "2.3", "2.4", "2.5", "3.6", "3.7", "3.8", "4.9", "5.10"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/SQ/Endgame/{Anchor, Echo, Winter, Cashout, Settlement, Tighten, Tests, Solo, Ship, Close}.lean; lean/OAI/NumberTheory/EllipticRank/Down/{Finish, Test}.lean (named for the use of 5.10(b) only); each item names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Endgame/Anchor.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Endgame/Anchor.lean"
+fetched_at = "2026-12-27T16:46:04Z"
+sha256 = "bdbb7171d2947ad0382c55f540a666696650f8919b509908eef6d1781b0ed1f1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by SQ/Endgame/Anchor.lean; the nine other Endgame files and EllipticRank/Down/Finish.lean and Down/Test.lean were read at the same commit through the sources service. Read as text, nothing built; none of the twelve files contains sorry, an axiom or native_decide. None of the ten Endgame files names the estimate P(1/2); Down/Finish and Down/Test take it as an argument of the assembly (PNT.Effective). Cited by folder, file and declaration name, never by line."
+cited_for = ["0.11", "1.1", "1.2", "2.3", "2.4", "2.5", "3.6", "3.7", "3.8", "4.9", "5.10"]
