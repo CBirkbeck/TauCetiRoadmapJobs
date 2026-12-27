@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RenyiDivergenceAndPrivacy~4",
+  "head": "151dbbcdcd09eb6bb97bc3ef44572a047edae2e3",
+  "pr": 9623,
+  "folder": "RenyiDivergenceAndPrivacy",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 111 changed lines since 6e43f96; checked all changed statements and affected context, all 13 sampled sections, source locators in van Erven–Harremoes v2 and Mironov v3, prior-review repairs, ownership, supplier contracts, fingerprints and PR text. All automatic checks passed, including targeted build and supplier-gap check; independent dependency/section checks passed; original Lean elaborated with only 15 sorry warnings, 18 signatures compared, one-tactic and measurable-hull probes run, finite-space computations found no violations. Unchanged Statlib code/licence comparison was not verifiable because the source service refused URL classification.",
+  "text": "bd30abace316cecf",
+  "supplier_gaps": "add"
+ }
+}
