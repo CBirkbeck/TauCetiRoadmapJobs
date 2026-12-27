@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FrobeniusShearsOnGridsPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 4.120 and Theorem 4.121 (p. 286); Section 4.12.1, the proof of Theorem 4.121 (pp. 287-298)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T17:17:28Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder of the December 19, 2026 edition, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages read from the running heads. Cited by number and page, not by lines of build/main.tex. Same key and file (same sha256) as in the other packages of this family."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Crystal: Duet.lean (1.1), Wire.lean (1.2), Spin.lean (1.3), Round.lean (2.4), Quilt.lean (2.5), Swap.lean (3.6), Lift.lean (3.7), Hue.lean (3.8); cited by file and declaration name"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Crystal/Lift.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Crystal/Lift.lean"
+fetched_at = "2026-12-27T17:17:38Z"
+sha256 = "f447b838a481485a8e5b34411e568f6bde63b4905a059fe625b9e5191eb805dc"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); the eight Crystal files carry no copyright line. Keyed by RankCircuits/Crystal/Lift.lean; the other seven Crystal files and the imported Igneous/Packet.lean, Igneous/Rack.lean and Marker/Packet.lean were read at the same commit through the sources service. Filed line numbers are file lines. Consulted as text, not built; none of the eight files contains sorry, admit, axiom or native_decide."
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "3.6", "3.7", "3.8"]
