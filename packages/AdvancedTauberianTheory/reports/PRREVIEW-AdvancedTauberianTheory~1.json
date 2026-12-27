@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdvancedTauberianTheory~1",
+  "head": "ec246393d32f13e3e9a937b8c6ea4b71ced3f61e",
+  "pr": 9553,
+  "folder": "AdvancedTauberianTheory",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1-4.3: all rest on Bingham-Goldie-Teugels, which could not be read legally (0 of 7 locators verified, listed under Not verifiable); each target recomputed by hand (adversarial table, 22 rows). Suggested.lean elaborates with 16 sorry warnings only; one-tactic probe closes none. Dependency check and section check: 0 problems. 5 supplier citations resolved on main; 12 library declarations confirmed at the pins. The automatic text checks flagged TeX delimiters (format note N01). Filed text: none.",
+  "text": "10c8d08d332b4927",
+  "supplier_gaps": "add"
+ }
+}
