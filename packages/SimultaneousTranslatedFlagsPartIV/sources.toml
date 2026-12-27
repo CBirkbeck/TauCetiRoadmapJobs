@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousTranslatedFlagsPartIV"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 3.3.1 (p. 31); formula (3.5) (p. 36); Definition 4.1, Section 4.1.1 and formula (4.1) (p. 118); Definitions 4.2-4.3 (p. 119); Theorem 4.16 (p. 125); Section 4.4.1 (p. 128); Theorem 4.63 (p. 198); Section 5.2.1 (p. 316); Definitions 7.27-7.28 (p. 451)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T16:13:51Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 31, 118, 125, 316 and 451 checked). The printed numbers the filing cites agree with this file. Same key and file as in the manifests of Parts I and II. Comparison only (the section Relation to the manuscript), never a route input."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits, by path and declaration name: Freeze/Torch, Freeze/Safe, Freeze/Cooled, Freeze/Wind, Freeze/Plain, Freeze/Swell (restated); Pas/Cockpit/Pilot, Place/Complete, Freeze/Console, EC/Height (located only)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Freeze/Wind.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Freeze/Wind.lean"
+fetched_at = "2026-12-27T16:13:52Z"
+sha256 = "89525dff70eba7cc166310d2fed87fb06b2a29a3251b0cceda648a31df72e4c8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Freeze/Wind.lean. The other five restated files (Freeze/Torch, Freeze/Safe, Freeze/Cooled, Freeze/Plain, Freeze/Swell) and the located files Pas/Cockpit/Pilot, Place/Complete, Freeze/Console and EC/Height were read at the same commit through the same service. None of the six restated files contains sorry, admit, an axiom or native_decide, and every filed line locator points at the declaration it names. Private there: Safe htB_le, Plain keys_add and pass, Wind local_mul and local_one. Consulted as text, nothing built; cited by path and declaration name, never by line. Same key as in the manifests of Parts I and II."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "3.8", "3.9"]
+
+[[source]]
+id = "S09"
+authors = "Joseph H. Silverman"
+title = "The Arithmetic of Elliptic Curves"
+year = 2009
+venue = "Graduate Texts in Mathematics"
+doi = "10.1007/978-0-387-09494-6"
+locator_scheme = "chapter"
+locator = "Chapter VIII, Section 9"
+url = "https://doi.org/10.1007/978-0-387-09494-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Relation to the manuscript"]
