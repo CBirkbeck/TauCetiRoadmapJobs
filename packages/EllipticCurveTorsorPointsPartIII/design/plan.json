@@ -116,14 +116,14 @@
      "id": "2.2",
      "kind": "theorem",
      "name": "EllipticCurveTorsorPointsPartIII.exists_section_of_sum_eq_zero",
-     "statement": "(a) f ∈ Sects(m, d), f ≠ 0: for each world w there are R_1..R_(m²d) and c_w > 0 with f(P) = 0 iff P = R_i and fee_w f(P) = c_w·∏δ_w(P − R_i); finitely many zeros. (b) split section with zeros R (injective family of m²d points): f ≠ 0 vanishing at every R_i; then (a) with these R_i, cf split, zeros determined up to reindexing, uniqueness given a value at P, every g vanishing at the R_i is a multiple. (c) For every family R_1..R_(m²d) with Σ R_i = 0 some f ≠ 0 vanishes exactly at the R_i; split if R injective; normalised f(P) = 1 at P not a zero.",
+     "statement": "(a) f ∈ Sects(m, d), f ≠ 0: for each world w there are R_1..R_(m²d) and c_w > 0 with f(P) = 0 iff P = R_i and fee_w f(P) = c_w·∏δ_w(P − R_i); finitely many zeros. (b) split section with zeros R (injective family of m²d points): f ≠ 0 vanishing at every R_i; then (a) with these R_i, cf split with zeros R for c ≠ 0, zeros determined up to reindexing, uniqueness given a value at P, every g vanishing at the R_i is a multiple. (c) For every family R_1..R_(m²d) with Σ R_i = 0 some f ≠ 0 vanishes exactly at the R_i; split if R injective; normalised f(P) = 1 at P not a zero.",
      "hypotheses": [
       "f ∈ Sects(m, d)",
       "Σ R_i = 0 in (c)"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "ShaFiniteness/Section/Split.lean (zero_of_factor, Sects.factor, Sects.factor_one, Sects.finite_zeros, SplitS, SplitS.unique, SplitS.proportional, exists_of_sum, exists_split, exists_normalized)"
+      "where": "ShaFiniteness/Section/Split.lean (zero_of_factor, Sects.factor, Sects.factor_one, Sects.finite_zeros, SplitS, SplitS.factor, SplitS.eq_zero, SplitS.smul, SplitS.unique, SplitS.proportional, exists_of_sum, exists_split, exists_normalized)"
      },
      "prerequisites": [
       "target:2.1",
