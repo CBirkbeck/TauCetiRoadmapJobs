@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExtractionOfGaussianFlagsPartIII~2",
+  "head": "0371f12a19bd9b97e75119b05bcd51f472b9738b",
+  "pr": 9380,
+  "folder": "ExtractionOfGaussianFlagsPartIII",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (no change in the folder). Sample: the fifteen seeded sections (1.1-1.5, 1.7, 1.8, 2.9, 2.10, 2.12-2.17) compared with the declarations of 28 OAI26lib files at the cited commit and 7 OAI26TSF locators by printed page; every constant, Check and route recomputed (adversarial table, 21 rows, including the CATZeroSpaces 1.4 addition); supplier citations resolved on main, at the open heads and against the board designs of the HyperfiniteLengthCategories family; filed text compared, 17 sections, no departure. Automatic checks: none failed; dependency check 0 problems, section check 0 findings, Suggested.lean and CATZeroSpaces/Suggested.lean elaborate with sorry as the only warning; one-tactic probes fail on the one Lean theorem. Scope line in its second form for the four every-object clauses, as in the previous review; a maintainer has decided the pull request is in scope.",
+  "text": "2164540fe5ada80c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0371f12a19bd9b97e75119b05bcd51f472b9738b",
+   "head": "0371f12a19bd9b97e75119b05bcd51f472b9738b",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: when #8409 (ArithmeticTensorProductFormulaPartV) has merged, this branch's `### 1.4 The averaged quadrilateral inequality for commuting permutations` in `TauCetiRoadmap/CATZeroSpaces/README.md` b",
+    "where": "CATZeroSpaces §1.4 addition, renumbered 1.5 at the rebase after #8409 merges",
+    "raised": "PRREVIEW-ExtractionOfGaussianFlagsPartIII~2"
+   }
+  ]
+ }
+}
