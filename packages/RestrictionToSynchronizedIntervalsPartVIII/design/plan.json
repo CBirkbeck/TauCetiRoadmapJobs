@@ -181,7 +181,7 @@
       {
        "name": "inverse needs f∘f′ = id",
        "kind": "non-example",
-       "statement": "P = Q, f = g = id, f′ = 0, g′ = id: g′∘g = id but Runs(P, P, 0, id) fails since run(0) = 0."
+       "statement": "P = Q, f = g = id, f′ = 0, g′ = id, on a target x ≠ 0 (the identity relay on the line over ℚ, say): g′∘g = id but Runs(P, P, 0, id) fails since run(0) = 0 ≠ id (at 1 the sides are 0 and 1). On the zero object 0 = id and Runs(P, P, 0, id) holds."
       },
       {
        "name": "product relay commutes with fst",
@@ -312,7 +312,7 @@
      "id": "2.5",
      "kind": "construction",
      "name": "Roost.chorusRelay",
-     "statement": "For a roost and widths x, y of M: (a) drop(traceMask(high, κ)) = traceMask(mid, κ), drop(pegs(high, κ)) = pegs(mid, κ), drop(peg(high, κ)) = peg(mid, κ); (b) solo(x) : H.V(x) → S.V(x) the shuttle of the plain cable, choir(x) : H.V(x)^Chorus → M.V(x) its power, ρ(x) = lift(choir(x)) the chorus relay (amplification Chorus), ρ₁ = ρ(1), ρ_P = ρ(ports); (c) listen_i(x) : M.V(x) → S.V(x) induced by ear_i, and run_(choir, solo)(eval_i) = listen_i(x); (d) if run_(solo x, solo y)(f) = g and listen_i(y)∘h = g∘listen_i(x) for all i, then Runs(ρ(x), ρ(y), f, h), in particular under the graph conditions with pegs(high, κ), pegs(mid, κ) and the ears; (e) Runs for ev(s, x) (plus s), br(s, A) (s live, CheapB A), the maps induced by strut and bank, vx under Pass (Pass_H gives Pass_M), and ad(e) from ρ₁ to ρ_P for every paddle e.",
+     "statement": "For a roost and widths x, y of M: (a) drop(traceMask(high, κ)) = traceMask(mid, κ), drop(pegs(high, κ)) = pegs(mid, κ), drop(peg(high, κ)) = peg(mid, κ); (b) solo(x) : H.V(x) → S.V(x) the shuttle of the plain cable, choir(x) : H.V(x)^Chorus → M.V(x) its power, ρ(x) = lift(choir(x)) the chorus relay (amplification Chorus), ρ₁ = ρ(1), ρ_P = ρ(ports); (c) listen_i(x) : M.V(x) → S.V(x) induced by ear_i, and run_(choir, solo)(eval_i) = listen_i(x); (d) if run_(solo x, solo y)(f) = g and listen_i(y)∘h = g∘listen_i(x) for all i, then Runs(ρ(x), ρ(y), f, h), in particular under the graph conditions with pegs(high, κ), pegs(mid, κ) and the ears; (e) Runs for ev(s, x) (plus s; μ_s is a width of M, lit being a marquee), br(s, A) (s live, CheapB A), the maps induced by strut and bank, vx under Pass (Pass_H gives Pass_M), and ad(e) from ρ₁ to ρ_P for every paddle e.",
      "hypotheses": [
       "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
       "x, y widths of M"
@@ -339,7 +339,8 @@
       "roadmap:RestrictionToSynchronizedIntervalsPartIII §4.15",
       "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
       "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
-      "roadmap:InterpolationAtRetainedPlacesPartII §1.1"
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §1.1"
      ],
      "api": [
       {
@@ -817,7 +818,7 @@
      "id": "3.14",
      "kind": "construction",
      "name": "Plates.Jam",
-     "statement": "(a) A jam of plain plates z for a grid action g: legal endomorphisms op(x) of V(x) with graphs of height 0, linked by the induced maps of struts, by ev(s, x) (s live or plus) and by br(s, A) (s live, CheapB A); first = op(1); ev links for live s; vx(x, y, A) links op(x) to op(y) under the section page and Pass. (b) For a playhouse, rec(v, r), the recital action on home(v, r), beat(v, r, κ) = atKey(rec)(κ): beat(v, big, κ) is the block map of act(κ); its graph has height 0; Ready(tol, a) gives dim ker beat(v, r, a) ≤ res(tol)·dim home(v, r); byMap(bank) links beat(κ) to itself; eval_i links beat(v, big, κ) to act(κ). (c) sub(α, U), the pullback along the inclusion of a stable U: inclusion links, kernel bound, legality, weight 0, links of restrictions. (d) for Sharp u, subobjects with zones pegs(v, u), peg(v, u) are kept by act(κ) × act(κ), act(κ). (e) for Signed(b, sv): pit(v, x) is stable under rec(v, solo); session(v, x) the restricted action; the kernel bound at signed cell tables; jam(v, κ) is a jam of plates_b(v, solo) for grid(v, solo).",
+     "statement": "(a) A jam of plain plates z for a grid action g: legal endomorphisms op(x) of V(x) with graphs of height 0, linked by the induced maps of struts, by ev(s, x) (s live or plus, with x and μ_s widths) and by br(s, A) (s live, CheapB A); first = op(1); μ_s is a width for live s, so ev links op(x) to op(μ_s) for live s and every width x; vx(x, y, A) links op(x) to op(y) under the section page and Pass. (b) For a playhouse, rec(v, r), the recital action on home(v, r), beat(v, r, κ) = atKey(rec)(κ): beat(v, big, κ) is the block map of act(κ); its graph has height 0; Ready(tol, a) gives dim ker beat(v, r, a) ≤ res(tol)·dim home(v, r); byMap(bank) links beat(κ) to itself; eval_i links beat(v, big, κ) to act(κ). (c) sub(α, U), the pullback along the inclusion of a stable U: inclusion links, kernel bound, legality, weight 0, links of restrictions. (d) for Sharp u, subobjects with zones pegs(v, u), peg(v, u) are kept by act(κ) × act(κ), act(κ). (e) for Signed(b, sv): pit(v, x) is stable under rec(v, solo); session(v, x) the restricted action; the kernel bound at signed cell tables; jam(v, κ) is a jam of plates_b(v, solo) for grid(v, solo).",
      "hypotheses": [
       "z plain plates with a grid action (a); a playhouse with a view and a rack (b), (d); an action of a stock with stable subobjects (c); a showpiece with Signed (e)"
      ],
@@ -838,7 +839,9 @@
       "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
-      "roadmap:RestrictionSpacesOfStations §5.19"
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStations §1.6"
      ],
      "api": [
       {
@@ -867,6 +870,11 @@
        "name": "kernel bound scales",
        "kind": "compatibility",
        "statement": "At big the bound is Ej_12 times that at solo, the block map having Ej_12 copies of the kernel."
+      },
+      {
+       "name": "evaluation needs the width of μ_s",
+       "kind": "non-example",
+       "statement": "Not roomy (d = basic): the slot with band (1, 2) and thickness loft is plus, μ_s = loft·log 2 is not moderate at basic, so x = 1 is a width but μ_s is not and op(μ_s) is undefined; for live s, μ_s is a width (band (1, 2), thickness 1: μ_s = log 2)."
       }
      ]
     },
@@ -900,7 +908,8 @@
       "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
       "roadmap:RestrictionSpacesOfStations §1.7",
       "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
-      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §1.1"
      ],
      "api": [],
      "tests": [
