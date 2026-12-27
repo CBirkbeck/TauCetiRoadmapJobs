@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EValues~3",
+  "head": "c5db24f8644ad8ab3a9772f4353ce1b84e3f3422",
+  "pr": 9237,
+  "folder": "EValues",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 134 changed lines since da7b5c8. Checked: the 13 previous remarks one by one (R01 and C01-C09, N03 repaired; N01, N02 carried as format notes); the new route of 5.1 target 2 by computation (Q = 2 delta, c = 0, the null set where the integrands differ); the completed route of 3.2 part 1 (lower bound, integrability of U'(X)X, Fatou); the paragraph comparing the numeraire with Definition 2.1 of Larsson-Ramdas-Ruf; 14 added locators against arXiv v4 of Larsson-Ramdas-Ruf and Vovk-Wang; README names against Suggested.lean. Suggested.lean elaborates with 22 sorry warnings only. Dependency check 0 problems, section check 0 findings, no supplier gap, no fingerprint change, nothing changed outside the folder. Two automatic checks set aside as false positives (sorry in proof fields of two definitions; a Statlib declaration name in the sample attribution). Statlib and Delbaen-Schachermayer not read. Scope line carried from the previous review.",
+  "text": "a17c8b63f9822b63",
+  "supplier_gaps": "add"
+ }
+}
