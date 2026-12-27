@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FunctorsOnRankUltraproductsPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/Cat: UP/Map.lean (1); UP/MapTensor.lean (2); UP/LinkDefs.lean, UP/LinkOps.lean, UP/LinkCut.lean, UP/LinkArr.lean (3); UP/LinkCut.lean (4); UP/LinkArr.lean (5); UP/LinkOps.lean, UP/LinkArr.lean, UP/LinkTensor.lean (6); UP/LinkSub.lean, UP/LinkSelect.lean (7); Maps/Link.lean (the calculus of links of a map); lean/OAI/NumberTheory/BSD/RADCOM/C03: Limit/Ultra.lean, Limit/Neutral.lean, Limit/Defs.lean, Core.lean (8)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/UP/Map.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/UP/Map.lean"
+fetched_at = "2026-12-27T17:20:38Z"
+sha256 = "8d1947410b0621557abee63c2afb750f714d09ab5d0d62012d50ea5d2de14ee7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the packages of FunctorsOnRankUltraproducts, FunctorsOnRankUltraproductsPartII, AbelianCategoriesWithLength and its Parts II-IV and TensorAbelianEnvelopes. Keyed here by Cat/UP/Map.lean (uniform families and the induced functor). The other files named in the locator were read at the same commit through the same service; none has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by file and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definition 5.41 'Rank ultraproduct' and the two paragraphs after it (pp. 507-508); Theorem 5.62 'Limits of bundles' (p. 531); Corollary 5.63 'Iterated limits' and its proof (pp. 534-535); Lemma 5.76 'The ultraproduct of rank categories' and its proof (p. 543); Definition 6.28 'Rank ultraproduct' and the text after it (p. 556)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T17:22:08Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; M3 of the filing; the same file (same sha256) and key as OAI26RHE in the packages of FunctorsOnRankUltraproducts, FunctorsOnRankUltraproductsPartII and AbelianCategoriesWithLength. Printed page numbers equal the page positions (running heads read on pp. 531, 535, 543, 544, 556). Compared only, in the closing comparison; no statement of this roadmap rests on it."
+cited_for = ["8"]
