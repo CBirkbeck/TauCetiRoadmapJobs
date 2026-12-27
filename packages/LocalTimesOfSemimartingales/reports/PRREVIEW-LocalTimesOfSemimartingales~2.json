@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LocalTimesOfSemimartingales~2",
+  "head": "3bf9927fad2b32a6d7666bddf74bc9ea8383d600",
+  "pr": 8413,
+  "folder": "LocalTimesOfSemimartingales",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0: publication status checked for the cited blog and course notes; Springer catalogue evidence and pinned Mathlib foundations inspected. Published support for the complete target set was not established. The maintainer exception does not cover these sources. Previous findings, seeded locator sample, adversarial pass and automatic checks were not reviewed; no technical verdict is given.",
+  "text": "04108ccc6fde522d",
+  "supplier_gaps": "add"
+ }
+}

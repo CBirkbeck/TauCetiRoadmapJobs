@@ -1,0 +1,12 @@
+# Review of LocalTimesOfSemimartingales (pull request #8413 at 3bf9927)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — The published-mathematics test remains unverified. All six cited theorem sources are Lowther’s blog articles or Gubinelli’s university lecture scripts; none is a refereed article or an academic-publisher monograph. Springer’s catalogues establish that local-time theory is standard probability, but do not establish published support for the full set of targets at their stated generality. The brief requires a maintainer’s decision when this test is uncertain.
+
+The field is probability: Tanaka’s formula, occupation densities and regularity of semimartingale local times. Lowther’s [Semimartingale local times](https://almostsuremath.com/2020/05/03/semimartingale-local-times/), [Itô–Tanaka–Meyer formula](https://almostsuremath.com/2020/10/12/the-ito-tanaka-meyer-formula/), [Local time continuity](https://almostsuremath.com/2020/10/26/local-time-continuity/) and [Stochastic Fubini theorem](https://almostsuremath.com/2020/10/07/the-stochastic-fubini-theorem/) identify their venue as the *Almost Sure* blog. Gubinelli’s cited lectures 15–16 belong to his [Stochastic Analysis SS2020 course scripts](https://mgubi.github.io/store/iam/stochastic-analysis-ss20/sa-ss20-script-16.pdf); academic publication of these scripts was not verified.
+
+Neither author matches brettkoonce; the cited prior-formalization repository belongs to google-deepmind, not the contributor. No personal-mathematics concern was established. Importance and fit have supporting evidence: Springer lists local-time chapters in [Protter (2005)](https://link.springer.com/book/10.1007/978-3-662-10061-5) and [Revuz–Yor (1999)](https://link.springer.com/book/10.1007/978-3-662-06400-9), within stochastic integration and continuous-martingale theory. At the pins, Mathlib already defines filtrations and martingales; the roadmap places general stochastic integration between these foundations and its targets. Maintainers’ decision 1 covers two specified formal developments, neither of which carries this roadmap’s targets, so it does not settle the publication question.
+
+## For the human reviewers
+
+- Does this roadmap belong in the project under the published-mathematics test, given that its theorem citations are entirely to a blog and course scripts, while publisher catalogues confirm the broader subject’s established status?
