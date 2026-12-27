@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PlacesAndFreshTiltsPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by BSD/RADCOM/C03/Loc/Spec/Basic.lean; the other files named in the locator were read at the same commit through the sources service. Read as text; cited by file and declaration name; nothing was built."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C03/Loc: Spec/Basic.lean, ShiftSat.lean, WinSpec.lean (1); Lattice.lean, PanelDefs.lean, Panel.lean (2); Places.lean, J.lean (3); Loss/Defs.lean, Loss/Basic.lean, Loss/Generic.lean, Loss/CRT.lean, Loss/Defect.lean, Loss/Sum.lean (4); definitions of Part I located, not restated: Defs.lean; boundary only: C03/Limit/Defs.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Loc/Spec/Basic.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Loc/Spec/Basic.lean"
+fetched_at = "2026-12-27T12:20:40Z"
+sha256 = "42ab9d14b3b9b8946bae331742ca4df5ce27255249885eae79da014ab2b3f382"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. M3 of the filing. Printed page numbers equal the page positions (running heads read on pp. 495-497). Same file (same sha256) as the key OAI26RHE of CoherentArithmeticCategoriesPartII. Compared only; no statement of this roadmap rests on it."
+locator_scheme = "theorem"
+locator = "Definitions 5.19 'Specialization of a rational cut', 5.20 'Extended specialization', 5.21 'Specializable generic arrow', 5.22 'Local arrow' (p. 495); Lemma 5.24 'Loss of degree on reduction' with its equations (5.7), (5.8) and the remark after its proof (p. 496); Definition 5.25 'Lattice and change of degree' with its equations (5.9), (5.10) and the paragraphs after it (p. 497); Definition 5.26 'Lattice of a scored flag' (pp. 497-498), for the consumer note only"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T12:23:02Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4"]
