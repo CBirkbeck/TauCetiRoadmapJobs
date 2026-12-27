@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SpecializationToCommonQuotients"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 7.5 (p. 418); Definition 7.6 (p. 419); Proposition 7.7 (p. 421) and its proof, the paragraphs on deep cuts and balanced masks (p. 429); §7.4.1 with Definition 7.17 (p. 435) and the paragraph on nested optimal masks (p. 436)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T12:37:45Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 418, 419, 421, 429, 435, 436). Cited by printed number and page for comparisons only; the text-line numbers of the filed issue (l.20000 and the like) are the filer's and are not used."
+cited_for = ["1.1", "2.2", "3.3"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/SQ/{Uniform, HPGrid, HPRows, HP, Penalty, RichPenalty}.lean, SQ/Correction/{Data, Carry, Curve, Pi, Transfer, Wheel, Pin}.lean, SQ/Correction.lean, SQ/Sampling/{Bits, Reduced, Principal, Panel, Screen, Interp, Walk, Transmit, Window}.lean and RankCircuits/NSA/PouchLog.lean; cited by file and declaration name"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Penalty.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Penalty.lean"
+fetched_at = "2026-12-27T12:37:59Z"
+sha256 = "da9f2e8105262b67e4e267ab99f19e799b6c91514b106f162153aafc30a7aaa5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by SQ/Penalty.lean; SQ/{Uniform, HPGrid, HP}.lean, SQ/Correction/{Curve, Transfer, Wheel, Pin}.lean and SQ/Sampling/{Bits, Reduced, Principal, Window}.lean were read at the same commit through the sources service. Read as text, nothing built; cited by folder, file and declaration name, never by line."
+cited_for = ["1.1", "2.2", "3.3"]
