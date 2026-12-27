@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HabiroCohomologyFoundations~11",
+  "head": "9817abc72c4d433797b0120a913ee10b7e933a5d",
+  "pr": 9430,
+  "folder": "HabiroCohomologyFoundations",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 7 changed lines since d163a5c. Checked the corrected §1.7 expansion and its two Checks against QH Remark A.7 (p.72) and Lemma A.6 (p.71). The printed remark fails for odd p. The corrected form was recomputed on the Check's instance (delta(x)=0, J=(x)) for iterates 1-3 at p=3 and p=5 and iterates 1-2 at p=2, with every coefficient within the bounds. The p^(-N) consequence used by §3.29 and QH Lemmas 3.29/4.27 is unchanged. Supplier citations PrismaticCohomologyPartII §§5.7-5.8 and DerivedDeRhamCohomology §PD.6 resolve; no other roadmap cites §1.7; the fingerprint kind (strengthened) is right. None of the seeded sample falls in the changed or affected text. Dependency check 0 problems, section check 0 findings, no new supplier gap (5 inherited: C01), TeX check fails on untouched lines only (N02), elaboration gives three sorry warnings only. No finding; 1 small correction and 2 format notes.",
+  "text": "6b19d65c61e9a069",
+  "supplier_gaps": "add"
+ }
+}
