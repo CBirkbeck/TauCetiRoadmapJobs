@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InterpolationAtRetainedPlacesPartIII~3",
+  "head": "e6724e6be25fd25ae17aa7a18b19c24d1eeff7b5",
+  "pr": 9349,
+  "folder": "InterpolationAtRetainedPlacesPartIII",
+  "date": "2026-12-27",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since 87c8d4d. Checked: the three previous remarks (R01 not repaired, R02 partly repaired, C01 not repaired); the changed Conventions sentence, the needs lines of 4.15, 4.16, 4.17, 4.18 and 5.21 and the Dependencies paragraphs of Layers 4 and 5; the seven cited sections of InterpolationAtRetainedPlaces read at its open head 0befce8 and compared with their use, the other citations of those needs lines confirmed at their heads; availability of SimultaneousArithmeticRealization on main, at open heads, in the merge order and on the board; the pull request's text against the head. Seeded sample checked where it falls in the changed passages (4.16, 4.17, 5.21 citations). Automatic checks all passed (text scanners, dependency check, section check, supplier-gap check, targeted build); dependency and section checks rerun with 0 problems; Suggested.lean elaborates with no message (0 declarations). None set aside.",
+  "text": "a3df43db8d79742d",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "SimultaneousArithmeticRealization still supplies definitions and hypotheses that no available roadmap states",
+    "where": "the board: accept SimultaneousArithmeticRealization's design, ordered before this roadmap",
+    "raised": "PRREVIEW-InterpolationAtRetainedPlacesPartIII~3"
+   }
+  ]
+ }
+}
