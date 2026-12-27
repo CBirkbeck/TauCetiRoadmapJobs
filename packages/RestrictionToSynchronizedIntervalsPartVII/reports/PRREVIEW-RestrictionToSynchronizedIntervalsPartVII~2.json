@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RestrictionToSynchronizedIntervalsPartVII~2",
+  "head": "5e421fde3a6529eb67be1a4014d1b1cb17acf939",
+  "pr": 9545,
+  "folder": "RestrictionToSynchronizedIntervalsPartVII",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review at unchanged head. All 15 seeded targets and 25 sections checked against 30 formal-library files; manuscript locators, 114 supplier citation groups, ownership and filed text checked. All worker gates passed; dependency and section checks rerun successfully; lake env lean exited 0 without warnings. Computed adversarial values recorded; source library not rebuilt.",
+  "text": "8c29fb79019a1c7a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5e421fde3a6529eb67be1a4014d1b1cb17acf939",
+   "head": "446c6b0d7a4447c4e414f9edf4cb8c2693a7760e",
+   "findings": 3,
+   "lines": 38,
+   "folders": [
+    "RestrictionToSynchronizedIntervalsPartVII"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01 (generated block): the merge-order block is generated and must include HyperfiniteLengthCategories and its Parts II, III and VI, VerticalFluxReduction, RestrictionToSynchronizedIntervalsPartII, an",
+    "where": "generated merge-order block in the pull-request description",
+    "raised": "PRREVIEW-RestrictionToSynchronizedIntervalsPartVII~2"
+   }
+  ]
+ }
+}
