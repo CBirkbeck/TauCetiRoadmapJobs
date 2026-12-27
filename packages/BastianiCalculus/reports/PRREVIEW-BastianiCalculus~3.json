@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BastianiCalculus~3",
+  "head": "79f916809417dc41567409bb9ec3b4a43d06ad66",
+  "pr": 8212,
+  "folder": "BastianiCalculus",
+  "date": "2026-12-27",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous remarks: all repaired except that the repair of R01 added a false parenthesis (Ring.inverse 'not continuous at the non-units'; counterexample C([0,1],R) at t-1/2), raised as R01 (P2). Sample: the fifteen seeded sections plus 1.3, 5.4, 5.5; 37 GN26 locators read in the arXiv text. Automatic checks: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 77 sorry warnings only, one-tactic probe closes none; the backticked-name check set aside as Mathlib names except one (N01). Scope: mainstream (Bastiani 1964, BGN 2004 verified in Crossref).",
+  "text": "f148079e51d7f876",
+  "supplier_gaps": "add"
+ }
+}
