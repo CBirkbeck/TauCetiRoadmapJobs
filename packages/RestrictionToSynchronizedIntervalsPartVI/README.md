@@ -6,10 +6,10 @@ Throughout, z is rooted plain plates, B = res(bar) is the bar length, s a live s
 
 - *Integral local families keep the double-bar binding.* If a local family a at p has |v(σ(a_(v,σ)))| ≤ 1 entrywise for every embedding v of the station field into ℂ_p and every σ in its Galois group, then the action of a multiplied by the separating power of p maps K₂(U) into itself; no hypothesis on the ramification of p is needed.
 - *Local covariance.* For valid modes m and m′ and every local family a at p that flies from m to m′, the hot flight of a maps K_m(U) into K_m′(U).
-- *The lens binding.* If the live slots s and t are paired at p (t has the band of s scaled by p^k), the image of K_canon(U) at s under the lens map has length mass(U)·res(s.t·ν_t·log p), ν_t the slope of t.
+- *The lens binding.* If the live slots s and t are paired at p (t has the band of s scaled by p^k), the image of K_canon(U) at s under the lens map has dimension mass(U)·res(s.t·ν_t·log p), ν_t the slope of t.
 - *The power cost.* For a valid mode m and an exponent e ∈ ℕˢ whose load is moderate at the scale d, the leakage of K_m(U) out of the range of the power p^e acting on Y(s, p, m) is mass(U)·res(fare(p, e)·ν_s).
 
-Two statements are general mathematics in their own right: in a commutative ring with finitely many maximal ideals, none of residue field 𝔽₂, every element is a sum of two units; and suffix saturation: if f maps a free bar X of length β to a free bar Y of the same length and mass, and its range contains the image of Y under the roll at some time c < β, then f carries every free sub-bar U of X into a free sub-bar V of Y of the same mass exactly onto V ⊓ range f, as soon as it carries U into V.
+Two statements are general mathematics in their own right: in a commutative ring with finitely many maximal ideals, none of residue field 𝔽₂, every element is a sum of two units; and suffix saturation: if f maps a free bar X of length β to a free bar Y of the same length and mass, and its range contains the image of Y under the roll at some time c < β, then f carries every free sub-bar U of X of length β into a free sub-bar V of Y of length β and the same mass exactly onto V ⊓ range f, as soon as it carries U into V.
 
 HyperfiniteLengthCategoriesPartIII provides the length categories at a scale with their leakage D(U, V) = dim U − dim(U ⊓ V), and HyperfiniteLengthCategoriesPartII the residue fields R_G and the slack numbers. RestrictionSpacesOfStationsPartII provides plates, their pages and the air page, and RestrictionSpacesOfStationsPartIII rooted plates, synchronized cuts, spans and the calculus of flights. RestrictionToSynchronizedIntervalsPartV builds the bindings whose stability is proved here, and RestrictionToSynchronizedIntervalsPartVII applies the results of both layers to the rebased trial.
 
@@ -32,7 +32,7 @@ Layer 1 below proves stability. It begins with the relation maps of a branch fam
   | — | 1.4(a′) | sums of two units in semilocal rings |
   | §18 | Comparison with the manuscripts | |
 
-- **Citations of the family's suppliers.** RestrictionSpacesOfStations, RestrictionSpacesOfStationsPartII, RestrictionSpacesOfStationsPartIII and PressureLawsAndTaggedPacketsPartIII are cited at their section ids: the family's short reference §n to one of them is its section L.n, so the hot page, cited by the family as Part II §11, is RestrictionSpacesOfStationsPartII §3.11, and the clause cited as RSS III §12(b)(2) is RestrictionSpacesOfStationsPartIII §2.12(b)(2). Page clauses keep their numbers: "HotPage (19)" is clause (19) of RestrictionSpacesOfStationsPartII §3.11, and SectionPage, ColdPage, FlightPage, HotPage, TrayPage, the mask page, DigitPage, LensPage and AirPage are its §§3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 3.14, 3.15 and 5.19(c). HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartIII are cited at their section ids in the same way: transfer is HyperfiniteLengthCategories §2.5; the scales are HyperfiniteLengthCategoriesPartII §§1.1 and 1.2, the residue field §2.6, small types §2.7(d), maxima §3.8(e), residue sums §4.12, monotone legal families §4.13(e) and the slack numbers §5.14 of that roadmap; zones, leakage and subobjects are HyperfiniteLengthCategoriesPartIII §§2.6–2.8 and 3.9, and maps, rank–nullity, injectivity and subobjects as objects are its §§3.12, 3.13 and 3.14. The other parts of this family are cited at the ids their sections take, the minor id being the family's number: free bars on products are RestrictionToSynchronizedIntervals §4.11, pencils of maps RestrictionToSynchronizedIntervalsPartIII §1.2, the masks MM RestrictionToSynchronizedIntervalsPartIV §3.7, and the crop form of drips, shares of arcs, bindings, heat, slot bindings and radial families RestrictionToSynchronizedIntervalsPartV §§1.4 and 2.6–2.10. On the lines of needs and in the Dependencies paragraphs, a section of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII, RestrictionToSynchronizedIntervalsPartIV or RestrictionToSynchronizedIntervalsPartV is written with the roadmap's name before its number and without a section sign, the name repeated before each number.
+- **Citations of the family's suppliers.** RestrictionSpacesOfStations, RestrictionSpacesOfStationsPartII, RestrictionSpacesOfStationsPartIII and PressureLawsAndTaggedPacketsPartIII are cited at their section ids: the family's short reference §n to one of them is its section L.n, so the hot page, cited by the family as Part II §11, is RestrictionSpacesOfStationsPartII §3.11, and the clause cited as RSS III §12(b)(2) is RestrictionSpacesOfStationsPartIII §2.12(b)(2). Page clauses keep their numbers: "HotPage (19)" is clause (19) of RestrictionSpacesOfStationsPartII §3.11, and SectionPage, ColdPage, FlightPage, HotPage, TrayPage, the mask page, DigitPage, LensPage and AirPage are its §§3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 3.14, 3.15 and 5.19(c). HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartIII are cited at their section ids in the same way: transfer is HyperfiniteLengthCategories §2.5; the scales are HyperfiniteLengthCategoriesPartII §§1.1 and 1.2, the residue field §2.6, small types §2.7(d), maxima §3.8(e), residue sums §4.12, monotone legal families §4.13(e) and the slack numbers §5.14 of that roadmap; zones, leakage and subobjects are HyperfiniteLengthCategoriesPartIII §§2.6–2.8 and 3.9, and maps, rank–nullity, injectivity and subobjects as objects are its §§3.12, 3.13 and 3.14. The other parts of this family are cited at the ids their sections take, the minor id being the family's number: free bars on products are RestrictionToSynchronizedIntervals §4.11, pencils of maps RestrictionToSynchronizedIntervalsPartIII §1.2, the masks MM RestrictionToSynchronizedIntervalsPartIV §3.7, and the crop form of drips, shares of arcs, bindings, heat, slot bindings and radial families RestrictionToSynchronizedIntervalsPartV §§1.4 and 2.6–2.10. On the lines of needs and in the Dependencies paragraphs, a section of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII or RestrictionToSynchronizedIntervalsPartIV is written with the roadmap's name before its number and without a section sign, the name repeated before each number.
 - **Standing data.** Unless a statement says otherwise:
   - z is plain plates with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b)), so z satisfies the pages (RestrictionSpacesOfStationsPartII §3.16) and the plus page; B = res(bar) ∈ R = R_G, the residue field at the scale G of z (HyperfiniteLengthCategoriesPartII §2.6); s is a live slot and p a prime of the menu (RestrictionSpacesOfStationsPartII §1.1, RestrictionSpacesOfStations §1.7);
   - U is a cold zone of the lane wire with Sync(z, U) (RestrictionSpacesOfStationsPartIII §2.10);
@@ -102,7 +102,7 @@ The family's form of (b) and (d) is the case α = air(z) of the standing data.
 
 Locator: OAI26lib ER/Rebase/Toll.lean (codim_ker, toll, toll_ker, toll_image, row, row_ker, row₂, Sync.row, row_sync, fly₂_branch). The library fixes one air by choice (air, breeze); the statements here take any air α with AirPage(α).
 
-*Needs:* RestrictionSpacesOfStations §§5.17 and 5.18; RestrictionSpacesOfStationsPartII §§1.1, 3.13 and 5.19; RestrictionSpacesOfStationsPartIII §§1.4, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.6, HyperfiniteLengthCategoriesPartIII 2.7, HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 3.13; RestrictionToSynchronizedIntervalsPartIV 3.7; RestrictionToSynchronizedIntervalsPartV 2.7 and RestrictionToSynchronizedIntervalsPartV 2.9.
+*Needs:* RestrictionSpacesOfStations §§5.17 and 5.18; RestrictionSpacesOfStationsPartII §§1.1, 3.13 and 5.19; RestrictionSpacesOfStationsPartIII §§1.4, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.6, HyperfiniteLengthCategoriesPartIII 2.7, HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 3.13; RestrictionToSynchronizedIntervalsPartIV 3.7; RestrictionToSynchronizedIntervalsPartV §§2.7 and 2.9.
 
 *Status:* definitions; (a), (c) and (d) T1.
 
@@ -153,7 +153,7 @@ For e ∈ ℕˢ the *winding map* is wind₂(s, p, e) = ver₂(s, p, powMat(p, e
 
 Locator: OAI26lib ER/Rebase/Wind.lean (wind₂, flies_cleared, air_vertical, air_power, wind₂_zero, wind₂_add, wind₂_deep, exists_stop).
 
-*Needs:* RestrictionSpacesOfStations §§1.5, 1.7, 2.8 and 2.9; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.4, 3.10, 3.11, 3.12 and 5.19; RestrictionSpacesOfStationsPartIII §§1.2, 1.6 and 2.12; RestrictionToSynchronizedIntervalsPartV 1.4 and RestrictionToSynchronizedIntervalsPartV 2.9.
+*Needs:* RestrictionSpacesOfStations §§1.5, 1.7, 2.8 and 2.9; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.4, 3.10, 3.11, 3.12 and 5.19; RestrictionSpacesOfStationsPartIII §§1.2, 1.6 and 2.12; RestrictionToSynchronizedIntervalsPartV §§1.4 and 2.9.
 
 *Status:* definition; T1.
 
@@ -237,7 +237,7 @@ Locator: OAI26lib ER/Rebase/SplitKit.lean (fieldCost, peelCost, liftPow, ok_lift
 
 Locator: OAI26lib ER/Rebase/Global.lean (leak_pad, winddown, branch₂, Sync.branch₂, Sync.ver₂). RestrictionToSynchronizedIntervalsPartV §2.9(d) states the stability under ver₂(s, p, A) for OK A of height moderate at d; (c) drops the bound on the height.
 
-*Needs:* §§1.1, 1.3 and 1.5; RestrictionSpacesOfStations §1.5; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 3.10 and 5.19; RestrictionSpacesOfStationsPartIII §§1.2, 1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartII 4.13; HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 2.22 and HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV 2.9.
+*Needs:* §§1.1, 1.3 and 1.5; RestrictionSpacesOfStations §1.5; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 3.10 and 5.19; RestrictionSpacesOfStationsPartIII §§1.2, 1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartII 4.13; HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 2.22 and HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV §2.9.
 
 *Status:* definition; T1.
 
@@ -374,7 +374,7 @@ For live s, p in the menu and valid modes m, m′, liftBill(s, p, m, m′) = sep
 
 Locator: OAI26lib ER/Rebase/Sky.lean (liftBill, seat_liftBill, Sky, sky_cleared, sky_pow, sky_res, climb, Sync.fly_sky, Sync.twist_pow, Sync.fly).
 
-*Needs:* §§1.3, 1.6, 1.9 and 1.10; RestrictionSpacesOfStationsPartII §§1.2, 1.6, 3.10, 3.11, 5.19 and 5.20; RestrictionSpacesOfStationsPartIII §§1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 3.9 and HyperfiniteLengthCategoriesPartIII 3.13; RestrictionToSynchronizedIntervalsPartV 2.9.
+*Needs:* §§1.3, 1.6, 1.9 and 1.10; RestrictionSpacesOfStationsPartII §§1.2, 1.6, 3.10, 3.11, 5.19 and 5.20; RestrictionSpacesOfStationsPartIII §§1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 3.9 and HyperfiniteLengthCategoriesPartIII 3.13; RestrictionToSynchronizedIntervalsPartV §2.9.
 
 *Status:* definitions; T1.
 
@@ -390,17 +390,17 @@ Locator: OAI26lib ER/Rebase/Sky.lean (liftBill, seat_liftBill, Sky, sky_cleared,
 
 ### Dependencies
 
-1.1 needs RestrictionSpacesOfStations §§5.17 and 5.18; RestrictionSpacesOfStationsPartII §§1.1, 3.13 and 5.19; RestrictionSpacesOfStationsPartIII §§1.4, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.6, HyperfiniteLengthCategoriesPartIII 2.7, HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 3.13; RestrictionToSynchronizedIntervalsPartIV 3.7; RestrictionToSynchronizedIntervalsPartV 2.7 and RestrictionToSynchronizedIntervalsPartV 2.9.
+1.1 needs RestrictionSpacesOfStations §§5.17 and 5.18; RestrictionSpacesOfStationsPartII §§1.1, 3.13 and 5.19; RestrictionSpacesOfStationsPartIII §§1.4, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.6, HyperfiniteLengthCategoriesPartIII 2.7, HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 3.13; RestrictionToSynchronizedIntervalsPartIV 3.7; RestrictionToSynchronizedIntervalsPartV §§2.7 and 2.9.
 1.2 needs RestrictionSpacesOfStations §5.17; RestrictionSpacesOfStationsPartII §§1.2, 3.8, 3.9, 3.12 and 3.13; RestrictionSpacesOfStationsPartIII §§1.3 and 1.4; HyperfiniteLengthCategoriesPartIII 3.9; RestrictionToSynchronizedIntervalsPartIV 3.7.
-1.3 needs RestrictionSpacesOfStations §§1.5, 1.7, 2.8 and 2.9; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.4, 3.10, 3.11, 3.12 and 5.19; RestrictionSpacesOfStationsPartIII §§1.2, 1.6 and 2.12; RestrictionToSynchronizedIntervalsPartV 1.4 and RestrictionToSynchronizedIntervalsPartV 2.9.
+1.3 needs RestrictionSpacesOfStations §§1.5, 1.7, 2.8 and 2.9; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.4, 3.10, 3.11, 3.12 and 5.19; RestrictionSpacesOfStationsPartIII §§1.2, 1.6 and 2.12; RestrictionToSynchronizedIntervalsPartV §§1.4 and 2.9.
 1.4 needs RestrictionSpacesOfStations §§1.1 and 1.4, and the Mathlib declarations of its Needs line.
 1.5 needs 1.4; RestrictionSpacesOfStations §§1.1, 1.5 and 1.7; RestrictionSpacesOfStationsPartII §§1.1 and 1.2; RestrictionSpacesOfStationsPartIII §2.12; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 1.1.
-1.6 needs 1.1, 1.3 and 1.5; RestrictionSpacesOfStations §1.5; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 3.10 and 5.19; RestrictionSpacesOfStationsPartIII §§1.2, 1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartII 4.13; HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 2.22 and HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV 2.9.
+1.6 needs 1.1, 1.3 and 1.5; RestrictionSpacesOfStations §1.5; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 3.10 and 5.19; RestrictionSpacesOfStationsPartIII §§1.2, 1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartII 4.13; HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 2.22 and HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV §2.9.
 1.7 needs 1.3 and 1.6; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 3.10, 3.12 and 5.19; RestrictionSpacesOfStationsPartIII §§1.3, 1.6 and 2.12; HyperfiniteLengthCategoriesPartII 4.13; HyperfiniteLengthCategoriesPartIII 3.13.
 1.8 needs RestrictionSpacesOfStations §§1.5 and 1.7; RestrictionSpacesOfStationsPartII §1.2; RestrictionSpacesOfStationsPartIII §2.12; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 1.1, HyperfiniteLengthCategoriesPartII 1.2, HyperfiniteLengthCategoriesPartII 2.6, HyperfiniteLengthCategoriesPartII 2.7, HyperfiniteLengthCategoriesPartII 3.8, HyperfiniteLengthCategoriesPartII 4.12 and HyperfiniteLengthCategoriesPartII 5.14; and Mathlib `NumberField.Embeddings.card`.
 1.9 needs 1.3, 1.6, 1.7 and 1.8; RestrictionSpacesOfStationsPartII §§3.10 and 5.19; RestrictionSpacesOfStationsPartIII §§1.2, 1.6, 2.10 and 2.12; PressureLawsAndTaggedPacketsPartIII §3.6; HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartIII 3.9; RestrictionToSynchronizedIntervalsPartIII §1.2.
 1.10 needs RestrictionSpacesOfStationsPartII §§1.2, 1.6, 2.7, 3.10 and 3.11; RestrictionSpacesOfStationsPartIII §§1.2 and 1.6.
-1.11 needs 1.3, 1.6, 1.9 and 1.10; RestrictionSpacesOfStationsPartII §§1.2, 1.6, 3.10, 3.11, 5.19 and 5.20; RestrictionSpacesOfStationsPartIII §§1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 3.9 and HyperfiniteLengthCategoriesPartIII 3.13; RestrictionToSynchronizedIntervalsPartV 2.9.
+1.11 needs 1.3, 1.6, 1.9 and 1.10; RestrictionSpacesOfStationsPartII §§1.2, 1.6, 3.10, 3.11, 5.19 and 5.20; RestrictionSpacesOfStationsPartIII §§1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 3.9 and HyperfiniteLengthCategoriesPartIII 3.13; RestrictionToSynchronizedIntervalsPartV §2.9.
 
 ## Layer 2: saturation, spreads, joints, lenses and power costs
 
@@ -429,6 +429,7 @@ Classification: for modules of type (β^k) over a truncated discrete valuation r
 **Checks.**
 - *The integer-time model.* Finite abelian 2-groups, with multiplication by 2^t at the integer times t in place of ρ_t and the length (log₂ of the order) as dim, are the classical model of the Classification: modules over ℤ/2^β, a subgroup isomorphic to (ℤ/2^β)^m standing for a free bar of length β and mass m. They carry no rolling action at every time of R_G (no additive endomorphism of ℤ/4 squares to multiplication by 2, as ρ_(1/2)∘ρ_(1/2) = ρ_1 would ask), so they test the formulas at integer times and are not instances of the statement. In this model the identity of (a) holds for every homomorphism ℤ/4 ⊕ ℤ/2 → ℤ/4, ℤ/4 → ℤ/4 ⊕ ℤ/2, ℤ/4 ⊕ ℤ/2 → ℤ/2 ⊕ ℤ/2 and ℤ/8 → ℤ/4 ⊕ ℤ/2, at t = 0, …, 3 (160 cases); on X = Y = (ℤ/4)², over all 256 endomorphisms f, the kernel claim holds for all 526 pairs (f, c) with 2^c·Y ≤ range f, and for subgroups U, V ≅ (ℤ/4)^m with f(U) ≤ V the preimage claim (5156 cases), tiling (22196 cases) and saturation at c < 2 (2340 cases) hold (computed).
 - *Saturation needs c < β.* In the integer-time model on X = Y = (ℤ/4)², let f be the projection onto the second factor, U the first factor and V the second, each ≅ ℤ/4. Then f(U) = 0 ≤ V and 2²·Y = 0 ≤ range f, so c = 2 = β meets the other hypotheses at integer times, but V ⊓ range f = V ≠ 0 = f(U); over all endomorphisms, 252 of the 2816 cases at c = 2 have f(U) ≠ V ⊓ range f (computed).
+- *Saturation needs sub-bars of length β.* In the integer-time model on X = Y = ℤ/4 (β = 2, mass 1), let f be multiplication by 2 and c = 1, so that 2·Y = range f and c < β, and let U = V = 2ℤ/4 ≅ ℤ/2, the analogue of a free bar of length 1 and mass 1. Then f(U) = 0 ≤ V, but V ⊓ range f = 2ℤ/4 ≠ 0, and f⁻¹(V) = ℤ/4 lies neither in U ⊔ 2·X = 2ℤ/4 nor in ker f ⊔ U = 2ℤ/4. On X = Y = (ℤ/4)², over all 256 endomorphisms, c ∈ {0, 1} and U, V ≅ (ℤ/2)^m of the same m ≥ 1 with f(U) ≤ V and 2^c·Y ≤ range f, f(U) ≠ V ⊓ range f in 348 of the 1260 cases (computed).
 
 ### 2.13 Spreads between synchronized cuts
 
@@ -450,7 +451,7 @@ Classification: for modules of type (β^k) over a truncated discrete valuation r
 
 Locator: OAI26lib ER/Rebase/Spread.lean (spread_anti, spread_roll, restrict_bot, mass_bottom, empty_sync, Span.spread, amount_nonneg, split_spread, Sync.exact_if_spread). The Checks of RestrictionSpacesOfStationsPartIII §2.10 and §2.12 compute the first and last facts of (b).
 
-*Needs:* RestrictionSpacesOfStations §2.9; RestrictionSpacesOfStationsPartII §§3.8 and 3.11; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.8 and HyperfiniteLengthCategoriesPartIII 3.12; RestrictionToSynchronizedIntervalsPartV 2.7, RestrictionToSynchronizedIntervalsPartV 2.9 and RestrictionToSynchronizedIntervalsPartV 2.10.
+*Needs:* RestrictionSpacesOfStations §2.9; RestrictionSpacesOfStationsPartII §§3.8 and 3.11; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.8 and HyperfiniteLengthCategoriesPartIII 3.12; RestrictionToSynchronizedIntervalsPartV §§2.7, 2.9 and 2.10.
 
 *Status:* definition; T1.
 
@@ -480,7 +481,7 @@ Write K_s(U) = knot(U, s, p, canon) and ℓ_s = log(s.b/s.a), so that μ_s = s.t
 
 Locator: OAI26lib ER/Rebase/Joint.lean (free_projected, sub_saturation, Pairing.ratioBands, Pairing.bands, half_joint, Sync.arc_free, Sync.joint).
 
-*Needs:* §2.12; RestrictionSpacesOfStations §§1.6, 2.8, 2.9, 2.10 and 3.11; RestrictionSpacesOfStationsPartII §§1.1, 2.7, 3.11, 3.14 and 3.15; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; RestrictionToSynchronizedIntervals §4.11; RestrictionToSynchronizedIntervalsPartV 2.6, RestrictionToSynchronizedIntervalsPartV 2.7, RestrictionToSynchronizedIntervalsPartV 2.8 and RestrictionToSynchronizedIntervalsPartV 2.9.
+*Needs:* §2.12; RestrictionSpacesOfStations §§1.6, 2.8, 2.9, 2.10 and 3.11; RestrictionSpacesOfStationsPartII §§1.1, 2.7, 3.11, 3.14 and 3.15; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; RestrictionToSynchronizedIntervals §4.11; RestrictionToSynchronizedIntervalsPartV §§2.6, 2.7, 2.8 and 2.9.
 
 *Status:* T1.
 
@@ -513,7 +514,7 @@ Standing data; Pairing(s, t, p, k). For a span b, the *angle* is angle_b(s, t, p
 
 Locator: OAI26lib ER/Rebase/Layer.lean (res_lo_ker, Sync.res_lo, Sync.layer, Sync.free_layer, Span.angle, Span.layer_gap), ER/Rebase/Slope.lean (slope_interval, Span.low_slope) and ER/Rebase/Glaze.lean (Span.angle_bound, glaze, glaze_mono, Sync.hi, Sync.dim_glaze).
 
-*Needs:* §§2.13 and 2.14; RestrictionSpacesOfStations §§1.6, 2.8, 2.9 and 2.10; RestrictionSpacesOfStationsPartII §§1.1, 3.11 and 3.15; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.8 and HyperfiniteLengthCategoriesPartIII 3.12; RestrictionToSynchronizedIntervalsPartV 2.9 and RestrictionToSynchronizedIntervalsPartV 2.10.
+*Needs:* §§2.13 and 2.14; RestrictionSpacesOfStations §§1.6, 2.8, 2.9 and 2.10; RestrictionSpacesOfStationsPartII §§1.1, 3.11 and 3.15; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.8 and HyperfiniteLengthCategoriesPartIII 3.12; RestrictionToSynchronizedIntervalsPartV §§2.9 and 2.10.
 
 *Status:* definitions; T1.
 
@@ -541,7 +542,7 @@ Locator: OAI26lib ER/Rebase/Layer.lean (res_lo_ker, Sync.res_lo, Sync.layer, Syn
 
 Locator: OAI26lib ER/Rebase/Ratio.lean (tilt, pow_half, res_pow, change_half, Span.ratio_bound, Sync.pow_cost).
 
-*Needs:* §§1.10, 1.11, 2.12 and 2.13; RestrictionSpacesOfStationsPartII §§1.1, 1.6, 3.10 and 3.11; RestrictionSpacesOfStationsPartIII §§1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV 2.9 and RestrictionToSynchronizedIntervalsPartV 2.10.
+*Needs:* §§1.10, 1.11, 2.12 and 2.13; RestrictionSpacesOfStationsPartII §§1.1, 1.6, 3.10 and 3.11; RestrictionSpacesOfStationsPartIII §§1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV §§2.9 and 2.10.
 
 *Status:* T1.
 
@@ -563,7 +564,7 @@ Locator: OAI26lib ER/Rebase/Ratio.lean (tilt, pow_half, res_pow, change_half, Sp
 
 Locator: OAI26lib ER/Rebase/CropGap.lean (crop_gap, Span.wind_gap).
 
-*Needs:* §§1.3 and 2.16; RestrictionSpacesOfStations §§2.8 and 2.9; RestrictionSpacesOfStationsPartII §§3.12 and 5.20; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.7, HyperfiniteLengthCategoriesPartIII 3.9 and HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV 2.9.
+*Needs:* §§1.3 and 2.16; RestrictionSpacesOfStations §§2.8 and 2.9; RestrictionSpacesOfStationsPartII §§3.12 and 5.20; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.7, HyperfiniteLengthCategoriesPartIII 3.9 and HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV §2.9.
 
 *Status:* T1.
 
@@ -573,17 +574,17 @@ Locator: OAI26lib ER/Rebase/CropGap.lean (crop_gap, Span.wind_gap).
 
 ### Examples
 
-- The finite abelian 2-groups ℤ/4 ⊕ ℤ/2, (ℤ/4)² and (ℤ/8)² with multiplication by 2^t at the integer times t, the integer-time model of a length category with a rolling action (2.12, Checks), for suffix saturation, the spread inequality, the tilt and the crop gap, with their negative controls: saturation at c = β (2.12, Checks), the spread without V ⊓ Q ≤ R (2.13, Checks), a non-free projected bar (2.14, Checks) and the tilt with h = 0 (2.16, Checks).
+- The finite abelian 2-groups ℤ/4 ⊕ ℤ/2, (ℤ/4)² and (ℤ/8)² with multiplication by 2^t at the integer times t, the integer-time model of a length category with a rolling action (2.12, Checks), for suffix saturation, the spread inequality, the tilt and the crop gap, with their negative controls: saturation at c = β and with sub-bars shorter than β (2.12, Checks), the spread without V ⊓ Q ≤ R (2.13, Checks), a non-free projected bar (2.14, Checks) and the tilt with h = 0 (2.16, Checks).
 - The largest cut, at which the exactness criterion, the lens binding and the power cost reduce to the hot and lens pages (2.13, 2.15 and 2.16, Checks).
 
 ### Dependencies
 
 2.12 needs RestrictionSpacesOfStations §§2.8, 2.9 and 2.10; HyperfiniteLengthCategoriesPartIII 2.8, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 3.14.
-2.13 needs RestrictionSpacesOfStations §2.9; RestrictionSpacesOfStationsPartII §§3.8 and 3.11; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.8 and HyperfiniteLengthCategoriesPartIII 3.12; RestrictionToSynchronizedIntervalsPartV 2.7, RestrictionToSynchronizedIntervalsPartV 2.9 and RestrictionToSynchronizedIntervalsPartV 2.10.
-2.14 needs 2.12; RestrictionSpacesOfStations §§1.6, 2.8, 2.9, 2.10 and 3.11; RestrictionSpacesOfStationsPartII §§1.1, 2.7, 3.11, 3.14 and 3.15; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; RestrictionToSynchronizedIntervals §4.11; RestrictionToSynchronizedIntervalsPartV 2.6, RestrictionToSynchronizedIntervalsPartV 2.7, RestrictionToSynchronizedIntervalsPartV 2.8 and RestrictionToSynchronizedIntervalsPartV 2.9.
-2.15 needs 2.13 and 2.14; RestrictionSpacesOfStations §§1.6, 2.8, 2.9 and 2.10; RestrictionSpacesOfStationsPartII §§1.1, 3.11 and 3.15; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.8 and HyperfiniteLengthCategoriesPartIII 3.12; RestrictionToSynchronizedIntervalsPartV 2.9 and RestrictionToSynchronizedIntervalsPartV 2.10.
-2.16 needs 1.10, 1.11, 2.12 and 2.13; RestrictionSpacesOfStationsPartII §§1.1, 1.6, 3.10 and 3.11; RestrictionSpacesOfStationsPartIII §§1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV 2.9 and RestrictionToSynchronizedIntervalsPartV 2.10.
-2.17 needs 1.3 and 2.16; RestrictionSpacesOfStations §§2.8 and 2.9; RestrictionSpacesOfStationsPartII §§3.12 and 5.20; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.7, HyperfiniteLengthCategoriesPartIII 3.9 and HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV 2.9.
+2.13 needs RestrictionSpacesOfStations §2.9; RestrictionSpacesOfStationsPartII §§3.8 and 3.11; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.8 and HyperfiniteLengthCategoriesPartIII 3.12; RestrictionToSynchronizedIntervalsPartV §§2.7, 2.9 and 2.10.
+2.14 needs 2.12; RestrictionSpacesOfStations §§1.6, 2.8, 2.9, 2.10 and 3.11; RestrictionSpacesOfStationsPartII §§1.1, 2.7, 3.11, 3.14 and 3.15; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; RestrictionToSynchronizedIntervals §4.11; RestrictionToSynchronizedIntervalsPartV §§2.6, 2.7, 2.8 and 2.9.
+2.15 needs 2.13 and 2.14; RestrictionSpacesOfStations §§1.6, 2.8, 2.9 and 2.10; RestrictionSpacesOfStationsPartII §§1.1, 3.11 and 3.15; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.8 and HyperfiniteLengthCategoriesPartIII 3.12; RestrictionToSynchronizedIntervalsPartV §§2.9 and 2.10.
+2.16 needs 1.10, 1.11, 2.12 and 2.13; RestrictionSpacesOfStationsPartII §§1.1, 1.6, 3.10 and 3.11; RestrictionSpacesOfStationsPartIII §§1.6, 2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV §§2.9 and 2.10.
+2.17 needs 1.3 and 2.16; RestrictionSpacesOfStations §§2.8 and 2.9; RestrictionSpacesOfStationsPartII §§3.12 and 5.20; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; HyperfiniteLengthCategoriesPartIII 2.7, HyperfiniteLengthCategoriesPartIII 3.9 and HyperfiniteLengthCategoriesPartIII 3.14; RestrictionToSynchronizedIntervalsPartV §2.9.
 
 ## Comparison with the manuscripts
 
