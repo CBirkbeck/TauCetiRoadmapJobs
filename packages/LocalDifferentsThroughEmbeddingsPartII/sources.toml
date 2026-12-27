@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf, commit 25d68c0, Apache-2.0; machine-written, not refereed. Same file (sha256) and key as the other roadmaps of the family. Printed page numbers equal page positions (running heads checked: p. 21). Cite printed numbers only, never lines of build/main.tex."
-cited_for = ["3"]
+cited_for = ["Relation to the manuscript", "1.2", "RamificationOfCompleteDiscretelyValuedFields §4a.4"]
 
 [[source]]
 id = "OAI26lib"
@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/ShaFiniteness/Pad/{API, Global, Orbit, Radius, North, Expansion, Contact, Columns, Det, Discr, Fiber, Relative, Extension, Join}.lean; RankCircuits/Place/Wild.lean"
+locator = "lean/OAI/NumberTheory/ShaFiniteness/Pad/{API, Defs, Global, Orbit, Radius, North, Expansion, Contact, Columns, Det, Discr, Fiber, Relative, Extension, Join}.lean; RankCircuits/Place/Wild.lean; cited by path and declaration name"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Pad/Global.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Pad/Global.lean"
 fetched_at = "2026-12-22T20:16:03Z"
@@ -34,8 +34,8 @@ sha256 = "575aeaf60d891513cbd151bcfe7c8812d5c135204f2bf7973709fe380f366d71"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0; the same key as the other roadmaps of the family. Keyed by ShaFiniteness/Pad/Global.lean (the closed term pads : Pads). At the same commit and through the same service the triage also read ShaFiniteness/Pad/{API, Orbit, Radius, North, Expansion, Contact, Columns, Det, Discr, Fiber, Relative, Extension, Join}.lean and RankCircuits/Place/Wild.lean. Consulted as text, not built; cited by path and declaration name only."
-cited_for = ["1", "2"]
+version_note = "Commit 25d68c0, Apache-2.0; the same key as the other roadmaps of the family. Keyed by ShaFiniteness/Pad/Global.lean (the closed term pads : Pads). At the same commit and through the same service the triage also read ShaFiniteness/Pad/{API, Defs, Orbit, Radius, North, Expansion, Contact, Columns, Det, Discr, Fiber, Relative, Extension, Join}.lean and RankCircuits/Place/Wild.lean. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1.1", "1.2", "1.3"]
 
 [[source]]
 id = "Serre1979"
@@ -45,9 +45,9 @@ year = 1979
 venue = "Graduate Texts in Mathematics"
 doi = "10.1007/978-1-4757-5673-9"
 locator_scheme = "chapter"
-locator = "Ch. I §6, Proposition 18; Ch. III §6, Proposition 13; Ch. IV §1, Propositions 2 and 4"
+locator = "Ch. I §6, Proposition 18; Ch. III §4; Ch. III §6, Proposition 13; Ch. IV §1, Propositions 2–4"
 url = "https://doi.org/10.1007/978-1-4757-5673-9"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; cited by its locator without the text"
-cited_for = ["1", "2"]
+version_note = "paywalled; cited by its locator without the text, at the locators that RamificationOfCompleteDiscretelyValuedFields and the pinned Tau Ceti docstrings give (Different/Basic.lean, Different/Wild.lean, Different/Tower.lean, Different/Hilbert.lean, DiscreteValuationRing/LowerIndex.lean)"
+cited_for = ["1.2", "RamificationOfCompleteDiscretelyValuedFields §4a.4"]
