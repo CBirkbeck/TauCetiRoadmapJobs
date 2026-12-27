@@ -159,7 +159,7 @@
       {
        "name": "two_zeros",
        "kind": "computation",
-       "statement": "x_E − x(R)σ_E² is split with zeros (R, −R)"
+       "statement": "m = 1, d = 2, 2R ≠ 0: x_E − x(R)σ_E² is split with zeros (R, −R)"
       }
      ]
     },
@@ -278,7 +278,7 @@
       {
        "name": "two_zero_section",
        "kind": "computation",
-       "statement": "x_E − cσ_E²: 2·height(R) ≤ log 2 + 2(1 + N)log max(2, C_geo) + ht(c)"
+       "statement": "c ∈ ℚ with c³ + ac + b ≠ 0, R ≠ 0 with x(R) = c (so 2R ≠ 0), f = x_E − cσ_E²: 2·height(R) ≤ log 2 + 2(1 + N)log max(2, C_geo) + ht(c)"
       }
      ]
     },
@@ -380,7 +380,7 @@
       {
        "name": "avoid_sharp",
        "kind": "non-example",
-       "statement": "m = 1, d = 2, s = {Q}, P = −Q: no f"
+       "statement": "m = 1, d = 2, s = {Q} with 2Q ≠ 0, P = −Q: no f"
       },
       {
        "name": "pencil_needs_d_lt_n",
@@ -413,7 +413,7 @@
       {
        "name": "strict",
        "kind": "non-example",
-       "statement": "Q = P: δ(P)² > 0 = δ(2P)δ(0)"
+       "statement": "Q = P ≠ 0, ρ(P) < 1: δ(P)² > 0 = δ(2P)δ(0)"
       },
       {
        "name": "good_prime_units",
@@ -504,7 +504,7 @@
       {
        "name": "eigen_cost",
        "kind": "computation",
-       "statement": "m = 3: 9s_w² ≤ 9a_E²max(2, C_geo)²"
+       "statement": "m = 3, t ≠ 0, archimedean world: fee_w(3·eig_t) ≤ 9s_w² ≤ 9a_E²max(2, C_geo)²"
       }
      ]
     },
@@ -542,7 +542,7 @@
       {
        "name": "point_over_K",
        "kind": "degenerate",
-       "statement": "trivial twist, X = 0: H ≥ 0 forced; bound implied by rdLog K ≤ adelicCost K"
+       "statement": "trivial twist, X = 0, φ = id, m = 1, d = 3: H ≥ 0 forced; bound implied by rdLog K ≤ adelicCost K"
       },
       {
        "name": "count",
