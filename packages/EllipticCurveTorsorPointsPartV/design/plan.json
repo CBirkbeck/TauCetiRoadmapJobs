@@ -491,7 +491,7 @@
       {
        "name": "S_2_3",
        "kind": "computation",
-       "statement": "S = {2,3}: a = 48, l = 2311, v(v+2) = 5340720 = 48·111265, #GL₂(ℤ/2311) = 28510953055200 divides (v(v+2))²·l with quotient 2312"
+       "statement": "S = {2,3}: a = 48, residue 7; the prime 7 lies below the route's bound l > max T + b + 2 = 11 (T = S) yet satisfies the statement (#GL₂(ℤ/7) = 2016 divides 48²·7 with quotient 8); the first prime of the progression beyond the bound is l = 2311, v(v+2) = 5340720 = 48·111265, #GL₂(ℤ/2311) = 28510953055200 divides (v(v+2))²·l with quotient 2312"
       },
       {
        "name": "k_zero",

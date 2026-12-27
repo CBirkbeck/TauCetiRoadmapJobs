@@ -310,7 +310,7 @@ Locators: OAI26lib Sp/Fresh.lean (prime_not_dvd, fee, fresh; the private gl₂ a
 
 **Checks.**
 
-- *S = {2, 3}.* b = 6, a = 48, a² = 2304, and the residue is 7. The first prime of the progression is l = 7 + 2304 = 2311, with s = 1, v = 2310, v(v + 2) = 5340720 = 48·111265 and δ = 111265, prime to 6. #GL₂(ℤ/2311) = 28510953055200 divides (v(v + 2))²·2311 with quotient v + 2 = 2312. At q = 2, −log‖a²‖_2 = 8·log 2 ≈ 5.545 ≤ log 2304 ≈ 7.742, and fee(S, 2) ≈ 8.436.
+- *S = {2, 3}.* b = 6, a = 48, a² = 2304, and the residue is 7, itself a prime, which the route's bound l > max T + b + 2 = 11 (for T = S) excludes. The prime 7 satisfies the statement nonetheless, by the argument of the route at s = 0: v = 6, v(v + 2) = 48 = a, and #GL₂(ℤ/7) = 2016 divides 48²·7 with quotient v + 2 = 8; the bound belongs to the route, not to the statement. The first prime of the progression beyond the bound is l = 7 + 2304 = 2311, with s = 1, v = 2310, v(v + 2) = 5340720 = 48·111265 and δ = 111265, prime to 6. #GL₂(ℤ/2311) = 28510953055200 divides (v(v + 2))²·2311 with quotient v + 2 = 2312. At q = 2, −log‖a²‖_2 = 8·log 2 ≈ 5.545 ≤ log 2304 ≈ 7.742, and fee(S, 2) ≈ 8.436.
 - *S empty.* b = 1, a = 3 and the residue 2 modulo 9; the statement only asks l ∉ T and l > 2.
 - *k = 0.* ℚ(E[1]) = ℚ has diffLog 0 ≤ fee(S, q).
 
@@ -420,7 +420,7 @@ Locators: OAI26lib Sp/Stage.lean (Source, mark, Centered, Ready, Pole, Wide, wid
 
 ### Examples
 
-For S = {2, 3} the fresh prime 2311 and the fee log 2 + log 2304 at 2. For y² = x³ + x at 3, a point of order 3 in the reduction kernel. For K = ℚ(E[D]) ⊔ ℚ(i) the action of 3.14(b) is the Galois action on E[D] read through mark.
+For S = {2, 3} the fresh prime 2311 of the route and the fee log 2 + log 2304 at 2. For y² = x³ + x at 3, a point of order 3 in the reduction kernel. For K = ℚ(E[D]) ⊔ ℚ(i) the action of 3.14(b) is the Galois action on E[D] read through mark.
 
 ### Dependencies
 
