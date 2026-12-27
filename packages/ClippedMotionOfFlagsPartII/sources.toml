@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ClippedMotionOfFlagsPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "openai/math commit 25d68c0, Apache-2.0; machine-written, not refereed; the filing's M1. Printed page numbers equal page positions. Theorem 6.8, pp. 356-358 (parts (1)-(2) on p. 357). Section 6.4.2, pp. 399-405: Definition 6.51 on p. 399, Definition 6.52 and (6.12) on p. 400, end of the proof of Theorem 6.8(2) on pp. 404-405. The filing's 'l.N' locators are not reproduced in the roadmap. Same key as in ClippedMotionOfFlags, CalibrationOfShiftedHeight, QuadraticDistanceLattices and SimultaneousTranslatedFlagsPartV. Compared only (filed section 12), never a route input."
+locator_scheme = "theorem"
+locator = "Theorem 6.8; Section 6.4.2 with Definitions 6.51, 6.52 and (6.12)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T18:42:06Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0. The fetched file is RankCircuits/Torque/Ballet/Seams.lean. Read at the same commit through the same service: RankCircuits/Torque/Ballet/{Base, Flags, Duet, Prices, Pack, Signals}.lean. None contains sorry, an axiom, admit or native_decide; each sets synthInstance.maxSize, which the roadmap does not copy. Each of the 182 file:line locators of the filed text stands on the declaration it names, on the last line of a cited range, or (in Prices) on an omit line of the class arguments the filing names as omitted. Consulted as text, not built; cited by path and declaration name. Same key as in ClippedMotionOfFlags, CalibrationOfShiftedHeight, QuadraticDistanceLattices and SimultaneousTranslatedFlagsPartV."
+locator_scheme = "section"
+locator = "folder lean/OAI/NumberTheory/RankCircuits/Torque/Ballet: Seams, Base, Flags, Duet, Prices, Pack, Signals; by file and declaration"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Torque/Ballet/Seams.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Torque/Ballet/Seams.lean"
+fetched_at = "2026-12-27T18:42:07Z"
+sha256 = "e5413e93eba134b09e1939f94187b7929bbc11ea9de7451b2b533038277587ff"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.7", "2.8", "2.9", "2.10", "2.11"]
