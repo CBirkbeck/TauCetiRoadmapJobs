@@ -1,0 +1,1291 @@
+{
+ "roadmap": "EllipticCurveTorsorPointsPartIV",
+ "title": "Elliptic curve torsor points, part IV: two prescribed reductions on an elliptic curve over Q",
+ "parent": "EllipticCurveTorsorPoints",
+ "summary": "Serves the finiteness of Tate-Shafarevich groups of abelian varieties over number fields (TateShafarevichFiniteness): for elliptic curves over Q the source collection composes the theorem proved here with the reduction to seeds of EllipticCurveTorsorPointsPartV and one named input. This part proves the approximation property of EllipticCurveTorsorPoints 3.13(d) (two prescribed reductions on twists of large period) through local tools at a pad, harvest and release, a sparse section and one conjugation (the only use of hardness), an auxiliary origin of height at most e^(-P), preparation and the stage; it adds the prescription at finitely many primes and the ordinary request without hardness at every admissible level.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Local tools at a pad",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "padDist_ultra",
+     "statement": "dist_e(Q,Q') = rho_e(Q - Q') at a pad e over p is symmetric, in [0,1], zero on the diagonal and ultrametric, with dist_e(Q,R) = dist_e(Y,R) when dist_e(Q,Y) < dist_e(Y,R), and invariant under PadIso; r_p = 1/p has 0 < r_p < 1 and r_p^2 < r_p; for padQ e <= K, Q in E(K) and k <= p there are k samples in E(K) within r_p of Q and pairwise at distance r_p; a good p does not divide D; 0 <= log[K:Q], log[g(K):Q] = log[K:Q], log[K sup K':Q] <= log[K:Q] + log[K':Q].",
+     "hypotheses": [
+      "p prime, e a pad at p",
+      "(b): padQ e <= K, Q in E(K), k <= p",
+      "(c): K, K' number fields in Amb, g in AutC"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Distance.lean (rad, dst, dst_symm, dst_triangle, dst_far, samples); Marks.lean (dst_auto); Sizes.lean (good_not_dvd_D, log_finrank_nonneg, log_finrank_map, log_finrank_sup)"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.5",
+      "roadmap:EllipticCurveTorsorPointsPartIII §3.11",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.10",
+      "mathlib:IntermediateField.finrank_sup_le",
+      "mathlib:IntermediateField.equivMap"
+     ],
+     "api": [
+      {
+       "name": "padDist",
+       "role": "definition",
+       "statement": "dist_e(Q, Q') = rho_e(Q - Q')"
+      },
+      {
+       "name": "clusterRadius",
+       "role": "definition",
+       "statement": "r_p = 1/p"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one sample",
+       "kind": "degenerate",
+       "statement": "k = 1 gives the single sample Y_0 = Q"
+      },
+      {
+       "name": "strictness",
+       "kind": "non-example",
+       "statement": "Q = R, dist(Y,R) > 0: dist(Q,Y) = dist(Y,R) but dist(Q,R) = 0"
+      },
+      {
+       "name": "k <= p needed",
+       "kind": "non-example",
+       "statement": "k = p + 1: dist(Y_0, Y_p) = rho(pV) = p^-2 != r_p"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "Marks",
+     "statement": "Marks over K at p: points A(e,i) in E(K sup padQ e), pairwise at distance 1 at each pad, with g.A(e,i) = A(e',i) for g fixing K and PadIso(e,e',g); monotone in K; distances to marks transported. Pins pin(e,i) = n(ctr(e) - U) + omega_i satisfy g.pin(e,i) = pin(e',i) + n(U - g*U) when g.omega_i = omega_i and PadIso(e,e',g); for U in T(K), p not dividing N, E[N] <= E(K), omega injective into E[N], the pins are marks over K.",
+     "hypotheses": [
+      "K in Amb, p prime, iota a type",
+      "(c): U in T(K), p not dividing N, E[N] <= E(K), omega injective with values in E[N]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Marks.lean (Marks, Marks.mono, Marks.dst_auto, pins, auto_pins, marks_pins)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.2",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.10"
+     ],
+     "api": [
+      {
+       "name": "Marks.mono",
+       "role": "monotonicity",
+       "statement": "marks over K are marks over every K' >= K"
+      },
+      {
+       "name": "pins",
+       "role": "construction",
+       "statement": "pin(e,i) = n(ctr(e) - U) + omega_i"
+      }
+     ],
+     "tests": [
+      {
+       "name": "n = 0",
+       "kind": "degenerate",
+       "statement": "pins are the offsets and the correction n(U - g*U) vanishes"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "Cheap",
+     "statement": "Cheap over K (degree d, cost H): f in Sects(1,d) equivariant over K with fee <= 1 at every pad and fee <= e^H at archimedean worlds; tight for A,k: moreover fee_e f(Q) <= r_p^k within r_p of a mark. Both monotone; tight times cheap is tight; fee transported under PadIso for g fixing K. Every E has cheap spanning with some kappa >= 0, and for d >= 2 every point has a cheap section of cost kappa d not vanishing there. TightSpan monotone in H; TightSpan(K,A,k,d,k log p + kappa d); pencil: tight sections nonvanishing at every point and 0 < d < n give TightSpan(K,A,k,d+n,H+kappa n).",
+     "hypotheses": [
+      "K in Amb, d in N, H real",
+      "A points indexed by pads at p and iota, k in N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Cheap.lean (Cheap, Tight, Tight.mul, fee_iso, CheapSpan, exists_cheapSpan, CheapSpan.free, TightSpan, TightSpan.mono, CheapSpan.trivial, CheapSpan.pencil)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.1",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.5",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.6",
+      "roadmap:EllipticCurveTorsorPointsPartIII §3.11",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.10",
+      "mathlib:Submodule.span"
+     ],
+     "api": [
+      {
+       "name": "Tight.mul",
+       "role": "product",
+       "statement": "tight (d,H) times cheap (n,H') is tight (d+n,H+H')"
+      },
+      {
+       "name": "CheapSpan",
+       "role": "predicate",
+       "statement": "cheap sections of cost kappa d span Sects(1,d) for every K,d"
+      },
+      {
+       "name": "TightSpan",
+       "role": "predicate",
+       "statement": "tight sections of degree d and cost H span Sects(1,d)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "k = 0",
+       "kind": "degenerate",
+       "statement": "every cheap section is tight"
+      },
+      {
+       "name": "degree 0",
+       "kind": "computation",
+       "statement": "constant p^k is tight of cost k log p, the cost of (e) at d = 0"
+      },
+      {
+       "name": "d >= 2 needed",
+       "kind": "non-example",
+       "statement": "Sects(1,1) = C sigma_E vanishes at 0"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "prescribe_pair",
+     "statement": "Nearness and forcing at a pad relative to a set Phi of sections of degree J; prescription at two primes p != q: with Phi cheap over K of degree J and cost H spanning Sects(1,J), and properties forceable at every pad over p and over q, some cheap f over K of degree J and cost log J + adelicCost K + 3 log p + 3 log q + H satisfies them at every representative pad over p and q.",
+     "hypotheses": [
+      "K a number field, J > 0",
+      "Phi cheap over K, degree J, cost H, spanning Sects(1,J)",
+      "p != q primes, G_e forceable at every pad over p, G'_e' at every pad over q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Prescribe.lean (Near, Near.uniform, CanForce, prescribe_pair)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8"
+     ],
+     "api": [
+      {
+       "name": "Near",
+       "role": "definition",
+       "statement": "fee_e(f - f0)(Q) <= r_p^3 eps whenever fee_e phi(Q) <= eps for all phi in Phi"
+      },
+      {
+       "name": "CanForce",
+       "role": "definition",
+       "statement": "some f0 equivariant over K sup padQ e with fee_e f0 <= 1 such that every f equivariant over K near f0 satisfies G"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exponent 3",
+       "kind": "non-example",
+       "statement": "exponent 2 would make the landing comparison r_p^2 < r_p^2 fail"
+      }
+     ]
+    },
+    {
+     "id": "1.4(d)",
+     "kind": "theorem",
+     "name": "prescribe",
+     "statement": "Prescription at a finite set S' of primes: with Phi as in 1.4(c) and G_(p,e) forceable at every pad over every p in S', some cheap f over K of degree J and cost log J + adelicCost K + sum_(p in S') 3 log p + H satisfies G_(p,e) at every representative pad over every p in S'. 1.4(c) is S' = {p,q}.",
+     "hypotheses": [
+      "K a number field, J > 0, Phi as in 1.4(c)",
+      "S' a finite set of primes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Prescribe.lean (prescribe)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "S' empty",
+       "kind": "degenerate",
+       "statement": "a cheap section of cost log J + adelicCost K + H with no prescription"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "exists_clusters",
+     "statement": "Cluster sets for marks A_i (iota finite) and k at a pad e: Z <= E(K), pairwise >= r_p apart, k points within r_p of each A_i, each point with at most k neighbours and distance 1 to the rest. Existence with #Z = J and sum 0 when p good, padQ e <= K, A_i in E(K) pairwise at distance 1, k <= p, |N|_e = 1, E[N] <= E(K), 2J < N^2, #iota k + 2 <= J. Test point Y with dist(Y,R) = r_p^2 and product of distances >= r_p^2, or >= r_p^(2+k) when R is near a mark.",
+     "hypotheses": [
+      "p good, e a pad at p, K in Amb, padQ e <= K",
+      "A_i in E(K) pairwise at distance 1, k <= p",
+      "N with |N|_e = 1, E[N] <= E(K), 2J < N^2, #iota k + 2 <= J"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Clusters.lean (Clusters, exists_clusters, Clusters.test)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.5",
+      "roadmap:EllipticCurveTorsorPointsPartIII §3.11",
+      "roadmap:EllipticCurveEnvironments §1.1"
+     ],
+     "api": [
+      {
+       "name": "Clusters",
+       "role": "definition",
+       "statement": "the four conditions of 1.5(a)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no marks",
+       "kind": "degenerate",
+       "statement": "iota empty, k = 0: J - 2 isolated points and a final pair"
+      },
+      {
+       "name": "2J < N^2",
+       "kind": "characterisation",
+       "statement": "the final pair avoids 2J points of the N^2 points of E[N]"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "force_landing",
+     "statement": "A section lands at a pad e over p if it is split, its zeros lie in E(K sup padQ e), and k zeros lie within r_p of each mark A(e,i); landing is transported under PadIso by g fixing K; landing can be forced at every pad over p relative to the tight sections of degree J and cost H.",
+     "hypotheses": [
+      "K a number field, A marks over K at a good prime p (iota finite), k <= p",
+      "p not dividing N, E[N] <= E(K), 2J < N^2, #iota k + 2 <= J, H real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Landing.lean (AllRoots, Landed, Landed.transport, template, force_landing)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "roadmap:EllipticCurveTorsorPoints §2.2",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.1",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.2",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.4",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.5",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.7",
+      "roadmap:EllipticCurveTorsorPointsPartIII §3.11",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1"
+     ],
+     "api": [
+      {
+       "name": "Landed",
+       "role": "definition",
+       "statement": "split, zeros in E(K sup padQ e), k zeros near each mark"
+      }
+     ],
+     "tests": [
+      {
+       "name": "normalising point",
+       "kind": "non-example",
+       "statement": "normalised at a point of green r_p the factor is r_p^J and the probe comparison fails"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "force_bulk",
+     "statement": "Bulk J over K: every nonempty finite set of zeros stable under the automorphisms fixing K has at least J elements. For q good, J even and Phi cheap of degree J, bulk J can be forced at every pad over q relative to Phi, by the template sigma_E^J - z x_E^(J/2) with z a uniformiser of K at e.",
+     "hypotheses": [
+      "K a number field, q a good prime, J even",
+      "Phi a set of cheap sections over K of degree J"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Eisenstein.lean (Bulk, bulk_radius, force_bulk)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.1",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1"
+     ],
+     "api": [
+      {
+       "name": "Bulk",
+       "role": "definition",
+       "statement": "stable finite sets of zeros have at least J elements"
+      }
+     ],
+     "tests": [
+      {
+       "name": "J = 2",
+       "kind": "computation",
+       "statement": "Z = {Q,-Q}: y = -lambda(Q)^2, |e(y)| = rho(Q)^2 = |e(z)|"
+      },
+      {
+       "name": "non-uniformiser",
+       "kind": "non-example",
+       "statement": "z^2 in place of z gives only bulk J/2"
+      },
+      {
+       "name": "J odd",
+       "kind": "non-example",
+       "statement": "x_E^(J/2) is not a section"
+      }
+     ]
+    },
+    {
+     "id": "1.8",
+     "kind": "theorem",
+     "name": "often_forms",
+     "statement": "Often_K(theta, phi) of EllipticCurveTorsorPoints 3.13(c), the notion of LocalDifferentsThroughEmbeddingsPartIII 2.8: monotone in the field, the fraction and the event (cited), with (J-2)/J >= 1 - P^(-200) for J >= 2P^200; covering criterion (cited), in the form over K' with Z of size J and g_R carrying Y to R.",
+     "hypotheses": [
+      "K <= K' number fields, p prime",
+      "(b): phi stable under precomposition by the automorphisms fixing the field; iota finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Often.lean (Often.imp, Often.mono, often_cover), located; statements cited"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §2.8",
+      "roadmap:EllipticCurveTorsorPoints §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "threshold",
+       "kind": "computation",
+       "statement": "at J = 2P^200, (J-2)/J = 1 - P^(-200)"
+      },
+      {
+       "name": "fraction 0",
+       "kind": "degenerate",
+       "statement": "Often_K(0, phi) holds with s empty"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The engine",
+   "targets": [
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "harvest",
+     "statement": "A harvested point for (K,A,k,J,H) is an algebraic Y with height(Y) <= H, its K-orbit inside J points, Y in E(K sup padQ e) at every pad over p, and Often_K'(k/J, e -> dist_e(Y,A(e,i)) <= r_p) over every number field K' >= K with Y in E(K'). Theorem: for good p != q, marks over K at p, k <= p, p not dividing N, E[N] <= E(K), J even, 2J < N^2, #iota k + 2 <= J, TightSpan(K,A,k,J,H) and log J + adelicCost K + 3 log p + 3 log q + H <= J H', a harvested point for (K,A,k,J,H') exists.",
+     "hypotheses": [
+      "K a number field",
+      "p, q good, p != q; A marks over K at p, iota finite, k <= p",
+      "p not dividing N, E[N] <= E(K), J even, 2J < N^2, #iota k + 2 <= J",
+      "TightSpan(K,A,k,J,H); log J + adelicCost K + 3 log p + 3 log q + H <= J H'"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Harvest.lean (Harvest, harvest)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:1.6",
+      "target:1.7",
+      "target:1.8",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.4",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §2.8"
+     ],
+     "api": [
+      {
+       "name": "Harvest",
+       "role": "definition",
+       "statement": "the four conditions of 2.9(a)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "k = 0",
+       "kind": "degenerate",
+       "statement": "the condition on fractions holds with the empty set"
+      },
+      {
+       "name": "J = 2",
+       "kind": "degenerate",
+       "statement": "iota empty or k = 0; the orbit is a pair"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "Harvest.release",
+     "statement": "(a) the field of a harvested point is unramified at p, of degree <= J[K:Q], with R <= 2(2(kappa J + JH) + adelicCost K + 1 + log J + log[K:Q]); (b) division by n with prime factors in S keeps Unram at p, multiplies the degree by at most n^2 and adds sum_S (log q + 2 log n) to R; (c) release: for the pins of T,U,n,omega and Y harvested, a point Q1 in T(K') with the degree and R bounds, height(Q1) <= 2(height(U) + H/n^2) and Often_K'(k/J, e -> rho_e(n(Q1 - ctr(e)) - omega_i) < 1).",
+     "hypotheses": [
+      "Unram(K,p), cheap spanning kappa, J >= 3",
+      "S finite, primes outside S good, p not in S, n >= 1 with no prime factor outside S",
+      "(c): U in T(K), A the pins of T,U,n,omega"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Release.lean (Harvest.field, division_extension, Harvest.release)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.8",
+      "target:2.9",
+      "roadmap:EllipticCurveTorsorPoints §2.2",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPoints §3.7",
+      "roadmap:EllipticCurveTorsorPoints §3.10",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.10",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3",
+      "roadmap:EllipticCurveEnvironments §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = 1",
+       "kind": "degenerate",
+       "statement": "Q = Y, K' = K satisfies (b)"
+      },
+      {
+       "name": "degree n^2",
+       "kind": "computation",
+       "statement": "n = 2: the four halves Q + tau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Sparse sections and one conjugation",
+   "targets": [
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "sparse",
+     "statement": "(a) disc bound: at a good pad, fee_e f <= 1 everywhere, k samples within r_p of Q pairwise at distance r_p with fee <= r_p^k give fee_e f(Q) <= r_p^k. (b) sparse: for good p, marks over K at p, k <= p, cheap spanning kappa, d > 0, mu with k(#iota k) < mu d and log d + mu log p + adelicCost K + 1 + log[K:Q] + log 2 + kappa d <= H, some nonzero f is tight over K of degree d and cost H.",
+     "hypotheses": [
+      "p good; (b): K a number field, A marks over K at p, iota finite, k <= p",
+      "cheap spanning kappa, d > 0, k(#iota k) < mu d, the cost inequality"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Sparse.lean (disk_bound, sparse)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:EllipticCurveTorsorPoints §2.2",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.1",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.2",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.7",
+      "roadmap:EllipticCurveTorsorPointsPartIII §3.11",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.7",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.2",
+      "mathlib:NumberField.house"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "k = 0",
+       "kind": "degenerate",
+       "statement": "the disc bound is the hypothesis"
+      },
+      {
+       "name": "mu >= 1",
+       "kind": "non-example",
+       "statement": "with no marks the count 0 < mu d needs mu >= 1"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "span_moved",
+     "statement": "(a) for f tight over K, g in AutC, V in E(K^g) with g.A(e o g, i) = A(e,i) + V, Omega >= adelicCost(K^g) + 2d height(V) + sum_S log q, f' cheap over K^g and Q with f(g^-1 (Q+V)) != 0, f'(Q-V) != 0, some f1 tight over K^g of degree 2d and cost Omega + H + H' has f1(Q) != 0. (b) for f != 0 tight over K for the pins of T,U,1,omega, T eta-hard, omega_i in E(F), d^2[F:Q] < eta, Omega >= 0 bounding adelicCost(K^g) + 2d height(U - g*U) + sum_S log q for every g, d >= 2, n > 2d: TightSpan(K^g, pins, k, 2d+n, Omega + H + kappa d + kappa n) for some g.",
+     "hypotheses": [
+      "K a number field, S finite with primes outside S good",
+      "(b): cheap spanning kappa, U in T(K), T eta-hard, F a number field with omega_i in E(F), d^2[F:Q] < eta, d >= 2, n > 2d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Move.lean (move, span_moved)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:EllipticCurveTorsorPoints §2.3",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPoints §3.8",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.2",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.3",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.5",
+      "roadmap:EllipticCurveTorsorPointsPartIII §3.11",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "g fixing K",
+       "kind": "degenerate",
+       "statement": "V = 0, K^g = K, the paired section is f f' and (a) is the product case"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The auxiliary origin",
+   "targets": [
+    {
+     "id": "4.13",
+     "kind": "definition",
+     "name": "Auxiliary",
+     "statement": "ell(q) = 3 if q = 2, else 2. The auxiliary statement: for every E and S with primes outside S good, for all large u, for every p, M, T with Input, if some number field F0 has 0 in T(F0), E[M] <= E(F0) and adelicCost F0 <= P^210, then some number field K and algebraic U in T(K) have height(U) <= e^(-P), [K:Q] <= M^2, adelicCost K <= P^220, and for every q in S u {p} and pad e at q some j with every g fixing padQ e and E[ell(q)^j] pointwise fixing K.",
+     "hypotheses": [
+      "E a metrized theta model, S finite with primes outside S good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Auxiliary.lean (twoOrThree, Auxiliary)"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "choice of ell",
+       "kind": "non-example",
+       "statement": "a constant ell = 2 divides q = 2"
+      }
+     ]
+    },
+    {
+     "id": "4.13(b)",
+     "kind": "definition",
+     "name": "InputWeak",
+     "statement": "Input'(S,u,p,M,T): p not in S, P <= log p <= 2P, p <= M, log M <= P^103, T killed by M. The weak auxiliary statement is 4.13(a) with Input' in place of Input; it implies 4.13(a).",
+     "hypotheses": [
+      "S finite set of primes, u a parameter, p prime, M in N, T a twist"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Auxiliary.lean (Auxiliary); route read without the hardness clause of Input"
+     },
+     "prerequisites": [
+      "target:4.13",
+      "roadmap:EllipticCurveTorsorPoints §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial twist",
+       "kind": "non-example",
+       "statement": "the trivial twist satisfies Input' (for suitable p, M) but is not P^(10B)-hard"
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "exists_blocks",
+     "statement": "(a) digits: n < ell^(2c) is a sum of squares of at most ell^2 c divisors of ell^c; for m >= 2 with log m <= P^103 there are such k_i with #iota + 2 <= P^104 and 2 + sum k_i^2 = m^2. (b) block datum for (T,m,e): finite I with i0, k_i | ell^c, sum k_i^2 = m^2, centres C_i in T(padQ e), sum k_i^2 C_i = 0, rho_e(ell^c(C_i - C_j)) > r_q^(#I+4). (c) T killed by m, m >= 2, log m <= P^103 give a block datum with #I <= P^104.",
+     "hypotheses": [
+      "T a twist, m in N, e a pad at a prime q, ell = ell(q)",
+      "(c): T killed by m, m >= 2, log m <= P^103"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Auxiliary/Blocks.lean (squares, squares_param, Blocks, exists_blocks)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.5",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.10"
+     ],
+     "api": [
+      {
+       "name": "Blocks",
+       "role": "definition",
+       "statement": "the block datum of 4.14(b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "digits of 13",
+       "kind": "computation",
+       "statement": "ell = 2, c = 2: 13 = 1 + 4 + 4 + 4, four members dividing 4"
+      },
+      {
+       "name": "m = 2",
+       "kind": "computation",
+       "statement": "four centres of weight 1"
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "template_blocks",
+     "statement": "Roots R(i,tau) = C_i + tau (tau in E[k_i]): m^2 of them, injective, sum 0, pairwise rho > varrho = r_q^(nu+4), in E(padAlg e), permuted by g* for g fixing padQ e and fixed when g fixes E[ell^c]; probes rho_e(k_j(Y - C_j)) >= varrho when rho_e(Y - R) = varrho. Template: for T killed by m >= 1 and r_q^b s_e <= 1, a split f in Sects(m,1) with zeros the roots, twist-equivariant over padQ e, fee_e f <= 1, and fee_e f(Y) > r_q^(1+(nu+4+2b)nu) at a probe of each root.",
+     "hypotheses": [
+      "beta a block datum for (T,m,e), nu = #I",
+      "(b): T killed by m >= 1, b in N with r_q^b s_e <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Auxiliary/Roots.lean (root, sum_root, sep_root, inj_root, root_padAlg, twist_root, fixed_root, probe); Auxiliary/Template.lean (template)"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "roadmap:EllipticCurveTorsorPoints §2.5",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.1",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.2",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.4",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.8",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1",
+      "roadmap:EllipticCurveEnvironments §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "count",
+       "kind": "compatibility",
+       "statement": "sum k_i^2 = m^2 = dim Sects(m,1)"
+      },
+      {
+       "name": "grid sum",
+       "kind": "computation",
+       "statement": "E[2] sums to 2tau1 + 2tau2 = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "targets",
+     "statement": "Locally split at e: fee_e f <= 1, split, and some j with g fixing padQ e and E[ell(q)^j] fixing every zero for g*. Target of precision n: twist-equivariant over padQ e, and every f twist-equivariant over Q with fee_e(f - f0) <= r_q^n is locally split. Transport under PadIso; a block datum with r_q^b s_e <= 1 and 1 + (nu+4+2b)nu <= n gives a target of precision n; for all large u every pad has a target of precision floor(P^210) for T killed by m >= 2 with log m <= P^103.",
+     "hypotheses": [
+      "T a twist killed by m",
+      "(e): m >= 2, log m <= P^103, u large"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Auxiliary/Local.lean (LocalSplit, prec, Target, LocalSplit.transport, Blocks.target, targets)"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "target:4.15",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.1",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.4",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.7",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.8",
+      "roadmap:EllipticCurveTorsorPointsPartIII §3.11",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.1",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:EllipticCurveEnvironments §4.11"
+     ],
+     "api": [
+      {
+       "name": "LocalSplit",
+       "role": "definition",
+       "statement": "4.16(a)"
+      },
+      {
+       "name": "Target",
+       "role": "definition",
+       "statement": "4.16(b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "m = 2, b = 1",
+       "kind": "computation",
+       "statement": "precision 1 + 10*4 = 41 suffices"
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "auxiliary",
+     "statement": "The auxiliary statement 4.13(a) holds.",
+     "hypotheses": [
+      "none beyond those of 4.13(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Auxiliary/Proof.lean (auxiliary)"
+     },
+     "prerequisites": [
+      "target:4.13",
+      "target:4.14",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPoints §3.7",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.4",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.7",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.8",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.9",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.10",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponent chain",
+       "kind": "computation",
+       "statement": "P^210 -> P^212 -> P^214 -> P^216 -> P^220"
+      },
+      {
+       "name": "M >= e^P",
+       "kind": "non-example",
+       "statement": "with M = 2 the height bound is only P^214/4"
+      }
+     ]
+    },
+    {
+     "id": "4.17(b)",
+     "kind": "theorem",
+     "name": "auxiliary_weak",
+     "statement": "The weak auxiliary statement 4.13(b) holds; 4.17(a) follows.",
+     "hypotheses": [
+      "none beyond those of 4.13(b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Auxiliary/Proof.lean (auxiliary); the route uses only the clauses of Input'"
+     },
+     "prerequisites": [
+      "target:4.13",
+      "target:4.14",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPoints §3.7",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.4",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.7",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.8",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.9",
+      "roadmap:EllipticCurveTorsorPointsPartIII §2.10",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Preparation, the stage and the headline",
+   "targets": [
+    {
+     "id": "5.18",
+     "kind": "theorem",
+     "name": "prepare",
+     "statement": "Games (E,S,u,p,M,T,kappa,q,U): Input, primes outside S good, #S <= L, sum_S log <= L, cheap spanning kappa <= L, q good with log q <= L, height(U) <= e^(-P); then p good, p != q. Wallets (S,u,p,K,alpha): Unram(K,p), log[K:Q] <= alpha P^104, R_K <= alpha P^220, localDiff <= alpha 10^15 L over S; add under composita, pass to g(K); ready = wallet 4, U in T(K), E[D] <= E(K), giving adelicCost K <= P^230. Preparation: for all large u and every p,M,T with Input there are kappa,q,U,F with a game, F ready and every F^g ready.",
+     "hypotheses": [
+      "E a metrized theta model, S finite with primes outside S good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Prep.lean (Game, Wallet, Ready, Ready.cost, Wallet.sup, Wallet.map, prepare)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:4.13",
+      "target:4.17",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPoints §3.9",
+      "roadmap:EllipticCurveTorsorPoints §3.10",
+      "roadmap:EllipticCurveTorsorPoints §3.11",
+      "roadmap:EllipticCurveTorsorPoints §3.12",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3"
+     ],
+     "api": [
+      {
+       "name": "Game",
+       "role": "definition",
+       "statement": "5.18(a)"
+      },
+      {
+       "name": "Wallet",
+       "role": "definition",
+       "statement": "5.18(b)"
+      },
+      {
+       "name": "Ready",
+       "role": "definition",
+       "statement": "wallet 4, U in T(K), E[D] <= E(K)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ready cost",
+       "kind": "computation",
+       "statement": "P^230 = X^23000 < J_u = 8X^30000"
+      },
+      {
+       "name": "p != q",
+       "kind": "characterisation",
+       "statement": "log q <= L = log P < P <= log p"
+      }
+     ]
+    },
+    {
+     "id": "5.18(d)",
+     "kind": "definition",
+     "name": "WeakGame",
+     "statement": "A weak game is a game with Input' in place of Input; every game is a weak game, and the consequences of 5.18(a) hold for weak games.",
+     "hypotheses": [
+      "as in 5.18(a) with Input'"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Prep.lean (Game), read without the hardness clause of Input"
+     },
+     "prerequisites": [
+      "target:5.18",
+      "target:4.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.18(e)",
+     "kind": "theorem",
+     "name": "prepare_weak",
+     "statement": "Preparation with Input' in place of Input and weak game in place of game; 5.18(c) follows.",
+     "hypotheses": [
+      "E a metrized theta model, S finite with primes outside S good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Prep.lean (prepare), route read with Input' and EllipticCurveTorsorPoints 3.12(d)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:4.13",
+      "target:4.17",
+      "target:5.18",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPoints §3.9",
+      "roadmap:EllipticCurveTorsorPoints §3.10",
+      "roadmap:EllipticCurveTorsorPoints §3.11",
+      "roadmap:EllipticCurveTorsorPoints §3.12",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:LocalDifferentsThroughEmbeddings §2.4",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.19",
+     "kind": "theorem",
+     "name": "Game.stage",
+     "statement": "For a game and K ready, n with 1 <= n <= D and no prime factor outside S, omega: iota -> E[D] injective, k <= J_u, #iota k + 2 <= J_u, 1 <= b <= P and TightSpan(K, pins of T,U,n,omega, k, J_u, 10^6 J_u b): some K', Q1 with Fine, height(Q1) <= 2(e^(-P) + 10^9 b/n^2) and Often_K'(k/J_u, e -> rho_e(n(Q1 - ctr(e)) - omega_i) < 1) for each i.",
+     "hypotheses": [
+      "a game and K ready",
+      "the hypotheses of 5.19(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Stage.lean (firstDeg, stageDeg, Game.stage)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.8",
+      "target:2.9",
+      "target:2.10",
+      "target:5.18",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "stage degree",
+       "kind": "computation",
+       "statement": "J_u = 2^(3+30000t) even, log J_u <= 400 L"
+      }
+     ]
+    },
+    {
+     "id": "5.19(b)",
+     "kind": "theorem",
+     "name": "Game.stage_weak",
+     "statement": "5.19(a) for weak games; 5.19(a) follows.",
+     "hypotheses": [
+      "a weak game and K ready",
+      "the hypotheses of 5.19(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Stage.lean (Game.stage), whose route uses no hardness"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.8",
+      "target:2.9",
+      "target:2.10",
+      "target:5.18",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.20",
+     "kind": "theorem",
+     "name": "Game.pair",
+     "statement": "For a game and K ready: (a) single step: K', Q1 with Fine, height <= P^2/D^2, Often_K'(1 - P^(-200), some tau in E[D] with rho_e(Q1 - ctr(e) - tau) < 1); (b) pair step, if every K^g is ready and tau in E[D]: K', Q1 with Fine, height <= X^20 sqrt X, Often_K'(X^(-40), rho_e(Q1 - ctr(e)) < 1) and Often_K'(X^(-40), rho_e(Q1 - ctr(e) - tau) < 1).",
+     "hypotheses": [
+      "a game and K ready",
+      "(b): K^g ready for every g, tau in E[D]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Approx.lean (Game.single, private); Pair.lean (pairCount, sparseCount, pair_start, pair_span, Game.pair)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.8",
+      "target:3.11",
+      "target:3.12",
+      "target:5.18",
+      "target:5.19",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPoints §3.8",
+      "roadmap:EllipticCurveTorsorPoints §3.9",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:EllipticCurveTorsorPointsPartIII §3.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "counts",
+       "kind": "computation",
+       "statement": "k_u/J_u = X^(-40); 2d_u + 6d_u = J_u; 128X^59920 < 512X^59920"
+      },
+      {
+       "name": "tau = 0",
+       "kind": "degenerate",
+       "statement": "one offset, the two events coincide"
+      }
+     ]
+    },
+    {
+     "id": "5.20(c)",
+     "kind": "theorem",
+     "name": "Game.single_level",
+     "statement": "For a weak game, K ready and n with 1 <= n <= D and no prime factor outside S: K', Q1 with Fine, height(Q1) <= P^2/n^2 and Often_K'(1 - P^(-200), some tau in E[n] with rho_e(Q1 - ctr(e) - tau) < 1). 5.20(a) is the case of a game and n = D.",
+     "hypotheses": [
+      "a weak game, K ready",
+      "1 <= n <= D, no prime outside S divides n"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Proposition 2.4 (1), p. 18"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.8",
+      "target:5.18",
+      "target:5.19",
+      "roadmap:EllipticCurveTorsorPoints §1.1",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:EllipticCurveTorsorPointsPartIII §3.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = 1",
+       "kind": "degenerate",
+       "statement": "E[1] = {0}: reduction to the centre, height <= P^2"
+      }
+     ]
+    },
+    {
+     "id": "5.21",
+     "kind": "theorem",
+     "name": "approx",
+     "statement": "The approximation property of EllipticCurveTorsorPoints 3.13(d) holds: for every E and S with primes outside S good, for all large u, for every p, M, T with Input: (ordinary) K, Q with Fine, height(Q) <= P^2/D^2 and Often_K(1 - P^(-200), some tau in E[D] with rho_e(Q - ctr(e) - tau) < 1); (switch) for every tau in E[D], K, Q with Fine, height(Q) <= X^20 sqrt X and both Often_K(X^(-40), ...) for the centre and the centre plus tau.",
+     "hypotheses": [
+      "E a metrized theta model",
+      "S finite with every prime outside S good",
+      "Input(S,u,p,M,T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SF/Seed/Approx.lean (approx); SF/Twist/Approx.lean (Input, Fine, Often, Approx)"
+     },
+     "prerequisites": [
+      "target:5.18",
+      "target:5.20",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "height bounds",
+       "kind": "computation",
+       "statement": "X^20 sqrt X = P^0.205; X^(-40) = P^(-2/5)"
+      },
+      {
+       "name": "(a) in (c)",
+       "kind": "compatibility",
+       "statement": "D is a power of 2 and 2 is in S"
+      }
+     ]
+    },
+    {
+     "id": "5.21(c)",
+     "kind": "theorem",
+     "name": "approx_ordinary_weak",
+     "statement": "For every E and S with primes outside S good, for all large u, for every p, M, T with Input' and every n with 1 <= n <= D whose prime factors lie in S: K, Q with Fine, height(Q) <= P^2/n^2 and Often_K(1 - P^(-200), some tau in E[n] with rho_e(Q - ctr(e) - tau) < 1). The ordinary request of 5.21 is the case n = D under Input.",
+     "hypotheses": [
+      "E a metrized theta model",
+      "S finite with every prime outside S good",
+      "Input'(S,u,p,M,T)",
+      "1 <= n <= D with prime factors in S"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Proposition 2.4 (1), p. 18 (no period condition for ordinary requests; every 1 <= D <= P^B)"
+     },
+     "prerequisites": [
+      "target:5.18",
+      "target:5.20",
+      "roadmap:EllipticCurveTorsorPoints §3.13",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartII §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial twist",
+       "kind": "non-example",
+       "statement": "satisfies Input' but not hardness; (c) applies, the switch does not"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EllipticCurveTorsorPoints",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13"
+   ],
+   "what": "parameter and sizes, points over subfields, green and chord, height, points of given depth, twists and centres, fields of definition, hardness, division fields, inertia at good primes, ramification of division fields, splitting field cost (3.12(d)), Input/Fine/Often and the approximation property"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartIII",
+   "sections": [
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§3.11"
+   ],
+   "what": "sections as functions on points, canonical values, factorisation, x_E and paired translation, total height of zeros, conjugates and cheap spanning, the pencil, root location, twisted sections, small spanning sections, root discriminant of a point, green scaling and isometries"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddings",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§2.4",
+    "§3.8",
+    "§4.10",
+    "§4.11"
+   ],
+   "what": "fixed fields, pads, padQ/padAlg, local differents, inertia, adelic cost, the class of place data and its instance (3.8(g)), worlds"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddingsPartII",
+   "sections": [
+    "§1.1",
+    "§1.3"
+   ],
+   "what": "the laws of local differents and their consequences; the class holds"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddingsPartIII",
+   "sections": [
+    "§1.1",
+    "§1.5",
+    "§1.7",
+    "§2.8"
+   ],
+   "what": "representative pads and PadIso, equivariant functions and approximation of sections, Siegel's lemma with congruences, fractions of embeddings"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironments",
+   "sections": [
+    "§1.1",
+    "§4.11"
+   ],
+   "what": "grids, places of C, good primes, metrized theta models"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironmentsPartII",
+   "sections": [
+    "§2.7",
+    "§4.14"
+   ],
+   "what": "the disc function and its ultrametric law; slack, delta = rho at good pads"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironmentsPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "the local parameter, multiplication by n, separation of torsion; packing"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartV",
+   "what": "5.21, its hypothesis that the approximation property holds"
+  },
+  {
+   "roadmap": "SmallSectionsOnAmbientAbelianVarietiesPartIII",
+   "what": "1.8(b), the covering criterion in the form applied"
+  },
+  {
+   "roadmap": "AbelianTorsorPointsPartVI",
+   "what": "1.8(a), monotonicity of fractions"
+  },
+  {
+   "roadmap": "TateShafarevichFiniteness",
+   "what": "prose only: the elliptic case over Q of the manuscript's points of torsors"
+  }
+ ],
+ "gaps": []
+}
