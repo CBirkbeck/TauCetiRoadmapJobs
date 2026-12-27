@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RestrictionToSynchronizedIntervalsPartVII~1",
+  "head": "5e421fde3a6529eb67be1a4014d1b1cb17acf939",
+  "pr": 9545,
+  "folder": "RestrictionToSynchronizedIntervalsPartVII",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1-1.5, 2.9-2.15, 4.20, 4.22, 4.24 checked against 24 files of OAI26lib Rebase at 25d68c0 (no sorry or axiom), plus 13 manuscript page locators. Supplier citations resolved at the open heads of RestrictionToSynchronizedIntervalsPartVI (#9546), PartIV, PartV, RestrictionSpacesOfStations, PartII, PartIII and at the board texts of the HLC parts, VerticalFluxReduction and RestrictionToSynchronizedIntervalsPartII. Gate, dependency check (0 problems), section check (0 findings) and elaboration (exit 0, no warnings) rerun; adversarial table with computed values; filed text compared, no departures. Small corrections: description's prerequisites and merge order omit RestrictionToSynchronizedIntervalsPartVI; needs lines still cite Part VI without ids; every-air form of 2.12-2.13 attributed to the library. Scope in scope by maintainers' decision 1.",
+  "text": "8c29fb79019a1c7a",
+  "supplier_gaps": "add"
+ }
+}
