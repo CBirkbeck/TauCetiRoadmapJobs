@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GraphConnectivityAndFlows~6",
+  "head": "25ea784a1c2a2a46321acd274a849f478722f94c",
+  "pr": 9486,
+  "folder": "GraphConnectivityAndFlows",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 35 changed lines since 2995feb. Checked the supplier addition §4.5 (monotone minimizers) at the end of Layer 4: its statement, uniqueness clause, one-point remark, ring example and three Checks were recomputed on instances; the statement and the example identity were proved in a Lean probe at the pins by the section's route through TauCeti.IsSubmodular.isMinOn_sup_inf; placement, numbering and absence of record lines, list lines and hidden text were checked; the consumer's use (RestrictionToSynchronizedIntervals 0.23(c)) was read against it; Mathlib, Tau Ceti and the roadmaps were searched for an existing statement (none; #9487 adds an overlapping §4.5, conflict confirmed by trial merge). The seeded sample falls outside the changed text. Automatic checks all passed; dependency check 0 problems, section check 0 findings, rerun; Suggested.lean (unchanged) elaborates with sorry warnings only. Corrections: shared id §4.5 with #9487 and no stated order; Downstream consumers lacks RestrictionToSynchronizedIntervals.",
+  "text": "c554136ba2c29eaa",
+  "supplier_gaps": "add"
+ }
+}
