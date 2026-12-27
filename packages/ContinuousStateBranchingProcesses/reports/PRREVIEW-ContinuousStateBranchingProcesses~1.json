@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ContinuousStateBranchingProcesses~1",
+  "head": "1df1e3b59e4898c5a8f8e0725d32c1c585f54c39",
+  "pr": 9550,
+  "folder": "ContinuousStateBranchingProcesses",
+  "date": "2026-12-27",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (first form). Sample: all twelve sections 1.1-5.3; CPU Corollary 7 read at its locator, Kyprianou's nine locators not verifiable (paywalled, no recorded copy). Adversarial table of 17 rows with computed values; 18 supplier citations resolved on main; pinned declarations opened. Suggested.lean elaborates (sorry only), #check of all 20 theorems, one-tactic probes closed nothing. Dependency check 0 problems, section check 0 findings; automatic form checks (TeX delimiters, roadmap-module import) raised as format notes, none set aside. One P2: section 1.1 restates SpectrallyPositiveLevyProcesses 1.2 tripletLogLaplace and SkorokhodSpace 4.4 existsUnique_levyLaw as its own.",
+  "text": "7edcdcc1d3cefe03",
+  "supplier_gaps": "add"
+ }
+}
