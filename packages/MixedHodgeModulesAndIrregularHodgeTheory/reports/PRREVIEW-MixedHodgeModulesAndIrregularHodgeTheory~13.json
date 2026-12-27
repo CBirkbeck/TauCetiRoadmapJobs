@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MixedHodgeModulesAndIrregularHodgeTheory~13",
+  "head": "3b35981cc49e9a516d342fa46616644141b5469f",
+  "pr": 6898,
+  "folder": "MixedHodgeModulesAndIrregularHodgeTheory",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 3b35981; checked the pull request's title and description against the head (9 statements about this folder, 1 small correction: the validation sentence omits the fingerprint-change record), the previous report's points (C01 and N01 carried as untouched text of main, C02 deferred as D01), four adversarial rows computed for sections 1.6 and 1.7, four supplier citations resolved on main, the six editorial fingerprint classifications, the dependency check (0 problems), the section check (0 findings) and elaboration of Suggested.lean (sorry the only warning); the outside-folder flag on SchemeAndStackFoundations set aside as belonging to that folder's own review.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: in a pull request that revises this roadmap, 1.1 has to state the semialgebraic input itself, with a locator, or cite an owner on `main`, and the Dependencies, Scope and contracts lines have to f",
+    "where": "a separate pull request revising MixedHodgeModulesAndIrregularHodgeTheory §1.1 and its lists",
+    "raised": "PRREVIEW-MixedHodgeModulesAndIrregularHodgeTheory~11"
+   }
+  ],
+  "text": "a48fd2e6ec748e4f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3b35981cc49e9a516d342fa46616644141b5469f",
+   "head": "3b35981cc49e9a516d342fa46616644141b5469f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
