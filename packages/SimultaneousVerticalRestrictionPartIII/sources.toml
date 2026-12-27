@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousVerticalRestrictionPartIII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 4.14, (R) (pp. 123–124) and (G), with its clause (2) (p. 124); §5.1, the proof of Theorem 4.14 (pp. 299–316): §5.1.2.5, the rounding of the input by a common threshold and the groups of slots with their masks (p. 310), Definition 5.8 and Definition 5.9 (p. 312), the average at a fixed competitor (p. 313), resampling of one group and bounded differences (p. 314), §5.1.2.6 on heights of the induced filtrations (pp. 314–316)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T16:45:16Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 123, 124, 299, 300, 310, 312–316). Cited by printed number and page, never by a line of a text extraction. Same key and file as in the SimultaneousVerticalRestriction and SimultaneousVerticalRestrictionPartII manifests. Comparisons only, never a route input."
+cited_for = ["1.6", "1.7", "2.10", "2.12", "2.15", "2.16", "3.17", "3.19", "3.20"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/VF/Forge: Hazy, GlazeCost, ChargeSort, Temperatures, Proxy, Cool, Frost, Forecast (Layer 1, filed §§1–8); Pair, Run, Sublimate, Reload, Kindled, Ash, Fired, Crossing (Layer 2, filed §§9–16); Extract, Pocket, Sheen, Up (Layer 3, filed §§17–20); located only: RankCircuits/SQ/Trio (the class VFSweep, the joint optimum) and RankCircuits/SQ/Clean (clean subobjects); each section names its file and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/VF/Forge/Fired.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/VF/Forge/Fired.lean"
+fetched_at = "2026-12-27T16:45:17Z"
+sha256 = "283118ebda0845c3c130b846c2c291173cef5f7e3b5519cb38df9b12fe2fef49"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/VF/Forge/Fired.lean (the rounded response cores); the other twenty restated files of VF/Forge and the two located files SQ/Trio and SQ/Clean were read at the same commit through the sources service, and all 154 declaration locators of the filing land on declarations there. Read as text, nothing built; cited by file path and declaration name."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "2.9", "2.10", "2.11", "2.12", "2.13", "2.14", "2.15", "2.16", "3.17", "3.18", "3.19", "3.20"]
