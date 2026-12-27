@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleHomotopyTypes~13",
+  "head": "3b35981cc49e9a516d342fa46616644141b5469f",
+  "pr": 6898,
+  "folder": "EtaleHomotopyTypes",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 42 changed lines since 5bc8f57: the change is the merge of main (generated STATUS.md and PROGRESS.md, core = true in metadata.toml, all identical to main); README.md and Suggested.lean unchanged. Checked: the previous report's remarks (no finding; C01 and N03 untouched text, C02 deferred as D01, N01 and N02 written again), the five supplier citations of section 5.4 resolved on main 308e3da, the five editorial fingerprint entries, the pull request text against the head (one small correction on SchemeAndStackFoundations 1.33), the dependency check (0 problems), the section check (0 findings), elaboration of Suggested.lean (sorry the only warning). The outside-folder check on SchemeAndStackFoundations set aside for this folder: it is the pull request's own folder with its own review.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: in a revision pull request of EtaleHomotopyTypes, §2.2 (README lines 256–262) has to state, as a step of its route, or cite, the following fact.",
+    "where": "a revision pull request of EtaleHomotopyTypes, at its §2.2",
+    "raised": "PRREVIEW-EtaleHomotopyTypes~12"
+   }
+  ],
+  "text": "ecae54dadfa71831",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3b35981cc49e9a516d342fa46616644141b5469f",
+   "head": "3b35981cc49e9a516d342fa46616644141b5469f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
