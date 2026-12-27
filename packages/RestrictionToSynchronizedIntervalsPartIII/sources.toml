@@ -8,7 +8,7 @@ title = "Finiteness of Tate–Shafarevich groups of abelian varieties over numbe
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "§17 \"Elementary tests for matrix invariance\" (from p. 455); Lemma 17.11 \"One diagonal layer\" (p. 463); Theorem 17.15 \"Matrix invariance, Dense\" (p. 467); Definition 17.16 \"Passing the tests on the tape\" and Theorem 17.17 \"Synchronization\" (p. 472)"
+locator = "§17 \"Elementary tests for matrix invariance\" (from p. 455); Lemma 17.11 \"One diagonal layer\" (p. 463); Theorem 17.15 \"Matrix invariance, Dense\" (p. 467) and its proof, with the substitution estimate for multiaffine polynomials (pp. 468–469); Definition 17.16 \"Passing the tests on the tape\" and Theorem 17.17 \"Synchronization\" (p. 472)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_at = "2026-12-22T18:44:59Z"
@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["Scope", "19"]
-version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 455, 463, 467 and 472 checked). Cited by printed number and page, never by build/main.tex line. Comparison only (§19)."
+cited_for = ["What the manuscripts state", "2.11"]
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 455, 463, 467, 468 and 472 checked). Cited by printed number and page, never by build/main.tex line. Comparison only (What the manuscripts state)."
 
 [[source]]
 id = "OAI26BSD"
@@ -34,8 +34,8 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["12", "19"]
-version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running head of p. 85 checked). Comparison only (§19(3): the leakage of §12)."
+cited_for = ["3.12", "What the manuscripts state"]
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running head of p. 85 checked). Comparison only (What the manuscripts state, item 3: the loss of 3.12)."
 
 [[source]]
 id = "OAI26lib"
@@ -43,7 +43,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory: EllipticRank/Down/Pencil (§§1–2); EllipticRank/Dense, files Torsion (§3), Catalyst and Split (§§4–5), Fringe (§5), Interval and Path (§6), Shrink and Fold (§§8–9), Sweep (§10), Race (§11), Polar (§12), Turnstile (§13), Layout (§14), Paddle (§15), Marquee (§16), Cursor (§17), Uri, Seam and Dial (§18); RankCircuits/Lens/LocalNat and Local, RankCircuits/NSA/Range and Pouch (§7); located only: EllipticRank/Desk/Premium (the term of the rendering contract, Scope); each section names its files and declarations"
+locator = "lean/OAI/NumberTheory: EllipticRank/Down/Pencil (1.1–1.2); EllipticRank/Dense, files Torsion (1.3), Catalyst and Split (1.4–1.5), Fringe (1.5), Interval and Path (1.6), Shrink and Fold (2.8–2.9), Sweep (2.10), Race (2.11), Polar (3.12), Turnstile (3.13), Layout (4.14), Paddle (4.15), Marquee and Canopy (5.16), Cursor (5.17), Uri, Seam and Dial (5.18); RankCircuits/Lens/LocalNat and Local, RankCircuits/NSA/Range, Pouch and Pocket (1.7); each section names its files and declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Dense/Dial.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Dense/Dial.lean"
 fetched_at = "2026-12-22T18:46:45Z"
@@ -51,5 +51,5 @@ sha256 = "64fdc91563bbdfc992f9357e7df7da182b28b072e0fe194ca99a02ddce995f12"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
-version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed; consulted as text, nothing built. Keyed by EllipticRank/Dense/Dial.lean; Race, Paddle, Seam, Polar, Turnstile, Marquee, Catalyst and Desk/Premium were read at the same commit (the sources service refuses Down/Pencil.lean as an unrecognised file; it is part of this work, not a missing text). Cite by file and declaration name, never by line."
+cited_for = ["0.20", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "2.8", "2.9", "2.10", "2.11", "3.12", "3.13", "4.14", "4.15", "5.16", "5.17", "5.18"]
+version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed; consulted as text, nothing built. Keyed by EllipticRank/Dense/Dial.lean; every file named in the locator was read at the same commit through the sources service (author-page), Down/Pencil.lean included. Cite by file and declaration name, never by line."

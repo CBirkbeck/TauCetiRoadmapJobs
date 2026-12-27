@@ -1,0 +1,1088 @@
+{
+ "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+ "title": "Restriction to synchronized intervals, part III: rank sums of pencils, vanishing of readings, stability of a cut and the exact length of full cuts",
+ "parent": "RestrictionToSynchronizedIntervals",
+ "summary": "Part III of the restriction to synchronized intervals, which serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through RestrictionToSynchronizedIntervalsPartIV to PartVIII. In a length category at a scale it proves the pencil inequality for leakage and rank with recovery and compression bounds, the vanishing of readings of integer letters at a ready depth, stability of a cut under every hyperinteger from a tower of scalars and under every integer matrix from a menu of paddles, and, on the tape of a marquee, the exact proportionality of a full cut's reach to width and the dial theorem. Layer 0 states the pencil inequality for strict calculi, which belongs in DimensionModulesAndDefinableSubspaces §4.6.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "The pencil inequality in a strict calculus",
+   "targets": [
+    {
+     "id": "0.20",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.StrictCalculus.pencil_rel_le",
+     "statement": "(a) In a strict calculus M over a commutative ring R whose arity one has a least subspace, with module of points W, for κ × ι matrices A, B, N ≥ 1 and c_1..c_N ∈ R with multiplication by c_i − c_j injective on W (i ≠ j), P_i = A + c_i·B, and subspaces S (arity ι), X (arity κ): (N − 1)·rel(BS, X) ≤ Σ_i rel(P_iS, X) and (N − 1)·rel(AS, X) ≤ Σ_i rel(P_iS, X); with a greatest subspace, (N − 1)·val₀(B⊤) ≤ Σ_i val₀(P_i⊤), and the same for A. (b) For linear maps A, B : V → V′ of finite-dimensional vector spaces over a field K and pairwise distinct c_1..c_N (N ≥ 1): (N − 1)·rank B ≤ Σ_i rank(A + c_iB) and (N − 1)·rank A ≤ Σ_i rank(A + c_iB). Belongs in DimensionModulesAndDefinableSubspaces §4.6 as clause (g).",
+     "hypotheses": [
+      "M a strict calculus over a commutative ring R",
+      "arity one has a least subspace",
+      "N ≥ 1",
+      "multiplication by c_i − c_j injective on the points for i ≠ j",
+      "for val₀(·⊤): arity one has a greatest subspace",
+      "(b): K a field, V, V′ finite-dimensional, c_i pairwise distinct"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; counterpart in length categories ER/Down/Pencil.lean (leading, eval)"
+     },
+     "prerequisites": [
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.6",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equality_diagonal",
+       "kind": "computation",
+       "statement": "Field calculus of K^N, B = 1, A = −diag(c): each P_i has rank N − 1 and (N − 1)·N = Σ_i (N − 1)."
+      },
+      {
+       "name": "two_parameters",
+       "kind": "degenerate",
+       "statement": "N = 2: rank B ≤ rank P_1 + rank P_2, subadditivity of rank on (c_1 − c_2)B = P_1 − P_2."
+      },
+      {
+       "name": "injectivity_needed",
+       "kind": "non-example",
+       "statement": "ℤ/4 calculus, arity one, A = 0, B = 1, c = (0, 2): 1 > 0 + 1/2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Pencils of maps and their rank sums; sums, walks and slopes",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Pencil.insertion_bound",
+     "statement": "(a) meet_s(Y) = ⋀_i (Y_i if i ∈ s, else ⊤) is legal; meet_s(Y) ≤ Y_i for i ∈ s; X ≤ Y_i for all i ∈ s gives X ≤ meet_s(Y); elements of every Y_i (i ∈ s) lie in meet_s(Y); meet_(s+i)(Y) = Y_i ⊓ meet_s(Y); meet_full = ⋀Y; meet_empty = ⊤. (b) I nonempty, r ∈ R_G, and r + D(Y_i ⊓ meet_s Y, X) ≤ D(Y_i, X) + D(meet_s Y, X) for every internal s with an element and every i ∉ s give (#I − 1)·r + D(⋀Y, X) ≤ Σ_i D(Y_i, X).",
+     "hypotheses": [
+      "C a length category at G",
+      "I G-small, nonempty for (b)",
+      "Y legal",
+      "X ∈ Sub U"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Down/Pencil.lean (meetOn, legal_meetOn, meetOn_le, le_meetOn, meetOn_plus, meetOn_mem, meetOn_full, meetOn_empty, insert)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_index",
+       "kind": "degenerate",
+       "statement": "I = {i}: the hypothesis is vacuous and the conclusion is an equality."
+      },
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "Two lines in K², X = 0: hypothesis and conclusion both read r ≤ 2."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Pencil.leakage_form",
+     "statement": "(a) prefix bound; (b) leading part (#I − 1)·D(B(S), X) ≤ Σ_i D(P_i(S), X); (c) P_i = A + t_i∘B with t_i keeping every subobject and t_i − t_j injective gives the hypothesis of (b); (d) inner points (#I − 1)·(D((A + z∘B)(S), X) − n) ≤ Σ_i D(P_i(S), X) under a noise bound n; (e) noise D(z(W_s), W_s) ≤ #I·(D(w(S), S) + D(z(X), X)) when z∘P_i = P_i∘w. Hypotheses as in the README.",
+     "hypotheses": [
+      "I G-small; nonempty for (a), (b), (d)",
+      "P legal for (a), (b), (d)",
+      "(c): no legality asked of P and t",
+      "(e): I any"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Down/Pencil.lean (prefixBound, direction, leading, diff_affine, eval, roughNoise)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three_members_plane",
+       "kind": "computation",
+       "statement": "K², A = diag(0, 1), B = id, c = (0, −1, 5): ranks 1, 1, 2 and 2·2 ≤ 4, an equality."
+      },
+      {
+       "name": "stability_needed",
+       "kind": "non-example",
+       "statement": "t_1 = 0, t_2 the swap of K²: z⁻¹(K·(1, 0)) = K·(0, 1), the hypothesis of (b) fails."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.TorsionFree",
+     "statement": "(a) Z_G acts on elements and on maps as Z_G-modules, legally, with f(a·x) = a·f(x), (a·f)x = a·(fx), compatibly with pairs, evaluations and entries; a·x ∈ U for x ∈ U. (b) X is torsion-free if scalar(X, a) is injective for every a ∈ Z_G, a ≠ 0; products, powers X^I, subobjects and quotients of torsion-free objects are torsion-free; on a torsion-free X, a·x = a·y gives x = y, every x is a·y, and a·x ∈ U gives x ∈ U (a ≠ 0).",
+     "hypotheses": [
+      "C a length category at G",
+      "I G-small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Torsion.lean (num, smul_el, smul_apply, map_smul, smul_mem, Flat, smul_inj, unsmul, the Flat instances, unsmul_mem)"
+     },
+     "prerequisites": [
+      "roadmap:VerticalFluxReduction §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "mathlib:Module.IsTorsionFree"
+     ],
+     "api": [
+      {
+       "name": "smul_mem",
+       "role": "closure",
+       "statement": "a·x ∈ U for x ∈ U ∈ Sub X and a ∈ Z_G."
+      },
+      {
+       "name": "unsmul_mem",
+       "role": "division",
+       "statement": "On a torsion-free X, a·x ∈ U with a ≠ 0 gives x ∈ U."
+      },
+      {
+       "name": "instances",
+       "role": "stability",
+       "statement": "Torsion-freeness passes to X × Y, X^I, U as an object and X/U."
+      }
+     ],
+     "tests": [
+      {
+       "name": "order_two",
+       "kind": "non-example",
+       "statement": "id + id = 0 and dim X > 0: scalar(X, 2) = 0 is not injective."
+      },
+      {
+       "name": "divisible",
+       "kind": "characterisation",
+       "statement": "On a torsion-free X, a· is bijective, not only injective (finite length)."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Pencil.rank_affine",
+     "statement": "(a) rank⟨f, g⟩ = rank f + dim g(ker f), range copair = range f ⊔ range g, rank block = Σ rank, rank f^I = #I·rank f, kernel comparison, composites, entries. (b) rows, cols, split capacity and their Z_G-linearity. (c) Y torsion-free, I nonempty, t injective, p_i = A + t_i·B: (#I − 1)·rank A ≤ Σ_i rank p_i and (#I − 1)·rank B ≤ Σ_i rank p_i. (d) two pencils with disjoint parameters: rank rows + rank cols ≤ (#I + #J + 1)·z. (e) compression.",
+     "hypotheses": [
+      "Y torsion-free for (c)–(e)",
+      "I nonempty for (c); K nonempty for (e)",
+      "t, r, c as stated; p legal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Catalyst.lean (rank_pair, range_copair, rank_block, rank_pow, rank_kernel, rows, cols, split_capacity, row_affine, col_affine, rank_affine, split_affine, shuffle, compress); ER/Dense/Split.lean (rank_left, rank_right, rank_entry)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pair_formula",
+       "kind": "computation",
+       "statement": "rank⟨fst, snd⟩ = 2 = 1 + 1 on K²."
+      },
+      {
+       "name": "compatibility_needed",
+       "kind": "non-example",
+       "statement": "p = q = 0, v = id_K: 1 + 1 > 0 + 0 + 1."
+      },
+      {
+       "name": "torsion_needed",
+       "kind": "non-example",
+       "statement": "id + id = 0 on Y, t = (0, 2), A = 0, B = id: dim Y > 0."
+      },
+      {
+       "name": "distinct_parameters",
+       "kind": "computation",
+       "statement": "K³, A = −diag(0, 1, 2), B = id, t = (0, 1, 2): 6 ≤ 6 and 4 ≤ 6."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Recovery.rank_bounds",
+     "statement": "(a) post_a∘B∘pre_b = δ_ab·A over Bool gives 2·rank A ≤ rank B, with the block form through twin. (b) recovery from a pencil: #I·rank A ≤ rank rows(i ↦ u + r_i·v, v) and the column form, with entry forms.",
+     "hypotheses": [
+      "Y torsion-free and r injective for (b)",
+      "every j is a or some τ(i)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Split.lean (recover_two, twin, double_bit); ER/Dense/Fringe.lean (row_recovery, col_recovery, row_cost, col_cost)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equality",
+       "kind": "computation",
+       "statement": "A = id_K, B = id_(K²), coordinate pre and post: 2 ≤ 2."
+      },
+      {
+       "name": "offdiagonal_needed",
+       "kind": "non-example",
+       "statement": "post_a∘B∘pre_b = A for all a, b with B = A = id_K: 2 > 1."
+      }
+     ]
+    },
+    {
+     "id": "1.5(c)",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Recovery.rank_bound_small",
+     "statement": "For a G-small K and legal pre : K → maps X → Z, post : K → maps W → Y with post_a∘B∘pre_b = A if a = b and 0 otherwise: #K·rank A ≤ rank B. The Bool case is 1.5(a).",
+     "hypotheses": [
+      "K G-small",
+      "pre, post legal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; the Bool case is ER/Dense/Split.lean (recover_two)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "roadmap:ExtractionOfGaussianFlags §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_and_point",
+       "kind": "degenerate",
+       "statement": "K empty: 0 ≤ rank B; K a point: rank A ≤ rank B."
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Discrete.urn_and_walks",
+     "statement": "(a) splittings of residue sums over [n + 1] and [2n]; (b) urn inequality u·((n − 2)·Σf) ≤ v·Σg from u·(i·f(i + 1) + (n − 1 − i)·f(i)) ≤ v·g(i), f ≥ 0, u ≥ 0; (c) improvement walks: merit(x) ≤ 0 for ok x with grade(x) ≤ n.",
+     "hypotheses": [
+      "[n], [n + 1] G-small for (a), (b)",
+      "(c): [n + 1] and internal maps [n] → S testable, S nonempty, next internal, grade, ok, merit legal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Interval.lean (sum_first, sum_last, sum_two, urn); ER/Dense/Path.lean (descend)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "mathlib:Finset.sum_range_succ",
+      "mathlib:Finset.sum_range_succ'"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_urn",
+       "kind": "computation",
+       "statement": "f ≡ 1, g ≡ n − 1, u = v = 1: (n − 2)(n + 1) ≤ n(n − 1), slack 2."
+      },
+      {
+       "name": "small_n",
+       "kind": "degenerate",
+       "statement": "n = 0: −2u·f(0) ≤ 0."
+      },
+      {
+       "name": "grade_zero",
+       "kind": "degenerate",
+       "statement": "grade 0 admits no step, so merit ≤ 0 directly."
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Discrete.mean_values_and_slopes",
+     "statement": "(a) discrete mean value, telescoping, slopes and the sandwich; (b) telescoping on an interval, with quadratic and chunk forms; (c) maxima and lifts on [0, n] for n ≼_H 1; (d) log|I →ᵢ J|ₕ = |I|ₕ·log|J|ₕ and the log-cardinality of internal predicates.",
+     "hypotheses": [
+      "g ≤ G scales",
+      "moderateness hypotheses as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Lens/LocalNat.lean (Legal.nat_step, telescope_nat, slope_upper, slope_lower, slope_sandwich); RC/Lens/Local.lean (telescope_interval, telescope_quadratic, telescope_chunk); RC/NSA/Range.lean (Legal.maxNat, Legal.liftNat, Legal.approxNat); RC/NSA/Pouch.lean (log_card_fun, log_card_IPred)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "least_step",
+       "kind": "computation",
+       "statement": "F(i) = i², n = 2: step 0 gives 2 ≤ 4, step 1 gives 6 > 4."
+      },
+      {
+       "name": "function_types",
+       "kind": "computation",
+       "statement": "|I| = 2, |J| = 3: log 9 = 2·log 3; empty cases with log 0 = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.7(d)",
+     "kind": "definition",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.PocketScale",
+     "statement": "A scale G is a pocket scale if 1 ≺_v(G) log H. If G is a pocket scale, I is G-small and log|J|ₕ is G-moderate, then I →ᵢ J is testable. (Moved down from RestrictionToSynchronizedIntervals, which comes later in the order.)",
+     "hypotheses": [
+      "G a scale",
+      "I G-small",
+      "J internally finite with log|J|ₕ G-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/NSA/Pocket.lean (Pocket); RC/NSA/Pouch.lean (Scale.pocket_fun)"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pocket_needed",
+       "kind": "non-example",
+       "statement": "log H G-moderate: I = [⌈(log H)²⌉], J = [2] gives |I →ᵢ J|ₕ ≥ H^(log 2·log H), not testable."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Readings of integer letters and their vanishing",
+   "targets": [
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Reading.Runner",
+     "statement": "(a) letters, sheets, stacks, bit, unfold, pack; (b) runners and the rules at k (zero, additivity, Z_G-homogeneity, twofold recovery through twin); (c) block(d, m, n, F), score = rank block ≥ 0; read(d, A − B) = read(d, A) − read(d, B); score(0, ·) = 0; 2·score(d + 1, m, n, F) ≤ score(d, m′, n′, unfold F) for m′ ≥ 2m, n′ ≥ 2n.",
+     "hypotheses": [
+      "m, n, m′, n′ G-moderate",
+      "rules at k; d < k for doubling"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Shrink.lean (Letter, Sheet, bit, unfoldBit, packBit, Runner, Rules, block, score, score_zero, score_double); ER/Dense/Fold.lean (sub)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §5.18"
+     ],
+     "api": [
+      {
+       "name": "score_nonneg",
+       "role": "basic",
+       "statement": "score ≥ 0 and legal."
+      },
+      {
+       "name": "score_double",
+       "role": "doubling",
+       "statement": "2·score(d + 1, m, n, F) ≤ score(d, m′, n′, unfold F)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sample_at_infinity",
+       "kind": "characterisation",
+       "statement": "pack(m, n, t, 0, A, B) = A + t·B, pack(…, 1, …) = U."
+      },
+      {
+       "name": "doubled_block",
+       "kind": "computation",
+       "statement": "m = n = 1, m′ = n′ = 2: four entries read(d, bit(F(0,0), s, t))."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Reading.score_step",
+     "statement": "Y torsion-free, rules at k, d ≤ k, m, n, l G-moderate, l > 0, scores of pack(m, n, t, x, A, B) ≤ z for t < l and x ≤ m + n: (l − 1)·(m·score(d, m + 1, n, A) + n·score(d, m, n + 1, B)) ≤ l·((m + n + 1)·z); with the row and column bounds and the expansions of the packs.",
+     "hypotheses": [
+      "Y torsion-free",
+      "rules at k, d ≤ k",
+      "m, n, l G-moderate, l > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Fold.lean (points, pts_inj, endRow, endCol, row_bound, col_bound, expansion, expansion_zero, score_step)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "target:2.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_sample",
+       "kind": "degenerate",
+       "statement": "l = 1: 0 ≤ (m + n + 1)·z."
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Reading.totals",
+     "statement": "total(d, n, F) = Σ_(i<n) score(d, i, n − 1 − i, F_i); (a) 4·total(d + 1, n, F) ≤ total(d, 2n, twice F) for d < k; (b) some σ ∈ seeds(w, l) has (l − 1)·((n − 2)·total(d, n + 1, F)) ≤ (l·n)·total(d, n, down(n, F, σ)); (c) rank read(d, A) ≤ total(d, n, const A) for n ≥ 3; (d) total(0, n, F) = 0.",
+     "hypotheses": [
+      "rules at k",
+      "(b): Y torsion-free, d ≤ k, n < w and l > 0 G-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Sweep.lean (total, twice, total_twice, Seeds, down, total_down, monoStack, total_init, total_zero)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.6",
+      "target:2.8",
+      "target:2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shapes_of_three",
+       "kind": "computation",
+       "statement": "total(d, 3, F) has only the 1 × 1 block of F_1 nonzero."
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Reading.vanish",
+     "statement": "With b_k = 100(k + 1), w_k = 2b_k, shots = w_k², coins = seeds(w_k, shots), steps = k·w_k + b_k: if Y is torsion-free, the runner obeys the rules at k and k is ready at G (k G-moderate and the internal maps [steps] → coins testable), then read(k, A) = 0 for every hyperletter A.",
+     "hypotheses": [
+      "Y torsion-free",
+      "rules at k",
+      "k ready at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Race.lean (den, base, width, shots, Coins, Good, budget, steps, Ready, merit, next, adv_peel, adv_shrink, advance, vanish)"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §5.18"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "peeling_margin",
+       "kind": "computation",
+       "statement": "b = 100, d = 0: 4 562 880 − 3 900 600 = 662 280 = 70b² − 382b + 480."
+      },
+      {
+       "name": "shrinking_margin",
+       "kind": "computation",
+       "statement": "n = 100, l = 40 000: 70 298 > 0; l = 1 gives −n(n − 3) < 0."
+      },
+      {
+       "name": "depth_zero",
+       "kind": "degenerate",
+       "statement": "k = 0: read(0, A) = 0 by the first rule."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Stability under all hyperintegers",
+   "targets": [
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Scalar.fork_descent",
+     "statement": "(a) X torsion-free, a fork (a, b, z) of f with legal children child_i = a + i·b (i < m) gives some i with (m − 1)·loss(U, f) ≤ m·loss(U, child_i). (b) samples(k) = 4k + 4; k fork-ready at G; with ok, op legal and next internal as stated, ok(k, x) gives op(x)(U) ≤ U.",
+     "hypotheses": [
+      "X torsion-free",
+      "m G-moderate, m > 0",
+      "k fork-ready at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Polar.lean (Fork, loss, pick, samples, Ready, stable)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "merit_increase",
+       "kind": "computation",
+       "statement": "k = 2, m = 12, l = 0: 24 < 33."
+      },
+      {
+       "name": "too_few_samples",
+       "kind": "non-example",
+       "statement": "m = k + 1: k(k + 1) = (k + 1)k, no strict increase."
+      },
+      {
+       "name": "one_child",
+       "kind": "degenerate",
+       "statement": "m = 1: 0 ≤ loss(U, child_0)."
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Scalar.tower_stable",
+     "statement": "A legal ℤˢ-module structure act on X. (a) act(a) = scalar(X, a) for a ∈ Z_G, so act(a) keeps every subobject. (b) X torsion-free, k fork-ready, act(tower j)(U) ≤ U for j < k (tower(j) = 2^(2^j)) give act(x)(U) ≤ U for x < tower(k); if act(N) = 0 with 0 < N ≤ tower(k), for every x ∈ ℤˢ.",
+     "hypotheses": [
+      "act a legal ring homomorphism ℤˢ → End X",
+      "X torsion-free and k fork-ready for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Turnstile.lean (Turnstile, scalar_rigid, small, small_image, tower, nat_stable, stable)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.12",
+      "roadmap:VerticalFluxReduction §1.1",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "split",
+       "kind": "computation",
+       "statement": "k = 0, m = 4, e = 2, B = 16, x = 50: children 2, 5, 8, 11 < 32."
+      },
+      {
+       "name": "mod_N",
+       "kind": "computation",
+       "statement": "act(5) = 0: act(−7) = act(3)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Stability under all grid matrices",
+   "targets": [
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Layout.identities",
+     "statement": "For finite nonempty I: partial permutations with M_μ = PEquiv.toMatrix μ and the sandwich formula; (a) a layout with ⌊log₂|I|⌋ bits exists; (b) low, high, tone, run(d, A), end(s), flip(d, s, a), run(0, A) = A(∅, ∅)·M_end(false); (c) Σ_(s,t) M_flip(d,s,a)·run(d, bit(A, s, t))·M_flip(d,t,b)ᵀ = [a = b]·run(d + 1, A) for d < k; (d) Σ_(s,t) M_end(s)·run(k, M_st)·M_end(t)ᵀ = M for every integer matrix M on I.",
+     "hypotheses": [
+      "I finite and nonempty",
+      "integer matrices"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Layout.lean (Mic, mat, sandwich, mat_guard, Layout, exists_layout, run, endMic, run_zero, flipMic, recovery, input, spanLetter, span)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §1.3",
+      "mathlib:Matrix",
+      "mathlib:PEquiv",
+      "mathlib:PEquiv.toMatrix",
+      "mathlib:PEquiv.toMatrix_mul_apply",
+      "mathlib:PEquiv.mul_toMatrix_apply",
+      "mathlib:PEquiv.toMatrix_symm",
+      "mathlib:Nat.log",
+      "mathlib:Nat.pow_log_le_self",
+      "mathlib:Nat.lt_pow_succ_log_self"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "five_points",
+       "kind": "computation",
+       "statement": "|I| = 5: k = 2, codes 00, 01, 10, 11; no layout with 3 bits."
+      },
+      {
+       "name": "run_zero",
+       "kind": "computation",
+       "statement": "run(0, A) is A(∅, ∅) on the diagonal of the primary sector."
+      },
+      {
+       "name": "sandwich_order",
+       "kind": "non-example",
+       "statement": "Swapping the roles of μ and ν gives A(1, μ(j)) instead of A(μ(i), 1)."
+      }
+     ]
+    },
+    {
+     "id": "4.14(e)",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Layout.identities_semiring",
+     "statement": "Over every semiring R, with letters and matrices with values in R and M_μ = PEquiv.toMatrix μ over R: run(d, ·) is additive and R-linear, run(0, A) = A(∅, ∅)·M_end(false), and the identities 4.14(c) and (d) hold. 4.14(b)–(d) are the case R = ℤ.",
+     "hypotheses": [
+      "R a semiring",
+      "I finite and nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; the case R = ℤ is ER/Dense/Layout.lean (recovery, span)"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "mathlib:Matrix",
+      "mathlib:PEquiv.toMatrix",
+      "mathlib:PEquiv.toMatrix_mul_apply",
+      "mathlib:PEquiv.mul_toMatrix_apply",
+      "mathlib:PEquiv.toMatrix_symm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "boolean_semiring",
+       "kind": "computation",
+       "statement": "Over the Boolean semiring (c) joins the four readings to run(d + 1, A) or to the empty relation."
+      }
+     ]
+    },
+    {
+     "id": "4.15(f)",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Paddle.store_all_index",
+     "statement": "For a nonempty internally finite internal type I with an internal layout of depth(I) = ★⌊log₂|I|ₕ⌋ bits, its paddles, and a legal ring homomorphism act from the internal integer I × I matrices to End X: if X is torsion-free, U is stored by every paddle and by every act(x·1), x ∈ ℤˢ, and depth(I) is ready at G, every internal integer I × I matrix stores U.",
+     "hypotheses": [
+      "I nonempty, internally finite (not asked to be G-small)",
+      "X torsion-free",
+      "depth(I) ready at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; the case I = coords is ER/Dense/Paddle.lean (Loaded.store_all)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.8",
+      "target:2.11",
+      "target:3.13",
+      "target:4.14",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coords_not_small",
+       "kind": "non-example",
+       "statement": "coords = L × arch(k) with L of any size is not G-small in general; a G-small form would not contain 4.15(e)."
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Paddle.store_all",
+     "statement": "(a) station paddles [depth + 1] × Bool³ in the integer grid, 0-scoped glosses; (b) paddle actions act from the integer grid to End X; (c) strain(M) = proj∘act(M)∘inc, M stores U iff strain(M) = 0, strain(AMB) = quo(act A)∘strain(M)∘sub(act B) for storing A, B; (d) loaded U; (e) X torsion-free, U loaded and depth ready at G give: every integer grid matrix stores U.",
+     "hypotheses": [
+      "z station parameters",
+      "act a legal ring homomorphism from the integer grid",
+      "X torsion-free",
+      "U loaded",
+      "depth ready at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Paddle.lean (depth, paddles, paddle, paddle_guard, card_paddles, Paddle, wheel, strain, Stores, stores_iff, sandwich, runner, Loaded, Loaded.rules, Loaded.store_all)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.8",
+      "target:2.11",
+      "target:3.13",
+      "target:4.14",
+      "roadmap:RestrictionSpacesOfStations §1.3",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "count",
+       "kind": "computation",
+       "statement": "|coords| = 5: depth 2, 24 paddles."
+      },
+      {
+       "name": "strain_one",
+       "kind": "degenerate",
+       "statement": "strain(1) = 0: 1 stores every U."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The tape as digits; exact length",
+   "targets": [
+    {
+     "id": "5.16",
+     "kind": "definition",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Marquee",
+     "statement": "A marquee of plain plates z: roomy, a grid action g, W with Canopy(g, W), a hall above every cold zone, strut(table A) = track(A) for every A. The hub, act = byMap∘strut, wheel, move, enter, bar. (a) range bar(i) ≤ U for i < W gives W·dim V(1) ≤ dim U; (b) digits injective, bijective under SectionPage; (c) spread(U) = digits(U^[W]) with its laws.",
+     "hypotheses": [
+      "z plain plates",
+      "SectionPage for the bijectivity of digits"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Marquee.lean (Marquee, hub, paddle, wheel, move, enter, bar, lower, digits, digits_inj, digits_fill, spread, dim_spread, height_spread, mem_spread, spread_join, act_stable, move_stable); ER/Dense/Canopy.lean (logUnit, base, Canopy)"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "target:4.15",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.9",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §1.1",
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:VerticalFluxReduction §2.3",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "last_bar",
+       "kind": "characterisation",
+       "statement": "bar(W − 1) injective while move(1)∘bar(W − 1) = 0."
+      },
+      {
+       "name": "extreme_spreads",
+       "kind": "degenerate",
+       "statement": "spread(⊥) = ⊥; spread(V(1)) = hub under SectionPage."
+      }
+     ]
+    },
+    {
+     "id": "5.17",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Marquee.cursor_link_torsionFree",
+     "statement": "(a) cursor(x) = 2^⌊x·n/log 2⌋_ℕ with its bounds and passes; (b) link(x, y, w) bijective under SectionPage for x + y ≈ w; (c) enter(y)∘vx(x, y, A) = act(table A)∘enter(x) under Pass; (d) V(x) torsion-free for widths x and the hub torsion-free under SectionPage.",
+     "hypotheses": [
+      "z plain plates",
+      "SectionPage for (b)–(d)",
+      "a marquee for (c)–(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Cursor.lean (cursor, cursor_one, cursor_error, cursor_size, base_size, base_pow_le, heel, pass_nat, pass_cursor, logSize_small, linkUp, bij_linkUp, enter_vx, enter_nat, enter_inc, flat)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.13",
+      "target:5.16",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §1.1",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cursor_ends",
+       "kind": "computation",
+       "statement": "cursor(0) = 1; at n = 10, cursor(1) = 2^14 and logSize ≈ 0.9704."
+      },
+      {
+       "name": "natural_floor",
+       "kind": "non-example",
+       "statement": "x < 0: cursor(x) = 1; an integer floor would not give a hypernatural."
+      }
+     ]
+    },
+    {
+     "id": "5.18",
+     "kind": "theorem",
+     "name": "RestrictionToSynchronizedIntervalsPartIII.Marquee.exact_length_and_dial",
+     "statement": "(a) ears, reach(U, 1) = U, parcel bijective with dim reach(U, k) = k·dim U; (b) for full U: vx keeps reaches, dim reach(U, x) = res(x)·dim U for every width x, and the splice link(reach x × reach y) = reach w for x + y ≈ w; (c) cues, ports, notches; (d) dial theorem: if the dial holds at k and the notch maps and ad(e) pass the cue at U, U is full.",
+     "hypotheses": [
+      "m a marquee of z under SectionPage",
+      "U ∈ Sub V(1)",
+      "for (d): logUnit(n)·W ≤ 2^k, k fork-ready, depth ready"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Dense/Uri.lean (parcel, reach, ear, reach_one, parcel_fill, parcel_image, dim_integer); ER/Dense/Seam.lean (Full, lag, lag_add, no_lag_tip, length, splice); ER/Dense/Dial.lean (tinyNotch, ports, Cue, echo, notch_stable, Dial, full)"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "target:3.12",
+      "target:3.13",
+      "target:4.15",
+      "target:5.16",
+      "target:5.17",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "notches",
+       "kind": "computation",
+       "statement": "n = 10: notch(4) = 4 and tower(4) = base·notch(4) = 65536."
+      },
+      {
+       "name": "ports",
+       "kind": "computation",
+       "statement": "loft = 3: ports = 11; loft = 2.5: ports = 9."
+      },
+      {
+       "name": "dial_bound",
+       "kind": "computation",
+       "statement": "logUnit = 14, W = 3: k = 6 suffices, k = 5 does not."
+      },
+      {
+       "name": "zero_cut",
+       "kind": "degenerate",
+       "statement": "U = ⊥ is full and dim reach(⊥, x) = 0."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.11"
+   ],
+   "what": "internal types, transfer, internal maps and predicates, hyper arithmetic, testable types, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "comparison relations, scales and the horizon, R_G with val and res, small types, extrema, residue sums, telescoping over internal predicates"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.8",
+    "§3.9",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17",
+    "§5.18"
+   ],
+   "what": "length categories, leakage, objects and maps, rank–nullity, quotients, products, sums, joins, weights"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "powers and matrices of maps with their entries"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "sections": [
+    "§1.1",
+    "§2.3"
+   ],
+   "what": "Z_G, scalar(X, a), constancy; spellings"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.3",
+    "§1.7",
+    "§3.13",
+    "§5.19"
+   ],
+   "what": "guards, station parameters, whole objects and byMap, heights as weights"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.7",
+    "§3.8"
+   ],
+   "what": "widths, matrices at a station with natMat, logSize and Pass, coords, sheets and sections, plates with vx, the section page"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§1.3",
+    "§2.7",
+    "§2.10"
+   ],
+   "what": "section maps, the integer grid and grid actions, restrict"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "sections": [
+    "§1.9"
+   ],
+   "what": "logUnit, base, slide and the canopy"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "integer tables of a kit, table(natMat d) = d·1"
+  },
+  {
+   "roadmap": "DimensionModulesAndDefinableSubspaces",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§2.4",
+    "§3.1",
+    "§3.4",
+    "§4.1",
+    "§4.6"
+   ],
+   "what": "strict calculi, points, subspaces, relative values and rank–nullity, for 0.20"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIV",
+   "what": "1.3, 1.3(a), 1.7(a), 1.7(d), 2.11, 3.12(b), 3.13(a), 4.15, 5.16–5.18 (with 5.16(c), 5.18(a)–(d))"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartV",
+   "what": "1.2 (pencils), 1.7(b) (telescoping on an interval, quadratic and chunk forms)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVI",
+   "what": "1.2, 1.2(d)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "5.16, 5.18(c), the maps of 5.16–5.18"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "pencils-in-strict-calculi",
+   "title": "The pencil inequality in a strict calculus",
+   "neededBy": [
+    "0.20"
+   ],
+   "detail": "DimensionModulesAndDefinableSubspaces states rank–nullity and the dimension formulas for strict calculi (its §4.6), but no clause bounds the relative values of the members of a pencil A + c_iB at parameters whose differences act injectively on the points. That roadmap is still in a pull request, so the statement is planned here as 0.20, a section of its own that says it belongs in DimensionModulesAndDefinableSubspaces §4.6 as clause (g), after the clause (f) of VerticalFluxReduction §0.15. It is on no route of this roadmap: 1.2 and 1.4 compare with it.",
+   "needs": "For a pencil A + c_iB in a strict calculus with a least subspace and c_i − c_j injective on the points, (N − 1)·rel(ES, X) ≤ Σ_i rel(P_iS, X) for E = A and E = B.",
+   "supplier": "RestrictionToSynchronizedIntervalsPartIII",
+   "section": "Layer 0: §0.20 (belongs in DimensionModulesAndDefinableSubspaces Layer 4, §4.6 as clause (g))"
+  }
+ ]
+}
