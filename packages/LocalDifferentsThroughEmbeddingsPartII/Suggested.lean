@@ -33,8 +33,8 @@ identification of the orbit size with the ramification index and of the local
 different with the sum of contacts (§1.2(b′)(i)); the sharp extension bound (§1.2(e)); the sum
 formula for the discriminant (§1.2(g)); and the last break (§1.2(h)). Every headline of the
 roadmap is statable at the pins; the consequences of §1.1(c), the fibres, averages and
-representatives of §1.2 and the section RamificationOfCompleteDiscretelyValuedFields §4a.4 that the
-roadmap adds stay README targets.
+representatives of §1.2 stay README targets; the normalized differents the routes use are
+RamificationOfCompleteDiscretelyValuedFields §4a.4, which the README cites.
 -/
 
 @[expose] public section
