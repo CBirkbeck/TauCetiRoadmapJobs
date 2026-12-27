@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FDivergencesAndStatisticalInformation~4",
+  "head": "151dbbcdcd09eb6bb97bc3ef44572a047edae2e3",
+  "pr": 9623,
+  "folder": "FDivergencesAndStatisticalInformation",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 49 changed lines since 6e43f96; every changed passage read against the merge base and recomputed (routes of 2.8 and 3.3, Check of 5.2, citation of 5.7 target 2 against van Erven-Harremoes Theorem 32, 6.2 target 2, 6.3 target 3 and its Checks, supplier list); earlier finding R01 repaired; 10 fingerprint entries read, all editorial; dependency check and section check clean; Suggested.lean elaborates with sorry warnings only; the scan for sorry inside definitions set aside (proof fields only)",
+  "text": "bd30abace316cecf",
+  "supplier_gaps": "add"
+ }
+}
