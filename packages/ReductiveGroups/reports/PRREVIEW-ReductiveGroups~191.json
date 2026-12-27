@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~191",
+  "head": "025b6153d699af3425106d098f0e4ee56796eacd",
+  "pr": 9588,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-27",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 73 changed lines since 7517a90; checked every added statement in 10E, its prerequisites, sources, examples, bibliography, previous findings, ownership, overlaps and PR text. The 15 seeded sections are untouched and unaffected. All supplied automatic checks passed; rerun dependency and section checks and direct Lean elaboration passed. One P2: determinant Check needs n>=1. Published Jantzen Part II not directly verifiable.",
+  "text": "40def3d5716d87cb",
+  "supplier_gaps": "add"
+ }
+}
