@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FunctorsOnRankUltraproductsPartV"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/Cat/UP: FubiniOn.lean (fubiniOn, Inj, inj_sigma, inj_prod, eventually, tendsto, Inj.extend, free) and FubiniLimit.lean (tendsto_iff, tendsto_inner) (1); Fubini.lean (Fits.inner, Fits.outer, fits_fubini, fubini, fubini_ob, fubini_arr, fubini_cut, injective_fubini_ob, bijective_fubini_ob, fubini_cutSurj, fubini_isEquiv) and FubiniTensor.lean (strictData, fubini_strictData) (2); Join.lean (join, join_ob, join_arr, join_cut, join_cutSurj, join_embeds, join_isEquiv, Glue), Glue.lean (fits_iff, innerLink, seq, of_seq, exists_flat, exists_outer, exists_flat_any, unique_flat, unique_outer, same, congr, arr_iff, cut_iff, cut, zero, plus) and GlueTensor.lean (one, mul) (3)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/UP/Fubini.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/Cat/UP/Fubini.lean"
+fetched_at = "2026-12-27T18:24:03Z"
+sha256 = "208fc12aa01722e6e15684d71e34e07181d0133b29a095e40f55ec6af6eebac6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3"]
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the packages of FunctorsOnRankUltraproducts and its Parts II and III, AbelianCategoriesWithLength and its Parts II-IV and TensorAbelianEnvelopes. Keyed here by Cat/UP/Fubini.lean (the comparison functor); the six other files named in the locator were read at the same commit through the same service, and every filed line range lands on the declarations it names; none of the seven files has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by file and declaration name only."
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Corollary 5.63 'Iterated limits' and its proof (pp. 534-535); Definition 6.28 'Rank ultraproduct' and the paragraphs after it (p. 556); the proof of Proposition 4.26 'Integral matrix graphs' (p. 330)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T18:26:56Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["4"]
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; M3 of the filing; the same file (same sha256) and key as OAI26RHE in the packages of FunctorsOnRankUltraproducts and its Parts II and III. Printed page numbers equal the page positions (running heads read on pp. 330, 534, 535, 556). Compared only, in the closing comparison; no statement of this roadmap rests on it."
