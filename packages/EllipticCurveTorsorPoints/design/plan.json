@@ -16,7 +16,7 @@
      "id": "1.1",
      "kind": "definition",
      "name": "Param",
-     "statement": "A parameter is a base parameter t >= exp(10^100) with r = 2^t, X = r, h = log X, L = 100h, A = 2000, B = 2*10^8, the filter of large parameters (preimage under t of the filter at +infinity), constants a = 200, C = 2*10^7, and derived sizes P = X^100, D = 2^(100Bt) = P^B, d = 2^(10000t), W = 2^(6000100t), Gamma = (Z/D)^2, Box = maps {0..d-1} -> {0..W-1}, #Gamma = D^2 and g = log #Gamma = 200*B*h; all sizes positive and t, r, X, h, P, L tend to infinity along large parameters; horiz, edges and tags on Gamma are those of AbelianTorsorPointsPartV §1.1(b).",
+     "statement": "A parameter is a base parameter t >= exp(10^100) with r = 2^t, X = r, h = log X, L = 100h, A = 2000, B = 2*10^8, the filter of large parameters (preimage under t of the filter at +infinity), constants a = 200, C = 2*10^7, and derived sizes P = X^100, D = 2^(100Bt) = P^B, d = 2^(10000t), W = 2^(6000100t), Gamma = (Z/D)^2, Box = maps {0..d-1} -> {0..W-1}, #Gamma = D^2 and g = log #Gamma = 200*B*h; all sizes positive and t, r, X, h, P, L tend to infinity along large parameters; on Gamma, horiz(q,x) = sum_i x_i q_i, an edge is a nonzero map {0..d-1} -> Z with values in {-1,0,1}, and tag(q,e,x,z,b) = sum_i (x_i + b e_i) q_i + z for 0 <= b < r.",
      "hypotheses": [
       "t natural number with t >= exp(10^100)"
      ],
@@ -25,7 +25,6 @@
       "where": "SF/Base.lean (Param, large, D_eq, D_real, card_Γ, g_eq, tendsto_P, IsEdge, tag, horiz)"
      },
      "prerequisites": [
-      "roadmap:AbelianTorsorPointsPartV §1.1",
       "mathlib:Real.tendsto_log_atTop",
       "mathlib:tendsto_pow_atTop",
       "mathlib:ZMod"
@@ -256,7 +255,7 @@
      "id": "3.6",
      "kind": "definition",
      "name": "Twist",
-     "statement": "A twist of E is a twist (AmbientAbelianVarietiesPartV §1.2(a)) of the action of AutC on T^2 with a real point; equivalently a cocycle c with c(gh) = c(g) + g.c(h), algebraic values, vanishing on fixer K_T, centres ctr(e) at every pad with g.ctr(e o g) + c(g) = ctr(e) and g.ctr(e) + c(g) = ctr(e) for g fixing padQ e, and a real point; T(K), killed, hard, field_T; the laws of the twisted action and of centres; algebraic values and algebraic points.",
+     "statement": "A twist of E is a cocycle c : AutC -> T^2 with c(gh) = c(g) + g.c(h), algebraic values, vanishing on fixer K_T, centres ctr(e) at every pad with g.ctr(e o g) + c(g) = ctr(e) and g.ctr(e) + c(g) = ctr(e) for g fixing padQ e, and a real point; T(K), killed, hard, field_T; the twisted action g*P = g.P + c(g) is an action, with the laws of an action of a fixer and of centres; algebraic values and algebraic points.",
      "hypotheses": [
       "E a metrized theta model"
      ],
@@ -268,8 +267,7 @@
       "target:2.2",
       "roadmap:LocalDifferentsThroughEmbeddings §1.1",
       "roadmap:LocalDifferentsThroughEmbeddings §1.2",
-      "roadmap:LocalDifferentsThroughEmbeddings §2.3",
-      "roadmap:AmbientAbelianVarietiesPartV §1.2"
+      "roadmap:LocalDifferentsThroughEmbeddings §2.3"
      ],
      "api": [
       {
@@ -350,7 +348,7 @@
      "prerequisites": [
       "target:3.7",
       "target:3.8d",
-      "roadmap:AmbientAbelianVarietiesPartV §1.2"
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2"
      ],
      "api": [],
      "tests": [
@@ -648,7 +646,7 @@
      "id": "4.14",
      "kind": "theorem",
      "name": "period_dvd_orbit",
-     "statement": "Boundaries, Class(E) = all maps AutC -> T^2 modulo boundaries, class and period of a twist (AmbientAbelianVarietiesPartV §1.2(a)); the period divides any finite orbit size, is >= 1, and bounds hardness; shift by an algebraic point keeps the class; a class killed by m has a representative killed by m; scaling multiplies classes and period(T) <= |n| period(nT) for n != 0.",
+     "statement": "Boundaries, Class(E) = all maps AutC -> T^2 modulo boundaries, class and period (additive order, 0 if infinite) of a twist; the period divides any finite orbit size, is >= 1, and bounds hardness; shift by an algebraic point keeps the class; a class killed by m has a representative killed by m; scaling multiplies classes and period(T) <= |n| period(nT) for n != 0.",
      "hypotheses": [
       "T a twist of E"
      ],
@@ -659,7 +657,7 @@
      "prerequisites": [
       "target:2.2",
       "target:3.6",
-      "roadmap:AmbientAbelianVarietiesPartV §1.2"
+      "roadmap:LocalDifferentsThroughEmbeddings §1.2"
      ],
      "api": [],
      "tests": [
@@ -715,7 +713,7 @@
      "id": "4.15c",
      "kind": "theorem",
      "name": "height_eq_canonicalHeight_div",
-     "statement": "For a metrized theta model E with integers a, b, a number field K in C and P in E(K), height(P) = canonicalHeight_K(Q_P)/(2[K:Q]) where Q_P = (x(P), y(P)) on y^2 = x^3 + ax + b over K and canonicalHeight_K is Tau Ceti's canonical height for the naive height of x.",
+     "statement": "For a metrized theta model E with integers a, b, a number field K in C and P in E(K), height(P) = canonicalHeight_K(Q_P)/(2[K:Q]) where Q_P is the point of y^2 = x^3 + ax + b over K with coordinates (x(P), y(P)) for P != 0, and the point at infinity for P = 0, and canonicalHeight_K is Tau Ceti's canonical height for the naive height of x.",
      "hypotheses": [
       "K a number field inside C",
       "P in E(K)"
@@ -748,6 +746,11 @@
        "name": "torsion",
        "kind": "computation",
        "statement": "(2,3) on y^2 = x^3 + 1: both sides 0"
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "P = 0: Q_P is the point at infinity, not the pair (0, 0), which for a = 0, b = 1 has y^2 = 0 != 1 = x^3 + 1; both sides are 0"
       }
      ]
     },
@@ -962,20 +965,6 @@
    "what": "laws of local differents and their theorem; statements 7 and 8 without the class of place data"
   },
   {
-   "roadmap": "AmbientAbelianVarietiesPartV",
-   "sections": [
-    "§1.2"
-   ],
-   "what": "twists of an additive action, classes and periods"
-  },
-  {
-   "roadmap": "AbelianTorsorPointsPartV",
-   "sections": [
-    "§1.1"
-   ],
-   "what": "base parameter, horizontal sums, edges, tags"
-  },
-  {
    "roadmap": "PressureLawsAndTaggedPackets",
    "sections": [
     "Conventions"
@@ -1016,6 +1005,14 @@
   {
    "roadmap": "EllipticCurveTorsorPointsPartV",
    "what": "1.1, 2.4, 3.6-3.7, 3.9-3.11, 3.13, 4.14, 4.16, 4.17(d)"
+  },
+  {
+   "roadmap": "AbelianTorsorPointsPartV",
+   "what": "1.1(a), 1.1(c), 3.13(c)"
+  },
+  {
+   "roadmap": "AmbientAbelianVarietiesPartV",
+   "what": "4.17(a); compares 3.6, 3.10, 3.12, 4.14"
   }
  ],
  "gaps": [
