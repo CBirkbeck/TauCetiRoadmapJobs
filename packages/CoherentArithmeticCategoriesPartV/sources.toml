@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CoherentArithmeticCategoriesPartV"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. M3 of the filing. Printed page numbers equal the page positions (running heads read on pp. 490, 500, 501, 502). Same file (same sha256) as the key OAI26RHE of CoherentArithmeticCategoriesPartII and TensorAbelianEnvelopesPartIV. Compared only; no statement of this roadmap rests on it. Definition 5.7 'Product grid' (p. 490); Definition 5.30 'Degrees on expressions' (p. 499); Definition 5.31 'Rational intervals of expressions' (p. 500); Proposition 5.32 'Abelian envelope' (p. 500), proof pp. 500-503; Definition 5.33 'Cover' (p. 501, inside that proof)."
+locator_scheme = "theorem"
+locator = "Definitions 5.7, 5.30, 5.31, 5.33; Proposition 5.32 and its proof"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-26T23:49:56Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1", "3", "4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by BSD/RADCOM/C03/Envelope/Exists.lean (realize_onto, restrict, available). Also read at the same commit, each with no sorry and no axiom: C09/Chart/{FreeDefs (free, FreeTheory), FreeLaw, FreeFull, FreeBox (freeTheory)}.lean; C03/Envelope/{Livery (Livery, Model), Pretopology (Pretopology, Sieve, seed_weakPB), Present (exists_rep), Model (exists_model), Weft (Weft, realize), Frame (FrameModel, exists_model), Port (Seaworthy, Port, Seaworthy.port), Signature (Realization, Onto, Spans, Available), Realization}.lean; Cat/Abel/Spec.lean (AbelTheory); C03/Strict/Signature.lean (Strictifier); Join/Part06.lean (Join.Envelope.Available, Join.Carpet.RealizationTheory). Read as text; cited by file and declaration name. Same repository and commit as the key OAI26lib of CoherentArithmeticCategoriesPartII and TensorAbelianEnvelopesPartIV."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM: C09/Chart/{FreeDefs, FreeLaw, FreeFull, FreeBox} (1); C03/Envelope/{Livery, Pretopology, Present, Model, Weft} (2); C03/Envelope/{Frame, Port} (3); C03/Envelope/{Signature, Realization, Exists}, Join/Part06 (4)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Envelope/Exists.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C03/Envelope/Exists.lean"
+fetched_at = "2026-12-26T23:50:18Z"
+sha256 = "802e1742d923dfbc1e6f18ffab1df05c0b440280934c8c1f160b8191f6c65fa6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-26"
+cited_for = ["1", "2", "3", "4"]
