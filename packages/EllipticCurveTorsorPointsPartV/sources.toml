@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 16, 37, 38, 39, 40 and 599 checked). The printed numbers and titles of §2.9, Lemma 2.18, Definitions 2.19–2.23, Proposition 2.24 and §30 agree with the filing; its line numbers (l.1758 and the like) are lines of the build text and are not cited. Same key and file as in the manifests of the family's other packages. A comparison only (the closing subsection on the manuscript), never a route input."
-cited_for = ["Scope", "21"]
+cited_for = ["Relation to the manuscript"]
 
 [[source]]
 id = "OAI26lib"
@@ -33,5 +33,5 @@ sha256 = "d8dfa98007c46d08dc1114c16a8a5c41ce6b59ec3c2ad6aa3e941a4f57499baa"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed. Keyed by ShaFiniteness/Spec/Main.lean (the private realize and reduceToSeed). Thirty further files of the locator were read at the same commit through the same service; the declarations the filing names are where it says (its file line ranges are lines of the files). Consulted as text for definitions and routes, nothing built. The roadmap cites the library by file path and declaration name, never by line. Same key as in the family's other manifests on the board."
-cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed. Keyed by ShaFiniteness/Spec/Main.lean (the private realize and reduceToSeed). Thirty-six further files of the locator (the restated and located files of each section, Twist/GridBounds.lean, Twist/Approx.lean, and the files of the three classes described in 5.20) were read at the same commit through the same service; the declarations the README names are where it says. Consulted as text for definitions and routes, nothing built. The roadmap cites the library by file path and declaration name, never by line. Same key as in the family's other manifests on the board."
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "2.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "4.16", "4.17", "4.18", "4.19", "5.20"]
