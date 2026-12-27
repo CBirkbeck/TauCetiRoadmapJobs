@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RecordingOnMatchedPairs"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/MRP: Fee.lean (Pack.Auto, Fee, Fee.Light, Halves, Projection) (5); Pack.lean (Pack, Pack.Live, Pack.reindex, Pack.cross, Pack.Simple, Pack.Approx), Amp.lean, PackAPI.lean, Grow.lean, Bit.lean (Pack.fork), Table.lean (1); Catalytic.lean (Catalytic), Gain.lean (gain, gain_tri, gain_square, boost, gain_boost, Adequate, Adequate.step) (2); CatalyticUP.lean (Sheet.UP.catalytic), Cat/FreeUl.lean (FreeUl) (3); Correction.lean (gain_full_iff, gain_splits, gain_correct, match_finset, match_cuts, split_cuts, correct) (4); Projection.lean (projection, the closed term of 5.5) (5)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/MRP/Fee.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/MRP/Fee.lean"
+fetched_at = "2026-12-27T15:43:18Z"
+sha256 = "31c84831a97e3e23489af2bd6fae4f06cb2fd921e635b73ed405d542a4d619cc"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the packages of AbelianCategoriesWithLength and its Parts II-IV. Keyed by MRP/Fee.lean, which states the fee laws (5.2), light families (5.3), halves (5.4) and the proposition (5.5). The other files named in the locator were read at the same commit through the same service; none has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by file and declaration name only."
+cited_for = ["1", "2", "3", "4", "5"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Theorem 5.65 'Splitting after tensoring' (p. 536); Definition 7.13 'Positive primitive formulas on pairs' (p. 722); Theorem 7.16 'Splitting in a rank category' (p. 723); Proposition 7.17 'Preservation under recording' (p. 723) and its proof, paragraphs Enlargements (p. 723), Automorphisms with small support with the bound (7.6) (p. 724), Shears (p. 724), Inner inverses (p. 725), Projections and records (pp. 726-727); Definition 7.18 'Small shear' (p. 724)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T15:44:54Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; M3 of the filing; the same file (same sha256) and key as OAI26RHE in the packages of AbelianCategoriesWithLength and its Parts II-IV. Printed page numbers equal the page positions (running head read on p. 724). Compared only, in the comparisons of filed sections 3 and 5; no statement of this roadmap rests on it."
+cited_for = ["3", "5"]
