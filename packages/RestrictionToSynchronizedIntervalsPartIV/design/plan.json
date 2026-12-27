@@ -1,0 +1,1148 @@
+{
+ "roadmap": "RestrictionToSynchronizedIntervalsPartIV",
+ "title": "Restriction to synchronized intervals, part IV: hearing of slot evaluations, branch stability, slot meshes, the guard theorem, radix synchronization and the probe law",
+ "parent": "RestrictionToSynchronizedIntervals",
+ "summary": "Serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through RestrictionToSynchronizedIntervalsPartVIII. For plain plates with a marquee and a cut U of the unit section: hearing of slot evaluations at every width from cues at the port width; stability of a slot cut under every cheap branch family by descent along forks of bit matrices of a ribbon; graph masks under moves of widths and slots and between peers; transport of stability from a linear slot mesh; the guard menu and the guard theorem; radix synchronization of the spread of an attuned cut; the probe law for quotes; the budgets of the guard theorem; named scales against the horizon.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Evaluation of a full cut from a slot: from the port width to every width",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Marquee.reach_ports_le_of_voices",
+     "statement": "(a) For station parameters every live slot is a plus slot and every plus slot s has mu_s + 1 <= ports; for plain plates with a marquee, mu_s is a width and Pass(mu_s, ports, 1). (b) jingle(i) = vx(1, ports, natMat(base^i)) : V(1) -> V(ports) is the i-th component of parcel(ports); voice(s, f, i) = vx(mu_s, ports, 1) o f o jingle(i) : V(1) -> V(ports); both legal. (c) Listening: under Pages(z), for a plus slot s and f : V(ports) -> X(s), if every voice(s, f, i) passes the cue at U, then f(R_ports) <= R_(mu_s).",
+     "hypotheses": [
+      "z plain plates with a marquee m; U a subobject of V(1); R_x = reach(U, x)",
+      "Pages(z) for (c)",
+      "s a plus slot for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Echo.lean: Live.offstage, Extra.ports, matinee, session, jingle, voice, legal_jingle, legal_voice, listen"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.16",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.9",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
+     ],
+     "api": [
+      {
+       "name": "jingle",
+       "role": "definition",
+       "statement": "jingle(i) = vx(1, ports, natMat(base^i)), the i-th component of parcel(ports)."
+      },
+      {
+       "name": "voice",
+       "role": "definition",
+       "statement": "voice(s, f, i) = vx(mu_s, ports, 1) o f o jingle(i), a map V(1) -> V(ports)."
+      },
+      {
+       "name": "plus slot of live",
+       "role": "lemma",
+       "statement": "Every live slot is a plus slot, and mu_s + 1 <= ports for plus s."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plus strictly larger",
+       "kind": "non-example",
+       "statement": "The slot with band (1/bar, 2/bar) and thickness 1 is plus and not live; the band (1, 2) with thickness 1 is both."
+      },
+      {
+       "name": "port margin",
+       "kind": "computation",
+       "statement": "loft^2 + 2 - (loft + 1) = (loft - 1/2)^2 + 3/4: at loft = 3 the sides are 11 and 4, at loft = 1/2 they are 2.25 and 1.5."
+      },
+      {
+       "name": "first jingle",
+       "kind": "degenerate",
+       "statement": "jingle(0) = vx(1, ports, 1); an indexing by base^(i+1) would miss the unshifted digit."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Marquee.spill_succ_le",
+     "statement": "heard: ev(s, ports)(R_ports) <= R_(mu_s); spill(s, x) = D(ev(s, x)(R_x), R_(mu_s)). Under Pages(z) and U full: (a) for live s, if the voices of br(s, A) o ev(s, ports) pass the cue, br(s, A)(R_(mu_s)) <= R_(mu_s); (b) for live heard s, ver(s, natMat(cursor 1))(R_(mu_s)) <= R_(mu_s). With PlusPage(z) and s heard: (c) for plus s and a width x <= ports, ev(s, x)(R_x) <= R_(mu_s); (d) for live s and a width x, spill(s, x + 1) <= spill(s, x).",
+     "hypotheses": [
+      "Pages(z); U full",
+      "PlusPage(z) and s heard for (c), (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Echo.lean: Hear, listen_br, Hear.low, Hear.shift, noise, Hear.step"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.16",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.17",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [
+      {
+       "name": "heard",
+       "role": "definition",
+       "statement": "s is heard if ev(s, ports)(R_ports) <= R_(mu_s)."
+      },
+      {
+       "name": "spill",
+       "role": "definition",
+       "statement": "spill(s, x) = D(ev(s, x)(R_x), R_(mu_s)), legal in (s, x)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "leakage not its mirror",
+       "kind": "non-example",
+       "statement": "With P a line and phi(S) another line in a plane, D(phi(S) + P, P) = 1 = D(phi(S), P), while the mirror D'(U, V) = dim V - dim(U meet V) gives 0 and 1."
+      },
+      {
+       "name": "extreme cuts",
+       "kind": "degenerate",
+       "statement": "For U = bottom or U = V(1) every slot is heard and spill vanishes identically."
+      },
+      {
+       "name": "hearing at one width",
+       "kind": "characterisation",
+       "statement": "spill(s, ports) = 0 is hearing; spill(s, 0) = 0 for heard plus s by (c)."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Marquee.Hear.ev",
+     "statement": "Under Pages(z), PlusPage(z), U full, s live and heard: (a) ev(s, x)(R_x) <= R_(mu_s) for every width x; (b) ver(s, A)(R_(mu_s)) <= R_(mu_s) for every OK matrix A with ht A moderate at d.",
+     "hypotheses": [
+      "Pages(z), PlusPage(z)",
+      "U full",
+      "s live and heard"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Echo.lean: Hear.ev, Hear.ver"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §1.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "mathlib:Nat.floor_le",
+      "mathlib:Nat.lt_floor_add_one"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "floor plus one",
+       "kind": "degenerate",
+       "statement": "At x = 0 the ceiling gives 0 and no step; floor(x) + 1 = 1. At x = 2.5 the target is 3."
+      },
+      {
+       "name": "step law needed",
+       "kind": "non-example",
+       "statement": "Leakages (0, 1, 0, 1) at widths 0..3 satisfy the mean value at i = 0 and i = 2 without vanishing; 1.2(d) excludes them."
+      },
+      {
+       "name": "enlarged width",
+       "kind": "non-example",
+       "statement": "If ht A >= 1/2, Pass(mu_s, mu_s, A) fails; (b) evaluates at mu_s + ht A."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Branch families read from binary labels; stability under every cheap branch family",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "Params.Ribbon.split",
+     "statement": "For station parameters: calm matrices, ribbons f : Gal -> N*, reels a : N* -> mat, read_f(a) = a o f, bit_f(j)(sigma) = 0 if f(sigma) mod 2^(j+1) < 2^j else 1, fits k (injective, values < 2^k), beats at j, half0, half1, wind. (a) bit_f(j) commutes with every branch family; read_f(wind(j, a, i)) = read_f(half0) + vert(natMat i) read_f(half1); wind beats at j; a beating at j + 1 has read_f(a) = read_f(half0) + bit_f(j) read_f(half1); a beating at 0 has read_f(a) = vert(a(0)). (b) every A_sigma calm below x iff OkB(A) and htB(A) <= x; bit matrices are OkB, of height <= 0, CheapB. (c) if f fits k and OkB(A), some reel calm below htB(A) beats at k and reads A. (d) calm reels read CheapB families when x is moderate at d; half0 calm below x, half1 below x + 1/n; wind calm below y when x + logSize(i) + 2/n <= y. (a) and (c) follow from the general clauses 2.4(a') and 2.4(c') by transfer.",
+     "hypotheses": [
+      "z station parameters",
+      "f fits k and OkB(A) for (c)",
+      "a calm below x for (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Ribbon.lean: Calm, Ribbon, Reel, read, gate, gate_comm, Fit, CalmReel, Beat, half₀, half₁, wind, Ribbon.wind, beat_wind, split, flat, calm_iff, Ribbon.gate_calm, Ribbon.gate_cheap, Ribbon.unpack, CalmReel.cheap, CalmReel.fst, CalmReel.diff, CalmReel.wind"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "mathlib:Function.invFun",
+      "mathlib:Function.leftInverse_invFun"
+     ],
+     "api": [
+      {
+       "name": "read",
+       "role": "definition",
+       "statement": "read_f(a) is the branch family sigma -> a(f(sigma))."
+      },
+      {
+       "name": "bit",
+       "role": "definition",
+       "statement": "bit_f(j)(sigma) is the j-th binary digit of f(sigma), as 0 or 1 in mat."
+      },
+      {
+       "name": "unpacking",
+       "role": "lemma",
+       "statement": "An OkB family is read from a calm reel beating at k when f fits k."
+      }
+     ],
+     "tests": [
+      {
+       "name": "bit of 5",
+       "kind": "computation",
+       "statement": "For f(sigma) = 5 the bits at j = 0, 1, 2, 3 are 1, 0, 1, 0; comparing with 2^(j-1) would read bit j - 1."
+      },
+      {
+       "name": "split at 6 and 5",
+       "kind": "computation",
+       "statement": "For a beating at 2 and j = 1: at 6 the bit is 1 and half0 + half1 = a(2) = a(6); at 5 the bit is 0 and half0 = a(1) = a(5)."
+      },
+      {
+       "name": "beat needed",
+       "kind": "non-example",
+       "statement": "a(i) = i over Z: at j = 1 and f(sigma) = 6 the split gives 2, not 6."
+      },
+      {
+       "name": "0/1 values",
+       "kind": "non-example",
+       "statement": "E12 and E21 do not commute over 2x2 integer matrices; 0 and 1 are central."
+      },
+      {
+       "name": "unpacking needs injectivity",
+       "kind": "non-example",
+       "statement": "With f(sigma) = f(tau), no reel reads a family with different values at sigma and tau; with empty Gamma no reel takes only values of A."
+      }
+     ]
+    },
+    {
+     "id": "2.4(a′)",
+     "kind": "theorem",
+     "name": "binaryLabel_split",
+     "statement": "Let R be a ring, Gamma a type, f : Gamma -> N, and R^Gamma the ring of functions. For a : N -> R, j in N and r in R, with read_f(a) = a o f, bit_f(j), half0, half1, beats as in 2.4 and wind(j, a, r) = half0 + r half1: bit_f(j) is central in R^Gamma; read_f(wind(j, a, r)) = read_f(half0) + (const r) read_f(half1); wind(j, a, r) beats at j; if a beats at j + 1 then read_f(a) = read_f(half0) + bit_f(j) read_f(half1); if a beats at 0 then read_f(a) is the constant a(0).",
+     "hypotheses": [
+      "R a ring",
+      "Gamma any type",
+      "f : Gamma -> N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Ribbon.lean: gate_comm, Ribbon.wind, beat_wind, split, flat (the transferred case R = mat, Gamma = Gal); the general form is written here"
+     },
+     "prerequisites": [
+      "mathlib:Nat.mod_mod_of_dvd",
+      "mathlib:Nat.mod_mod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "split computed",
+       "kind": "computation",
+       "statement": "j = 1, labels 6 and 5, as in 2.4."
+      },
+      {
+       "name": "noncommutative ring",
+       "kind": "non-example",
+       "statement": "Over 2x2 integer matrices a family with value E12 does not commute with the constant E21; bit matrices do."
+      }
+     ]
+    },
+    {
+     "id": "2.4(c′)",
+     "kind": "theorem",
+     "name": "binaryLabel_unpack",
+     "statement": "With R, Gamma, f as in 2.4(a'), let f be injective with f(sigma) < 2^k for all sigma and Gamma nonempty. For every A in R^Gamma some a : N -> R beats at k, has read_f(a) = A, and takes only values of A.",
+     "hypotheses": [
+      "f injective",
+      "f(sigma) < 2^k",
+      "Gamma nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Ribbon.lean: Ribbon.unpack (the transferred case R = mat, Gamma = Gal); the general form is written here"
+     },
+     "prerequisites": [
+      "mathlib:Function.invFun",
+      "mathlib:Function.leftInverse_invFun",
+      "mathlib:Nat.mod_mod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty index type",
+       "kind": "degenerate",
+       "statement": "For empty Gamma no a : N -> R takes only values of A, so nonemptiness is needed."
+      },
+      {
+       "name": "non-injective label",
+       "kind": "non-example",
+       "statement": "f(sigma) = f(tau) with A_sigma != A_tau: no a reads A."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Marquee.phrase",
+     "statement": "Under Pages(z) with a marquee and s live: (a) br(s, vert(natMat i)) = scalar(X(s), i) for G-moderate i. (b) For k with samples(k) G-moderate, a ribbon f, a reel a beating at j + 1 and calm below x moderate at d, and br(s, bit_f(j)) keeping R_(mu_s): (br(s, read_f half0), br(s, read_f half1), br(s, bit_f(j))) is a fork on R_(mu_s) of br(s, read_f a) with children i -> br(s, read_f wind(j, a, i)), i < samples(k). (c) al(x, k, j) = x + (k - j)/(k + 1) is moderate at d for x moderate at d and j <= k; al(x, k, j + 1) + logSize(i) + 2/n <= al(x, k, j) for G-moderate i and k.",
+     "hypotheses": [
+      "Pages(z), s live, for (a) and (b)",
+      "station parameters for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Harp.lean: scansion, phrase, toll, toll_mod, toll_step"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §1.3",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §3.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §3.13",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §4.15",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.16",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.17",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:VerticalFluxReduction §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "mathlib:Real.log_le_self"
+     ],
+     "api": [
+      {
+       "name": "al",
+       "role": "definition",
+       "statement": "al(x, k, j) = x + (k - j)/(k + 1), the allowance."
+      }
+     ],
+     "tests": [
+      {
+       "name": "allowances at k = 3",
+       "kind": "computation",
+       "statement": "x + 3/4, x + 1/2, x + 1/4, x at j = 0..3; steps of 1/4."
+      },
+      {
+       "name": "scalars at the ends",
+       "kind": "degenerate",
+       "statement": "i = 0 gives 0 and i = 1 gives id, agreeing with br(s, 0) = 0 and ColdPage (3)."
+      },
+      {
+       "name": "children against the map",
+       "kind": "characterisation",
+       "statement": "bit 1 everywhere: the map is the child at 1; bit 0 everywhere: the child at 0."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Marquee.stable_br",
+     "statement": "Under Pages(z), PlusPage(z), k fork-ready at G, f fitting k, s live and heard, U full, and br(s, bit_f(j)) keeping R_(mu_s) for all j < k: (a) br(s, A) keeps R_(mu_s) for OkB A with htB A moderate at d; (b) for every CheapB A.",
+     "hypotheses": [
+      "Pages(z), PlusPage(z)",
+      "k fork-ready at G",
+      "f fits k",
+      "s live and heard",
+      "U full",
+      "bit matrices j < k keep R_(mu_s)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Harp.lean: stable_ok, stable_br"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:2.5",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §3.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.17",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fit needed",
+       "kind": "non-example",
+       "statement": "With f constant on two branches all bit matrices vanish and no reel reads a family separating the branches."
+      },
+      {
+       "name": "clearing 1/2",
+       "kind": "computation",
+       "statement": "Over Q(i), A = vert(scalar(1/2)) has priceB = log 2/n and c = 2 gives vert(1), OkB of height 0."
+      },
+      {
+       "name": "allowances at k = 2",
+       "kind": "computation",
+       "statement": "h, h + 1/3, h + 2/3 at j = 2, 1, 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Graph masks under changes of width and slot; peers; a linear mesh of slots and transport of stability",
+   "targets": [
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "Plates.MM_slot",
+     "statement": "For plates (plain or not): (a) a pin (a1, a2) of w x w lies in MM(s, x, y, A) iff a1 in v(x), a2 in v(y) and br(s, A)(ev(s, x)(view a1)) = ev(s, y)(view a2); a pin a lies in the zone of ker ev(s, x) iff a in v(x) and ev(s, x)(view a) = 0. Under Pages(z) and s live: (b) MM(s, x, y, 0) = v(x) x zone of ker ev(s, y), with the same height as that zone; (c) for widths x, y and a pin of v(x) and v(y) the two evaluations agree; (d) x <~_G x', y <~_G y' give MM(s, x, y, A) <= MM(s, x', y', A), with equality for ~_G; (e) t <= s, widths x, y, mu_s ~_G mu_t and CheapB A give MM(s, x, y, A) = MM(t, x, y, A).",
+     "hypotheses": [
+      "z plates, plain or not",
+      "Pages(z) and s live for (b)-(e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Rebase/MM.lean: mem_MM, mem_ev_ker, MM_zero, ht_MM_zero, ev_view, MM_width_le, MM_width, MM_slot"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "first coordinate",
+       "kind": "non-example",
+       "statement": "At A = 0 the kernel sits in the second factor; the mirrored convention would put it in the first."
+      },
+      {
+       "name": "diagonal at identity",
+       "kind": "computation",
+       "statement": "For A = vert(1) and widths x <= y, (a, a) lies in MM(s, x, y, vert 1) for every pin a of v(x)."
+      },
+      {
+       "name": "kernel of height zero",
+       "kind": "degenerate",
+       "statement": "At y = mu_s the kernel is bottom and height(MM(s, x, mu_s, 0)) = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "Plates.MM_peer",
+     "statement": "(a) For a scale g and x, y > 0 with 1/x moderate at g and x =a_v(g) y: log x =a log y and 1/x =a 1/y. (b) Peers: live s, t with 1 <=_v(G) mu_s and a, b, t close at G; then ell, mu, nu, self are close and some u <= s, t is a peer of s. (c) Under Pages(z), peers, widths x, y and CheapB A: MM(s, x, y, A) = MM(t, x, y, A). (a) is the case h = v(g) of 3.8(a').",
+     "hypotheses": [
+      "g a scale for (a)",
+      "station parameters for (b)",
+      "Pages(z) for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Rebase/Peer.lean: log_close, inv_close, Peer, Peer.ell, Peer.mu, Peer.nu, Peer.self, Peer.meet, Plates.MM_peer"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "mathlib:Real.log_le_sub_one_of_pos"
+     ],
+     "api": [
+      {
+       "name": "peer",
+       "role": "definition",
+       "statement": "Live slots with 1 <=_v(G) mu_s whose a, b and t are close at G."
+      }
+     ],
+     "tests": [
+      {
+       "name": "moderate reciprocal",
+       "kind": "non-example",
+       "statement": "x = eps, y = 2 eps tiny: close, but logs differ by log 2."
+      },
+      {
+       "name": "peers computed",
+       "kind": "computation",
+       "statement": "Bands (1, 2) and (1 + eps, 2), thickness 1: peers with meet (1 + eps, 2)."
+      },
+      {
+       "name": "lower bound on mu",
+       "kind": "non-example",
+       "statement": "Bands (1, 1 + eps) and (1 + 2 eps, 1 + 3 eps) have close parameters but no common lower slot."
+      }
+     ]
+    },
+    {
+     "id": "3.8(a′)",
+     "kind": "theorem",
+     "name": "log_almostEq_of_almostEq",
+     "statement": "For every h in R* and x, y > 0 with 1/x <=_h 1 and x =a_h y (relations of HyperfiniteLengthCategoriesPartII 1.1(a) at s_h = max(2, |h|)): log x =a_h log y and 1/x =a_h 1/y.",
+     "hypotheses": [
+      "h any element of R*",
+      "x, y > 0",
+      "1/x <=_h 1",
+      "x =a_h y"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Rebase/Peer.lean: log_close, inv_close (the case h = v(g) for a scale g); the general form is written here"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "mathlib:Real.log_le_sub_one_of_pos"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "standard element",
+       "kind": "compatibility",
+       "statement": "For a standard h >= 2 the clause is continuity of log and inversion at points bounded away from 0, read in R*."
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Bench.inside",
+     "statement": "Axis(N) = [N^2 + 1], Nodes(N) = Axis(N)^3, tick(i) = i/N. (a) For N > 0 and 0 <= x <= N, ticks below and above x within 1/N. (b) shape(a, b, t) and the mesh slot chair(r) = shape(tick i, tick j, tick l). (c) For a scale G, 1 <_v(G) N, Mod_G(s) and res mu_s != 0, some node r has chair(r) <= s and res mu_chair(r) = res mu_s. (d) A slot below a plus slot is a plus slot.",
+     "hypotheses": [
+      "N in N*",
+      "1 <_v(G) N and Mod_G(s), res mu_s != 0 for (c)",
+      "station parameters for (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Bench.lean: Bench.Axis, Bench.Row, Bench.step, Bench.round, Bench.shape, Bench.chair, Bench.shaped, Bench.log, Bench.inside, Params.Extra.inner"
+     },
+     "prerequisites": [
+      "target:3.8",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "mathlib:Nat.floor_le",
+      "mathlib:Nat.lt_floor_add_one",
+      "mathlib:Nat.le_ceil",
+      "mathlib:Nat.ceil_lt_add_one",
+      "mathlib:Real.log_le_sub_one_of_pos"
+     ],
+     "api": [
+      {
+       "name": "chair",
+       "role": "definition",
+       "statement": "The mesh slot of a node r = (i, j, l): shape(tick i, tick j, tick l)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rounding",
+       "kind": "computation",
+       "statement": "N = 10, x = 0.37: ticks 0.3 and 0.4; x = 10 gives i = 100 = N^2."
+      },
+      {
+       "name": "lower end up",
+       "kind": "non-example",
+       "statement": "Band (1.05, 2.1): rounding a down to 1.0 breaks b <= 2a."
+      },
+      {
+       "name": "inward",
+       "kind": "computation",
+       "statement": "Band (1, 1.95), N = 10: mesh slot (1.0, 1.9), thickness 1.0, below s."
+      },
+      {
+       "name": "residue zero",
+       "kind": "degenerate",
+       "statement": "Band (1, 1 + 1/(2N)): no mesh slot lies below s; res mu_s = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Marquee.tune",
+     "statement": "Under Pages(z), PlusPage(z), U full: (a) for plus s, t <= s with equal residues of mu and t heard, resX(s, t) is injective and carries R_(mu_s) onto R_(mu_t). (b) tuned: heard and, if live, every CheapB br keeps R_(mu_s); if s is plus, 1 <_v(G) N and every plus mesh slot chair(r) is tuned, s is tuned.",
+     "hypotheses": [
+      "Pages(z), PlusPage(z)",
+      "U full"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Bench.lean: inner_res, Tuned, tune"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.9",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [
+      {
+       "name": "tuned",
+       "role": "definition",
+       "statement": "Heard and, when live, stable under every cheap branch family."
+      }
+     ],
+     "tests": [
+      {
+       "name": "residue zero",
+       "kind": "degenerate",
+       "statement": "dim X(s) = 0 makes every slot of residue zero tuned."
+      },
+      {
+       "name": "equal residues",
+       "kind": "non-example",
+       "statement": "res mu_t < res mu_s makes resX(s, t) non-injective."
+      },
+      {
+       "name": "live only",
+       "kind": "characterisation",
+       "statement": "A plus slot that is not live is tuned once heard."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "A finite guard menu forces synchronization; the probe law of a quote",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "definition",
+     "name": "Marquee.guard",
+     "statement": "Sel(k, N) = [4] x paddles x [k] x Nodes(N) x Ports, Guards(k, N) = Sel(k, N) x Ports (nonempty factors); a rig: k > 0, the dial at k, f fits k, 1 <_v(G) N; choice(s, tau, j) : V(ports) -> X(s); pick(tau, e, j, s, i) : V(1) -> V(ports) (ad(e) at tag 0; voice of choice at tags 2, 3 for plus s; the notch map otherwise); select(sigma) = pick at chair(r); guard(sigma, o) = row(select(sigma), o) = eval_o o parcel(ports)^-1 o select(sigma), an endomorphism of V(1) under Pages(z); attuned: full, height 0, every plus slot tuned.",
+     "hypotheses": [
+      "z plain plates with a marquee",
+      "Pages(z) for the guard map"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Rig.lean: Selector, Guards, the Nonempty instances, Rig, branchChoice, pick, select, alarm, Attuned and their legal_ lemmas"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:3.9",
+      "target:3.10",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §4.15",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11"
+     ],
+     "api": [
+      {
+       "name": "Guards",
+       "role": "definition",
+       "statement": "The finite guard index Sel(k, N) x Ports."
+      },
+      {
+       "name": "guard",
+       "role": "definition",
+       "statement": "guard(sigma, o) = row(select(sigma), o)."
+      },
+      {
+       "name": "attuned",
+       "role": "definition",
+       "statement": "Full, of height zero, with every plus slot tuned."
+      }
+     ],
+     "tests": [
+      {
+       "name": "menu count",
+       "kind": "computation",
+       "statement": "depth 2, k = 3, N = 1, ports = 11: 4*24*3*8*121 = 278784."
+      },
+      {
+       "name": "picks",
+       "kind": "characterisation",
+       "statement": "Tag 1 always gives the notch map; tags 2 and 3 fall back to it off plus slots."
+      },
+      {
+       "name": "pages",
+       "kind": "characterisation",
+       "statement": "select needs no page; the guard map needs parcel(ports) bijective."
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "Marquee.play",
+     "statement": "Under Pages(z), PlusPage(z), a rig for (m, f, k, N), height(zone of U) = 0 and guard(a)(U) <= U for every a in Guards(k, N): U is attuned.",
+     "hypotheses": [
+      "Pages(z), PlusPage(z)",
+      "a rig (m, f, k, N)",
+      "height(zone of U) = 0",
+      "every guard map keeps U"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Rig.lean: play"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.6",
+      "target:3.10",
+      "target:4.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "extreme cuts",
+       "kind": "degenerate",
+       "statement": "bottom and V(1) are attuned and kept by every endomorphism."
+      },
+      {
+       "name": "k > 0 from the dial",
+       "kind": "characterisation",
+       "statement": "logUnit(n) W <= 2^k with logUnit(n) >= 2 and W > 0 forces k >= 1."
+      },
+      {
+       "name": "tags",
+       "kind": "characterisation",
+       "statement": "Tags 0, 1 give fullness, tag 2 hearing, tag 3 the bit matrices."
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "Marquee.Attuned.radix",
+     "statement": "(a) Under Pages(z), mass(zone of spread U) = dim U. (b) For full U, strut(M) keeps the zone of spread U for every integer grid matrix M (no page). (c) Under Pages(z), PlusPage(z) and U attuned, RadixSync(g, W, zone of spread U).",
+     "hypotheses": [
+      "Pages(z) for (a)",
+      "U full for (b)",
+      "Pages(z), PlusPage(z), U attuned for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Rig.lean: spread_mass, Full.strut, Attuned.radix"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:3.10",
+      "target:4.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.16",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero cut",
+       "kind": "degenerate",
+       "statement": "U = bottom: mass 0 and RadixSync with dimension 0."
+      },
+      {
+       "name": "radix factor",
+       "kind": "computation",
+       "statement": "U = V(1): dim of the zone = res W * unit = res W * mass."
+      },
+      {
+       "name": "roomy",
+       "kind": "characterisation",
+       "statement": "Clause (5) needs loft^2 to be a width, which holds as a marquee sets roomy."
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "Marquee.probe_eq",
+     "statement": "Under Pages(z) and Quota G-small, for a client c with s = c.s: cuff(c) = ports - mu_s, Src(c) = (V(c.x)^Quota x V(c.y)) x V(cuff c), tube(c, f) = parcel(ports)^-1 o link(mu_s, cuff c, ports) o (emitCols(s, c.x, c.y, f) x id). (a) cuff is a width, link bijective, tube surjective. (b) parcel(ports)^-1 pulls U^Ports back to R_ports; height 0 of U gives height 0 of every R_x. (c) For full U, tube^-1(U^Ports) = maskCols(s, c.x, c.y, f, R_(mu_s)) x R_(cuff c). (d) Probe law: for full U of height 0, height(zone of tube^-1(U^Ports)) = costCart(c, f, zone of spread U); probe at zero: height(zone of ker tube) = costCart(c, f, bottom).",
+     "hypotheses": [
+      "z plain plates with a marquee and Pages(z)",
+      "Quota G-small",
+      "c a client"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Sleeve.lean: cuff, Load, closeUp, issueCols, tube, cuff_width, close_bij, tube_surj, packed, reach_ht, pocket, probe_eq, spread_bot, probe_zero"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.16",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.17",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13"
+     ],
+     "api": [
+      {
+       "name": "tube",
+       "role": "definition",
+       "statement": "The probe map Src(c) -> V(1)^Ports of a quote and a cart."
+      }
+     ],
+     "tests": [
+      {
+       "name": "padding",
+       "kind": "computation",
+       "statement": "loft = 3, ports = 11, mu_s = log 2: cuff = 10.307 and mu_s + cuff = 11 exactly."
+      },
+      {
+       "name": "zero cart",
+       "kind": "compatibility",
+       "statement": "costCart(c, 0, bottom) = height of the zone of ker ev(s, c.y), the height of MM(s, x, c.y, 0) of 3.7(b)."
+      },
+      {
+       "name": "top cut",
+       "kind": "degenerate",
+       "statement": "U = V(1): both sides of the probe law are 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Size budgets for the guard theorem; named scales against the horizon",
+   "targets": [
+    {
+     "id": "5.15",
+     "kind": "theorem",
+     "name": "Params.guardTrim",
+     "statement": "(a) log of a g-moderate k is g-moderate; at a pocket scale g <= G a g-moderate k is fork-ready and ready at G. (b) depth log 2 <= log|L| + log dg; if log dg <= k log 2 some ribbon fits k; for E > 0 with log n + log 2 + log E <= k log 2, logUnit(n) E <= 2^k. (c) If k, N, depth and ports are moderate at g, Guards(k, N) is small at g.",
+     "hypotheses": [
+      "g, G scales; k in N*",
+      "g a pocket scale, g <= G for the second clause of (a)",
+      "station parameters for (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Dense/Trim.lean: Rigging.log_nmod, Rigging.polar, Rigging.runner, Params.depth_bound, Params.windup, Params.notch_span, Params.guardTrim"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:4.11",
+      "roadmap:RestrictionToSynchronizedIntervals §4.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §1.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §2.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §3.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §4.15",
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.3",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.9",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "mathlib:Real.log_nonneg",
+      "mathlib:Real.log_le_self",
+      "mathlib:NumberField.Embeddings.card",
+      "mathlib:Nat.pow_log_le_self",
+      "mathlib:IsGalois.card_aut_eq_finrank",
+      "mathlib:Fintype.equivFin"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth bound",
+       "kind": "computation",
+       "statement": "|L| = 3, dg = 2: depth 2 and 1.386 <= 1.792."
+      },
+      {
+       "name": "winding",
+       "kind": "computation",
+       "statement": "dg = 4 fits k = 2, not k = 1."
+      },
+      {
+       "name": "notch span",
+       "kind": "computation",
+       "statement": "n = 10, E = 3: 14 * 3 = 42 <= 64 at k = 6."
+      },
+      {
+       "name": "log 0",
+       "kind": "degenerate",
+       "statement": "log 0 = 0 is moderate."
+      }
+     ]
+    },
+    {
+     "id": "5.16",
+     "kind": "theorem",
+     "name": "ScaleSeq.cloud_thin",
+     "statement": "(a) log H and Lambda are equivalent and log H > 0; l = log log H and Qbits_510000000 are equivalent and l > 0; idx <= log l, log l <=_idx 1, log l > 0. (b) 1 <_(Slack_1) precision; SlackS_j is low for standard j > 0; Cloud_1 is thin.",
+     "hypotheses": [
+      "the collection's sequences of scales at index 510000000"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/ScaleOracle.lean: step, slow (private), log_horizon, log2_horizon, log3_horizon, slack_precision, low_slack, cloud_thin"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "step (i) at standard size",
+       "kind": "computation",
+       "statement": "y = 10, x = 5 e^10: log x = 11.61 in [5, 20]."
+      },
+      {
+       "name": "j = 0 excluded",
+       "kind": "non-example",
+       "statement": "Slack_0 exceeds precision, so SlackS_0 is not low."
+      },
+      {
+       "name": "thin against the ceiling",
+       "kind": "non-example",
+       "statement": "precision < Cloud_1, so 1 <_(Cloud_1) precision fails."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§3.6",
+    "§4.9",
+    "§4.11"
+   ],
+   "what": "transfer, internal finite types [n], legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§5.14"
+   ],
+   "what": "comparison relations, scales, horizon, moderate and tiny elements, R_G and res, small types, sequences of scales and the exponential gap"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.5",
+    "§2.8",
+    "§3.9",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.16"
+   ],
+   "what": "pins, objects, subobjects, views, leakage laws, maps, injective and bijective maps, copairings"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "precision, ceiling, low scales, thin elements"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§3.13",
+    "§5.19"
+   ],
+   "what": "station fields, slots, station parameters, whole objects and byMap, heights"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§3.13",
+    "§3.16",
+    "§5.19"
+   ],
+   "what": "widths, matrices and sizes, coordinates, sections, plates, the pages, MM, plus slots and the plus page"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.10"
+   ],
+   "what": "clearing, section maps, branch actions, evaluation and resX, grid actions, column masks, quotes and carts, Sync and RadixSync"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "sections": [
+    "§4.12"
+   ],
+   "what": "pocket scales"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+   "sections": [
+    "§1.3",
+    "§1.7",
+    "§2.11",
+    "§3.12",
+    "§3.13",
+    "§4.15",
+    "§5.16",
+    "§5.17",
+    "§5.18"
+   ],
+   "what": "Z_G action, mean values and testable maps, readiness, forks and descent, turnstiles, paddles, marquees, cursors and links, reaches, full cuts, the dial theorem"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Z_G and scalar(X, a)"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "sections": [
+    "§1.9"
+   ],
+   "what": "logUnit(n), base(n)"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "integer tables table(A)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "powers of objects, subobjects and maps"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVI",
+   "what": "membership in MM (3.7(a))"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVII",
+   "what": "peers and MM under peers, under moves of widths, at the zero family (3.7(b), 3.7(d), 3.8(b)-(c))"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "guard menu, rig, guard theorem, radix synchronization, probe law, budgets, lowness of SlackS_j and thinness of Cloud_1 (4.11-5.16)"
+  }
+ ],
+ "gaps": []
+}

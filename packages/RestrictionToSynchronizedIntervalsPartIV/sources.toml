@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Dense/Rig.lean; the 9 other restated files were read at the same commit through the sources service. Consulted as text, nothing built; cited by file and declaration name."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "3.7", "3.8", "3.9", "3.10", "4.11", "4.12", "4.13", "4.14", "5.15", "5.16"]
 
 [[source]]
 id = "OAI26TSF"
@@ -34,8 +34,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 467, 472, 476, 489). M2; comparisons only (§17)."
-cited_for = ["17"]
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 467, 472, 476, 489). M2; comparisons only (What the manuscripts state, items (1)–(5) and (7))."
+cited_for = ["What the manuscripts state"]
 
 [[source]]
 id = "OAI26BSD"
@@ -52,5 +52,5 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running head read on p. 85). M1; comparison only (§17(6))."
-cited_for = ["17"]
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running head read on p. 85). M1; comparison only (What the manuscripts state, item (6))."
+cited_for = ["What the manuscripts state"]
