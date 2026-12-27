@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CATZeroSpaces~9",
+  "head": "0371f12a19bd9b97e75119b05bcd51f472b9738b",
+  "pr": 9380,
+  "folder": "CATZeroSpaces",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 74 changed lines since 2db788d; checked the previous remarks, all five clauses and three Checks of sampled section 1.4, its derivation, both added Lean signatures and padding probes, ownership and consumer contracts, preservation, fingerprints and PR text. All supplied automatic checks passed; dependency and section reruns passed; original Lean elaborated with only 22 sorry warnings. Exact tests covered 572 commuting pairs and 158 cube lists. Other seeded targets are untouched and unaffected; no external source locators were reopened.",
+  "text": "2164540fe5ada80c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0371f12a19bd9b97e75119b05bcd51f472b9738b",
+   "head": "0371f12a19bd9b97e75119b05bcd51f472b9738b",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: After #8409 merges, rebase #9380 on it, retain its translation inequality as CATZeroSpaces §1.4, give this head's commuting-permutation addition the next free id, and update its Lean docstrings a",
+    "where": "coordinated rebase and ExtractionOfGaussianFlagsPartIII citations",
+    "raised": "PRREVIEW-CATZeroSpaces~9"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: Add a new record under `goals/fingerprint-changes/` classifying `CATZeroSpaces.0`, `1f54d1009557` → `e3123b950744`, as `strengthened`; this records the additional requirements of §1.4 and its two",
+    "where": "goals/fingerprint-changes/",
+    "raised": "PRREVIEW-CATZeroSpaces~9"
+   }
+  ]
+ }
+}
