@@ -167,7 +167,7 @@ Locators: OAI26lib SF/Adelic/Small.lean (round_integer, small_span); SF/Adelic/E
 
 **Checks.**
 
-- *A computed instance of (d).* K = ℚ, p = 2, k = 3, μ = 4, ι and Λ one-element sets and F(z, i, e) = e(z): k·#ι = 3 < 4 = μ·#Λ. With ψ_1 = 1 the box is {0, …, 15}; its 16 values fall into 2³ = 8 classes modulo 8, two of them are congruent, and their difference z = ±8 has |z|_2 = 2^(−3) and |z| = 8 ≤ exp(4·log 2 + 100 + 1 + 0 + log 2), as adelicCost ℚ = 100.
+- *A computed instance of (d).* K = ℚ, p = 2, k = 3, μ = 4, ι and Λ one-element sets and F(z, i, e) = z_j for the element j of Λ, a rational number read in ℂ: k·#ι = 3 < 4 = μ·#Λ. With ψ_1 = 1 the box is {0, …, 15}; its 16 values fall into 2³ = 8 classes modulo 8, two of them are congruent, and their difference z = ±8 has |z|_2 = 2^(−3) and |z| = 8 ≤ exp(4·log 2 + 100 + 1 + 0 + log 2), as adelicCost ℚ = 100.
 - *The count in (c) is strict.* K = ℚ, p = 2, k = 1, ι a one-element set, Ξ = {0, 1} and ϑ(ξ, i, e) = ξ: #Ξ = 2 = 2^(1·1·1), and |e(0 − 1)| = 1 > 1/2, so no two elements of Ξ collide.
 
 ### Examples
@@ -206,6 +206,7 @@ Locators: OAI26lib SF/Seed/Distance.lean (rad, rad_pos, rad_lt, rad_sq, dst, dst
 - *One sample.* k = 1 gives the single sample Y_0 = Q, with no pair to separate.
 - *The equality needs the strict inequality.* For Q = R and any Y with dist_e(Y, R) > 0, dist_e(Q, Y) = dist_e(Y, R) while dist_e(Q, R) = 0.
 - *k ≤ p is needed.* With k = p + 1, Y_p − Y_0 = pV with ρ_e(V)⁴ = p^(−4) < 1/p = |p|_e, so ρ_e(pV) = |p|_e·ρ_e(V) = p^(−2) (EllipticCurveEnvironmentsPartIII §1.1(d)). Then dist_e(Y_0, Y_p) = r_p² ≠ r_p.
+- *The unit law needs a small radius.* The route of (b) uses ρ_e((i − j)V) = ρ_e(V) only because ρ_e(V) = r_p < 1. On y² = x³ − x, for which 5 is good, the nonzero point P with x(P) = y(P) = 0 has order 2, and at a pad e over 5, ρ_e(P) = max(1, 0)^(−1/2) = 1 (as EllipticCurveEnvironmentsPartIII §1.1(e) gives for a nonzero point of E[2], |2|_e being 1), while ρ_e(2P) = ρ_e(0) = 0. So ρ_e(nP) = ρ_e(P) for |n|_e = 1 fails without ρ_e(P) < 1.
 
 ### 1.2 Marks and pins
 
@@ -920,7 +921,7 @@ Nothing directly; the elliptic canonical heights of Tau Ceti enter through Ellip
 
 ### From TauCetiRoadmap.EllipticCurveEnvironmentsPartIII
 
-1.1(a), (d), (e) (the local parameter; ρ(nP) = |n|·ρ(P) when ρ(P)⁴ < |n|, and ρ(nP) = ρ(P) when |n| = 1; ρ = 1 on nonzero points of E[n] with |n| = 1); 1.2(d) (packing).
+1.1(a), (d), (e) (the local parameter; ρ(nP) = |n|·ρ(P) when ρ(P)⁴ < |n|, and ρ(nP) = ρ(P) when ρ(P) < 1 and |n| = 1; ρ = 1 on nonzero points of E[n] with |n| = 1); 1.2(d) (packing).
 
 ## References
 
