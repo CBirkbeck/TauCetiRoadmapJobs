@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["References", "1.1", "1.3", "2.5", "2.9", "3.13", "4.24"]
 version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 354, 365, 367, 371 and 379 read; the section and definition headings sit on those pages of the extraction). Cited by printed number and page, never by build/main.tex line, which the filing used. A comparison only: no route of this roadmap takes an input from it. Same key and file as in the other packages of this family."
+cited_for = ["References", "1.1", "1.3", "2.5", "2.9", "3.13", "4.24"]
 
 [[source]]
 id = "OAI26BSD"
@@ -34,8 +34,8 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["1.3"]
 version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 173 and 174 read). Comparison only. Same key and file as in the other packages of this family."
+cited_for = ["1.3"]
 
 [[source]]
 id = "OAI26lib"
@@ -52,5 +52,25 @@ sha256 = "0355bb16ea6b2bb988cb5c061d0495bb30f805b643f19fca79f1fff0b9033661"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["Conventions", "1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "2.8", "2.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "3.16", "3.17", "3.18", "3.19", "3.20", "3.21", "3.22", "3.23", "4.24"]
 version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/XTR/Dither/Rank.lean (Stable, Stable.rank, Stable.cost_bound: section 7). Dither/{Cone, Corner, Send, Fix, Codec}, Taylor, Lookup/{Factors, Bisect, Partition, Sequence, Line, Compile, Local, H, Rep, Activate} and all files of Lab/ cited at 3.10–3.22 were read at the same commit through the same service; no sorry, axiom or native_decide in them. Consulted as text; nothing built. The namespace is OAI.NumberTheory.RankCircuits.XTR (Taylor.lean: OAI.NumberTheory.RankCircuits.Normal) although the files lie under EllipticRank/XTR. Cite by file path and declaration name, never by line; the filed line ranges are file lines. Same key as in the other packages of this family."
+cited_for = ["Conventions", "1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "2.8", "2.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "3.16", "3.17", "3.18", "3.19", "3.20", "3.21", "3.22", "3.23", "4.24"]
+
+[[source]]
+id = "Cha06"
+authors = "Sourav Chatterjee"
+title = "A generalization of the Lindeberg principle"
+year = 2006
+venue = "Annals of Probability 2006, Vol. 34, No. 6, 2061-2076"
+doi = "10.1214/009117906000000575"
+arxiv = "math/0508519v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/0508519v3"
+fetched_from = "https://arxiv.org/pdf/math/0508519v3"
+fetched_at = "2026-12-27T03:02:58Z"
+sha256 = "a770e4a52475cc692e66353c1b8c43421c6df0a0abe1da29e8b632d96e8bf3e9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["4.24", "References"]
+version_note = "arXiv v3 is the electronic reprint of the published article (Ann. Probab. 34 (2006), no. 6, 2061–2076); Theorem 1.1 has the same number in both; cited by theorem number only, the reprint's pagination differing from the journal's. A comparison at 4.24: no route of this roadmap takes an input from it."
