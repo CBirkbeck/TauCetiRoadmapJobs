@@ -295,7 +295,7 @@
      "id": "2.6.b",
      "kind": "theorem",
      "name": "EllipticCurveTorsorPointsPartV.Timing.input",
-     "statement": "If timing(S, u, p, m), T is a twist of period m killed by m and ρ is a request, then Input(E, S, u, p, m, scale(ρ)·T).",
+     "statement": "If timing(S, u, p, m), T is a twist of period m killed by m and κ is a request, then Input(E, S, u, p, m, scale(κ)·T).",
      "hypotheses": [
       "timing(S, u, p, m)",
       "period(T) = m",
@@ -359,7 +359,7 @@
      "id": "2.7",
      "kind": "theorem",
      "name": "EllipticCurveTorsorPointsPartV.encoding",
-     "statement": "(a) For d, W, r and finite abelian Γ: rows (i, c, t) with |c| ≤ W; a family encodes if every (x, y) ∈ Box × Γ is Σ β_k(c_k·o(i_k)), Σ β_k t_k with |β_k| ≤ r for all o; an encoding for u (cap rows) exists. (b) Keys: for a job j = (ε, γ) and markers x, y, b there are β_i(m), |β_i(m)| ≤ r, with horiz(o, x(m)) + [ℓ]b(m)γ = Σ_i β_i(m) hor_j(o, ℓ)(i) and tag(o, ε, x(m), y(m), b(m)) = Σ_i β_i(m) ver_j(o)(i).",
+     "statement": "(a) For the d, W, r and Γ of u: rows (i, c, t) with |c| ≤ W; a family encodes if every (x, y) ∈ Box × Γ is Σ β_k(c_k·o(i_k)), Σ β_k t_k with |β_k| ≤ r for all o; an encoding for u (cap rows) exists. (b) Keys: for a job j = (ε, γ) and markers x, y, b there are β_i(m), |β_i(m)| ≤ r, with horiz(o, x(m)) + [ℓ]b(m)γ = Σ_i β_i(m) hor_j(o, ℓ)(i) and tag(o, ε, x(m), y(m), b(m)) = Σ_i β_i(m) ver_j(o)(i).",
      "hypotheses": [
       "u a parameter"
      ],
@@ -377,7 +377,7 @@
       {
        "name": "EllipticCurveTorsorPointsPartV.Encodes",
        "role": "definition",
-       "statement": "the encoding property of a finite family of rows, for any d, W, r and finite abelian Γ"
+       "statement": "the encoding property of a finite family of rows, for the d, W, r and Γ of u"
       },
       {
        "name": "EllipticCurveTorsorPointsPartV.Encoding.keys",
@@ -591,7 +591,7 @@
       {
        "name": "empty_data",
        "kind": "degenerate",
-       "statement": "Z, T empty: avoidance still at primes outside S ramified in K"
+       "statement": "T empty, Z nonempty: avoidance still at primes outside S ramified in K; Z empty: the clause is vacuous, b included, which is why 3.15 applies 3.13 to Z ∪ {0}"
       }
      ]
     },

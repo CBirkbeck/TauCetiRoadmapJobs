@@ -28,7 +28,7 @@ Below, Layer 1 defines arenas, switches, realisation, prepared offsets and seed 
   | §20 | 5.20 | realisation and the reduction to seeds |
   | §21 | Relation to the manuscript | the comparison with the manuscript, after Layer 5 |
 
-  "§n(x)" is clause (x) of the section whose minor id is n. The clauses 5.20(c) and 5.20(d) are added here. The names arena, switch, hit, shift, realise, prepared, SeedOutput, starter, suitable, job, request, scale, timing, encoding, key, root, calm, opens, batch, fee, near, red, pole, source field, centered, ready, Wide, term, table, stamp, catalog, rated, Supplied, success and flash are the collection's, kept so that its formal library can be read against this text.
+  "§n(x)" is clause (x) of the section whose minor id is n. 5.20(c) and 5.20(d) are cited by these labels only. The names arena, switch, hit, shift, realise, prepared, SeedOutput, starter, suitable, job, request, scale, timing, encoding, key, root, calm, opens, batch, fee, near, red, pole, source field, centered, ready, Wide, term, table, stamp, catalog, rated, Supplied, success and flash are the collection's, kept so that its formal library can be read against this text.
 - **Citations of other roadmaps.** The roadmaps of this family keep their filed section numbers as minor ids, and are cited at those ids with their clause letters:
 
   | Roadmap | Sections used here |
@@ -37,7 +37,7 @@ Below, Layer 1 defines arenas, switches, realisation, prepared offsets and seed 
   | EllipticCurveTorsorPointsPartIII | 3.11(e) transport of ρ between pads with one absolute value |
   | EllipticCurveTorsorPointsPartIV | 5.21 the approximation property holds |
   | LocalDifferentsThroughEmbeddings | 1.1–1.2 fields inside ℂ, restriction, normal closure; 2.3 pads and transport; 2.4 local differents, ur, inertia; 3.8 inertial elements, cofiniteness of Unram, R_K as a sum of diffLog, the class of place data |
-  | LocalDifferentsThroughEmbeddingsPartII | 1.1 the laws of local differents and their consequences (c); 1.2 inertia orbits ((a), (b), (f), (i), (k)); 1.3 the laws hold |
+  | LocalDifferentsThroughEmbeddingsPartII | 1.1 the laws of local differents and their consequences (c); 1.2 inertia orbits ((b), (f), (i)); 1.3 the laws hold |
   | LocalDifferentsThroughEmbeddingsPartIII | 2.8 fractions of embeddings; 2.9 places above p, covering, lifts from inertia, branches; 3.10 the unit trinomial and the simultaneous uniformiser; 3.11 unramified enlargements and opening units; 3.12 the batch |
   | AbelianTorsorPointsPartV | 1.1 the base parameter; horizontal sums, edges and tags |
   | AbelianTorsorPointsPartVI | 3.7 jobs, requests and their scales |
@@ -47,15 +47,15 @@ Below, Layer 1 defines arenas, switches, realisation, prepared offsets and seed 
   | PressureLawsAndTaggedPackets | Conventions (R_K, Arch K, finite places); §§5.4 and 5.8 in the remark on (H2) |
   | PressureLawsAndTaggedPacketsPartIII | Conventions (Unram, diffLog); §3.6 |
 
-  On the lines of needs and in the Dependencies, the roadmaps EllipticCurveTorsorPoints, EllipticCurveTorsorPointsPartIII, EllipticCurveTorsorPointsPartIV, LocalDifferentsThroughEmbeddings, LocalDifferentsThroughEmbeddingsPartII, LocalDifferentsThroughEmbeddingsPartIII, AbelianTorsorPointsPartV, AbelianTorsorPointsPartVI, EllipticCurveEnvironmentsPartII and EllipticCurveEnvironmentsPartIII are written without the section sign, with the roadmap's full name before each id (EllipticCurveTorsorPoints 4.17); elsewhere they are written with it (EllipticCurveTorsorPoints §4.17(d)). The other roadmaps are written with the sign everywhere.
+  Outside this table, a section of another roadmap is cited with the section sign. The roadmaps EllipticCurveTorsorPoints, EllipticCurveTorsorPointsPartIII, EllipticCurveTorsorPointsPartIV, LocalDifferentsThroughEmbeddings, LocalDifferentsThroughEmbeddingsPartII, LocalDifferentsThroughEmbeddingsPartIII, AbelianTorsorPointsPartV, AbelianTorsorPointsPartVI, EllipticCurveEnvironmentsPartII and EllipticCurveEnvironmentsPartIII are named on the lines of needs without section ids; the Dependencies of each layer list, for each of its sections, the sections of these roadmaps that it uses.
 - **Parameters.** u is a parameter (EllipticCurveTorsorPoints §1.1): a base parameter of AbelianTorsorPointsPartV §1.1(a), a natural number t = t(u) ≥ exp(10^100), with r = 2^t, X = r as a real number, L = 100·log X, A = 2000 and B = 2·10^8; a property holds *for all large u* if it holds for every u with t(u) beyond some bound. Derived: P = X^100, so log P = L; D = 2^(100Bt) = X^(2·10^10) = P^B; d = 2^(10000t) = X^10000 = P^100; W = 2^(6000100t) = X^6000100; Γ = (ℤ/D)²; Box is the set of maps {0, …, d − 1} → {0, …, W − 1}. For o : {0, …, d − 1} → Γ, x ∈ Box, y ∈ Γ and b ∈ {0, …, r − 1}: horiz(o, x) = Σ_i x_i·o_i and tag(o, ε, x, y, b) = Σ_i (x_i + b·ε_i)·o_i + y; an *edge* is a map ε : {0, …, d − 1} → ℤ, not zero, with values in {−1, 0, 1} (AbelianTorsorPointsPartV §1.1(b)). Witness: P^101 = 2^(10100t) and P^103 = 2^(10300t), so the window P^101 ≤ log m ≤ P^103 of 2.6 holds for log m = 2^(10200t).
 - **Curves and points.** E is a metrized theta model (EllipticCurveEnvironments §4.11(c)) of y² = x³ + ax + b, with a, b integers; its points form the torus T², written additively. g·P is the action of g ∈ AutC, which applies g to the coordinates x(P), y(P). E(K) is the subgroup of the points fixed by every g fixing K ∈ Amb, and the *algebraic* points are those of E(alg) (EllipticCurveTorsorPoints §2.2). E[n] is the grid G_n, the kernel of multiplication by n (EllipticCurveEnvironments §1.1(b)). A prime p is *good* for E if p ≥ 5 and p ∤ 4a³ + 27b² (EllipticCurveEnvironments §4.11(b)). height(P) is the canonical height (EllipticCurveTorsorPoints §2.4). A *twist* T of E (EllipticCurveTorsorPoints §3.6) has a cocycle c_T, the twisted action g∗P = g·P + c_T(g), centres ctr_T(e) at the pads e, and the points T(K) defined over K for ∗; it is *killed* by m if m·c_T(g) = 0 for every g, and *r-hard* as there. n·T is its scaling, with cocycle n·c_T and centres n·ctr_T, and period(T) the additive order of its class (EllipticCurveTorsorPoints §4.14).
 - **The marking of Γ.** mark : Γ → E[D] sends (i, j) to the image of (i/D, j/D) under ℝ² → T²; it is an isomorphism of groups onto E[D] (EllipticCurveEnvironments §1.1(b)). Witness: mark((1, 0)) has order exactly D (EllipticCurveEnvironments §1.1(c)) and mark((D − 1, 0)) = −mark((1, 0)).
 - **Fields and pads.** Amb, AutC, alg, "g fixes K", Aut(ℂ/K), the restriction g|_K and the normal closure hull K are those of LocalDifferentsThroughEmbeddings §§1.1–1.2. A *pad* e at p is a field isomorphism ℂ → ℂ_p, with e|_K its restriction to K and padQ e the copy of ℚ_p (LocalDifferentsThroughEmbeddings §2.3); localDiff(K, e), ur e and inertia e are those of LocalDifferentsThroughEmbeddings §2.4; loc(K, e) = K ⊔ ur e and rad(K, e) are those of LocalDifferentsThroughEmbeddingsPartII §1.2(i) and §1.2. At a pad e, ρ_e and δ_e are the disc function and the metric function of E at the world of e (EllipticCurveEnvironmentsPartII §2.7, EllipticCurveEnvironments §4.11(c)). For a number field K, Arch K is the set of ring maps K → ℂ and FinEmb(K, q) that of ring maps K → ℂ_q (PressureLawsAndTaggedPackets, Conventions); R_K = log|disc K|/[K : ℚ]; Unram(K, q) means q ∤ disc K and diffLog(K, q) = −log|disc K|_q/[K : ℚ] (PressureLawsAndTaggedPacketsPartIII, Conventions). Gal(K/ℚ) is the group of field automorphisms of K; for K Galois over ℚ its elements are also called *branches*. σ is *inertial* at v ∈ FinEmb(K, q) if |v(σx) − v(x)| < 1 for every x ∈ K with |v(x)| ≤ 1 (LocalDifferentsThroughEmbeddings §3.8(b), statement 2). For a real a and a property f of pads at p, Often(K, a, f) means that some set s of ring maps K → ℂ_p with a·[K : ℚ] ≤ #s has f(e) at every pad e with e|_K ∈ s (LocalDifferentsThroughEmbeddingsPartIII §2.8). VPlace(K, p), mk and the weights are those of LocalDifferentsThroughEmbeddingsPartIII §2.9(a), and g ∈ AutC *covers* σ ∈ Gal(K/ℚ) if g|_K = σ (§2.9(b) there).
 - **Lifts.** For each number field K, above(σ) ∈ AutC is a lift of σ ∈ Gal(K/ℚ) fixed once (LocalDifferentsThroughEmbeddingsPartIII §2.9(b)). The action of 3.14(b), centered arenas (3.15(b)), the branch points of terms (4.16), the transport of stamps (4.17) and the events (4.19) are defined with this family; every theorem here holds for each such family, since the routes use of above(σ) only that it covers σ, and SeedOutput (1.3(d)) does not involve it. Witness for the order of composition: e∘above(σ) applies above(σ) first, and (e∘above(σ))|_K = e|_K∘σ; for K = ℚ(i), p = 5 and σ the conjugation, if e(i) is the root of X² + 1 in ℂ_5 congruent to 2 modulo the maximal ideal, then (e∘above(σ))(i) = e(−i) is the root congruent to 3.
 - **Junk values and brackets.** ord(z) is the additive order of z in its group and is 0 when z has infinite order (Mathlib `addOrderOf`). [ℓ] is 1 for ℓ = true and 0 for ℓ = false. log 0 = 0 (Mathlib `Real.log`).
-- **Letters.** Edges are written ε (pads are e), arenas 𝒜, switches 𝒮, offsets o, the Γ-valued markers y, the element of Γ of a job γ, the fields of requests F_i; exp(1) is Euler's number. L is the scale 100·log X wherever it appears in a bound (L², L·√L); a field is called L only in 1.1(c) and 3.13. P is the scale X^100, and points are written P_i or with other letters.
-- **Statuses.** *T1*: the route written is complete from Mathlib, Tau Ceti, the cited sections of other roadmaps and earlier sections, every inequality written out. *Definitions*: the section defines and proves nothing beyond what it marks T1. *Cited*: the statement is the cited roadmap's at the section named, applied with this roadmap's data. A theorem marked T1 restates a declaration of the collection's formal library proved there, at the locators given.
+- **Letters.** Edges are written ε (pads are e), arenas 𝒜, switches 𝒮, offsets o, the Γ-valued markers y, the element of Γ of a job γ, a request in general κ (ρ_e is the disc function), the fields of requests F_i; exp(1) is Euler's number. L is the scale 100·log X wherever it appears in a bound (L², L·√L); a field is called L only in 1.1(c) and 3.13. P is the scale X^100, and points are written P_i or with other letters.
+- **Statuses.** *T1*: the route written is complete from Mathlib, Tau Ceti, the cited sections of other roadmaps and earlier sections, every inequality written out. *Definitions*: the section defines and proves nothing beyond what it marks T1. *Cited*: the statement is the cited roadmap's at the section named, applied with this roadmap's data. A theorem marked T1, other than 5.20(c) and 5.20(d), restates a declaration of the collection's formal library proved there, at the locators given; those two are argued here from the sections their routes cite.
 - **Sources.** OAI26lib is the collection's formal library at commit 25d68c0, cited by path and declaration name in plain type, with SF = lean/OAI/NumberTheory/ShaFiniteness and Sp = SF/Spec; these are the library's names, not Lean names of this roadmap. OAI26TSF is the manuscript, cited by printed number and page in the closing section only. Both texts are machine-written and unrefereed. Backticked names are Mathlib or Tau Ceti declarations.
 - **Words with other meanings.**
 
@@ -97,7 +97,7 @@ This layer defines the data that the reduction to seeds produces: the scales of 
 
 Locators: OAI26lib SF/Jets/Arena.lean (Param.cap, Param.Index, Param.dF, Param.lvl, Param.allowance; Arena; Arena.h, Arena.Hot, Arena.Avoid, Arena.Follows, Arena.Light), where the index ∗ is the empty option and is called the Fekete term.
 
-*Needs:* EllipticCurveTorsorPoints 1.1 and EllipticCurveTorsorPoints 2.2; AbelianTorsorPointsPartV 1.1; EllipticCurveEnvironments §§1.1 and 4.11; LocalDifferentsThroughEmbeddings 1.1, LocalDifferentsThroughEmbeddings 1.2, LocalDifferentsThroughEmbeddings 2.3 and LocalDifferentsThroughEmbeddings 3.8; PressureLawsAndTaggedPackets (Conventions); PressureLawsAndTaggedPacketsPartIII (Conventions); Mathlib `IsGalois`, `NumberField`, `Polynomial`, `Nat.Primes`.
+*Needs:* EllipticCurveEnvironments §§1.1 and 4.11; PressureLawsAndTaggedPackets (Conventions); PressureLawsAndTaggedPacketsPartIII (Conventions); Mathlib `IsGalois`, `NumberField`, `Polynomial`, `Nat.Primes`; and the sections of EllipticCurveTorsorPoints, AbelianTorsorPointsPartV and LocalDifferentsThroughEmbeddings that the Dependencies of this layer list for this section.
 
 *Status:* definitions.
 
@@ -121,7 +121,7 @@ For v ∈ FinEmb(K, p), a branch σ and t : Ind → Γ, 𝒮 *hits* t at (v, σ)
 
 Locators: OAI26lib SF/Jets/Arena.lean (Switch, Switch.Hit, Switch.CanShift).
 
-*Needs:* 1.1; EllipticCurveTorsorPoints 2.2 and EllipticCurveTorsorPoints 2.4; EllipticCurveEnvironments §4.11; LocalDifferentsThroughEmbeddings 2.3.
+*Needs:* 1.1; EllipticCurveEnvironments §4.11; and the sections of EllipticCurveTorsorPoints and LocalDifferentsThroughEmbeddings that the Dependencies of this layer list for this section.
 
 *Status:* definitions.
 
@@ -146,7 +146,7 @@ Route. (a) is cited. (b) The passage (T1): keep the same set A and the same t fo
 
 Locators: OAI26lib SF/Op/VPlace.lean (VPlace, VPlace.mk, VPlace.weight, VPlace.weight_pos, VPlace.sum_weight_mul, VPlace.sum_weight), located only, for (a); SF/Switches.lean (Switch.Realizes, Switch.Realizes.mono, Arena.Offsets, Arena.target, Arena.Prepared, SeedOutput) for (b)–(d).
 
-*Needs:* 1.1, 1.2; LocalDifferentsThroughEmbeddingsPartIII 2.9; AbelianTorsorPointsPartV 1.1; PressureLawsAndTaggedPackets (Conventions).
+*Needs:* 1.1, 1.2; PressureLawsAndTaggedPackets (Conventions); and the sections of LocalDifferentsThroughEmbeddingsPartIII and AbelianTorsorPointsPartV that the Dependencies of this layer list for this section.
 
 *Status:* (a) cited; (b) definition, its passage to finer tags T1; (c), (d) definitions.
 
@@ -163,7 +163,7 @@ There is no arena over ℚ(i) unless ℚ(E[D]) ⊆ ℚ(i). For the vertical plac
 
 ### Dependencies
 
-1.1 needs EllipticCurveTorsorPoints 1.1, EllipticCurveTorsorPoints 2.2, AbelianTorsorPointsPartV 1.1, EllipticCurveEnvironments §§1.1 and 4.11, LocalDifferentsThroughEmbeddings 1.1, LocalDifferentsThroughEmbeddings 1.2, LocalDifferentsThroughEmbeddings 2.3, LocalDifferentsThroughEmbeddings 3.8, and the Conventions of PressureLawsAndTaggedPackets and PressureLawsAndTaggedPacketsPartIII. 1.2 needs 1.1, EllipticCurveTorsorPoints 2.2, EllipticCurveTorsorPoints 2.4, EllipticCurveEnvironments §4.11 and LocalDifferentsThroughEmbeddings 2.3. 1.3 needs 1.1, 1.2, LocalDifferentsThroughEmbeddingsPartIII 2.9 and AbelianTorsorPointsPartV 1.1.
+1.1 needs EllipticCurveTorsorPoints §§1.1 and 2.2, AbelianTorsorPointsPartV §1.1, EllipticCurveEnvironments §§1.1 and 4.11, LocalDifferentsThroughEmbeddings §§1.1, 1.2, 2.3 and 3.8, and the Conventions of PressureLawsAndTaggedPackets and PressureLawsAndTaggedPacketsPartIII. 1.2 needs 1.1, EllipticCurveTorsorPoints §§2.2 and 2.4, EllipticCurveEnvironments §4.11 and LocalDifferentsThroughEmbeddings §2.3. 1.3 needs 1.1, 1.2, LocalDifferentsThroughEmbeddingsPartIII §2.9 and AbelianTorsorPointsPartV §1.1.
 
 ## Layer 2: the starter field, requests, timing and encodings
 
@@ -177,7 +177,7 @@ Route (T1). All but finitely many primes are good (EllipticCurveTorsorPoints §2
 
 Locators: OAI26lib Sp/Starter.lean (starter, starter_grid, starter_I, Suitable, exists_suitable).
 
-*Needs:* EllipticCurveTorsorPoints 2.4 and EllipticCurveTorsorPoints 3.9; LocalDifferentsThroughEmbeddings 1.2 and LocalDifferentsThroughEmbeddings 3.8; EllipticCurveEnvironments §4.11.
+*Needs:* EllipticCurveEnvironments §4.11; and the sections of EllipticCurveTorsorPoints and LocalDifferentsThroughEmbeddings that the Dependencies of this layer list for this section.
 
 *Status:* T1.
 
@@ -187,11 +187,11 @@ Locators: OAI26lib Sp/Starter.lean (starter, starter_grid, starter_I, Suitable, 
 
 ### 2.5 Requests and their scales
 
-For the d and the finite group Γ of u, the jobs and requests are those of AbelianTorsorPointsPartVI §3.7: a *job* is j = (ε, γ) with ε an edge and γ ∈ Γ; the *requests* are the ordinary requests i ∈ {0, …, d − 1}, with scale(i) = 2^i, and the jobs, with scale(ε, γ) = Σ_i ε_i·2^i. They are finitely many, and every request ρ has scale(ρ) ≠ 0 and |scale(ρ)| < 2^d (AbelianTorsorPointsPartVI §3.7, for this d and Γ).
+For the d and the finite group Γ of u, the jobs and requests are those of AbelianTorsorPointsPartVI §3.7: a *job* is j = (ε, γ) with ε an edge and γ ∈ Γ; the *requests* are the ordinary requests i ∈ {0, …, d − 1}, with scale(i) = 2^i, and the jobs, with scale(ε, γ) = Σ_i ε_i·2^i. They are finitely many, and every request κ has scale(κ) ≠ 0 and |scale(κ)| < 2^d (AbelianTorsorPointsPartVI §3.7, for this d and Γ).
 
 Locators: OAI26lib Sp/Cube.lean (Job, Requests, bitWeight, Job.weight, scale, scale_bounds), located only.
 
-*Needs:* AbelianTorsorPointsPartVI 3.7; EllipticCurveTorsorPoints 1.1.
+*Needs:* the sections of AbelianTorsorPointsPartVI and EllipticCurveTorsorPoints that the Dependencies of this layer list for this section.
 
 *Status:* cited.
 
@@ -204,17 +204,17 @@ Locators: OAI26lib Sp/Cube.lean (Job, Requests, bitWeight, Job.weight, scale, sc
 
 (a) For a finite set S of primes, a parameter u, a prime p and m ∈ ℕ, *timing*(S, u, p, m) means: p ∉ S; P ≤ log p ≤ 2P; p ≤ m; P^101 ≤ log m ≤ P^103.
 
-(b) If timing(S, u, p, m) holds, T is a twist of E with period(T) = m that is killed by m, and ρ is a request, then Input(E, S, u, p, m, scale(ρ)·T) holds (EllipticCurveTorsorPoints §3.13(a)).
+(b) If timing(S, u, p, m) holds, T is a twist of E with period(T) = m that is killed by m, and κ is a request, then Input(E, S, u, p, m, scale(κ)·T) holds (EllipticCurveTorsorPoints §3.13(a)).
 
 (c) For every finite set S of primes and every property Q of parameters that holds for all large u: for all large m ∈ ℕ there are a parameter u with Q(u) and a prime p with timing(S, u, p, m).
 
 Route (T1).
-- (b) The clauses on p and log m are those of timing. scale(ρ)·T is killed by m because T is (EllipticCurveTorsorPoints §4.14(e)). Hardness: by EllipticCurveTorsorPoints §4.14(b) it suffices that P^(10B) ≤ period(scale(ρ)·T). By EllipticCurveTorsorPoints §4.14(e), m ≤ |scale(ρ)|·period(scale(ρ)·T) < 2^d·period(scale(ρ)·T) (2.5). And 2^d·P^(10B) ≤ m, since log(2^d·P^(10B)) = X^10000·log 2 + 2·10^11·log X ≤ X^10100 = P^101 ≤ log m.
+- (b) The clauses on p and log m are those of timing. scale(κ)·T is killed by m because T is (EllipticCurveTorsorPoints §4.14(e)). Hardness: by EllipticCurveTorsorPoints §4.14(b) it suffices that P^(10B) ≤ period(scale(κ)·T). By EllipticCurveTorsorPoints §4.14(e), m ≤ |scale(κ)|·period(scale(κ)·T) < 2^d·period(scale(κ)·T) (2.5). And 2^d·P^(10B) ≤ m, since log(2^d·P^(10B)) = X^10000·log 2 + 2·10^11·log X ≤ X^10100 = P^101 ≤ log m.
 - (c) Put t(m) = ⌊log log m/(10200·log 2)⌋. For large m, t(m) ≥ exp(10^100), the parameter u with t(u) = t(m) satisfies Q and log q < P for every q ∈ S (P tends to infinity along large u, EllipticCurveTorsorPoints §1.1(b)). Then log m ≥ 2^(10200t) ≥ 2^(10100t) = P^101, and log m < 2^(10200(t+1)) ≤ 2^(10300t) = P^103, as t ≥ 102. Bertrand's postulate at n = ⌈e^P⌉ ≥ 512 (P ≥ 7) gives a prime p with n < p ≤ 2n: P ≤ log p, and log p ≤ log(2e^P + 2) ≤ 2P since e^P ≥ 3. So p ∉ S, and p ≤ m because log p ≤ 2P ≤ P^101 ≤ log m.
 
 Locators: OAI26lib Sp/Timing.lean (Timing, Timing.input, timing; the private dyadic and pick_prime).
 
-*Needs:* 2.5; EllipticCurveTorsorPoints 1.1, EllipticCurveTorsorPoints 3.6, EllipticCurveTorsorPoints 3.13 and EllipticCurveTorsorPoints 4.14; Mathlib `Nat.exists_prime_lt_and_le_two_mul_eventually`, `Nat.floor`, `Filter.atTop`.
+*Needs:* 2.5; Mathlib `Nat.exists_prime_lt_and_le_two_mul_eventually`, `Nat.floor`, `Filter.atTop`; and the sections of EllipticCurveTorsorPoints that the Dependencies of this layer list for this section.
 
 *Status:* T1.
 
@@ -226,7 +226,7 @@ Locators: OAI26lib Sp/Timing.lean (Timing, Timing.input, timing; the private dya
 
 ### 2.7 Encodings and keys
 
-(a) *Rows and encodings.* For natural numbers d, W and r and a finite abelian group Γ, a *row* is (i, c, t) with i ∈ {0, …, d − 1}, c ∈ ℤ, |c| ≤ W and t ∈ Γ. A finite family of rows (i_k, c_k, t_k) *encodes* if for every x ∈ Box and y ∈ Γ there are integers β_k with |β_k| ≤ r, Σ_k β_k·c_k·o(i_k) = horiz(o, x) for every o : {0, …, d − 1} → Γ, and Σ_k β_k·t_k = y. An *encoding* for u is a family of rows for the d, W, r and Γ of u, indexed by {0, …, cap − 1}, that encodes. Statement: an encoding for u exists.
+(a) *Rows and encodings.* For the d, W, r and Γ of u, a *row* is (i, c, t) with i ∈ {0, …, d − 1}, c ∈ ℤ, |c| ≤ W and t ∈ Γ. A finite family of rows (i_k, c_k, t_k) *encodes* if for every x ∈ Box and y ∈ Γ there are integers β_k with |β_k| ≤ r, Σ_k β_k·c_k·o(i_k) = horiz(o, x) for every o : {0, …, d − 1} → Γ, and Σ_k β_k·t_k = y. An *encoding* for u is a family of rows indexed by {0, …, cap − 1} that encodes. Statement: an encoding for u exists.
 
 (b) *Keys.* For an encoding R and a job j = (ε, γ), put, for o : {0, …, d − 1} → Γ and ℓ ∈ {true, false}: hor_j(o, ℓ)(∗) = [ℓ]·γ and hor_j(o, ℓ)(k) = c_k·o(i_k); ver_j(o)(∗) = Σ_i ε_i·o_i and ver_j(o)(k) = c_k·o(i_k) + t_k. For every type M and all maps x : M → Box, y : M → Γ and b : M → {0, …, r − 1} there are integers β_i(m) (i ∈ Ind, m ∈ M) with |β_i(m)| ≤ r such that, for all o, ℓ and m, horiz(o, x(m)) + [ℓ]·b(m)·γ = Σ_i β_i(m)·hor_j(o, ℓ)(i) and tag(o, ε, x(m), y(m), b(m)) = Σ_i β_i(m)·ver_j(o)(i).
 
@@ -236,7 +236,7 @@ Route (T1).
 
 Locators: OAI26lib Sp/Encoding.lean (Row, Encodes, Encoding, encoding; the private pad_encoding and binary); Sp/Keys.lean (Job.shift, Encoding.hor, Encoding.ver, Encoding.keys).
 
-*Needs:* 1.1; 2.5; AbelianTorsorPointsPartV 1.1; EllipticCurveTorsorPoints 1.1.
+*Needs:* 1.1; 2.5; and the sections of AbelianTorsorPointsPartV and EllipticCurveTorsorPoints that the Dependencies of this layer list for this section.
 
 *Status:* T1.
 
@@ -252,7 +252,7 @@ For the curve y² = x³ − x the set {2, 3, 5} is suitable. For d = 3 the scale
 
 ### Dependencies
 
-2.4 needs EllipticCurveTorsorPoints 2.4, EllipticCurveTorsorPoints 3.9, LocalDifferentsThroughEmbeddings 1.2, LocalDifferentsThroughEmbeddings 3.8 and EllipticCurveEnvironments §4.11. 2.5 needs AbelianTorsorPointsPartVI 3.7 and EllipticCurveTorsorPoints 1.1. 2.6 needs 2.5, EllipticCurveTorsorPoints 1.1, EllipticCurveTorsorPoints 3.6, EllipticCurveTorsorPoints 3.13, EllipticCurveTorsorPoints 4.14 and Bertrand's postulate in Mathlib. 2.7 needs 1.1, 2.5, AbelianTorsorPointsPartV 1.1 and EllipticCurveTorsorPoints 1.1.
+2.4 needs EllipticCurveTorsorPoints §§2.4 and 3.9, LocalDifferentsThroughEmbeddings §§1.2 and 3.8, and EllipticCurveEnvironments §4.11. 2.5 needs AbelianTorsorPointsPartVI §3.7 and EllipticCurveTorsorPoints §1.1. 2.6 needs 2.5, EllipticCurveTorsorPoints §§1.1, 3.6, 3.13 and 4.14, and Bertrand's postulate in Mathlib. 2.7 needs 1.1, 2.5, AbelianTorsorPointsPartV §1.1 and EllipticCurveTorsorPoints §1.1.
 
 ## Layer 3: one Galois field for all requests
 
@@ -260,11 +260,11 @@ This layer builds, for finitely many request fields at once, one Galois number f
 
 ### 3.8 The unit trinomial and the simultaneous uniformiser
 
-A complex or p-adic number x is a *root* for (n, w) if x^n = w·x + 1. The laws of roots, namely (a) ring maps carry roots to roots, (b) for w ∈ alg and n > 1 a root in alg exists, (c) a root in ℂ has |x| ≤ exp(1) when n > 1 and |w| + 1 ≤ exp(n − 1), (d) in ℂ_p the roots are units when |w| ≤ 1 and n > 1, and two roots x, y with |x − y| < 1 are equal when moreover |w| < 1 and p ∤ n, and (e) the simultaneous uniformiser, an element w of a Galois number field K with |e(w)| ≤ 1 at every pad e, |e(w)| = ρ_p = rad(K, e) at every pad e at every prime p of a given finite set and |g(w)| bounded over g ∈ AutC, are LocalDifferentsThroughEmbeddingsPartIII §3.10(a)–(e), with the hypotheses stated there. This part uses them only through 3.9(b).
+A complex or p-adic number x is a *root* for (n, w) if x^n = w·x + 1. The laws of roots, namely (a) ring maps carry roots to roots, (b) for w ∈ alg and n > 1 a root in alg exists, (c) a root in ℂ has |x| ≤ exp(1) when n > 1 and |w| + 1 ≤ exp(n − 1), (d) in ℂ_p the roots are units when |w| ≤ 1 and n > 1, and two roots x, y with |x − y| < 1 are equal when moreover |w| < 1 and p ∤ n, and (e) the simultaneous uniformiser, an element w of a Galois number field K with |e(w)| ≤ 1 at every pad e, |e(w)| = rad(K, e) at every pad e at every prime p of a given finite set and |g(w)| bounded over g ∈ AutC, are LocalDifferentsThroughEmbeddingsPartIII §3.10(a)–(e), with the hypotheses stated there. This part uses them only through 3.9(b).
 
 Locators: OAI26lib Sp/Trinomial.lean (Root, Root.map, exists_root, Root.arch, Root.unit, Root.unique) and Sp/Uniform.lean (rad_eq, simultaneous), located only.
 
-*Needs:* LocalDifferentsThroughEmbeddingsPartIII 3.10.
+*Needs:* the sections of LocalDifferentsThroughEmbeddingsPartIII that the Dependencies of this layer list for this section.
 
 *Status:* (a)–(e) cited; the route there of (e) passes through the instance of the class of place data (LocalDifferentsThroughEmbeddings §3.8(b)), which LocalDifferentsThroughEmbeddings §3.8(g) proves.
 
@@ -278,7 +278,7 @@ For number fields K ⊆ L in Amb and a prime p, L is *calm* over K at p (unramif
 
 Locators: OAI26lib Sp/Theta.lean (Calm, Opens, Calm.rad_eq, Calm.opens, Calm.unram, Calm.cost, theta), located only.
 
-*Needs:* LocalDifferentsThroughEmbeddingsPartIII 3.11.
+*Needs:* the sections of LocalDifferentsThroughEmbeddingsPartIII that the Dependencies of this layer list for this section.
 
 *Status:* (a), (b) cited; the route there of (b) passes through the instance of the class of place data, which LocalDifferentsThroughEmbeddings §3.8(g) proves.
 
@@ -292,7 +292,7 @@ For F = starter(E) (2.4) and a finite family of number fields F_i in Amb, batch(
 
 Locators: OAI26lib Sp/Closure.lean (batch, base_le, batch_le, batch_bound, batch_unram), located only.
 
-*Needs:* 2.4; LocalDifferentsThroughEmbeddingsPartIII 3.12; LocalDifferentsThroughEmbeddings 1.2.
+*Needs:* 2.4; and the sections of LocalDifferentsThroughEmbeddingsPartIII and LocalDifferentsThroughEmbeddings that the Dependencies of this layer list for this section.
 
 *Status:* (a), (b) cited.
 
@@ -304,7 +304,7 @@ Route (T1). Write b = b_S and a = a_S. b + 1 is prime to a² (it is prime to b a
 
 Locators: OAI26lib Sp/Fresh.lean (prime_not_dvd, fee, fresh; the private gl₂ and cost); SF/Twist/GridBounds.lean (diffLog_gridField_pow), for the bound of EllipticCurveTorsorPoints §3.11(b).
 
-*Needs:* EllipticCurveTorsorPoints 3.9 and EllipticCurveTorsorPoints 3.11; Mathlib `Nat.forall_exists_prime_gt_and_modEq`, `Matrix.card_GL_field`, `ZMod`.
+*Needs:* Mathlib `Nat.forall_exists_prime_gt_and_modEq`, `Matrix.card_GL_field`, `ZMod`; and the sections of EllipticCurveTorsorPoints that the Dependencies of this layer list for this section.
 
 *Status:* T1.
 
@@ -336,7 +336,7 @@ Compare: near(e) is the set of points whose reduction modulo the maximal ideal o
 
 Locators: OAI26lib Sp/Reduction.lean (near, red, red_eq_zero, red_eq, red_order, red_bound, red_all); Sp/Avoid.lean (grid_of_order, avoid_pair; the private obstruction and avoid_single).
 
-*Needs:* EllipticCurveEnvironmentsPartII 2.7; EllipticCurveEnvironmentsPartIII 1.1; EllipticCurveTorsorPoints 2.2 and EllipticCurveTorsorPoints 2.3; LocalDifferentsThroughEmbeddings 1.2; Mathlib `AddSubgroup`, `QuotientAddGroup.mk'`, `addOrderOf`.
+*Needs:* Mathlib `AddSubgroup`, `QuotientAddGroup.mk'`, `addOrderOf`; and the sections of EllipticCurveEnvironmentsPartII, EllipticCurveEnvironmentsPartIII, EllipticCurveTorsorPoints and LocalDifferentsThroughEmbeddings that the Dependencies of this layer list for this section.
 
 *Status:* T1.
 
@@ -360,14 +360,14 @@ Route (T1). Let U be the finite set of primes at which Unram(L, ·) fails (Local
 
 Locators: OAI26lib Sp/Pole.lean (calm_sup, normal_sup, pole).
 
-*Needs:* 3.9, 3.11, 3.12; EllipticCurveTorsorPoints 3.9 and EllipticCurveTorsorPoints 3.10; LocalDifferentsThroughEmbeddings 3.8; LocalDifferentsThroughEmbeddingsPartII 1.1, LocalDifferentsThroughEmbeddingsPartII 1.2 and LocalDifferentsThroughEmbeddingsPartII 1.3; EllipticCurveEnvironmentsPartII 4.14; EllipticCurveEnvironments §1.1; Mathlib `IsGalois`.
+*Needs:* 3.9, 3.11, 3.12; EllipticCurveEnvironments §1.1; Mathlib `IsGalois`; and the sections of EllipticCurveTorsorPoints, LocalDifferentsThroughEmbeddings, LocalDifferentsThroughEmbeddingsPartII and EllipticCurveEnvironmentsPartII that the Dependencies of this layer list for this section.
 
 *Status:* T1.
 
 **Checks.**
 
 - *Why two fresh primes.* One point x of order l^(n₀) does not suffice at the pads at l, where red_e(x) may vanish (as in the first Check of 3.12, at l = 3); the second point y of order l′^(n₀) covers the pads at l, and x covers those at every other prime.
-- *Empty data.* For Z and T empty the avoidance clause still concerns the primes q ∉ S at which K ramifies.
+- *Empty data.* For T empty and Z nonempty the avoidance clause still concerns the primes q ∉ S at which K ramifies. For Z empty it asserts nothing, not even of b; this is why 3.15 applies 3.13 to Z ∪ {0}, so that b = b + 0 avoids the pole places.
 
 ### 3.14 Lifts and the action on offsets
 
@@ -379,7 +379,7 @@ Route (T1) for (b). P ↦ above(σ)·P maps E[D] onto itself, so action(σ) is d
 
 Locators: OAI26lib Sp/Lifts.lean (above, covers_above, lift_inertia, lifts_vertical), located only, for (a); Sp/Action.lean (gridAuto, action, action_def, action_eq) for (b).
 
-*Needs:* LocalDifferentsThroughEmbeddingsPartIII 2.9; LocalDifferentsThroughEmbeddingsPartII 1.1 and LocalDifferentsThroughEmbeddingsPartII 1.3; LocalDifferentsThroughEmbeddings 1.2; EllipticCurveTorsorPoints 2.2, EllipticCurveTorsorPoints 3.9 and EllipticCurveTorsorPoints 3.10; EllipticCurveEnvironments §4.11.
+*Needs:* EllipticCurveEnvironments §4.11; and the sections of LocalDifferentsThroughEmbeddingsPartIII, LocalDifferentsThroughEmbeddingsPartII, LocalDifferentsThroughEmbeddings and EllipticCurveTorsorPoints that the Dependencies of this layer list for this section.
 
 *Status:* (a) cited; (b) T1.
 
@@ -408,7 +408,7 @@ Route (T1) for (d). For all large u, localDiff(starter(E), e) ≤ log q + log[st
 
 Locators: OAI26lib Sp/Stage.lean (Source, mark, Centered, Ready, Pole, Wide, wide; the private starter_exc and room).
 
-*Needs:* 1.1; 2.4; 3.9, 3.10, 3.13, 3.14; EllipticCurveTorsorPoints 1.1, EllipticCurveTorsorPoints 3.9 and EllipticCurveTorsorPoints 3.13; LocalDifferentsThroughEmbeddings 1.2 and LocalDifferentsThroughEmbeddings 3.8; LocalDifferentsThroughEmbeddingsPartII 1.1 and LocalDifferentsThroughEmbeddingsPartII 1.3; EllipticCurveEnvironments §1.1.
+*Needs:* 1.1; 2.4; 3.9, 3.10, 3.13, 3.14; EllipticCurveEnvironments §1.1; and the sections of EllipticCurveTorsorPoints, LocalDifferentsThroughEmbeddings and LocalDifferentsThroughEmbeddingsPartII that the Dependencies of this layer list for this section.
 
 *Status:* (a)–(c) definitions; (d) T1 given the instance of the class of place data, on the route of 3.9(b); LocalDifferentsThroughEmbeddings §3.8(g) proves that instance.
 
@@ -424,7 +424,7 @@ For S = {2, 3} the fresh prime 2311 and the fee log 2 + log 2304 at 2. For y² =
 
 ### Dependencies
 
-3.8 needs LocalDifferentsThroughEmbeddingsPartIII 3.10. 3.9 needs LocalDifferentsThroughEmbeddingsPartIII 3.11. 3.10 needs 2.4, LocalDifferentsThroughEmbeddingsPartIII 3.12 and LocalDifferentsThroughEmbeddings 1.2. 3.11 needs EllipticCurveTorsorPoints 3.9, EllipticCurveTorsorPoints 3.11, and Dirichlet's theorem and the order of GL₂ over a finite field in Mathlib. 3.12 needs EllipticCurveEnvironmentsPartII 2.7, EllipticCurveEnvironmentsPartIII 1.1, EllipticCurveTorsorPoints 2.2, EllipticCurveTorsorPoints 2.3 and LocalDifferentsThroughEmbeddings 1.2. 3.13 needs 3.9, 3.11, 3.12, EllipticCurveTorsorPoints 3.9, EllipticCurveTorsorPoints 3.10, LocalDifferentsThroughEmbeddings 3.8, LocalDifferentsThroughEmbeddingsPartII 1.1, LocalDifferentsThroughEmbeddingsPartII 1.2, LocalDifferentsThroughEmbeddingsPartII 1.3, EllipticCurveEnvironmentsPartII 4.14 and EllipticCurveEnvironments §1.1. 3.14 needs LocalDifferentsThroughEmbeddingsPartIII 2.9, LocalDifferentsThroughEmbeddingsPartII 1.1, LocalDifferentsThroughEmbeddingsPartII 1.3, LocalDifferentsThroughEmbeddings 1.2, EllipticCurveTorsorPoints 2.2, EllipticCurveTorsorPoints 3.9, EllipticCurveTorsorPoints 3.10 and EllipticCurveEnvironments §4.11. 3.15 needs 1.1, 2.4, 3.9, 3.10, 3.13, 3.14, EllipticCurveTorsorPoints 1.1, EllipticCurveTorsorPoints 3.9, EllipticCurveTorsorPoints 3.13, LocalDifferentsThroughEmbeddings 1.2, LocalDifferentsThroughEmbeddings 3.8, LocalDifferentsThroughEmbeddingsPartII 1.1, LocalDifferentsThroughEmbeddingsPartII 1.3 and EllipticCurveEnvironments §1.1.
+3.8 needs LocalDifferentsThroughEmbeddingsPartIII §3.10. 3.9 needs LocalDifferentsThroughEmbeddingsPartIII §3.11. 3.10 needs 2.4, LocalDifferentsThroughEmbeddingsPartIII §3.12 and LocalDifferentsThroughEmbeddings §1.2. 3.11 needs EllipticCurveTorsorPoints §§3.9 and 3.11, and Dirichlet's theorem and the order of GL₂ over a finite field in Mathlib. 3.12 needs EllipticCurveEnvironmentsPartII §2.7, EllipticCurveEnvironmentsPartIII §1.1, EllipticCurveTorsorPoints §§2.2 and 2.3, and LocalDifferentsThroughEmbeddings §1.2. 3.13 needs 3.9, 3.11, 3.12, EllipticCurveTorsorPoints §§3.9 and 3.10, LocalDifferentsThroughEmbeddings §3.8, LocalDifferentsThroughEmbeddingsPartII §§1.1, 1.2 and 1.3, EllipticCurveEnvironmentsPartII §4.14 and EllipticCurveEnvironments §1.1. 3.14 needs LocalDifferentsThroughEmbeddingsPartIII §2.9, LocalDifferentsThroughEmbeddingsPartII §§1.1 and 1.3, LocalDifferentsThroughEmbeddings §1.2, EllipticCurveTorsorPoints §§2.2, 3.9 and 3.10, and EllipticCurveEnvironments §4.11. 3.15 needs 1.1, 2.4, 3.9, 3.10, 3.13, 3.14, EllipticCurveTorsorPoints §§1.1, 3.9 and 3.13, LocalDifferentsThroughEmbeddings §§1.2 and 3.8, LocalDifferentsThroughEmbeddingsPartII §§1.1 and 1.3, and EllipticCurveEnvironments §1.1.
 
 ## Layer 4: terms, tables, the catalog and events
 
@@ -446,11 +446,11 @@ Route (T1).
 - (a) For a point defined over K, the twisted action of g depends only on g|_K (EllipticCurveTorsorPoints §3.6(b)); so z_t(σ) = arg_t(g) for g covering σ, and z_t(σ) = ver − above(σ)⁻¹∗hor lies in E(K) as a difference of two points of T(K), K being Galois (EllipticCurveTorsorPoints §3.6(b)). For the second claim, 3.14(a) gives g ∈ inertia e covering στ⁻¹; g·above(τ) covers σ, so z_t(σ) = ver − above(τ)⁻¹∗(g⁻¹∗hor); if g fixed F, then g⁻¹∗hor = hor and z_t(σ) = z_t(τ).
 - (b) By (a), some element of inertia e does not fix F, so Unram(F, q) fails (LocalDifferentsThroughEmbeddingsPartII §1.1(c) with §1.3 there), and readiness gives diffLog(K, q) ≤ 2·(log q + P^110). The same element shows that the inertia orbit of F at e has more than one element, so localDiff(F, e) ≥ (log q)/2 (LocalDifferentsThroughEmbeddingsPartII §1.2(b)). Finally 2·(log q + P^110) ≤ P^111·(log q)/2, since P·log 2 ≥ 8.
 - (c) Fix a finite set s of hot primes and q ∈ s. At a v ∈ FinEmb(K, q) where some term varies, (b) at a pad e with e|_K = v gives diffLog(K, q) ≤ P^111·Σ_j localDiff(F_j, e). The mean of localDiff(F_j, ·) over the restrictions of pads to K is diffLog(F_j, q) (LocalDifferentsThroughEmbeddingsPartII §1.2(f)); so diffLog(K, q)·μ_q ≤ P^111·Σ_j diffLog(F_j, q). Summing over q ∈ s, Σ_q diffLog(F_j, q) ≤ R_(F_j) ≤ P^900 (LocalDifferentsThroughEmbeddings §3.8(c), diffLog ≥ 0), and the total is at most P^111·(d + 1)·P^900 ≤ 2·P^1111 ≤ P^2000 = P^A, as d + 1 ≤ 2·P^100.
-- (d) Take a pad e with e|_K = v∘τ (LocalDifferentsThroughEmbeddings §1.2(b)), the family g of 3.14(a), the field loc(K, e) and A = ctr_T(e) − above(τ)⁻¹∗hor, which lies in E(loc(K, e)): the centre is defined over padQ e ⊆ loc(K, e) (EllipticCurveTorsorPoints §3.6(b), LocalDifferentsThroughEmbeddings §2.4(b)). Each g(σ) fixes padQ e, so g(σ)∗ctr_T(e) = ctr_T(e), and z_t(σ) − z_t(τ) = g(σ)·A − A for every σ with στ⁻¹ inertial at v. For x ∈ loc(K, e) with |e(x)| ≤ 1, LocalDifferentsThroughEmbeddingsPartIII §3.11(c), applied to θ opening K at q, the pad e and z = above(τ)⁻¹, gives f ∈ ℂ[X] with integral coefficients at e and f(h′(above(τ)⁻¹θ)) = h′(x) for every h′ ∈ inertia e. With h′ = g(σ): g(σ)·above(τ)⁻¹ covers σ⁻¹, so g(σ)(above(τ)⁻¹θ) = σ⁻¹(θ) = h(σ), θ ∈ K. The second claim: if z_t varies, (a) gives an element of inertia e not fixing F, so Unram(F, q) fails, and readiness gives that θ opens K at q; apply the first claim to t, which lies over K ⊇ F.
+- (d) Take a pad e with e|_K = v∘τ (LocalDifferentsThroughEmbeddings §1.2(b)), the family g of 3.14(a), the field loc(K, e) and A = ctr_T(e) − above(τ)⁻¹∗hor, which lies in E(loc(K, e)): the centre is defined over padQ e ⊆ loc(K, e) (EllipticCurveTorsorPoints §3.6(b), LocalDifferentsThroughEmbeddings §2.4(b)). Each g(σ) fixes padQ e, so g(σ)∗ctr_T(e) = ctr_T(e), and z_t(σ) − z_t(τ) = g(σ)·A − A for every σ with στ⁻¹ inertial at v. For x ∈ loc(K, e) with |e(x)| ≤ 1, LocalDifferentsThroughEmbeddingsPartIII §3.11(c) (which composes the integral interpolation of LocalDifferentsThroughEmbeddingsPartII §1.2(k) and (i) with X^n − 1), applied to θ opening K at q, the pad e and z = above(τ)⁻¹, gives f ∈ ℂ[X] with integral coefficients at e and f(h′(above(τ)⁻¹θ)) = h′(x) for every h′ ∈ inertia e. With h′ = g(σ): g(σ)·above(τ)⁻¹ covers σ⁻¹, so g(σ)(above(τ)⁻¹θ) = σ⁻¹(θ) = h(σ), θ ∈ K. The second claim: if z_t varies, (a) gives an element of inertia e not fixing F, so Unram(F, q) fails, and readiness gives that θ opens K at q; apply the first claim to t, which lies over K ⊇ F.
 
 Locators: OAI26lib Sp/Term.lean (Term, Term.arg, Term.z, Term.Proper, Term.Over, Over.mono, Over.alg, Over.twist, Over.mem, Over.lift, Over.movement); Sp/Light.lean (sum_diffLog_le, Term.Over.pay, light); Sp/Follow.lean (Term.Over.follows_open, Term.Over.follows; the private difference).
 
-*Needs:* 1.1; 3.9, 3.14, 3.15; EllipticCurveTorsorPoints 3.6; LocalDifferentsThroughEmbeddings 1.2, LocalDifferentsThroughEmbeddings 2.4 and LocalDifferentsThroughEmbeddings 3.8; LocalDifferentsThroughEmbeddingsPartII 1.1, LocalDifferentsThroughEmbeddingsPartII 1.2 and LocalDifferentsThroughEmbeddingsPartII 1.3; LocalDifferentsThroughEmbeddingsPartIII 2.9 and LocalDifferentsThroughEmbeddingsPartIII 3.11.
+*Needs:* 1.1; 3.9, 3.14, 3.15; and the sections of EllipticCurveTorsorPoints, LocalDifferentsThroughEmbeddings, LocalDifferentsThroughEmbeddingsPartII and LocalDifferentsThroughEmbeddingsPartIII that the Dependencies of this layer list for this section.
 
 *Status:* T1.
 
@@ -471,11 +471,11 @@ Locators: OAI26lib Sp/Term.lean (Term, Term.arg, Term.z, Term.Proper, Term.Over,
 Route (T1).
 - (a) The fields of a switch (1.2) come from 4.16(a) (the points lie in E(K)), properness (heights, and level(i)·z_i(σ) ∈ Z, so the pole avoids with them), 4.16(c) (lightness) and 4.16(d) (the hot primes).
 - (b) Put g = above(σ). ctr_T(e∘g) = g⁻¹∗ctr_T(e) (EllipticCurveTorsorPoints §3.6(b)) and ρ_(e∘g)(Q) = ρ_e(g·Q) (EllipticCurveTorsorPoints §2.3(e)). So g⁻¹∗P − ctr_T(e∘g) = g⁻¹·(P − ctr_T(e)), and mark(action(σ)⁻¹(x)) = g⁻¹·mark(x) by centering; red_(e∘g) of the difference of these two points is red_e of g applied to it, which is red_e(P − ctr_T(e)) − red_e(mark(x)) = 0, by 3.12(a).
-- (c) Put t_i = μ_i − action(σ)⁻¹(ν_i) ∈ Γ and χ = action(σ). By (b), (T_i, above(σ)⁻¹∗hor_i) has stamp action(σ)⁻¹(ν_i) at e∘above(σ). Then z_i(σ) − ι(t_i) = (ver_i − ctr′) − (above(σ)⁻¹∗hor_i − ctr′) − mark(μ_i) + mark(action(σ)⁻¹(ν_i)), with ctr′ = ctr_(T_i)(e∘above(σ)), lies in near(e∘above(σ)) by the two stamps; δ = ρ at the good prime p (EllipticCurveEnvironmentsPartII §4.14(c)), so 𝒮 hits t at (e|_K, σ), the pad e∘above(σ) restricting to e|_K∘σ. And action(σ)(−Σ_i β_i(m)·t_i) + χ(tag(m)) = Σ_i β_i(m)·ν_i = sh(m).
+- (c) Put s_i = μ_i − action(σ)⁻¹(ν_i) ∈ Γ (the t of 1.2 is s) and χ = action(σ). By (b), (T_i, above(σ)⁻¹∗hor_i) has stamp action(σ)⁻¹(ν_i) at e∘above(σ). Then z_i(σ) − ι(s_i) = (ver_i − ctr′) − (above(σ)⁻¹∗hor_i − ctr′) − mark(μ_i) + mark(action(σ)⁻¹(ν_i)), with ctr′ = ctr_(T_i)(e∘above(σ)), lies in near(e∘above(σ)) by the two stamps; δ = ρ at the good prime p (EllipticCurveEnvironmentsPartII §4.14(c)), so 𝒮 hits s at (e|_K, σ), the pad e∘above(σ) restricting to e|_K∘σ. And action(σ)(−Σ_i β_i(m)·s_i) + χ(tag(m)) = Σ_i β_i(m)·ν_i = sh(m).
 
 Locators: OAI26lib Sp/Table.lean (Table, Pole.table, Stamp, Stamp.transfer, vertical_res, Table.shift).
 
-*Needs:* 1.1, 1.2; 3.12, 3.15; 4.16; EllipticCurveTorsorPoints 2.3 and EllipticCurveTorsorPoints 3.6; EllipticCurveEnvironmentsPartII 4.14; LocalDifferentsThroughEmbeddingsPartIII 2.9.
+*Needs:* 1.1, 1.2; 3.12, 3.15; 4.16; and the sections of EllipticCurveTorsorPoints, EllipticCurveEnvironmentsPartII and LocalDifferentsThroughEmbeddingsPartIII that the Dependencies of this layer list for this section.
 
 *Status:* T1.
 
@@ -503,7 +503,7 @@ Route (T1).
 
 Locators: OAI26lib Sp/Catalog.lean (targetHeight, Catalog, Rates, Catalog.Rated, Supplied, supplied); Sp/Terms.lean (Job.restrict, Catalog.twist, Catalog.ordinary, Catalog.fekete, Catalog.terms, ordinary_over, over_terms, killed_terms, Catalog.ver, alg_hor, alg_ver, allArgs, finite_allArgs, alg_allArgs); Sp/Heights.lean (Catalog.proper; the private arg_height, bits and vertical).
 
-*Needs:* 2.5, 2.6, 2.7; 3.12, 3.15; 4.16, 4.17; EllipticCurveTorsorPoints 2.4, EllipticCurveTorsorPoints 3.6, EllipticCurveTorsorPoints 3.7, EllipticCurveTorsorPoints 3.13 and EllipticCurveTorsorPoints 4.14; EllipticCurveTorsorPointsPartIV 5.21; LocalDifferentsThroughEmbeddingsPartIII 2.8.
+*Needs:* 2.5, 2.6, 2.7; 3.12, 3.15; 4.16, 4.17; and the sections of EllipticCurveTorsorPoints, EllipticCurveTorsorPointsPartIV and LocalDifferentsThroughEmbeddingsPartIII that the Dependencies of this layer list for this section.
 
 *Status:* (a), (c) definitions with their finiteness T1; (b) T1 given Approx, which EllipticCurveTorsorPointsPartIV §5.21 proves; (d) T1.
 
@@ -534,7 +534,7 @@ Route (T1).
 
 Locators: OAI26lib Sp/Events.lean (both, every, branches, located only, for (a)–(b); event for (c)); Sp/Stamps.lean (Stamp.scale, Stamp.offset, Catalog.Success, Catalog.Flash, Success.ver, Success.hor, Rated.flash, Rated.success; the private Stamp.move and place_choice).
 
-*Needs:* 1.3; 2.7; 3.12; 4.17, 4.18; LocalDifferentsThroughEmbeddingsPartIII 2.8 and LocalDifferentsThroughEmbeddingsPartIII 2.9; EllipticCurveTorsorPoints 2.3, EllipticCurveTorsorPoints 3.6 and EllipticCurveTorsorPoints 4.14; EllipticCurveTorsorPointsPartIII 3.11; LocalDifferentsThroughEmbeddings 2.3.
+*Needs:* 1.3; 2.7; 3.12; 4.17, 4.18; and the sections of LocalDifferentsThroughEmbeddingsPartIII, EllipticCurveTorsorPoints, EllipticCurveTorsorPointsPartIII and LocalDifferentsThroughEmbeddings that the Dependencies of this layer list for this section.
 
 *Status:* (a), (b) cited; (c)–(e) T1.
 
@@ -549,7 +549,7 @@ The trivial twist with hor = ver = P ∈ E(K) is a term whose branch points are 
 
 ### Dependencies
 
-4.16 needs 1.1, 3.9, 3.14, 3.15, EllipticCurveTorsorPoints 3.6, LocalDifferentsThroughEmbeddings 1.2, LocalDifferentsThroughEmbeddings 2.4, LocalDifferentsThroughEmbeddings 3.8, LocalDifferentsThroughEmbeddingsPartII 1.1, LocalDifferentsThroughEmbeddingsPartII 1.2, LocalDifferentsThroughEmbeddingsPartII 1.3, LocalDifferentsThroughEmbeddingsPartIII 2.9 and LocalDifferentsThroughEmbeddingsPartIII 3.11. 4.17 needs 1.1, 1.2, 3.12, 3.15, 4.16, EllipticCurveTorsorPoints 2.3, EllipticCurveTorsorPoints 3.6, EllipticCurveEnvironmentsPartII 4.14 and LocalDifferentsThroughEmbeddingsPartIII 2.9. 4.18 needs 2.5, 2.6, 2.7, 3.12, 3.15, 4.16, 4.17, EllipticCurveTorsorPoints 2.4, EllipticCurveTorsorPoints 3.6, EllipticCurveTorsorPoints 3.7, EllipticCurveTorsorPoints 3.13, EllipticCurveTorsorPoints 4.14, EllipticCurveTorsorPointsPartIV 5.21 and LocalDifferentsThroughEmbeddingsPartIII 2.8. 4.19 needs 1.3, 2.7, 3.12, 4.17, 4.18, LocalDifferentsThroughEmbeddingsPartIII 2.8, LocalDifferentsThroughEmbeddingsPartIII 2.9, EllipticCurveTorsorPoints 2.3, EllipticCurveTorsorPoints 3.6, EllipticCurveTorsorPoints 4.14, EllipticCurveTorsorPointsPartIII 3.11 and LocalDifferentsThroughEmbeddings 2.3.
+4.16 needs 1.1, 3.9, 3.14, 3.15, EllipticCurveTorsorPoints §3.6, LocalDifferentsThroughEmbeddings §§1.2, 2.4 and 3.8, LocalDifferentsThroughEmbeddingsPartII §§1.1, 1.2 and 1.3, and LocalDifferentsThroughEmbeddingsPartIII §§2.9 and 3.11. 4.17 needs 1.1, 1.2, 3.12, 3.15, 4.16, EllipticCurveTorsorPoints §§2.3 and 3.6, EllipticCurveEnvironmentsPartII §4.14 and LocalDifferentsThroughEmbeddingsPartIII §2.9. 4.18 needs 2.5, 2.6, 2.7, 3.12, 3.15, 4.16, 4.17, EllipticCurveTorsorPoints §§2.4, 3.6, 3.7, 3.13 and 4.14, EllipticCurveTorsorPointsPartIV §5.21 and LocalDifferentsThroughEmbeddingsPartIII §2.8. 4.19 needs 1.3, 2.7, 3.12, 4.17, 4.18, LocalDifferentsThroughEmbeddingsPartIII §§2.8 and 2.9, EllipticCurveTorsorPoints §§2.3, 3.6 and 4.14, EllipticCurveTorsorPointsPartIII §3.11 and LocalDifferentsThroughEmbeddings §2.3.
 
 ## Layer 5: the reduction to seeds
 
@@ -566,7 +566,7 @@ This layer realises seed outputs from a centered arena, a rated catalog, a pole 
 (d) (Tau Ceti's Ш.) Assume (H2). Then (LE) holds, and Tau Ceti's `WeierstrassCurve.sha` of W over ℚ is finite for every Weierstrass curve W over ℚ with nonzero discriminant.
 
 Route (T1).
-- (a) 4.19(e) gives offsets o. Fix an edge ε, γ ∈ Γ, a type M and maps x, y, b; let j = (ε, γ). 2.7(b) gives β, and 4.17(a), applied to the terms of j (4.18(c)), the fields F_ρ of the d + 1 requests ρ the terms of j lie over (the ordinary requests 0, …, d − 1 and j itself), and 4.18(d), gives a switch 𝒮 with table (terms of j, β). For each ℓ apply 4.19(c) to 𝒮 with f = success of o and g = flash of (j, ℓ): at a pad e with f(e), g(e) and f(e∘above(σ)), the stamps of 4.19(d), of the vertical points at e∘above(σ) and of the horizontal points at e, satisfy the hypotheses of 4.17(c), with the identities of 2.7(b), so 𝒮 can shift there.
+- (a) 4.19(e) gives offsets o. Fix an edge ε, γ ∈ Γ, a type M and maps x, y, b; let j = (ε, γ). 2.7(b) gives β, and 4.17(a), applied to the terms of j (4.18(c)), the fields F_κ of the d + 1 requests κ the terms of j lie over (the ordinary requests 0, …, d − 1 and j itself), and 4.18(d), gives a switch 𝒮 with table (terms of j, β). For each ℓ apply 4.19(c) to 𝒮 with f = success of o and g = flash of (j, ℓ): at a pad e with f(e), g(e) and f(e∘above(σ)), the stamps of 4.19(d), of the vertical points at e∘above(σ) and of the horizontal points at e, satisfy the hypotheses of 4.17(c), with the identities of 2.7(b), so 𝒮 can shift there.
 - (b) By EllipticCurveTorsorPoints §4.17(d), it suffices that for every E there is N such that for every m ≥ N no twist of E of period m is killed by m; this is the first assertion of (c), whose route uses (H1) only through 4.18(b) and uses (H2) for the curve E.
 - (c) Fix S suitable for E (2.4). Apply 2.6(c) to the property "Supplied(E, S, u), Wide(E, S, u), and SeedOutput(E, u) fails", which holds for all large u by 4.18(b), 3.15(d) and the hypothesis: for all large m there are such a u and a prime p with timing(S, u, p, m). Suppose T is a twist of period m killed by m. 4.18(a) gives a catalog C rated at p with every F_i a source field for (E, S, u, p); 3.15(c), with the family (F_i) and Z = Z_C (finite and algebraic, 4.18(c)), gives K, a centered arena with prime p, a pole for Z_C and every F_i ready; then (a) gives SeedOutput(E, u), a contradiction. For the consequences: every twist T of E has period at least 1 (EllipticCurveTorsorPoints §4.14(b)); if period(T) = m ≥ N, EllipticCurveTorsorPoints §4.14(d) gives a twist with the class of T killed by m, of period m, which is excluded; so every period divides N!, every class x of a twist has N!·x = 0, and EllipticCurveTorsorPoints §4.17(c) with m = N! gives finitely many classes. Finally EllipticCurveTorsorPoints §4.16(d) maps Ш_loc(W/ℚ) injectively into the classes of twists of E for W with a frame on E.
 - (d) (H1) holds by EllipticCurveTorsorPointsPartIV §5.21, so (b) gives (LE); EllipticCurveTorsorPoints §4.16(g) then gives the finiteness of `WeierstrassCurve.sha`.
@@ -582,7 +582,7 @@ The tape, operations, tensorization and access classes are not described here; t
 
 Locators: OAI26lib Sp/Main.lean (the private realize, and reduceToSeed); SF/Statement.lean (Sha, MainStatement), SF/Assembly/Top.lean (Assembly.impossible) and ShaFiniteness.lean beside the folder SF (main), located only.
 
-*Needs:* 1.3; 2.4, 2.6, 2.7; 3.15; 4.17, 4.18, 4.19; EllipticCurveTorsorPoints 3.13, EllipticCurveTorsorPoints 4.14, EllipticCurveTorsorPoints 4.15, EllipticCurveTorsorPoints 4.16 and EllipticCurveTorsorPoints 4.17; EllipticCurveTorsorPointsPartIV 5.21; Tau Ceti `WeierstrassCurve.sha`.
+*Needs:* 1.3; 2.4, 2.6, 2.7; 3.15; 4.17, 4.18, 4.19; Tau Ceti `WeierstrassCurve.sha`; and the sections of EllipticCurveTorsorPoints and EllipticCurveTorsorPointsPartIV that the Dependencies of this layer list for this section.
 
 *Status:* (a) T1. (b) T1 given (H1), (H2) and the instance of the class of place data; (H1) is the theorem of EllipticCurveTorsorPointsPartIV §5.21, and LocalDifferentsThroughEmbeddings §3.8(g) proves the instance. (c) T1 given the instance of the class of place data. (d) T1 given (H2) and the instance of the class of place data.
 
@@ -598,7 +598,7 @@ For a metrized theta model E of y² = x³ − x and S = {2, 3, 5}, (c) turns the
 
 ### Dependencies
 
-5.20 needs 1.3, 2.4, 2.6, 2.7, 3.15, 4.17, 4.18, 4.19, EllipticCurveTorsorPoints 3.13, EllipticCurveTorsorPoints 4.14, EllipticCurveTorsorPoints 4.15, EllipticCurveTorsorPoints 4.16, EllipticCurveTorsorPoints 4.17, EllipticCurveTorsorPointsPartIV 5.21 and Tau Ceti's `WeierstrassCurve.sha`.
+5.20 needs 1.3, 2.4, 2.6, 2.7, 3.15, 4.17, 4.18, 4.19, EllipticCurveTorsorPoints §§3.13, 4.14, 4.15, 4.16 and 4.17, EllipticCurveTorsorPointsPartIV §5.21 and Tau Ceti's `WeierstrassCurve.sha`.
 
 ## Relation to the manuscript
 
@@ -633,7 +633,7 @@ Stated by other roadmaps and cited:
 - theta models, grids, worlds, good primes, ρ and δ: EllipticCurveEnvironments with its Parts II and III;
 - Unram, diffLog, R_K and the embeddings of a number field: PressureLawsAndTaggedPackets and PressureLawsAndTaggedPacketsPartIII, Conventions.
 
-Not treated here: the collection's proof of (H2) and its seven classes (5.20, the paragraph on (H2)); abelian varieties of higher dimension, whose arenas, catalog and stage AbelianTorsorPointsPartVI states for the collection's ambient abelian varieties; the manuscript's §2.9 in its own form (Relation to the manuscript, above).
+Not treated here: the collection's proof of (H2) and its seven classes (5.20, the paragraph on (H2)); abelian varieties of higher dimension, whose arenas, encodings, catalog and stage AbelianTorsorPointsPartVI states for the collection's ambient abelian varieties; the manuscript's §2.9 in its own form (Relation to the manuscript, above).
 
 ## Exact supplier contracts
 
