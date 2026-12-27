@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ApproximateCommutationInRankedRingsPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by C08/Approx/Input.lean; Rows, Condition, Nice, Square, Shadow, Plan, Rig and Solve (.lean, same folder) are the other restated files, and Contest, Comm (the application) and CutFacts, Graph, Predict (files of Part I) are named; all were read at the same commit through the sources service. No sorry, admit or axiom in any of them; the nine restated files import Mathlib, one another and the Part I files Tune, Mix, Web, Correct, Readout and Repair only. Read as text, nothing built; cited by folder, file and declaration name (Input, Triangle, Arena, Peak, Input.feasible, Corner, Nice, Square, Square.heavy_bound, Square.shadow, Square.predict, Plan, Input.plan, Rig, Solution, Plan.solve, Input.solve), never by line in the roadmap. Same key as in ApproximateCommutationInRankedRings, ProjectionValuedMeasuresOnRankedRings and RankAndOrderOfVanishing."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C08/Approx: Input, Rows, Condition, Nice, Square, Shadow, Plan, Rig, Solve; named: Contest, Comm, CutFacts, Graph, Predict"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C08/Approx/Input.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C08/Approx/Input.lean"
+fetched_at = "2026-12-27T14:41:37Z"
+sha256 = "99e6be9f2714800ba517a6b7d8771fa30fe4defa701f289da29de7cd2d7e8cfd"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 762, 763 and 768). Definition 12.8 (finite measurement) on p. 761; Section 12.3 (prescribing measurements on a graph) pp. 762-765, with (12.4) and (12.5) on p. 763 and the paragraph on simultaneous outcomes on finitely many vertices on p. 764; Section 12.4 (comparison of measurements at two vertices) pp. 765-766, with (12.6) on p. 765; Section 12.5 (commuting operators from polynomial evaluation) pp. 766-769, with the paragraph on predicting a link from three other links and (12.8) on p. 768. Comparison only (M1 of the filing). Same key as in ApproximateCommutationInRankedRings, AnalyticRankFromPrimeSums and RankAndOrderOfVanishing."
+locator_scheme = "section"
+locator = "Definition 12.8 (p. 761); Sections 12.3-12.5 (pp. 762-769), with (12.4), (12.5) (p. 763), (12.6) (p. 765), (12.8) (p. 768)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T14:43:09Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "5", "6", "7", "8", "9"]
