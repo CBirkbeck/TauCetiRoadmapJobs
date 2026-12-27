@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConstructiveFieldTheoryPhi4~7",
+  "head": "8ad0c2801526755bad57aa4ae0f2f4e95943bc0d",
+  "pr": 9555,
+  "folder": "ConstructiveFieldTheoryPhi4",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since dfa6cec. Checked the new field isProbabilityMeasure_ρ of ReachabilityScheme and the new sentence of 7.2 against the Conventions, the Gibbs definitions, Mathlib's Measure.tilted and Aizenman–Duminil-Copin Definition 1.1; the passages citing 7.2 (7.3, 7.4, 8.1, 8.2); two Lean probes on a scratch copy; 6 source locators; the strengthened fingerprint record. Automatic checks all passed (dependency check 0 problems, section check 0 findings, elaboration with 29 sorry warnings only). One small correction to the description, one format note on untouched text.",
+  "text": "bf73caf1c6d35321",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8ad0c2801526755bad57aa4ae0f2f4e95943bc0d",
+   "head": "8ad0c2801526755bad57aa4ae0f2f4e95943bc0d",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
