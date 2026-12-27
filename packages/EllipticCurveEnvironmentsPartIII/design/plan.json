@@ -99,9 +99,19 @@
        "statement": "In characteristic p, |p| = 0: the first clause of (f) is vacuous and the second reads 0 ≤ ρ⁴."
       },
       {
-       "name": "two_torsion",
+       "name": "zero_y",
        "kind": "degenerate",
-       "statement": "At a point of order 2 with |x₀| ≤ 1, ρ = 1, so the junk value t = 0 is never read."
+       "statement": "At a nonzero point (x₀, 0), x₀³ + ax₀ + b = 0 forces |x₀| ≤ 1, so ρ = 1 and the junk value t = 0 is never read by (a)–(c)."
+      },
+      {
+       "name": "char_two_order_two",
+       "kind": "non-example",
+       "statement": "Over 𝔽₂((u)) with |u| = 1/2, on y² = x³ the nonsingular point P = (u⁻², u⁻³) has 2P = 0 (−y = y) but y(P) ≠ 0, ρ(P) = |t(P)| = 1/2: points of order 2 need not have y = 0 or radius 1; (f) with p = 2 reads 0 ≤ 1/16."
+      },
+      {
+       "name": "quotient_needs_nonzero_y",
+       "kind": "non-example",
+       "statement": "Over ℚ₅ on y² = x³ + 3x, P = (0, 0), Q = (1, 2): m = 2, τ = 0, P + Q = (3, −6); the key identity reads 0 = 0, but t(P) + t(Q) − t(P + Q) = 1 while yvY = 0, so the quotient form needs y, v, Y ≠ 0."
       }
      ]
     },
