@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HorizontalLengthAndPrimeStencils"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 4.4 (p. 119); Definition 4.8 (p. 121); Definition 4.13 (p. 122); Theorem 4.14 (L) (p. 123); §5.1.1 with Lemma 5.3 and its proof (pp. 300–301); §5.1.2.1 (pp. 302–303); §7.1.1 (p. 417); Definition 7.3 and the paragraph after it (p. 418); the prime estimate before Proposition 7.7 (p. 419); Proposition 7.7 (2) (p. 421)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T11:29:46Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 119, 121, 122, 123, 300, 301, 302, 303, 417, 418, 419, 421). Cited by printed number and page for comparisons only; the bracketed text-line numbers of the filed issue are the filer's and are not used."
+cited_for = ["Summary", "1.1", "2.2", "3.3"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Lens/{PrimeInterval, Weight, Stencil, Tiles, Coverage, Cover, StencilMass, StencilProduct, SlotShare, Grid, Rate, Horizontal, HSlice, HWarm, Increment, Mass, HMass, CellCriterion, Product, Stability, VertAction, StableScalar, StableSlot}.lean and RankCircuits/Analytic/PNT.lean (Effective); each item names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Lens/Horizontal.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Lens/Horizontal.lean"
+fetched_at = "2026-12-27T11:29:54Z"
+sha256 = "27ac54332f72f9a37289421c1602c99d3d1ed2099f8f2235848e8540afa048c7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Lens/Horizontal.lean; Lens/{StencilMass, Stencil, PrimeInterval, CellCriterion, Mass, StableScalar, Weight, Grid}.lean and Analytic/PNT.lean were read at the same commit through the sources service. Read as text, nothing built; cited by folder, file and declaration name, never by line."
+cited_for = ["1.1", "2.2", "3.3"]
