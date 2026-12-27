@@ -939,17 +939,5 @@
    "what": "takes the extraction theorem 5.17 as an input"
   }
  ],
- "gaps": [
-  {
-   "slug": "polya-finite-exchangeable-prediction-identity",
-   "title": "A prediction identity for finitely exchangeable families",
-   "neededBy": [
-    "4.12"
-   ],
-   "detail": "Let μ be a probability measure, S a measurable space, n ≥ 1, X : ℕ → Ω → S with X_0, …, X_(n−1) measurable and TauCeti.Probability.ExchangeableAt μ X n, k < n, ℐ the σ-algebra of the events {(X_0, …, X_(n−1)) ∈ B} with B ⊆ Sⁿ measurable and invariant under the permutations of the coordinates k, …, n − 1, and h : S → ℝ measurable with h(X_k) integrable. Then every h(X_i), i < n, is integrable and E[h(X_k) | ℐ] = (n − k)⁻¹ Σ_(k≤i<n) h(X_i) a.s.; hence E[Z h(X_k)] = E[Z h(X_i)] = E[Z (n − k)⁻¹ Σ_(k≤j<n) h(X_j)] for k ≤ i < n and bounded ℐ-measurable Z, and in particular given X_0, …, X_(k−1). Route: the transposition (k i) fixes invariant B; equal laws of X and τ∘X (or TauCeti.MeasureTheory.condExp_comp_ae_eq_of_pair_law_eq for the pairs (X_k, X), (X_i, X)); the mean is ℐ-measurable and integrable; MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq. Carried as an addition to PolyaUrnsAndExchangeableSequences; 4.12(d)–(f) run its proof for rays and are compared with it; no route of this roadmap uses it.",
-   "needs": "PolyaUrnsAndExchangeableSequences states exchangeability (§1.2) but not the conditional expectation of h(X_k) given the events symmetric in the coordinates k, …, n − 1 of a finitely exchangeable family.",
-   "supplier": "PolyaUrnsAndExchangeableSequences",
-   "section": "Layer 1: the law of the draws (new section §1.6, after §1.5)"
-  }
- ]
+ "gaps": []
 }
