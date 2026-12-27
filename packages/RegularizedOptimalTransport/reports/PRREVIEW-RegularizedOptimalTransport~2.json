@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RegularizedOptimalTransport~2",
+  "head": "46021f9c0ce7d16800dc3ec89d6047350f42b1f5",
+  "pr": 9345,
+  "folder": "RegularizedOptimalTransport",
+  "date": "2026-12-27",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous review's remarks checked one by one: R01-R04, C02, C04, N01 repaired, C01 and C03 not (kept as corrections). README read in full and Suggested.lean read in full against it; elaboration (203 sorry warnings, no error) and #check of all 234 declarations; dependency and section checks clean; 61 source locators in 8 sources checked; 17 cross-roadmap Needs lines resolved (FDivergencesAndStatisticalInformation in its open pull request); constants of sections 5.6, 5.7, 9, 11.1, 11.3, 12 recomputed. Two findings in section 10.1: item 1's Lean statement is false when the regularized cost is +infinity (README growth and moment hypotheses missing; counterexample with Cauchy marginals gives 0 <= bot), and item 5's constant K is valued in ENNReal so K = top makes it empty. One source (arXiv:2606.25947) could not be read.",
+  "text": "b8899c60b3e1fbaf",
+  "supplier_gaps": "add"
+ }
+}
