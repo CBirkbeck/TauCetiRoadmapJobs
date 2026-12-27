@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VerticalFluxReductionPartII~2",
+  "head": "f08ad70ee404c3910dc4e424a1d99cd7f49cc48e",
+  "pr": 9487,
+  "folder": "VerticalFluxReductionPartII",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full same-head re-review: previous review had no findings; its three corrections and one format note remain. Fifteen seeded sections, four headlines, supplier addition, 67 supplier ids, filed sections 1–19, ownership, source wording and arrangement checked. All worker checks passed; independent dependency and section checks passed; direct Lean elaboration exited 0 without warnings. OAI source proofs were not rebuilt; six foundation suppliers were read as board designs.",
+  "text": "fd17b3448ae30759",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f08ad70ee404c3910dc4e424a1d99cd7f49cc48e",
+   "head": "e4aa41a8937d49ab5d28e07598d6082c504ee1f7",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "VerticalFluxReductionPartII"
+   ],
+   "corrections": true,
+   "onto": "575f8d2f4b698f3ca29c1ea13d602e58b1bd0609"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: Both heads add GraphConnectivityAndFlows §4.5 at README line 1171—“Monotone minimizers” in #9486 and “Tilted maximisers of a supermodular function; invariant minimisers” in #9487—so the second to",
+    "where": "GraphConnectivityAndFlows §4.5 in the second pull request to merge",
+    "raised": "PRREVIEW-VerticalFluxReductionPartII~2"
+   }
+  ]
+ }
+}
