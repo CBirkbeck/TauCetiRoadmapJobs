@@ -1,0 +1,1364 @@
+{
+ "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+ "title": "Restriction to synchronized intervals, part II: filings, docks, the sound scan and the statement of the arrangement",
+ "parent": "RestrictionToSynchronizedIntervals",
+ "summary": "States the arrangement of the family (one constant k >= 10^12; for every filing with K0 = *k and every concert, a dock on the filing's parameters with an album and a history) and every object it mentions: internal residues and matrices, fixed sizes, racks, decks, packets, the block action, cells and their information bounds; payloads over every ring and moves acting on actors; the station field of an elliptic environment with the root-discriminant bound and staffs; the camp, the high slot and the lane layout; filings, docks and archives; fluency and the sound scan; the stage of a filing. It serves the zeros and rank results for elliptic curves over Q and finiteness of Tate-Shafarevich groups through RestrictionToSynchronizedIntervalsPartVIII.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Internal residues and matrices, fixed sizes, and the cell types of the lane layout",
+   "targets": [
+    {
+     "id": "1.1.a",
+     "kind": "construction",
+     "name": "HZMod",
+     "statement": "For n in the hypernaturals, the internal residue ring Z/n = *(ZMod n) and the internal grid G_n = *(G_n) of the torus, with transferred 0, +, - (and 1, * for Z/n) and value maps; both nonempty, and for n != 0 internally finite with |Z/n| = n and |G_n| = n^2.",
+     "hypotheses": [
+      "n in N^s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HZMod.lean (HZMod, HZMod.finite, HZMod.val, HZMod.card); RC/HGrid.lean (HGrid, HGrid.finite, HGrid.val, HGrid.card)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:EllipticCurveEnvironments §1.1",
+      "mathlib:ZMod",
+      "mathlib:ZMod.card",
+      "mathlib:ZMod.val"
+     ],
+     "api": [
+      {
+       "name": "value map",
+       "role": "evaluation",
+       "statement": "the value map Z/n -> N^s is * of ZMod.val"
+      }
+     ],
+     "tests": [
+      {
+       "name": "grid count",
+       "kind": "computation",
+       "statement": "|G_(std 2)| = 4, not 2"
+      },
+      {
+       "name": "n = 0",
+       "kind": "degenerate",
+       "statement": "Z/0 = *Z and G_0 = *T^2 are not internally finite; their internal cardinalities are the junk 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1.b",
+     "kind": "construction",
+     "name": "HMatrix",
+     "statement": "HMatrix(I, J, R) = *(Matrix I J R) with entries, extensionality, pointwise additive and module structure; products, the (semi)ring of square matrices and the inverse for commutative R given index data on the contracted or indexing types; columns, rows, transpose, dot and matrix-vector products, single vectors, determinant; HGL(I, R) = *GL(I, R) a group with an injective homomorphism into the square matrices.",
+     "hypotheses": [
+      "I, J internal types",
+      "R a type with the structure each operation names",
+      "index data on the contracted/indexing types"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Grid/Matrix.lean (HMatrix, entry, ext, mul, hdot, hcol, hrow, htrans, hmvec, hsingle, hdet, hmvec_mul); RC/Grid/GL.lean (HGL, hm, hm_injective, hm_one, hm_mul)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "mathlib:Matrix",
+      "mathlib:Matrix.det",
+      "mathlib:Matrix.inv",
+      "mathlib:Matrix.GeneralLinearGroup",
+      "mathlib:dotProduct",
+      "mathlib:Matrix.mulVec",
+      "mathlib:Pi.single"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "determinant",
+       "kind": "computation",
+       "statement": "the internal determinant of the standard matrix [1, 2; 3, 4] is std(-2)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "fixedSizes",
+     "statement": "The fixed sizes U = Q_0, W = U^1024, T = U^922, J = Q_200, copies = Q_450, m = Q_500^1000, breadth = Q_500^5, noiseCut = U^10, seedCap = Q_1000, pencilWidth = Q_1000000000, frameCap = Q_700, clockCap = W^4, anchorFreq = Q_2000000, gS = QS_1000000, topS = QS_1260000, expU(i) = exp(U^(i+1)), expJ(i) = exp(J^(i+1)), shearBase, columnBase, S; hypernatural copies of the first ten.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Numbers.lean (powerN, U, W, T, J, copies, m, breadth, noiseCut, seedCap, pencilWidth, frameCap, clockCap, anchorFreq, gS, expU, expJ); RC/Igneous/Giant.lean (topS)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.a",
+     "kind": "theorem",
+     "name": "expGap_laws",
+     "statement": "If x > 0 and 1 << x then 1 <<_x exp x (cited); if x << y, y > 0 and 1 << y then 1 <<_(exp x) exp y; if x, y > 0, log x << log y, log y > 0 and 1 << log y then 1 <<_x y.",
+     "hypotheses": [
+      "x, y in R^s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Numbers.lean (expGap)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "mathlib:Real.exp_log"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "1 << y needed",
+       "kind": "non-example",
+       "statement": "at (x, y) = (0, 1): x << y, y > 0, but 1 <<_(exp 0) e fails"
+      },
+      {
+       "name": "no 2 <= exp x",
+       "kind": "computation",
+       "statement": "at x = 1/2, y = idx the conclusion holds with exp x < 2"
+      }
+     ]
+    },
+    {
+     "id": "1.2.b",
+     "kind": "theorem",
+     "name": "expU_expJ_gaps",
+     "statement": "log expU(i) = U^(i+1), log expJ(i) = J^(i+1); for i < j, 1 <<_(expU i) expU j and 1 <<_(expJ i) expJ j; for all i, j, 1 <<_(Q_i) expU j and 1 <<_(expU i) expJ j.",
+     "hypotheses": [
+      "i, j standard"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Numbers.lean (log_expU, log_expJ, expU_gap, expJ_gap, Q_expU_gap, expU_expJ_gap)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.2.a",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "mathlib:Real.log_exp"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.c",
+     "kind": "theorem",
+     "name": "expJ_large",
+     "statement": "1 <<_(expJ(10^6)) H and 1 <<_(expJ(10^6)) Cloud_i for every i.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Numbers.lean (expJ_large)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.d",
+     "kind": "theorem",
+     "name": "fixedSize_gaps",
+     "statement": "1 <<_(columnBase) S; 1 <<_W m; 1 <<_(v(gS)) pencilWidth; 1/expJ(1000) is tiny at topS; expU(1024) is below the horizon.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Numbers.lean (expU_large); RC/Igneous/Giant.lean (spire_cloud)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.2.a",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3.a",
+     "kind": "definition",
+     "name": "Rack",
+     "statement": "A rack (levels, copies, markers, breadth, width, batch, radio configuration) with its types Level, Copy, Row, Marker, BitSlot, Mask, Bit, Col, Axis; the internal rack and its internal types; row is a bijection and markers and bits partition Col.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Rack.lean (RadioCfg, radioCfg, Rack, rack)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3.b",
+     "kind": "theorem",
+     "name": "rack_counts",
+     "statement": "|Row| = J*2*copies < Q_451; |Col| = m + (2W+2)*breadth*Q_500*2 < Q_501; the counts are positive; Level, Copy, Marker, Mask, Batch, BitSlot, Col, *Bool, Row, Bit are testable.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Rack.lean (the counts)"
+     },
+     "prerequisites": [
+      "target:1.3.a",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3.c",
+     "kind": "theorem",
+     "name": "master_bounds",
+     "statement": "For an environment E, job(E) = *[j := J](job with depth max(C, j^8) and auxiliary point [(1/d^8, 0)]) has depth J^8; 11 <= *l << 1-bounded, 1 <= primeLog, log master = J^8*primeLog, master > 0, 1 <<_(expJ 6) master and 1 <<_master expJ 8.",
+     "hypotheses": [
+      "E an environment"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Job.lean (job, depthN, masterN, primeBase, master, primeLog, log_master, master_size)"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "target:1.2.b",
+      "roadmap:EllipticCurveEnvironments §4.12",
+      "roadmap:EllipticCurveEnvironments §4.13",
+      "roadmap:EllipticCurveEnvironments §1.1",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sharp window",
+       "kind": "non-example",
+       "statement": "1 <<_master expJ(7) fails: the ratio of logs is primeLog"
+      }
+     ]
+    },
+    {
+     "id": "1.3.d",
+     "kind": "theorem",
+     "name": "deck_laws",
+     "statement": "For a rack and a job: stride = width^8 if 12*levels*width^8 <= k else 0, step = l^stride, cut(i) = step^(12i), height(i) = k - 12*i*stride, side(i) = l^height(i); 12*levels*stride <= k and side(i)*cut(i) = d; internally stride = W^8 and the bounds on step, cut, side.",
+     "hypotheses": [
+      "r a rack",
+      "u a job of E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Deck.lean (stride, step, cut, height, side, side_cut, level, log_step, step_size, log_cut, log_side, cut_size, side_eq)"
+     },
+     "prerequisites": [
+      "target:1.3.a",
+      "target:1.3.c",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "clamp",
+       "kind": "computation",
+       "statement": "l = 11, k = 24, width 1: 2 levels give stride 1 and side(1)*cut(1) = 11^24; 3 levels give stride 0"
+      }
+     ]
+    },
+    {
+     "id": "1.3.e",
+     "kind": "theorem",
+     "name": "tile_bounds",
+     "statement": "radius(d) = (8d^4)^clog2(d)*2048*(2d+6), bins, length; radius(d) > 0 for d > 0, length(d) > 0; tileCount > 0, 1 <= frameRadius <= Q_501, tileCount <= 2^(m^4), 0 <= log tileCount <= m^4, tileCount <= Cloud_700000000, Tile nonempty and testable.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Frames/Size.lean (radius, bins, length); RC/Freeze/Tile.lean (tileCount, Tile, frameRadius, frameRadius_bound, tileCount_bound, tileCount_log, tileCount_sparse)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "mathlib:Nat.clog"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radius values",
+       "kind": "computation",
+       "statement": "radius(1) = 16384 = 2^14, radius(2) = 2621440 <= 2^22"
+      }
+     ]
+    },
+    {
+     "id": "1.4.a",
+     "kind": "definition",
+     "name": "Packet",
+     "statement": "Marks, Bits, Letter(i) = G_side(i), Letters, Dummy, Soundings, Annex, Packet = Marks x Bits x Letters x Dummy x Annex, Registry = Axis -> G_d.",
+     "hypotheses": [
+      "r a rack",
+      "u a job"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Packet.lean (Marks, Bits, Letter, Letters, Dummy, Soundings, Annex, Packet, Registry)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.3.d",
+      "roadmap:EllipticCurveEnvironments §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4.b",
+     "kind": "theorem",
+     "name": "act_hom",
+     "statement": "The block action act(S, P, B) : Perm S ->* Perm P (viaEmbeddingHom through place on Block = (Fin B -> S) x Fin copies, trivial for infinite S or P) is a homomorphism with act(g)(place x) = place(onBlock g x); hact = *act preserves 1 and products; feed, repeater, encode, radioIn and hear are homomorphisms.",
+     "hypotheses": [
+      "S, P finite types for the evaluation law"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/XTR/AEP/Act.lean (copies, Block, place, onBlock, act, act_place, hact, hact_one, hact_mul); ER/Oscillator/Radio.lean (hear); RC/Igneous/Packet.lean (feed, repeater, encode, radioIn, hearPod)"
+     },
+     "prerequisites": [
+      "target:1.4.a",
+      "mathlib:Equiv.Perm.viaEmbeddingHom",
+      "mathlib:Equiv.Perm.viaEmbedding_apply",
+      "mathlib:Function.Embedding.nonempty_of_card_le",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [
+      {
+       "name": "act_place",
+       "role": "evaluation",
+       "statement": "act(g)(place x) = place(onBlock(g) x) for finite S, P"
+      }
+     ],
+     "tests": [
+      {
+       "name": "block action",
+       "kind": "computation",
+       "statement": "S = Fin 2, P = Fin 9, B = 3: one copy, act(swap) = four disjoint transpositions fixing one point"
+      },
+      {
+       "name": "no copies",
+       "kind": "degenerate",
+       "statement": "(#S)^B > #P or B = 0 gives the trivial action"
+      }
+     ]
+    },
+    {
+     "id": "1.4.c",
+     "kind": "theorem",
+     "name": "cell_laws",
+     "statement": "chop is additive into Letter(i); advance(rho + sigma) = advance(rho) o advance(sigma); observe(cellShift(rho) a) = hear(advance rho)(observe a); pack(rho, w) has register rho and observation w; pack(register a, observe a) = a; cells with equal register and observation are equal.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Packet.lean (signal, chop, modulate, advance, advance_add, cellShift, observe, observe_cellShift, packCell, cell_ext)"
+     },
+     "prerequisites": [
+      "target:1.4.a",
+      "target:1.4.b",
+      "target:1.3.d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "observation alone",
+       "kind": "non-example",
+       "statement": "two cells with different registers can have the same observation"
+      }
+     ]
+    },
+    {
+     "id": "1.4.d",
+     "kind": "construction",
+     "name": "internalCell",
+     "statement": "The internal packets, pods, registries and cells of the internal rack at job(E), with the * of chop, advance, cellShift, hear, observe, pack and the internal laws; Blob = packets on Button and Reel = lanes of replicas packets (HLC VI 4.13(e)); hear on Reel = relay(hact(...)(feed p)).",
+     "hypotheses": [
+      "E an environment"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Igneous/Packet.lean (the internal forms); ER/Oscillator/Radio.lean (the radio sizes, Feedstock, Button, Blob, Reel, hear)"
+     },
+     "prerequisites": [
+      "target:1.4.c",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5.a",
+     "kind": "theorem",
+     "name": "info_laws",
+     "statement": "info(A) = log|A|; info(A x B) = info A + info B for nonempty finite A, B; info(A -> B) = |A|*info B; info(Z/n) = log n, info(G_n) = 2 log n (n != 0); the infos of Marks, Bits, Letter(i), Dummy, Packet.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Ramp/Size.lean (info, info_prod, info_array, info_zmod, info_grid)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.4.a",
+      "mathlib:Nat.card_prod",
+      "mathlib:Nat.card_fun"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nonempty needed",
+       "kind": "non-example",
+       "statement": "A empty, |B| = 3: info(A x B) = 0 != log 3"
+      }
+     ]
+    },
+    {
+     "id": "1.5.b",
+     "kind": "theorem",
+     "name": "info_bounds",
+     "statement": "info(Letters) << Q_451, info(Bits) << Q_500^8, info(Packet) << Q_891, info(Bank) = slips*flips*4 log 2, info(Feed) << Q_1101000, info(Feedstock) << Q_1200000, wordLength << Q_1401000, info(Reel) << Slack_689000000, info(Pod) << Slack_688000000, info(Registry) << Q_502, info(Cell) << Slack_687000000.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Ramp/Size.lean (info_packet_bound to info_cell)"
+     },
+     "prerequisites": [
+      "target:1.5.a",
+      "target:1.3.b",
+      "target:1.3.c",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5.c",
+     "kind": "theorem",
+     "name": "info_testable",
+     "statement": "If A is finite nonempty with info A <= Slack_i then 1 <= |A| <= Cloud_i, and testable if info A <= Slack_1; the fourteen listed cell types are testable.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Ramp/Size.lean (card_limits_step, info_testable)"
+     },
+     "prerequisites": [
+      "target:1.5.b",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Block triangular groups and the wreath product acting on cells",
+   "targets": [
+    {
+     "id": "2.6.a",
+     "kind": "theorem",
+     "name": "panels",
+     "statement": "For a ring R, a in GL(I, R), b in R^(IxK), c in GL(K, R): [a, b; 0, c] is a unit with inverse [a^-1, -a^-1 b c^-1; 0, c^-1], [a,b;0,c][a',b';0,c'] = [aa', ab' + bc'; 0, cc'], [1,0;0,1] = 1.",
+     "hypotheses": [
+      "R a ring",
+      "I, K finite with decidable equality"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Marker/Panels.lean (panels, panels_val, panels_mul, panels_inv, panels_one)"
+     },
+     "prerequisites": [
+      "mathlib:Matrix.fromBlocks",
+      "mathlib:Matrix.fromBlocks_multiply",
+      "mathlib:Matrix.fromBlocks_one",
+      "mathlib:Matrix.fromBlocksZero₂₁Invertible",
+      "mathlib:Matrix.invOf_fromBlocks_zero₂₁_eq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "inverse",
+       "kind": "computation",
+       "statement": "[2,1;0,3]^-1 = [1/2, -1/6; 0, 1/3] over Q"
+      }
+     ]
+    },
+    {
+     "id": "2.6.b",
+     "kind": "theorem",
+     "name": "payload_mat_injective",
+     "statement": "Payloads on (I, K): elements (bend, delta) of Z^(IxK) x| GL(I, Z) by left multiplication; 1 = (1, 0), s t = (bend_s bend_t, bend_s delta_t + delta_s), s^-1 = (bend_s^-1, -bend_s^-1 delta_s); mat(s) = [bend, delta; 0, 1] is an injective homomorphism into GL(I + K, Z).",
+     "hypotheses": [
+      "I, K finite with decidable equality"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Marker/Panels.lean (Payload, mat, mat_val, mat_one, mat_mul, mat_inv, mat_injective, the group instance)"
+     },
+     "prerequisites": [
+      "target:2.6.a",
+      "mathlib:SemidirectProduct",
+      "mathlib:Matrix.fromBlocks_inj"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "law",
+       "kind": "computation",
+       "statement": "s = (-1, 3), t = (1, 5): s t = (-1, -2) = mat-compatible; the variant (bend_s bend_t, bend_t delta_s + delta_t) = (-1, 8) is not"
+      },
+      {
+       "name": "involution",
+       "kind": "computation",
+       "statement": "(-1, 3)^2 = (1, 0)"
+      }
+     ]
+    },
+    {
+     "id": "2.6.c",
+     "kind": "theorem",
+     "name": "payload_mat_range",
+     "statement": "For every ring R: R^(IxK) x| GL(I, R) by left multiplication; mat(b, delta) = [b, delta; 0, 1] is an injective homomorphism into GL(I + K, R) whose image is the units with lower left block 0 and lower right block 1.",
+     "hypotheses": [
+      "R a ring",
+      "I, K finite with decidable equality"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Marker/Panels.lean (panels over any ring; Payload over Z), generalised here"
+     },
+     "prerequisites": [
+      "target:2.6.a",
+      "mathlib:SemidirectProduct",
+      "mathlib:Matrix.fromBlocks_inj",
+      "mathlib:Multiplicative",
+      "mathlib:MulAut"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "units only",
+       "kind": "non-example",
+       "statement": "[2, 0; 0, 1] over Z is block triangular with lower right 1 but not in the image"
+      }
+     ]
+    },
+    {
+     "id": "2.7.a",
+     "kind": "theorem",
+     "name": "stir_functorial",
+     "statement": "stir(A) : (J -> M) -> (I -> M), x |-> (i |-> sum_j A_ij x_j), is additive, stir(1) = id, stir(AB) = stir(A) o stir(B); integers congruent mod n act equally on G_n.",
+     "hypotheses": [
+      "M an abelian group",
+      "J, K finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Marker/Packet.lean (stir, stir_one, stir_mul, zsmul_grid_congr)"
+     },
+     "prerequisites": [
+      "mathlib:Finset.sum_comm",
+      "roadmap:EllipticCurveEnvironments §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mod 5",
+       "kind": "computation",
+       "statement": "stir([2]) o stir([3]) = stir([6]) = id on Z/5"
+      }
+     ]
+    },
+    {
+     "id": "2.7.b",
+     "kind": "theorem",
+     "name": "paint_laws",
+     "statement": "Paints are payloads on (Marker, Bit); hue, repaint, paintPacket (a homomorphism), tug (additive, contravariant: tug(st) = tug(t) o tug(s)), modulate(repaint) = modulate o tug, paintPacket(s) o advance(tug(s) rho) = advance(rho) o paintPacket(s); paintCell = tug(s^-1) x hear(paintPacket s) a homomorphism with the shift and observe laws.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Marker/Packet.lean (Paint, hue, repaint, paintPacket, tug, modulate_repaint, paint_advance, paintCell, paintCell_shift, observe_paintCell)"
+     },
+     "prerequisites": [
+      "target:2.6.b",
+      "target:2.7.a",
+      "target:1.4.c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "contravariance",
+       "kind": "computation",
+       "statement": "s = (1,1), t = (-1,0): tug(st)(x, y) = (-x, x+y) = tug(t)(tug(s)(x,y)) != tug(s)(tug(t)(x,y))"
+      }
+     ]
+    },
+    {
+     "id": "2.7.c",
+     "kind": "theorem",
+     "name": "move_laws",
+     "statement": "In the coordinates (pi, c) of TauCeti.WreathProduct M T (element (c o pi^-1, pi)): (pi, c)(pi', c') = (pi pi', b |-> c(pi' b) c'(b)), unit and inverse; moves = wreath product of paints by Perm(tiles); moveMat, moveCell laws, moveCell shift and observe laws, movePacket and moveTug formulas.",
+     "hypotheses": [
+      "T a type",
+      "M a group"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Marker/Move.lean (PaintedPerm, Move, moveTile, moveBend, moveDelta, moveMat, moveMat_mul, moveMat_inv, move, moveCell, movePacket, moveTug, moveCell_shift, observe_moveCell)"
+     },
+     "prerequisites": [
+      "target:2.7.b",
+      "target:1.3.e",
+      "roadmap:ArithmeticDynamics §5.36",
+      "roadmap:ArithmeticDynamics §5.36c",
+      "tauceti:TauCeti.WreathProduct",
+      "tauceti:TauCeti.PermutationWreathProduct.mul_left",
+      "tauceti:TauCeti.PermutationWreathProduct.inv_left"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "square",
+       "kind": "computation",
+       "statement": "T = {0,1}, pi the swap, c = (x, y): (pi, c)^2 = (id, (y x, x y))"
+      }
+     ]
+    },
+    {
+     "id": "2.7.d",
+     "kind": "theorem",
+     "name": "actor_laws",
+     "statement": "actorShift(x) = shear(id, cellShift o x) additive in x; moveActor(s) = shear(pi_s, paintCell o c_s) is the imprimitive action (TauCeti.WreathProduct.imprimitiveToPerm), a homomorphism; moveActor(s) o actorShift(moveStroke(s, x)) = actorShift(x) o moveActor(s); internally the same, Tile nonempty, log|Actor| << Slack_680000000, 1 <= |Actor| <= Cloud_680000000, Actor testable.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Actor.lean (ensemble, Actor, Stroke, actorShift, moveActor, moveStroke, moveActor_shift, actor_log, actor_card)"
+     },
+     "prerequisites": [
+      "target:2.7.c",
+      "target:1.5.c",
+      "mathlib:Equiv.prodShear",
+      "tauceti:TauCeti.WreathProduct.imprimitiveToPerm",
+      "tauceti:TauCeti.WreathProduct.imprimitiveToPerm_apply"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The station field of an environment, the camp of scales, filings and docks",
+   "targets": [
+    {
+     "id": "3.8.a",
+     "kind": "theorem",
+     "name": "stationField_bounds",
+     "statement": "field(E) = *[j := job E](S_k of j) is internally totally complex and contains i with i^2 = -1; for every job j, log[S_k : Q] <= log C + C log d; 0 <= log dg <= *log C + *C log master and log dg <<= J^8.",
+     "hypotheses": [
+      "E an environment with constant C, auxiliary prime l, bad primes B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (Job.nf, field, field_complex, field_i, deg_est, field_deg)"
+     },
+     "prerequisites": [
+      "target:1.3.c",
+      "roadmap:EllipticCurveEnvironments §4.13",
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:HyperfiniteLengthCategories §2.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.b",
+     "kind": "definition",
+     "name": "Staff",
+     "statement": "A staff of E: a kit of field(E) with kitCost moderate at QS_200, rd(field E) moderate at QS_200, and every internal prime with Ram(p) in *B.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (Staff)"
+     },
+     "prerequisites": [
+      "target:3.8.a",
+      "roadmap:RestrictionSpacesOfStations §1.4",
+      "roadmap:RestrictionSpacesOfStations §1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.c",
+     "kind": "theorem",
+     "name": "job_unram_of_inertia",
+     "statement": "Given the inertia criterion (I) for Galois number fields: for every job j of E and prime p not in B, p does not divide disc S_k.",
+     "hypotheses": [
+      "(I)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (job_unram, under PlaceAPI); RC/Place/API.lean (unram_iff)"
+     },
+     "prerequisites": [
+      "target:3.8.a",
+      "roadmap:EllipticCurveEnvironments §4.13",
+      "mathlib:IsAlgClosed.lift"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.d",
+     "kind": "theorem",
+     "name": "field_rd_ram_of_places",
+     "statement": "Given (I) and the root-discriminant bound (R): rd(field E) is moderate at QS_200 and Ram(p) implies p in *B.",
+     "hypotheses": [
+      "(I)",
+      "(R)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (field_rd, field_ram, under PlaceAPI); RC/Place/API.lean (rdLog_le)"
+     },
+     "prerequisites": [
+      "target:3.8.c",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:RestrictionSpacesOfStations §1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.e",
+     "kind": "theorem",
+     "name": "staffed_of_places",
+     "statement": "Given (I), (R) and Calibrates: E has a staff.",
+     "hypotheses": [
+      "(I)",
+      "(R)",
+      "Calibrates"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (staffed)"
+     },
+     "prerequisites": [
+      "target:3.8.d",
+      "target:3.8.b",
+      "roadmap:RestrictionSpacesOfStations §1.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.f",
+     "kind": "theorem",
+     "name": "rootDiscr_le",
+     "statement": "For a number field K Galois over Q and a finite set s of primes outside which K is unramified: R_K = log|disc K|/[K:Q] <= log[K:Q] + sum_(p in s) log p.",
+     "hypotheses": [
+      "K Galois over Q",
+      "every prime outside s unramified in K"
+     ],
+     "locator": {
+      "source": "Serre1981",
+      "where": "§1.4, Proposition 6, p. 130"
+     },
+     "prerequisites": [
+      "roadmap:ExplicitNumberFields §0.7",
+      "mathlib:NumberField.discr",
+      "mathlib:NumberField.not_dvd_discr_iff_isUnramifiedIn",
+      "mathlib:IsGalois",
+      "mathlib:Module.finrank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "s must contain ramified primes",
+       "kind": "non-example",
+       "statement": "Q(sqrt -7): R = (log 7)/2 ~ 0.973 > log 2 = the bound with s empty; with s = {7} the bound is ~ 2.639"
+      },
+      {
+       "name": "Q(zeta_8)",
+       "kind": "computation",
+       "statement": "R = 2 log 2 <= 3 log 2"
+      }
+     ]
+    },
+    {
+     "id": "3.8.c_prime",
+     "kind": "theorem",
+     "name": "job_unram",
+     "statement": "For every job j of E and prime p not in B, p does not divide disc S_k (no hypothesis).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (job_unram); RC/Place/Complete.lean (placeAPI, unram_iff_inertia)"
+     },
+     "prerequisites": [
+      "target:3.8.c",
+      "roadmap:RestrictionSpacesOfStationsPartIII §0.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.d_prime",
+     "kind": "theorem",
+     "name": "field_rd_ram",
+     "statement": "rd(field E) is moderate at QS_200 and Ram(p) implies p in *B (no hypothesis).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (field_rd, field_ram); RC/Place/Complete.lean (placeAPI, PadTrace.rd_bound)"
+     },
+     "prerequisites": [
+      "target:3.8.d",
+      "target:3.8.f",
+      "roadmap:RestrictionSpacesOfStationsPartIII §0.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.e_prime",
+     "kind": "theorem",
+     "name": "staffed",
+     "statement": "Given Calibrates, E has a staff.",
+     "hypotheses": [
+      "Calibrates"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Field.lean (staffed); RC/Place/Complete.lean (placeAPI)"
+     },
+     "prerequisites": [
+      "target:3.8.e",
+      "target:3.8.c_prime",
+      "target:3.8.d_prime"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9.a",
+     "kind": "theorem",
+     "name": "camp_settings",
+     "statement": "The camp main: roof = Q_100000000, u = QS_200000000, r = QS_300000000, h = QS_400000000, G = SlackS_600000000, sharp = EjS_54, T = QN_700000000, n = QN_1000000000; the menu (internal primes with num <= roof) is light at u, contains every standard prime and *B; the settings at (E, L) satisfy RSS I 1.7(c).",
+     "hypotheses": [
+      "E an environment",
+      "L nonempty internally finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Bands.lean (Camp, roof, u, r, h, G, sharp, T, n, primes, mem_primes, standard_mem, settings, bad_mem, main_n)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:RestrictionSpacesOfStations §1.5",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:EllipticCurveEnvironments §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9.b",
+     "kind": "theorem",
+     "name": "highSlot_good",
+     "statement": "stamp(a, l, t) is the stamp with band (a, e^l a) and thickness t for a > 0, 0 < l <= 1/2, t > 0 (default otherwise); its internal slot has a, l, t as given; the high slot (anchorFreq, 1/Q_3000000, sqrt wick) is Good at QS_10000000.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Frequency.lean (wickRatio, stampBlank, stampSlot, stampSlot_eq, hiSlot, hiSlot_eq, good_hi)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "default stamp",
+       "kind": "degenerate",
+       "statement": "(1, 1, 1): e > 2, so the default stamp"
+      }
+     ]
+    },
+    {
+     "id": "3.9.c",
+     "kind": "definition",
+     "name": "laneLayout",
+     "statement": "EPR, Active = Actor x EPR, Facade = Arch(field E), radixCopies, scratchCopies, addrBits, addrPow, extraCopies, Radix, Scratch, Extra, Pack = (Facade x (Extra x Scratch)) x Radix, Addr = Active x (Facade x Extra).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Leaf/Platform.lean (EPR); RC/Archive/Pack.lean (Active, Facade, the copies, addrPow, Pack, Addr)"
+     },
+     "prerequisites": [
+      "target:2.7.d",
+      "target:3.8.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9.d",
+     "kind": "theorem",
+     "name": "pack_card",
+     "statement": "1 <= |Active| <= Cloud_680000000; |Facade| = dg <= Cloud_680000000, Facade testable; floor bounds on the copies; Cloud_649999998 <= addrPow <= Cloud_649999997; addrPow <= |Addr| <= addrPow + |Active||Facade|; 0 < extraCopies <= Cloud_649999996; Radix, Scratch, Extra nonempty and testable; Active x Pack testable; 0 < |Pack| <= Cloud_649999988.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Pack.lean (the bounds, pack_card)"
+     },
+     "prerequisites": [
+      "target:3.9.c",
+      "target:1.5.c",
+      "mathlib:NumberField.Embeddings.card",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10.a",
+     "kind": "definition",
+     "name": "Filing",
+     "statement": "A filing: an environment E, a proof of P(1/2) (RankAndOrderOfVanishing 4.1) as data, an internal type Spect with index data, nonempty, |Spect| even, log|Spect| moderate at QS_1000000, a staff of E, K0 with 1 <= K0 <<= 1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Foundation.lean (Filing)"
+     },
+     "prerequisites": [
+      "target:3.8.b",
+      "roadmap:RankAndOrderOfVanishing §4.1",
+      "roadmap:EllipticCurveEnvironments §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "even",
+       "kind": "non-example",
+       "statement": "Spect = [std 1] is not admissible, [std 2] is"
+      }
+     ]
+    },
+    {
+     "id": "3.10.b",
+     "kind": "theorem",
+     "name": "filing_params",
+     "statement": "The ambient data of a filing; paramsAt(L) = station parameters with the camp's settings at (E, L) and the fits (log dg, rd, kitCost moderate at QS_200000000, ramified primes in the menu); lanes = Spect x (Active x Pack); params = paramsAt(lanes).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Foundation.lean (k, job, ambient, kit_mod, rd_mod, paramsAt, lanes, params)"
+     },
+     "prerequisites": [
+      "target:3.10.a",
+      "target:3.9.a",
+      "target:3.9.c",
+      "roadmap:RestrictionSpacesOfStations §1.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10.c",
+     "kind": "theorem",
+     "name": "lanes_card",
+     "statement": "1 <= |Spect| <= Cloud_680000000; Spect and the lanes are testable; |lanes| <= Cloud_640000000.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Foundation.lean (spect_card, lanes_card)"
+     },
+     "prerequisites": [
+      "target:3.10.b",
+      "target:3.9.d",
+      "target:1.5.c",
+      "roadmap:HyperfiniteLengthCategories §3.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.11.a",
+     "kind": "definition",
+     "name": "Dock",
+     "statement": "Shells (motor, plain liner, printing) and moorings (pages, unit 1, rate bound, PricePage, anchorage, grid action) on station parameters q; a dock on q and its station.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Record.lean (Shell, Moor, Dock, Dock.station)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:RestrictionToSynchronizedIntervals 4.12"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.11.b",
+     "kind": "theorem",
+     "name": "Dock.ofStation",
+     "statement": "Every station with parameters q is the station of a dock on q.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Record.lean (Dock.ofStation)"
+     },
+     "prerequisites": [
+      "target:3.11.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.11.c",
+     "kind": "theorem",
+     "name": "archive_pocket",
+     "statement": "Archives (a filing with a dock on its parameters); main(a) carries pages, price page, compactness; SlackS_600000000 is a pocket scale; for g < G the views of the cold category of main(a) at g have box stock.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Archive/Record.lean (Archive, main, the pocket and box instances)"
+     },
+     "prerequisites": [
+      "target:3.11.a",
+      "target:3.10.b",
+      "roadmap:RestrictionToSynchronizedIntervals 4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not a pocket",
+       "kind": "non-example",
+       "statement": "of(L0) is below the horizon but not a pocket scale"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Joint ranks of restriction rays, the stage of a filing and the statement of the arrangement",
+   "targets": [
+    {
+     "id": "4.12.a",
+     "kind": "definition",
+     "name": "fluency",
+     "statement": "ray(s, p, t, A) = resY(s, t, p, canon) o fly(s, p, canon, canon, A), legal; fluency(z, s, p, t, A) = rank of the product map Pi_i ray(s, p, t_i, A_i) for I small at G.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Down/Fluency.lean (rayCanon, legal_rayCanon, fluency)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty index",
+       "kind": "degenerate",
+       "statement": "for I empty every fluency is 0"
+      }
+     ]
+    },
+    {
+     "id": "4.12.b",
+     "kind": "definition",
+     "name": "SoundScan",
+     "statement": "A rolling family r for rooted plain plates z passes the sound scan: for every span b there are spans c, d with unit = amount(b) + amount(c) + amount(d) and the fluency inequality for all live s, menu primes p, small I, legal t, A with t_i <= s and the Flies conditions.",
+     "hypotheses": [
+      "z rooted plain plates",
+      "r a rolling family"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Down/SoundScan.lean (SoundScan)"
+     },
+     "prerequisites": [
+      "target:4.12.a",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "finish_stage",
+     "statement": "For a filing z with 10^12 <= K0, stage(z) is a soundstage (IRP II 1.1(b)) with the stage limits, and finish(stage z) = params(z).",
+     "hypotheses": [
+      "10^12 <= K0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Down/Stage.lean (stage, finish_stage)"
+     },
+     "prerequisites": [
+      "target:3.10.c",
+      "target:3.9.a",
+      "target:3.8.a",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K0 bound",
+       "kind": "non-example",
+       "statement": "a filing with K0 = 1 has no stage"
+      }
+     ]
+    },
+    {
+     "id": "4.14.a",
+     "kind": "definition",
+     "name": "History",
+     "statement": "A plain trial has a history: rooted plates z, a rolling family r, a span b, a scope s of trial(r, b), kit parts on drop(s), a render, pages of out(kit parts), y = out with these pages, Gauges(z), r passes the sound scan, log|lanes of z| moderate at L_s, lanes testable.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Desk/History.lean (History)"
+     },
+     "prerequisites": [
+      "target:4.12.b",
+      "roadmap:RestrictionToSynchronizedIntervals 5.15",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.18",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13",
+      "roadmap:HyperfiniteLengthCategories §3.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.14.b",
+     "kind": "definition",
+     "name": "Arranges",
+     "statement": "There is a real k >= 10^12 such that for every filing z with K0 = *k and every concert p there is a dock d on params(z) such that station(d) has an album for p and the trial underlying station(d) has a history (order: exists k, forall z, forall p, exists d).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Desk/Result.lean (Arranges)"
+     },
+     "prerequisites": [
+      "target:4.14.a",
+      "target:3.11.a",
+      "target:3.10.b",
+      "roadmap:RestrictionToSynchronizedIntervals 6.18",
+      "roadmap:ExtractionOfGaussianFlags §2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quantifier order",
+       "kind": "characterisation",
+       "statement": "one k for all filings; filings with K0 < 10^12 are never covered"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.11"
+   ],
+   "what": "internal types, transfer and the quotation, internal maps, finiteness and cardinality, hyper arithmetic and index data, testable types, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.7",
+    "§4.12",
+    "§5.14"
+   ],
+   "what": "orders of magnitude, scales, moderate and tiny, small types, light sets, the fixed scale sequences, exponential gaps, internal permutations"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§3.12",
+    "§4.15"
+   ],
+   "what": "rank of a map, hyperfinite products and the product map"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§4.13"
+   ],
+   "what": "packets on a type, lanes and relay"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7"
+   ],
+   "what": "kits and Calibrates, internal station fields and primes, stamps and slots, station parameters"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§1.6",
+    "§2.7",
+    "§3.13",
+    "§3.16",
+    "§4.18"
+   ],
+   "what": "live slots, local families, motors and sheets, canon, printings and plates, PricePage, pages, trials and factories, Gauges"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§0.14",
+    "§2.7",
+    "§2.12",
+    "§2.13"
+   ],
+   "what": "the inertia criterion at an embedding, grid actions, rooted plates and spans, rolling families"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironments",
+   "sections": [
+    "§1.1",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "grids, bases, environments, jobs and their station fields"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "sections": [
+    "4.12",
+    "5.15",
+    "6.18"
+   ],
+   "what": "stations, anchorages and pocket scales; scopes, kit parts and renders; albums"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "stage data, soundstages, params and finish"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§2.9"
+   ],
+   "what": "concerts"
+  },
+  {
+   "roadmap": "RankAndOrderOfVanishing",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "the effective prime count P(1/2), carried by a filing"
+  },
+  {
+   "roadmap": "ExplicitNumberFields",
+   "sections": [
+    "§0.7"
+   ],
+   "what": "Serre's bound for relative discriminants, at the base Q"
+  },
+  {
+   "roadmap": "ArithmeticDynamics",
+   "sections": [
+    "§5.36",
+    "§5.36c"
+   ],
+   "what": "the convention and the coordinate isomorphism of TauCeti.WreathProduct"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "proves the arrangement 4.14(b); uses 3.8(a), 3.10, 3.11, 4.12(b), 4.13 and the Relation to the manuscript items 3-8"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVII",
+   "what": "ray and fluency (4.12(a)); proves the sound scan for its rolling family"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddings",
+   "what": "the root-discriminant bound 3.8(f)"
+  }
+ ],
+ "gaps": []
+}
