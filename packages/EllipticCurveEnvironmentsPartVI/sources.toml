@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticCurveEnvironmentsPartVI"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 3.6 and Theorem 3.7 (p. 25); Definition 3.9 and Lemma 3.11 (p. 32); Definitions 3.15-3.16 (p. 37); Definitions 3.17-3.18 and Lemma 3.19 (p. 38); Definition 3.48 (p. 71); Definitions 4.1 (p. 118) and 4.2 (p. 119)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T11:49:59Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads checked); the printed numbers of Definitions 3.6, 3.9, 3.15-3.18, 3.48, 4.1, 4.2, Theorem 3.7 and Lemmas 3.11, 3.19 agree with the filing. Same key and file as in the EllipticCurveEnvironments manifest. Comparison only (the section Relation to the manuscript), never a route input."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits, by path and declaration name: EC/Clear, Reserve, Postage, Guard, Quote, Overhead, KPoly, Froben, Sign, Flame, Read, Escort, Halo, HaloDisk, DiskInterpolation, HaloJob, Exchange and Freeze/Bow, Candle (restated); EC/Reduction, Fiber, Hasse, Kummer, World (cited as support)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Froben.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Froben.lean"
+fetched_at = "2026-12-27T11:50:21Z"
+sha256 = "62f63edd9962947b1bdf55bd3da5c9d7c7638dd8ee7b7ec3fe53e3e3dcb40157"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/EC/Froben.lean; the other 18 restated files (EC/Clear, Reserve, Postage, Guard, Quote, Overhead, KPoly, Sign, Flame, Read, Escort, Halo, HaloDisk, DiskInterpolation, HaloJob, Exchange; Freeze/Bow, Candle) and EC/Reduction, Fiber, Hasse, Kummer, Residue, Head, Biquad, World, Place/Complete and Mist/Absolute were read at the same commit through the same service; none contains sorry or an axiom, and every filed line locator points at the declaration it names. Consulted as text, nothing built; cited by path and declaration name, never by line. Same key as in the EllipticCurveEnvironments manifest."
+cited_for = ["1.1", "2.2", "3.3"]
