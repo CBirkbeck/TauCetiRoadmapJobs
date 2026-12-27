@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EValues~2",
+  "head": "da7b5c807ed29a55893b2c080bbcd325fd2bd5f4",
+  "pr": 9237,
+  "folder": "EValues",
+  "date": "2026-12-27",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 9,
+  "format_notes": 3,
+  "notes": "Full review. All 13 sampled sections (1.1-5.2) checked by computation; Larsson-Ramdas-Ruf (arXiv v4) and Vovk-Wang read at their locators; Statlib, Delbaen-Schachermayer and Komlos not readable or not read. Suggested.lean elaborates with 22 sorry warnings only; #check on 14 declarations; one-tactic probes (one closes). Dependency check 0 problems, section check 0 findings, no supplier gap, no fingerprint change. Two automatic checks set aside as false positives (sorry in proof fields of two definitions; a supplier's record file already on main). Scope: in scope by the maintainers' decision on this pull request.",
+  "text": "ab9a998b49f81487",
+  "supplier_gaps": "add"
+ }
+}
