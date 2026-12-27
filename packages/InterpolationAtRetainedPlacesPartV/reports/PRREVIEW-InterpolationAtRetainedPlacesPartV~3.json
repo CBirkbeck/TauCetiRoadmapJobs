@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InterpolationAtRetainedPlacesPartV~3",
+  "head": "71a381e03ec13cacf2ac34a782ee585766fcff77",
+  "pr": 9376,
+  "folder": "InterpolationAtRetainedPlacesPartV",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review at an unchanged head. Earlier R01 is deferred on the board (D01, stands); earlier C01 repaired. Sample of 15 sections (1.1, 1.2, 1.3, 1.5, 2.7, 2.8, 2.9, 2.10, 3.13, 3.16, 4.19, 4.20, 4.22, 5.23, 5.25) and the four headlines checked against 32 files of the formal library at commit 25d68c0 and the 9 manuscript locators; Checks recomputed; 4.20(f), 4.21(d) and 4.21(e) proved in a Lean probe at the pin; 246 citation rows resolved (307 ids to headings, 11 SimultaneousArithmeticRealization ids to no text, D01). Automatic checks: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no message. Filed text: 27 sections, no departure. One small correction (the description's summary drops the condition s.K0 = *K0 of Delivered).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "The hypotheses Audience, Hospitality and Uniform(K0) of the performance, and the theater of every scenery, are defined only in SimultaneousArithmeticRealization, which has no text this roadmap can cit",
+    "where": "SimultaneousArithmeticRealization needs an accepted design, a merge-order line and a pull request",
+    "raised": "PRREVIEW-InterpolationAtRetainedPlacesPartV~2"
+   }
+  ],
+  "text": "f076a14d73b5f484",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "71a381e03ec13cacf2ac34a782ee585766fcff77",
+   "head": "71a381e03ec13cacf2ac34a782ee585766fcff77",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
