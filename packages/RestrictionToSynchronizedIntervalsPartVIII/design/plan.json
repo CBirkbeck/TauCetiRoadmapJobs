@@ -117,7 +117,7 @@
       {
        "name": "knot identity at every pin",
        "kind": "non-example",
-       "statement": "(id, 0) is no knot from p to p: out(u) = 0 fails for u ≠ 0."
+       "statement": "On the trivial zoom with the plain cable on the line k, X = x with num = ⊤ and den = ⊥: every spelling of id acts as id and every spelling of 0 as 0, so (id, 0) is no knot (at u = 1 the sides are 1 and 0). On the zero object id = 0 and (id, 0) is a knot."
       },
       {
        "name": "run of the identity",
@@ -229,9 +229,9 @@
        "statement": "On k², a = b = diag(1, 2): f = diag(1, 0), −f, f + id link a to b; f does not link a to diag(2, 1) (at (1, 0): (1, 0) vs (2, 0))."
       },
       {
-       "name": "bijectivity for inverses",
+       "name": "no one-sided inverse in (d)",
        "kind": "non-example",
-       "statement": "The zero map links every a to every b and has no inverse."
+       "statement": "Over ℚ, f(u) = (u, 0) links a = 0 to b = diag(0, 1) and h(u, w) = u + w has h∘f = id, but h(b(0, 1)) = 1 ≠ 0 = a(h(0, 1)). On the zero object 0 = id is its own inverse."
       },
       {
        "name": "one target endomorphism",
@@ -375,7 +375,7 @@
      "id": "2.6",
      "kind": "theorem",
      "name": "Roost.runs_tube",
-     "statement": "For a roost, with sockets = ρ₁^Ports: (a) Runs(ρ₁, ρ_P) carries the jingles, Runs(sockets, ρ_P) the parcel, Runs(ρ_P, sockets) its inverse, Runs(ρ_P, ρ(μ_s)) the branch choice (plus s), Runs(ρ₁, ρ_P) pick and select, and Runs(ρ₁, ρ₁, guard(i), shadow(i)) for every guard index i. (b) For a client c of M, columnRel = ρ(c.x)^Quota × ρ(c.y), center = ρ(μ_(c.s)), extra = ρ(cuff c), loadRel = columnRel × extra from H.Src(c) to M.Src(c): Runs(center × extra, ρ_P) for the link maps link(μ_s, cuff c, ports); for f filled at c, Runs(columnRel, center) for emitCols and Runs(loadRel, sockets, tube_upper(c, f), tube_lit(c, f)).",
+     "statement": "For a roost, with sockets = ρ₁^Ports: (a) Runs(ρ₁, ρ_P) carries the jingles, Runs(sockets, ρ_P) the parcel, Runs(ρ_P, sockets) its inverse, Runs(ρ_P, ρ(μ_s)) the branch choice (plus s), Runs(ρ₁, ρ_P) pick and select, and Runs(ρ₁, ρ₁, guard(i), shadow(i)) for every guard index i. (b) For a client c of M, columnRel = ρ(c.x)^Quota × ρ(c.y) from H.V(c.x)^Quota × H.V(c.y) to M.V(c.x)^Quota × M.V(c.y), center = ρ(μ_(c.s)) from H.V(μ_(c.s)) to M.V(μ_(c.s)), extra = ρ(cuff c) from H.V(cuff c) to M.V(cuff c), and loadRel = columnRel × extra from H.Src(c) to M.Src(c): Runs(center × extra, ρ_P) for the link maps link(μ_s, cuff c, ports); for f filled at c, Runs(columnRel, center) for emitCols and Runs(loadRel, sockets, tube_upper(c, f), tube_lit(c, f)).",
      "hypotheses": [
       "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
       "f a ribbon of M fitting k (fixed; every statement holds for each such f)",
@@ -772,22 +772,26 @@
      "id": "3.13",
      "kind": "theorem",
      "name": "Roost.dressed",
-     "statement": "A dress of f : X → Y is a canvas of X, a canvas of Y and a coating of graph f; dresses are built from canvases and spellings, for identities, meets of coatings, composites, products, copairs, negatives, inverses of bijections, blocks and copairings. For a roost the canvases of H.V(x), the souvenirs' paints and the steps of 2.6 give dresses of ev, br, vx, paddle maps, guard(i) and tube_upper(c, f). Statement: Dressed holds; hence req is valid for pool.",
+     "statement": "A dress of f : X → Y is a canvas of X, a canvas of Y and a coating of graph f; dresses are built from canvases and spellings, for identities, meets of coatings, composites, products, copairs, negatives, inverses of bijections, blocks and copairings. For a roost the canvases of H.V(x) and the souvenirs' paints give dresses of ev(s, x) for a plus slot s and a width x (live slots are plus slots), of br(s, A) for s live and CheapB A, and of vx(x, y, A) under Pass(x, y, A); spellings give dresses of paddle maps; and the steps of 2.6, which use ev, br and vx only under these conditions, give dresses of guard(i) and tube_upper(c, f). Statement: Dressed holds; hence req is valid for pool.",
      "hypotheses": [
       "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
-      "f a ribbon of M fitting k (fixed; every statement holds for each such f)"
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f)",
+      "for the recipes: s a plus slot and x a width (ev); s live and CheapB A (br); Pass(x, y, A) (vx)"
      ],
      "locator": {
       "source": "OAI26lib",
       "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Dress.lean, Desk/Curtain.lean and Desk/Box.lean: dresses and their constructions; velvet, velvetAlarm; velvetTube, robe, dressed, valid_ask"
      },
      "prerequisites": [
+      "target:2.5",
       "target:2.6",
       "target:3.9",
       "target:3.12",
       "roadmap:VerticalFluxReductionPartII §2.7",
       "roadmap:VerticalFluxReduction §2.3",
-      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11"
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3"
      ],
      "api": [
       {
@@ -857,7 +861,7 @@
       {
        "name": "identity and zero jams",
        "kind": "degenerate",
-       "statement": "op = id and op = 0 are jams (graphs of height 0)."
+       "statement": "Under the section page (height v(x) = 0), op = id and op = 0 are jams (graphs of height 0); plainness alone does not give height v(x) = 0."
       },
       {
        "name": "kernel bound scales",
@@ -870,9 +874,9 @@
      "id": "3.15",
      "kind": "theorem",
      "name": "Roost.setup",
-     "statement": "(a) For plain plates with the section page, id + id on V(x) is injective. (b) opener = session(high, 1); Ready(1/Ej_20, a) makes val dim ker of its gate map at a tiny at EjS_8. (c) If Premiere(b), a is a request on high with V = H.V(1), and first(j) is good for a for every jam j of plates_b(high, solo), then a has a setup (environment and stock of showing(high), L′ = Ej_20, the veto, the action opener). (d) For a roost and a jam j of H: every guard(i) links first(j) to itself; tube_upper(c, f) links base(c) = ((op c.x)^Quota × op c.y) × op(cuff c) to first(j)^Ports, base(c) clean; first(j) is good for req; Premiere(b) gives a setup of req.",
+     "statement": "(a) For plates with the section page, plain or not, id + id on V(x) is injective. (b) opener = session(high, 1); Ready(1/Ej_20, a) makes val dim ker of its gate map at a tiny at EjS_8. (c) If Premiere(b), a is a request on high with V = H.V(1), and first(j) is good for a for every jam j of plates_b(high, solo), then a has a setup (environment and stock of showing(high), L′ = Ej_20, the veto, the action opener). (d) For a roost and a jam j of H: every guard(i) links first(j) to itself; tube_upper(c, f) links base(c) = ((op c.x)^Quota × op c.y) × op(cuff c) to first(j)^Ports, base(c) clean; first(j) is good for req; Premiere(b) gives a setup of req.",
      "hypotheses": [
-      "plain plates with the section page (a); a showpiece with Signed (b); Premiere(b) (c), (d)",
+      "plates (plain or not) with the section page (a); a showpiece with Signed (b); Premiere(b) (c), (d)",
       "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv) for (d)",
       "f a ribbon of M fitting k (fixed; every statement holds for each such f) for (d)"
      ],
@@ -903,7 +907,7 @@
       {
        "name": "doubling not automatic",
        "kind": "non-example",
-       "statement": "In characteristic 2, id + id = 0; injectivity comes from vx(x, x, natMat 2) with logSize(2) tiny at sharp."
+       "statement": "In characteristic 2, id + id = 0; injectivity comes from vx(x, x, natMat 2) with logSize(2) tiny at sharp, and needs no plainness: on ℚ²/ℚe₁, id + id has kernel 0."
       },
       {
        "name": "activation exponents",
