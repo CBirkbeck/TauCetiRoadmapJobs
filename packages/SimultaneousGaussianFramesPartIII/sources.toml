@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousGaussianFramesPartIII"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; the same file (same sha256) and key as OAI26RHE in the packages of AbelianCategoriesWithLength and its Parts II-IV. Printed page numbers equal the page positions (running heads read on pp. 746, 747, 756 and 757). Compared only: every statement of this roadmap is restated in its own words and rests on its own route."
+locator_scheme = "theorem"
+locator = "Section 7.3 'Correlations of Gaussian frames' (p. 745); Definitions 7.35 and 7.36 with (7.28) (p. 746); Theorem 7.37 'Simultaneous Gaussian frames' with (7.29) (p. 747); in its proof the paragraphs 'The common covariance and its positivity' (p. 756), 'Arbitrary parameters' (p. 757) and 'Deterministic frames' (pp. 757-758)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T12:11:26Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by BSD/RADCOM/C05/Frames/Theorem.lean; the other files named in the locator were read at the same commit, as text; nothing was built. No sorry and no axiom in any of them. Cited by file and declaration name."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C05: Frames/{Rigidity, Study, Slot, Covariance, Mesh, Finish, SelectScore, Select, Theorem}.lean and Gauss/Bipartite.lean (restated); located, not restated: Frames/{Defs, Room, Plan, Stats, Axes, Resize, Calibration, Trace, Evaluation, Score, Gain, Diagonal}.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C05/Frames/Theorem.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C05/Frames/Theorem.lean"
+fetched_at = "2026-12-27T12:11:36Z"
+sha256 = "57b4abbc61247e4b2261f6f8c72cbb806304d7c3328eba09a1742a8fa9120fb8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4"]
