@@ -16,7 +16,7 @@
      "id": "2.1",
      "kind": "definition",
      "name": "EllipticCurveTorsorPointsPartIII.sectionSpace",
-     "statement": "For m ≥ 1, d ∈ ℕ: raise f(x) = f([x])·lead(mx)^d, lower F(P) = F(P̃)/lead(mP̃)^d. (a) Sects(m, d) = {f : T² → ℂ : raise f ∈ S(m²d, 0)}; raise : Sects(m, d) ≃ S(m²d, 0) with inverse lower; finite-dimensional, dim = m²d when m²d > 0. (b) 1 ∈ Sects(m, 0); Sects(m, d)·Sects(m, d′) ⊆ Sects(m, d + d′); f^k ∈ Sects(m, kd); f(n·) ∈ Sects(mn, d). (c) fee_w f(P) = |f(P)|_w·green_w(mP)^d: fee_w f([x]) = |raise f(x)|_w/W_w(m²d, 0, x); fee ≥ 0, = 0 iff f(P) = 0; multiplicative (degrees adding), powers, |c|_w scaling, pull-back fee of f(n·) at level mn is fee f(nP); sum bound loss_w(#s)·r; ultrametric at finite worlds. (d) (argued here) f ∈ Sects(1, d) iff f(P) = p(x(P)) + q(x(P))y(P) off 0 with 2deg p ≤ d, q = 0 or 2deg q + 3 ≤ d, and f(0) = (−1)^(b(d))·(coefficient of weight d); f ↦ p + qy is a linear bijection onto the Riemann–Roch space L(d·O) of y² = x³ + ax + b over ℂ.",
+     "statement": "For m ≥ 1, d ∈ ℕ: raise f(x) = f([x])·lead(mx)^d, lower F(P) = F(P̃)/lead(mP̃)^d. (a) Sects(m, d) = {f : T² → ℂ : raise f ∈ S(m²d, 0)}; raise : Sects(m, d) ≃ S(m²d, 0) with inverse lower; finite-dimensional, dim = m²d when m²d > 0. (b) 1 ∈ Sects(m, 0); Sects(m, d)·Sects(m, d′) ⊆ Sects(m, d + d′); f^k ∈ Sects(m, kd); f(n·) ∈ Sects(mn, d) for n ≥ 1. (c) fee_w f(P) = |f(P)|_w·green_w(mP)^d: fee_w f([x]) = |raise f(x)|_w/W_w(m²d, 0, x); fee ≥ 0, = 0 iff f(P) = 0; multiplicative (degrees adding), powers, |c|_w scaling, pull-back (n ≥ 1) fee of f(n·) at level mn is fee f(nP); sum bound loss_w(#s)·r; ultrametric at finite worlds. (d) (argued here) f ∈ Sects(1, d) iff f(P) = p(x(P)) + q(x(P))y(P) off 0 with 2deg p ≤ d, q = 0 or 2deg q + 3 ≤ d, and f(0) = (−1)^(b(d))·(coefficient of weight d); f ↦ p + qy is a linear bijection onto the Riemann–Roch space L(d·O) of y² = x³ + ax + b over ℂ.",
      "hypotheses": [
       "E a metrized theta model",
       "m ≥ 1, d ∈ ℕ",
@@ -273,7 +273,7 @@
       {
        "name": "good_prime",
        "kind": "computation",
-       "statement": "pad over a good odd prime, k = 2, ρ(P) < 1: both sides ρ(P), D = 0"
+       "statement": "pad over a good odd prime, k = 2, P ≠ 0, ρ(P) < 1: both sides ρ(P), D = 0"
       },
       {
        "name": "two_zero_section",
@@ -302,6 +302,7 @@
       "roadmap:EllipticCurveEnvironments §2.5",
       "roadmap:EllipticCurveEnvironments §2.6",
       "roadmap:EllipticCurveEnvironments §3.10",
+      "roadmap:EllipticCurveEnvironments §4.11",
       "roadmap:EllipticCurveEnvironmentsPartII §1.6",
       "roadmap:EllipticCurveEnvironmentsPartII §3.11",
       "roadmap:EllipticCurveEnvironmentsPartII §4.14",
@@ -725,7 +726,7 @@
    "detail": "Comparison for 2.4(a)–(b), not a route input. (T) For an abelian variety A over a number field L, a Cartier divisor D, a ∈ A(L) and a place v: P ↦ λ(P + a) is a Néron function of τ_a*D whenever λ is one of D. On an elliptic curve E/L with the Néron functions λ_v of (0) from a canonical adelic metric and a nonzero section s of O(N·(0)) with zero divisor Σ(R_i): (i) −log‖s‖_v = Σλ_v(· − R_i) − c_v with Σ n_v c_v = Σ ĥ(R_i); (ii) λ_v(kP) = Σ_(t∈E[k]) λ_v(P − t) − d_v with Σ n_v d_v = 0. Route: theorem of the cube and the uniqueness of canonical metrics (§0.23), laws of §0.24, product formula, Tau Ceti TauCeti.Isogeny.divisorPullback_mulByIntIsogeny_ofPoint.",
    "needs": "The translate of a Néron function is a Néron function of the translated divisor, and on an elliptic curve the translate form of the canonical metric of a section of O(N·(0)) and the distribution relation of Néron functions hold with constants of the stated global sums.",
    "supplier": "HeightsRationalPointsAndObstructions",
-   "section": "Layer 0: height classes, the Weil machine and canonical heights (a new section at the end of the layer, after §0.24)"
+   "section": "Layer 0: height classes, the Weil machine and canonical heights (a new section at the end of the layer, after §0.35)"
   },
   {
    "slug": "hrpo-height-of-divisor-of-section",
@@ -733,10 +734,10 @@
    "neededBy": [
     "2.4"
    ],
-   "detail": "Comparison for 2.4(c), not a route input. X integral projective of dimension d ≥ 1 over a number field L, M ample with a semipositive adelic metric, s ≠ 0: I(M^d; div s) ≤ I(M^(d+1); X) + deg_M(X)·Σ_v n_v log sup‖s‖_v; on an abelian variety with M symmetric ample canonically metrised I(M^(d+1); X) = 0, and on an elliptic curve with M = O(N·(0)): Σ ĥ(R_i) ≤ Σ_v n_v b_v. Route: Chambert-Loir–Thuillier Théorème 1.4 (divisor formula), positivity of the local measures of mass deg_M(X), normalisation and projection formula, limits of models (§5.17b).",
+   "detail": "Comparison for 2.4(c), not a route input. X integral projective of dimension d ≥ 1 over a number field L, M ample with a semipositive adelic metric, s ≠ 0: I(M^d; div s) ≤ I(M^(d+1); X) + deg_M(X)·Σ_v n_v log sup‖s‖_v; on an abelian variety with M symmetric ample canonically metrised I(M^(d+1); X) = 0, and on an elliptic curve with M = O(N·(0)): Σ ĥ(R_i) ≤ Σ_v n_v b_v. Route: normalisation and projection formula; a common power for rational model metrics; on a normal model with M relatively nef, the recursion of §5.17a along s, with Σ_C a_C·deg_M(C) ≥ e·deg_M(X) and sup‖s‖ ≥ |ϖ|^e at each prime (e = min_C a_C/m_C) and the positivity of c₁(M_σ)^d, of mass deg_M(X), at the archimedean places; limits of models (§5.17b). Compared with the divisor formula of Chambert-Loir–Thuillier (Théorème 1.4).",
    "needs": "The arithmetic intersection of the divisor of a nonzero section of an ample semipositively metrised line bundle is at most that of the variety plus its degree times the weighted sum of the logarithms of the sup norms of the section.",
    "supplier": "HeightsRationalPointsAndObstructions",
-   "section": "Layer 5: Cosets, finite rank and small points (a new section at the end of the layer, after §5.17g)"
+   "section": "Layer 5: Cosets, finite rank and small points (a new section at the end of the layer, after §5.20)"
   }
  ]
 }

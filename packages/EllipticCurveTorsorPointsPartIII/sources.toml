@@ -53,5 +53,5 @@ sha256 = "16259f1cd06f5e1de5ccbbb5417d724d3018c2f5614a2d06bd07aa2e17d05ec5"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v2; the key and file the HeightsRationalPointsAndObstructions manifest on the board uses for this paper. Théorème 1.4 is the divisor formula for an admissible metrized bundle and a section; M2 cites it as [8, Theorem 1.4] for the bound after its Definition 2.10. For the section this roadmap adds at the end of HeightsRationalPointsAndObstructions Layer 5 (the height of the divisor of a section), compared in 2.4; not for a route of this roadmap. Printed page = page position (running head of p. 6 checked)."
+version_note = "arXiv v2; the key and file the HeightsRationalPointsAndObstructions manifest on the board uses for this paper. Théorème 1.4 is the divisor formula for an admissible metrized bundle and a section; M2 cites it as [8, Theorem 1.4] for the bound after its Definition 2.10. Compared with the section this roadmap adds at the end of HeightsRationalPointsAndObstructions Layer 5 (the height of the divisor of a section), whose route is the model recursion of that roadmap; cited in the comparison of 2.4, not for a route. Printed page = page position (running head of p. 6 checked)."
 cited_for = ["2.4"]
