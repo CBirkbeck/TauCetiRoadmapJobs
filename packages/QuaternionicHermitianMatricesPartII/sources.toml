@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "QuaternionicHermitianMatricesPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/HMat, by file and declaration name: Defs, Analysis, Basic, Support, Mask, Cross, Det, DetBasic, Complex, Positive, Diag"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/HMat/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/HMat/Defs.lean"
+fetched_at = "2026-12-27T11:05:39Z"
+sha256 = "3ac898c17d55c4aeb7256965a50eba39acd50e80c4bc99e0b7842a4449f5bf8a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by HMat/Defs.lean; Det, DetBasic, Positive, Complex and Diag were read at the same commit through the same service. Consulted as text for definitions and routes; cited by file and declaration name. Same key as in the other OpenAI-collection manifests."
+cited_for = ["1", "2", "3", "4", "5", "6", "7"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definitions 6.60 (p. 581), 8.4 (p. 819), 9.17 (p. 897), Proposition 8.13 (p. 827), Section 9.4 (pp. 895-897)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T11:07:14Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, file paper.pdf of the December 19, 2026 folder; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running head of p. 819 read). Comparison only (filed Section 8(c)), never a route input."
+cited_for = ["8"]
