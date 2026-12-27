@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousVerticalRestrictionPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "the standing hypotheses before Definition 4.11 (p. 122); Theorem 4.14, head and (L) (p. 123), (R) (pp. 123–124), (G) (p. 124); Definition 5.10 (p. 316); Definition 5.11 and Definition 5.13 (p. 317); Proposition 5.14 (p. 318)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T15:04:19Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 122, 123, 124, 316, 317, 318). Cited by printed number and page, never by a line of a text extraction. Same key and file as in the SimultaneousVerticalRestriction, MinimalCostLifts and SpecializationToCommonQuotients manifests. Comparisons only, never a route input."
+cited_for = ["1.3", "1.4", "1.5", "1.7", "2.12", "3.17"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: VF/Setups, VF/Output, VF/Config, VF/Dawn, VF/Cost, VF/Pool, VF/Producer, VF/Entry (Layer 1, filed §§1–8); VF/Region, VF/Ranges, VF/Expense, VF/Ratio, VF/Length, VF/Rebate, VF/Sideways (Layer 2, filed §§9–15); Tunnel/Deck, Tunnel/Tariff, Tunnel/Stand and VF/RichRegion (Layer 3, filed §§16–18); each section names its file and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/VF/Producer.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/VF/Producer.lean"
+fetched_at = "2026-12-27T15:04:20Z"
+sha256 = "5b767b09df5a115dfe7448d71c3d9710e7d4dc40df71d4d638404f9ffa71edaf"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/VF/Producer.lean; the other twenty restated or located files (VF/*, Tunnel/*, VF/RichPool, Lens/Stencil, Trop/Defs) were read at the same commit through the sources service, and every declaration the filing locates in them lands on its declaration there. Read as text, nothing built; cited by file path and declaration name."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "2.9", "2.10", "2.11", "2.12", "2.13", "2.14", "2.15", "3.16", "3.17", "3.18"]
