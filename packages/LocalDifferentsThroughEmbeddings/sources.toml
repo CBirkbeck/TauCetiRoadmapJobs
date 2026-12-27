@@ -35,3 +35,21 @@ status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed. Keyed by RankCircuits/Place/API.lean (adelicCost, the class PlaceAPI and the lemmas of §8). The 22 further files of the locator were read at the same commit through the same service; the declarations the filing names are where it says (its file line ranges are lines of the files). Consulted as text for definitions and routes, nothing built. The roadmap cites the library by file path and declaration name, never by line. Same key as in the family's other manifests on the board."
 cited_for = ["Conventions", "1.1", "1.2", "2.3", "2.4", "3.5", "3.6", "3.7", "3.8", "3.9", "4.10", "4.11", "4.12"]
+
+[[source]]
+id = "MilneANT"
+authors = "J. S. Milne"
+title = "Algebraic Number Theory"
+year = 2020
+venue = "Course notes, version 3.08 (July 19, 2020), on the author's page"
+version_note = "Version 3.08 of July 19, 2020; theorem numbers and printed page numbers refer to this version (printed numbers read from the running heads; they are the page positions minus 2). Cited for classical facts that the roadmap's routes take from Mathlib, Tau Ceti or supplier sections: the norm as a product of conjugates, Dedekind's criterion, the product formula over ℚ and over a number field, the unique extension of an absolute value to a finite extension of a complete field, the decomposition L ⊗ K_v ≅ Π L_w with the normalisation of Lemma 8.6, and Frobenius elements at unramified primes."
+locator_scheme = "theorem"
+locator = "Proposition 2.19 (p. 31); Theorem 3.35 (p. 60); Theorem 7.13 (p. 111); Theorem 7.38 (p. 123); Proposition 8.2 (p. 136); Lemma 8.6 (p. 137); Proposition 8.7 and Theorem 8.8 (p. 138); the Frobenius element (p. 141)"
+url = "https://www.jmilne.org/math/CourseNotes/ANT.pdf"
+fetched_from = "https://www.jmilne.org/math/CourseNotes/ANT.pdf"
+fetched_at = "2026-12-27T04:38:43Z"
+sha256 = "24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["2.3", "3.5", "3.6", "3.8"]
