@@ -8,7 +8,7 @@ title = "Finiteness of Tate–Shafarevich groups of abelian varieties over numbe
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "Definition 2.3 (p. 18); §2.2, Definition 2.7 and the paragraphs after it (pp. 20–21); display (2.2) and the paragraph on scaling by Minkowski's theorem after Definition 2.8 (p. 21); Definition 2.17 (p. 37), named in the Conventions as another notion of contact"
+locator = "Definition 2.3 (p. 18); §2.2, Definition 2.7 and the paragraphs after it (pp. 20–21); display (2.2) and the paragraphs on rounding and on scaling by Minkowski's theorem after Definition 2.8 (p. 21); Definition 2.17 (p. 37), named in the Conventions as another notion of contact"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_at = "2026-12-22T20:03:33Z"
@@ -16,7 +16,7 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked on the running head of p. 21). The printed numbers and titles of Definitions 2.3 and 2.7 agree with the filing. The filing cites lines of build/main.tex; the roadmap cites printed numbers and pages only. Same key and file as in the manifests of GlobalAndLocalRegisters, HyperfiniteLengthCategories and RestrictionSpacesOfStations on the board. A comparison only (the closing subsection), never a route input."
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked on the running head of p. 21). The printed numbers and titles of Definitions 2.3 and 2.7 agree with the filing. The filing cites lines of build/main.tex; the roadmap cites printed numbers and pages only. Same key and file as in the manifests of GlobalAndLocalRegisters, HyperfiniteLengthCategories and RestrictionSpacesOfStations on the board. A comparison only (the closing subsection and the last row of the table of words with other meanings in the Conventions), never a route input."
 cited_for = ["Relation to the manuscript", "Conventions"]
 
 [[source]]
@@ -42,7 +42,7 @@ authors = "J. S. Milne"
 title = "Algebraic Number Theory"
 year = 2020
 venue = "Course notes, version 3.08 (July 19, 2020), on the author's page"
-version_note = "Version 3.08 of July 19, 2020; theorem numbers and printed page numbers refer to this version (printed numbers read from the running heads; they are the page positions minus 2). Cited for classical facts that the roadmap's routes take from Mathlib, Tau Ceti or supplier sections: the norm as a product of conjugates, Dedekind's criterion, the product formula over ℚ and over a number field, the unique extension of an absolute value to a finite extension of a complete field, the decomposition L ⊗ K_v ≅ Π L_w with the normalisation of Lemma 8.6, and Frobenius elements at unramified primes."
+version_note = "Version 3.08 of July 19, 2020; theorem numbers and printed page numbers refer to this version (printed numbers read from the running heads; they are the page positions minus 2). Cited for classical facts that the roadmap's routes take from Mathlib, Tau Ceti or supplier sections: the norm as a product of conjugates, the theorem that the ramified primes are those dividing the discriminant, the product formula over ℚ and over a number field, the unique extension of an absolute value to a finite extension of a complete field, the decomposition L ⊗ K_v ≅ Π L_w with the normalisation of Lemma 8.6, and Frobenius elements at unramified primes."
 locator_scheme = "theorem"
 locator = "Proposition 2.19 (p. 31); Theorem 3.35 (p. 60); Theorem 7.13 (p. 111); Theorem 7.38 (p. 123); Proposition 8.2 (p. 136); Lemma 8.6 (p. 137); Proposition 8.7 and Theorem 8.8 (p. 138); the Frobenius element (p. 141)"
 url = "https://www.jmilne.org/math/CourseNotes/ANT.pdf"

@@ -36,8 +36,9 @@ second statement they correspond to the `K`-embeddings of `L` inducing `w`.
   At `2`, two embeddings induce the one place, with `n_w = 2` and
   `‖1 + i‖_w = 1/2 = (2^(−1/2))²`. With `Ω = ℂ`, `ℚ_v = ℝ` at the real place and `c = 1`, the two embeddings
   `ℚ(i) → ℂ` induce the complex place, `n_w = 2`, and `‖x‖_w = |x|² = |τ(x)|²`.
-- `L = K` and `w = v`: one embedding, the identity, `n_w = 1`, and the third statement is the
-  definition of `c`.
+- `L = K` and `w = v`: one `K`-embedding, `ι` restricted to `K`, and `n_w = 1`, so the count
+  holds at its smallest value; this count is what the case tests, as the extension of the second
+  statement is `ι` itself and the third statement reduces to the definition of `c`.
 - `L = 𝔽_2(s)` with `s² = t` over `K = 𝔽_2(t)`, purely inseparable, at a monic irreducible `P`
   of degree `d`, with `Ω` the completion of an algebraic closure of `K_v` and `c = 1`. There is
   one place `w` above `P`, with `e = 2`, `f = 1` and `n_w = 2` (§0.4), but one `K`-embedding
