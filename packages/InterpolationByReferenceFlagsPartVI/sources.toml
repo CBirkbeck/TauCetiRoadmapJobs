@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "InterpolationByReferenceFlagsPartVI"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 4.14 (p. 123); Section 5.1.2.5, the rounding by a common uniform threshold (p. 310) and 'Choosing one sample for all remote slots' (pp. 313-314); Definition 7.11 (p. 431); Theorem 7.12 (p. 432); Definition 7.16 with the three sweeps (p. 435); Definition 7.23 (p. 445); Section 7.4.6 (pp. 445-446); Section 7.4.7 (pp. 447-448); Section 7.4.8 (pp. 448-450), with the three squares (pp. 448-449) and the paragraph 'The unshifted squares' (p. 449)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T16:08:02Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 310, 315, 431, 435, 445-450). Cited by printed number and page, for comparisons only (the Relations of 1.2, 2.4, 3.7, 4.8, 4.9 and 5.11); the text-line numbers of the filed issue are the filer's and are not used."
+cited_for = ["1.2", "2.4", "3.7", "4.8", "4.9", "5.11"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/SQ/Relay/{Height, Roundtrip, Margin, Gain, Ridge, Open, Family, Bound, Deep, Lip}.lean, SQ/Trio.lean and SQ/VF/{Pile, Account, Close}.lean; each item names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Relay/Height.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Relay/Height.lean"
+fetched_at = "2026-12-27T16:08:10Z"
+sha256 = "0ba33a19d16d700eb31a8e1066a9985abe5d669f4b067e15020ce48858cf6a65"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by SQ/Relay/Height.lean; the other thirteen files of the locator were read at the same commit through the sources service. Read as text, nothing built; none of the fourteen files contains sorry, an axiom or native_decide, and none names the prime estimate P(1/2). Cited by folder, file and declaration name, never by line."
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "3.6", "3.7", "4.8", "4.9", "5.10", "5.11"]
