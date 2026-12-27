@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomMatrices~20",
+  "head": "cc39791d45ac2c7ad8020472171246cd314e4659",
+  "pr": 9510,
+  "folder": "RandomMatrices",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 42 changed lines since 2aad708. The change is the supplier addition §2.7, the replacement bound for a row of martingale differences against Gaussians. Its inequality, route, corollaries and four Checks were recomputed, including the equality case (n = 1, Rademacher, σ = 0, φ = x²) and an n = 2 example with non-constant conditional variances. Its one cross-roadmap citation, MartingaleCentralLimitTheorem §1.1 on main, was resolved and states what is used, and Mathlib gaussianReal_conv_gaussianReal was opened at the pin. A Lean statement of §2.7 elaborates against Mathlib. Duplication was searched in the roadmaps (main and open), Tau Ceti (independent-coordinate Lindeberg only) and Chatterjee 2006, Theorem 1.1 (read). The seeded sample does not fall in the changed passage. The worker's automatic checks all pass; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 19 sorry warnings only. Small corrections: C01 Layer 2 Dependencies and contracts lack MartingaleCentralLimitTheorem; C02 the description does not name §2.7 or the new supplier; C03 and C04 are on untouched text (the §2.5 Tau Ceti record, the Airy names at the pin). Human reviewers: §2.7's only citer uses it on no route.",
+  "text": "0b58d25d52393cb8",
+  "supplier_gaps": "add"
+ }
+}
