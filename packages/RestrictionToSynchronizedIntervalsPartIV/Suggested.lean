@@ -35,9 +35,9 @@ Not statable at the pins:
 * the guard theorem with radix synchronization (README 4.12 and 4.13(c)): for a rig — `k > 0`, the
   dial holds at `k`, a labelling fitting `k`, and a mesh size exceeding every standard power of
   `v(G)` — a subobject `U` of `V(1)` whose zone has height zero and which every guard map of the
-  finite menu keeps is attuned, and the zone of the spread of an attuned `U` is radix-synchronized
-  for the marquee's grid action. Beyond the carriers above, it lacks heights of zones
-  (RestrictionSpacesOfStations), the integer grid, grid actions and radix-synchronized cuts
+  internally finite menu keeps is attuned, and the zone of the spread of an attuned `U` is
+  radix-synchronized for the marquee's grid action. Beyond the carriers above, it lacks heights of
+  zones (RestrictionSpacesOfStations), the integer grid, grid actions and radix-synchronized cuts
   (RestrictionSpacesOfStationsPartIII), powers of objects over internal index types
   (ExtractionOfGaussianFlags), integer tables of a kit (InterpolationAtRetainedPlacesPartIII),
   `logUnit` and `base` (InterpolationAtRetainedPlacesPartII), and the paddles, notches, rows and the
