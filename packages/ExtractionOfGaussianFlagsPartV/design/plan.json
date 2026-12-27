@@ -1,0 +1,1064 @@
+{
+ "roadmap": "ExtractionOfGaussianFlagsPartV",
+ "title": "Extraction of Gaussian flags, part V: tables of permutations as short gate words, ranks of random 0/1 maps on semistable families, the calculus of rays, and one-step Gaussian expansions",
+ "parent": "ExtractionOfGaussianFlags",
+ "summary": "Part V of the six-part ExtractionOfGaussianFlags family, serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through the extraction theorem for Gaussian flags (stated in ExtractionOfGaussianFlags, proved in ExtractionOfGaussianFlagsPartVI). It supplies ExtractionOfGaussianFlagsPartVI with: padded, relabelled and internal tables of permutations (Layer 1, on ControlledPermutationNetworks); the profile lemma, the expected rank and cost of a random 0/1 map on a semistable family, feeding through a map and codecs (Layer 2); the calculus of rays over ensembles, with the wall, calibrated systems, waves, cables, glasses, trays, projectors and keyed families (Layer 3); and the one-step expansions of the Gaussian squared hinge (Layer 4). Headlines: the short menu (1.3), the rank of a random 0/1 map (2.7(b), with the division-ring form 2.7(d)), the wall (3.12(a)) and the Gaussian expansions (4.24). Adds RandomMatrices §2.7 (finite replacement for martingale differences), a comparison only.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Tables of permutations as short gate words",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "exists_additive_factorisation_padded",
+     "statement": "A family p : A → Γ factors in n additive layers with values in ok ⊆ Γ if p(a) = f_1(δ_a)⋯f_n(δ_a) for maps f_i : 𝔽₂^A → Γ with f_i(v + w) = f_i(v)f_i(w) and all values in ok. (a) If |X| ≤ 2^n (n ≥ 0), every family A → Sym(X) factors in 2n additive layers with values in Sym(X). (b) If every p(a) keeps k : X → Y (k∘p(a) = k), it factors in 2n layers with values keeping k; if every p(a) respects k (k(πx) = k(πy) iff k(x) = k(y)), in 4n layers with values respecting k.",
+     "hypotheses": [
+      "A, X finite",
+      "|X| ≤ 2^n, n ≥ 0",
+      "Γ a monoid (Sym(X) in (a), (b))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LK/Factors.lean (Factors, pad, Keeps, Respects); LK/Bisect.lean (factors); LK/Partition.lean (factors_keeps, factors_respects)"
+     },
+     "prerequisites": [
+      "roadmap:ControlledPermutationNetworks §5.1",
+      "roadmap:ControlledPermutationNetworks §5.3",
+      "roadmap:ControlledPermutationNetworks §5.7",
+      "roadmap:ControlledPermutationNetworks §5.8",
+      "mathlib:Equiv.Perm",
+      "mathlib:ZMod"
+     ],
+     "api": [
+      {
+       "name": "padding",
+       "role": "API",
+       "statement": "A factorisation in L layers is one in every L′ ≥ L, by the trivial layer f = 1, which keeps and respects every map."
+      }
+     ],
+     "tests": [
+      {
+       "name": "three_cycle",
+       "kind": "non-example",
+       "statement": "The family with value the 3-cycle (1 2 3) on A = {a} is no factorisation in one layer (an additive layer has f(δ_a)² = 1) and is one in two, (1 2 3) = (1 3)(1 2)."
+      },
+      {
+       "name": "keep_vs_respect",
+       "kind": "non-example",
+       "statement": "For fibres {1,2},{3,4}, (1 3)(2 4) respects k and does not keep it."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "exists_gate_word_hlength",
+     "statement": "(a) [cited: ControlledPermutationNetworks §7.2] If |A| ≤ 2^m and 2^(m(m+1)) divides |S|, there is an (m, m + 1)-decoder for A on S. (b) If |A| ≤ 2^m, 2^(m(m+1)) | |S|, |X| ≤ 2^n and every π_a respects (keeps) k : X → Y, then (id_S × π_a)_a is a word of gate families of length hlength(m, n) = 4n(m + 1)(2m + 1) whose controlled values q(s) all respect (keep) k.",
+     "hypotheses": [
+      "A, S, X finite",
+      "m ≥ 0, n ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LK/Sequence.lean (Mask); LK/Line.lean (recover, mask); LK/Compile.lean (Gate, length, compile, lookup)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ControlledPermutationNetworks §2.3",
+      "roadmap:ControlledPermutationNetworks §6.1",
+      "roadmap:ControlledPermutationNetworks §6.2",
+      "roadmap:ControlledPermutationNetworks §7.2",
+      "roadmap:ControlledPermutationNetworks §7.3"
+     ],
+     "api": [
+      {
+       "name": "hlength",
+       "role": "definition",
+       "statement": "hlength(m, n) = 4n(m + 1)(2m + 1), the word length of tables and scripts."
+      }
+     ],
+     "tests": [
+      {
+       "name": "m_zero",
+       "kind": "degenerate",
+       "statement": "For m = 0, |A| ≤ 1 and the word is the 4n-layer factorisation of the one permutation, each layer a controlled permutation constant in the scratch."
+      },
+      {
+       "name": "padding_lengths",
+       "kind": "computation",
+       "statement": "At n = 3, m = 2: 75 and 150 steps from ControlledPermutationNetworks §7.3 against hlength = 180."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "exists_short_menu",
+     "statement": "For finite I, U, a finite set ℱ of permutations of Bits(I) and m ≥ 0 with |ℱ|·2^|I| ≤ 2^m and m(m + 1) + |I| ≤ |U|, with L = 4|I|(m + 1)(2m + 1), there is a set Γ of at most L + 1 permutations of Bits(U) such that for every g ∈ ℱ, injection e : I → U, r ⊆ U and s ⊆ I with e(i) ∈ r ⟺ i ∈ s, m(m + 1) + |I| ≤ |r| and g descending to s, some permutation σ of U and letters w_1, …, w_L ∈ Γ, each descending to σ(r) and fixing every bit outside σ(r), satisfy (w_1⋯w_L)(σ♯x)(σ(u)) = e_*(g)(x)(u) for all x and all u ∈ r, where σ♯x = x∘σ⁻¹ and e_*(g)(x)(e(i)) = g(x∘e)(i), e_*(g) fixing the bits outside e(I).",
+     "hypotheses": [
+      "I, U finite",
+      "ℱ finite",
+      "|ℱ|·2^|I| ≤ 2^m",
+      "m(m + 1) + |I| ≤ |U|"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LK/Local.lean (peek, patch, write, localize, move, Pres, lock, place, house, read_match, small_menu)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ControlledPermutationNetworks §1.1",
+      "roadmap:ControlledPermutationNetworks §1.3",
+      "roadmap:ControlledPermutationNetworks §1.4",
+      "roadmap:ControlledPermutationNetworks §6.1",
+      "roadmap:ControlledPermutationNetworks §7.4",
+      "mathlib:Equiv.Perm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "relabel_direction",
+       "kind": "computation",
+       "statement": "U = {1,2,3}, σ the 3-cycle, x = e_1: σ♯x has its 1 at σ(1) = 2 and (σ♯x)(σ(u)) = x(u)."
+      },
+      {
+       "name": "descent_needed",
+       "kind": "non-example",
+       "statement": "The CNOT of bit 1 by bit 2 does not descend to {1}; with e(2) ∉ r no letters acting within σ(r) produce x(e(1)) + x(e(2))."
+      },
+      {
+       "name": "empty_I",
+       "kind": "degenerate",
+       "statement": "|I| = 0: L = 0, Γ = {1}, both sides x(u)."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "exists_menu_scripts",
+     "statement": "Patches, implant(e, g) (transfer of the copy), echo(e, g) (ordered product of the implants along the rows of a patch of [n] × I) and Scripts(ℱ, Γ, m) (|Γ|ₕ ≤ hlength(m, |I|ₕ) + 1, and every request (g, e, r, s) with e(i) ∈ r ⟺ i ∈ s, m(m+1) + |I|ₕ ≤ |r|ₕ, g preserving s has σ and an internal word w : [L] → Γ, each w_j pure on himage(σ, r), with (w_0⋯w_(L−1))(sew(σ)x)(σ(u)) = implant(e, g)(x)(u) for u ∈ r). (a) For internally finite I, U and an internal menu ℱ with |ℱ|ₕ·2^(|I|ₕ) ≤ 2^m and m(m + 1) + |I|ₕ ≤ |U|ₕ, some menu Γ on U has Scripts(ℱ, Γ, m). (b) 1.2(b) for internal data. (c) Echo laws: echo is the internal word of the row implants, fixes the bits outside the image of e, and echo(e, g)(x)(e(j, i)) = g(z)(i) for z(i′) = x(e(j, i′)).",
+     "hypotheses": [
+      "I, U internally finite",
+      "ℱ an internal menu on I",
+      "|ℱ|ₕ·2^(|I|ₕ) ≤ 2^m",
+      "m(m + 1) + |I|ₕ ≤ |U|ₕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LK/H.lean (hword, hlookup, hsuffix); LK/Rep.lean (echo, echo_off, echo_at, Patch, implant, Scripts, scripts)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [
+      {
+       "name": "echo_off",
+       "role": "API",
+       "statement": "echo(e, g) fixes every bit outside the image of e."
+      },
+      {
+       "name": "echo_at",
+       "role": "API",
+       "statement": "echo(e, g)(x)(e(j,i)) = g(row j of x)(i)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "echo_not",
+       "kind": "computation",
+       "statement": "For one-element I, n = 2 and g the NOT, echo changes exactly the two bits e(0,·), e(1,·)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Ranks of random 0/1 maps on semistable families",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "profile_lower_bound",
+     "statement": "(a) For a tilt b (G-moderate, b ≥ 1; m = b + b², B = res b, M = res m) and a legal r : ℕˢ × ℕˢ → R_G with Δ, η ∈ R_G, η ≥ 0, r ≥ 0, r(m, j) ≤ r(m, 2m) for all j, 0 ≤ r(i+1, j) − r(i, j) ≤ Δ (i < m) and Δ/2 − η + (r(i+1, j) − r(i, j))/2 ≤ (r(i+1, j+1) − r(i, j+1)) + (r(i+1, j+1) − r(i+1, j)) (i < m, j < 2m): M(Δ − 2η) − 4BΔ ≤ r(m, 2m). (b) The same over a linearly ordered field K: for a natural b ≥ 1, m = b + b², r : ℕ × ℕ → K and Δ, η ∈ K with η ≥ 0, r ≥ 0, r(m, j) ≤ r(m, 2m) for j ≤ 2m, 0 ≤ r(i+1, j) − r(i, j) ≤ Δ for i < m and the step inequality for i < m, j < 2m: (b + b²)(Δ − 2η) − 4bΔ ≤ r(m, 2m) (written here, by the route of (a)).",
+     "hypotheses": [
+      "(a): b ∈ ℕˢ G-moderate, b ≥ 1; r legal; η ≥ 0",
+      "(b): K a linearly ordered field; b ≥ 1 natural; η ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DI/Cone.lean (Tilt, m, B, M, MB, cone)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "mathlib:Finset.sum_range_sub"
+     ],
+     "api": [
+      {
+       "name": "tilt",
+       "role": "definition",
+       "statement": "A tilt has m = b + b², rows [m], columns Col = [2m], B = res b, M = B + B²."
+      }
+     ],
+     "tests": [
+      {
+       "name": "linear_profile",
+       "kind": "computation",
+       "statement": "r(i,j) = iΔ, η = 0: r(m,2m) = mΔ ≥ (b + b²)Δ − 4bΔ (4Δ ≤ 20Δ at b = 4)."
+      },
+      {
+       "name": "step_needed",
+       "kind": "non-example",
+       "statement": "r ≡ 0, Δ > 0 meets the other hypotheses and violates the conclusion for b ≥ 4."
+      },
+      {
+       "name": "small_tilts",
+       "kind": "degenerate",
+       "statement": "For η = 0 and b ≤ 3 the bound (b² − 3b)Δ is ≤ 0."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "dim_corner_le",
+     "statement": "Src = V^[2m], Tgt = V^[m]; fill(i) = Π_k (⊥ if k < i else ⊤); prof(X, i) = D(X, fill(i)); slab(X, i) = single_i⁻¹(X ⊔ fill(i+1)); col(A, j), sum_A = copi(col(A, ·)), A⟨i, j⟩, fan(A, T, n). (a) prof(X, i+1) − prof(X, i) = dim slab(X, i), prof(X, 0) = 0, prof(X, m) = dim X, fan(A, T, 2m) = sum_A(ΠT). (b) Z ≤ X ⊓ Y and single_i(U) ≤ X ⊔ Y give dim(U ⊔ slab(Z, i)) ≤ [prof(X,i+1) − prof(X,i)] + [prof(Y,i+1) − prof(Z,i+1)]. (c) dim(T_j ⊔ slab(fan(A,T,j), i)) ≤ [prof(F,i+1) − prof(F,i)] + [prof(F′,i+1) − prof(fan(A,T,j),i+1)], F = fan(A,T,j+1), F′ = fan(A⟨i,j⟩,T,j+1).",
+     "hypotheses": [
+      "a tilt",
+      "V an object of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DI/Corner.lean (through, line, cross, col, toggle, fold, fan, corner)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fill_direction",
+       "kind": "computation",
+       "statement": "dim V = 1, m = 2, X = second row: prof(X, ·) = 0, 0, 1; the reversed fill gives prof(X,0) = 1, contradicting (a)."
+      },
+      {
+       "name": "flipped_column",
+       "kind": "characterisation",
+       "statement": "col(A,j) − col(A⟨i,j⟩,j) = ±single_i."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "expected_rank_random_zeroOne",
+     "statement": "T : Ω → Sub V legal is semistable at ε if avg dim T ≥ dim V/2 − ε and avg dim(T ⊓ Z) ≤ dim Z/2 + ε for all Z; cost(f, U) = (dim U − dim f(U)) + (dim W − dim f(U)). (a) ε ≥ 0, avg dim T ≤ dim V/2 + ε, avg dim(T ⊔ Z) ≥ dim V/2 − 2ε + dim Z/2. (b) avg_A avg_x dim sum_A(Π_k T(x_k)) ≥ M(dim V − 4ε) − 4B·dim V. (c) avg_A avg_x cost(sum_A, Π_k T(x_k)) ≤ 8B·dim V + 10M·ε. (d) Over a division ring k (written here, by the route of (a)–(c)): V finite-dimensional, Ω finite nonempty, T : Ω → Submodule k V with mean dim T ≥ dim V/2 − ε and mean dim(T ⊓ Z) ≤ dim Z/2 + ε for all Z; b ≥ 1, m = b + b², sum_A(v)_i = Σ_{k : A(k,i)=1} v_k; averaging over all A : [2m] × [m] → {0,1} and x : [2m] → Ω: mean dim sum_A(Π_k T(x_k)) ≥ m(dim V − 4ε) − 4b·dim V and mean cost ≤ 8b·dim V + 10m·ε.",
+     "hypotheses": [
+      "(a)–(c): Ω internally finite, testable, nonempty; the types of 0/1 matrices and of hands testable; T legal and semistable at ε",
+      "(d): k a division ring; V finite-dimensional; Ω finite nonempty; b ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DI/Rank.lean (ravg_fresh, Stable, probe, Stable.rank, cost, Stable.cost_bound)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "mathlib:Submodule.finrank_sup_add_finrank_inf_eq",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker",
+      "mathlib:Module.finrank_pi_fintype",
+      "mathlib:Submodule.pi"
+     ],
+     "api": [
+      {
+       "name": "sup_bound",
+       "role": "API",
+       "statement": "avg dim(T ⊔ Z) ≥ dim V/2 − 2ε + dim Z/2."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant_families",
+       "kind": "degenerate",
+       "statement": "T ≡ ⊤ is semistable only at ε ≥ dim V/2, where (b) is empty."
+      },
+      {
+       "name": "two_axes",
+       "kind": "computation",
+       "statement": "V = k², T uniform on the axes (semistable at 0): mean dim ≤ 2m − m·C(2m,m)/4^m = 37.49 at b = 4 against the bound 8; deficit ≈ √(m/π), of order b."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "leak_le_leak_feed_add_cost",
+     "statement": "feed(U) = down_s(f⁻¹(f(U))) for f : V → W and a sector s of V. (a) dim(U ⊓ ker f), dim W − dim f(U), |dim U − dim W| ≤ cost(f, U). (b) D(feed A, feed B) ≤ D(A, B). (c) A, B ≤ U: D(A, B) ≤ D(f(A), f(B)) + cost(f, U). (d) A, B ≤ U, Y ≤ A ⊓ B, s.lo ≤ Y: D(A, B) ≤ D(feed A, feed B) + cost(f, U) + cost(f, Y ⊔ s.hi).",
+     "hypotheses": [
+      "f : V → W a map of C",
+      "s a sector of V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DI/Send.lean (send, cost_bounds, leak_send, leak_image, leak_send_lower)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_map",
+       "kind": "degenerate",
+       "statement": "cost(id, U) = dim V − dim U."
+      },
+      {
+       "name": "second_cost_needed",
+       "kind": "non-example",
+       "statement": "f = id on dim 2, s = (⊥,⊥), A = U = ⊤, B = Y = ⊥: 2 ≤ 0 + 0 + 2, tight."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "exists_codec",
+     "statement": "Lot = bits × Ω, Draw = Lot × Ω, deal(X₁, X₀), keys y : Col → Lot with count(y), invert(y), plug(y, E, F)(x), damage(A, y, x); a codec for (tilt, S, δ) is a sector out of Src, a legal monotone natural push and n ∈ [M, 2M] with |dim obj(out) − n·avg dim obj S| ≤ δ, avg_x D(push X x, push X′ x) ≤ n·avg D(X, X′), and n·avg D(X, X′) ≤ avg_x D(push X x, push X′ x) + δ for X, X′ between S.lo and S.hi. (a) averaged half-semistability makes deal(X₁, X₀) semistable at ε. (b) If deal(hi∘S, lo∘P), deal(lo∘S, hi∘P) are semistable at ε, some A, y have count(y) ≥ M and avg_x damage ≤ 4(8B dim V + 10Mε). (c) Then a codec for (tilt, S, 4(8B dim V + 10Mε)) exists.",
+     "hypotheses": [
+      "the types of matrices, keys, hands and hands of draws testable",
+      "S, P legal sector families on Ω"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DI/Fix.lean (deal, stable_deal, joinDeal, damage, copies, freeze); DI/Codec.lean (Codec, pad, encode, codec)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14"
+     ],
+     "api": [
+      {
+       "name": "codec_structure",
+       "role": "definition",
+       "statement": "The structure (out, push, n) with the three inequalities."
+      }
+     ],
+     "tests": [
+      {
+       "name": "invert_key",
+       "kind": "computation",
+       "statement": "count(y) + count(invert y) = 2M, so one of them is ≥ M."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Ensembles of flags: nearness, calibration, walls and transport",
+   "targets": [
+    {
+     "id": "3.10",
+     "kind": "definition",
+     "name": "Ensemble",
+     "statement": "Ensembles (Ω internally finite, testable, nonempty; legal objects V(ω); mass = avg dim V(ω) > 0; mean = avg/mass), cuts, rays with 0, +, cut, const, scale, shift, bit, bend by curves (legal monotone ℝˢ → ℝˢ keeping G-moderate elements), flip; statistics dim, leak, d2, pair, over, tr, energy, tail2; near (d2 p-tiny) and mild (energy p-moderate).",
+     "hypotheses": [
+      "Ω testable nonempty",
+      "mass > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Base.lean (Lab, mass, mean, Stat); LB/Ray.lean; LB/Bend.lean (flip); LB/Metric.lean (Near, Mild)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mass_normalisation",
+       "kind": "computation",
+       "statement": "dims 1 and 3, cut ⊤ at ω₁ only: dim = 1/4, not 1/2."
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "near_of_chain",
+     "statement": "Metric laws (a)–(c) for pair, d2, energy, tr, scale; (d) ≈ is an equivalence kept by + and moderate scales, mild rays closed, near mild rays have =ₐ statistics; (e) chord triangle inequality and parallel chains; (f) chain lemma: legal f with f(i) ≈ f(i+1) for i < n, n p-moderate, gives f(0) ≈ f(n), no mildness; (g) tail2 laws.",
+     "hypotheses": [
+      "rays of one ensemble",
+      "n p-moderate in (e), (f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Metric.lean; LB/Chord.lean; LB/Tail.lean; LB/Bay.lean (add_length); LK/Activate.lean (Ray.chain)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13",
+      "mathlib:discrim_le_zero"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "superadditive",
+       "kind": "non-example",
+       "statement": "three lines: pair(X,Z) + pair(Y,Z) = 0 < 1/2 = pair(X + Y, Z)."
+      },
+      {
+       "name": "trace_bound",
+       "kind": "computation",
+       "statement": "(tr X)² = energy X for constants; 1/4 < 1/2 for bit(ℓ₁)."
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "CutWall",
+     "statement": "Wall(E, p) = cuts modulo 'below both ways' (leak p-tiny). (a) bounded modular lattice, wall a lattice homomorphism; wall a ≤ wall b gives dim a ≤ₐ dim b, and then wall a = wall b ⟺ dim a =ₐ dim b; wall a = ⊥ ⟺ dim a =ₐ 0; = ⊤ ⟺ dim a =ₐ 1; rd p-tiny ⟺ equal walls; rd subadditive under ⊓, ⊔. (b) complements: dim a + dim b =ₐ 1; disjoint: Ports(wall c, wall a, wall b) ⟺ dim(c ⊓ a) + dim(c ⊓ b) =ₐ dim c. (c) Ports laws in lattices and bounded modular lattices with complements.",
+     "hypotheses": [
+      "an ensemble E",
+      "p ∈ R_G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Wall.lean; LB/Bits.lean; LB/Parse.lean (Ports laws); LB/Projector.lean (gap = rd)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "roadmap:ExtractionOfGaussianFlagsPartIV §0.21",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §0.21",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "mathlib:IsModularLattice",
+      "mathlib:IsCompl",
+      "mathlib:sup_inf_assoc_of_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_lines",
+       "kind": "non-example",
+       "statement": "distinct lines: equal dims, different walls."
+      },
+      {
+       "name": "ports_needed",
+       "kind": "non-example",
+       "statement": "ℓ₃ against complements ℓ₁, ℓ₂: (x ⊔ b) ⊓ a = ℓ₁ ≠ ⊥ = x ⊓ a."
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "CalibratedSystem",
+     "statement": "Opposed pairs, splitting, calibrated systems, calibrated rays, beams, spans: (a) opposed-pair laws; (b) seeds calibrated, beams symmetric and opposed, closure under ≈, +, moderate scales; identification of calibrated rays by pairings; beams determined by one side; additivity against spanning rays; d2(X, Y) =ₐ energy(X + Y′).",
+     "hypotheses": [
+      "a calibrated system F at p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Bay.lean; LB/Slice.lean (Beam.d2)"
+     },
+     "prerequisites": [
+      "target:3.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_system",
+       "kind": "degenerate",
+       "statement": "no seeds: calibrated = mild; beams are opposed pairs split by every mild ray."
+      },
+      {
+       "name": "opposed_constants",
+       "kind": "computation",
+       "statement": "const_c, const_(−c) with res c p-moderate are opposed and split every mild ray."
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "GentleCurve",
+     "statement": "Gentle (slope d), tame and whole curves; integral rays, boxes, whole rays. (a) bends by gentle curves keep ≈, mildness, opposition, splitting, calibration, beams, spans; pair(bend(X,f),Z) + pair(bend(X,rest),Z) = res(d)pair(X,Z). (b) boxes add; whole rays integral, mild, closed under +, in common boxes. (c) tame curves agree with gentle ones on two whole rays; so tame bends keep these for whole rays; tame whole curves keep integral and whole rays.",
+     "hypotheses": [
+      "p ∈ R_G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Bend.lean; LB/Integer.lean; LB/Horn.lean"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "target:3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_curve",
+       "kind": "degenerate",
+       "statement": "f = id: rest = 0."
+      },
+      {
+       "name": "cube_replacement",
+       "kind": "computation",
+       "statement": "f(x) = x³, r = 1: b = 3, g = f at −1, 0, 1, slope ≤ 6."
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "theorem",
+     "name": "pair_eq_sum_step_bends",
+     "statement": "Reels, edges t_i = −r + i + 1, centred step curves h_j, high(X, i) = wall cut(X, i), OppBits, SplitBits. (a) step decompositions of pair and over in a box; pair of two step bends = dim of meet − half dims + 1/4; flip(h_i) = h_(1−i) on integral rays. (b) opposed integral rays have OppBits; splitting of step bends ⟺ Ports; beams and calibrated whole rays have SplitBits; OppBits + SplitBits give splitting. (c) near integral rays have equal high; over(X,Y) − over(Y,X) = tr X − tr Y; high-comparisons and over for whole rays.",
+     "hypotheses": [
+      "r a reel"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Reel.lean; LB/Bits.lean"
+     },
+     "prerequisites": [
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit_steps",
+       "kind": "computation",
+       "statement": "Σ_i h_(t_i)(x) = x for integers in [−r, r]."
+      },
+      {
+       "name": "step_energy",
+       "kind": "computation",
+       "statement": "energy(bend(X, h_i)) = 1/4."
+      },
+      {
+       "name": "flip_needs_integral",
+       "kind": "non-example",
+       "statement": "const_c with c non-integer in (−i, 1−i): d2 = 1."
+      }
+     ]
+    },
+    {
+     "id": "3.16",
+     "kind": "theorem",
+     "name": "IsWave",
+     "statement": "Scores, folds, Horn(X, Y, Z), waves (beams of whole rays): (a) score laws; (b) fold laws; (c) X + Y ≈ Z gives Horn for whole rays, Horn gives high(X + Y, t) ≤ high(Z, t); (d) wave laws: closure, OppBits, SplitBits, comparison by high, X + Y ≈ Z ⟺ Horn ∧ Horn′, tame whole bends.",
+     "hypotheses": [
+      "F a calibrated system",
+      "I G-small with res|I|ₕ p-moderate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Fold.lean; LB/Horn.lean"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "horn_constants",
+       "kind": "computation",
+       "statement": "Horn(const_1, const_2, const_3) holds, Horn(const_1, const_2, const_2) fails at (1, 2)."
+      }
+     ]
+    },
+    {
+     "id": "3.17",
+     "kind": "theorem",
+     "name": "pullback_laws",
+     "statement": "room(Ω, V) (dim V > 0); pull(X, g)(ω) = X(gω); pull(X, 1) = X, pull(X, gh) = pull(pull(X, g), h); pull keeps the statistics, wholeness, ≈, equality of walls and commutes with cut, bend, +, 0.",
+     "hypotheses": [
+      "dim V > 0",
+      "g an internal permutation of Ω"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Room.lean; LB/Projector.lean (wall_pull)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:3.11",
+      "target:3.12",
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "composition_order",
+       "kind": "computation",
+       "statement": "Ω = {1,2,3}, g = (1 2), h = (2 3): pull(X, gh)(1) = X(2), the other order X(3)."
+      }
+     ]
+    },
+    {
+     "id": "3.18",
+     "kind": "theorem",
+     "name": "RayCable",
+     "statement": "Cables (link relation with budget L carrying Go_p to Go_q), wires, twins. (a) links carry complements and walls; twins carry nearness, OppBits, SplitBits, Horn. (b) images of twins are the seeds and waves of a calibrated system bay(P, F); sums carried; 0 → 0; common boxes; bends by equal tame whole curves keep wires and twins.",
+     "hypotheses": [
+      "E, D ensembles at G, H",
+      "val p, val q moderate at one another"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Cable.lean"
+     },
+     "prerequisites": [
+      "target:3.12",
+      "target:3.15",
+      "target:3.16",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_cable",
+       "kind": "degenerate",
+       "statement": "link = equality of walls, budget 1."
+      }
+     ]
+    },
+    {
+     "id": "3.19",
+     "kind": "theorem",
+     "name": "RayGlass",
+     "statement": "Parses (⊤~⊤, ⊥~⊥, closed under ⊓, ⊔, monotone on walls; keep equality, complements, Go) and glasses (legal monotone show with leak(show a, show b) =ₐ leak(a, b)). (a) a glass gives a parse and a cable of budget 1, dim(show a) =ₐ dim a, pairs of wires =ₐ. (b) the shown ray sh(X) of X in a box r lies in the box r and X → sh(X) is a wire.",
+     "hypotheses": [
+      "a glass from E to D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Parse.lean; LB/Glass.lean"
+     },
+     "prerequisites": [
+      "target:3.12",
+      "target:3.15",
+      "target:3.18",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_glass",
+       "kind": "degenerate",
+       "statement": "show = id: sh(X) = X."
+      }
+     ]
+    },
+    {
+     "id": "3.20",
+     "kind": "theorem",
+     "name": "energy_bend_le_of_twin",
+     "statement": "sun(f) = max(f, 0)², rise, start. (a) trace formula for tame bends in a box; energy(bend(X, f)) =ₐ tr(bend(X, sun f)) + tr(bend(X′, sun(flip f))) for waves. (b) 1 ≤ₐ L; traces and energies of bends carried by wires and twins with factor L. (c) Ports(a, b, b′) ∧ a ⊓ b ≤ c ⟺ a′ ⊔ (a ⊓ b′) ⊔ (a ⊓ b ⊓ c) = ⊤ for complements; Go_p ⟺ mean bad p-tiny; 0 ≤ bad ≤ 5 dim V. (d) ladders give cables of rooms; flag transfers give ladders.",
+     "hypotheses": [
+      "a cable with budget L",
+      "f tame"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Cost.lean; LB/Green.lean; LB/Lift.lean"
+     },
+     "prerequisites": [
+      "target:3.12",
+      "target:3.14",
+      "target:3.15",
+      "target:3.16",
+      "target:3.17",
+      "target:3.18",
+      "target:3.19",
+      "roadmap:ExtractionOfGaussianFlags §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "mathlib:sup_inf_assoc_of_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three_lines_go",
+       "kind": "computation",
+       "statement": "bad(ℓ₁,ℓ₂,ℓ₁,ℓ₃,⊤) = 0 with the join ⊤; bad(...,⊥) = 1 with the join ℓ₂."
+      },
+      {
+       "name": "sun_identity",
+       "kind": "computation",
+       "statement": "max(x,0)² + max(−x,0)² = x²."
+      }
+     ]
+    },
+    {
+     "id": "3.21",
+     "kind": "theorem",
+     "name": "RayTray",
+     "statement": "Trays (sector families with avg dim obj > 0), lab, share, wide; slices of a wave. (a) share·mean_lab = mean_E, leak(up a, up b) = share·leak(a, b), share·dim down a ≤ dim a, see keeps boxes and wholeness, wide trays reflect walls. (b) slices: share = width, wide; the exposed-cut parse and cable of budget share⁻¹; wires and twins of see; energy and d2 bounds; see(R) within [i, j].",
+     "hypotheses": [
+      "E an ensemble",
+      "(R, R′) a wave for slices"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Tray.lean; LB/Slice.lean"
+     },
+     "prerequisites": [
+      "target:3.12",
+      "target:3.13",
+      "target:3.16",
+      "target:3.18",
+      "target:3.19",
+      "target:3.20",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "full_tray",
+       "kind": "degenerate",
+       "statement": "(⊥, ⊤): share 1, lab = E."
+      }
+     ]
+    },
+    {
+     "id": "3.22",
+     "kind": "theorem",
+     "name": "exists_projector_of_packed",
+     "statement": "Projectors (codecs on a tray of a room with δ ≺_p M·mass(lab s)): (a) dimension estimate, throw commutes with pullbacks, throw∘up a glass, walls; (b) Follows(g, X, Y) and its transport through the glass cable and through see; (c) Half(a, b, ε), packed trays; packed trays with B⁻¹ ≺_p share have projectors; slices are packed.",
+     "hypotheses": [
+      "s a tray of room(Ω, V)",
+      "the type of hands testable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LB/Projector.lean; LB/Project.lean"
+     },
+     "prerequisites": [
+      "target:2.9",
+      "target:3.12",
+      "target:3.15",
+      "target:3.16",
+      "target:3.17",
+      "target:3.18",
+      "target:3.19",
+      "target:3.20",
+      "target:3.21"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "B_over_M",
+       "kind": "computation",
+       "statement": "B/M = 1/(1 + B) ≤ 1/B; 1/5 at b = 4."
+      },
+      {
+       "name": "half_complements",
+       "kind": "computation",
+       "statement": "Half(a, b, 0) for complements; Half(⊤, ⊤, ε) needs ε ≥ 1."
+      }
+     ]
+    },
+    {
+     "id": "3.23",
+     "kind": "theorem",
+     "name": "near_pull_echo_of_keyed",
+     "statement": "Keyed families X(S) of rays of room(Tape(U, R), V). (a) a p-moderate word of letters each fixing X up to ≈ fixes X up to ≈. (b) keyed by Γ with Scripts(ℱ, Γ, m) and hlength p-moderate: invariance under implants and echoes.",
+     "hypotheses": [
+      "U, R internally finite",
+      "Tape(U, R) testable",
+      "dim V > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LK/Activate.lean (Keyed, Ray.word, Keyed.block, Keyed.echo_key)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.11",
+      "target:3.17",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_request",
+       "kind": "degenerate",
+       "statement": "s = ∅: echo fixes the columns of r and X(r) is unchanged."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "One-step Gaussian expansions",
+   "targets": [
+    {
+     "id": "4.24",
+     "kind": "theorem",
+     "name": "sqHinge_taylor_heat",
+     "statement": "Z standard Gaussian; φ_s(x) = tail(s, x)² = E max(sZ + x, 0)², owe(s, x) = E max(sZ + x, 0), w(s, x) = P(Z ≥ −x/s). (a) s > 0: |φ_s(x + y) − φ_s(x) − 2y·owe(s, x) − w(s, x)y²| ≤ min(1, 2|y|/s)·y². (b) t² + s² = u²: φ_u(x) = E φ_s(x + tZ). (c) also s > 0: |φ_u(x) − φ_s(x) − w(s, x)t²| ≤ c₃(|t|/s)t², c₃ = 2E|Z|³ = 4√(2/π).",
+     "hypotheses": [
+      "s > 0 in (a), (c)",
+      "t² + s² = u² in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Taylor.lean (curve, taylor, combo, taylorC, heat)"
+     },
+     "prerequisites": [
+      "roadmap:ExtractionOfGaussianFlags §1.2",
+      "roadmap:StandardDistributions §1.10",
+      "mathlib:ProbabilityTheory.gaussianReal",
+      "mathlib:ProbabilityTheory.gaussianPDFReal_def",
+      "mathlib:ProbabilityTheory.gaussianReal_map_const_mul",
+      "mathlib:ProbabilityTheory.gaussianReal_conv_gaussianReal",
+      "mathlib:ProbabilityTheory.integral_id_gaussianReal",
+      "mathlib:ProbabilityTheory.variance_id_gaussianReal",
+      "tauceti:TauCeti.Probability.integral_abs_pow_three_gaussianReal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "x_zero",
+       "kind": "computation",
+       "statement": "At x = 0 the heat step is exact: (u² − s²)/2 − t²/2 = 0."
+      },
+      {
+       "name": "weight_direction",
+       "kind": "non-example",
+       "statement": "s = 1, x = 10, y = 0.1: residual < 1e-12 with P(Z ≥ −10), 0.0100 > 0.002 with P(Z ≤ −10)."
+      },
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "E|Z|³ = 2√(2/π) ≈ 1.59577, c₃ ≈ 3.19154."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ControlledPermutationNetworks",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4",
+    "§2.3",
+    "§5.1",
+    "§5.3",
+    "§5.7",
+    "§5.8",
+    "§6.1",
+    "§6.2",
+    "§7.2",
+    "§7.3",
+    "§7.4"
+   ],
+   "what": "rearrangeable networks, additive and partitioned factorisations, gate families, decoders, tables and the fixed sequence (Layer 1)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "2.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "4.9",
+    "4.10",
+    "4.11"
+   ],
+   "what": "internal types, transfer, testable types, legality (board design; cited in bare form)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "1.1",
+    "1.2",
+    "2.6",
+    "2.7",
+    "3.8",
+    "4.11",
+    "4.12",
+    "4.13",
+    "5.14"
+   ],
+   "what": "orders of magnitude, scales, R_G, small types, extrema, residue sums and averages, telescoping, internal permutations"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "0.21",
+    "2.4",
+    "2.7",
+    "2.8",
+    "3.9",
+    "3.12",
+    "3.14",
+    "4.15",
+    "4.16",
+    "4.17"
+   ],
+   "what": "length categories, dimension, leakage, maps, products and joins; relative ranks in an ordered abelian group"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "1.2",
+    "1.3",
+    "1.4",
+    "2.7",
+    "3.9",
+    "3.10",
+    "3.11"
+   ],
+   "what": "flags, cuts, cone operations, rescoring, tr, over, joint frame, pair"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "2.6",
+    "2.7",
+    "3.10",
+    "4.12",
+    "4.13",
+    "4.14"
+   ],
+   "what": "metric and hinge laws of flags, integral flags, packets, tapes and menus, sectors"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§1.2",
+    "§2.7"
+   ],
+   "what": "Gaussian hinge moments owe, tail; bad, flag transfers, residue integrals at two scales"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIV",
+   "sections": [
+    "§0.21"
+   ],
+   "what": "the quotient of a lattice by an isotone valuation modulo a convex subgroup (the wall)"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§2.1",
+    "§2.2",
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "relative ranks, rank pseudometric and sorting inequality, modularity"
+  },
+  {
+   "roadmap": "StandardDistributions",
+   "sections": [
+    "§1.10"
+   ],
+   "what": "the real Gaussian and its absolute moments"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartVI",
+   "what": "compiled menu (1.4, 3.10, 3.11, 3.17, 3.23), grading and packed tray (3.21, 3.22), rounded rays and first statistics (3.11–3.17, 3.21–3.23), sampling, band, transport and carry (2.5, 2.9, 3.11–3.22), replacement step and Gaussian law (3.11, 3.13, 3.14, 3.17, 4.24), certificate (3.18, 3.19, 3.22)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "martingale-difference-replacement",
+   "title": "Finite replacement for martingale differences of constant conditional variance",
+   "neededBy": [
+    "4.24"
+   ],
+   "detail": "Filed addition, named in the comparison of 4.24 and on no route here. Statement: F_0 ⊆ ⋯ ⊆ F_n σ-algebras, ξ_j a row of a martingale difference array (MartingaleCentralLimitTheorem §1.1), square-integrable with E[ξ_j² | F_(j−1)] = σ_j² a.s. (constants), S = Σξ_j, s² = Σσ_j², Z standard Gaussian; φ twice differentiable with |φ″| ≤ α and φ″ κ-Lipschitz: |Eφ(S) − Eφ(sZ)| ≤ Σ_j E min(αξ_j², κ|ξ_j|³/6) + Σ_j E min(ασ_j²Z², κσ_j³|Z|³/6) ≤ (κ/6)Σ_j(E|ξ_j|³ + σ_j³E|Z|³). Route: independent Gaussians Z_j (RandomMatrices §0.1), h_j(x) = Eφ(x + τ_jZ) with τ_j² = Σ_(i>j)σ_i², telescoping, Taylor with remainder min(αy², κ|y|³/6), linear terms vanish, quadratic terms agree. New section RandomMatrices §2.7 (the only id the addition check accepts at the end of Layer 2).",
+   "needs": "RandomMatrices states the Lindeberg replacement for independent coordinates only, not for martingale differences of constant conditional variance against Gaussians.",
+   "supplier": "RandomMatrices",
+   "section": "Layer 2: concentration, replacement and norm bounds"
+  }
+ ]
+}
