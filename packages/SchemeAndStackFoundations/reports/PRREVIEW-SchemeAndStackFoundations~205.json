@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~205",
+  "head": "3b35981cc49e9a516d342fa46616644141b5469f",
+  "pr": 6898,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 3b35981; this round checked the pull request's title and description against the folder's change (102 insertions, sections 1.33 and 5.14) and the head: placement of both sections, the consumer's citations, the competing 1.33 of #7182 and 5.14 of #8113 at their heads. Earlier C02 repaired, earlier C01 partly repaired (one small correction on the stated merge order). No seeded-sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning (66). Two adversarial rows recomputed.",
+  "text": "a48fd2e6ec748e4f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3b35981cc49e9a516d342fa46616644141b5469f",
+   "head": "3b35981cc49e9a516d342fa46616644141b5469f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8cfc271666e7719a",
+   "to": "87c0cada74fcf48e"
+  }
+ }
+}
