@@ -2,7 +2,7 @@
  "roadmap": "RestrictionToSynchronizedIntervalsPartIV",
  "title": "Restriction to synchronized intervals, part IV: hearing of slot evaluations, branch stability, slot meshes, the guard theorem, radix synchronization and the probe law",
  "parent": "RestrictionToSynchronizedIntervals",
- "summary": "Serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through RestrictionToSynchronizedIntervalsPartVIII. For plain plates with a marquee and a cut U of the unit section: hearing of slot evaluations at every width from cues at the port width; stability of a slot cut under every cheap branch family by descent along forks of bit matrices of a ribbon; graph masks under moves of widths and slots and between peers; transport of stability from a linear slot mesh; the guard menu and the guard theorem; radix synchronization of the spread of an attuned cut; the probe law for quotes; the budgets of the guard theorem; named scales against the horizon.",
+ "summary": "Serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through RestrictionToSynchronizedIntervalsPartVIII. For plain plates with a marquee and a cut U of the unit section: hearing of slot evaluations at every width from cues at the port width; stability of a slot cut under every cheap branch family by descent along forks of bit matrices of a ribbon; graph masks under moves of widths and slots and between peers; transport of stability from a linear slot mesh; the guard menu and the guard theorem; radix synchronization of the zone of the spread of an attuned cut; the probe law for quotes; the budgets of the guard theorem; named scales against the horizon.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -324,7 +324,7 @@
      "id": "2.5",
      "kind": "theorem",
      "name": "Marquee.phrase",
-     "statement": "Under Pages(z) with a marquee and s live: (a) br(s, vert(natMat i)) = scalar(X(s), i) for G-moderate i. (b) For k with samples(k) G-moderate, a ribbon f, a reel a beating at j + 1 and calm below x moderate at d, and br(s, bit_f(j)) keeping R_(mu_s): (br(s, read_f half0), br(s, read_f half1), br(s, bit_f(j))) is a fork on R_(mu_s) of br(s, read_f a) with children i -> br(s, read_f wind(j, a, i)), i < samples(k). (c) al(x, k, j) = x + (k - j)/(k + 1) is moderate at d for x moderate at d and j <= k; al(x, k, j + 1) + logSize(i) + 2/n <= al(x, k, j) for G-moderate i and k.",
+     "statement": "Under Pages(z) with a marquee and s live: (a) br(s, vert(natMat i)) = scalar(X(s), i) for G-moderate i. (b) For k with samples(k) G-moderate, a ribbon f, a reel a beating at j + 1 and calm below x moderate at d, and br(s, bit_f(j)) keeping R_(mu_s): (br(s, read_f half0), br(s, read_f half1), br(s, bit_f(j))) is a fork on R_(mu_s) of br(s, read_f a) with children i -> br(s, read_f wind(j, a, i)), i < samples(k). (c) al(x, k, j) = x + (k - j)/(k + 1), the difference k - j taken in R^s (negative for j > k), is moderate at d for x moderate at d and j <= k; al(x, k, j + 1) + logSize(i) + 2/n <= al(x, k, j) for G-moderate i and k.",
      "hypotheses": [
       "Pages(z), s live, for (a) and (b)",
       "station parameters for (c)"
@@ -346,6 +346,7 @@
       "roadmap:RestrictionSpacesOfStationsPartII §2.7",
       "roadmap:RestrictionSpacesOfStationsPartII §3.9",
       "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
       "roadmap:VerticalFluxReduction §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
       "mathlib:Real.log_le_self"
@@ -354,14 +355,14 @@
       {
        "name": "al",
        "role": "definition",
-       "statement": "al(x, k, j) = x + (k - j)/(k + 1), the allowance."
+       "statement": "al(x, k, j) = x + (k - j)/(k + 1), the allowance, with k - j the difference in R^s."
       }
      ],
      "tests": [
       {
        "name": "allowances at k = 3",
        "kind": "computation",
-       "statement": "x + 3/4, x + 1/2, x + 1/4, x at j = 0..3; steps of 1/4."
+       "statement": "x + 3/4, x + 1/2, x + 1/4, x at j = 0..3; steps of 1/4. At k = j = 0 the R^s difference gives al(x, 0, 1) = x - 1 and the step logSize(i) + 2/n <= 1 holds; the truncated difference of naturals would ask logSize(i) + 2/n <= 0, false at i = 0."
       },
       {
        "name": "scalars at the ends",
@@ -613,7 +614,7 @@
       {
        "name": "residue zero",
        "kind": "degenerate",
-       "statement": "Band (1, 1 + 1/(2N)): no mesh slot lies below s; res mu_s = 0."
+       "statement": "Band (1, 1 + 1/(2N)): no mesh slot with band (tick i, tick j) lies below s, nor the standard fixed slot of shape, whose band has standard length > 1/(2N); res mu_s = 0."
       }
      ]
     },
@@ -667,7 +668,7 @@
       {
        "name": "live only",
        "kind": "characterisation",
-       "statement": "A plus slot that is not live is tuned once heard."
+       "statement": "A plus slot that is not live is tuned once heard, by the definition of tuned; the cold page states its branch laws (3)-(6), (9), (13) for live slots only."
       }
      ]
     }
@@ -761,6 +762,7 @@
       "target:3.10",
       "target:4.11",
       "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
       "roadmap:RestrictionSpacesOfStationsPartII §3.16",
       "roadmap:RestrictionSpacesOfStationsPartII §5.19"
      ],
@@ -880,7 +882,7 @@
       {
        "name": "zero cart",
        "kind": "compatibility",
-       "statement": "costCart(c, 0, bottom) = height of the zone of ker ev(s, c.y), the height of MM(s, x, c.y, 0) of 3.7(b)."
+       "statement": "costCart(c, 0, bottom) = height of the zone of ker ev(s, c.y), the height of MM(s, x, c.y, 0) of 3.7(b). (A comparison only; 4.14 does not use 3.7.)"
       },
       {
        "name": "top cut",
@@ -917,6 +919,7 @@
       "roadmap:RestrictionToSynchronizedIntervalsPartIII §2.11",
       "roadmap:RestrictionToSynchronizedIntervalsPartIII §3.12",
       "roadmap:RestrictionToSynchronizedIntervalsPartIII §4.15",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
       "roadmap:RestrictionSpacesOfStations §1.5",
       "roadmap:RestrictionSpacesOfStations §1.7",
       "roadmap:RestrictionSpacesOfStationsPartII §1.3",

@@ -26,7 +26,7 @@ title = "Finiteness of Tate–Shafarevich groups of abelian varieties over numbe
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "Theorem 17.15 'Matrix invariance, Dense' (p. 467); Definition 17.16 'Passing the tests on the tape' and Theorem 17.17 'Synchronization' (p. 472); Definition 18.1 'Mesh slots and their probability menu' (p. 476); Definition 18.9 'Enclosing mesh slot' (p. 489)"
+locator = "Theorem 17.15 'Matrix invariance, Dense' (p. 467); Definition 17.16 'Passing the tests on the tape' and Theorem 17.17 'Synchronization' (p. 472); Definition 18.1 'Mesh slots and their probability menu' (p. 476); Definition 18.9 'Enclosing mesh slot' (p. 489); proof of Theorem 18.10 'Passage to real parameters' (p. 490)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_at = "2026-12-22T19:11:38Z"
@@ -34,7 +34,7 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 467, 472, 476, 489). M2; comparisons only (What the manuscripts state, items (1)–(5) and (7))."
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 467, 472, 476, 489, 490). M2; comparisons only (What the manuscripts state, items (1)–(5) and (7))."
 cited_for = ["What the manuscripts state"]
 
 [[source]]
