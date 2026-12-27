@@ -4,7 +4,7 @@
 
 The standing data are a theta model of y² = x³ + ax + b with a, b ∈ ℤ, its metrized form at the places of ℂ (automorphisms of ℂ and isomorphisms ℂ ≅ ℂ_p), the disc function ρ_w and the slack s_w; every statement holds for every Hamel projection. The headline theorems:
 
-- *The local parameter.* At a place w over a prime p, |x(P)/y(P)|_w = ρ_w(P) whenever ρ_w(P) < 1, and ρ_w(nP) = |n|_w·ρ_w(P) whenever ρ_w(P)⁴ < |n|_w; so nonzero torsion points have ρ_w(P)⁴ ≥ 1/p. The same holds on y² = x³ + ax + b over any field with a nonarchimedean absolute value for which |a|, |b| ≤ 1.
+- *The local parameter.* At a place w over a prime p, |x(P)/y(P)|_w = ρ_w(P) whenever ρ_w(P) < 1, and ρ_w(nP) = |n|_w·ρ_w(P) whenever ρ_w(P)⁴ < |n|_w; so nonzero torsion points have ρ_w(P)⁴ ≥ 1/p. The same parameter and scaling laws hold on y² = x³ + ax + b over any field with a nonarchimedean absolute value for which |a|, |b| ≤ 1; there nonzero points of finite order have ρ(P)⁴ ≥ |p| for every prime p with |p| < 1, which is 1/p at the places of ℂ over p and 0 in characteristic p.
 - *Sampling.* If f is a theta section of degree d, L ≥ 1, and more than max(d, 0) points X_i, pairwise at disc distance at least 1/L, have |f(X_i)|_w at most R times the weight, then |f(x)|_w ≤ R·(s_w³L)^max(d, 0) times the weight at every x.
 - *Coefficients.* At every place w of ℂ, if Σ_i c_i z^(p_i), with distinct exponents, is bounded by A on the circle |z|_w = |x|_w, then |c_i x^(p_i)|_w ≤ A for every i.
 - *Environments for every elliptic curve over ℚ.* If environments exist at a Hamel projection, then every elliptic curve E over ℚ and every r ∈ ℕ at most the rank of E(ℚ) have an environment e, with r = 0 or e untwisted of rank r, such that for all but finitely many primes p the Euler factor of E at p is (1 − 2√p·cos α_p·p^(−s) + p^(1−2s))^(−1), α_p being the angle of e, and 2√p·cos α_p is an integer.
@@ -94,7 +94,7 @@ Locators: the route of OAI26lib EC/Parameter.lean (param_key, param_bound, param
 **Checks.**
 
 - *The coefficients must be small.* Over ℚ_p with p odd, on y² = x³ + p^(−6) the point with x = 1/p has y² = p^(−6)(1 + p³), a square, so |y| = p³ and |t| = p/p³ = p^(−2), while ρ = p^(−1/2): (a) fails when |b| > 1.
-- *Characteristic p.* If K has characteristic p, then |p| = 0, the first clause of (f) is vacuous and the second reads 0 ≤ ρ(P)⁴; over ℚ_p, |p| = 1/p and (f) is 1.1(f).
+- *Characteristic p.* If K has characteristic p, then |p| = 0, the first clause of (f) is vacuous and the second reads 0 ≤ ρ(P)⁴; over ℚ_p with the p-adic absolute value, |p| = 1/p and (f) is 1.1(f).
 - *Points with y = 0.* At a nonzero P = (x₀, 0), x₀³ + ax₀ + b = 0 forces |x₀| ≤ 1, so ρ(P) = 1, and the junk value t(P) = 0 is not read by (a)–(c).
 - *Order 2 in characteristic 2.* Over K = 𝔽₂((u)) with |u| = 1/2, on y² = x³ the point P = (u⁻², u⁻³) is nonsingular (the x-derivative 3x² = u⁻⁴ is nonzero) and is its own negative, since −y = y; so 2P = 0, yet y(P) = u⁻³ ≠ 0, ρ(P) = 1/2 and |t(P)| = |u| = 1/2, as (a) says. The plausible reading "the points of order 2 are those with y = 0, of radius 1" fails here, while (f) with p = 2 reads 0 ≤ 1/16.
 - *The quotient form needs nonzero y-coordinates.* Over ℚ₅ on y² = x³ + 3x (discriminant −1728), P = (0, 0) and Q = (1, 2) have m = 2, τ = 0 and P + Q = (3, −6); both sides of the key identity are 0, but t(P) + t(Q) − t(P + Q) = 0 + 1/2 + 1/2 = 1 while yvY = 0. All three points have ρ = 1, so (b) does not apply.
@@ -585,8 +585,8 @@ This roadmap does not treat: the proof of the existence statement of EllipticCur
 - §1.1 (2.8, 1.4): the sections X = σ²x and Y = σ³y, with X(0) = 1 and Y(0) = −ε.
 - §1.3 (1.3(c)): regular and elliptic functions on subsets of ℝ² and T², with translation.
 - §1.6 (1.4(b), 2.8): the Weierstrass basis m_(d,i) of S(d, 0), with m_(d,i)(u) = σ(u)^d·x^(a(i))y^(b(i)) off 0, and the injectivity of c ↦ Σ_i c_i m_(d,i).
-- §2.7 (1.1–1.4): the disc function ρ_w at every place, ρ_w ≤ 1, its quasi-ultrametric law with loss_w(2), at places over primes the identities ρ²max(1, |x|) = 1 and ρ³max(1, |y|) = 1 and the ultrametric law, and that x takes every complex value.
-- §2.7a (1.1a): the same identities and the ultrametric law ρ(P + Q) ≤ max(ρ(P), ρ(Q)), ρ(nP) ≤ ρ(P), on Mathlib's points of y² = x³ + ax + b over every field with a nonarchimedean absolute value and |a|, |b| ≤ 1.
+- §2.7 (1.1–1.4): the disc function ρ_w at every place, ρ_w ≤ 1, its quasi-ultrametric law with loss_w(2), at places over primes the identities ρ(P)²max(1, |x(P)|) = 1 and ρ(P)³max(1, |y(P)|) = 1 for P ≠ 0 and the ultrametric law, and that x takes every complex value.
+- §2.7a (1.1a): the same identities, for P ≠ 0, and the ultrametric law ρ(P + Q) ≤ max(ρ(P), ρ(Q)), ρ(nP) ≤ ρ(P), on Mathlib's points of y² = x³ + ax + b over every field with a nonarchimedean absolute value and |a|, |b| ≤ 1.
 - §2.8 (2.7): quadratic functions on abelian groups and their laws.
 - §3.11 (2.8): matched pairs, the transport ratio r(u, u′) and g(σ(u)) = r·σ(u′), g(X(u)) = r²X(u′), g(Y(u)) = r³Y(u′).
 - §4.14 (1.2–1.4, 2.6): on a metrized theta model, N_w quadratic, the slack s_w with loss_w(2) ≤ s_w, δ_w against ρ_w and max(1, |x|_w), |ψ_z(u)|_w = δ_w([u] + [z])·exp(N_w([u] + [z])), the bounds for a, b, x, y and the slope, and the bounds for X, Y and σ against exp(N_w).
