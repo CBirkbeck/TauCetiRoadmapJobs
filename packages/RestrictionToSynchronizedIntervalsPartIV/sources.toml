@@ -8,7 +8,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/EllipticRank: Dense/{Echo, Ribbon, Harp, Bench, Rig, Sleeve, Trim}, Rebase/{MM, Peer}, ScaleOracle; files and declaration names per section"
+locator = "lean/OAI/NumberTheory/EllipticRank: Dense/{Echo, Ribbon, Harp, Bench, Rig, Sleeve, Trim}, Rebase/{MM, Peer}, ScaleOracle, Dense/Dial (definitions without a page, for a Check of 4.11); lean/OAI/NumberTheory/RankCircuits: Square/Stamp (default stamp, for 3.9(b)); files and declaration names per section"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Dense/Rig.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Dense/Rig.lean"
 fetched_at = "2026-12-22T19:10:43Z"
@@ -16,7 +16,7 @@ sha256 = "9bbbf357c497c753779520bf1f7e4a5da360bd112a749dec926716f28190c7a0"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Dense/Rig.lean; the 9 other restated files were read at the same commit through the sources service. Consulted as text, nothing built; cited by file and declaration name."
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Dense/Rig.lean; the 9 other restated files, Dense/Dial.lean for the definitions without a page named in a Check of 4.11, and RankCircuits/Square/Stamp.lean for the default stamp of 3.9(b), were read at the same commit through the sources service. Consulted as text, nothing built; cited by file and declaration name."
 cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "3.7", "3.8", "3.9", "3.10", "4.11", "4.12", "4.13", "4.14", "5.15", "5.16"]
 
 [[source]]
