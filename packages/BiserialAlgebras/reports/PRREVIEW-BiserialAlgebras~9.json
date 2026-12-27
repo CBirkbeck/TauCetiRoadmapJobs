@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BiserialAlgebras~9",
+  "head": "a2f09343fd14f884abcad7066bcd514af55f8e15",
+  "pr": 9357,
+  "folder": "RepresentationTheory/BiserialAlgebras",
+  "date": "2026-12-27",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 64 changed lines since d130ecf: the nine previous remarks accounted for (seven repaired, one partly, one not); the repairs in 4.3, 4.6 and 4.12 recomputed on instances; QuiverRepresentations 1.1 and 3.2 read on main; the citation reader run on the Needs lines (one supplier citation not read: R01); two journal references confirmed; build, dependency, section and supplier-gap checks pass; Suggested.lean elaborates with ten sorry warnings",
+  "text": "e96f0a67d31f3600",
+  "supplier_gaps": "add"
+ }
+}
