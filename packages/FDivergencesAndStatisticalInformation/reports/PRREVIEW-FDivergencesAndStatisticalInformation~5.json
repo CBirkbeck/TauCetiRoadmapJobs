@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FDivergencesAndStatisticalInformation~5",
+  "head": "d05a209cdb14165c5ac9727ed346da3a0b5078ec",
+  "pr": 9623,
+  "folder": "FDivergencesAndStatisticalInformation",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 19 changed lines since 151dbbc: the new route of §5.7 target 2 recomputed (the two Kullback-Leibler identities, the concavity bound, the limit at order 1, the singular case, the reduction to probability measures), the new Check evaluated (Ber 1/2 against a point mass: a log 2, supremum log 2 not attained), the added citation RenyiDivergenceAndPrivacy §1.3 and the other supplier citations of §5.7 resolved at this head, the three fingerprint entries of §5.7 read as editorial, the description read against the head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; the scan for sorry in definitions set aside as a false positive (proof fields only). No finding in the previous report; its three format notes stand, one added.",
+  "text": "34b68c3ddf33f197",
+  "supplier_gaps": "add"
+ }
+}
