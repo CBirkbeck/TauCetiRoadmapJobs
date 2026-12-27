@@ -1,0 +1,1132 @@
+{
+ "roadmap": "EllipticCurveEnvironmentsPartII",
+ "title": "Elliptic curve environments, part II: theta sections and metrics of theta models",
+ "parent": "EllipticCurveEnvironments",
+ "summary": "Supplier roadmap for the collection's results on zeros of elliptic L-functions, rank and order of vanishing, and finiteness of Tate–Shafarevich groups (ZerosOfEllipticLFunctions, RankAndOrderOfVanishing, TateShafarevichFiniteness), reached through Part I (EllipticCurveEnvironments), Part III and EllipticCurveTorsorPoints. Over the theta data and theta models of Part I it states the addition law of σ with the sections X = σ²x, Y = σ³y, zeta sums, regular and elliptic functions, dim S(d, z) = d, the pencil trick and the Weierstrass basis; the disc function at every place of ℂ with its ultrametric law (and over every nonarchimedean valued field); quadratic functions with a one-sided doubling limit; metrics at every place of ℂ, their existence over every theta model (headline, no hypothesis) and their uniqueness; and the estimates and weights of metrized theta models.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Integers at the places of ℂ",
+   "targets": [
+    {
+     "id": "0.17",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ComplexPlace.abs_intCast_bounds",
+     "statement": "For a place w of ℂ (EllipticCurveEnvironments 4.11(a)): (a) |r|_g = |r| for rational r at an archimedean g; at g over p, |r|_g is the p-adic absolute value, |p|_g = 1/p, |n|_g ≤ 1 for n ∈ ℤ with equality iff p ∤ n. (b) For nonzero n ∈ ℤ: 1 ≤ |n| and |n|⁻¹ ≤ |n|_w ≤ |n|. (c) |·|_w is nonarchimedean iff w lies over a prime. (d) loss_w(r) = r (archimedean), 1 (over a prime); |x + y|_w ≤ loss_w(2)·max(|x|_w, |y|_w); |Σ_{i∈I} x_i|_w ≤ loss_w(#I)·r when all |x_i|_w ≤ r, r ≥ 0. (e) |ξ|_w = 1 for roots of unity ξ; |φ(x, y)|_w = |ε(l)|_w = |μ(l, x)|_w = 1.",
+     "hypotheses": [
+      "w a place of ℂ in the sense of EllipticCurveEnvironments 4.11(a)",
+      "n ∈ ℤ ∖ 0 in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/World.lean (v_inf, v_fin, v_rat_inf, v_rat_fin, v_int_fin, v_int_unit, v_p, v_int_both, not_ultra, loss, loss_cases, v_add, v_sum, v_of_pow, v_phase); EC/MetricAt.lean (World.v_eps)"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveEnvironments §1.3",
+      "roadmap:EllipticCurveEnvironments §2.5",
+      "roadmap:EllipticCurveEnvironments §4.11",
+      "mathlib:PadicComplex.norm_extends'",
+      "mathlib:PadicComplex.isNonarchimedean",
+      "mathlib:Padic.norm_p",
+      "mathlib:Padic.norm_int_le_one",
+      "mathlib:Padic.norm_intCast_lt_one_iff",
+      "mathlib:Padic.norm_eq_zpow_neg_valuation",
+      "mathlib:padicValInt_dvd",
+      "mathlib:IsNonarchimedean",
+      "gap:ece-integers-at-places"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ComplexPlace.loss",
+       "role": "definition",
+       "statement": "loss_w(r) = r at archimedean places, 1 at places over primes"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ComplexPlace.isNonarchimedean_iff",
+       "role": "characterisation",
+       "statement": "the absolute value at w is nonarchimedean iff w lies over a prime"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ComplexPlace.abs_add_le_loss",
+       "role": "bound",
+       "statement": "|x + y|_w ≤ loss_w(2)·max(|x|_w, |y|_w)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "abs_twelve_two",
+       "kind": "computation",
+       "statement": "|12|_w = 1/4 at a place over 2, inside [1/12, 12]; |8|_w = 1/8 attains the lower bound"
+      },
+      {
+       "name": "loss_sharp",
+       "kind": "non-example",
+       "statement": "at an archimedean place |1 + 1|_w = 2 = loss_w(2)·1, so the ultrametric inequality (loss 1 everywhere) fails"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "The addition law and theta sections",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaData.thetaSigma_add_mul_sub",
+     "statement": "(a) [u], [v] ≠ 0 ⇒ σ(u + v)σ(u − v) = σ(u)²σ(v)²(x([v]) − x([u])). (b) X(u) = 1 on ℤ², σ(u)²x([u]) else; Y(u) = −ε(u) on ℤ², σ(u)³y([u]) else; X(0) = 1, Y(0) = −1, X, Y even, σ(u) ≠ 0 or X(u) ≠ 0. (c) σ(u + v)σ(u − v) = σ(u)²X(v) − X(u)σ(v)² for all u, v, and ψ_v(u)ψ_(−v)(u) = σ(u + v)σ(u − v). (d) X ∈ S(2, 0), Y ∈ S(3, 0). (e) σ(2u) = −2y([u])σ(u)⁴ for all u; [u] ≠ 0, 2[u] = 0 ⇒ ε(2u) = −(3x([u])² + A)σ(u)⁴. (f) Y² = X³ + AXσ⁴ + Bσ⁶. (g) (argued here) θ(τ, w) = σ_Λ(w)·exp(αw²/2) with σ_Λ Tau Ceti's weierstrassSigma of Λ_τ and α = −η(1) = −2ζ_Λ(1/2).",
+     "hypotheses": [
+      "theta data T = (τ, s, γ) for a fixed Hamel projection β"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/Addition.lean (add_sigma', X, Y, X_zero, X_neg, X_cover, add_sigma, psi_pair, sec_X, sigma_double, eps_double, Y_zero, Y_neg, sec_Y, homogeneous); clause (g): DLMF23 (23.6.9)"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveEnvironments §2.4",
+      "roadmap:EllipticCurveEnvironments §2.5",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §2.7",
+      "roadmap:EllipticCurveEnvironments §3.8",
+      "roadmap:ModularCurvesPartII §1.4a",
+      "roadmap:SpecialFunctionsLame §5.1",
+      "roadmap:ThetaFunctionsAndUnitsOfCMLattices §6.1",
+      "roadmap:EllipticFunctionsLiouvilleTheory §2.1",
+      "tauceti:PeriodPair.weierstrassSigma",
+      "tauceti:PeriodPair.logDeriv_weierstrassSigma",
+      "tauceti:PeriodPair.weierstrassSigma_eq_zero_iff",
+      "tauceti:PeriodPair.analyticOrderAt_weierstrassSigma_coe",
+      "tauceti:PeriodPair.weierstrassSigma_neg",
+      "tauceti:PeriodPair.hasDerivAt_weierstrassSigma_zero",
+      "tauceti:PeriodPair.weierstrassZeta_add_coe",
+      "tauceti:PeriodPair.weierstrassSigma_add_mul_weierstrassSigma_sub",
+      "tauceti:PeriodPair.weierstrassSigma_two_mul"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.sectionX",
+       "role": "definition",
+       "statement": "X = σ²x off ℤ², 1 on ℤ²"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.sectionY",
+       "role": "definition",
+       "statement": "Y = σ³y off ℤ², −ε on ℤ²"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.sectionX_mem",
+       "role": "membership",
+       "statement": "X ∈ S(2, 0)"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.sectionY_mem",
+       "role": "membership",
+       "statement": "Y ∈ S(3, 0)"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.thetaSigma_two_mul",
+       "role": "identity",
+       "statement": "σ(2u) = −2y([u])σ(u)⁴"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.sectionY_sq",
+       "role": "identity",
+       "statement": "Y² = X³ + AXσ⁴ + Bσ⁶"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.normalizedTheta_eq_weierstrassSigma_mul_exp",
+       "role": "compatibility",
+       "statement": "θ(τ, w) = σ_Λ(w)exp(−η(1)w²/2)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "addition_numeric",
+       "kind": "computation",
+       "statement": "τ = 0.3 + 1.1i, s = 1.3 − 0.4i, trivial gauge, u = (0.2, 0.15), v = (0.35, −0.1): both sides 0.03991 + 0.14430i; reversed difference gives the negative"
+      },
+      {
+       "name": "two_torsion_sign",
+       "kind": "computation",
+       "statement": "at the lifts (1/2, 0), (0, 1/2), (1/2, 1/2): ε(2u) = −1 = −(3x² + A)σ⁴ numerically"
+      },
+      {
+       "name": "Y_zero",
+       "kind": "non-example",
+       "statement": "Y(0) = −1 = h(0)/(−2); extending σ³y by +ε gives +1 and is not in S(3, 0)"
+      },
+      {
+       "name": "addition_diagonal",
+       "kind": "degenerate",
+       "statement": "[u] = [v]: both sides of (a) vanish"
+      },
+      {
+       "name": "legendre",
+       "kind": "compatibility",
+       "statement": "(g) at the period τ is Legendre's relation η(1)τ − η(τ) = 2πi"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaData.exists_section_zeta_pair",
+     "statement": "(a) tail(t) = 2πi·v(κ⁻¹t)/s; ζ(P + [κ⁻¹t]) − tail(t) = [P = 0]/t + g(t), g analytic at 0. (b) mild functions with a defect for (d, z): sections are mild with defect 0; defect 0 ⇒ section; closed under sums, differences, constant multiples, finite sums. (c) ζ-filling of f ∈ S(d, z) along (n, P) (D_(d,z)f/n where n[u] + P = 0, fζ(n[u] + P) elsewhere, x/0 = 0) is mild with defect n·f when f vanishes over n[u] + P = 0; residue section = filling along (1, P). (d) Leibniz for D, and D_(1,a)ψ_a(−a) = 1. (e) [a] ≠ [b] ⇒ ∃ f ∈ S(2, a + b), f(−a) = ψ_b(−a), f = ψ_aψ_b(ζ([u] + [a]) − ζ([u] + [b])) off the poles. (f) every f ∈ S(2, a + b) has f/(ψ_aψ_b) = c + (f(−a)/ψ_b(−a))(ζ([u] + [a]) − ζ([u] + [b])) off the poles.",
+     "hypotheses": [
+      "theta data T",
+      "[a] ≠ [b] in (e)–(f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/Zeta.lean (tail, zeta_near, withZeta, Mild, Sec.mild, Mild.sec, Mild.add, Mild.const_mul, Mild.sub, Mild.sum, Sec.withZeta, residue, Sec.residue, Sec.diff_mul, diff_psi, sec_zeta_pair, Sec.zeta_pair)"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveEnvironments §2.4",
+      "roadmap:EllipticCurveEnvironments §2.5",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §2.7",
+      "roadmap:EllipticCurveEnvironments §3.8",
+      "mathlib:dslope",
+      "mathlib:AnalyticAt"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.zetaTail",
+       "role": "definition",
+       "statement": "the additive map t ↦ 2πi·v(κ⁻¹t)/s"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.IsMild",
+       "role": "definition",
+       "statement": "mild with defect g for (d, z)"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.zetaFill",
+       "role": "construction",
+       "statement": "the ζ-filling of a section along (n, P)"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.residueSection",
+       "role": "construction",
+       "statement": "the ζ-filling along (1, P)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tail_not_linear",
+       "kind": "non-example",
+       "statement": "tail(it) ≠ i·tail(t) when Re(t/s) ≠ 0: ζ is not meromorphic, the tail must be removed"
+      },
+      {
+       "name": "zeta_pair_trivial",
+       "kind": "degenerate",
+       "statement": "(f) at f = ψ_aψ_b gives c = 1 and no ζ-difference"
+      },
+      {
+       "name": "residue_sigma",
+       "kind": "compatibility",
+       "statement": "the residue section of σ at 0 is D_(1,0)σ (EllipticCurveEnvironments 3.8(c))"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaData.ellipticOn_iff",
+     "statement": "(a) calculus of regularity on sets (restriction, agreement, sums, products, quotients, translates, pull-backs). (b) f : T² → ℂ is elliptic on U ⊆ T² if u ↦ f([u]) is regular for (0, 0) on the preimage of U; closure properties, translation and multiplication by n. (c) f elliptic on U iff ∃ d, z, N, D ∈ S(d, z) with D ≠ 0 and N = f([u])D over U. (d) x, y elliptic on U ∌ 0; P ↦ ζ(nP + p) − nζ(P + q), ζ(P + p) − ζ(P + q) and m(P, p) elliptic off their poles.",
+     "hypotheses": [
+      "theta data T",
+      "U ⊆ T²"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/Regular.lean (regularity calculus, ellipticity on a set and its laws, the criterion, x, y, ζ-sums and the slope)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:EllipticCurveEnvironments §2.5",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §2.7",
+      "roadmap:EllipticCurveEnvironments §3.8"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.EllipticOn",
+       "role": "definition",
+       "statement": "ellipticity on a subset of T²"
+      }
+     ],
+     "tests": [
+      {
+       "name": "x_elliptic",
+       "kind": "computation",
+       "statement": "x is elliptic on T² ∖ {0} with D = σ², N = X"
+      },
+      {
+       "name": "x_not_global",
+       "kind": "non-example",
+       "statement": "x is not elliptic on T²: a zero-free D has degree 0 and x is nonconstant"
+      },
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "constants are elliptic on T² with N = D = 1"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaData.finrank_thetaSectionSpace",
+     "statement": "(a) S(d, z) finite-dimensional. (b) n ∈ ℕ, [z] ≠ 0 if n = 0, 𝒫 generic ⇒ ∃ u_1..u_n with 𝒫(u_i) and sampling S(n, z) → ℂⁿ bijective. (c) dim S(d, z) = d for d ≥ 1, dim S(0, z) = 0 for [z] ≠ 0 (cited: TauCeti.finrank_thetaSections through EllipticCurveEnvironments 2.7(d)). (d) d ≥ 1 ⇒ interpolation basis u_i, b_i with f = Σ f(u_i)b_i.",
+     "hypotheses": [
+      "theta data T",
+      "[z] ≠ 0 when the degree is 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/RR.lean (sample, the instance of finite dimension, exists_sample, exists_sample', finrank_space, rr, interpolation)"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §2.7",
+      "tauceti:TauCeti.finrank_thetaSections",
+      "mathlib:Module.finrank",
+      "mathlib:FiniteDimensional"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.sampleMap",
+       "role": "definition",
+       "statement": "f ↦ (f(u_i))_i"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.exists_sampleMap_bijective",
+       "role": "theorem",
+       "statement": "clause (b)"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.exists_interpolation",
+       "role": "theorem",
+       "statement": "clause (d)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "degree_zero_period",
+       "kind": "non-example",
+       "statement": "d = 0, [z] = 0: S(0, z) = ℂφ(z, ·)² has dimension 1"
+      },
+      {
+       "name": "negative_degree",
+       "kind": "degenerate",
+       "statement": "d < 0: S(d, z) = 0, dimension 0 ≠ d"
+      },
+      {
+       "name": "degree_one",
+       "kind": "computation",
+       "statement": "S(1, z) = ℂψ_z; sampling at u with [u] ≠ −[z] is bijective"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaData.pencil_surjective",
+     "statement": "h₁, h₂ ∈ S(d, z) without common zero, 0 < d ≤ e, [w] ≠ [z] if e = d ⇒ every f ∈ S(d + e, z + w) is h₁k₁ + h₂k₂ with k₁, k₂ ∈ S(e, w).",
+     "hypotheses": [
+      "0 < d ≤ e",
+      "[w] ≠ [z] if e = d",
+      "h₁, h₂ have no common zero"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/RR.lean (multiply, pencil_trick)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "roadmap:EllipticCurveEnvironments §2.7",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pencil_sigma_X",
+       "kind": "computation",
+       "statement": "h₁ = σ², h₂ = X, e = 2, [w] ≠ 0: S(2, w)² → S(4, w) onto"
+      },
+      {
+       "name": "pencil_equal_label",
+       "kind": "non-example",
+       "statement": "e = 2, w = 0: kernel contains (Xc, −σ²c), image of dimension 3 < 4"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaData.monomialSection_basis",
+     "statement": "Weierstrass weights of d: i ≤ d, i ≠ 1; a(i) = (i − 3(i mod 2))/2 (truncated), b(i) = i mod 2; m_(d,i) = σ^(d−i)X^(a(i))Y^(b(i)). (a) m_(d,i) ∈ S(d, 0), = σ^d x^(a(i)) y^(b(i)) off ℤ², m_(d,d)(0) = (−1)^(b(d)), m_(d,i)(0) = 0 for i < d. (b) c ↦ Σ c_i m_(d,i) is a linear bijection onto S(d, 0).",
+     "hypotheses": [
+      "theta data T",
+      "d ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/Weierstrass.lean (weights, mem_weights, card_weights, xpow, ypow, weight_eq, mono, mon, sec_mon, mon_of_ne, mon_top, mon_lower, leading, mono_indep, monMap, monMap_bijective, coeff, coeff_expansion, Sec.expansion)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §2.7"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.weierstrassWeights",
+       "role": "definition",
+       "statement": "{i ≤ d : i ≠ 1}"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaData.monomialSection",
+       "role": "definition",
+       "statement": "m_(d,i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "weights_two_three",
+       "kind": "computation",
+       "statement": "weights of 2: {0, 2} (σ², X); of 3: {0, 2, 3} (σ³, σX, Y), Y(0) = −1"
+      },
+      {
+       "name": "weight_one",
+       "kind": "non-example",
+       "statement": "i = 1 gives (0, 1) of weight 3 ≠ 1 under truncated subtraction"
+      },
+      {
+       "name": "tauceti_basis",
+       "kind": "compatibility",
+       "statement": "the x^(a(i))y^(b(i)) with i ≤ n are Tau Ceti's p + qy basis of L(n·O)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Discs and quadratic functions",
+   "targets": [
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaModel.discFn_add_le_max",
+     "statement": "For a theta model: (a) ρ_g(P) = |g·P| at archimedean g; ρ_w(0) = 0, ρ_w(P) = max(1, |x(P)|_w)^(−1/2) over a prime; evenness, 0 ≤ ρ ≤ 1, ρ = 0 iff P = 0, triangle, loss-max bounds with their rearrangements, ρ(nP) ≤ loss_w(n)ρ(P). (b) over a prime: ρ²max(1,|x|) = 1, ρ³max(1,|y|) = 1, ρ = 1 iff P ≠ 0 and |x| ≤ 1 (then |x|, |y| ≤ 1), ρ(P + Q) ≤ max(ρ(P), ρ(Q)), ρ(nP) ≤ ρ(P). (c) over a prime with ρ(P) = ρ(Q) = 1: max(1, |m|)ρ(P + Q) = 1, |Δx|, |Δy| ≤ ρ(P − Q), |Δ| ≤ max(|3x² + a|, |2y|)², √|Δ|ρ(P − Q) ≤ max(|Δx|, |Δy|). (d) x onto ℂ; Δ ≠ 0; good p ⇒ p ∤ Δ, |Δ|_w = 1 over p, Δ ≠ 0 in characteristic p.",
+     "hypotheses": [
+      "a theta model (EllipticCurveEnvironments 3.10(c))",
+      "w a place of ℂ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/Disk.lean (Theta.x_surj, rho, rho_inf, rho_zero, rho_neg, rho_basic, rho_x, rho_y, rho_eq_one, chord_rule, rho_ultra, rho_nsmul_le, rho_triangle, rho_add, rho_nsmul, rho_add_rules, rho_sub_rules, xy_int, slope_exact, xy_dist, jac, xy_lower); EC/Good.lean (disc_ne, Good.not_dvd, Good.unit, Good.smooth)"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "roadmap:EllipticCurveEnvironments §1.1",
+      "roadmap:EllipticCurveEnvironments §3.8",
+      "roadmap:EllipticCurveEnvironments §3.9",
+      "roadmap:EllipticCurveEnvironments §3.10",
+      "roadmap:EllipticCurveEnvironments §4.11",
+      "mathlib:IsAlgClosed.exists_pow_nat_eq"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.discFn",
+       "role": "definition",
+       "statement": "ρ_w"
+      }
+     ],
+     "tests": [
+      {
+       "name": "disc_x3m2",
+       "kind": "computation",
+       "statement": "y² = x³ − 2, P = (3, 5): ρ(2P) = 1/5 over 5; ultrametric law on 169 pairs at 6 primes"
+      },
+      {
+       "name": "good_prime",
+       "kind": "computation",
+       "statement": "y² = x³ + 1: |Δ|_w = 1 over 5, 1/27 over 3"
+      },
+      {
+       "name": "archimedean_fails",
+       "kind": "non-example",
+       "statement": "over ℝ the formula max(1,|x|)^(−1/2) gives 0.577 at P, 0.880 at 2P"
+      },
+      {
+       "name": "distance_diagonal",
+       "kind": "degenerate",
+       "statement": "P = Q: 0 ≤ ρ(0) = 0"
+      }
+     ]
+    },
+    {
+     "id": "2.7a",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.shortWeierstrass.discRadius_add_le_max",
+     "statement": "K a field with a nonarchimedean absolute value, a, b ∈ K with |a|, |b| ≤ 1, W: y² = x³ + ax + b with Mathlib's point group, ρ(0) = 0, ρ(P) = max(1, |x(P)|)^(−1/2). (i) 0 ≤ ρ ≤ 1, even, zero only at 0, ρ(P + Q) ≤ max(ρ(P), ρ(Q)), ρ(nP) ≤ ρ(P); balls {ρ ≤ r}, {ρ < r} subgroups. (ii) ρ²max(1,|x|) = 1, ρ³max(1,|y|) = 1 for P ≠ 0; ρ = 1 iff P ≠ 0 and |x| ≤ 1, then |y| ≤ 1. (iii) for ρ(P) = ρ(Q) = 1: max(1, |m|)ρ(P + Q) = 1, distance bounds, |Δ| ≤ max(|3x² + a|, |2y|)², √|Δ|ρ(P − Q) ≤ max(|Δx|, |Δy|). No condition on Δ, characteristic or completeness.",
+     "hypotheses": [
+      "K a field",
+      "|·| a nonarchimedean absolute value on K",
+      "|a| ≤ 1 and |b| ≤ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/Disk.lean (chord_rule, the inequality from the three chord relations over ℂ with a nonarchimedean absolute value; rho_ultra, the law on T²); the statement over K is written here (argued here)"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveEnvironments §3.9",
+      "mathlib:WeierstrassCurve.Affine.Point",
+      "mathlib:WeierstrassCurve.Affine.slope",
+      "mathlib:WeierstrassCurve.Affine.addX",
+      "mathlib:WeierstrassCurve.Affine.addPolynomial_slope",
+      "mathlib:WeierstrassCurve.Affine.Point.add_some",
+      "mathlib:AbsoluteValue",
+      "mathlib:IsNonarchimedean"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.shortWeierstrass.discRadius",
+       "role": "definition",
+       "statement": "ρ on Mathlib's points"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.shortWeierstrass.discBall",
+       "role": "construction",
+       "statement": "the subgroup {ρ ≤ r}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "nonintegral",
+       "kind": "non-example",
+       "statement": "over ℚ₅, y² = x³ + 5⁻⁶: ρ(P) = 1/5 < 1 = ρ(2P) at P = (2/25, 3/125)"
+      },
+      {
+       "name": "cusp",
+       "kind": "degenerate",
+       "statement": "y² = x³: ρ(P) = min(1, |x/y|), the ultrametric law of K itself"
+      },
+      {
+       "name": "formal_filtration",
+       "kind": "compatibility",
+       "statement": "{ρ ≤ |π|} = points with |x| ≥ |π|⁻², the kernel of reduction"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.exists_quadratic_of_upper_parallelogram",
+     "statement": "(a) f : G → ℝ quadratic (f(x + y) + f(x − y) = 2(f(x) + f(y))): f(0) = 0, f(2x) = 4f(x), even, f(nx) = n²f(x), triple identity, polar additive and symmetric (cited from Tau Ceti), f = 0 on torsion, f(x + t) = f(x) for t torsion. (b) f(0) = 0, upper parallelogram inequality, 4f(x) − B ≤ f(2x), safe closed under doubling with f(2x) = 4f(x) ⇒ ∃ quadratic q with f − B ≤ q ≤ f and q = f on safe points.",
+     "hypotheses": [
+      "G an abelian group",
+      "B ∈ ℝ in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/Quadratic.lean (Quadratic, zero, dbl, neg, nsmul, zsmul, tors, triple, diff, diff_apply, symm, add_tors, exists_of_upper)"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.QuadraticMap.map_zero_of_parallelogram",
+      "tauceti:TauCeti.QuadraticMap.map_neg_of_parallelogram",
+      "tauceti:TauCeti.QuadraticMap.map_zsmul_of_parallelogram",
+      "tauceti:TauCeti.QuadraticMap.map_add_add_add_map_of_parallelogram",
+      "tauceti:TauCeti.QuadraticMap.polar_add_left_of_parallelogram",
+      "tauceti:TauCeti.QuadraticMap.ofParallelogram",
+      "mathlib:QuadraticMap.polar",
+      "mathlib:QuadraticMap.polar_comm",
+      "mathlib:addOrderOf_nsmul_eq_zero",
+      "mathlib:tendsto_atTop_ciInf"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.IsParallelogramFn",
+       "role": "definition",
+       "statement": "the quadratic law f(x + y) + f(x − y) = 2(f(x) + f(y))"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.IsParallelogramFn.eq_zero_of_isOfFinAddOrder",
+       "role": "theorem",
+       "statement": "f = 0 on torsion"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.IsParallelogramFn.add_torsion",
+       "role": "theorem",
+       "statement": "f(x + t) = f(x) for t torsion"
+      }
+     ],
+     "tests": [
+      {
+       "name": "witness_xsq_plus_one",
+       "kind": "computation",
+       "statement": "f = x² + [x ≠ 0] on ℤ, B = 3: q = x²; B = 2 too small; f − B/3 = q at x ≠ 0"
+      },
+      {
+       "name": "B_zero",
+       "kind": "degenerate",
+       "statement": "B = 0 forces q = f"
+      },
+      {
+       "name": "abs_value",
+       "kind": "non-example",
+       "statement": "f = |x|: upper law holds, no lower bound, limit 0, f − B ≤ q fails"
+      },
+      {
+       "name": "finite_group",
+       "kind": "degenerate",
+       "statement": "on a finite group every quadratic function is 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Metrics at a place and their existence",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaModel.IsMetricAt",
+     "statement": "(a) |σ(z)|_w depends only on [z]. (b) P exact at w: w over p and (p good or ρ_w(P) < 1). (c) (N, δ) metric at w with constant C: 1 ≤ C, N quadratic, |σ(z)|_w = δ([z])exp(N([z])), ρ_w ≤ Cδ, δ ≤ Cρ_w, δ²max(1,|x|_w) ∈ [1/C, C] off 0, δ = ρ_w at exact points. (d) monotone in C. (e) (argued here) two metrics at w coincide.",
+     "hypotheses": [
+      "a theta model",
+      "w a place"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/MetricAt.lean (World.v_eps, v_sigma_congr, ExactAt, MetricAt, MetricAt.mono); (e) written here"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §3.10",
+      "roadmap:EllipticCurveEnvironments §4.11"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.IsExactAt",
+       "role": "definition",
+       "statement": "exact points"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.IsMetricAt.mono",
+       "role": "monotonicity",
+       "statement": "clause (d)"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.IsMetricAt.unique",
+       "role": "uniqueness",
+       "statement": "clause (e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant_one",
+       "kind": "degenerate",
+       "statement": "C = 1 forces δ = ρ_w"
+      },
+      {
+       "name": "good_place_unique",
+       "kind": "characterisation",
+       "statement": "over a good prime the only metric is (R, ρ_w)"
+      },
+      {
+       "name": "bounds_needed",
+       "kind": "non-example",
+       "statement": "(N + λ², δe^(−λ²)) factorises |σ|_w for additive λ but violates ρ_w ≤ Cδ"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaModel.exists_isMetricAt_of_lies_over",
+     "statement": "Over a prime: (a) ρ(P) = ρ(Q) ⇒ 1/ρ(P + Q) = max(1/ρ(P), |m|), |Δx|ρ³ ≤ ρ(P + Q), |y(P) + y(Q)|ρ⁴ ≤ ρ(P + Q). (b) |Δx|ρ(P)²ρ(Q)² ≤ ρ(P + Q)ρ(P − Q). (c) doubling correction c_w(P) = max(|3x² + a|ρ⁴, |2y|ρ³): ≤ 1, = 1 if ρ < 1, ≥ |Δ|_w, c_w(P)ρ(2P) = |2y|ρ⁴. (d) raw metric R = log(|σ(P̃)|_w/ρ_w) (R(0) = 0): even, factorises |σ|_w, exp(R(2P) − 4R(P)) = c_w(P), R(2P) ≤ 4R(P), upper parallelogram inequality. (e) a metric at w with constant |Δ|² exists.",
+     "hypotheses": [
+      "a theta model",
+      "w lies over a prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/FiniteMetric.lean (slope_norm, dx_mul, chordal_upper, correction, correction_upper, correction_exact, correction_lower, correction_of_ne, raw, raw_zero, raw_neg, sigma_raw, raw_double, raw_le_double, raw_add, exact_or, finite_metric)"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "target:1.1",
+      "target:2.7",
+      "target:2.8",
+      "target:3.9",
+      "roadmap:EllipticCurveEnvironments §3.8",
+      "roadmap:EllipticCurveEnvironments §3.9",
+      "roadmap:EllipticCurveEnvironments §4.11"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.doublingCorrection",
+       "role": "definition",
+       "statement": "c_w(P)"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.rawMetric",
+       "role": "definition",
+       "statement": "R(P)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "correction_x3p1",
+       "kind": "computation",
+       "statement": "y² = x³ + 1, P = (2, 3), over 3: c = 1/3 ≥ 1/27, cρ(2P) = 1/3 = |2y|ρ⁴; R(2P) − 4R(P) = log(1/3)"
+      },
+      {
+       "name": "sampled",
+       "kind": "computation",
+       "statement": "(a)–(c) on all sampled points at 2, 3, 5, 7, 11, 13, 383"
+      },
+      {
+       "name": "good_place",
+       "kind": "degenerate",
+       "statement": "over a good prime all points safe, δ = ρ, N = R"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaModel.weilPairing_transport",
+     "statement": "g ∈ Aut ℂ. (a) matched pairs M_g ⊆ ℝ² × ℝ², transport ratio r = g(lead(u))/lead(u′), r(0, 0) = 1. (b) on ℤ², r² = 1; g(σ(u)) = rσ(u′), g(X(u)) = r²X(u′), g(Y(u)) = r³Y(u′); r(−x) = r(x); period law; r(2x) = r(x)⁴; parallelogram law. (c) Ω_g(x, y) = r(x + y)/(r(x)r(y)) symmetric bicharacter, Ω_g(x, x) = r(x)², r(nx) = r(x)^(n²). (d) g(φ(x₁, y₁)^(2n)) = φ(x₂, y₂)^(2n) when nP(x) = nP(y) = 0; g(χ_n(P, Q)) = χ_n(g·P, g·Q).",
+     "hypotheses": [
+      "a theta model",
+      "g an automorphism of ℂ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/Ratio.lean (fiber, Match, first, second, point, ratio, ratio_ne, ratio_zero, eps_ratio, ratio_sq, sigma_ratio, X_ratio, Y_ratio, ratio_neg, ratio_period, ratio_double, ratio_parallelogram, cross, cross_symm, cross_period, cross_add, transport, polar, ratio_add, polar_self, ratio_nsmul, phase_natural, chi_natural)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:EllipticCurveEnvironments §1.3",
+      "roadmap:EllipticCurveEnvironments §2.5",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §3.10"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.matchedPairs",
+       "role": "definition",
+       "statement": "M_g"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.transportRatio",
+       "role": "definition",
+       "statement": "r"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.transportPolar",
+       "role": "construction",
+       "statement": "Ω_g as a bicharacter"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_auto",
+       "kind": "degenerate",
+       "statement": "g = id, diagonal pairs: r = 1, Ω = 1"
+      },
+      {
+       "name": "ratio_nsmul_zero",
+       "kind": "degenerate",
+       "statement": "r(0) = 1, r(2x) = r(x)⁴"
+      },
+      {
+       "name": "chi_two",
+       "kind": "compatibility",
+       "statement": "χ₂ = ±1 fixed by every g"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaModel.exists_isMetricAt_archimedean",
+     "statement": "(a) N_∞(P) = log|γ(P, P)| quadratic; δ_∞(P) = |σ(P̃)|/exp(N_∞(P)) factorises |σ|, ≥ 0, zero only at 0. (b) δ_∞([z]) = |κ(z)|F(z), F continuous, F(0) = 1; δ_∞ continuous. (c) C_∞ with δ_∞ ≍ |P|. (d) chord identity of δ_∞. (e) C_x with δ_∞²max(1, |x|) ∈ [1/C_x, C_x]. (f) for each g a quadratic N_g with |g(σ(z))| = δ_∞(g·[z])exp(N_g([z])). (g) one C_arch with (N_g, δ_∞(g·)) a metric at g for every g.",
+     "hypotheses": [
+      "a theta model"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/ArchMetric.lean (archQ, exp_archQ, archQuad, archD, archMetric, archD_nonneg, archD_eq_zero, archFactor, archContinuous, arch_compare, arch_chord, arch_x, arch_transport, arch_metric)"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "target:1.1",
+      "target:2.7",
+      "target:2.8",
+      "target:3.9",
+      "target:3.11",
+      "roadmap:EllipticCurveEnvironments §1.1",
+      "roadmap:EllipticCurveEnvironments §2.4",
+      "roadmap:EllipticCurveEnvironments §2.5",
+      "roadmap:EllipticCurveEnvironments §3.8",
+      "roadmap:EllipticCurveEnvironments §3.10",
+      "mathlib:dslope",
+      "mathlib:Topology.IsQuotientMap.continuous_iff",
+      "mathlib:isCompact_closedBall",
+      "mathlib:IsCompact.exists_bound_of_continuousOn",
+      "mathlib:ContinuousLinearMap.le_opNorm"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.basicDistance",
+       "role": "definition",
+       "statement": "δ_∞"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.ThetaModel.archQuadratic",
+       "role": "definition",
+       "statement": "N_∞"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_gauge",
+       "kind": "degenerate",
+       "statement": "γ = 1: N_∞ = 0, δ_∞ = |σ(P̃)|, F(0) = 1"
+      },
+      {
+       "name": "near_zero",
+       "kind": "compatibility",
+       "statement": "δ_∞²|x| → 1 as P → 0"
+      },
+      {
+       "name": "identity_auto",
+       "kind": "degenerate",
+       "statement": "g = id: N_g = N_∞"
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.ThetaModel.exists_metrizedThetaModel",
+     "statement": "For every theta model E (EllipticCurveEnvironments 3.10(c)) there is a metrized theta model (EllipticCurveEnvironments 4.11(c)) whose underlying theta model is E; no hypothesis.",
+     "hypotheses": [
+      "E a theta model"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/MetricExists.lean (Model.exists_geo)"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "target:2.7",
+      "target:3.9",
+      "target:3.10",
+      "target:3.12",
+      "roadmap:EllipticCurveEnvironments §3.10",
+      "roadmap:EllipticCurveEnvironments §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_x3p1",
+       "kind": "computation",
+       "statement": "(a, b) = (0, 1): |Δ|² = 186624, C_geo ≥ 186627, |a| + |b| ≤ C_geo"
+      },
+      {
+       "name": "good_law",
+       "kind": "compatibility",
+       "statement": "at good p, δ = ρ and δ²max(1, |x|) = 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Estimates on metrized theta models",
+   "targets": [
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.MetrizedThetaModel.abs_slope_mul_le_slack_sq",
+     "statement": "E metrized, w a place. (a) N quadratic with its laws; δ ≥ 0, zero only at 0, even. (b) standard places (over good primes); slack s_w = 1 there, max(2, C_geo) otherwise; 1 ≤ s_w, loss_w(2) ≤ s_w ≤ max(2, C_geo). (c) Z = δ²max(1,|x|) ∈ [1/s_w, s_w] off 0; δ ≤ s_wρ, ρ ≤ s_wδ, δ ≤ s_w; δ = ρ at standard places and where ρ < 1 over a prime. (d) δ(P)²δ(Q)²|Δx| = δ(P + Q)δ(P − Q); |ψ_z(u)| = δ([u] + [z])exp(N([u] + [z])). (e) |a|, |b| ≤ s_w; δ²|x| ≤ s_w; δ³|y| ≤ s_w⁵; |m|r ≤ s_w². (f) exp(2N) ≍ max(|σ|², |X|) within s_w; |Y| ≤ s_w⁵exp(3N). (g) (argued here) δ_w, N_w determined by the theta model.",
+     "hypotheses": [
+      "E a metrized theta model (EllipticCurveEnvironments 4.11(c))",
+      "w a place"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/Metric.lean (quad, logN_zero, logN_neg, logN_nsmul, logN_tors, logN_add_tors, delta_nonneg, delta_eq_zero, delta_pos, delta_zero, delta_neg, StandardAt, slack, slack_fin, slack_good, slack_inf, slack_basic, one_le_slack, slack_max, Cgeo_ge, delta_x, delta_compare, delta_le, delta_good, delta_small, chordal, v_psi, v_coeff, delta_xy, slope_three, X_bounds, Y_bound); (g) written here"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "target:1.1",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §3.8",
+      "roadmap:EllipticCurveEnvironments §4.11"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.MetrizedThetaModel.slack",
+       "role": "definition",
+       "statement": "s_w"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.MetrizedThetaModel.IsStandardAt",
+       "role": "definition",
+       "statement": "w over a good prime"
+      },
+      {
+       "name": "EllipticCurveEnvironmentsPartII.MetrizedThetaModel.delta_eq_of_toThetaModel_eq",
+       "role": "uniqueness",
+       "statement": "clause (g)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "slack_needs_two",
+       "kind": "non-example",
+       "statement": "3s⁴ ≤ s¹⁰ and 3s ≤ s⁴ fail at s = 1, hold for s ≥ 3^(1/3); s³ + 2s⁴ = 40 ≤ 2¹⁰"
+      },
+      {
+       "name": "standard_place",
+       "kind": "degenerate",
+       "statement": "s_w = 1: δ = ρ and δ²max(1, |x|) = 1"
+      },
+      {
+       "name": "origin",
+       "kind": "degenerate",
+       "statement": "z = 0: H = F = 1, |Y(0)| = 1"
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "EllipticCurveEnvironmentsPartII.MetrizedThetaModel.exists_abs_div_sectionWeight_eq_prod",
+     "statement": "(a) polar ⟨P, Q⟩ of N_w symmetric, biadditive, zero on torsion. (b) weight W(d, z, x) = exp(dN_w([x]) + ⟨[x], [z]⟩) > 0 with its laws (additive in (d, z), W(0, 0, ·) = 1, depends on [z], 1 on torsion x, translation, pull-back, powers, products). (c) |ψ_z(x)|_w/W(1, z, x) = exp(N_w([z]))δ_w([x] + [z]); ratio form for [z] ≠ 0. (d) f ∈ S(d, z) nonzero ⇒ d = n ∈ ℕ, P_i, c > 0 with |f(x)|_w/W = c∏δ_w([x] − P_i); every f with k = max(d, 0) points and c ≥ 0.",
+     "hypotheses": [
+      "E a metrized theta model",
+      "w a place"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EC/Weight.lean (polarN, polarN_def, polarN_swap, polarN_tors, weight, weight_pos, weight_add, weight_zero, weight_zero_zero, weight_tors, weight_at_zero, weight_sub, weight_relabel, weight_translate, weight_pull, weight_pow, cost_psi, cost_psi_ratio, weight_prod_psi, cost_factor, cost_zero, cost_bound_factor)"
+     },
+     "prerequisites": [
+      "target:0.17",
+      "target:2.8",
+      "target:4.14",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §2.7",
+      "roadmap:EllipticCurveEnvironments §4.11"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveEnvironmentsPartII.MetrizedThetaModel.sectionWeight",
+       "role": "definition",
+       "statement": "W(d, z, x)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "toy_weights",
+       "kind": "computation",
+       "statement": "on ℤ with N = x²: W = exp(dx² + 2xz) satisfies every law of (b)"
+      },
+      {
+       "name": "sigma_factor",
+       "kind": "computation",
+       "statement": "f = σ: n = 1, P_1 = 0, c = 1, |σ|_w/W(1, 0, ·) = δ_w"
+      },
+      {
+       "name": "negative_degree",
+       "kind": "degenerate",
+       "statement": "d < 0: f = 0, k = 0, 0 = 0·(empty product)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EllipticCurveEnvironments",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§3.10",
+    "§4.11"
+   ],
+   "what": "the torus, phase and Weil pairing; θ, theta data, σ, ψ_z, S(d, z), their calculus, division and factorisation; coordinates, ζ, slope, chord law; curves given by coordinates; theta models; places and metrized theta models"
+  },
+  {
+   "roadmap": "ModularCurvesPartII",
+   "sections": [
+    "§1.4a"
+   ],
+   "what": "the lattice sigma function (Tau Ceti PeriodPair.weierstrassSigma) (1.1)"
+  },
+  {
+   "roadmap": "SpecialFunctionsLame",
+   "sections": [
+    "§5.1"
+   ],
+   "what": "σ′/σ = ζ off the lattice (Tau Ceti PeriodPair.logDeriv_weierstrassSigma) (1.1)"
+  },
+  {
+   "roadmap": "ThetaFunctionsAndUnitsOfCMLattices",
+   "sections": [
+    "§6.1"
+   ],
+   "what": "addition and duplication laws of σ_W (Tau Ceti declarations) (1.1); §1.2 compared in 1.4"
+  },
+  {
+   "roadmap": "EllipticFunctionsLiouvilleTheory",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "Liouville for entire Λ-periodic functions (1.1(g)); §3.1 compared in 1.2"
+  },
+  {
+   "roadmap": "AbelianSchemesWithThetaStructuresAndTheirCohomology",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "compared in 1.4 (Frobenius' dimension formula)"
+  },
+  {
+   "roadmap": "SpecialFunctionsTheta",
+   "sections": [
+    "§1.5"
+   ],
+   "what": "compared in 1.4"
+  },
+  {
+   "roadmap": "ModularCurves",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "compared in 1.6"
+  },
+  {
+   "roadmap": "EllipticCurves",
+   "sections": [
+    "§1.10",
+    "§4.2"
+   ],
+   "what": "compared in 2.7 and 2.7a"
+  },
+  {
+   "roadmap": "CanonicalModelsAndGonality",
+   "sections": [
+    "§3.7",
+    "§3.10 (added by this roadmap's package)"
+   ],
+   "what": "Max Noether's theorem compared in 1.5; the base-point-free pencil trick added as §3.10"
+  },
+  {
+   "roadmap": "HeightsRationalPointsAndObstructions",
+   "sections": [
+    "§0.18",
+    "§0.21",
+    "§0.23",
+    "§0.24",
+    "§0.36 (added by this roadmap's package)"
+   ],
+   "what": "Tate's limit, the bilinear form, canonical point metrics and Néron functions compared in 2.8, 4.14 and the relation to the manuscripts; Tate's limit under an upper parallelogram inequality added as §0.36"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EllipticCurveEnvironmentsPartIII",
+   "what": "1.1, 1.3, 1.6, 2.7, 2.8, 3.9, 3.11, 3.13, 4.14, 4.15; environments over the metrized theta models of 3.13"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPoints",
+   "what": "2.7(b)–(d), 2.8(a), 3.11(b), 3.13, 4.14(c)–(d)"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartIII",
+   "what": "1.1, 1.4–1.6, 2.7, 3.11(a), 4.14(c)–(d), 4.15"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartIV",
+   "what": "2.7(b), (d), 4.14(c)"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartV",
+   "what": "2.7, 4.14"
+  },
+  {
+   "roadmap": "AmbientAbelianVarietiesPartIII",
+   "what": "2.8(a)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "ece-integers-at-places",
+   "title": "Absolute values of integers and the loss factor at the places of ℂ",
+   "neededBy": [
+    "0.17",
+    "2.7",
+    "3.10",
+    "4.14"
+   ],
+   "detail": "Filed as a citation of LocalDifferentsThroughEmbeddings §10, a board design that is neither on main nor earlier in the merge order, so it cannot be a supplier. The facts belong with the places of EllipticCurveEnvironments 4.11(a), a roadmap still in a pull request; they are planned here as section 0.17 (Layer 0), which says where they belong.",
+   "needs": "For every place w of ℂ and nonzero integer n, |n|⁻¹ ≤ |n|_w ≤ |n|, |n|_w = 1 at w over p iff p ∤ n, the absolute value at w is nonarchimedean iff w lies over a prime, and the loss factor loss_w with |x + y|_w ≤ loss_w(2)max(|x|_w, |y|_w).",
+   "supplier": "EllipticCurveEnvironmentsPartII",
+   "section": "Layer 0: integers at the places of ℂ, §0.17"
+  },
+  {
+   "slug": "cmg-base-point-free-pencil-trick",
+   "title": "The base-point-free pencil trick",
+   "neededBy": [
+    "1.5"
+   ],
+   "detail": "Filed addition to CanonicalModelsAndGonality §3.7, placed as a new section §3.10 at the end of its Layer 3 (§3.10 is free on main and at the head of the open pull request changing that roadmap). 1.5 is its genus-one case in the collection's normalisation and keeps its own route; the addition is not a route input. Statement and route in the README's Exact supplier contracts.",
+   "needs": "For a function field F/k, divisors D, E, s, t ∈ L(D) not both zero with base divisor B, the sequence 0 → L(E − D + B) → L(E)² → L(D + E) is exact, with the genus-one surjectivity corollary.",
+   "supplier": "CanonicalModelsAndGonality",
+   "section": "Layer 3: the canonical map, Noether's theorem, canonical models (new §3.10)"
+  },
+  {
+   "slug": "hrpo-tate-limit-upper-parallelogram",
+   "title": "Tate's limit under an approximate upper parallelogram inequality",
+   "neededBy": [
+    "2.8"
+   ],
+   "detail": "Filed addition to HeightsRationalPointsAndObstructions §0.18, placed as a new section §0.36 at the end of its Layer 0 (§0.36 is free on main and at the heads of the four open pull requests changing that roadmap). 2.8(b) is its case A = 0 with a safe clause and keeps its own route; the addition is not a route input. Statement and route in the README's Exact supplier contracts.",
+   "needs": "For f on an abelian group with f(x + y) + f(x − y) ≤ 2f(x) + 2f(y) + A and 4f(x) − B ≤ f(2x), Tate's limit along doubling is quadratic and lies between f − B/3 and f + A/2.",
+   "supplier": "HeightsRationalPointsAndObstructions",
+   "section": "Layer 0: height classes, the Weil machine and canonical heights (new §0.36)"
+  }
+ ]
+}

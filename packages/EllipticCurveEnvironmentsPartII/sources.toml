@@ -16,8 +16,8 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 25, 26 and 28 read). The printed numbers of Sections 3.2, 3.2.2-3.2.4, Definitions 3.4-3.6 and Theorem 3.7 agree with the filing. Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the EllipticCurveEnvironments and RankAndOrderOfVanishingForRationalEllipticCurves manifests. Comparison only (filed Section 16), never a route input."
-cited_for = ["Scope", "16"]
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 25, 26 and 28 read). The printed numbers of Sections 3.2, 3.2.2-3.2.4, Definitions 3.4-3.6 and Theorem 3.7 agree with the filing. Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the EllipticCurveEnvironments and RankAndOrderOfVanishingForRationalEllipticCurves manifests. Comparison only (the section Relation to the manuscripts), never a route input."
+cited_for = ["Relation to the manuscripts"]
 
 [[source]]
 id = "OAI26TSF"
@@ -34,8 +34,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 20, 21 and 22 read). The printed numbers of Section 2.2 and Definitions 2.7 and 2.9 agree with the filing. Cite printed numbers and pages only. Same key and file as in the other packages of this collection (ExtractionOfGaussianFlags, ActivationOfProjectedProducts and others). Comparison only (filed Section 16), never a route input."
-cited_for = ["16"]
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 20, 21 and 22 read). The printed numbers of Section 2.2 and Definitions 2.7 and 2.9 agree with the filing. Cite printed numbers and pages only. Same key and file as in the other packages of this collection (ExtractionOfGaussianFlags, ActivationOfProjectedProducts and others). Comparison only (the section Relation to the manuscripts), never a route input."
+cited_for = ["Relation to the manuscripts"]
 
 [[source]]
 id = "OAI26lib"
@@ -44,7 +44,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/RankCircuits/EC, by file and declaration name: Addition, Zeta, Regular, RR, Weierstrass, Disk, Good, Quadratic, MetricAt, FiniteMetric, Ratio, ArchMetric, MetricExists (Model.exists_geo), Metric, Weight (restated); World and Atlas (located only)"
+locator = "lean/OAI/NumberTheory/RankCircuits/EC, by file and declaration name: World (0.17), Addition (1.1), Zeta (1.2), Regular (1.3), RR (1.4, 1.5), Weierstrass (1.6), Disk and Good (2.7), Quadratic (2.8), MetricAt (3.9), FiniteMetric (3.10), Ratio (3.11), ArchMetric (3.12), MetricExists (3.13, Model.exists_geo), Metric (4.14), Weight (4.15); Atlas (located only)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Atlas.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Atlas.lean"
 fetched_at = "2026-12-22T20:25:23Z"
@@ -52,5 +52,23 @@ sha256 = "012ff45f406551a006a14771103f67feab132e6db4cd298d34f3423db33f6894"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/EC/Atlas.lean, as in the EllipticCurveEnvironments manifest (same sha). The fifteen restated files and World.lean were read at the same commit through the same service; every declaration the filing names exists in its file and every filed line range lies inside its file. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same key as in the EllipticCurveEnvironments, GlobalAndLocalRegisters and RankAndOrderOfVanishingForRationalEllipticCurves manifests."
-cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/EC/Atlas.lean, as in the EllipticCurveEnvironments manifest (same sha). The fifteen files the filing restates and World.lean (restated in 0.17) were read at the same commit through the same service; every declaration the filing names exists in its file and every filed line range lies inside its file. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same key as in the EllipticCurveEnvironments, GlobalAndLocalRegisters and RankAndOrderOfVanishingForRationalEllipticCurves manifests."
+cited_for = ["0.17", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.7", "2.8", "3.9", "3.10", "3.11", "3.12", "3.13", "4.14", "4.15"]
+
+[[source]]
+id = "DLMF23"
+authors = "NIST Digital Library of Mathematical Functions"
+title = "§23.6 Relations to Other Functions (Chapter 23, Weierstrass Elliptic and Modular Functions)"
+year = 2026
+venue = "NIST Digital Library of Mathematical Functions, https://dlmf.nist.gov/"
+locator_scheme = "equation"
+locator = "§23.6(i), equation (23.6.9)"
+url = "https://dlmf.nist.gov/23.6"
+fetched_from = "https://dlmf.nist.gov/23.6"
+fetched_at = "2026-12-27T03:38:01Z"
+sha256 = "d35f4c5dc44bf3bb5509a0016155d82ce8f804e7156836cc00b020ad03546341"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Online edition, Version 1.2.9 (release date 2026-12-15, as the page states), read at the access date; equation (23.6.9) expresses Weierstrass's sigma function through theta_1 with the quasi-period eta_1; with 2 omega_1 = 1 and 2 omega_3 = tau it is clause 1.1(g). Cited for that classical relation only."
+cited_for = ["1.1"]
