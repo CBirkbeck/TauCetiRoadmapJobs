@@ -176,7 +176,7 @@
      "id": "1.2",
      "kind": "theorem",
      "name": "EllipticCurveEnvironmentsPartII.ThetaData.exists_section_zeta_pair",
-     "statement": "(a) tail(t) = 2πi·v(κ⁻¹t)/s; ζ(P + [κ⁻¹t]) − tail(t) = [P = 0]/t + g(t), g analytic at 0. (b) mild functions with a defect for (d, z): sections are mild with defect 0; defect 0 ⇒ section; closed under sums, differences, constant multiples, finite sums. (c) ζ-filling of f ∈ S(d, z) along (n, P) (D_(d,z)f/n where n[u] + P = 0, fζ(n[u] + P) elsewhere, x/0 = 0) is mild with defect n·f when f vanishes over n[u] + P = 0; residue section = filling along (1, P). (d) Leibniz for D, and D_(1,a)ψ_a(−a) = 1. (e) [a] ≠ [b] ⇒ ∃ f ∈ S(2, a + b), f(−a) = ψ_b(−a), f = ψ_aψ_b(ζ([u] + [a]) − ζ([u] + [b])) off the poles. (f) every f ∈ S(2, a + b) has f/(ψ_aψ_b) = c + (f(−a)/ψ_b(−a))(ζ([u] + [a]) − ζ([u] + [b])) off the poles.",
+     "statement": "(a) tail(t) = 2πi·v(κ⁻¹t)/s; ζ(P + [κ⁻¹t]) − tail(t) = [P = 0]/t + g(t) for all t near 0, t = 0 included (1/0 = 0), g analytic at 0. (b) mild functions with a defect for (d, z): sections are mild with defect 0; defect 0 ⇒ section; closed under sums, differences, constant multiples, finite sums. (c) ζ-filling of f ∈ S(d, z) along (n, P) (D_(d,z)f/n where n[u] + P = 0, fζ(n[u] + P) elsewhere, x/0 = 0) is mild with defect n·f when f vanishes over n[u] + P = 0; residue section = filling along (1, P). (d) Leibniz for D, and D_(1,a)ψ_a(−a) = 1. (e) [a] ≠ [b] ⇒ ∃ f ∈ S(2, a + b), f(−a) = ψ_b(−a), f = ψ_aψ_b(ζ([u] + [a]) − ζ([u] + [b])) off the poles. (f) every f ∈ S(2, a + b) has f/(ψ_aψ_b) = c + (f(−a)/ψ_b(−a))(ζ([u] + [a]) − ζ([u] + [b])) off the poles.",
      "hypotheses": [
       "theta data T",
       "[a] ≠ [b] in (e)–(f)"
@@ -276,7 +276,7 @@
       {
        "name": "constants",
        "kind": "degenerate",
-       "statement": "constants are elliptic on T² with N = D = 1"
+       "statement": "the constant c is elliptic on T² with N ≡ c and D ≡ 1 in S(0, 0); N = D = 1 meets the criterion only for c = 1"
       }
      ]
     },
@@ -427,7 +427,7 @@
      "id": "2.7",
      "kind": "theorem",
      "name": "EllipticCurveEnvironmentsPartII.ThetaModel.discFn_add_le_max",
-     "statement": "For a theta model: (a) ρ_g(P) = |g·P| at archimedean g; ρ_w(0) = 0, ρ_w(P) = max(1, |x(P)|_w)^(−1/2) over a prime; evenness, 0 ≤ ρ ≤ 1, ρ = 0 iff P = 0, triangle, loss-max bounds with their rearrangements, ρ(nP) ≤ loss_w(n)ρ(P). (b) over a prime: ρ²max(1,|x|) = 1, ρ³max(1,|y|) = 1, ρ = 1 iff P ≠ 0 and |x| ≤ 1 (then |x|, |y| ≤ 1), ρ(P + Q) ≤ max(ρ(P), ρ(Q)), ρ(nP) ≤ ρ(P). (c) over a prime with ρ(P) = ρ(Q) = 1: max(1, |m|)ρ(P + Q) = 1, |Δx|, |Δy| ≤ ρ(P − Q), |Δ| ≤ max(|3x² + a|, |2y|)², √|Δ|ρ(P − Q) ≤ max(|Δx|, |Δy|). (d) x onto ℂ; Δ ≠ 0; good p ⇒ p ∤ Δ, |Δ|_w = 1 over p, Δ ≠ 0 in characteristic p.",
+     "statement": "For a theta model: (a) ρ_g(P) = |g·P| at archimedean g; ρ_w(0) = 0, ρ_w(P) = max(1, |x(P)|_w)^(−1/2) over a prime; evenness, 0 ≤ ρ ≤ 1, ρ = 0 iff P = 0, triangle, loss-max bounds with their rearrangements, ρ(nP) ≤ loss_w(n)ρ(P). (b) over a prime: ρ²max(1,|x|) = 1 and ρ³max(1,|y|) = 1 for P ≠ 0, ρ = 1 iff P ≠ 0 and |x| ≤ 1 (then |x|, |y| ≤ 1), ρ(P + Q) ≤ max(ρ(P), ρ(Q)), ρ(nP) ≤ ρ(P). (c) over a prime with ρ(P) = ρ(Q) = 1: max(1, |m|)ρ(P + Q) = 1 when P + Q ≠ 0, |Δx|, |Δy| ≤ ρ(P − Q), |Δ| ≤ max(|3x² + a|, |2y|)², √|Δ|ρ(P − Q) ≤ max(|Δx|, |Δy|). (d) x onto ℂ; Δ ≠ 0; good p ⇒ p ∤ Δ, |Δ|_w = 1 over p, Δ ≠ 0 in characteristic p.",
      "hypotheses": [
       "a theta model (EllipticCurveEnvironments 3.10(c))",
       "w a place of ℂ"
@@ -479,7 +479,7 @@
      "id": "2.7a",
      "kind": "theorem",
      "name": "EllipticCurveEnvironmentsPartII.shortWeierstrass.discRadius_add_le_max",
-     "statement": "K a field with a nonarchimedean absolute value, a, b ∈ K with |a|, |b| ≤ 1, W: y² = x³ + ax + b with Mathlib's point group, ρ(0) = 0, ρ(P) = max(1, |x(P)|)^(−1/2). (i) 0 ≤ ρ ≤ 1, even, zero only at 0, ρ(P + Q) ≤ max(ρ(P), ρ(Q)), ρ(nP) ≤ ρ(P); balls {ρ ≤ r}, {ρ < r} subgroups. (ii) ρ²max(1,|x|) = 1, ρ³max(1,|y|) = 1 for P ≠ 0; ρ = 1 iff P ≠ 0 and |x| ≤ 1, then |y| ≤ 1. (iii) for ρ(P) = ρ(Q) = 1: max(1, |m|)ρ(P + Q) = 1, distance bounds, |Δ| ≤ max(|3x² + a|, |2y|)², √|Δ|ρ(P − Q) ≤ max(|Δx|, |Δy|). No condition on Δ, characteristic or completeness.",
+     "statement": "K a field with a nonarchimedean absolute value, a, b ∈ K with |a|, |b| ≤ 1, W: y² = x³ + ax + b with Mathlib's point group, ρ(0) = 0, ρ(P) = max(1, |x(P)|)^(−1/2). (i) 0 ≤ ρ ≤ 1, even, zero only at 0, ρ(P + Q) ≤ max(ρ(P), ρ(Q)), ρ(nP) ≤ ρ(P); balls {ρ ≤ r} for r ≥ 0 and {ρ < r} for r > 0 are subgroups. (ii) ρ²max(1,|x|) = 1, ρ³max(1,|y|) = 1 for P ≠ 0; ρ = 1 iff P ≠ 0 and |x| ≤ 1, then |y| ≤ 1. (iii) for ρ(P) = ρ(Q) = 1: max(1, |m|)ρ(P + Q) = 1 when P + Q ≠ 0, distance bounds, |Δ| ≤ max(|3x² + a|, |2y|)², √|Δ|ρ(P − Q) ≤ max(|Δx|, |Δy|). No condition on Δ, characteristic or completeness.",
      "hypotheses": [
       "K a field",
       "|·| a nonarchimedean absolute value on K",
@@ -508,7 +508,7 @@
       {
        "name": "EllipticCurveEnvironmentsPartII.shortWeierstrass.discBall",
        "role": "construction",
-       "statement": "the subgroup {ρ ≤ r}"
+       "statement": "the subgroup {ρ ≤ r}, for r ≥ 0"
       }
      ],
      "tests": [
@@ -525,7 +525,12 @@
       {
        "name": "formal_filtration",
        "kind": "compatibility",
-       "statement": "{ρ ≤ |π|} = points with |x| ≥ |π|⁻², the kernel of reduction"
+       "statement": "{ρ ≤ |π|} = {P : P = 0 or |x(P)| ≥ |π|⁻²}, the kernel of reduction"
+      },
+      {
+       "name": "radius_zero",
+       "kind": "degenerate",
+       "statement": "r = 0: {ρ ≤ 0} = {0} is a subgroup, {ρ < 0} is empty; strict balls need r > 0"
       }
      ]
     },
@@ -575,7 +580,7 @@
       {
        "name": "witness_xsq_plus_one",
        "kind": "computation",
-       "statement": "f = x² + [x ≠ 0] on ℤ, B = 3: q = x²; B = 2 too small; f − B/3 = q at x ≠ 0"
+       "statement": "f = x² + [x ≠ 0] on ℤ, B = 3: iterates x² + 4⁻ⁿ for x ≠ 0 and 0 at x = 0, q = x²; B = 2 too small; f − B/3 = q at x ≠ 0"
       },
       {
        "name": "B_zero",
@@ -660,7 +665,7 @@
      "id": "3.10",
      "kind": "theorem",
      "name": "EllipticCurveEnvironmentsPartII.ThetaModel.exists_isMetricAt_of_lies_over",
-     "statement": "Over a prime: (a) ρ(P) = ρ(Q) ⇒ 1/ρ(P + Q) = max(1/ρ(P), |m|), |Δx|ρ³ ≤ ρ(P + Q), |y(P) + y(Q)|ρ⁴ ≤ ρ(P + Q). (b) |Δx|ρ(P)²ρ(Q)² ≤ ρ(P + Q)ρ(P − Q). (c) doubling correction c_w(P) = max(|3x² + a|ρ⁴, |2y|ρ³): ≤ 1, = 1 if ρ < 1, ≥ |Δ|_w, c_w(P)ρ(2P) = |2y|ρ⁴. (d) raw metric R = log(|σ(P̃)|_w/ρ_w) (R(0) = 0): even, factorises |σ|_w, exp(R(2P) − 4R(P)) = c_w(P), R(2P) ≤ 4R(P), upper parallelogram inequality. (e) a metric at w with constant |Δ|² exists.",
+     "statement": "Over a prime: (a) P, Q, P + Q ≠ 0 and ρ(P) = ρ(Q) ⇒ 1/ρ(P + Q) = max(1/ρ(P), |m|), |Δx|ρ³ ≤ ρ(P + Q), |y(P) + y(Q)|ρ⁴ ≤ ρ(P + Q). (b) P, Q, P + Q, P − Q ≠ 0 ⇒ |Δx|ρ(P)²ρ(Q)² ≤ ρ(P + Q)ρ(P − Q). (c) doubling correction c_w(P) = max(|3x² + a|ρ⁴, |2y|ρ³); for P ≠ 0: ≤ 1, = 1 if ρ < 1, ≥ |Δ|_w, and c_w(P)ρ(2P) = |2y|ρ⁴ if 2P ≠ 0 (c_w(0) = 0). (d) raw metric R = log(|σ(P̃)|_w/ρ_w) (R(0) = 0): even, factorises |σ|_w, exp(R(2P) − 4R(P)) = c_w(P) for P ≠ 0, R(2P) ≤ 4R(P) for all P, upper parallelogram inequality. (e) a metric at w with constant |Δ|² exists.",
      "hypotheses": [
       "a theta model",
       "w lies over a prime"
@@ -703,6 +708,11 @@
        "statement": "(a)–(c) on all sampled points at 2, 3, 5, 7, 11, 13, 383"
       },
       {
+       "name": "zero_slope",
+       "kind": "degenerate",
+       "statement": "y² = x³ − 7x + 10 over 5, P = (1, 2), Q = (2, 2): m = 0, ρ(P + Q) = 1 = 1/max(1, 0); min(ρ(P), 1/|m|) with 1/0 = 0 would give 0"
+      },
+      {
        "name": "good_place",
        "kind": "degenerate",
        "statement": "over a good prime all points safe, δ = ρ, N = R"
@@ -713,7 +723,7 @@
      "id": "3.11",
      "kind": "theorem",
      "name": "EllipticCurveEnvironmentsPartII.ThetaModel.weilPairing_transport",
-     "statement": "g ∈ Aut ℂ. (a) matched pairs M_g ⊆ ℝ² × ℝ², transport ratio r = g(lead(u))/lead(u′), r(0, 0) = 1. (b) on ℤ², r² = 1; g(σ(u)) = rσ(u′), g(X(u)) = r²X(u′), g(Y(u)) = r³Y(u′); r(−x) = r(x); period law; r(2x) = r(x)⁴; parallelogram law. (c) Ω_g(x, y) = r(x + y)/(r(x)r(y)) symmetric bicharacter, Ω_g(x, x) = r(x)², r(nx) = r(x)^(n²). (d) g(φ(x₁, y₁)^(2n)) = φ(x₂, y₂)^(2n) when nP(x) = nP(y) = 0; g(χ_n(P, Q)) = χ_n(g·P, g·Q).",
+     "statement": "g ∈ Aut ℂ. (a) matched pairs M_g ⊆ ℝ² × ℝ², transport ratio r = g(lead(u))/lead(u′), r(0, 0) = 1. (b) on ℤ², r² = 1; g(σ(u)) = rσ(u′), g(X(u)) = r²X(u′), g(Y(u)) = r³Y(u′); r(−x) = r(x); period law; r(2x) = r(x)⁴; parallelogram law. (c) Ω_g(x, y) = r(x + y)/(r(x)r(y)) symmetric bicharacter, Ω_g(x, x) = r(x)², r(nx) = r(x)^(n²). (d) for n ∈ ℕ: g(φ(x₁, y₁)^(2n)) = φ(x₂, y₂)^(2n) when nP(x) = nP(y) = 0; g(χ_n(P, Q)) = χ_n(g·P, g·Q) for P, Q ∈ G_n, with χ_n(P, Q) = φ(Q̃, P̃)^(2n) (EllipticCurveEnvironments 1.3(c) for n ≥ 1; χ₀ = 1 on G₀ = T²).",
      "hypotheses": [
       "a theta model",
       "g an automorphism of ℂ"
@@ -724,6 +734,7 @@
      },
      "prerequisites": [
       "target:1.1",
+      "roadmap:EllipticCurveEnvironments §1.1",
       "roadmap:EllipticCurveEnvironments §1.3",
       "roadmap:EllipticCurveEnvironments §2.5",
       "roadmap:EllipticCurveEnvironments §2.6",
@@ -761,6 +772,11 @@
        "name": "chi_two",
        "kind": "compatibility",
        "statement": "χ₂ = ±1 fixed by every g"
+      },
+      {
+       "name": "chi_zero",
+       "kind": "degenerate",
+       "statement": "n = 0: G₀ = T², χ₀ = 1, (d) reads g(1) = 1; perfectness and the Weil-pairing comparison only for n ≥ 1"
       }
      ]
     },
@@ -768,7 +784,7 @@
      "id": "3.12",
      "kind": "theorem",
      "name": "EllipticCurveEnvironmentsPartII.ThetaModel.exists_isMetricAt_archimedean",
-     "statement": "(a) N_∞(P) = log|γ(P, P)| quadratic; δ_∞(P) = |σ(P̃)|/exp(N_∞(P)) factorises |σ|, ≥ 0, zero only at 0. (b) δ_∞([z]) = |κ(z)|F(z), F continuous, F(0) = 1; δ_∞ continuous. (c) C_∞ with δ_∞ ≍ |P|. (d) chord identity of δ_∞. (e) C_x with δ_∞²max(1, |x|) ∈ [1/C_x, C_x]. (f) for each g a quadratic N_g with |g(σ(z))| = δ_∞(g·[z])exp(N_g([z])). (g) one C_arch with (N_g, δ_∞(g·)) a metric at g for every g.",
+     "statement": "(a) N_∞(P) = log|γ(P, P)| quadratic; δ_∞(P) = |σ(P̃)|/exp(N_∞(P)) factorises |σ|, ≥ 0, zero only at 0. (b) δ_∞([z]) = |κ(z)|F(z), F continuous, F(0) = 1; δ_∞ continuous. (c) C_∞ with δ_∞ ≍ |P|. (d) for P, Q ≠ 0: δ_∞(P + Q)δ_∞(P − Q) = δ_∞(P)²δ_∞(Q)²|x(Q) − x(P)|. (e) C_x with δ_∞(P)²max(1, |x(P)|) ∈ [1/C_x, C_x] for P ≠ 0. (f) for each g a quadratic N_g with |g(σ(z))| = δ_∞(g·[z])exp(N_g([z])). (g) one C_arch with (N_g, δ_∞(g·)) a metric at g for every g.",
      "hypotheses": [
       "a theta model"
      ],
@@ -869,7 +885,7 @@
      "id": "4.14",
      "kind": "theorem",
      "name": "EllipticCurveEnvironmentsPartII.MetrizedThetaModel.abs_slope_mul_le_slack_sq",
-     "statement": "E metrized, w a place. (a) N quadratic with its laws; δ ≥ 0, zero only at 0, even. (b) standard places (over good primes); slack s_w = 1 there, max(2, C_geo) otherwise; 1 ≤ s_w, loss_w(2) ≤ s_w ≤ max(2, C_geo). (c) Z = δ²max(1,|x|) ∈ [1/s_w, s_w] off 0; δ ≤ s_wρ, ρ ≤ s_wδ, δ ≤ s_w; δ = ρ at standard places and where ρ < 1 over a prime. (d) δ(P)²δ(Q)²|Δx| = δ(P + Q)δ(P − Q); |ψ_z(u)| = δ([u] + [z])exp(N([u] + [z])). (e) |a|, |b| ≤ s_w; δ²|x| ≤ s_w; δ³|y| ≤ s_w⁵; |m|r ≤ s_w². (f) exp(2N) ≍ max(|σ|², |X|) within s_w; |Y| ≤ s_w⁵exp(3N). (g) (argued here) δ_w, N_w determined by the theta model.",
+     "statement": "E metrized, w a place. (a) N quadratic with its laws; δ ≥ 0, zero only at 0, even. (b) standard places (over good primes); slack s_w = 1 there, max(2, C_geo) otherwise; 1 ≤ s_w, loss_w(2) ≤ s_w ≤ max(2, C_geo). (c) Z = δ²max(1,|x|) ∈ [1/s_w, s_w] off 0; δ ≤ s_wρ, ρ ≤ s_wδ, δ ≤ s_w; δ = ρ at standard places and where ρ < 1 over a prime. (d) for P, Q ≠ 0: δ(P)²δ(Q)²|x(P) − x(Q)| = δ(P + Q)δ(P − Q); |ψ_z(u)| = δ([u] + [z])exp(N([u] + [z])). (e) |a|, |b| ≤ s_w; δ²|x| ≤ s_w; δ³|y| ≤ s_w⁵; |m(P, Q)|r ≤ s_w² for P, Q, P + Q ≠ 0 and 0 ≤ r ≤ δ(P), δ(Q), δ(P + Q). (f) exp(2N) ≍ max(|σ|², |X|) within s_w; |Y| ≤ s_w⁵exp(3N). (g) (argued here) δ_w, N_w determined by the theta model.",
      "hypotheses": [
       "E a metrized theta model (EllipticCurveEnvironments 4.11(c))",
       "w a place"
