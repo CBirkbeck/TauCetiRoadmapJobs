@@ -36,7 +36,7 @@ The headline theorems of the roadmap are these four.
   `hingeSq_heat_step`.
 
 Not statable at the pins: the rank of a random 0/1 map in the form 2.7(b) at a scale, and the
-wall 3.12(a), with every statement of README 1.4, Layer 2 at a scale and Layer 3. Their
+wall 3.12(a), with every statement of README 1.4 and of Layers 2 and 3 at a scale. Their
 carriers are the hyperfinite universe of the HyperfiniteLengthCategories family: internal types,
 transfer, testable types and legal families; scales, the residue field `R_G` of a scale with its
 orders of magnitude, residue sums and averages; length categories at a scale, with the modular
