@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeaklyCompactCardinals~2",
+  "head": "a1753c363607eb1a3867135396ff4189a5a15517",
+  "pr": 8423,
+  "folder": "WeaklyCompactCardinals",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 39 changed lines since 3c8c8fb. Checked: the five previous remarks (R01, C01, N01, N02 repaired; C02 not repaired, carried as a small correction); the three changed passages recomputed (Fodor's lemma at aleph_0 against Mathlib's IsClub, DirSupClosed, IsStationary and exists_isStationary_preimage_singleton at the pin; the reindexed regressive function of 2.2; the pair coding of second-order variables in 3.1 at zero, successor and limit levels); the IsMahlo citation resolved on main; pull request text read against the head; no change outside the folder. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 14 sorry warnings only (docstrings alone changed). Monk's notes unreachable again (host timed out): its locators stay under Not verifiable.",
+  "text": "d103c2ce3e335087",
+  "supplier_gaps": "add"
+ }
+}
