@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RestrictionToSynchronizedIntervalsPartV~1",
+  "head": "0973ba4db3fc9e99c27531ec660e7c49fce688b2",
+  "pr": 9491,
+  "folder": "RestrictionToSynchronizedIntervalsPartV",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1-1.5 and 2.6-2.10 all checked: every declaration in the ten Locators lines found in the 25 OAI26lib files at 25d68c0, 17 statements compared; OAI26TSF Thm 16.13 p.443, 16.4.2 p.451, 16.4.3 pp.452-453, Thm 18.10(3) p.490 and OAI26BSD Thm 3.80 p.102, 3.7.5 p.103 verified (printed page = marker). 114 supplier citations resolved (RSS, RSS-II, RSS-III, RTSI-III at open heads; HLC, HLC-II, HLC-III, HLC-VI in accepted board designs), all state what is used. Every Check and witness recomputed (31-row table). Automatic checks all passed; dependency check rerun (0 problems), section check rerun (0 findings; HLC ids sit only in the Dependencies paragraphs, N01). Suggested.lean elaborates with no output (no declarations; headlines not statable, docstring correct). Filed text: 15 sections, no departures. Scope third form, decision 1. C01/C02 are on the PR description (dependency paragraph; unconditional end goals and a broken-off sentence); C03 is a route clause number (HotPage (10) for (1)).",
+  "text": "dc8cf7db7139d737",
+  "supplier_gaps": "add"
+ }
+}
