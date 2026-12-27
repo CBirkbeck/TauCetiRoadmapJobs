@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiregularMaps~23",
+  "head": "cdd95266adf5781329f2b8086b540de9ab971242",
+  "pr": 9427,
+  "folder": "QuasiregularMaps",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since d163a5c. Checked: the corrected locality statement of 2.5 and its new Check, recomputed against 2.1 (empty manifold with K < 1, shear, z^2, identity); sampled 2.1 and 2.2 against HeikkilaPankka2025 (1.1), Prywes2019 section 1 and MartioRickmanVaisala1969 2.20; supplier citations DifferentialGeometry 12.1 and SobolevMapsBetweenManifolds 4.5 opened on main; four library declarations at the pin; dependency check 0 problems, section check 0 findings, all automatic checks passed, no supplier gap; Suggested.lean elaborates with sorry warnings only; fingerprint record (2.5 strengthened) stands; title and description agree with the head.",
+  "text": "6d9cbb3f5491fdb5",
+  "supplier_gaps": "add"
+ }
+}
