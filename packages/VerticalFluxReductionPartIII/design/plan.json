@@ -1,0 +1,1016 @@
+{
+ "roadmap": "VerticalFluxReductionPartIII",
+ "title": "Vertical flux reduction, part III — tight strata, the compiled action, deliveries and mixing",
+ "parent": "VerticalFluxReduction",
+ "summary": "Part III of the vertical flux reduction, a supplier of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness: from the strictification theorem for plates (VerticalFluxReduction §3.7(c)) and the extraction theorem for Gaussian flags (ExtractionOfGaussianFlags §2.8) it derives the flux theorem (VerticalFluxReductionPartII §1.3(b)), through the tight strata of a band with their modular length, the plate of a band and its strictifications, the compiled action on the one-cell room with the veto, deliveries for every menu, and mixing over menus by an approachability strategy over histograms of tests.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Near-maximal sectors of a band and their length",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "VerticalFluxReductionPartIII.Band.slack",
+     "statement": "(a) step = left(n.lo) − left(s.lo); for I small at G and sectors x of V^I: slack(x) = (pot(n^I) − pot(x))/step, level(x) = (left(x.lo) − left(s^I.lo))/step, rival(x) = (right(x.hi) − right(s^I.hi))/step; x crisp if slack(x) is tiny at EjS_5, tight if s^I ≤ x ≤ n^I and crisp; slack and level legal. (b) (mass n − mass s)/8 + dim V/(40·tier_6) ≤ step, 0 < step, step moderate at EjS_14 and not tiny at EjS_6, s.lo safe. (c) slack(x) = slack(s^I) − (level(x) + rival(x)); slack(n^I) = 0; level(s^I) = 0; level(n^I) = res|I|ₕ; slack submodular; n^I tight. (d) For I small at EjS_5: n^I is a peak of deck_I; 0 ≤ₐ slack(x) at EjS_5; s^I tight; for crisp x, level(y) + rival(y) ≤ₐ level(x) + rival(x) at EjS_5, and level(y) ≤ₐ level(x) when y.lo ≤ x.hi.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "I small at G; for (d), I small at EjS_5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Stratum.lean (step, step_size, slack, level, rival, Crisp, Tight, conservation, submod, nn, tight_s, Crisp.compete, Crisp.holds); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "roadmap:VerticalFluxReduction §2.5",
+      "roadmap:VerticalFluxReductionPartII §1.1",
+      "roadmap:VerticalFluxReductionPartII §1.2",
+      "roadmap:VerticalFluxReductionPartII §3.9",
+      "roadmap:VerticalFluxReductionPartII §3.10",
+      "roadmap:VerticalFluxReductionPartII §3.11",
+      "roadmap:VerticalFluxReductionPartII §4.12",
+      "roadmap:VerticalFluxReductionPartII §5.18",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [
+      {
+       "name": "conservation",
+       "role": "identity",
+       "statement": "slack(x) + level(x) + rival(x) = slack(s^I)"
+      },
+      {
+       "name": "submodularity",
+       "role": "lattice law",
+       "statement": "slack(x ⊓ y) + slack(x ⊔ y) ≤ slack(x) + slack(y)"
+      },
+      {
+       "name": "values at the ends",
+       "role": "evaluation",
+       "statement": "slack(n^I) = 0, level(s^I) = 0, level(n^I) = res|I|ₕ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty index",
+       "kind": "degenerate",
+       "statement": "for I = ∅ every sector is (⊥, ⊥) = s^∅ = n^∅ and slack, level, rival vanish; level(n^∅) = res 0 = 0"
+      },
+      {
+       "name": "powered north",
+       "kind": "non-example",
+       "statement": "measuring slack from pot(n) instead of pot(n^I) gives slack(n^[2]) = −pot(n)/step, not crisp when val(pot(n)/step) is not tiny at EjS_5"
+      },
+      {
+       "name": "conservation at the ends",
+       "kind": "computation",
+       "statement": "at x = n^I: rival(n^I) = slack(s^I) − res|I|ₕ"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Band.length",
+     "statement": "(a) Exchange(x, x′; y, y′): left(x.lo) + left(y.lo) ≤ left(x′.lo) + left(y′.lo) and right(x.hi) + right(y.hi) ≤ right(x′.hi) + right(y′.hi); Exchange(x, x ⊓ w; w, x ⊔ w) and Exchange(x, x ⊓ f⁻¹y; y, f(x) ⊔ y) for moves f. (b) Exchange gives level(x) + level(y) ≤ level(x′) + level(y′) ≤ level(x) + level(y) + (slack(x) + slack(y)) − (slack(x′) + slack(y′)), and the first inequality for rival. (c) For I, J small at EjS_5, exchanges keep crispness; meets and joins of crisp (tight) sectors are crisp (tight). (d) length(x) = res_(EjS_5) level(x); for tight x: level moderate at EjS_5 and val length =ₐ val level; monotone on tight sectors; additive along exchanges of tight sectors; modular; length(s^I) = 0, length(n^I) = res_(EjS_5)|I|ₕ; legal in (I, x, tightness).",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "I, J small at G; for (c)–(d) small at EjS_5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/StratumOps.lean (Exchange, lattice, splice, length, Exchange.balance, Exchange.crisp, Tight.bounded, Tight.mono, Exchange.add, Tight.modular, certified, length_n); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:VerticalFluxReduction §2.5",
+      "roadmap:VerticalFluxReductionPartII §3.9",
+      "roadmap:VerticalFluxReductionPartII §3.10",
+      "roadmap:VerticalFluxReductionPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7"
+     ],
+     "api": [
+      {
+       "name": "Tight.inf, Tight.sup",
+       "role": "lattice closure",
+       "statement": "meets and joins of tight sectors are tight"
+      },
+      {
+       "name": "Tight.modular",
+       "role": "valuation law",
+       "statement": "length(x ⊓ w) + length(x ⊔ w) = length(x) + length(w) for tight x, w"
+      }
+     ],
+     "tests": [
+      {
+       "name": "counts copies",
+       "kind": "computation",
+       "statement": "length(n^pt) = 1, length(n^[2]) = 2, length(s^I) = 0"
+      },
+      {
+       "name": "residues make the length exact",
+       "kind": "characterisation",
+       "statement": "the exchange defect of level lies in [0, slack sum], zero at x = w = n^I, only tiny in general; the residue is exactly modular"
+      },
+      {
+       "name": "two inequalities",
+       "kind": "non-example",
+       "statement": "a single inequality for pot does not give the level inequality of (b)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Band.Tight.cash",
+     "statement": "unit = step/2; excess(x, y) = mprice(y.lo ⊔ x.hi) − mprice(x.hi) − 2·D(y.lo, x.hi). (a) mass(x^I) = res|I|ₕ·mass(x); D(n^I.lo, s^I.hi)/unit ≤ 16·res|I|ₕ; for all x, y some w has level(y) − level(x) + excess(x, y)/step ≤ slack(x) − slack(w). (b) For I small at EjS_5: deck_I rated; crisp x has safe ends; for tight x, y: bank (length(y) − length(x)) + excess/step ≤ₐ 0 at EjS_5; width length(y) − length(x) ≤ₐ D(y.lo, x.hi)/unit at EjS_5; cash: length(x) < length(y) gives mprice(y.lo ⊔ x.hi) − mprice(x.hi) ≤ 2·D(y.lo, x.hi); absorption: D(y.lo, x.lo) tiny at EjS_8 gives length(y) ≤ length(x).",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "I small at G; for (b) small at EjS_5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Width.lean (unit, bound, excess, compete_left, rated, Crisp.safe, Tight.bank, Tight.width, Tight.cash, Tight.absorb); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:VerticalFluxReduction §2.5",
+      "roadmap:VerticalFluxReductionPartII §3.11",
+      "roadmap:VerticalFluxReductionPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty index",
+       "kind": "degenerate",
+       "statement": "at I = ∅ both sides of the bound of (a) are 0"
+      },
+      {
+       "name": "x = y",
+       "kind": "degenerate",
+       "statement": "width reads 0 ≤ₐ D(x.lo, x.hi)/unit; cash is not asked"
+      },
+      {
+       "name": "absorption is not monotonicity",
+       "kind": "characterisation",
+       "statement": "tight x ≤ y with x.lo = y.lo have equal lengths although x.hi < y.hi is allowed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The plate of a band and its strictifications",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "construction",
+     "name": "VerticalFluxReductionPartIII.Band.tray",
+     "statement": "roof = env(n) with inclusion inc, sill = inc⁻¹(env s), tray = roof/sill with proj; box_I = iso∘inc^I, π_I = proj^I; reveal, close = up, down along (box_I, π_I); release(U) = open(reveal U); wrap(x) = close(env x); U codes x if reveal(U) = env(x); tight code: codes a tight sector. (a) box_I injective, π_I surjective; reveal(⊤) = env(n^I), reveal(⊥) = env(s^I); reveal reflects order; release monotone; all legal. (b) ⊥ codes s^I, ⊤ codes n^I; codes determine release and wrap; tight x is coded by the tight code wrap(x); codes are order isomorphic and keep ⊓, ⊔; a cut coding a crisp sector is a tight code; wrap(release U) codes release(U); legal meets over types small at G of self-coding cuts code their release. (c) For I small at EjS_5, meets and joins of tight codes are tight codes.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "I small at G; for (c) small at EjS_5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Unwrap.lean (roof, sill, tray, boxIncl, boxProj, reveal, release, wrap, reveal_top, reveal_bot, Codes, Valid, Tight.codes, Codes.inf, Codes.sup, Codes.of_crisp); ER/Flux/Meet.lean (release_mono, shell, codes_meet); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:VerticalFluxReduction §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15"
+     ],
+     "api": [
+      {
+       "name": "Codes.release, Codes.wrap",
+       "role": "inverse pair",
+       "statement": "U codes x gives release(U) = x and wrap(x) = U"
+      },
+      {
+       "name": "Codes.inf, Codes.sup, Codes.le_iff",
+       "role": "order isomorphism",
+       "statement": "codes keep ⊓, ⊔ and reflect ≤"
+      }
+     ],
+     "tests": [
+      {
+       "name": "the tray is never zero",
+       "kind": "computation",
+       "statement": "dim tray = mass n − mass s > 0, since step > 0 forces n.lo ≠ s.lo"
+      },
+      {
+       "name": "empty power",
+       "kind": "degenerate",
+       "statement": "tray^∅ = 0, ⊥ = ⊤ codes s^∅ = n^∅"
+      },
+      {
+       "name": "sectors outside the band",
+       "kind": "non-example",
+       "statement": "a sector not above s^I has no code"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Band.Valid.split",
+     "statement": "For wires I, J at EjS_5 and α ∈ Mat_(EjS_5)(J, I): (a) π_J∘run(α) = run(α)∘π_I, box_J∘run(α) = (run(α) × run(α))∘box_I. (b) U codes x gives run(α)(U) codes run(α)(x) ⊔ s^J and U ⊓ ker run(α) codes x ⊓ run(α)⁻¹(s^J); U′ codes y gives run(α)⁻¹(U′) codes n^I ⊓ run(α)⁻¹(y). (c) images and preimages of tight codes are tight codes, with length(release(U ⊓ ker run α)) + length(release(run(α)U)) = length(release U). (d) legal meets of tight codes over a type small at EjS_5 are tight codes.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "I, J integer wires at EjS_5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/UnwrapMatrix.lean (natural_proj, natural_incl, Codes.image, Codes.preimage, Codes.ker, Valid.image, Valid.preimage, Valid.split); ER/Flux/Meet.lean (valid_meet); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "roadmap:VerticalFluxReduction §1.1",
+      "roadmap:VerticalFluxReduction §1.2",
+      "roadmap:VerticalFluxReduction §2.5",
+      "roadmap:VerticalFluxReductionPartII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero arrow",
+       "kind": "degenerate",
+       "statement": "run(0)(U) = ⊥ codes s^J; U ⊓ ker run(0) = U codes x; length(x) + 0 = length(x)"
+      },
+      {
+       "name": "identity arrow",
+       "kind": "degenerate",
+       "statement": "run(id)(U) = U codes x; U ⊓ ker = ⊥ codes s^I; 0 + length(x) = length(x)"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "construction",
+     "name": "VerticalFluxReductionPartIII.Band.plate",
+     "statement": "(a) For I small at EjS_5, legal wires W_i and legal tight codes U_i of tray^(W_i), ψ_W⁻¹(Π_i U_i) is a tight code. (b) The plate of b: the plate of VerticalFluxReduction §3.7(a) on tray at EjS_5 ≤ G, with tight cuts the tight codes, length ℓ(U) = length(release U) and enumeration browse_k(A, i) = the hull in tray^A of the mill's zone browse(k, a)(i); all axioms hold.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Plate.lean (Wire, slot, valid_pi, plate); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.4",
+      "target:2.5",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:VerticalFluxReduction §1.2",
+      "roadmap:VerticalFluxReduction §2.5",
+      "roadmap:VerticalFluxReduction §3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the split at the extremes",
+       "kind": "degenerate",
+       "statement": "for α = 0 and α = id the split reads ℓ(U) + ℓ(⊥) = ℓ(U), true as ℓ(⊥) = 0"
+      },
+      {
+       "name": "full length",
+       "kind": "computation",
+       "statement": "ℓ(⊤) at A is res_(EjS_5)|A|ₕ"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Band.Port.post",
+     "statement": "For a strictification (K, pass) of the plate of b and read(x) = pass(wrap x): (a) read legal on tight families; for tight x, y: dim read(x) = length(x), read keeps ⊓ and ⊔, monotone; every legal family of zones over a testable type is read of a legal family of tight sectors. (b) room(A) = read(n^A) as an object is whole, of dimension res_(EjS_5)|A|ₕ. (c) post(x) ⊆ room(A) with zone read(x); legal; post(n^A) = ⊤; dim post(x) = length(x); for tight x, y with D(x.lo, y.lo) tiny at EjS_8, post(x) ≤ post(y).",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "(K, pass) a strictification of the plate of b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Pass.lean (Port, read, dim_read, read_inf, read_sup, read_onto, room, whole, room_dim, post, dim_post, receive); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.4",
+      "target:2.6",
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:VerticalFluxReduction §3.7",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [
+      {
+       "name": "dim_post",
+       "role": "dimension",
+       "statement": "dim post(x) = length(x) for tight x"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rooms of small wires",
+       "kind": "degenerate",
+       "statement": "room(∅) = 0, dim room(pt) = 1"
+      },
+      {
+       "name": "the south reads ⊥",
+       "kind": "computation",
+       "statement": "read(s^A) has dimension 0, so post(s^A) = ⊥"
+      },
+      {
+       "name": "subobjects forget upper cuts",
+       "kind": "characterisation",
+       "statement": "tight x, y with x.lo = y.lo have post(x) = post(y)"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Band.Port.act",
+     "statement": "run_p(α) = run(α) on powers of V; act(α) = byMap(α) : room(A) → room(B). (a) run_p(α) is a move deck_A → deck_B; act is functorial and additive with act(0) = 0. (b) For tight x and s′ = s^B: act(α)(post x) = post(run_p(α)(x) ⊔ s′); run_p(α)(x) ⊔ s′ and x ⊓ run_p(α)⁻¹(s′) are tight; dim(post(x) ⊓ ker act(α)) = length(x ⊓ run_p(α)⁻¹(s′)).",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "(K, pass) a strictification of the plate of b",
+      "α : A → B an arrow of integer wires at EjS_5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Pass.lean (run, act, moves_run, post_image, io, dim_kernel, act_comp, act_add); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.7",
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:VerticalFluxReductionPartII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity arrow",
+       "kind": "degenerate",
+       "statement": "act(id)(post x) = post(x), kernel of dimension length(s^A) = 0"
+      },
+      {
+       "name": "zero arrow",
+       "kind": "degenerate",
+       "statement": "act(0)(post x) = ⊥, kernel of dimension length(x)"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Band.Port.equipped",
+     "statement": "pt = ★Unit, stone = room(pt), coil(I) = Π_(i∈I) pt. (a) dim stone = 1; |coil I|ₕ = |I|ₕ; stone^I = room(coil I) for I small at EjS_5. (b) For A small at ledgerD, vertical(A) is a vertical arrow from V^A (in C at G) to room(A) (in K at EjS_5) at control scale ledgerD with the slack of 1.1, south s^A, north n^A, pass = post, unit = step/2. (c) Deliver_K(W, ok) iff W = obj(ω), ok = live_ω for a window ω of some vertical(A). (d) The stone is equipped for Deliver_K.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "(K, pass) a strictification of the plate of b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Vertical.lean (cell, stone, dim_stone, coil, room_coil, coarse, vertical, Deliver, equipped); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.7",
+      "roadmap:ExtractionOfGaussianFlags §2.3",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:GlobalAndLocalRegisters §4.11",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:VerticalFluxReduction §1.2",
+      "roadmap:VerticalFluxReductionPartII §1.1",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "powers of the stone",
+       "kind": "computation",
+       "statement": "dim stone^∅ = 0, dim stone^[2] = 2 = dim room(coil [2])"
+      },
+      {
+       "name": "equipment needs two scales",
+       "kind": "non-example",
+       "statement": "the identity arrow at one scale satisfies the arrow clauses and gives no equipment; here EjS_5 < G"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Compiling endomorphisms of the stock",
+   "targets": [
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Band.Port.trace",
+     "statement": "Pointers F : V → V^A, passable if a move base → deck_A; f mobile if a move base → base; eye, back; ζ the precision at EjS_8. (a) For guarded y and mobile f: y.lo ⊆[ζ] f⁻¹(y.lo), so f and passable F keep y.lo at ζ; a mobile f with kernel tiny at EjS_8 reflects y.lo; run_p(α) maps W^A into W^B. (b) track(F) = (F(n) ⊔ s^A) ⊓ n^A is tight for passable F, contains F(n.lo) at ζ, and its lower cut is F(n.lo) + (s.lo)^A at ζ. (c) trace(F) = post(track F): intertwining pointers give act(α)(trace F) ≤ trace(H); act(α)(trace F) = ⊤ when run_p(α)∘F = eye; trace(F) ⊓ ker act(α) = ⊥ when run_p(α)∘F = eye∘f with ker f tiny at EjS_8.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "(K, pass) a strictification of the plate of b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Track.lean (Pointer, Passable, Mobile, eye, scope, guided, travels, run_safe, return_of_ker, track, treads, direct, unpack); ER/Flux/Trace.lean (trace, project, onto_cell, faithful, sample); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:VerticalFluxReduction §1.1",
+      "roadmap:VerticalFluxReductionPartII §1.2",
+      "roadmap:VerticalFluxReductionPartII §3.9",
+      "roadmap:VerticalFluxReductionPartII §5.18",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the eye",
+       "kind": "computation",
+       "statement": "track(eye) = n^pt and trace(eye) = ⊤"
+      },
+      {
+       "name": "the zero pointer",
+       "kind": "degenerate",
+       "statement": "track(0) = s^A and trace(0) = ⊥"
+      },
+      {
+       "name": "return needs the small kernel",
+       "kind": "non-example",
+       "statement": "f = 0 maps everything into y.lo, and dim ker 0 = dim V is not tiny at EjS_8"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Band.Port.compile",
+     "statement": "(a) pair(F, H) = run_p(inl)∘F + run_p(inr)∘H, passable, with components F and H, determined by its components. (b) For mobile f, Γ(f) = trace(pair(eye, eye∘f)); act(fst) on Γ(f) is a bijection onto the stone; compile(f) = act(snd)∘inc∘(act(fst)∘inc)⁻¹ is legal, compile(f)(act(fst) y) = act(snd) y on Γ(f), injective if ker f is tiny at EjS_8. (c) compile(f)(act(α) y) = act(γ) y for y ∈ trace(F) when run_p(α)∘F = eye∘g and run_p(γ)∘F = eye∘f∘g. (d) compile(id) = id, compile(0) = 0, compile additive and multiplicative, depends only on f; id + id injective on the stone.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "(K, pass) a strictification of the plate of b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Fork.lean (fork, fork_passable, fork_fst, fork_eta); ER/Flux/Compile.lean (plot, graph, chart, compile, compile_inj, at_graph, compute); ER/Flux/Law.lean (readout, compile_id, compile_zero, compile_add, compile_comp, stone_double); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.10",
+      "roadmap:VerticalFluxReduction §1.2",
+      "roadmap:VerticalFluxReductionPartII §3.9"
+     ],
+     "api": [
+      {
+       "name": "compile_add, compile_comp",
+       "role": "ring homomorphism",
+       "statement": "compile(f + g) = compile f + compile g, compile(f∘g) = compile f∘compile g"
+      }
+     ],
+     "tests": [
+      {
+       "name": "natural numbers",
+       "kind": "computation",
+       "statement": "compile(c·id_V) = c·id_stone for standard natural c"
+      },
+      {
+       "name": "identity and zero from traces",
+       "kind": "compatibility",
+       "statement": "act(snd) vanishes on Γ(0) and act(fst) = act(snd) on Γ(id)"
+      },
+      {
+       "name": "injectivity needs the small kernel",
+       "kind": "non-example",
+       "statement": "compile(0) = 0 is not injective on the stone, and ker 0 is not tiny"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Band.Port.noPort",
+     "statement": "(a) A motion χ of p for an internal environment e and internal stock S: an action of S on V with good scalars and good gates of signed cell tables, a hyperreal L_χ, and kernels tiny at EjS_8 of gates of tables ready at 1/L_χ. (b) The compiled action scalar(σ) = compile(scalar_V σ) on scalars, gate(g) = compile(gate_V g) on signed cell tables, 0 elsewhere, is an action of S on the stone, active at L_χ. (c) For every setup of p the stone has no port.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "(K, pass) a strictification of the plate of b",
+      "e an internal environment, S an internal stock on its number"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Action.lean (Motion, scalar, gate, action, active, noPort); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:2.9",
+      "target:3.11",
+      "roadmap:ObstructionToMixingPartII §1.1",
+      "roadmap:ObstructionToMixingPartII §1.2",
+      "roadmap:ObstructionToMixingPartIII §6.20",
+      "roadmap:ObstructionToMixingPartIII §6.21",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:SamplingFromExpandingNets §1.1",
+      "roadmap:SamplingFromExpandingNets §1.6",
+      "roadmap:VerticalFluxReductionPartII §1.1",
+      "roadmap:VerticalFluxReductionPartII §1.2",
+      "roadmap:VerticalFluxReductionPartII §3.9",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the zero action is not active",
+       "kind": "non-example",
+       "statement": "gate ≡ 0 on the stone has kernel ⊤ ≠ ⊥ at a ready table"
+      },
+      {
+       "name": "scalars stay in their class",
+       "kind": "degenerate",
+       "statement": "identity + identity is not a scalar; the compiled scalar is 0 there"
+      },
+      {
+       "name": "the size of the clock",
+       "kind": "computation",
+       "statement": "v(ledgerD) is equivalent to q_c^1048576 and q_c ≤ Ej_0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Deliveries for every menu, mixing over menus, and the reduction",
+   "targets": [
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Menu.delivery",
+     "statement": "A delivery of d for a template θ: I small at EjS_5 and at G, a sector x of V^I and a legal u : N → Sub obj(x) with x.lo, x.hi and every up(emit(u)(i)) safe, penalty(u) ≤ 0, 1/tier_7 ≤ dim obj(x), mprice(x.hi) − mprice(x.lo) ≤ 2·dim obj(x). (a) A strictification (K, pass) with Output(Deliver_K) gives d a delivery for every θ. (b) If every plate has a strictification, the extraction theorem holds and p has a setup, every menu of p has a delivery for every θ.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "θ a template of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Delivery.lean (Delivery, delivery); ER/Flux/Delivers.lean (delivers); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.6",
+      "target:2.9",
+      "target:3.12",
+      "roadmap:ExtractionOfGaussianFlags §2.3",
+      "roadmap:ExtractionOfGaussianFlags §2.5",
+      "roadmap:ExtractionOfGaussianFlags §2.6",
+      "roadmap:ExtractionOfGaussianFlags §2.8",
+      "roadmap:ExtractionOfGaussianFlags §2.9",
+      "roadmap:VerticalFluxReduction §3.7",
+      "roadmap:VerticalFluxReductionPartII §3.11",
+      "roadmap:VerticalFluxReductionPartII §5.18",
+      "roadmap:VerticalFluxReductionPartII §5.19",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the size of a delivery",
+       "kind": "computation",
+       "statement": "Ej_6^(−3)·Ej_0^(−k)/4 > 2/Ej_7"
+      },
+      {
+       "name": "the price bound is cash",
+       "kind": "compatibility",
+       "statement": "mprice(x.hi) − mprice(x.lo) ≤ 2·dim obj(x) is 1.3(b) for the window's ends"
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "construction",
+     "name": "VerticalFluxReductionPartIII.Job.reel",
+     "statement": "(a) alarm(β, φ) = max(β, max φ) if φ attains a maximum, else β; alarm ≤ e iff β ≤ e and φ ≤ e; legal. (b) Slips x = (σ, u) at I with width, pay_j = price_j(σ.hi) − price_j(σ.lo) − 6·target_j·width, signal_i = up(emit(u)(i)), warn = alarm of securities, pen = penalty; legal; browsable. (c) For |I|ₕ·|J|ₕ ≤ |J′|ₕ a legal family of slips at J packs into a slip at J′ with pen, warn at most the sums and width, pay equal to the sums; padding for |J|ₕ ≤ |J′|ₕ.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "θ a template of C",
+      "I, J, J′ small at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Alarm.lean (alarm, alarm_le, legal_alarm); ER/Flux/Slip.lean (Slip, browsable, width, pay, signal, warn, pen, warn_le); ER/Flux/Reel.lean (reel, pad); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "roadmap:ExtractionOfGaussianFlags §2.9",
+      "roadmap:VerticalFluxReduction §2.5",
+      "roadmap:VerticalFluxReductionPartII §3.9",
+      "roadmap:VerticalFluxReductionPartII §3.10",
+      "roadmap:VerticalFluxReductionPartII §3.11",
+      "roadmap:VerticalFluxReductionPartII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the floor alone",
+       "kind": "degenerate",
+       "statement": "alarm(β, φ) = β for N empty; max(β, φ(i)) for N = {i}"
+      },
+      {
+       "name": "one copy",
+       "kind": "degenerate",
+       "statement": "I = pt is padding"
+      },
+      {
+       "name": "the factor 6",
+       "kind": "characterisation",
+       "statement": "pay_j ≤ 4·target_j·width iff the price gain is ≤ 10·target_j·width"
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Job.yields",
+     "statement": "Pad = [EjN_6], Round = [EjN_10]; sales_d(x) = Σ_(i∈Page) pay_(d(i))(x); loss_d(x) = alarm of pen, warn − tier_15, 1/tier_7 − width, sales + tier_11 and |pay_j| − tier_7. (a) the criterion for loss ≤ e; fair slips; loss ≤ 1/tier_9 gives fair. (b) sales_d = (mprice(σ.hi) − mprice(σ.lo) − 6·width)·denom_d; |pay_j| ≤ tier_7 on safe ends for I small at EjS_5; safe U has security ≤ tier_15. (c) A delivery of d for θ gives a legal slip at Pad with loss_d ≤ 0.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "θ a template of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Trial.lean (Pad, Round, pad_room, round_room, sales, loss, trial, Fair, fair); ER/Flux/Yield.lean (sales_eq, pay_bound, quiet, yields); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:4.13",
+      "target:4.14",
+      "roadmap:VerticalFluxReductionPartII §1.1",
+      "roadmap:VerticalFluxReductionPartII §1.2",
+      "roadmap:VerticalFluxReductionPartII §3.9",
+      "roadmap:VerticalFluxReductionPartII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "comparisons",
+       "kind": "computation",
+       "statement": "1/Ej_7 − 1/Ej_9 ≥ 1/Ej_8 and 101·Ej_7 ≤ Ej_9"
+      },
+      {
+       "name": "sales are negative",
+       "kind": "computation",
+       "statement": "a delivery has sales ≤ −4·width·denom_d"
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Job.rounds",
+     "statement": "Histograms: internal maps tests → [EjN_19 + 1]; listings: internal maps from histograms to menus; the approachability property of a listing. (a) Some listing has it; |histograms|ₕ ≤ tinyHorizon, testable. (b) If every menu has a delivery for θ, for every listing a legal family of slips at Pad fair for the listed menus exists. (c) The property and a fair family give c : Round → histograms with Σ_(i∈Round) pay_j(x_(c_i)) ≤ tier_10/tier_9 for every test j.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "θ a template of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Sessions.lean (File, Deck, Strategy, strategy, few, sessions, rounds); ER/Flux/Game.lean (round_counts, pick, play, strategy); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "target:4.15",
+      "roadmap:RegretMinimizationAndEquilibria Layer 1",
+      "gap:pure-response-orthant-approachability",
+      "roadmap:VerticalFluxReductionPartII §4.16",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "listing a histogram",
+       "kind": "computation",
+       "statement": "for two tests, the listed hyperfinite sum is c(j₁)·u(c, j₁) + c(j₂)·u(c, j₂)"
+      },
+      {
+       "name": "the rounds are enough",
+       "kind": "non-example",
+       "statement": "Ej_10 rounds suffice; Ej_9 rounds would not meet the per-test bound"
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.Job.answer",
+     "statement": "If every menu of p has a delivery for θ: (a) a legal slip y at Big with pen ≤ width/100, warn ≤ tier_16, width ≥ tier_10/tier_8 and pay_j ≤ tier_10/tier_9; (b) security(U) ≤ tier_16 gives U synchronised; (c) the request of p has an answer for θ.",
+     "hypotheses": [
+      "z an input with a regime, m a mill of z with cold category C at G, p a job with stock V, d a menu of p, b a band of d with north n, south s and tilt t",
+      "θ a template of C with a delivery of every menu of p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Answer.lean (mix, clear, answer); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:VerticalFluxReductionPartII §1.1",
+      "roadmap:VerticalFluxReductionPartII §1.2",
+      "roadmap:VerticalFluxReductionPartII §1.3",
+      "roadmap:VerticalFluxReductionPartII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the last comparison",
+       "kind": "computation",
+       "statement": "4·target_j·width(y) ≥ 4·Ej_5^(−k)·Ej_10/Ej_8 ≥ Ej_10/Ej_9"
+      },
+      {
+       "name": "threshold",
+       "kind": "non-example",
+       "statement": "tier_21 in place of tier_16 would bound charge only by Ej_19, not tiny"
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "VerticalFluxReductionPartIII.reduction",
+     "statement": "If every plate has a strictification (VerticalFluxReduction §3.7(c)) and the extraction theorem for Gaussian flags holds (ExtractionOfGaussianFlags §2.8), the flux theorem (VerticalFluxReductionPartII §1.3(b)) holds: (P) Prediction(m, r) for every input, mill and pool; (A) for every input with a regime, mill, pool and request valid for the pool with a setup, every template has an answer: a sector σ of V^Big and a legal u : N → Sub obj(σ) with synchronised ends and emits, price_j gain ≤ 10·target_j·dim obj(σ), 1 ≤ dim obj(σ), penalty(u) ≤ dim obj(σ)/100. (P) uses neither hypothesis.",
+     "hypotheses": [
+      "every plate has a strictification",
+      "the extraction theorem for Gaussian flags"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Flux/Main.lean (reduction); proved in the collection's Lean development"
+     },
+     "prerequisites": [
+      "target:4.13",
+      "target:4.17",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "roadmap:ExtractionOfGaussianFlags §2.8",
+      "roadmap:VerticalFluxReduction §3.7",
+      "roadmap:VerticalFluxReductionPartII §1.3",
+      "roadmap:VerticalFluxReductionPartII §2.8",
+      "roadmap:VerticalFluxReductionPartII §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "independent conjuncts",
+       "kind": "characterisation",
+       "statement": "(P) holds for every input, with or without a regime"
+      },
+      {
+       "name": "the doubling clause",
+       "kind": "compatibility",
+       "statement": "the setup's id + id injective makes p a job and gives id + id injective on the stone"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "VerticalFluxReduction",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.5",
+    "§3.7"
+   ],
+   "what": "integer matrices and their action, integer wires with run and ψ_W, operations on sectors, envelopes, subquotient presentations, the pavilion, plates, strictifications, the strictification theorem and what a strictification identifies"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.8",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§4.12",
+    "§4.16",
+    "§5.18",
+    "§5.19"
+   ],
+   "what": "regime, requests, validity, setups, answers, the flux theorem, the prediction of heights, jobs, seats, moves, scores, prices, security, menus, rated seats, potentials, peaks, browsable choice, guarded sectors, bands, the band theorem (cited at the numbering of its filed text)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "transfer, testable types and retracts onto probes, legality"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§4.12",
+    "§4.13",
+    "§5.14"
+   ],
+   "what": "orders of magnitude, scales, residue fields, small types, extrema, residue sums, telescoping, the sequences of scales"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§1.1",
+    "§2.6",
+    "§2.7",
+    "§3.9",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.17"
+   ],
+   "what": "precisions, zones, leakage, objects, hulls, maps, rank–nullity, quotients, products and their dimension"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§4.14"
+   ],
+   "what": "sectors, obj, up, through"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§2.5",
+    "§2.6",
+    "§2.8",
+    "§2.9"
+   ],
+   "what": "powers and their isomorphisms, slack bands, vertical arrows, windows, recipients, equipment, no port, Output, the extraction theorem, templates"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§3.13"
+   ],
+   "what": "whole objects and byMap"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "sections": [
+    "§6.21"
+   ],
+   "what": "pools, paints, Prediction"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§2.5",
+    "§4.11",
+    "§5.13"
+   ],
+   "what": "inputs, depth completeness, mills"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "environments, stocks, signed cell tables, scalars, readiness"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartII",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "actions of a stock, closure of scalars and signed cell tables"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartIII",
+   "sections": [
+    "§6.20",
+    "§6.21"
+   ],
+   "what": "the clock, activity, the veto"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "sections": [
+    "§1.1",
+    "§1.6"
+   ],
+   "what": "clocks and ports"
+  },
+  {
+   "roadmap": "RegretMinimizationAndEquilibria",
+   "sections": [
+    "Layer 1"
+   ],
+   "what": "the addition: approaching the nonpositive orthant with pure responses, a new section after §1.5"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+   "what": "plans to take the flux theorem, through 4.18, as a hypothesis of its arrangement"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "plans to take the flux theorem, through 4.18, as hypothesis (i) of its arrangement"
+  },
+  {
+   "roadmap": "ZerosOfEllipticLFunctions",
+   "what": "end goal; its formal proof applies the reduction"
+  },
+  {
+   "roadmap": "RankAndOrderOfVanishing",
+   "what": "end goal; its formal proof applies the reduction"
+  },
+  {
+   "roadmap": "TateShafarevichFiniteness",
+   "what": "end goal; its formal proof applies the reduction"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "pure-response-orthant-approachability",
+   "title": "Approaching the nonpositive orthant with pure responses",
+   "neededBy": [
+    "4.16"
+   ],
+   "detail": "RegretMinimizationAndEquilibria §1.5 proves Blackwell approachability for mixed strategies over finite action sets in expected payoff. 4.16(a) transfers the pure-response form: for a finite nonempty X with n elements, any set C and u : C × X → ℝ with |u| ≤ R, (i) if every nonnegative weight w has a response c with Σ_x w(x)·u(c, x) ≤ 0, then for every K there are c_1, …, c_K with Σ_x max(Σ_k u(c_k, x), 0)² ≤ K·n·R²; (ii) for M ∈ ℕ with M ≥ 1 the hypothesis of (i) holds if every h : X → ℕ with Σ h = M has a response with Σ_x h(x)·u(c, x) ≤ −n·R. Route: the potential Σ_x max(S_K(x), 0)² with TauCeti.max_add_sq_sub_bounds, and rounding with Nat.floor. The filed text asks for it as an addition to RegretMinimizationAndEquilibria §1.5; the package writes it as a new section at the end of that roadmap's Layer 1, right after §1.5.",
+   "needs": "Approachability of the nonpositive orthant by pure responses from an arbitrary set, with the histogram condition that implies its hypothesis.",
+   "supplier": "RegretMinimizationAndEquilibria",
+   "section": "Layer 1: online learning over the simplex"
+  }
+ ]
+}
