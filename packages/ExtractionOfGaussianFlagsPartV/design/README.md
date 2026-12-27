@@ -4,7 +4,7 @@
 
 It builds tables of permutations of bit strings as short words in one small set of gates; the expected rank of a random 0/1 matrix of maps on a product of members of a semistable family of subobjects, and the codecs built on it; a calculus of rays, the legal families of flags over an ensemble of objects of a length category at a scale G, measured by normalised means at a precision p, with nearness, calibrated systems, the lattice of cuts modulo p-tiny leakage, waves, cables, glasses, trays, projectors and keyed families; and the one-step expansions of the Gaussian squared hinge. Its headline theorems:
 
-- *A short menu.* For finite I and U, a finite set ℱ of permutations of the bit strings on I and m ≥ 0 with |ℱ|·2^|I| ≤ 2^m and m(m + 1) + |I| ≤ |U|, one set of at most L + 1 permutations of the bit strings on U, L = 4|I|(m + 1)(2m + 1), realises the copy of every g ∈ ℱ along every injection, on every read set of at least m(m + 1) + |I| positions to which g descends, as a word of L letters acting within the read set after a relabelling of U.
+- *A short menu.* For finite I and U, a finite set ℱ of permutations of the bit strings on I and m ≥ 0 with |ℱ|·2^|I| ≤ 2^m and m(m + 1) + |I| ≤ |U|, one set of at most L + 1 permutations of the bit strings on U, L = 4|I|(m + 1)(2m + 1), realises the copy of every g ∈ ℱ along every injection e : I → U, on every read set r of at least m(m + 1) + |I| positions such that g descends to the set of i with e(i) ∈ r, as a word of L letters acting within the read set after a relabelling of U.
 - *The rank of a random 0/1 map.* Let V be a finite-dimensional vector space over a division ring, T a family of subspaces over a finite nonempty set with mean dimension at least dim V/2 − ε and mean dim(T ⊓ Z) at most dim Z/2 + ε for every subspace Z, b ≥ 1 and m = b + b². For a uniform 0/1 matrix A with 2m columns and m rows and uniform indices x_1, …, x_2m, the image of Π_k T(x_k) under the map V^(2m) → V^m that A defines has expected dimension at least m(dim V − 4ε) − 4b·dim V. The same holds at a scale for semistable legal families of subobjects.
 - *The wall.* The cuts of an ensemble modulo p-tiny leakage form a bounded modular lattice.
 - *One-step Gaussian expansions.* For s > 0 and a standard Gaussian Z, φ_s(x) = E max(sZ + x, 0)² satisfies |φ_s(x + y) − φ_s(x) − 2y·E max(sZ + x, 0) − P(Z ≥ −x/s)·y²| ≤ min(1, 2|y|/s)·y², and if t² + s² = u², then |φ_u(x) − φ_s(x) − P(Z ≥ −x/s)·t²| ≤ 2E|Z|³·(|t|/s)·t².
@@ -170,7 +170,7 @@ A *tilt* at G is b ∈ ℕˢ, G-moderate, with b ≥ 1; it has m = b + b², the 
 
 *Proof route.* Both by one argument, with residue sums over the G-small types [b] and [b²] in (a) (HyperfiniteLengthCategoriesPartII §§4.12–4.13) and finite sums in (b) (Mathlib `Finset.sum_range_sub`). Note Δ ≥ 0, from the increment hypothesis at i = 0, as m ≥ 2. For i < b² put v(j) = r(b + i + 1, 2i + j) − r(b + i, 2i + j) ∈ [0, Δ] and w(j) = (3/2)v(j) + v(j + 1). The step inequalities at the columns 2i + j and 2i + j + 1 of the row b + i, added, give Δ − 2η ≤ [r(b + i + 1, 2i + j + 2) − r(b + i, 2i + j)] + w(j + 1) − w(j); the columns used are at most 2b² + b − 1 < 2m. Sum over j < b, with R(i) = Σ_(j<b) r(b + i, 2i + j): B(Δ − 2η) ≤ R(i + 1) − R(i) + w(b) − w(0), and w(b) − w(0) ≤ 5Δ/2 ≤ 3Δ, so R(i + 1) − R(i) ≥ c = B(Δ − 2η) − 3Δ. Sum over i < b²: B²c ≤ R(b²) − R(0) ≤ R(b²) ≤ B·r(m, 2m), by r ≥ 0, b + b² = m and r(m, j) ≤ r(m, 2m). Divide by B > 0: B²(Δ − 2η) − 3BΔ ≤ r(m, 2m), and M(Δ − 2η) − 4BΔ = B²(Δ − 2η) − 3BΔ − 2Bη is at most that.
 
-*Needs:* HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartII 4.13; Mathlib `Finset.sum_range_sub`.
+*Needs:* HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartII 4.13; Mathlib `Finset.sum_range_sub`.
 
 **Checks.**
 
@@ -212,7 +212,7 @@ Let Ω be internally finite, testable and nonempty, and ε ∈ R_G. A legal fami
 
 *Proof route.* (a) Z = ⊥ gives ε ≥ 0 and Z = ⊤ the upper bound; dim(T ⊓ Z) + dim(T ⊔ Z) = dim T + dim Z. (b) 2.5(a) with r(i, j) = avg_A avg_x prof(fan(A, T∘x, j), i), Δ = dim V and η = 2ε. Then r ≥ 0; fan grows with n and is the whole join from n = 2m on, so r(m, j) ≤ r(m, 2m) by 2.6(a); the increments lie in [0, dim V] by 2.6(a). The step: average 2.6(c) over A, using that A ↦ A⟨i, j⟩ is a bijection of the matrices, and over x. Its left side is avg_x dim(T(x_j) ⊔ Z(x)), where Z(x) = slab(fan(A, T∘x, j), i) does not depend on x_j; resampling x_j (an internal bijection of the hands, HyperfiniteLengthCategoriesPartII §4.12) and (a) give at least dim V/2 − 2ε + avg_x dim Z(x)/2, and dim Z(x) is the increment of 2.6(a). Finally r(m, 2m) is the left side of (b), by 2.6(a). (c) avg dim Π_k T(x_k) = 2M·avg dim T ≤ 2M(dim V/2 + ε) and dim Tgt = M·dim V (HyperfiniteLengthCategoriesPartIII §4.17); with (b), the mean cost is at most 2M(dim V/2 + ε) + M·dim V − 2(M(dim V − 4ε) − 4B·dim V) = 8B·dim V + 10M·ε. (d) The routes of 2.6, (a), (b) and (c) with finite uniform averages, 2.5(b) at K = ℝ, the modular law of dimension (Mathlib `Submodule.finrank_sup_add_finrank_inf_eq`), rank–nullity (`LinearMap.finrank_range_add_finrank_ker`), the leakage identity dim f(a) − dim(f(a) ⊓ c) = dim a − dim(a ⊓ f⁻¹c) that these give for linear maps, and dim of a product (`Module.finrank_pi_fintype`).
 
-*Needs:* §§2.5 and 2.6; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 4.17; Mathlib `Submodule.finrank_sup_add_finrank_inf_eq`, `LinearMap.finrank_range_add_finrank_ker`, `Module.finrank_pi_fintype`, `Submodule.pi`.
+*Needs:* §§2.5 and 2.6; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 4.17; Mathlib `Submodule.finrank_sup_add_finrank_inf_eq`, `LinearMap.finrank_range_add_finrank_ker`, `Module.finrank_pi_fintype`, `Submodule.pi`.
 
 **Checks.**
 
@@ -261,7 +261,7 @@ The types of 0/1 matrices, keys, hands and hands of draws are testable.
 
 *Proof route.* (a) Average over the bit. (b) A hand of draws is a pair (key, hand), and Π_k deal(X₁, X₀)(z_k) = plug(y, X₁, X₀)(x) for z_k = (y_k, x_k); so 2.7(c) for both deals gives avg_A avg_y avg_x damage ≤ 2β with β = 8B·dim V + 10M·ε. A legal function on a nonempty testable type attains its minimum (HyperfiniteLengthCategoriesPartII §3.8(e)), which is at most its average, so some A has avg_y d(y) ≤ 2β, with d(y) = avg_x damage(A, y, x) ≥ 0; invert is a bijection of the keys, so some y has d(y) + d(invert y) ≤ 4β, and y or invert(y) has count at least M. (c) out is (⊥, ⊥) at the sources and P(ω_k) at the other columns; push(X)(x) = feed(plug(y, X, lo∘P)(x)) for the map sum_A and the sector out; n = count(y). Upper bound: 2.8(b), and the D of two plugs averages to count(y)·avg_ω D(X(ω), X′(ω)). Lower bound: 2.8(d) with U = plug(y, hi∘S, lo∘P)(x) and Y = plug(y, lo∘S, lo∘P)(x); out.lo ≤ Y and Y ⊔ out.hi = plug(y, lo∘S, hi∘P)(x), so the two costs sum to the damage. Size: dim obj(out) − D(plug(y, hi∘S, lo∘P)(x), plug(y, lo∘S, lo∘P)(x)) = dim plug(y, lo∘S, hi∘P)(x) − dim plug(y, hi∘S, lo∘P)(x), each within its cost of dim Tgt (2.8(a)).
 
-*Needs:* §§2.7 and 2.8; HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 4.17; HyperfiniteLengthCategoriesPartVI 4.14.
+*Needs:* §§2.7 and 2.8; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 4.17; HyperfiniteLengthCategoriesPartVI 4.14.
 
 **Checks.**
 
@@ -278,11 +278,11 @@ The linear profile r(i, j) = iΔ; the second row of V^2 for dim V = 1, with prof
 
 ### Dependencies
 
-- 2.5 uses HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartII 4.13; Mathlib `Finset.sum_range_sub`.
+- 2.5 uses HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartII 4.13; Mathlib `Finset.sum_range_sub`.
 - 2.6 uses 2.5; HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartIII 2.8; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 4.17.
-- 2.7 uses 2.5 and 2.6; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 4.17; Mathlib `Submodule.finrank_sup_add_finrank_inf_eq`, `LinearMap.finrank_range_add_finrank_ker`, `Module.finrank_pi_fintype`, `Submodule.pi`.
+- 2.7 uses 2.5 and 2.6; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 4.17; Mathlib `Submodule.finrank_sup_add_finrank_inf_eq`, `LinearMap.finrank_range_add_finrank_ker`, `Module.finrank_pi_fintype`, `Submodule.pi`.
 - 2.8 uses 2.7; HyperfiniteLengthCategoriesPartIII 2.8; HyperfiniteLengthCategoriesPartIII 3.9; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 3.14; HyperfiniteLengthCategoriesPartVI 4.14.
-- 2.9 uses 2.7 and 2.8; HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 4.17; HyperfiniteLengthCategoriesPartVI 4.14.
+- 2.9 uses 2.7 and 2.8; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIII 4.17; HyperfiniteLengthCategoriesPartVI 4.14.
 
 ## Layer 3: Ensembles of flags: nearness, calibration, walls and transport
 
@@ -292,7 +292,7 @@ This layer is a calculus for families of flags over an ensemble of objects, meas
 
 An *ensemble* E over C is an internally finite, testable, nonempty type Ω with a legal family of objects V(ω) of C and mass(E) = avg_ω dim V(ω) > 0; for legal f : Ω → R_G, mean(f) = avg f/mass(E). Its *cuts* are the legal families a(ω) ∈ Sub V(ω), a bounded modular lattice pointwise. Its *rays* are the legal families X(ω) of flags on V(ω), a lattice pointwise, with 0, X + Y, cut(X, t) = (X(ω)_t) for t ∈ ℝˢ, const_a, scale(X, a) and shift(X, a) for G-moderate a, bit(a) = (1_(a(ω))) for a cut a, and bend(X, f) = (rescore(X(ω), f)) for a *curve* f, a legal monotone map ℝˢ → ℝˢ sending G-moderate elements to G-moderate elements; flip(f)(x) = −f(−x). The statistics are dim a = mean dim a(ω), so that dim ⊤ = 1; leak(a, b) = mean D(a(ω), b(ω)); d2(X, Y) = mean d(X(ω), Y(ω))²; pair, over and tr likewise; energy X = pair(X, X); and tail2(X, Y, a) = mean tail(X(ω), Y(ω), a)² for a ∈ R_G. X and Y are *near* (at p), X ≈ Y, if d2(X, Y) is p-tiny; X is *mild* if energy X is p-moderate. Laws that hold for each ω, or in the joint frame of two flags (HyperfiniteLengthCategoriesPartIV §3.9), pass to means, which are linear and monotone; such laws are called pointwise below.
 
-*Needs:* HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIV 1.2; HyperfiniteLengthCategoriesPartIV 1.3; HyperfiniteLengthCategoriesPartIV 1.4; HyperfiniteLengthCategoriesPartIV 2.7; HyperfiniteLengthCategoriesPartIV 3.9; HyperfiniteLengthCategoriesPartIV 3.10; HyperfiniteLengthCategoriesPartVI 2.7; HyperfiniteLengthCategoriesPartVI 3.10; HyperfiniteLengthCategoriesPartVI 4.13.
+*Needs:* HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIV 1.2; HyperfiniteLengthCategoriesPartIV 1.3; HyperfiniteLengthCategoriesPartIV 1.4; HyperfiniteLengthCategoriesPartIV 2.7; HyperfiniteLengthCategoriesPartIV 3.9; HyperfiniteLengthCategoriesPartIV 3.10; HyperfiniteLengthCategoriesPartVI 2.7; HyperfiniteLengthCategoriesPartVI 3.10; HyperfiniteLengthCategoriesPartVI 4.13.
 
 **Checks.**
 
@@ -364,7 +364,7 @@ Rays X and X′ are *opposed* if both are mild and X + X′ ≈ 0; a ray Z *spli
 
 Comparison: ContinuousRankLatticesAndFiltrationsPartII §4.5 treats opposite pairs x ⊞ x′ = 0 and their cancellation sets {z : ⟨z, x⟩ + ⟨z, x′⟩ = 0} in a CAT(0) space with a cone structure; (a) is a version up to p-tiny errors, not an instance, rays being pseudometric with values in R_G, + on flags not associative and nearness external. OAI26TSF §13.2.6 (from p. 365) with Definition 13.14 (p. 367) makes the pairing additive in each argument by polarization, with labels that are legal families of pairwise orthogonal idempotents summing to the identity and may commute; the library uses calibrated systems, waves and literal bits (3.13–3.16), and no idempotents.
 
-Status: T1. Locator: OAI26lib, LB/Bay.lean (Opp, Splits, Bay, Calibrated, Beam, Spans and their laws); LB/Slice.lean (Beam.d2); proved in the collection's Lean development.
+Status: T1. Locator: OAI26lib, LB/Bay.lean (Opp, Splits, Bay, Cal, Beam, Span and their laws); LB/Slice.lean (Beam.d2); proved in the collection's Lean development.
 
 ### 3.14 Rescoring rays by curves; whole rays
 
@@ -383,7 +383,7 @@ A curve f is *gentle* (at p) with slope d ∈ ℝˢ if f(y) − f(x) ≤ d(y −
 - *The complementary curve.* For f the identity (gentle with slope 1), rest = 0, and (a) reads pair(X, Z) + 0 = pair(X, Z). For f(x) = 2x, gentle with slope 2, rest(x) = 2x − 2x = 0 as well, bend(X, rest) = 0, and (a) reads pair(bend(X, f), Z) = 2pair(X, Z), the scaling law of 3.11(a) for scale(X, 2) = bend(X, f).
 - *The gentle replacement at the integers.* For f(x) = x³ and r = 1: b = ⌊1 + 1⌋ + 1 = 3, u = f on [−1, 1], and g(0) = min(u(1), u(0) + 0) = 0, g(1/2) = min(1, 0 + 3) = 1, g(1) = u(1) = 1: g agrees with f at −1, 0, 1 and has slope at most 6, while f itself is gentle with no slope d, as (d + 1)³ − d³ = 3d² + 3d + 1 > d for every d ≥ 0.
 
-Status: T1. Locator: OAI26lib, LB/Bend.lean (flip, Gentle, rest, bend laws); LB/Integer.lean (Integral, InBox, Whole and their laws); LB/Horn.lean (the flip of a whole curve); proved in the collection's Lean development.
+Status: T1. Locator: OAI26lib, LB/Bend.lean (flip, Gentle, rest, bend laws); LB/Integer.lean (Integral, ZBox, Whole and their laws); LB/Horn.lean (the flip of a whole curve); proved in the collection's Lean development.
 
 ### 3.15 Integral rays as sums of unit steps; literal bits
 
@@ -443,16 +443,17 @@ Status: T1. Locator: OAI26lib, LB/Room.lean (room, pull and its laws); LB/Projec
 
 Let E and D be ensembles over C at G and over C′ at H. A *cable* from (E, p) to (D, q) with budget L ∈ ℝˢ consists of: val p ≼ 1 at val q and val q ≼ 1 at val p; a relation link from the cuts of E to the cuts of D with link(⊤, ⊤) and link(⊥, ⊥); 0 ≤ L with L p-moderate; link(a, u) implies val dim u ≤ₐ L·val dim a at val p; and links a ~ u, a′ ~ u′, b ~ v, b′ ~ v′, c ~ w with Go_p(a, a′, b, b′, c) give Go_q(u, u′, v, v′, w). Here Go_p(a, a′, b, b′, c) means that in Wall(E, p), wall a and wall a′ are complements, wall b and wall b′ are complements, Ports(wall a, wall b, wall b′) and wall a ⊓ wall b ≤ wall c. A *wire* X → X̂ is a ray X of E whole at p and a ray X̂ of D whole at q with link(cut(X, i), cut(X̂, i)) for all i ∈ ℤˢ; a *twin* (X, X′) → (X̂, X̂′) over F is a wave (X, X′) of F with wires X → X̂ and X′ → X̂′.
 
-- (a) Links carry complements, ≤ and = of the walls of complemented cuts. For a twin (X, X′) → (X̂, X̂′), a wire Y → Ŷ and X ≈ Y: X̂ ≈ Ŷ at q. Twins carry OppBits and SplitBits, and carry Horn(X, Y, Z) to Horn(X̂, Ŷ, Ẑ) for wires Y → Ŷ and Z → Ẑ.
+- (a) Links carry complements, ≤ and = of the walls of complemented cuts. For a twin (X, X′) → (X̂, X̂′), a wire Y → Ŷ and X ≈ Y: X̂ ≈ Ŷ at q. Twins (X, X′) → (X̂, X̂′) and (Y, Y′) → (Ŷ, Ŷ′) carry OppBits and SplitBits, giving OppBits(X̂, X̂′) and SplitBits(X̂, Ŷ, Ŷ′), and with a wire Z → Ẑ carry Horn(X, Y, Z) to Horn(X̂, Ŷ, Ẑ).
 - (b) The images (X̂, X̂′) of the twins over F are the seeds of a calibrated system bay(P, F) on D at q, and are waves of it; twins over (X, X′), (Y, Y′), (Z, Z′) with X + Y ≈ Z give X̂ + Ŷ ≈ Ẑ. 0 → 0 is a wire; wires have common boxes; bending both ends by curves f at G and g at H with equal functions, f tame and whole, keeps wires and twins (the partners bent by the flips).
 
-*Proof route.* (a) Go(a, a′, a, a′, c) holds when wall a ≤ wall c, and complements are the case c = ⊤; 3.15(c); Go at the literal cuts. (b) 3.15(b) and 3.16(d) in both directions; a rescored whole ray has its cut at t equal to the cut at the least integer i ∈ [−r, r] with t ≤ f(i) (at r + 1 if there is none), the same on both sides.
+*Proof route.* (a) Go(a, a′, a, a′, c) holds when wall a ≤ wall c, and complements are the case c = ⊤; 3.15(c); Go_p(cut(X, i), cut(X′, 1 − i), cut(Y, j), cut(Y′, 1 − j), c) at the literal cuts, from OppBits and SplitBits of the waves (3.16(d)), with c = cut(X, i) for SplitBits and c = cut(Z, i + j) for Horn. (b) 3.15(b) and 3.16(d) in both directions; a rescored whole ray has its cut at t equal to the cut at the least integer i ∈ [−r, r] with t ≤ f(i) (at r + 1 if there is none), the same on both sides.
 
 *Needs:* §§3.12, 3.15 and 3.16; HyperfiniteLengthCategoriesPartII 1.1.
 
 **Checks.**
 
 - *The identity cable.* For D = E, q = p and link(a, u) meaning wall a = wall u, the budget 1 works (val dim u =ₐ val dim a by 3.12(a)) and Go_p is carried to itself; every whole X gives a wire X → X.
+- *The Horn clause needs a twin over Y.* On the one-sample ensemble with an object of dimension 2 and three lines ℓ₁, ℓ₂, ℓ₃ in it, with 1/2 not p-tiny, let D = E, q = p and link relate ⊤ to ⊤, ⊥ to ⊥, and ℓ₁ to ℓ₁ and to ℓ₂. Among the linked cuts only ⊤ and ⊥ have complementary walls, so Go_p is carried to Go_q, and the budget 1 works: this is a cable. (0, 0) → (0, 0) is a twin, and bit(ℓ₁) → bit(ℓ₁) and bit(ℓ₁) → bit(ℓ₂) are wires. Horn(0, bit ℓ₁, bit ℓ₁) holds, while Horn(0, bit ℓ₁, bit ℓ₂) fails at i = 0, j = 1, where ⊤ ⊓ wall ℓ₁ ≰ wall ℓ₂. (a) does not apply: a twin over bit(ℓ₁) needs a linked cut whose wall is a complement of wall ℓ₁, and there is none.
 
 Status: T1. Locator: OAI26lib, LB/Cable.lean (Go, Cable, Wire, Twin, bay and their laws); proved in the collection's Lean development.
 
@@ -509,11 +510,11 @@ A *tray* of E is a legal family of sectors s(ω) of V(ω) with avg dim obj(s(ω)
 - *The full tray.* s(ω) = (⊥, ⊤) has lab = E, share = 1, up and down the identity, and is wide; (a) reads mean = mean and leak = leak.
 - *Width and share.* For the slice of a wave between i and j, share = dim hi − dim lo = dim cut(R, i) − dim cut(R, j) = width, since cut(R, j) ≤ cut(R, i) for i ≤ j.
 
-Status: T1. Locator: OAI26lib, LB/Tray.lean (Tray, lab, share, Wide and the laws of up, down and see); LB/Slice.lean (slice, its parse and cable, the wires and twins of see); proved in the collection's Lean development.
+Status: T1. Locator: OAI26lib, LB/Tray.lean (Tray, lab, share, Wide and the laws of up, down and see); LB/Slice.lean (Slice and its tray, its parse and cable, the wires and twins of see); proved in the collection's Lean development.
 
 ### 3.22 Codecs on a tray: projectors
 
-Let s be a tray of room(Ω, V) with dim V > 0, and fix a tilt; for an internal permutation g of Ω, every(g) applies g to each coordinate of a hand. The type of hands is testable.
+Let s be a tray of room(Ω, V) with dim V > 0, and fix a tilt; for an internal permutation g of Ω, every(g) applies g to each coordinate of a hand. The type of hands is testable, and for the projector of a packed tray in (c) so are the types of 0/1 matrices, keys and hands of draws of 2.9.
 
 - (a) A *projector* is δ ∈ R_G with a codec for (tilt, s, δ) (2.9) such that δ ≺_p M·mass(lab s). Then |dim obj(out) − n·mass(lab s)| ≺_p n·mass(lab s) and dim obj(out) > 0. With lab(P) = room(hands, obj(out)) and throw(a) = push(a): throw(pull(a, g)) = pull(throw a, every g); leak(throw(up a), throw(up b)) =ₐ leak(a, b), so throw∘up is a glass from lab(s) to lab(P); and leak(a, b) ≺_p share gives wall(throw a) ≤ wall(throw b).
 - (b) For rays X, Y of lab(s), Follows(g, X, Y) means rd(pull(up cut(X, i), g), up cut(Y, i)) ≺_p share for every i. For wires X → X̂ and Y → Ŷ of the glass cable with Follows(g, X, Y): pull(X̂, every g) ≈ Ŷ. For a wide tray with wall pull(lo, g) = wall lo and wall pull(hi, g) = wall hi, whole X and Y and pull(X, g) ≈ Y: Follows(g, see X, see Y).
@@ -528,7 +529,7 @@ Let s be a tray of room(Ω, V) with dim V > 0, and fix a tilt; for an internal p
 - *The ratio B/M.* M = B + B², so B/M = 1/(1 + B) ≤ 1/B; at b = 4, B/M = 1/5 ≤ 1/4, and 32B/M = 32/5. So δ/(M·mass(lab s)) is p-tiny when B⁻¹ and ε are p-tiny multiples of share, which is how the packed tray gives a projector.
 - *Half at a complementary pair.* For complements a, b of V (constant cuts of the room) with dim normalised, dim a + dim b = 1 and dim(a ⊓ z) + dim(b ⊓ z) ≤ dim z, so Half(a, b, 0) holds; for a = b = ⊤, dim(a ⊓ z) + dim(b ⊓ z) = 2·dim z, and Half(⊤, ⊤, ε) needs ε ≥ 1.
 
-Status: T1. Locator: OAI26lib, LB/Projector.lean (Projector, throw, every, Follows, gap, wall_pull); LB/Project.lean (Half, Packed, the projector of a packed tray, slices packed); proved in the collection's Lean development.
+Status: T1. Locator: OAI26lib, LB/Projector.lean (Projector, throwCut, every, Follows, gap, wall_pull); LB/Project.lean (Half, Packed, the projector of a packed tray, slices packed); proved in the collection's Lean development.
 
 ### 3.23 Families of rays keyed by a menu; invariance under scripted words
 
@@ -539,7 +540,7 @@ Let U and R be internally finite, the tapes Tape(U, R) testable, and dim V > 0; 
 
 *Proof route.* (a) 3.11(f) along h(i) = w_i⋯w_(n−1): pull(Y, align h(i)) = pull(pull(Y, align w_i), align h(i + 1)) ≈ pull(Y, align h(i + 1)) by 3.17. (b) Take σ and w from Scripts: X(r) ≈ pull(X(σr), align sew σ), and pull(X(σr), align w) ≈ X(σr) by (a), pulled back by sew σ (3.17); the tapes agree on the columns σ(u), u ∈ r (1.4), so by the first clause pull(pull(X(σr), align sew σ), align implant(e, g)) = pull(pull(X(σr), align w), align sew σ). Echo: for empty s it fixes the columns of r (1.4(c)); otherwise r holds the n bits e(j, i₀) for a fixed i₀ ∈ s, so every row has a read set of at least m(m + 1) + |I|ₕ elements, and (a) applies to the word of implants (1.4(c)).
 
-*Needs:* §§1.4, 3.11 and 3.17; HyperfiniteLengthCategoriesPartVI 4.13.
+*Needs:* §§1.4, 3.11 and 3.17; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategoriesPartVI 4.13.
 
 **Checks.**
 
@@ -553,7 +554,7 @@ The ensemble with dims 1 and 3 and the cut of share 1/4; three lines in a plane,
 
 ### Dependencies
 
-- 3.10 uses HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIV 1.2; HyperfiniteLengthCategoriesPartIV 1.3; HyperfiniteLengthCategoriesPartIV 1.4; HyperfiniteLengthCategoriesPartIV 2.7; HyperfiniteLengthCategoriesPartIV 3.9; HyperfiniteLengthCategoriesPartIV 3.10; HyperfiniteLengthCategoriesPartVI 2.7; HyperfiniteLengthCategoriesPartVI 3.10; HyperfiniteLengthCategoriesPartVI 4.13.
+- 3.10 uses HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategories 4.9; HyperfiniteLengthCategories 4.10; HyperfiniteLengthCategories 4.11; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIV 1.2; HyperfiniteLengthCategoriesPartIV 1.3; HyperfiniteLengthCategoriesPartIV 1.4; HyperfiniteLengthCategoriesPartIV 2.7; HyperfiniteLengthCategoriesPartIV 3.9; HyperfiniteLengthCategoriesPartIV 3.10; HyperfiniteLengthCategoriesPartVI 2.7; HyperfiniteLengthCategoriesPartVI 3.10; HyperfiniteLengthCategoriesPartVI 4.13.
 - 3.11 uses 3.10; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartII 4.13; HyperfiniteLengthCategoriesPartIV 3.9; HyperfiniteLengthCategoriesPartIV 3.10; HyperfiniteLengthCategoriesPartIV 3.11; HyperfiniteLengthCategoriesPartVI 2.6; HyperfiniteLengthCategoriesPartVI 2.7; HyperfiniteLengthCategoriesPartVI 3.10; HyperfiniteLengthCategoriesPartVI 4.13; Mathlib `discrim_le_zero`.
 - 3.12 uses 3.10; ExtractionOfGaussianFlagsPartIV §0.21; ContinuousRankLatticesAndFiltrationsPartIII §2.1; ContinuousRankLatticesAndFiltrationsPartIII §2.2; ContinuousRankLatticesAndFiltrationsPartIII §3.1; ContinuousRankLatticesAndFiltrationsPartIII §3.2; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartIII 0.21; HyperfiniteLengthCategoriesPartIII 2.7; HyperfiniteLengthCategoriesPartIII 2.8; Mathlib `IsModularLattice`, `IsCompl`, `sup_inf_assoc_of_le`.
 - 3.13 uses 3.11.
@@ -566,7 +567,7 @@ The ensemble with dims 1 and 3 and the cut of share 1/4; three lines in a plane,
 - 3.20 uses 3.12, 3.14, 3.15, 3.16, 3.17, 3.18 and 3.19; ExtractionOfGaussianFlags §2.7; HyperfiniteLengthCategoriesPartII 4.13; Mathlib `sup_inf_assoc_of_le`.
 - 3.21 uses 3.12, 3.13, 3.16, 3.18, 3.19 and 3.20; HyperfiniteLengthCategoriesPartVI 4.14.
 - 3.22 uses 2.9, 3.12, 3.15, 3.16, 3.17, 3.18, 3.19, 3.20 and 3.21.
-- 3.23 uses 1.4, 3.11 and 3.17; HyperfiniteLengthCategoriesPartVI 4.13.
+- 3.23 uses 1.4, 3.11 and 3.17; HyperfiniteLengthCategories 3.6; HyperfiniteLengthCategories 3.8; HyperfiniteLengthCategoriesPartVI 4.13.
 
 ## Layer 4: One-step Gaussian expansions
 
@@ -591,7 +592,7 @@ Let Z be a standard Gaussian (law Mathlib `ProbabilityTheory.gaussianReal` 0 1),
 - *The constant.* E|Z|³ = 2^(3/2)·Γ(2)/√π = 2√(2/π) ≈ 1.59577 (StandardDistributions §1.10 at n = 3 and v = 1), so c₃ ≈ 3.19154; with c₃ replaced by E|Z|³ the route's bound 2(|t|/s)t²E|Z|³ would not be covered.
 - *Closed form.* For s > 0, φ_s(x) = (s² + x²)Φ(x/s) + s·x·ϕ(x/s), with Φ and ϕ the standard normal distribution function and density; at s = 1 it gives φ_1(0) = 1/2 and φ_1(0.3) = 1.09·Φ(0.3) + 0.3·ϕ(0.3) ≈ 0.78794, and (b) holds to 10⁻⁷ at the samples (s, t) = (1, 0.5), (0.6, 0.8), (0, 1.3), (2, 0) and x = −1, 0.2, 1.5.
 
-Comparison: (a) and (c) are the two one-step estimates of the finite Lindeberg replacement for the test x ↦ E max(x + sZ, 0)², and (b) is Gaussian convolution; ExtractionOfGaussianFlagsPartVI runs the replacement. The general replacement inequality for martingale differences of constant conditional variance is RandomMatrices §2.7, which this roadmap adds to RandomMatrices (Exact supplier contracts); Tau Ceti's `TauCeti.Probability.abs_integral_pi_sub_integral_pi_le` is the replacement for independent coordinates and tests with a bounded derivative of order r + 1. OAI26TSF §13.2.9 (from p. 379) compares with Gaussians through smooth tests with three bounded derivatives; the library uses the squared hinge x ↦ E max(x + sZ, 0)², whose second derivative 2w(s, x) is not differentiable at the scale of s, with the remainder min(1, 2|y|/s)·y².
+Comparison: (a) and (c) are the two one-step estimates of the finite Lindeberg replacement for the test x ↦ E max(x + sZ, 0)², and (b) is Gaussian convolution; ExtractionOfGaussianFlagsPartVI runs the replacement. The general replacement inequality for martingale differences of constant conditional variance is RandomMatrices §2.7, which this roadmap adds to RandomMatrices (Exact supplier contracts); Tau Ceti's `TauCeti.Probability.abs_integral_pi_sub_integral_pi_le` is the replacement for independent coordinates and tests with a bounded derivative of order r + 1. OAI26TSF §13.2.9 (from p. 379) compares with Gaussians through smooth tests with three bounded derivatives; the library uses the squared hinge x ↦ E max(x + sZ, 0)², whose second derivative is 2w(s, x) and whose third derivative 2ϕ(x/s)/s is of size 1/s, with no bound uniform in s; hence the remainder min(1, 2|y|/s)·y².
 
 Status: T1. Locator: OAI26lib, Taylor.lean (curve, curve_bounds, curve_mono, taylor, combo, taylorC, heat; combo is private there); proved in the collection's Lean development.
 
@@ -605,7 +606,7 @@ The values at x = 0, where the heat step is exact; the weight at s = 1, x = 10; 
 
 ## Downstream consumers
 
-- **ExtractionOfGaussianFlagsPartVI** applies every layer: its compiled menu on blocks uses 1.4, 3.10, 3.11, 3.17 and 3.23; its grading by shifted bins and its packed tray use 3.21 and 3.22; its rounded rays, opposed integral families and first statistics use 3.11–3.17 and 3.21–3.23; its sampling, variance band, transport and vertical carry use 2.5, 2.9 and 3.11–3.22; its replacement step and Gaussian law use 3.11, 3.13, 3.14, 3.17 and 4.24; and its certificate and extraction theorem use 3.18, 3.19 and 3.22. It names RandomMatrices §2.7 as a comparison.
+- **ExtractionOfGaussianFlagsPartVI** applies every layer: its compiled menu on blocks uses 1.4, 3.10, 3.11, 3.17 and 3.23; its grading by shifted bins and its packed tray use 3.21 and 3.22; its rounded rays, opposed integral families and first statistics use 3.11–3.17 and 3.21–3.23; its sampling, variance band, transport and vertical carry use 2.5, 2.9 and 3.11–3.22; its replacement step and Gaussian law use 3.11, 3.13, 3.14, 3.17 and 4.24; and its certificate and extraction theorem use 3.18, 3.19 and 3.22. It names, as a comparison, the section on martingale differences that this roadmap adds to RandomMatrices.
 - Through ExtractionOfGaussianFlagsPartVI, the extraction theorem for Gaussian flags and the arithmetic results of the Summary.
 
 ## Scope and ownership

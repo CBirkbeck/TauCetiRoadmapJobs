@@ -201,6 +201,9 @@
       "where": "DI/Cone.lean (Tilt, m, B, M, MB, cone)"
      },
      "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
       "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
@@ -285,6 +288,11 @@
      "prerequisites": [
       "target:2.5",
       "target:2.6",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
@@ -365,6 +373,11 @@
      "prerequisites": [
       "target:2.7",
       "target:2.8",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
@@ -405,6 +418,11 @@
       "where": "LB/Base.lean (Lab, mass, mean, Stat); LB/Ray.lean; LB/Bend.lean (flip); LB/Metric.lean (Near, Mild)"
      },
      "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
       "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
       "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
       "roadmap:HyperfiniteLengthCategoriesPartIV §1.3",
@@ -680,7 +698,7 @@
      "id": "3.18",
      "kind": "theorem",
      "name": "RayCable",
-     "statement": "Cables (link relation with budget L carrying Go_p to Go_q), wires, twins. (a) links carry complements and walls; twins carry nearness, OppBits, SplitBits, Horn. (b) images of twins are the seeds and waves of a calibrated system bay(P, F); sums carried; 0 → 0; common boxes; bends by equal tame whole curves keep wires and twins.",
+     "statement": "Cables (link relation with budget L carrying Go_p to Go_q), wires, twins. (a) links carry complements and walls; a twin and a wire carry nearness; twins carry OppBits and SplitBits; two twins (X, X′) → (X̂, X̂′), (Y, Y′) → (Ŷ, Ŷ′) and a wire Z → Ẑ carry Horn(X, Y, Z) to Horn(X̂, Ŷ, Ẑ). (b) images of twins are the seeds and waves of a calibrated system bay(P, F); sums carried; 0 → 0; common boxes; bends by equal tame whole curves keep wires and twins.",
      "hypotheses": [
       "E, D ensembles at G, H",
       "val p, val q moderate at one another"
@@ -808,7 +826,8 @@
      "statement": "Projectors (codecs on a tray of a room with δ ≺_p M·mass(lab s)): (a) dimension estimate, throw commutes with pullbacks, throw∘up a glass, walls; (b) Follows(g, X, Y) and its transport through the glass cable and through see; (c) Half(a, b, ε), packed trays; packed trays with B⁻¹ ≺_p share have projectors; slices are packed.",
      "hypotheses": [
       "s a tray of room(Ω, V)",
-      "the type of hands testable"
+      "the type of hands testable",
+      "(c), projector of a packed tray: the types of 0/1 matrices, keys and hands of draws testable"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -857,6 +876,8 @@
       "target:1.4",
       "target:3.11",
       "target:3.17",
+      "roadmap:HyperfiniteLengthCategories §3.6",
+      "roadmap:HyperfiniteLengthCategories §3.8",
       "roadmap:HyperfiniteLengthCategoriesPartVI §4.13"
      ],
      "api": [],
