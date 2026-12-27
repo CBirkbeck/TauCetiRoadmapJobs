@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "QuadraticDistanceLattices"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Torque/Velocity: Kit.lean (UnitSeg, fold, Kit, Runs.parallel, Runs.parallel_shift) (1); Flat.lean (Flat, Flat.grid) (2); Branch.lean (Core, Dense, Core.le_of_dense) (3); Labels.lean (PL, Reads, reads_dir, reads_pl, render) (4); Law.lean (law, mean) (4, 5); Distance.lean (hinge, mean_hinge) (6); Marginal.lean (TailTest, TailTest.unique, marginal) (7); Tilt.lean (active_of_odd, active_of_aff, active_of_axes) and Push.lean (sharp, sup, inf) (8); Torque/Sticky: Rank.lean, Soft.lean, Path.lean (strand, leg) (9); Machine.lean (Screen, Machine), Finish.lean (Machine.band, Machine.drive) (10); cited in 11: Velocity/Tangent.lean, Realize.lean, Gate.lean, Projection.lean, Torque/Ballet/Plane.lean, Ballet/Finale.lean, Prism/Steer.lean, RankCircuits/Por/Determine.lean (determine)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Torque/Velocity/Kit.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Torque/Velocity/Kit.lean"
+fetched_at = "2026-12-27T00:11:14Z"
+sha256 = "fcee0025614f5174592c9302d5e9fe37299ba657c3110882175dd517e4014ad0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this family. Keyed by Torque/Velocity/Kit.lean, the class of the seventeen laws; the other thirteen restated files and Realize.lean and Por/Determine.lean were read at the same commit through the same service, match the filed line locators, and none has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by file and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Section 6.4.1 (p. 392): Definitions 6.35 (p. 392), 6.36, 6.37, Lemma 6.38, Proposition 6.39 (p. 393), Definition 6.43, Corollary 6.44 (p. 395); Section 6.4.2 (p. 399): Definitions 6.51 (p. 399), 6.52 (p. 400), 6.53 (p. 401), Lemma 6.55 (p. 402); Theorem 6.8 (p. 356) with (6.3)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T00:12:33Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Read at commit 25d68c0 of openai/math (Apache-2.0); the same key as OAI26BSD in the other packages of this family. Printed page numbers agree with the running heads of the PDF. Cited for comparisons only (11)."
+cited_for = ["11"]
