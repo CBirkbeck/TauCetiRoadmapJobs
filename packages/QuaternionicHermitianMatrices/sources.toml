@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "QuaternionicHermitianMatrices"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definition 8.4 (p. 819); Lemma 9.16 (pp. 895–896)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T11:05:58Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running head of p. 896 read). Definition 8.4 (widths on the division tower: rows with coefficients in Q or a CM field and their widths x*x) and Lemma 9.16 (decomposition of a marker into quaternionic rows) carry the numbers the filing gives. Comparison only (the filing's closing paragraph), never a route input. Same key and file as in the AbelianCategoriesWithLength and ArithmeticTensorProductFormula manifests."
+cited_for = ["comparison"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM, files QMat/Defs, QMat/Algebra, QMat/Coords, QMat/Mask, QMat/Analysis, ST/QScalar, ST/QField, QMat/Cast, QMat/Complex, QMat/Entries, QMat/Rank/Defs, by path and declaration name"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/QMat/Analysis.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/QMat/Analysis.lean"
+fetched_at = "2026-12-27T11:06:05Z"
+sha256 = "1fcbf6aba3055436d379ff440e1440d630969bf0b4a2aa236c84ae080855e50c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RADCOM/QMat/Analysis.lean (headlines (A) and (B)); the other ten files named in the locator were read at the same commit through the same service. None of the eleven contains sorry, admit or axiom. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same key as in the AbelianCategoriesWithLength, ArithmeticTensorProductFormula and GeometryOfPositiveForms manifests."
+cited_for = ["1", "2", "3", "4", "5"]
