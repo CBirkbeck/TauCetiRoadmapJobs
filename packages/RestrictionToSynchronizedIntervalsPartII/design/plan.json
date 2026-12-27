@@ -737,7 +737,13 @@
       "target:3.8.g"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "PlaceAPI approximation: targets agree at places with one absolute value",
+       "kind": "non-example",
+       "statement": "Q(i), divisor 300 at both complex embeddings s, conj s (degree 300 > adelic cost 100(1 + log 2)^2 + log 2 ~ 287.37); targets 0 at s and N = 10^131 at conj s: |s(x)| <= e^300 and |conj s(x) - N| <= e^300 force N <= 2 e^300, but N/e^300 ~ 5.15; the compatibility condition on targets excludes them"
+      }
+     ]
     },
     {
      "id": "3.8.d",
