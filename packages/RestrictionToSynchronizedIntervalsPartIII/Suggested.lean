@@ -56,13 +56,16 @@ namespace TauCetiRoadmap.RestrictionToSynchronizedIntervalsPartIII
 open Module
 
 /-- **The pencil inequality for linear maps: the direction** (README 0.20(b)). For linear maps
-`A B : V →ₗ[K] V'` out of a finite-dimensional vector space and pairwise distinct scalars
-`c 0, …, c (N - 1)`, the rank of the direction `B` of the pencil `A + c i • B`, counted `N - 1`
-times, is at most the sum of the ranks of its `N` members. For `N = 0` both sides are `0`
-(truncated subtraction). -/
+`A B : V →ₗ[K] V'` of finite rank and pairwise distinct scalars `c 0, …, c (N - 1)`, the rank of
+the direction `B` of the pencil `A + c i • B`, counted `N - 1` times, is at most the sum of the
+ranks of its `N` members. For `N = 0` both sides are `0` (truncated subtraction). The finite rank
+of `A` and `B` holds whenever `V` or `V'` is finite-dimensional; without it, `finrank` reads an
+infinite rank as `0` and the inequality fails (`A = id` on an infinite-dimensional space, `B` of
+rank one, `c = ![0, 1]`). -/
 theorem pencil_rank_sum_direction {K V V' : Type*} [Field K] [AddCommGroup V] [Module K V]
-    [FiniteDimensional K V] [AddCommGroup V'] [Module K V'] (A B : V →ₗ[K] V') {N : ℕ}
-    (c : Fin N → K) (hc : Function.Injective c) :
+    [AddCommGroup V'] [Module K V'] (A B : V →ₗ[K] V') [FiniteDimensional K (LinearMap.range A)]
+    [FiniteDimensional K (LinearMap.range B)] {N : ℕ} (c : Fin N → K)
+    (hc : Function.Injective c) :
     (N - 1) * finrank K (LinearMap.range B) ≤
       ∑ i, finrank K (LinearMap.range (A + c i • B)) := by
   sorry
@@ -71,8 +74,9 @@ theorem pencil_rank_sum_direction {K V V' : Type*} [Field K] [AddCommGroup V] [M
 of `pencil_rank_sum_direction`, the rank of the offset `A` of the pencil `A + c i • B`, counted
 `N - 1` times, is at most the sum of the ranks of its `N` members. -/
 theorem pencil_rank_sum_offset {K V V' : Type*} [Field K] [AddCommGroup V] [Module K V]
-    [FiniteDimensional K V] [AddCommGroup V'] [Module K V'] (A B : V →ₗ[K] V') {N : ℕ}
-    (c : Fin N → K) (hc : Function.Injective c) :
+    [AddCommGroup V'] [Module K V'] (A B : V →ₗ[K] V') [FiniteDimensional K (LinearMap.range A)]
+    [FiniteDimensional K (LinearMap.range B)] {N : ℕ} (c : Fin N → K)
+    (hc : Function.Injective c) :
     (N - 1) * finrank K (LinearMap.range A) ≤
       ∑ i, finrank K (LinearMap.range (A + c i • B)) := by
   sorry
