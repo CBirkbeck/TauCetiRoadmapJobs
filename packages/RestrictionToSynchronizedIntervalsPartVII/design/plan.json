@@ -9,6 +9,228 @@
  },
  "layers": [
   {
+   "key": "0",
+   "title": "Graph masks, rows, flights, the sky, lengths of bindings and fluency",
+   "targets": [
+    {
+     "id": "0.26",
+     "kind": "theorem",
+     "name": "RebasedTrial.masksAndPeers",
+     "statement": "Belongs in RestrictionToSynchronizedIntervalsPartIV Layer 3. (a) A pin (a₁, a₂) of w × w lies in MM(s, x, y, A) iff a₁ ∈ v(x), a₂ ∈ v(y) and br(s, A)(ev(s, x)(view a₁)) = ev(s, y)(view a₂); a pin a lies in the zone of ker ev(s, x) iff a ∈ v(x) and ev(s, x)(view a) = 0. With Pages(z) and s live: (b) MM(s, x, y, 0) = v(x) × (zone of ker ev(s, y)) and the heights agree; (c) for widths, x ≲_G x′ and y ≲_G y′ give MM(s, x, y, A) ≤ MM(s, x′, y′, A), and ≈_G gives equality. (d) Peer(s, t): both live, 1 ≼_v(G) μ_s, s.a ≈_G t.a, s.b ≈_G t.b, s.t ≈_G t.t; peers have μ, ν and self close at v(G), and some u ≤ s, t is a peer of s. (e) With Pages(z), Peer(s, t), widths x, y and CheapB A: MM(s, x, y, A) = MM(t, x, y, A).",
+     "hypotheses": [
+      "z plates, plain or not; Pages(z) and s live in (b), (c), (e)",
+      "station parameters in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/MM.lean (mem_MM, mem_ev_ker, MM_zero, ht_MM_zero, ev_view, MM_width_le, MM_width, MM_slot) and RB/Peer.lean (log_close, inv_close, Peer, Peer.mu, Peer.nu, Peer.self, Peer.meet, Plates.MM_peer)"
+     },
+     "api": [],
+     "tests": [
+      {
+       "name": "first_coordinate",
+       "kind": "non-example",
+       "statement": "At A = 0 the defining equation leaves a₁ free and puts a₂ in the kernel zone of ev(s, y); the mirrored equation would put the kernel zone of ev(s, x) in the first factor."
+      },
+      {
+       "name": "peers_computed",
+       "kind": "computation",
+       "statement": "Bands (1, 2) and (1 + ε, 2), thickness 1, ε tiny: peers; μ differs by log(1 + ε) ≤ ε, ν by 1 − 1/(1 + ε) ≤ ε; the common lower slot has band (1 + ε, 2)."
+      },
+      {
+       "name": "no_meet_without_mass",
+       "kind": "non-example",
+       "statement": "Bands (1, 1 + ε) and (1 + 2ε, 1 + 3ε), thickness 1: close ends but max a = 1 + 2ε > 1 + ε = min b, no common lower slot; μ_s = log(1 + ε) is tiny, so not peers."
+      }
+     ],
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.5",
+      "mathlib:Real.log_le_sub_one_of_pos"
+     ]
+    },
+    {
+     "id": "0.27",
+     "kind": "theorem",
+     "name": "RebasedTrial.rowsAndSky",
+     "statement": "Belongs in RestrictionToSynchronizedIntervalsPartVI Layer 1. toll(f, x, y) = copair(−f∘x, y); row = toll(br(s, A), ev(s, x), ev(s, y)); shadow = (ey₂ × ey₂)(hull of red₂(p, MM)); wind₂(s, p, e) = ver₂(s, p, powMat(p, e)); liftBill = sepBill + gapBill; for an air ω with AirPage(ω): row₂ = toll(fly₂(s, p, atPrime(p, A)), ey₂(s, p, x), ey₂(s, p, y)) and Sky(s, p, A): Flies(canon, canon, A) and fly₂(s, p, A) keeps knot₂(U′, s, p) for every synchronised U′. (a) ker toll = (x × y)⁻¹(graph f), toll(U × V) = f(x(U)) ⊔ y(V). (b) zone ker row = MM. (c) row(restrict(U, x) × restrict(U, y)) = restrict(U, μ_s) for a width x, wide y, CheapB A; for wide x, y and FliesB(canon, canon, A), red₂ of zone(T ⊓ ker row) = zone(T₂ ⊓ ker row₂) and fly₂(s, p, atPrime(p, A)) keeps knot₂(U, s, p). (d) shadow push under Pass(x, x′, 1), Pass(y, y′, P), CheapB A. (e) for OK A, fly₂(s, p, vertical(p, A)) = ver₂(s, p, A), which keeps knot₂(U, s, p). (f) verY(m, twist(m, e), powMat(p, e)) bijective; Sub(s, p, twist(m, e), m) for e ∈ ℕˢ; range powY = range changeY(twist(m, e), m); dim range powY = unit·(B·res μ_s − res(fare(p, e)·ν_s)) for load(e) moderate at d. (g) liftBill is a Seat; Sky(vertical(p, powMat(p, e))); Flies(m, m′, A) gives Sky(vertical(p, powMat(p, liftBill))·A). (h) local covariance: Sky and Flies give fly(m, m′, A)(knot(U, s, p, m)) ≤ knot(U, s, p, m′); verY carries knot(U, s, p, m) onto knot(U, s, p, twist(m, e)); Flies alone gives the inclusion.",
+     "hypotheses": [
+      "a length category in (a); plates in (b); plates with ColdPage, SectionPage, TrayPage in (d); plates with HotPage and FlightPage in (f)",
+      "otherwise rooted z, live s, p in the menu, Sync(z, U), valid m and m′",
+      "every air ω with AirPage(ω)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RB/Toll.lean (codim_ker, toll, toll_ker, toll_image, row, row_ker, row₂, Sync.row, Sync.row_sync, Sync.fly₂_branch), RB/Shadow.lean (shadow, MM_push, shadow_push), RB/Wind.lean (wind₂, air_vertical), RB/Global.lean (branch₂, Sync.branch₂, Sync.ver₂), RB/Sky.lean (liftBill, seat_liftBill, Sky, sky_cleared, sky_pow, climb, Sync.fly_sky, Sync.twist_pow, Sync.fly), lean/OAI/NumberTheory/RankCircuits/Rectangle/Fly.lean (verY_twist, sub_twist, range_powY, dim_powY)"
+     },
+     "api": [],
+     "tests": [
+      {
+       "name": "toll_sign",
+       "kind": "non-example",
+       "statement": "On ℤ/3 with f, x, y the identity, (u, v) ↦ v − u has the diagonal (the graph of f) as kernel; v + u would have the antidiagonal, missing (1, 1)."
+      },
+      {
+       "name": "zero_family_row",
+       "kind": "compatibility",
+       "statement": "row(s, x, y, 0)(u, v) = ev(s, y)(v), with kernel zone v(x) × (zone of ker ev(s, y)) = MM(s, x, y, 0) by 0.26(b)."
+      },
+      {
+       "name": "power_dimension_sign",
+       "kind": "degenerate",
+       "statement": "At e = 0 the dimension formula gives unit·B·res μ_s = dim Y(s, p, m); with + in place of − it would exceed the dimension of the target."
+      }
+     ],
+     "prerequisites": [
+      "target:0.26",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:RestrictionSpacesOfStations §1.4",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:RestrictionSpacesOfStations §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.9",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.20",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.6",
+      "gap:rtsi4-peers-and-masks"
+     ]
+    },
+    {
+     "id": "0.28",
+     "kind": "theorem",
+     "name": "RebasedTrial.bindingLengths",
+     "statement": "Belongs in RestrictionToSynchronizedIntervalsPartVI Layer 2. (a) Saturation: X, Y free of bar β and mass k, U ≤ X, V ≤ Y free of bar β and mass m, f(U) ≤ V, c < β and Im_c(Y) ≤ range f give f(U) = V ⊓ range f. (b) For plain plates restrict(⊥, x) = ⊥, mass(⊥) = 0, Sync(z, ⊥); spread_b(E) = D(knot(U₁, s, p, m), E) − D(knot(U₀, s, p, m), E). (c) For slim x and an arc (a, b), the arc image of bind(U, p, x) is free of bar B and mass mass(U)·res(x·share(p, a, b)); under Pairing(s, t, p, k) with x = (s.t + t.t)·log p, ⟨ey(s, p, x), ey(t, p, x)⟩ maps it onto (knot(U, s, p, canon) × knot(U, t, p, canon)) ⊓ ker copair(lo, −hi). (d) Under Pairing(s, t, p, k): glaze(U, s, t, p) = lo(s, t, p)(knot(U, s, p, canon)) is legal and monotone in U; hi(knot(U, t, p, canon)) = glaze; dim glaze = mass(U)·res(s.t·ν_t·log p); for w ≤ s with Pairing(w, t, p, k), resY(s, w, p, canon)(knot(U, s) ⊓ ker lo(s, t, p)) = knot(U, w) ⊓ ker lo(w, t, p). (e) For a Seat e: Im_(B/2)(Y(s, p, m)) ≤ range powY(s, p, m, e) and D(knot(U, s, p, m), range powY(s, p, m, e)) = mass(U)·res(fare(p, e)·ν_s); Sub(s, p, m, m′) gives Im_(B/2)(Y(s, p, m′)) ≤ range changeY(s, p, m, m′). (f) Wind gap: res(fare(p, e)·ν_s)·amount(b) ≤ D(knot₂(U₁, s, p), knot₂(U₀, s, p) ⊔ range wind₂(s, p, e)).",
+     "hypotheses": [
+      "a length category with a rolling action in (a)",
+      "plain plates in (b)",
+      "otherwise rooted z, live s, p in the menu, Sync(z, U), valid m and m′"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/RankCircuits/HX/BarSaturation.lean (saturation, tiling), RB/Spread.lean (restrict_bot, mass_bottom, empty_sync, Span.spread, Sync.exact_if_spread), RB/Joint.lean (Sync.arc_free, Sync.joint), RB/Glaze.lean (glaze, glaze_mono, Sync.hi, Sync.dim_glaze), RB/Layer.lean (Sync.res_lo), RB/Ratio.lean (pow_half, change_half, Sync.pow_cost), RB/CropGap.lean (crop_gap, Span.wind_gap)"
+     },
+     "api": [],
+     "tests": [
+      {
+       "name": "saturation_needs_c_lt_beta",
+       "kind": "non-example",
+       "statement": "In (ℤ/4)², f the second projection, U the first factor, V the second: f(U) = 0 ≤ V and Im_2(Y) = 0 ≤ range f, but V ⊓ range f = V ≠ 0 = f(U); c = β is excluded."
+      },
+      {
+       "name": "spread_direction",
+       "kind": "degenerate",
+       "statement": "spread over (U, U) is 0 with amount 0; over (⊥, U) it is D(knot(U, s, p, m), E), knot(⊥) being ⊥."
+      },
+      {
+       "name": "power_cost_ends",
+       "kind": "compatibility",
+       "statement": "At e = 0 both sides vanish; at the full cut knot = Y(s, p, m) and the power cost is the dimension formula of 0.27(f)."
+      }
+     ],
+     "prerequisites": [
+      "target:0.27",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:RestrictionSpacesOfStations §2.10",
+      "roadmap:RestrictionSpacesOfStations §3.11",
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.14",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.15",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.20",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.6",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.8",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.10",
+      "gap:rtsi6-rows-flights-sky"
+     ]
+    },
+    {
+     "id": "0.29",
+     "kind": "definition",
+     "name": "RebasedTrial.fluency",
+     "statement": "Belongs in RestrictionToSynchronizedIntervalsPartII Layer 4. (a) ray(s, p, t, A) = resY(s, t, p, canon)∘fly(s, p, canon, canon, A), legal; fluency(z, s, p, t, A) is the rank of Π_i ray(s, p, t_i, A_i) for a G-small I and legal t, A. (b) SoundScan(r) for a rolling family r of rooted z: every span b has spans c, d with unit = amount(b) + amount(c) + amount(d) such that for s live for z and for the rebased sheets of b, p in the menu, G-small I and legal t, A with t_i ≤ s and Flies(s, p, canon, canon, A_i) for z and for every trial: the fluencies of the trials of b, c, d add up to at most fluency(z, s, p, t, A).",
+     "hypotheses": [
+      "plates, plain or not, in (a)",
+      "rooted z and a rolling family r in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Down/Fluency.lean (rayCanon, legal_rayCanon, fluency) and lean/OAI/NumberTheory/EllipticRank/Down/SoundScan.lean (SoundScan)"
+     },
+     "api": [],
+     "tests": [
+      {
+       "name": "joint_rank",
+       "kind": "non-example",
+       "statement": "Two identity rays of k give the diagonal map of rank 1, not 2; the two coordinate projections of k² give rank 2: fluency is a joint rank, not a sum of ranks."
+      },
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "For I empty every fluency is 0 and the scan reads 0 ≤ 0."
+      }
+     ],
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.6",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13"
+     ]
+    }
+   ]
+  },
+  {
    "key": "1",
    "title": "The rebased system",
    "targets": [
@@ -28,6 +250,7 @@
       "where": "RB/Tablet.lean (tablet, emptyTablet, tablet_frames, dim_empty, Params.Wraps, yTab, y₂Tab, lensTab, ry, ry₂, rl, fy, fy₂, fl)"
      },
      "prerequisites": [
+      "target:0.28",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
       "roadmap:HyperfiniteLengthCategoriesPartVI §4.14",
@@ -35,8 +258,8 @@
       "roadmap:RestrictionSpacesOfStationsPartII §2.7",
       "roadmap:RestrictionSpacesOfStationsPartII §3.11",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-bindings",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.3",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
       "gap:rtsi6-lengths"
      ],
      "api": [
@@ -82,9 +305,10 @@
       "roadmap:RestrictionSpacesOfStationsPartII §5.20",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-guards",
-      "gap:rtsi5-bindings"
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.3",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.6",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7"
      ],
      "api": [],
      "tests": [
@@ -114,12 +338,14 @@
       "where": "RB/Sight.lean (Sight, Shines, focus, beam)"
      },
      "prerequisites": [
+      "target:0.27",
+      "target:0.28",
       "roadmap:RestrictionSpacesOfStationsPartII §1.2",
       "roadmap:RestrictionSpacesOfStationsPartII §2.7",
       "roadmap:RestrictionSpacesOfStationsPartII §3.10",
       "roadmap:RestrictionSpacesOfStationsPartII §3.15",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
-      "gap:rtsi5-bindings",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
       "gap:rtsi6-rows-flights-sky",
       "gap:rtsi6-lengths"
      ],
@@ -152,9 +378,10 @@
       "roadmap:RestrictionSpacesOfStationsPartII §3.12",
       "roadmap:RestrictionSpacesOfStationsPartII §5.20",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-guards",
-      "gap:rtsi5-bindings"
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.3",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.6",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9"
      ],
      "api": [],
      "tests": [
@@ -186,6 +413,8 @@
       "where": "RB/Etch.lean (fx_mu, etch_vx, …, etch_beam); RB/Print.lean (printing, paper, the twenty sends lemmas, port)"
      },
      "prerequisites": [
+      "target:0.27",
+      "target:0.28",
       "target:1.1",
       "target:1.2",
       "target:1.3",
@@ -195,9 +424,12 @@
       "roadmap:RestrictionSpacesOfStationsPartII §3.12",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-guards",
-      "gap:rtsi5-bindings",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.6",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.8",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.10",
       "gap:rtsi6-rows-flights-sky",
       "gap:rtsi6-lengths"
      ],
@@ -252,9 +484,12 @@
       "roadmap:RestrictionSpacesOfStationsPartII §3.8",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-guards",
-      "gap:rtsi5-bindings"
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.1",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.3",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.6",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7"
      ],
      "api": [],
      "tests": [
@@ -296,8 +531,10 @@
       "roadmap:RestrictionSpacesOfStationsPartII §3.9",
       "roadmap:RestrictionSpacesOfStationsPartIII §1.5",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-bindings"
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.3",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.5",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.10"
      ],
      "api": [],
      "tests": [
@@ -329,6 +566,8 @@
       "where": "RB/Invoice.lean (Mounts.cost, instance flight, double_free, wraps, ledger, short_free, sends_change, spills, fee, invoice, change_range, tray_diff)"
      },
      "prerequisites": [
+      "target:0.27",
+      "target:0.28",
       "target:1.4",
       "target:1.5",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
@@ -339,8 +578,9 @@
       "roadmap:RestrictionSpacesOfStationsPartII §3.12",
       "roadmap:RestrictionSpacesOfStationsPartII §5.20",
       "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-bindings",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
       "gap:rtsi6-rows-flights-sky",
       "gap:rtsi6-lengths"
      ],
@@ -374,13 +614,16 @@
       "where": "RB/Calibration.lean (mod_load_neg, neg_fare, safe_unwind, positive, negative, twist_rate, loose, loose_dim, cost_zero, basin_dim)"
      },
      "prerequisites": [
+      "target:0.27",
+      "target:0.28",
       "target:1.4",
       "target:2.8",
       "roadmap:RestrictionSpacesOfStations §2.9",
       "roadmap:RestrictionSpacesOfStationsPartII §1.2",
       "roadmap:RestrictionSpacesOfStationsPartII §1.6",
       "roadmap:RestrictionSpacesOfStationsPartII §3.12",
-      "gap:rtsi5-descent-calculus",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.1",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.4",
       "gap:rtsi6-rows-flights-sky",
       "gap:rtsi6-lengths"
      ],
@@ -414,6 +657,7 @@
       "where": "RB/Suffix.lean (rollY, sends_pow, strict_pow, pow_down, into_roll, suffix); RB/Ember.lean (instance ember)"
      },
      "prerequisites": [
+      "target:0.28",
       "target:1.1",
       "target:1.5",
       "target:2.7",
@@ -422,8 +666,10 @@
       "roadmap:RestrictionSpacesOfStations §2.9",
       "roadmap:RestrictionSpacesOfStationsPartII §3.11",
       "roadmap:RestrictionSpacesOfStationsPartIII §1.6",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-bindings",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.10",
       "gap:rtsi6-lengths"
      ],
      "api": [],
@@ -461,8 +707,11 @@
       "target:2.8",
       "target:2.9",
       "roadmap:RestrictionSpacesOfStationsPartII §3.12",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-bindings"
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.3",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.5",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9"
      ],
      "api": [],
      "tests": [
@@ -490,6 +739,7 @@
       "where": "RB/Tide.lean (raise, sends_air, pour_air, coast, edge_air, edge_all, instance tide)"
      },
      "prerequisites": [
+      "target:0.27",
       "target:1.5",
       "target:2.8",
       "target:2.10",
@@ -498,8 +748,9 @@
       "roadmap:RestrictionSpacesOfStationsPartII §3.12",
       "roadmap:RestrictionSpacesOfStationsPartII §5.19",
       "roadmap:RestrictionSpacesOfStationsPartII §5.20",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-bindings",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
       "gap:rtsi6-rows-flights-sky"
      ],
      "api": [],
@@ -528,6 +779,7 @@
       "where": "RB/Shade.lean (Sends.neg, sends_row, lay, lift_MM, clear_shadow); RB/Emits.lean (muted, emits, instance masks)"
      },
      "prerequisites": [
+      "target:0.27",
       "target:1.2",
       "target:1.5",
       "target:2.10",
@@ -535,7 +787,9 @@
       "target:2.12",
       "roadmap:RestrictionSpacesOfStationsPartII §3.12",
       "roadmap:RestrictionSpacesOfStationsPartII §3.13",
-      "gap:rtsi5-descent-calculus",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.3",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.5",
       "gap:rtsi6-rows-flights-sky"
      ],
      "api": [],
@@ -557,13 +811,14 @@
       "where": "RB/Glass.lean (Sends.kernel_within, lo_ker, hi_ker, layer_kernel, paired, hi_safe, instance glass)"
      },
      "prerequisites": [
+      "target:0.28",
       "target:1.5",
       "target:2.10",
       "roadmap:RestrictionSpacesOfStationsPartII §1.1",
       "roadmap:RestrictionSpacesOfStationsPartII §1.2",
       "roadmap:RestrictionSpacesOfStationsPartII §1.6",
       "roadmap:RestrictionSpacesOfStationsPartII §3.15",
-      "gap:rtsi5-descent-calculus",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
       "gap:rtsi6-lengths"
      ],
      "api": [],
@@ -591,15 +846,18 @@
       "where": "RB/FullRead.lean (cut_vy, cut_comp, down_read, suffix_rolls, full_read); RB/Datum.lean (instance digit)"
      },
      "prerequisites": [
+      "target:0.28",
       "target:1.2",
       "target:1.5",
       "target:2.7",
       "target:2.10",
       "roadmap:RestrictionSpacesOfStationsPartII §3.11",
       "roadmap:RestrictionSpacesOfStationsPartII §3.14",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-guards",
-      "gap:rtsi5-bindings",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.6",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
       "gap:rtsi6-lengths"
      ],
      "api": [],
@@ -631,7 +889,7 @@
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
       "roadmap:RestrictionSpacesOfStationsPartII §1.1",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.11",
-      "gap:rtsi5-descent-calculus"
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2"
      ],
      "api": [],
      "tests": [
@@ -681,8 +939,11 @@
       "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.11",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-bindings"
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.1",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.3",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9"
      ],
      "api": [],
      "tests": [
@@ -709,15 +970,18 @@
       "where": "RB/Current.lean (Frames.rank_stripe, current, fill)"
      },
      "prerequisites": [
+      "target:0.28",
+      "target:0.29",
       "target:1.1",
       "target:1.5",
       "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
       "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
       "roadmap:RestrictionSpacesOfStationsPartII §3.8",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
-      "gap:rtsi2-fluency",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi6-lengths"
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.1",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "gap:rtsi6-lengths",
+      "gap:rtsi2-fluency"
      ],
      "api": [],
      "tests": [
@@ -760,6 +1024,8 @@
       "where": "RB/BillBase.lean (onDouble_sup, vx_rebate, Params.full_powMat, flat_restrict, ev_red, guard, guard_gen, guard_floor)"
      },
      "prerequisites": [
+      "target:0.27",
+      "target:0.28",
       "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
       "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
       "roadmap:RestrictionSpacesOfStations §5.17",
@@ -773,8 +1039,9 @@
       "roadmap:RestrictionSpacesOfStationsPartIII §1.4",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
-      "gap:rtsi5-descent-calculus",
-      "gap:rtsi5-bindings",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.5",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.9",
       "gap:rtsi6-rows-flights-sky",
       "gap:rtsi6-lengths"
      ],
@@ -809,8 +1076,8 @@
       "roadmap:RestrictionSpacesOfStationsPartIII §1.5",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.8",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
-      "roadmap:VerticalFluxReduction §2.3",
-      "gap:rtsi5-bindings"
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §2.7",
+      "roadmap:VerticalFluxReduction §2.3"
      ],
      "api": [],
      "tests": [
@@ -936,6 +1203,7 @@
       "where": "RB/Replace.lean (unplug, plugOff, plugSpell, off_eq, Params.replace_self, emitCart_one, emitCart_replace, helm, helm_cart, helm_paid); RB/Value.lean (Sends.porthole, value, sale)"
      },
      "prerequisites": [
+      "target:0.27",
       "target:1.2",
       "target:1.5",
       "target:2.13",
@@ -952,8 +1220,10 @@
       "roadmap:RestrictionSpacesOfStationsPartIII §2.11",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
       "roadmap:RestrictionSpacesOfStationsPartIII §2.13",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.1",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartV §1.3",
       "roadmap:VerticalFluxReduction §2.3",
-      "gap:rtsi5-descent-calculus",
       "gap:rtsi6-rows-flights-sky"
      ],
      "api": [],
@@ -983,6 +1253,7 @@
       "where": "RB/Upgrade.lean (Wants, buy_gap, Net.fills, upgrade); (e) is this roadmap's"
      },
      "prerequisites": [
+      "target:0.26",
       "target:4.21",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
       "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
@@ -1020,7 +1291,7 @@
      "id": "5.25",
      "kind": "theorem",
      "name": "RebasedTrial.rollSound",
-     "statement": "For rooted z: (a) roll(z) gives each span b the printing of 1.5, the Pages of 2.6–2.15, the totality of 2.16 and the grid actions g_b of 3.17(a) with strut(g_b) = strut(g); (b) roll(z) is sound (RestrictionSpacesOfStationsPartIII §2.13(b)); (c) roll(z) passes the sound scan (RestrictionToSynchronizedIntervalsPartII §4.12(b)).",
+     "statement": "For rooted z: (a) roll(z) gives each span b the printing of 1.5, the Pages of 2.6–2.15, the totality of 2.16 and the grid actions g_b of 3.17(a) with strut(g_b) = strut(g); (b) roll(z) is sound (RestrictionSpacesOfStationsPartIII §2.13(b)); (c) roll(z) passes the sound scan (0.29(b)).",
      "hypotheses": [
       "z plain plates with Rooted(z)"
      ],
@@ -1029,6 +1300,7 @@
       "where": "RB/Roll.lean (roll, roll_sound, roll_soundScan)"
      },
      "prerequisites": [
+      "target:0.29",
       "target:1.5",
       "target:2.6",
       "target:2.7",
@@ -1080,6 +1352,7 @@
     "§2.6",
     "§2.7",
     "§4.12",
+    "§4.13",
     "§5.14"
    ],
    "what": "orders of magnitude and scales; res and val; small types; residue sums; the sequences Slack_i, Ej_j"
@@ -1118,6 +1391,7 @@
   {
    "roadmap": "RestrictionSpacesOfStations",
    "sections": [
+    "§1.4",
     "§1.6",
     "§1.7",
     "§2.8",
@@ -1125,6 +1399,7 @@
     "§2.10",
     "§3.11",
     "§5.17",
+    "§5.18",
     "§5.19"
    ],
    "what": "slots, station parameters, rolls and free bars, radial views, gauges and heights"
@@ -1155,6 +1430,8 @@
    "roadmap": "RestrictionSpacesOfStationsPartIII",
    "sections": [
     "§1.1",
+    "§1.2",
+    "§1.3",
     "§1.4",
     "§1.5",
     "§1.6",
@@ -1167,6 +1444,36 @@
     "§2.13"
    ],
    "what": "consequences of the pages; the contracts of rebasing with their constants"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "rank sums of pencils of maps (route of 0.27(g))"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.10"
+   ],
+   "what": "relations presenting a subquotient (traces and frames), descent of subobjects and maps, stitches and anchors, ports, the hem rule and the cold balance; arcs, the guards of rebasing, bindings, heat, slot bindings and radial families"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.6"
+   ],
+   "what": "approximation at a place (route of 0.27(g))"
   }
  ],
  "consumers": [
@@ -1181,78 +1488,10 @@
  ],
  "gaps": [
   {
-   "slug": "rtsi5-descent-calculus",
-   "title": "Traces, frames and the descent of subobjects and maps",
-   "neededBy": [
-    "1.1",
-    "1.2",
-    "1.4",
-    "1.5",
-    "2.6",
-    "2.7",
-    "2.8",
-    "2.9",
-    "2.10",
-    "2.11",
-    "2.12",
-    "2.13",
-    "2.14",
-    "2.15",
-    "2.16",
-    "3.17",
-    "3.18",
-    "4.19",
-    "4.23"
-   ],
-   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartV §§1(a)–(c), 2(a)–(d), 3(a)–(d), 4(a)–(b) and 5(a)–(b) (ids §§1.1–1.5 by that part's numbering) for traces, matching, partial traces, Frames, down_r with its dimension formulas, Sends, Preserves and the etched map with the rules of descent, restriction, couples, many targets, stitches, anchors and stones, ports, rolls and wraps under descent, the hem rule and the cold balance. That part is a board target with no design, in no pull request and not in the merge order, so the section check cannot resolve the citations. The citations are carried as filed; RestrictionToSynchronizedIntervalsPartV owns the statements and must precede this roadmap in the merge order.",
-   "needs": "In every length category at a scale: traces, partial traces and Frames with the dimension of descents, Sends and Preserves with the etched map and the rules of RestrictionToSynchronizedIntervalsPartV §§1.1–1.5.",
-   "supplier": "RestrictionToSynchronizedIntervalsPartVII",
-   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartV Layer 1 (§§1.1–1.5), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation of RestrictionToSynchronizedIntervalsPartV §§1.1–1.5 stands"
-  },
-  {
-   "slug": "rtsi5-guards",
-   "title": "Slim widths and the guards of rebasing",
-   "neededBy": [
-    "1.2",
-    "1.4",
-    "1.5",
-    "2.6",
-    "2.15"
-   ],
-   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartV §6(c)–(d) (id §2.6): Slim, Near, Hatch, ListB, Board and Sit, each implied by the corresponding condition of the rebased sheets and implying that of z, and widths and ≲ of z_b being those of z. Same sequencing as rtsi5-descent-calculus.",
-   "needs": "The guards of rebasing between the settings of rooted plates and of their rebased sheets (RestrictionToSynchronizedIntervalsPartV §2.6(c)–(d)).",
-   "supplier": "RestrictionToSynchronizedIntervalsPartVII",
-   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartV Layer 2 (§2.6), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
-  },
-  {
-   "slug": "rtsi5-bindings",
-   "title": "Bindings of a synchronised cut and the consequences of Sync",
-   "neededBy": [
-    "1.1",
-    "1.2",
-    "1.3",
-    "1.4",
-    "1.5",
-    "2.6",
-    "2.7",
-    "2.8",
-    "2.10",
-    "2.11",
-    "2.12",
-    "2.15",
-    "3.17",
-    "4.19",
-    "4.20"
-   ],
-   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartV §7 (opening statements, Definition, (a)–(b)), §8(f), §9 (preliminaries, Definition, (a)–(e)) and §10(c)–(d) (ids §§2.7–2.10): bind₂, bind, knot₂, knot, their freeness and monotonicity, and the image, kernel, drip, prefix-split and tightness identities that Sync gives for each operation of the printing. Same sequencing as rtsi5-descent-calculus.",
-   "needs": "For plates with the pages and a synchronised cold zone T, the bindings of T and the identities of RestrictionToSynchronizedIntervalsPartV §§2.7–2.10 for every operation of the printing.",
-   "supplier": "RestrictionToSynchronizedIntervalsPartVII",
-   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartV Layer 2 (§§2.7–2.10), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
-  },
-  {
    "slug": "rtsi6-rows-flights-sky",
    "title": "Rows, shadows, the flight calculus and the sky",
    "neededBy": [
+    "0.28",
     "1.3",
     "1.5",
     "2.8",
@@ -1262,10 +1501,10 @@
     "4.19",
     "4.23"
    ],
-   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartVI §§1–3, 6, 10(d) and 11 (ids §§1.1–1.11): the toll row and row₂ with the row identities of Sync, shadows and the shadow push, wind₂, the flight calculus on hot slots, liftBill, the sky and the local covariance of slot bindings. That part is a board target with no design, in no pull request and not in the merge order. The citations are carried as filed; RestrictionToSynchronizedIntervalsPartVI owns the statements and must precede this roadmap in the merge order.",
-   "needs": "For rooted plates with an air carrying the air page: rows and row₂, shadows, wind₂, the flight calculus and the sky with the statements of RestrictionToSynchronizedIntervalsPartVI §§1.1–1.11 that the routes cite.",
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartVI §§1–3, 6, 10(d) and 11 (ids §§1.1–1.3, 1.6, 1.10 and 1.11): tolls, rows and row₂ with the row identities of Sync, shadows and the shadow push, wind₂, stability under OK vertical families, the flight calculus, liftBill, the sky and local covariance. That part's design is an open board pull request and the part is not in the merge order, so the statements are stated in 0.27, for every air with the air page, with the library's locators.",
+   "needs": "For rooted plates with an air carrying the air page: tolls, rows, row₂, shadows, wind₂, the flight calculus, the sky and local covariance, stated in 0.27 (RestrictionToSynchronizedIntervalsPartVI §§1.1–1.3, 1.6, 1.10 and 1.11).",
    "supplier": "RestrictionToSynchronizedIntervalsPartVII",
-   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartVI Layer 1 (§§1.1–1.11), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
+   "section": "Layer 0 of this roadmap, §0.27, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartVI Layer 1 (§§1.1–1.3, 1.6, 1.10 and 1.11), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation of those sections stands"
   },
   {
    "slug": "rtsi6-lengths",
@@ -1282,21 +1521,22 @@
     "3.18",
     "4.19"
    ],
-   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartVI §§12(b), 13(b), 14(b)–(d), 15(a), (e), 16(b), (d) and 17(b) (ids §§2.12–2.17): suffix saturation of free bars, spreads and the synchronised zero cut, joints, glaze and the lens identities, the half-power inclusion and the power cost, the wind gap. Same sequencing as rtsi6-rows-flights-sky.",
-   "needs": "The length identities of RestrictionToSynchronizedIntervalsPartVI §§2.12–2.17 for synchronised cuts of rooted plates.",
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartVI §§12(b), 13(b), 14(c)–(d), 15(a), (e), 16(b), (d) and 17(b) (ids §§2.12–2.17): saturation of free bars, the synchronised zero cut and spreads, arc and joint images, the lens binding, half powers and the power cost, and the wind gap. That part's design is an open board pull request and the part is not in the merge order, so the statements are stated in 0.28 with the library's locators.",
+   "needs": "Saturation, spreads, arc and joint images, the lens binding, the power cost and the wind gap for synchronised cuts of rooted plates, stated in 0.28 (RestrictionToSynchronizedIntervalsPartVI §§2.12–2.17).",
    "supplier": "RestrictionToSynchronizedIntervalsPartVII",
-   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartVI Layer 2 (§§2.12–2.17), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
+   "section": "Layer 0 of this roadmap, §0.28, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartVI Layer 2 (§§2.12–2.17), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation of those sections stands"
   },
   {
    "slug": "rtsi4-peers-and-masks",
    "title": "Peers and the masks under peers and moves",
    "neededBy": [
+    "0.27",
     "4.24"
    ],
-   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartIV §§7–8 (ids §§3.7–3.8): MM(s, x, y, 0) and its height, MM unchanged under moves of the widths by amounts ≈ 0 at v(G), the peer relation with its estimates, and MM unchanged under peers. That part is a board target with no design, in no pull request and not in the merge order; it owns the statements and must precede this roadmap.",
-   "needs": "For plates with the pages: the mask identities of RestrictionToSynchronizedIntervalsPartIV §3.7(b), (d) and the peer relation with RestrictionToSynchronizedIntervalsPartIV §3.8(b)–(c).",
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartIV §§7–8 (ids §§3.7–3.8): graph masks MM with the zero family and moves of the widths, peers with their estimates, and MM unchanged under peers for CheapB families. That part's design is an open board pull request and the part is not in the merge order, so the statements are stated in 0.26, at that part's generality (plates with the pages), with the library's locators.",
+   "needs": "For plates with the pages: the graph-mask identities and the peer relation with its estimates, stated in 0.26 (RestrictionToSynchronizedIntervalsPartIV §§3.7–3.8).",
    "supplier": "RestrictionToSynchronizedIntervalsPartVII",
-   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartIV Layer 3 (§§3.7–3.8), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
+   "section": "Layer 0 of this roadmap, §0.26, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartIV Layer 3 (§§3.7–3.8), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation of those sections stands"
   },
   {
    "slug": "rtsi2-fluency",
@@ -1305,10 +1545,10 @@
     "3.18",
     "5.25"
    ],
-   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartII §12 (id §4.12): ray(s, p, t, A), the fluency as a rank, and the sound scan of a rolling family. That part is a board target with no design, in no pull request and not in the merge order; it owns the definitions and must precede this roadmap.",
-   "needs": "The definitions of rays, fluency and the sound scan (RestrictionToSynchronizedIntervalsPartII §4.12).",
+   "detail": "The filed text cites RestrictionToSynchronizedIntervalsPartII §12 (id §4.12): rays, fluency as a joint rank and the sound scan of a rolling family. That part's design is an open board pull request and the part is not in the merge order, so the definitions are stated in 0.29 with the library's locators.",
+   "needs": "The definitions of rays, fluency and the sound scan, stated in 0.29 (RestrictionToSynchronizedIntervalsPartII §4.12).",
    "supplier": "RestrictionToSynchronizedIntervalsPartVII",
-   "section": "Layer 0, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartII Layer 4 (§4.12), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation stands"
+   "section": "Layer 0 of this roadmap, §0.29, a section of its own that says it belongs in RestrictionToSynchronizedIntervalsPartII Layer 4 (§4.12), written only if that part has not entered the merge order before this roadmap when the package is written; otherwise the citation of that section stands"
   }
  ]
 }
