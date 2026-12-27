@@ -258037,6 +258037,21 @@
    "reported": "2026-12-26",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/46581#issuecomment-8095342158"
+  },
+  {
+   "kind": "error",
+   "source": "Wagner, q-Hodge complexes over the Habiro ring, arXiv:2510.04782v2",
+   "locator": "Remark A.7, printed p. 72",
+   "says": "for x in J and n ≥ 1 the iterated q-divided power γ_q^(n)(x) equals y_0 + Σ_{i≥1} p^(−2(p^(i−1)+⋯+1)) (q−1)^(p−2+i) y_i in (D⊗ℚ)[[q−1]], with every y_i in D and y_0 admitting divided powers",
+   "should": "y_0 is a polynomial in q−1 of degree less than p−1 with coefficients in D, whose constant coefficient admits divided powers, and y_i lies in D for i ≥ 1; for p = 2 this is the printed statement",
+   "affects": "a stated result",
+   "note": "With P = ℤ_p[x]^∧_p, δ(x) = 0, S = ℤ_p and J = (x) one has γ_q(x) = (x^p/p)·(p/[p]_q), whose coefficient of q−1 is −((p−1)/2)·x^p/p; at p = 3 this is −x³/3, a nonzero element of D, while the printed sum starts at (q−1)² and y_0 does not depend on q. Read in the arXiv copy (version 2), text extraction. The corrected form is the one proved in the Tau Ceti library (TauCeti.QCrys.exists_iterate_gamma_eq_add). The source says the remark is not needed for its Theorem A.1; where else the source uses the remark was not examined; a journal version was not compared.",
+   "roadmap": "HabiroCohomologyFoundations",
+   "job": "",
+   "reported": "2026-12-27",
+   "reporter": "claude fable",
+   "comment": "",
+   "found_in": "correction of a confirmed error report on HabiroCohomologyFoundations §1.7 (hand entry)"
   }
  ],
  "scanned_to": "2026-12-26T16:36:32Z",
