@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonordinaryCMSpecialValues~23",
+  "head": "26b4db1e640ea69b9ef9afc7835f18b7e0f9321e",
+  "pr": 7284,
+  "folder": "NonordinaryCMSpecialValues",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since b41d2ab; checked: the folder and its AutomorphicLFunctionsAndLocalFactors supplier are unchanged since b41d2ab; the pull request's title and description against the folder's 12-line change (six Dependencies paragraphs) and the head, nothing contradicted or unstated; six cited AL section ids resolved at the head; two adversarial rows for section 1.3 computed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry warnings only; all automatic checks passed; no seeded-sample passage changed; fingerprint report not available (not verifiable).",
+  "text": "b991cab0c4621944",
+  "supplier_gaps": "add"
+ }
+}
