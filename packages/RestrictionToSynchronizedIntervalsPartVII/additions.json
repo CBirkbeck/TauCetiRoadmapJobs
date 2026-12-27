@@ -1,0 +1,6 @@
+{"additions": [
+  {"slug": "rtsi4-peers-and-masks", "supplier": "RestrictionToSynchronizedIntervalsPartVII", "layer": "Layer 0: graph masks, rows, flights, the sky, lengths of bindings and fluency", "id": "0.26", "title": "Graph masks and peers"},
+  {"slug": "rtsi6-rows-flights-sky", "supplier": "RestrictionToSynchronizedIntervalsPartVII", "layer": "Layer 0: graph masks, rows, flights, the sky, lengths of bindings and fluency", "id": "0.27", "title": "Rows, shadows, winding, flights and the sky"},
+  {"slug": "rtsi6-lengths", "supplier": "RestrictionToSynchronizedIntervalsPartVII", "layer": "Layer 0: graph masks, rows, flights, the sky, lengths of bindings and fluency", "id": "0.28", "title": "Saturation, spreads, joints, lens bindings, power costs and the wind gap"},
+  {"slug": "rtsi2-fluency", "supplier": "RestrictionToSynchronizedIntervalsPartVII", "layer": "Layer 0: graph masks, rows, flights, the sky, lengths of bindings and fluency", "id": "0.29", "title": "Rays, fluency and the sound scan"}
+]}
