@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticCurveEnvironmentsPartIX"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 4.25 'Sparse evaluation' (p. 132), its paragraphs 'Quadratic law' (p. 132) and 'Spectral leakage' (pp. 132-133); Section 4.5.6 'Bounds for spectral multipliers' (pp. 148-151), its paragraph on the chosen characters and binary expansion (pp. 149-150), 'A polynomial presentation' (p. 150) and 'Elimination by differentiation' (pp. 150-151); Section 4.5.7 'The parallelogram law for commuting translations' (from p. 152), with the expansion of integer coefficients in signed binary (p. 155)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T17:44:49Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 132, 133, 148, 150, 151, 152 and 155 read). Every printed number the filing names exists with the title it gives. Same key and file as in the other EllipticCurveEnvironments manifests. Comparison only (the section Relation to the manuscript), never a route input."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Spectral, by path and declaration name: Words, Pattern (1.1); Shares, DewBank (1.2); Keys (2.3); Bank (2.4); Pool (3.5); Circuit, Mist (3.6); Sale (4.7)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Spectral/Words.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Spectral/Words.lean"
+fetched_at = "2026-12-27T17:45:18Z"
+sha256 = "68f7600631a9564d580f4daee12834f60df9fc59c04c9e38387c5465aae7d002"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Spectral/Words.lean; the nine further restated files (Spectral/Pattern, Shares, DewBank, Keys, Bank, Pool, Circuit, Mist, Sale) were read at the same commit through the same service. Every filed line locator names the declaration the filing gives at that line. None of the ten files contains sorry, admit, an axiom or native_decide, and none carries a copyright line; DewBank has one set_option line (on sheets_stock), not to be copied. Their direct imports outside the list are exactly the five support files the filing names (Spectral/Stacks, Color, Basic, Drop, Exterior/Eta). Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same repository and commit as the OAI26lib entries of the other EllipticCurveEnvironments manifests."
+cited_for = ["1.1", "1.2", "2.3", "2.4", "3.5", "3.6", "4.7"]
