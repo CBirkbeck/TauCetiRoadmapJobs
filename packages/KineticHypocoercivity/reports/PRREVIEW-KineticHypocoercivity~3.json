@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KineticHypocoercivity~3",
+  "head": "7b178a3c41f367d1918cd4682b87cd0165af873c",
+  "pr": 8420,
+  "folder": "KineticHypocoercivity",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01, R02, C01-C03 all repaired. All 14 sampled sections checked: 31 locators read in GS14, GS16, DMS, V and BKR (Theorem 7 and Remark 2 for the new C1 statement of 4.2); Villani quadratic form re-derived and its 15 principal minors shown positive for all M>=1 by exact Sturm counts; constants of 2.2, 2.3, 4.4, 5.1 recomputed. Suggested.lean elaborates with 17 sorry warnings only; one-tactic probes close nothing; 9 pinned declarations opened. Automatic checks all passed; dependency check 0 problems; section check 0 findings. HN and CG not readable (cited second-hand through GS16).",
+  "text": "01eed8d779d67e04",
+  "supplier_gaps": "add"
+ }
+}
