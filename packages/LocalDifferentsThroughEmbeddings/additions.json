@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "globalfields-embeddings-over-a-place",
+      "supplier": "GlobalFields",
+      "layer": "Layer 0: places and absolute values on a field",
+      "id": "0.5",
+      "title": "Embeddings into an algebraically closed complete field"
+    }
+  ]
+}
