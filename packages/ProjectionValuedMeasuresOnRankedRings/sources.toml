@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ProjectionValuedMeasuresOnRankedRings"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BSD/RADCOM/C06/Label/{Defs, Basic, Induction, Extension, Joint, Tail, Post}.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C06/Label/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/RADCOM/C06/Label/Defs.lean"
+fetched_at = "2026-12-27T12:59:48Z"
+sha256 = "72284a870e7f8079a62da8d1ba612ce8decbeee27b870aec5ff3753ce6430051"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by C06/Label/Defs.lean; C06/Label/{Basic, Induction, Extension, Joint, Tail, Post}.lean were read at the same commit through the sources service. No sorry, admit or axiom in the seven files. Read as text, nothing built; cited by folder, file and declaration name (RankedRing, Label, OnGen.exists_of_law, exists_bit, coord_pi, exists_of_pi, spec_ofTail_of_law, exists_related), never by line in the roadmap."
+cited_for = ["1.1", "2.2", "2.3", "3.4", "3.5", "3.6", "4.7"]
+
+[[source]]
+id = "AC19"
+authors = "Pere Ara, Joan Claramunt"
+title = "Sylvester matrix rank functions on crossed products"
+year = 2019
+arxiv = "1902.06476v1"
+locator_scheme = "theorem"
+locator = "Definition 2.1 (p. 3)"
+url = "https://arxiv.org/abs/1902.06476v1"
+fetched_from = "https://arxiv.org/pdf/1902.06476v1"
+fetched_at = "2026-12-27T13:03:42Z"
+sha256 = "6654c4bcf84dab1f34a3cd13f2ea3d894c82c9f95ec40da47f062e9e7d47ab7e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "arXiv v1, the version the filing cites and the version read; printed page 3 (page foot read). Definition 2.1 (pseudo-rank and rank functions on a regular ring, values in [0, 1], normalised) is the source of the two words of 1.1(a); the pseudometric is recorded after the definition, on p. 4. Comparison of words only, no route input."
+cited_for = ["1.1"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definition 8.27 (p. 841) and Definition 8.28 (pp. 841–842) with the paragraphs after each, up to the paragraph headed Restriction (p. 842)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T13:04:59Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 841 and 842 read). Cited as M3 by printed number for the comparison with the manuscript only, never a route input. Same key and file as in the QuaternionicHermitianMatrices and AbelianCategoriesWithLength manifests."
+cited_for = ["comparison"]
