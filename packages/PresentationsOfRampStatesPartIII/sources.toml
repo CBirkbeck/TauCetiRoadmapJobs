@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PresentationsOfRampStatesPartIII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definitions 3.58 (p. 74) and 3.59 (pp. 74–75); Definitions 4.23 and 4.24 (p. 131); Theorem 4.45 (pp. 171–172); Definitions 4.69, 4.70 and 4.71 (p. 206); Definitions 4.72 and 4.73 and Theorem 4.74 (p. 207); Theorem 4.75 (p. 209); Section 4.7.2.2 (pp. 216–218)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T19:50:07Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 74, 131, 171, 206, 207, 209 and 216 read); the printed numbers of the items cited agree with the filing. Same key and file as in the PresentationsOfRampStates, PresentationsOfRampStatesPartII, RestrictionToSynchronizedIntervals and SimultaneousTranslatedFlags manifests. Comparison only (the closing section on the manuscript), never a route input."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits, by path and declaration name: Harp/Fare, Harp/Gleam, Harp/Shield, Dynamo/Reach, Hearth/Tag, Hearth/Permit, Hearth/Score, Hearth/Mean, Hearth/Play, Carillon/Unison (restated); Place/Complete (placeAPI, cited)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Dynamo/Reach.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Dynamo/Reach.lean"
+fetched_at = "2026-12-27T19:50:08Z"
+sha256 = "ea97f4ccf8912a3f1177cf53a38d52b1d959a09053f9b9b0588449d2826d8578"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Dynamo/Reach.lean; the other nine restated files (Harp/Fare, Harp/Gleam, Harp/Shield, Hearth/Tag, Hearth/Permit, Hearth/Score, Hearth/Mean, Hearth/Play, Carillon/Unison) and Place/Complete were read at the same commit through the same service. None contains sorry, admit, native_decide or an axiom, and every filed line locator points at the declaration it names. Consulted as text, nothing built; cited by path and declaration name, never by line. Same key as in the PresentationsOfRampStates, PresentationsOfRampStatesPartII, RestrictionToSynchronizedIntervals and SimultaneousTranslatedFlags manifests."
+cited_for = ["Layer 1", "Layer 2", "Layer 3", "Layer 4", "Layer 5"]
