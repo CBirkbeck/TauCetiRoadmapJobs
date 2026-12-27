@@ -16,11 +16,11 @@
      "id": "1.1",
      "kind": "theorem",
      "name": "Marquee.reach_ports_le_of_voices",
-     "statement": "(a) For station parameters every live slot is a plus slot and every plus slot s has mu_s + 1 <= ports; for plain plates with a marquee, mu_s is a width and Pass(mu_s, ports, 1). (b) jingle(i) = vx(1, ports, natMat(base^i)) : V(1) -> V(ports) is the i-th component of parcel(ports); voice(s, f, i) = vx(mu_s, ports, 1) o f o jingle(i) : V(1) -> V(ports); both legal. (c) Listening: under Pages(z), for a plus slot s and f : V(ports) -> X(s), if every voice(s, f, i) passes the cue at U, then f(R_ports) <= R_(mu_s).",
+     "statement": "(a) For station parameters every live slot is a plus slot and every plus slot s has mu_s + 1 <= ports; for plain plates with a marquee and a plus slot s, mu_s is a width and Pass(mu_s, ports, 1). (b) jingle(i) = vx(1, ports, natMat(base^i)) : V(1) -> V(ports) is the i-th component of parcel(ports); voice(s, f, i) = vx(mu_s, ports, 1) o f o jingle(i) : V(1) -> V(ports); both legal. (c) Listening: under Pages(z), for a plus slot s and f : V(ports) -> X(s), if every voice(s, f, i) passes the cue at U, then f(R_ports) <= R_(mu_s).",
      "hypotheses": [
       "z plain plates with a marquee m; U a subobject of V(1); R_x = reach(U, x)",
       "Pages(z) for (c)",
-      "s a plus slot for (c)"
+      "s a plus slot for the second sentence of (a) and for (c)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -437,10 +437,11 @@
      "id": "3.7",
      "kind": "theorem",
      "name": "Plates.MM_slot",
-     "statement": "For plates (plain or not): (a) a pin (a1, a2) of w x w lies in MM(s, x, y, A) iff a1 in v(x), a2 in v(y) and br(s, A)(ev(s, x)(view a1)) = ev(s, y)(view a2); a pin a lies in the zone of ker ev(s, x) iff a in v(x) and ev(s, x)(view a) = 0. Under Pages(z) and s live: (b) MM(s, x, y, 0) = v(x) x zone of ker ev(s, y), with the same height as that zone; (c) for widths x, y and a pin of v(x) and v(y) the two evaluations agree; (d) x <~_G x', y <~_G y' give MM(s, x, y, A) <= MM(s, x', y', A), with equality for ~_G; (e) t <= s, widths x, y, mu_s ~_G mu_t and CheapB A give MM(s, x, y, A) = MM(t, x, y, A).",
+     "statement": "For plates (plain or not): (a) a pin (a1, a2) of w x w lies in MM(s, x, y, A) iff a1 in v(x), a2 in v(y) and br(s, A)(ev(s, x)(view a1)) = ev(s, y)(view a2); a pin a lies in the zone of ker ev(s, x) iff a in v(x) and ev(s, x)(view a) = 0. Under Pages(z) and s live: (b) MM(s, x, y, 0) = v(x) x zone of ker ev(s, y), with the same height as that zone; (c) for widths x, y and a pin of v(x) and v(y) the two evaluations agree; (d) for widths x, x', y and y', x <~_G x', y <~_G y' give MM(s, x, y, A) <= MM(s, x', y', A), and x ~_G x', y ~_G y' give equality; (e) t <= s, widths x, y, mu_s ~_G mu_t and CheapB A give MM(s, x, y, A) = MM(t, x, y, A).",
      "hypotheses": [
       "z plates, plain or not",
-      "Pages(z) and s live for (b)-(e)"
+      "Pages(z) and s live for (b)-(e)",
+      "x, y widths for (c) and (e); x, x', y, y' widths for (d)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -486,7 +487,7 @@
      "id": "3.8",
      "kind": "theorem",
      "name": "Plates.MM_peer",
-     "statement": "(a) For a scale g and x, y > 0 with 1/x moderate at g and x =a_v(g) y: log x =a log y and 1/x =a 1/y. (b) Peers: live s, t with 1 <=_v(G) mu_s and a, b, t close at G; then ell, mu, nu, self are close and some u <= s, t is a peer of s. (c) Under Pages(z), peers, widths x, y and CheapB A: MM(s, x, y, A) = MM(t, x, y, A). (a) is the case h = v(g) of 3.8(a').",
+     "statement": "(a) For a scale g and x, y > 0 with 1/x moderate at g and x =a_v(g) y: log x =a_v(g) log y and 1/x =a_v(g) 1/y. (b) Peers: live s, t with 1 <=_v(G) mu_s and a, b, t close at G; then ell, mu, nu, self are close and some u <= s, t is a peer of s. (c) Under Pages(z), peers, widths x, y and CheapB A: MM(s, x, y, A) = MM(t, x, y, A). (a) is the case h = v(g) of 3.8(a').",
      "hypotheses": [
       "g a scale for (a)",
       "station parameters for (b)",
@@ -682,7 +683,7 @@
      "id": "4.11",
      "kind": "definition",
      "name": "Marquee.guard",
-     "statement": "Sel(k, N) = [4] x paddles x [k] x Nodes(N) x Ports, Guards(k, N) = Sel(k, N) x Ports (nonempty factors); a rig: k > 0, the dial at k, f fits k, 1 <_v(G) N; choice(s, tau, j) : V(ports) -> X(s); pick(tau, e, j, s, i) : V(1) -> V(ports) (ad(e) at tag 0; voice of choice at tags 2, 3 for plus s; the notch map otherwise); select(sigma) = pick at chair(r); guard(sigma, o) = row(select(sigma), o) = eval_o o parcel(ports)^-1 o select(sigma), an endomorphism of V(1) under Pages(z); attuned: full, height 0, every plus slot tuned.",
+     "statement": "Sel(k, N) = [4] x paddles x [k] x Nodes(N) x Ports, Guards(k, N) = Sel(k, N) x Ports; Ports, paddles and Nodes(N) are nonempty, and [k] is nonempty when k > 0; a rig: k > 0, the dial at k, f fits k, 1 <_v(G) N; choice(s, tau, j) : V(ports) -> X(s); pick(tau, e, j, s, i) : V(1) -> V(ports) (ad(e) at tag 0; voice of choice at tags 2, 3 for plus s; the notch map otherwise); select(sigma) = pick at chair(r); guard(sigma, o) = row(select(sigma), o) = eval_o o parcel(ports)^-1 o select(sigma), an endomorphism of V(1) under Pages(z); attuned: full, height 0, every plus slot tuned.",
      "hypotheses": [
       "z plain plates with a marquee",
       "Pages(z) for the guard map"
