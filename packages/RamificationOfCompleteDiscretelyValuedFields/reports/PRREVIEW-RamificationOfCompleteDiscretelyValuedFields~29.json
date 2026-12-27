@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RamificationOfCompleteDiscretelyValuedFields~29",
+  "head": "d68171644a69a76d5e592a185c4ac12a0aeddb3a",
+  "pr": 9547,
+  "folder": "RamificationOfCompleteDiscretelyValuedFields",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 122 changed lines since d5eef94; checked the supplier addition §4a.4 (six clauses, proofs and six Checks recomputed on Q_2(zeta_8), Q_3(zeta_3, cbrt 3) with group S_3, Artin-Schreier and tame cases; 13 library declarations opened at the pins; consumer's use; placement and numbering); seeded sample lies in untouched text (Serre 1961 n° 3.4-3.5 spot-checked); Serre Local Fields uncertified and unread; worker's automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning",
+  "text": "0acb299fab86c0f1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d68171644a69a76d5e592a185c4ac12a0aeddb3a",
+   "head": "dae560177149308199e6b052c7d5b683b5c223db",
+   "findings": 3,
+   "lines": 13,
+   "folders": [
+    "RamificationOfCompleteDiscretelyValuedFields"
+   ],
+   "corrections": true
+  }
+ }
+}
