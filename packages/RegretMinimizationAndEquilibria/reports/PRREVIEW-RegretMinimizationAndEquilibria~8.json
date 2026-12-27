@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RegretMinimizationAndEquilibria~8",
+  "head": "518e5bb4a825e9af85f3ddd3bc75082fa830fdde",
+  "pr": 9529,
+  "folder": "RegretMinimizationAndEquilibria",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 71 changed lines since 6553f03. Checked the supplier addition 1.6 (both statements, the route step by step, every Check, negative controls, the Lean signatures by #check, the one-tactic probe) and its use in VerticalFluxReductionPartIII 4.16(a). Of the seeded sample only 1.6 lies in the change; it carries no locator, and Hart and Mas-Colell 2001, Section 2.1, was read for the scope line. Duplication: Mathlib, Tau Ceti and all open and main roadmaps searched; none states 1.6. Automatic checks all passed; my depcheck run found 0 problems, my section check 0 findings; Suggested.lean elaborates with 31 sorry warnings only. Description checked against the head (C03). Previous report (of #8020): C01 carried as C02, N03 as N01, the rest do not apply.",
+  "text": "3104efb86f5eb5d0",
+  "supplier_gaps": "add"
+ }
+}
