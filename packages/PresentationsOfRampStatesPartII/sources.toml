@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PresentationsOfRampStatesPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definitions 3.58 (p. 74) and 3.59 (pp. 74–75); Definition 4.21 (p. 131); Theorem 4.25 (p. 132); Definitions 4.67 and 4.68 (p. 205); Definition 4.70 (p. 206); Definition 4.73 and Theorem 4.74 (p. 207); Definition 5.15 and Proposition 5.16 (p. 318)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T19:10:16Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 74, 75, 131, 132, 205, 206, 207 and 318 read); the printed numbers of the eleven items cited agree with the filing. Same key and file as in the RestrictionToSynchronizedIntervals, MinimalCostLifts and SimultaneousTranslatedFlags manifests. Comparison only (the closing section on the manuscript), never a route input."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits, by path and declaration name: Spectral/Fee/Sum, Spectral/Fee/Mute, Spectral/Fee/Mix, Spectral/Fee/Shell, Harp/Octave, Harp/Score, Harp/Charge, Harp/Instrument, Harp/Range, Harp/Clock (restated)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Spectral/Fee/Mute.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Spectral/Fee/Mute.lean"
+fetched_at = "2026-12-27T19:10:24Z"
+sha256 = "e6f84161833f572f31bc357b97c3ca566b4248578f087ebc9a471c5dcb9a7823"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Spectral/Fee/Mute.lean; the other nine restated files (Spectral/Fee/Sum, Spectral/Fee/Mix, Spectral/Fee/Shell, Harp/Octave, Harp/Score, Harp/Charge, Harp/Instrument, Harp/Range, Harp/Clock) were read at the same commit through the same service. None contains sorry, admit, native_decide or an axiom, and every filed line locator points at the declaration it names. Spectral/Fee/Shell and Harp/Clock carry the header 'Changed for OAI.NumberTheory.EllipticRank' (the signature parameter of length categories). Consulted as text, nothing built; cited by path and declaration name, never by line. Same key as in the RestrictionToSynchronizedIntervals, MinimalCostLifts and SimultaneousTranslatedFlags manifests."
+cited_for = ["Layer 1", "Layer 2"]
