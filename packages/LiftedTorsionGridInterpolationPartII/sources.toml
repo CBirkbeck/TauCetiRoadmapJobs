@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LiftedTorsionGridInterpolationPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q (December 19, 2026 edition)"
+year = 2026
+version_note = "OpenAI Math Release preprint, repository openai/math at commit 25d68c0; printed page numbers equal the PDF page positions"
+locator_scheme = "section"
+locator = "§4.10 (p. 272), §4.10.1 (pp. 272–273, the pairing law on p. 273), Definition 4.112 (p. 273), Theorem 4.113 (p. 274) and its proof, §4.10.2 (p. 274), §4.10.3 and Definition 4.115 (p. 276), Definition 4.116 (p. 277), Theorem 4.121 (p. 286) and its proof"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T13:22:45Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "openai/math, formal library lean/ (Lean 4 with Mathlib)"
+year = 2026
+version_note = "commit 25d68c0; machine-written, not refereed, read as text"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Crystal: Rain, Drops, Stars, Log, Basin, Merge, Spray, Meander, Frost, Bubbles, Beacon, Wrap, Winter, Ice, Rime (by path and declaration name); EC/Phase.lean (Grid.chi)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Crystal/Rain.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Crystal/Rain.lean"
+fetched_at = "2026-12-27T13:22:59Z"
+sha256 = "33bbedde1ecd4037767c594ecb5748bafb93864fe03ad5a1bcdb2879d887fc21"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "3.13", "3.14", "3.15"]
