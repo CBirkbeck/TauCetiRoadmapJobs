@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "InterpolationByReferenceFlagsPartII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 7.4.2 with Definitions 7.18 and 7.19 (pp. 438-439); Section 7.4.5, The global cut (p. 442), Definition 7.21 and the claim after it (p. 443), Summing the allowances and Tightening one slot (pp. 443-444), Definition 7.22 (p. 444)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T13:58:24Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 438, 439, 443, 444). Cited by printed number and page, for comparisons only; the bracketed text-line numbers of the filed issue are the filer's and are not used."
+cited_for = ["Summary", "Conventions", "3.7", "4.9", "4.10", "4.11", "5.12", "5.13", "5.14", "5.15", "6.17", "6.18"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/NSA/Mix.lean, SQ/Dice/{Trial, Dial, Game, Stage, Path, Covariance, Cash, Scene, Slide}.lean, SQ/Book/Full.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Dice/Game.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/SQ/Dice/Game.lean"
+fetched_at = "2026-12-27T13:58:25Z"
+sha256 = "28f024738fef252a0acbc83a6219a4d3f5139c794d10da16261acf7cf1000e4a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by SQ/Dice/Game.lean; the other ten files listed in the locator were read at the same commit through the sources service. Read as text, nothing built; cited by folder, file and declaration name, never by line."
+cited_for = ["1.1", "1.2", "2.3", "2.4", "3.5", "3.6", "3.7", "4.8", "4.9", "4.10", "4.11", "5.12", "5.13", "5.14", "5.15", "6.16", "6.17", "6.18"]
