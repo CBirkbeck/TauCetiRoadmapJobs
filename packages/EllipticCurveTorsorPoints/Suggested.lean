@@ -21,9 +21,9 @@ Mathlib's complex points `W(ℂ)` (README 4.15(d): a cocycle on the field automo
 with algebraic values, trivial on the fixer of a number field, with a centre at every field
 isomorphism `ℂ ≃ ℂ_p` and admitting a real point):
 
-* *Ш inside classes of twists* (README 4.16(i)): Tau Ceti's Tate–Shafarevich group
-  `WeierstrassCurve.sha W` is in bijection with the set of classes of twists of `W(ℂ)`
-  (`nonempty_equiv_sha_twistClasses`);
+* *Ш inside classes of twists* (README 4.16(i)): there is an injective additive map from Tau
+  Ceti's Tate–Shafarevich group `WeierstrassCurve.sha W` to the group of classes whose image is the
+  set of classes of twists of `W(ℂ)` (`exists_addMonoidHom_sha_twistClasses`);
 * *bounded periods* (README 4.17(e)): for `m ≥ 1` the classes `x` of twists of `W(ℂ)` with
   `m • x = 0` are finitely many (`finite_twistClasses_nsmul_eq_zero`);
 * *reduction to unbounded periods* (README 4.17(e)): if for some `N` no twist of `W(ℂ)` of period
@@ -133,13 +133,16 @@ example (W : WeierstrassCurve ℚ) : Nonempty (Twist W) :=
      exists_realPoint := ⟨0, fun g _ => by simp⟩ }⟩
 
 /-- **Ш inside classes of twists** (README 4.16(i)). For a Weierstrass curve `W` over `ℚ` with
-nonzero discriminant, Tau Ceti's Tate–Shafarevich group `WeierstrassCurve.sha W` is in bijection
-with the set of classes of twists of `W(ℂ)`. Route: a frame of `W` on a metrized theta model
-(README 4.15(b)), the bijection of `Ш_loc(W/ℚ)` onto the classes of twists of the model (README
-4.16(d), (f)), the transport of twists along the frame (README 4.15(d)) and the identification of
+nonzero discriminant, there is an injective additive map from Tau Ceti's Tate–Shafarevich group
+`WeierstrassCurve.sha W` to the group `Class(W)` whose image is the set of classes of twists of
+`W(ℂ)`; so that set is a subgroup, isomorphic to `WeierstrassCurve.sha W` as a group. Route: a
+frame of `W` on a metrized theta model (README 4.15(b)), the injective additive map from
+`Ш_loc(W/ℚ)` onto the classes of twists of the model (README 4.16(c), (d), (f)), the group
+isomorphism of classes along the frame (README 4.15(d)) and the group isomorphism of
 `WeierstrassCurve.sha W` with `Ш_loc(W/ℚ)` (README 4.16(g)). -/
-theorem nonempty_equiv_sha_twistClasses (W : WeierstrassCurve ℚ) [W.IsElliptic] :
-    Nonempty (W.sha ≃ Set.range (Twist.cls (W := W))) := sorry
+theorem exists_addMonoidHom_sha_twistClasses (W : WeierstrassCurve ℚ) [W.IsElliptic] :
+    ∃ f : W.sha →+ TwistClassGroup W,
+      Function.Injective f ∧ Set.range f = Set.range (Twist.cls (W := W)) := sorry
 
 /-- **Bounded periods** (README 4.17(e)). For a Weierstrass curve `W` over `ℚ` with nonzero
 discriminant and `m ≥ 1`, the classes `x` of twists of `W(ℂ)` with `m • x = 0` are finitely many.
