@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalDifferentsThroughEmbeddingsPartII~1",
+  "head": "d68171644a69a76d5e592a185c4ac12a0aeddb3a",
+  "pr": 9547,
+  "folder": "LocalDifferentsThroughEmbeddingsPartII",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Seeded sample 1.1, 1.2, 1.3 checked against OAI26lib (14 cached SF/Pad and RC/Place files: Pads fields, pads term, cost_lb, diff_eq, diff_lb, extension_rel, discr_sum, last_break, rel, diff_bound, nat_log_sum) and OAI26TSF Def 2.3 p.18, Def 2.7 p.20, pp.20-21; Serre1979 uncertified. Adversarial pass recomputed every Check (Q(i), Q(sqrt2), Q(sqrt-5), Q(sqrt3), Q(zeta8), cubic disc -23) and the supplier addition RCDVF 4a.4 (i)-(vi). Supplier citations resolved at LDTE #9539 233d19e, PLTP III #8415, PLTP #7656, RCDVF/PadicPeriodRings/SRAVBC on main. Automatic checks: full gate with supplier gaps all 0; depcheck 0 problems; section check 0 findings. Suggested.lean elaborates with sorry warnings only; #check types match README; one-tactic probe fails on all 9 theorems. Scope third form (maintainers' decision 1). One format note: supplier's consumer and order lists do not name 4a.4's consumer.",
+  "text": "0acb299fab86c0f1",
+  "supplier_gaps": "add"
+ }
+}
