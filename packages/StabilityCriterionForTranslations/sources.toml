@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "StabilityCriterionForTranslations"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 4.4 (p. 119); Definition 4.8 (p. 121); Section 5.1.2.1 (pp. 302-303); Section 6.2.2.1 (pp. 361-363); Proposition 7.7 (p. 421); Definition 7.50 and Proposition 7.51 (p. 491), with the proof of Proposition 7.51 (pp. 491-495)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T19:11:53Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 302, 303, 361, 491). Cited by printed number and page, for comparisons only; the text-line numbers of the filed issue are the filer's own and are not used. The folder is unchanged at head 0364b3e."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Weave/{Intervals, Mesh, Trailing, Soft, Closures, Settled, Arcs, Widen, ArcPair, ArcMass, Sisters, TrailMass, Density, Rebase, HLRes, Weft, HorizontalMass}.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Weave/HorizontalMass.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Weave/HorizontalMass.lean"
+fetched_at = "2026-12-27T19:12:43Z"
+sha256 = "1893a96d492c38e84d9c2c54dd4a5e571f60b432136b100b9e78b2fc131bdf88"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Weave/HorizontalMass.lean; the other 16 files of the locator were read at the same commit through the sources service, and the files checked are byte-identical at head 0364b3e. None contains sorry, an axiom or native_decide. Read as text, nothing built; cited by folder, file and declaration name, never by line."
+cited_for = ["Layer 1", "Layer 2", "Layer 3"]
