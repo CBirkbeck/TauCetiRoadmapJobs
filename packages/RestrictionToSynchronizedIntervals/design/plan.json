@@ -1,0 +1,1165 @@
+{
+ "roadmap": "RestrictionToSynchronizedIntervals",
+ "title": "Restriction to synchronized intervals",
+ "parent": null,
+ "summary": "Part I of an eight-part family serving, through the family's arrangement theorem and closing statement, the zeros and ranks of elliptic L-functions over Q and finite Sha for abelian varieties. Best points of tariffs in pair-law cones over an ordered field; clubs, guards and isomorphisms of arena objects; losses, stable updates, box stock and proximal points in arenas; flags on a grain with full stock and box stock of views; rolls on products and stations; tunes, portals, renders, asks and outcomes; the rendering contract (stated) and albums.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Best points in pair-law cones over an ordered field",
+   "targets": [
+    {
+     "id": "0.19",
+     "kind": "theorem",
+     "name": "PairLawCone.eq_seg_of_dist_le",
+     "statement": "In a pair-law cone P over K: d(X,Z) ≤ t·d(X,Y) and d(Y,Z) ≤ (1−t)d(X,Y) with 0 ≤ t ≤ 1 give Z = seg(X,Y,t); d(X,X⊔Y)² + d(Y,X⊔Y)² = d(X,Y)² = d(X⊓Y,X)² + d(X⊓Y,Y)²; X ≤ Y ≤ Z gives d(X,Y)² + d(Y,Z)² ≤ d(X,Z)². An embedding f : P → Q (isometric, monotone, fixing constants) fixes 0, keeps the weight, preserves norm, π, tr, owe, tail, d₁, boxes and reflects order, is injective, commutes with +, a•, shift, seg, ⊔, ⊓, clip; embeddings compose; a right inverse of an embedding is an embedding.",
+     "hypotheses": [
+      "K a linearly ordered field with a square-root map",
+      "P, Q pair-law cones over K",
+      "0 ≤ t ≤ 1 for the segment clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Iso.lean (eq_seg, d_sq_join, d_sq_meet, d_sq_chain, Embeds), read over K"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.17",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.18",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.19"
+     ],
+     "api": [
+      {
+       "name": "PairLawCone.Embedding",
+       "role": "definition",
+       "statement": "isometric, monotone maps fixing every constant"
+      },
+      {
+       "name": "PairLawCone.Embedding.comp",
+       "role": "closure",
+       "statement": "composites of embeddings are embeddings"
+      }
+     ],
+     "tests": [
+      {
+       "name": "seg_needs_both_bounds",
+       "kind": "non-example",
+       "statement": "one-point model, X=0, Y=2, t=1/2: Z=−1 meets d(X,Z) ≤ 1 but not d(Y,Z) ≤ 1"
+      },
+      {
+       "name": "pythagoras_two_point",
+       "kind": "computation",
+       "statement": "weights (1,2), X=(1,0), Y=(0,3): 18+1 = 19 = 1+18"
+      },
+      {
+       "name": "chain_needs_order",
+       "kind": "non-example",
+       "statement": "(0,2,1) in the one-point model: 5 > 1"
+      },
+      {
+       "name": "reflection_not_monotone",
+       "kind": "non-example",
+       "statement": "reflection along n=(1,1,−2) on three points with weights 1: isometric, fixes constants, sends (0,0,1) to (2/3,2/3,−1/3)"
+      },
+      {
+       "name": "shift_not_embedding",
+       "kind": "non-example",
+       "statement": "shift(·,1) is isometric and monotone but moves 0"
+      },
+      {
+       "name": "diagonal_not_onto",
+       "kind": "compatibility",
+       "statement": "x ↦ (x,x) into weights (1/2,1/2) is an embedding, not onto"
+      }
+     ]
+    },
+    {
+     "id": "0.20",
+     "kind": "theorem",
+     "name": "PairLawCone.ConeLoss",
+     "statement": "A cone loss on P is a convex, shift-invariant, submodular f : P → K with f ≥ 0 and f(0) = 0. A shift-invariant submodular f ≥ 0 with f(0)=0 has f(c(a))=0, f(clip(X,a)) ≤ f(X) and f(X⊓shift(Y,a)) + f(shift(X,−a)⊔Y) ≤ f(X)+f(Y). The zero map, sums, max(a,0)-multiples, finite sums, L∘i for an embedding i, and X ↦ owe(i(X), X, min(a,0)) for an embedding i : P → P are cone losses.",
+     "hypotheses": [
+      "K a linearly ordered field with a square-root map",
+      "P a pair-law cone over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Loss.lean (Convex, const, clip, sort_shifted, pull, owe), read over K"
+     },
+     "prerequisites": [
+      "target:0.19",
+      "tauceti:TauCeti.IsSubmodular",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.17",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.18",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.20"
+     ],
+     "api": [
+      {
+       "name": "PairLawCone.ConeLoss.add",
+       "role": "algebra",
+       "statement": "sum of cone losses"
+      },
+      {
+       "name": "PairLawCone.ConeLoss.comp",
+       "role": "functoriality",
+       "statement": "pullback along an embedding"
+      }
+     ],
+     "tests": [
+      {
+       "name": "abs_difference_loss",
+       "kind": "computation",
+       "statement": "|x₁−x₂| on two points is a cone loss"
+      },
+      {
+       "name": "clip_needs_submodular",
+       "kind": "non-example",
+       "statement": "φ(x₁−x₂) with φ=1 on 0<|u|≤1: f(clip((3,0),1)) = 1 > 0 = f((3,0))"
+      },
+      {
+       "name": "truncated_scaling",
+       "kind": "degenerate",
+       "statement": "(−1)•L = 0"
+      }
+     ]
+    },
+    {
+     "id": "0.21",
+     "kind": "theorem",
+     "name": "PairLawCone.Tariff.Best.gap",
+     "statement": "For a tariff rate on P, finite weights w (w ≥ 0, Σw = 1) and inputs X : ι → P, a best (Y,c) satisfies (gap) c + fid(Y) + d(Y,Z)²/2 ≤ e + fid(Z) for rate(Z,e); (unique); (trace) tr Y = E_w tr X; (contraction) d(Y,Z) ≤ E_w d(X_i,X′_i) for Z best at X′; (order) X ≤ X′ pointwise gives Y ≤ Z; (shift); and (0,0) is best for the zero family. fid is ≥ 0 and satisfies the averaged CAT(0) inequality.",
+     "hypotheses": [
+      "K a linearly ordered field with a square-root map",
+      "P a pair-law cone over K",
+      "ι finite, w_i ≥ 0, Σ w_i = 1",
+      "rate a tariff: prices ≥ 0, rate(0,0), shift-invariant, convex along seg, submodular in the sense of prices"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Tariff.lean (fid, fid_seg, le_by_small, Tariff, Best, gap, unique, tr, d, mono, shift, best_zero), read over K and finite weights"
+     },
+     "prerequisites": [
+      "target:0.20",
+      "mathlib:le_of_forall_pos_le_add",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.17",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.18",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.19"
+     ],
+     "api": [
+      {
+       "name": "PairLawCone.Tariff.ofLoss",
+       "role": "constructor",
+       "statement": "the tariff L(X) = c of a cone loss"
+      },
+      {
+       "name": "PairLawCone.fid",
+       "role": "definition",
+       "statement": "fid(w,X,Y) = E_w d(Y,X_i)²/2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "barycentre_one_dim",
+       "kind": "computation",
+       "statement": "weights (1/2,1/4,1/4), inputs (0,4,8): best 3; inputs (0,4,12): best 4, contraction equality"
+      },
+      {
+       "name": "weights_sum_one",
+       "kind": "non-example",
+       "statement": "unnormalised (1,1) on (0,2): minimiser 1 but Σ w tr = 2"
+      },
+      {
+       "name": "soft_thresholding",
+       "kind": "computation",
+       "statement": "|x₁−x₂|/4 on two points, X=(1,−1): best (1/2,−1/2), value 3/8, gap equality at 0"
+      },
+      {
+       "name": "order_computed",
+       "kind": "computation",
+       "statement": "X′=(1,0) gives (1/2,1/2) ≥ (1/2,−1/2)"
+      },
+      {
+       "name": "mean_not_median",
+       "kind": "non-example",
+       "statement": "inputs (0,0,3): mean 1 beats median 0"
+      }
+     ]
+    },
+    {
+     "id": "0.22",
+     "kind": "theorem",
+     "name": "PairLawCone.Stable.shift",
+     "statement": "A stable update U for finite weights w (U(0)=0, keeps traces, monotone, contracts E_w d) arises from best points of any tariff; it satisfies U(shift(X_i,a_i)) = shift(U X, E_w a), U(c(a_i)) = c(E_w a), keeps boxes E_w a, owe/tail/d₁/norm bounds by E_w. For two points with weights (1−τ,τ), seg(X_1,X_2,τ) is best for the zero tariff with fid = τ(1−τ)d²/2.",
+     "hypotheses": [
+      "K a linearly ordered field with a square-root map",
+      "P a pair-law cone over K",
+      "ι finite, w weights on ι",
+      "0 ≤ τ ≤ 1 in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Tariff.lean (Stable, of_best, shift_var, const_var, box_var, owe_var, tail_var, d₁, norm) and RC/Flags/Prox.lean (zero_two), read over K"
+     },
+     "prerequisites": [
+      "target:0.21",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.18",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.19",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.20"
+     ],
+     "api": [
+      {
+       "name": "PairLawCone.Stable.ofBest",
+       "role": "constructor",
+       "statement": "a best-point selection is a stable update"
+      }
+     ],
+     "tests": [
+      {
+       "name": "averaging_update",
+       "kind": "computation",
+       "statement": "weighted mean update shifts by E_w a; the max variant gives 2 not 1 for a=(0,2)"
+      },
+      {
+       "name": "two_points_midpoint",
+       "kind": "computation",
+       "statement": "τ=1/2, X=(0,2): best 1, fid 1/2"
+      }
+     ]
+    },
+    {
+     "id": "0.23",
+     "kind": "theorem",
+     "name": "PairLawCone.ConeLoss.best_iff_isMinOn",
+     "statement": "For a cone loss L, (Y,c) is best for its tariff iff c = L(Y) and Y minimises L + fid(w,X,·); (P,d,seg,L,w) satisfies the hypotheses of penalised barycentres over an ordered field, whose conclusions are (gap), (unique), (contraction); f(Y,X) = L(Y)+fid(w,X,Y) satisfies the hypothesis of monotone minimisers for the pointwise order, giving that Y⊓Z, Y⊔Z are minimisers and (order).",
+     "hypotheses": [
+      "K a linearly ordered field with a square-root map",
+      "P a pair-law cone over K",
+      "L a cone loss",
+      "w finite weights"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Tariff.lean (Loss.tariff, Best); the comparison of the filed classification of §5, stated here"
+     },
+     "prerequisites": [
+      "target:0.20",
+      "target:0.21",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.19",
+      "gap:penalised-barycentres-ordered-field",
+      "gap:monotone-minimisers"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "soft_thresholding_minimiser",
+       "kind": "compatibility",
+       "statement": "unique minimiser (1/2,−1/2); meet and join with (1/2,1/2) minimise G_X and G_X′"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Legality over large index types; embeddings of arena objects",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Club",
+     "statement": "Clubs on α (predicates on families over internal types of the probes' level, true over empty types, stable under internal pullback and under splitting along internal predicates); map; the space of a club; the kernel criterion; preservation, guard(s,t), the penalty club; for an arena at g, a common box b ≥ 0 of legal families over any internal type, rich x gives petit v, richness of shift/clip/seg and two-way pairings, traces, owe, d₁, d², norm², tail²; the point club; guarded spaces.",
+     "hypotheses": [
+      "index types internal of the probes' level",
+      "A an arena at g for (c)–(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Rich/Club.lean (Club, map, space, viaKernel, guard, penaltyClub), RC/Rich/Plots.lean (bounded_large, ptClub), RC/Rich/Gates.lean (gates)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartV §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.2"
+     ],
+     "api": [
+      {
+       "name": "Club.map",
+       "role": "functoriality",
+       "statement": "map(t,f) is the club of x with f∘x a member"
+      },
+      {
+       "name": "Club.guard",
+       "role": "construction",
+       "statement": "families preserving s to t"
+      },
+      {
+       "name": "Club.ofKernel",
+       "role": "criterion",
+       "statement": "members on probes and constant on a kernel give a member"
+      }
+     ],
+     "tests": [
+      {
+       "name": "least_club",
+       "kind": "degenerate",
+       "statement": "'I is empty' is a club contained in every club"
+      },
+      {
+       "name": "constant_not_club",
+       "kind": "non-example",
+       "statement": "'x constant' fails the splitting clause on {1,2}"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Arena.Iso",
+     "statement": "In Pt(V): the segment characterisation, the two Pythagorean identities and the chain inequality; embeddings Pt(V) → Pt(W) and what they preserve; isomorphisms V ≅ W with their law (through the guarded spaces of the point clubs), legality, petit clause, identity, inverse, composite, extensionality and the automorphism group.",
+     "hypotheses": [
+      "V, W, U objects of arenas at g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Iso.lean (eq_seg, Embeds, Iso, Aut, space, refl, symm, trans, the group instance)"
+     },
+     "prerequisites": [
+      "target:0.19",
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.2"
+     ],
+     "api": [
+      {
+       "name": "Arena.Iso.symm",
+       "role": "inverse",
+       "statement": "the inverse of an isomorphism"
+      },
+      {
+       "name": "Arena.Iso.trans",
+       "role": "composition",
+       "statement": "composite of isomorphisms"
+      }
+     ],
+     "tests": [
+      {
+       "name": "weight_zero_object",
+       "kind": "degenerate",
+       "statement": "m(V)=0: one point, trivial automorphism group, embeddings need m(W)=0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Losses and proximal points in arenas",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "Weights",
+     "statement": "Weights are internal points of the transfer of the standard simplex on Pin = {1,2,3}; avg_w and E_w; their residues are weights over R_g; legality, additivity, homogeneity, exactness on constants, monotonicity, strictness; avg keeps ≤ₐ_k, =ₐ_k; val E_w f =ₐ avg_w(val∘f); res avg = E res; two(t), unary.",
+     "hypotheses": [
+      "components in ℝˢ, ≥ 0, sum 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Dynamo/Weights.lean (Distribution, Weights, E, res_avg, two, E_two, unary)"
+     },
+     "prerequisites": [
+      "mathlib:Convexity.StdSimplex",
+      "roadmap:HyperfiniteLengthCategories §2.4",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "infinitesimal_component",
+       "kind": "characterisation",
+       "statement": "w=(ε,1−ε,0), ε tiny: E_w f = f(2) exactly, avg only =ₐ"
+      },
+      {
+       "name": "two_point_convention",
+       "kind": "non-example",
+       "statement": "E_two(1)(f) = f(2), not f(1)"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "Loss",
+     "statement": "A loss on V is a legal convex shift-invariant submodular f ≥ 0 with f(0)=0 and penalties on rich families; its law through the guarded space of the penalty club; L(c(a))=0, clip, shifted submodularity; zero, sums, max(a,0)-multiples, finite sums, pullback by isomorphisms, owe(i,a).",
+     "hypotheses": [
+      "V an object of an arena at g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Loss.lean (Loss, space, clip, sort_shifted, pull, owe)"
+     },
+     "prerequisites": [
+      "target:0.20",
+      "target:1.1",
+      "target:1.2",
+      "tauceti:TauCeti.IsSubmodular",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartV §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.1"
+     ],
+     "api": [
+      {
+       "name": "Loss.pull",
+       "role": "functoriality",
+       "statement": "L∘i for an isomorphism i"
+      },
+      {
+       "name": "Loss.owe",
+       "role": "construction",
+       "statement": "owe(i,a)(X) = owe(iX, X, min(a,0))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "owe_identity_zero",
+       "kind": "non-example",
+       "statement": "owe(X,X,a) = a·m ≠ 0 at a>0, so min(a,0) is needed"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Tariff.Best.gap",
+     "statement": "fid(w,X,Y) = E_w d(Y,X_p)²/2 is legal, ≥ 0, with the averaged CAT(0) inequality; tariffs on V; best points with (gap), (unique), (trace), (contraction), (order), (shift), (0,0); stable updates and their shift, constant, box, owe, tail, d₁ and norm laws.",
+     "hypotheses": [
+      "V an object of an arena at g",
+      "w weights of 2.3",
+      "X, X′ : Pin → Pt(V)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Tariff.lean (fid, Tariff, Best, gap, unique, tr, d, mono, shift, Stable)"
+     },
+     "prerequisites": [
+      "target:0.21",
+      "target:0.22",
+      "target:2.3",
+      "target:2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "exists_prox",
+     "statement": "Box stock (points of box b of legal families over probes are minted); minted and stocked boxed points; detectability, common boxes, two-way averages and fidelities, fid under clipping; with box stock, every loss has a best point prox_L(w,X), unique, a stable update, with the gap, legality, constants, isomorphism equivariance and the zero-loss segment formula.",
+     "hypotheses": [
+      "A an arena at g with box stock",
+      "L a loss on V",
+      "w weights",
+      "X : Pin → Pt(V)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Rich/Box.lean (BoxStock, minted_box); RC/Flags/Prox.lean (BoxCompact, exists_prox, prox, map_prox, zero_two)"
+     },
+     "prerequisites": [
+      "target:0.22",
+      "target:1.1",
+      "target:1.2",
+      "target:2.3",
+      "target:2.4",
+      "target:2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartV §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.6"
+     ],
+     "api": [
+      {
+       "name": "prox",
+       "role": "construction",
+       "statement": "the chosen best point"
+      },
+      {
+       "name": "prox_eq",
+       "role": "characterisation",
+       "statement": "a point with no larger value is the prox"
+      },
+      {
+       "name": "map_prox",
+       "role": "equivariance",
+       "statement": "isomorphisms carry prox to prox"
+      }
+     ],
+     "tests": [
+      {
+       "name": "clip_lowers_fid",
+       "kind": "computation",
+       "statement": "inputs c(0), Y=c(3), weight 1: fid 1/2 ≤ 9/2; inputs c(3): clipping raises fid 0 → 2"
+      },
+      {
+       "name": "prox_of_constants",
+       "kind": "degenerate",
+       "statement": "prox_L(w, c(a)) = c(a)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Flags on a grain in categories with full stock",
+   "targets": [
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "repair",
+     "statement": "C is compact iff it has full stock; subobjects of legal families are detectable by D(U,U′)+D(U′,U); arrays; repair(s,u) = span over the points of s with ⊤ at lo s; legal, on s, and repair(s, cuts of X) = X for X on s; slotRepair.",
+     "hypotheses": [
+      "C a length category at G",
+      "s a grain"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/Compact.lean (Compact, detectable_sub); RC/Flags/GridCompact.lean (repair, On.repair); RC/Rich/Stock.lean (slotRepair)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_sided_D_not_detecting",
+       "kind": "non-example",
+       "statement": "D(⊥,⊤)=0 with ⊥≠⊤"
+      },
+      {
+       "name": "repair_two_point_grain",
+       "kind": "computation",
+       "statement": "s={0,1}: cuts ⊤, u(1), ⊥; u(0) unread"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "cut_le_over",
+     "statement": "For a grain with mass floor δ (either sign): δ·h(X_t,Y_t) ≤ cross(X,Y,h) for legal h vanishing at (⊤,⊤), (⊥,⊥) and ≥ 0 along the flags; the over and leak forms; the lift bound; and max(res b − res a,0)·D(X_b,Y_a) ≤ over(X,Y), likewise for leak.",
+     "hypotheses": [
+      "X, Y, Z flags on s",
+      "s with mass floor δ",
+      "a, b G-moderate in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Extract.lean (MassFloor, mass_le_cross, mass_le_lift, cut_le_over)"
+     },
+     "prerequisites": [
+      "roadmap:ExtractionOfGaussianFlags §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_cell_sharp",
+       "kind": "computation",
+       "statement": "s={0,1}, mass 1: over(X,Y) = D(U,U′) = δ·D(X_t,Y_t)"
+      },
+      {
+       "name": "half_window",
+       "kind": "computation",
+       "statement": "a=1/2, b=1: (1/2)D(U,U′) ≤ D(U,U′)"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Minted.tuples",
+     "statement": "A token-mint criterion; legal maps from testable types of the lowest level into a minted family form a minted family (T2); with wealth, repairs, steps and roundings of petit/rich data are rich; with full stock, flags on grains form minted (stocked) families and penalty-like families have legal minimisers on grains.",
+     "hypotheses": [
+      "C with wealth, resp. full stock",
+      "I testable where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Rich/TupleMint.lean (Minted.tuples); RC/Rich/Stock.lean (minted_on, min_on_stock); RC/Rich/Round.lean (rich_steps, rich_round)"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "roadmap:ExtractionOfGaussianFlags §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartV §4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "view_stock",
+     "statement": "For C with full stock and a view at g: projections of roundings agree with projections of flags; boxed points are projections of flags on a symmetric grain; if g < G, the views of C at g have box stock.",
+     "hypotheses": [
+      "C with full stock",
+      "s fine at a g-tiny ε",
+      "g < G for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/ViewCompact.lean (project_round, exists_project_on, view_stock)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:3.9",
+      "roadmap:ExtractionOfGaussianFlags §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.9"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Products under rolling actions; stations",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "roll_pi",
+     "statement": "Rolls commute with eval, hyperfinite products and sums, joins (ρ_t) and meets (ρ_t⁻¹), Im_t, Ker_t of products; binary products of rolls and images; free bars of equal length B add their masses on binary and hyperfinite products.",
+     "hypotheses": [
+      "C with a rolling action",
+      "I G-small of the lowest level",
+      "F legal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/HX/RollPi.lean (roll_pi, rollIm_pi); RC/HX/BarProduct.lean (Free.prod, free_pi)"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "free_product_computed",
+       "kind": "computation",
+       "statement": "(ℤ/p³)²: dim ρ_t = 2(3−t), free (3, 2)"
+      },
+      {
+       "name": "unequal_lengths",
+       "kind": "non-example",
+       "statement": "ℤ/p ⊕ ℤ/p² is not free"
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "definition",
+     "name": "Station",
+     "statement": "Pocket scales (1 ≺_v(G) log H); solvent chassis (cold full stock, hot wealth, penalty heights, rich reductions); anchorages; stations (factory, anchorage, grid action); a station's G is pocket, C has full stock, the hot category has wealth and the views of C at every g < G have box stock.",
+     "hypotheses": [
+      "z a chassis, a factory"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/NSA/Pocket.lean (Pocket); RC/Rectangle/Solvent.lean (Chassis.Solvent); RC/Rectangle/Port.lean (Anchorage, Station, Station.box)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:3.7",
+      "target:3.10",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pocket_condition",
+       "kind": "non-example",
+       "statement": "v(G) ≥ √(log H) fails; log H = exp(v(G)) holds"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Portals between length categories at two scales",
+   "targets": [
+    {
+     "id": "5.13",
+     "kind": "definition",
+     "name": "Portal",
+     "statement": "Tunes σ from G to L (L ≤ G, unit > 0, total > 0, G-small idx); obs, Span_σ, Fix; films, cells and shots with their laws; portals (additive bijections film(X) at obs(σ) → x at ⊤ with Span on matched dimensions), matching, mapping and their laws.",
+     "hypotheses": [
+      "G, L scales",
+      "C at G, D at L"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Low/Tune.lean (Tune, Span, Fix); ER/Low/Portal.lean (film, cell, shot, Portal, Matches, Maps); ER/Low/Frames.lean (shot_mono, shot_epi)"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "span_vs_fix",
+       "kind": "non-example",
+       "statement": "unit 2, x=4, y=2: Span holds, Fix fails"
+      },
+      {
+       "name": "trivial_matches",
+       "kind": "degenerate",
+       "statement": "every portal matches ⊤,⊤ and ⊥,⊥"
+      }
+     ]
+    },
+    {
+     "id": "5.14",
+     "kind": "theorem",
+     "name": "Portal.exists_left",
+     "statement": "Product portals with pairings, copairings, products, ⊔ and graphs; transfer of injectivity/surjectivity and cancellation; portals along injective and surjective maps; sub- and quotient portals obj(U), quo(U) and their induced maps.",
+     "hypotheses": [
+      "portals along a tune σ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Low/Twin.lean (prod, Matches.sup, Matches.maps); ER/Low/Frames.lean (exists_left, exists_right, Matches.obj, Matches.quo, Maps.subMap, Maps.quoMap)"
+     },
+     "prerequisites": [
+      "target:5.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.15",
+     "kind": "definition",
+     "name": "Render",
+     "statement": "Scopes h < L ≤ G and drop(L); kit parts and out(b); gentle portals; renders of (z, L, b): a tune with the unit of z, unit(z′)=1, gentle portals of the like-named objects, matched trays and films, Span of costs, equal permits, mapping of every printed operation, the double and pair clauses.",
+     "hypotheses": [
+      "z plates that are not plain",
+      "L a scope",
+      "b kit parts on drop(L)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Low/Render.lean (Scope, KitParts, Portal.Gentle, Render); located: ER/Rebase/Raw.lean (onDouble)"
+     },
+     "prerequisites": [
+      "target:5.13",
+      "target:5.14",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "drop_keeps_parameters",
+       "kind": "degenerate",
+       "statement": "drop(G) = p; drop(L) keeps sharp ≥ L and h < L"
+      }
+     ]
+    },
+    {
+     "id": "5.16",
+     "kind": "definition",
+     "name": "Outcome",
+     "statement": "Asks of (z, L) (grid action, pages, totality, boundedness, unit, rate, L < G, thin v(G), low L, compiler pairing with 1 ≺_v(L) A, a legal menu); outcomes (kit parts, pages, render, rate bound, grid action, matched menu keeping good cuts, top′, boundedness, totality, struts, MM heights); the trial and factory of an outcome; mesh sales pass to z′ at L = SlackS_600000000.",
+     "hypotheses": [
+      "z plates that are not plain",
+      "L a scope of its parameters"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Low/Result.lean (Ask, Outcome, Outcome.factory, Outcome.meshSale)"
+     },
+     "prerequisites": [
+      "target:4.12",
+      "target:5.15",
+      "roadmap:GlobalAndLocalRegisters §4.12",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.16",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_sided_transitivity",
+       "kind": "computation",
+       "statement": "max(a−c,0) ≤ max(a−b,0)+max(b−c,0) at (3,1,2); |·| differs at (1,3,2)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The rendering contract and albums",
+   "targets": [
+    {
+     "id": "6.17",
+     "kind": "theorem",
+     "name": "RenderingContract",
+     "statement": "For all plates z that are not plain, every scope L of their parameters and every ask a of (z, L): if L is a pocket scale, some outcome o of a has, when out(o.b) satisfies PricePage, an anchorage of its factory. Stated, not proved: a hypothesis of the family's headlines, proved outside this roadmap (term luxury, ER/Desk/Premium.lean).",
+     "hypotheses": [
+      "L a pocket scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Desk/Luxury.lean (Luxury); its term ER/Desk/Premium.lean (luxury)"
+     },
+     "prerequisites": [
+      "target:4.12",
+      "target:5.16",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "conditional_clause",
+       "kind": "characterisation",
+       "statement": "an outcome failing PricePage satisfies the conclusion; the unconditional reading needs PricePage"
+      }
+     ]
+    },
+    {
+     "id": "6.18",
+     "kind": "definition",
+     "name": "Album",
+     "statement": "An album of a station z for a concert p: a book of p on V(1); a legal family side(v,l,a) of good cuts of the lane wire indexed by temperatures, lanes of lanes slots and a ∈ ℝˢ, with restrict(side(v,l,a),1) the cut at a of the book's flag at (v,l).",
+     "hypotheses": [
+      "z a station",
+      "p a concert"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/Desk/Album.lean (Album)"
+     },
+     "prerequisites": [
+      "target:4.12",
+      "roadmap:ExtractionOfGaussianFlags §2.6",
+      "roadmap:ExtractionOfGaussianFlags §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mass_is_book_dimension",
+       "kind": "characterisation",
+       "statement": "mass(side) = dim of the book's cut; good-cut (5) fixes all widths"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§3.8",
+    "§4.9",
+    "§4.11",
+    "§4.13"
+   ],
+   "what": "internal types, transfer, probes, legality, extension of sequences"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§5.14"
+   ],
+   "what": "comparison relations, scales, residue fields, named sequences"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§1.1",
+    "§2.4",
+    "§2.8",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "length categories, subobjects, maps, quotients, hyperfinite products"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§4.12"
+   ],
+   "what": "grains, flags, span, pulses, cross, lift, over, leak, fitting"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.1",
+    "§2.5",
+    "§2.7",
+    "§2.8",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§3.14",
+    "§4.16"
+   ],
+   "what": "rewards, penalties, rich families, token mints, wealth, full stock"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§0.17",
+    "§0.18",
+    "§0.19",
+    "§0.20",
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.5",
+    "§2.6",
+    "§3.9"
+   ],
+   "what": "pair-law cones, arenas, covered families, arena geometry, views"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§2.6",
+    "§2.9",
+    "§3.10"
+   ],
+   "what": "temperatures, lanes, concerts, books, cells, picks, rounding, meshes"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.7",
+    "§2.8",
+    "§2.9"
+   ],
+   "what": "station parameters, rolling actions, free bars"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§2.7",
+    "§3.13",
+    "§3.16",
+    "§5.19"
+   ],
+   "what": "widths, motors, chassis, sheets, printings, plates, MM, PricePage, pages, factories, onDouble"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§2.7",
+    "§2.9",
+    "§2.10",
+    "§2.11"
+   ],
+   "what": "grid actions, quote sheets, restrict, good cuts, totality, boundedness, mesh sales"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§4.12"
+   ],
+   "what": "cold compilers and compiler pairings"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§3.2",
+    "§3.4",
+    "§3.5"
+   ],
+   "what": "compared barycentres; the planned section on penalised barycentres over an ordered field"
+  },
+  {
+   "roadmap": "GraphConnectivityAndFlows",
+   "sections": [
+    "§4.1",
+    "§4.5"
+   ],
+   "what": "submodularity; the planned section on monotone minimisers"
+  },
+  {
+   "roadmap": "FirstOrderOptimization",
+   "sections": [
+    "§3.2"
+   ],
+   "what": "proximal maps in Hilbert space, compared"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+   "what": "stations, renders, the rendering contract, albums; states the arrangement theorem"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+   "what": "pocket scales"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIV",
+   "what": "stations and pocket scales"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartV",
+   "what": "the rendering contract as a hypothesis"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVI",
+   "what": "rolls and free bars on products"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVII",
+   "what": "the rendering contract as a hypothesis"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "pocket scales, stations, portals, renders, asks, outcomes, the contract, albums; proves the headlines"
+  },
+  {
+   "roadmap": "InternalWeakCurves",
+   "what": "full stock (3.7(a))"
+  },
+  {
+   "roadmap": "InternalWeakCurvesPartII",
+   "what": "full stock, rolls on products, solvent chassis and stations"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "penalised-barycentres-ordered-field",
+   "title": "Penalised barycentres with values in an ordered field",
+   "neededBy": [
+    "0.23"
+   ],
+   "detail": "For a linearly ordered field K, a K-valued pseudometric with CAT(0) points p_t, a convex L and weights w_i ≥ 0 with W = Σ w_i: minimisers b of L + ½Σ w_i d(·,x_i)² satisfy the gap G(b) + (W/2)d(y,b)² ≤ G(y), are unique up to distance 0 when W > 0, and W·d(b,b′) ≤ Σ w_i d(x_i,x′_i). Filed as addition A1.",
+   "needs": "The gap inequality and the Lipschitz bound of penalised barycentres for metrics with values in an ordered field.",
+   "supplier": "CATZeroSpaces",
+   "section": "Layer 3: convex sets, minimizers, projections and barycentres"
+  },
+  {
+   "slug": "monotone-minimisers",
+   "title": "Monotone minimisers",
+   "neededBy": [
+    "0.23"
+   ],
+   "detail": "For a lattice L, a preordered Θ, an ordered cancellative commutative monoid K and f : L × Θ → K with f(a⊓b,θ) + f(a⊔b,θ′) ≤ f(a,θ) + f(b,θ′) for θ ≤ θ′: meets and joins of minimisers at θ ≤ θ′ are minimisers at θ and θ′, and a unique minimiser at θ lies below every minimiser at θ′. Filed as addition A2.",
+   "needs": "Monotonicity of minimisers of a parametrised submodular function along the parameter.",
+   "supplier": "GraphConnectivityAndFlows",
+   "section": "Layer 4: the structure of minimum cuts"
+  }
+ ]
+}
