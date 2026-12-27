@@ -33,8 +33,8 @@ Not statable at the pins:
   the job's object, injective on those with a kernel tiny at the scale EjS_8, and the compiled
   housing action of a setup is an active action on an object of dimension 1, which therefore has
   no port. It lacks length categories with their maps and rooms (HyperfiniteLengthCategoriesPartIII,
-  RestrictionSpacesOfStations), berths and moves (VerticalFluxReductionPartII), environments,
-  stocks, signed cell tables and readiness (SimultaneousArithmeticRealization), actions of a stock
+  RestrictionSpacesOfStations), berths and moves (VerticalFluxReductionPartII), environments
+  (ObstructionToMixing), stocks, signed cell tables, readiness and actions of a stock
   (ObstructionToMixingPartII), activity and the veto (ObstructionToMixingPartIII), and ports
   (SamplingFromExpandingNets).
 * the modular length of tight strata (README 1.2(d)): for powers small at EjS_5, the residue at
