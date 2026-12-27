@@ -8,15 +8,14 @@ public import Mathlib.SetTheory.Cardinal.Finite
 # Restriction to synchronized intervals, part VI: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`.
-
-Stated here (README §1.4):
+theorems against the pinned Mathlib and Tau Ceti where they are statable, each with `sorry`; none
+of the five headlines is statable at the pins (below). It also states 1.4(a′), a general
+ring-theoretic statement of the README that no later section of the roadmap uses:
 
 * `exists_isUnit_add_eq_of_semilocal`: in a commutative ring with finitely many maximal ideals,
   none of whose residue fields has exactly two elements, every element is a sum of two units
-  (1.4(a′));
-* `exists_isUnit_add_eq_of_finite`: in a finite commutative ring in which `2` is a unit, every
-  element is a sum of two units (1.4(a)), which follows from 1.4(a′).
+  (1.4(a′)). Statement 1.4(a), for finite commutative rings in which `2` is a unit, follows from
+  it and is stated in the README only.
 
 Not statable at the pins. The four binding headlines of the roadmap and suffix saturation are
 statements about plates (their slots, primes of the menu, double-bar and hot slots, airs and
@@ -53,15 +52,6 @@ other than `0` and the class of `a`, and lift by the Chinese remainder theorem. 
 theorem exists_isUnit_add_eq_of_semilocal (R : Type*) [CommRing R]
     [Finite (MaximalSpectrum R)]
     (hres : ∀ m : MaximalSpectrum R, Nat.card (R ⧸ m.asIdeal) ≠ 2) (a : R) :
-    ∃ u v : R, IsUnit u ∧ IsUnit v ∧ u + v = a := by
-  sorry
-
-/-- **Sums of two units in finite rings** (README 1.4(a)). In a finite commutative ring in which
-`2` is a unit, every element is a sum of two units. It follows from 1.4(a′): a finite ring is
-Artinian and so has finitely many maximal ideals, and a residue field in which `2` is a unit has
-more than two elements. -/
-theorem exists_isUnit_add_eq_of_finite (R : Type*) [CommRing R] [Finite R]
-    (h2 : IsUnit (2 : R)) (a : R) :
     ∃ u v : R, IsUnit u ∧ IsUnit v ∧ u + v = a := by
   sorry
 
