@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~203",
+  "head": "d091046f28fd9e7b28956d08b1933e7309a07414",
+  "pr": 7182,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 33 changed lines since 1852cce. Checked: the new section 1.33 clause by clause against Stacks tags 06WV and 0781 (read on the Stacks Project pages) and on computed instances; the cited Tau Ceti and Mathlib declarations at the pins; the consumer sentence against TannakaDualityForStacks at this head (it omits 5.7: small correction); the previous review's three small corrections (two repaired, the shared id 1.33 with another open pull request stands); merge base against head (no layer or item removed); dependency check (0 problems), section check (0 findings), elaboration of Suggested.lean (66 sorry warnings only); all automatic checks passed. None of the 15 sampled targets lies in the change.",
+  "text": "df50112f8685a5b5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d091046f28fd9e7b28956d08b1933e7309a07414",
+   "head": "bfcccdd6d3e625f3f0ad1e3bff72de58ee3efb31",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  }
+ }
+}
