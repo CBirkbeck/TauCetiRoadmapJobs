@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BastianiCalculus~2",
+  "head": "c5c6f82478245c23613977fe8f3a60d26db145a4",
+  "pr": 8212,
+  "folder": "BastianiCalculus",
+  "date": "2026-12-27",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full re-review. All 14 findings of the previous review are repaired. One P2: README 2.4 says Ring.inverse on a complete normed algebra is LC.ContDiff (false at non-units). Sample: all 15 seeded sections checked against GN26 (46 locators) and KM97 (2); 21 pinned declarations opened. Suggested.lean elaborates with 79 sorry warnings only; one-tactic probe closes none; two downstream definitions elaborate in scratch. Dependency check and section check: 0 problems. Scope: mainstream (venues of Bas64, BGN04, Nee06 verified in Crossref records). Not opened: Ham82, BGN04, Bas64, Hn23.",
+  "text": "f148079e51d7f876",
+  "supplier_gaps": "add"
+ }
+}
