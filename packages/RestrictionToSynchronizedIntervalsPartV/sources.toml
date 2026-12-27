@@ -16,7 +16,7 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 443, 451, 452, 453 and 490 read). Cited by printed number and page, never by build/main.tex line. M2; comparisons only (the comparison paragraphs of 1.1, 2.8, 2.9 and 2.10), never an input of a route."
+version_note = "openai/math at commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions. Compared only (1.1, 2.8, 2.9, 2.10)."
 cited_for = ["1.1", "2.8", "2.9", "2.10"]
 
 [[source]]
@@ -34,7 +34,7 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 102 and 103 read). Cited by printed number and page, never by build/main.tex line. M1; comparison only (the comparison paragraph of 1.1), never an input of a route."
+version_note = "openai/math at commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions. Compared only (1.1)."
 cited_for = ["1.1"]
 
 [[source]]
@@ -52,5 +52,5 @@ sha256 = "8d4a07fd2e66c1a0e787a9bcd9b791f18d23943f9ffb83f9ef1adab6322783d1"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/Rebase/Frames.lean; the 24 other restated files were read at the same commit through the sources service, and none contains sorry or an axiom. Consulted as text, nothing built; cited by file path and declaration name, never by line."
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/Rebase/Frames.lean; the other files cited are read at the same commit. Cited by file path and declaration name."
 cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "2.6", "2.7", "2.8", "2.9", "2.10"]
