@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GaugeChangeByExchangePartIII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 4.12 (p. 122); the paragraph on high and low branches and the arithmetic Frobenius at the vertical place (p. 343); the comparison of hinges before and after specialization, on digit layers and on moved cuts staying stable (p. 363); the end of the proof of Proposition 6.10, on grading the lens into digit layers (p. 372; the proposition is stated on p. 359); the identification of the specialization of the probe with the kernel of restriction on the lens (p. 383)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T19:31:09Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "Authors' repository openai/math, commit 25d68c0, folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 122, 343, 363, 372 and 383). Cited by printed number and page, for comparisons only; the text-line numbers of the filed issue come from the filer's own extraction and are not used."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Pas/Rhythm/Tag.lean and Pas/Cockpit/{Tint, Table, Deck, Depth, Hot, Across, Land, Taxi, Caravan}.lean; each section names its file and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Pas/Cockpit/Deck.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Pas/Cockpit/Deck.lean"
+fetched_at = "2026-12-27T19:31:17Z"
+sha256 = "bb6f4a9441fd940b60abf983ef6d61a15d5aabafbb0275b1646fc2d8dbfa75e6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Pas/Cockpit/Deck.lean; the other nine files listed in the locator were read at the same commit through the sources service. Read as text, nothing built; cited by folder, file and declaration name, never by line."
+cited_for = ["Layer 1", "Layer 2", "Layer 3", "Layer 4"]
