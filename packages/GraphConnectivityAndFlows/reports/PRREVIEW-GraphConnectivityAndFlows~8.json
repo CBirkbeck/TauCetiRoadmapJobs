@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GraphConnectivityAndFlows~8",
+  "head": "25ea784a1c2a2a46321acd274a849f478722f94c",
+  "pr": 9486,
+  "folder": "GraphConnectivityAndFlows",
+  "date": "2026-12-27",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 35 changed lines since 2995feb. Checked the added section 4.5 (statement, uniqueness clause, one-point remark, ring example, route, three Checks) by hand computation and by a Lean probe proving it at the pins through TauCeti.IsSubmodular.isMinOn_sup_inf; opened the three library declarations; read the consumer's citations; duplication search of Mathlib, Tau Ceti and open roadmaps; no sampled target lies in the change. Automatic checks all passed (targeted build, dependency check 0 problems, section check 0 findings, supplier-gap check); Suggested.lean elaborates with sorry the only warning. Two small corrections: a second 4.5 added by #9487 with conflicting heads, and the consumer list not naming RestrictionToSynchronizedIntervals.",
+  "text": "c554136ba2c29eaa",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "25ea784a1c2a2a46321acd274a849f478722f94c",
+   "head": "4b990e91c798593977590de7f67af28d82ca0bb1",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "GraphConnectivityAndFlows"
+   ],
+   "corrections": true
+  }
+ }
+}
