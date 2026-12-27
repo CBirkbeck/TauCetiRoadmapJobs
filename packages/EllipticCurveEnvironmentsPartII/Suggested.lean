@@ -68,8 +68,9 @@ theorem discFunction_add_le_max {K : Type*} [Field K] [DecidableEq K] (v : Absol
 
 /-- README 2.7a(i): under the hypotheses of `discFunction_add_le_max`, for every real `r ≥ 0` the
 closed ball `{P : ρ(P) ≤ r}` of the disc function is a subgroup of the group of points of `W`
-over `K`. For `r ≥ 1` it is the whole group; for complete discretely valued `K` and
-`r = |π|^k` it is the set of points that are `0` or have `|x(P)| ≥ |π|^(−2k)`. -/
+over `K`. For `r ≥ 1` it is the whole group; for complete discretely valued `K` with
+uniformiser `π`, `k ≥ 1` and `r = |π|^k` it is the set of points that are `0` or have
+`|x(P)| ≥ |π|^(−2k)`. -/
 theorem exists_addSubgroup_carrier_discFunction_le {K : Type*} [Field K] [DecidableEq K]
     (v : AbsoluteValue K ℝ) (hv : IsNonarchimedean v) (W : WeierstrassCurve K) [W.IsShortNF]
     (ha : v W.a₄ ≤ 1) (hb : v W.a₆ ≤ 1) {r : ℝ} (hr : 0 ≤ r) :
