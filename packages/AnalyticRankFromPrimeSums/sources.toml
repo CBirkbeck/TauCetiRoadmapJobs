@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AnalyticRankFromPrimeSums"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions. Chapter 2 (The analytic rank as a limit of prime sums) runs from p. 13; Definition 2.3, (2.1), Example 2.4 and Definition 2.5 on p. 15; Definitions 2.6-2.7 and (2.4)-(2.5) on p. 16; Theorem 2.8, Definition 2.9, Lemma 2.10 and Example 2.11 on p. 17; (2.6), Definition 2.12 and Lemma 2.13 on p. 18; Section 2.4, (2.7)-(2.8), Definition 2.14 and Proposition 2.16 on p. 19; Section 2.5 on p. 20. Same key as in RankAndOrderOfVanishing."
+locator_scheme = "theorem"
+locator = "Chapter 2: Definition 2.3 with (2.1) and Example 2.4; Definitions 2.5-2.7 with (2.4)-(2.5); Theorem 2.8; Definition 2.9; Lemma 2.10; Example 2.11, Definition 2.12, (2.6) and Lemma 2.13; Section 2.4 with (2.7)-(2.8), Definition 2.14 and Proposition 2.16; Section 2.5"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-27T00:00:50Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 25d68c0, Apache-2.0. The fetched file is RankCircuits/Window/Kernel.lean; Heat/Cov.lean, Heat/Transfer.lean, Rail/Gaussian.lean, Echo/Angle.lean, Cell/Tests.lean, Thin/Behrend.lean and Thin/Lift.lean were read at the same commit through the same service, and the declaration lines named in the filed text agree with them. Consulted as text, not built; cited by path and declaration name. Same key as in RankAndOrderOfVanishing and ZerosOfEllipticLFunctions."
+locator_scheme = "section"
+locator = "folder lean/OAI/NumberTheory/RankCircuits/Window: Kernel.lean, Integral.lean, Growth.lean, Random.lean, Cell/Palette.lean, Thin/Spacing.lean, Thin/Collapse.lean, Heat/Clip.lean, Heat/Gauss.lean, Heat/Pair.lean, Heat/Cov.lean, Heat/Mixed.lean, Heat/Transfer.lean, Rail/Basic.lean, Rail/Gaussian.lean, Echo/Angle.lean, Cell/Mean.lean, Rail/Average.lean, Cell/Tests.lean, Cell/Profile.lean, Cell/Reward.lean, Thin/Behrend.lean, Thin/Offset.lean, Thin/Sparsify.lean, Thin/Lift.lean, Cell/Average.lean; by path and declaration"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Window/Kernel.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Window/Kernel.lean"
+fetched_at = "2026-12-27T00:02:13Z"
+sha256 = "e3e5e0b907e13f166161d56d4fb10f6fd06923e6b5253820ef27299fcce6a758"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-27"
+cited_for = ["1", "2", "3", "4"]
