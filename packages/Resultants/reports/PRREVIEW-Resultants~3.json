@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Resultants~3",
+  "head": "d60d7d4cf6536f8a7ca608d77b3cd073a97917e6",
+  "pr": 8345,
+  "folder": "Resultants",
+  "date": "2026-12-27",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review of the repaired head. Previous findings R01, R02, C01, N01 checked: repaired as asked, but the object of R02 is now also stated by HomogeneousBorelWeilBott §0.5 on main (R01 here). Scope check passed. Seeded sample of 15 targets: locators read in Crainic, Busé, Groh–Zach, Jiang, Hartshorne and six Stacks tags; Weyman, GKZ, Knudsen–Mumford, Jouanolou, Bruns–Vetter, Deligne, Mukai, Demazure not readable. Adversarial table of 27 rows with computed values. Every backticked library name resolved at the pinned Mathlib and Tau Ceti; 15 supplier citations and 19 boundary citations resolved on main. Dependency check 0 problems, section check 0 findings, supplier-gap check and targeted build did not fail; Suggested.lean elaborates with 19 sorry warnings and no error, no set_option; one-tactic probe closes none. Two scanner hits set aside as false positives.",
+  "text": "c6fd50831f9d371f",
+  "supplier_gaps": "add"
+ }
+}
