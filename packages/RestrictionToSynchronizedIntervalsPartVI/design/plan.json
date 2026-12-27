@@ -184,6 +184,11 @@
        "name": "lift of 37 mod 10",
        "kind": "computation",
        "statement": "b = 7, logHouse 7 ≤ log 10"
+      },
+      {
+       "name": "finite quotient needs a domain",
+       "kind": "non-example",
+       "statement": "ℤ × ℤ is free of rank 2 over ℤ, ℤ × 0 ≠ 0, and the quotient ℤ is infinite"
       }
      ]
     },
@@ -340,9 +345,12 @@
      "id": "1.8",
      "kind": "theorem",
      "name": "treeBound",
-     "statement": "(a) Interpolation trees on Card(λ, κ) for an abelian group with a predicate closed under x − y and x + k·y, |W| ≤ 2^λ. (b) Their internal form for local families at p with OKs roots; |Leaf(λ, κ)|ₕ ≤ (λ + 1)κ^λ. (c) Tree bound: testable I, small J, 0 < ω, ω + 1 < res|J|ₕ, steps (res|J|ₕ − 1)f(i) ≤ Σ_t f(c(t)) or f(i) ≤ 0 give f ≤ 0. (d) treeDepth = SlackN_4, fanOut = SlackN_3, Nodes, Fork: testability, room, moderation and the tree bound on Nodes.",
+     "statement": "(a) Let X be an additive commutative group with a predicate ok closed under x − y and x + k·y (k ∈ ℕ), λ, κ ∈ ℕ, W a finite nonempty set with |W| ≤ 2^λ and g : W → X with ok values; Card(λ, κ) is the set of nodes (d, c) with d ≤ λ and c < κ^d, the node (d, c) having level d. There is f : Card(λ, κ) → (W → X) with f(i₀) = g for some node i₀ such that every node i has f(i) constant with an ok value, or ok-valued b, m : W → X with f(i)(w) ∈ {b(w), b(w) + m(w)} for every w and j : [κ] → Card(λ, κ) with level(j(t)) = level(i) + 1 and f(j(t)) = b + t·m for every t. (b) For station parameters z, an internal prime p, λ, κ ∈ ℕˢ with |embeddings at p|ₕ ≤ 2^λ and a local family g at p with OKs g: the internal form of (a) on Leaf(λ, κ), every node being atPrime(p, x) with OkB x, or g₀ + mask(σ)·g₁ with OKs g₀, OKs g₁ and children g₀ + vertical(p, natMat(t))·g₁ one level up; for κ > 0, |Leaf(λ, κ)|ₕ ≤ (λ + 1)·κ^λ. (c) Tree bound: let I be testable, J small at G and ω, f : I → R_G legal with 0 < ω(i) and ω(i) + 1 < res|J|ₕ for every i. If every i has f(i) ≤ 0 or an internal c : J → I with ω(c(t)) = ω(i) + 1 for every t and (res|J|ₕ − 1)·f(i) ≤ Σ_t f(c(t)), then f ≤ 0. (d) treeDepth = SlackN_4, fanOut = SlackN_3, Nodes = Leaf(treeDepth, fanOut), Fork = [fanOut]: fanOut > 0, Nodes is testable and 0 ≤ level ≤ SlackN_4; for rooted z, |embeddings at p|ₕ ≤ 2^treeDepth, fanOut is G-moderate, Fork is G-small, and a legal f : Nodes → R_G such that every node i has f(i) ≤ 0 or an internal c : Fork → Nodes raising the level by 1 with (res|Fork|ₕ − 1)·f(i) ≤ Σ_t f(c(t)) satisfies f ≤ 0.",
      "hypotheses": [
-      "(b), (d) station parameters, internal prime p; rooted z for the second part of (d)"
+      "(a) X an additive commutative group, ok closed under x − y and x + k·y; W finite and nonempty with |W| ≤ 2^λ; g with ok values",
+      "(b) station parameters z, internal prime p, |embeddings at p|ₕ ≤ 2^λ, OKs g; κ > 0 for the bound on |Leaf(λ, κ)|ₕ",
+      "(c) I testable, J small at G, ω and f legal with 0 < ω(i) and ω(i) + 1 < res|J|ₕ; each step's children have ω(c(t)) = ω(i) + 1",
+      "(d) station parameters, internal prime p; rooted z for the second part"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -386,9 +394,11 @@
      "id": "1.9",
      "kind": "theorem",
      "name": "cleared",
-     "statement": "cleared(s, p, a) = fly₂(s, p, vertical(p, powMat(p, sepBill(s, p)))·a). (a) cleared(a + c·a′) = cleared(a) + fly₂(c)∘cleared(a′). (b) cleared(atPrime(p, a)) keeps K₂(U) for OkB a; cleared(g) keeps K₂(U) for OKs g. (c) x = y + p^e·z with y ∈ O_K, |v(z)| ≤ 1; a = a₀ + vertical(p, powMat(p, e))·a₁ with OKs a₀, OkLocal a₁. (d) cleared(g) keeps K₂(U) for every OkLocal g.",
+     "statement": "cleared(s, p, a) = fly₂(s, p, vertical(p, powMat(p, sepBill(s, p)))·a). (a) For OkLocal a, a′ and Flies(s, p, canon, canon, c): cleared(a + c·a′) = cleared(a) + fly₂(c)∘cleared(a′). (b) cleared(atPrime(p, a)) keeps K₂(U) for OkB a; cleared(g) keeps K₂(U) for OKs g. (c) For a number field K, a prime p, an embedding v : K → ℂ_p, x ∈ K with |v(x)| ≤ 1 and e ∈ ℕ: x = y + p^e·z with y ∈ O_K and |v(z)| ≤ 1; for station parameters, OkLocal a and e ∈ ℕˢ: a = a₀ + vertical(p, powMat(p, e))·a₁ with OKs a₀, OkLocal a₁. (d) cleared(g) keeps K₂(U) for every OkLocal g.",
      "hypotheses": [
-      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z))."
+      "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z)).",
+      "(a) OkLocal a, a′, Flies(s, p, canon, canon, c)",
+      "(c) no standing data: a number field K, a prime p, an embedding v : K → ℂ_p, |v(x)| ≤ 1; station parameters and OkLocal a for the family form"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -420,7 +430,7 @@
      "id": "1.10",
      "kind": "theorem",
      "name": "flightCalculus",
-     "statement": "Laws of changeY, fly, brY, verY and powY on hot slots: identities, compositions, additivity, oddness, commuting with radY and resY; verY at twists bijective; Sub(twist(m, e), m); range powY(m, e) = range changeY(twist(m, e), m); dim range powY(s, p, m, e) = unit·(B·res μ_s − res(fare(p, e)·ν_s)) for d-moderate load(e).",
+     "statement": "Laws of changeY, fly, brY, verY and powY on hot slots: identities, compositions, additivity, oddness, commuting with radY and resY; with FlightPage, verY(s, p, m, twist(m, e), powMat(p, e)) bijective for e ∈ ℤˢ with twist(m, e) valid; Sub(twist(m, e), m) for e ∈ ℕˢ; range powY(m, e) = range changeY(twist(m, e), m) for e ∈ ℕˢ with twist(m, e) valid; dim range powY(s, p, m, e) = unit·(B·res μ_s − res(fare(p, e)·ν_s)) for d-moderate load(e).",
      "hypotheses": [
       "plates with HotPage, FlightPage where said",
       "s live, p in the menu, valid modes"
@@ -456,7 +466,7 @@
      "id": "1.11",
      "kind": "theorem",
      "name": "localCovariance",
-     "statement": "liftBill(s, p, m, m′) = sepBill(s, p) + gapBill(s, p, m′, m) is a Seat; Sky(s, p, a). (a) closure properties of the sky. (b) flights of sky families carry K_m(U) into K_m′(U). (c) verY(s, p, m, twist(m, e), powMat(p, e))(K_m(U)) = K_twist(m,e)(U). (d) Local covariance: Flies(s, p, m, m′, a) gives fly(s, p, m, m′, a)(K_m(U)) ≤ K_m′(U).",
+     "statement": "liftBill(s, p, m, m′) = sepBill(s, p) + gapBill(s, p, m′, m) is a Seat; Sky(s, p, a). (a) closure properties of the sky. (b) Flies(s, p, m, m′, a) and Sky(s, p, a) give fly(s, p, m, m′, a)(K_m(U)) ≤ K_m′(U). (c) For e ∈ ℕˢ with twist(m, e) valid: verY(s, p, m, twist(m, e), powMat(p, e))(K_m(U)) = K_twist(m,e)(U). (d) Local covariance: Flies(s, p, m, m′, a) gives fly(s, p, m, m′, a)(K_m(U)) ≤ K_m′(U).",
      "hypotheses": [
       "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z)).",
       "valid m, m′"
@@ -506,7 +516,7 @@
      "id": "2.12",
      "kind": "theorem",
      "name": "suffixSaturation",
-     "statement": "(a) D(ker f, Im_t X) = D(Ker_t Y, range f) + depth_X(t) − depth_Y(t); for X, Y free of length β, mass k, Im_c(Y) ≤ range f gives ker f ≤ Im_(β−c)(X). (b) For U, V free of length β, mass m, f(U) ≤ V: f⁻¹V ≤ U ⊔ Im_(β−c)X; tiling D(V, f(Q)) = D(V, range f) + D(U, Q) for Im_(β−c)X ≤ Q; for c < β saturation f(U) = V ⊓ range f, f⁻¹V = ker f ⊔ U.",
+     "statement": "(a) D(ker f, Im_t X) = D(Ker_t Y, range f) + depth_X(t) − depth_Y(t); for X, Y free of length β, mass k, Im_c(Y) ≤ range f gives ker f ≤ Im_(β−c)(X). (b) Under the hypotheses of the second claim of (a), for U ≤ X and V ≤ Y free of length β and mass m with f(U) ≤ V: f⁻¹V ≤ U ⊔ Im_(β−c)X; tiling D(V, f(Q)) = D(V, range f) + D(U, Q) for Im_(β−c)X ≤ Q; for c < β saturation f(U) = V ⊓ range f, f⁻¹V = ker f ⊔ U.",
      "hypotheses": [
       "length category with a rolling action",
       "free bars as stated"
@@ -541,7 +551,7 @@
      "id": "2.13",
      "kind": "theorem",
      "name": "spread",
-     "statement": "(a) U ≤ V, V ⊓ Q ≤ R: D(V, R) − D(U, R) ≤ D(V, Q) − D(U, Q); rolled form δ(v − u) ≤ D(V, Q) − D(U, Q). (b) The zero cut is synchronized with mass 0; amount ≥ 0; spr_b(E) = D(K_m(U₁), E) − D(K_m(U₀), E). (c) Superadditivity over a split cell. (d) Exactness criterion: D(⊤, E) = unit·k and amount(b)·k ≤ spr_b(E) for all spans give D(K_m(U), E) = mass(U)·k.",
+     "statement": "(a) U ≤ V, V ⊓ Q ≤ R: D(V, R) − D(U, R) ≤ D(V, Q) − D(U, Q); with a rolling action, if X, U and V are free of length β and masses k, u and v with u ≤ v, δ ≤ β and V ⊓ Q ≤ Im_δ(X): δ(v − u) ≤ D(V, Q) − D(U, Q). (b) The zero cut is synchronized with mass 0; amount ≥ 0; spr_b(E) = D(K_m(U₁), E) − D(K_m(U₀), E). (c) Superadditivity over a split cell. (d) Exactness criterion: D(⊤, E) = unit·k and amount(b)·k ≤ spr_b(E) for all spans give D(K_m(U), E) = mass(U)·k.",
      "hypotheses": [
       "(c), (d) rooted z, Sync(z, U)"
      ],
@@ -584,7 +594,7 @@
      "id": "2.14",
      "kind": "theorem",
      "name": "joint",
-     "statement": "(a) Projected free bars; saturation inside a free bar. (b) Pairing gives equal ratios, ℓ_s = ℓ_t, and Im_(B/2) of the product in ker copair(lo, −hi). (c) Arc images of bind are free of mass mass(U)·res(x·share). (d) Joint image: ⟨ey(s, p, x), ey(t, p, x)⟩(arc(p, x, s.a)(s.b)(bind(U, p, x))) = (K_s(U) × K_t(U)) ⊓ ker copair(lo, −hi) at x = (s.t + t.t)·log p.",
+     "statement": "(a) Projected free bars; saturation inside a free bar. (b) Pairing gives equal ratios, ℓ_s = ℓ_t, and Im_(B/2) of the product in ker copair(lo, −hi). (c) For Slim x and SliceOK(p, a, b): arc(p, x, a)(b)(bind(U, p, x)) is free of length B and mass mass(U)·res(x·share(p, a, b)). (d) Joint image: ⟨ey(s, p, x), ey(t, p, x)⟩(arc(p, x, s.a)(s.b)(bind(U, p, x))) = (K_s(U) × K_t(U)) ⊓ ker copair(lo, −hi) at x = (s.t + t.t)·log p.",
      "hypotheses": [
       "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z)).",
       "Pairing(s, t, p, k)"
@@ -677,10 +687,11 @@
      "id": "2.16",
      "kind": "theorem",
      "name": "powCost",
-     "statement": "(a) Tilt: D(V, range g) = D(U, range f) under the half-bar conditions. (b) Half-bar inclusions for powY and changeY, restriction of ranges. (c) Ratio bound amount(b)·res(fare(p, e)·ν_s) ≤ spr_b(range powY). (d) Power cost: D(K_m(U), range powY(s, p, m, e)) = mass(U)·res(fare(p, e)·ν_s).",
+     "statement": "(a) Tilt: for X, Y free of length β and mass k, U ≤ X and V ≤ Y free of length β and mass m, g∘h = h∘f, h(U) ≤ V, g(V) ≤ V, Im_(β/2)(X) ≤ range f, Im_(β/2)(Y) ≤ range g and Im_(β/2)(Y) ≤ range h: D(V, range g) = D(U, range f). (b) Half-bar inclusions for powY and changeY, restriction of ranges. (c) Ratio bound, for a span b, a valid ratio mode m (shape 2) and Seat e: amount(b)·res(fare(p, e)·ν_s) ≤ spr_b(range powY(s, p, m, e)). (d) Power cost: D(K_m(U), range powY(s, p, m, e)) = mass(U)·res(fare(p, e)·ν_s).",
      "hypotheses": [
       "Standing data: z plain plates with Rooted(z); s live; p in the menu; U a cold zone with Sync(z, U); K₂(U) = knot₂(U, s, p), K_m(U) = knot(U, s, p, m); α an air of z with AirPage(α), fly₂ its family (the family's statements are the case α = air(z)).",
-      "valid modes, Seat e"
+      "valid modes, Seat e",
+      "(c) m a ratio mode (shape 2)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -717,7 +728,7 @@
      "id": "2.17",
      "kind": "theorem",
      "name": "cropGap",
-     "statement": "(a) D(drip(π, U), range g) − D(drip(π, L), range g) ≤ D(U, L ⊔ range f) under Mounts(f, g, π, π), S = Im_δ(X). (b) Wind gap: res(fare(p, e)·ν_s)·amount(b) ≤ D(K₂(U₁), K₂(U₀) ⊔ range wind₂(s, p, e)).",
+     "statement": "(a) D(drip(π, U), range g) − D(drip(π, L), range g) ≤ D(U, L ⊔ range f) for X free of length β and mass k, U ≤ X free of length β and mass m, L ≤ U, S = Im_δ(X) and Mounts(f, g, π, π). (b) Wind gap: res(fare(p, e)·ν_s)·amount(b) ≤ D(K₂(U₁), K₂(U₀) ⊔ range wind₂(s, p, e)).",
      "hypotheses": [
       "rolling action, free bars",
       "(b) rooted z, span b, Seat e"
