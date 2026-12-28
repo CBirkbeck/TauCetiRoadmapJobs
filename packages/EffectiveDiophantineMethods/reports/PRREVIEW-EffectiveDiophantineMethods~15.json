@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-EffectiveDiophantineMethods~15",
+  "head": "1a49267b3a5a59266dccd0f0c87aa587e95e8522",
+  "pr": 9796,
+  "folder": "EffectiveDiophantineMethods",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 161 changed lines since ce70b86. Stopped at the scope check of step 0, made afresh at an unchanged head: the added sections 0.14-0.17 are used by no section of this roadmap and by no roadmap on main or in an open pull request (searched at the open heads); 0.15 is computing practice, 0.17 a quantum-group subject, and the description calls several statements its own formulation; three of the four sections cite no source. The maintainers' decision 1 was weighed and does not cover the change. No other step was made; the automatic checks all passed.",
+  "text": "77b446ca86d595af",
+  "supplier_gaps": "add"
+ }
+}
