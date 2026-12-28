@@ -82,9 +82,8 @@ that remain once their homes have proved the others.
   torus class for the window of the line and says where the general forms are planned.
 - **Citations on the lines of needs.** Every section a section uses is cited on its line of needs,
   section by section. On the lines of needs and in the Dependencies paragraphs, a section of
-  FunctionFieldLeadingTermsPartII, CrystalsAndSyntomicWindowsPartVII or AbelianDualityAndLiftingPartII
-  is written as its id after the roadmap's full name, with no sign, the name repeated before each id;
-  the sections of every other roadmap carry the sign.
+  AbelianDualityAndLiftingPartII is written as its id after the roadmap's full name, with no sign, the
+  name repeated before each id; the sections of every other roadmap carry the sign.
 - **Lengths and primary parts.** `ℓ` is a prime. For a group `H`, `len_ℓ(H) = v_ℓ(#H)` if `H` is
   finite and `0` otherwise (Mathlib `Nat.card`, `padicValNat`, with `Nat.card H = 0` for infinite `H`).
   For an abelian group `A`, `A[ℓ^∞]` is its `ℓ`-primary component (Mathlib
@@ -1027,12 +1026,11 @@ the assembly file: GmKT.functionBSD.)
 
 *Needs:* §§1.2, 2.6, 2.8 and 3.9; CrystalsAndSyntomicWindows §1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
 CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §§1.1, 3.6 and 3.7;
-AbelianDualityOnTori §2.6; NeronModelsAndHeights §§1.1 and 3.4; NeronModelsAndHeightsPartII §§1.1 and
-3.3; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3; FunctionFieldLeadingTerms §§1.1,
-1.3, 1.5, 1.26, 1.27, 3.10, 5.16 and 5.20; FunctionFieldLeadingTermsPartII 3.9;
-FunctionFieldLeadingTermsPartII 4.13; CrystalsAndSyntomicWindowsPartVII 1.1;
-CrystalsAndSyntomicWindowsPartVII 3.7; AbelianDualityAndLiftingPartII 1.2;
-AbelianDualityAndLiftingPartII 3.5.
+AbelianDualityOnTori §2.6; NeronModelsAndHeights §§1.1 and 3.4; NeronModelsAndHeightsPartII §§1.1 and 3.3;
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3;
+FunctionFieldLeadingTerms §§1.1, 1.3, 1.5, 1.26, 1.27, 3.10, 5.16 and 5.20;
+FunctionFieldLeadingTermsPartII §§3.9 and 4.13; CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7;
+AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.5.
 
 **Checks.**
 
@@ -1094,9 +1092,9 @@ FunctionFieldLeadingTermsPartIV, so neither is discharged here.
 
 *Needs:* §3.10; CrystalsAndSyntomicWindowsPartIII §1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
 CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §3.7;
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3; FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23
-and 5.20; FunctionFieldLeadingTermsPartII 3.12; FunctionFieldLeadingTermsPartII 4.21;
-CrystalsAndSyntomicWindowsPartVII 3.7; AbelianDualityAndLiftingPartII 1.2;
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3;
+FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23 and 5.20; FunctionFieldLeadingTermsPartII §§3.12 and 4.21;
+CrystalsAndSyntomicWindowsPartVII §3.7; AbelianDualityAndLiftingPartII 1.2;
 AbelianDualityAndLiftingPartII 3.9.
 
 **Checks.**
@@ -1114,22 +1112,20 @@ AbelianDualityAndLiftingPartII 3.9.
 ### Dependencies
 
 3.9 needs Layer 1, the inversion cost of FunctionFieldLeadingTerms §3.10, the frames and cup products of
-CrystalsAndSyntomicWindowsPartVI §1.1 and the splittings of AbelianDualityOnTori §2.6. 3.10 needs 1.2,
-2.6, 2.8 and 3.9 and, from the family, the fractions, leads, classes, L-fractions and families over the
-window of the line of FunctionFieldLeadingTerms §§1.1, 1.3, 1.5, 1.26, 1.27, 3.10, 5.16 and 5.20, the
-packages of FunctionFieldLeadingTermsPartII 3.9 and FunctionFieldLeadingTermsPartII 4.13,
-CrystalsAndSyntomicWindows §1.1, CrystalsAndSyntomicWindowsPartIV §3.4,
-CrystalsAndSyntomicWindowsPartV §2.2, CrystalsAndSyntomicWindowsPartVI §§1.1, 3.6 and 3.7,
-CrystalsAndSyntomicWindowsPartVII 1.1 and CrystalsAndSyntomicWindowsPartVII 3.7,
+CrystalsAndSyntomicWindowsPartVI §1.1 and the splittings of AbelianDualityOnTori §2.6. 3.10 needs 1.2, 2.6,
+2.8 and 3.9 and, from the family, the fractions, leads, classes, L-fractions and families over the window of
+the line of FunctionFieldLeadingTerms §§1.1, 1.3, 1.5, 1.26, 1.27, 3.10, 5.16 and 5.20, the packages of
+FunctionFieldLeadingTermsPartII §§3.9 and 4.13, CrystalsAndSyntomicWindows §1.1,
+CrystalsAndSyntomicWindowsPartIV §3.4, CrystalsAndSyntomicWindowsPartV §2.2,
+CrystalsAndSyntomicWindowsPartVI §§1.1, 3.6 and 3.7, CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7,
 AbelianDualityAndLiftingPartII 1.2 and AbelianDualityAndLiftingPartII 3.5, AbelianDualityOnTori §2.6,
-NeronModelsAndHeights §§1.1
-and 3.4, NeronModelsAndHeightsPartII §§1.1 and 3.3, and DivisorClassesOnSurfacesOverFiniteFieldsPartIII
-§§1.2 and 2.3. 3.12 needs 3.10, the general forms CrystalsAndSyntomicWindowsPartIII §1.1,
-CrystalsAndSyntomicWindowsPartIV §3.4, CrystalsAndSyntomicWindowsPartVI §3.7,
-CrystalsAndSyntomicWindowsPartVII 3.7, AbelianDualityAndLiftingPartII 1.2 and
-AbelianDualityAndLiftingPartII 3.9, FunctionFieldLeadingTermsPartII 3.12 and
-FunctionFieldLeadingTermsPartII 4.21, FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23 and
-5.20 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3, and the crystalline trace identity of
+NeronModelsAndHeights §§1.1 and 3.4, NeronModelsAndHeightsPartII §§1.1 and 3.3, and
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3. 3.12 needs 3.10, the general forms
+CrystalsAndSyntomicWindowsPartIII §1.1, CrystalsAndSyntomicWindowsPartIV §3.4,
+CrystalsAndSyntomicWindowsPartVI §3.7, CrystalsAndSyntomicWindowsPartVII §3.7,
+AbelianDualityAndLiftingPartII 1.2 and AbelianDualityAndLiftingPartII 3.9,
+FunctionFieldLeadingTermsPartII §§3.12 and 4.21, FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23 and 5.20
+and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3, and the crystalline trace identity of
 CrystalsAndSyntomicWindowsPartV §2.2.
 
 ## Downstream consumers
