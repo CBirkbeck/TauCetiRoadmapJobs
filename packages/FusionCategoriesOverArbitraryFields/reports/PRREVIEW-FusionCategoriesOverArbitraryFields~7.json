@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FusionCategoriesOverArbitraryFields~7",
+  "head": "64e9440dcb1b6ced719482efd9b7970055b11203",
+  "pr": 7101,
+  "folder": "FusionCategoriesOverArbitraryFields",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 127 changed lines since f9d31ad. Checked: both previous remarks (C01, N01) repaired; the new comparison paragraphs of 2.1 and 2.2 against TensorGroupActionsAndEquivariantization Layer 5 (5.1, 5.5) at the open revision's head; the 3.2 pointed C2 converse recomputed in characteristics 0, 3, 2; the split orbit formula on four instances; the rewritten scope and supplier contracts against the suppliers on main (9 citations resolved). Seeded sample checked where it falls in the change (2.1, 2.2, 3.2, 3.3). One P2 finding: the sentence 'only the split case has ind(D) = 1' in 2.2 is false (D a field larger than L). Dependency check 0 problems, section check 0 findings, no supplier gap, Suggested.lean elaborates with sorry warnings only; the pull-request number in the README is a format note.",
+  "text": "bc1d0e9cfc2878d2",
+  "supplier_gaps": "add"
+ }
+}
