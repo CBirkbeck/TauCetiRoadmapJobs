@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldLeadingTerms~2",
+  "head": "2bc5d87aefe5ca9206bbf0e42bc5e06f8c558354",
+  "pr": 9842,
+  "folder": "FunctionFieldLeadingTerms",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Earlier R01, C02 and N01 repaired; earlier C01 (two adders of EtaleCohomologyFoundations F.9) stands. New R01 (P2): families over windows (1.27) are also stated, with the same theorem, by CrystalsAndSyntomicWindowsPartVII 1.10 (pull request 9849, earlier in the merge order), uncited here. Seeded sample of 15 sections checked against 28 files of OAI26lib at commit 25d68c0, OAI26TCD (Theorem 1.2, Definition 13.5, Lemma 13.12) and Deligne (1.14.1)-(1.14.3); 49 cross-roadmap section ids resolved and read; 33 Mathlib names checked and 19 Tau Ceti names located at the pins; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning, one-tactic probe closes neither theorem; filed text compared in 26 sections, no departure. Scope line in the second form for headline 5.24, as in the first review; a maintainer has decided the pull request is in scope.",
+  "text": "17491d1b93c238da",
+  "supplier_gaps": "add"
+ }
+}
