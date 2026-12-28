@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartII~1",
+  "head": "f95e1f4531c74744e64bb724a407564690b8687e",
+  "pr": 9836,
+  "folder": "CrystalsAndSyntomicWindowsPartII",
+  "date": "2026-12-28",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Sample: 1.1, 1.2, 1.6, 2.3, 2.4, 2.7, 2.8, 3.5, checked against MilneADT III 5.6-5.9 and B.4-B.5, SGA3-VIIA 4.2.1-4.3.3 and 6.1-6.2, OAI26TCD 13.2, and nine OAI26lib files. Automatic checks all passed and none set aside: dependency check 0 problems, section check 0 findings, elaboration with only the three sorry warnings. One-tactic probe (simp, aesop, rfl, infer_instance, exact?) failed on all three theorems. A scratch statement of (Cart) clause (1) elaborates at the pins (R01). The three supplier additions and all 23 supplier citations were read. Filed text: one departure (R02).",
+  "text": "408a1622d33d87d7",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: both open pull requests take `§A4.15`, the next free id of AbelianSchemesAndArithmeticModuli Layer A4 on main (this one for *The vector extension of a biextension*, NeronModelsAndHeightsPartII's ",
+    "where": "renumbering by whichever §A4.15 adder to AbelianSchemesAndArithmeticModuli merges second",
+    "raised": "PRREVIEW-CrystalsAndSyntomicWindowsPartII~1"
+   }
+  ]
+ }
+}
