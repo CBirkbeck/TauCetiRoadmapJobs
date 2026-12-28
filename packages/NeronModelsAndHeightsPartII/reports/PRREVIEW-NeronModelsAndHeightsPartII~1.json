@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndHeightsPartII~1",
+  "head": "ec8eeecbd44cf77b3839ed8a3865e73abdbed615",
+  "pr": 9835,
+  "folder": "NeronModelsAndHeightsPartII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (1.1, 1.6, 2.1, 2.2, 2.7, 2.8, 3.3, 3.4, 3.5, 3.6) checked against OAI26TCD, OAI26lib class and closed-term files, EGA IV4 21.4.9/21.4.11/21.4.13, Milne ADT III 9.2 and C.12, Conrad06 7.1/7.2/9.9/9.10: all locators hold. Six supplier additions (AVFF 1.9, SSF 3.9, NM 5.8, NM 5.9, ASAM A4.15, HRPO 1.20) reviewed with their citations. Adversarial pass computed on every statement and Check. Suggested.lean elaborates (sorry only); #check and one-tactic probes run; duality predicates identical to DIV-II head. Gate rerun: all checks 0, OK; depcheck 0 problems; section check 0 findings; supplier gaps 0. Corrections: PR description (3), shared ids SSF 3.9 / ASAM A4.15, HRPO 1.20 layer-level citation; format note: EGA IV4 missing from SSF References. Scope: decision 1.",
+  "text": "8694e9e2134d8450",
+  "supplier_gaps": "add"
+ }
+}
