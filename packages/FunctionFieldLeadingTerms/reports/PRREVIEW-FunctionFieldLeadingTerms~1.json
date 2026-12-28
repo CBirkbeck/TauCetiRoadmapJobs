@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldLeadingTerms~1",
+  "head": "6edec2ebf02533ee9db3c4929eb0d47f7c9eb2ba",
+  "pr": 9842,
+  "folder": "FunctionFieldLeadingTerms",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 sections (1.1, 1.4, 1.26, 1.27, 1.5, 2.7, 3.9, 4.12, 4.13, 4.14, 5.16, 5.18, 5.19, 5.20, 5.24) checked against 24 OAI26lib files at commit 25d68c0, OAI26TCD pp. 2, 64, 70 and Deligne Weil I p. 279. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with two sorry warnings only; one-tactic probes (simp, rfl, aesop) close neither theorem; 50 library names resolved at the pins; 35 supplier citation rows resolved on main or at open heads. Scope line second form (headline 5.24 not carried by decision 1 and stated in no refereed source).",
+  "text": "17491d1b93c238da",
+  "supplier_gaps": "add"
+ }
+}
