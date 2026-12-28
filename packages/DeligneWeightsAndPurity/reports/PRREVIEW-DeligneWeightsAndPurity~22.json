@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneWeightsAndPurity~22",
+  "head": "17cf8a35b9c77395174920d58ebd791fe41d234f",
+  "pr": 9893,
+  "folder": "DeligneWeightsAndPurity",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 15 changed lines since 10d011f. Checked the added §4.8 (Weil's theorems with the arithmetic Frobenius, a supplier addition at the end of Layer DWP.4): statement, route and three Checks recomputed on P1, P2, P1xP1, an elliptic curve, Spec F4/F2, P1+P1 and P1 over F_q2; its six supplier citations (EtaleCohomologyFoundations F.2.2, F.5, F.6, F.10.2, F.10.2b; InverseGaloisAndArithmeticFundamentalGroups IG.0.T3) resolved on main; the consumer's use in FunctionFieldLeadingTermsPartIV 3.8(a); §4.3's locators WI (1.7) p. 276 and WII (3.3.9) p. 207, and WI (2.3)-(2.6) p. 281. The rest of the seeded sample lies in untouched text and was not re-read. Worker's automatic checks all passed; dependency check 0 problems; section check 0 findings; supplier-gap check 0; Suggested.lean unchanged, elaborates with 5 sorry warnings and no error. Two small corrections: the Layer DWP.4 Dependencies paragraph and the §4.8 Needs line each leave out an input.",
+  "text": "0e722b89ddd93a1b",
+  "supplier_gaps": "add"
+ }
+}
