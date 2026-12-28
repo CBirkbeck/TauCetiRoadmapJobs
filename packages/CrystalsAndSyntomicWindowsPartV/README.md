@@ -15,10 +15,10 @@ identities, composition, tangent maps modulo `p` and Verschiebung.
 
 The headline theorems are these.
 
-- *Degree against determinant.* Let `k` be a field of characteristic `p`, `π : R → k` a reduction at `p`
-  that is a local homomorphism, and `m` a model over `π` of a universal vector extension of an abelian
-  variety `A` over `k`. Given the image and degree theorems for isogenies, the injectivity of the lift of
-  Verschiebung in the Artin–Schreier sequence, and a model over `π` for every abelian variety over `k`,
+- *Degree against determinant.* Let `π : R → k` be a reduction at `p` onto a field `k` (which then has
+  characteristic `p`) that is a local homomorphism, and `m` a model over `π` of a universal vector extension
+  of an abelian variety `A` over `k`. Given the image and degree theorems for isogenies, the injectivity of
+  the lift of Verschiebung in the Artin–Schreier sequence, and a model over `π` for every abelian variety over `k`,
   the degree of every isogeny `f : A → A` divides the determinant of its matrix on the crystal at `π`.
 - *Traces from matrix realisations.* Let `G` be an abelian variety of dimension `g` over a field with `q`
   elements, `R` a nonzero ring in which nonzero integers are non-zero-divisors, with a ring map
@@ -38,12 +38,13 @@ The headline theorems are these.
 - *Height one.* An isogeny over a field of characteristic `p` whose kernel is killed by Frobenius has
   degree `p^(dim ker Tan f)`.
 
-Two theorems of commutative algebra carry the first two headlines: for a maximal ideal `𝔪` of a
+Two theorems of commutative algebra stand beside the first two headlines. For a maximal ideal `𝔪` of a
 commutative ring and a square matrix of size `N` whose reduction modulo `𝔪` has rank `r`, the determinant
-lies in `𝔪^(N − r)`; and a monic polynomial over a ring with a Frobenius-like endomorphism, fixed by it,
-is the image of a monic rational polynomial `Q` with `p`-integral coefficients as soon as every nonzero
-resultant of `Q` with an integer polynomial is an integer dividing the corresponding resultant of the
-first polynomial.
+lies in `𝔪^(N − r)`: this is the general form of the determinant bound whose case of a local ring with
+maximal ideal `pR`, proved in Tau Ceti, the first headline uses. A monic polynomial over a ring with a
+Frobenius-like endomorphism, fixed by it, is the image of a monic rational polynomial `Q` with `p`-integral
+coefficients as soon as every nonzero resultant of `Q` with an integer polynomial is an integer dividing
+the corresponding resultant of the first polynomial: the second headline rests on this.
 
 CrystalsAndSyntomicWindows supplies the ring `GW`, Witt vectors of finite fields, Teichmüller evaluations,
 maps of universal vector extensions and the Artin–Schreier sequence; CrystalsAndSyntomicWindowsPartIV
@@ -177,11 +178,16 @@ points, and proves the trace identity.
   *Needs:* lines name these six roadmaps, and the `### Dependencies` of each layer list, section by
   section and clause by clause, the ids each section uses.
 - **Acceptance test.** `Suggested.lean` states the two theorems of Layer 0, §0.3 and §0.4, on Mathlib's
-  matrices, ideals, polynomials, resultants and `p`-adic integers. The four headlines of the Summary are
-  not statable at the pins, and its module docstring names each with the carriers it lacks: groups given
-  by their points with universal vector extensions with coordinates, their models, the packages and
-  comparisons of the crystal, the degree of an isogeny of commutative group schemes, and the Frobenius
-  polynomial of a commutative group over a finite field.
+  matrices, ideals, polynomials, resultants and `p`-adic integers, and the height-one headline §1.1 (b) for
+  abelian varieties, on Tau Ceti's abelian varieties, isogenies, tangent maps at the identity and absolute
+  Frobenius, with the degree the rank of `f` at the origin (Mathlib `AlgebraicGeometry.Scheme.Hom.finrank`).
+  The other three headlines of the Summary are not statable at the pins, and its module docstring names
+  each with the carriers it lacks: groups given by their points with universal vector extensions with
+  coordinates, their models, and the packages and comparisons of the crystal for the first and third; the
+  Frobenius polynomial of a commutative group over a finite field for the second and third. The degree of
+  an isogeny is at the pins (also as Tau Ceti's `TauCeti.GroupScheme.degree`); what §1.1 (b) lacks beyond
+  abelian varieties is a tangent map at the identity, linear over the base field, for a homomorphism of
+  commutative group schemes over a field.
 
 ## Layer 0: Determinants modulo a maximal ideal and recognition by resultant tests
 
@@ -279,9 +285,9 @@ roadmap adds at the end of AbelianSchemesAndArithmeticModuli Layer A6.
 
 (a) *Determinants over a lift of a field.* Let `π : R → k` be a reduction at `p` onto a field `k` that is a
 local homomorphism, and `M` an `N × N` matrix over `R`. Then `p^(dim_k ker(M mod π))` divides `det M`.
-Moreover, if `k` has characteristic `p` and `0 < n ≤ p^d` for natural numbers `n`, `d`, then `n` divides
-`p^d` in `R`. The first claim is Tau Ceti's `Matrix.pow_finrank_residueKer_dvd_det` with `ϖ = p`: an
-element `x` of `R` is a unit exactly when `π(x) ≠ 0` (`π` is local and `k` a field), so `R` is local with
+The field `k` has characteristic `p`, since `π(p) = 0`; and if `0 < n ≤ p^d` for natural numbers `n`, `d`,
+then `n` divides `p^d` in `R`. The first claim is Tau Ceti's `Matrix.pow_finrank_residueKer_dvd_det` with
+`ϖ = p`: an element `x` of `R` is a unit exactly when `π(x) ≠ 0` (`π` is local and `k` a field), so `R` is local with
 maximal ideal `ker π = pR`, and `π` identifies `k` with its residue field and `M mod π` with the reduction
 of `M` modulo that ideal. (§0.3 is the form of that bound over a maximal ideal of any commutative ring.)
 Route of the second claim: write `n = p^a·b` with `p ∤ b`; `π(b) ≠ 0`, so `b` is a unit of `R` (`π` is
@@ -292,8 +298,13 @@ groups over `k` and `f : A → B` an isogeny such that for every ring `T` of cha
 `s` of `Spec k` with values in `T` and every `x ∈ A(s)` with `f(x) = 0`, the image of `x` under the
 `p`-power map of `T` is `0`. Then `deg f = p^(dim_k ker Tan f)`. In particular
 `deg f ≤ p^(dim_k ker Tan f)`, the form the formal library proves for `k` finite and the tangent space of
-`A` finite over `k`, and the only form (d)–(f) use. Route. Let `Λ` be the coordinate ring of the kernel of
-`f` (CrystalsAndSyntomicWindows §3.4 (b)): a finite `k`-algebra with `dim_k Λ = deg f` and a point
+`A` finite over `k`, and the only form (d)–(f) use. For abelian varieties `A`, `B`, the case (d) uses, Lean:
+`isogeny_degree_eq_pow_of_frobenius_kills_kernel` states the equality, with Tau Ceti's isogenies and tangent
+map at the identity of abelian varieties, the degree the rank of `f` at the origin of `B`, and the
+hypothesis on the kernel quantified over schemes on which `p` vanishes, which is equivalent, the condition
+being local on `T`. The general form is not stated in Lean: the pins have no tangent map at the identity,
+linear over `k`, for a homomorphism of commutative group schemes over `k`. Route. Let `Λ` be the
+coordinate ring of the kernel of `f` (CrystalsAndSyntomicWindows §3.4 (b)): a finite `k`-algebra with `dim_k Λ = deg f` and a point
 `x ∈ A(Λ)` with `f(x) = 0` such that every `y ∈ A(T)` with `f(y) = 0`, `T` a `k`-algebra, is the image of
 `x` under exactly one `k`-algebra map `Λ → T`. Let `ι : Λ → k` be the map for `y = 0` and `𝔪 = ker ι`. So
 `N = Spec Λ` is the kernel of `f`, a finite group scheme over `k` of order `deg f`, with counit `ι` and with
@@ -398,8 +409,10 @@ CrystalsAndSyntomicWindowsPartIV, AbelianDualityAndLifting and AbelianDualityAnd
 Dependencies of this layer list for this section; AbelianSchemesAndArithmeticModuli §A3.1;
 SchemeAndStackFoundations §§3.8 and 4.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.1 (its
 section on finite group schemes of height one, which this roadmap adds); Mathlib `Matrix.rank`,
-`Matrix.det`, `exists_prime_orderOf_dvd_card`; Tau Ceti `Matrix.pow_finrank_residueKer_dvd_det`,
-`Matrix.rank_map`, `TauCeti.formallyEtale_iff_bijective_mapBaseChange`.
+`Matrix.det`, `exists_prime_orderOf_dvd_card`, `AlgebraicGeometry.Scheme.Hom.finrank`; Tau Ceti
+`Matrix.pow_finrank_residueKer_dvd_det`, `Matrix.rank_map`,
+`TauCeti.formallyEtale_iff_bijective_mapBaseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`,
+`TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap`, `AlgebraicGeometry.Scheme.frobenius`.
 
 **Checks.**
 
@@ -723,8 +736,9 @@ ideal), and §1.1 (a) uses the library's case. §0.4 is owned here because §2.2
 hypotheses (a ring with a Frobenius-like endomorphism) are those of this roadmap.
 
 The left side of the trace identity §2.2 (e) is written out above as a finite sum over the points of the
-torus `𝔾` with values in `k`. TransferToTheTorus treats trace sums of abelian schemes over the points of
-the torus; this roadmap takes nothing from it.
+torus `𝔾` with values in `k`. TransferToTheTorus is a planned roadmap whose subject, by its filed target,
+includes the trace sums of abelian schemes over the points of a window such as the torus; this roadmap
+takes nothing from it.
 
 Stated by other roadmaps and cited, not stated again:
 
@@ -775,7 +789,10 @@ comparisons, not suppliers. It does not treat the instance routes of (FP) and (D
 (over a domain, for split `f`: `Res(f, g) = lc(f)^n ∏ g(roots)`), `Polynomial.resultant_map_map`,
 `Polynomial.aeval_algHom_apply`, `Polynomial.lifts`, `exists_prime_orderOf_dvd_card` (Cauchy), `WittVector`,
 `WittVector.frobenius`, `WittVector.frobeniusEquiv` (over a perfect ring), `WittVector.teichmuller`,
-`WittVector.constantCoeff`, `WittVector.instIsDomain`, `PadicInt`, `Padic`, `nonZeroDivisors`.
+`WittVector.constantCoeff`, `WittVector.instIsDomain`, `PadicInt`, `Padic`, `nonZeroDivisors`,
+`AlgebraicGeometry.Scheme.Hom.finrank` (the rank of a morphism at a point of its target, for a finite flat
+morphism the rank of the pushforward of the structure sheaf; at the origin of the target it is the degree
+of an isogeny, as AbelianDualityAndLifting §2.3 defines it, in the Lean form of §1.1 (b)).
 
 ### From Tau Ceti
 
@@ -796,6 +813,14 @@ comparisons, not suppliers. It does not treat the instance routes of (FP) and (D
 - `TauCeti.Dagger.weakCompletion`: the weak completion of a finitely generated algebra, here `ℤ[T, T⁻¹]` at
   `p`, which is `GW`.
 - `TauCeti.DeltaRing.IsFrobeniusLift`: the predicate `p ∣ σ(x) − x^p`.
+- `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny` (a
+  homomorphism whose scheme morphism is finite and surjective),
+  `TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap` (the tangent map at the identity, linear over
+  the base field, dual to the map of cotangent spaces of the local rings at the identity) and
+  `AlgebraicGeometry.Scheme.frobenius` (the absolute Frobenius of a scheme on which `p` vanishes): the
+  carriers of the Lean form of §1.1 (b). The degree of a homomorphism of group schemes as the rank of its
+  kernel, `TauCeti.GroupScheme.degree`, agrees with the rank at the origin for finite, flat and surjective
+  ones (`TauCeti.GroupScheme.finrank_hom_hom_left`).
 - `TauCeti.derivationLinearEquivTangentKer`: for a commutative bialgebra, derivations at the counit are
   linearly equivalent to the tangent kernel at the identity; used by
   FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.45, the section this roadmap adds.
@@ -868,11 +893,11 @@ commutative, with counit `ι` and `𝔪 = ker ι`, whose relative Frobenius is t
 - **OAI26lib.** OpenAI, formal library accompanying the OpenAI Math Release preprints, github.com/openai/math,
   folder lean/OAI, commit 25d68c0 (2026), Apache License 2.0; machine-written and not refereed, read as text.
   Files under AlgebraicGeometry/FunctionFieldBSD: FrobeniusPolynomials (Corank, Height, VecBound, SmallFactor,
-  CDegree, Criterion, Recover, CrystalSpec, CrystalInstance, Defs, Spec, DetSpec, Devissage), LFunctions/L,
-  CrystallineCohomology (Theory, Vtil, PC, ASSpec), AbelianVarieties (Degree, IsogenySpec),
-  InfinitesimalLifting (UVSpec, ModelSpec), Assembly/BirchSwinnertonDyer; outside it, RingTheory/Frobenius/Finite,
-  RingTheory/AbsoluteDerivation/Evaluation and NumberTheory/Transcendence (Geo/Scheme/FlatRank,
-  MixedTate/AV/HomSmooth, MixedTate/AV/FieldDescent).
+  CDegree, Criterion, Recover, CrystalSpec, CrystalInstance, Defs, Spec, DetSpec, API, Devissage), LFunctions/L,
+  CrystallineCohomology (Theory, Vtil, PC, KernelAlgebra, TanOver, ASSpec), AbelianVarieties (Degree,
+  IsogenySpec), InfinitesimalLifting (UVSpec, ModelSpec), Assembly/BirchSwinnertonDyer; outside it,
+  RingTheory/Frobenius/Finite, RingTheory/AbsoluteDerivation/Evaluation and NumberTheory/Transcendence
+  (Geo/Scheme/FlatRank, MixedTate/AV/HomSmooth, MixedTate/AV/LieMap, MixedTate/AV/FieldDescent).
 - **OAI26TCD.** OpenAI, *The Tate conjecture for divisors in positive characteristic*, OpenAI Math Release
   preprint, December 19, 2026 edition, github.com/openai/math; not peer reviewed. §1.2 (p. 2), Definition 13.5
   (p. 64), Definition 13.10 (p. 68), (13.2) (p. 69), Lemma 13.12 and §13.4.1 (p. 70).
