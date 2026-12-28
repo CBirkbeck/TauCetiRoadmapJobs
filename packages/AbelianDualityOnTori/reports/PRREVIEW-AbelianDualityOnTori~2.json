@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianDualityOnTori~2",
+  "head": "3f6cbd817eb2d3ab905beb4ad42890476ecc2785",
+  "pr": 9832,
+  "folder": "AbelianDualityOnTori",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review at the head the previous review read (no findings then). Sample: all 14 sections (1.1-1.5, 1.13, 2.6-2.8, 2.14, 3.9-3.12) and the four supplier additions (EtaleCohomologyFoundations F.0.A3, F.9; ArithmeticGaloisDuality R02.4.9, R02.4.10). Sources read at their locators: MilneADT (10), Stacks (5), OAI26TCD (2), Suz20 (2, arXiv v4), OAI26lib (18 files, about 45 line locators). 27 library declarations checked at the pins; 46 cross-roadmap citations resolved on main or at open heads. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning; one-tactic probes fail on the one theorem. Filed text: 12 sections compared, no departures (filed section 6 carried as corrected: F02). Scope: in scope by maintainers' decision 1. Small corrections: the description's merge-order paragraph omits the now-open CrystalsAndSyntomicWindows pull request; EtaleCohomologyFoundations F.9 has a second adder. Licence question on Splits/Lock left to the human reviewers.",
+  "text": "3b833123372764d1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3f6cbd817eb2d3ab905beb4ad42890476ecc2785",
+   "head": "3f6cbd817eb2d3ab905beb4ad42890476ecc2785",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: whichever of the two pull requests merges second must renumber its EtaleCohomologyFoundations §F.9 and every citation of it.",
+    "where": "renumbering at the rebase after the other EtaleCohomologyFoundations §F.9 merges first",
+    "raised": "PRREVIEW-AbelianDualityOnTori~2"
+   }
+  ]
+ }
+}
