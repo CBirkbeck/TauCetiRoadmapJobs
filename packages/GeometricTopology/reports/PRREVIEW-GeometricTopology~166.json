@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~166",
+  "head": "b8c1963de926a9247e75f29c0e984addc4a7d39b",
+  "pr": 6794,
+  "folder": "GeometricTopology",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 126 changed lines since ece7efb. Read in full: new sections 1.7.3 and 9.3.8, the two Dependencies sentences, the consumer entry, three references and the Suggested.lean docstring lines; 23 source locators checked in Bakalov-Kirillov, Andersen-Ueno and Andersen-Petersen; homology ranks, the sewn Lagrangian and the one-holed-torus relations recomputed. The seeded sample lies wholly in untouched, unaffected text and was not rechecked. Automatic checks all passed; dependency check 0 problems; section check 0 findings; elaboration exit 0 with 40 sorry warnings only. 54 fingerprint units correctly editorial. No filed text.",
+  "text": "138629fffbeb388e",
+  "supplier_gaps": "add"
+ }
+}
