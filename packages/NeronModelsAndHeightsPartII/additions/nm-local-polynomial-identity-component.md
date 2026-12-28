@@ -18,12 +18,14 @@ bijective (5.8, `R^sh` being henselian), and `N⁰_k(k̄)` has finite index in `
 being the component group (2.2), so `V_ℓ N⁰_k(k̄) = V_ℓ N_k(k̄)`. These maps commute with the
 decomposition group. Finally `H¹_ℓ(A) = Hom(V_ℓ A, ℚ_ℓ)` (ArithmeticGaloisRepresentations §6.3), and a
 polarization defined over `K` with the dual pairing identifies it with `V_ℓ A(−1)` equivariantly
-(AbelianSchemesAndArithmeticModuli §A4.1, the dual and polarized pairings). Inertia acts trivially on
+(AbelianSchemesAndArithmeticModuli §A4.1, the dual and polarized pairings); such a polarization exists,
+as `A` is projective over `K` (AbelianSchemesAndArithmeticModuli §A2.8 (1)) and an ample `L` on `A` gives
+the polarization `φ_L` (AbelianSchemesAndArithmeticModuli §A2.5). Inertia acts trivially on
 `ℚ_ℓ(−1)` and geometric Frobenius acts on it by `q`, so
 `(H¹_ℓ)^I ≅ V_ℓ A(K^sep)^I ⊗ ℚ_ℓ(−1)` with `Frob_q` acting as `q` times its action on the first factor,
 which gives the formula.
 *Needs:* 1.1, 1.10, 2.1, 2.2, 5.8; ArithmeticGaloisRepresentations §6.3 **Local Euler factors**;
-AbelianSchemesAndArithmeticModuli §A4.1.
+AbelianSchemesAndArithmeticModuli §§A2.5, A2.8 and A4.1.
 
 **Checks.**
 
