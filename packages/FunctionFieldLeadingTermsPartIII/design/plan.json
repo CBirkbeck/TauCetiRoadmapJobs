@@ -1,0 +1,1399 @@
+{
+ "roadmap": "FunctionFieldLeadingTermsPartIII",
+ "title": "Function-field leading terms, part III: lengths at one finite level, windows of Laurent matrices at the characteristic, and the input over the torus",
+ "parent": "FunctionFieldLeadingTerms",
+ "summary": "Third part of FunctionFieldLeadingTerms, serving the finiteness of Sha and the rank and leading-coefficient formula for abelian varieties over global function fields (DivisorClassesOnSurfacesOverFiniteFields, through FunctionFieldLeadingTermsPartIV and TransferToTheTorus). Layer 1: probe pairs, Kummer levels, Bocksteins and the shear, scores of frames, layers and deep bases. Layer 2: p-adic precision and Gauss bounds, windows of overconvergent Laurent matrices with Fredholm polynomials, Dwork's trace formula on windows (with a planned section of PadicDifferentialEquationsAndRigidCohomology Layer RD.6 in n variables), matching, squares and window scores, the horizon and the determinant theorem at p. Layer 3: single levels and readouts at every prime, the input over the torus under twelve classes (3.10), and under the crystalline trace identity and the class of the sign only (3.12). Filed section N is the section with minor id N; plan target ids flatten clause labels (1.1a is the README's 1.1(a)).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Lengths at one finite level",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "ProbePair",
+     "statement": "For a prime l, m in N and additive maps iota : A -> G, beta : A -> E of abelian groups, (iota, beta) is a probe pair at (l, m) if every element of G is l-primary, iota is injective with image G[l^m], and beta(a) = 0 iff iota(a) is in l^m G.",
+     "hypotheses": [
+      "l prime",
+      "A, E, G abelian groups"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/Probe.lean, Probes"
+     },
+     "prerequisites": [
+      "mathlib:AddCommGroup.primaryComponent"
+     ],
+     "api": [
+      {
+       "name": "ProbePair.range",
+       "role": "characterisation",
+       "statement": "l^m x = 0 iff x lies in the image of iota"
+      }
+     ],
+     "tests": [
+      {
+       "name": "probe_pair_cyclic",
+       "kind": "computation",
+       "statement": "G = Z/l^6, A = G[l^5] with the inclusion, E = Z/l^5, beta = multiplication by l is a probe pair at (l, 5); beta = id is not"
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "theorem",
+     "name": "ProbePair.len_eq",
+     "statement": "If (iota, beta) is a probe pair at (l, m) with G finite, I finite, kappa : (Z/l^m)^I -> A injective, ev : E -> (Z/l^m)^I onto, l^m E = 0, 4t < m, l^t A in image kappa, ev x = 0 implies l^t x = 0, and M = ev o beta o kappa has len_l ker M <= t, then len_l G = len_l A + len_l ker M.",
+     "hypotheses": [
+      "4t < m",
+      "G, I finite",
+      "kappa injective",
+      "ev onto",
+      "l^m E = 0",
+      "len_l ker M <= t"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/Probe.lean, Probes.length"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "mathlib:Nat.card",
+      "mathlib:padicValNat",
+      "mathlib:ZMod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "probe_length_value",
+       "kind": "computation",
+       "statement": "for G = Z/l^6, m = 5, t = 1, M = l on Z/l^5: len G = 5 + 1"
+      },
+      {
+       "name": "probe_length_side_conditions",
+       "kind": "degenerate",
+       "statement": "4t < m gives 2t + m < 2m and 2m - t >= m + 2t; at m = 2, t = 1 both fail"
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "len_eq_of_reduction",
+     "statement": "If G is finite and l-primary and f : G -> A is onto with kernel l^m G and len_l A < m, then len_l G = len_l A.",
+     "hypotheses": [
+      "G finite, l-primary",
+      "f onto with kernel l^m G",
+      "len_l A < m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/Probe.lean, length_reduction"
+     },
+     "prerequisites": [
+      "mathlib:AddCommGroup.primaryComponent"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reduction_needs_strict",
+       "kind": "non-example",
+       "statement": "G = Z/l^3, m = 2, A = Z/l^2: len A = m and len G = 3"
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "kummer_levels",
+     "statement": "For a complex X and ab = c, the maps up : X//a -> X//c, (x, y) -> (x, b y), and down : X//c -> X//b, (x, y) -> (a x, y), and the connecting map delta_a o pi_b form a long exact sequence; up' o down = a for the factorisation b a = c; hence a H^i(X//a) = 0. The Bockstein beta_a : H^1(X//a) -> H^2(X//a) is - delta_a o H^1(pi_a).",
+     "hypotheses": [
+      "X a cochain complex of abelian groups",
+      "a b = c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/ProbeLES.lean, Kummer.kill, Kummer.beta"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §0.8",
+      "mathlib:HomotopyCategory.mappingConeCompTriangleh_distinguished",
+      "mathlib:HomotopyCategory.homologyFunctor",
+      "mathlib:CochainComplex.mappingCocone",
+      "tauceti:CochainComplex.mappingCocone.relativeCoordinates",
+      "tauceti:CochainComplex.mappingCocone.mapOfHomotopy",
+      "tauceti:CochainComplex.mappingCocone.acyclic_mappingCocone_id"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kummer_levels_Z",
+       "kind": "computation",
+       "statement": "for X = Z in degree 0 the sequence is 0 -> Z/a -> Z/c -> Z/b -> 0"
+      },
+      {
+       "name": "levels_not_short_exact",
+       "kind": "non-example",
+       "statement": "for X = Z, a = b = 2 the degreewise sequence Z -> Z -> Z (id, 2) is not exact at the middle"
+      }
+     ]
+    },
+    {
+     "id": "1.1e",
+     "kind": "theorem",
+     "name": "kummer_probes",
+     "statement": "If 0 < m, 2m <= n and H^0(X//l^k) = 0 for 0 < k <= n, there is iota : H^1(X//l^m) -> H^1(X//l^n) with (iota, beta_{l^m}) a probe pair at (l, m).",
+     "hypotheses": [
+      "0 < m",
+      "2m <= n",
+      "H^0(X//l^k) = 0 for 0 < k <= n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/ProbeLES.lean, Kummer.probes"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "probes_Z",
+       "kind": "computation",
+       "statement": "for X = Z, iota = l^(n-m) : Z/l^m -> Z/l^n and beta = 0; for m >= 2, n = m + 1 the kernel condition fails"
+      }
+     ]
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "kummer_top_degree",
+     "statement": "If H^3(X//l^n) is finite, 0 < m, 2m <= n, H^4(X//l^k) = 0 for 0 < k <= n and len_l H^3(X//l^m) < m, then len_l H^3(X//l^n) = len_l H^3(X//l^m).",
+     "hypotheses": [
+      "H^3(X//l^n) finite",
+      "0 < m, 2m <= n",
+      "H^4(X//l^k) = 0",
+      "len_l H^3(X//l^m) < m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/ProbeLES.lean, Kummer.reduction"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "target:1.1d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1g",
+     "kind": "theorem",
+     "name": "shear_cup",
+     "statement": "For a good frame F and n > 0 there are additive isomorphisms e_i : H^i(ar//n) -> H^i(W_{1+n}(F)//n) with beta_n(e_1(delta a)) = e_2(cupMod_n a) for every a in H^0(ar), where W_z(F) = fib(id - z Phi).",
+     "hypotheses": [
+      "F a good frame",
+      "n > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/Shear.lean, Wt, compare"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §0.8",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shear_intertwines",
+       "kind": "computation",
+       "statement": "the shear ((x1, x2), (y1, y2)) -> ((x1, x2 - Phi y1), (y1, y2)) intertwines the differentials since (1 - (1+n)Phi) - (1 - Phi) = -n Phi; with +Phi y1 the twist would be 1 - n"
+      }
+     ]
+    },
+    {
+     "id": "1.2a",
+     "kind": "definition",
+     "name": "Score",
+     "statement": "R_k(F, l, m) = W_{z_m}(F)//l^k with z_m = 1 + l^m; a complex has an l-profile if every H^i is finite, H^0 = H^4 = 0 and len H^2 = len H^1 + len H^3, with net len H^1 - len H^3; F has score w at (l, m) if R_k has an l-profile for 0 < k <= m^2 and the net of R_{m^2} is w.",
+     "hypotheses": [
+      "F a frame",
+      "l prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/Score.lean, Profile, net, runCx, Score"
+     },
+     "prerequisites": [
+      "target:1.1g",
+      "roadmap:FunctionFieldLeadingTerms §5.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "score_unit_frame",
+       "kind": "computation",
+       "statement": "for ar = 0, geo = Z, Phi = id the net of R_k is min(m, k) and the score is m"
+      }
+     ]
+    },
+    {
+     "id": "1.2b",
+     "kind": "theorem",
+     "name": "run_shift",
+     "statement": "If additive isomorphisms H^i(T(F, l^k)) = H^(i-1)(S) carry H^i(T Phi) to H^(i-1)(phi), then H^j(R_k(F, l, m)) is in bijection with H^(j-1)(fib(id - z_m phi)).",
+     "hypotheses": [
+      "S a complex with endomorphism phi",
+      "compatible isomorphisms for every i"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/ScoreFiber.lean, run_shift"
+     },
+     "prerequisites": [
+      "target:1.2a",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §0.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2c",
+     "kind": "theorem",
+     "name": "tame_score",
+     "statement": "If F is tame at l, 0 < m and F passes the test at (l, m) with value w, then F has score w at (l, m).",
+     "hypotheses": [
+      "F tame at l",
+      "0 < m",
+      "F passes at (l, m) with value w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/ScoreFiber.lean, tame_score"
+     },
+     "prerequisites": [
+      "target:1.2b",
+      "roadmap:FunctionFieldLeadingTerms §5.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tame_score_lengths",
+       "kind": "characterisation",
+       "statement": "len H^2 = len coker_1 + len ker_2 = len ker_1 + len ker_2"
+      }
+     ]
+    },
+    {
+     "id": "1.3a",
+     "kind": "theorem",
+     "name": "stabilize",
+     "statement": "For X -> Q -> T -> S exact at Q and T with down onto, Q finite with l^c Q[l^oo] = 0, T[l^m] finite, c + t < m and either S[l^oo] finite of length <= t or len T[l^m] - (len Q - len image loc) <= t: S[l^oo] is finite, len T[l^m] = len Q - len image loc + len S[l^oo], and l^(c+t) kills T[l^oo].",
+     "hypotheses": [
+      "exactness at Q and T",
+      "down onto",
+      "Q finite",
+      "c + t < m",
+      "trigger"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/Layer.lean, stabilize"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "mathlib:AddCommGroup.primaryComponent"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "stabilize_cyclic",
+       "kind": "computation",
+       "statement": "X = Q = 0, T = S = Z/l^a with a <= t: len T[l^m] = a"
+      },
+      {
+       "name": "stabilize_divisible",
+       "kind": "non-example",
+       "statement": "T = S = Q_l/Z_l satisfies neither case of the trigger"
+      }
+     ]
+    },
+    {
+     "id": "1.3b",
+     "kind": "theorem",
+     "name": "len_layer_tor",
+     "statement": "For X finitely generated with len_l tor X <= c, X[l^c] is finite of length len_l tor X.",
+     "hypotheses": [
+      "X finitely generated",
+      "len_l tor X <= c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/Bases.lean, len_layer_tor"
+     },
+     "prerequisites": [
+      "mathlib:AddCommGroup.torsion"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3c",
+     "kind": "theorem",
+     "name": "det_change",
+     "statement": "D(h, x, y) = det(h(x_i, y_j)); for x a basis modulo torsion and x' another r-tuple, D(h, x', y) = det_x(x' mod tor) D(h, x, y).",
+     "hypotheses": [
+      "h : X x Y -> Q biadditive",
+      "x a basis modulo torsion"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Heights/RegAPI.lean, det_change; LeadingCoefficient/Bases.lean, rawDet"
+     },
+     "prerequisites": [
+      "roadmap:NeronModelsAndHeightsPartII §3.3",
+      "mathlib:Module.Basis.det"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "det_torsion_free",
+       "kind": "computation",
+       "statement": "for X = Z + Z/2, h((a, e), c) = 2ac, the bases (1, 0) and (1, 1) both give D = 2"
+      }
+     ]
+    },
+    {
+     "id": "1.3d",
+     "kind": "theorem",
+     "name": "deep_basis",
+     "statement": "For B torsion-free, i : B -> X injective with image the kernel of f : X -> Q, Q finite with l^c Q[l^oo] = 0, x a basis modulo torsion of length r with D(h, x, y) /= 0: delta = len image f - len tor X <= c r, and B has a basis b with D(h, i o b, y) /= 0 and v_l D(h, i o b, y) = v_l D(h, x, y) + delta.",
+     "hypotheses": [
+      "B torsion-free",
+      "image i = ker f",
+      "Q finite",
+      "D(h, x, y) /= 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/Bases.lean, deep_basis"
+     },
+     "prerequisites": [
+      "target:1.3c",
+      "mathlib:Submodule.natAbs_det_basis_change",
+      "mathlib:AddSubgroup.index_range_nsmul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "deep_basis_lZ",
+       "kind": "computation",
+       "statement": "X = Z, B = lZ, Q = Z/l, h = xy: delta = 1 and v_l(l) = v_l(1) + 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Windows of overconvergent Laurent matrices at the characteristic",
+   "targets": [
+    {
+     "id": "2.4a",
+     "kind": "definition",
+     "name": "Prec",
+     "statement": "x in Q_p has precision n if x = 0 or v(x) >= n; precision is stable under sums, adds under products, integers have precision 0 and p precision 1; cancellation and the equal-valuation rule; for x in Z_p and n >= 0, precision n iff p^n divides x.",
+     "hypotheses": [
+      "p prime",
+      "n in Z"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Val.lean, Prec"
+     },
+     "prerequisites": [
+      "mathlib:Padic.addValuation",
+      "mathlib:Padic.valuation"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4b",
+     "kind": "definition",
+     "name": "GaussBound",
+     "statement": "P in Q_p[X] has Gauss bound n if its j-th coefficient has precision n + j for every j; bounds add under sums and products, every P has a bound, and P(x) has precision n for x of precision 0.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Poly.lean, Bound, exists_bound, eval"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "mathlib:Polynomial.gaussNorm",
+      "mathlib:Polynomial.isNonarchimedean_gaussNorm",
+      "mathlib:Polynomial.gaussNorm_mul"
+     ],
+     "api": [
+      {
+       "name": "gaussBound_iff_gaussNorm",
+       "role": "compatibility",
+       "statement": "P has Gauss bound n iff Polynomial.gaussNorm of P at radius p for the p-adic absolute value is at most p^(-n)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gauss_bound_basic",
+       "kind": "computation",
+       "statement": "1 has bound 0 and X has bound -1"
+      },
+      {
+       "name": "gauss_bound_zero_value",
+       "kind": "non-example",
+       "statement": "at p = 2, P = 4(X - 1) has bound 1 and not 2; P(1) = 0 has precision 1 although v(0) = 0 < 1; Q = 4X^2 - 2X has every value on v(x) >= -1 of precision 1 but best bound 0"
+      }
+     ]
+    },
+    {
+     "id": "2.4c",
+     "kind": "theorem",
+     "name": "integrate",
+     "statement": "If R = (num, den) is a fraction over Q_p with num, den of Gauss bound C and gh_j(R) of precision 3d - j for every j, and x has precision 0, then num(x) - den(x) has precision C + d.",
+     "hypotheses": [
+      "num, den Gauss bound C",
+      "gh_j(R) precision 3d - j"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Poly.lean, integrate"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "roadmap:FunctionFieldLeadingTerms §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "integrate_positive",
+       "kind": "computation",
+       "statement": "R = (1 - p^5 X, 1), d = 2: num(1) - den(1) = -p^5 of precision 5 >= 2"
+      },
+      {
+       "name": "integrate_needs_ghosts",
+       "kind": "non-example",
+       "statement": "R = (1 - pX, 1), d = 2: -p has precision 1 < 2 and gh_1 has precision 1 < 5"
+      }
+     ]
+    },
+    {
+     "id": "2.4d",
+     "kind": "theorem",
+     "name": "char_bound",
+     "statement": "If A is square over Q_p and w, t integer weights with w_j <= 0 and A_ij of precision w_j + t_j - t_i + 1, then det(1 - X A) has Gauss bound sum_j w_j.",
+     "hypotheses": [
+      "w_j <= 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Weighted.lean, char_bound"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "mathlib:Matrix.det_apply"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "char_bound_needs_nonpos",
+       "kind": "non-example",
+       "statement": "A = (0), w = 1: det(1 - XA) = 1 has bound 0, not 1"
+      }
+     ]
+    },
+    {
+     "id": "2.4e",
+     "kind": "theorem",
+     "name": "weighted_inv",
+     "statement": "If A is square over Z_p with A_ij of precision w_j + t_j - t_i <= r, det A /= 0 and v(det A) <= sum w - r + n, then A has inversion cost n.",
+     "hypotheses": [
+      "r >= 0",
+      "det A /= 0",
+      "v(det A) <= sum w - r + n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Weighted.lean, weighted_inv"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "roadmap:FunctionFieldLeadingTerms §3.10",
+      "mathlib:Matrix.adjugate_apply",
+      "mathlib:Matrix.mul_adjugate"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "weighted_inv_scalar",
+       "kind": "computation",
+       "statement": "A = (p^2), w = 2, r = 2: inversion cost 2 and not 1"
+      }
+     ]
+    },
+    {
+     "id": "2.5a",
+     "kind": "definition",
+     "name": "windowMatrix",
+     "statement": "A coefficient family V : I x I x Z -> Z_p is overconvergent of slope c if p^n divides V_ij(k) whenever c n < |k|; the window matrix of size M is the matrix on I x win M with entry V_ij(a - p b) at ((i, a), (j, b)); the horizontal matrix of (P, diag, M, z) is diag(diag_i) - z (window matrix of P).",
+     "hypotheses": [
+      "I finite",
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Matrix.lean, Coefs, winMat, hor; DworkTrace/Window.lean, Dagger"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.6.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "window_monomial",
+       "kind": "computation",
+       "statement": "for p = 2, V = T, M = 2 the window matrix has entries 1 exactly at (1, 0) and (-1, -1)"
+      }
+     ]
+    },
+    {
+     "id": "2.5b",
+     "kind": "definition",
+     "name": "fred",
+     "statement": "fro(V, M, u) = u (window matrix of V) over Q_p; fred(V, M, u) = det(1 - X fro(V, M, u)) = charpolyRev; floorCost(I, b) = -4 #(I x win 4b) = -4 #I (8b - 1).",
+     "hypotheses": [
+      "u in Q_p",
+      "b > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Window.lean, fro, fred, floorCost"
+     },
+     "prerequisites": [
+      "target:2.5a",
+      "mathlib:Matrix.charpolyRev",
+      "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.6.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "floorCost_value",
+       "kind": "computation",
+       "statement": "floorCost of a point at b = 2 is -60"
+      }
+     ]
+    },
+    {
+     "id": "2.5c",
+     "kind": "theorem",
+     "name": "fred_bound",
+     "statement": "If V is overconvergent of slope c and u has precision -1, then fred(V, M, u) has Gauss bound floorCost(I, c + 1) for every M.",
+     "hypotheses": [
+      "V overconvergent of slope c",
+      "u of precision -1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Window.lean, fred_bound"
+     },
+     "prerequisites": [
+      "target:2.4d",
+      "target:2.5b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fred_monomial",
+       "kind": "computation",
+       "statement": "fred(T, 2, 1) = 1 - X and fred(T, 2, 1/2) = 1 - X/2, of bounds -1 and -2 >= -60"
+      }
+     ]
+    },
+    {
+     "id": "2.5d",
+     "kind": "definition",
+     "name": "Columns",
+     "statement": "(P, V, diag, e, u) satisfy the column relation if e_i <= 1, diag_i = p^(e_i) and P_ij(k) = u V_ij(k) p^(e_j); weight(e, M) = sum over I x win M of e_i = (2M - 1) sum e_i for M >= 1.",
+     "hypotheses": [
+      "e in N^I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Window.lean, Columns, weight"
+     },
+     "prerequisites": [
+      "target:2.5a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "columns_blocks",
+       "kind": "characterisation",
+       "statement": "for I two singleton blocks and P the identity, u = 1/p: V = P diag(1, p) forces e = (1, 0), diag = (p, 1); V = P diag(p, 1) forces e = (0, 1); u = 1 with V = P diag(1, p) needs 1 = p^(e_2 + 1), impossible"
+      },
+      {
+       "name": "weight_value",
+       "kind": "computation",
+       "statement": "weight(e, M) = (2M - 1) g for e = 1 on the first of two blocks of size g"
+      },
+      {
+       "name": "columns_zero",
+       "kind": "non-example",
+       "statement": "zero columns do not determine their weights: P = V = 0 satisfies the relation with every e in {0, 1}^I and every u"
+      }
+     ]
+    },
+    {
+     "id": "2.5e",
+     "kind": "theorem",
+     "name": "hor_cost",
+     "statement": "Under the column relation, V overconvergent of slope c < b, u of precision -1, fred(V, M, u)(z) /= 0 and v(fred(V, M, u)(z)) <= floorCost(I, b) - 1 - floor(M/b) + n: the horizontal matrix of (P, diag, M, z) has inversion cost n and v(det) = v(fred(V, M, u)(z)) + weight(e, M).",
+     "hypotheses": [
+      "column relation",
+      "c < b",
+      "u precision -1",
+      "fred(z) /= 0",
+      "valuation bound"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Window.lean, hor_cost"
+     },
+     "prerequisites": [
+      "target:2.4e",
+      "target:2.5c",
+      "target:2.5d",
+      "tauceti:Matrix.eval_charpolyRev_eq_det_one_sub_smul",
+      "roadmap:FunctionFieldLeadingTerms §3.10"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6a",
+     "kind": "theorem",
+     "name": "dwork_trace_window",
+     "statement": "For f : S -> R, I finite, q > 1, c < M, V an I x I matrix of Laurent polynomials over S with no coefficients in degrees |k| > c, A the matrix on I x win M with entry f(coefficient of T^(a - qb) in V_ij), d > 0 and units t_s of R with sum_s t_s^k = q^d - 1 if (q^d - 1) | k and 0 otherwise: sum_s tr(V(t_s) V(t_s^q) ... V(t_s^(q^(d-1)))) = (q^d - 1) tr(A^d).",
+     "hypotheses": [
+      "f a ring homomorphism",
+      "q > 1",
+      "c < M",
+      "d > 0",
+      "power-sum hypothesis on t_s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Affine.lean, trace_formula"
+     },
+     "prerequisites": [
+      "gap:dwork-trace-laurent-windows",
+      "mathlib:LaurentPolynomial",
+      "mathlib:Matrix.trace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dwork_monomial",
+       "kind": "computation",
+       "statement": "q = 2, d = 2, V = T, M = 2, cube roots of unity: both sides equal 3"
+      }
+     ]
+    },
+    {
+     "id": "2.6b",
+     "kind": "definition",
+     "name": "TeichMoment",
+     "statement": "Teichmuller lifts [a], a in k^x, k of order p^d, satisfy the hypothesis of 2.6a with q = p in W(k); the Teichmuller trace of a matrix V over GW in degree d is sum_a tr(ev_a(V) ev_{a^p}(V) ... ev_{a^(p^(d-1))}(V)); V has rate c if every entry has support c, and then its coefficients are overconvergent of slope c; L over Q has the Teichmuller moments of V if p^d gh_d(L) equals the Teichmuller trace in degree d for every d > 0.",
+     "hypotheses": [
+      "k = GF(p, d)",
+      "V over GW"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Teich.lean, weakCoeffs, Rate, Rate.dagger, teichTrace, TeichMoment"
+     },
+     "prerequisites": [
+      "target:2.5a",
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "mathlib:WittVector.teichmuller",
+      "mathlib:WittVector.instIsDomain",
+      "mathlib:GaloisField"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "teich_F4",
+       "kind": "computation",
+       "statement": "for F_4 the lifts have power sums 3 or 0; modulo 2 this is FiniteField.sum_pow_units"
+      },
+      {
+       "name": "moments_constant",
+       "kind": "computation",
+       "statement": "V = 1 has Teichmuller trace p^d - 1 and L = (1 - X/p, 1 - X) has its moments"
+      }
+     ]
+    },
+    {
+     "id": "2.6c",
+     "kind": "theorem",
+     "name": "match_teich",
+     "statement": "If L over Q has the Teichmuller moments of V over GW of rate c and c n < M, then the image of L in Q_p matches the coefficient family of V at (M, n): (p^d - 1) tr(W_M^d) - p^d gh_d(L) has precision n for every d > 0.",
+     "hypotheses": [
+      "Teichmuller moments",
+      "rate c",
+      "c n < M"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Teich.lean, match_teich; DworkTrace/Compare.lean, Match"
+     },
+     "prerequisites": [
+      "target:2.6a",
+      "target:2.6b",
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "gap:dwork-trace-laurent-windows"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "match_constant",
+       "kind": "computation",
+       "statement": "for V = 1, L = (1 - X/p, 1 - X) and M >= 1, tr(W^d) = 1 and (p^d - 1) 1 - p^d (1 - p^(-d)) = 0; at M = 0 the trace is 0 and the discrepancy 1 - p^d is a unit, so they match at (0, n) only for n = 0"
+      }
+     ]
+    },
+    {
+     "id": "2.6d",
+     "kind": "theorem",
+     "name": "cross",
+     "statement": "If L matches V at (M, n) and (N, n), V is overconvergent of slope c, num and den of L have Gauss bound e and x has precision 0, then fred(V, M, 1/p)(x) den(x) - fred(V, N, 1)(x) num(x) has precision floorCost(I, c + 1) + e + floor(n/3).",
+     "hypotheses": [
+      "matching at (M, n) and (N, n)",
+      "slope c",
+      "Gauss bound e"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Compare.lean, cross"
+     },
+     "prerequisites": [
+      "target:2.4c",
+      "target:2.5c",
+      "roadmap:FunctionFieldLeadingTerms §1.1",
+      "roadmap:FunctionFieldLeadingTerms §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cross_valuation",
+       "kind": "computation",
+       "statement": "v(p^d (p^d - 1)) = d: v_3(72) = 2 at p = 3, d = 2"
+      }
+     ]
+    },
+    {
+     "id": "2.7a",
+     "kind": "definition",
+     "name": "TwistedLangRow",
+     "statement": "(j, phi, z) is a twisted Lang row if j : K -> U is injective with image ker(x - z phi(x)) and x - z phi(x) is onto.",
+     "hypotheses": [
+      "phi an additive endomorphism",
+      "z in N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Square.lean, LangSES"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7b",
+     "kind": "theorem",
+     "name": "profile_square",
+     "statement": "If H^i(T(F, p^k)) = H^(i-1)(S) compatibly with Frobenius for a square S with endomorphism phi, and twisted Lang rows (Z/p^k)^iota -> T, (Z/p^k)^iota' -> B for (phi, z_m) intertwine red_k A and red_k C with top and bottom, then R_k(F, p, m) has a p-profile, and if A, C have inversion cost floor(k/2) its net is v_p det A - v_p det C.",
+     "hypotheses": [
+      "compatible isomorphisms",
+      "twisted Lang rows",
+      "A, C over Z_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Square.lean, profile_square"
+     },
+     "prerequisites": [
+      "target:1.2b",
+      "target:2.7a",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §2.3",
+      "roadmap:FunctionFieldLeadingTerms §3.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "square_one_coordinate",
+       "kind": "computation",
+       "statement": "A = (p), C = (1), u = p, v = id: net 1 = v_p(p) - v_p(1)"
+      }
+     ]
+    },
+    {
+     "id": "2.7c",
+     "kind": "theorem",
+     "name": "win_score",
+     "statement": "If the window comparison relation holds for (I, P, V, diag, k, M), T(F, p^k), T Phi(F, p^k) for 0 < k <= m^2, m > 0, and (P, V, diag, m, M) has horizon w (the horizontal matrices of (P, diag, M, z_m) and (V, 1, floor(M/2), z_m) have inversion cost floor(m^2/2) and v det difference w), then F has score w at (p, m).",
+     "hypotheses": [
+      "m > 0",
+      "window comparisons for 0 < k <= m^2",
+      "horizon w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/WinScore.lean, Horizon, win_score"
+     },
+     "prerequisites": [
+      "target:2.5a",
+      "target:2.7b",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §3.6",
+      "roadmap:CrystalsAndSyntomicWindows §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "slot_rule_alpha",
+       "kind": "computation",
+       "statement": "with a_W(alpha) = z_m alpha the slot rule on alpha c is alpha times the horizontal matrix applied to c"
+      },
+      {
+       "name": "window_score_empty",
+       "kind": "degenerate",
+       "statement": "I empty: horizon 0 and score 0"
+      }
+     ]
+    },
+    {
+     "id": "2.8a",
+     "kind": "theorem",
+     "name": "horizon",
+     "statement": "For H in N, the column relation for (P, V, diag, e, 1/p), V overconvergent of slope c and L over Q_p: for all large m, for every M <= H m^2 such that L matches V at (M, m^2) and (floor(M/2), m^2), (P, V, diag, m, M) has horizon v(L(z_m)) + weight(e, M).",
+     "hypotheses": [
+      "column relation with u = 1/p",
+      "slope c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Horizon.lean, horizon"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "target:2.5e",
+      "target:2.6d",
+      "roadmap:FunctionFieldLeadingTerms §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "horizon_inequalities",
+       "kind": "computation",
+       "statement": "beta = floor(m^2/64) >= 1 gives 5 beta < 21 beta <= floor(m^2/3) and 6 beta + 1 <= 32 beta <= floor(m^2/2); at m = 8, 21 > 5 and 32 >= 7"
+      }
+     ]
+    },
+    {
+     "id": "2.8b",
+     "kind": "theorem",
+     "name": "dwork_determinant",
+     "statement": "For g in N, I = Fin g + Fin g, P, V over GW with V = P diag(1, p) and L over Q with the Teichmuller moments of V: for all large H, for all large m, every frame F with window comparisons at (I, coefficients of P, of V, diag(p, 1), k, H m^2) for T(F, p^k) and 0 < k <= m^2 has score v_p(L(1 + p^m)) + (2 H m^2 - 1) g at (p, m).",
+     "hypotheses": [
+      "V = P diag(1, p)",
+      "Teichmuller moments"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/Determinants.lean, Tags, dwork"
+     },
+     "prerequisites": [
+      "target:2.6b",
+      "target:2.6c",
+      "target:2.7c",
+      "target:2.8a",
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §3.6",
+      "mathlib:Padic.valuation_ratCast"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "determinant_weight",
+       "kind": "computation",
+       "statement": "weight(e, H m^2) = (2 H m^2 - 1) g"
+      },
+      {
+       "name": "determinant_g_zero",
+       "kind": "degenerate",
+       "statement": "g = 0: L is cross-equal to 1 and the score is 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Readouts and the input over the torus",
+   "targets": [
+    {
+     "id": "3.9a",
+     "kind": "theorem",
+     "name": "single_level",
+     "statement": "Under the hypotheses of the filed single level (bases modulo torsion with D(h, x, y) /= 0, an exact sequence X -> Q -> T -> S, the exact sequence B -> B -> A -> T -> T -> E, ev onto with ev o j = 0, a probe pair (iota, beta), the trace identity, c <= t, 12t < m, v_l D + c r <= t and the trigger): S[l^oo] is finite and len G - len Q - m r = len S[l^oo] - len tor X + v_l D(h, x, y).",
+     "hypotheses": [
+      "12t < m",
+      "c <= t",
+      "trace identity",
+      "trigger"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/Level.lean, level"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.3a",
+      "target:1.3d",
+      "roadmap:FunctionFieldLeadingTerms §3.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "level_exponent",
+       "kind": "computation",
+       "statement": "4(c + 2t) <= 12t < m"
+      }
+     ]
+    },
+    {
+     "id": "3.9b",
+     "kind": "definition",
+     "name": "Readout",
+     "statement": "The readout holds for (S, l, r, m, x, y, reg, u) if for every t with 12t < m, floor(sqrt m) <= t, 1 < m, reg + floor(sqrt m) r <= t, y <= t and the trigger, S[l^oo] is finite and u = len S[l^oo] - x + reg.",
+     "hypotheses": [
+      "S abelian group",
+      "l prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/ReadScore.lean, Readout"
+     },
+     "prerequisites": [
+      "mathlib:Nat.sqrt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "readout_small_m",
+       "kind": "degenerate",
+       "statement": "for m = 1 the readout holds for every u"
+      }
+     ]
+    },
+    {
+     "id": "3.9c",
+     "kind": "theorem",
+     "name": "read_score",
+     "statement": "A good frame with H^0(ar) torsion-free, H^3(ar) = 0, the exact sequence H^0(ar) -> X -> Q -> H^1(ar) -> S, l^floor(sqrt m) Q[l^oo] = 0, a split d : H^2(ar) -> Hom(Y, Q/Z) with d(cup z)(v) = h(i z, v)/l^m and score w at (l, m) satisfies the readout for (S, l, r, m, len tor X, len tor Y, v_l D(h, x, y), w + len tor Y - len Q - m r).",
+     "hypotheses": [
+      "F good",
+      "Y finitely generated",
+      "Q finite",
+      "Splits(d)",
+      "score w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/ReadScore.lean, readScore"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.1f",
+      "target:1.1g",
+      "target:1.3b",
+      "target:3.9a",
+      "target:3.9b",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:AbelianDualityOnTori §2.6",
+      "mathlib:AddCircle"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9d",
+     "kind": "theorem",
+     "name": "single_prime",
+     "statement": "If the readouts hold for (S, l, r, m, x, y, reg, u + m(R - r)) for all large m and S[l^oo] is finite or R = r, then R = r, S[l^oo] is finite and u = len S[l^oo] - x + reg.",
+     "hypotheses": [
+      "readouts for all large m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/BirchSwinnertonDyer.lean, single_prime"
+     },
+     "prerequisites": [
+      "target:3.9b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "single_prime_exponent",
+       "kind": "computation",
+       "statement": "12(n + n r) < n^2 for n > 12(1 + r): 600 < 625 at r = 1, n = 25"
+      }
+     ]
+    },
+    {
+     "id": "3.9e",
+     "kind": "theorem",
+     "name": "conclude",
+     "statement": "For X, Y finitely generated, S torsion with one finite primary part, a, d, nu > 0 rational and the readouts at every prime with u = v_l a - v_l nu + len tor Y + m(R - r): R = r, S is finite and a = d #S nu/(#tor X #tor Y).",
+     "hypotheses": [
+      "a, d, nu > 0",
+      "S torsion with one finite primary part"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/BirchSwinnertonDyer.lean, conclude"
+     },
+     "prerequisites": [
+      "target:3.9d",
+      "mathlib:padicValRat"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "conclude_trivial",
+       "kind": "degenerate",
+       "statement": "X = Y = S = 0 gives a = d nu"
+      },
+      {
+       "name": "conclude_support",
+       "kind": "non-example",
+       "statement": "the sum over all primes of Z/l cannot satisfy the readouts"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "torusClass_of_twelve",
+     "statement": "Given the crystal, the crystalline trace identity, the syntomic window comparison, deep tails, (UV), (Mod), the class of the arithmetic package, the depth package, the class of the twisted length test, the classes of rationality and of the sign and the class on Sha, the torus class of TransferToTheTorus 1.5 holds: KT(f) for every prime p and every family f over the torus, i.e. if one primary part of Sha(A_eta) is finite, A_eta(K) and D_eta(K) are finitely generated, h is a height and d > 0 a regulator of h, then Sha(A_eta) is finite and some L-fraction of A has a lead of order rank A_eta(K) and value d #Sha vol/(#tor A_eta(K) #tor D_eta(K)), vol = volume(N, {0, oo}).",
+     "hypotheses": [
+      "the twelve classes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/KatoTrihan.lean, the instance of GmKT; LFunctions/KT.lean, Family.KT, GmKT; LFunctions/L.lean, IsL"
+     },
+     "prerequisites": [
+      "target:1.2c",
+      "target:2.6b",
+      "target:2.8b",
+      "target:3.9c",
+      "target:3.9e",
+      "roadmap:TransferToTheTorus §1.1",
+      "roadmap:TransferToTheTorus §1.2",
+      "roadmap:TransferToTheTorus §1.3",
+      "roadmap:TransferToTheTorus §1.4",
+      "roadmap:TransferToTheTorus §1.5",
+      "roadmap:FunctionFieldLeadingTerms §1.3",
+      "roadmap:FunctionFieldLeadingTerms §1.5",
+      "roadmap:FunctionFieldLeadingTerms §3.10",
+      "roadmap:FunctionFieldLeadingTerms §5.16",
+      "roadmap:FunctionFieldLeadingTerms §5.20",
+      "roadmap:FunctionFieldLeadingTermsPartII §3.9",
+      "roadmap:FunctionFieldLeadingTermsPartII §4.13",
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartV §2.2",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §3.6",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §3.7",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §3.7",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5",
+      "roadmap:AbelianDualityOnTori §2.6",
+      "roadmap:NeronModelsAndHeights §3.4",
+      "roadmap:NeronModelsAndHeightsPartII §1.1",
+      "roadmap:NeronModelsAndHeightsPartII §3.3",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponent_identity",
+       "kind": "computation",
+       "statement": "u = (v_l a + R m + [l = p](2Hm^2 - 1)g) + len tor Y - (v_l vol + [l = p](2Hm^2 - 1)g) - m r"
+      },
+      {
+       "name": "constant_elliptic_curve",
+       "kind": "compatibility",
+       "statement": "for E x T_p: rank 0, d = 1, Sha = 0, vol = #E(F_p)^2/p, torsion #E(F_p) twice: value 1/p, the lead (0, 1/p) of FunctionFieldLeadingTerms 1.5"
+      }
+     ]
+    },
+    {
+     "id": "3.12a",
+     "kind": "theorem",
+     "name": "torus_abs_lead",
+     "statement": "Given the eleven classes of 3.10 other than the class of the sign, for every p and f under the hypotheses of KT(f): Sha(A_eta) is finite and some L-fraction of A has a lead (R, a) with R = rank A_eta(K) and |a| = d #Sha vol/(#tor A_eta(K) #tor D_eta(K)).",
+     "hypotheses": [
+      "eleven classes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/KatoTrihan.lean (the route of the instance of GmKT with |a|); LeadingCoefficient/Bases.lean, val_abs"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "roadmap:FunctionFieldLeadingTerms §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sign_invisible",
+       "kind": "non-example",
+       "statement": "a and -a give the same readouts: the lead (0, -1/p) would pass them for the constant curve"
+      }
+     ]
+    },
+    {
+     "id": "3.12b",
+     "kind": "theorem",
+     "name": "torus_abs_lead_of_crystalTrace",
+     "statement": "Given the crystalline trace identity of CrystalsAndSyntomicWindowsPartV 2.2(e) for the crystal theory of CrystalsAndSyntomicWindowsPartIV 3.4(h) and, in place of the ten other classes of 3.10 besides the sign, the theorems of their homes (that crystal theory from CrystalsAndSyntomicWindowsPartIII 1.1; CrystalsAndSyntomicWindowsPartVI 3.7(g); CrystalsAndSyntomicWindowsPartVII 3.7(e); AbelianDualityAndLiftingPartII 1.2(e), 3.9; FunctionFieldLeadingTermsPartII 3.12(b), 4.21(b); FunctionFieldLeadingTerms 5.20(c) with the instance of the class of cells that FunctionFieldLeadingTerms 2.7 proves through 2.25; FunctionFieldLeadingTerms 4.23(d); DivisorClassesOnSurfacesOverFiniteFieldsPartIII 2.3(a)), the conclusion of 3.12(a) holds.",
+     "hypotheses": [
+      "the crystalline trace identity",
+      "the ten cited theorems of the homes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/KatoTrihan.lean (instance of GmKT) with the closed terms of the assembly file"
+     },
+     "prerequisites": [
+      "target:3.12a",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartV §2.2",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §3.7",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §3.7",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2",
+      "roadmap:AbelianDualityAndLiftingPartII §3.9",
+      "roadmap:FunctionFieldLeadingTermsPartII §3.12",
+      "roadmap:FunctionFieldLeadingTermsPartII §4.21",
+      "roadmap:FunctionFieldLeadingTerms §2.7",
+      "roadmap:FunctionFieldLeadingTerms §2.25",
+      "roadmap:FunctionFieldLeadingTerms §4.23",
+      "roadmap:FunctionFieldLeadingTerms §5.20",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.12c",
+     "kind": "theorem",
+     "name": "torusClass_of_crystalTrace_sign",
+     "statement": "Given the crystalline trace identity for that crystal theory, the theorems named in 3.12(b) and the class of the sign, the torus class holds; 3.10 follows.",
+     "hypotheses": [
+      "the crystalline trace identity",
+      "the theorems named in 3.12(b)",
+      "the class of the sign"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LeadingCoefficient/KatoTrihan.lean, the instance of GmKT"
+     },
+     "prerequisites": [
+      "target:3.12b",
+      "roadmap:FunctionFieldLeadingTerms §1.5"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "TransferToTheTorus",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5"
+   ],
+   "what": "families over the window of the line, fractions, ghost components and leads, trace sums and L-fractions, KT(f), the torus class"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTerms",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.5",
+    "§2.7",
+    "§2.25",
+    "§3.10",
+    "§4.23",
+    "§5.16",
+    "§5.20"
+   ],
+   "what": "Newton's recurrence and ghost determinants, leads and their l-adic reading and growth bound, the classes of rationality and of the sign, the class of cells and its instance through the cells of a cut, inversion cost and the length of a square, tame frames and the test, the class of the twisted length test and its proof, rationality with no hypothesis"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartII",
+   "sections": [
+    "§3.9",
+    "§3.12",
+    "§4.13",
+    "§4.21"
+   ],
+   "what": "the arithmetic package and its class, good depths and the depth package, with their proofs"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "the PID F_p[T, T^-1], GW, Laurent coefficients, Teichmuller evaluation, Witt vectors of the algebraic closure, supports, windows, the matrix E"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "weak universality (3.12 only)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIV",
+   "sections": [
+    "§3.4"
+   ],
+   "what": "the class of crystal theories and its construction"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartV",
+   "sections": [
+    "§2.2"
+   ],
+   "what": "the crystalline trace identity"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "sections": [
+    "§0.8",
+    "§1.1",
+    "§2.3",
+    "§3.6",
+    "§3.7"
+   ],
+   "what": "fibres and their sign, frames, goodness, cup products, squares, the window comparison relation, the syntomic window comparison and its general form"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVII",
+   "sections": [
+    "§1.1",
+    "§3.7"
+   ],
+   "what": "the deep conditions and deep tails"
+  },
+  {
+   "roadmap": "AbelianDualityAndLiftingPartII",
+   "sections": [
+    "§1.2",
+    "§3.5",
+    "§3.9"
+   ],
+   "what": "universal vector extensions and models with their existence"
+  },
+  {
+   "roadmap": "NeronModelsAndHeights",
+   "sections": [
+    "§3.4"
+   ],
+   "what": "volumes"
+  },
+  {
+   "roadmap": "NeronModelsAndHeightsPartII",
+   "sections": [
+    "§1.1",
+    "§3.3"
+   ],
+   "what": "the trace of a fibre, heights, bases modulo torsion, regulators"
+  },
+  {
+   "roadmap": "AbelianDualityOnTori",
+   "sections": [
+    "§2.6"
+   ],
+   "what": "splittings"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+   "sections": [
+    "§1.2",
+    "§2.3"
+   ],
+   "what": "Sha and the class on Sha (torsion)"
+  },
+  {
+   "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+   "sections": [
+    "§RD.6.5",
+    "§RD.6.6",
+    "Layer RD.6 (planned section)"
+   ],
+   "what": "Fredholm determinants and Dwork operators; the planned section on Dwork's trace formula for Laurent polynomials"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "plans to name the input over the torus (3.10) among the inputs of its assembly and to deduce the formula over every base from the torus class; may take 3.12"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "dwork-trace-laurent-windows",
+   "title": "Dwork's trace formula for Laurent polynomials",
+   "neededBy": [
+    "2.6a",
+    "2.6c"
+   ],
+   "detail": "Let R be a commutative ring, q > 1 and n >= 1 integers, c in N, I a finite set, U an I x I matrix of Laurent polynomials in T = (T_1, ..., T_n) over R with exponents in [-c, c]^n, psi the R-linear map with psi(T^k) = T^(k/q) if q divides every component of k and 0 otherwise, and theta(w) = psi(U w) on vectors of Laurent polynomials. (i) For M in N with c < (q - 1) M, in particular M > c, theta preserves the span W_M of the T^a e_i with all |a_l| < M. (ii) If d > 0 and (u_s) is a finite family of n-tuples of units of R with sum_s u_s^k = (q^d - 1)^n if q^d - 1 divides every component of k and 0 otherwise, then (q^d - 1)^n tr(theta^d on W_M) = sum_s tr(U(u_s^(q^(d-1))) ... U(u_s^q) U(u_s)). Route: the trace of theta^d is a sum over cyclic window sequences of products of coefficients with k_r = q a_r - a_(r+1); the right side is a sum over tuples (k_r) weighted by power sums at N = sum_r k_r q^(d-1-r) = (q^d - 1) a_0; the bijection a_0 = N/(q^d - 1), a_(r+1) = q a_r - k_r, with |a_r| <= c/(q - 1) < M.",
+   "needs": "A finite form of Dwork's trace formula, for the operator psi o U on windows of Laurent polynomials in n variables over any commutative ring, beside the cohomological trace formulas of Layer RD.6 (sections RD.6.23 and RD.6.26).",
+   "supplier": "PadicDifferentialEquationsAndRigidCohomology",
+   "section": "Layer RD.6: Traces, conductors, Fourier transform and weights"
+  }
+ ]
+}
