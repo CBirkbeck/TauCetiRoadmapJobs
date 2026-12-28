@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularCurves~66",
+  "head": "e6e2587a9aa8df265007b5404a5d801928243fc3",
+  "pr": 9831,
+  "folder": "ModularCurves",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 34 changed lines since 8c4420f. Checked the rewritten spreading-out paragraph of section 0.5, its Check and Needs line against the pinned Tau Ceti (IdealSheafData.weilRestriction, weilRestriction_le_ker_iff, weilRestriction_comap, isClosedImmersion_equalizer_ι, Scheme.Hom.projective_app) and Mathlib (Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType), each by #check. The agreement-locus form and the non-representability Check are correct. The enlargement form omits quasi-compactness of the S_i, which the Mathlib lemma requires; an infinite disjoint union refutes it (R01). Seeded sample: no sampled target falls in the changed text. Automatic checks all pass (depcheck 0 problems, sections 0 findings); Suggested.lean, untouched, elaborates with 31 sorry warnings. Fingerprint record: 0.5 strengthened, correct. Overlap: no consumer cites the agreement locus; #5447 and #6810 merge cleanly. Previous N01 (docstring line 135) unrepaired, untouched text (N03).",
+  "text": "1b585a30af8e20a5",
+  "supplier_gaps": "add"
+ }
+}
