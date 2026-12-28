@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartVI~1",
+  "head": "9fd16aa9235ae3a7588af7da3a800cebc5133e0c",
+  "pr": 9837,
+  "folder": "CrystalsAndSyntomicWindowsPartVI",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 0.8, 1.1, 2.2, 2.3, 2.4, 3.5, 3.6, 3.7 checked against OAI26lib (30 cached files, about 200 declaration names), OAI26TCD (6 printed-page locators) and Stacks 014E. 28-row adversarial table with computed values. 35 supplier citations resolved against main, #7685, #8864, #9780, #9802, #9807, #9810, #9836 and two board texts. Automatic checks rerun: dependency check 0 problems, section check 0 findings, lake env lean exits 0 with seven sorry warnings only. #check @ on all 21 declarations plus cited Mathlib and Tau Ceti names at the pins; the padding probe closes none of the seven theorems. Filed text: 7 sections, no departures.",
+  "text": "4e22f77fa6138b26",
+  "supplier_gaps": "add"
+ }
+}
