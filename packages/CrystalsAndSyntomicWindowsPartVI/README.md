@@ -318,8 +318,10 @@ converse in (e) are stated here.) The cone and its triangle are classical (Stack
 **Checks.**
 - *The sign of `δ`.* For `f : 0 → Y` with `Y = ℤ` in degree `0`, `fibre f` is `ℤ` in degree `1`
   (the summand `Y⁰`) with zero differentials, and `δ : H⁰(Y) = ℤ → H¹(fibre f) = ℤ` sends `1` to
-  `−1`. The convention "`y ↦ (0, y)`" gives `+1`; every sign statement below (the anticommutation in
-  (a), "no sign" in (b), the boundary clause of 1.1(j)) changes with it.
+  `−1`. The convention "`y ↦ (0, y)`" gives `+1`. This tells the two normalisations of `δ` apart and
+  fixes the sign of the boundary clause of 1.1(j), which has one fibre connecting map. It leaves the
+  anticommutation in (a) and "no sign" in (b) as they are: with `δ′ = −δ`, `∂∘δ = −δ∘∂_Y` gives
+  `∂∘δ′ = −δ′∘∂_Y`, and cupMod contains two fibre connecting maps, so their signs cancel.
 - *Goodness fails for integral coefficients.* The point frame `A = B = ℤ`, `r = id`, `φ = id` has
   `coker(id − φ) = ℤ`, on which `2·id` is not onto: not good. With `A = B = ℚ` it is good.
 - *(c) and (e) go beyond injectivity.* The point frame `A = B = ℚ`, `r = 0`, `φ = id` is good by (e)
@@ -790,8 +792,10 @@ without the derivation condition, `liftP` is injective. (iii) Under the hypothes
 `(a, b)` with `∇̄ a = bot̄ b` is `(d̄ q, θ̄ q)`. Hence for an Euler lift `X` over a strictly henselian
 `S`, under the three statements and a dual pair,
 `0 → A(X.r) → Q̄ → M̄ ⊕ M̄ → M̄ → 0`, with maps `liftP`, `(d̄, θ̄)` and `(a, b) ↦ ∇̄ a − bot̄ b`, is
-exact. Its first map is a lift followed by `pⁿ`: its composite with `point̄` is `pⁿ`, which for
-`n > 0` is not the identity (for `n = 0`, `liftP` is the inverse of `point̄`).
+exact. Its first map is a lift followed by `pⁿ`: its composite with `point̄` is multiplication by
+`pⁿ`. For `n > 0` this differs from the identity at every point `a` with `(pⁿ − 1)a ≠ 0`, for instance
+a point of infinite order, and equals it when `A(X.r) = 0` (for `n = 0`, `liftP` is the inverse of
+`point̄`).
 
 Routes. (a) T2: Lang's theorem for `x ↦ x − L(x^(p))` over a strictly henselian ring, Addition 3 of
 CrystalsAndSyntomicWindowsPartII in its case `G = 𝔾_aⁿ`, `f(x) = L·x^(p)`: over a strictly henselian
@@ -1110,8 +1114,12 @@ Dependencies of this layer list for this section.
   the constant coefficient of `y_0` minus that of `y_∞`: the polar parts at the two ends are
   absorbed by Laurent polynomials, and only the difference of the constants survives, as for
   `H¹(ℙ¹, O(−2)) ≅ k`.
-- *`j > 0` is needed in (i).* For `j = 0` the constant `g = 1` has `ι_0(1)` and `ι_∞(1)` in the tail of
-  order `0` (no coefficient of negative index), so `(1, (1, 1))` is a nonzero class in `H⁰(tot F)`.
+- *`j > 0` is needed in (i).* Take `j = 0`, `n > 0` and `I` nonempty, and let `g` be the constant `1`
+  in one coordinate and `0` in the others. Then `ι_0(g)` and `ι_∞(g)` lie in the tail of order `0` (no
+  coefficient of negative index), so `(g, (ι_0 g, ι_∞ g))` lies in the kernel of
+  `H⁰(U × ∏ D) → H⁰(∏ L)`, `(g, e) ↦ (ιᵥ g − eᵥ)`, which is `H⁰(tot F)` as `H^(−1)(∏ L) = 0`; it is
+  nonzero because the reading of `g` has the coefficient `1 ≠ 0` of `Wₙ`. For `n = 0` or `I = ∅`
+  every group of this section is `0`, and the conclusion of (i) holds at `j = 0` too.
 - *The rule at `p = 2`.* For `n = 1`, `j = 2`, `D = 0` and `P` the scalar matrix `−T` (support `1`,
   `1·1 ≤ 2`), `f` acts in each coordinate by `a ↦ ιᵥ(T)·σ(a)`, and the rule gives, in one
   coordinate, in the window coordinates `l = −1, 0, 1` of `W₁^3`,
