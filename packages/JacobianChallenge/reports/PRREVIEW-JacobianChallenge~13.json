@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JacobianChallenge~13",
+  "head": "aefa74b5310e268fb896fe5b41516475ecf6dd43",
+  "pr": 9799,
+  "folder": "JacobianChallenge",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 43 changed lines since 2d7194c. Checked F.4 (pullback functor on Jacobians, identity and tower laws of the base-change isomorphism): statements, typing of both equations, degenerate cases (constant map, inseparable map, identity leg of the tower), Checks, every name on its Needs line at the pins (two Tau Ceti names absent at the pin, one provider unnamed: small corrections), the cited Lean file at its commit, Kleiman Exercise 4.4 for the seeded field base change, the fingerprint record (strengthened, correct), the conflict with #8015 in the References. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; no change outside the folder. Previous review was of another pull request; its untouched-text remark is repeated.",
+  "text": "10fc888fa8f05e13",
+  "supplier_gaps": "add"
+ }
+}
