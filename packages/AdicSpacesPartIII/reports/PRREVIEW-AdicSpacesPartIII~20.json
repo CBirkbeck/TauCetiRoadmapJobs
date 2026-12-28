@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIII~20",
+  "head": "dfdb36e6610a6075ff82e75c793d44222093924e",
+  "pr": 9677,
+  "folder": "AdicSpacesPartIII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 7614413. Checked the changed R2.6 item (henselian finite part) against EGA IV4 18.5.11(c) pp. 130-131, EGA II 6.2.3 and Conrad-MR Lemma A.1.4 proof p. 38; recomputed the square-zero counterexample and the changed Check; checked the one consumer (fibral-finiteness-scheme-lemma) and the Mathlib definitions at the pin (LocallyQuasiFinite, Algebra.QuasiFinite, LocallyOfFiniteType); fingerprint kind strengthened confirmed; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 22 sorry warnings and no error, worker's checks all passed; the seeded sample has no target in the changed text. Corrections: C01 on the description's gloss of Mathlib's class; C02-C03 untouched text of Suggested.lean, for a separate pull request.",
+  "text": "a30cd8132b4340bc",
+  "supplier_gaps": "add"
+ }
+}
