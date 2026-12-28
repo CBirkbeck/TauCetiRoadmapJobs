@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartIV~2",
+  "head": "50f0c0d426945b1ff713b811ce1426b0e8bf548f",
+  "pr": 9807,
+  "folder": "CrystalsAndSyntomicWindowsPartIV",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full review. Previous R01 deferred (D01, stands); C01 and C02 repaired. Sample 1.1, 1.5, 2.2, 2.3, 3.4, 3.6, 3.7: 18 OAI26lib files at commit 25d68c0, Lau14 section 2.1 and Lemma 2.3, OAI26TCD section 13.3.1 read at their locators; routes of 1.5, 3.6, 3.7 recomputed; 32-row adversarial table with values. 19 supplier citations resolved (6 on main, 3 at the open head of CrystalsAndSyntomicWindowsPartIII, 10 in board texts). Automatic checks all passed; rerun: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no output (no declarations), no change outside the folder. Filed text: 4 sections, no departures. Scope: in scope by maintainers' decision 1.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The *Needs:* lines of 1.1, 2.2, 2.3, 3.4, 3.6 and 3.7 leave out every section they use from CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartII and AbelianDualityAndLiftingPartII, so those su",
+    "where": "pull requests adding CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartII and AbelianDualityAndLiftingPartII to the repository",
+    "raised": "PRREVIEW-CrystalsAndSyntomicWindowsPartIV~1"
+   }
+  ],
+  "text": "c617647999d482c1",
+  "supplier_gaps": "add"
+ }
+}
