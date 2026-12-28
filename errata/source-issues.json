@@ -258148,10 +258148,26 @@
    "reported": "2026-12-28",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48315#issuecomment-8141820334"
+  },
+  {
+   "kind": "misprint",
+   "source": "MilneADT",
+   "locator": "III, Theorem 9.4 (a), printed page 297",
+   "says": "\"The the kernels of the pairing\"",
+   "should": "\"The kernels of the pairing\"",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "AbelianDualityOnToriPartII",
+   "job": "REV-PKG-AbelianDualityOnToriPartII~2",
+   "board_pr": 48280,
+   "head": "d64559b",
+   "reported": "2026-12-28",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48280#issuecomment-8142098437"
   }
  ],
- "scanned_to": "2026-12-28T06:41:50Z",
- "updated": "2026-12-28T06:43:54Z",
+ "scanned_to": "2026-12-28T06:54:13Z",
+ "updated": "2026-12-28T06:57:47Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
