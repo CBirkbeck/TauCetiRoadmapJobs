@@ -1,0 +1,1367 @@
+{
+ "roadmap": "CrystalsAndSyntomicWindows",
+ "title": "Crystals and syntomic windows, part I: rings of the punctured line, maps on universal vector extensions and the Artin–Schreier sequence",
+ "parent": null,
+ "summary": "First of seven parts serving, through the later parts and FunctionFieldLeadingTerms, the Birch–Swinnerton-Dyer statement over global function fields of DivisorClassesOnSurfacesOverFiniteFields. Builds the rings of the punctured line (GW with σ, δ, Laurent coefficients; G_c, L_f, L_c over W(𝔽̄_p); windows), weakly complete test rings, the box algebra, maps on universal vector extensions (tangent maps, Fr and V on fibres, universal lifts, coordinates, pc and ṽ), and proves the Artin–Schreier sequence 0 → A(t) → E(s) → Rⁿ (onto over strictly henselian rings) and its form 0 → A^(p) → E(A) → V(F_S^*ω_{A^∨}) → 0 over every base of characteristic p. Plan ids 1.1a, 2.3h, 3.4a, … are the README clauses 1.1(a), 2.3(h), 3.4(a), …; 3.4 is the headline.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Rings of the punctured line, weakly complete test rings and the box algebra",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "Returns",
+     "statement": "x returns under f : X → X if f^m x = x for some m ≥ 1; for a ring (field) automorphism the returning elements form a subring (subfield) on which f is an automorphism, carried along maps i with i∘f = g∘i. ℓ ⊂ k((T)) is the subfield of series returning under the coefficientwise arithmetic Frobenius a, the series with all coefficients in one finite subfield of k = 𝔽̄_p; φ = a⁻¹. Every element of k and every Laurent polynomial over k returns, ι_0, ι_∞ map k[T,T⁻¹] into ℓ, and 𝔽_p((T)) → ℓ, k → ℓ.",
+     "hypotheses": [
+      "p prime",
+      "k the algebraic closure of 𝔽_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/Defs.lean (Returns, Returns.map, returnSubring, returnSubfield, returnEquiv, lg, returns_k, returns_Gg); route T1"
+     },
+     "prerequisites": [
+      "mathlib:Function.periodicPts",
+      "mathlib:AlgebraicClosure",
+      "mathlib:LaurentSeries",
+      "roadmap:NeronModelsAndHeights §1.1(a)"
+     ],
+     "api": [
+      {
+       "name": "returnSubring",
+       "role": "construction",
+       "statement": "the returning elements of a ring automorphism f form a subring on which f restricts to an automorphism"
+      },
+      {
+       "name": "returnSubfield",
+       "role": "construction",
+       "statement": "the same for a field automorphism, a subfield"
+      },
+      {
+       "name": "Returns.map",
+       "role": "functoriality",
+       "statement": "returning is carried along maps i with i∘f = g∘i"
+      }
+     ],
+     "tests": [
+      {
+       "name": "phi_on_F8",
+       "kind": "computation",
+       "statement": "p = 2, 𝔽_8 = 𝔽_2[α]/(α³+α+1): a(α) = α², φ(α) = α⁴ = α² + α; reading φ as a gives α² instead"
+      },
+      {
+       "name": "ell_ne_laurent",
+       "kind": "non-example",
+       "statement": "a series whose coefficients generate 𝔽_(p^(2^i)) lies in k((T)) but not in ℓ"
+      },
+      {
+       "name": "identity_returns",
+       "kind": "degenerate",
+       "statement": "under the identity every element returns"
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "theorem",
+     "name": "laurent_maps",
+     "statement": "K[T,T⁻¹] is a principal ideal domain for every field K; injective (onto) coefficient maps induce injective (onto) maps of Laurent polynomials and series; ι_0, ι_∞ are injective; the maps of 1.1(a) commute wherever two composites are defined.",
+     "hypotheses": [
+      "K a field for the first clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/Basic.lean (G_principal, Gmap_injective, Gmap_surjective, Lmap_injective, Lmap_surjective, ι_injective); route T1"
+     },
+     "prerequisites": [
+      "tauceti:LaurentPolynomial.instIsPrincipalIdealRing",
+      "mathlib:LaurentPolynomial",
+      "mathlib:LaurentSeries",
+      "target:1.1a",
+      "roadmap:NeronModelsAndHeights §1.1(a)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1c",
+     "kind": "construction",
+     "name": "GW",
+     "statement": "GW is the weak completion of ℤ[T,T⁻¹] at p relative to ℤ (Tau Ceti weakCompletion with O = ℤ, π = p); reduction mod p is a reduction GW → 𝔽_p[T,T⁻¹] and GW/pⁿ ≅ (ℤ/pⁿ)[T,T⁻¹]; σ extends T ↦ T^p and is a Frobenius lift; δ extends T d/dT and reduces to T d/dT mod p; GW is weakly complete, a test ring and dagger-finite, p is regular on it, and δσ = pσδ.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/GWDefs.lean (GW, GW.of, rGW, rGWn); LaurentSeries/GW.lean (wc, dagFinite, regular, reduction_rGW, σGW, δGW, δGW_σ, rGW_δ, frob_σGW); identity T1, rest T2"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.Dagger.weakCompletion",
+      "tauceti:TauCeti.Dagger.weakCompletion.quotientPowEquiv",
+      "tauceti:TauCeti.Dagger.weakCompletion.map",
+      "tauceti:TauCeti.DeltaRing.IsFrobeniusLift",
+      "target:1.6",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)"
+     ],
+     "api": [
+      {
+       "name": "GW.sigma",
+       "role": "construction",
+       "statement": "the Frobenius lift σ, T ↦ T^p"
+      },
+      {
+       "name": "GW.delta",
+       "role": "construction",
+       "statement": "the derivation δ extending T d/dT"
+      },
+      {
+       "name": "GW.delta_sigma",
+       "role": "identity",
+       "statement": "δ(σx) = p·σ(δx) for all x ∈ GW"
+      }
+     ],
+     "tests": [
+      {
+       "name": "delta_sigma_Tinv",
+       "kind": "computation",
+       "statement": "p = 2: δσ(T⁻¹) = −2T⁻² = 2σδ(T⁻¹)"
+      },
+      {
+       "name": "d_dT_fails",
+       "kind": "non-example",
+       "statement": "d/dT fails δσ = pσδ: (d/dT)σ(T) = pT^(p−1) ≠ p = pσ((d/dT)T)"
+      },
+      {
+       "name": "unit_one_minus_pT",
+       "kind": "computation",
+       "statement": "1 − pT is a unit of GW with inverse Σ p^m T^m, not a Laurent polynomial"
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "definition",
+     "name": "GW.coeff",
+     "statement": "For i ∈ ℤ, c_i : GW → ℤ_p is the unique additive map equal to the i-th coefficient on ℤ[T,T⁻¹]; c_i(x) mod pⁿ is the i-th coefficient of the reduction of x in (ℤ/pⁿ)[T,T⁻¹].",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/GWDefs.lean (coeff_exists, coeffAdd, coeff); route T1"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "mathlib:PadicInt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coeff_geometric",
+       "kind": "computation",
+       "statement": "c_i(1/(1 − pT)) = p^i for i ≥ 0 and 0 for i < 0"
+      },
+      {
+       "name": "coeff_not_multiplicative",
+       "kind": "non-example",
+       "statement": "c_0(T·T⁻¹) = 1 but c_0(T)c_0(T⁻¹) = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1e",
+     "kind": "construction",
+     "name": "GW.evalTeich",
+     "statement": "For R perfect of characteristic p and u ∈ R×, ev_u : GW → W(R) extends T ↦ [u]; ev_u(σx) = ev_(u^p)(x), W(g)∘ev_u = ev_(g(u)), F(ev_u x) = ev_u(σx), and the zeroth component of ev_u(x) is the reduction of x evaluated at u (likewise mod pⁿ).",
+     "hypotheses": [
+      "R perfect of characteristic p",
+      "u a unit of R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/GWDefs.lean (GW.evalTeich); LaurentSeries/Ops.lean; route T2"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "mathlib:WittVector.teichmuller",
+      "mathlib:WittVector.frobenius",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ev_one_Fp",
+       "kind": "computation",
+       "statement": "R = 𝔽_p, u = 1: ev_1(1/(1 − pT)) = 1/(1 − p) in ℤ_p, = −1 for p = 2"
+      },
+      {
+       "name": "ev_sigma_F4",
+       "kind": "computation",
+       "statement": "p = 2, u ∈ 𝔽_4∖𝔽_2: ev_u(σT) = [u²] = ev_(u²)(T) ≠ ev_u(T)"
+      }
+     ]
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "witt_of_algClosure",
+     "statement": "For W = W(𝔽̄_p) and W_n = W/pⁿ: (i) W(R) → R is a reduction and p is regular on W(R) for R perfect of characteristic p; (ii) x ↦ x − a^d x is onto k, W, W_n and x ↦ x − φ^d x onto k, x ↦ x − φ_W^d x onto W_n, d ≥ 1; (iii) every element of W_n returns under a_W and every element of W is periodic; (iv) the a_W-fixed elements of W (of W_n) are the image of ℤ_p (of ℤ/pⁿ), which injects; (v) 0 → ℤ/pⁿ → W_n → W_n → 0 with last map x − φ_W(x) is exact; (vi) for m ≥ 1 some unit x of W_n has a_W(x) = (1 + p^m)x.",
+     "hypotheses": [
+      "p prime",
+      "k = 𝔽̄_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/WDefs.lean; LaurentSeries/Witt.lean (regular_witt, reduction_witt, lang_ak, lang_aW, lang_aWn, periodic_W, returns_Wn, aW_fixed, zW_injective, aWn_fixed, znWn_injective, exact_φWn, surjective_sub_φWn, exists_eigen_aWn); T2, (i), (ii), (iv)–(vi) cited from the libraries"
+     },
+     "prerequisites": [
+      "tauceti:WittVector.p_mem_nonZeroDivisors_iff_isReduced",
+      "tauceti:TauCeti.WittVector.surjective_sum_mul_iterate_frobenius",
+      "tauceti:TauCeti.WittVector.frobenius_eq_self_iff",
+      "tauceti:TauCeti.WittVector.padicConstants_injective",
+      "tauceti:TauCeti.WittVector.frobeniusMod_eq_self_iff",
+      "tauceti:TauCeti.WittVector.constantsMod_injective",
+      "tauceti:TauCeti.WittVector.exact_constantsMod_artinSchreierMod",
+      "tauceti:TauCeti.WittVector.artinSchreierMod_surjective",
+      "mathlib:WittVector.frobenius_frobeniusRotation",
+      "mathlib:WittVector.RecursionBase.solution_ne_zero",
+      "mathlib:WittVector.isUnit_of_coeff_zero_ne_zero",
+      "mathlib:WittVector.frobenius_bijective",
+      "target:1.1a",
+      "target:1.1g"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "periodic_not_returning",
+       "kind": "non-example",
+       "statement": "an element of W whose coordinates generate an infinite extension is periodic but does not return"
+      },
+      {
+       "name": "vi_needs_m_pos",
+       "kind": "non-example",
+       "statement": "p = 2, m = 0: 1 + p⁰ = 2 is not a unit of W while a_W(x) is a unit"
+      },
+      {
+       "name": "vi_small_n",
+       "kind": "degenerate",
+       "statement": "n ≤ m: 1 + p^m ≡ 1 in W_n and x = 1 works"
+      }
+     ]
+    },
+    {
+     "id": "1.1g",
+     "kind": "definition",
+     "name": "Lang",
+     "statement": "An endomorphism f of an abelian group has the Lang property if x ↦ x − f^d x is onto for all d ≥ 1; it is carried along surjective additive maps commuting with the endomorphisms, passes to inverses of automorphisms, lifts along a reduction r : A → B to a ring automorphism f of a p-adically complete A with r∘f = g∘r, and passes coefficientwise to Laurent polynomials and series. Periodic elements of a ring automorphism f (for every n some f^m, m ≥ 1, fixes x mod pⁿ) form a subring, carried along additive maps commuting with the automorphisms, saturated when p is regular, and p-adically complete when A is and p is regular.",
+     "hypotheses": [
+      "A p-adically complete for the lifting clause",
+      "p regular for saturation and completeness"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/Lang.lean (Lang, Lang.map, Lang.inv, complete_surj, lang_complete, lang_returns_lift, lang_Lequiv); LaurentSeries/Periodic.lean (periodic, periodic_map, periodic_saturated, periodic_complete, lang_Gequiv); route T2"
+     },
+     "prerequisites": [
+      "mathlib:surjective_of_mkQ_comp_surjective",
+      "mathlib:IsAdicComplete",
+      "tauceti:WittVector.surjective_map_sub_mul_map",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "saturation_needs_regular",
+       "kind": "non-example",
+       "statement": "A = k((T)), f = a, p = 0: px = 0 is periodic for every x, but a series with coefficients in no finite field is not periodic"
+      }
+     ]
+    },
+    {
+     "id": "1.1h",
+     "kind": "construction",
+     "name": "Gc_Lf",
+     "statement": "G_c and L_f are the p-adic completions of W[T,T⁻¹] and W((T)); reductions onto k[T,T⁻¹], k((T)) and W_n[T,T⁻¹], W_n((T)) mod pⁿ; a, φ coefficientwise with the Lang property; σ (T ↦ T^p, a_W on coefficients) a Frobenius lift; δ = T d/dT on G_c and δ_v(T^i) = ε_v i T^i on L_f (ε_0 = 1, ε_∞ = −1); δσ = pσδ; a, φ commute with σ, δ; p regular; every element of G_c periodic under a; GW → G_c and ι_v : G_c → L_f commute with the operators.",
+     "hypotheses": [
+      "p prime",
+      "k = 𝔽̄_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/Completion.lean (CP, Gc, Lf, σGc, δGc, δGc_σ, frob_σGc, lang_aGc, σLf, δLf, δLf_σ, frob_σLf, lang_aLf, periodic_Gc, cGW, ιf, ιf_δ); route T2"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "target:1.1f",
+      "target:1.1g",
+      "target:1.6",
+      "mathlib:AdicCompletion",
+      "mathlib:LaurentSeries"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sign_at_infinity",
+       "kind": "computation",
+       "statement": "ι_∞(δT) = T⁻¹ = δ_∞(ι_∞T) needs ε_∞ = −1; with ε_∞ = 1 the sides differ by a sign"
+      },
+      {
+       "name": "delta_sigma_coeff",
+       "kind": "computation",
+       "statement": "δ_v(σ(cT^i)) = a_W(c)ε_v p i T^(pi) = pσ(δ_v(cT^i))"
+      }
+     ]
+    },
+    {
+     "id": "1.1i",
+     "kind": "construction",
+     "name": "Lc",
+     "statement": "L_c ⊂ L_f is the subring of elements periodic under a: p-adically complete, reducing onto ℓ by a reduction, containing ι_v(G_c), stable under a, φ, σ (a Frobenius lift) and δ_v with the identities of 1.1(h), p regular; L_c/pⁿ ↪ W_n((T)) with image the series returning under a_W, and G_c/pⁿ ≅ W_n[T,T⁻¹].",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/Local.lean (Lc, full, full_mp_injective, regular_Lc, rLc, rLn, reduction_rLc, ιc, σLc, δLc, δLc_σ, frob_σLc, returns_mpLc, full_mp_exists); route T2"
+     },
+     "prerequisites": [
+      "target:1.1g",
+      "target:1.1h",
+      "target:1.1f"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Lc_proper",
+       "kind": "non-example",
+       "statement": "Σ [c_i]T^i with c_i generating 𝔽_(p^(2^i)) lies in L_f but not in L_c"
+      }
+     ]
+    },
+    {
+     "id": "1.1j",
+     "kind": "theorem",
+     "name": "order_bound",
+     "statement": "For rings A, R, a subring S ⊂ A, x in the weak completion of A relative to S at a natural number p and a ring map f : A → R((T)) with f(S) without negative coefficients, some c ∈ ℕ has: for every n some a ≡ x mod pⁿ with f(a) without coefficients below −cn. x ∈ GW has support c if the coefficients of its reduction in (ℤ/pⁿ)[T,T⁻¹] vanish for cn < |i|; then pⁿ | c_i(x) for cn < |i|; every element has a support, supports are monotone, finite families (matrices) have common supports.",
+     "hypotheses": [
+      "p a natural number for the order bound"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/Bound.lean (order_bound, GW.order, GW.Support, GW.Support.dvd, GW.Support.mono, GW.exists_support, GW.exists_support_uniform, GW.exists_support_matrix); route T2"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "target:1.1d",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)",
+      "mathlib:LaurentSeries"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "support_geometric",
+       "kind": "computation",
+       "statement": "1/(1 − pT) has support 1 and not support 0 (coefficient p of T at n = 2)"
+      },
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "at n = 0 the conditions are empty since (ℤ/p⁰)[T,T⁻¹] = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1k",
+     "kind": "theorem",
+     "name": "window_proj",
+     "statement": "Windows −j < i < j; proj_j : (L_c/pⁿ)² → W_n^window, (x_0, x_∞) ↦ (i ↦ x_0,i − x_∞,−i). (i) additive, onto, φ-equivariant; (ii) proj_j x = 0 iff x_v − ι_v(g) lies in the tail of order j for both v for some g ∈ G_c/pⁿ, and for j > 0 such g with ι_v(g) in both tails is 0; (iii) for b ∈ GW with support c and cn ≤ j, proj_j(ι_v(b)σ(x_v))_i = Σ_(k in window) c_(i−pk)(b)·a_W(proj_j(x)_k).",
+     "hypotheses": [
+      "p prime",
+      "j ∈ ℕ",
+      "for (iii): b has support c and c·n ≤ j",
+      "for the second clause of (ii): j > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/Window.lean (win, project, project_ι, project_tail, project_kernel, tail_global, project_mul_σ, ltail, proj, proj_surjective, proj_eq_zero, eq_zero_of_ltail, proj_φ, proj_mul_σ); route T2"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.1f",
+      "target:1.1i",
+      "target:1.1j"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "filed_check",
+       "kind": "characterisation",
+       "statement": "x = (ι_0 g, ι_∞ g) for a Laurent polynomial g has projection g_i − g_i = 0"
+      },
+      {
+       "name": "j_zero",
+       "kind": "non-example",
+       "statement": "j = 0: g = 1 has ι_v(1) in both tails of order 0 and is not 0"
+      },
+      {
+       "name": "rule_example",
+       "kind": "computation",
+       "statement": "p = 2, n = 1, b = T, j = 2, x = (1, 0): both sides are (0, 0, 1) on the window {−1, 0, 1}"
+      }
+     ]
+    },
+    {
+     "id": "1.1l",
+     "kind": "definition",
+     "name": "FrobLift_D_E",
+     "statement": "For a natural number p, σ is a Frobenius lift if p | σ(x) − x^p; for a reduction π : A → k, π(σx) = π(x)^p. On A^(I ⊔ I), D = diag(p, 1) and E = diag(1, p) blockwise; DE = ED = p, both preserved by ring maps, and x ↦ Dx is injective when p is regular.",
+     "hypotheses": [
+      "p a natural number",
+      "I a finite set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Scalar.lean (Reduction, FrobLift, FrobLift.π, D, E); route T1"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.DeltaRing.IsFrobeniusLift",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "D_not_injective",
+       "kind": "non-example",
+       "statement": "I = {1}, p = 3 over ℤ/9: D(3, 0) = (9, 0) = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2a",
+     "kind": "theorem",
+     "name": "finite_projective_algebras",
+     "statement": "For a natural number p: a projective algebra over a p-adically separated ring is p-adically separated; a finite projective algebra over a weakly complete ring (test ring) is weakly complete (a test ring); flatness keeps p regular; dual numbers of a weakly complete ring (test ring) are one.",
+     "hypotheses": [
+      "p a natural number"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Interpolation.lean (hausdorff_of_projective, WC.of_projective, regular_flat, WTest.of_projective, WC.dualNumber, WTest.dualNumber); route T2"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)",
+      "mathlib:Module.Projective",
+      "mathlib:Module.Flat",
+      "mathlib:DualNumber"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2b",
+     "kind": "theorem",
+     "name": "congruence_propagates",
+     "statement": "If B is weakly complete, π : B → C any ring map and f, g : A† → B ring maps with π∘f = π∘g on A, then π∘f = π∘g.",
+     "hypotheses": [
+      "B weakly complete at p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Interpolation.lean (WC.hom_congr); route T2"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2c",
+     "kind": "theorem",
+     "name": "interpolation",
+     "statement": "For every test ring A there are a test ring S, i : A → S, u ∈ S and δ : S → A[ε] with δ∘i the inclusion, δ(u) = ε, u² dividing every x with δ(x) = 0, and for every a ∈ A a ring map ψ : S → A with ψ∘i = id, ψ(u) = a.",
+     "hypotheses": [
+      "A a test ring at p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Interpolation.lean (WTest.interpolation); route T2"
+     },
+     "prerequisites": [
+      "target:1.2a",
+      "target:1.2b",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "char_p_case",
+       "kind": "degenerate",
+       "statement": "A = 𝔽_p: S = 𝔽_p[X], δ(X) = ε with kernel (X²), ψ evaluation at a"
+      }
+     ]
+    },
+    {
+     "id": "1.2d",
+     "kind": "construction",
+     "name": "Tester",
+     "statement": "For s : K → R and a : K → A, a tester is a pushout Alg = R ⊗_K A with test ring W = Alg†; testers exist, W is weakly complete, a test ring when a is flat and R is a test ring, and W has the universal property among weakly complete T: maps i′ : R → T, x′ : A → T with x′∘a = i′∘s factor uniquely through W, naturally in T.",
+     "hypotheses": [
+      "p a natural number"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Tester.lean (Tester, Tester.W, Tester.wc, Tester.test, Tester.ext, Tester.eval, Tester.eval_nat); route T2"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2e",
+     "kind": "theorem",
+     "name": "jet_projective",
+     "statement": "If A is a formally smooth R-algebra with an R-algebra section ε, A/(ker ε)^m is a projective R-module for every m, finite when A is of finite type over R.",
+     "hypotheses": [
+      "A formally smooth over R",
+      "ε : A → R an R-algebra section"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/JetProjective.lean (jet_projective, jet_finite); route T2"
+     },
+     "prerequisites": [
+      "mathlib:Algebra.FormallySmooth",
+      "mathlib:Module.Projective",
+      "mathlib:MvPolynomial"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "small_m",
+       "kind": "degenerate",
+       "statement": "m = 0 gives 0, m = 1 gives R"
+      },
+      {
+       "name": "needs_smooth",
+       "kind": "non-example",
+       "statement": "A = ℤ[x]/(2x), ε(x) = 0: A/(x)² = ℤ ⊕ (ℤ/2)x is not projective"
+      }
+     ]
+    },
+    {
+     "id": "1.2f",
+     "kind": "theorem",
+     "name": "fibrewise_injective",
+     "statement": "Over a Noetherian ring R, an R-linear map f : M → N of flat modules with K ⊗ f injective for every field K over R has L ⊗ f injective for every R-module L; in particular f is injective.",
+     "hypotheses": [
+      "R Noetherian",
+      "M and N flat over R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Fiberwise.lean (injective_lTensor, injective); route T1"
+     },
+     "prerequisites": [
+      "mathlib:IsNoetherianRing",
+      "mathlib:Module.Flat"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mult_by_two",
+       "kind": "non-example",
+       "statement": "f = 2 on ℤ is injective but not on 𝔽_2 or ℤ/2 after tensoring"
+      },
+      {
+       "name": "zero_ring",
+       "kind": "degenerate",
+       "statement": "over the zero ring no field is over R and M = N = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2g",
+     "kind": "theorem",
+     "name": "taylor_coefficients",
+     "statement": "Let R be Noetherian and A smooth over R with an R-algebra section ε and k ⊗_R A a domain for every field k over R. (i) An element of A† vanishing in every (A/(ker ε)^m)† is 0. (ii) For an injective map R → S of weakly complete rings, A† → (S ⊗_R A)† is injective.",
+     "hypotheses": [
+      "R Noetherian",
+      "A smooth over R with section ε",
+      "geometric fibres k ⊗_R A domains",
+      "for (ii): R, S weakly complete, R → S injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Taylor.lean (jet_ext, injective_map_includeRight); route T2"
+     },
+     "prerequisites": [
+      "target:1.2a",
+      "target:1.2e",
+      "target:1.2f",
+      "mathlib:Ideal.mem_iInf_smul_pow_eq_bot_iff",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_domain",
+       "kind": "non-example",
+       "statement": "A = ℤ_p × ℤ_p, ε(x) = 0 for the idempotent x: x ≠ 0 vanishes in every A/(ker ε)^m"
+      }
+     ]
+    },
+    {
+     "id": "1.2h",
+     "kind": "theorem",
+     "name": "descent",
+     "statement": "With a : K → A Taylor-good (smooth, with a retraction, domain fibres): (i) a tester of (s, a) with R dagger-finite, S a test ring and ρ : R → S injective maps injectively into a test ring T receiving S compatibly; (ii) for K dagger-finite, R weakly complete and w ∈ W there are a dagger-finite B ↪ R through which s factors, a tester for (s′, a) and w′ mapping to w.",
+     "hypotheses": [
+      "p a natural number",
+      "a Taylor-good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Descend.lean (TaylorGood, extend_test, descend); route T2"
+     },
+     "prerequisites": [
+      "target:1.2d",
+      "target:1.2g",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2i",
+     "kind": "theorem",
+     "name": "lift_points_weakly_complete",
+     "statement": "For R weakly complete at p, φ : R → S onto with kernel in the radical of pR, X smooth quasi-projective over Spec k and s : k → R, every S-point of X over φ∘s lifts to an R-point over s; so A(s) → A(φ∘s) and E(s) → E(φ∘s) are onto for smooth quasi-projective commutative groups (abelian schemes) and total spaces of universal vector extensions.",
+     "hypotheses": [
+      "R weakly complete at a natural number p",
+      "φ onto with ker φ in the radical of pR",
+      "X smooth and quasi-projective over Spec k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/LiftPoint.lean (WC.smooth_lift_point, WC.smooth_lift_agp, WC.smooth_lift_av, WC.smooth_lift_uve); route T2"
+     },
+     "prerequisites": [
+      "roadmap:TransferToTheTorus Addition (4)(ii) (its addition to SchemeAndStackFoundations §4.1, Jouanolou's device)",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5(d)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(c)",
+      "target:1.2j"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2j",
+     "kind": "theorem",
+     "name": "lift_points_henselian",
+     "statement": "For a henselian pair (R, I), s : k → R and X smooth quasi-projective over Spec k, every point of X over k → R → R/I lifts to a point over s; the same for the groups and universal vector extensions of 1.2(i).",
+     "hypotheses": [
+      "(R, I) henselian",
+      "X smooth and quasi-projective over Spec k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "route written here (Jouanolou's device and henselian smooth lifting); general form of WeakCompletion/LiftPoint.lean"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §0.14",
+      "roadmap:TransferToTheTorus Addition (4)(ii) (its addition to SchemeAndStackFoundations §4.1, Jouanolou's device)",
+      "mathlib:HenselianRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "non_henselian",
+       "kind": "non-example",
+       "statement": "along (ℤ, (5)) the point 2 of 𝔾_m(𝔽_5) has no lift; along (ℤ_5, (5)) every unit lifts"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "box_basis",
+     "statement": "For a ring R, finite I, integer p > 1 and a : I × I → R, K(a) = R[x_i]/(x_i^p − Σ_j a_ij x_j) is free with basis the p^|I| box monomials (exponents < p); the x_i are independent; R-algebra maps K(a) → S are the solutions y ∈ S^I of y_i^p = Σ_j a_ij y_j.",
+     "hypotheses": [
+      "p > 1 an integer",
+      "I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Box.lean (Box, card_box, ideal, AlgebraK, mon, independent, span, basis, independent_x, Solves, exists_map, ext); filed §4(c), route T2"
+     },
+     "prerequisites": [
+      "mathlib:MvPolynomial",
+      "mathlib:Module.Basis",
+      "mathlib:Ideal.Quotient"
+     ],
+     "api": [
+      {
+       "name": "box_basis",
+       "role": "basis",
+       "statement": "the box monomials form an R-basis of K(a)"
+      },
+      {
+       "name": "box_hom_equiv",
+       "role": "universal property",
+       "statement": "R-algebra maps K(a) → S correspond to solutions of y^(p) = a y"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank_one",
+       "kind": "computation",
+       "statement": "R[x]/(x² − ax) is free on 1, x; its maps to R are y = 0, a"
+      },
+      {
+       "name": "p_one_fails",
+       "kind": "non-example",
+       "statement": "p = 1, a = 1: K(a) = R[x] is not free of rank 1"
+      },
+      {
+       "name": "artin_schreier_Fp",
+       "kind": "computation",
+       "statement": "𝔽_p[x]/(x^p − x) ≅ 𝔽_p^p with p maps to 𝔽_p"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "derivation_weakCompletion",
+     "statement": "For a ring A, a subring C, a natural number p and the weak completion W of A relative to C at p, every derivation d of A with d(C) ⊂ C extends to exactly one derivation of W compatible with A → W; for C = A this is the p-adic completion.",
+     "hypotheses": [
+      "p a natural number",
+      "d(C) ⊂ C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/Weak.lean (growth_derivation, weakDAdd, weakD, weakD_in); LaurentSeries/Completion.lean (deriv); route written here"
+     },
+     "prerequisites": [
+      "gap:weak-completion-derivations",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)",
+      "mathlib:Derivation"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "delta_geometric",
+       "kind": "computation",
+       "statement": "δ(Σ p^m T^m) = Σ m p^m T^m = pT/(1 − pT)²"
+      },
+      {
+       "name": "d_dT_completion",
+       "kind": "computation",
+       "statement": "d/dT on the p-adic completion of ℤ[T] sends Σ p^m T^m to Σ m p^m T^(m−1) = p/(1 − pT)²"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Maps on universal vector extensions",
+   "targets": [
+    {
+     "id": "2.3a",
+     "kind": "theorem",
+     "name": "HomOver.tan",
+     "statement": "A homomorphism of fibres f : (A, s) → (B, t) induces an R-linear map Tan_s A → Tan_t B (its component at R → R[ε] on points reducing to 0), additive in f, respecting identities, composition and base change, and commuting with the logarithm.",
+     "hypotheses": [
+      "A, B commutative groups over Spec k, Spec l"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/HomTan.lean (thickOver, thickEquiv, TanAt, ofOver); route T2"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §1.1(g)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(c)",
+      "target:1.2a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3b",
+     "kind": "theorem",
+     "name": "fr_versch",
+     "statement": "With p = 0 in R and t = Frob∘s: Fr : (A, s) → (A, t) with components A(Frob_T); Fr_B∘f = f^(p)∘Fr_A; Fr commutes with base change and has tangent map 0; for A smooth, V : (A, t) → (A, s) with V∘Fr = p, Fr∘V = p, V natural and commuting with base change, V_B∘f^(p) = f∘V_A.",
+     "hypotheses": [
+      "p prime with p = 0 in R",
+      "A smooth over k for V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Fro.lean; WeakCompletion/HomFrob.lean (fr, fr_bc, fr_natural, fr_tan, versch); WeakCompletion/HomVersch.lean (versch_fr, cancel_fr, fr_versch, versch_natural); route T2"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §3.5(a)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(c)",
+      "mathlib:Module.FaithfullyFlat"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Ga_Gm",
+       "kind": "computation",
+       "statement": "on 𝔾_a over 𝔽_p, V = 0; on 𝔾_m, V is the identity of points and V∘Fr is the p-th power"
+      }
+     ]
+    },
+    {
+     "id": "2.3c",
+     "kind": "theorem",
+     "name": "fr_versch_cartesian",
+     "statement": "Under the identification of homomorphisms of fibres with homomorphisms over Spec R, Fr is the relative Frobenius of the base change B of A along s and, for A smooth, V is the Verschiebung C → B.",
+     "hypotheses": [
+      "p = 0 in R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/VerschCart.lean (spFro, frTargetCart, fr_toHom, versch_toHom); route T2"
+     },
+     "prerequisites": [
+      "target:2.3b",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(c)",
+      "roadmap:AbelianDualityAndLifting §3.5(a)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3d",
+     "kind": "theorem",
+     "name": "universal_lift",
+     "statement": "For a vector extension U of A of rank n universal for a class of test rings and s, every universal lifting problem (Y, Γ, vec, transition maps) has exactly one solution F : E(j∘s) → Y(T, j), natural, with (qz, Fz) ∈ Γ and F(i(v)) = vec(Lv) for a T-linear L.",
+     "hypotheses": [
+      "U universal over s for the class of test rings"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "InfinitesimalLifting/UniversalLift.lean (Problem, Solution, Solution.ext, IsUniversal.zero, IsUniversal.zero₂); route T2"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(b)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(c)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3e",
+     "kind": "theorem",
+     "name": "mapOver",
+     "statement": "Every homomorphism of fibres f : (A, s) → (B, t) between abelian schemes with universal vector extensions U, U′ lifts uniquely to f̃ : (E, s) → (E′, t) with q′∘f̃ = f∘q and f̃(i v) = i′(L_f v), L_f T-linear; f ↦ f̃ is additive and functorial, compatible with base change.",
+     "hypotheses": [
+      "U, U′ universal for all rings"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "InfinitesimalLifting/MapOver.lean (Lifts, exists_lifts, Lifts.unique, mapOver, mapOver_i, mapOver_comp, mapOver_bc); CrystallineCohomology/Here.lean; route T2"
+     },
+     "prerequisites": [
+      "target:2.3d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3f",
+     "kind": "theorem",
+     "name": "uve_dimensions",
+     "statement": "For a universal vector extension of rank n of A and every k → K a field, dim Lie(A_K) = n and dim Lie(E_K) = 2n; groups over a field that are base changes of A have dimension n.",
+     "hypotheses": [
+      "U a universal vector extension of rank n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/UVDim.lean (lie_finrank_eq_rdim, lie_finrank_E, lie_finrank, dim_cart); route T2"
+     },
+     "prerequisites": [
+      "target:2.3g",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(c)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3g",
+     "kind": "theorem",
+     "name": "coordinates",
+     "statement": "Tangent bases (natural R-linear isomorphisms Tan_s G ≅ R^I); the tangent sequence 0 → Rⁿ → Tan_s E → Tan_s A → 0 is exact with v ↦ i(εv); coordinates for U (bases of A and E with block conventions); for G smooth every finite basis of Tan at id_k extends to a tangent basis, and for k nonzero with free Tan a basis exists, indexed by the rank.",
+     "hypotheses": [
+      "G smooth over k for the existence clauses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/TanI.lean (tanI, tanI_injective, tan_exact, tan_surjective); Coord.lean (Coord); TanBasis.lean (TanBasis); TanBasisLift.lean (exists_from_global, exists_tanBasis); LieAlgebras/BC.lean; route T2"
+     },
+     "prerequisites": [
+      "target:2.3a",
+      "target:1.1l",
+      "roadmap:AbelianDualityAndLifting §1.1(g)",
+      "roadmap:NeronModelsAndHeights (A3), its addition on Lie algebras of smooth group schemes"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "elliptic_blocks",
+       "kind": "computation",
+       "statement": "for an elliptic curve Tan_s E is free of rank 2 and i(εv) has coordinates (0, v)"
+      }
+     ]
+    },
+    {
+     "id": "2.3h",
+     "kind": "definition",
+     "name": "pc",
+     "statement": "pc : E(s) → Rⁿ with i(pc x) = E(Frob)(x) − F̃r(R)(x); additive, natural; pc(i v) = v^(p) − Mv with M the matrix of L_Fr; totality: v ∈ Rⁿ with w·φ(v) = 0 for all local φ : R → S and all w with pc(iw) = 0 is 0.",
+     "hypotheses": [
+      "p = 0 in R",
+      "U a universal vector extension of an abelian scheme"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/PC.lean (exists_pc, pc, i_pc, pc_i, pc_natural); VectorPC.lean (vecFr, pc_i_bc, pc_i_eq_zero_iff, totality); definition and vector formula T1, rest T2"
+     },
+     "prerequisites": [
+      "target:2.3e",
+      "target:1.5",
+      "mathlib:IsLocalRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "totality_local_not_field",
+       "kind": "non-example",
+       "statement": "n = 1, M = 0: over fields only w = 0 solves, over 𝔽̄_p[w]/(w^p) the point w forces v = 0"
+      },
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "n = 0 or R = 0: totality is empty or trivially true"
+      }
+     ]
+    },
+    {
+     "id": "2.3i",
+     "kind": "definition",
+     "name": "vtil",
+     "statement": "ṽ : A(t) → E(s) is the unique additive map with ṽ(qx) = Ṽ(R)(x); Ṽ is the Verschiebung of E, which kills vector points; q∘ṽ = V(R); ṽ(A(Frob)(qx)) = p·x; ṽ natural; pc∘ṽ = 0.",
+     "hypotheses": [
+      "U a universal vector extension of an abelian scheme over k",
+      "p = 0 in R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/PC.lean (vtil); Vtil.lean (versch_i, mapOver_versch, vtil_p, p_vtil, vtil_fr, vtil_natural, pc_vtil); characterisation and pc∘ṽ = 0 T1, rest T2"
+     },
+     "prerequisites": [
+      "target:2.3b",
+      "target:2.3e",
+      "target:2.3h",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(c)"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The Artin–Schreier sequence",
+   "targets": [
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "artinSchreier",
+     "statement": "For rings k, R, an abelian scheme A over Spec k with a universal vector extension of rank n, a prime p with p = 0 in R, s : k → R and t = Frob∘s: (1) ṽ is injective; (2) im ṽ = ker pc; (3) pc is onto if R is strictly henselian local; (4) totality of pc.",
+     "hypotheses": [
+      "p prime, p = 0 in R",
+      "A an abelian scheme with a universal vector extension (AbelianDualityAndLiftingPartII §1.2(c))",
+      "route uses the degree of Verschiebung (AbelianDualityAndLifting §3.5(c))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/ASSpec.lean (class AS: vtil_injective, exact_pc, pc_surjective, totality); ASProof.lean (instance under VerschDegree); Assembly/BirchSwinnertonDyer.lean (Crystal.AS.functionBSD); headline T2 given the class of AbelianDualityAndLifting §3.5(c)"
+     },
+     "prerequisites": [
+      "target:3.4a",
+      "target:3.4b",
+      "target:3.4g",
+      "target:3.4h",
+      "target:2.3h",
+      "target:2.3i",
+      "roadmap:AbelianDualityAndLifting §3.5(c)",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onto_over_Fp",
+       "kind": "computation",
+       "statement": "over 𝔽_p, t = s and |E(s)| = pⁿ|A(s)|, so pc has pⁿ values: onto"
+      },
+      {
+       "name": "dimension_count",
+       "kind": "computation",
+       "statement": "n + n = 2n; for an elliptic curve 1 + 1 = 2"
+      }
+     ]
+    },
+    {
+     "id": "3.4a",
+     "kind": "theorem",
+     "name": "smooth_isKernel_of_fibre",
+     "statement": "For smooth commutative groups A, B, C over S and f : A → B, g : B → C with g∘f = 0, injective-and-exact on points over every K-algebra at every field point and dim Lie C + dim Lie A = dim Lie B at field points: g is smooth and f is a kernel of g.",
+     "hypotheses": [
+      "A, B, C smooth over S",
+      "g∘f = 0",
+      "fibre conditions at all field points",
+      "dimension equality at field points"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/ExactCriterion.lean (isIso_of_etale_of_bijective_field, Hom.smooth_of_d, Hom.etale_of_d, Hom.isIso_of_fibre_pt, isKernel_of_fibre, smooth_isKernel_of_fibre); route T2"
+     },
+     "prerequisites": [
+      "tauceti:AlgebraicGeometry.isIso_of_etale_of_universallyInjective_of_surjective",
+      "mathlib:AlgebraicGeometry.Smooth",
+      "mathlib:AlgebraicGeometry.Etale",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1",
+      "roadmap:AbelianDualityAndLifting §1.1(a)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_dimension",
+       "kind": "non-example",
+       "statement": "A = 0, B = 𝔾_a, C = 𝔾_a², g = (id, 0): point conditions hold, 2 + 0 ≠ 1, g not smooth"
+      },
+      {
+       "name": "identity_case",
+       "kind": "degenerate",
+       "statement": "A = 0, B = C = 𝔾_a, g = id: hypotheses hold and g is smooth with kernel 0"
+      }
+     ]
+    },
+    {
+     "id": "3.4b",
+     "kind": "theorem",
+     "name": "kernel_algebra",
+     "statement": "An isogeny f of groups over a field k has a finite k-algebra R of dimension deg f with a universal kernel point; homomorphisms of fibres that are isogenies have kernel of that order and are fpqc-locally surjective; points descend along faithfully flat extensions into the image of a pointwise injective homomorphism.",
+     "hypotheses": [
+      "f an isogeny over a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/KernelAlgebra.lean (IsKernel.degree_eq_finrank, exists_point_iso, Isogeny.exists_kernel_algebra); KernelRank.lean (HomOver.fpSurj_of_isogeny, KernelRank, kernelRank_of_isogeny, HomOver.range_of_ff); route T2"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §2.3",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(c)",
+      "mathlib:Module.FaithfullyFlat"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4d",
+     "kind": "theorem",
+     "name": "primitive_independent",
+     "statement": "For a field K of characteristic p, a K-algebra R with maps Δ, e and K-independent primitive w_i with e(w_i) = 0: the box monomials in the w_i are independent; if dim_K R = p^|I| and w_i^p = Σ a_ij w_j, x_i ↦ w_i is an isomorphism K(a) ≅ R.",
+     "hypotheses": [
+      "K a field of characteristic p",
+      "w_i linearly independent, primitive, e(w_i) = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Primitive.lean (primitive_independent, primitive_equiv); route T2"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "mathlib:Bialgebra.IsPrimitiveElem"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "alpha_p",
+       "kind": "computation",
+       "statement": "R = K[w]/(w^p), w primitive: box monomials 1, …, w^(p−1) independent and K(0) ≅ R"
+      }
+     ]
+    },
+    {
+     "id": "3.4e",
+     "kind": "theorem",
+     "name": "independence_by_descent",
+     "statement": "For a universal vector extension U and g : (B, t) → (E, s) with q∘g fpqc-locally surjective: if j(v)·w = 0 whenever g(y) = i(w) over any j : R → D, then v = 0.",
+     "hypotheses": [
+      "q∘g locally surjective for the fpqc topology"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/LinearInd.lean (HomOver.FPSurj, exists_ff_split, restriction_faithful); route T2"
+     },
+     "prerequisites": [
+      "target:2.3d",
+      "target:3.4b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4f",
+     "kind": "theorem",
+     "name": "kernel_solution_scheme",
+     "statement": "Over a field K of characteristic p, for g : (B, t) → (E, s) with q∘g of kernel order pⁿ, fpqc-locally surjective and g(y) = i(v) ⇒ v^(p) = av: every solution v ∈ Tⁿ of v^(p) = av over a K-algebra T is i⁻¹g(y) for exactly one y.",
+     "hypotheses": [
+      "K a field of characteristic p",
+      "q∘g of kernel order pⁿ and fpqc-locally surjective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/FullSolution.lean; route T2"
+     },
+     "prerequisites": [
+      "target:3.4b",
+      "target:3.4d",
+      "target:3.4e",
+      "target:1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4g",
+     "kind": "theorem",
+     "name": "field_fibres",
+     "statement": "Over a field K with p = 0, q∘ṽ• = V has kernel of order pⁿ and is fpqc-locally surjective (degree of Verschiebung); hence ṽ is injective on points over every K-algebra with image ker pc.",
+     "hypotheses": [
+      "K a field with p = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/ASField.lean (vtilOver, vtilOver_injective, exact_vtilOver); route T2"
+     },
+     "prerequisites": [
+      "target:3.4f",
+      "target:2.3i",
+      "target:2.3f",
+      "roadmap:AbelianDualityAndLifting §3.5(c)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4h",
+     "kind": "theorem",
+     "name": "artinSchreier_assembly",
+     "statement": "Base change A over t and E over s to smooth groups X, Y over Spec R and Rⁿ to the vector group Z; (a) with (g) and n + n = 2n gives pc smooth with kernel ṽ, hence (1), (2), pc onto as schemes; (3) by henselian lifting of rational points of the smooth fibres; (4) is 2.3(h).",
+     "hypotheses": [
+      "as in 3.4"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/ASProof.lean (vtilHom, pcHom, vtilHom_pcHom, smooth_surjective_isKernel); route T2"
+     },
+     "prerequisites": [
+      "target:3.4a",
+      "target:3.4g",
+      "target:2.3h",
+      "roadmap:SchemeAndStackFoundations §2.9",
+      "mathlib:HenselianLocalRing",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "artinSchreier_universalExtension",
+     "statement": "For a scheme S with p = 0 and an abelian scheme A → S of relative dimension g with universal vector extension E(A) (AbelianSchemesAndArithmeticModuli §A4.2): pc = F_{E(A)/S} − E(F_{A/S}) : E(A) → V(F_S^*ω_{A^∨}); the Verschiebung of E(A) equals E(V_{A/S}), kills the vector kernel and factors through ṽ : A^(p) → E(A) with q∘ṽ = V; 0 → A^(p) → E(A) → V(F_S^*ω_{A^∨}) → 0 is exact, pc smooth surjective, ṽ a closed immersion onto ker pc, exact on points over every S-scheme at the first two places and onto over strictly henselian local S-schemes.",
+     "hypotheses": [
+      "S a scheme on which the prime p vanishes",
+      "A → S an abelian scheme of relative dimension g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "general form beside 3.4; route written here (steps of 3.4 with the universal property of AbelianSchemesAndArithmeticModuli §A4.2); MilneADT III Theorem 5.1 is the vector part over a field"
+     },
+     "prerequisites": [
+      "target:3.4a",
+      "target:3.4b",
+      "target:3.4d",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.3",
+      "roadmap:AbelianDualityAndLifting §3.5(a)",
+      "roadmap:AbelianDualityAndLifting §3.5(c)",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianScheme",
+      "tauceti:AlgebraicGeometry.Scheme.relativeFrobeniusCommGrpHom"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "elliptic_curve",
+       "kind": "computation",
+       "statement": "g = 1: pc on the kernel is t ↦ t^p − mt with m the Hasse invariant; ordinary: ker V étale of order p = solutions of t^p = mt; supersingular: ker V = α_p = {t^p = 0}"
+      },
+      {
+       "name": "g_zero",
+       "kind": "degenerate",
+       "statement": "g = 0: A = E(A) = V(0) = S"
+      },
+      {
+       "name": "milne",
+       "kind": "compatibility",
+       "statement": "over a field the vector part is MilneADT III Theorem 5.1 for N = ker V"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(g)",
+    "§2.3",
+    "§3.5(a)",
+    "§3.5(c)"
+   ],
+   "what": "groups over a base given by their points, abelian schemes, tangent modules (with Addition 8), isogenies and degrees, Frobenius and Verschiebung, the degree of Verschiebung"
+  },
+  {
+   "roadmap": "AbelianDualityAndLiftingPartII",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(b)",
+    "§1.1(c)",
+    "§1.2(a)",
+    "§1.2(b)",
+    "§1.2(c)",
+    "§3.5(d)"
+   ],
+   "what": "weak completions relative to a subring with the extension property (Addition 5), test and dagger-finite rings, reductions, homomorphisms over two bases, cocycles, vector extensions, universality, lifting along henselian surjections (Addition 6)"
+  },
+  {
+   "roadmap": "NeronModelsAndHeights",
+   "sections": [
+    "§1.1(a)",
+    "(A3)"
+   ],
+   "what": "Laurent rings over 𝔽_p and the end maps; Lie algebras of smooth group schemes locally free and compatible with base change"
+  },
+  {
+   "roadmap": "TransferToTheTorus",
+   "sections": [
+    "Addition (4)(ii)"
+   ],
+   "what": "Jouanolou's device, planned as an addition to SchemeAndStackFoundations §4.1"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "commutative group schemes over a field, points and Lie algebras"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.14",
+    "§2.9",
+    "Layer 4"
+   ],
+   "what": "henselian smooth lifting, vector groups, home of Jouanolou's device"
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A0.3",
+    "§A4.2"
+   ],
+   "what": "functions on abelian schemes, the universal vector extension E(A)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "what": "1.1(a), (c), (h), 2.3(a), (b), (d)–(i), 3.4"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIII",
+   "what": "1.1, 1.1(e), 1.1(f)(i), 1.2(a), (d), (h), (i), 2.3(a), (e)–(g), 3.4"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIV",
+   "what": "1.1(l), 1.2(a), (i), 2.3(a), (b), (d), (e), (g)–(i), 3.4"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartV",
+   "what": "1.1(c), (e), (f), 2.3(b), (e)–(i), 3.4(a), (b), 3.4"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "what": "1.1, 1.1(a), (c), (f), (h)–(k), 2.3(h), (i), 3.4"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVII",
+   "what": "1.1, 1.1(a), (c), (f), (g), (h), (j), (l), 2.3(g), 3.4"
+  },
+  {
+   "roadmap": "AbelianDualityOnTori",
+   "what": "1.1(a), (b)"
+  },
+  {
+   "roadmap": "AbelianDualityOnToriPartII",
+   "what": "1.1(f)(ii), 2.3(h), (i), 3.4"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTerms",
+   "what": "1.1, 1.1(a)"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIII",
+   "what": "names the roadmap"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "names the roadmap"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "weak-completion-derivations",
+   "title": "Derivations extend to weak completions",
+   "neededBy": [
+    "1.1c",
+    "1.1h",
+    "1.6"
+   ],
+   "detail": "For a ring A, a subring C, a natural number p and the weak completion W of A relative to C at p, every derivation d of A with d(C) ⊂ C extends uniquely to a derivation of W compatible with A → W (for C = A, to the p-adic completion). It belongs with the weak completions of AbelianDualityAndLiftingPartII §1.1(a), which is not on main and does not contain it; stated here as section 1.6.",
+   "needs": "No roadmap on main states that derivations preserving the subring extend to weak completions relative to that subring.",
+   "supplier": "CrystalsAndSyntomicWindows",
+   "section": "Layer 1: Rings of the punctured line, weakly complete test rings and the box algebra (section 1.6)"
+  }
+ ]
+}

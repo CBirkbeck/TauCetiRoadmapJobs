@@ -17,7 +17,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "second edition as posted by the author; page numbers are the printed ones of that edition (the PDF has eight front pages, so PDF page = printed page + 8); same key as the family's other manifests"
-cited_for = ["3.4"]
+cited_for = ["3.4", "3.7"]
 
 [[source]]
 id = "OAI26lib"
@@ -25,7 +25,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: LaurentSeries, CrystallineCohomology/Scalar (filed section 1), WeakCompletion (filed sections 2, 3), InfinitesimalLifting (filed section 3), CrystallineCohomology (filed sections 3, 4: ASSpec with class AS, ASProof with its instance, and the files named in the filed Source lines), AbelianVarieties/VerschSpec.lean (class VerschDegree), Assembly/BirchSwinnertonDyer.lean (closed term Crystal.AS.functionBSD taking VerschDegree.functionBSD); folder lean/OAI/NumberTheory/Transcendence (support modules named in the filed Source lines)"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD (LaurentSeries, WeakCompletion, InfinitesimalLifting, CrystallineCohomology, AbelianVarieties/VerschSpec.lean, Assembly/BirchSwinnertonDyer.lean, EtaleCohomology, LieAlgebras/BC.lean) and support modules under lean/OAI/NumberTheory/Transcendence; cited by file and declaration name in each section"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CrystallineCohomology/ASSpec.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CrystallineCohomology/ASSpec.lean"
 fetched_at = "2026-12-25T17:42:37Z"
@@ -33,8 +33,8 @@ sha256 = "0fed6ae422906bb928c5ffe97b712cdb83943ce0ccff79767f6d66fbf041d6df"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
-version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by CrystallineCohomology/ASSpec.lean; ASProof.lean, Assembly/BirchSwinnertonDyer.lean, LaurentSeries/GWDefs.lean, LaurentSeries/Window.lean and AbelianVarieties/VerschSpec.lean read at the same commit. Same key as the family's other manifests."
-cited_for = ["1.1", "1.2", "2.3", "3.4"]
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built; keyed by CrystallineCohomology/ASSpec.lean, other files at the same commit; same key as the family's other manifests"
+cited_for = ["1.1", "1.2", "1.5", "1.6", "2.3", "3.4"]
 
 [[source]]
 id = "OAI26TCD"
@@ -52,4 +52,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers, read from the running heads; same key as the family's other manifests"
-cited_for = ["Provenance"]
+cited_for = ["3.4"]
