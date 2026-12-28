@@ -65,10 +65,13 @@ really use (4.7). Layers 1, 2 and 3 are independent of each other; Layer 4 uses 
   from `A` to a ring weakly complete at `p` extends in exactly one way to `A†`. A *good test ring at
   `p`* is a ring weakly complete at `p` in which `p` is a nonzerodivisor.
 - **Groups given by their points.** `K` is a base ring. A commutative group `G` over `Spec K` is the
-  notion of AbelianDualityAndLifting §1.1(a): a scheme separated and of finite type over `Spec K` with a
+  notion of the Conventions of AbelianDualityAndLifting, whose §1.1(a) treats these groups: a commutative
+  group object over `Spec K` that is separated and of finite type over `Spec K`, so a scheme with a
   commutative group law on its set `G(s)` of points over every ring map `s : K → R`, natural in ring
   maps; a ring map `φ : R → T` induces the homomorphism `G(φ) : G(s) → G(φ∘s)`. An abelian scheme is
-  such a group that is smooth and projective over `K` with geometrically connected fibres. The tangent
+  such a group that is smooth and projective over `K` with geometrically connected fibres, as in the
+  Conventions of AbelianDualityAndLiftingPartII: the good projective commutative groups of
+  AbelianDualityAndLifting, which its §1.1(a) identifies with the projective abelian schemes. The tangent
   module `Tan_s G` is the group of points over `R[ε]` (base map `K → R → R[ε]`) that reduce to `0`
   under `ε ↦ 0`, an `R`-module through `ε ↦ rε` (AbelianDualityAndLifting §1.1(g)). A *tangent basis*
   of `G` indexed by a set `I` is a family of `R`-linear isomorphisms `Tan_s G ≅ R^I`, natural in `R`
@@ -283,13 +286,14 @@ gives (2) and (3). (OAI26lib, WeakCompletion/Unique.lean: universal.)
   scheme of positive relative dimension is not a probe of itself: it is proper of positive dimension over
   `K`, not affine.
 
-*Needs:* AbelianDualityAndLifting §1.1 (groups over a base and abelian schemes);
-AbelianDualityAndLiftingPartII §§1.1 and 1.2 (dagger-finite rings and their dagger rings, universal
-vector extensions); CrystalsAndSyntomicWindows §1.2 (testers, descent to dagger-finite rings, lifting of
-points); SchemeAndStackFoundations §0.8; SchemeAndStackFoundations Layer 4 (its section on Jouanolou's
-device, which TransferToTheTorus adds); AdicSpacesPartIV Layer F1 (its section on algebraic and weakly
-complete Čech cochains of quasi-coherent modules on projective schemes over dagger-finite rings, which
-this roadmap adds); Tau Ceti `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`,
+*Needs:* AbelianDualityAndLifting 1.1 (groups over a base and abelian schemes);
+AbelianDualityAndLiftingPartII 1.1 (dagger-finite rings and their dagger rings);
+AbelianDualityAndLiftingPartII 1.2 (universal vector extensions); CrystalsAndSyntomicWindows 1.2 (testers,
+descent to dagger-finite rings, lifting of points); SchemeAndStackFoundations §0.8; SchemeAndStackFoundations
+Layer 4 (its section on Jouanolou's device, which TransferToTheTorus adds); AdicSpacesPartIV Layer F1 (its
+section on algebraic and weakly complete Čech cochains of quasi-coherent modules on projective schemes over
+dagger-finite rings, which this roadmap adds); Tau Ceti
+`AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`,
 `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyOn_succ_of_isAffineOpen`.
 
 ### 1.5 Weak universality over every base ring
@@ -337,8 +341,8 @@ universality of `U` over `K` for all rings, and nothing about `K`.
 - For `K = ℚ` and `p` prime, a test ring `R` at `p` receiving a map from `ℚ` has `p` a unit, so
   `⋂ pⁿR = R` and `R = 0`; over the zero ring every statement is empty, and 1.5 says nothing more there.
 
-*Needs:* §1.1; AbelianDualityAndLifting §1.1; AbelianDualityAndLiftingPartII §1.1;
-CrystalsAndSyntomicWindows §1.2 (testers); SchemeAndStackFoundations §§0.8 and 0.9.
+*Needs:* §1.1; AbelianDualityAndLifting 1.1; AbelianDualityAndLiftingPartII 1.1;
+CrystalsAndSyntomicWindows 1.2 (testers); SchemeAndStackFoundations §§0.8 and 0.9.
 
 ### Examples
 
@@ -348,12 +352,14 @@ CrystalsAndSyntomicWindows §1.2 (testers); SchemeAndStackFoundations §§0.8 an
 
 ### Dependencies
 
-1.1 uses AbelianDualityAndLifting §1.1(a), AbelianDualityAndLiftingPartII §§1.1(a), 1.2(b) and 1.2(c),
-CrystalsAndSyntomicWindows §§1.2(d), 1.2(h) and 1.2(i), SchemeAndStackFoundations §0.8,
-SchemeAndStackFoundations Layer 4 (the section on Jouanolou's device that TransferToTheTorus adds), the
-section this roadmap adds at the end of AdicSpacesPartIV Layer F1, and Tau Ceti's Čech comparison and
-affine vanishing. 1.5 uses 1.1, AbelianDualityAndLifting §1.1(a), AbelianDualityAndLiftingPartII
-§1.1(a), CrystalsAndSyntomicWindows §1.2(d) and SchemeAndStackFoundations §§0.8 and 0.9.
+1.1 uses AbelianDualityAndLifting 1.1(a), AbelianDualityAndLiftingPartII 1.1(a),
+AbelianDualityAndLiftingPartII 1.2(b), AbelianDualityAndLiftingPartII 1.2(c),
+CrystalsAndSyntomicWindows 1.2(d), CrystalsAndSyntomicWindows 1.2(h), CrystalsAndSyntomicWindows 1.2(i),
+SchemeAndStackFoundations §0.8, SchemeAndStackFoundations Layer 4 (the section on Jouanolou's device that
+TransferToTheTorus adds), the section this roadmap adds at the end of AdicSpacesPartIV Layer F1, and Tau
+Ceti's Čech comparison and affine vanishing. 1.5 uses 1.1, AbelianDualityAndLifting 1.1(a),
+AbelianDualityAndLiftingPartII 1.1(a), CrystalsAndSyntomicWindows 1.2(d) and SchemeAndStackFoundations §§0.8
+and 0.9.
 
 ## Layer 2: Gluing of points and points near zero
 
@@ -502,10 +508,10 @@ laws of `tiny` from those of `jet` T1; (c)–(f) T1.
   `v = t` at `d` (`G(φ)(x) = 1 + d·φ(t) = tiny_d(φ(t))` exactly); and
   `cLog_δ(x) − d·δ(v) = d/(1 + dt) − d = −d²t/(1 + dt)`, divisible by `d²`.
 
-*Needs:* AbelianDualityAndLifting §1.1 (groups over a base, tangent modules); CrystalsAndSyntomicWindows
-§2.3 (tangent maps and tangent bases); CrystalsAndSyntomicWindowsPartII §1.1 (the logarithmic
-derivative along a derivation, for the clause (f) only); NeronModelsAndSemistableAbelianVarietiesPartII
-§1.1; Mathlib `DualNumber`, `DualNumber.lift`, `Derivation`, `IsRegular`, `Ideal.Quotient.mk`.
+*Needs:* AbelianDualityAndLifting 1.1 (groups over a base, tangent modules); CrystalsAndSyntomicWindows 2.3
+(tangent maps and tangent bases); CrystalsAndSyntomicWindowsPartII 1.1 (the logarithmic derivative along a
+derivation, for the clause (f) only); NeronModelsAndSemistableAbelianVarietiesPartII §1.1; Mathlib
+`DualNumber`, `DualNumber.lift`, `Derivation`, `IsRegular`, `Ideal.Quotient.mk`.
 
 ### Examples
 
@@ -514,8 +520,9 @@ derivative along a derivation, for the clause (f) only); NeronModelsAndSemistabl
 
 ### Dependencies
 
-2.2 uses AbelianDualityAndLifting §1.1(a) and (g), CrystalsAndSyntomicWindows §§2.3(a) and 2.3(g),
-CrystalsAndSyntomicWindowsPartII §1.1(c)–(e) (for (f)) and NeronModelsAndSemistableAbelianVarietiesPartII
+2.2 uses AbelianDualityAndLifting 1.1(a), AbelianDualityAndLifting 1.1(g),
+CrystalsAndSyntomicWindows 2.3(a), CrystalsAndSyntomicWindows 2.3(g),
+CrystalsAndSyntomicWindowsPartII 1.1(c)–(e) (for (f)) and NeronModelsAndSemistableAbelianVarietiesPartII
 §1.1 (the home of (a)).
 
 ## Layer 3: Coordinates of universal vector extensions
@@ -574,10 +581,11 @@ Statuses: (a)–(c) T2; (d) T1.
   coordinates; (b) holds over every nonzero `K`.
 - (d) for `f = id_A` and `V = U`: `f̃ = id_E`, `L_f = id`, and both identities are trivial.
 
-*Needs:* AbelianDualityAndLiftingPartII §§1.1, 1.2 and 3.5 (reductions, rings with free flat modules,
-universal vector extensions, models); AdicSpacesPartIV Layer F1 (its section on weak completeness
-relative to a subring, which AbelianDualityAndLiftingPartII adds); CrystalsAndSyntomicWindows §2.3
-(tangent maps, lifts of homomorphisms of fibres, dimensions, tangent bases and coordinates).
+*Needs:* AbelianDualityAndLiftingPartII 1.1 (reductions, rings with free flat modules);
+AbelianDualityAndLiftingPartII 1.2 (universal vector extensions); AbelianDualityAndLiftingPartII 3.5 (models);
+AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring, which
+AbelianDualityAndLiftingPartII adds); CrystalsAndSyntomicWindows 2.3 (tangent maps, lifts of homomorphisms of
+fibres, dimensions, tangent bases and coordinates).
 
 ### 3.6 Coordinates exist exactly when the tangent module at the identity is free
 
@@ -587,17 +595,18 @@ is a free `K`-module. 3.3(b) and 3.3(c) follow from this statement. Route, writt
 contain a tangent basis of `A`, which at `s = id_K` identifies that module with `Kⁿ`. Conversely, if the
 module is free with basis `b`, then for `K ≠ 0` the basis has `n` elements: over a residue field the
 tangent module has dimension `n` (CrystalsAndSyntomicWindows §2.3(f)) and base change of tangent modules
-(CrystalsAndSyntomicWindows §2.3(g)) carries `b` to a basis of it; for `K = 0` every module is `0` and the
-empty family serves. CrystalsAndSyntomicWindows §2.3(g) extends `b` to a tangent basis of `A`, and 3.3(a)
-gives coordinates.
+(CrystalsAndSyntomicWindows §2.3(g)) carries `b` to a basis of it; for `K = 0` every module is `0`, so the
+module equals `Kⁿ = 0`, and `b` is taken to be the family of `n` zero vectors indexed by `{1, …, n}`, a basis
+of it. CrystalsAndSyntomicWindows §2.3(g) extends `b` to a tangent basis of `A` indexed by `{1, …, n}`, and
+3.3(a) gives coordinates.
 
 **Checks.**
 
 - Over a field every module is free, so every universal vector extension over a field has coordinates;
   over `K = 0` both sides hold.
 
-*Needs:* §3.3; CrystalsAndSyntomicWindows §2.3 (dimensions and tangent bases);
-AbelianDualityAndLiftingPartII §1.2.
+*Needs:* §3.3; CrystalsAndSyntomicWindows 2.3 (dimensions and tangent bases);
+AbelianDualityAndLiftingPartII 1.2.
 
 ### Examples
 
@@ -607,10 +616,13 @@ AbelianDualityAndLiftingPartII §1.2.
 
 ### Dependencies
 
-3.3 uses AbelianDualityAndLiftingPartII §§1.1(b), 1.1(d), 1.2(c) and 3.5(e), the section on weak
+3.3 uses AbelianDualityAndLiftingPartII 1.1(b), AbelianDualityAndLiftingPartII 1.1(d),
+AbelianDualityAndLiftingPartII 1.2(c), AbelianDualityAndLiftingPartII 3.5(e), the section on weak
 completeness relative to a subring that AbelianDualityAndLiftingPartII adds to AdicSpacesPartIV Layer F1
-(its clauses (b) and (c)), and CrystalsAndSyntomicWindows §§2.3(a), 2.3(e), 2.3(f) and 2.3(g). 3.6 uses
-3.3, CrystalsAndSyntomicWindows §§2.3(f) and 2.3(g) and AbelianDualityAndLiftingPartII §1.2(c).
+(its clauses (b) and (c)), and CrystalsAndSyntomicWindows 2.3(a), CrystalsAndSyntomicWindows 2.3(e),
+CrystalsAndSyntomicWindows 2.3(f) and CrystalsAndSyntomicWindows 2.3(g). 3.6 uses 3.3,
+CrystalsAndSyntomicWindows 2.3(f), CrystalsAndSyntomicWindows 2.3(g) and
+AbelianDualityAndLiftingPartII 1.2(c).
 
 ## Layer 4: The weak logarithm
 
@@ -649,9 +661,10 @@ all `x ∈ S`. Prove: for `p` prime, every good test ring `R` at `p` has an arc.
 is a good test ring. Every `ℤ`-linear derivation `D` of a ring `A` extends to `A†`: the ring map
 `a ↦ a + D(a)ε` extends to `A† → A†[ε]` (the dual numbers of a weakly complete ring are weakly complete,
 CrystalsAndSyntomicWindows §1.2(a)), its composite with `ε ↦ 0` is the identity by uniqueness of
-extensions, and its `ε`-component is the derivation. The identity for `L` holds on polynomials by (b)(ii),
-and two additive maps from `(R[X])†` to the `p`-adically separated `R` that agree on `R[X]` are equal:
-`(R[X])† = R[X] + pⁿ(R[X])†` for every `n`, and an additive map is `ℤ`-linear. (OAI26lib,
+extensions, and its `ε`-component is the derivation (CrystalsAndSyntomicWindows §1.6 states this extension,
+with its uniqueness, for weak completions relative to a subring). The identity for `L` holds on polynomials
+by (b)(ii), and two additive maps from `(R[X])†` to the `p`-adically separated `R` that agree on `R[X]` are
+equal: `(R[X])† = R[X] + pⁿ(R[X])†` for every `n`, and an additive map is `ℤ`-linear. (OAI26lib,
 CrystallineCohomology/Point.lean: GoodTest; CrystallineCohomology/Arc.lean: Arc, exists_dagger_derivative,
 exists_arc; NumberTheory/Transcendence/PeriodRelations/MonskyWashnitzer/WeakRing.lean: isRegular.)
 
@@ -764,12 +777,12 @@ them: another object.
   normalisation Check of the Conventions); the Comparison gives `v = log(4) = 3 − 9/2 + 9 − ⋯`, also
   `≡ 3` modulo `9`.
 
-*Needs:* §§2.2 and 3.3; AbelianDualityAndLifting §1.1; AbelianDualityAndLiftingPartII §1.1;
-CrystalsAndSyntomicWindows §§1.2 and 2.3 (dual numbers of weakly complete rings, lifting of points,
-tangent bases); CrystalsAndSyntomicWindows §1.1 (for the first Check only); CrystalsAndSyntomicWindowsPartII
-§1.1 (the logarithmic derivative, through 2.2(f)); HeightsRationalPointsAndObstructions §§1.15b and 1.16
-(for the Comparison only); Mathlib `Polynomial`, `Polynomial.derivative`, `Derivation`, `IsRegular`,
-`DualNumber`.
+*Needs:* §§2.2 and 3.3; AbelianDualityAndLifting 1.1; AbelianDualityAndLiftingPartII 1.1;
+CrystalsAndSyntomicWindows 1.2 (dual numbers of weakly complete rings, lifting of points);
+CrystalsAndSyntomicWindows 2.3 (tangent bases); CrystalsAndSyntomicWindows 1.1 (for the first Check only);
+CrystalsAndSyntomicWindowsPartII 1.1 (the logarithmic derivative, through 2.2(f));
+HeightsRationalPointsAndObstructions §§1.15b and 1.16 (for the Comparison only); Mathlib `Polynomial`,
+`Polynomial.derivative`, `Derivation`, `IsRegular`, `DualNumber`.
 
 ### 4.7 Divisibility and uniqueness under weaker hypotheses
 
@@ -789,7 +802,7 @@ complete at `p` having `p` in its Jacobson radical and being `p`-adically separa
 - Separation is needed in (ii): in `ℚ`, `p` is a unit, so the only ring `T` under `ℚ` with `p^(2m+2) = 0` is
   `0`, `p` divides every `v`, and every `v ∈ ℚ^I` is a weak logarithm of every point.
 
-*Needs:* §§2.2 and 4.4; AbelianDualityAndLiftingPartII §1.1; Mathlib `Ring.jacobson`, `IsRegular`.
+*Needs:* §§2.2 and 4.4; AbelianDualityAndLiftingPartII 1.1; Mathlib `Ring.jacobson`, `IsRegular`.
 
 ### Examples
 
@@ -799,11 +812,12 @@ complete at `p` having `p` in its Jacobson radical and being `p`-adically separa
 
 ### Dependencies
 
-4.4 uses 2.2 (all clauses), 3.3 (for (g)(iii)), AbelianDualityAndLifting §1.1(a),
-AbelianDualityAndLiftingPartII §1.1(a), CrystalsAndSyntomicWindows §§1.2(a), 1.2(i) and 2.3(g),
-CrystalsAndSyntomicWindows §§1.1(e) and 1.1(f)(i) (for the first Check), CrystalsAndSyntomicWindowsPartII
-§1.1(c)–(e) (through 2.2(f)) and HeightsRationalPointsAndObstructions §§1.15b and 1.16 (for the
-Comparison). 4.7 uses 2.2(e), 4.4(a) and AbelianDualityAndLiftingPartII §1.1(a).
+4.4 uses 2.2 (all clauses), 3.3 (for (g)(iii)), AbelianDualityAndLifting 1.1(a),
+AbelianDualityAndLiftingPartII 1.1(a), CrystalsAndSyntomicWindows 1.2(a), CrystalsAndSyntomicWindows 1.2(i),
+CrystalsAndSyntomicWindows 2.3(g), CrystalsAndSyntomicWindows 1.1(e) and CrystalsAndSyntomicWindows 1.1(f)(i)
+(for the first Check), CrystalsAndSyntomicWindowsPartII 1.1(c)–(e) (through 2.2(f)) and
+HeightsRationalPointsAndObstructions §§1.15b and 1.16 (for the Comparison). 4.7 uses 2.2(e), 4.4(a) and
+AbelianDualityAndLiftingPartII 1.1(a).
 
 ## Downstream consumers
 
@@ -897,8 +911,11 @@ AdicSpacesPartIV).
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 
-§1.1, clauses (a) and (g): commutative groups over `Spec K` given by their points, abelian schemes (smooth,
-projective, with geometrically connected fibres), and tangent modules `Tan_s G`.
+§1.1, clauses (a) and (g), with the Conventions they rest on: commutative groups over `Spec K` (commutative
+group objects over `Spec K`, separated and of finite type) with their groups of points; the good projective
+commutative groups (smooth, projective, with geometrically connected fibres), which §1.1(a) identifies with
+the projective abelian schemes and which are the abelian schemes here; and tangent modules `Tan_s G`, the
+kernel of reduction on points over `R[ε]`, `R`-modules through `ε ↦ aε`, natural in ring maps.
 
 ### From TauCetiRoadmap.AbelianDualityAndLiftingPartII
 

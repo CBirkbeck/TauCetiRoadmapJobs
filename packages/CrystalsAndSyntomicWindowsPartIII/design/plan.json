@@ -817,7 +817,7 @@
    "sections": [
     "§1.1"
    ],
-   "what": "commutative groups over a base, abelian schemes, tangent modules"
+   "what": "commutative groups over a base (its Conventions and §1.1(a)), good projective commutative groups, which §1.1(a) identifies with the projective abelian schemes, and tangent modules (§1.1(g))"
   },
   {
    "roadmap": "AbelianDualityAndLiftingPartII",
