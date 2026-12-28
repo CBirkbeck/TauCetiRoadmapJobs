@@ -335,7 +335,8 @@
       "target:2.2.c",
       "target:1.1.d",
       "mathlib:AdicCompletion.ofTensorProductEquivOfFiniteNoetherian",
-      "gap:congruence-filtration-smooth-group"
+      "gap:congruence-filtration-smooth-group",
+      "tauceti:TauCeti.isCompleteFiltration_pow_smul_top"
      ],
      "tests": []
     },
@@ -527,6 +528,11 @@
        "name": "level_zero_fails",
        "kind": "non-example",
        "statement": "For the constant group Z/2, level_0 = Z/2 with trivial Frobenius: x - phi^d x = 0 is not onto."
+      },
+      {
+       "name": "twisted_identification",
+       "kind": "non-example",
+       "statement": "An isomorphism of the graded piece as groups alone does not fix the Frobenius action: for G_a, p = 2, d = 1, composing the identification of the piece kbar with multiplication by alpha in F_4 minus F_2 transports G(phi) to z |-> alpha^2 phi(z), which is alpha^2 != 1 at z = 1; the naturality of clause (v) of the added section gives phi."
       }
      ]
     },
@@ -619,16 +625,17 @@
      "id": "3.4.d",
      "kind": "construction",
      "name": "Tube.probe",
-     "statement": "Tubes (w, wbar, lambda) and their probes on Pair(w) with sigma(x + y omega) = sigma x + w^(p-1) sigma(y) omega and delta(x + y omega) = delta x + (lambda y + delta y) omega; start, stop, base and scaled maps; the fibre and the kiss map.",
+     "statement": "Tubes (w, wbar, lambda) and their probes on Pair(w) with sigma(x + y omega) = sigma x + w^(p-1) sigma(y) omega and delta(x + y omega) = delta x + (lambda y + delta y) omega, Pair(w) being a good test ring (free of rank two over T); start, stop, base and scaled maps; the fibre F and the kiss map to the good test ring F[eps].",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "OverconvergentLifts/Tube.lean: Tube, frob, rel, probe, start, stop, base, scale_exists; OverconvergentLifts/Kiss.lean: Fiber, fiber_good, kiss, kissFrob"
+      "where": "OverconvergentLifts/Tube.lean: Pair.good, Tube, frob, rel, probe, start, stop, base, scale_exists; OverconvergentLifts/Kiss.lean: Fiber, fiber_good, goodDual, kiss, kissFrob"
      },
      "prerequisites": [
       "target:1.1.d",
       "target:1.1.e",
-      "roadmap:CrystalsAndSyntomicWindowsPartVI §2.2(a)"
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §2.2(a)",
+      "roadmap:CrystalsAndSyntomicWindows §1.2(a)"
      ],
      "tests": [
       {
@@ -937,7 +944,11 @@
       "target:3.7.e",
       "target:2.3.c",
       "target:1.1.h",
-      "roadmap:CrystalsAndSyntomicWindowsPartVI §3.7(a)"
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §3.7(a)",
+      "target:2.2.e",
+      "target:3.4.c",
+      "target:3.5.b",
+      "target:3.6.e"
      ],
      "tests": [
       {
@@ -963,9 +974,10 @@
     "§1.1(j)",
     "§1.1(k)",
     "§1.1(l)",
+    "§1.2(a)",
     "§2.3(g)"
    ],
-   "what": "rings of the punctured line, returning elements and periodic series, the Lang property, the order bound and supports, tails of order j, the matrix D, tangent bases"
+   "what": "rings of the punctured line, returning elements and periodic series, the Lang property, the order bound and supports, tails of order j, the matrix D, finite projective algebras over test rings, tangent bases"
   },
   {
    "roadmap": "CrystalsAndSyntomicWindowsPartIII",
@@ -989,9 +1001,10 @@
     "§2.2(f)",
     "§2.3",
     "§3.6",
+    "§3.7",
     "§3.7(a)"
    ],
-   "what": "Selmer conditions, probes and local probes, the lift torsor modulo p^n, tail vectors, tail sides and the tail hypothesis"
+   "what": "Selmer conditions, probes and local probes, the lift torsor modulo p^n, tails of order j (§3.6), tail vectors (opening of §3.7), tail sides and the tail hypothesis (§3.7(a))"
   },
   {
    "roadmap": "NeronModelsAndHeights",
@@ -1066,8 +1079,8 @@
     "2.2.d",
     "2.8.a"
    ],
-   "detail": "Let R be a local noetherian ring, w-adically complete for a nonunit w, G a smooth separated group scheme over R, Lie(G) its tangent module at the identity, G_j the points trivial modulo w^j (j >= 1). (i) G(R) -> G(R/w^j) is onto. (ii) The G_j decrease, meet in the identity, and every sequence with x_n^-1 x_(n+1) in G_n has x with x_n^-1 x in G_n (needs only R local, w-adically complete, G separated). (iii) For 1 <= i <= j, G_j/G_(j+i) = Lie(G) tensor (w^j)/(w^(j+i)); over a DVR, G_j/G_(j+1) = Lie(G_k) tensor (w^j)/(w^(j+1)); for local R and ideals J in I != R with I^2 in J and R J-adically complete, G_I/G_J = Lie(G) tensor I/J. (iv) For G commutative, integers invertible in R are bijective on G_1. Route: formal smoothness lifting on an affine neighbourhood of the closed point (Mathlib Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete, AlgebraicGeometry.SpecToEquivOfLocalRing); gluing by completeness; the conormal map x |-> (x* - eps) restricted to the identity ideal; (iv) from (ii) and (iii).",
-   "needs": "NeronModelsAndSemistableAbelianVarieties, whose Layer 2 has only the elliptic reduction filtration (§2.6), must state the congruence filtration with graded pieces Lie(G) tensor (w^j)/(w^(j+i)) of a smooth separated group scheme, not assumed affine, over a local noetherian adically complete ring.",
+   "detail": "Let R be a local noetherian ring, w-adically complete for a nonunit w, G a smooth separated group scheme over R, Lie(G) its tangent module at the identity, G_j the points trivial modulo w^j (j >= 1). (i) G(R) -> G(R/w^j) is onto. (ii) The G_j decrease, meet in the identity, and every sequence with x_n^-1 x_(n+1) in G_n has x with x_n^-1 x in G_n (needs only R local, w-adically complete, G separated). (iii) For 1 <= i <= j, G_j/G_(j+i) = Lie(G) tensor (w^j)/(w^(j+i)); over a DVR, G_j/G_(j+1) = Lie(G_k) tensor (w^j)/(w^(j+1)); for local R and ideals J in I != R with I^2 in J and R J-adically complete, G_I/G_J = Lie(G) tensor I/J. (iv) For G commutative, integers invertible in R are bijective on G_1. (v) The isomorphisms of (iii) can be taken to be those induced by x |-> (x* - eps) restricted to the identity ideal, and so taken they are natural: for a local homomorphism f : R -> R' to a local noetherian ring R', w'-adically complete for a nonunit w' with f(w) in w'R', and G' = G x_R R', transport maps G_j into G'_j and the induced map G_j/G_(j+i) -> G'_j/G'_(j+i) is l tensor a |-> l' tensor f(a), with l |-> l' the base-change map Lie(G) -> Lie(G'); likewise in the ideal form when f(I) in I' and f(J) in J'. Route: formal smoothness lifting on an affine neighbourhood of the closed point (Mathlib Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete, AlgebraicGeometry.SpecToEquivOfLocalRing); gluing by completeness; the conormal map x |-> (x* - eps) restricted to the identity ideal; (iv) from (ii) and (iii); (v) from the base change of the conormal module of the identity section (e*Omega) along the local map f.",
+   "needs": "NeronModelsAndSemistableAbelianVarieties, whose Layer 2 has only the elliptic reduction filtration (§2.6), must state the congruence filtration with graded pieces Lie(G) tensor (w^j)/(w^(j+i)) of a smooth separated group scheme, not assumed affine, over a local noetherian adically complete ring, with the isomorphisms natural along local homomorphisms of such rings.",
    "supplier": "NeronModelsAndSemistableAbelianVarieties",
    "section": "Layer 2: special fibres and component groups (a new section at its end, after §2.9 and after NeronModelsAndHeights' (A2))"
   }

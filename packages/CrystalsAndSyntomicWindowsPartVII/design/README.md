@@ -475,7 +475,8 @@ module over a noetherian complete ring is complete: Mathlib's
 `AdicCompletion.ofTensorProductEquivOfFiniteNoetherian`); lift the point of the thickening given by `t`
 to `Pair(w)` by (c) and subtract the constant path through its start. For the second clause, take the path
 of (b) and lift its tangent. Completeness: the multiples of `wⁿ` form a filtration of `R` complete from
-`0`, and a compatible family of points modulo `wⁿ` glues by 1.1(d) over the joint family `(cut_(wⁿ))_n`
+`0` (Tau Ceti's `TauCeti.isCompleteFiltration_pow_smul_top`, for `I = (w)` and the module `R`), and a
+compatible family of points modulo `wⁿ` glues by 1.1(d) over the joint family `(cut_(wⁿ))_n`
 (joint because `R` is `w`-adically Hausdorff). The completeness clause is also the case
 `G ×_S Spec R` of clause (ii) of the section this roadmap adds to NeronModelsAndSemistableAbelianVarieties
 (stated at the end of this README), which assumes only `R` local and `w`-adically complete and the group
@@ -563,8 +564,8 @@ levels only by the sandwich; nothing here identifies them with levels.
 Status of 2.2: T1 throughout.
 
 *Needs:* 1.1; Tau Ceti `TauCeti.IsCompleteFiltration`, `TauCeti.IsCompleteFiltration.comp_add_right`,
-`TauCeti.IsCompleteFiltration.surjOn`; Mathlib `AddSubgroup.toIntSubmodule`,
-`AddMonoidHom.toIntLinearMap`, `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`,
+`TauCeti.IsCompleteFiltration.surjOn`, `TauCeti.isCompleteFiltration_pow_smul_top`; Mathlib
+`AddSubgroup.toIntSubmodule`, `AddMonoidHom.toIntLinearMap`, `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`,
 `AdicCompletion.ofTensorProductEquivOfFiniteNoetherian`,
 `Module.FinitePresentation.exists_lift_of_isLocalizedModule`, `IsLocalization.Away`,
 `AlgebraicGeometry.SpecToEquivOfLocalRing`, `AlgebraicGeometry.Smooth`; NeronModelsAndSemistableAbelianVarieties
@@ -659,13 +660,18 @@ the `p`-th power on `k̄[[u]]` (so that `φ^d` is an `O`-algebra automorphism), 
 
 Route T1. (a): by clauses (ii) and (iii) of the section this roadmap adds to
 NeronModelsAndSemistableAbelianVarieties, with `R = k̄[[u]]` (local, noetherian, `u`-adically complete),
-`w = u` and `i = 1`, and by NeronModelsAndHeights' addition (A3) for `Lie(G ×_O R) = Lie(G) ⊗_O R`,
-`level_j/level_(j+1)` is `Lie(G) ⊗_O (u^j R/u^(j+1) R)`, naturally in maps of `O`-algebras; so `G(φ^d)`
-acts on it as `1 ⊗ φ^d`. In an `O`-basis of the free module `Lie(G)` this is `z ↦ z − φ^d(z)` coordinatewise
-on `k̄^g`, onto by CrystalsAndSyntomicWindows §1.1(f)(ii). Then 2.2(a) (onto) applies to the level
-filtration, which is complete from `1` by clause (ii). (b): a point over the local ring `k̄[[u]]` factors
-through every affine open containing the image of its closed point (Mathlib's
-`AlgebraicGeometry.SpecToEquivOfLocalRing`); a fixed point and its transport have the same closed point,
+`w = u`, `i = 1` and `G ×_O R` in place of `G`, and by NeronModelsAndHeights' addition (A3) for
+`Lie(G ×_O R) = Lie(G) ⊗_O R`, `level_j/level_(j+1)` is `Lie(G) ⊗_O (u^j R/u^(j+1) R)` through the
+isomorphism induced by `x ↦ (x* − ε)|_(𝔦_e)`. By clause (v) of that section, applied to `f = φ^d`, a local
+automorphism of `R` with `φ^d(u) = u` that is `O`-linear (so that the base change of `G ×_O R` along it is
+`G ×_O R` again, and its transport is `G(φ^d)`), `G(φ^d)` acts on that quotient as `1 ⊗ φ^d`, the
+base-change map of `Lie(G) ⊗_O R` along `φ^d` being `1 ⊗ φ^d` by the naturality of (A3) in the
+`O`-algebra. In an `O`-basis of the free module `Lie(G)` (finite projective over the local ring `O`) this
+is `z ↦ z − φ^d(z)` coordinatewise on `k̄^g`, onto by CrystalsAndSyntomicWindows §1.1(f)(ii). Then
+2.2(a) (onto) applies to the level filtration, which is complete from `1` by clause (ii). (b): a point
+over the local ring `k̄[[u]]` factors through every affine open containing the image of its closed point
+(Mathlib's `AlgebraicGeometry.SpecToEquivOfLocalRing`); a fixed point and its transport have the same
+closed point,
 so on such a chart a `φ^d`-fixed point has coordinates in the fixed ring of coefficientwise `φ^d`, which is
 `𝔽_(p^d)[[u]]` (the fixed field of `φ^d` on `k̄` is `𝔽_(p^d)`, the roots of `X^(p^d) − X`, as in 2.3(a)).
 Injectivity, and the restriction to level `j`, by the same factorisation, `𝔽_(p^d)[[u]]/u^j → k̄[[u]]/u^j`
@@ -683,6 +689,11 @@ needs no affineness, which Néron models lack.
 - `j ≥ 1` is needed: for the constant group `ℤ/2` over `O` (finite étale, so smooth), `level_0` is `ℤ/2`
   with trivial Frobenius action, so `x − G(φ^d)(x) = 0` is not onto; every `level_j`, `j ≥ 1`, is `0`.
 - (b) for `𝔾_a` reads: the coefficientwise `φ^d`-fixed series in `k̄[[u]]` are those over `𝔽_(p^d)`.
+- An isomorphism of the graded piece with `Lie(G) ⊗ k̄` as groups alone does not fix the action of
+  `G(φ^d)`; the naturality of clause (v) does. For `𝔾_a` over `𝔽_2[[u]]` and `d = 1` the piece is `k̄` and
+  `G(φ)` acts as `φ`; composing the identification with multiplication by `α ∈ 𝔽_4 ∖ 𝔽_2` gives another
+  group isomorphism, through which `G(φ)` acts as `z ↦ α·φ(α⁻¹z) = α²·φ(z)`, which at `z = 1` is
+  `α² ≠ 1 = φ(1)`.
 
 Status of 2.8: T1; written here.
 
@@ -699,7 +710,8 @@ of this layer list for this section.
 ### Dependencies
 
 2.2 uses 1.1; Tau Ceti's complete filtrations (`TauCeti.IsCompleteFiltration`,
-`TauCeti.IsCompleteFiltration.comp_add_right` and `TauCeti.IsCompleteFiltration.surjOn`, for (a));
+`TauCeti.IsCompleteFiltration.comp_add_right` and `TauCeti.IsCompleteFiltration.surjOn`, for (a), and
+`TauCeti.isCompleteFiltration_pow_smul_top`, for the completeness clause of (d));
 CrystalsAndSyntomicWindowsPartIII §2.2(c) (the comparison clause of (b));
 AbelianDualityAndLifting §1.1(g) with its Addition 8 and NeronModelsAndHeights, its addition (A3) (for
 (e) and (f)); NeronModelsAndSemistableAbelianVarieties Layer 2, its section on the congruence filtration
@@ -707,7 +719,7 @@ of a smooth group (clause (ii), for the completeness clause of (d)). 2.3 uses 1.
 CrystalsAndSyntomicWindows §§1.1(a) and 1.1(f) (returning elements, `ℓ`, and the Lang property of `k̄`).
 2.8 uses 2.2(a), 2.3(a), CrystalsAndSyntomicWindows §1.1(f), NeronModelsAndHeights, its addition (A3),
 and NeronModelsAndSemistableAbelianVarieties Layer 2, its section on the congruence filtration of a
-smooth group (clauses (ii) and (iii)).
+smooth group (clauses (ii), (iii) and (v)).
 
 ## Layer 3: The construction at an end
 
@@ -771,13 +783,14 @@ fast, eventually_fast, fast_enough, fast_min, fast_later, fast_more, fast_half.)
 **(d) Tubes.** A *tube* of a probe `X` is `(w ∈ T, w̄ ∈ S, λ ∈ T)` with `ρ(w) = w̄`, `w` and `w̄` left
 regular, `σ(w) = w^p` and `δ(w) = w·λ`. Its probe has `T = Pair(w)`, `S = Pair(w̄)`, the same `s` and `r`
 (followed by the inclusions), `ρ` on both coefficients, `σ(x + yω) = σx + w^(p−1)σ(y)ω` and
-`δ(x + yω) = δx + (λ·y + δy)ω`. Prove: `σ` is a Frobenius lift and `δσ = pσδ` on `Pair(w)`, checked after
-`start` and `stop` (jointly injective since `w` is regular); `start`, `stop` and the constant inclusion
-are maps of probes; if `g : X → Y` is a map of probes, `Z` a tube of `X` with element `w_Z` and `V` a tube
-of `Y` with element `w_V` dividing `g(w_Z)`, there is a map of tube probes compatible with `start` and
-`stop`. The *fibre* of a tube is
-`F = T/⋂_n (w, pⁿ)`, a good test ring; the *kiss* map `Pair(w) → F[ε]`, `x + yω ↦ x̄ + ȳε`, carries `σ`
-of the tube probe to a Frobenius lift of `F[ε]` that kills `ε`. (OAI26lib, OverconvergentLifts/Tube.lean:
+`δ(x + yω) = δx + (λ·y + δy)ω`. Prove: `Pair(w)` is a good test ring, so that the tube probe is a probe;
+`σ` is a Frobenius lift and `δσ = pσδ` on `Pair(w)`, checked after `start` and `stop` (jointly injective
+since `w` is regular); `start`, `stop` and the constant inclusion are maps of probes; if `g : X → Y` is a
+map of probes, `Z` a tube of `X` with element `w_Z` and `V` a tube of `Y` with element `w_V` dividing
+`g(w_Z)`, there is a map of tube probes compatible with `start` and `stop`. The *fibre* of a tube is
+`F = T/⋂_n (w, pⁿ)`, a good test ring, and so is `F[ε]`; the *kiss* map `Pair(w) → F[ε]`,
+`x + yω ↦ x̄ + ȳε`, carries `σ` of the tube probe to a Frobenius lift of `F[ε]` that kills `ε`.
+(OAI26lib, OverconvergentLifts/Tube.lean:
 Pair.ext, stop_scaleMap, stop_map, Pair.good, reduction_map, Pair.deriv, stop_deriv, Tube, sig', σ, δ, ρ,
 frob, rel, probe, start, stop, base, scale, scale_exists; OverconvergentLifts/Kiss.lean: flatIdeal, Fiber,
 q_kernel, qw, q_reflect, fiber_good, res, r, kiss, kissRed, goodDual, fiberσ, kissσ, kissσ_eps, kiss_σ,
@@ -811,9 +824,12 @@ coordinate of `t` has coordinates `u^γ·z_i` in `b`, with `z_i ∈ O(k̄)^(I₁
 `x_i` at `(γ, h_i + γ)` (2.3(c)). (OAI26lib, OverconvergentLifts/Gather.lean: matches_product, gather.)
 
 Route of 3.4 (T2). (a), (b): definitions; joint by coordinates; the bound is the order bound named in
-(b). (c): as written. (d): computations in `Pair(w)` after `start` and `stop`. (e): a first step gives
-`y ∈ Q(tube probe)` with `adv_start(y) = 0` and `src(y) = x` (the reduction laws of the package); the
-first-order law (N) of CrystalsAndSyntomicWindowsPartIV §3.4(e), applied through the kiss map of (d),
+(b). (c): as written. (d): `Pair(w)` and `F[ε]` are free of rank two over the good test rings `T` and `F`,
+hence good test rings by CrystalsAndSyntomicWindows §1.2(a) (a finite projective algebra over a weakly
+complete ring is weakly complete, and `p` stays regular under flat maps); the rest are computations in
+`Pair(w)` after `start` and `stop`. (e): a first step gives `y ∈ Q(tube probe)` with `adv_start(y) = 0`
+and `src(y) = x` (the reduction laws of the package); the first-order law (N) of
+CrystalsAndSyntomicWindowsPartIV §3.4(e), applied through the kiss map of (d) at the good test ring `F[ε]`,
 identifies the residue of the `ω`-coefficient of `dev` on `I₁` with the slope's coordinates; correct
 `dev` on `I₁` by a multiple of `D` and on `I₂` freely; the kernel statement uses that `src` is joint along
 `(start, stop)`. (f): each `x_i` comes from a point of the cell matching some `t_i` at `u^(h_i)`
@@ -1084,8 +1100,8 @@ eventually on fast ticks (3.4(c)); the arithmetic half of `BothGaps` is used onl
 
 Status of 3.9: T2; written here.
 
-*Needs:* 1.1, 2.3, 3.7; and the sections of CrystalsAndSyntomicWindowsPartVI that the Dependencies of
-this layer list for this section.
+*Needs:* 1.1, 2.2, 2.3, 3.4, 3.5, 3.6, 3.7; and the sections of CrystalsAndSyntomicWindowsPartVI that
+the Dependencies of this layer list for this section.
 
 ### Examples
 
@@ -1095,20 +1111,22 @@ this layer list for this section.
 
 ### Dependencies
 
-3.4 uses 1.1, 2.2, 2.3; CrystalsAndSyntomicWindows §§1.1(c), 1.1(h), 1.1(j) and 1.1(l) (`GW`, `L_f`
-with its operators, the order bound and supports, and `D`); CrystalsAndSyntomicWindowsPartIV §3.4(e)
-(packages, their laws and the first-order law (N)); CrystalsAndSyntomicWindowsPartVI §§2.2(a), 2.2(f)
-and 2.3(a) (probes, the local probes and the lift torsor); AbelianDualityAndLiftingPartII §§1.1(a),
-1.2(c) and 3.5(e) (weak completions, universal vector extensions and models). 3.5 uses 2.2, 3.4; CrystalsAndSyntomicWindows §§1.1(f), 1.1(h) and
-1.1(j); CrystalsAndSyntomicWindowsPartVI §2.3(c) (`bot̄`). 3.6 uses 2.3, 3.4, 3.5;
-CrystalsAndSyntomicWindows §1.1(h); CrystalsAndSyntomicWindowsPartIV §3.4(e);
-CrystalsAndSyntomicWindowsPartVI §2.3. 3.7 uses 2.2, 2.3, 3.4, 3.5, 3.6; CrystalsAndSyntomicWindows
-§§1.1(i) and 1.1(k) (the returning elements of `L_f/pⁿ` and the tails of order `j`);
-CrystalsAndSyntomicWindowsPartVI §§1.1(g), 2.2(f), 2.3, 3.6 and 3.7(a) (conditions, the local probes,
-`Q̄`, the tail vectors and the tail hypothesis); and, for the statement of 3.7(e),
-CrystalsAndSyntomicWindowsPartIV §3.4(e), TransferToTheTorus §1.1 and AbelianDualityAndLiftingPartII
-§§1.2(c) and 3.5(e) (packages, families and models). 3.9 uses 1.1, 2.3, 3.7 and CrystalsAndSyntomicWindowsPartVI
-§§1.1(g) and 3.7(a).
+3.4 uses 1.1, 2.2, 2.3; CrystalsAndSyntomicWindows §§1.1(c), 1.1(h), 1.1(j), 1.1(l) and 1.2(a) (`GW`,
+`L_f` with its operators, the order bound and supports, `D`, and finite projective algebras over good
+test rings, for (d)); CrystalsAndSyntomicWindowsPartIV §3.4(e) (packages, their laws and the first-order
+law (N)); CrystalsAndSyntomicWindowsPartVI §§2.2(a), 2.2(f) and 2.3(a) (probes, the local probes and the
+lift torsor); AbelianDualityAndLiftingPartII §§1.1(a), 1.2(c) and 3.5(e) (weak completions, universal
+vector extensions and models). 3.5 uses 2.2, 3.4; CrystalsAndSyntomicWindows §§1.1(f), 1.1(h) and 1.1(j);
+CrystalsAndSyntomicWindowsPartVI §2.3(c) (`bot̄`). 3.6 uses 2.3, 3.4, 3.5; CrystalsAndSyntomicWindows
+§1.1(h); CrystalsAndSyntomicWindowsPartIV §3.4(e); CrystalsAndSyntomicWindowsPartVI §2.3. 3.7 uses 2.2,
+2.3, 3.4, 3.5, 3.6; CrystalsAndSyntomicWindows §§1.1(i) and 1.1(k) (the returning elements of `L_f/pⁿ`
+and the tails of order `j`); CrystalsAndSyntomicWindowsPartVI §§1.1(g), 2.2(f), 2.3, 3.6 and 3.7 (in
+order: conditions; the local probes; `Q̄`; the tail of order `j`; the tail vectors, defined at the
+opening of that section, with tail sides and the tail hypothesis in its (a)); and, for the statement of
+3.7(e), CrystalsAndSyntomicWindowsPartIV §3.4(e), TransferToTheTorus §1.1 and
+AbelianDualityAndLiftingPartII §§1.2(c) and 3.5(e) (packages, families and models). 3.9 uses 1.1, 2.3,
+3.4, 3.5, 3.6 and 3.7 (its route reruns 3.4–3.7 and quotes 3.4(c)), 2.2 (2.2(e), for its Check) and
+CrystalsAndSyntomicWindowsPartVI §§1.1(g) and 3.7(a).
 
 ## Downstream consumers
 
@@ -1151,7 +1169,8 @@ Stated by other roadmaps, cited and not restated:
 
 - The rings `k̄`, `W`, `W_n`, the periodic series `ℓ`, returning elements, the Lang property, `GW`, `G_c`,
   `L_f`, `L_c` with their operators, the order bound and supports, the tails of order `j`, the matrix
-  `D`, and tangent bases: CrystalsAndSyntomicWindows §§1.1(a), 1.1(c), 1.1(f)–(l) and 2.3(g).
+  `D`, finite projective algebras over test rings, and tangent bases: CrystalsAndSyntomicWindows
+  §§1.1(a), 1.1(c), 1.1(f)–(l), 1.2(a) and 2.3(g).
 - The congruence subgroup of a commutative group over `Spec K` and gluing along two quotients:
   CrystalsAndSyntomicWindowsPartIII §§2.2(a) and 2.2(c) (2.2(b) compares; 1.1(d) is the general form for
   any family of maps into local rings).
@@ -1176,7 +1195,8 @@ Stated by other roadmaps, cited and not restated:
   contracts below); the projective line over a ring with its charts and torus inclusion, the weak
   completion of a finitely generated algebra, the congruence subgroups of affine groups with their
   successive quotients, and complete separated filtrations with their tails and the graded-onto criterion,
-  which 2.2(a) cites (Tau Ceti).
+  which 2.2(a) cites, with the completeness of adic filtrations of complete modules, which 2.2(d) cites
+  (Tau Ceti).
 
 Comparisons, used by no route: AlgebraicCurves §5.7 (completions of a function field at every place, for
 1.1(c)); ReductiveGroupsPartII §§RG2.0.3 and RG2.3.7 (congruence subgroups of smooth affine groups over the
@@ -1229,6 +1249,9 @@ conditions (FunctionFieldLeadingTermsPartII).
   complete) and `TauCeti.IsCompleteFiltration.surjOn` (a linear map sending a complete filtration into a
   separated one, term by term, and onto on graded pieces maps `F(0)` onto `G(0)`), for 2.2(a) and every
   use of 2.2(a) (onto).
+- `TauCeti.isCompleteFiltration_pow_smul_top` (RingTheory/AdicCompletion/CompleteFiltration.lean: for an
+  `I`-adically complete module `M`, the filtration `n ↦ Iⁿ • M` is complete and separated), for the
+  completeness clause of 2.2(d).
 - Comparisons for the added section: `TauCeti.HopfAlgebra.congruenceSubgroup`,
   `TauCeti.HopfAlgebra.iInf_congruenceSubgroup_pow_eq_bot` (`R` noetherian local, a proper ideal),
   `TauCeti.HopfAlgebra.congruenceCotangentHom_surjective_of_formallySmooth` and
@@ -1241,8 +1264,10 @@ conditions (FunctionFieldLeadingTermsPartII).
 §1.1(a) (returning elements, `k̄`, the periodic series `ℓ`), §1.1(c) (`GW`), §1.1(f)(ii) and §1.1(g) (the
 Lang property of `x ↦ x − φ^d(x)` on `k̄` and `W_n`), §1.1(h) (`G_c`, `L_f`, reduction, `σ`, `δ_v`, the
 end maps), §1.1(i) (`L_c` and the returning elements of `L_f/pⁿ`), §1.1(j) (the order bound and
-supports), §1.1(k) (the tails of order `j`), §1.1(l) (the matrix `D`), §2.3(g) (tangent bases), each as
-stated there.
+supports), §1.1(k) (the tails of order `j`), §1.1(l) (the matrix `D`), §1.2(a) (a finite projective
+algebra over a weakly complete ring, or a test ring, is one, and `p` stays regular under flat maps; so
+`Pair(w)` and the dual numbers `F[ε]` over a good test ring are good test rings, for 3.4(d)), §2.3(g)
+(tangent bases), each as stated there.
 
 ### From TauCetiRoadmap.CrystalsAndSyntomicWindowsPartIII
 
@@ -1259,9 +1284,10 @@ matrices `P`, `G_δ`, the local, reduction and naturality laws, the laws modulo 
 
 §1.1(g) (conditions on `A` at the two ends), §2.2(a) (probes and their maps), §2.2(f) (the probes of the
 torus: the local probes over `L_c`), §2.3 (`Q̄`, `M̄`, `ins̄`, the point map, `lift`, `d̄`, `θ̄`, `bot̄`
-modulo `pⁿ`, with their naturality and the identities of the square), §3.6 (the tail of order `j` and the
-tail vectors), §3.7(a) (tail sides and the tail hypothesis `Tail(c, d, n, j)`, which reads only the
-geometric half of `d`), and §3.7(e) (the comparison whose hypothesis 3.7(e) here discharges).
+modulo `pⁿ`, with their naturality and the identities of the square), §3.6 (the tail of order `j`), §3.7
+(the tail vectors of depth `j`, defined at its opening, which this roadmap calls tail vectors of order
+`j`), §3.7(a) (tail sides and the tail hypothesis `Tail(c, d, n, j)`, which reads only the geometric half
+of `d`), and §3.7(e) (the comparison whose hypothesis 3.7(e) here discharges).
 
 ### From TauCetiRoadmap.NeronModelsAndHeights
 
@@ -1309,7 +1335,16 @@ normal subgroup of points trivial modulo `w^j`. Then:
   ring with uniformiser `w` and residue field `k`, `G_j/G_(j+1) ≅ Lie(G_k) ⊗_k (w^j)/(w^(j+1))`; and, by the
   same route, for any local ring `R`, ideals `𝔧 ⊆ 𝔦 ≠ R` with `𝔦² ⊆ 𝔧` and `R` `𝔧`-adically complete,
   `G_𝔦/G_𝔧 ≅ Lie(G) ⊗_R 𝔦/𝔧`, `G_𝔦` being the points trivial modulo `𝔦`;
-- (iv) if `G` is commutative, every integer invertible in `R` acts bijectively on `G_1`.
+- (iv) if `G` is commutative, every integer invertible in `R` acts bijectively on `G_1`;
+- (v) the isomorphisms of (iii) can be taken to be those induced by `x ↦ (x* − ε)|_(𝔦_e)` (route below),
+  and so taken they are natural: let `f : R → R′` be a local homomorphism to a local noetherian ring `R′`
+  that is `w′`-adically complete for a nonunit `w′` with `f(w) ∈ w′R′`, and `G′ = G ×_R R′`; then the
+  transport `G(R) → G′(R′)` maps `G_j` into `G′_j`, and the induced map `G_j/G_(j+i) → G′_j/G′_(j+i)`
+  corresponds to `ℓ ⊗ a ↦ ℓ′ ⊗ f(a)` from `Lie(G) ⊗_R (w^j)/(w^(j+i))` to
+  `Lie(G′) ⊗_(R′) (w′^j)/(w′^(j+i))`, where `ℓ ↦ ℓ′` is the base-change map `Lie(G) → Lie(G′)` (transport
+  of tangent vectors at the identity section along `f`); likewise for the ideal form of (iii), for a
+  local homomorphism `f : R → R′` of local rings with ideals `𝔧 ⊆ 𝔦` of `R` and `𝔧′ ⊆ 𝔦′` of `R′` as
+  there, `f(𝔦) ⊆ 𝔦′` and `f(𝔧) ⊆ 𝔧′`.
 
 Route. (i): a point over the local ring `R/w^j` factors through an affine open neighbourhood of the image
 of its closed point (Mathlib `AlgebraicGeometry.SpecToEquivOfLocalRing`), where it is a map out of a
@@ -1324,7 +1359,12 @@ of the two identity sections and `(w^j)² ⊂ (w^(j+i))`; its kernel is `G_(j+i)
 `R·1 + 𝔦_e`; it is onto by (i), such a linear map being a point modulo `w^(j+i)` trivial modulo `w^j`;
 `Hom(𝔦_e/𝔦_e², −) = Lie(G) ⊗ −` as `𝔦_e/𝔦_e²` is finite projective; the discrete valuation case is the base
 change of `Lie` (NeronModelsAndHeights' addition (A3) in this roadmap). (iv): `n` is bijective on the
-quotients of (iii) with `i = 1`, hence on `G_1` by (ii).
+quotients of (iii) with `i = 1`, hence on `G_1` by (ii). (v): `f` is local, so the identity `e′` of the
+closed fibre of `G′` lies over `e` and `O_(G,e) → O_(G′,e′)` carries `𝔦_e` into `𝔦_(e′)`, inducing
+`𝔦_e/𝔦_e² ⊗_R R′ ≅ 𝔦_(e′)/𝔦_(e′)²` (the conormal module of the identity section of a smooth group is
+`e*Ω`, which commutes with base change); for `x ∈ G_j` with transport `x′`, `x′*` and `ε′` restrict
+along that map to `f ∘ x*` and `f ∘ ε`, so `(x′* − ε′)|_(𝔦_(e′))` is the `R′`-linear extension of
+`f ∘ (x* − ε)|_(𝔦_e)`, which is the stated map under `Hom(𝔦_e/𝔦_e², −) = Lie(G) ⊗ −`.
 
 Known neighbours, each of another generality: ReductiveGroupsPartII §RG2.0.3 (congruence subgroups of a
 smooth affine group over the integers of a nonarchimedean local field, with successive quotients
