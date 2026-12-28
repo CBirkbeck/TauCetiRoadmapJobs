@@ -47,20 +47,24 @@ proves the lifting theorems and the existence of models.
   library OAI26lib works with `Scheme.{0}` and rings in `Type`, and "proved in the formal library"
   refers to that case. "Of finite type over `R`" means separated and of finite type over `Spec R`.
   `p` is a natural number unless a statement says it is prime.
-- **Two kinds of objects.** Sections 1.1–3.5 are stated, as the formal library states them, for the
-  objects of AbelianDualityAndLifting 1.1: commutative groups over a scheme given by their points
-  over ring-valued points, sections over a morphism, Cartesian arrows along a morphism of bases,
-  pairings `P ∈ Pic(G ×_S H)` with values `P(x, y)`, dual pairs, rows and faithful pairings; an
-  *abelian scheme* over `S` is such a group that is smooth with geometrically connected fibres and
-  projective in the sense of DivisorClassesOnSurfacesOverFiniteFields §10.1 (a closed immersion into
-  `S × ℙ^N_ℤ` over `S`). Points, `Pic`, `H¹(X, O_X)` and the Lie algebra are those of
+- **Two kinds of objects.** Sections 1.1, 1.2, 2.3, 2.4 and 3.5 are stated, as the formal library
+  states them, for the objects of AbelianDualityAndLifting §1.1: commutative groups over a scheme `S`
+  (commutative group objects over `S`, separated and of finite type) with their points over
+  ring-valued points of `S`, sections over a morphism, Cartesian arrows along a morphism of bases,
+  pairings `P ∈ Pic(G ×_S H)` with values `P(x, y)`, biadditivity and dual pairs
+  (AbelianDualityAndLifting §1.1 (b)), rows, same rows and faithful pairings (AbelianDualityAndLifting
+  §1.1 (c), (d)); an *abelian scheme* over `S` is such a group that is smooth with geometrically
+  connected fibres and projective in the sense of DivisorClassesOnSurfacesOverFiniteFields §10.1 (a
+  closed immersion into `S × ℙ^N_ℤ` over `S`), and a dual pair is one of such abelian schemes, as in
+  the formal library. Points, `Pic`, `H¹(X, O_X)` and the Lie algebra are those of
   DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1: Tau Ceti's
   `TauCeti.AlgebraicGeometry.LineBundleClass` and `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`.
-  Sections 3.7–3.9 are stated for the abelian schemes of AbelianSchemesAndArithmeticModuli §A0.1
-  (Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianScheme`), its polarisations (§A2.5) and Mumford maps
-  (§A2.3). Every abelian scheme of the first kind is one of the second kind (AbelianDualityAndLifting
-  1.1(a)); one of the second kind with a closed immersion into `S × ℙ^N_ℤ` over `S` is one of the first
-  kind.
+  Sections 1.6 and 3.7–3.9 are stated for the abelian schemes of AbelianSchemesAndArithmeticModuli
+  §A0.1 (Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianScheme`), its polarisations (§A2.5) and Mumford
+  maps (§A2.3); in 1.6 the universal vector extension of 1.2(c) is read with `A` such an abelian scheme.
+  Every abelian scheme of the first kind is one of the second kind, and one of the second kind with a
+  closed immersion into `S × ℙ^N_ℤ` over `S` is one of the first kind (AbelianDualityAndLifting
+  §1.1 (a)).
 - **Routes and statuses.** A *complete route* (the filed status T1) uses only Mathlib, the pinned Tau
   Ceti, cited sections of other roadmaps with the Additions below, and earlier sections. It proves
   the statement for the line classes and cohomology just named; it reaches the formal library's own
@@ -69,22 +73,28 @@ proves the lifting theorems and the existence of models.
   stated exactly, with the route the formal library takes, step by step. "Proved in the formal
   library" means a declaration with a closed term there; the Provenance section below names it.
 - **Named classes.** Some statements assume named classes, as the formal library does: (Rig), the
-  rigidity statement among AbelianDualityAndLifting's instance arguments (`Γ(S, O_S) ≅ Γ(A, O_A)` for
-  an abelian scheme over a locally Noetherian `S`); *the lower bound* `rdim_x(A) ≤ h¹(A, O_A)`
-  (AbelianDualityAndLifting 1.2(b)); *the class of the dual* (AbelianDualityAndLifting 2.4, with its
-  fields (existence), (pair), (swap) and (polar)); and four classes stated here, (BC) in 1.2(d), (UV)
-  in 1.2(e), (Hilb) in 2.3(c) and (Mod) in 3.5(e), each with its proof. "Given (Rig)" means the
-  statement assumes it. No statement here assumes the resolution statement (R) or (R₀) of
+  rigidity statement among the instance arguments in the Conventions of AbelianDualityAndLifting
+  (`Γ(S, O_S) → Γ(A, O_A)` bijective for every abelian scheme `A` over a locally Noetherian `S`);
+  *the lower bound*, the inequality `rdim_x(A) ≤ h¹(A, O_A)` for every abelian variety `A` over a field
+  and every point `x` of `A` (AbelianDualityAndLifting §1.2 (b)); *the class of the dual*, the sixteen
+  statements on the dual of AbelianDualityAndLifting §2.4, of which this roadmap uses (existence),
+  (pair), (swap) and (polar); and four classes stated here, (BC) in 1.2(d), (UV) in 1.2(e), (Hilb)
+  in 2.3(c) and (Mod) in 3.5(e), each with its proof. "Given (Rig)" means the statement assumes it.
+  No statement here assumes the resolution statement (R) or (R₀) of
   DivisorClassesOnSurfacesOverFiniteFields §10.6; the formal library's closed terms of the class of
-  the dual and of the lower bound pass through (R₀), as AbelianDualityAndLifting records.
+  the dual and of the lower bound pass through (R₀), as the provenance section of
+  AbelianDualityAndLifting records.
 - **Numbering.** The sections carry the numbers of the filed text: Layer 1 holds 1.1 and 1.2, Layer 2
   holds 2.3 and 2.4, Layer 3 holds 3.5; their clause letters and the labels (BC), (UV), (Hilb), (Mod),
   (H1), (H2), (c1), (c2), (d1), (d2) are kept. The general forms continue the count: 1.6 in Layer 1,
   3.7–3.9 in Layer 3. The seven statements this roadmap adds to other roadmaps keep the labels
   Addition 1 to Addition 7; they are stated in full at the end of this README. AbelianDualityAndLifting
   has an Addition 1 of its own with the same home; "Addition 1" here is always this roadmap's.
-- **Citations of other roadmaps.** AbelianDualityAndLifting is cited by section ids without a sign:
-  the ids 1.1, 1.2 and 2.4 of the text filed for it, with clause letters and field names.
+- **Citations of other roadmaps.** AbelianDualityAndLifting, the first part of this pair, is a
+  supplier of this roadmap and comes before it in the merge order: its §§1.1, 1.2 and 2.4, with their
+  clause letters and the labels of §2.4, are prerequisites of §§1.1, 1.2, 2.4 and 3.5 here and are
+  cited with a sign like the sections of every other roadmap; (Rig) is among the instance arguments of
+  its Conventions.
 - **Cocycle sign.** A trivialisation `t` of an additive cocycle `c` satisfies
   `t(φ_*x) = φ(t(x)) + c(x, φ)`; so every rule `t`, natural or not, defines the cocycle
   `c_t(x, φ) = t(φ_*x) − φ(t(x))`, of which it is a trivialisation.
@@ -156,7 +166,7 @@ linear growth over `C`, so the sums form a subring; a ring map carries sequences
 exactly when `p` divides `x`, that is `ker π = pR`.
 
 **(c) Homomorphisms after base change.** Let `A` be a commutative group over `Spec k`, `B` one over
-`Spec l` (AbelianDualityAndLifting 1.1(a)), and `s : k → R`, `t : l → R` ring maps. A *homomorphism
+`Spec l` (AbelianDualityAndLifting §1.1 (a)), and `s : k → R`, `t : l → R` ring maps. A *homomorphism
 from `A` to `B` over `(s, t)`* is, for every ring map `j : R → T`, an additive map from the points of
 `A` over `j ∘ s` to the points of `B` over `j ∘ t`, natural in `T`: a homomorphism `A_R → B_R` of the
 base changes. Prove that these form an abelian group, compose over a common middle base, and base
@@ -209,7 +219,7 @@ faithfully flat over `B†`, whence `B†` is Noetherian; (v) is proved in the f
 `p ∈ ℕ`, with a complete route for `p` prime and the library's route otherwise. Addition 5 has a
 complete route.
 
-*Needs:* AbelianDualityAndLifting 1.1; DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1;
+*Needs:* AbelianDualityAndLifting §1.1; DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1;
 AdicSpacesPartIV §F1.5 and AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a
 subring); Mathlib `AdicCompletion.flat_of_isNoetherian`, `Module.free_of_finite_type_torsion_free`,
 `Module.Flat`; Tau Ceti `AdicCompletion.faithfullyFlat_of_le_jacobson`,
@@ -281,7 +291,7 @@ AbelianSchemesAndArithmeticModuli §A4.2 with `i` the inverse of `V(u)` is a vec
 coordinates of rank `n` whose map `u` in the Comparison is this isomorphism, hence universal; no
 class argument is used. (UV) follows by 1.1(d). Recorded, the library's route, which does not use
 `E(A)`: it builds `E` as the fibre product over `A` of the `𝔾_a`-torsors of cocycles (a) of a basis
-of `H¹(A, O_A)`, a free module stable under base change by (BC) and AbelianDualityAndLifting 1.2 on
+of `H¹(A, O_A)`, a free module stable under base change by (BC) and AbelianDualityAndLifting §1.2 on
 the fibres, with the group law given by the primitivity of these classes, and proves universality
 from the basis and the constancy of functions ((Rig), and (BC) in degree `0`).
 
@@ -328,7 +338,7 @@ complete route, proved in the formal library with no class argument; the Compari
 (e): complete route, proved in the formal library given (Rig), (BC) and the lower bound; Addition 7:
 complete route.
 
-*Needs:* §1.1; AbelianDualityAndLifting 1.1 and 1.2; DivisorClassesOnSurfacesOverFiniteFieldsPartII
+*Needs:* §1.1; AbelianDualityAndLifting §§1.1 and 1.2; DivisorClassesOnSurfacesOverFiniteFieldsPartII
 §1.1; JacobianChallenge §C.2; SchemeAndStackFoundations §§1.15, 2.3, 2.6, 2.9 and 2.10;
 SchemeAndStackFoundations Layer 1 (its section on smoothness of torsors under smooth groups);
 AbelianSchemesAndArithmeticModuli §§A0.3, A1.3, A2.1, A4.2 and A4.4; Tau Ceti
@@ -374,9 +384,9 @@ SchemeAndStackFoundations Layer 1 (its section on smoothness of torsors under sm
 
 ### Dependencies
 
-1.1 needs AbelianDualityAndLifting 1.1, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1,
+1.1 needs AbelianDualityAndLifting §1.1, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1,
 AdicSpacesPartIV §F1.5 and AdicSpacesPartIV Layer F1 for Addition 5, with Mathlib and Tau Ceti. 1.2
-needs 1.1, AbelianDualityAndLifting 1.1 and 1.2, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1,
+needs 1.1, AbelianDualityAndLifting §§1.1 and 1.2, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1,
 JacobianChallenge §C.2, SchemeAndStackFoundations §§1.15, 2.3, 2.6, 2.9 and 2.10,
 SchemeAndStackFoundations Layer 1 for Addition 7, and AbelianSchemesAndArithmeticModuli §§A0.3, A1.3,
 A2.1, A4.2 and A4.4. 1.6 needs 1.2 and AbelianSchemesAndArithmeticModuli §§A1.3, A2.1, A4.2 and A4.4.
@@ -456,7 +466,7 @@ smooth. (1) Addition 1(7)(b) gives `m : U ×_A U → U` lifting the addition of 
 `m^*θⱼ(o) = pr₁^*θⱼ(o) + pr₂^*θⱼ(o)`, invariant forms being additive; so `θⱼ(o) ∈ H²(Z, O)` is
 primitive; a primitive class of degree `d ≥ 2` is `0`, because `H*(Z, O)` is the exterior algebra on
 `V = H¹(Z, O)` compatibly with products and pullbacks (AbelianSchemesAndArithmeticModuli §A4.4, with
-AbelianDualityAndLifting 1.2) and the component `∧^d V → V ⊗ ∧^(d−1) V` of the coproduct is
+AbelianDualityAndLifting §1.2) and the component `∧^d V → V ⊗ ∧^(d−1) V` of the coproduct is
 injective. (3) In `0 → T_Z → T_Y|Z → N → 0` on `Z ⊆ Y_k` the boundary of `ob(U) ∈ H¹(Z, N)` is `o = 0`
 (Addition 2(b)), so `ob(U)` comes from `H¹(Z, T_Y|Z)`; fullness makes `H¹(Z, T_Y|Z) → H¹(Z, N)` zero;
 so `ob(U) = 0` and `j` is liftable (Addition 2(a)). The library obtains (1) by the induction of
@@ -490,14 +500,14 @@ hypothesis says that `t_z^*L − L` on `A_T` comes from `T`, that is `z ∈ K(L)
 
 - (c1) Given the class of the dual: if `A`, `D` are in duality by `P`, then `K(P)[p] = 0` on `A × D`
   for every `p`, that is `K(P) = 0`; the proof does not use `p·z = 0`. Route: for `z = (z₁, z₂)` and
-  `x = (a, d)`, biadditivity (AbelianDualityAndLifting 2.4 (pair)) gives
+  `x = (a, d)`, biadditivity (AbelianDualityAndLifting §2.4 (pair)) gives
   `δ_x(z) − δ_0(z) = P(a, z₂) + P(z₁, d)`. If this is `0` for all `a`, `d`: `d = 0` shows that `z₂` and
-  `0` have the same row, so `z₂ = 0` (`P` is faithful, AbelianDualityAndLifting 1.1(f)); `a = 0` gives
-  `z₁ = 0` by the same for `P^t` (AbelianDualityAndLifting 2.4 (swap)).
+  `0` have the same row, so `z₂ = 0` (`P` is faithful, AbelianDualityAndLifting §1.1 (f)); `a = 0` gives
+  `z₁ = 0` by the same for `P^t` (AbelianDualityAndLifting §2.4 (swap)).
 - (c2) Given the class of the dual: for `A` an abelian variety and `L`, `H ∈ Pic A`, if
   `K(L)[p] = 0`, then `K(L + p·H)[p] = 0`. Route: with `D`, `P` dual to `A`
-  (AbelianDualityAndLifting 2.4 (existence)) and `f : A → D` satisfying the polarisation equation for
-  `H` (AbelianDualityAndLifting 2.4 (polar)), `(x + z)^*H − x^*H = P(x, f z) + z^*H`, and
+  (AbelianDualityAndLifting §2.4 (existence)) and `f : A → D` satisfying the polarisation equation for
+  `H` (AbelianDualityAndLifting §2.4 (polar)), `(x + z)^*H − x^*H = P(x, f z) + z^*H`, and
   `p·P(x, f z) = P(x, f(p z)) = 0` when `p z = 0`; so `p·H` adds to `δ_x(z)` the term `p·z^*H`,
   independent of `x`. In the tree this is `φ_(L+p·H) = φ_L + p·φ_H` (AbelianSchemesAndArithmeticModuli
   §A2.3), which agrees with `φ_L` on `p`-torsion.
@@ -518,7 +528,7 @@ value `v`.
   `H¹(di) : H¹(A, T_A) → H¹(A, i^*T_ℙ)` is onto. Neither `p` prime nor `i` an immersion is asked.
   Route: let `∂⁰`, `∂¹` be the boundary maps of the Euler sequence into `H¹(A, O)` and `H²(A, O)`.
   (1) `β(v) = ∂⁰(di(ξ_v))` is injective on `Lie A` by (d1), and `dim Lie A = dim A = h¹(A, O)`
-  (AbelianDualityAndLifting 1.1(f) and 1.2), so `β` is bijective. (2) `T_A = O_A ⊗ Lie A`, and
+  (AbelianDualityAndLifting §§1.1 (f) and 1.2), so `β` is bijective. (2) `T_A = O_A ⊗ Lie A`, and
   `∂¹ ∘ H¹(di)` sends `a ⊗ v` to the cup product of `a` with `β(v)` up to sign, boundary maps being
   linear over the cohomology of `O`; `H¹ ⊗ H¹ → H²` is onto (AbelianSchemesAndArithmeticModuli §A4.4);
   so `∂¹ ∘ H¹(di)` is onto. (3) `H¹(A, L^ι) = 0`, so `∂¹` is injective; hence `H¹(di)` is onto.
@@ -543,7 +553,7 @@ complete routes, proved given the class of the dual; (d1): complete route with A
 with no class argument; (d2): complete route, proved given (Rig) and the lower bound; Additions 1 and
 4 have complete routes.
 
-*Needs:* §§1.1 and 2.3; AbelianDualityAndLifting 1.1, 1.2 and 2.4; AbelianSchemesAndArithmeticModuli
+*Needs:* §§1.1 and 2.3; AbelianDualityAndLifting §§1.1, 1.2 and 2.4; AbelianSchemesAndArithmeticModuli
 §§A2.3, A3.6, A4.4, A4.7, A4.8 and A4.12; AbelianSchemesAndArithmeticModuli Layer A1 (its section on
 rigidity along the Jacobson radical and lifting of group laws); SchemeAndStackFoundations Layer 4 (its
 sections on embedded deformations and on smoothness of Hilbert schemes); SchemeAndStackFoundations
@@ -560,7 +570,7 @@ Layer 5 (its section on the Euler sequence and first-order motions).
 
 2.3 needs 1.1, DivisorClassesOnSurfacesOverFiniteFields §10.1, SchemeAndStackFoundations §§0.14, 1.31, 4.2 and 4.14, SchemeAndStackFoundations Layer
 4 for Additions 2 and 3, and AlgebraicModuliForArithmeticGeometry §8.4. 2.4 needs 1.1, 2.3,
-AbelianDualityAndLifting 1.1, 1.2 and 2.4, AbelianSchemesAndArithmeticModuli §§A2.3, A3.6, A4.4, A4.7,
+AbelianDualityAndLifting §§1.1, 1.2 and 2.4, AbelianSchemesAndArithmeticModuli §§A2.3, A3.6, A4.4, A4.7,
 A4.8 and A4.12, AbelianSchemesAndArithmeticModuli Layer A1 for Addition 1, SchemeAndStackFoundations
 Layer 4 for Additions 2 and 3, and SchemeAndStackFoundations Layer 5 for Addition 4.
 
@@ -593,7 +603,7 @@ Apply (1). The embedding is by `P + p·n·[H]`; `P` itself need not be ample (2.
 follows from 3.8 for the tree's objects, with no named class.
 
 **(c) The exported case.** With `R`, `S`, `π`, `p` as in (b), a dual pair `(A, D, P)` over `Spec S`
-(AbelianDualityAndLifting 1.1(b)) and the same four classes: `A × D` lifts along `π`. Route: `A × D`
+(AbelianDualityAndLifting §1.1 (b)) and the same four classes: `A × D` lifts along `π`. Route: `A × D`
 is an abelian scheme; on a field fibre `A_k` and `D_k` are in duality by `P_k`, so `K(P_k)[p] = 0` on
 `A_k × D_k` (2.4(c1)) for every choice of base change (2.4(c)); apply (b).
 
@@ -627,7 +637,7 @@ surjection (d); `p = 0` in `k` and `0 < p`. By (c) there are an abelian scheme `
 Cartesian arrow `c : A × D → B` along `Spec π`, and `B` has a universal vector extension by 1.2(e).
 Let `i` be the inclusion `A → A × D` followed by `c`, and `r` the inverse of `c` on `B_k` followed by
 the projection to `A` (1.1(c)); `r ∘ i = id`. (field): `A` is an abelian variety, as it has a
-universal vector extension; AbelianDualityAndLifting 2.4 (existence) and (pair) give a dual pair
+universal vector extension; AbelianDualityAndLifting §2.4 (existence) and (pair) give a dual pair
 `(A, D, P)` over `Spec k`; apply (pair). (Mod) also follows from 3.9 and 3.5(d) for the tree's
 objects.
 
@@ -648,7 +658,7 @@ the class of the dual; (c): complete route, proved given the same; (d): complete
 6, proved with no class argument; (e): complete route, proved given (Rig), the lower bound, the class
 of the dual, (Hilb) and (BC); Addition 6 has a complete route.
 
-*Needs:* §§1.1, 1.2, 2.3 and 2.4; AbelianDualityAndLifting 1.1 and 2.4; JacobianChallenge §C.2;
+*Needs:* §§1.1, 1.2, 2.3 and 2.4; AbelianDualityAndLifting §§1.1 and 2.4; JacobianChallenge §C.2;
 SchemeAndStackFoundations §§0.14 and 2.6; AlgebraicModuliForArithmeticGeometry §1.4;
 AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring);
 PadicDifferentialEquationsAndRigidCohomology Layer RD.3 (its section on the henselian property of
@@ -787,7 +797,7 @@ so `Q = 0`.
 
 ### Dependencies
 
-3.5 needs 1.1, 1.2, 2.3, 2.4, AbelianDualityAndLifting 1.1 and 2.4, JacobianChallenge §C.2,
+3.5 needs 1.1, 1.2, 2.3, 2.4, AbelianDualityAndLifting §§1.1 and 2.4, JacobianChallenge §C.2,
 SchemeAndStackFoundations §§0.14 and 2.6, AlgebraicModuliForArithmeticGeometry §1.4, AdicSpacesPartIV
 Layer F1 for Addition 5 and PadicDifferentialEquationsAndRigidCohomology Layer RD.3 for Addition 6. 3.7
 needs DivisorClassesOnSurfacesOverFiniteFields §10.1, SchemeAndStackFoundations §§0.14 and 1.31, AbelianSchemesAndArithmeticModuli §§A0.1, A1.1, A2.5,
@@ -863,12 +873,12 @@ class (Mod) (3.5, 3.7–3.9). Lifting abelian schemes along henselian pairs is t
 roadmap, so 3.7 is stated here rather than as a consequence in PELModuli, whose smooth moduli stacks
 it uses.
 
-It leaves to the named roadmaps, which state them:
+It leaves to the named roadmaps, each earlier in the merge order:
 
 - AbelianDualityAndLifting: commutative groups over a base, the library's abelian schemes, sections,
   Cartesian arrows, pairings, biadditivity, duality by `P`, dual pairs, rows and faithful pairings
-  (its 1.1); `h¹(A, O_A) = dim A` and the lower bound (its 1.2); the class of the dual (its 2.4); the
-  rigidity class (Rig).
+  (its §1.1); `h¹(A, O_A) = dim A` and the lower bound (its §1.2); the class of the dual (its §2.4); the
+  rigidity class (Rig) (its Conventions).
 - DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1: points, `Pic`, `H¹(X, O_X)`, the Lie algebra,
   and the description of the identifications with the formal library's objects.
 - DivisorClassesOnSurfacesOverFiniteFields §10.1: projectivity of a morphism.
@@ -934,10 +944,16 @@ formal library and the weak universality on weakly complete test rings are not t
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 
-Its 1.1 (objects over a base, pairings, dual pairs, rows, faithful pairings, the comparison of the
-library's abelian schemes with those of AbelianSchemesAndArithmeticModuli §A0.1), its 1.2 (`h¹ = dim`,
-the lower bound) and its 2.4 (the class of the dual with the fields (existence), (pair), (swap) and
-(polar)), and its rigidity class (Rig), each as the text filed for it states.
+The first part of this pair, before this roadmap in the merge order. §1.1: commutative groups over a
+base with their points and sections, Cartesian arrows, pairings and their values; in (a) the
+comparison of the good projective commutative groups over `S` with the abelian schemes of
+AbelianSchemesAndArithmeticModuli §A0.1 that are projective over `S`; in (b) biadditivity, duality by
+`P` over a field and dual pairs (fibrewise duality); in (c) and (d) rows, same rows and faithful
+pairings; in (f) the faithfulness of duality and the relative dimension `dim G` of a good group over a
+field. §1.2: `h¹(A, O_A) = dim A` for every abelian variety over a field, with (b) the lower bound
+`rdim_x(A) ≤ h¹(A, O_A)`. §2.4: the sixteen statements on the dual over a field, of which (existence),
+(pair), (swap) and (polar) are used. The rigidity statement (Rig) among the instance arguments of its
+Conventions.
 
 ### From TauCetiRoadmap.DivisorClassesOnSurfacesOverFiniteFieldsPartII
 
@@ -959,8 +975,9 @@ degree), §A2.6 (representatives, graph bundle, `M³` relatively very ample), §
 §A4.4 (exterior structure, local freeness and base change of `R^iπ_*O_A`), and §§A4.7, A4.8, A4.12
 named as different statements in 2.4(b).
 
-Section added at the end of Layer A1 (Addition 1; AbelianDualityAndLifting's Addition 1 is the clause
-(5) before it, and these are clauses (6) and (7) of the same rigidity statement). Throughout, `R` is a
+Section added at the end of Layer A1 (Addition 1, with clauses (6) and (7) that continue the rigidity
+statements of §A1.2; AbelianDualityAndLifting adds its own Addition 1, on the isomorphism locus, at the
+end of the same layer). Throughout, `R` is a
 Noetherian ring, `I` an ideal in its Jacobson radical, and a subscript `0` is reduction modulo `I`. Two
 remarks: (J) a closed subset of a proper `R`-scheme which misses the fibre over `V(I)` is empty (its
 image in `Spec R` is closed and contains no closed point); (I) a morphism `u : W → W′` of proper
@@ -1084,22 +1101,25 @@ finitely generated algebras).
 Section added at the end of Layer F1 (Addition 5, home §F1.5, weak completeness relative to a
 subring). (a) The relative form, for `p ∈ ℕ`. For a ring `A` and a subring `C`, linear growth over
 `C`, sums, weak completeness over `C` at `p` and the weak completion `W` of `A` over `C` at `p` are as
-in 1.1(a) ("at `p`" alone, and `A†`, when `C` is the image of `ℤ`); then `1 − pa` is a unit for every
-`a ∈ A`; `W/pⁿW = A/pⁿA` for every `n`; `W` is weakly complete over the image of `C`; every ring map `f`
-from `A` to a ring weakly complete over `f(C)` at `p` extends to exactly one ring map from `W`; `p` is a
-nonzerodivisor of `W` if it is one of `A`; and if `A` is weakly complete over `C` at `p`, `f : A → B` is
-an integral ring map and `⋂ pⁿB = 0`, then `B` is weakly complete over `f(C)` at `p`. (b) For `p` prime
+in 1.1(a) ("at `p`" alone, and `A†`, when `C` is the image of `ℤ`). If `A` is weakly complete over `C`
+at `p`, then `1 − pa` is a unit for every `a ∈ A`. For every `A` and `C`: `W/pⁿW = A/pⁿA` for every
+`n`; `W` is weakly complete over the image of `C`; every ring map `f` from `A` to a ring weakly complete
+over `f(C)` at `p` extends to exactly one ring map from `W`; `p` is a nonzerodivisor of `W` if it is
+one of `A`; and if `A` is weakly complete over `C` at `p`, `f : A → B` is an integral ring map and
+`⋂ pⁿB = 0`, then `B` is weakly complete over `f(C)` at `p`. (b) For `p` prime
 and `B` of finite type over `ℤ`, the weak completion `B†` of (a) is `(B ⊗ ℤ_p)†` of §F1.5; it is
 Noetherian, the `p`-adic completion of `B` is faithfully flat over it, and each of its quotients is
 weakly complete at `p`; if `R` is dagger-finite at `p`, a quotient of such a `B†`, and `R′` is of
 finite type over `R`, then `R′†` is dagger-finite at `p`. (c) Let `p ∈ ℕ`, `R` weakly complete at `p`
 with `p` a nonzerodivisor, and `k = R/pR`. If `k` is a domain, `R` is a domain. If moreover `R` is
-Noetherian and `k` has free flat modules, `R` has free flat modules. Route. (a): the sum of `(aⁿ)` is
-inverse to `1 − pa`. Sums and Cauchy products of sequences of linear growth over `C` have linear
-growth over `C`: `W` is a ring, onto each `A/pⁿA` with kernel `pⁿW` (shift the sequence). A sequence of
-linear growth in `W` over the image of `C` is `Σ p^N z_N` with `(z_N)` of linear growth over `C` in
-`A`, so its sum is in `W`. A ring map `f` carries sequences of linear growth over `C` to such
-sequences over `f(C)`, whose sums give the extension, unique as the target is separated. `p` is a
+Noetherian and `k` has free flat modules, `R` has free flat modules. Route. (a): when `A` is weakly
+complete over `C`, the sequence `(aⁿ)` has linear growth over `C` (take `s = {a}`), and its sum is
+inverse to `1 − pa`, as `(1 − pa)(1 + pa + ⋯ + p^(n−1)a^(n−1)) = 1 − pⁿaⁿ` and `⋂ pⁿA = 0`. Sums and
+Cauchy products of sequences of linear growth over `C` have linear growth over `C`: `W` is a ring,
+onto each `A/pⁿA` with kernel `pⁿW` (shift the sequence). A sequence of linear growth in `W` over
+the image of `C` is `Σ p^N z_N` with `(z_N)` of linear growth over `C` in `A`, so its sum is in `W`.
+A ring map `f` carries sequences of linear growth over `C` to such sequences over `f(C)`, whose sums
+give the extension, unique as the target is separated. `p` is a
 nonzerodivisor of the `p`-adic completion of `A` if it is one of `A`. For the integral clause,
 reducing monomials by integral equations, a sequence of linear growth over `f(C)` is
 `Σ_i f(x^(i)_n)·g_i` with finitely many `g_i ∈ B` and sequences `x^(i)` of linear growth over `C`. For

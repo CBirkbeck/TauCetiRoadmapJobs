@@ -216,7 +216,7 @@
       "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/HomOver.lean (HomOver); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/HomCart.lean (equiv)"
      },
      "prerequisites": [
-      "roadmap:AbelianDualityAndLifting 1.1"
+      "roadmap:AbelianDualityAndLifting §1.1"
      ],
      "api": [
       {
@@ -326,7 +326,7 @@
      },
      "prerequisites": [
       "target:1.2.a",
-      "roadmap:AbelianDualityAndLifting 1.1"
+      "roadmap:AbelianDualityAndLifting §1.1"
      ],
      "api": [],
      "tests": []
@@ -345,7 +345,7 @@
      },
      "prerequisites": [
       "target:1.2.b",
-      "roadmap:AbelianDualityAndLifting 1.1"
+      "roadmap:AbelianDualityAndLifting §1.1"
      ],
      "api": [],
      "tests": [
@@ -413,7 +413,7 @@
       "target:1.2.d",
       "target:1.1.d",
       "target:1.2.comparison",
-      "roadmap:AbelianDualityAndLifting 1.2",
+      "roadmap:AbelianDualityAndLifting §1.2",
       "roadmap:AbelianSchemesAndArithmeticModuli §A1.3",
       "roadmap:AbelianSchemesAndArithmeticModuli §A2.1",
       "roadmap:AbelianSchemesAndArithmeticModuli §A4.2"
@@ -606,7 +606,7 @@
       "gap:addition-1-rigidity-jacobson",
       "gap:addition-2-embedded-deformations",
       "roadmap:AbelianSchemesAndArithmeticModuli §A4.4",
-      "roadmap:AbelianDualityAndLifting 1.2"
+      "roadmap:AbelianDualityAndLifting §1.2"
      ],
      "api": [],
      "tests": [
@@ -693,8 +693,8 @@
      },
      "prerequisites": [
       "target:2.4.c",
-      "roadmap:AbelianDualityAndLifting 1.1",
-      "roadmap:AbelianDualityAndLifting 2.4"
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:AbelianDualityAndLifting §2.4"
      ],
      "api": [],
      "tests": [
@@ -720,7 +720,7 @@
      },
      "prerequisites": [
       "target:2.4.c",
-      "roadmap:AbelianDualityAndLifting 2.4",
+      "roadmap:AbelianDualityAndLifting §2.4",
       "roadmap:AbelianSchemesAndArithmeticModuli §A2.3"
      ],
      "api": [],
@@ -771,8 +771,8 @@
      },
      "prerequisites": [
       "target:2.4.d1",
-      "roadmap:AbelianDualityAndLifting 1.1",
-      "roadmap:AbelianDualityAndLifting 1.2",
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:AbelianDualityAndLifting §1.2",
       "roadmap:AbelianSchemesAndArithmeticModuli §A4.4",
       "gap:addition-4-euler-sequence"
      ],
@@ -806,7 +806,7 @@
      },
      "prerequisites": [
       "target:2.4.c",
-      "roadmap:AbelianDualityAndLifting 1.1"
+      "roadmap:AbelianDualityAndLifting §1.1"
      ],
      "api": [],
      "tests": []
@@ -863,7 +863,7 @@
      "prerequisites": [
       "target:3.5.b",
       "target:2.4.c1",
-      "roadmap:AbelianDualityAndLifting 1.1"
+      "roadmap:AbelianDualityAndLifting §1.1"
      ],
      "api": [],
      "tests": []
@@ -953,7 +953,7 @@
       "target:1.2.e",
       "target:1.1.a.dagger_finite",
       "gap:addition-5-weak-completeness-relative",
-      "roadmap:AbelianDualityAndLifting 2.4"
+      "roadmap:AbelianDualityAndLifting §2.4"
      ],
      "api": [],
      "tests": []
@@ -1095,11 +1095,11 @@
   {
    "roadmap": "AbelianDualityAndLifting",
    "sections": [
-    "1.1",
-    "1.2",
-    "2.4"
+    "§1.1",
+    "§1.2",
+    "§2.4"
    ],
-   "what": "objects over a base, dual pairs, faithful pairings, h¹ = dim and the lower bound, the class of the dual, (Rig)."
+   "what": "The first part of this pair, before this roadmap in the merge order: §1.1 (a), (b), (c), (d), (f) (groups over a base, the comparison of good projective groups with projective abelian schemes, pairings, biadditivity, dual pairs, rows, faithfulness, dim G), §1.2 (b) (the lower bound rdim_x(A) ≤ h¹(A, O_A)), §2.4 (existence), (pair), (swap), (polar) (the class of the dual), and (Rig) from its Conventions."
   },
   {
    "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
@@ -1261,7 +1261,7 @@
    "supplier": "AbelianSchemesAndArithmeticModuli",
    "section": "Layer A1: Rigidity and normalized line bundles",
    "needs": "No section states rigidity of morphisms to smooth separated group schemes along an ideal in the Jacobson radical of a Noetherian ring, or the lifting of group laws of smooth proper deformations of abelian schemes over Artinian local rings and henselian pairs.",
-   "detail": "Section at the end of Layer A1, after the clause (5) of AbelianDualityAndLifting's Addition 1. R Noetherian, I ⊆ Jac(R). (J) closed subsets of proper R-schemes missing V(I) are empty; (I) u : W → W′ of proper R-schemes, W flat, u₀ iso ⇒ u iso. (6) Two T-morphisms P → Q (P proper flat over T proper over R, Q smooth separated, P₀ abelian, Q₀ group) agreeing on P₀ and along a section are equal; Hom_R(A, B) → Hom(A₀, B₀) injective. (7)(a) X smooth proper over R with X₀ abelian and m restricting to the addition: m is a commutative group law and X an abelian scheme. (b) m exists for R Artinian local with maximal ideal I, and for (R, I) henselian with X projective. Routes as in the README (SSF §§3.8, 4.1, §A0.3(1), JC §C.2, EllipticSurfacesAndUniruledness §0.4, Additions 2(c), 3(c))."
+   "detail": "Section at the end of Layer A1, with clauses (6), (7) continuing the rigidity statements of §A1.2 (AbelianDualityAndLifting adds its own Addition 1, on the isomorphism locus, at the end of the same layer). R Noetherian, I ⊆ Jac(R). (J) closed subsets of proper R-schemes missing V(I) are empty; (I) u : W → W′ of proper R-schemes, W flat, u₀ iso ⇒ u iso. (6) Two T-morphisms P → Q (P proper flat over T proper over R, Q smooth separated, P₀ abelian, Q₀ group) agreeing on P₀ and along a section are equal; Hom_R(A, B) → Hom(A₀, B₀) injective. (7)(a) X smooth proper over R with X₀ abelian and m restricting to the addition: m is a commutative group law and X an abelian scheme. (b) m exists for R Artinian local with maximal ideal I, and for (R, I) henselian with X projective. Routes as in the README (SSF §§3.8, 4.1, §A0.3(1), JC §C.2, EllipticSurfacesAndUniruledness §0.4, Additions 2(c), 3(c))."
   },
   {
    "slug": "addition-2-embedded-deformations",
@@ -1309,7 +1309,7 @@
    "supplier": "AdicSpacesPartIV",
    "section": "Layer F1: dagger geometry and overconvergent de Rham complexes",
    "needs": "No section states weak completeness of a ring over a subring at an arbitrary p ∈ ℕ, the universal property of the relative weak completion for rings that are not finitely generated, the comparison of B† for B of finite type over ℤ with (B ⊗ ℤ_p)†, or the domain and free-module clauses.",
-   "detail": "Section at the end of Layer F1 (home §F1.5). (a) Relative form at p ∈ ℕ: linear growth, sums, weak completeness over C, weak completion W; 1 − pa units, W/pⁿW = A/pⁿA, W weakly complete over the image of C, unique extensions to rings weakly complete over f(C), regularity of p, integral extensions. (b) For p prime and B of finite type over ℤ, B† = (B ⊗ ℤ_p)† of §F1.5, Noetherian, faithfully flat completion, quotients weakly complete; R′† dagger-finite for R′ of finite type over a dagger-finite R. (c) R weakly complete at p with p regular and k = R/pR: k a domain ⇒ R a domain; R Noetherian and k with free flat modules ⇒ R with free flat modules. The finitely generated case of (a) is Tau Ceti's weakCompletion with O = C, π = p."
+   "detail": "Section at the end of Layer F1 (home §F1.5). (a) Relative form at p ∈ ℕ: linear growth, sums, weak completeness over C, weak completion W; 1 − pa a unit for every a when A is weakly complete over C; for every A, W/pⁿW = A/pⁿA, W weakly complete over the image of C, unique extensions to rings weakly complete over f(C), regularity of p, integral extensions. (b) For p prime and B of finite type over ℤ, B† = (B ⊗ ℤ_p)† of §F1.5, Noetherian, faithfully flat completion, quotients weakly complete; R′† dagger-finite for R′ of finite type over a dagger-finite R. (c) R weakly complete at p with p regular and k = R/pR: k a domain ⇒ R a domain; R Noetherian and k with free flat modules ⇒ R with free flat modules. The finitely generated case of (a) is Tau Ceti's weakCompletion with O = C, π = p."
   },
   {
    "slug": "addition-6-weakly-complete-henselian",
