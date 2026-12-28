@@ -77,11 +77,6 @@ Kato and Trihan.
   class and the transfer class) hold the vocabulary in which 4.10 is stated; they stand before 4.10 in
   the text. The statements the family labels *Addition 1* and *Addition 2* are DeligneWeightsAndPurity
   §4.8 and SchemeAndStackFoundations §2.27.
-- **Citations.** On the *Needs:* lines, the sections of AbelianDualityAndLifting,
-  NeronModelsAndHeightsPartII and FunctionFieldLeadingTerms are named in parentheses after the
-  roadmap's name, as in `NeronModelsAndHeightsPartII (its sections §§1.1 and 1.6)`, and the sections
-  DeligneWeightsAndPurity §4.8 and SchemeAndStackFoundations §2.27 after the layer that holds them; the
-  Dependencies paragraphs and the supplier contracts cite the same sections in the usual form.
 - **Bases and windows.** A *base* `B`, its finite field `k` of characteristic `p`, `q = #k`, the curve
   `X`, the function field `K`, the generic point `η`, the places `v` (closed points) with residue
   fields `k_v`, `q_v = #k_v`, local rings `O_v`, completions `Ô_v` and `K_v = Frac Ô_v`, and the
@@ -124,7 +119,7 @@ Kato and Trihan.
   has the open `𝕋_p`.
 - **Analysis.** For a prime power `q` and `s ∈ ℂ`, `q^(1−s) = exp((1 − s)·log q)` with the real
   logarithm. The logarithm of a nonzero complex number is the principal one. Unconditional
-  convergence of products and sums over a countable index set is Mathlib's `HasProd` and `HasSum`.
+  convergence of products and sums over an index set is Mathlib's `HasProd` and `HasSum`.
 - **`ℓ`-adic cohomology.** For a scheme `Y` and a prime `ℓ` invertible on `Y`,
   `H^i(Y, ℚ_ℓ) = ℚ_ℓ ⊗_(ℤ_ℓ) lim_n H^i(Y, ℤ/ℓ^n)` with Mathlib's `CategoryTheory.Sheaf.H` on the small
   étale site and pullback of SchemeAndStackFoundations §2.1, as in
@@ -149,16 +144,16 @@ Kato and Trihan.
   of `(s − 1)^r`; heights are rational, measured with logarithms to base `p`, and the factor `log p`
   enters through the regulator. Witness (a constant elliptic curve, 1.1): for `E` over `𝔽_p` with
   `#E(𝔽_p) = N₀` and `A = E ⊗ 𝔽_p(T)` over `ℙ¹`, the leading value and the formula are both `p/N₀²`.
-- **Classes and statuses.** A *class* is a proposition stated as a definition; a statement that
-  assumes one names it. *T1*: the route written is complete from Mathlib, the pinned Tau Ceti, the
-  cited sections of other roadmaps (among them DeligneWeightsAndPurity §4.8 and
-  SchemeAndStackFoundations §2.27) and earlier sections, the classes named being hypotheses. *T2*:
-  the statement is exact and the route names the formal library's steps in order with what each
-  takes, its side conditions being the library's. *Proved in the collection's Lean development* is said of a statement whose class has a closed term in the
-  assembly file of the formal library OAI26lib (FunctionFieldBSD, Assembly/BirchSwinnertonDyer.lean);
-  that library works in universe `0` with objects of its own (its étale site, Godement cohomology,
-  line classes and groups given by points), the status refers to those objects, and its closed terms
-  pass through the library's resolution term. The statements below are made on the objects of these
+- **Classes and statuses.** A *class* is a proposition stated as a definition; a statement that assumes
+  one names it. *T1*: the route written is complete from Mathlib, the pinned Tau Ceti, the cited sections
+  of other roadmaps (among them DeligneWeightsAndPurity §4.8 and SchemeAndStackFoundations §2.27) and
+  earlier sections, the classes named being hypotheses. *T2*: the statement is exact and the route names
+  the formal library's steps in order with what each takes, its side conditions being the library's.
+  *Proved in the collection's Lean development* is said of a statement whose class has a closed term in
+  the assembly file of the formal library OAI26lib (FunctionFieldBSD, Assembly/BirchSwinnertonDyer.lean);
+  that library works in universe `0` with objects of its own (its étale site, Godement cohomology, line
+  classes and groups given by points), the status refers to those objects, and its closed terms pass
+  through the library's resolution term. The statements below are made on the objects of these
   Conventions, and two objects of the library are carried to them, in 5.12 (c) and (h): its étale
   cohomology and its cohomology of `O_X`-modules are *Godement cohomology* `H^n_God(X, F)`, the `n`-th
   cohomology of the global sections of the Godement resolution of an abelian sheaf `F`, built from the
@@ -166,17 +161,27 @@ Kato and Trihan.
   Zariski site, its sheaves being given by their stalks and the germs of their sections, with groups in
   the universe of the schemes.
 - **Acceptance test.** The Lean file states the headline statements the pinned libraries carry with a
-  few simple definitions: the continuation from a germ and the leading term of every continuation in
-  the general form 2.5 (d) (`continuation_of_germ`, `leading_of_germ`), positivity of a lead with
+  few simple definitions: the incomplete Euler product in the unconditional form 2.3 (d)
+  (`incomplete_euler_product`), the continuation from a germ and the leading term of every continuation
+  in the general form 2.5 (d) (`continuation_of_germ`, `leading_of_germ`), positivity of a lead with
   bounded ghost components after a positive factor is removed, 2.4 (e) (`lead_pos_of_bounded_ghost_add`),
-  and the two main terms of 3.8 (c) (`two_main_terms`). It defines, on pairs of rational polynomials,
-  the ghost components (`ghost`) and leads (`IsLead`) of FunctionFieldLeadingTerms §§1.1 (a) and 1.3 (a)
-  (a roadmap's Lean file imports no other roadmap's), the value at the shift (`shiftValue`) and the
-  quotient `L` of 1.1 (a) (`lValue`), continuations (`Continuation`, 1.1 (b)), leading terms
-  (`Leading`, 1.1 (c)), germs (`Germ`, 2.5) and the point count `#X(k_n)` (`pointCount`, 3.8). The
-  other headlines speak of bases, abelian schemes and their Frobenius polynomials, Néron models, `Ш`,
-  local polynomials and `ℓ`-adic cohomology, which the pinned libraries do not carry; its docstring
-  names them.
+  the two main terms of 3.8 (c) (`two_main_terms`) and the sign over the torus in the form 3.9 (c)
+  (`sign_on_torus`). It defines, on pairs of rational polynomials, the ghost components (`ghost`) and
+  leads (`IsLead`) of FunctionFieldLeadingTerms §§1.1 (a) and 1.3 (a) (a roadmap's Lean file imports no
+  other roadmap's), the value at the shift (`shiftValue`) and the quotient `L` of 1.1 (a) (`lValue`),
+  continuations (`Continuation`, 1.1 (b)), leading terms (`Leading`, 1.1 (c)), germs (`Germ`, 2.5), the
+  point count `#X(k_n)` (`pointCount`, 3.8) and the torus `𝕋_p` (`torus`). It restates, with the bodies
+  of their homes, the points of a scheme with values in a ring (`pointOver`) and the polynomials fitted
+  to the point counts of a group over a finite field (`IsFittedToCounts`) of NeronModelsAndHeightsPartII
+  §1.1 (a), by which the Frobenius polynomials and traces of the fibres of an abelian scheme are given
+  (the trace being minus the subleading coefficient), and the H-projective morphisms of the Groups
+  bullet (`IsHProjective`) and the statement (R₀)_k of ResolutionInPositiveCharacteristic §8.1
+  (`ResolutionByProjectiveModifications`), with the bodies that roadmap's Lean file gives them. An
+  abelian scheme is there Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianScheme` with an H-projective
+  structure morphism; 2.3 (d) and 3.9 (c) are stated in universe `0`, where the fields
+  `GaloisField p n` of the trace sums lie. The other headlines (4.10, 4.11, 5.12 and 5.15) need the
+  local polynomials of an abelian variety at the places of a base, which the pinned libraries do not
+  carry; its docstring says so.
 
 ## Layer 1: The internal statement
 
@@ -210,8 +215,9 @@ nor an order; 5.12 (f) supplies both for the functions of (a).
 - `Leading(L, r, a)` and `Leading(M, r′, b)` imply `Leading(L·M, r + r′, ab)`.
 
 (d) *Finite cohomology.* For an `O_X`-module `M`, `FiniteCoh(M)` says that every `H^i(X, M)` (Tau
-Ceti `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`, a `k`-vector space) is finite-dimensional
-over `k` and that `H^i(X, M) = 0` for `i > 1`.
+Ceti `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`, Mathlib's `Sheaf.H` of the underlying
+abelian sheaf, a `k`-vector space with `k` acting through the endomorphisms of `M` by functoriality) is
+finite-dimensional over `k` and that `H^i(X, M) = 0` for `i > 1`.
 
 (e) *Local polynomials and rank.* For a family `P = (P_v)` in `ℚ[t]`, `LocalPolynomials(A, P)` says
 that for every place `v`, `P_v` is a local polynomial of `A` at `loc_v : K → K_v` for `q_v`
@@ -277,9 +283,11 @@ FunctionFieldBSD/BirchSwinnertonDyer.lean: atShift, lValue, Continuation, Leadin
 LocalPolynomials, rank, Regulator, formula, Heights, Finiteness, Claim, Covers and the class
 TheoremA.)
 
-*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.1 and 1.2; DivisorClassesOnSurfacesOverFiniteFields
-§§4.2 and 10.4; AbelianDualityAndLifting (its section §1.1, clauses (a1), (a2) and (b)); NeronModelsAndHeights
-§§2.2 and 3.4; NeronModelsAndHeightsPartII (its sections §§2.2 and 3.3); JacobianChallenge §E.2; Tau Ceti `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`,
+*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.1 and 1.2;
+DivisorClassesOnSurfacesOverFiniteFields §§4.2 and 10.4;
+AbelianDualityAndLifting §1.1 (clauses (a1), (a2) and (b)); NeronModelsAndHeights §§2.2 and 3.4;
+NeronModelsAndHeightsPartII §§2.2 and 3.3; JacobianChallenge §E.2; Tau Ceti
+`TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral`; Mathlib
 `AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`, `HasProd`, `Module.finrank`,
 `Nat.card`, `finprod`, `AddCommGroup.primaryComponent`.
@@ -345,10 +353,11 @@ The zero abelian variety; a constant elliptic curve over `𝔽_p(T)` with formul
 
 1.1 needs DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.1 and 1.2 (bases, `Ш`),
 DivisorClassesOnSurfacesOverFiniteFields §§4.2 and 10.4 (`Ш` of a constant curve; values at the shift,
-continuations, regulators of the statement file), AbelianDualityAndLifting §1.1 (groups, duality, coverage), NeronModelsAndHeights
-§§2.2 and 3.4 (Néron models, `c_v`, the Lie bundle), NeronModelsAndHeightsPartII §§2.2 and 3.3 (local
-polynomials, heights, witnesses) and JacobianChallenge §E.2. 1.2 needs 1.1,
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 and DivisorClassesOnSurfacesOverFiniteFields §4.2.
+continuations, regulators of the statement file), AbelianDualityAndLifting §1.1 (groups, duality, coverage),
+NeronModelsAndHeights §§2.2 and 3.4 (Néron models, `c_v`, the Lie bundle),
+NeronModelsAndHeightsPartII §§2.2 and 3.3 (local polynomials, heights, witnesses) and
+JacobianChallenge §E.2. 1.2 needs 1.1, DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 and
+DivisorClassesOnSurfacesOverFiniteFields §4.2.
 
 ## Layer 2: Euler products and rational continuation
 
@@ -416,14 +425,21 @@ the hypothesis are DeligneWeightsAndPurity §§1.4 and 1.5. (OAI26lib, LFunction
 roots, incomplete, with the hypothesis FFPoly.Available.)
 
 (d) *Unconditional form.* The conclusion of (c) holds with no hypothesis: NeronModelsAndHeightsPartII
-§1.6 proves the Frobenius-polynomial hypothesis.
+§1.6 proves the Frobenius-polynomial hypothesis. (The Lean file's `incomplete_euler_product`: the window
+is an open immersion of a nonempty scheme `U` into the curve of the base; the Frobenius polynomials of
+the fibres of `A` at the inner places and at the morphisms from `Spec GaloisField p n` are given as
+polynomials fitted to their counts, NeronModelsAndHeightsPartII §1.1 (a), which §1.6 makes unique;
+and `deg v = log_p q_v`.)
 
-*Needs:* §2.4; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; NeronModelsAndHeightsPartII (its
-sections §§1.1 and 1.6); FunctionFieldLeadingTerms (its sections §§1.1 and 1.26); AbelianDualityAndLifting
-(its section §1.1); WeilConjectures §0.2; DeligneWeightsAndPurity §1.5; SieveMethodsAndPrimePatterns §5.4; Mathlib
-`exists_finite_inj_algHom_of_fg`, `linearIndependent_algHom_toLinearMap`,
-`AlgebraicGeometry.Scheme.SpecToEquivOfField`, `FiniteField.nonempty_algHom_iff_finrank_dvd`,
-`FiniteField.natCard_algHom_of_finrank_dvd`, `Complex.hasSum_taylorSeries_neg_log`, `HasSum.cexp`.
+*Needs:* §2.4; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1;
+NeronModelsAndHeightsPartII §§1.1 and 1.6; FunctionFieldLeadingTerms §§1.1 and 1.26;
+AbelianDualityAndLifting §1.1; WeilConjectures §0.2; DeligneWeightsAndPurity §1.5;
+SieveMethodsAndPrimePatterns §5.4; Mathlib `exists_finite_inj_algHom_of_fg`,
+`linearIndependent_algHom_toLinearMap`, `AlgebraicGeometry.Scheme.SpecToEquivOfField`,
+`FiniteField.nonempty_algHom_iff_finrank_dvd`, `FiniteField.natCard_algHom_of_finrank_dvd`,
+`Complex.hasSum_taylorSeries_neg_log`, `HasSum.cexp`, `closedPoints`, `AlgebraicGeometry.Scheme.residueField`,
+`AlgebraicGeometry.Scheme.fromSpecResidueField`, `CategoryTheory.Over.pullback`, `GaloisField`, `finsum`,
+`Polynomial.reverse`, `Polynomial.nextCoeff`; Tau Ceti `TauCeti.AlgebraicGeometry.AbelianScheme`.
 
 **Checks.**
 
@@ -486,7 +502,7 @@ lead of `G` by (c), so `(r, a·G(1))` is a lead of `F·G` (FunctionFieldLeadingT
 summable_of_bounded_ghost, eval_nonneg_of_bounded_ghost, IsLead.tendsto, IsLead.pos, IsLead.pos_rat,
 lead_of_nonzero, IsLead.pos_rat_mul.)
 
-*Needs:* FunctionFieldLeadingTerms (its sections §§1.1 and 1.3, clause (a)); Mathlib
+*Needs:* FunctionFieldLeadingTerms §§1.1 and 1.3 (clause (a) of the second); Mathlib
 `Complex.hasSum_taylorSeries_on_ball`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`.
 
 **Checks.**
@@ -517,7 +533,7 @@ containing a primitive `d`-th root of unity, for `Q ∈ R[X]` and `z ∈ R`, and
 (c) If `Germ(P, F)`, `Continuation(P, N′, D′)` for some `N′`, `D′`, `r ∈ ℕ` and `(r, a)` is a lead of `F`
 with `a ∈ ℚ`, then `Leading(L′, r, a·(log p)^r)` with `L′(s) = N′(q^(1−s))/D′(q^(1−s))`.
 
-(d) *General form.* Let `p > 1` be an integer, `V` a countable set with a degree `deg : V → ℕ`, every
+(d) *General form.* Let `p > 1` be an integer, `V` a set with a degree `deg : V → ℕ`, every
 `deg v` positive and divisible by one `e > 0`, `P = (P_v)` a family in `ℚ[X]`, and put `q = p^e`,
 `q_v = p^(deg v)`. Define `Germ` and `Continuation` with these data. Then (b) and (c) hold with
 `contract_e` in place of `contract_(deg B)` (the Lean file's `continuation_of_germ` and
@@ -542,8 +558,9 @@ there `L′(s) = F(z(s))`. `z(1) = 1` and `z′(1) = −log p ≠ 0`, so `z(s) �
 by 2.4 (c), and `a·(log p)^r ≠ 0`. (d) The same words, with `e` for `deg B`. (OAI26lib,
 LFunctions/Continue.lean, Germ, rotation, descend, shift, Germ.continuation, unique, Germ.leading.)
 
-*Needs:* §§1.1 and 2.4; DivisorClassesOnSurfacesOverFiniteFields §10.4; DivisorClassesOnSurfacesOverFiniteFieldsPartIII
-§1.1; FunctionFieldLeadingTerms (its sections §§1.1, clause (a), and 1.3, clause (a)); Mathlib `Polynomial.contract`,
+*Needs:* §§1.1 and 2.4; DivisorClassesOnSurfacesOverFiniteFields §10.4;
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1;
+FunctionFieldLeadingTerms §§1.1 and 1.3 (clause (a) of each); Mathlib `Polynomial.contract`,
 `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`, `AnalyticAt.eventually_eq_zero_or_eventually_ne_zero`,
 `HasProd`.
 
@@ -607,8 +624,8 @@ is `2·3^n ρ² + ρ·3^n ρ = 3^(n+1) ρ²`; take `n = 2d`, `ρ² = 1/#k`. (b) 
 and the error is the sum of the errors of (a). For `𝕋_p`, `𝕋_p(k) = k^×`, so `(#k − 1)·3^(2d)/#k ≤ 3^(2d)`.
 (OAI26lib, LFunctions/Sign.lean, product_estimate, fiber_estimate, total_estimate.)
 
-*Needs:* NeronModelsAndHeightsPartII (its sections §§1.1 and 1.6); NeronModelsAndHeights §1.1;
-AbelianDualityAndLifting (its section §1.1).
+*Needs:* NeronModelsAndHeightsPartII §§1.1 and 1.6; NeronModelsAndHeights §1.1;
+AbelianDualityAndLifting §1.1.
 
 **Checks.**
 
@@ -656,10 +673,9 @@ The fraction `L` of the reverse of the arithmetic polynomial has `gh_n(L) = −t
 bijective_tate, rdim, ghost, correction; KummerCohomology/AdicCoord.lean, expQ, semilinear_expQ;
 KummerCohomology/PicTate.lean, toPicQ, toPicQ_pull, toPicQ_bijective.)
 
-*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8; NeronModelsAndHeightsPartII (its sections
-§§1.1 and 1.6); FunctionFieldLeadingTerms (its sections §§1.1, clause (a), and 1.2);
-SchemeAndStackFoundations §§2.1 and 2.11; EtaleCohomologyFoundations §§F.3 and F.4.5; Tau Ceti
-`TauCeti.TateModule`.
+*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8; NeronModelsAndHeightsPartII §§1.1 and 1.6;
+FunctionFieldLeadingTerms §§1.1 and 1.2 (clause (a) of the first); SchemeAndStackFoundations §§2.1 and 2.11;
+EtaleCohomologyFoundations §§F.3 and F.4.5; Tau Ceti `TauCeti.TateModule`.
 
 **Checks.**
 
@@ -735,15 +751,16 @@ Weil; LFunctions/MainTerms.lean, trace_le, trace_zero, estimate, two_terms.)
 Status of (b): T1 given the class of Weil's theorems, the Picard-variety class, the Frobenius-polynomial
 hypothesis, the finiteness class and 3.7. The class of Weil's theorems is closed in the formal library
 from its orientation, cycle-class, fixed-point, purity and proper-base-change classes (5.14), with the
-weight class that TwistedBundlesAndHermitianPencils §5 takes as an input, whose statement is
-DeligneWeightsAndPurity §4.3.
+weight statement that TwistedBundlesAndHermitianPencils §5.1 uses (DeligneWeightsAndPurity §§0.12 and
+1.7, purity of `H¹` of a curve; DeligneWeightsAndPurity §4.3 is the statement for every smooth projective
+variety).
 
-*Needs:* §3.7; DeligneWeightsAndPurity §4.3 and DeligneWeightsAndPurity Layer DWP.4 (its section §4.8,
-on Weil's theorems in the arithmetic normalisation); EtaleCohomologyFoundations §§F.3.0, F.3, F.4.2,
-F.4.5 and F.10.2; GL2AutomorphicRepresentationsAndTransfer §§R17.6.3a and R17.6.3b;
-NeronModelsAndHeightsPartII (its section §1.6); DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8;
-FunctionFieldLeadingTerms (its section §1.1, clause (a)); Mathlib `AlgebraicGeometry.SmoothOfRelativeDimension`,
-`AlgebraicGeometry.GeometricallyConnected`; Tau Ceti `TauCeti.AlgebraicGeometry.IsProjective`.
+*Needs:* §3.7; DeligneWeightsAndPurity §4.3 and DeligneWeightsAndPurity Layer DWP.4 (its section §4.8, on
+Weil's theorems in the arithmetic normalisation); EtaleCohomologyFoundations §§F.3.0, F.3, F.4.2, F.4.5 and
+F.10.2; GL2AutomorphicRepresentationsAndTransfer §§R17.6.3a and R17.6.3b; NeronModelsAndHeightsPartII §1.6;
+DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8; FunctionFieldLeadingTerms §1.1 (clause (a)); Mathlib
+`AlgebraicGeometry.SmoothOfRelativeDimension`, `AlgebraicGeometry.GeometricallyConnected`; Tau Ceti
+`TauCeti.AlgebraicGeometry.IsProjective`.
 
 **Checks.**
 
@@ -772,7 +789,10 @@ the finiteness class and the resolution class.
 (c) *General form.* For every finite field `k` for which (R₀)_k of ResolutionInPositiveCharacteristic
 §8.1 holds, the conclusion of 3.8 (c) holds for every `U` quasi-projective, geometrically connected and
 smooth of relative dimension `d + 1` over `k` with a `k`-point, with no other hypothesis; and the class
-of the sign on the torus holds given (R₀)_(𝔽_p) for every prime `p` alone (3.8 (c), (d)).
+of the sign on the torus holds given (R₀)_(𝔽_p) for every prime `p` alone (3.8 (c), (d)): for each prime
+`p`, (R₀)_(𝔽_p) gives the statement of (b) for that `p` (the Lean file's `sign_on_torus`, with the
+Frobenius polynomials of the fibres given as polynomials fitted to their counts,
+NeronModelsAndHeightsPartII §1.1 (a)).
 
 Route (T1 given the classes). (a) `U` is smooth, hence regular, with integral local rings, and connected;
 so it is irreducible and integral. ResolutionInPositiveCharacteristic §9.4 (c), given (R₀)_(𝔽_p), gives a
@@ -800,9 +820,11 @@ the conjugate pairing of the roots (§13.5, p. 74); it has no estimate by point 
 Status: T1 given the classes; the instance (b) is proved in the collection's Lean development (the closed
 term GmSign.functionBSD of the assembly file, from the five classes).
 
-*Needs:* §§2.3, 2.4, 3.6 and 3.8; ResolutionInPositiveCharacteristic §§8.1 and 9.4; FunctionFieldLeadingTerms
-(its sections §§1.5, clause (b), and 1.26); NeronModelsAndHeights §1.1; AbelianDualityAndLifting (its section
-§1.1).
+*Needs:* §§2.3, 2.4, 3.6 and 3.8; ResolutionInPositiveCharacteristic §§8.1 and 9.4;
+FunctionFieldLeadingTerms §§1.5 and 1.26 (clause (b) of the first); NeronModelsAndHeightsPartII §1.1;
+NeronModelsAndHeights §1.1; AbelianDualityAndLifting §1.1; Mathlib `LaurentPolynomial`, `GaloisField`,
+`finsum`, `CategoryTheory.Over.pullback`, `Polynomial.nextCoeff`; Tau Ceti
+`TauCeti.AlgebraicGeometry.AbelianScheme`, `AlgebraicGeometry.Scheme.IsProjectiveOver`.
 
 **Checks.**
 
@@ -831,7 +853,8 @@ Weil's theorems in the arithmetic normalisation), EtaleCohomologyFoundations §�
 and F.10.2, GL2AutomorphicRepresentationsAndTransfer §§R17.6.3a and R17.6.3b, NeronModelsAndHeightsPartII
 §1.6, DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8 and FunctionFieldLeadingTerms §1.1. 3.9 needs
 2.3, 2.4, 3.6, 3.8, ResolutionInPositiveCharacteristic §§8.1 and 9.4, FunctionFieldLeadingTerms §§1.5 and
-1.26 (the class of the sign, `IsL`), NeronModelsAndHeights §1.1 and AbelianDualityAndLifting §1.1.
+1.26 (the class of the sign, `IsL`), NeronModelsAndHeightsPartII §1.1 (fitted polynomials, traces),
+NeronModelsAndHeights §1.1 and AbelianDualityAndLifting §1.1.
 
 ## Layer 4: The deductions
 
@@ -865,9 +888,10 @@ the existence and uniqueness of the height and the positivity of a regulator are
 factors and turn `lead(f, d)` into the formula of 1.1 (g). Status: definitions (T1). (OAI26lib,
 LFunctions/KT.lean, Family.leading, Family.KT.)
 
-*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.1 and 1.2; NeronModelsAndHeights §§2.2 and
-3.4; NeronModelsAndHeightsPartII (its sections §§3.3 and 3.4); FunctionFieldLeadingTerms (its sections
-§§1.3, clause (a), 1.26 and 1.27); Mathlib `Nat.card`, `Module.finrank`, `AddCommGroup.primaryComponent`.
+*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.1 and 1.2; NeronModelsAndHeights §§2.2 and 3.4;
+NeronModelsAndHeightsPartII §§3.3 and 3.4;
+FunctionFieldLeadingTerms §§1.3, 1.26 and 1.27 (clause (a) of the first); Mathlib `Nat.card`,
+`Module.finrank`, `AddCommGroup.primaryComponent`.
 
 **Checks.**
 
@@ -900,9 +924,8 @@ generic data of a family over some window that satisfies `KT`. Status: statement
 places beside (b): there the transfer class is obtained from ten class arguments, among them (a) and a
 volume transfer along covers of bases (5.14). (OAI26lib, LFunctions/KT.lean, GmKT, SpreadKT.)
 
-*Needs:* §4.16; FunctionFieldLeadingTerms (its section §1.27); NeronModelsAndHeights §§1.1 and 2.2;
-AbelianDualityAndLifting (its section §1.1, clause (b)); DivisorClassesOnSurfacesOverFiniteFieldsPartIII
-§1.1.
+*Needs:* §4.16; FunctionFieldLeadingTerms §1.27; NeronModelsAndHeights §§1.1 and 2.2;
+AbelianDualityAndLifting §1.1 (clause (b)); DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1.
 
 **Checks.**
 
@@ -987,10 +1010,10 @@ terms listed in 5.14; proved in the collection's Lean development (the closed te
 fin, scale, Results, family, spread, claim and the instance of KatoTrihan; LFunctions/KT.lean,
 Family.leading, Family.KT, GmKT, SpreadKT.)
 
-*Needs:* §§1.1, 1.2, 2.3, 2.4, 2.5, 4.16 and 4.17; NeronModelsAndHeightsPartII (its sections §§1.1, 1.6,
-2.2, 3.3 and 3.4); NeronModelsAndHeights §§2.2 and 3.4; AbelianDualityAndLifting (its section §2.4);
-FunctionFieldLeadingTerms (its sections §§1.3, clause (a), 1.26 and 1.27); SchemeAndStackFoundations §§2.5
-and 2.6; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1.
+*Needs:* §§1.1, 1.2, 2.3, 2.4, 2.5, 4.16 and 4.17; NeronModelsAndHeightsPartII §§1.1, 1.6, 2.2, 3.3 and 3.4;
+NeronModelsAndHeights §§2.2 and 3.4; AbelianDualityAndLifting §2.4;
+FunctionFieldLeadingTerms §§1.3, 1.26 and 1.27 (clause (a) of the first);
+SchemeAndStackFoundations §§2.5 and 2.6; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1.
 
 **Checks.**
 
@@ -1016,8 +1039,8 @@ collection's Lean development (the closed term TheoremA.functionBSD, from KatoTr
 MinSha.functionBSD). (OAI26lib, LFunctions/BirchSwinnertonDyer.lean, the instance theoremA;
 NumberTheory/Transcendence/MixedTate/AV/CoverageProper.lean for coverage.)
 
-*Needs:* §§1.1, 1.2 and 4.10; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.3; AbelianDualityAndLifting
-(its section §1.1, clause (a2)).
+*Needs:* §§1.1, 1.2 and 4.10; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.3;
+AbelianDualityAndLifting §1.1 (clause (a2)).
 
 **Checks.**
 
@@ -1108,8 +1131,8 @@ statement file's `NT(log p·h₀)` holds for the degrees of (e): its three claus
 `|absdeg(s_n^*L) − h₀(nx, ny)| ≤ C` with `h₀(nx, ny) = n²h₀(x, y)` give `height(s_n)/n² → log p·h₀(x, y)`;
 a limit is unique, so the statement file's height is `log p·h₀`, and its `Regulator(log p·h₀, reg)` is
 `Regulator(h₀, reg)` of 1.1 (f). The Néron–Tate pairing over global function fields by Néron models, with
-its limit of model heights, is the section NeronModelsAndHeightsPartII adds to
-HeightsRationalPointsAndObstructions Layer 1 (its addition (5)); HeightsRationalPointsAndObstructions
+its limit of model heights, is the section of HeightsRationalPointsAndObstructions Layer 1 on the
+Néron–Tate pairing over a global function field by Néron models; HeightsRationalPointsAndObstructions
 §0.31 has such limits over algebraically closed constant fields.
 
 (e) *Duals and degrees.* For abelian varieties `A`, `D` and a class `L` on `A × D`, `Dual(D, L)` of the
@@ -1142,8 +1165,8 @@ smooth `X`-schemes.
 (h) *Lie bundle and volume.* The statement file's volume data for a Néron model `M` are supplied by the
 Lie bundle of the Néron model `N` of the Conventions corresponding to `M` by (g): the sections of `Lie N`
 over an affine open correspond additively and bijectively, compatibly with restriction, to the dual-number
-points of `N` over that open reducing to the zero section (AbelianDualityAndLifting §1.1, clause (g), with
-its Addition 8); its cohomology is Mathlib's `Sheaf.H` of the underlying abelian sheaf (Tau Ceti
+points of `N` over that open reducing to the zero section (AbelianDualityAndLifting §1.1, clause (g)); its
+cohomology is Mathlib's `Sheaf.H` of the underlying abelian sheaf (Tau Ceti
 `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`), so `#H^i = q^(dim H^i)`, `d_i = dim_k H^i(X, Lie N)`
 vanishes for `i > 1` and `χ = d₀ − d₁ = χ(Lie N)`; `c_v(M) ≠ 0` for every `v` and `c_v(M) = 1` for almost
 every `v` by `Finiteness(N)`. The formal library's cohomology of `Lie N` gives the same numbers. Its source
@@ -1157,7 +1180,8 @@ structure, followed by `TauCeti.Topology.moduleCohomologyForgetComparison` (whic
 abelian group of derived global sections to `Sheaf.H` of the underlying abelian sheaf); the two
 isomorphisms have the derived global sections as their common source, and SchemeAndStackFoundations
 §2.27 adds the compatibility of the composite with connecting maps and pullback. So
-`#H^i_God(X, Lie N) = #H^i(X, Lie N) = q^(d_i)`, and the library's `χ` is `χ(Lie N)`. (OAI26lib, StatementComparison/Volume.lean, isoZar, card, volume, exists_volume.)
+`#H^i_God(X, Lie N) = #H^i(X, Lie N) = q^(d_i)`, and the library's `χ` is `χ(Lie N)`. (OAI26lib,
+StatementComparison/Volume.lean, isoZar, card, volume, exists_volume.)
 
 (i) *Packages.* The statement file's Picard package is supplied by line bundles with their framings on the
 charts of an atlas, and its system of `H¹`-packages, for every prime `ℓ` an adic package of degree one with
@@ -1187,11 +1211,12 @@ EtalePullback.lean, Height.lean, Dual.lean, Degrees.lean, LSeries.lean, Neron.le
 LineBundles.lean, Adic.lean and AdicOne.lean for the clauses.)
 
 *Needs:* §§1.1 and 4.10; DivisorClassesOnSurfacesOverFiniteFields §§10.1, 10.2, 10.4, 10.7 and 10.8;
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.1 and 1.2; DivisorClassesOnSurfacesOverFiniteFieldsPartII
-§1.2; NeronModelsAndHeightsPartII (its sections §§2.2, 2.8, 3.3, 3.4 and 3.5); NeronModelsAndHeights §2.2;
-AbelianDualityAndLifting (its section §1.1, clauses (a1), (a2), (b) and (g)); SchemeAndStackFoundations
-Layer 2 (its section on Godement cochains on the small étale site, and its section §2.27, on the
-compatibility of the Godement comparison with pullback and, on the Zariski site, with connecting maps); Tau Ceti
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.1 and 1.2;
+DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2;
+NeronModelsAndHeightsPartII §§2.2, 2.8, 3.3, 3.4 and 3.5; NeronModelsAndHeights §2.2;
+AbelianDualityAndLifting §1.1 (clauses (a1), (a2), (b) and (g)); SchemeAndStackFoundations Layer 2 (its
+section on Godement cochains on the small étale site, and its section §2.27, on the compatibility of the
+Godement comparison with pullback and, on the Zariski site, with connecting maps); Tau Ceti
 `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`, `TauCeti.Topology.godementResolution`,
 `TauCeti.Topology.rightDerivedΓIsoGodement`, `TauCeti.Topology.moduleCohomologyForgetComparison`; Mathlib
 `meromorphicOrderAt`, `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`.
@@ -1253,7 +1278,7 @@ section of the tree that states the class:
   §2.3), PicCore.Tangent (its §2.4), and PicVar and JacobianRetract (its §3.8);
 - the transfer: SpreadKT, the transfer class (4.17 (b)), with the statement of GmKT, the torus class
   (4.17 (a)), and VolumeTransfer, the volume of a Weil restriction along a cover of bases
-  (TransferToTheTorus);
+  (which TransferToTheTorus plans);
 - the classes on `Ш` over windows: ShaOpen (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3) and MinSha
   (its §1.3);
 - the other parts of FunctionFieldLeadingTerms: GmRational (FunctionFieldLeadingTerms §4.15), CellTheory (its
@@ -1292,28 +1317,30 @@ FunctionFieldBSD/Assembly/BirchSwinnertonDyer.lean.)
 (b) Consequently the internal statement (1.1 (l)) holds given the minimal finiteness statement at every
 prime (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.3) alone.
 
-Route (T1). (a) DivisorClassesOnSurfacesOverFiniteFields §10.7 (c), the theorem of Kato and Trihan in the
-notions of the statement file (its §5.3; KT03, the main theorem of Chapter I, p. 541), gives, for the
-standard packages and completions, restriction data `R` and, as `Ш(A/K; R) = Ш(A)` has a finite `ℓ`-primary
-part by 5.12 (c), volume data `V(M)` for every Néron model with (1)–(9). Read back through 5.12, each step of
-which is an equivalence: `Ш(A)` is finite by (1) and 5.12 (c); `A(K)` is finitely generated with
-`torOrd A(K) ≠ 0` by (2), (3); a dual exists by (4), 5.12 (b), (e); `Heights` for every dual is 4.10 (d) from
-the Mordell–Weil package (NeronModelsAndHeightsPartII §3.4 (b)); a Néron model exists
-(NeronModelsAndHeights §2.2 (b), clause (1)); `Finiteness(N)` for every Néron model by 4.10 (a) and the
-volume data of `N` (5.12 (g), (h)); exactly one family of local polynomials and a continuation of each by
-(7), (8) and 5.12 (f); and the leading term by (9), with the statement file's height `log p·h₀` and its
-regulator read by 5.12 (d), its formula equal to that of 1.1 (g) by 5.12 (c), (d), (h), and `Leading` the
-last clause of (9). (b) As 4.11, with (a) in place of 1.2. With DivisorClassesOnSurfacesOverFiniteFieldsPartIII
-§5.2 (c), which proves the minimal finiteness statement given the strong property Strong(p) and the
-Jacobian retracts JR(K), and JR(K) for the infinite fields `K` being DivisorClassesOnSurfacesOverFiniteFieldsPartII
-§3.8 (a), the internal statement holds given Strong(p) for every prime `p`.
+Route (T1 given 5.12; T2 through its clauses (c), (d) and (h)). (a)
+DivisorClassesOnSurfacesOverFiniteFields §10.7 (c), the theorem of Kato and Trihan in the notions of the
+statement file (its §5.3; KT03, the main theorem of Chapter I, p. 541), gives, for the standard packages and
+completions, restriction data `R` and, as `Ш(A/K; R) = Ш(A)` has a finite `ℓ`-primary part by 5.12 (c),
+volume data `V(M)` for every Néron model with (1)–(9). Read back through 5.12, each step of which is an
+equivalence: `Ш(A)` is finite by (1) and 5.12 (c); `A(K)` is finitely generated with `torOrd A(K) ≠ 0` by
+(2), (3); a dual exists by (4), 5.12 (b), (e); `Heights` for every dual is 4.10 (d) from the Mordell–Weil
+package (NeronModelsAndHeightsPartII §3.4 (b)); a Néron model exists (NeronModelsAndHeights §2.2 (b), clause
+(1)); `Finiteness(N)` for every Néron model by 4.10 (a) and the volume data of `N` (5.12 (g), (h)); exactly
+one family of local polynomials and a continuation of each by (7), (8) and 5.12 (f); and the leading term by
+(9), with the statement file's height `log p·h₀` and its regulator read by 5.12 (d), its formula equal to
+that of 1.1 (g) by 5.12 (c), (d), (h), and `Leading` the last clause of (9). (b) As 4.11, with (a) in place
+of 1.2. With DivisorClassesOnSurfacesOverFiniteFieldsPartIII §5.2 (c), which proves the minimal finiteness
+statement given the strong property Strong(p) and the Jacobian retracts JR(K), and JR(K) for the infinite
+fields `K` being DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8 (a), the internal statement holds given
+Strong(p) for every prime `p`.
 
 This route replaces the six classes of 4.10 and the whole torus route by the published theorem; 4.10 is
 the formal library's route, independent of Kato and Trihan.
 
 *Needs:* §§1.1, 1.2, 4.10, 4.11 and 5.12; DivisorClassesOnSurfacesOverFiniteFields §§4.5, 5.3 and 10.7;
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.3 and 5.2; DivisorClassesOnSurfacesOverFiniteFieldsPartII
-§3.8; NeronModelsAndHeightsPartII (its sections §§2.2, 3.4 and 3.5); NeronModelsAndHeights §2.2.
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.3 and 5.2;
+DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8; NeronModelsAndHeightsPartII §§2.2, 3.4 and 3.5;
+NeronModelsAndHeights §2.2.
 
 **Checks.**
 
@@ -1355,9 +1382,9 @@ and 3.5 and NeronModelsAndHeights §2.2.
   heights on proper models in 5.12 (d), (f)) and AbelianDualityAndLifting (coverage and duals in 5.12 (b),
   (e)).
 - FunctionFieldLeadingTermsPartIII derives the torus class of 4.17 (a), with `KT(f)` of 4.16 (b), from
-  twelve classes; TransferToTheTorus reduces the leading-term statement from every base to families over
-  windows by Weil restriction along covers of bases étale over a window, which is the transfer class of
-  4.17 (b), and 4.10 (h) applies that class to one predicate.
+  twelve classes (its §3.10); TransferToTheTorus plans the reduction of the leading-term statement from
+  every base to families over windows by Weil restriction along covers of bases étale over a window,
+  which is the transfer class of 4.17 (b), and 4.10 (h) applies that class to one predicate.
 
 ## Provenance: the formal library and the manuscript
 
@@ -1445,7 +1472,11 @@ normalisation), `linearIndependent_algHom_toLinearMap` (Dedekind), `AlgebraicGeo
 functors at geometric points meeting every point are jointly conservative);
 `AlgebraicGeometry.SmoothOfRelativeDimension`, `AlgebraicGeometry.GeometricallyConnected` (in 3.8 (c));
 `PowerSeries.derivative` and the inverse of a power series over a field (the ghost components of the Lean
-file's `ghost`).
+file's `ghost`); in the Lean statements of 2.3 (d) and 3.9 (c), `closedPoints`,
+`AlgebraicGeometry.Scheme.residueField`, `AlgebraicGeometry.Scheme.fromSpecResidueField` (the inner places
+and their points `x_v`), `CategoryTheory.Over.pullback` (fibres), `GaloisField`, `finsum` (trace sums),
+`LaurentPolynomial` (the torus), `Polynomial.aroots`, `Polynomial.reverse` and `Polynomial.nextCoeff`
+(fitted polynomials, their reverses and traces).
 
 ### From Tau Ceti
 
@@ -1456,7 +1487,11 @@ on the Zariski site), `TauCeti.AlgebraicGeometry.AbelianVariety` with
 `TauCeti.Topology.moduleCohomologyForgetComparison` (on a topological space, Godement cohomology of a sheaf
 of modules is its derived global sections and these are `Sheaf.H` of the underlying abelian sheaf,
 naturally in the sheaf), in 5.12 (h); `TauCeti.AlgebraicGeometry.IsProjective` (a closed immersion over the
-base into the projective bundle of a finite-type quasi-coherent module), in 3.8 (c).
+base into the projective bundle of a finite-type quasi-coherent module), in 3.8 (c) and for the base in
+2.3 (d); `TauCeti.AlgebraicGeometry.AbelianScheme` (a group object over the base, proper and smooth with
+geometrically connected fibres), with an H-projective structure morphism the abelian schemes of 2.3 (d)
+and 3.9 (c); `AlgebraicGeometry.Scheme.IsProjectiveOver` (projective over a ring), in the body of
+(R₀)_k.
 
 ### From TauCetiRoadmap.DivisorClassesOnSurfacesOverFiniteFields
 
@@ -1480,8 +1515,10 @@ statement given Strong(p) and JR(K)).
 
 ### From TauCetiRoadmap.ResolutionInPositiveCharacteristic
 
-§8.1 ((R₀)_k), §9.4 (c) (dense open immersion of an integral smooth quasi-projective variety into an
-integral smooth projective one, given (R₀)_k).
+§8.1 ((R₀)_k, restated in the Lean file as `ResolutionByProjectiveModifications`, with the H-projective
+morphisms of its Layer 8 as `IsHProjective`, both with that roadmap's bodies), §9.4 (c) (dense open
+immersion of an integral smooth quasi-projective variety into an integral smooth projective one, given
+(R₀)_k).
 
 ### From TauCetiRoadmap.NeronModelsAndHeights
 
@@ -1492,7 +1529,8 @@ volumes, `volume(G, E)`).
 ### From TauCetiRoadmap.NeronModelsAndHeightsPartII
 
 §1.1 (a)–(d) (fitted and Frobenius polynomials, the theorem for `G`, the hypothesis, consequences with the
-extension of the field and the arithmetic polynomial), §1.6 (the hypothesis holds), §2.2 (a)–(c), (g) (local
+extension of the field and the arithmetic polynomial; fittedness restated in the Lean file as
+`IsFittedToCounts` with `pointOver`), §1.6 (the hypothesis holds), §2.2 (a)–(c), (g) (local
 Galois data, local polynomials, the local factors theorem with `P(0) = 1`, `P(1) > 0`, `c_v ≠ 0`,
 `vol_v = P(1)·c_v` and good places, the local setup), §2.8 (local polynomials are the local Euler factors),
 §3.3 (absolute degrees, heights, witnesses, regulators), §3.4 (b) (the Mordell–Weil package), §3.5 (model,
@@ -1500,7 +1538,7 @@ extend, bound).
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 
-§1.1 (a1), (a2), (b), (g) (groups, abelian varieties, coverage, duality, tangent modules with its Addition 8),
+§1.1 (a1), (a2), (b), (g) (groups, abelian varieties, coverage, duality, tangent modules),
 §2.4 (the class of the dual: existence, isogenies, (product), (descent) and the other clauses).
 
 ### From TauCetiRoadmap.FunctionFieldLeadingTerms
@@ -1542,8 +1580,8 @@ isolated fixed points), for the field semi.
 
 §2.1 (pullback on étale cohomology), §2.5 (Godement resolutions, Grothendieck vanishing), §2.6 (coherent
 cohomology of a proper scheme over a field is finite-dimensional), §2.11 (Kummer sequences for `n`
-invertible); the section of Layer 2 on Godement cochains on the small étale site, which
-RankGapsOnThickCrosses adds to it (the Godement resolution along geometric points, its acyclicity, the
+invertible); the section of Layer 2 on Godement cochains on the small étale site (the Godement
+resolution along geometric points, its acyclicity, the
 isomorphism of `δ`-functors with `Sheaf.H` that is the identity in degree `0`, and independence of the
 family of geometric points), in 5.12 (c); §2.27 (the comparison of the cohomology of the Godement complex
 with `Sheaf.H` is, on the Zariski site, natural in the sheaf and compatible with connecting maps, and, on
