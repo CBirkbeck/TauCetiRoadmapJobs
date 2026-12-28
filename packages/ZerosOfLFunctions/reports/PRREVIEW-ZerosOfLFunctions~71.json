@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZerosOfLFunctions~71",
+  "head": "be11d2684fd4ee4251b69e480ffdbe090e24e58f",
+  "pr": 7831,
+  "folder": "ZerosOfLFunctions",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since cf6e843; checked the pull request's title and description against the head and the diff against main (every folder's bullet, the fingerprint counts, the sentence on #4629 at that head), the Needs line of 8.7 against its headings and suppliers, two recomputed instances for 8.3 and (4b) of 6.4; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 23 sorry warnings only; seeded sample not rechecked against sources (no changed passage)",
+  "text": "5e52309943f21cf7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "be11d2684fd4ee4251b69e480ffdbe090e24e58f",
+   "head": "be11d2684fd4ee4251b69e480ffdbe090e24e58f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "0b5c6f012e3740f2",
+   "to": "5e52309943f21cf7"
+  }
+ }
+}
