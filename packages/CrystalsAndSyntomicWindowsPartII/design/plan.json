@@ -1,0 +1,1193 @@
+{
+ "roadmap": "CrystalsAndSyntomicWindowsPartII",
+ "title": "Crystals and syntomic windows, part II: logarithmic derivatives, the Cartier sequence and the pulse of a biextension",
+ "parent": "CrystalsAndSyntomicWindows",
+ "summary": "Serves the finiteness of Ш with the Birch–Swinnerton-Dyer formula for abelian varieties over global function fields (DivisorClassesOnSurfacesOverFiniteFields, given named inputs), through the later parts of CrystalsAndSyntomicWindows, AbelianDualityOnToriPartII and FunctionFieldLeadingTermsPartIV. States the logarithmic derivative of group points along derivations, rings with a unit p-basis, the restricted p-power of tangent vectors, the Cartier sequence of a commutative group (with its étale form), the identity v^[p] = Frob_*(dV v) for smooth commutative groups, and the pulse of a biextension.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Derivations in characteristic p and rings with a unit p-basis",
+   "targets": [
+    {
+     "id": "1.1.a",
+     "kind": "theorem",
+     "name": "Derivation.pPow_comp_of_comp",
+     "statement": "If p = 0 in R and D is a derivation of R: D^p is a derivation (PCurvature §0.3); for a ring map φ : R → R′ and a derivation D′ of R′ with D′∘φ = φ∘D, D′^p∘φ = φ∘D^p; and (cD)^p = c^p·D^p when Dc = 0 (Hochschild's formula, correction term (cD)^(p−1)(c) = 0).",
+     "hypotheses": [
+      "p prime, p = 0 in R",
+      "D a derivation of R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/DerPower.lean (iterate_prime_mul, frobIter, frobIter_map, frobIter_smul)"
+     },
+     "prerequisites": [
+      "roadmap:PCurvature §0.3",
+      "tauceti:Derivation.pPow",
+      "tauceti:Derivation.pPow_smul"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1.b",
+     "kind": "theorem",
+     "name": "Derivation.iterate_prime_chain",
+     "statement": "Chain formula: if p = 0 in R, D a derivation and D x_i = a·x_(i+1) for i < p, then D^p x_0 = a^p·x_p + D^(p−1)(a)·x_1. Hence (i) D^p(i x) = a^p·i(E^p x) + D^(p−1)(a)·i(E x) when D∘i = a·(i∘E); (ii) for a unit u, u⁻¹·D^p u = (u⁻¹Du)^p + D^(p−1)(u⁻¹Du). (i) with S = R is Hochschild's formula and (ii) the rank-one vanishing of PCurvature §1.4.",
+     "hypotheses": [
+      "p = 0 in R",
+      "D x_i = a·x_(i+1) for i < p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/DerScale.lean (iterate_prime_chain, its scale and unit forms)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "roadmap:PCurvature §0.3",
+      "roadmap:PCurvature §1.4",
+      "tauceti:Derivation.pPow_smul",
+      "tauceti:Derivation.pow_add_iterate_eq_of_unit"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "x_d_dx",
+       "kind": "computation",
+       "statement": "On 𝔽_p[x], (x·d/dx)^p = x·d/dx, as (i) gives with a = x, E = d/dx; without the correction term the formula would give 0."
+      },
+      {
+       "name": "char_zero",
+       "kind": "non-example",
+       "statement": "On ℚ[x], (d/dx)² is not a derivation: (d/dx)²(x·x) = 2."
+      }
+     ]
+    },
+    {
+     "id": "1.1.c",
+     "kind": "definition",
+     "name": "Derivation.edge",
+     "statement": "edge_D : R → R[ε], x ↦ x + ε·Dx, a ring map and a section of ε ↦ 0; every ring section of ε ↦ 0 is edge_D for exactly one derivation D; edge_0 is the inclusion.",
+     "hypotheses": [
+      "R a ring",
+      "D a derivation of R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/Edge.lean"
+     },
+     "prerequisites": [
+      "mathlib:DualNumber",
+      "tauceti:Derivation.toDualNumberAut",
+      "tauceti:TauCeti.derivationEquivInfinitesimalDualNumberAut"
+     ],
+     "api": [
+      {
+       "name": "edge_injective",
+       "role": "characterisation",
+       "statement": "D ↦ edge_D is a bijection from derivations to ring sections of ε ↦ 0."
+      },
+      {
+       "name": "edge_zero",
+       "role": "evaluation",
+       "statement": "edge_0 is the inclusion R → R[ε]."
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.1.d",
+     "kind": "definition",
+     "name": "Derivation.Fixes",
+     "statement": "D fixes s ∈ S(R) if S(edge_D)(s) = S(edge_0)(s). For S = Spec k this is D∘s = 0. Fixed points are preserved by morphisms of schemes, by rD, by D^p when p = 0, and by ring maps commuting with the derivations; for R local, s is fixed iff D kills the values at s of all functions near the image of the closed point (library's route for the last two clauses).",
+     "hypotheses": [
+      "S a scheme",
+      "s ∈ S(R)",
+      "D a derivation of R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/Dlog.lean (Fixed); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/FixedLocal.lean"
+     },
+     "prerequisites": [
+      "target:1.1.c",
+      "target:1.1.f"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_point",
+       "kind": "non-example",
+       "statement": "d/dT does not fix the identity point of Spec 𝔽_p[T] but fixes T ↦ T^p."
+      }
+     ]
+    },
+    {
+     "id": "1.1.e",
+     "kind": "definition",
+     "name": "dlog",
+     "statement": "For G a commutative group over S, D fixing s, x ∈ G(s): dlog_D x = G(edge_D)(x) − G(edge_0)(x) ∈ Tan_s G. It is additive, vanishes exactly at the points fixed by D, commutes with ring maps commuting with derivations, homomorphisms and Cartesian arrows; dlog_0 = 0, dlog_(rD) = r·dlog_D, dlog_(D+E) = dlog_D + dlog_E (library's route).",
+     "hypotheses": [
+      "G a commutative group over S (AbelianDualityAndLifting 1.1(a))",
+      "D fixes s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/Dlog.lean (dlogD); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/DlogAdd.lean (dlogD_add); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/ADer.lean"
+     },
+     "prerequisites": [
+      "target:1.1.c",
+      "target:1.1.d",
+      "roadmap:AbelianDualityAndLifting §1.1(a)",
+      "roadmap:AbelianDualityAndLifting §1.1(g)"
+     ],
+     "api": [
+      {
+       "name": "dlog_add",
+       "role": "structure",
+       "statement": "dlog_D is additive."
+      },
+      {
+       "name": "dlog_eq_zero_iff",
+       "role": "characterisation",
+       "statement": "dlog_D x = 0 iff D fixes x."
+      },
+      {
+       "name": "dlog_smul",
+       "role": "evaluation",
+       "statement": "dlog_(rD) = r·dlog_D."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gm_sign",
+       "kind": "computation",
+       "statement": "For 𝔾_m over 𝔽_p[T, T⁻¹], D = T·d/dT, x = T: dlog_D T = 1; the reversed difference gives −1."
+      },
+      {
+       "name": "ga",
+       "kind": "computation",
+       "statement": "For 𝔾_a, dlog_D x = Dx."
+      }
+     ]
+    },
+    {
+     "id": "1.1.f",
+     "kind": "definition",
+     "name": "DetectsLinearTerms",
+     "statement": "A derivation extends uniquely to every localisation and D(I^(n+1)) ⊂ Iⁿ (both cited from Tau Ceti). A family (D_i) detects linear terms at P if every f ∈ P with all D_i f ∈ P has s·f ∈ P² for some s ∉ P; this is preserved and reflected by localisation (at Q and Q ∩ R; at the maximal ideal of R_P and at P).",
+     "hypotheses": [
+      "R a ring",
+      "(D_i) derivations of R",
+      "P an ideal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/RingTheory/AbsoluteDerivation/Localization.lean (DetectsLinearTerms)"
+     },
+     "prerequisites": [
+      "tauceti:Derivation.extendOfIsLocalization",
+      "tauceti:Derivation.extendOfIsLocalization_algebraMap",
+      "tauceti:IsLocalization.eq_of_leibniz",
+      "tauceti:Derivation.apply_mem_pow_smul_top_of_mem_pow_succ"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kx",
+       "kind": "computation",
+       "statement": "{d/dx} detects linear terms on k[x] at (x)."
+      },
+      {
+       "name": "zero_family",
+       "kind": "non-example",
+       "statement": "{0} does not: f = x."
+      }
+     ]
+    },
+    {
+     "id": "1.2.a",
+     "kind": "definition",
+     "name": "HasUnitPBasis",
+     "statement": "(PB) for (R, t): p = 0 in R, t a unit, and every x is Σ_(i<p) c_i^p·t^i for exactly one (c_i). The coefficient map and π x = c_0; Frobenius injective and π(x^p) = x (Addition 1), R reduced, coeff an additive bijection with coeff(x^p·y) = x·coeff(y), natural for maps with f(t) = t′, π(x^p·y) = x·π(y).",
+     "hypotheses": [
+      "p prime",
+      "R a ring with p = 0",
+      "t ∈ R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PB.lean (structure PB); lean/OAI/RingTheory/Frobenius/PBasis.lean (IsPBasis)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "roadmap:DerivedDeRhamCohomology §0.23",
+      "tauceti:TauCeti.IsPBasis",
+      "gap:unit-p-basis-logarithmic-units"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "perfect",
+       "kind": "non-example",
+       "statement": "A nonzero perfect ring has no t with (PB): t = (t^(1/p))^p·t^0 = 1^p·t^1."
+      },
+      {
+       "name": "laurent_pi",
+       "kind": "computation",
+       "statement": "On 𝔽_p[T, T⁻¹], π(Σ x_j T^j) = Σ x_(pj) T^j and π(T^p) = T; the variant x ↦ c_0^p gives T^p."
+      },
+      {
+       "name": "zero_ring",
+       "kind": "degenerate",
+       "statement": "The zero ring has (PB)."
+      }
+     ]
+    },
+    {
+     "id": "1.2.b",
+     "kind": "definition",
+     "name": "eulerDerivation",
+     "statement": "Under (PB) there is exactly one derivation δ with δt = t, δ(Σ c_i^p t^i) = Σ i·c_i^p t^i; δ^p = δ, δ(x^p) = 0, π∘δ = 0, δx = 0 iff x = (πx)^p, δ^(p−1)x = x − (πx)^p; E∘f = f∘D whenever E(f t) = f(D t); D = (t⁻¹Dt)·δ.",
+     "hypotheses": [
+      "(PB) for (R, t)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PB.lean (exists_δ, δ_iterate)"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "gap:unit-p-basis-logarithmic-units"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "normalisation",
+       "kind": "non-example",
+       "statement": "d/dT on 𝔽_p[T, T⁻¹] has (d/dT)^p = 0, not d/dT; δ = T·d/dT has δ^p = δ."
+      },
+      {
+       "name": "fixed",
+       "kind": "characterisation",
+       "statement": "On 𝔽_p[T, T⁻¹], πb = b forces b ∈ 𝔽_p, the set of the a⁻¹δa."
+      }
+     ]
+    },
+    {
+     "id": "1.2.c",
+     "kind": "theorem",
+     "name": "HasUnitPBasis.free_frobenius",
+     "statement": "Under (PB), R is free over itself along Frob with basis 1, t, …, t^(p−1); Frob is faithfully flat. Transfer of bases: a square with B free over A on b is a pushout iff the images of b are a basis of B′ over A′.",
+     "hypotheses": [
+      "(PB) for (R, t)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PBBasis.lean (pushout_iff, faithfullyFlat); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PBFro.lean"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "mathlib:Module.Free",
+      "mathlib:TensorProduct"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.d",
+     "kind": "theorem",
+     "name": "free_over_ker_of_pow_eq_self",
+     "statement": "If p = 0 in R, D^p = D and t is a unit with Dt = t, then R is free over ker D with basis 1, t, …, t^(p−1).",
+     "hypotheses": [
+      "p = 0 in R",
+      "D^p = D",
+      "t a unit, Dt = t"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/EulerBasis.lean"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.b",
+      "roadmap:PCurvature §2.0",
+      "roadmap:PCurvature §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "laurent",
+       "kind": "computation",
+       "statement": "ker δ on 𝔽_p[T, T⁻¹] is 𝔽_p[T^(±p)] with basis 1, …, T^(p−1)."
+      },
+      {
+       "name": "zero_derivation",
+       "kind": "non-example",
+       "statement": "D = 0 has D^p = D but no unit with Dt = t in a nonzero ring."
+      }
+     ]
+    },
+    {
+     "id": "1.2.e",
+     "kind": "theorem",
+     "name": "HasUnitPBasis.stability",
+     "statement": "(PB) passes to localisations, étale algebras, tops of good towers, hence strict local rings (library's route for the last).",
+     "hypotheses": [
+      "(PB) for (R, t)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PBFixed.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PBEtale.lean (stalk); lean/OAI/NumberTheory/Transcendence/PeriodRelations/Crystalline/RadicialLift.lean"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "target:1.2.c",
+      "roadmap:SchemeAndStackFoundations §0.29",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.isIso_relativeFrobenius",
+      "tauceti:TauCeti.StrictHenselization.algebra",
+      "tauceti:TauCeti.StrictHenselization.algebraIsoColimitDiagram"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.f",
+     "kind": "theorem",
+     "name": "HasUnitPBasis.fixed_iff_frobenius",
+     "statement": "Under (PB), for every scheme X, X(Frob) is injective and x ∈ X(R) is fixed by δ iff x = X(Frob)(y).",
+     "hypotheses": [
+      "(PB) for (R, t)",
+      "X a scheme"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PBFixed.lean"
+     },
+     "prerequisites": [
+      "target:1.1.d",
+      "target:1.2.b",
+      "target:1.2.c",
+      "target:1.2.e",
+      "mathlib:AlgebraicGeometry.Flat.epi_of_flat_of_surjective",
+      "mathlib:AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "affine_line",
+       "kind": "compatibility",
+       "statement": "For X = 𝔸¹, x is fixed by δ iff δx = 0 iff x = (πx)^p, as in 1.2(b)."
+      }
+     ]
+    },
+    {
+     "id": "1.2.laurent",
+     "kind": "example",
+     "name": "laurent_hasUnitPBasis",
+     "statement": "Laurent examples: for R perfect of characteristic p, (PB) for T in R[T, T⁻¹] and R((T)), δ = T·d/dT, (πx)_j^p = x_(pj); likewise for the rings of the punctured line and its ends (CrystalsAndSyntomicWindows 1.1(a)), with δ on coefficients (δx)_i = i·x_i, resp. ε_v·i·x_i at the end v.",
+     "hypotheses": [
+      "R perfect of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PBLaurent.lean"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "target:1.2.b",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(a)",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(c)",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(h)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.lifting",
+     "kind": "theorem",
+     "name": "HasUnitPBasis.existsUnique_lift",
+     "statement": "Lifting: p regular on R, r : R → k a reduction, (PB) for (k, r(t)); for S p-adically complete, a reduction S → B, f : R → B and u ∈ S above f(t), exactly one g : R → S above f with g(t) = u; likewise for one square-zero step killed by p.",
+     "hypotheses": [
+      "p not a zero divisor in R",
+      "r : R → k a reduction at p",
+      "(PB) for (k, r(t))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PBPad.lean"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_variables",
+       "kind": "non-example",
+       "statement": "For R = ℤ[T^(±1), X], g(X) may be any lift of f(X): uniqueness needs the one-element p-basis."
+      }
+     ]
+    },
+    {
+     "id": "1.2.dual_numbers",
+     "kind": "theorem",
+     "name": "dualNumber_reduction",
+     "statement": "Dual numbers: p | a + bε iff p | a and p | b; R[ε] is p-adically complete if R is; r[ε] is a reduction if r is; for every natural number p.",
+     "hypotheses": [
+      "p ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/DualPad.lean"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)",
+      "mathlib:DualNumber"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "finite_unit_pBasis",
+     "statement": "For units t_1, …, t_r whose p-monomials form a basis of R along Frob: R reduced, Frob injective and faithfully flat; unique commuting derivations δ_j with δ_j t_i = [i = j]·t_i, δ_j^p = δ_j, ⋂ ker δ_j = R^p; stability under localisation, étale algebras, towers and strict henselisation; x ∈ X(R) fixed by all δ_j iff in the image of X(Frob). 1.2(a)–(c), (e), (f) are the case r = 1.",
+     "hypotheses": [
+      "p = 0 in R",
+      "t_1, …, t_r units",
+      "p-monomials a basis along Frob"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/RingTheory/Frobenius/PBasis.lean (IsPBasis for finite families)"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "target:1.2.b",
+      "target:1.2.c",
+      "target:1.2.e",
+      "target:1.2.f",
+      "roadmap:SchemeAndStackFoundations §0.29",
+      "tauceti:TauCeti.sum_pow_mul_pMonomial_bijective"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_tori",
+       "kind": "computation",
+       "statement": "On k[T_1^(±1), T_2^(±1)], ker δ_1 ∩ ker δ_2 = k[T_1^(±p), T_2^(±p)]; ker δ_1 alone is larger."
+      },
+      {
+       "name": "dependent",
+       "kind": "non-example",
+       "statement": "t_1 = T, t_2 = T² in 𝔽_p[T, T⁻¹] is not such a family: for p > 2, T² = 1^p·t_1^2 = 1^p·t_2; for p = 2 (exponent 2 not allowed), T² = T^2·t^(0,0) = 1^2·t_2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Transport of logarithmic derivatives and the Cartier sequence",
+   "targets": [
+    {
+     "id": "2.3.a",
+     "kind": "theorem",
+     "name": "exists_integrator",
+     "statement": "If D fixes s and v ∈ Tan_s G: a ring A with i : R → A, a retraction r with a^p = i(r a)^p, a derivation E of A with E∘i = i∘D and x ∈ G(s_A) with dlog_E x = v_A.",
+     "hypotheses": [
+      "G a commutative group over S",
+      "p = 0 in R",
+      "D fixes s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/Integrator.lean"
+     },
+     "prerequisites": [
+      "target:1.1.c",
+      "target:1.1.e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3.b",
+     "kind": "definition",
+     "name": "transport",
+     "statement": "Θ_D(v): the unique tangent vector with dlog_F y = v_B ⇒ dlog_(F^p) y = Θ_D(v)_B for all (B, F, y) above D; additive, natural, Θ_D(dlog_D x) = dlog_(D^p) x, Θ_(aD)(a·v) = a^p·Θ_D(v) + (aD)^(p−1)(a)·v.",
+     "hypotheses": [
+      "D fixes s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PAction.lean (pAction); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PFormula.lean"
+     },
+     "prerequisites": [
+      "target:1.1.b",
+      "target:1.1.d",
+      "target:1.1.e",
+      "target:2.3.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ga_scaling",
+       "kind": "computation",
+       "statement": "𝔾_a over 𝔽_p[T], D = d/dT, a = T, v = 1: Θ_(TD)(T) = T = 0 + T; without the correction term the right side is 0."
+      }
+     ]
+    },
+    {
+     "id": "2.3.c",
+     "kind": "definition",
+     "name": "restrictedPow",
+     "statement": "v^[p] = Θ_0(v): additive, (a·v)^[p] = a^p·v^[p], natural; characterised by dlog_(F^p) y = (v^[p])_B whenever F vanishes on R and dlog_F y = v_B. Comparison: (δ_v)^p = δ_(v^[p]) for the invariant derivation δ_v on an affine open of the fibre, i.e. v ↦ v^[p] is the p-map of invariant derivations.",
+     "hypotheses": [
+      "G a commutative group over S",
+      "p = 0 in R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/Restricted.lean (rpower)"
+     },
+     "prerequisites": [
+      "target:2.3.b",
+      "roadmap:PCurvature §0.2",
+      "roadmap:PCurvature §0.3",
+      "tauceti:TauCeti.Bialgebra.leftInvariantDerivation",
+      "tauceti:TauCeti.Bialgebra.counit_leftInvariantDerivation",
+      "tauceti:TauCeti.Bialgebra.eq_leftInvariantDerivation",
+      "tauceti:TauCeti.Bialgebra.iterate_leftInvariantDerivation_apply"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gm",
+       "kind": "computation",
+       "statement": "𝔾_m: v^[p] = v^p, so 1^[p] = 1; the models v ↦ 0 and v ↦ v are excluded."
+      },
+      {
+       "name": "ga",
+       "kind": "computation",
+       "statement": "𝔾_a: v^[p] = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.3.a_local",
+     "kind": "theorem",
+     "name": "exists_local_integrator",
+     "statement": "For R local and v ∈ Tan_s G: a local ring A, an injective i : R → A, a derivation D of A with D∘i = 0 and x ∈ G(s_A) with G(Frob)(x) = 0, dlog_D x = v_A and dlog_(D^p) x = (v^[p])_A; the last identity is the characterisation of v^[p] in 2.3(c) applied to (A, D, x).",
+     "hypotheses": [
+      "G a commutative group over S",
+      "p = 0 in R",
+      "R local"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/LocalIntegrator.lean"
+     },
+     "prerequisites": [
+      "target:2.3.a",
+      "target:2.3.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3.d",
+     "kind": "theorem",
+     "name": "coord_transport",
+     "statement": "With a tangent basis on finite I and D∘s = 0: coord_s(Θ_D v) = coord_s(v^[p]) + D^(p−1)(coord_s v).",
+     "hypotheses": [
+      "G over Spec k with a tangent basis on finite I",
+      "D∘s = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PFormula.lean"
+     },
+     "prerequisites": [
+      "target:2.3.b",
+      "target:2.3.c",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gm",
+       "kind": "compatibility",
+       "statement": "For 𝔾_m with v = x⁻¹Dx it is 1.1(b)(ii)."
+      }
+     ]
+    },
+    {
+     "id": "2.3.e",
+     "kind": "theorem",
+     "name": "gm_tan",
+     "statement": "Tan_s 𝔾_m ≅ R by 1 + εr ↦ r; dlog_D x = x⁻¹·Dx and v^[p] = v^p, for 𝔾_m over every ring k, s : k → R, D∘s = 0.",
+     "hypotheses": [
+      "s : k → R",
+      "D∘s = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/GMTan.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/GM.lean"
+     },
+     "prerequisites": [
+      "target:1.1.e",
+      "target:2.3.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3.f",
+     "kind": "theorem",
+     "name": "integrate_strictHenselian",
+     "statement": "R strictly henselian with (PB), G → S smooth, s fixed by δ, Θ_δ(v) = v ⇒ v = dlog_δ a for some a ∈ G(s).",
+     "hypotheses": [
+      "R strictly henselian",
+      "(PB) for (R, t)",
+      "G smooth over S",
+      "δ fixes s",
+      "Θ_δ(v) = v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PBIntegrate.lean (integrate)"
+     },
+     "prerequisites": [
+      "target:1.2.b",
+      "target:1.2.d",
+      "target:2.3.a",
+      "target:2.3.b",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4.cross",
+     "kind": "definition",
+     "name": "Cross",
+     "statement": "(Cross) for (s, s′, J) with Frob∘s = s′: v^[p] = Frob_*(J v) for every v ∈ Tan_(s′) A.",
+     "hypotheses": [
+      "(PB) for (R, t)",
+      "A over Spec k",
+      "J : Tan_(s′) A → Tan_s A linear"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/CartierSpec.lean (Cross)"
+     },
+     "prerequisites": [
+      "target:2.3.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "cartier",
+     "statement": "(Cart): (1) A(Frob) : A(s) → A(s′) injective; (2) its image is ker dlog (tangent basis on finite I); (3) C∘dlog = 0 under (Cross); (4) ker C = im dlog for R strictly henselian and A smooth; (5) C onto for R strictly henselian, any s, s′, J; (6)–(10) for units with dlog_1 = a⁻¹δa and C_1 = π − 1. Proved with no class argument.",
+     "hypotheses": [
+      "(PB) for (R, t)",
+      "A a commutative group over Spec k",
+      "s, s′ : k → R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/CartierSpec.lean (class Cartier); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/Cartier.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/PBLog.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/Lang.lean"
+     },
+     "prerequisites": [
+      "target:1.1.e",
+      "target:1.2.b",
+      "target:1.2.f",
+      "target:2.3.b",
+      "target:2.3.d",
+      "target:2.3.e",
+      "target:2.3.f",
+      "target:2.4.cross",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
+      "roadmap:PCurvature §2.3",
+      "tauceti:Derivation.exists_unit_horizontal_iff",
+      "gap:unit-p-basis-logarithmic-units",
+      "gap:lang-strictly-henselian"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "A = 0: every term is 0."
+      },
+      {
+       "name": "ga",
+       "kind": "computation",
+       "statement": "𝔾_a with J = 0: 0 → R → R → R → R → 0 via x^p, δ, π, exact for every (PB) ring."
+      },
+      {
+       "name": "cross_needed",
+       "kind": "non-example",
+       "statement": "𝔾_m with J = 0 on 𝔽_p[T, T⁻¹]: C(dlog_1 T) = π(1) = 1 ≠ 0."
+      },
+      {
+       "name": "henselian_needed",
+       "kind": "non-example",
+       "statement": "On 𝔽_p[T, T⁻¹], π − 1 misses 1."
+      },
+      {
+       "name": "milne_twist",
+       "kind": "computation",
+       "statement": "μ_p over 𝔽_p[T, T⁻¹], e^(p) = e, ω = dT/T: with f·ω = f^p ω on closed forms, (T e) ⊗ ω = e ⊗ T^p ω both go to (T − T^p) e ⊗ ω; with the plain action (T^p e) ⊗ ω and e ⊗ T^p ω go to (T^p − T^(p²)) e ⊗ ω and (T − T^p) e ⊗ ω."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "cartier_etale",
+     "statement": "For R with (PB), A smooth with a tangent basis on finite I, s′ = Frob∘s and J natural with (Cross) after every étale base change: 0 → A(s_–) → A(s′_–) → 𝔾_a^I → 𝔾_a^I → 0 is an exact sequence of sheaves on the small étale site of Spec R; its stalks are 2.4(4), (5).",
+     "hypotheses": [
+      "(PB) for (R, t)",
+      "A smooth over Spec k with a tangent basis on finite I",
+      "J natural in étale R′",
+      "(Cross) étale-locally"
+     ],
+     "locator": {
+      "source": "MilneADT",
+      "where": "III, Theorem 5.6 and Example 5.9, pp. 268–270 (the sheaf form for groups of height one; nearest text)"
+     },
+     "prerequisites": [
+      "target:1.2.e",
+      "target:2.4",
+      "mathlib:AlgebraicGeometry.Scheme.isConservative_pointSmallEtale",
+      "mathlib:AlgebraicGeometry.Scheme.pointSmallEtale",
+      "mathlib:CommRingCat.preservesFilteredColimits_coyoneda",
+      "tauceti:TauCeti.StrictHenselization.algebra",
+      "tauceti:TauCeti.StrictHenselization.isStrictlyHenselianLocalRing_algebra_of_residueField"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gm_sections",
+       "kind": "computation",
+       "statement": "On 𝔽_p[T, T⁻¹], 1 is π − 1 of x^p over R[x]/(x^p − x + 1), not on sections."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "restrictedPow_eq_frobenius_dV",
+     "statement": "For Y smooth commutative over S with p = 0, s ∈ S(R), t = Frob∘s, v ∈ Tan_t Y: v^[p] = Frob_*(dV v); equivalently w^[p] = dV(Frob_* w). Hence (Cross) for J = dV and (RV) with no class argument.",
+     "hypotheses": [
+      "S a scheme with p = 0",
+      "Y a smooth commutative group over S"
+     ],
+     "locator": {
+      "source": "SGA3-VIIA",
+      "where": "Exposé VII_A, 4.3 and 4.3.3 (pp. 471–473), 6.1 (p. 482)"
+     },
+     "prerequisites": [
+      "target:2.3.c",
+      "roadmap:AbelianDualityAndLifting §3.5(a)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(a)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:ShimuraCompactifications §6.18",
+      "roadmap:FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.1",
+      "tauceti:TauCeti.Bialgebra.leftInvariantDerivation",
+      "tauceti:TauCeti.Bialgebra.iterate_leftInvariantDerivation_apply"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gm",
+       "kind": "computation",
+       "statement": "𝔾_m: V = id and v^[p] = v^p = Frob_*(v)."
+      },
+      {
+       "name": "ga",
+       "kind": "computation",
+       "statement": "𝔾_a: V = 0 and v^[p] = 0."
+      },
+      {
+       "name": "elliptic",
+       "kind": "characterisation",
+       "statement": "An elliptic curve over 𝔽_p: v^[p] ≠ 0 for v ≠ 0 exactly when ordinary."
+      },
+      {
+       "name": "twist",
+       "kind": "non-example",
+       "statement": "𝔾_m over 𝔽_p[T], v = T: v^[p] = T^p while dV(v) = T."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The pulse of a biextension and the differential of Verschiebung",
+   "targets": [
+    {
+     "id": "3.5.a",
+     "kind": "definition",
+     "name": "InkNote",
+     "statement": "Ink notes N of (B, U) (linear forms N(e) on Tan_s Y over local rings with the gap and l laws) and Lie notes (N(i(w))(v) = w·coord_s v). (i) for Spec k locally Noetherian and a tangent basis of Y on finite I, an ink note and a matrix Q with N(i(w))(v) = w·(s(Q)·coord_s v); (ii) given (Dual), for a dual pair and a basis on {1, …, n}, a Lie note.",
+     "hypotheses": [
+      "X, Y commutative groups over Spec k",
+      "B a biextension by 𝔾_m",
+      "U a universal vector extension of X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/Note.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/NoteMatrix.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/NoteDetect.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/FrameDetect.lean"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §1.1(b)",
+      "roadmap:AbelianDualityAndLifting §1.1(f)",
+      "roadmap:AbelianDualityAndLifting §2.4",
+      "roadmap:AbelianDualityAndLifting §3.6(a)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(b)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(c)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(d)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.2",
+      "gap:biextension-tangent-vector-extension"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "alpha_p",
+       "kind": "degenerate",
+       "statement": "k = 𝔽_p, X = 0, B trivial, n = 0, Y = α_p (tangent basis Tan_s α_p ≅ R, not smooth): G_B = 𝔾_a by Addition 2(d), N = 0, Q the empty 0 × 1 matrix; Addition 2(a) does not apply."
+      }
+     ]
+    },
+    {
+     "id": "3.5.b",
+     "kind": "definition",
+     "name": "pulseOfNote",
+     "statement": "τ_D(e, y, a) = dlog_D a − tick(r(q e, y, dlog_D y)) − N(e)(dlog_D y); pulse_D(e, y, a) = τ_D(E(Frob)e, y, a) at t.",
+     "hypotheses": [
+      "N an ink note",
+      "R local",
+      "D fixes s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/Tau.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/NotePulse.lean"
+     },
+     "prerequisites": [
+      "target:1.1.e",
+      "target:3.5.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.c",
+     "kind": "definition",
+     "name": "Pulse",
+     "statement": "A pulse of (B, U) for p: a tangent basis of Y on {1, …, n} and values P_D(e, y, a) with the laws (move), (left), (right), (ink), (Frobenius), (vectors), (Verschiebung), (Cartier), (pc on vectors), (restricted power).",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/PulseSpec.lean (structure Pulse)"
+     },
+     "prerequisites": [
+      "target:1.1.e",
+      "target:2.3.c",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(a)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(h)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(i)",
+      "roadmap:AbelianDualityAndLifting §3.5(a)",
+      "roadmap:AbelianDualityAndLifting §3.6(a)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "X = Y = 0, n = 0: P_D = dlog_D a, and (Cartier) is 1.1(b)(ii) with D^p = D."
+      },
+      {
+       "name": "ink_vectors",
+       "kind": "compatibility",
+       "statement": "(ink) and (vectors) agree at w = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.5.lifting",
+     "kind": "theorem",
+     "name": "lift_fixed_point",
+     "statement": "For R local, D a derivation, f : X → Y flat surjective and y ∈ Y(R) fixed by D: a local injective extension (S, E) above D and x ∈ X(S) fixed by E with f(x) = Y(i)(y).",
+     "hypotheses": [
+      "R local",
+      "f flat surjective",
+      "y fixed by D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/Horizontal.lean"
+     },
+     "prerequisites": [
+      "target:1.1.c",
+      "target:1.1.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.d",
+     "kind": "theorem",
+     "name": "pulseTheory",
+     "statement": "(Pulse): for every principal ideal domain k, dual pair (X, Y, [B]) with a biextension B and a universal vector extension U of X, and every prime p with p = 0 in k, a pulse of (B, U) for p exists; given (Dual), (Rig), (FV), (AS).",
+     "hypotheses": [
+      "k a principal ideal domain",
+      "(X, Y, [B]) a dual pair",
+      "p = 0 in k",
+      "(Dual), (Rig), (FV), (AS)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/PulseSpec.lean (class PulseTheory); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/PulseProof.lean (pulseTheory)"
+     },
+     "prerequisites": [
+      "target:1.1.b",
+      "target:2.3.a_local",
+      "target:2.3.d",
+      "target:3.5.a",
+      "target:3.5.b",
+      "target:3.5.c",
+      "target:3.5.lifting",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(e)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(f)",
+      "roadmap:CrystalsAndSyntomicWindows §3.4",
+      "roadmap:AbelianDualityAndLifting §2.4",
+      "roadmap:AbelianDualityAndLifting §3.5(b)",
+      "roadmap:AbelianDualityAndLifting §3.6(c)",
+      "gap:biextension-tangent-vector-extension"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.e",
+     "kind": "theorem",
+     "name": "restrictedV",
+     "statement": "(RV): for every principal ideal domain k, dual pair (Y, X, P), ring R with p = 0, s, t = Frob∘s, v ∈ Tan_t Y: v^[p] = Frob_*(dV v); given (Dual), (Rig), (UV), (Pulse); also from 2.8 with no class argument.",
+     "hypotheses": [
+      "k a principal ideal domain",
+      "(Y, X, P) a dual pair",
+      "p = 0 in k and R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/RestrictedSpec.lean (class RestrictedV); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/RestrictedProof.lean"
+     },
+     "prerequisites": [
+      "target:3.5.d",
+      "target:2.8",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(e)",
+      "roadmap:AbelianDualityAndLifting §3.6(c)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "semilinear",
+       "kind": "compatibility",
+       "statement": "Both sides are p-semilinear in v."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PCurvature",
+   "sections": [
+    "§0.2",
+    "§0.3",
+    "§1.4",
+    "§2.0",
+    "§2.1",
+    "§2.3"
+   ],
+   "what": "p-th power of a derivation, Hochschild's formula, restricted Lie algebras, rank-one p-curvature, Cartier descent, horizontal units"
+  },
+  {
+   "roadmap": "GaussManinAndKatzPCurvature",
+   "sections": [
+    "§2.3",
+    "Layer 2"
+   ],
+   "what": "comparison §2.3; receives Addition 1 (logarithmic sequence of units over a ring with a unit p-basis)"
+  },
+  {
+   "roadmap": "ReductiveGroupsPartII",
+   "sections": [
+    "§RG2.3.7",
+    "Layer RG2.3"
+   ],
+   "what": "Lang's theorem over finite fields; receives Addition 3 (Lang over strictly henselian rings)"
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A4.2",
+    "Layer A4"
+   ],
+   "what": "E(A); receives Addition 2 (the vector extension of a biextension)"
+  },
+  {
+   "roadmap": "DerivedDeRhamCohomology",
+   "sections": [
+    "§0.23"
+   ],
+   "what": "p-bases of fields"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.29",
+    "§1.15"
+   ],
+   "what": "relative Frobenius of étale morphisms; torsors"
+  },
+  {
+   "roadmap": "ShimuraCompactifications",
+   "sections": [
+    "§6.18"
+   ],
+   "what": "Frobenius and Verschiebung of flat commutative group schemes"
+  },
+  {
+   "roadmap": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+   "sections": [
+    "§R07.1.1"
+   ],
+   "what": "Verschiebung of flat affine commutative groups by symmetric tensors"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(c)",
+    "§1.1(h)",
+    "§2.3(a)",
+    "§2.3(b)",
+    "§2.3(d)",
+    "§2.3(e)",
+    "§2.3(f)",
+    "§2.3(g)",
+    "§2.3(h)",
+    "§2.3(i)",
+    "§3.4"
+   ],
+   "what": "points over ring maps, tangent maps and bases, Fr and V on fibres, pc, ṽ, (AS), rings of the punctured line"
+  },
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(b)",
+    "§1.1(f)",
+    "§1.1(g)",
+    "§2.4",
+    "§3.5(a)",
+    "§3.5(b)",
+    "§3.6(a)",
+    "§3.6(c)",
+    "(Rig)",
+    "Addition 7"
+   ],
+   "what": "groups over a base, tangent modules, dual pairs, (Dual), V and (FV), biextensions and bends, (Rig)"
+  },
+  {
+   "roadmap": "AbelianDualityAndLiftingPartII",
+   "sections": [
+    "§1.1(b)",
+    "§1.2(b)",
+    "§1.2(c)",
+    "§1.2(e)"
+   ],
+   "what": "reductions, universal vector extensions in cocycle form, (UV)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIII",
+   "what": "1.1(c)–(e), 1.2(f)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIV",
+   "what": "1.1(c)–(e), 1.2 Dual numbers"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "what": "1.1(e), 1.2(a), (e), Lifting, Laurent examples, 2.4, 2.4(5), Addition 3, 3.5(e)"
+  },
+  {
+   "roadmap": "AbelianDualityOnToriPartII",
+   "what": "1.1(e), 1.2(a), (b), (e), Laurent examples, 2.4, Addition 1, 2.7, 2.8, 3.5(c)–(e)"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "2.4, 3.5(d), (e) through the closed terms"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "unit-p-basis-logarithmic-units",
+   "title": "The logarithmic sequence of units over a ring with a unit p-basis (Addition 1)",
+   "neededBy": [
+    "1.2.a",
+    "1.2.b",
+    "2.4"
+   ],
+   "detail": "For R with p = 0 and a unit t such that every x is Σ_(i<p) c_i^p t^i uniquely, with π x = c_0 and δ x = Σ i c_i^p t^i: Frob injective, π(x^p) = x, δ a derivation with δt = t, δ^p = δ, ker δ = R^p, δ^(p−1)x = x − (πx)^p; (i) R^× → R^× → R → R (a^p, a⁻¹δa, π − 1) is a complex, Frob injective, a⁻¹δa = 0 iff a is a p-th power; (ii) if rank-one projectives are free, πb = b implies b = a⁻¹δa (Zariski-locally in general; for R local it is PCurvature §2.3); (iii) π − 1 is onto if every x^p − x = c has a root.",
+   "needs": "A form over a ring with a unit p-basis, not of finite type, of the logarithmic 1-forms of GaussManinAndKatzPCurvature §2.3.",
+   "supplier": "GaussManinAndKatzPCurvature",
+   "section": "Layer 2: Relative Frobenius, the Cartier isomorphism, and the conjugate spectral sequence"
+  },
+  {
+   "slug": "biextension-tangent-vector-extension",
+   "title": "The vector extension of a biextension (Addition 2)",
+   "neededBy": [
+    "3.5.a",
+    "3.5.d"
+   ],
+   "detail": "For commutative group schemes X, Y over S, Y smooth, and a biextension B by 𝔾_m: (a) G_B(T) = pairs (x, σ), σ an O_T-linear splitting of the tangent sequence of the row at x, is a commutative extension of X by V(ω_Y), affine and smooth over X, compatible with base change; (b) a morphism of biextensions over an adjoint pair (f, g) induces G_B → G_C over f, the transpose of dg on vectors; (c) a symmetric associative factor set μ on a Zariski-locally trivial V-torsor P → X gives exactly one commutative group structure; (d) (a) holds, smooth or not, for every Y whose Lie algebra is finite locally free over O_S with Lie(Y_T) = Lie(Y) ⊗ O_T for every T → S (for example α_p, μ_p over an 𝔽_p-scheme), the case used by 3.5(a)(i), where Y has only a tangent basis. Rests on AbelianDualityAndLifting's Addition 7 (biextensions in AbelianSchemesAndArithmeticModuli Layer A2).",
+   "needs": "The extension of X by V(ω_Y) of tangent splittings of the rows of a biextension, with functoriality and factor sets, for Y smooth and for Y with a finite locally free Lie algebra compatible with base change.",
+   "supplier": "AbelianSchemesAndArithmeticModuli",
+   "section": "Layer A4: Realizations and deformations"
+  },
+  {
+   "slug": "lang-strictly-henselian",
+   "title": "Lang's theorem over a strictly henselian ring (Addition 3)",
+   "neededBy": [
+    "2.4"
+   ],
+   "detail": "R strictly henselian, G smooth over R with connected closed fibre, f an endomorphism with df = 0 at the unit: Φ(x) = x·f(x)⁻¹ is étale and onto G(R). Special case G = 𝔾_aⁿ, f = L∘Fr: x ↦ x − L(x^(p)) onto Rⁿ.",
+   "needs": "A relative form, over strictly henselian rings, of Lang's theorem of ReductiveGroupsPartII §RG2.3.7.",
+   "supplier": "ReductiveGroupsPartII",
+   "section": "Layer RG2.3: parahoric and congruence group schemes"
+  }
+ ]
+}
