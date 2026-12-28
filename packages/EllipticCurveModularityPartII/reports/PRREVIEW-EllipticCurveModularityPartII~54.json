@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityPartII~54",
+  "head": "46521964cab8188afb09c358e3d56f30aa90ff50",
+  "pr": 9843,
+  "folder": "EllipticCurveModularityPartII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since ece7efb. The four changed sentences (Summary, citation of 1.8, citation and third Check of 5.6) checked against Kraus equations (7)-(9) and Theoreme 4 (pp. 1143-1144) and Bennett-Siksek section 2 (pp. 358-360, formulas read in the arXiv v1 TeX); level-1, 2, 3, 4, 11 and 15 values recomputed; seeded targets 1.6, 1.7 and 4.7 checked where the change touches them, the other twelve lie in untouched, unaffected text. 66 fingerprint transitions, all editorial, confirmed. Automatic checks all passed; own runs: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 17 sorry warnings only. One format note on untouched text (former supplier id H3.6), not blocking.",
+  "text": "688acc270ed783eb",
+  "supplier_gaps": "add"
+ }
+}
