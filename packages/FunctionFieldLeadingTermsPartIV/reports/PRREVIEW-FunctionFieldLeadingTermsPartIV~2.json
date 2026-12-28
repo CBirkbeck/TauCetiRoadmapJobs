@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldLeadingTermsPartIV~2",
+  "head": "17cf8a35b9c77395174920d58ebd791fe41d234f",
+  "pr": 9893,
+  "folder": "FunctionFieldLeadingTermsPartIV",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of README, Suggested.lean and both supplier additions; all 15 seeded targets, filed sections, source independence, supplier citations and ownership examined. All automatic checks passed. Independent dependency and section checks passed; direct Lean elaboration gave only six sorry warnings. Printed 19 actual signatures and tried simp on all six theorems. KT03 remains uncertified. Previous C03 not sustained under the explicitly fixed C=1.",
+  "text": "0e722b89ddd93a1b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17cf8a35b9c77395174920d58ebd791fe41d234f",
+   "head": "ba41abd1100af164b0911775064d3bd651646716",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "FunctionFieldLeadingTermsPartIV"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The second to merge of the four additions named §2.27 must renumber its addition in `TauCetiRoadmap/SchemeAndStackFoundations/README.md` and all its citations at integration; the checked heads ha",
+    "where": "integration of SchemeAndStackFoundations additions",
+    "raised": "PRREVIEW-FunctionFieldLeadingTermsPartIV~2"
+   }
+  ]
+ }
+}
