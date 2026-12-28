@@ -10,8 +10,8 @@ ends of the punctured line; this seventh part proves that hypothesis for the dee
 and FunctionFieldLeadingTermsPartIII and FunctionFieldLeadingTermsPartIV join the two.
 
 The objects live over the projective line over `𝔽_p` and its torus `Spec 𝔽_p[T, T⁻¹]`. A *family* is
-an abelian scheme `A` over the torus, in duality with a second one, whose generic fibre has a Néron model
-`N` over `ℙ¹_(𝔽_p)` extending `A`; a *tangent basis* of `A` trivialises its tangent modules. At each
+a projective abelian scheme `A` over the torus, in duality with a second one, whose generic fibre has a
+Néron model `N` over `ℙ¹_(𝔽_p)` extending `A`; a *tangent basis* of `A` trivialises its tangent modules. At each
 end `v ∈ {0, ∞}` the roadmap identifies the completed local ring with `𝔽_p[[X]]` in the chart coordinate, uses the
 tangent basis to put a lattice structure (a *grid*) on the tangent module of `N` at the end, and cuts
 out, inside the points of `N` over `𝔽_p[[u]]` and over `𝔽̄_p[[u]]`, subgroups of depth `j` that we call
@@ -67,9 +67,14 @@ uses a section of Layer 3.
 - **The prime and Frobenius.** `p` is a prime, `k̄` is Mathlib's `AlgebraicClosure (ZMod p)`, `a` its
   arithmetic Frobenius `x ↦ x^p`, and `φ = a⁻¹`, acting on `k̄` and coefficientwise on series over `k̄`,
   as in CrystalsAndSyntomicWindows §1.1(a). `W = W(k̄)` and `W_n = W/pⁿW`; `ℓ ⊂ k̄((T))` is the field of
-  periodic series (those with all coefficients in one finite subfield of `k̄`) of that section. Witness
-  of the direction of `φ`: for `p = 2` and `α ∈ 𝔽_8` with `α³ = α + 1`, `a(α) = α²` and
-  `φ(α) = α⁴ = α² + α`, since `a(α² + α) = α⁴ + α² = α`.
+  returning series of that section (the series returning under coefficientwise `a`, which are those with
+  all coefficients in one finite subfield of `k̄`); as that section does, this roadmap calls the series of
+  `ℓ` returning, not periodic, the word *periodic* being kept there for the `p`-adic notion of its
+  §1.1(g). Witness of the direction of `φ`: for `p = 2` and `α ∈ 𝔽_8` with `α³ = α + 1`, `a(α) = α²` and
+  `φ(α) = α⁴ = α² + α`, since `a(α² + α) = α⁴ + α² = α`. A *good test ring* is a ring weakly complete at
+  `p` (AbelianDualityAndLiftingPartII §1.1(a)) in which `p` is a nonzerodivisor, the convention of
+  CrystalsAndSyntomicWindowsPartIII and CrystalsAndSyntomicWindowsPartVI; the test rings of
+  CrystalsAndSyntomicWindows §1.2 are the weakly complete rings in which `p` is a nonzerodivisor or zero.
 - **Series at an end.** For a ring `R`, `O(R) = R[[u]]`, `K(R) = R((u))` (Mathlib's `PowerSeries` and
   `LaurentSeries`) and `invU : O(R) → K(R)` is the inclusion; `cut_w : R → R/(w)` is the quotient map.
 - **Ends.** The ends are `0` and `∞`, with `sgn(0) = 1` and `sgn(∞) = −1`; `ι_v : R[T, T⁻¹] → R((T))`
@@ -126,10 +131,12 @@ uses a section of Layer 3.
   CrystalsAndSyntomicWindowsPartVI, NeronModelsAndHeights, AbelianDualityAndLifting and
   AbelianDualityAndLiftingPartII are cited in the text by section and clause (`§2.3(g)` is clause (g)
   of section 2.3). In the lines of needs and in the Dependencies of each layer each of these roadmaps
-  is named before every id it supplies, the id written plainly after the name with no section sign,
-  and the clauses used are named in the text of the section. Sections that NeronModelsAndHeights adds
-  to NeronModelsAndSemistableAbelianVarieties are cited by that roadmap's layer and the title of the
-  section.
+  is named before every id it supplies, and the clauses used are named in the text of the section; the
+  id carries its section sign (`NeronModelsAndHeights §2.2`), except that the ids of
+  CrystalsAndSyntomicWindows and AbelianDualityAndLiftingPartII are written plainly after the name with
+  no section sign. Sections that NeronModelsAndHeights or this
+  roadmap add to NeronModelsAndSemistableAbelianVarieties are cited there by that roadmap's layer and
+  the title of the section.
 - **Locators.** Paths in OAI26lib locators are relative to the folder
   `lean/OAI/AlgebraicGeometry/FunctionFieldBSD` of the repository at the commit the references give;
   declaration names follow the path, in parentheses.
@@ -140,9 +147,17 @@ uses a section of Layer 3.
   The other headlines speak of objects that neither Mathlib nor Tau Ceti has at the pins: the deep
   tails (3.7(e), 3.9) of Selmer conditions, the lift torsor `Q̄`, the tail hypothesis, packages of a
   model and models over the weak completion; Lang on disks (2.3(e)) of families over the torus window,
-  tangent bases and grids; cells and levels (2.2(f)) of the tangent module of a group over a base at an
-  arbitrary ring-valued point with its transports along ring maps, and the matching relation built on
-  it. They are stated in this README only.
+  tangent bases and grids. Cells and levels (2.2(f)) speak of the tangent module of a smooth group over
+  a separated base scheme at an arbitrary ring-valued point, with its module structure and its
+  semilinear transports along ring maps, and of the matching relation built on it. Tau Ceti has the
+  tangent space of a functor on `R`-algebras at an `A`-point (`TauCeti.FunctorOfPoints.tangentSpace`),
+  an `A`-module with semilinear base change along algebra maps
+  (`TauCeti.FunctorOfPoints.tangentSpace.baseChangeSemilinearMap`) when the functor is infinitesimally
+  linear (`TauCeti.FunctorOfPoints.IsInfinitesimallyLinear`); at the pin infinitesimal linearity is
+  proved for corepresentable functors only (`TauCeti.FunctorOfPoints.isInfinitesimallyLinear_yoneda`),
+  so the module structure is there for affine groups over a ring, not for the points of a group over a
+  separated base scheme that need not be affine, such as the Néron models to which 2.2(f) is applied.
+  These headlines are stated in this README only.
 
 ## Layer 1: The ends of the line and the deep condition
 
@@ -317,9 +332,9 @@ along `invU`; a *map* of base paths `(s, r) → (s′, r′)` along `g : R → R
 `(seriesPt_v, ι_v)` (a base path by (a)); for a ring `R` of characteristic `p`, `path_v(R)` is `ar_v`
 transported along the ring map `𝔽_p → R` coefficientwise; the *geometric path* is `geo_v = path_v(k̄)`;
 and Frobenius `φ` maps `geo_v` to itself. Let `f` be a family over the torus window of `ℙ¹_(𝔽_p)`
-(1.10: a dual pair of abelian schemes `A`, `D` over the torus, commutative groups `A_η`, `D_η` over
-`𝔽_p(T)`, Néron models `N` and `M` over `ℙ¹_(𝔽_p)` with commutative groups `G_N`, `G_M`, and Cartesian
-arrows of `A` to `G_N` and of `D` to `G_M` over the torus inclusion), and `b` a tangent basis
+(1.10: a dual pair of projective abelian schemes `A`, `D` over the torus, commutative groups `A_η`,
+`D_η` over `𝔽_p(T)`, Néron models `N` and `M` over `ℙ¹_(𝔽_p)` with commutative groups `G_N`, `G_M`, and
+Cartesian arrows of `A` to `G_N` and of `D` to `G_M` over the torus inclusion), and `b` a tangent basis
 of `A` indexed by `I` (CrystalsAndSyntomicWindows §2.3(g): `R`-linear isomorphisms `Tan_s A ≅ R^I` for
 all points `s` of the torus over rings `R`, natural in `R`). For a base path `P = (s, r)` over `R`:
 `grid(P)` is the grid of `G_N` at `s` whose `e` is the coordinate isomorphism of `b` at `r` transported
@@ -328,7 +343,7 @@ followed by the inverse of that arrow; `BothGaps_v(γ)` says that `grid(ar_v)` a
 gap `γ`; the *slack* `slack_v` is a natural number chosen once, by Hilbert's choice, such that
 `BothGaps_v(slack_v)` holds whenever some number has that property (2.3(c) shows that one does when `I`
 is finite); the *disk* is `disk_P(γ, j) = along_P(cell_γ(j))`; and `expand_v : A(ℓ) → A(k̄((T)))`,
-over the end `v`, is transport along the inclusion of the periodic series `ℓ` into all series. Prove:
+over the end `v`, is transport along the inclusion of the returning series `ℓ` into all series. Prove:
 the tangent module of `G_N` at `s` is a finite projective `O(R)`-module whose base change along `invU`
 is the tangent module at `s` transported along `invU` (the lattice of invariant differentials of the
 Néron model is finite projective, NeronModelsAndSemistableAbelianVarieties §1.11, and tangent modules are
@@ -367,8 +382,8 @@ Status of 1.1: T1 throughout.
 `TauCeti.AlgebraicGeometry.projectiveLine.polynomialChartι`,
 `TauCeti.AlgebraicGeometry.projectiveLine.torusInclusion`;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; NeronModelsAndSemistableAbelianVarieties §1.11;
-NeronModelsAndHeights 1.1; AbelianDualityAndLifting 1.1; CrystalsAndSyntomicWindows 1.1;
-CrystalsAndSyntomicWindows 2.3; CrystalsAndSyntomicWindowsPartVI 1.1.
+NeronModelsAndHeights §1.1; AbelianDualityAndLifting §1.1; CrystalsAndSyntomicWindows 1.1;
+CrystalsAndSyntomicWindows 2.3; CrystalsAndSyntomicWindowsPartVI §1.1.
 
 ### 1.10 Families over a window
 
@@ -376,9 +391,12 @@ Let `B` be a base in the sense of DivisorClassesOnSurfacesOverFiniteFieldsPartII
 field `K` and generic point `η : Spec K → B`, and let `w = (U, j)` be a window of `B` (§1.1(c) there: an
 open immersion `j : U → B` through which `η` factors, by `η_w : Spec K → U`). A *family over `w`*
 consists of:
-- a dual pair `(A, D, P)` over `U` in the sense of AbelianDualityAndLifting §1.1(b): abelian schemes `A`
-  and `D` over `U` and a biadditive class `P ∈ Pic(A ×_U D)` such that at every field-valued point of
-  `U` the fibres of `A` and `D` are abelian varieties in duality by the pulled-back class;
+- a dual pair `(A, D, P)` over `U` in the sense of AbelianDualityAndLifting §1.1(b) whose abelian
+  schemes are projective: abelian schemes `A` and `D` over `U`, each projective over `U` in the sense of
+  the Conventions of AbelianDualityAndLifting (by its §1.1(a), clause (a3), these are its good projective
+  commutative groups over `U`, the abelian schemes of the formal library), and a biadditive class
+  `P ∈ Pic(A ×_U D)` such that at every field-valued point of `U` the fibres of `A` and `D` are abelian
+  varieties in duality by the pulled-back class;
 - commutative groups `A_η` and `D_η` over `Spec K`;
 - Néron models `N` of `A_η` and `M` of `D_η` over `B` in the sense of NeronModelsAndHeights §2.2(a),
   with commutative groups `G_N` and `G_M` over `B` and Cartesian arrows of `A_η` to `G_N` and of `D_η` to
@@ -399,8 +417,9 @@ point `η_w`. (OAI26lib, DualAbelianFamily.lean: Family, aη, dη, aη_comp, dη
 
 **Checks.**
 - The zero family: `A = D = U` with `P = 0` is a dual pair (AbelianDualityAndLifting §1.1(b): its
-  fibres are `Spec` of a field, dual to itself with the trivial class), `A_η = D_η = Spec K`, and
-  `N = M = B` are Néron models of them, with `a_U = d_U = j`. Then `a_η = d_η = η_w : Spec K → U`, a
+  fibres are `Spec` of a field, dual to itself with the trivial class) of projective abelian schemes (with
+  one variable `Proj ℤ[x₀] = Spec ℤ`, and the identity of `U` is a closed immersion into
+  `U × Spec ℤ = U`), `A_η = D_η = Spec K`, and `N = M = B` are Néron models of them, with `a_U = d_U = j`. Then `a_η = d_η = η_w : Spec K → U`, a
   morphism into `U`, not an endomorphism of `Spec K`; the map it induces from `A_η` to the generic fibre
   `A ×_U Spec K = Spec K` is the identity of the trivial group over `K`, and `a_U ∘ a_η = j ∘ η_w = η`
   is the arrow of `N`.
@@ -409,10 +428,16 @@ point `η_w`. (OAI26lib, DualAbelianFamily.lean: Family, aη, dη, aη_comp, dη
   arrow of `N` identifies `A_η` with the generic fibre of `G_N` and is not zero.
 
 Status of 1.10: T1. The notion belongs with the families over windows of TransferToTheTorus; it is
-stated here because 1.1(g), 1.1(h) and 3.7(e) are built on it.
+stated here because 1.1(g), 1.1(h) and 3.7(e) are built on it. Projectivity of `A` and `D` is the
+formal library's hypothesis: its families ask that the two abelian schemes be abelian varieties over `U`
+in its sense (OAI26lib, DualAbelianFamily.lean: the field dual of Family; AbelianVarieties/Bi.lean: the
+fields left and right of DualPair), which are the good projective commutative groups
+(AbelianDualityAndLifting, its Conventions and §1.1(a), clause (a3)). So the closed terms that the
+Conventions name for 1.1(g), 1.1(h) and 3.4–3.7 are for these families; the existence, uniqueness and
+duality proved above do not use projectivity.
 
-*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; AbelianDualityAndLifting 1.1;
-NeronModelsAndHeights 1.1; NeronModelsAndHeights 2.2; Mathlib `CategoryTheory.Over`,
+*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; AbelianDualityAndLifting §1.1;
+NeronModelsAndHeights §1.1; NeronModelsAndHeights §2.2; Mathlib `CategoryTheory.Over`,
 `CategoryTheory.IsPullback`.
 
 ### Examples
@@ -424,17 +449,18 @@ NeronModelsAndHeights 1.1; NeronModelsAndHeights 2.2; Mathlib `CategoryTheory.Ov
 ### Dependencies
 
 1.1 uses Mathlib and Tau Ceti as named; 1.10 (families over the torus window, for (g));
-NeronModelsAndHeights 1.1 (its clauses (a) and (b): the Laurent rings, the end maps and the line with
+NeronModelsAndHeights §1.1 (its clauses (a) and (b): the Laurent rings, the end maps and the line with
 its ends and torus); DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (places and the complete
-discrete valuation rings `Ô_v`); AbelianDualityAndLifting 1.1 (its clauses (a) and (g): commutative
+discrete valuation rings `Ô_v`); AbelianDualityAndLifting §1.1 (its clauses (a) and (g): commutative
 groups over a base, their points and tangent modules); CrystalsAndSyntomicWindows 1.1 (its clause (a):
-the periodic series `ℓ`); CrystalsAndSyntomicWindows 2.3 (its clause (g): tangent bases);
-CrystalsAndSyntomicWindowsPartVI 1.1 (its clause (g): Selmer conditions, for (h));
+the returning series `ℓ`); CrystalsAndSyntomicWindows 2.3 (its clause (g): tangent bases);
+CrystalsAndSyntomicWindowsPartVI §1.1 (its clause (g): Selmer conditions, for (h));
 NeronModelsAndSemistableAbelianVarieties §1.11 (the tangent module of the Néron model `G_N` is finite
 projective, being dual to the lattice of invariant differentials). 1.10 uses
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (bases and windows); AbelianDualityAndLifting 1.1
-(its clause (b): dual pairs); NeronModelsAndHeights 1.1 (its clause (b): the torus window of the line);
-NeronModelsAndHeights 2.2 (its clause (a): Néron models over a base).
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (bases and windows); AbelianDualityAndLifting §1.1
+(its clauses (a) and (b): projective abelian schemes, by clause (a3), and dual pairs);
+NeronModelsAndHeights §1.1 (its clause (b): the torus window of the line); NeronModelsAndHeights §2.2
+(its clause (a): Néron models over a base).
 
 ## Layer 2: Complete filtrations, congruence cells, disks and Frobenius
 
@@ -643,11 +669,11 @@ Status of 2.2: T1 throughout.
 `AlgebraicGeometry.SpecToEquivOfLocalRing`, `AlgebraicGeometry.Smooth`;
 NeronModelsAndSemistableAbelianVarieties Layer 2 (its section on the congruence filtration of a smooth
 group scheme); NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on the Lie bundle of a
-smooth group scheme); CrystalsAndSyntomicWindowsPartIII 2.2; AbelianDualityAndLifting 1.1.
+smooth group scheme); CrystalsAndSyntomicWindowsPartIII §2.2; AbelianDualityAndLifting §1.1.
 
 ### 2.3 Disks and Frobenius
 
-**(a) Fixed points.** `x ∈ k̄` is fixed by `φ` if and only if `x ∈ 𝔽_p`; a periodic series `x ∈ ℓ` is fixed
+**(a) Fixed points.** `x ∈ k̄` is fixed by `φ` if and only if `x ∈ 𝔽_p`; a returning series `x ∈ ℓ` is fixed
 by coefficientwise `φ` if and only if all its coefficients lie in `𝔽_p`. Route T1: `φ(x) = x` if and only
 if `x^p = x`, the polynomial `X^p − X` has at most `p` roots in the field `k̄`, and the `p` elements of
 `𝔽_p` are roots (Mathlib's `ZMod.pow_card`). (OAI26lib, SelmerComplexes/Fixed.lean: fixed_φk, fixed_φL.)
@@ -660,8 +686,10 @@ in Mathlib's `Function.periodicPts`, as in CrystalsAndSyntomicWindows §1.1(a)).
 returning points have a common positive period (Mathlib's `Function.IsPeriodicPt.mul_const`). Let `G` be
 smooth over `S`, `R` local and `φ` a local endomorphism of `R` fixing the `R`-point `s`: then `x ∈ G(s)`
 returns under `G(φ)` if and only if every function value of `x` (on the local ring at the image of its
-closed point) returns under `φ`. A series over `k̄` returns under coefficientwise `φ` if and only if it is
-a periodic series (an element of `ℓ`). Hence, with `φ_v` the transport along Frobenius on `A(k̄((T)))`
+closed point) returns under `φ`. A series over `k̄` returns under coefficientwise `φ` if and only if all
+its coefficients lie in one finite subfield of `k̄`, that is, if and only if it lies in `ℓ`: this is the
+description of `ℓ` in CrystalsAndSyntomicWindows §1.1(a), since a series returns under `φ = a⁻¹` exactly
+when it returns under `a`. Hence, with `φ_v` the transport along Frobenius on `A(k̄((T)))`
 at the end `v`, `x` returns under `φ_v` if and only if `x = expand_v(y)` for some `y`, and `expand_v` is
 injective. Route T1: the local ring of `G` at the image of the closed point is essentially of finite type
 over that of `S`, so finitely many functions determine `x`; synchronise their periods; injectivity of
@@ -766,7 +794,9 @@ Relation to 2.3. (a) and (b) are the level forms of 2.3(e) and 2.3(d). Neither i
 disks are cut out by congruence cells through a lattice at the generic point; they sit between levels by
 the sandwich of 2.2(f) but are not levels. The affine case of (a) is also reachable from
 ReductiveGroupsPartII §RG2.3.7 (Greenberg realisation and Lang's theorem for pro-algebraic groups); (a)
-needs no affineness, which Néron models lack.
+needs no affineness, which Néron models lack. Like 2.3(e), (a) is a form of Lang's theorem, which the
+manuscript OAI26TCD cites in its §13.2.2 as its reference [45, Theorem 1] (S. Lang, 1956): here for the
+group of points of `G` trivial modulo `u^j`.
 
 **Checks.**
 - `G = 𝔾_m`: `level_j = 1 + u^j k[[u]]`, and `x/φ^d(x)` for `x = 1 + u^j z` is `1 + u^j(z − φ^d(z))`
@@ -805,8 +835,8 @@ the Lie bundle of a smooth group scheme); CrystalsAndSyntomicWindows 1.1.
 2.2 uses 1.1; Tau Ceti's complete filtrations (`TauCeti.IsCompleteFiltration`,
 `TauCeti.IsCompleteFiltration.comp_add_right` and `TauCeti.IsCompleteFiltration.surjOn`, for (a), and
 `TauCeti.isCompleteFiltration_pow_smul_top`, for the completeness clause of (d));
-CrystalsAndSyntomicWindowsPartIII 2.2 (its clause (c), for the comparison clause of (b));
-AbelianDualityAndLifting 1.1 (its clause (g), for (e) and (f));
+CrystalsAndSyntomicWindowsPartIII §2.2 (its clause (c), for the comparison clause of (b));
+AbelianDualityAndLifting §1.1 (its clause (g), for (e) and (f));
 NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on the Lie bundle of a smooth group
 scheme, for (e) and (f)); NeronModelsAndSemistableAbelianVarieties Layer 2 (its section on the
 congruence filtration of a smooth group scheme, clause (ii), for the completeness clause of (d)). 2.3
@@ -938,8 +968,8 @@ along `invU` and the Cartesian arrow of `A` to the Néron model.
 Status of 3.4: T2; the side conditions are the formal library's.
 
 *Needs:* 1.1, 2.2, 2.3; CrystalsAndSyntomicWindows 1.1; CrystalsAndSyntomicWindows 1.2;
-CrystalsAndSyntomicWindowsPartIV 3.4; CrystalsAndSyntomicWindowsPartVI 2.2;
-CrystalsAndSyntomicWindowsPartVI 2.3; AbelianDualityAndLiftingPartII 1.1;
+CrystalsAndSyntomicWindowsPartIV §3.4; CrystalsAndSyntomicWindowsPartVI §2.2;
+CrystalsAndSyntomicWindowsPartVI §2.3; AbelianDualityAndLiftingPartII 1.1;
 AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.5.
 
 ### 3.5 Rows and estimates
@@ -997,7 +1027,7 @@ insertion, Insertion.eq, Insertion.mem, Insertion.correct, beach, θ_insert, bot
 
 Status of 3.5: (a) T1; (b) T2.
 
-*Needs:* 2.2, 3.4; CrystalsAndSyntomicWindows 1.1; CrystalsAndSyntomicWindowsPartVI 2.3.
+*Needs:* 2.2, 3.4; CrystalsAndSyntomicWindows 1.1; CrystalsAndSyntomicWindowsPartVI §2.3.
 
 ### 3.6 Trays, launch and coherence
 
@@ -1061,8 +1091,8 @@ after reindexing along (b), using `wing(b′) ≤ wing(a)`); by (c) at precision
 
 Status of 3.6: T2; the side conditions are the formal library's, except those written.
 
-*Needs:* 2.3, 3.4, 3.5; CrystalsAndSyntomicWindows 1.1; CrystalsAndSyntomicWindowsPartIV 3.4;
-CrystalsAndSyntomicWindowsPartVI 2.3.
+*Needs:* 1.1, 2.3, 3.4, 3.5; CrystalsAndSyntomicWindows 1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
+CrystalsAndSyntomicWindowsPartVI §2.3.
 
 ### 3.7 Collar groups, exactness, descent and the package
 
@@ -1166,10 +1196,10 @@ TailSide, Tail; the closed term Depth.TailPackage.functionBSD in Assembly/BirchS
 
 Status of 3.7: (a), (c), (d), (e) T2; (b) T1.
 
-*Needs:* 1.10, 2.2, 2.3, 3.4, 3.5, 3.6; CrystalsAndSyntomicWindows 1.1;
-CrystalsAndSyntomicWindowsPartIV 3.4; CrystalsAndSyntomicWindowsPartVI 1.1;
-CrystalsAndSyntomicWindowsPartVI 2.2; CrystalsAndSyntomicWindowsPartVI 2.3;
-CrystalsAndSyntomicWindowsPartVI 3.6; CrystalsAndSyntomicWindowsPartVI 3.7;
+*Needs:* 1.1, 1.10, 2.2, 2.3, 3.4, 3.5, 3.6; CrystalsAndSyntomicWindows 1.1;
+CrystalsAndSyntomicWindowsPartIV §3.4; CrystalsAndSyntomicWindowsPartVI §1.1;
+CrystalsAndSyntomicWindowsPartVI §2.2; CrystalsAndSyntomicWindowsPartVI §2.3;
+CrystalsAndSyntomicWindowsPartVI §3.6; CrystalsAndSyntomicWindowsPartVI §3.7;
 AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.5.
 
 ### 3.9 Deep tails for every admissible slack
@@ -1198,8 +1228,8 @@ eventually on fast ticks (3.4(c)); the arithmetic half of `BothGaps` is used onl
 
 Status of 3.9: T2; written here.
 
-*Needs:* 1.1, 2.2, 2.3, 3.4, 3.5, 3.6, 3.7; CrystalsAndSyntomicWindowsPartVI 1.1;
-CrystalsAndSyntomicWindowsPartVI 3.7.
+*Needs:* 1.1, 2.2, 2.3, 3.4, 3.5, 3.6, 3.7; CrystalsAndSyntomicWindowsPartVI §1.1;
+CrystalsAndSyntomicWindowsPartVI §3.7.
 
 ### Examples
 
@@ -1212,26 +1242,27 @@ CrystalsAndSyntomicWindowsPartVI 3.7.
 3.4 uses 1.1, 2.2, 2.3; CrystalsAndSyntomicWindows 1.1 (its clauses (c), (h), (j) and (l): `GW`,
 `L_f` with its operators, the order bound and supports, and `D`); CrystalsAndSyntomicWindows 1.2 (its
 clause (a): finite projective algebras over good test rings, for (d));
-CrystalsAndSyntomicWindowsPartIV 3.4 (its clause (e): packages, their laws and the first-order law
-(N)); CrystalsAndSyntomicWindowsPartVI 2.2 (its clauses (a) and (f): probes and the local probes);
-CrystalsAndSyntomicWindowsPartVI 2.3 (its clause (a): the lift torsor);
+CrystalsAndSyntomicWindowsPartIV §3.4 (its clause (e): packages, their laws and the first-order law
+(N)); CrystalsAndSyntomicWindowsPartVI §2.2 (its clauses (a) and (f): probes and the local probes);
+CrystalsAndSyntomicWindowsPartVI §2.3 (its clause (a): the lift torsor);
 AbelianDualityAndLiftingPartII 1.1 (its clause (a): weak completions);
 AbelianDualityAndLiftingPartII 1.2 (its clause (c): universal vector extensions);
 AbelianDualityAndLiftingPartII 3.5 (its clause (e): models). 3.5 uses 2.2, 3.4;
-CrystalsAndSyntomicWindows 1.1 (its clauses (f), (h) and (j)); CrystalsAndSyntomicWindowsPartVI 2.3
-(its clause (c): `bot̄`). 3.6 uses 2.3, 3.4, 3.5; CrystalsAndSyntomicWindows 1.1 (its clause (h));
-CrystalsAndSyntomicWindowsPartIV 3.4 (its clause (e)); CrystalsAndSyntomicWindowsPartVI 2.3. 3.7 uses
-1.10, 2.2, 2.3, 3.4, 3.5, 3.6; CrystalsAndSyntomicWindows 1.1 (its clauses (i) and (k): the returning
-elements of `L_f/pⁿ` and the tails of order `j`); CrystalsAndSyntomicWindowsPartVI 1.1 (its clause (g):
-conditions); CrystalsAndSyntomicWindowsPartVI 2.2 (its clause (f): the local probes);
-CrystalsAndSyntomicWindowsPartVI 2.3 (`Q̄` and its maps); CrystalsAndSyntomicWindowsPartVI 3.6 (the tail
-of order `j`, at its opening); CrystalsAndSyntomicWindowsPartVI 3.7 (the tail vectors, at its opening,
+CrystalsAndSyntomicWindows 1.1 (its clauses (f), (h) and (j)); CrystalsAndSyntomicWindowsPartVI §2.3
+(its clause (c): `bot̄`). 3.6 uses 1.1 (its clause (g): the slack and the disks), 2.3, 3.4, 3.5;
+CrystalsAndSyntomicWindows 1.1 (its clause (h)); CrystalsAndSyntomicWindowsPartIV §3.4 (its clause
+(e)); CrystalsAndSyntomicWindowsPartVI §2.3. 3.7 uses 1.1 (its clauses (g) and (h): the disks and the
+deep condition), 1.10, 2.2, 2.3, 3.4, 3.5, 3.6; CrystalsAndSyntomicWindows 1.1 (its clauses (i) and (k):
+the returning elements of `L_f/pⁿ` and the tails of order `j`); CrystalsAndSyntomicWindowsPartVI §1.1
+(its clause (g): conditions); CrystalsAndSyntomicWindowsPartVI §2.2 (its clause (f): the local probes);
+CrystalsAndSyntomicWindowsPartVI §2.3 (`Q̄` and its maps); CrystalsAndSyntomicWindowsPartVI §3.6 (the tail
+of order `j`, at its opening); CrystalsAndSyntomicWindowsPartVI §3.7 (the tail vectors, at its opening,
 with tail sides and the tail hypothesis in its clause (a)); and, for the statement of 3.7(e), 1.10
-(families), CrystalsAndSyntomicWindowsPartIV 3.4 (its clause (e): packages),
+(families), CrystalsAndSyntomicWindowsPartIV §3.4 (its clause (e): packages),
 AbelianDualityAndLiftingPartII 1.2 (its clause (c)) and AbelianDualityAndLiftingPartII 3.5 (its clause
 (e): models). 3.9 uses 1.1, 2.3, 3.4, 3.5, 3.6 and 3.7 (its route reruns 3.4–3.7 and quotes 3.4(c)), 2.2
-(2.2(e), for its Check), CrystalsAndSyntomicWindowsPartVI 1.1 (its clause (g)) and
-CrystalsAndSyntomicWindowsPartVI 3.7 (its clause (a)).
+(2.2(e), for its Check), CrystalsAndSyntomicWindowsPartVI §1.1 (its clause (g)) and
+CrystalsAndSyntomicWindowsPartVI §3.7 (its clause (a)).
 
 ## Downstream consumers
 
@@ -1273,7 +1304,7 @@ and their naturality along local homomorphisms.
 
 Stated by other roadmaps, cited and not restated:
 
-- The rings `k̄`, `W`, `W_n`, the periodic series `ℓ`, returning elements, the Lang property, `GW`, `G_c`,
+- The rings `k̄`, `W`, `W_n`, the returning series `ℓ`, returning elements, the Lang property, `GW`, `G_c`,
   `L_f`, `L_c` with their operators, the order bound and supports, the tails of order `j`, the matrix
   `D`, finite projective algebras over test rings, and tangent bases: CrystalsAndSyntomicWindows
   §§1.1(a), 1.1(c), 1.1(f)–(l), 1.2(a) and 2.3(g).
@@ -1288,8 +1319,9 @@ Stated by other roadmaps, cited and not restated:
   base: NeronModelsAndHeights §§1.1(a), 1.1(b) and 2.2.
 - The Lie bundle of a smooth group scheme, finite locally free and compatible with base change: the
   section that NeronModelsAndHeights adds to Layer 1 of NeronModelsAndSemistableAbelianVarieties.
-- Commutative groups over a base with their points, transport and Cartesian arrows, dual pairs, and
-  tangent modules: AbelianDualityAndLifting, its Conventions and §§1.1(a), 1.1(b) and 1.1(g).
+- Commutative groups over a base with their points, transport and Cartesian arrows, projective abelian
+  schemes, dual pairs, and tangent modules: AbelianDualityAndLifting, its Conventions and §§1.1(a),
+  1.1(b) and 1.1(g).
 - Weak completions relative to a subring, universal vector extensions and models:
   AbelianDualityAndLiftingPartII §§1.1(a), 1.2(c) and 3.5(e).
 - Bases, places, windows and the completions `Ô_v`: DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1.
@@ -1372,7 +1404,8 @@ conditions (FunctionFieldLeadingTermsPartII).
 
 ### From TauCetiRoadmap.CrystalsAndSyntomicWindows
 
-§1.1(a) (returning elements, `k̄`, the periodic series `ℓ`), §1.1(c) (`GW`), §1.1(f)(ii) and §1.1(g) (the
+§1.1(a) (returning elements, `k̄`, the returning series `ℓ` and their description by coefficients in one
+finite subfield), §1.1(c) (`GW`), §1.1(f)(ii) and §1.1(g) (the
 Lang property of `x ↦ x − φ^d(x)` on `k̄` and `W_n`), §1.1(h) (`G_c`, `L_f`, reduction, `σ`, `δ_v`, the
 end maps), §1.1(i) (`L_c` and the returning elements of `L_f/pⁿ`), §1.1(j) (the order bound and
 supports), §1.1(k) (the tails of order `j`), §1.1(l) (the matrix `D`), §1.2(a) (a finite projective
@@ -1410,10 +1443,11 @@ locally free and compatible with every base change), for 2.2(e), 2.2(f) and 2.8.
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 
-The Conventions (commutative groups over a base, sections over `S`-schemes, Cartesian arrows), §1.1(a)
-(groups over a base and abelian schemes), §1.1(b) (pairings and dual pairs, for 1.10), §1.1(g) (tangent
-modules, their module structure, the identification with `Hom_R(s^*ω_G, R)`, semilinear maps along ring
-maps and the isomorphisms along Cartesian arrows).
+The Conventions (commutative groups over a base, sections over `S`-schemes, Cartesian arrows, projective
+morphisms), §1.1(a) (groups over a base and abelian schemes; by its clause (a3) the projective abelian
+schemes, those of 1.10, are its good projective commutative groups), §1.1(b) (pairings and dual pairs,
+for 1.10), §1.1(g) (tangent modules, their module structure, the identification with
+`Hom_R(s^*ω_G, R)`, semilinear maps along ring maps and the isomorphisms along Cartesian arrows).
 
 ### From TauCetiRoadmap.AbelianDualityAndLiftingPartII
 
@@ -1442,10 +1476,10 @@ local homomorphisms. 2.2(d) uses (ii), and 2.8 uses (ii), (iii) and (v).
 - [OAI26lib] OpenAI, *Formal library accompanying the OpenAI Math Release preprints*, folder `lean/OAI`
   of the repository github.com/openai/math, 2026, at commit 25d68c0 (Apache License 2.0). Machine-written
   and not refereed; read as text, nothing built. Files and declarations as cited in the sections: the
-  file DualAbelianFamily.lean and the folders GlobalFunctionFields, SelmerFiltrations, CoherentSheaves,
-  SelmerComplexes, OverconvergentLifts, LaurentSeries, SyntomicCohomology and Assembly of
+  file DualAbelianFamily.lean and the folders AbelianVarieties, GlobalFunctionFields, SelmerFiltrations,
+  CoherentSheaves, SelmerComplexes, OverconvergentLifts, LaurentSeries, SyntomicCohomology and Assembly of
   `lean/OAI/AlgebraicGeometry/FunctionFieldBSD`.
 - [OAI26TCD] OpenAI, *The Tate conjecture for divisors in positive characteristic*, OpenAI Math Release
   preprint, December 19, 2026 edition; not peer reviewed. §13.2.2, proof of Lemma 13.7, p. 67 (Lang's
   theorem applied to connected groups over a finite field, citing S. Lang, *Algebraic groups over finite
-  fields*, Amer. J. Math. 78 (1956), Theorem 1), cited for the remark on Lang's theorem in 2.3.
+  fields*, Amer. J. Math. 78 (1956), Theorem 1), cited for the remarks on Lang's theorem in 2.3 and 2.8.

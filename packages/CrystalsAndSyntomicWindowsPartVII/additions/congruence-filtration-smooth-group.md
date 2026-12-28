@@ -61,8 +61,9 @@ stated map under `Hom(𝔦_e/𝔦_e², −) = Lie(G) ⊗ −`. *Needs:* SchemeAn
 `Algebra.FormallySmooth.iff_split_injection`, `KaehlerDifferential.tensorKaehlerEquiv`,
 `IsAdicComplete`.
 
-Neighbours, each of another generality: ReductiveGroupsPartII §RG2.0.3 (congruence subgroups of a smooth
-affine group over the integers of a nonarchimedean local field, with successive quotients
+Neighbours, each of another generality and used by no route: ReductiveGroupsPartII §RG2.0.3
+(congruence subgroups of a smooth affine group over the integers of a nonarchimedean local field, with
+successive quotients
 `Lie(G_κ) ⊗ 𝔪ⁿ/𝔪ⁿ⁺¹`) and its §RG2.3.7 (reduction is onto on the points of a smooth affine model); Tau
 Ceti's `TauCeti.HopfAlgebra.congruenceQuotientEquiv` (the affine case of the ideal form of (iii)); and
 HeightsRationalPointsAndObstructions §1.15b (for a smooth separated commutative group of finite type

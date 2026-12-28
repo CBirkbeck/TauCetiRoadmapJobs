@@ -32,10 +32,16 @@ Not statable at the pins:
 * Lang's theorem on disks (README 2.3 (e)): the disks are images of congruence cells of the Néron
   model of a family over the torus window, cut out through a tangent basis and a grid; families over
   a window, tangent bases and grids are absent;
-* cells and levels (README 2.2 (f)): grids and cells are built on the tangent module of a group over
-  a base scheme at an arbitrary ring-valued point, with its module structure and its transports along
-  ring maps, and on the matching relation through the pair ring, whose direction is tested after every
-  ring map killing the parameter; that tangent module with its transports is absent.
+* cells and levels (README 2.2 (f)): grids and cells are built on the tangent module of a smooth
+  group over a separated base scheme at an arbitrary ring-valued point, with its module structure and
+  its semilinear transports along ring maps, and on the matching relation through the pair ring, whose
+  direction is tested after every ring map killing the parameter. Tau Ceti's tangent space of a
+  functor on `R`-algebras (`TauCeti.FunctorOfPoints.tangentSpace`) is a module, with semilinear base
+  change (`TauCeti.FunctorOfPoints.tangentSpace.baseChangeSemilinearMap`), when the functor is
+  infinitesimally linear, which the pinned Tau Ceti proves for corepresentable functors only
+  (`TauCeti.FunctorOfPoints.isInfinitesimallyLinear_yoneda`): the module structure is there for
+  affine groups over a ring, not for the points of a group over a separated base scheme that need not
+  be affine, such as a Néron model.
 -/
 
 @[expose] public section
