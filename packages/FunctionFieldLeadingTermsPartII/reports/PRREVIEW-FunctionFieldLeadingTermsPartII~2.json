@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldLeadingTermsPartII~2",
+  "head": "ccd0601c6f7bc50ed2a72ad4245c50004ad9fe33",
+  "pr": 9869,
+  "folder": "FunctionFieldLeadingTermsPartII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "Full review at the head the previous review read (folder unchanged; its four small corrections stand and are repeated). Seeded sample of 15 targets checked against 21 files of OAI26lib at commit 25d68c0, the manuscript's printed pages and Milne's three locators; every Check and route recomputed; 112 supplier citations resolved at main or the open heads; supplier addition NeronModelsAndSemistableAbelianVarieties 6.16 reviewed. Automatic checks all passed; dependency check 0 problems, section check 0 findings, no supplier gap; Suggested.lean elaborates with sorry as the only warning, signatures checked, one-tactic probes fail. Filed text: 22 sections, no departure.",
+  "text": "c6d2ce2fc17ad23f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ccd0601c6f7bc50ed2a72ad4245c50004ad9fe33",
+   "head": "26b81659b05ed31b63c1a85f3cfec91706ce78b9",
+   "findings": 4,
+   "lines": 21,
+   "folders": [
+    "FunctionFieldLeadingTermsPartII"
+   ],
+   "corrections": true,
+   "onto": "2ed540619a7edad49f9ae4e46edf59621cfbe80f"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: once the pull request adding DivisorClassesOnSurfacesOverFiniteFieldsPartIII (#8864) merges, the heading `### 6.16 Connected Néron localization over an open of a curve over a finite field` in `Ta",
+    "where": "the NeronModelsAndSemistableAbelianVarieties addition, renumbered §6.17 after DivisorClassesOnSurfacesOverFiniteFieldsPartIII merges",
+    "raised": "PRREVIEW-FunctionFieldLeadingTermsPartII~2"
+   }
+  ]
+ }
+}
