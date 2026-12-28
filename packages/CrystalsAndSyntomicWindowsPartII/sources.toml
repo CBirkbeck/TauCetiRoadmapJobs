@@ -49,7 +49,7 @@ sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
-cited_for = ["2.3", "2.4", "2.7"]
+cited_for = ["2.3", "2.4"]
 version_note = "Second edition (BookSurge 2006), author-hosted electronic version; printed page numbers; same key as DivisorClassesOnSurfacesOverFiniteFieldsPartIII."
 
 [[source]]
@@ -58,7 +58,7 @@ authors = "P. Gabriel; Michel Demazure, Alexander Grothendieck (eds.); re-editio
 title = "Schemas en groupes (SGA 3), Tome I, Expose VII_A: Etude infinitesimale des schemas en groupes"
 year = 2011
 locator_scheme = "section"
-locator = "Expose VII_A, 4.2.1 and 4.3 (Verschiebung, pp. 470-471), 4.3.3 (its algebra map, pp. 472-473) and 6.1 (the p-Lie algebra of a group scheme, p. 482)"
+locator = "Expose VII_A, 4.2.1 and 4.3 (Verschiebung, pp. 470-471), 4.3.3 (its algebra map, pp. 472-473), 6.1 (the p-Lie algebra of a group scheme, p. 482) and 6.2 (the p-th power of a derivation at the origin, pp. 483-484)"
 url = "https://webusers.imj-prg.fr/~patrick.polo/SGA3/Exp7A-13oct24.pdf"
 fetched_from = "https://webusers.imj-prg.fr/~patrick.polo/SGA3/Exp7A-13oct24.pdf"
 fetched_at = "2026-12-25T18:00:15Z"

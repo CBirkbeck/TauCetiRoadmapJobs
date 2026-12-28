@@ -1,0 +1,5 @@
+{"additions": [
+ {"slug": "unit-p-basis-logarithmic-units", "supplier": "GaussManinAndKatzPCurvature", "layer": "Layer 2: Relative Frobenius, the Cartier isomorphism, and the conjugate spectral sequence", "id": "2.5", "title": "The logarithmic sequence of units over a ring with a unit `p`-basis"},
+ {"slug": "biextension-tangent-vector-extension", "supplier": "AbelianSchemesAndArithmeticModuli", "layer": "Layer A4: Realizations and deformations", "id": "A4.15", "title": "The vector extension of a biextension"},
+ {"slug": "lang-strictly-henselian", "supplier": "ReductiveGroupsPartII", "layer": "Layer RG2.3: parahoric and congruence group schemes", "id": "RG2.3.11", "title": "Lang's theorem over strictly henselian rings"}
+]}
