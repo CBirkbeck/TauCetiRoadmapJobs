@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~54",
+  "head": "9bc99371a897f39f366665fb4ca93f48ad6c2185",
+  "pr": 9780,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 104 changed lines since bdc3f50. Checked the added sections 1.12, 1.13 and 2.10: computed instances (identity map, ramification index two on a split Tate curve, inseparable residue extension, G_m, mu_p, the vector group of O(1) on P^1, split and non-split Tate component groups), 9 supplier citations resolved on main, 6 library declarations opened at the pins, placement and numbering, overlap with five neighbouring roadmaps. Seeded sample: only 1.12 lies in changed text; it has no source locator. Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only. The previous review's correction on Derivation.cotangentDualBaseChangeEquiv is withdrawn (the declaration exists at the pin).",
+  "text": "31857ec6f7abcde0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9bc99371a897f39f366665fb4ca93f48ad6c2185",
+   "head": "2acd001eec825bc09ef8f185a6a30de21fa7206a",
+   "findings": 2,
+   "lines": 31,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarieties"
+   ],
+   "corrections": true,
+   "onto": "f376c6a40cd67fe86832861906458def664d5df0"
+  }
+ }
+}
