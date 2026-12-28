@@ -43,7 +43,7 @@ title = "The Tate conjecture for divisors in positive characteristic"
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
 locator_scheme = "section"
-locator = "Section 1.2 (p. 2, point counts at good reduction); Definition 13.3 (p. 63, the trace); Section 13.2.2, proof of Lemma 13.7 (p. 67, Lang's theorem, its reference [45, Theorem 1], for coinvariants on the points of the trace and of a connected unipotent group); Section 13.3.1 (p. 68, FV = VF = p)"
+locator = "Section 1.2 (p. 2, point counts at good reduction); Definition 13.3 (p. 63, the trace); Section 13.2.2, proof of Lemma 13.7 (p. 67, Lang's theorem, its reference [45, Theorem 1], for coinvariants on the points of the trace and of a connected unipotent group); Section 13.3.1 (p. 69, FV = VF = p)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
 fetched_at = "2026-12-25T17:43:27Z"

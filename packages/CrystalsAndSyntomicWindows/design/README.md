@@ -53,9 +53,9 @@ coordinate form of the formal library (3.4) and over every base of characteristi
   statement, the universe-`0` case is meant, it is a target beside the general one, and it follows from
   it by specialisation. This roadmap says of those statements only that Lean accepts a proof, by the
   repository's own account; nothing was built for it.
-- **The prime.** `p` is a prime, except in 1.1(l), 1.2(a), (d), (g), (h), (i) and 1.6, which are stated
-  for every natural number `p`, as the formal library has them; weak completeness, test rings,
-  dagger-finite rings and reductions at a natural number `p` are those of
+- **The prime.** `p` is a prime, except in the order bound of 1.1(j) and in 1.1(l), 1.2(a), (d), (g), (h),
+  (i) and 1.6, which are stated for every natural number `p`, as the formal library has them; weak
+  completeness, test rings, dagger-finite rings and reductions at a natural number `p` are those of
   AbelianDualityAndLiftingPartII §§1.1(a) and 1.1(b), and those routes do not use that `p` is prime.
   1.5 is stated for every integer `p > 1`.
 - **Letters.** In 1.1, `k` is Mathlib's `AlgebraicClosure (ZMod p)`, `a` its arithmetic Frobenius
@@ -84,16 +84,16 @@ coordinate form of the formal library (3.4) and over every base of characteristi
   own objects only through the identifications that DivisorClassesOnSurfacesOverFiniteFieldsPartII
   §1.1 describes.
 - **The family's suppliers.** AbelianDualityAndLifting, AbelianDualityAndLiftingPartII,
-  NeronModelsAndHeights and TransferToTheTorus are cited by the ids their plans give the filed
-  sections: filed `§N(x)` is section `N` of the layer that holds it, with its clause letter
+  NeronModelsAndHeights and TransferToTheTorus are cited by the ids their plans give: the family's
+  citation `§N(x)` of one of them is section `N` of the layer that holds it, with its clause letter
   (AbelianDualityAndLifting §§1.1(g), 2.3, 3.5(a)–(c); AbelianDualityAndLiftingPartII §§1.1(a)–(c),
   1.2(a)–(c), 3.5(d); NeronModelsAndHeights §1.1(a)), and their additions keep their labels (Addition 5,
-  Addition 6, Addition 8, (A3), Addition (4)(ii)). The needs line of a section names these roadmaps
-  without ids, and the `### Dependencies` of each layer list, section by section, the ids used.
-- **Numbering.** Filed `§N` is the section with minor id `N`, clause letters and numerals kept:
-  1.1 (filed §1), 1.2 (filed §2), 2.3 (filed §3) and 3.4 (filed §4), so that filed `§1(f)(ii)` is
-  1.1(f)(ii), `§3(h)` is 2.3(h) and `§4(a)` is 3.4(a). Filed `§4(c)` is 1.5. The sections 1.6 and 3.7 and
-  the clause 1.2(j) are new.
+  Addition 6, Addition 8, (A3), Addition (4)(ii)). The needs lines name these roadmaps without ids,
+  and the `### Dependencies` of each layer list, clause by clause, the ids used.
+- **Numbering.** A citation `§N` of this roadmap by the other roadmaps of the family is the section with
+  minor id `N`, clause letters and numerals kept: `§1` is 1.1, `§2` is 1.2, `§3` is 2.3 and `§4` is 3.4,
+  so that `§1(f)(ii)` is 1.1(f)(ii), `§3(h)` is 2.3(h) and `§4(a)` is 3.4(a); `§4(c)` is 1.5. The sections
+  1.6 and 3.7 and the clause 1.2(j) have no citation of that form.
 - **Locators.** Paths in OAI26lib locators are relative to the folder
   `lean/OAI/AlgebraicGeometry/FunctionFieldBSD` of the repository, at the commit the references give,
   except those that begin with `NumberTheory/`, which are relative to `lean/OAI`; declaration names
@@ -136,6 +136,9 @@ returnSubfield, returnEquiv, ak, lg, returns_k, returns_Gg, φk, φL.)
   finite field, so it does not return under `a`, while every Laurent polynomial over `k` does.
 - Under the identity every element returns, and the returning subring is the whole ring.
 
+*Needs:* Mathlib `Function.periodicPts`, `AlgebraicClosure`, `LaurentPolynomial`, `LaurentSeries`; and
+NeronModelsAndHeights (Laurent rings over `𝔽_p`, coefficient maps and the end maps).
+
 **(b) Laurent rings.** `K[T, T⁻¹]` is a principal ideal domain for every field `K`: Tau Ceti
 `LaurentPolynomial.instIsPrincipalIdealRing`. Prove: a coefficient map that is injective (onto) induces
 injective (onto) maps of Laurent polynomials and of Laurent series; `ι_0`, `ι_∞` are injective; and the
@@ -143,6 +146,9 @@ maps of (a) commute wherever two composites are defined (`ι_v` with `a`, `φ` a
 `𝔽_p`; the inclusions with `a`, which fixes their images). Route T1 as written. (OAI26lib,
 LaurentSeries/Basic.lean: G_principal, Gmap_injective, Gmap_surjective, Lmap_injective,
 Lmap_surjective, ι_injective; NumberTheory/Transcendence/MumfordTate/Laurent/Basic.lean.)
+
+*Needs:* (a); Tau Ceti `LaurentPolynomial.instIsPrincipalIdealRing`; Mathlib `LaurentPolynomial`,
+`LaurentSeries`; and NeronModelsAndHeights (coefficient maps and the end maps).
 
 **(c) The weak completion `GW`.** Let `GW` be the dagger ring of `ℤ[T, T⁻¹]` at `p`, its weak
 completion relative to `ℤ` (AbelianDualityAndLiftingPartII §1.1(a)): Tau Ceti's
@@ -176,6 +182,11 @@ dagFinite, regular, reduction_rGW, σGW, δGW, δGW_σ, rGW_δ, frob_σGW; Laure
   `Σ_{m≥0} p^m T^m`, an element of `GW` (degree `m` at `p`-adic order `m`) that is not a Laurent
   polynomial.
 
+*Needs:* 1.6; Tau Ceti `TauCeti.Dagger.weakCompletion`, `TauCeti.Dagger.weakCompletion.quotientPowEquiv`,
+`TauCeti.Dagger.weakCompletion.map`, `TauCeti.DeltaRing.IsFrobeniusLift`; and
+AbelianDualityAndLiftingPartII (weak completions, weakly complete, test and dagger-finite rings,
+reductions).
+
 **(d) Laurent coefficients.** For `i ∈ ℤ`, define `c_i : GW → ℤ_p` as the unique additive map equal to
 the `i`-th coefficient on `ℤ[T, T⁻¹]`, and prove that `c_i(x)` modulo `pⁿ` is the `i`-th coefficient of
 the reduction of `x` in `(ℤ/pⁿ)[T, T⁻¹]`. Route T1. Uniqueness: an additive map `f` satisfies
@@ -189,6 +200,8 @@ LaurentSeries/GWDefs.lean: coeff_exists, coeffAdd, coeff.)
 - `c_i(1/(1 − pT)) = p^i` for `i ≥ 0` and `0` for `i < 0`; modulo `p²` the reduction is `1 + pT`, and
   `c_1 ≡ p`.
 - `c_i` is additive and not multiplicative: `c_0(T·T⁻¹) = 1` while `c_0(T)·c_0(T⁻¹) = 0`.
+
+*Needs:* (c); Mathlib `PadicInt`.
 
 **(e) Teichmüller evaluation.** For a perfect ring `R` of characteristic `p` and a unit `u` of `R`, let
 `ev_u : GW → W(R)` be the ring map extending `T ↦ [u]`, the Teichmüller representative (Mathlib
@@ -205,6 +218,9 @@ uniqueness of extensions into the separated ring `W(R)`: `[u]^p = [u^p] = F([u])
   `T = 1`: `ev_1(1/(1 − pT)) = 1/(1 − p)`, the inverse of `1 − p` in `ℤ_p`; for `p = 2` it is `−1`.
 - For `p = 2`, `R = 𝔽_4` and `u ∈ 𝔽_4 ∖ 𝔽_2`: `ev_u(σT) = ev_u(T²) = [u]² = [u²] = ev_(u²)(T)`, which
   differs from `ev_u(T) = [u]` as `u² ≠ u`; the law `ev_u∘σ = ev_(u^p)` holds with `u^p`, not with `u`.
+
+*Needs:* (c); Mathlib `WittVector.teichmuller`, `WittVector.frobenius`, `WittVector.equiv`; and
+AbelianDualityAndLiftingPartII (the extension property of weak completions).
 
 **(f) Witt vectors of `k`.** `W = W(k)` with `ℤ_p → W`; `a_W` is the Witt Frobenius (Mathlib's
 `WittVector.frobenius`, an automorphism of `W` by `WittVector.frobenius_bijective`), `φ_W = a_W⁻¹`,
@@ -248,6 +264,14 @@ exact_φWn, surjective_sub_φWn, exists_eigen_aWn.)
   unit for every unit `x`.
 - For `n ≤ m`, `1 + p^m ≡ 1` in `W_n` and `x = 1` solves (vi).
 
+*Needs:* (a), (g); Mathlib `AlgebraicClosure`, `WittVector.frobenius_bijective`,
+`WittVector.frobenius_frobeniusRotation`, `WittVector.RecursionBase.solution_ne_zero`,
+`WittVector.isUnit_of_coeff_zero_ne_zero`; Tau Ceti `WittVector.p_mem_nonZeroDivisors_iff_isReduced`,
+`TauCeti.WittVector.surjective_sum_mul_iterate_frobenius`, `TauCeti.WittVector.frobenius_eq_self_iff`,
+`TauCeti.WittVector.padicConstants_injective`, `TauCeti.WittVector.frobeniusMod_eq_self_iff`,
+`TauCeti.WittVector.constantsMod_injective`, `TauCeti.WittVector.exact_constantsMod_artinSchreierMod`,
+`TauCeti.WittVector.artinSchreierMod_surjective`; and AbelianDualityAndLiftingPartII (reductions).
+
 **(g) Lang and periodicity.** An endomorphism `f` of an abelian group has the *Lang property* if
 `x ↦ x − f^d(x)` is onto for every `d ≥ 1`. Prove: the Lang property is carried along surjective additive
 maps `i` with `i∘f = g∘i`; passes from an automorphism to its inverse; lifts along a reduction
@@ -270,6 +294,10 @@ periodic_complete, lang_Gequiv.)
   `p` periodic means returning).
 - Returning elements are periodic, not conversely: (f)(iii) gives a periodic element of `W` that does not
   return.
+
+*Needs:* Mathlib `surjective_of_mkQ_comp_surjective`, `IsAdicComplete`, `LaurentPolynomial`,
+`LaurentSeries`; Tau Ceti `WittVector.surjective_map_sub_mul_map`; and AbelianDualityAndLiftingPartII
+(reductions).
 
 **(h) The completed global ring and the ends.** Let `G_c` be the `p`-adic completion of `W[T, T⁻¹]` and
 `L_f` that of `W((T))`. Prove:
@@ -301,6 +329,9 @@ This roadmap defines `L_f` as a completion and uses no statement of those sectio
   `δ_∞(ι_∞ T) = δ_∞(T⁻¹) = ε_∞·(−1)·T⁻¹ = T⁻¹`. With `ε_∞ = 1` the two sides differ by a sign.
 - `δσ = pσδ` with coefficients: `δ_v(σ(c T^i)) = a_W(c)·ε_v p i T^(pi) = p·σ(δ_v(c T^i))`.
 
+*Needs:* 1.6, (c), (f), (g); Mathlib `AdicCompletion`, `LaurentPolynomial`, `LaurentSeries`; and
+AbelianDualityAndLiftingPartII (reductions).
+
 **(i) The local rings at the ends.** Let `L_c ⊂ L_f` be the subring of elements periodic under `a`.
 Prove: `L_c` is `p`-adically complete; its reduction onto `ℓ` is a reduction; `ι_v` maps `G_c` into
 `L_c`; `a`, `φ`, `σ` (a Frobenius lift) and `δ_v` restrict to `L_c` with the identities of (h); `p` is
@@ -313,6 +344,8 @@ frob_σLc, returns_mpLc, full_mp_exists.)
 **Checks.**
 - `ι_0(T) = T` is periodic but a Laurent series `Σ_{i≥0} [c_i] T^i` with `c_i` generating `𝔽_(p^(2^i))`
   is in `L_f` and not in `L_c`: its reduction is not in `ℓ`.
+
+*Needs:* (a), (f), (g), (h); and AbelianDualityAndLiftingPartII (reductions).
 
 **(j) The order bound and supports.** *Order bound*: let `A` and `R` be rings, `S` a subring of `A`, `x`
 an element of the weak completion of `A` relative to `S` at a natural number `p`, and `f : A → R((T))` a
@@ -340,6 +373,9 @@ GW.exists_support_uniform, GW.exists_support_matrix.)
   whose coefficients vanish for `|i| > n − 1`, while at `n = 2` the coefficient of `T` is `p ≠ 0` and
   `|1| > 0·2`.
 - At `n = 0` every condition is empty, as `(ℤ/p⁰)[T, T⁻¹] = 0`.
+
+*Needs:* (c), (d); Mathlib `LaurentSeries`; and AbelianDualityAndLiftingPartII (weak completions relative
+to a subring).
 
 **(k) Windows.** For `j ∈ ℕ` the *window* is the set of integers `i` with `−j < i < j`. For a pair
 `x = (x_0, x_∞)` of Laurent series over `W_n`, its *projection* is the function on the window
@@ -377,6 +413,8 @@ proj_mul_σ.)
   `proj_2(x) = (0, 1, 0)`, the left side is the projection of `(T, 0)`, `(0, 0, 1)`, and the right side
   is `c_i(T)·a_W(1)` at `k = 0`, `(0, 0, 1)`.
 
+*Needs:* (d), (f), (h), (i), (j); Mathlib `LaurentSeries`.
+
 **(l) Frobenius lifts and the two scalar matrices.** For every natural number `p`, an endomorphism `σ` of
 a ring `A` is a Frobenius lift if `p` divides `σ(x) − x^p` for every `x` (Tau Ceti
 `TauCeti.DeltaRing.IsFrobeniusLift`). Prove: for a reduction `π : A → k` (so `p = 0` in `k`),
@@ -391,19 +429,7 @@ FrobLift.π, D, E.)
 - `I = {1}`, `p = 3`: `D = diag(3, 1)`, `E = diag(1, 3)`, `DE = diag(3, 3)`; over `ℤ/9`, where `3` is not
   regular, `D(3, 0) = (9, 0) = 0`, so injectivity needs regularity.
 
-*Needs:* 1.6; Mathlib `Function.periodicPts`, `AlgebraicClosure`, `LaurentPolynomial`, `LaurentSeries`,
-`AdicCompletion`, `IsAdicComplete`, `PadicInt`, `WittVector.teichmuller`, `WittVector.frobenius_bijective`,
-`WittVector.equiv`, `WittVector.frobenius_frobeniusRotation`, `WittVector.RecursionBase.solution_ne_zero`,
-`WittVector.isUnit_of_coeff_zero_ne_zero`, `surjective_of_mkQ_comp_surjective`; Tau Ceti
-`TauCeti.Dagger.weakCompletion`, `TauCeti.Dagger.weakCompletion.quotientPowEquiv`,
-`TauCeti.Dagger.weakCompletion.map`, `LaurentPolynomial.instIsPrincipalIdealRing`,
-`TauCeti.DeltaRing.IsFrobeniusLift`, `WittVector.p_mem_nonZeroDivisors_iff_isReduced`,
-`TauCeti.WittVector.surjective_sum_mul_iterate_frobenius`, `TauCeti.WittVector.frobenius_eq_self_iff`,
-`TauCeti.WittVector.padicConstants_injective`, `TauCeti.WittVector.frobeniusMod_eq_self_iff`,
-`TauCeti.WittVector.constantsMod_injective`, `TauCeti.WittVector.exact_constantsMod_artinSchreierMod`,
-`TauCeti.WittVector.artinSchreierMod_surjective`, `WittVector.surjective_map_sub_mul_map`; and the
-sections of AbelianDualityAndLiftingPartII and NeronModelsAndHeights that the Dependencies of this layer
-list for this section.
+*Needs:* Tau Ceti `TauCeti.DeltaRing.IsFrobeniusLift`; and AbelianDualityAndLiftingPartII (reductions).
 
 Comparisons, used by no route of this section. AdicSpacesPartIV §F1.5 has the weak completion `S†` of
 a finitely generated algebra `S` over a complete discrete valuation ring, with its presentation and
@@ -437,6 +463,9 @@ multiplication by `p`. (OAI26lib, WeakCompletion/Interpolation.lean: hausdorff_o
 WC.of_projective, regular_flat, WTest.regularFlat, WTest.of_projective, WC.dualNumber,
 WTest.dualNumber.)
 
+*Needs:* Mathlib `Module.Projective`, `Module.Flat`, `DualNumber`; and AbelianDualityAndLiftingPartII
+(weak completeness, test rings, and the integral clause of the extension property).
+
 **(b) Congruence propagates.** Let `B` be weakly complete, `π : B → C` any ring map and `f, g : A† → B`
 ring maps with `π(f(a)) = π(g(a))` for all `a ∈ A`. Prove `π∘f = π∘g`; the ideal `ker π` need not be
 closed. Route T2: the pairs `(b, b′) ∈ B × B` with `π(b) = π(b′)` form a subring `D`, integral over the
@@ -444,6 +473,9 @@ diagonal copy of `B` (`(b, b′)` is a root of `(X − (b, b))(X − (b′, b′
 hence weakly complete; `(f, g)` restricted to `A` lands in `D` and extends to `A† → D`, which equals
 `(f, g)` by uniqueness of extensions into the weakly complete `B × B`. (OAI26lib,
 WeakCompletion/Interpolation.lean: WC.hom_congr.)
+
+*Needs:* AbelianDualityAndLiftingPartII (weak completions, weakly complete rings and the extension
+property).
 
 **(c) Interpolation.** For every test ring `A` there are a test ring `S`, a ring map `i : A → S`, an
 element `u ∈ S` and a ring map `δ : S → A[ε]` such that `δ∘i` is the inclusion `A → A[ε]`, `δ(u) = ε`,
@@ -456,6 +488,9 @@ value under `X ↦ 0`, so `δ(x) = 0` gives `x = u·y`; then `δ(x) = ε·(value
 **Checks.**
 - For `A = 𝔽_p` (a test ring, `p = 0` in it), `S = 𝔽_p[X]` (weak completion changes nothing when
   `p = 0`), `δ : 𝔽_p[X] → 𝔽_p[ε]` sends `X` to `ε`, its kernel is `(X²)`, and `ψ` is evaluation at `a`.
+
+*Needs:* (a), (b); Mathlib `DualNumber`; and AbelianDualityAndLiftingPartII (weak completions and test
+rings).
 
 **(d) Testers.** For ring maps `s : K → R` and `a : K → A`, a *tester* is a ring `Alg` with maps
 `R → Alg`, `A → Alg` making `Alg` the pushout `R ⊗_K A`; its test ring `W` is the dagger ring of `Alg`,
@@ -470,6 +505,9 @@ of `a`), so `p` is regular on `Alg` when it is on `R`, and the weak completion k
 WeakCompletion/Tester.lean: Tester, Tester.W, Tester.i, Tester.x, Tester.over, Tester.wc, Tester.test,
 Tester.ext, Tester.eval, Tester.eval_nat.)
 
+*Needs:* Mathlib `Module.Flat`; and AbelianDualityAndLiftingPartII (weak completions, their extension
+property and the regularity of `p` on them).
+
 **(e) Jets.** If `A` is a formally smooth `R`-algebra (Mathlib `Algebra.FormallySmooth`) with an
 `R`-algebra section `ε : A → R`, then `A/(ker ε)^m` is a projective `R`-module for every `m`; if `A` is of
 finite type over `R`, it is finite over `R`. Route T2: with `I = ker ε`, a polynomial ring
@@ -483,6 +521,8 @@ finite. (OAI26lib, WeakCompletion/JetProjective.lean: jet_projective, jet_finite
 - `m = 0` gives the zero module and `m = 1` gives `R`.
 - Formal smoothness is needed: `A = ℤ[x]/(2x)` over `ℤ` with `ε(x) = 0` gives `A/(x)² = ℤ ⊕ (ℤ/2)x`,
   which has torsion and is not projective.
+
+*Needs:* Mathlib `Algebra.FormallySmooth`, `Module.Projective`, `MvPolynomial`.
 
 **(f) Fibrewise injectivity.** Let `R` be a Noetherian ring, `M` and `N` flat `R`-modules and
 `f : M → N` an `R`-linear map with `K ⊗ f` injective for every field `K` over `R`. Then `L ⊗ f` is
@@ -500,6 +540,8 @@ injective by flatness of `N`, so `(L₀ ⊗ f)(x₀) = 0`, hence `x₀ = 0` by t
 - `R = ℤ`, `f = 2 : ℤ → ℤ` is injective but `𝔽_2 ⊗ f = 0` is not, and `(ℤ/2) ⊗ f = 0`: the fibre
   hypothesis is what gives injectivity after every tensor product.
 - Over the zero ring there is no field over `R`, the hypothesis is empty, and `M = N = 0`.
+
+*Needs:* Mathlib `IsNoetherianRing`, `Module.Flat`.
 
 **(g) Taylor coefficients.** Let `R` be Noetherian and `A` a smooth `R`-algebra with an `R`-algebra
 section `ε` such that `k ⊗_R A` is a domain for every field `k` over `R`, and let `p` be a natural number.
@@ -522,6 +564,10 @@ injective_map_includeRight.)
   has `(ker ε)^m = (x)` for all `m ≥ 1`, `A† = A`, and `x ≠ 0` maps to `0` in every `A/(ker ε)^m`; the
   fibre `k × k` is not a domain.
 
+*Needs:* (a), (e), (f); Mathlib `IsNoetherianRing`, `Algebra.Smooth`,
+`Ideal.mem_iInf_smul_pow_eq_bot_iff`; and AbelianDualityAndLiftingPartII (weak completions and weakly
+complete rings).
+
 **(h) Descent.** A ring map `a : K → A` is *Taylor-good* if it is smooth, has a ring retraction
 `A → K`, and `A ⊗_K k` is a domain for every field `k` over `K`. For every natural number `p`:
 - (i) for a tester of `(s, a)` with `a` Taylor-good, `R` dagger-finite, `S` a test ring and `ρ : R → S`
@@ -537,6 +583,9 @@ injectivity (a dagger-finite ring is Noetherian and weakly complete, AbelianDual
 elements of `R`; a dagger-finite subring of `R` containing them and `s(K)`
 (AbelianDualityAndLiftingPartII §1.1(a)) carries the series. (OAI26lib, WeakCompletion/Descend.lean:
 TaylorGood, extend_test, descend.)
+
+*Needs:* (d), (g); Mathlib `Algebra.Smooth`; and AbelianDualityAndLiftingPartII (test rings and
+dagger-finite rings).
 
 **(i) Lifting points.** For every natural number `p`, let `R` be weakly complete at `p`, `φ : R → S` onto
 with kernel in the radical of `pR`, `X → Spec k` smooth and quasi-projective, and `s : k → R`. Every
@@ -556,6 +605,11 @@ WeakCompletion/LiftPoint.lean: WC.smooth_lift_point, WC.smooth_lift_agp, WC.smoo
 WC.smooth_lift_uve; NumberTheory/Transcendence/PeriodRelations/LocalMotives/Pair/AffineLift.lean for
 the device.)
 
+*Needs:* (j); Mathlib `Algebra.Smooth`; SchemeAndStackFoundations Layer 4 (Jouanolou's device, the section
+on affine bundles over a scheme with an ample line bundle that TransferToTheTorus plans for it); and
+AbelianDualityAndLiftingPartII (universal vector extensions, and lifting along surjections out of weakly
+complete rings).
+
 **(j) Lifting points along henselian pairs.** Let `(R, I)` be a henselian pair (Mathlib
 `HenselianRing R I`), `s : k → R` a ring map and `X` smooth and quasi-projective over `Spec k`. Prove:
 every point of `X` over the composite `k → R → R/I` lifts to a point over `s`; hence the maps
@@ -574,11 +628,10 @@ weakly complete and `ker φ` in the radical of `pR` (AbelianDualityAndLiftingPar
   lifts to a unit of `ℤ_5`; along the pair `(ℤ, (5))`, which is not henselian, the point `2` of
   `𝔾_m(𝔽_5) = 𝔽_5^×` has no lift, the units `±1` of `ℤ` reducing to `1` and `4`.
 
-*Needs:* Mathlib `Module.Projective`, `Module.Flat`, `IsNoetherianRing`, `Algebra.FormallySmooth`,
-`Algebra.Smooth`, `Ideal.mem_iInf_smul_pow_eq_bot_iff`, `DualNumber`, `HenselianRing`;
-SchemeAndStackFoundations §0.14; SchemeAndStackFoundations Layer 4 (Jouanolou's device, the section on
-affine bundles over a scheme with an ample line bundle that TransferToTheTorus plans for it); and the
-sections of AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this section.
+*Needs:* Mathlib `HenselianRing`, `Algebra.Smooth`; SchemeAndStackFoundations §0.14;
+SchemeAndStackFoundations Layer 4 (Jouanolou's device, the section on affine bundles over a scheme with an
+ample line bundle that TransferToTheTorus plans for it); and AbelianDualityAndLiftingPartII (universal
+vector extensions).
 
 ### 1.5 The box algebra
 
@@ -586,9 +639,9 @@ Let `R` be a ring, `I` a finite set, `p > 1` an integer and `a : I × I → R`. 
 `K(a) = R[x_i : i ∈ I]/(x_i^p − Σ_j a_ij x_j)`, and call the monomials `∏ x_i^(b_i)` with `0 ≤ b_i < p`
 the *box monomials*; there are `p^|I|` of them. Prove: `K(a)` is free over `R` with basis the box
 monomials; in particular the `x_i` are linearly independent over `R`. The `R`-algebra maps from `K(a)` to
-an `R`-algebra `S` are the solutions `y ∈ S^I` of `y_i^p = Σ_j a_ij y_j`. This is filed `§4(c)`; it uses
-nothing about groups, and 2.3(h) needs it. Route T2: the box monomials span, by induction on degree (a
-monomial with an exponent `≥ p` is rewritten with the relation, lowering the degree); independence
+an `R`-algebra `S` are the solutions `y ∈ S^I` of `y_i^p = Σ_j a_ij y_j`. The family cites it as `§4(c)`;
+it uses nothing about groups, and 2.3(h) needs it. Route T2: the box monomials span, by induction on
+degree (a monomial with an exponent `≥ p` is rewritten with the relation, lowering the degree); independence
 through an `R`-linear normal form on `R[x]` that is the identity on box monomials and vanishes on the
 ideal, its compatibility with every rewriting being checked on overlapping rewrites. (OAI26lib,
 CrystallineCohomology/Box.lean: Box, inside, boxEquiv, card_box, eqn, ideal, AlgebraK, proj, mon,
@@ -651,10 +704,16 @@ of this layer list for this section.
 
 ### Dependencies
 
-1.1 uses 1.6, AbelianDualityAndLiftingPartII §§1.1(a) and 1.1(b) and NeronModelsAndHeights §1.1(a);
-1.2 uses AbelianDualityAndLiftingPartII §§1.1(a), 1.2(c) and 3.5(d), SchemeAndStackFoundations §0.14 and
-SchemeAndStackFoundations Layer 4 (Jouanolou's device, planned by TransferToTheTorus as its Addition
-(4)(ii)); 1.5 uses only Mathlib; 1.6 uses AbelianDualityAndLiftingPartII §1.1(a).
+1.1(a) and 1.1(b) use NeronModelsAndHeights §1.1(a); 1.1(c) uses 1.6 and AbelianDualityAndLiftingPartII
+§§1.1(a) and 1.1(b); 1.1(e) and 1.1(j) use AbelianDualityAndLiftingPartII §1.1(a); 1.1(f), 1.1(g), 1.1(i)
+and 1.1(l) use AbelianDualityAndLiftingPartII §1.1(b); 1.1(h) uses 1.6 and AbelianDualityAndLiftingPartII
+§1.1(b); 1.1(d) and 1.1(k) use the libraries and earlier clauses of their section. 1.2(a)–(d), 1.2(g) and
+1.2(h) use AbelianDualityAndLiftingPartII §1.1(a); 1.2(e) and 1.2(f) use only Mathlib; 1.2(i) uses
+AbelianDualityAndLiftingPartII §§1.2(c) and 3.5(d), SchemeAndStackFoundations Layer 4 (Jouanolou's device,
+planned by TransferToTheTorus as its Addition (4)(ii)) and clause (j) of its section; 1.2(j) uses
+SchemeAndStackFoundations §0.14, the same section of SchemeAndStackFoundations Layer 4 and
+AbelianDualityAndLiftingPartII §1.2(c). 1.5 uses only Mathlib; 1.6 uses AbelianDualityAndLiftingPartII
+§1.1(a).
 
 ## Layer 2: Maps on universal vector extensions
 
@@ -670,6 +729,9 @@ of reduction on points over `R[ε]`, an `R`-module through `ε ↦ aε`. Prove: 
 points reducing to `0`); `f ↦` this map is additive and respects identities, composition and base change;
 and it commutes with the logarithm (a point over `R[ε]` minus the lift of its reduction). Route T2.
 (OAI26lib, WeakCompletion/HomTan.lean: thickOver, thickEquiv, TanAt, ofOver.)
+
+*Needs:* 1.2(a); Mathlib `DualNumber`; and AbelianDualityAndLifting (tangent modules) and
+AbelianDualityAndLiftingPartII (homomorphisms over two bases).
 
 **(b) Frobenius and Verschiebung on fibres.** `Fr : (A, s) → (A, t)` has as component at `j : R → T` the
 map `A(Frob_T)`, since `Frob_T∘j∘s = j∘t`. For a homomorphism of fibres `f : (A, s) → (B, s′)` let
@@ -689,11 +751,17 @@ versch_pt; WeakCompletion/HomVersch.lean: fr_lift, versch_fr, cancel_fr, fr_vers
 - On `A = 𝔾_a` over `𝔽_p`, `Fr` is `x ↦ x^p` and `V = 0` (`V∘Fr = p = 0`); on `A = 𝔾_m`, `Fr` is
   `x ↦ x^p` and `V` is the identity of the points (`V∘Fr = p` is the `p`-th power map).
 
+*Needs:* (a); Mathlib `Module.FaithfullyFlat`; and AbelianDualityAndLifting (Verschiebung) and
+AbelianDualityAndLiftingPartII (homomorphisms over two bases).
+
 **(c) Over a base change.** If `B` is the base change of `A` along `s` and `C` that of `B` along the
 absolute Frobenius of `Spec R`, then under the identification of homomorphisms of fibres with
 homomorphisms of groups over `Spec R` (AbelianDualityAndLiftingPartII §1.1(c)), `Fr` is the relative
 Frobenius `B → C` and, for `A` smooth, `V` is the Verschiebung `C → B`. Route T2. (OAI26lib,
 CrystallineCohomology/VerschCart.lean: spFro, frTargetCart, fr_toHom, versch_toHom.)
+
+*Needs:* (b); and AbelianDualityAndLifting (Frobenius and Verschiebung) and AbelianDualityAndLiftingPartII
+(homomorphisms over two bases and their Cartesian description).
 
 **(d) The universal lifting problem.** Data: `s : K → R`; a commutative group `A` over `Spec K`; a vector
 extension `U` of `A` of rank `n` (AbelianDualityAndLiftingPartII §1.2(b): a group `E` over `Spec K`,
@@ -717,6 +785,9 @@ affine along vectors is `0`, and a natural function on `E × E` invariant under 
 descends to `A × A` and is then constant. (OAI26lib, InfinitesimalLifting/UniversalLift.lean: Problem,
 Solution, Solution.ext, IsUniversal.zero, IsUniversal.zero₂, unvec, vec_unvec.)
 
+*Needs:* AbelianDualityAndLiftingPartII (vector extensions with coordinates, normalised cocycles,
+universality).
+
 **(e) Maps of universal vector extensions.** Let `U`, `U′` be universal vector extensions (all rings as
 test rings) of `A` over `(k, s)` and `B` over `(l, t)`. Prove: every homomorphism of fibres
 `f : (A, s) → (B, t)` has exactly one lift `f̃ : (E, s) → (E′, t)` with `q′∘f̃ = f∘q` and
@@ -737,12 +808,17 @@ on the vector part to `v ↦ v^(p) − Mv`, an additive polynomial, so it is not
 in the sense of §A4.2; the last Check of that section builds a map of this shape for an elliptic curve
 `C` over `𝔽_p`, `E(C) → 𝔾_a` restricting to `t ↦ t^p − at` on the kernel.
 
+*Needs:* (d).
+
 **(f) Dimensions.** For a universal vector extension `U` of rank `n` of `A` and every ring map from `k` to
 a field `K`, the Lie algebra of `A` over `K` has dimension `n` and that of `E` dimension `2n`; a group over a
 field that is a base change of `A` has dimension `n`. Lie algebras over a field are those of
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1. Route T2: the tangent sequence of (g) over `K`.
 (OAI26lib, CrystallineCohomology/UVDim.lean: lie_finrank_eq_rdim, lie_finrank_E, lie_finrank, dim_cart;
 NumberTheory/Transcendence/Geo/Smooth/Rdim.lean; NumberTheory/Transcendence/MixedTate/AV/Coords.lean.)
+
+*Needs:* (g); DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; and AbelianDualityAndLiftingPartII
+(universal vector extensions).
 
 **(g) Coordinates.** A *tangent basis* of a group `G` over `Spec k` indexed by `I` is a family, for all
 `s : k → R`, of `R`-linear isomorphisms `Tan_s G ≅ R^I`, natural in `R`. Prove the *tangent sequence*:
@@ -767,6 +843,9 @@ exists_from_global, exists_tanBasis, exists_tanBasis_of_finrank; LieAlgebras/BC.
 - For an elliptic curve (`n = 1`), `Tan_s E` is free of rank `2` with coordinates `(Lie, vector)`, and
   `i(εv)` has coordinates `(0, v)`; the block convention matches the matrices `D` and `E` of 1.1(l).
 
+*Needs:* (a), 1.1(l); and AbelianDualityAndLifting (tangent modules as sections of the Lie algebra) and
+NeronModelsAndHeights (Lie algebras of smooth group schemes are locally free).
+
 **(h) The map `pc`.** Let `F̃r : (E, s) → (E, t)` be the lift (e) of `Fr`. For `x ∈ E(s)`, define
 `pc(x) ∈ Rⁿ` by `i(pc x) = E(Frob)(x) − F̃r(R)(x)` in `E(t)` (the right side lies in the kernel of `q`,
 because `q` commutes with both terms). Prove: `pc` is additive and natural, `pc(E(φ)x) = φ(pc x)` for
@@ -788,6 +867,8 @@ pc_i, pc_natural; CrystallineCohomology/VectorPC.lean: vecFr, pc_i_bc, pc_i_eq_z
 - `n = 0`: `Rⁿ = 0` and totality is empty; for `R = 0` no ring map goes to a local ring and `v = 0` holds
   anyway.
 
+*Needs:* (b), (e), 1.5; Mathlib `IsLocalRing`.
+
 **(i) The lift of Verschiebung.** Let `U` be a universal vector extension of an abelian scheme `A` over
 `k` (`A` and `E` are smooth, AbelianDualityAndLiftingPartII §1.2(c)), and `Ṽ : (E, t) → (E, s)` the lift
 (e) of `V`. Then `ṽ : A(t) → E(s)` is the unique additive map with `ṽ(q x) = Ṽ(R)(x)` for all `x ∈ E(t)`;
@@ -803,10 +884,8 @@ extension a vector point is `Fr` of a vector point, so `V_E` sends it to `p` tim
 `p` by uniqueness. (OAI26lib, CrystallineCohomology/PC.lean: vtil; CrystallineCohomology/Vtil.lean:
 versch_i, mapOver_versch, vtil_p, p_vtil, vtil_fr, vtil_natural, pc_vtil.)
 
-*Needs:* 1.1(l), 1.2(a), 1.5; DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; Mathlib
-`Module.FaithfullyFlat`, `DualNumber`, `IsLocalRing`; and the sections of AbelianDualityAndLifting,
-AbelianDualityAndLiftingPartII and NeronModelsAndHeights that the Dependencies of this layer list for
-this section.
+*Needs:* (b), (e), (h); Mathlib `Module.FaithfullyFlat`; and AbelianDualityAndLiftingPartII (universal
+vector extensions of abelian schemes).
 
 ### Examples
 
@@ -816,9 +895,12 @@ this section.
 
 ### Dependencies
 
-2.3 uses 1.1(l), 1.2(a), 1.5, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1,
-AbelianDualityAndLifting §§1.1(g) (with its Addition 8) and 3.5(a), AbelianDualityAndLiftingPartII
-§§1.1(c), 1.2(b) and 1.2(c), and NeronModelsAndHeights §1.1 (its addition (A3)).
+2.3(a) uses 1.2(a), AbelianDualityAndLifting §1.1(g) and AbelianDualityAndLiftingPartII §1.1(c); 2.3(b)
+and 2.3(c) use AbelianDualityAndLifting §3.5(a) and AbelianDualityAndLiftingPartII §1.1(c); 2.3(d) uses
+AbelianDualityAndLiftingPartII §§1.2(b) and 1.2(c); 2.3(e) uses clause (d) of its section; 2.3(f) uses
+DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 and AbelianDualityAndLiftingPartII §1.2(c); 2.3(g)
+uses 1.1(l), AbelianDualityAndLifting §1.1(g) (with its Addition 8) and NeronModelsAndHeights §1.1 (its
+addition (A3)); 2.3(h) uses 1.5; 2.3(i) uses AbelianDualityAndLiftingPartII §1.2(c).
 
 ## Layer 3: The Artin–Schreier sequence
 
@@ -849,7 +931,8 @@ totality; CrystallineCohomology/ASProof.lean: the instance under VerschDegree;
 Assembly/BirchSwinnertonDyer.lean: Crystal.AS.functionBSD, taking VerschDegree.functionBSD;
 AbelianVarieties/VerschSpec.lean: VerschDegree.)
 
-The steps, in the order of the formal library; the box algebra, its step (c), is 1.5.
+The steps of the route; the box algebra, which (d) and (f) use, is 1.5, and the letter (c) is not used
+in this section.
 
 **(a) Fibrewise criterion.** Let `A`, `B`, `C` be smooth commutative groups over a scheme `S`,
 `f : A → B` and `g : B → C` homomorphisms with `g∘f = 0`. Suppose that for every field `K`, every
@@ -872,6 +955,11 @@ NumberTheory/Transcendence/MixedTate/AV/HomSmooth.lean; NumberTheory/Transcenden
   `g`, a closed immersion of positive codimension, is not smooth.
 - `A = 0`, `B = C = 𝔾_a`, `g = id`: the hypotheses hold (`1 + 0 = 1`) and `g` is smooth with kernel `0`.
 
+*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; Mathlib `AlgebraicGeometry.Smooth`,
+`AlgebraicGeometry.Etale`; Tau Ceti
+`AlgebraicGeometry.isIso_of_etale_of_universallyInjective_of_surjective`; and AbelianDualityAndLifting
+(commutative groups given by their points).
+
 **(b) Kernels of isogenies.** For an isogeny `f : A → B` of groups over a field `k` (AbelianDualityAndLifting
 §2.3) there are a finite `k`-algebra `R` with `dim_k R = deg f` and `x ∈ A(R)` over `k` with `f(x) = 0`
 such that every `y ∈ A(T)` over `k` with `f(y) = 0` is the image of `x` under exactly one `k`-algebra map
@@ -886,6 +974,9 @@ points). Route T2. (OAI26lib, CrystallineCohomology/KernelAlgebra.lean: IsKernel
 exists_point_iso, of_point_iso, unique_map_of_point_iso, Isogeny.exists_kernel_algebra;
 CrystallineCohomology/KernelRank.lean: HomOver.fpSurj_of_isogeny, KernelRank, kernelRank_of_isogeny,
 HomOver.range_of_ff.)
+
+*Needs:* Mathlib `Module.FaithfullyFlat`; and AbelianDualityAndLifting (isogenies and their degrees) and
+AbelianDualityAndLiftingPartII (homomorphisms over two bases).
 
 **(d) Primitive elements.** Let `K` be a field of characteristic `p`, `R` a commutative `K`-algebra with
 `K`-algebra maps `Δ : R → R ⊗_K R` and `e : R → K`, and `w_i ∈ R` (`i ∈ I` finite) linearly independent
@@ -912,6 +1003,8 @@ asks of `R` only the maps `Δ` and `e`, which is wider.
   over `R = K[w]/(w^p)` (`α_p`) the box monomials `1, …, w^(p−1)` are independent and `w^p = 0·w`, so
   `K(0) ≅ R`.
 
+*Needs:* 1.5; Mathlib `Bialgebra.IsPrimitiveElem`.
+
 **(e) Independence by descent.** Let `U` be a universal vector extension of `A` over `(k, s)` and
 `g : (B, t) → (E, s)` a homomorphism of fibres such that `q∘g` is locally surjective for the fpqc
 topology. Prove: if `v ∈ Rⁿ` satisfies `j(v)·w = 0` for every ring map `j : R → D` and every point `y` with
@@ -919,6 +1012,8 @@ topology. Prove: if `v ∈ Rⁿ` satisfies `j(v)·w = 0` for every ring map `j :
 after a faithfully flat extension, is a well-defined natural scalar function on `E`, vanishing at `0` and
 affine along vectors; by the rigidity of 2.3(d) it is `0`, and its value at `i(e_j)` is `v_j`. (OAI26lib,
 CrystallineCohomology/LinearInd.lean: HomOver.FPSurj, exists_ff_split, restriction_faithful.)
+
+*Needs:* (b), 2.3(d); Mathlib `Module.FaithfullyFlat`.
 
 **(f) The kernel is the solution scheme.** Let `K` be a field of characteristic `p`, `a ∈ M_n(K)`, and
 `g : (B, t) → (E, s)` a homomorphism of fibres over `K` such that `q∘g` has kernel of order `pⁿ` and is
@@ -930,6 +1025,8 @@ sum of the two pullbacks of `x` to `R ⊗_K R` gives `Δ` with `Δ(w_i) = w_i �
 `w_i` independent; (d) gives `K(a) ≅ R`, and the solution `v` is a map `K(a) → T`, hence a unique point.
 (OAI26lib, CrystallineCohomology/FullSolution.lean.)
 
+*Needs:* (b), (d), (e), 1.5.
+
 **(g) Field fibres.** Let `K` be a field with `p = 0`, `s : k → K` and `t = Frob∘s`, and
 `ṽ• : (A, t) → (E, s)` the homomorphism of fibres whose components are the maps `ṽ` of 2.3(i). Prove:
 `q∘ṽ• = V`, and, by the degree of AbelianDualityAndLifting §3.5(c), `q∘ṽ•` has kernel of order `pⁿ`
@@ -939,6 +1036,8 @@ sum of the two pullbacks of `x` to `R ⊗_K R` gives `Δ` with `Δ(w_i) = w_i �
 if `pc(z) = 0`, after a faithfully flat extension `z = ṽ(y) + i(w)`, so `pc(i w) = 0` and `i(w) = ṽ(x)`,
 and the point descends by (b). (OAI26lib, CrystallineCohomology/ASField.lean: vtilOver, vtilOver_pt,
 p_vtilOver, vtilOver_injective, exact_vtilOver; NumberTheory/Transcendence/MixedTate/AV/BaseChange.lean.)
+
+*Needs:* (b), (f), 2.3(f), 2.3(h), 2.3(i); and AbelianDualityAndLifting (the degree of Verschiebung).
 
 **(h) Proof of the headline.** Present `A` over `t` and `E` over `s` as smooth groups `X` and `Y` over
 `Spec R` (base change), and `Rⁿ` as the vector group `Z = 𝔾_aⁿ` with its coordinates
@@ -953,6 +1052,9 @@ NumberTheory/Transcendence/Deep/Et/Hensel.lean; EtaleCohomology/Smooth.lean;
 EtaleCohomology/AGpEtExtras.lean; NumberTheory/Transcendence/MixedTate/AV/Rational.lean;
 NumberTheory/Transcendence/MixedTate/AV/GeomProof.lean.)
 
+*Needs:* (a), (g), 2.3(f), 2.3(h); SchemeAndStackFoundations §2.9; Mathlib `HenselianLocalRing`; Tau Ceti
+`TauCeti.IsStrictlyHenselianLocalRing`; and AbelianDualityAndLiftingPartII (homomorphisms over two bases).
+
 Nearest text. Milne's *Arithmetic Duality Theorems* gives, for a finite flat group scheme `N` of height
 one over a scheme of characteristic `p`, a short exact sequence `0 → N^D → ω_N → ω_N^(p) → 0` whose last
 map is the difference of the map induced by Verschiebung and the relative Frobenius of the vector group
@@ -962,7 +1064,7 @@ manuscript OAI26TCD states at good reduction that the value at `1` of the local 
 of the reduced abelian variety (OAI26TCD, Section 1.2, p. 2), applies Lang's theorem (its reference
 [45, Theorem 1]) for coinvariants on the points of its trace (Definition 13.3, p. 63) and of a connected
 unipotent group (Section 13.2.2, in the proof of Lemma 13.7, p. 67), and uses `FV = VF = p` on smooth terms
-(Section 13.3.1, p. 68); it has no universal vector extension, no weakly complete rings, no Laurent rings
+(Section 13.3.1, p. 69); it has no universal vector extension, no weakly complete rings, no Laurent rings
 over Witt vectors and no Artin–Schreier sequence of a universal vector extension.
 
 **Checks.**
@@ -971,12 +1073,9 @@ over Witt vectors and no Artin–Schreier sequence of a universal vector extensi
   and (2) the image of `pc` has `pⁿ|A(s)|/|A(s)| = pⁿ` elements.
 - The dimension count `n + n = 2n` is 2.3(f); for an elliptic curve, `1 + 1 = 2`.
 
-*Needs:* 1.5, 2.3; SchemeAndStackFoundations §2.9; DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1;
-Mathlib `AlgebraicGeometry.Smooth`, `AlgebraicGeometry.Etale`, `Module.FaithfullyFlat`,
-`HenselianLocalRing`, `Bialgebra.IsPrimitiveElem`; Tau Ceti
-`AlgebraicGeometry.isIso_of_etale_of_universallyInjective_of_surjective`,
-`TauCeti.IsStrictlyHenselianLocalRing`; and the sections of AbelianDualityAndLifting and
-AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this section.
+*Needs:* (a), (b), (g), (h), 2.3(h), 2.3(i); Tau Ceti `TauCeti.IsStrictlyHenselianLocalRing`; and
+AbelianDualityAndLifting (abelian schemes given by their points, the degree of Verschiebung) and
+AbelianDualityAndLiftingPartII (universal vector extensions).
 
 ### 3.7 The sequence for the universal vector extension of an abelian scheme
 
@@ -997,7 +1096,8 @@ for an `O_S`-linear `u_h`. Prove:
 - (c) `pc` is smooth and surjective and `ṽ` is a closed immersion onto its kernel:
   `0 → A^(p) → E(A) → V(F_S^* ω_{A^∨}) → 0` is an exact sequence of commutative group schemes over `S`,
   exact on points over every `S`-scheme at the first two places, and onto on points over every strictly
-  henselian local `S`-scheme.
+  henselian local `S`-scheme (the spectrum of a strictly henselian local ring, Tau Ceti
+  `TauCeti.IsStrictlyHenselianLocalRing`, over `S`).
 
 On the vector kernel, `pc` is the relative Frobenius `v ↦ v^(p)` of the vector group minus the linear map
 `V(u_F)`; in a basis of `ω_{A^∨}`, `v ↦ v^(p) − Mv`. Neither 3.4 nor this section gives the other: the
@@ -1045,12 +1145,18 @@ Route, written here: the steps of 3.4, with the universal property of §A4.2 in 
   solution scheme `t^p = mt` is étale exactly when `m ≠ 0`; if `C` is supersingular, `ker V = α_p`, which
   is the solution scheme exactly when `m = 0`. So the section forces `m ≠ 0` exactly for ordinary `C`.
 - `g = 0`: `A = S`, `E(A) = S` and `V(0) = S`, and the sequence is `0 → S → S → S → 0` of trivial groups.
-- On the vector part over a field the sequence is Milne's (MilneADT, III, Theorem 5.1) for `N = ker V`.
+- On the vector part over a field the sequence is `0 → ker V → V(ω_{A^∨}) → V(F_S^* ω_{A^∨}) → 0`, which
+  is Milne's (MilneADT, III, Theorem 5.1), up to the sign of the last map, for his `N` equal to
+  `ker F_{A^∨}`, the Frobenius kernel of the dual: for `g ≥ 1` it has height one, its cotangent space is
+  `ω_{A^∨}`, and its Cartier dual is `ker V` (`V` is adjoint to the Frobenius of the dual,
+  AbelianDualityAndLifting §3.5(b), and the kernel of a dual isogeny is the Cartier dual of the kernel,
+  AbelianSchemesAndArithmeticModuli §A3.5). Milne's `N` is not `ker V`: for an ordinary elliptic curve
+  `ker V` is étale, not of height one, with cotangent space `0`, while the middle term here is `𝔾_a`.
 
 *Needs:* 3.4(a), 3.4(b), 3.4(d); AbelianSchemesAndArithmeticModuli §§A0.3 and A4.2; Tau Ceti
-`TauCeti.AlgebraicGeometry.AbelianScheme`, `AlgebraicGeometry.Scheme.relativeFrobeniusCommGrpHom`; Mathlib
-`AlgebraicGeometry.Smooth`, `Module.FaithfullyFlat`; and the sections of AbelianDualityAndLifting that
-the Dependencies of this layer list for this section.
+`TauCeti.AlgebraicGeometry.AbelianScheme`, `AlgebraicGeometry.Scheme.relativeFrobeniusCommGrpHom`,
+`TauCeti.IsStrictlyHenselianLocalRing`; Mathlib `AlgebraicGeometry.Smooth`, `Module.FaithfullyFlat`; and
+the sections of AbelianDualityAndLifting that the Dependencies of this layer list for this section.
 
 ### Examples
 
@@ -1060,8 +1166,12 @@ the Dependencies of this layer list for this section.
 
 ### Dependencies
 
-3.4 uses 1.5, 2.3, SchemeAndStackFoundations §2.9, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1,
-AbelianDualityAndLifting §§2.3 and 3.5(c), and AbelianDualityAndLiftingPartII §§1.1(c) and 1.2(c);
+3.4(a) uses DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 and AbelianDualityAndLifting §1.1(a);
+3.4(b) uses AbelianDualityAndLifting §2.3 and AbelianDualityAndLiftingPartII §1.1(c); 3.4(d) and 3.4(f)
+use 1.5; 3.4(e) uses 2.3(d); 3.4(g) uses 2.3(f), 2.3(h), 2.3(i) and AbelianDualityAndLifting §3.5(c);
+3.4(h) uses 2.3(f), 2.3(h), SchemeAndStackFoundations §2.9 and AbelianDualityAndLiftingPartII §1.1(c);
+the headline of 3.4 uses 2.3(h), 2.3(i), AbelianDualityAndLifting §§1.1(a) and 3.5(c) and
+AbelianDualityAndLiftingPartII §1.2(c);
 3.7 uses 3.4, AbelianSchemesAndArithmeticModuli §§A0.3 and A4.2, and AbelianDualityAndLifting §§3.5(a)
 and 3.5(c).
 
@@ -1115,7 +1225,7 @@ Cited and not restated:
   vector groups `𝔾_aⁿ`: SchemeAndStackFoundations §2.9.
 - The universal vector extension `E(A)` with its universal property and base change, and the functions on
   an abelian scheme: AbelianSchemesAndArithmeticModuli §§A4.2 and A0.3.
-- Already in the libraries, and cited where the filed text has them: the principal ideal domain
+- Already in the libraries, and cited in the clauses that use them: the principal ideal domain
   `K[T, T⁻¹]` (1.1(b)); the Witt-vector clauses 1.1(f)(i), (ii) on `W`, (iv), (v) and (vi), and the lifting
   along `p`-adic completeness of 1.1(g); Frobenius lifts (1.1(l)); the weak completion `GW` itself, its
   quotients modulo `pⁿ` and its functoriality (1.1(c)); Krull's intersection theorem (1.2(g)); the
