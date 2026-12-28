@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherLocalFieldRamification~2",
+  "head": "d85e53f037fc2f70fa4cf810e81ac24bc253c143",
+  "pr": 9705,
+  "folder": "HigherLocalFieldRamification",
+  "date": "2026-12-28",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. All 12 findings and 3 corrections of the previous review are repaired. New: R01 (P1) Theorem 1 fails for N >= 3 in characteristic p (counterexample theta^p = t + s u^p over F_p((u))((s))((t))), R02 (P2) Epp's theorem as supplied gives no separable extension for N = 2, R03 (P2) a Check of 0.2 names too small a span for M >= 2. Sample: all 13 seeded sections read against the arXiv preprint of Abrashkin 2007 and Abrashkin 2004 (Numdam); the published 2007 text, Abrashkin 2002/2003, Hyodo and Ax were not readable. 19 supplier citations resolved on main. Automatic checks all passed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probes close neither theorem. Scope: mainstream mathematics.",
+  "text": "0415b08054a00073",
+  "supplier_gaps": "add"
+ }
+}
