@@ -2,7 +2,8 @@
 
 This section does not take the standing hypotheses of the layer: here `G` is any smooth commutative
 group scheme over a scheme `S`, its fibres need not be connected, and `S` need not be Noetherian. For an
-integer `n` invertible in `Γ(S, O_S)`, multiplication `[n] : G → G` is étale. Route: `[n]` is a
+integer `n` invertible in `Γ(S, O_S)`, multiplication `[n] : G → G` is étale. For `S` the spectrum of a
+field this is `etale_zsmul_id` of 4.10. Route: `[n]` is a
 homomorphism of group schemes, locally of finite presentation as `G` is. The group law has the sum as
 its differential along the unit section, since it restricts to the identity on `G ×_S {e}` and on
 `{e} ×_S G`, so `[n]^*` acts on `ω_G = e^*Ω¹_(G/S)` by `n`, an isomorphism; through

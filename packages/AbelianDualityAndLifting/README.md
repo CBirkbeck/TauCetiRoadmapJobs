@@ -123,6 +123,7 @@ duality.
   library's own objects, only through the identifications described in
   DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 and, for biextensions, the dictionary of §3.6
   (a), which no section here asserts. *T2*: the statement is exact and the route is the library's.
+  Every section of this part has status T1; none has status T2.
   "Proved in the collection's Lean development" means that OAI26lib has a declaration with a closed
   term; class arguments are named, and the section on provenance below gives the locators.
 - **Instance arguments.** Three statements enter the formal library as class arguments. (Rig): for
@@ -427,8 +428,9 @@ isogeny of degree `n` in Tau Ceti's sense and its factorisation dual `g` has bot
 the route of ModularCurves §§0.2 and 0.10, the kernel being killed by its rank and `f` the fppf quotient by
 it. (residue degree) `f` is finite and surjective, so it sends the generic point of `A` to that of `B`, and
 `[κ(x) : κ(f x)] = [K(A) : K(B)]`, which the cited section equates with `deg f`. (étale multiplication)
-GroupSchemesOverABase §5.6; for abelian schemes it is AbelianSchemesAndArithmeticModuli §A3.2 (1), over a
-field JacobianChallenge §E.7, and for elliptic curves Tau Ceti's
+GroupSchemesOverABase §5.6; over a field, for every smooth commutative group, connected or not, it is
+`etale_zsmul_id` of GroupSchemesOverABase §4.10; for abelian schemes it is AbelianSchemesAndArithmeticModuli
+§A3.2 (1), for abelian varieties over a field JacobianChallenge §E.7, and for elliptic curves Tau Ceti's
 `TauCeti.AlgebraicGeometry.EllipticCurveGeom.etale_mulBy_left_of_forall_intCast_ne_zero`.
 (fibrewise criterion) `f` is proper, and its fibre over a point `b` of `B` lying over `s` is the fibre of
 the isogeny `f_s` over `b`, finite and discrete, so `f` is locally quasi-finite and finite (Mathlib, as
@@ -520,7 +522,8 @@ let `P` be universal; by (existence) and (universal) there is a pair `(D′, P�
 universal. Universality of each, applied to the other class, gives homomorphisms `g : D → D′` and
 `h : D′ → D` with `(1 × g)^*P′ = P` and `(1 × h)^*P = P′`; then `(1 × (h ∘ g))^*P = P`, so `h ∘ g = 1` by
 uniqueness, and likewise `g ∘ h = 1`, and representing transports along the isomorphism `g`. Combined
-with (existence), (dim) and (universal), this is `exists_dual` of `Suggested.lean`: every abelian variety
+with (existence), (pair) for the biadditivity of the class, (dim) and (universal), this is `exists_dual` of
+`Suggested.lean`: every abelian variety
 `A` has an abelian variety `D` of the same dimension with a biadditive universal class on `A × D`. Through
 it, `isUniversalPairing_swap` states (swap), `exists_polarisation` states (polar) and
 `isUniversalPairing_of_baseChange` states (descent), the class `P_K` being `pairingBaseChange` of `P`
@@ -596,10 +599,10 @@ on the duality locus); JacobianChallenge §§E.1, E.2, E.3 and E.5; Mathlib
   `O([−a]) = O([a])`, false as `[−a] − [a]` is principal only if `2a = 0`.
 - *Biadditivity is needed in (universal).* For a nontrivial `M ∈ Pic B`, `Q = pr₂^*M` on `A × B` has
   `Q(0, y) = y^*M`, not `0`; no `g` has `(1 × g)^*P = Q`, whose restriction to `{0} × B` is `0`.
-- *Universality separates duality from isogeny.* For `A = D = E` and `P` the Poincaré class transported by
-  `[2]`, `(1 × [2])^*P = 2P` is biadditive but not universal: the class `P` itself is `(1 × g)^*(2P)` only for
-  `g` with `[2] ∘ g = 1`, which does not exist; and `E`, `E` are not in duality by `2P`, as (characterisation)
-  requires.
+- *Universality separates duality from isogeny.* For `A = D = E` and `P` the Poincaré class under the
+  positive self-duality, the Poincaré class transported by `[2]`, `(1 × [2])^*P = 2P`, is biadditive but not
+  universal: `P` is `(1 × g)^*(2P)` only for `g` with `[2] ∘ g = 1`, which does not exist; and `E`, `E` are not
+  in duality by `2P`, as (characterisation) requires.
 
 ### Examples
 
@@ -663,8 +666,11 @@ isogeny the degree of the isogeny (AbelianSchemesAndArithmeticModuli §§A3.5 an
 sides of the first identity are biadditive classes on `A × D′` (§1.1 (c)). Pulled back along `1 × F_d`, an
 epimorphism, the left side becomes `(1 × [pⁿ])^*P = pⁿ·P`, and the right side becomes
 `((a ∘ F_a) × (d ∘ F_d))^*P`, the pullback of `P` along the `n`-fold absolute Frobenius of `A ×_S D` (Tau Ceti
-`AlgebraicGeometry.Scheme.iterateFrobenius_pullback`), which is `pⁿ·P`, the absolute Frobenius raising the
-transition functions of a line bundle to the power `pⁿ`. Their difference `M` is trivial on both axes and its
+`AlgebraicGeometry.Scheme.iterateFrobenius_pullback`), which is `pⁿ·P`: for every scheme `X` with `p = 0` and
+every class `c` on `X`, `(F_X^n)^*c = pⁿ·c`, the absolute Frobenius raising the transition functions of a line
+bundle to the power `pⁿ`. This is (a) of the section of SchemeAndStackFoundations Layer 0 on Frobenius on line
+bundles, thickenings and fibres, `(F_X^e)^*L ≅ L^(⊗p^e)` canonically; its affine one-fold case is Tau Ceti's
+`CommRing.Pic.mapRingHom_frobenius`. The difference `M` of the two sides is trivial on both axes and its
 pullback along `1 × F_d` is trivial; read over the base `A`, `M` is a line bundle on `D′_A` rigidified along
 zero whose pullback along the isogeny `D_A → D′_A` is trivial, so by AbelianSchemesAndArithmeticModuli §A3.14
 it is given by a character `χ` of `ker(F_d)_A`, a function on `A × ker F_d` that is trivial on
@@ -682,7 +688,8 @@ not in it); (b) T1, proved there given (Rig); (c) T1, proved there given (Rig), 
 *Needs:* §§1.1, 2.3 and 2.4; AbelianSchemesAndArithmeticModuli §§A0.3, A2.2, A3.5 and A6.1;
 AbelianSchemesAndArithmeticModuli Layer A3 (its section §A3.14, on line bundles with trivial pullback along
 an isogeny); ShimuraCompactifications §6.18; ShimuraCompactifications Layer 6 (its section §6.19, on iterated
-Frobenius and Verschiebung); HodgeTateAndCanonicalSubgroups §0.27; Tau Ceti
+Frobenius and Verschiebung); HodgeTateAndCanonicalSubgroups §0.27; SchemeAndStackFoundations Layer 0 (its
+section on Frobenius on line bundles, thickenings and fibres); Tau Ceti
 `AlgebraicGeometry.Scheme.iterateFrobenius`, `AlgebraicGeometry.Scheme.iterateFrobenius_pullback`,
 `AlgebraicGeometry.Scheme.Hom.iterateRelativeFrobenius`, `AlgebraicGeometry.Scheme.iterateRelativeFrobeniusCommGrpHom`,
 `AlgebraicGeometry.Scheme.Hom.finrank_relativeFrobenius_of_smoothOfRelativeDimension`.
@@ -835,6 +842,7 @@ Status. (a) T1 with AbelianSchemesAndArithmeticModuli §A2.11; proved in the col
 given (Rig) and the class of §2.4. (b) is T1 and is not in the formal library.
 
 *Needs:* §§1.1, 2.3 and 2.4; DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2;
+AbelianSchemesAndArithmeticModuli Layer A1 (its section §A1.10, on the isomorphism locus of a homomorphism);
 AbelianSchemesAndArithmeticModuli Layer A2 (its section §A2.11, on the duality locus).
 
 **Checks.**
@@ -860,10 +868,11 @@ extensions; `𝔾_a` over `ℤ_(p)` against the closedness of isomorphism loci.
 ### Dependencies
 
 §3.5 uses §§1.1, 2.3 and 2.4, AbelianSchemesAndArithmeticModuli §§A0.3, A2.2, A3.5, A3.14 and A6.1,
-ShimuraCompactifications §§6.18 and 6.19, HodgeTateAndCanonicalSubgroups §0.27, and the Tau Ceti Frobenius
-API. §3.6 uses §§1.1 and 2.4, and AbelianSchemesAndArithmeticModuli §§A0.3, A1.2, A2.2, A2.3, A2.12, A3.5, A7.2
-and A7.10. §3.7 uses §§1.1, 2.3 and 2.4, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2 and
-AbelianSchemesAndArithmeticModuli §A2.11.
+ShimuraCompactifications §§6.18 and 6.19, HodgeTateAndCanonicalSubgroups §0.27, the section of
+SchemeAndStackFoundations Layer 0 on Frobenius on line bundles, thickenings and fibres, and the Tau Ceti
+Frobenius API. §3.6 uses §§1.1 and 2.4, and AbelianSchemesAndArithmeticModuli §§A0.3, A1.2, A2.2, A2.3, A2.12,
+A3.5, A7.2 and A7.10. §3.7 uses §§1.1, 2.3 and 2.4, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2 and
+AbelianSchemesAndArithmeticModuli §§A1.10 and A2.11.
 
 ## Downstream consumers
 
@@ -1022,7 +1031,9 @@ It leaves to named roadmaps:
 - Frobenius and Verschiebung of flat finitely presented commutative group schemes at level `p`:
   ShimuraCompactifications §6.18; the Verschiebung of an abelian scheme as the dual of the Frobenius of its dual:
   HodgeTateAndCanonicalSubgroups §0.27, of which §3.5 (d) is the `n`-fold form; the finite-group Verschiebung of
-  truncated Barsotti–Tate groups: AbelianSchemesAndArithmeticModuli §A4.5a;
+  truncated Barsotti–Tate groups: AbelianSchemesAndArithmeticModuli §A4.5a; the action of the iterated absolute
+  Frobenius on line bundles, `(F_X^e)^*L ≅ L^(⊗p^e)`: the section of SchemeAndStackFoundations Layer 0 on
+  Frobenius on line bundles, thickenings and fibres;
 - the exterior structure of the cohomology of an abelian scheme: AbelianSchemesAndArithmeticModuli §A4.4; coherent
   Künneth: EllipticSurfacesAndUniruledness §0.4, named in the section on provenance only;
 - the clauses carried above as citations: §1.1 (a2) to Tau Ceti and JacobianChallenge §E.2; the module
@@ -1124,7 +1135,10 @@ section asserts an identification of the formal library's objects with Tau Ceti'
   (Frobenius/Twist.lean), `AlgebraicGeometry.Scheme.relativeFrobeniusCommGrpHom` (Frobenius/Relative.lean) and
   `AlgebraicGeometry.Scheme.Hom.finrank_relativeFrobenius_of_smoothOfRelativeDimension` (Frobenius/Smooth.lean): the
   `n`-fold absolute Frobenius, the iterated relative Frobenius and its group-scheme homomorphism, and the rank `p^g`
-  of the relative Frobenius of a smooth morphism of relative dimension `g` (§3.5).
+  of the relative Frobenius of a smooth morphism of relative dimension `g` (§3.5); `CommRing.Pic.mapRingHom_frobenius`
+  (RingTheory/PicardGroup/Frobenius.lean): for a commutative ring of exponential characteristic `p`, base change along
+  its Frobenius is the `p`-th power on its Picard group, the affine one-fold case of the action of Frobenius on line
+  bundles that §3.5 (b′) uses.
 - `CategoryTheory.CommGrp.instPreadditive` (CategoryTheory/Monoidal/Cartesian/CommGrp.lean): the preadditive
   category of commutative group objects, in which multiplication by an integer is that integer of the
   endomorphism ring (§3.5).
@@ -1154,12 +1168,12 @@ pairings), §A6.1 (degrees, as degrees of function-field extensions and multipli
 (finiteness and torsion-freeness of the Néron–Severi group), §A7.2 (extensions by tori, with the sign of the
 Conventions). With them, the sections on the subjects of this roadmap's general statements: §A1.10 (the isomorphism
 locus of a homomorphism of abelian schemes is open and closed, and the homomorphism is an isomorphism over it; for
-§§2.4 (comparison) and 3.7), §A2.11 (the duality locus of a class trivial on the axes is open and closed, with the
-classifying homomorphism an isomorphism over it; for §§2.4 (comparison) and 3.7), §A2.12 (biextensions by `𝔾_m`,
-their row extensions, uniqueness of biextension structures on abelian schemes, row operations and the lifting
-criterion; for §3.6), §A3.14 (line bundles with trivial pullback along an isogeny are the characters of its kernel,
-with the convention of §A3.5; for §3.5) and §A7.10 (the boundary isomorphism `Hom(A[n], 𝔾_m) ≅ A^∨[n]`, inverse to
-`β`, the divisibility criterion and the splitting over `[n]`; for §3.6 (e)).
+§3.7, and through §A2.11 for §2.4 (comparison)), §A2.11 (the duality locus of a class trivial on the axes is open
+and closed, with the classifying homomorphism an isomorphism over it; for §§2.4 (comparison) and 3.7), §A2.12
+(biextensions by `𝔾_m`, their row extensions, uniqueness of biextension structures on abelian schemes, row operations
+and the lifting criterion; for §3.6), §A3.14 (line bundles with trivial pullback along an isogeny are the characters
+of its kernel, with the convention of §A3.5; for §3.5) and §A7.10 (the boundary isomorphism
+`Hom(A[n], 𝔾_m) ≅ A^∨[n]`, inverse to `β`, the divisibility criterion and the splitting over `[n]`; for §3.6 (e)).
 
 ### From TauCetiRoadmap.DivisorClassesOnSurfacesOverFiniteFieldsPartII
 
@@ -1194,13 +1208,17 @@ AbelianSchemesAndArithmeticModuli §A0.3 (1).
 (`smooth_lifting_torsor`, `etale_iff_formallyEtale`), named in the section on scope; and §3.15 (the tangent module of a
 group scheme over a base: the kernel of reduction on dual-number points over an `R`-point, a group under the group law
 and an `R`-module identified with `Hom_R(s^*ω_G, R)`, natural in the group and the ring, compatible with base change,
-and for a smooth group the sections of the pullback of `Lie(G)`), for §1.1 (g).
+and for a smooth group the sections of the pullback of `Lie(G)`), for §1.1 (g); the section of Layer 0 on Frobenius on
+line bundles, thickenings and fibres ((a): for a scheme `X` of characteristic `p` and the `e`-fold absolute Frobenius
+`F_X^e` of §0.29, a canonical isomorphism `(F_X^e)^*L ≅ L^(⊗p^e)` for every line bundle `L`), for §3.5 (b′).
 
 ### From TauCetiRoadmap.GroupSchemesOverABase
 
 §4.9 (`exists_flat_closedImmersion_factorization`: a homomorphism of groups over a field is a faithfully flat
 homomorphism followed by a closed immersion), for §2.3 (image); §5.6 (multiplication by an integer invertible on the
-base is étale on every smooth commutative group scheme over any base), for §2.3 (étale multiplication).
+base is étale on every smooth commutative group scheme over any base), for §2.3 (étale multiplication); §4.10
+(`etale_zsmul_id`: over a field, the same for every smooth commutative group scheme, connected or not), the case of a
+field of §5.6, named in the route of §2.3 (étale multiplication).
 
 ### From TauCetiRoadmap.ModularCurves
 

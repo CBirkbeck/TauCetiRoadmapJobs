@@ -22,7 +22,7 @@ Headline theorems stated here (README section, Lean name):
 
 * 1.2, `finrank_cohomology_one_eq_dim`: `h¹(A, O_A) = dim A` for every abelian variety over a field.
 * 2.4, the dual over a field, through the universality of 2.4 (characterisation), which for a
-  biadditive class is duality: `exists_dual` ((existence), (dim) and (universal)),
+  biadditive class is duality: `exists_dual` ((existence), (pair), (dim) and (universal)),
   `isUniversalPairing_swap` ((swap)), `exists_polarisation` ((polar)) and
   `isUniversalPairing_of_baseChange` ((descent)); on `IsBiadditive` and `pairingBaseChange` (1.1 (b)),
   `fibreAt` (Conventions) and `IsUniversalPairing` (2.4).
@@ -112,8 +112,9 @@ def IsUniversalPairing {k : Type u} [Field k] {A D : AbelianVariety k}
   ∀ (B : AbelianVariety k) (Q : LineBundleClass (A.toOver ⊗ B.toOver).left), IsBiadditive Q →
     ∃! g : B.toOver ⟶ D.toOver, IsMonHom g ∧ LineBundleClass.pullback (A.toOver ◁ g).left P = Q
 
-/-- **2.4 (existence), (dim), (universal).** Every abelian variety `A` over a field has a dual: an
-abelian variety `D` of the same dimension with a biadditive universal class on `A × D`. -/
+/-- **2.4 (existence), (pair), (dim), (universal).** Every abelian variety `A` over a field has a
+dual: an abelian variety `D` of the same dimension with a biadditive universal class on `A × D`, the
+biadditivity coming from (pair). -/
 theorem exists_dual (k : Type u) [Field k] (A : AbelianVariety k) :
     ∃ (D : AbelianVariety k) (P : LineBundleClass (A.toOver ⊗ D.toOver).left),
       IsBiadditive P ∧ IsUniversalPairing P ∧ D.dim = A.dim := by
