@@ -24,9 +24,9 @@ id = "OAI26lib"
 authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
 year = 2026
-version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by CompactSupportDuality/Duality.lean; CompactSupportDuality/{Spec, Residue, Scalar, Column, Cotype, Steps, Gen, Law, Transpose, Loom, WildBr}.lean, EtaleCohomology/QC.lean and Assembly/BirchSwinnertonDyer.lean read at the same commit. Same key as the family's other manifests."
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by CompactSupportDuality/Duality.lean; CompactSupportDuality/{Spec, Residue, Scalar, Column, Cotype, Steps, Gen, Law, Transpose, Loom, WildBr}.lean, EtaleCohomology/QC.lean, StatementComparison/EtalePullback.lean and Assembly/BirchSwinnertonDyer.lean read at the same commit. Same key as the family's other manifests."
 locator_scheme = "section"
-locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: CompactSupportDuality/Duality.lean lines 106-153 (the instance); CompactSupportDuality/{Gen, Law, LawEt, PocketLaw, Scalar, Residue, Column, High, WildBr, Trace, Steps, Transpose, Shift, Whistle, Grid, Weave, Loom, Grids, Cotype, Wild, Watch, Lock, Spec}.lean; EtaleCohomology/QC.lean lines 15-17; Assembly/BirchSwinnertonDyer.lean lines 267-270 and 295-311 (closed terms)"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: CompactSupportDuality/Duality.lean (watch_both, test_char, duality and the instance theory); CompactSupportDuality/{Gen, Law, LawEt, PocketLaw, Scalar, Residue, Column, High, WildBr, Trace, Steps, Transpose, Shift, Whistle, Grid, Weave, Loom, Grids, Cotype, Wild, Watch, Lock, Spec}.lean; EtaleCohomology/QC.lean (the class QCEt); StatementComparison/EtalePullback.lean (isoH, isoH_map, isoH_pull, isoH_conn); Assembly/BirchSwinnertonDyer.lean (the closed terms QCEt.functionBSD and Flat.Theory.functionBSD)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Duality.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Duality.lean"
 fetched_at = "2026-12-25T19:54:57Z"
@@ -34,7 +34,7 @@ sha256 = "6d77d59de223dfaa74c78ab6430b5c22d6478f988e8a7b10bfc4d31d7a3bb683"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
-cited_for = ["0.11", "1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "3.7", "3.8", "3.9", "3.12"]
+cited_for = ["Conventions", "0.11", "1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "3.7", "3.8", "3.9"]
 
 [[source]]
 id = "tate1968"
@@ -45,7 +45,7 @@ venue = "Annales scientifiques de l'École normale supérieure 1"
 doi = "10.24033/asens.1162"
 version_note = "printed page numbers of the journal, read from the running heads; same key as JacobianChallenge's manifest"
 locator_scheme = "section"
-locator = "§3, Theorems 2 and 3 with the Corollary (p. 155) and the proof of Theorem 3 (pp. 156-157); §4, Theorem 5 (p. 158) and its Corollary (p. 159)"
+locator = "Section 3, Theorem 2 (p. 155), Theorem 3 and its Corollary (p. 155); Section 4, Theorem 5 (p. 158) and its Corollary (p. 159)"
 url = "https://doi.org/10.24033/asens.1162"
 fetched_from = "https://www.numdam.org/item/10.24033/asens.1162.pdf"
 fetched_at = "2026-12-25T19:56:21Z"
@@ -53,13 +53,13 @@ sha256 = "f2cc15171e5d44d9b2cb358dc3088c53467bffe399ab887ac7feb187774b4fc4"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
-cited_for = ["Exact supplier contracts: the section planned for SchemeAndStackFoundations"]
+cited_for = ["0.13", "Exact supplier contracts: SchemeAndStackFoundations §3.9", "the supplier addition SchemeAndStackFoundations §3.9"]
 
 [[source]]
 id = "Suz20"
 authors = "Takashi Suzuki"
 title = "Duality for cohomology of curves with coefficients in abelian varieties"
-year = 2018
+year = 2020
 venue = "Nagoya Math. J. 240 (2020) 42-149"
 doi = "10.1017/nmj.2018.46"
 arxiv = "1803.09291v4"
