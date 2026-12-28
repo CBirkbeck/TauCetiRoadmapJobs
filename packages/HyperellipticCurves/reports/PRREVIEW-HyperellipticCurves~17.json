@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperellipticCurves~17",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "HyperellipticCurves",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since ff00df2: the folder is unchanged; this round read the pull request's title and description against this head (no sentence names this roadmap; its one changed clause of 3.4 falls under the sentences on citations; the counts of 91 READMEs and 15 Suggested.lean files hold at this head). Checked the clause of 3.4 against EllipticCurves §4.5b.2 at this head, computed the scalar-triple and class-group identities of 3.4 and the patching instance, ran the dependency check (0 problems), the section check (0 findings) and the elaboration (16 sorry warnings only); the worker's automatic checks all passed. Seeded sample not in changed text; fingerprint kinds not checked (no report).",
+  "text": "9d8b97b7b5f36468",
+  "supplier_gaps": "add"
+ }
+}
