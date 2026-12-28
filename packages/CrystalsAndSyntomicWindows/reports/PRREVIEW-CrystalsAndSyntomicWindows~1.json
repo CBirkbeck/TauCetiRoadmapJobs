@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindows~1",
+  "head": "fb184d9ac95872474aa3ed7171236d2196c4c46b",
+  "pr": 9840,
+  "folder": "CrystalsAndSyntomicWindows",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 1.5, 1.6, 2.3, 3.4, 3.7 checked against 11 OAI26lib files at commit 25d68c0, MilneADT III Thm 5.1 (p. 267), Asok09 Prop 4.3/Rem 4.4 and OAI26TCD contacts (one page off, C04); Jou73 uncertified. Adversarial table with 25 rows of computed values. Dependency check rerun: 0 problems; section check rerun: 0 findings; all automatic checks passed at this head. Suggested.lean elaborates with sorry as the only warning; one-tactic probe fails; no padding. 33 library declarations elaborated, 12 read in source. Supplier addition SchemeAndStackFoundations 4.27 reviewed. R01 (P2): the SchemeAndStackFoundations Layer 3 tangent-module section cited by 2.3(g) and the supplier contracts is removed at the head of pull request 9810 (f3fbafb); replacements FunctorOfPoints 5.1 and JetSchemesAndArcSpaces 5.2 on main. AbelianDualityAndLiftingPartII read in its accepted board design (not a pull request yet). Scope flagged for 3.7 only (no refereed source found; 3.4 and 1.5 under decision 1). Filed text: 4 sections compared, no departures.",
+  "text": "93083657e4ae89fe",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C05: the overlap report confirms that the SchemeAndStackFoundations revision and this pull request each add a §4.27 at the end of that roadmap's Layer 4.",
+    "where": "SchemeAndStackFoundations Layer 4, numbered by whichever §4.27 addition merges second",
+    "raised": "PRREVIEW-CrystalsAndSyntomicWindows~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N01: the addition §4.27 needs §§0.1, 0.2, 2.3 and 2.6, and the Layer 4 Dependencies paragraph of SchemeAndStackFoundations should say so in a sentence.",
+    "where": "SchemeAndStackFoundations README, its Layer 4 Dependencies and downstream consumers",
+    "raised": "PRREVIEW-CrystalsAndSyntomicWindows~1"
+   }
+  ]
+ }
+}
