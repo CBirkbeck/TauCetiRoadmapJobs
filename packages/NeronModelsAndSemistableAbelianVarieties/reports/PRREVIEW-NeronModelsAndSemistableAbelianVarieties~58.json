@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~58",
+  "head": "ccd0601c6f7bc50ed2a72ad4245c50004ad9fe33",
+  "pr": 9869,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 59 changed lines since 01b6db9. Checked the added §6.16 (statement (a)-(d), route, three Checks computed) and its 3 Milne ADT locators against the author's text, plus 5 locators of 6.4b (the one seeded-sample target the new section relies on; the rest of the sample lies in untouched, unaffected text and was not re-verified). Resolved its 6 supplier citations: 4 on main state what is used; 2 (the Layer 6 localization description and the SchemeAndStackFoundations Layer 2 henselian comparison) exist only at #8864's head, which also takes id 6.16 (R01, C01). Duplication searched across main, all open heads and the pinned libraries: none. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only.",
+  "text": "c6d2ce2fc17ad23f",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§6.16 derives (a) and (b) from two sections that are on neither main nor this head, and cites them only by description, as whole layers",
+    "where": "rebase onto DivisorClassesOnSurfacesOverFiniteFieldsPartIII's pull request; this unit becomes §6.17, citing §6.16",
+    "raised": "PRREVIEW-NeronModelsAndSemistableAbelianVarieties~58"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: this pull request and #8864 both add a §6.16 at the end of Layer 6, the next free id on main, so neither id is wrong at this head.",
+    "where": "renumbering by whichever §6.16 adder to this roadmap merges second",
+    "raised": "PRREVIEW-NeronModelsAndSemistableAbelianVarieties~58"
+   }
+  ]
+ }
+}
