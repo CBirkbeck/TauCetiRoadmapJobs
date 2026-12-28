@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by CrystallineCohomology/Theory.lean; the other 34 files of the locator were read at the same commit. Same key as the family's other manifests."
-cited_for = ["1.1", "2.2", "2.3", "3.4"]
+cited_for = ["1.1", "1.5", "2.2", "2.3", "3.4", "3.6"]
 
 [[source]]
 id = "OAI26TCD"
@@ -45,7 +45,7 @@ venue = "Algebra Number Theory 8 (2014) 2201-2262"
 doi = "10.2140/ant.2014.8.2201"
 arxiv = "1006.2720v4"
 locator_scheme = "section"
-locator = "§2A (arXiv v4: §2.1), frames, F-windows and normal representations; Lemma 2.3 (V♯ = (1 ⊕ θ)(Ψ♯)⁻¹)"
+locator = "Section 2.1 of arXiv v4 (Section 2A of the published version): frames, windows, normal decompositions and representations Ψ, base change along frame homomorphisms; Lemma 2.3 (the operator V♯ with V♯(F₁(x)) = 1 ⊗ x)"
 url = "https://arxiv.org/abs/1006.2720v4"
 fetched_from = "https://arxiv.org/pdf/1006.2720v4"
 fetched_at = "2026-12-25T18:47:05Z"
@@ -54,4 +54,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Read as arXiv v4 (15 Jan 2015). Its subsections are numbered 2.1, 2.2 where the published version (Algebra Number Theory 8 (2014)) has 2A, 2B; lemma numbers agree (Lemma 2.3). Cited by section and lemma only; the key Lau14 is the one FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII uses."
-cited_for = ["3.4"]
+cited_for = ["3.4", "3.7"]

@@ -1,0 +1,999 @@
+{
+ "roadmap": "CrystalsAndSyntomicWindowsPartIV",
+ "title": "Crystals and syntomic windows, part IV: the crystal of a universal vector extension",
+ "parent": "CrystalsAndSyntomicWindows",
+ "summary": "Fourth of seven parts serving, through CrystalsAndSyntomicWindowsPartV–VII and the planned FunctionFieldLeadingTermsPartIII and PartIV, the Birch–Swinnerton-Dyer statement over global function fields of DivisorClassesOnSurfacesOverFiniteFields. Builds bases, arrows, shells, responses and initial shells over weakly complete test rings with the group Q (1.1) and their uniqueness at test rings (1.5); the initial shell of a lifting (2.2) and, through retracts, of a model given weak universality (2.3); and on an initial shell the comparison matrices, Frobenius and Verschiebung matrices with VΦ = ΦV = p, the connection ∇ = δ + G, the display matrix P with ΦP = D, V = PE and its display over the p-frame of a Frobenius lift, the map d, packages with their laws and three-term complex, and the class of crystal theories with its construction (3.4), plus transport between initial shells (3.6) and functoriality of the display (3.7). Plan ids 1.1a, 2.2d, 3.4g, … are the README clauses 1.1(a), 2.2(d), 3.4(g), …; 3.4(g), (h) are the headline.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Shells and initial shells over weakly complete test rings",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "Crystal.Base",
+     "statement": "A base at a natural number p: rings R, K; a surjection π : R → K through which every ring map from R to a ring with p = 0 factors (equivalently ker π ⊆ pR); a commutative group A over Spec K with a universal vector extension U = (E, q, i) of rank n and coordinates; s_j : K → S with j∘s = s_j∘π; Idx = {1..n} ⊔ {1..n}, M(T) = T^Idx; τ(v) ∈ E(c∘s_id) the first-order point with coordinates v, τ(0, w) = i(εw).",
+     "hypotheses": [
+      "p a natural number"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Arrow.lean (Base, Base.down, Base.factors, Base.uniq); Shell.lean (Base.Idx, Base.M); LinearBasics.lean (Base.thick); definition"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(c)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)"
+     ],
+     "api": [
+      {
+       "name": "s_j",
+       "role": "factorisation",
+       "statement": "For s : R → T and j : T → S with p = 0 in S there is exactly one s_j : K → S with j∘s = s_j∘π."
+      }
+     ],
+     "tests": [
+      {
+       "name": "base_kernel",
+       "kind": "characterisation",
+       "statement": "The factorisation clause is ker π ⊆ pR: ℤ → ℤ/p² qualifies, ℤ[x] → ℤ (x ↦ 0) does not, since ℤ[x] → 𝔽_p[x] kills p but not x."
+      },
+      {
+       "name": "base_rank_zero",
+       "kind": "degenerate",
+       "statement": "For n = 0, A = E = Spec K, every E(s) is 0 and M(T) = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "definition",
+     "name": "Crystal.Arrow",
+     "statement": "An arrow f : (X, s) → (Y, t) assigns to every j : T → S with p = 0 in S a homomorphism of fibres f_j : (A_X, s_j) → (A_Y, t_j), natural in S. Arrows have identities, composites, sums and base changes φ^*f; composition is associative, unital and commutes with base change. For a reduction ρ : T → S, f ↦ f_ρ is a bijection onto homomorphisms of fibres (A_X, s_ρ) → (A_Y, t_ρ), with inverse g ↦ [g] respecting identities, composites and sums. f[ε] = c^*f has e₀^*(f[ε]) = f and m_a^*(f[ε]) = f[ε].",
+     "hypotheses": [
+      "p a natural number",
+      "X, Y bases",
+      "s : R_X → T, t : R_Y → T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Arrow.lean (Arrow, ext_red, lift, eval_lift, bc, comp, comp_assoc, id, lift_id, lift_comp, lift_add); ArrowJet.lean (thick, red_thick, scale_thick, map_thick); bijection T1"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(c)"
+     ],
+     "api": [
+      {
+       "name": "Arrow.lift",
+       "role": "bijection at a reduction",
+       "statement": "For a reduction ρ, g ↦ [g] is inverse to f ↦ f_ρ and respects identities, composites and sums."
+      }
+     ],
+     "tests": [
+      {
+       "name": "arrow_char_p",
+       "kind": "degenerate",
+       "statement": "If p = 0 in T, id_T is a reduction and arrows (X, s) → (Y, t) are the homomorphisms of fibres (A_X, s_id) → (A_Y, t_id)."
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "definition",
+     "name": "Crystal.Shell",
+     "statement": "A shell H on a base X: groups H(s) for every ring T and s : R → T; for test rings additive H(φ), vec : M(T) → H(s), jet : M(T) → H(c∘s); for p = 0 in T an additive sp : E(s_id) → H(s); axioms (S1)–(S13) on test rings: functoriality, naturality of vec, injectivity of vec, for a reduction ρ, H(ρ) onto and every element of its kernel of the form vec(v), naturality of sp, sp(i(w)) = vec(0, w), sp(x) = vec(v) ⇒ q(x) = 0, naturality of jet, H(e₀)(jet v) = 0, H(m_a)(jet v) = jet(av), jet(pv) = vec(ε·pv), and jet(v) = sp(τ(v)) when p = 0.",
+     "hypotheses": [
+      "p a natural number",
+      "X a base"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Shell.lean (Shell); definition"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "roadmap:CrystalsAndSyntomicWindows §1.2(a)",
+      "mathlib:DualNumber"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_shell",
+       "kind": "degenerate",
+       "statement": "For n = 0 the zero shell is a shell."
+      },
+      {
+       "name": "vectors_alone",
+       "kind": "non-example",
+       "statement": "H(s) = M(T) with vec = id is no shell once A has a nonzero point over some s_id with p = 0 in T: (S8) would force q(x) = 0 on E(s_id) while q is onto."
+      },
+      {
+       "name": "kernel_inclusion",
+       "kind": "non-example",
+       "statement": "(S5) is an inclusion: for p = 0 in a nonzero T, n ≥ 1 and ρ = id_T, ker H(ρ) = 0 by (S1) while vec(M(T)) ≅ T^(2n) ≠ 0; with (S2) and (S3) the kernel of H(ρ) is exactly vec(p·M(T))."
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "Crystal.Shell.sp_inj",
+     "statement": "For a shell and test rings: (i) for p = 0, sp(x) = vec(v) iff x = i(w), v = (0, w), and sp is injective; (ii) for a reduction ρ, H(ρ)(x) = vec(w) gives x = vec(v) with ρ∘v = w; (iii) jet(v) = vec(εw) gives v = w, jet injective; (iv) an element of H(c∘s) killed by H(e₀) and H(ρ[ε]) is vec(ε·pv); (v) an x ∈ H(c∘s) with H(e₀)x = 0 and H(ρ[ε])x = sp(y) is jet(v).",
+     "hypotheses": [
+      "H a shell",
+      "T a test ring",
+      "ρ a reduction where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Shell.lean (sp_vec, sp_inj, red_vec, jet_recog, jet_inj, ker_vec_p, ker_ep_p, exists_jet); LinearBasics.lean; T1"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1e",
+     "kind": "definition",
+     "name": "Crystal.Initial",
+     "statement": "A response of H′ to an arrow f: additive val_j and S-linear lin_j for every test ring S and j : T → S, with (R1) naturality, (R2) val(vec v) = vec(lin v), (R3) val(sp x) = sp(f̃_j x) for p = 0, (R4) val(jet v) = jet(lin v). An initial shell has a response to every arrow into every shell on every base over every test ring, any two equal. For initial shells, f_* = val_id and L(f) = matrix of lin_id satisfy f_*(vec v) = vec(L(f)v), f_*(sp x) = sp(f̃ x), f[ε]_*(jet v) = jet(L(f)v), naturality φ(L(f)) = L(φ^*f), id_* = id, L(id) = 1, additivity, (g∘f)_* = g_*∘f_*, L(g∘f) = L(g)L(f); and modulo p, j(L(f)) is the tangent matrix of f̃_j, with first block Tan f_j and (0, w) ↦ (0, L_(f_j) w).",
+     "hypotheses": [
+      "p a natural number",
+      "H, H′ shells on bases X, Y"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Response.lean (Response, ext, id, comp, add, bc, Initial, send, lin, send_id, send_comp, send_add, lin_id, lin_comp, lin_add, send_vec, send_sp, send_bc, map_send, map_lin, send_jet); Tangent.lean (tanAction, tanAction_coord, Initial.lin_special, Initial.lin_mod); definitions and T1"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.1c",
+      "target:1.1d",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(e)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)"
+     ],
+     "api": [
+      {
+       "name": "Initial.send",
+       "role": "action",
+       "statement": "f_* : H(s) → H′(t), additive, natural and functorial."
+      },
+      {
+       "name": "Initial.lin",
+       "role": "matrix",
+       "statement": "L(f) ∈ M_(Idx_Y × Idx_X)(T) with f_*(vec v) = vec(L(f)v), L(g∘f) = L(g)L(f), L(id) = 1, φ(L(f)) = L(φ^*f)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_initial",
+       "kind": "degenerate",
+       "statement": "For n = 0 the zero shell is initial."
+      },
+      {
+       "name": "L_shape_mod_p",
+       "kind": "characterisation",
+       "statement": "Modulo p, L(f) is [[Tan f_j, 0], [∗, L_(f_j)]] in (Lie, vector) blocks; a nonzero (Lie, vector) block would send i(εw) to a point with nonzero image in A."
+      },
+      {
+       "name": "L_p_id",
+       "kind": "computation",
+       "statement": "L(p·id) = p·1, whose first block p·Tan(id) vanishes modulo p."
+      }
+     ]
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "Crystal.lift_matrix_factorization",
+     "statement": "Let T be a ring and ρ : T → S a surjection whose kernel lies in the Jacobson radical of T (in particular T weakly complete and ρ a reduction). (i) A square matrix A over T with ρ(A) = 1 is invertible. (ii) If e ∈ M_𝒥(T) is idempotent and a ∈ M_(𝒥×ℐ)(S), b ∈ M_(ℐ×𝒥)(S) satisfy ba = 1, ab = ρ(e) (ℐ, 𝒥 finite), there are lifts i₀, j₀ with j₀i₀ = 1 and i₀j₀ = e.",
+     "hypotheses": [
+      "T commutative",
+      "ρ onto with kernel in the Jacobson radical",
+      "ℐ, 𝒥 finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/MatrixLift.lean (Reduction.matrix_surj, matrix_unit, lift_matrix_factorization); T1, stated as filed at the general level"
+     },
+     "prerequisites": [
+      "mathlib:RingHom.map_det",
+      "mathlib:Ring.mem_jacobson_iff",
+      "mathlib:Matrix.isUnit_iff_isUnit_det",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "jacobson_needed",
+       "kind": "non-example",
+       "statement": "ρ : ℤ → 𝔽_p and the 1 × 1 matrix 1 + p: ρ(1 + p) = 1 but 1 + p is not a unit of ℤ; over ℤ_p it is."
+      },
+      {
+       "name": "naive_lift",
+       "kind": "computation",
+       "statement": "With e = [[1, 0], [c, 0]] over ℤ_p, a = (1, c̄)ᵀ, b = (1, 0): naive a₀ = (1, c + p)ᵀ gives a₀b₀ ≠ e, while i₀ = e·a₀ = (1, c)ᵀ, j₀ = (1, 0) give i₀j₀ = e, j₀i₀ = 1."
+      }
+     ]
+    },
+    {
+     "id": "1.1g",
+     "kind": "construction",
+     "name": "Crystal.Initial.Q",
+     "statement": "For an initial shell H and a test ring T, Q(s) ⊆ H(s) is the subgroup of x with H(j)(x) ∈ sp(E(s_j)) for every j : T → S with p = 0 in S (Q(s) = H(s) for other T); red_j with sp(red_j x) = H(j)x and pt_j = q∘red_j; ins(v) = vec(Dv) with red_j(ins v) = i(j∘v₂); ins injective when p is regular; for a reduction ρ, red_ρ and pt_ρ are onto and M(T) → Q(s) → A(s_ρ) is exact, so 0 → M(T) → Q(s) → A(s_ρ) → 0 is exact for a good test ring; H(φ), f_* preserve Q compatibly with red; an element of Q(c∘s) killed by H(e₀) is jet(v), with red_(j[ε])(jet v) = τ(j∘v).",
+     "hypotheses": [
+      "H initial on X",
+      "T a test ring",
+      "ρ a reduction where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Q.lean (vmap_D, red_D, exists_D, Q, reduce, reduce_surj, ins, ins_inj, reduce_ins, point, point_surj, exact, mapQ, mapQ_ins, reduce_mapQ, sendQ, reduce_sendQ, exists_jet_q, reduce_jet); T1"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.1e",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(l)"
+     ],
+     "api": [
+      {
+       "name": "Initial.ins",
+       "role": "vectors into Q",
+       "statement": "ins(v) = vec(Dv), injective when p is regular, red_j(ins v) = i(j∘v₂)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "Q_char_p",
+       "kind": "degenerate",
+       "statement": "For p = 0 in T, Q(s) = sp(E(s_id)) ≅ E(s_id) and ins(1, 0) = vec(p, 0) = 0, so injectivity needs p regular."
+      },
+      {
+       "name": "D_not_E",
+       "kind": "non-example",
+       "statement": "{v : vec(v) ∈ Q(s)} = D·M(T) = {v : v₁ ∈ pT}; with the matrix E in place of D, vec(1, 0) would not lie in Q(s)."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "Crystal.Initial.uniqueness",
+     "statement": "For initial shells H, H′ on one base X, the maps u_s = (1_s)_* : H(s) → H′(s) of the responses to the identity arrows are additive bijections, natural, carrying sp to sp, vec(v) to vec′(U_s v) and jet(v) to jet′(U_s v), and Q(s) onto Q′(s) with red′∘u = red; U_s = L(1_s) is invertible, φ(U_s) = U_(φ∘s), j(U_s) = 1 whenever p = 0 in the target; u is the unique such family, and f_*′∘u_s = ū_t∘f_*, L′(f)U_s = Ū_t L(f) for arrows f.",
+     "hypotheses": [
+      "H, H′ initial shells on one base",
+      "T a test ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "route written here from the uniqueness clause of Initial (CrystallineCohomology/Response.lean: Initial, send_id, send_comp; Summand.lean: Initial.unique_val)"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.1g"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rescaled_shell",
+       "kind": "computation",
+       "statement": "For N₀ over R, the shell with vec′ = vec∘s(1 + pN₀), jet′ = jet∘s(1 + pN₀), sp′ = sp is initial, with u_s = id and U_s = s(1 + pN₀)⁻¹ ≠ 1 once p·s(N₀) ≠ 0."
+      },
+      {
+       "name": "same_shell",
+       "kind": "degenerate",
+       "statement": "For H′ = H, u = id and U = 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Initial shells of liftings, retracts and models",
+   "targets": [
+    {
+     "id": "2.2a",
+     "kind": "definition",
+     "name": "Crystal.Lifting",
+     "statement": "A lifting: for a prime p, a ring R, a commutative group A over Spec R, a universal vector extension U = (E, q, i) of rank n with coordinates, universal at every s : R → T into a test ring for the class of test rings; its base X_Λ has K = R, π = id.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/LiftQuot.lean (Lifting, base); definition"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(c)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(d)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2b",
+     "kind": "construction",
+     "name": "Crystal.Lifting.shell",
+     "statement": "H_Λ(s) = (E(s) × M(T))/Rel(s), Rel(s) the pairs (i(u) + x, −((0, u) + v)) with x trivial modulo p and v a weak logarithm of x; κ and vec from the factors, sp = κ, jet(v) = κ(τ(v)). H_Λ is a shell on X_Λ.",
+     "hypotheses": [
+      "p prime",
+      "Λ a lifting"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/LiftQuot.lean (M, Log, exists_log, neg_log, relations, Group, pair, fromE, vec, decomp, vec_inj); LiftShell.lean (map, red_surj, red_ker, sp, shell); T2"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "target:1.1c",
+      "roadmap:CrystalsAndSyntomicWindows §1.2(i)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.2(b)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.2(c)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(a)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(d)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(f)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(g)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "char_p_pushout",
+       "kind": "degenerate",
+       "statement": "For p = 0 in T, Rel(s) = {(i(u), −(0, u))} and H_Λ(s) is the pushout of E(s) ← Tⁿ → M(T)."
+      },
+      {
+       "name": "kappa_kernel",
+       "kind": "computation",
+       "statement": "For p regular, a point trivial modulo p killed by p has weak logarithm 0, so κ sends it to 0: κ need not be injective."
+      },
+      {
+       "name": "rank_zero",
+       "kind": "degenerate",
+       "statement": "n = 0 gives H_Λ = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.2c",
+     "kind": "construction",
+     "name": "Crystal.Lifting.problem",
+     "statement": "For an arrow f : (X_Λ, s) → (Y, t) into a shell H′ over a test ring, the pairs (a, y) with y lying over a form a subgroup Γ of A(s) × H′(t) projecting onto A(s) with fibre vec(M_Y(T)) over 0; with the same data at every (D, j) this is a problem of the universal lifting theorem, with exactly one solution F_f, linear on vector points.",
+     "hypotheses": [
+      "p prime",
+      "Λ a lifting",
+      "H′ a shell on Y",
+      "T a test ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/LiftProblem.lean (special, Ok, ok_sub, ok_dom, ok_ker, problem); T2"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "target:1.1d",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(d)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2d",
+     "kind": "theorem",
+     "name": "Crystal.Lifting.initial",
+     "statement": "H_Λ with the responses val(κ(y) + vec(m)) = F(y) + vec(λ_f(m)), lin = λ_f, is an initial shell on X_Λ; route in five steps (modulo p, linearity on first-order points, the discrepancy, constancy along derivations, vanishing through an arc and interpolation).",
+     "hypotheses": [
+      "p prime",
+      "Λ a lifting"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/LiftSolution.lean (Sol, solE, solE_unique, specialSol, solE_faint, unique_response); LiftLinear.lean (exists_lin, lin, solE_jet, solE_i_lin); LiftArc.lean (Discrepancy, constant, vanishes, solE_log); LiftInitial.lean (response, initial); T2"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "target:2.2c",
+      "target:1.1e",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.2(f)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(c)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(d)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(e)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(f)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rank_zero_initial",
+       "kind": "degenerate",
+       "statement": "n = 0: H_Λ = 0, initial."
+      },
+      {
+       "name": "step2_vectors",
+       "kind": "compatibility",
+       "statement": "λ_f(0, w) = Lw, from F(i(w)) = vec(λ_f(0, w)) and F(i(v)) = vec(Lv)."
+      }
+     ]
+    },
+    {
+     "id": "2.3a",
+     "kind": "theorem",
+     "name": "Crystal.Summand.matrices",
+     "statement": "For bases X, Y, an initial shell on Y, R_X a test ring, γ : R_Y → R_X and arrows ι : (X, id) → (Y, γ), r : (Y, γ) → (X, id) with r∘ι = id: e = L(ι∘r) is idempotent and there are I, J with JI = 1, IJ = e whose reductions modulo every j with p = 0 are the tangent matrices of ι̃_j, r̃_j.",
+     "hypotheses": [
+      "p a natural number",
+      "R_X a test ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Summand.lean (Summand, Fits, Initial.unique_val, Matrices, ir_ir, exists_matrices, matrices); T1"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.1f",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(a)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(e)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_retract",
+       "kind": "degenerate",
+       "statement": "X = Y, γ = id, ι = r = id: e = 1, I = J = 1."
+      },
+      {
+       "name": "trace",
+       "kind": "computation",
+       "statement": "tr(e) = tr(JI) = 2n_X in R_X."
+      }
+     ]
+    },
+    {
+     "id": "2.3b",
+     "kind": "theorem",
+     "name": "Crystal.Summand.initial",
+     "statement": "With pr_s = (s^*(ι∘r))_* (an idempotent of H(s∘γ)), H_X(s) = {x : pr_s x = x}, vec_X(v) = vec(s(I)v), sp_X(x) = sp(ι̃x), jet_X(v) = jet(s(I)v), H_X is a shell on X and, with the restricted responses to f∘s^*r and lin times s(I), an initial shell.",
+     "hypotheses": [
+      "retract data as in 2.3(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Summand.lean (proj, proj_proj, mI, mR); SummandPoints.lean (fixed, Group, inc, ret, vec, jet, sp); SummandShell.lean (shell); SummandInitial.lean (respI, respR, answer, unique, initial); T2"
+     },
+     "prerequisites": [
+      "target:2.3a",
+      "target:1.1c",
+      "target:1.1e",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(e)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_retract_shell",
+       "kind": "degenerate",
+       "statement": "For ι = r = id and I = J = 1, pr_s = id and H_X = H."
+      }
+     ]
+    },
+    {
+     "id": "2.3c",
+     "kind": "theorem",
+     "name": "Crystal.Model.initial",
+     "statement": "Given the class of weak universality, the base X_m = (R, k, π, A, U) of every model m (p prime; R weakly complete, dagger-finite, p regular; π a reduction onto a principal ideal domain k; A with UVE U; B over R with UVE U_B; j, r with r∘j = id) has an initial shell H_m, the retract by ([j], [r]) of the initial shell of the lifting (R, B, U_B).",
+     "hypotheses": [
+      "the class of weak universality",
+      "m a model"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Model.lean (Model); ModelInitial.lean (base, lifting, summand, initial); WeakCompletion/WeakUniversality.lean (WeakUniversality); T1 from 2.3(b) and 2.2(d) given the class"
+     },
+     "prerequisites": [
+      "target:2.2d",
+      "target:2.3b",
+      "target:1.1b",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §3.3(c)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5(e)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_model",
+       "kind": "degenerate",
+       "statement": "A = Spec k, B = Spec R, j = r = id: H_m = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The crystal of an initial shell and the class of crystal theories",
+   "targets": [
+    {
+     "id": "3.4a",
+     "kind": "construction",
+     "name": "Crystal.Initial.cmp",
+     "statement": "For initial shells H, H′ on X, Y, a test ring T, a reduction ρ and a homomorphism of fibres g : (A_X, s_ρ) → (A_Y, t_ρ): C(g) = L([g]); C is additive, C(id) = 1, C(g′∘g) = C(g′)C(g), and ρ(C(g)) is the tangent matrix of g̃.",
+     "hypotheses": [
+      "p a natural number",
+      "T a test ring",
+      "ρ a reduction"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/FAction.lean (ws, cmp, cmp_eq, cmp_id, cmp_comp, cmp_mod, cmp_red, send_nat); T1"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.1e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "C_p",
+       "kind": "computation",
+       "statement": "C(p·id) = p·1 and ρ(p·1) = 0."
+      },
+      {
+       "name": "C_inverse",
+       "kind": "compatibility",
+       "statement": "For an isomorphism g, C(g⁻¹)C(g) = 1."
+      }
+     ]
+    },
+    {
+     "id": "3.4b",
+     "kind": "theorem",
+     "name": "Crystal.Initial.Vφ",
+     "statement": "For a prime p, an initial shell, a test ring T with Frobenius lift σ: Φ = L(Fr_s), V = L(Ver_s) satisfy VΦ = ΦV = p (and the same for the actions on H); Φ is natural; modulo p the first block of Φv vanishes, the first block of ρ(V)w is Tan(V)w₁, and ρ∘v = (0, w) implies ρ∘(Vv) = 0; C(V) = V; Φ is injective when p is regular.",
+     "hypotheses": [
+      "p prime",
+      "T a test ring",
+      "σ a Frobenius lift"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/FAction.lean (fr, versch, send_vf, send_fv, φ, V, Vφ, φV, map_φ, φ_fst_zero, cmp_versch, V_fst, V_right_zero, φ_inj); T1"
+     },
+     "prerequisites": [
+      "target:3.4a",
+      "target:1.1e",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(l)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(i)",
+      "tauceti:TauCeti.DeltaRing.IsFrobeniusLift"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "blocks_mod_p",
+       "kind": "compatibility",
+       "statement": "Modulo p, Φ ≡ [[0, 0], [∗, M]] and V ≡ [[Tan V, 0], [∗, 0]], so VΦ and ΦV vanish modulo p."
+      },
+      {
+       "name": "trivial_lift",
+       "kind": "degenerate",
+       "statement": "ℤ_p with σ = id: σ∘s = s and Fr_s, Ver_s are endo-arrows composing to p."
+      }
+     ]
+    },
+    {
+     "id": "3.4c",
+     "kind": "theorem",
+     "name": "Crystal.Initial.theta",
+     "statement": "For a good test ring T, s and a derivation δ: there is exactly one additive θ : H(s) → M(T) with diff_(pδ)(x) = jet(p·θ(x)); θ′(f_* x) = L(f)θ(x); θ′(H(φ)x) = a₀·(φ∘θ(x)) when δ′(φa) = a₀φ(δa); ∇(v) = θ(vec v) = δ∘v + Gv with G natural; diff_δ(q) = jet(θ(q)) on Q(s) when 1 + εδ is near c on s; modulo p, ρ∘θ depends on red_ρ q and equals the coordinates of the logarithmic derivative of red_ρ(q) along a compatible δ′ fixing s_ρ.",
+     "hypotheses": [
+      "p a natural number",
+      "T a good test ring",
+      "δ a derivation"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Theta.lean (Near, diff, diff_p_isJet, scale_diff_p, theta, theta_send, theta_q, theta_map, nabla, G, nabla_G, G_map, theta_dlog, fst_theta_dlog); T2"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.1e",
+      "target:1.1g",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.1(c)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.1(d)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.1(e)",
+      "mathlib:Derivation"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "p_delta_near",
+       "kind": "computation",
+       "statement": "j(a + pδ(a)ε) = j(a) when p = 0 in the target, so pδ always qualifies; δ need not, when δ(s(a)) ∉ pT."
+      },
+      {
+       "name": "G_on_basis",
+       "kind": "computation",
+       "statement": "∇(pv) = p∇(v) as δ(p) = 0, and ∇(e_i) = Ge_i."
+      }
+     ]
+    },
+    {
+     "id": "3.4d",
+     "kind": "theorem",
+     "name": "Crystal.Initial.P_unit",
+     "statement": "For a prime p, an initial shell, a good test ring T with Frobenius lift σ: exactly one P with ΦP = D, P invertible, V = PE, P natural; ρ(V)w = ρ(P)(w₁, 0) and the first block of ρ(P)(x̄, 0) is Tan(V)x̄; d = P·n : Q(s) → M(T) with vec(Φ d q) = Fr_*(q) − H(σ)(q), d(ins v) = Dv − P(σ∘v), d natural, x₂ = −pc(red q) when ρ∘d(q) = ρ(P)x, ∇(dq) = θ(q) − V(σ∘θ(q)) and ∇(P(σ∘v)) = V(σ∘∇(Dv)) when δσ = pσδ, ρ∘θ(q) = ρ(P)(ℓ, 0) on points reducing to ṽ(x), and the first-order law for σ₁(ε) = 0. In standard terms (T, pT, σ, pa ↦ σ(a)) is a p-frame, (M(T), D·M(T)) a normal pair, and F(x) = V(σ∘x), F₁(Dx) = P(σ∘x) a display over it with normal representation P and V♯ = Φ.",
+     "hypotheses": [
+      "p prime",
+      "T a good test ring",
+      "σ a Frobenius lift"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Display.lean (D_mem, linP, P, φP, P_unit, V_PE, P_map, V_left, fst_P, theta_vtil, discrep, n, d, d_spec, d_pc, d_ins, d_map, nabla_d, nabla_P, d_p, map_thin, inf_d); T1"
+     },
+     "prerequisites": [
+      "target:3.4b",
+      "target:3.4c",
+      "target:1.1g",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(h)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(i)",
+      "mathlib:Matrix.mulVec_surjective_iff_isUnit",
+      "roadmap:FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.3",
+      "roadmap:FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.6",
+      "roadmap:FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.11",
+      "tauceti:TauCeti.DisplayFrame.ofFrobeniusLift",
+      "tauceti:TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift",
+      "tauceti:TauCeti.NormalPair",
+      "tauceti:Submodule.NormalDecomposition"
+     ],
+     "api": [
+      {
+       "name": "display",
+       "role": "frame form",
+       "statement": "F(Dx) = p·F₁(Dx), F₁(pa·x) = σ(a)F(x), F₁(M₁) generates M; Ψ = P; Φ(F₁(y)) = σ∘y on M₁."
+      }
+     ],
+     "tests": [
+      {
+       "name": "PE_consistency",
+       "kind": "compatibility",
+       "statement": "ΦV = ΦPE = DE = p; P is not Φ⁻¹ for n ≥ 1 and T ≠ 0, Φ being non-invertible."
+      },
+      {
+       "name": "sigma1_exists",
+       "kind": "computation",
+       "statement": "σ₁(a + bε) = σ(a) is a Frobenius lift of T[ε] with σ₁(ε) = 0: σ₁(a + bε) − (a + bε)^p = p(t − a^(p−1)bε) when σ(a) − a^p = pt."
+      },
+      {
+       "name": "normal_decomposition",
+       "kind": "non-example",
+       "statement": "For n = 1, D·M = pT × T, while the swapped blocks give E·M = T × pT."
+      },
+      {
+       "name": "p_equals_2",
+       "kind": "computation",
+       "statement": "At p = 2, F_σ has frame constant exactly 2 (e.g. ℤ_2, σ = id), unlike Zink's frame with constant 2 − [4]."
+      }
+     ]
+    },
+    {
+     "id": "3.4e",
+     "kind": "definition",
+     "name": "Crystal.Package",
+     "statement": "A package of a model: coordinates for U, groups Q(s), ins, Q(φ), red, pt, matrices G, P and maps θ, d with ∇ = δ + G and V = P·E, subject to the local laws (L1)–(L7), the reduction laws (D1)–(D4), the naturality laws, the laws modulo p (M1)–(M3) and the first-order law (N); with the three-term complex M(T) → M(T)² → M(T), x ↦ (Dx − P(σ∘x), ∇(Dx)), (y, z) ↦ ∇(y) − z + PE(σ∘z), into whose middle cohomology A(r) maps through (d, θ).",
+     "hypotheses": [
+      "m a model"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Point.lean (GoodTest, QCData, point, nabla, V, LocalLaw, RedLaw, MapLaw, Law; the complex in the docstring); Package.lean (ModLaw, Package); definitions; the complex T1"
+     },
+     "prerequisites": [
+      "target:2.3c",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(a)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(h)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(i)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.1(e)",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5(e)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "complex_zero",
+       "kind": "computation",
+       "statement": "∇(Dx − P(σ∘x)) − ∇(Dx) + PE(σ∘∇(Dx)) = −∇(P(σ∘x)) + V(σ∘∇(Dx)) = 0 by (L7)."
+      },
+      {
+       "name": "induced_map",
+       "kind": "compatibility",
+       "statement": "Two q with pt(q) = a differ by ins(x), whose image under (d, θ) is the image of x under the first map."
+      },
+      {
+       "name": "rank_zero_package",
+       "kind": "degenerate",
+       "statement": "n = 0: Q(s) = 0 for good T and the complex is 0 → 0 → 0."
+      }
+     ]
+    },
+    {
+     "id": "3.4f",
+     "kind": "construction",
+     "name": "Crystal.package",
+     "statement": "For a model m and an initial shell H on X_m, c_H (coordinates of X_m, Q of 1.1(g), ins, red, G, θ, P, d of 1.1(g), 3.4(c), (d) on good test rings and Frobenius lifts, zero elsewhere) is a package of m.",
+     "hypotheses": [
+      "m a model",
+      "H initial on X_m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/TheoryProof.lean (total, yes, qc, qc_ins, qc_red, qc_G, qc_theta, qc_P, qc_d, qc_V, localLaw, redLaw, mapLaw, modLaw, package); T1 from (c), (d) and 1.1(g)"
+     },
+     "prerequisites": [
+      "target:3.4c",
+      "target:3.4d",
+      "target:3.4e",
+      "target:1.1g"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4g",
+     "kind": "definition",
+     "name": "Crystal.Theory",
+     "statement": "A crystal theory: a family of packages C_m of every model, and for every natural number p, good test ring T and reduction ρ : T → S, a comparison: additive maps c_(x,y) from homomorphisms of fibres (A, r_x) → (A′, r_y) to M_(Idx_m′ × Idx_m)(T) for points x, y of models on ρ, with (C1) c(id) = 1, (C2) multiplicativity, (C3) ρ(c(f)) computes Tan(f̃) in the tangent bases of the packages, (C4) c_(y,x)(V) = P·E for the Verschiebung, p prime, σ∘s_x = s_y and Frob∘r_x = r_y. Data, not a proposition.",
+     "hypotheses": [
+      "models with rings in one universe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Theory.lean (Model.Pt, FamilyData, Comparison, Theory); definition"
+     },
+     "prerequisites": [
+      "target:3.4e",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(e)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "c_invertible",
+       "kind": "compatibility",
+       "statement": "(C1), (C2) make c(f) invertible for an isomorphism f, with inverse c(f⁻¹)."
+      },
+      {
+       "name": "C4_direction",
+       "kind": "characterisation",
+       "statement": "V goes from r_y = Frob∘r_x to r_x, as Ver_s goes from (X, σ∘s) to (X, s); c_(x,y)(V) is not defined."
+      },
+      {
+       "name": "no_model_composite_p",
+       "kind": "degenerate",
+       "statement": "For p not a prime there is no model, and a comparison at p is the empty family."
+      }
+     ]
+    },
+    {
+     "id": "3.4h",
+     "kind": "theorem",
+     "name": "Crystal.Theory.instance",
+     "statement": "Given the class of weak universality there is a crystal theory: C_m = c_(H_m) and c_(x,y)(f) = C(f) for H_m, H_m′ at s_x, s_y and ρ.",
+     "hypotheses": [
+      "the class of weak universality"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/TheoryProof.lean (Model.Pt.I, family, comparison, the instance of Theory); Assembly/BirchSwinnertonDyer.lean (WeakUniversality.functionBSD, Crystal.Theory.functionBSD); T1 given the class"
+     },
+     "prerequisites": [
+      "target:3.4a",
+      "target:3.4b",
+      "target:3.4d",
+      "target:3.4f",
+      "target:3.4g",
+      "target:2.3c",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "C1_construction",
+       "kind": "computation",
+       "statement": "C(id) = L([id]) = L(id) = 1."
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "Crystal.Initial.transport",
+     "statement": "For a prime p, initial shells H, H′ on one base with u_s, U = U_s of 1.5, a good test ring T, a Frobenius lift σ and a derivation δ: θ′∘u = U·θ and G′ = (UG − δ(U))U⁻¹; Φ′ = σ(U)ΦU⁻¹, V′ = UVσ(U)⁻¹; P′ = U·P·W with DW = σ(U)⁻¹D (W = 1 + END for σ(U)⁻¹ = 1 + pN); d′∘u = U·d and u∘ins = ins′∘(D⁻¹UD); C′(g) = Ū_t C(g) U_s⁻¹. So at every test ring the package of a model is determined by its base up to this transport and the bijections u_s; at a ring that is not a test ring Q(s) = H(s) is not constrained by the base.",
+     "hypotheses": [
+      "p prime",
+      "T a good test ring",
+      "σ a Frobenius lift",
+      "δ a derivation"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "route written here; the uniqueness of responses (CrystallineCohomology/Response.lean) applied to the constructions of Theta.lean, FAction.lean and Display.lean"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:3.4c",
+      "target:3.4b",
+      "target:3.4d",
+      "target:3.4a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "transport_consistency",
+       "kind": "compatibility",
+       "statement": "V′Φ′ = p, Φ′P′ = D and P′E = V′ (WE = Eσ(U)⁻¹)."
+      },
+      {
+       "name": "swapped_formula",
+       "kind": "non-example",
+       "statement": "For rank n ≥ 1 and U = (1 + pT)·1 over GW with σ(T) = T^p, Φ″ = UΦσ(U)⁻¹ would give V′Φ″ = p·((1 + pT)/(1 + pT^p))² ≠ p; for n = 0 the empty matrices agree."
+      },
+      {
+       "name": "G_sign",
+       "kind": "non-example",
+       "statement": "For U = u·1, G′ = G − u⁻¹δ(u); the opposite sign leaves 2δ(u)e_i in ∇′(ue_i) − U∇(e_i)."
+      },
+      {
+       "name": "off_test_rings",
+       "kind": "non-example",
+       "statement": "Rank-zero model, H = H_m and H′ the zero shell with ℤ/2 at the rings that are not test rings: at s : R → R[1/p] (1 − p·(1/p) = 0 not a unit) Q(s) = 0 and Q′(s) = ℤ/2, and no u_s is defined; both are 0 at every test ring."
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "Crystal.Initial.cmp_display",
+     "statement": "For a prime p, initial shells H, H′ on X, Y, a good test ring T with Frobenius lift σ and a reduction ρ: for every homomorphism of fibres g, C(g) carries D·M_X into D·M_Y, Φ_Y C = σ(C)Φ_X, C V_X = V_Y σ(C) and C P_X = P_Y σ(D⁻¹CD), so C(g) is a morphism of displays over F_σ and g ↦ C(g) an additive functor; a map φ of good test rings intertwining Frobenius lifts (a strict frame map) carries the display at (s, σ) to that at (φ∘s, σ′) and C(g) to C(g′).",
+     "hypotheses": [
+      "p prime",
+      "T a good test ring",
+      "σ a Frobenius lift",
+      "ρ a reduction"
+     ],
+     "locator": {
+      "source": "Lau14",
+      "where": "Section 2.1 (windows over a frame and the base change along a frame homomorphism; Section 2A of the published version); route written here"
+     },
+     "prerequisites": [
+      "target:3.4a",
+      "target:3.4b",
+      "target:3.4d",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.11",
+      "tauceti:TauCeti.DisplayFrame.Hom.ofFrobeniusLift"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "integrality",
+       "kind": "characterisation",
+       "statement": "For n = 1 and C = [[a, b], [c, d]], D⁻¹CD = [[a, b/p], [pc, d]], integral exactly when p divides b."
+      },
+      {
+       "name": "Phi_morphism",
+       "kind": "computation",
+       "statement": "Φ = C(Fr) carries all of M into D·M, its first block vanishing modulo p."
+      },
+      {
+       "name": "scalars",
+       "kind": "degenerate",
+       "statement": "g = p·id gives C = p·1 and g = id gives C = 1, both morphisms of displays."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1(l)",
+    "§1.2(a)",
+    "§1.2(i)",
+    "§2.3(a)",
+    "§2.3(b)",
+    "§2.3(d)",
+    "§2.3(e)",
+    "§2.3(g)",
+    "§2.3(h)",
+    "§2.3(i)"
+   ],
+   "what": "Frobenius lifts and D, E; dual numbers of test rings; lifting of points; tangent maps; Fr and V on fibres with their naturality; the universal lifting problem; lifts f̃ with L_f; tangent bases and coordinates; pc and ṽ"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "sections": [
+    "§1.1(c)",
+    "§1.1(d)",
+    "§1.1(e)",
+    "§1.2"
+   ],
+   "what": "edge maps, derivations fixing a point, logarithmic derivatives; dual numbers of a reduction"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIII",
+   "sections": [
+    "§1.1",
+    "§2.2(b)",
+    "§2.2(c)",
+    "§2.2(f)",
+    "§3.3(c)",
+    "§4.4(a)",
+    "§4.4(c)",
+    "§4.4(d)",
+    "§4.4(e)",
+    "§4.4(f)",
+    "§4.4(g)"
+   ],
+   "what": "good test rings; weak universality; tiny points and points trivial modulo a; divisibility of the logarithmic derivative; coordinates of a model; the weak logarithm, arcs, arc-liftability and interpolation"
+  },
+  {
+   "roadmap": "AbelianDualityAndLiftingPartII",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(b)",
+    "§1.1(c)",
+    "§1.2(b)",
+    "§1.2(c)",
+    "§3.5(e)"
+   ],
+   "what": "weakly complete, test and dagger-finite rings; reductions; homomorphisms of fibres over two bases; vector extensions, universality and universal vector extensions; models"
+  },
+  {
+   "roadmap": "FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII",
+   "sections": [
+    "§0.3",
+    "§0.6",
+    "§0.11"
+   ],
+   "what": "frames, p-frames and strict maps; normal pairs; the laws of a display (read over the frame of a Frobenius lift)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartV",
+   "what": "3.4(g) (the class, (C1)–(C4)) and the naturality laws of 3.4(e)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "what": "3.4(d) (the p-frame of a Frobenius lift) and 3.4(e) (packages)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVII",
+   "what": "3.4(e) (the package of a model, its tangent basis and the first-order law (N))"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIII",
+   "what": "3.4(g), (h) (the crystal of a model)"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "3.4(g), (h) through the closed crystal theory of the formal library"
+  }
+ ],
+ "gaps": []
+}
