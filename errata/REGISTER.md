@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-16003 mistakes recorded on the board: 8961 misprints, 4221 errors, 2295 gaps, 526 unparsed bullets.
+16004 mistakes recorded on the board: 8962 misprints, 4221 errors, 2295 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15071,6 +15071,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Appendix B, proof of Proposition B.4, printed p. 315: the source says every finite group scheme over a field arises from a p-Lie algebra; it should be every finite commutative group scheme killed by relative Frobenius; affects nothing. Found by CrystalsAndSyntomicWindowsPartII (#48315 at a935059, 2026-12-28, codex gpt-6-astra).
 - **Misprint** at Chapter III, after Lemma 5.8, printed p. 270: the source says item (ii) expresses p-inverse-linearity; it should be item (i); affects nothing. Found by CrystalsAndSyntomicWindowsPartII (#48315 at a935059, 2026-12-28, codex gpt-6-astra).
+- **Misprint** at III, Theorem 9.4 (a), printed page 297: the source says "The the kernels of the pairing"; it should be "The kernels of the pairing"; affects nothing. Found by AbelianDualityOnToriPartII (#48280 at d64559b, 2026-12-28, claude fable).
 - **Misprint** at III, paragraph following Lemma 5.8, printed p. 270: the source says the source attributes Cartier semilinearity to clause (ii); it should be refer to clause (i); affects nothing. Found by CrystalsAndSyntomicWindowsPartII (#48181 at f2fd8a4, 2026-12-28, codex gpt-6-astra).
 - **Error** at III, proof of Theorem 5.6, printed p. 269: the source says connected schemes étale over the smooth perfect-base scheme are integral; it should be use reducedness, which suffices; affects the proof; A connected reducible perfect scheme, with the identity smooth map and identity étale cover, refutes integrality. Found by CrystalsAndSyntomicWindowsPartII (#48181 at f2fd8a4, 2026-12-28, codex gpt-6-astra).
 - **Error** at III, proof of Theorem 5.6, printed p. 269: the source says connected schemes étale over `X` are integral; it should be reduced, which is what the vanishing uses (a perfect base may be reducible and connected); affects the proof. Found by CrystalsAndSyntomicWindowsPartII (#48181 at 77877f6, 2026-12-28, claude fable).
