@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~37",
+  "head": "1a23d363e37a3749f8d4b5522036108a7ea6f26e",
+  "pr": 9793,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 40 changed lines since ce70b86. Checked the new route of 1.5 by hand: the Donkin induction through Ext2, the radical-square-zero quiver counterexample (Ext1 all zero, Ext2(L1,L1) one-dimensional, P(1) not Weyl-filtered) and the truncation proof of the Ext2 vanishing (dimension count recomputed for SL2, lambda = 0, N = 4). Resolved the new Needs citations QuantumEnvelopingAlgebras 2.3, 3.2 and 5.3 at this head. Looked for the route's general inputs at the Mathlib pin: Nakayama is IsLocalRing.span_eq_top_of_tmul_eq_basis; there is no effaceability lemma for Abelian.Ext (C01). Compared the wording with the supplementary notes of Andersen-Stroppel-Tubbenhauer, Proposition 3.5: nothing copied. Fingerprint record: 1.5 editorial, agreed. Dependency check 0 problems; section check 0 findings; supplier-gap check passed; Suggested.lean (unchanged) elaborates with 19 sorry warnings only. Previous C01 (section signs on the 1.7 Needs line and the Layer 1 Dependencies) is repaired on main. Seeded sample: none of it falls in the changed text.",
+  "text": "04df1e22d16814a4",
+  "supplier_gaps": "add"
+ }
+}
