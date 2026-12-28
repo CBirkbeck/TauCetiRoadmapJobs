@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Subfactors~8",
+  "head": "7f4d15aec96233c491416ac369ec0e611ee6afc5",
+  "pr": 8629,
+  "folder": "Subfactors",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 506f2c7: the rewritten route of the spatial-derivative tensor law of 2.7 (each step checked, with VonNeumannAlgebras 11.2 and 11.4 read on main), the weights named in the inverse-weight route, and the new Check (recomputed); previous corrections accounted for (description repaired, two carried as untouched text); D01 stands; title and description read against the head; all automatic checks passed, dependency check and section check rerun with 0 problems, Suggested.lean elaborates with sorry as the only warning; no seeded-sample target falls in the change",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the Scope and ownership sentence at line 1664 (\"The only von Neumann algebra statements planned here are two that VonNeumannAlgebras does not make, both in 2.5: …\") is out of date now that 2.7 pl",
+    "where": "a separate pull request revising Subfactors' Scope and ownership after this one merges",
+    "raised": "PRREVIEW-Subfactors~6"
+   }
+  ],
+  "text": "a35201d7b3f700e5",
+  "supplier_gaps": "add"
+ }
+}
