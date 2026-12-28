@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumHarmonicOscillator~8",
+  "head": "ce3079c124846ea44a66132ef324a3c6142ce7a6",
+  "pr": 3033,
+  "folder": "QuantumHarmonicOscillator",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Scope check passed (first form). All eight sampled targets (1.1, 1.2, 2.1, 3.1, 3.2, 4.0, 4.1, 4.2) recomputed: degenerate cases, conventions and every route step; adversarial table with values in the report. Sources read at their locators: Dixmier (Numdam), Teschl 2nd ed. (author's online edition, local copy), DLMF 18.18.28 and 18.14.9. 37 Tau Ceti declarations opened at the pin; 24 sections of 8 roadmaps on main resolved; the two open consumer roadmaps read. Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 8 theorems. Automatic checks all passed; dependency check 0 problems; section check 0 findings; no change outside the folder. Previous review's C01 repaired; its C02, C03 and N01 carried over unchanged (C01, C02, N01 here); one new small correction (C03, attribution of the uniform Hermite bound). Filed text: none.",
+  "text": "d6a86f0a3abb3493",
+  "supplier_gaps": "add"
+ }
+}
