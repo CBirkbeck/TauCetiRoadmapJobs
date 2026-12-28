@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "completed-compact-cohomology-residue-duality",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 3: curves, divisors and Picard objects",
+      "id": "3.9",
+      "title": "Completed cohomology with supports of a vector bundle on an affine curve, and its residue duality"
+    }
+  ]
+}
