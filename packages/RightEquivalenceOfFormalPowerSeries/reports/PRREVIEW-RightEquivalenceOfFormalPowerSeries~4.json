@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RightEquivalenceOfFormalPowerSeries~4",
+  "head": "49b9147e24f7189d9db1ce73db8a8762a1673178",
+  "pr": 4675,
+  "folder": "RightEquivalenceOfFormalPowerSeries",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "Full review. Scope check passed (mainstream mathematics). Seeded sample of 15 targets plus all headline theorems: 15 source locators read in BGM and Greuel, all agree. (D1), (D2) verified as exact polynomial identities over Z. 31 Mathlib and 13 Tau Ceti declarations opened at the pins; 2 sections of FormalLagrangeInversion resolved on main. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 19 sorry warnings only. One-tactic probe: target 0.1 closes from pinned Tau Ceti (R01, P2); the other 18 theorems do not. Target 1.4 proved on a probe copy from the pinned Hensel lemma (small correction). Two small corrections of the previous review are not repaired (source generality of 2.1, field of an example); one concerns the pull request's description.",
+  "text": "fec3cf566edeac38",
+  "supplier_gaps": "add"
+ }
+}
