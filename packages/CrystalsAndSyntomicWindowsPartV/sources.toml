@@ -7,7 +7,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: FrobeniusPolynomials (CrystalSpec with class CrystalTrace, CrystalInstance, Criterion, Recover, Corank, Height, VecBound, SmallFactor, CDegree, Defs, Spec, DetSpec, API, Devissage), LFunctions/L, CrystallineCohomology (Theory, Vtil, PC, KernelAlgebra, TanOver, ASSpec), AbelianVarieties (Degree, IsogenySpec), Assembly/BirchSwinnertonDyer.lean (closed term CrystalTrace.functionBSD); lean/OAI/RingTheory: Frobenius/Finite, AbsoluteDerivation/Evaluation; lean/OAI/NumberTheory/Transcendence: Geo/Scheme/FlatRank, MixedTate/AV/HomSmooth, MixedTate/AV/LieMap, MixedTate/AV/FieldDescent"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: FrobeniusPolynomials (CrystalSpec with class CrystalTrace, CrystalInstance, Criterion, Recover, Corank, Height, VecBound, SmallFactor, CDegree, Defs, Spec, DetSpec, API, Devissage), LFunctions/L, CrystallineCohomology (Theory, Vtil, PC, KernelAlgebra, TanOver, ASSpec), AbelianVarieties (Degree, IsogenySpec), InfinitesimalLifting (UVSpec, ModelSpec), Assembly/BirchSwinnertonDyer.lean (closed term CrystalTrace.functionBSD); lean/OAI/RingTheory: Frobenius/Finite, AbsoluteDerivation/Evaluation; lean/OAI/NumberTheory/Transcendence: Geo/Scheme/FlatRank, MixedTate/AV/HomSmooth, MixedTate/AV/LieMap, MixedTate/AV/FieldDescent"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials/CrystalSpec.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials/CrystalSpec.lean"
 fetched_at = "2026-12-25T18:32:54Z"
@@ -15,7 +15,7 @@ sha256 = "2cf4cc8071ce3e436f506a37be43fb1b9054cdddf449d1f376858fd471e91f4a"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
-version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by FrobeniusPolynomials/CrystalSpec.lean; the other 29 files of the locator were read at the same commit. Same key as the family's other manifests (AbelianDualityAndLiftingPartII, CrystalsAndSyntomicWindowsPartIII)."
+version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by FrobeniusPolynomials/CrystalSpec.lean; the other 31 files of the locator were read at the same commit. Same key as the family's other manifests (AbelianDualityAndLiftingPartII, CrystalsAndSyntomicWindowsPartIII)."
 cited_for = ["0.3", "0.4", "1.1", "2.2"]
 
 [[source]]

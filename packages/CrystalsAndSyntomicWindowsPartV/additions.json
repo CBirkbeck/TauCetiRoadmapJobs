@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "one-sided-resultant-recognition",
+      "supplier": "AbelianSchemesAndArithmeticModuli",
+      "layer": "Layer A6: Arithmetic Hom and exports",
+      "id": "A6.44",
+      "title": "One-sided integer resultant tests for a p-adic polynomial"
+    },
+    {
+      "slug": "height-one-finite-group-schemes",
+      "supplier": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+      "layer": "Layer R07.1: Finite flat group schemes and `p`-divisible groups",
+      "id": "R07.1.45",
+      "title": "Finite group schemes of height one"
+    }
+  ]
+}
