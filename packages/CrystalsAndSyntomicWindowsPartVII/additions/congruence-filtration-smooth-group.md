@@ -83,4 +83,7 @@ modulo `𝔪^r`, `r ≥ 1`, with `(𝔪^r)^g` under a commutative formal group l
   not injective on `G_1`.
 - The route of (iii) uses `i ≤ j`: for `𝔾_a` over `ℤ_p` the map `x ↦ x` modulo `p³` is additive on
   `G_1 = pℤ_p`, but for `𝔾_m` and `p` odd `(1 + pa)(1 + pb) = 1 + p(a + b) + p²ab`, so `x ↦ x − 1` modulo
-  `p³` (the case `j = 1`, `i = 2`) is not a homomorphism on `G_1`.
+  `p³` (the case `j = 1`, `i = 2`) is not a homomorphism on `G_1`. For `p` odd the two sides of (iii)
+  at `j = 1`, `i = 2` are still isomorphic, both cyclic of order `p²`; for `p = 2` the statement itself
+  fails there: `G_1/G_3 = (1 + 2ℤ_2)/(1 + 8ℤ_2) ≅ (ℤ/8)^×` has every element of order at most `2`, while
+  `Lie ⊗ (2)/(8) ≅ ℤ/4`. So the hypothesis `i ≤ j` of (iii) is needed.
