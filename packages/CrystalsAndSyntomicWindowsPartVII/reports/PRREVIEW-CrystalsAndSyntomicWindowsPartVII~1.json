@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartVII~1",
+  "head": "55cb24f57bf760035ba4f4a387d1c09f70a29a84",
+  "pr": 9849,
+  "folder": "CrystalsAndSyntomicWindowsPartVII",
+  "date": "2026-12-28",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (1.1, 1.10, 2.2, 2.3, 2.8, 3.4-3.7, 3.9) checked against OAI26lib at commit 25d68c0 (all locator declaration names found; statements read for 1.1(g)-(h), 1.10, 2.2(f), 2.3, 3.6(a), 3.7(e), Tail) and OAI26TCD section 13.2.2, p. 67. Automatic checks all passed at this head; dependency check (0 problems) and section check (0 findings) rerun; Suggested.lean elaborates with only the sorry warning; #check and one-tactic probe done. Findings: unsigned AbelianDualityAndLiftingPartII supplier ids on the needs lines of 3.4 and 3.7 (supplier not on main or in an open PR); families over a window owned both here (1.10) and by FunctionFieldLeadingTerms 1.27. Scope line of the second form for the headline 2.8(a) only.",
+  "text": "d65e085b1754f508",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Families over a window, and the theorem of 1.10, are owned both here and by FunctionFieldLeadingTerms §1.27",
+    "where": "FunctionFieldLeadingTerms §1.27 and its Downstream consumers entry, in that roadmap's pull request",
+    "raised": "PRREVIEW-CrystalsAndSyntomicWindowsPartVII~1"
+   }
+  ]
+ }
+}
