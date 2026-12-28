@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~38",
+  "head": "f95e1f4531c74744e64bb724a407564690b8687e",
+  "pr": 9836,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 45 changed lines since 8c4420f. The one added section, RG2.3.11 (Lang's theorem over strictly henselian rings, a supplier addition for CrystalsAndSyntomicWindowsPartII), was checked by recomputation: the statement, the special case, each step of the route and the three Checks hold, with values in the adversarial table. Its one locator ([Milne AG] Prop. 27.54, v2.00 p. 487) was read on the author's page. The four Tau Ceti declarations the route names were opened at the pin and exist. Duplication was searched in Tau Ceti, on main and at the open heads: none. Placement and numbering: next free id, at the end of Layer RG2.3. Dependency check: 0 problems. Section check: 0 findings. Suggested.lean is untouched and elaborates with 11 sorry warnings and no error. No seeded-sample target falls in the changed text. The previous review's findings concern another pull request's text and do not apply; its format note on untouched text is carried.",
+  "text": "63a5117b5040e773",
+  "supplier_gaps": "add"
+ }
+}
