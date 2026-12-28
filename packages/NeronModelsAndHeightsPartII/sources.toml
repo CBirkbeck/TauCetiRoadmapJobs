@@ -8,7 +8,7 @@ title = "The Tate conjecture for divisors in positive characteristic"
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
 locator_scheme = "theorem"
-locator = "Section 1.2 and formula (1.1) (p. 2); Definition 13.3 (p. 63); Lemma 13.7 with its proof (pp. 65-67); Lemma 13.12 (p. 69) with its proof (pp. 69-73)"
+locator = "Section 1.2 (p. 2); Definition 13.3 (p. 63); Lemma 13.7 with its proof (pp. 65-67); Lemma 13.12 with its proof (p. 70)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
 fetched_at = "2026-12-25T17:33:59Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers. The filing cites lines of a text of the manuscript that matches neither paper.pdf nor build/main.tex; cite the printed numbers only. Same key as the family's other manifests."
-cited_for = ["Provenance"]
+cited_for = ["2.7", "2.8", "3.3", "3.4", "3.5"]
 
 [[source]]
 id = "OAI26lib"
@@ -34,7 +34,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by FrobeniusPolynomials/Spec.lean; the 46 files named in the filed Source lines were read at the same commit (Defs.lean, LocalFactors/InertiaInvariants.lean and Heights/Reg.lean through their GitHub blob pages). Same key as the family's other manifests."
-cited_for = ["1.1", "2.2", "3.3", "3.4", "3.5"]
+cited_for = ["1.1", "1.6", "2.1", "2.2", "3.3", "3.4", "3.5", "3.6"]
 
 [[source]]
 id = "EGA4-4"
@@ -52,7 +52,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Numdam scan of the published volume; printed page numbers (in the list of errata and addenda that closes the volume)"
-cited_for = ["1.1"]
+cited_for = ["3.4"]
 
 [[source]]
 id = "MilneADT"
@@ -70,7 +70,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Author's PDF of the second edition; printed page numbers"
-cited_for = ["3.3"]
+cited_for = ["3.4", "3.5"]
 
 [[source]]
 id = "Conrad06"
