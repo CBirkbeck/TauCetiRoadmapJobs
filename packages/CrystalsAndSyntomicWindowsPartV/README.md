@@ -4,9 +4,10 @@
 fields: for every abelian variety over a global function field the Tate–Shafarevich group is finite and
 the rank and leading-coefficient formula holds, which DivisorClassesOnSurfacesOverFiniteFields states
 given named inputs. One of those inputs, that the formula follows once one primary part of the
-Tate–Shafarevich group is finite, is reached at the characteristic through FunctionFieldLeadingTermsPartIII,
-which applies the trace identity of this roadmap, and FunctionFieldLeadingTermsPartIV, which takes that
-identity among the inputs of its assembly; both rest on the crystal of a universal vector extension that
+Tate–Shafarevich group is finite, is reached at the characteristic through the planned roadmaps
+FunctionFieldLeadingTermsPartIII, whose filed target applies the trace identity of this roadmap, and
+FunctionFieldLeadingTermsPartIV, which takes that identity among the inputs of its assembly; both rest on
+the crystal of a universal vector extension that
 CrystalsAndSyntomicWindowsPartIV constructs. This roadmap compares degrees and Frobenius traces of
 abelian varieties over finite fields with matrices on that crystal. Throughout, `p` is a prime, groups
 are commutative group schemes given by their points, and the crystal enters only through its
@@ -41,10 +42,11 @@ The headline theorems are these.
 Two theorems of commutative algebra stand beside the first two headlines. For a maximal ideal `𝔪` of a
 commutative ring and a square matrix of size `N` whose reduction modulo `𝔪` has rank `r`, the determinant
 lies in `𝔪^(N − r)`: this is the general form of the determinant bound whose case of a local ring with
-maximal ideal `pR`, proved in Tau Ceti, the first headline uses. A monic polynomial over a ring with a
-Frobenius-like endomorphism, fixed by it, is the image of a monic rational polynomial `Q` with `p`-integral
-coefficients as soon as every nonzero resultant of `Q` with an integer polynomial is an integer dividing
-the corresponding resultant of the first polynomial: the second headline rests on this.
+maximal ideal `pR`, proved in Tau Ceti, the first headline uses. Let `P` be a monic polynomial over a ring
+with a Frobenius-like endomorphism, fixed by it, and `Q` a monic rational polynomial of the same degree
+such that every nonzero resultant of `Q` with an integer polynomial is an integer dividing the
+corresponding resultant of `P`; then `Q` has `p`-integral coefficients and `P` is its image: the second
+headline rests on this.
 
 CrystalsAndSyntomicWindows supplies the ring `GW`, Witt vectors of finite fields, Teichmüller evaluations,
 maps of universal vector extensions and the Artin–Schreier sequence; CrystalsAndSyntomicWindowsPartIV
@@ -158,12 +160,14 @@ points, and proves the trace identity.
     Verschiebung is injective;
   - (UV), every abelian scheme over a principal ideal domain has a universal vector extension
     (AbelianDualityAndLiftingPartII §1.2 (e));
-  - (Mod), models exist over a reduction of a weakly complete dagger-finite ring onto a field
-    (AbelianDualityAndLiftingPartII §3.5 (e)).
+  - (Mod), for every ring `R` weakly complete and dagger-finite at `p` on which `p` is a
+    non-zero-divisor and every reduction `π : R → k` at `p` onto a field, every group over `k` with a
+    universal vector extension has a model over `π` (AbelianDualityAndLiftingPartII §3.5 (e)).
 
   AbelianSchemesAndArithmeticModuli states the content of (Det) as theorems on the degree and the
   characteristic polynomial on Tate modules (§§A6.1, A6.10 and A6.11 there); the statements here take the
-  six inputs as hypotheses, as the formal library does.
+  six inputs as hypotheses, as the formal library does, and §2.2 (f) also records its form without
+  (FP), (Det) and (Isog).
 - **Statuses.** Each statement records its status. *T1*: the route written is complete from Mathlib, the
   pinned Tau Ceti, the cited sections of other roadmaps (with the two sections this roadmap adds to them)
   and earlier statements; it reaches the formal library's own objects only through the identifications
@@ -180,11 +184,14 @@ points, and proves the trace identity.
 - **Acceptance test.** `Suggested.lean` states the two theorems of Layer 0, §0.3 and §0.4, on Mathlib's
   matrices, ideals, polynomials, resultants and `p`-adic integers, and the height-one headline §1.1 (b) for
   abelian varieties, on Tau Ceti's abelian varieties, isogenies, tangent maps at the identity and absolute
-  Frobenius, with the degree the rank of `f` at the origin (Mathlib `AlgebraicGeometry.Scheme.Hom.finrank`).
-  The other three headlines of the Summary are not statable at the pins, and its module docstring names
-  each with the carriers it lacks: groups given by their points with universal vector extensions with
-  coordinates, their models, and the packages and comparisons of the crystal for the first and third; the
-  Frobenius polynomial of a commutative group over a finite field for the second and third. The degree of
+  Frobenius, with the degree the rank of `f` at the origin (Mathlib `AlgebraicGeometry.Scheme.Hom.finrank`),
+  and the trace headline §2.2 (f) in its form without (FP), (Det) and (Isog), on Tau Ceti's abelian
+  varieties, their endomorphism ring and multiplication maps, with the polynomial fitted to the point
+  counts, the points with values in a ring and the transport of points of NeronModelsAndHeightsPartII
+  §1.1 restated with that roadmap's bodies (`IsFittedToCounts`, `pointOver`, `transportHom`). The first
+  and third headlines of the Summary are not statable at the pins, and its module docstring names each
+  with the carriers it lacks: groups given by their points with universal vector extensions with
+  coordinates, their models, and the packages and comparisons of the crystal. The degree of
   an isogeny is at the pins (also as Tau Ceti's `TauCeti.GroupScheme.degree`); what §1.1 (b) lacks beyond
   abelian varieties is a tangent map at the identity, linear over the base field, for a homomorphism of
   commutative group schemes over a field.
@@ -198,7 +205,8 @@ over `R`. Then `det M ∈ 𝔪^(N − r)`, where `r` is the rank over `κ` of th
 `R` is local with maximal ideal `ϖR`, this says that `ϖ^(dim_κ ker(M mod 𝔪))` divides `det M`, which is
 Tau Ceti's `Matrix.pow_finrank_residueKer_dvd_det`; §0.3 drops the hypotheses that `R` be local and `𝔪`
 principal (the last Check is over a ring that is not local). Lean: `det_mem_maximalIdeal_pow_of_rank`
-states it.
+states it. §0.3 is the general form of the bound and stands on its own: the sections below use only its
+local case, through Tau Ceti's `Matrix.pow_finrank_residueKer_dvd_det` in §1.1 (a).
 
 Route. If `r = N` (in particular if `N = 0`), then `𝔪^(N − r) = 𝔪^0 = R` and there is nothing to prove;
 so let `N − r ≥ 1`. Mathlib's `Matrix.exists_rank_normal_form` gives invertible `Ȳ`, `Z̄` over `κ` and a
@@ -246,7 +254,11 @@ writing `Res(P, F) = n·y`, `n·(s(y) − y) = 0`, so `s(y) = y`, `y = ι(z)`, a
 injectivity of `ι`. Hence `|Res(P₀, F)|_p ≤ |n|_p = |Res(Q, F)|_p` for every such `F`, and the one-sided
 recognition AbelianSchemesAndArithmeticModuli §A6.44, which this roadmap adds to that roadmap, gives
 `P₀ = Q` in `ℚ_p[X]`. Last, `j ∘ ι` agrees on `ℚ ∩ ℤ_p`, a localisation of `ℤ`, with the only
-ring map from it to `S`. Status: T1, given AbelianSchemesAndArithmeticModuli §A6.44.
+ring map from it to `S`. Status: T1, given AbelianSchemesAndArithmeticModuli §A6.44. The two-sided
+integer-test form, for monic polynomials over `ℤ_p` with equal valuations of both resultants at every
+monic test in `ℤ[X]` at which both are nonzero, is AbelianSchemesAndArithmeticModuliPartII §F2.3 (Tau Ceti's
+`Polynomial.Monic.eq_of_forall_valuation_resultant_eq`); the route needs the one-sided form, since it
+knows only that `Res(Q, F)` divides.
 
 *Needs:* AbelianSchemesAndArithmeticModuli Layer A6 (its section on one-sided integer resultant tests for
 a `p`-adic polynomial, which this roadmap adds); Mathlib `Polynomial.resultant`,
@@ -271,8 +283,8 @@ a `p`-adic polynomial, which this roadmap adds); Mathlib `Polynomial.resultant`,
 ### Examples
 
 - For `R = W(𝔽_(p^d))`, `ι` the `p`-adic constants and `s = σ_W`, §0.4 is the form in which §2.2 uses it;
-  the hypothesis "`s(P) = P`" is then the hypothesis of FiniteFlatGroupsAndIntegralPadicHodgeTheory
-  §R07.2.19 without its conjugating matrix.
+  the hypothesis "`s(P) = P`" is then the invariance that the proof of
+  FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.19 derives from its conjugation hypothesis.
 
 ### Dependencies
 
@@ -449,7 +461,8 @@ section on finite group schemes of height one, which this roadmap adds); Mathlib
   the dual, and `det ρ_m([n]) = n²`.
 - For the Verschiebung of fibres, (C4) gives the matrix `P · E`, whose determinant is a unit times
   `p^(dim A)`; the degree of the Verschiebung is `p^(dim A)` (AbelianDualityAndLifting §3.5 (c)), and it
-  divides that determinant, as the divisibility of (e) has it for homomorphisms between points of models.
+  divides that determinant, `det(P · E) = det P · p^(dim A)` with `P` invertible, in agreement with the
+  divisibility of (e).
 
 ### Dependencies
 
@@ -593,6 +606,21 @@ that coefficient of `b_G` is `q` times that of `P_G`; the determinant is `χ(0)`
 `b_G(0) = q^(2g) · P_G(0) = q^g`. For `g = 0`, `I` is empty and both sides are `1`, traces `0`. Status: T1, from
 §0.4 and the named inputs.
 
+*Without the inputs.* The route uses (FP), (Det) and (Isog) only at `G` and its endomorphisms, and they
+hold for every abelian variety over a finite field: the theorem for `G` is NeronModelsAndHeightsPartII
+§1.6; the dimension `2g` of `V_ℓ`, the equality of `det V_ℓ(f)` with the degree of `f`, and the vanishing
+of both off isogenies are AbelianSchemesAndArithmeticModuli §§A4.1, A6.1, A6.10 and A6.11 (for `Ω`
+algebraically closed over the finite field `k`, the `ℓ`-power torsion of `G(Ω)` is that of `G(k^sep)`, the
+kernels of `ℓ^r` being finite étale), so `det V_ℓ(f) ≠ 0` makes `f` an isogeny, hence surjective; and
+(Isog) is AbelianDualityAndLifting §2.3. So (f) holds with none of the three assumed, `P_G` being then the
+only polynomial fitted to the counts of `G` (NeronModelsAndHeightsPartII §§1.1 (a) and 1.6). Lean:
+`charpoly_eq_scaleRoots_of_degree_dvd_det` states this form, with any polynomial `P` fitted to the
+counts of `G` in place of `P_G` (`IsFittedToCounts`, with the points `pointOver` and the transport
+`transportHom` of NeronModelsAndHeightsPartII §1.1), `b_G` as Mathlib's `Polynomial.scaleRoots P q`, the
+condition on `v` as `v ∘ x = [q] ∘ τ_*(x)` with `[q]` Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianVariety.mulBy`
+and `τ` fixing the image of `k` (which `τ(z)^q = z` forces), the degree as the rank of `f` at the origin,
+and the polynomial and trace clauses. Status: T1, from (f) and the sections named.
+
 (g) *Characteristic polynomials at Teichmüller points.* Under the hypotheses of (c), the characteristic
 polynomial of `c(x, x)(v)` is the image of `b_(A_(x.r))` in `W[X]`, with `q = #k`. Under the hypotheses of (e),
 for every `a ∈ k^×`, `χ(O(V_m, d, a))` is the image of `b_(A_(ev_a))` in `W(k)[X]`, with `q = p^d`; in particular
@@ -626,10 +654,12 @@ over finite fields, by degrees and resultants.
 
 *Needs:* §0.4; §1.1; the sections of CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartIV,
 AbelianDualityAndLifting, AbelianDualityAndLiftingPartII and NeronModelsAndHeightsPartII that the
-Dependencies of this layer list for this section; AbelianSchemesAndArithmeticModuli §A6.9;
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.18; Tau Ceti `Matrix.det_aeval_eq_resultant`,
+Dependencies of this layer list for this section; AbelianSchemesAndArithmeticModuli §§A4.1, A6.1, A6.9,
+A6.10 and A6.11; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.18; Tau Ceti `Matrix.det_aeval_eq_resultant`,
 `TauCeti.WittVector.padicConstants`, `TauCeti.WittVector.padicConstants_injective`,
-`TauCeti.WittVector.frobenius_eq_self_iff`, `TauCeti.Dagger.weakCompletion`; Mathlib `Polynomial.resultant`,
+`TauCeti.WittVector.frobenius_eq_self_iff`, `TauCeti.Dagger.weakCompletion`,
+`TauCeti.AlgebraicGeometry.AbelianVariety.End`, `TauCeti.AlgebraicGeometry.AbelianVariety.mulBy`; Mathlib
+`Polynomial.scaleRoots`, `Polynomial.aroots`, `Polynomial.nextCoeff`, `Polynomial.resultant`,
 `Polynomial.resultant_eq_prod_eval`, `Polynomial.aeval_algHom_apply`, `Matrix.charpoly_mul_comm'`,
 `Matrix.charpoly_mul_comm`, `Matrix.charpoly_map`, `Matrix.trace_mul_comm`,
 `Matrix.trace_eq_neg_charpoly_coeff`, `WittVector.frobenius`, `WittVector.frobeniusEquiv`,
@@ -674,15 +704,18 @@ CrystalsAndSyntomicWindowsPartIV §3.4 (g), AbelianDualityAndLiftingPartII §§1
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.18. §2.2 (d) needs CrystalsAndSyntomicWindows §§1.1 (c),
 1.1 (e), 2.3 (b) and CrystalsAndSyntomicWindowsPartIV §§3.4 (e) and 3.4 (g). §2.2 (e) needs §2.2 (c), §2.2 (d),
 NeronModelsAndHeightsPartII §1.1 (a) and CrystalsAndSyntomicWindowsPartIV §3.4 (g). §2.2 (f) needs §0.4, §2.2 (a),
-NeronModelsAndHeightsPartII §§1.1 (a), 1.1 (b) and 1.1 (c) and AbelianDualityAndLifting §2.3. §2.2 (g) needs
+NeronModelsAndHeightsPartII §§1.1 (a), 1.1 (b) and 1.1 (c) and AbelianDualityAndLifting §2.3; its form without the
+inputs also needs NeronModelsAndHeightsPartII §1.6 and AbelianSchemesAndArithmeticModuli §§A4.1, A6.1, A6.10
+and A6.11. §2.2 (g) needs
 §2.2 (c), (d) and (f). The inputs (AS) and (Isog) enter through §1.1 and the statements that assume them
 (CrystalsAndSyntomicWindows §3.4, AbelianDualityAndLifting §2.3).
 
 ## Downstream consumers
 
-- FunctionFieldLeadingTermsPartIII applies the trace identity §2.2 (e) in its input at the characteristic
-  (the Teichmüller moments of the Verschiebung matrix).
-- FunctionFieldLeadingTermsPartIV lists the statement of §2.2 (e) among the inputs of its assembly.
+- FunctionFieldLeadingTermsPartIII, a planned roadmap, applies by its filed target the trace identity
+  §2.2 (e) in its input at the characteristic (the Teichmüller moments of the Verschiebung matrix).
+- FunctionFieldLeadingTermsPartIV, a planned roadmap, lists the statement of §2.2 (e) among the inputs of
+  its assembly.
 
 ## Provenance: the formal library and the manuscript
 
@@ -759,9 +792,11 @@ Stated by other roadmaps and cited, not stated again:
   homomorphisms after base change (§1.1 (c)), universal vector extensions and their existence (§1.2 (c),
   (e)), models and their existence (§3.5 (e)).
 - NeronModelsAndHeightsPartII: the Frobenius polynomial, its trace, the theorem for `G` and the
-  Frobenius-polynomial hypothesis (§1.1 (a)–(c)); the proof that the hypothesis holds is that roadmap's.
+  Frobenius-polynomial hypothesis (§1.1 (a)–(c)); the proof that the hypothesis holds is that roadmap's
+  (§1.6), used by the form of §2.2 (f) without the inputs.
 - AbelianSchemesAndArithmeticModuli: isogenies over a base, their kernels and degree-one isogenies (§A3.1);
-  the product form of determinants of polynomials (§A6.9).
+  the product form of determinants of polynomials (§A6.9); Tate modules, the degree and the characteristic
+  polynomial on `V_ℓ` (§§A4.1, A6.1, A6.10 and A6.11), used by the form of §2.2 (f) without the inputs.
 - SchemeAndStackFoundations: invariant differentials (§3.8) and the étale criterion (§4.1).
 - FiniteFlatGroupsAndIntegralPadicHodgeTheory: Frobenius-fixed Witt vectors (§R07.2.18).
 - Already in the library: for a square matrix `A` over a local ring whose maximal ideal is generated by `ϖ`,
@@ -772,7 +807,7 @@ Stated by other roadmaps and cited, not stated again:
   not need.
 
 This roadmap does not identify the crystal with Dieudonné modules or with crystalline cohomology; the
-sections compared at the end of §2.2 (AbelianSchemesAndArithmeticModuliPartII §§F1.1, F1.3 and F2.3,
+sections compared in §0.4 and at the end of §2.2 (AbelianSchemesAndArithmeticModuliPartII §§F1.1, F1.3 and F2.3,
 AbelianVarietiesOverFiniteFields §§1.2 and 6.2, PadicDifferentialEquationsAndRigidCohomology §§RD.6.23 and
 RD.7.7, FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.19, KloostermanSheavesAndBesselIsocrystals §4.4) are
 comparisons, not suppliers. It does not treat the instance routes of (FP) and (Det).
@@ -787,7 +822,9 @@ comparisons, not suppliers. It does not treat the instance routes of (FP) and (D
 `Matrix.trace_mul_comm`, `Matrix.trace_eq_neg_charpoly_coeff` (for a nonempty index type),
 `Polynomial.resultant` (explicit degrees, by default the natural degrees), `Polynomial.resultant_eq_prod_eval`
 (over a domain, for split `f`: `Res(f, g) = lc(f)^n ∏ g(roots)`), `Polynomial.resultant_map_map`,
-`Polynomial.aeval_algHom_apply`, `Polynomial.lifts`, `exists_prime_orderOf_dvd_card` (Cauchy), `WittVector`,
+`Polynomial.aeval_algHom_apply`, `Polynomial.lifts`, `Polynomial.scaleRoots` (`scaleRoots P q` has the
+coefficients `q^(deg P − i)·P_i`, so it is `q^(deg P)·P(X/q)`), `Polynomial.aroots`, `Polynomial.nextCoeff`
+(`0` in degree `0`), `exists_prime_orderOf_dvd_card` (Cauchy), `WittVector`,
 `WittVector.frobenius`, `WittVector.frobeniusEquiv` (over a perfect ring), `WittVector.teichmuller`,
 `WittVector.constantCoeff`, `WittVector.instIsDomain`, `PadicInt`, `Padic`, `nonZeroDivisors`,
 `AlgebraicGeometry.Scheme.Hom.finrank` (the rank of a morphism at a point of its target, for a finite flat
@@ -821,9 +858,15 @@ of an isogeny, as AbelianDualityAndLifting §2.3 defines it, in the Lean form of
   carriers of the Lean form of §1.1 (b). The degree of a homomorphism of group schemes as the rank of its
   kernel, `TauCeti.GroupScheme.degree`, agrees with the rank at the origin for finite, flat and surjective
   ones (`TauCeti.GroupScheme.finrank_hom_hom_left`).
-- `TauCeti.derivationLinearEquivTangentKer`: for a commutative bialgebra, derivations at the counit are
+- `TauCeti.derivationLinearEquivTangentKer`: for a commutative Hopf algebra, derivations at the counit are
   linearly equivalent to the tangent kernel at the identity; used by
   FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.45, the section this roadmap adds.
+- `TauCeti.AlgebraicGeometry.AbelianVariety.End` (the endomorphism ring, multiplication being
+  composition), `TauCeti.AlgebraicGeometry.AbelianVariety.mulBy` (the endomorphism `[n]`) and
+  `TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toOverHom` (a homomorphism as a morphism over `Spec k`):
+  the carriers of the Lean form of §2.2 (f).
+- `Polynomial.Monic.eq_of_forall_valuation_resultant_eq`, the two-sided integer tests over `ℤ_p`, cited for
+  comparison in §0.4.
 
 ### From TauCetiRoadmap.CrystalsAndSyntomicWindows
 
@@ -858,7 +901,9 @@ change); §1.2 (c), (e) (universal vector extensions, and (UV)); §3.5 (e) (mode
 ### From TauCetiRoadmap.NeronModelsAndHeightsPartII
 
 §1.1 (a) (the Frobenius polynomial in `ℚ[X]` and its trace), §1.1 (b) (the theorem for `G`), §1.1 (c) (the
-Frobenius-polynomial hypothesis (FP)).
+Frobenius-polynomial hypothesis (FP)), §1.6 (the theorem holds for every good commutative group over every
+finite field; for the form of §2.2 (f) without the inputs). The fitted predicate, the points with values in
+a ring and the transport of points of its §1.1 are restated in `Suggested.lean` with that roadmap's bodies.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -868,7 +913,10 @@ Frobenius-polynomial hypothesis (FP)).
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 
 §A3.1 (the kernel of an isogeny is finite locally free of rank the degree; an isogeny is a torsor under its
-kernel), §A6.9 (the second lemma: `det G(M) = ∏ G(a_i)` over the eigenvalues).
+kernel), §A6.9 (the second lemma: `det G(M) = ∏ G(a_i)` over the eigenvalues); for the form of §2.2 (f)
+without the inputs, §A4.1 (`T_ℓ` free of rank `2g` for `ℓ` invertible), §A6.1 (the degree, `0` off
+isogenies), §A6.10 (the characteristic polynomial `P_α`, whose constant coefficient is `deg α`) and §A6.11
+(`P_α = det(X − V_ℓ α)`).
 
 §A6.44, the section this roadmap adds at the end of Layer A6, *one-sided integer resultant tests for a
 `p`-adic polynomial*: for a prime `p` and monic `P`, `Q` in `ℚ_p[X]` of the same degree, if
