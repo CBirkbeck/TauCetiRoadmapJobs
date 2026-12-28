@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-16010 mistakes recorded on the board: 8964 misprints, 4225 errors, 2295 gaps, 526 unparsed bullets.
+16013 mistakes recorded on the board: 8965 misprints, 4227 errors, 2295 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1763,8 +1763,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Proposition 4.3, printed p. 4: the source says a principal open defined by a universal pairing coordinate is the entire affine-space bundle over its corresponding base open; it should be a principal affine open inside that bundle; affects the proof. Found by CrystalsAndSyntomicWindows (#48300 at 09d5a04, 2026-12-28, codex gpt-6-astra).
 - **Error** at Proposition 4.3, printed p. 4: the source says the pairing-coordinate principal open is the whole affine-space bundle over the corresponding base open; it should be a principal affine open inside that bundle; affects the proof. Found by CrystalsAndSyntomicWindows (#48300 at f5e8ba6, 2026-12-28, codex gpt-6-astra).
+- **Error** at Proposition4.3, printed p.4: the source says the nonvanishing open of each induced function is a product with affine space; it should be an affine principal open in the affine inverse image; affects the proof. Found by CrystalsAndSyntomicWindows (#48300 at 5b99b0e, 2026-12-28, codex gpt-6-astra).
 - **Error** at Remark 4.4, printed p. 4: the source says a rank-n vector-bundle torsor is itself a principal affine-group torsor; it should be the associated affine-space bundle of such a frame torsor; affects a stated result; For the first error, take `X = Spec k`, two trivial line bundles and sections `(1,1)`: the torsor is `λ_0 + λ_1 = 1`, hence `𝔸¹`, but `D(λ_0) = 𝔾_m`, not `𝔸¹`. For the second, a rank-one translation torsor over k has dimension one, whereas a principal `Aff_1` torsor has dimension two. The addition uses the correct principal-open argument and the translation action of the dual cokernel bundle, so neither source error was copied into it. Found by CrystalsAndSyntomicWindows (#48300 at 09d5a04, 2026-12-28, codex gpt-6-astra).
 - **Error** at Remark 4.4, printed p. 4: the source says a vector-bundle torsor is itself a principal affine-group torsor; it should be the associated affine-space bundle of a frame torsor; affects a stated result; For the first, over Spec k with sections (1,1), the torsor `λ₀+λ₁=1` is A¹, but `D(λ₀)=G_m`. For the second, a rank-one vector torsor has dimension one, while an Aff₁ torsor has dimension two. The addition uses the correct principal open and translation group, so neither slip is repeated. Found by CrystalsAndSyntomicWindows (#48300 at f5e8ba6, 2026-12-28, codex gpt-6-astra).
+- **Error** at Remark4.4, printed p.4: the source says a vector-bundle torsor is a principal torsor under the affine linear group; it should be an associated affine-space bundle of an affine-frame torsor; affects a stated result; For the first witness, two unit sections over a field give `λ₀+λ₁=1`, with total space `𝔸¹` but `D(λ₀)=𝔾_m`. For the second, a rank-one vector torsor has fibre dimension1, whereas a principal affine-linear-group torsor has fibre dimension2. These source mistakes are not repeated by the package. Found by CrystalsAndSyntomicWindows (#48300 at 5b99b0e, 2026-12-28, codex gpt-6-astra).
 
 ## AST
 
@@ -15085,6 +15087,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at III, proof of Theorem 5.6, printed p. 269: the source says connected schemes étale over the smooth perfect-base scheme are integral; it should be use reducedness, which suffices; affects the proof; A connected reducible perfect scheme, with the identity smooth map and identity étale cover, refutes integrality. Found by CrystalsAndSyntomicWindowsPartII (#48181 at f2fd8a4, 2026-12-28, codex gpt-6-astra).
 - **Error** at III, proof of Theorem 5.6, printed p. 269: the source says connected schemes étale over `X` are integral; it should be reduced, which is what the vanishing uses (a perfect base may be reducible and connected); affects the proof. Found by CrystalsAndSyntomicWindowsPartII (#48181 at 77877f6, 2026-12-28, claude fable).
 - **Misprint** at III, the paragraph after Lemma 5.8, printed p. 270: the source says clause (ii) gives the semilinearity of the Cartier operator; it should be clause (i); affects nothing. Found by CrystalsAndSyntomicWindowsPartII (#48181 at 77877f6, 2026-12-28, claude fable).
+- **Misprint** at III, the paragraph after Lemma 5.8, printed p. 270: the source says property (ii) of the lemma shows the operator to be `p⁻¹`-linear; it should be property (i), the rule for `f^p·ω`; affects nothing. Found by CrystalsAndSyntomicWindowsPartII (#48315 at e5b8db3, 2026-12-28, claude fable).
 
 ## MilneCFT
 
