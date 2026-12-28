@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystals~20",
+  "head": "fcfcaf97b210895b4f02cdae02510aeb089871fe",
+  "pr": 9861,
+  "folder": "VectorBundlesAndIsocrystals",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since e6a60b0. Checked the corrected nonpositive-curvature definition (prose, API bullet, citation of Curvature, Layer 5) against CN author copy Definitions 3.5 (p. 13) and 4.4(i) (p. 21), with computed instances (Q_p, V_1, zero, V_1/Q_p, U_1/Q_p t_x, U_1 into B_1/B_2) and against the untouched sections that use the class (orthogonality, canonical filtration, Corollary 3.19, Lemma 3.24); the Layer 5 fingerprint record (strengthened, right); the cited PadicHodgeTheory sections; the description and title at the live head; trial merges with the two other open pull requests changing this roadmap. Automatic checks all passed; dependency check (0 problems) and section check (0 findings) rerun; Suggested.lean, unchanged, elaborates with one sorry warning. Seeded sample: API paragraphs; the changed API bullet checked.",
+  "text": "940f6608b5876d9f",
+  "supplier_gaps": "add"
+ }
+}
