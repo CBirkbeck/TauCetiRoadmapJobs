@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~26",
+  "head": "fc2f848315553f21fd331bc983948e1bee91cbb5",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 34 changed lines since 3afa773. Checked: the changed passages of §§6.5, 7.1, 7.2, 7.4, 7.10, 10.9, 11.4, the supplier contracts and the references against the pinned Tau Ceti (13 declarations opened), IFT (7 locators) and Dahmani's paper fetched from arXiv (Theorem 0.1 and p. 3); of the seeded sample only §7.2 falls in a changed passage. Previous C01 and C02 repaired, N01 carried. Elaboration: sorry the only warning (12). Automatic checks all passed; dependency check 0 problems; section check unavailable in this checkout. Fingerprints: 138 units unclassified, no record file (small correction). Description read against the head (small correction: written for the earlier head).",
+  "text": "ac3c26336492f9f6",
+  "supplier_gaps": "add"
+ }
+}
