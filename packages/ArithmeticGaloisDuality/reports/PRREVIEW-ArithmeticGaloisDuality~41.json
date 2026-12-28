@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~41",
+  "head": "149600b7df3d3eeb43e4772401f61e9dc5287012",
+  "pr": 9832,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 216 changed lines since 8c4420f. Checked: the four findings and five corrections of the previous review (all repaired; its format note carried); the mathematics of the two added sections recomputed (cochain identity of R02.4.10 (b), degree on H^1 of the geometric fibre, all Checks); 11 supplier citations resolved (two at the heads of open revisions #8864 and #7685, both named in the description); Stacks and Milne locators read; five Tau Ceti declarations opened at the pin; added list lines read; dependency check and section check rerun (0 problems, 0 findings); fingerprint record (16 editorial, correct). Suggested.lean unchanged from the merge base, worker's targeted build passed, not re-elaborated. No seeded-sample target lies in the changed text. Scope line in the second form for R02.4.10; a maintainer has ruled the pull request in scope.",
+  "text": "63ff1a46d92d945a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "149600b7df3d3eeb43e4772401f61e9dc5287012",
+   "head": "149600b7df3d3eeb43e4772401f61e9dc5287012",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
