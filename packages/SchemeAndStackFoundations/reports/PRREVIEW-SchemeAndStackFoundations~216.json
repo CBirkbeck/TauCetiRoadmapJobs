@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~216",
+  "head": "17cf8a35b9c77395174920d58ebd791fe41d234f",
+  "pr": 9893,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 85 changed lines since 10d011f. Checked: the added §2.27 (both statements, the route's horseshoe and universal-delta-functor arguments, the five Checks) with computed instances; nine Mathlib and Tau Ceti declarations at the pins; the cited sections §2.1 and §2.5 here and the étale Godement section (§2.28 at the RankGapsOnThickCrosses head); ownership search on main and the open heads; depcheck 0 problems; sections 0 findings; lake env lean exit 0 with sorry warnings only. The seeded sample lies outside the change. Corrections: id §2.27 collision with three open pull requests; étale half cited by description of a section only an open revision adds; Godement form unspecified; Check over F_2 cannot see the signs.",
+  "text": "0e722b89ddd93a1b",
+  "supplier_gaps": "add"
+ }
+}
