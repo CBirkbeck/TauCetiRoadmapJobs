@@ -1,0 +1,1400 @@
+{
+ "roadmap": "FunctionFieldLeadingTermsPartII",
+ "title": "Function-field leading terms, part II: Selmer conditions over the torus, heights as local orders at the two ends, the arithmetic package and deep local conditions",
+ "parent": "FunctionFieldLeadingTerms",
+ "summary": "Supplier of the finiteness of Sha and the rank and leading-coefficient formula of Birch and Swinnerton-Dyer over global function fields (DivisorClassesOnSurfacesOverFiniteFields, given named inputs), through FunctionFieldLeadingTermsPartIII (the input over the torus) and FunctionFieldLeadingTermsPartIV (every base). Part II: for an abelian scheme over the torus Spec F_p[T, T^-1] with local conditions at the two ends, the low-degree Selmer sequence, maps of conditions with the boundary against the cup, goodness of compact frames, the soundness of the unit condition by Lang for units; heights as sums of local orders at the two ends (calibrations); the arithmetic package of a sound condition (goodness, vanishing, the sequence to Sha, Splits duality, height = cup pairing) with its instance; and deep local conditions with indices of congruence cells, counting with a cut, the Euler characteristic of the Lie bundle, volumes, soundness, killing bounds and the depth package, for every admissible slack.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Selmer conditions over the torus",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Sel.NearZero",
+     "statement": "For a family f over the torus window and a condition D on its abelian scheme A: D is near zero if for each end v and each x in D.geo_v there are a k_p[[u]]-point b of P^1 over F_p restricting over k_p((u)) to tipg_v followed by the torus inclusion, and z in N(b) restricting over k_p((u)) to the image of x in N, with reduction at u = 0 equal to zero.",
+     "hypotheses": [
+      "p prime",
+      "f a family over the torus window (1.26)",
+      "D a condition on f.A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Heights/NearZero.lean: NearZero"
+     },
+     "prerequisites": [
+      "target:1.26",
+      "roadmap:NeronModelsAndHeights §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1"
+     ],
+     "api": [
+      {
+       "name": "NearZero.mono",
+       "role": "structure",
+       "statement": "A condition whose geometric groups lie in those of a condition near zero is near zero."
+      },
+      {
+       "name": "NearZero.unique",
+       "role": "characterisation",
+       "statement": "b is the geometric series point at v and z is unique (P^1 and N separated, k_p[[u]] -> k_p((u)) injective)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero condition",
+       "kind": "degenerate",
+       "statement": "D.geo_v = 0: near zero with z = 0."
+      },
+      {
+       "name": "constant point",
+       "kind": "non-example",
+       "statement": "For E0 x T_p and 0 != P in E0(F_p) in D.geo_v, the only z is the constant section P, with reduction P != 0: not near zero."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Sel.Condition.low",
+     "statement": "(a) H^i(D) = 0 for i < 0 and A(T_p) = H^0(T_p, A) compatibly with restriction to the ends and homomorphisms. (b) 0 -> H^0(D) -> A(T_p) -> Q(D) -> H^1(D) -> ker H^1(diffMap) -> 0 is exact, with maps inc, loc, Delta (Delta of the class of y is the connecting map of the fibre on the end classes of y, equivalently wide_D(endPair y)) and an onto last map; ker H^1(diffMap) is the classes of H^1(T_p, A) vanishing at tip_0 and tip_inf.",
+     "hypotheses": [
+      "A a commutative group over T_p",
+      "D a condition on A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Sequence.lean: globalClass, globalClass_res, globalClass_natural, endClass_natural, diffMap, q, inc_inj, inc_exact, q_res, low"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §0.8",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site, which RankGapsOnThickCrosses adds)",
+      "roadmap:FunctionFieldLeadingTerms §5.18",
+      "mathlib:CategoryTheory.Sheaf.H"
+     ],
+     "api": [
+      {
+       "name": "Delta.wide",
+       "role": "compatibility",
+       "statement": "Delta([y]) = wide_D(endPair(y)) by naturality of connecting maps along (u -> (u, 0), id)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit condition on G_m",
+       "kind": "computation",
+       "statement": "H^0(D) = F_p^x, loc(cT^i) = (i, -i), coker loc = Z through the sum, Pic G_p = 0, so H^1(D) = Z."
+      }
+     ]
+    },
+    {
+     "id": "1.3a",
+     "kind": "construction",
+     "name": "Sel.Condition.Preserves.map",
+     "statement": "A homomorphism f preserving (D1, D2) induces a map of frames commuting with wide maps and low-degree sequences; if (D1, D2, D3) is exact along (f, g) (preserving maps, short exact pocket sequences over T_p and its ends over F_p and k_p, exact local sequences at each end), the three frames form a short exact sequence of frames.",
+     "hypotheses": [
+      "f : A1 -> A2, g : A2 -> A3 homomorphisms over T_p",
+      "Di conditions on Ai"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/ConditionMap.lean: Preserves, Preserves.map, Preserves.wide_square, Exact, Exact.ses"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:FunctionFieldLeadingTerms §5.18"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3b",
+     "kind": "theorem",
+     "name": "Sel.Condition.Exact.boundary",
+     "statement": "If (D1, D2, D3) is exact along (f, g), b in H^0(D3), x in A2(T_p) with g(x) = inc(b), and u_v in A1(L_p) with res_v(x) - f(u_v) in D2.ar_v, then -del(b) = wide_{D1}(endPair(u)) in H^1(D1).",
+     "hypotheses": [
+      "(D1, D2, D3) exact along (f, g)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/ConditionMap.lean: Exact.boundary (Cospan.ShortExact.boundary)"
+     },
+     "prerequisites": [
+      "target:1.3a",
+      "target:1.2",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "global point",
+       "kind": "degenerate",
+       "statement": "If u is the restriction of a global point, endPair(u) = 0 and b lifts to H^0(D2), so del(b) = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.3c",
+     "kind": "theorem",
+     "name": "Sel.Condition.Exact.cup_boundary",
+     "statement": "If moreover the compact frame of A1 and the frames of D1 and D3 are good, n > 0 and z in H^2(C(A3)) has wide_{D3}(z) = cup_n(b), then -del_c(z) = cup_n(endPair u) in H^3(C(A1)).",
+     "hypotheses": [
+      "hypotheses of 1.3(b)",
+      "compact frame of A1, frames of D1, D3 good",
+      "n > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/ConditionMap.lean: Exact.cup_boundary"
+     },
+     "prerequisites": [
+      "target:1.3b",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:FunctionFieldLeadingTerms §5.17",
+      "roadmap:FunctionFieldLeadingTerms §5.18"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exactness at the ends",
+       "kind": "non-example",
+       "statement": "A1 = 0, A2 = A3 = G_m, D2 units, D3 all units: local sequences not exact, H^0(D3) = G_p^x != H^0(D2) = F_p^x, no short exact sequence of frames."
+      }
+     ]
+    },
+    {
+     "id": "1.4a",
+     "kind": "theorem",
+     "name": "La.pushout_L",
+     "statement": "G_p tensor_{F_p} k_p -> G_p^g and L_p tensor_{F_p} k_p -> L_p^g are bijective (pushout squares of rings; pullback squares of spectra).",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LaurentSeries/Tensor.lean: pushout_G, finite_coeff_L, pushout_L; SelmerComplexes/Setup.lean: pullback_G, pullback_L"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "mathlib:LaurentSeries",
+      "mathlib:LaurentPolynomial",
+      "mathlib:AlgebraicClosure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "non-periodic series",
+       "kind": "non-example",
+       "statement": "sum c_i u^i with c_i generating F_(p^(2^i)) lies in k_p((u)) but not in L_p tensor k_p."
+      }
+     ]
+    },
+    {
+     "id": "1.4b",
+     "kind": "definition",
+     "name": "HS",
+     "statement": "The Hochschild-Serre statement (HS): for a finite field kappa with algebraic closure Omega, X qcqs over kappa, Y = X_Omega, phi_Y the base change of a Frobenius of Omega (either direction), sheaves F on X, F' on Y with res from F to F' over pi bijective on stalks and Phi from F' to F' over phi_Y with Phi o res = res, the Godement frame (RGamma(X, F), RGamma(Y, F'), Phi, res) is good.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EtaleCohomology/HS.lean: HS.Setup, HS.Data, HS.Data.Valid, HS"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site, which RankGapsOnThickCrosses adds)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "either direction",
+       "kind": "characterisation",
+       "statement": "1 - phi and 1 - a = -a(1 - phi) have the same kernel and image."
+      }
+     ]
+    },
+    {
+     "id": "1.4b_good",
+     "kind": "theorem",
+     "name": "AGp.compact_good",
+     "statement": "Given (HS), for every commutative group A over T_p the compact frame of A is good.",
+     "hypotheses": [
+      "(HS)",
+      "A a commutative group over T_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Setup.lean: isFrob, setupG, setupL; SelmerComplexes/Compact.lean: compact_good"
+     },
+     "prerequisites": [
+      "target:1.4a",
+      "target:1.4b",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:FunctionFieldLeadingTerms §5.17"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5a",
+     "kind": "theorem",
+     "name": "Sel.coinv",
+     "statement": "Let i : X -> M be injective, f on X and phi on M with phi o i = i o f, the image of i the elements of M returning under phi, and 1 - phi^d onto M for every d > 0. Then every n > 0 is bijective on X/(1 - f)X.",
+     "hypotheses": [
+      "i injective",
+      "image of i = returning elements",
+      "1 - phi^d onto for d > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Periodic.lean: coinv"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Lang hypothesis needed",
+       "kind": "non-example",
+       "statement": "X = M = Z, f = phi = id: 1 - phi^d = 0 not onto and X/(1-f)X = Z, where 2 is not onto."
+      }
+     ]
+    },
+    {
+     "id": "1.5b",
+     "kind": "theorem",
+     "name": "Sel.unit_lang",
+     "statement": "For F algebraically closed, q > 1, a != 0: x^q = ax + b has a nonzero solution. For n > 0 and x in k_p((u)) a unit of order 0 there is z of order 0 with z = phi^n(z) x.",
+     "hypotheses": [
+      "F algebraically closed",
+      "q > 1",
+      "a != 0",
+      "n > 0",
+      "x of order 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/UnitLang.lean: artin, solve, unit_lang"
+     },
+     "prerequisites": [
+      "mathlib:IsAlgClosed.exists_root",
+      "mathlib:IsAlgClosed.exists_pow_nat_eq",
+      "tauceti:PowerSeries.exists_isUnit_mul_map_iterateFrobenius_eq",
+      "roadmap:ReductiveGroupsPartII §RG2.3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a = 0 excluded",
+       "kind": "degenerate",
+       "statement": "a = b = 0: x^q = 0 has only 0."
+      },
+      {
+       "name": "computed solution",
+       "kind": "computation",
+       "statement": "p = 2, n = 1, x = alpha in F_4 \\ F_2: z = alpha^2, phi(alpha^2) = alpha, phi(z) x = z."
+      }
+     ]
+    },
+    {
+     "id": "1.5c",
+     "kind": "theorem",
+     "name": "Sel.units_sound",
+     "statement": "The unit condition on G_m over T_p (order-0 units of L_p and of L_p^g at each end) is sound.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Fixed.lean: fixed_phiL; SelmerComplexes/Units.lean: units; SelmerComplexes/UnitSound.lean: units_sound"
+     },
+     "prerequisites": [
+      "target:1.5a",
+      "target:1.5b",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §2.3",
+      "roadmap:AbelianDualityOnTori §1.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order 0 needed",
+       "kind": "non-example",
+       "statement": "ar_v = L_p^x, geo_v = (L_p^g)^x is not sound: ord is phi-invariant onto Z, so the coinvariants map onto Z, where 2 is not onto."
+      }
+     ]
+    },
+    {
+     "id": "1.23",
+     "kind": "theorem",
+     "name": "HS.holds",
+     "statement": "(a) (HS) holds. (b) If every stalk of F is torsion, hs : RGamma(X, F) -> W is a quasi-isomorphism. (c) For every commutative group A over T_p the compact frame of A is good, with no hypothesis.",
+     "hypotheses": [
+      "kappa finite",
+      "X qcqs over kappa"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EtaleCohomology/HS.lean: HS (the class; the frame form on Godement cochains is written here)"
+     },
+     "prerequisites": [
+      "target:1.4b",
+      "target:1.4b_good",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §0.8",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site, which RankGapsOnThickCrosses adds)",
+      "roadmap:GaloisActionOnEtaleCohomology Layer 2 (its section on the Frobenius fibre sequence over a finite field, which DivisorClassesOnSurfacesOverFiniteFieldsPartIII adds)",
+      "roadmap:FunctionFieldLeadingTerms §5.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "goodness weaker than qiso",
+       "kind": "computation",
+       "statement": "X = Spec kappa, F = Z: H^i(kappa, Z) = Z, 0, Q/Z; W has H^0 = H^1 = Z; H^2(fibre hs) = Q, uniquely divisible: good, hs not a qiso."
+      },
+      {
+       "name": "torsion coefficients",
+       "kind": "computation",
+       "statement": "F = Z/m on Spec kappa: H^1(kappa, Z/m) = Z/m = H^1(W): hs a qiso."
+      }
+     ]
+    },
+    {
+     "id": "1.26",
+     "kind": "definition",
+     "name": "Family",
+     "statement": "A family over the torus window: projective abelian schemes A, D over T_p with a biadditive P in Pic(A x D) making (A, D, P) a dual pair; abelian varieties A_eta, D_eta over K = F_p(T) with Neron models N of A_eta and M of D_eta over P^1 over F_p (each with its cartesian arrow along eta); cartesian arrows A -> N and D -> M along the torus inclusion j. (a) The arrow A_eta -> N factors as a_U o a_eta for exactly one a_eta : A_eta -> A over eta_U (eta = j o eta_U), a cartesian arrow of groups; likewise d_eta. (b) A_eta and D_eta are in duality by P_eta, the pull-back of P along a_eta x d_eta. Families over a window of any base belong in TransferToTheTorus Layer 1 (its filed §1(a)); that roadmap is not on main and has no design, so the case of the torus window is stated here.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DualAbelianFamily.lean: Family, Family.aη, Family.dη, Family.aη_comp, Family.dη_comp, Family.Pη, Family.isDual"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:NeronModelsAndHeights §1.1",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "gap:family-over-the-torus-window"
+     ],
+     "api": [
+      {
+       "name": "Family.aη",
+       "role": "construction",
+       "statement": "The generic arrow a_eta : A_eta -> A, the unique factor of the Neron arrow through a_U; cartesian along eta_U (pasting of cartesian squares; a_U an open immersion, hence a monomorphism, gives additivity)."
+      },
+      {
+       "name": "Family.isDual",
+       "role": "structure",
+       "statement": "A_eta and D_eta are in duality by P_eta (the dual-pair condition at the field point eta_U)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "example",
+       "statement": "E0 elliptic over F_p: A = D = E0 x T_p, P the Mumford class of O(0), N = M = E0 x P^1, inclusions over j; A_eta = E0 (x) K."
+      },
+      {
+       "name": "zero family",
+       "kind": "degenerate",
+       "statement": "A = D = 0, P = 0, N = M = P^1 with identity arrows: (0, 0, 0) a dual pair. The section and rational-point groups of A and D are 0; every row extension E has i_E : G_m -> E.G an isomorphism, so E.G(T_p) = F_p^x x T^Z is not 0, and its only calibration is val_v = ord (toric)."
+      },
+      {
+       "name": "duality needed",
+       "kind": "non-example",
+       "statement": "A = D = E0 x T_p with P = 0: D_eta -> Pic^0(A_eta) is zero, not an isomorphism; not a family."
+      },
+      {
+       "name": "Neron models over the line",
+       "kind": "non-example",
+       "statement": "The point b of 1.1 at the end 0 has closed point 0, outside T_p: N(b) needs N over P^1, not A over T_p."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Heights as local orders at the two ends",
+   "targets": [
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Family.ratA",
+     "statement": "Restriction to the generic fibre gives additive bijections ratA : A(T_p) -> A_eta(K) and ratD : D(T_p) -> D_eta(K).",
+     "hypotheses": [
+      "f a family over the torus window"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Heights/Rat.lean: mappingA, mappingD, secA, secD, ratA, ratD; Heights/Mapping.lean: bijective, of_bijective, bijective_res, bijective_base, base, restrict"
+     },
+     "prerequisites": [
+      "target:1.26",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "E0 x T_p: A(T_p) = E0(F_p) = A_eta(K)."
+      },
+      {
+       "name": "Neron property needed",
+       "kind": "non-example",
+       "statement": "G_m over T_p: G_p^x -> K^x is not onto (T + 1)."
+      }
+     ]
+    },
+    {
+     "id": "2.7a",
+     "kind": "definition",
+     "name": "Calibration",
+     "statement": "A calibration of (f, h, C, E), for h biadditive, C a condition on A, B a biextension of (A, D) by G_m, y in D(T_p) and E an extension of the flip of B at y: maps val_v : E.G(L_p^g) -> Z with (add) over C.geo_v, (toric) val_v(E.i w) = ord(w), (frob) phi-invariance over C.geo_v, (height) sum_v val_v(e) = h(ratA(E.p e), ratD y) for e in E.G(T_p) with loc(E.p e) = 0.",
+     "hypotheses": [
+      "f a family",
+      "h biadditive",
+      "C a condition on A",
+      "B a biextension of (A, D)",
+      "y in D(T_p)",
+      "E an extension of B^t at y"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Heights/CalibrationSpec.lean: Calibration"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.6",
+      "target:1.26",
+      "roadmap:AbelianDualityAndLifting §3.6",
+      "roadmap:AbelianDualityOnTori §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "orientation of the ends",
+       "kind": "degenerate",
+       "statement": "Zero family: E.G = G_m, (height) with h = 0 forces val_0(cT^i) + val_inf(cT^i) = i - i = 0; with iota_inf = iota_0 it would be 2i."
+      }
+     ]
+    },
+    {
+     "id": "2.7b",
+     "kind": "definition",
+     "name": "HeightCalibration",
+     "statement": "The height calibration class: (exists) for every p, family f, h with IsHeight for (A_eta, D_eta, P_eta), C near zero, B with class P, y and E an extension of B^t at y, a calibration exists; (surjective) for every p, groups A', D' over T_p, biextension B' of (D', A'), y' and E an extension of B' at y', E.p : E.G(T_p) -> A'(T_p) is onto.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Heights/CalibrationSpec.lean: HeightCalibration"
+     },
+     "prerequisites": [
+      "target:2.7a",
+      "roadmap:NeronModelsAndHeightsPartII §3.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7c",
+     "kind": "theorem",
+     "name": "heightCalibration",
+     "statement": "The collection's instance, recorded: given the class of identity models and (Rig), the height calibration class holds (closed term in the assembly file).",
+     "hypotheses": [
+      "the class of identity models",
+      "(Rig)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Heights/CalibrationProof.lean: locVal, toric, adds, frob, height, calibrate, heightCalibration; CompactSupportDuality/Pic.lean; Assembly/BirchSwinnertonDyer.lean: HeightCalibration.functionBSD"
+     },
+     "prerequisites": [
+      "target:2.7b",
+      "roadmap:NeronModelsAndHeights §2.3",
+      "roadmap:AbelianDualityOnTori §1.5",
+      "roadmap:HeightsRationalPointsAndObstructions Layer 1 (its section on the Néron–Tate pairing over a global function field by Néron models, which NeronModelsAndHeightsPartII adds)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.8a",
+     "kind": "theorem",
+     "name": "Band.ses",
+     "statement": "For a band 0 -> X -> Y -> Z -> 0 with v : X -> Z onto Z (integers), Z0 a subgroup of Z and t additive over Z0 with t o i = v: the strip {pi(y) in Z0, t(y) = 0} is a subgroup, every y over Z0 has x with y - i(x) in the strip and v(x) = t(y), and 0 -> ker v -> strip -> Z0 -> 0 is exact.",
+     "hypotheses": [
+      "i injective, pi onto, exact",
+      "v onto",
+      "t additive over Z0",
+      "t o i = v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Calibration.lean: Band, Band.strip, Band.mem_iff, Band.lower, Band.ses"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "a band",
+       "kind": "computation",
+       "statement": "Z -> Z^2 -> Z, t(a, b) = a + 2b: strip Z(-2, 1) maps onto Z0, ker v = 0."
+      },
+      {
+       "name": "v onto needed",
+       "kind": "non-example",
+       "statement": "v = 2 id, t(a, b) = 2a + b: strip maps onto 2Z only."
+      }
+     ]
+    },
+    {
+     "id": "2.8b",
+     "kind": "theorem",
+     "name": "Calibration.exact",
+     "statement": "For a calibration c, the condition c.cond on E.G (strips of the bands at the ends) makes (units, c.cond, C) exact along (E.i, E.p).",
+     "hypotheses": [
+      "c a calibration of (f, h, C, E)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Calibration.lean: Calibration.geo, Calibration.ar, Calibration.condition, Calibration.exact"
+     },
+     "prerequisites": [
+      "target:2.8a",
+      "target:2.7a",
+      "target:1.3a",
+      "target:1.5c",
+      "roadmap:AbelianDualityOnTori §1.5",
+      "roadmap:AbelianDualityOnTori §2.8",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.8c",
+     "kind": "theorem",
+     "name": "Calibration.local_lifts",
+     "statement": "For x in E.G(T_p) with loc(E.p x) = 0 there are u_v in G_m(L_p) with res_v(x) - E.i(u_v) in c.cond.ar_v and h(ratA(E.p x), ratD y) = sum_v ord_v(u_v).",
+     "hypotheses": [
+      "c a calibration",
+      "loc(E.p x) = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Calibration.lean: Calibration.local_lifts"
+     },
+     "prerequisites": [
+      "target:2.8a",
+      "target:2.8b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.24",
+     "kind": "theorem",
+     "name": "HeightCalibration.holds",
+     "statement": "The height calibration class holds: (surjective) by the lifting criterion of row extensions and the trivial Picard group of G_p; (exists) by reading val_v as u-adic orders of frames of the rigidified extension of the row of P at y to the identity component of the Neron model, with IsHeight read on identity components after multiplying y into them.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; compare Heights/CalibrationProof.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.6",
+      "target:2.7b",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "roadmap:NeronModelsAndHeights §2.3",
+      "roadmap:NeronModelsAndHeightsPartII §3.3",
+      "roadmap:HeightsRationalPointsAndObstructions Layer 1 (its section on the Néron–Tate pairing over a global function field by Néron models, which NeronModelsAndHeightsPartII adds)",
+      "roadmap:AbelianDualityAndLifting §3.6",
+      "roadmap:AbelianDualityOnTori §1.5",
+      "roadmap:AbelianDualityOnTori §3.9",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "E0 x T_p: a global frame cT^i has val_0 = i, val_inf = -i, sum 0 = h on torsion E0(F_p)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The arithmetic package of a sound condition",
+   "targets": [
+    {
+     "id": "3.9a",
+     "kind": "definition",
+     "name": "Sel.Package",
+     "statement": "A package for (F, h, Q, S): F good; H^i(ar) = 0 for i < 0 and i > 2; H^0(ar) torsion-free; inc, loc, delta, out with inc injective, exact at X, Q, H^1(ar), out onto; dual : H^2(ar) -> Hom(Y, Q/Z) with Splits; for b in H^0(ar), y in Y an integer z with h(inc b, y) = z and dual(cup_n b)(y) = frac_n(z) for every n > 0.",
+     "hypotheses": [
+      "F a frame",
+      "h : X x Y -> Q biadditive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Package.lean: Package"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:AbelianDualityOnTori §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = 1",
+       "kind": "degenerate",
+       "statement": "frac_1 = 0: the pairing clause says only that h(inc b, y) is an integer."
+      },
+      {
+       "name": "zero frame",
+       "kind": "degenerate",
+       "statement": "F = 0, all groups 0: a package."
+      },
+      {
+       "name": "integrality",
+       "kind": "non-example",
+       "statement": "h(inc b, y) = 1/2 admits no package."
+      }
+     ]
+    },
+    {
+     "id": "3.9b",
+     "kind": "definition",
+     "name": "Sel.Arithmetic",
+     "statement": "The class of the arithmetic package: for every p, family f, h with IsHeight and D_eta(K) finitely generated, and D sound, near zero with torsion-free ker loc, there is a package for (D's frame, h, Q(D), Sha(A_eta)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Arithmetic.lean: Arithmetic"
+     },
+     "prerequisites": [
+      "target:3.9a",
+      "target:1.1",
+      "target:1.26",
+      "roadmap:NeronModelsAndHeightsPartII §3.3",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Sel.Condition.sha",
+     "statement": "Given the class on Sha (the statement of DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3 for every base): for every family f and condition D on A, ker H^1(diffMap) = Sha(A_eta).",
+     "hypotheses": [
+      "the class on Sha"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Sha.lean: restrict_zero, mem_endKer, Condition.sha; TateShafarevich/Spec.lean: Window.endKer, ShaOpen; GlobalFunctionFields/LineLocal.lean: completeEquiv, localEquiv, localEquiv_generic"
+     },
+     "prerequisites": [
+      "target:1.26",
+      "target:1.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1",
+      "roadmap:NeronModelsAndHeights §1.1",
+      "roadmap:SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site, which RankGapsOnThickCrosses adds)",
+      "gap:nm-connected-neron-localization-open-curve"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "E0 x T_p: Sha = 0, so ker H^1(diffMap) = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.10b",
+     "kind": "theorem",
+     "name": "Sel.Condition.sha_of_div",
+     "statement": "For every family f and condition D on A, ker H^1(diffMap) = Sha(A_eta), with no hypothesis.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here: SelmerComplexes/Sha.lean with the class replaced by its theorem"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "Sel.Condition.assemble",
+     "statement": "If D's frame is good, H^i(C(A)) = 0 for i >= 3, ker loc torsion-free, a, e, s additive bijections and d : H^2(C(A)) -> Hom(Y0, Q/Z) with Splits such that h(a(inc b), e(y)) = z in Z and -d(x)(y) = frac_n(z) whenever wide_D(x) = cup_n(b), then a package for (D's frame, h, Q(D), S) exists, with dual = -d transported.",
+     "hypotheses": [
+      "D's frame good",
+      "H^i(C(A)) = 0 for i >= 3",
+      "ker loc torsion-free",
+      "Splits(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Assembler.lean: post, Low.tf, Low.assemble, Condition.assemble"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.9a",
+      "roadmap:FunctionFieldLeadingTerms §5.18",
+      "roadmap:AbelianDualityOnTori §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sign",
+       "kind": "non-example",
+       "statement": "+d instead of -d: frac_n(-z) != frac_n(z) for z = 1, n = 3."
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "Sel.instArithmetic",
+     "statement": "Given the height calibration class, the class on Sha, (HS), (Rig) and the duality class, the class of the arithmetic package holds; proved in the collection's Lean development by a closed term from closed terms of the five classes.",
+     "hypotheses": [
+      "height calibration class",
+      "class on Sha",
+      "(HS)",
+      "(Rig)",
+      "duality class"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Proof.lean (the instance of Arithmetic); Biextensions/Construct.lean: exists_biext; Assembly/BirchSwinnertonDyer.lean: Sel.Arithmetic.functionBSD"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3c",
+      "target:1.4b_good",
+      "target:1.5c",
+      "target:2.6",
+      "target:2.7b",
+      "target:2.8b",
+      "target:2.8c",
+      "target:3.9b",
+      "target:3.10",
+      "target:3.11",
+      "roadmap:FunctionFieldLeadingTerms §5.18",
+      "roadmap:AbelianDualityAndLifting §3.6",
+      "roadmap:AbelianDualityOnTori §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "calibration against trace",
+       "kind": "computation",
+       "statement": "u the restriction of cT^i: endPair(u) = 0 and ord_0 + ord_inf = 0; with ord_0 - ord_inf, frac_4(2) != 0."
+      }
+     ]
+    },
+    {
+     "id": "3.12b",
+     "kind": "theorem",
+     "name": "Sel.Arithmetic.holds",
+     "statement": "The class of the arithmetic package holds: 3.12 with (HS) by 1.23, the class on Sha by DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3, (Rig) by AbelianSchemesAndArithmeticModuli §A0.3, the duality class by AbelianDualityOnToriPartII §3.12(b) given the top class (AbelianDualityOnTori §2.14) and (RE), and the height calibration class by 2.24.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here"
+     },
+     "prerequisites": [
+      "target:3.12",
+      "target:1.23",
+      "target:2.24",
+      "target:3.10b",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.3",
+      "roadmap:AbelianDualityOnTori §2.14",
+      "roadmap:AbelianDualityOnToriPartII §3.12",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3",
+      "roadmap:SchemeAndStackFoundations Layer 2 (its section on torsion of cohomology above the non-torsion locus, which DivisorClassesOnSurfacesOverFiniteFieldsPartIII adds)"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Deep local conditions",
+   "targets": [
+    {
+     "id": "4.13a",
+     "kind": "definition",
+     "name": "Depth.Good",
+     "statement": "Good(f, b, j): deep_b(j) sound, near zero, torsion-free ker loc, Q finite with #Q = volume(N, {0, inf}) p^((2j-1)d) (natural subtraction), and every n prime to p bijective on the geometric groups.",
+     "hypotheses": [
+      "f a family",
+      "b a tangent basis of A indexed by {1..d}"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Package.lean: Good"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1",
+      "roadmap:CrystalsAndSyntomicWindows §2.3",
+      "roadmap:NeronModelsAndHeights §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "E0: y^2 = x^3 - x over F_3: volume 16/3, #Q = 16 * 3^(2j-2), index 4 * 3^(j-1) at each end."
+      }
+     ]
+    },
+    {
+     "id": "4.13b",
+     "kind": "definition",
+     "name": "Depth.Package",
+     "statement": "The depth package: (eventual) if A_eta(K) is finitely generated, Good(f, b, j) for all large j; (kills) for every prime l (l = p allowed) and C > 0, for all large m every element of the l-primary part of the Q of deep_b(C m^2) is killed by l^floor(sqrt m).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Package.lean: Package"
+     },
+     "prerequisites": [
+      "target:4.13a",
+      "mathlib:AddCommGroup.primaryComponent"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "Depth.Cost.cell",
+     "statement": "For kappa finite, G smooth commutative over a separated S and s a kappa[[u]]-point: (a) level_l has finite index for l > 0; (b) Cost(#G(t)/#Tan_t G, level_1, u Tan) for a residue point t; (c) Cost passes from level_1 to level_l; (d) with a grid of gap c and 3c < j, Cost(v, cell_c(j), lattice(j)) and cell_c(j) has finite index.",
+     "hypotheses": [
+      "kappa finite",
+      "G smooth over separated S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Index.lean: finite_cut, local_cut, level_finite, mulLevel, Cost, Cost.step, Cost.levels, Cost.cell, cost_base; SelmerFiltrations/Depth.lean; SelmerFiltrations/Grid.lean"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §2.2",
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on the Lie bundle of a smooth group scheme, which NeronModelsAndHeights adds)",
+      "mathlib:AddSubgroup.index"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "(b) reads #G(kappa')",
+       "kind": "computation",
+       "statement": "G_m over F_p[[u]]: index of 1 + uF_p[[u]] is p - 1 = ((p-1)/p) p."
+      },
+      {
+       "name": "a cell",
+       "kind": "computation",
+       "statement": "G_a, grid e = u^-1, gap 1: cell_1(j) = lattice(j) = u^(j+1)F_p[[u]] for j >= 4, v = 1."
+      },
+      {
+       "name": "3c < j needed",
+       "kind": "non-example",
+       "statement": "j = 2: cell_1(2) = u^2 F_p[[u]], lattice(2) = u^3 F_p[[u]], indices p^2 != p^3."
+      }
+     ]
+    },
+    {
+     "id": "4.15a",
+     "kind": "theorem",
+     "name": "Depth.Cut.count",
+     "statement": "If d has a cut through onto maps r : B -> P, s : C -> Q with P, Q finite and 0 -> A' -> B -> C -> D' -> 0 is exact, then A', D' are finite and #A' #Q = #D' #P.",
+     "hypotheses": [
+      "P, Q finite",
+      "the four-term sequence exact"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/MVCut.lean: Cut, Cut.count"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.ShortComplex.SnakeInput"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "on Z",
+       "kind": "computation",
+       "statement": "d = 2 on Z, P = 0, Q = Z/2: 0 -> 0 -> Z -> Z -> Z/2 -> 0, both sides 2."
+      }
+     ]
+    },
+    {
+     "id": "4.15b",
+     "kind": "theorem",
+     "name": "Depth.mv_cut",
+     "statement": "For X over a finite field kappa, M quasi-coherent, U, V, I affine with I = U cap V, U cup V = X, and a cut of M(U) x M(V) -> M(I) with P, Q finite: H^0, H^1 finite, H^i = 0 for i >= 2, and #kappa^chi(M) #Q = #P.",
+     "hypotheses": [
+      "kappa finite",
+      "M quasi-coherent",
+      "two affine opens with affine intersection"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/MVCut.lean: diff, cut_cart, mv_cut"
+     },
+     "prerequisites": [
+      "target:4.15a",
+      "roadmap:NeronModelsAndHeights §3.4",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.Modules.mayerVietorisSequence_exact",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_two_le_of_isAffineOpen",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.eulerCharBelow",
+      "mathlib:CategoryTheory.GrothendieckTopology.MayerVietorisSquare.sequence_exact"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "on P^1",
+       "kind": "computation",
+       "statement": "M = O, charts and torus, P = kappa (constant term), Q = 0: chi(O) = 1."
+      },
+      {
+       "name": "injectivity on ker r needed",
+       "kind": "non-example",
+       "statement": "P = 0: kernel kappa, formula would give chi = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "Depth.lie_euler",
+     "statement": "For 0 < j with slack_v <= j at both ends and Q_0(j), Q_inf(j) finite: p^chi(N) p^((2j-1)d) = #Q_0(j) #Q_inf(j).",
+     "hypotheses": [
+      "0 < j",
+      "slack_v <= j",
+      "Q_v(j) finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/ROT.lean; SelmerFiltrations/ChartGlue.lean; SelmerFiltrations/Chart.lean; SelmerFiltrations/Euler.lean: read_cut, lie_euler; LaurentSeries/Window.lean"
+     },
+     "prerequisites": [
+      "target:1.26",
+      "target:4.15a",
+      "target:4.15b",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §2.2",
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:NeronModelsAndHeights §3.4",
+      "roadmap:CrystalsAndSyntomicWindows §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "E0 x T_p, d = 1, chi = 1, #Q_v(j) = p^j: both sides p^(2j)."
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "Depth.deep_volume",
+     "statement": "Given the class of Neron models: along_v bijective; for 3 slack_v < j the arithmetic group has finite nonzero index vol_v(N) #Q_v(j); for large j, #Q = volume(N, {0, inf}) p^((2j-1)d).",
+     "hypotheses": [
+      "the class of Neron models"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Volume.lean: base_cost, along_ar, ar_volume, deep_volume"
+     },
+     "prerequisites": [
+      "target:1.26",
+      "target:4.14",
+      "target:4.16",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "roadmap:NeronModelsAndHeights §3.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "vol_v = 4/3, #Q_v(j) = 3^j: index 4 * 3^(j-1)."
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "Depth.deep_sound",
+     "statement": "If 3 slack_v < j at both ends, deep_b(j) is sound; if 3 slack_v < j and n is prime to p, n is bijective on the geometric group at v.",
+     "hypotheses": [
+      "3 slack_v < j"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Sound.lean: deep_sound, deep_geo_bij"
+     },
+     "prerequisites": [
+      "target:1.26",
+      "target:1.5a",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = p fails",
+       "kind": "non-example",
+       "statement": "p maps level(l) into level(2l); for G_m, x -> x^p sends 1 + u^l k_p[[u]] into 1 + u^(pl) k_p[[u]]."
+      }
+     ]
+    },
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "Depth.deep_torsFree",
+     "statement": "If 3 slack_v < j at both ends, deep_b(j) is near zero; if A_eta(K) is finitely generated, for large j ker loc is torsion-free.",
+     "hypotheses": [
+      "3 slack_v < j for (a)",
+      "A_eta(K) finitely generated for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Global.lean: deep_near, eventual_sep, eventual_deep_loc, deep_torsFree"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.6",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §2.2",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "E0 x T_3: a constant point P != 0 is not trivial mod u, so ker loc = 0 at large depth."
+      }
+     ]
+    },
+    {
+     "id": "4.20",
+     "kind": "theorem",
+     "name": "Depth.killed_end",
+     "statement": "Given the class of Neron models: for every prime l, C > 0 and end v, for large m, l^floor(sqrt m) kills the v-component of every l-primary element of the Q of deep_b(C m^2).",
+     "hypotheses": [
+      "the class of Neron models",
+      "C > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/SelmerFiltrations.lean: room, kill, killed_end; SelmerFiltrations/Depth.lean"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "target:4.17",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §2.2",
+      "mathlib:AddCommGroup.primaryComponent"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "killing lemma",
+       "kind": "computation",
+       "statement": "l = 2, p = 3, N1 = 12: order-4 element killed by 3^5 * 12 is killed by 2^v_2(12) = 4."
+      },
+      {
+       "name": "l = p",
+       "kind": "computation",
+       "statement": "p = 2, N1 = 3, r = 3: an element of order 8 is killed by 2^(r + v_2(3)) = 8, bound attained."
+      }
+     ]
+    },
+    {
+     "id": "4.21",
+     "kind": "theorem",
+     "name": "Depth.instPackageOfNeron",
+     "statement": "Given the class of Neron models, the depth package holds; proved in the collection's Lean development (closed term from the closed term of the class of Neron models, which takes the class of the dual and (R0)).",
+     "hypotheses": [
+      "the class of Neron models"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/SelmerFiltrations.lean: instPackageOfNeron; Assembly/BirchSwinnertonDyer.lean: Depth.Package.functionBSD, Neron.functionBSD"
+     },
+     "prerequisites": [
+      "target:4.13b",
+      "target:4.17",
+      "target:4.18",
+      "target:4.19",
+      "target:4.20"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.21b",
+     "kind": "theorem",
+     "name": "Depth.Package.holds",
+     "statement": "The depth package holds, and so do 4.17 and 4.20, with no hypothesis: they use only clause (4) of NeronModelsAndHeights §2.2(b).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here"
+     },
+     "prerequisites": [
+      "target:4.21",
+      "roadmap:NeronModelsAndHeights §2.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.25",
+     "kind": "theorem",
+     "name": "Depth.every_slack",
+     "statement": "For admissible slacks gamma = (gamma_0, gamma_inf) (both grids of gap gamma_v), 4.16, 4.17(b),(c), 4.18, 4.19, 4.20 and the depth package hold for deep_(b, gamma).",
+     "hypotheses": [
+      "gamma_v admissible at both ends"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; compare CrystalsAndSyntomicWindowsPartVII §3.9"
+     },
+     "prerequisites": [
+      "target:4.16",
+      "target:4.17",
+      "target:4.18",
+      "target:4.19",
+      "target:4.20",
+      "target:4.21b",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §2.3",
+      "roadmap:CrystalsAndSyntomicWindowsPartVII §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "slack-independent order",
+       "kind": "computation",
+       "statement": "constant family: index 4 * 3^(j-1) for every admissible gamma."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "FunctionFieldLeadingTerms",
+   "sections": [
+    "§5.17",
+    "§5.18"
+   ],
+   "what": "goodness of fibres and products of frames; the wide map of a condition"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1",
+    "§2.3"
+   ],
+   "what": "k_p, phi, L_p^g, returning elements; tangent bases"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "sections": [
+    "§0.8",
+    "§1.1"
+   ],
+   "what": "frames, cup, conditions, Selmer and compact frames, low-degree lemma"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVII",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§2.3",
+    "§3.9"
+   ],
+   "what": "ends, grids, congruence cells, disks, deep conditions, levels, Frobenius descent, Lang on disks"
+  },
+  {
+   "roadmap": "AbelianDualityOnTori",
+   "sections": [
+    "§1.5",
+    "§2.6",
+    "§2.8",
+    "§2.14",
+    "§3.9"
+   ],
+   "what": "unit condition, Pic of a PID, Splits, extensions, top class, duality class"
+  },
+  {
+   "roadmap": "AbelianDualityOnToriPartII",
+   "sections": [
+    "§3.9",
+    "§3.12"
+   ],
+   "what": "the duality class"
+  },
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1",
+    "§3.6"
+   ],
+   "what": "groups over a base, tangent modules, biextensions and row extensions, (Rig)"
+  },
+  {
+   "roadmap": "NeronModelsAndHeights",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§2.3",
+    "§3.4"
+   ],
+   "what": "the line and its torus window; Neron models; identity models; Lie bundle and volumes"
+  },
+  {
+   "roadmap": "NeronModelsAndHeightsPartII",
+   "sections": [
+    "§3.3"
+   ],
+   "what": "IsHeight; its addition to HeightsRationalPointsAndObstructions Layer 1 (pairing by local orders on identity components)"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3"
+   ],
+   "what": "bases, the sheaf of points and Sha, Sha over windows; its additions to GAEC, NM and SSF"
+  },
+  {
+   "roadmap": "RankGapsOnThickCrosses",
+   "sections": [
+    "Layer 2 of SchemeAndStackFoundations (Godement cochains)"
+   ],
+   "what": "Godement cochains on the small etale site"
+  },
+  {
+   "roadmap": "GaloisActionOnEtaleCohomology",
+   "sections": [
+    "Layer 2"
+   ],
+   "what": "the Frobenius fibre sequence over a finite field (DIV-III's section)"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§2.6",
+    "Layer 2"
+   ],
+   "what": "affine vanishing; Godement, henselian and torsion sections added there"
+  },
+  {
+   "roadmap": "HeightsRationalPointsAndObstructions",
+   "sections": [
+    "Layer 1"
+   ],
+   "what": "NMH II's section on the Neron-Tate pairing by Neron models"
+  },
+  {
+   "roadmap": "NeronModelsAndSemistableAbelianVarieties",
+   "sections": [
+    "§1.8",
+    "Layer 1",
+    "Layer 6"
+   ],
+   "what": "abelian schemes are Neron models; NMH's section (A3) on the Lie bundle; the section this roadmap adds"
+  },
+  {
+   "roadmap": "ReductiveGroupsPartII",
+   "sections": [
+    "§RG2.3.7"
+   ],
+   "what": "Lang's theorem"
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A0.3"
+   ],
+   "what": "(Rig) over every base"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIII",
+   "what": "3.9(a),(b), 3.12, 4.13(a),(b), 4.21 for the input over the torus; general forms 3.12(b), 4.21(b), 4.25"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "closed terms of 2.7, 3.12 and 4.21 as provenance"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "nm-connected-neron-localization-open-curve",
+   "title": "Connected Néron localization over an open of a curve over a finite field",
+   "neededBy": [
+    "3.10"
+   ],
+   "detail": "For a smooth projective geometrically connected curve B over a finite field with function field K, a dense open U, an abelian variety A over K with Neron model M over U and G = M^0: the image of H^1(U, G) -> H^1(K, A) is L_U(A), its kernel is coker(A(K) -> sum_v Phi_v(kappa(v))), Sha is the subgroup of L_U(A) trivial outside U, and for an abelian scheme over U the map is injective, and its restriction to the classes trivial outside U is a bijection onto Sha (the full image is L_U(A): for K = F_3(T), U = G_m and E0 : y^2 = x^3 - x, the push-out of the torsor z^2 = T along (0,0) lies in the image and is nonzero at T = 0). Route: M = j_*A, the localization description over a Dedekind scheme of finite type over Z, Lang and henselian lifting, the component sequence. Milne ADT III 9.2 (U = B), II 5.5.",
+   "needs": "The connected Néron localization sequence over a dense open of a curve over a finite field, with Ш the classes of L_U(A) trivial outside U.",
+   "supplier": "NeronModelsAndSemistableAbelianVarieties",
+   "section": "Layer 6: interfaces for modularity and finiteness"
+  },
+  {
+   "slug": "family-over-the-torus-window",
+   "title": "Families over the torus window",
+   "neededBy": [
+    "1.26"
+   ],
+   "detail": "A family over the torus window of the line over F_p: projective abelian schemes A, D over T_p with P making (A, D, P) a dual pair (AbelianDualityAndLifting §1.1(b)), abelian varieties A_eta, D_eta over K with Neron models N, M over P^1 (NeronModelsAndHeights §2.2(a)), and cartesian arrows A -> N, D -> M along the torus inclusion; with the generic arrows and the generic duality. It belongs in TransferToTheTorus Layer 1 (families over a window of any base, its filed §1(a)); that roadmap is not on main and has no design, so the torus-window case is stated here as 1.26.",
+   "needs": "Families over the torus window: the dual pair, generic fibres, Neron models over the line and cartesian arrows.",
+   "supplier": "FunctionFieldLeadingTermsPartII",
+   "section": "Layer 1: Selmer conditions over the torus"
+  }
+ ]
+}
