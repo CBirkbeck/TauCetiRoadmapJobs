@@ -275,9 +275,11 @@ because `X` has dimension one (DivisorClassesOnSurfacesOverFiniteFieldsPartIII �
 means `q_v > pⁿ`. The finiteness of the places of bounded degree is also AlgebraicCurves §5.6 for
 function fields over finite fields, and FunctionFieldArithmetic §5.1 takes it from there.
 
-Route of (i). `X` is H-projective over `𝔽_p`: `π` is projective over the field `k`, hence H-projective
-(StableReduction §2.9 (c)), `Spec k → Spec 𝔽_p` is H-projective, `Spec k` being a closed point of
-`ℙ¹_(𝔽_p)`, and composites of H-projective morphisms are H-projective (StableReduction §2.9 (b);
+Route of (i). `X` is H-projective over `𝔽_p`: `π` is projective over the field `k`, hence H-projective,
+a finite-type module on `Spec k` being free of finite rank, so that its projective bundle is `ℙⁿ_k`
+(Conventions, Projectivity; the identification in the route of StableReduction §2.9 (a));
+`Spec k → Spec 𝔽_p` is H-projective, `Spec k` being a closed point of `ℙ¹_(𝔽_p)`, and composites of
+H-projective morphisms are H-projective (StableReduction §2.9 (b);
 Stacks, Lemma 29.44.7 (01WE)). `X` is smooth over `𝔽_p`, `k` being étale over `𝔽_p`, so it is
 geometrically reduced, and it has pure dimension one. Let `D = X ∖ U`,
 a finite set of places (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1(a)), and let `S` be one
@@ -314,9 +316,9 @@ with no class argument.
 
 *Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1;
 PadicDifferentialEquationsAndRigidCohomology §RD.5.6; SchemeAndStackFoundations §0.8 and AlgebraicCurves
-§12G; Mathlib `FiniteField.nonempty_algHom_of_finrank_dvd`, `FiniteField.pow_card_pow`,
-`IsIntegrallyClosed`, `JacobsonSpace`, `AlgebraicGeometry.Etale`, `AlgebraicGeometry.IsFinite`,
-`AlgebraicGeometry.Flat`.
+§12G; Tau Ceti `AlgebraicGeometry.Scheme.Hom.finite_setOf_natCard_residueField_eq`; Mathlib
+`FiniteField.nonempty_algHom_of_finrank_dvd`, `FiniteField.pow_card_pow`, `IsIntegrallyClosed`,
+`JacobsonSpace`, `AlgebraicGeometry.Etale`, `AlgebraicGeometry.IsFinite`, `AlgebraicGeometry.Flat`.
 
 **Checks.**
 
@@ -337,7 +339,8 @@ PadicDifferentialEquationsAndRigidCohomology §RD.5.6; SchemeAndStackFoundations
 
 ### Examples
 
-- `B = Line_p` with its torus window; the window of `ℙ¹_(𝔽_q)` minus the places of degree one.
+- `B = Line_p` with its torus window; the window of `ℙ¹_(𝔽_q)` minus its `𝔽_q`-rational points (the
+  places `v` with `κ(v) = 𝔽_q`).
 - An elliptic curve over `𝔽_q` with `U` the complement of its origin: (i) gives a cover of `Line_p`
   étale over the torus whose torus window lies in `U`.
 
@@ -447,10 +450,11 @@ Néron models of (a). Clause (1) over every connected Dedekind scheme is
 NeronModelsAndSemistableAbelianVarieties §1.9, and the route of (1) below specialises it.
 
 Clauses (1), (3) and (4) take no hypothesis beyond `B` and `A`. For a base of universe `0`, (R₀)_k
-holds under the statement (R₀) of DivisorClassesOnSurfacesOverFiniteFields §10.6, a named input there
-that quantifies over the fields of universe `0`, which no statement here asserts; so for such a base
-the four clauses hold together given (R₀), and in particular given (R₀) and the class of the dual, the
-form in which the formal library states them (c).
+holds under the statement (R₀) of DivisorClassesOnSurfacesOverFiniteFields §10.6, a named input there,
+which no statement here asserts. It quantifies over the perfect fields of positive characteristic of
+universe `0`, and the finite constant field `k` is one of them. So for such a base the four clauses hold
+together given (R₀), and in particular given (R₀) and the class of the dual, the form in which the
+formal library states them (c).
 
 (c) *Status and routes.* Clauses (1), (3) and (4) are T1, by the routes below. Clause (2) is T2: given
 (R₀)_k and the projective model `Y` below, its derivation is complete, and the existence of `Y` rests on
@@ -478,10 +482,12 @@ Route of (1). `X` is a connected Dedekind scheme: integral, Noetherian, regular 
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.isCommMonObj`), and the agreement in the API of (a) makes
 it a Néron model.
 
-Route of (3). `A` is projective over `K` (JacobianChallenge §E.2), hence H-projective
-(StableReduction §2.9 (c)). Let `A ⊆ ℙⁿ_K` be a closed immersion and `Ā` the scheme-theoretic
-closure of `A` in `ℙⁿ_X`. It is H-projective over `X`, reduced with every component dominating `X`,
-hence flat
+Route of (3). `A` is projective over `K` (JacobianChallenge §E.2), hence H-projective. For Tau Ceti's
+projectivity this holds because a finite-type module over the field `K` is free of finite rank, so its
+projective bundle is `ℙⁿ_K` (Conventions, Projectivity; the identification in the route of
+StableReduction §2.9 (a)); projectivity over the ring `K` is H-projectivity by StableReduction §2.9 (c).
+Let `A ⊆ ℙⁿ_K` be a closed immersion and `Ā` the scheme-theoretic closure of `A` in `ℙⁿ_X`. It is
+H-projective over `X`, reduced with every component dominating `X`, hence flat
 (SchemeAndStackFoundations §0.8, `flat_over_dedekind`), with generic fibre `A`. By
 SchemeAndStackFoundations §0.8 (`generic_fibre_spreading`, smoothness and geometric connectedness) and
 §0.9 (`spreading_out_models`, `finite_presentation_limits`, applied to the zero section, the group law
@@ -536,8 +542,10 @@ four clauses:
 The model `Y` is built in four steps:
 
 - (i) An initial projective model `X₀` over `X` with smooth total space, of dimension `dim A + 1`. It is
-  the model over a curve of ResolutionInPositiveCharacteristic §9.2 (c), given (R₀)_k. This is the only
-  place where the route of (2) uses (R₀)_k; steps (ii)–(v) use no further hypothesis.
+  the model over a curve of ResolutionInPositiveCharacteristic §9.2 (c), given (R₀)_k. That section asks
+  the base `X` H-projective over `k` and `A` H-projective over `K`, which they are, projectivity over a
+  field giving H-projectivity as in the route of (3). This is the only place where the route of (2)
+  uses (R₀)_k; steps (ii)–(v) use no further hypothesis.
 - (ii) Test points: at each place, a generic point of a component of the fibre of the smooth locus of
   `X₀` at which an integer order, computed from a basis of the tangent module at the point and a fixed
   basis of `Lie A` over `K`, is least.
@@ -578,10 +586,11 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; JacobianChallenge §E.2;
 NeronModelsAndSemistableAbelianVarieties §§1.1–1.5, 1.8–1.10 and 2.2;
 NeronModelsAndSemistableAbelianVarieties Layer 1 (its section 1.12 on base change of Néron models along
 regular maps of discrete valuation rings, which this roadmap adds at the end of that layer);
-SchemeAndStackFoundations §§0.8, 0.9, 0.21 and 4.13; DerivedDeRhamCohomology §0.23;
-DivisorClassesOnSurfacesOverFiniteFields §§4.5, 10.4 and 10.6; ResolutionInPositiveCharacteristic §§8.1
-and 9.2; AbelianSchemesAndArithmeticModuli §§A1.5 and A3.2; Tau Ceti
-`TauCeti.AlgebraicGeometry.Neron.NeronMappingProperty`,
+SchemeAndStackFoundations §§0.8, 0.9 and 0.21; DerivedDeRhamCohomology §0.23; for clause (2) and the
+formal library's routes, ResolutionInPositiveCharacteristic §§8.1 and 9.2,
+AbelianSchemesAndArithmeticModuli §§A1.5 and A3.2, DivisorClassesOnSurfacesOverFiniteFields §10.6 and
+SchemeAndStackFoundations §4.13; for the comparisons (d), DivisorClassesOnSurfacesOverFiniteFields §§4.5
+and 10.4; Tau Ceti `TauCeti.AlgebraicGeometry.Neron.NeronMappingProperty`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel`, `TauCeti.AlgebraicGeometry.Neron.NeronModel.grpObj`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.existsUnique_grpObj_isMonHom`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.isCommMonObj`,
@@ -591,7 +600,7 @@ and 9.2; AbelianSchemesAndArithmeticModuli §§A1.5 and A3.2; Tau Ceti
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.homMulEquiv`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.restrict`, `TauCeti.Excellence.RegularAlgebraMap`,
 `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials`,
-`TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv`; Mathlib
+`TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv`; Mathlib `Nat.card`,
 `IsDedekindDomain.flat_iff_torsion_eq_bot`, `KaehlerDifferential.exact_mapBaseChange_map`,
 `AlgebraicGeometry.Smooth`, `CategoryTheory.IsPullback`.
 
@@ -721,8 +730,8 @@ ResolutionInPositiveCharacteristic §8.1; Tau Ceti
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 (groups over a field). It uses
 NeronModelsAndSemistableAbelianVarieties §§1.1–1.5, 1.8–1.10, 1.12 (base change along regular maps of
 discrete valuation rings) and 2.2, JacobianChallenge §E.2 (abelian varieties are projective) and
-StableReduction §2.9 (H-projective morphisms) for the route of (3), SchemeAndStackFoundations §§0.8 and
-0.9 (spreading out), and
+StableReduction §2.9 (H-projective morphisms) for the routes of (2) and (3), SchemeAndStackFoundations
+§§0.8 and 0.9 (spreading out), and SchemeAndStackFoundations §0.21 (regular ring maps) and
 DerivedDeRhamCohomology §0.23 (p-bases) for the regularity in (4). For the
 formal library's route of (2) it uses ResolutionInPositiveCharacteristic §§8.1 and 9.2,
 DivisorClassesOnSurfacesOverFiniteFields §10.6, AbelianSchemesAndArithmeticModuli §§A1.5 and A3.2 and
@@ -779,7 +788,8 @@ locally free of the same rank.
   `vol_v(G) = #G(κ(v)) / #Lie_v(G) ∈ ℚ`. Here `G(κ(v))` is the group of points of `G` over the
   `κ(v)`-point of `X` at `v`, `Lie_v(G)` is the tangent space of `G` at the origin over that point (the
   kernel of `G(κ(v)[ε]) → G(κ(v))`), and `#` is Mathlib's `Nat.card`.
-- For a finite set `E` of places, the *volume* is `volume(G, E) = q^χ(G) · ∏_(v∈E) vol_v(G)`.
+- For `G` smooth and a finite set `E` of places, the *volume* is
+  `volume(G, E) = q^χ(G) · ∏_(v∈E) vol_v(G)`.
 
 These are numbers of the group `G` given, not of its identity component.
 
@@ -822,9 +832,9 @@ defines no Lie bundle beyond that name.
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; StableReduction §0.1; SchemeAndStackFoundations
 §§0.8, 2.5, 2.6 and 3.8; NeronModelsAndSemistableAbelianVarieties §1.11;
 NeronModelsAndSemistableAbelianVarieties Layer 1 (its section 1.13 on the Lie bundle of a smooth group
-scheme, which this roadmap adds at the end of that layer); FunctorOfPoints §5.1;
-DivisorClassesOnSurfacesOverFiniteFields §§4.5 and 10.4; AbelianSchemesAndArithmeticModuli §A1.3; Tau Ceti
-`AlgebraicGeometry.Scheme.relativeDifferentials`,
+scheme, which this roadmap adds at the end of that layer); FunctorOfPoints §5.1; for the comparisons,
+DivisorClassesOnSurfacesOverFiniteFields §§4.5 and 10.4 and AbelianSchemesAndArithmeticModuli §A1.3;
+Tau Ceti `AlgebraicGeometry.Scheme.relativeDifferentials`,
 `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials`,
 `Derivation.cotangentDualBaseChangeEquiv`, `AlgebraicGeometry.Scheme.Modules.eulerCharBelow`,
 `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`; Mathlib
@@ -1072,9 +1082,10 @@ formal library's route of §2.2(b)(4).
 ### From TauCetiRoadmap.StableReduction
 
 §0.1 (the sheaf `Ω_(X/S)` of a morphism over a non-affine base, glued from the affine case, with its
-base-change isomorphism), for §3.4; §2.9 (H-projective and H-quasi-projective morphisms, with (b) their
-composites, base changes and closed immersions and (c) H-projectivity over `Spec R` as projectivity over
-`R`), for the Conventions and the routes of §1.1(d)(i) and §2.2(b)(3).
+base-change isomorphism), for §3.4; §2.9 (H-projective and H-quasi-projective morphisms, with (a) the
+identification, in its route, of the projective bundle of a free module of rank `n + 1` with `ℙⁿ`, (b)
+their composites, base changes and closed immersions and (c) H-projectivity over `Spec R` as
+projectivity over `R`), for the Conventions and the routes of §1.1(d)(i) and §2.2(b)(2)–(3).
 
 ### From TauCetiRoadmap.AlgebraicCurves
 
