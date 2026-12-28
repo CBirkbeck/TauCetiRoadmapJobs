@@ -374,9 +374,10 @@ and every finite family, in particular every matrix over `GW`, has a common supp
 
 Route T2. The order bound from the growth condition of the weak completion: `x` is the sum of a series
 `Σ_k p^k y_k` in which, for one finite subset `s` of `A`, each `y_k` is obtained from elements of `S` by
-sums and at most `k` multiplications by elements of `s`; its truncation at `n` is congruent to `x`
-modulo `pⁿ` and is such an expression with at most `n` multiplications; with `c ∈ ℕ` such that `f(z)`
-has no coefficient below `−c` for every `z ∈ s`, induction on the expression gives the bound `−c·n`
+sums and at most `k + 1` multiplications by elements of `s`; its truncation `Σ_{k<n} p^k y_k` at `n` is
+congruent to `x` modulo `pⁿ` and is such an expression with at most `n` multiplications (`k + 1 ≤ n`
+for every retained index); with `c ∈ ℕ` such that `f(z)` has no coefficient below `−c` for every
+`z ∈ s`, induction on the expression gives the bound `−c·n`
 (order `≥ 0` on `S`, at most `c` lost at each multiplication, sums); the formal library has this for
 every natural number in place of `p`. Supports: from the order bound for `ι_0` and for `ι_∞` (`GW` is
 the weak completion of `ℤ[T, T⁻¹]` relative to `ℤ`); the two approximants agree modulo `pⁿ` in
@@ -423,8 +424,9 @@ proj_mul_σ.)
 **Checks.**
 - With `x = (ι_0(g), ι_∞(g))` for a Laurent polynomial `g` over `W_n`, the projection is `g_i − g_i = 0`
   on the window, as (ii) requires.
-- (ii) needs `j > 0`: for `j = 0` the constant `g = 1` has `ι_0(1)` and `ι_∞(1)` in the tail of order `0`
-  (no coefficient of negative index) and is not `0`.
+- (ii) needs `j > 0`: for `j = 0` and `n = 1`, where `W_1 = k` and `G_c/p = k[T, T⁻¹]`, the constant
+  `g = 1` has `ι_0(1)` and `ι_∞(1)` in the tail of order `0` (no coefficient of negative index) and is not
+  `0`. (At `n = 0` every group here is `0`, and (ii) holds for every `j`.)
 - (iii) at `p = 2`, `n = 1`, `b = T` (support `1`), `j = 2`, `x = (1, 0)`: the window is `{−1, 0, 1}`,
   `proj_2(x) = (0, 1, 0)`, the left side is the projection of `(T, 0)`, `(0, 0, 1)`, and the right side
   is `c_i(T)·a_W(1)` at `k = 0`, `(0, 0, 1)`.
@@ -620,7 +622,7 @@ with kernel in the radical of `pR`, `X → Spec k` smooth and quasi-projective, 
 maps `A(s) → A(φ∘s)` and `E(s) → E(φ∘s)` are onto. Route T2: `X` has an ample line bundle (it is
 quasi-projective over an affine scheme), so Jouanolou's device gives an affine scheme `Y` and a morphism
 `Y → X` that is a torsor under a vector bundle, Zariski-locally on `X` an affine space `𝔸^m_U → U`,
-through which every morphism from an affine scheme to `X` factors (SchemeAndStackFoundations §4.26;
+through which every morphism from an affine scheme to `X` factors (SchemeAndStackFoundations §4.27;
 Jou73, Lemme 1.5; Asok09, Proposition 4.3 and Remark 4.4); the coordinate ring of `Y` is a smooth
 `k`-algebra and the `S`-point factors through `Y`, where it lifts by the lifting of smooth algebras over
 weakly complete rings (AbelianDualityAndLiftingPartII §3.5(d), second statement); for `E`, lift the
@@ -638,7 +640,7 @@ this clause (universal vector extensions, and lifting along surjections out of w
 `HenselianRing R I`), `s : k → R` a ring map and `X` smooth and quasi-projective over `Spec k`. Prove:
 every point of `X` over the composite `k → R → R/I` lifts to a point over `s`; hence the maps
 `A(s) → A(k → R/I)` and `E(s) → E(k → R/I)` of (i) are onto along every henselian pair. Route, written
-here: Jouanolou's device (SchemeAndStackFoundations §4.26) gives an affine scheme `Y = Spec B` and a
+here: Jouanolou's device (SchemeAndStackFoundations §4.27) gives an affine scheme `Y = Spec B` and a
 smooth morphism `Y → X` that is a torsor under a vector bundle, so that `B` is smooth over `k`, and
 every morphism from an affine scheme to `X` factors through `Y → X` (the torsor pulled back to an affine
 scheme is trivial); so the point lifts to `y : B → R/I` over `k`; `B ⊗_k R` is smooth over `R` and `y`
@@ -667,11 +669,15 @@ an `R`-algebra `S` are the solutions `y ∈ S^I` of `y_i^p = Σ_j a_ij y_j`. The
 about groups, and 2.3(h) needs it. The ideal is `boxIdeal`, the algebra `BoxAlgebra`,
 and the basis statement is `exists_basis_boxMonomials`.
 
-Route T1. Fix a monomial order refining the total degree. The leading term of
+Route T1. If `R = 0`, `K(a)` and every `R`-module are `0`, and the classes of the box monomials form a
+basis; so let `R ≠ 0`. Fix a monomial order refining the total degree. The leading term of
 `g_i = x_i^p − Σ_j a_ij x_j` is `x_i^p`, with coefficient `1`; this is where `p > 1` enters. With
 `L_i = Σ_j a_ij x_j`, the S-polynomial of `g_i` and `g_j` (`i ≠ j`) is
-`x_j^p g_i − x_i^p g_j = L_j g_i − L_i g_j`, and the two products have distinct leading monomials (the
-exponent of `x_i` is at least `p` in the first and at most `1` in the second), so it has remainder `0`.
+`x_j^p g_i − x_i^p g_j = L_j g_i − L_i g_j`. A product `q·g_i` with `q ≠ 0` has leading monomial that of
+`q` times `x_i^p`, the leading coefficient of `g_i` being `1`. If `L_i` or `L_j` is `0`, the S-polynomial
+is `0` or a single such product, `L_j g_i` or `−L_i g_j`, and has remainder `0`. If both are nonzero, the
+two products have distinct leading monomials (the exponent of `x_i` is at least `p` in the first and at
+most `1` in the second), so neither cancels the other's leading term and it has remainder `0`.
 By Buchberger's criterion for leading coefficients that are units (Tau Ceti
 `MonomialOrder.isGroebnerBasis_span_of_isRemainder_sPolynomial_zero`) the `g_i` form a Gröbner basis
 of the ideal they generate; its standard monomials, those divisible by no `x_i^p`, are the box
@@ -693,8 +699,10 @@ route applies. The statement here holds over every ring and for every integer `p
 - `I = {1}`, `p = 2`: `R[x]/(x² − a x)` is free on `1, x`, and its `R`-algebra maps to `R` are the
   solutions of `y² = ay`: `0` and `a` when `R` is a domain, while over `R = ℤ/4` with `a = 0` they are `0`
   and `2`.
-- `p > 1` is needed: for `p = 1`, `|I| = 1` and `a = 1` the relation is `x − x = 0`, `K(a) = R[x]`, which
-  is not free of rank `1^1 = 1`.
+- `p > 1` is needed: for `p = 1`, `|I| = 1`, `a = 1` and `R = ℤ` the relation is `x − x = 0`,
+  `K(a) = ℤ[x]`, which is not free of rank `1^1 = 1`: `1` and `x` are linearly independent over `ℤ`, and
+  a free `ℤ`-module of rank one has no two independent elements. (Over `R = 0` the statement holds for
+  every `p`, every module being `0`.)
 - `R = 𝔽_p`, `|I| = 1`, `a = 1`: `K(a) = 𝔽_p[x]/(x^p − x) ≅ 𝔽_p^p`, with `p` maps to `𝔽_p`, the
   solutions of `y^p = y`.
 - `I = ∅`: `K(a) = R`, free on the one empty monomial, and `p^0 = 1`.
@@ -757,8 +765,8 @@ AbelianDualityAndLiftingPartII §1.1 (clause (b)); 1.1(h) uses 1.6 and AbelianDu
 and 1.2(h) use AbelianDualityAndLiftingPartII §1.1 (clause (a)), and 1.2(a) also the section on weak
 completeness relative to a subring at the end of AdicSpacesPartIV Layer F1 (its integral clause);
 1.2(e) and 1.2(f) use only Mathlib; 1.2(i) uses AbelianDualityAndLiftingPartII §§1.2 and 3.5 (clauses
-1.2(c) and 3.5(d)), SchemeAndStackFoundations §4.26 (Jouanolou's device) and clause (j) of its section;
-1.2(j) uses SchemeAndStackFoundations §§0.14 and 4.26 and AbelianDualityAndLiftingPartII §1.2 (clause
+1.2(c) and 3.5(d)), SchemeAndStackFoundations §4.27 (Jouanolou's device) and clause (j) of its section;
+1.2(j) uses SchemeAndStackFoundations §§0.14 and 4.27 and AbelianDualityAndLiftingPartII §1.2 (clause
 (c)). 1.5 uses Mathlib and Tau Ceti; 1.6
 uses AbelianDualityAndLiftingPartII §1.1 (clause (a)).
 
@@ -1321,7 +1329,7 @@ Cited and not restated:
   stated by NeronModelsAndHeights.
 - The integral clause of weak completeness relative to a subring: the section on weak completeness
   relative to a subring at the end of AdicSpacesPartIV Layer F1, stated by AbelianDualityAndLiftingPartII.
-- Jouanolou's device: SchemeAndStackFoundations §4.26, at the end of its Layer 4.
+- Jouanolou's device: SchemeAndStackFoundations §4.27, at the end of its Layer 4.
 - Commutative groups over a field, their points and Lie algebras:
   DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1.
 - Henselian pairs and the lifting of smooth algebras along them: SchemeAndStackFoundations §0.14; the
@@ -1349,8 +1357,10 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
 ### From Mathlib
 
 - `Function.periodicPts` (returning elements); `AlgebraicClosure`; `LaurentPolynomial`, `LaurentSeries`;
-  `AdicCompletion`, `IsAdicComplete`, `PadicInt`; `surjective_of_mkQ_comp_surjective` (an additive map
-  from an `I`-adically complete module to an `I`-adically separated one, onto modulo `I`, is onto).
+  `AdicCompletion`, `IsAdicComplete`, `PadicInt`; `surjective_of_mkQ_comp_surjective` (for an ideal `I`
+  of a ring `B`, a `B`-linear map from an `I`-adically precomplete `B`-module to an `I`-adically
+  separated one, onto modulo `I`, is onto; in 1.1(g) `B = ℤ`, `I = pℤ`, and additive maps are
+  `ℤ`-linear).
 - `WittVector.teichmuller`, `WittVector.frobenius`, `WittVector.frobenius_bijective` (perfect
   coefficients), `WittVector.equiv` (`W(𝔽_p) ≅ ℤ_p`), `WittVector.frobenius_frobeniusRotation` and
   `WittVector.RecursionBase.solution_ne_zero` (for `k` algebraically closed of characteristic `p` and
@@ -1445,7 +1455,7 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
 
 - §0.14: *henselian_smooth_lifting*, for a henselian pair `(R, I)` and a smooth `R`-algebra `A`, every
   `R`-algebra map `A → R/I` lifts to `R`. §2.9: `𝔾_a` on the big site and the vector groups.
-- §4.26, at the end of Layer 4: Jouanolou's device. For a scheme `X` with
+- §4.27, at the end of Layer 4: Jouanolou's device. For a scheme `X` with
   invertible sheaves `L_0, …, L_m` and sections `s_j` whose non-vanishing loci are affine and cover `X`
   (for instance a quasi-compact scheme with an ample invertible sheaf, in particular a scheme
   quasi-projective over an affine scheme), there are a vector bundle `F` of rank `m` and an `F`-torsor

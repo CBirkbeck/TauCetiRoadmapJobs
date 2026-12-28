@@ -1,4 +1,4 @@
-### 4.26 Jouanolou's device: affine torsors under vector bundles
+### 4.27 Jouanolou's device: affine torsors under vector bundles
 
 Let `X` be a scheme with invertible sheaves `L_0, …, L_m` and global sections `s_j ∈ Γ(X, L_j)` such
 that every non-vanishing locus `X_{s_j}` is affine and the `X_{s_j}` cover `X`. This holds for a
