@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~212",
+  "head": "a882d7d4248a26379cdcb644578119566b05b622",
+  "pr": 9800,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 66 changed lines since 9ba955a; §3.9 recomputed clause by clause and Check by Check on P^1 with one and two points removed; Tate 1968 read at both locators (Numdam); JacobianChallenge §B.2 on main and the two Tau Ceti declarations opened at the pin; the seeded sample does not meet the change; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; previous C01 (References entry) repaired",
+  "text": "6d067126ea2f2794",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a882d7d4248a26379cdcb644578119566b05b622",
+   "head": "5da47b8af5e417a007afdd2a26598d87f2c68600",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  }
+ }
+}
