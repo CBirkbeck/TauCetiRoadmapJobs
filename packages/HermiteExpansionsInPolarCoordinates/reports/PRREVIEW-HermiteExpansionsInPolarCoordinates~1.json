@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HermiteExpansionsInPolarCoordinates~1",
+  "head": "a7e7ada3ab5c6b3b77511749eed3620f280cd124",
+  "pr": 9844,
+  "folder": "HermiteExpansionsInPolarCoordinates",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled sections and every headline recomputed by hand or numerically (Hille-Hardy at five parameter values including poles of Gamma, Mehler's kernel in polar form at d = 2, Fourier eigenvalues, rotation brackets, barycentre covariances, harmonic projection); all agree. Suggested.lean elaborates with 22 sorry warnings only; one-tactic probe closes none of the 22. Dependency, section and signs checks: 0 problems. Six supplier citations resolved on main and state what is used. 25 library declarations opened at the pins. No cited book (Dunkl-Xu, Andrews-Askey-Roy, Zhdanov, Chapman-Cowling) is legally readable: 0 of 17 locators checked against the text, wording and arrangement not compared; venues verified from Crossref. No filed text.",
+  "text": "2b56368fbcb8b349",
+  "supplier_gaps": "add"
+ }
+}
