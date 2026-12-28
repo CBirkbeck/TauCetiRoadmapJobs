@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PivotalSpherical~28",
+  "head": "62d2d5302bc50576be53123e794de5d4a47a41f4",
+  "pr": 9794,
+  "folder": "PivotalSpherical",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 33 changed lines since ce70b86. Checked: the 21 Tau Ceti declarations named in the new In Tau Ceti lines of 6.1, 6.2, 11.1, 11.2, 11.7 and the corrected supplier-contract entry, at the pin f98bd9c (two names of the 11.7 line are absent at the pin: C01; Suggested.lean restates three theorems the pin proves: C02, probe elaborates with 21 sorry warnings); locators of 6.2 (sample), 6.1 and 11.1 in ENO and EGNO; fingerprint record (6 units editorial, correct); depcheck 0 problems, section check 0 findings, elaboration of Suggested.lean with 24 sorry warnings only; adversarial table with computed values. The description's CategoricalOperatorAlgebras counts describe the later head 478f568, where this folder is identical.",
+  "text": "b17946962a06eb55",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "62d2d5302bc50576be53123e794de5d4a47a41f4",
+   "head": "e73d0dc51e90ecd739fbd5e8e557c42ed0fe9cd1",
+   "findings": 2,
+   "lines": 59,
+   "folders": [
+    "PivotalSpherical"
+   ],
+   "corrections": true,
+   "onto": "478f5687ca87322b6373f278a546b8c4cdfbfd88"
+  }
+ }
+}
