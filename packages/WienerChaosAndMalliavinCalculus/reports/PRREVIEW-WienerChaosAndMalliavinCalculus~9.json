@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WienerChaosAndMalliavinCalculus~9",
+  "head": "7f4d15aec96233c491416ac369ec0e611ee6afc5",
+  "pr": 8629,
+  "folder": "WienerChaosAndMalliavinCalculus",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 7f4d15a; checked revised PR title/description against the base diff, all previous remarks, the automatic-check report, four supplier sections and two pinned declarations; computed adapted-isometry and Clark–Ocone witnesses for section 7.4 named by the description. Dependency check and section check pass; targeted build and direct elaboration pass with 45 sorry warnings only. Unchanged seeded source sample and source-access limitations carried from the previous review.",
+  "text": "b38d9bbd0b2ee518",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7f4d15aec96233c491416ac369ec0e611ee6afc5",
+   "head": "93f9915efb287c828644af8327d5be744f52366a",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "WienerChaosAndMalliavinCalculus"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8f7d535ec7c54c07",
+   "to": "b38d9bbd0b2ee518"
+  }
+ }
+}
