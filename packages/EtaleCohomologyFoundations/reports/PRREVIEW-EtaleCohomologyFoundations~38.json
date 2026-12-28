@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~38",
+  "head": "0baf5341c6e9e05e2a9f8fe8aa81030624594a15",
+  "pr": 9832,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 100 changed lines since 8c4420f. Both added sections (F.0.A3, F.9) and the added References line read in full against Stacks Section 59.75 (0GJ2, 0GJ5, 0GJ6, 0GJ7, 0GKC) and Milne ADT II 2.3-2.4; the previous finding R01 and corrections C02-C04 are repaired, C01 is deferred (D01), C05 is untouched text carried as C01. Adversarial table of 15 rows with computed values; supplier citations of SchemeAndStackFoundations 2.11 and 2.15 resolved on main; Tau Ceti and Mathlib declarations opened at the pins. Of the seeded sample only 0.7 is affected (cited by F.9) and states the triangle used. Automatic checks all passed (depcheck 0 problems, sections 0 findings, no supplier gap); Suggested.lean unchanged, elaborates with sorry as the only warning.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: #8224 adds `### F.9 Gerbes neutralised along a closed subscheme` at the end of Layer EC.3 (line 856 at its head), and this pull request adds `### F.9 Compact support on a curve as a fibre over th",
+    "where": "the rebase of whichever of #8224 and #9832 merges second",
+    "raised": "PRREVIEW-EtaleCohomologyFoundations~37"
+   }
+  ],
+  "text": "63ff1a46d92d945a",
+  "supplier_gaps": "add"
+ }
+}
