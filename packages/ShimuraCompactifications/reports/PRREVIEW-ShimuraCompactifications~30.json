@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~30",
+  "head": "71c17c1b78390c12bd432ef54404dfddcba81d7a",
+  "pr": 9810,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 27 changed lines since 8c4420f. The one change is the supplier addition §6.19 (iterated Frobenius and Verschiebung, end of Layer 6), checked in full: both identities and the induction route recomputed; degree p^(ng), fppf epimorphism and uniqueness checked on G_m, G_a, elliptic curves, étale groups, alpha_p and mu_p; all four Checks evaluated; the two cited Tau Ceti declarations and finrank_comp / iterateRelativeFrobenius_add confirmed by #check at the pin; 6.18's Stacks Tag 0FW2 checked; no duplicate owner on main, at the open heads or at the pin; consumer use (AbelianDualityAndLifting §3.5 (a)) traced clause by clause. Seeded sample: only 6.18 is relied on by the change; the other fourteen targets lie in untouched, unaffected text. Automatic checks all passed; my own runs: depcheck 0 problems, sections 0 findings, Suggested.lean elaborates with one sorry warning. Record kept (10 layers, 0 removed, 0 deletions). Untouched-text remarks: C01 (Layer 6 opening), N04 (§0.22 names, the previous review's notes).",
+  "text": "6c6f50705412cffd",
+  "supplier_gaps": "add"
+ }
+}
