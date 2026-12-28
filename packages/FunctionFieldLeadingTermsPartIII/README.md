@@ -37,8 +37,9 @@ The headline theorems are these.
   identity (which its owner proves from six named inputs) and the class of the sign remain as
   hypotheses.
 
-FunctionFieldLeadingTerms supplies fractions, leads, inversion costs and the twisted length test;
-FunctionFieldLeadingTermsPartII families over the torus window and the arithmetic and depth packages;
+FunctionFieldLeadingTerms supplies fractions, leads, L-fractions, families over the window of the line,
+inversion costs and the twisted length test; FunctionFieldLeadingTermsPartII the arithmetic and depth
+packages;
 CrystalsAndSyntomicWindowsPartVI fibres, frames, cup products, squares and the window comparison;
 CrystalsAndSyntomicWindows the weak completion, Teichmüller evaluation and Witt vectors;
 PadicDifferentialEquationsAndRigidCohomology Dwork operators, to whose trace formulas this roadmap adds
@@ -66,19 +67,24 @@ that remain once their homes have proved the others.
   is not used. Section 3.12 is a general form beside 3.10, which follows from it.
 - **The family's suppliers.** A family citation `§N(x)` of another part is the section of that part's
   README with minor id `N` and clause `(x)`: FunctionFieldLeadingTerms §§1.1–1.3, 1.5, 2.7, 3.10,
-  4.23, 5.16 and 5.20 (filed `§§1–3, 5, 7, 10, 16, 20`); FunctionFieldLeadingTermsPartII §§3.9, 3.12,
-  4.13 and 4.21 (filed `§§9, 12, 13, 21`), with its §1.26 for families over the torus window; CrystalsAndSyntomicWindows §1.1 with its clauses (filed
-  `§1(x)`); CrystalsAndSyntomicWindowsPartIV §3.4 (filed `§4`); CrystalsAndSyntomicWindowsPartV §2.2
-  (filed `§2`); CrystalsAndSyntomicWindowsPartVI §§0.8, 1.1, 2.3, 3.6 and 3.7 (filed `§§1, 3, 6, 7`);
-  CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7 (filed `§§1, 7`); AbelianDualityAndLiftingPartII
-  §§1.2, 3.5 and 3.9 (filed `§§2, 5`); NeronModelsAndHeights §3.4 (filed `§4`);
-  NeronModelsAndHeightsPartII §§1.1 and 3.3 (filed `§§1, 3`); AbelianDualityOnTori §2.6 (filed `§6`);
-  DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3 (filed `§3` for the class on `Ш`).
-  The filing's citations of the first section of TransferToTheTorus (its clauses (a) and (c)–(f):
-  families, L-fractions, the statement over the torus, the torus class and the transfer) are carried
-  in 3.10, which states L-fractions, the statement over the torus and the torus class for the torus
-  window of the line, takes families from FunctionFieldLeadingTermsPartII §1.26 and fractions and
-  leads from FunctionFieldLeadingTerms §§1.1 and 1.3, and says where the general forms belong.
+  4.23, 5.16 and 5.20 (the family's `§§1–3, 5, 7, 10, 16, 20`); FunctionFieldLeadingTermsPartII §§3.9,
+  3.12, 4.13 and 4.21 (the family's `§§9, 12, 13, 21`); CrystalsAndSyntomicWindows §1.1 with its
+  clauses (the family's `§1(x)`); CrystalsAndSyntomicWindowsPartIV §3.4 (`§4`);
+  CrystalsAndSyntomicWindowsPartV §2.2 (`§2`); CrystalsAndSyntomicWindowsPartVI §§0.8, 1.1, 2.3, 3.6 and
+  3.7 (`§§1, 3, 6, 7`); CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7 (`§§1, 7`);
+  AbelianDualityAndLiftingPartII §§1.2, 3.5 and 3.9 (`§§2, 5`); NeronModelsAndHeights §3.4 (`§4`);
+  NeronModelsAndHeightsPartII §§1.1 and 3.3 (`§§1, 3`); AbelianDualityOnTori §2.6 (`§6`);
+  DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3 (`§3` for the class on `Ш`). The
+  family's citations of the first section of TransferToTheTorus (its clauses (a) and (c)–(f): families,
+  L-fractions, the statement over the torus, the torus class and the transfer) are carried in 3.10:
+  families and L-fractions are those of FunctionFieldLeadingTerms §§1.27 and 1.26, fractions and leads
+  those of FunctionFieldLeadingTerms §§1.1 and 1.3, and 3.10 states the statement over the torus and the
+  torus class for the window of the line and says where the general forms are planned.
+- **Citations on the lines of needs.** The sections of FunctionFieldLeadingTerms,
+  FunctionFieldLeadingTermsPartII, CrystalsAndSyntomicWindowsPartVII and AbelianDualityAndLiftingPartII
+  that a section uses are named on its line of needs by the roadmap's name, with a pointer to the
+  Dependencies paragraph of its layer, which lists them section by section with the sign; the sections
+  of the other roadmaps are cited on the lines of needs themselves.
 - **Lengths and primary parts.** `ℓ` is a prime. For a group `H`, `len_ℓ(H) = v_ℓ(#H)` if `H` is
   finite and `0` otherwise (Mathlib `Nat.card`, `padicValNat`, with `Nat.card H = 0` for infinite `H`).
   For an abelian group `A`, `A[ℓ^∞]` is its `ℓ`-primary component (Mathlib
@@ -91,13 +97,14 @@ that remain once their homes have proved the others.
   finite support). For the cyclic group of order `12`, `len_2 = 2` and `len_3 = 1`.
 - **Complexes, fibres and the sign.** Complexes are Mathlib's `CochainComplex AddCommGrpCat ℤ`. The
   fibre `fib(f)` of `f : X → Y` is that of CrystalsAndSyntomicWindowsPartVI §0.8(a), Mathlib's
-  `CochainComplex.mappingCocone`, read in the relative coordinates of Tau Ceti's
-  `CochainComplex.mappingCocone.relativeCoordinates`: degree-`i` term `Xⁱ × Y^(i−1)`, differential
-  `d(x, y) = (dx, f x − dy)`, projection `π(x, y) = x`; its connecting map
+  `CochainComplex.mappingCocone`, read in the coordinates that Tau Ceti's
+  `CochainComplex.mappingCocone.relativeCoordinates` gives for complexes of modules over a ring, here
+  for `ℤ`-modules (as CrystalsAndSyntomicWindowsPartVI §0.8(a) reads it): degree-`i` term
+  `Xⁱ × Y^(i−1)`, differential `d(x, y) = (dx, f x − dy)`, projection `π(x, y) = x`; its connecting map
   `δ : H^(i−1)(Y) → Hⁱ(fib f)` sends the class of a cycle `y` to the class of `(0, −y)`, and its long
   exact sequence is `⋯ → Hⁱ(fib f) → Hⁱ(X) → Hⁱ(Y) → H^(i+1)(fib f) → ⋯`. For `n ∈ ℕ`, the *Kummer
-  complex* `X ⫽ n` is the fibre of `n·id_X` (written `X/n` in the filing), so `Hʲ(X ⫽ n)` sits between
-  `H^(j−1)(X)/n` and `Hʲ(X)[n]`. Witness: for `X = ℤ` in degree `0`, `X ⫽ n` is `ℤ → ℤ`,
+  complex* `X ⫽ n` is the fibre of `n·id_X`, so `Hʲ(X ⫽ n)` sits between `H^(j−1)(X)/n` and
+  `Hʲ(X)[n]`. Witness: for `X = ℤ` in degree `0`, `X ⫽ n` is `ℤ → ℤ`,
   `x ↦ n·x`, in degrees `0`, `1`, so `H¹(X ⫽ n) = ℤ/n` (the Kummer complex is the derived reduction
   shifted by one), and `δ(1) = −1` in `H¹(fib(0 → ℤ)) = ℤ`.
 - **Frames.** Frames `F = (ar, geo, Φ, res)` (complexes `ar`, `geo`, an endomorphism `Φ` of `geo`,
@@ -118,8 +125,9 @@ that remain once their homes have proved the others.
   constant term `1`; its value at `x` over a field is `num(x)/den(x)`, and `0` where `den(x) = 0`; its
   ghost components `gh_d` are the coefficients of `X·L′/L`, with `gh_d det(1 − X·A) = −tr(A^d)`;
   fractions, ghost components and leads `(R, a)` (with `a ≠ 0`) are those of FunctionFieldLeadingTerms
-  §§1.1 and 1.3, with their calculus there and in its §1.2; L-fractions are defined in 3.10, and they
-  are the fractions of the class of rationality of FunctionFieldLeadingTerms §1.5(a). Witness:
+  §§1.1 and 1.3, with their calculus there and in its §1.2; L-fractions are those of
+  FunctionFieldLeadingTerms §1.26(a), recalled in 3.10(a), and they are the fractions of the class of
+  rationality of FunctionFieldLeadingTerms §1.5(a). Witness:
   `gh_d(1, 1 − aX) = a^d`.
 - **Valuations and precision.** In Layer 2, `p` is a prime and `v = v_p` on `ℚ_p` (Mathlib
   `Padic.valuation`, `0` at `0`, and `Padic.addValuation`, `⊤` at `0`); on `ℚ`, `v_ℓ` is Mathlib's
@@ -143,12 +151,14 @@ that remain once their homes have proved the others.
   section that assumes one says so in its statement.
 - **Names.** A *probe pair* (1.1) is not the probe value `1 + ℓ^m` of FunctionFieldLeadingTerms §5.16,
   nor the ring-theoretic probe of CrystalsAndSyntomicWindowsPartVI §2.2; the *window* `win M` of a
-  Laurent matrix (2.5) is the set of CrystalsAndSyntomicWindows §1.1, clause (k), not the torus window
-  of FunctionFieldLeadingTermsPartII §1.26 nor the window isomorphism of CrystalsAndSyntomicWindowsPartVI §3.6(b);
+  Laurent matrix (2.5) is the set of CrystalsAndSyntomicWindows §1.1, clause (k), not the window of
+  the line of FunctionFieldLeadingTerms §1.27 (whose open is the torus, the *torus window*) nor the
+  window isomorphism of CrystalsAndSyntomicWindowsPartVI §3.6(b);
   *squares* are those of CrystalsAndSyntomicWindowsPartVI §2.3(b); a *score* (1.2), a *horizon* (2.7),
   a *level* (the exponent `k` of `ℓ^k`) and a *frame* (as above) are named only here or as cited.
-  `fro`, `fred`, `floorCost`, `weight` and `win M` (2.5), `cupMod_n` (Frames, above), `KT(f)` (3.10)
-  and `Splits(d)` (3.9(c)) are mathematical notation for the objects defined or recalled there, not
+  `fro`, `fred`, `floorCost`, `weight` and `win M` (2.5), `cupMod_n` (Frames, above), `KT(f)` (3.10),
+  `IsL(p, A, L)` (3.10(a), after FunctionFieldLeadingTerms §1.26) and `Splits(d)` (3.9(c)) are
+  mathematical notation for the objects defined or recalled there, not
   proposed Lean names.
 - **Locators.** OAI26lib locators are files of the folder `lean/OAI/AlgebraicGeometry/FunctionFieldBSD`
   of the repository at the commit the references give, with declaration names after the path; paths
@@ -259,9 +269,9 @@ if and only if `ι(a) = ℓ^m·y`. (f) Apply (c) to `down₁ : X ⫽ ℓ^n → X
 formal library's; the routes of (e) and (f) are complete given (d). (OAI26lib,
 LeadingCoefficient/ProbeLES.lean: Kummer.kill, Kummer.β, Kummer.probes, Kummer.reduction;
 NumberTheory/Transcendence/Geo/Cx/Fiber.lean: fiber, fiber.δ, les; NumberTheory/Transcendence/Geo/Cx/Cart.lean:
-fiber.Triple, fiber.triple.)
+fiber.Triple.left, fiber.Triple.right, fiber.Triple.seq, fiber.triple.)
 
-*Needs:* CrystalsAndSyntomicWindowsPartVI 0.8; Mathlib
+*Needs:* CrystalsAndSyntomicWindowsPartVI §0.8; Mathlib
 `HomotopyCategory.mappingConeCompTriangleh_distinguished`, `HomotopyCategory.homologyFunctor`,
 `CochainComplex.mappingCocone`; Tau Ceti `CochainComplex.mappingCocone.relativeCoordinates`,
 `CochainComplex.mappingCocone.mapOfHomotopy`, `CochainComplex.mappingCocone.acyclic_mappingCocone_id`.
@@ -296,7 +306,7 @@ cocycle `x` of `ar⁰` with class `a`, `δa` is the class of `(0, −x)`; its im
 `0`). Status: T1 given CrystalsAndSyntomicWindowsPartVI §1.1, clauses (a) and (b). (OAI26lib,
 LeadingCoefficient/Shear.lean: Wt, compare; SelmerComplexes/Frame.lean: cupMod, cup.)
 
-*Needs:* CrystalsAndSyntomicWindowsPartVI 0.8; CrystalsAndSyntomicWindowsPartVI 1.1.
+*Needs:* CrystalsAndSyntomicWindowsPartVI §§0.8 and 1.1.
 
 **Checks.**
 
@@ -334,8 +344,8 @@ the net at `k = m²` is `w`. Status: T1. (OAI26lib, LeadingCoefficient/Score.lea
 Score; LeadingCoefficient/ScoreFiber.lean: run_shift, tame_score; LeadingCoefficient/Tests.lean: T, TΦ,
 twist, probe, Tame, pass.)
 
-*Needs:* §1.1(g); FunctionFieldLeadingTerms 5.16; CrystalsAndSyntomicWindowsPartVI 0.8;
-CrystalsAndSyntomicWindowsPartVI 1.1.
+*Needs:* §1.1(g); CrystalsAndSyntomicWindowsPartVI §§0.8 and 1.1; and the sections of
+FunctionFieldLeadingTerms that the Dependencies of this layer list for this section.
 
 **Checks.**
 
@@ -392,7 +402,7 @@ determinant of the change of basis, whose absolute value is the index `#Z` (Math
 LeadingCoefficient/Layer.lean: stabilize; LeadingCoefficient/Bases.lean: tor, len_layer_tor, rawDet,
 val_abs, deep_basis; Heights/Reg.lean: BasisMod; Heights/RegAPI.lean: det_change.)
 
-*Needs:* §1.1(b); NeronModelsAndHeightsPartII 3.3; Mathlib `AddCommGroup.torsion`,
+*Needs:* §1.1(b); NeronModelsAndHeightsPartII §3.3; Mathlib `AddCommGroup.torsion`,
 `AddCommGroup.primaryComponent`, `Module.Basis.det`, `Submodule.natAbs_det_basis_change`,
 `AddSubgroup.index_range_nsmul`.
 
@@ -419,11 +429,11 @@ val_abs, deep_basis; Heights/Reg.lean: BasisMod; Heights/RegAPI.lean: det_change
 ### Dependencies
 
 1.1(a)–(c) need only Mathlib's primary components, cardinalities and `ZMod`; 1.1(d)–(g) need the
-fibres, maps of fibres, frames and cup products of CrystalsAndSyntomicWindowsPartVI 0.8 and
-CrystalsAndSyntomicWindowsPartVI 1.1 and Mathlib's triangle of mapping cones. 1.2 needs 1.1(g), the
-tame frames and the test of FunctionFieldLeadingTerms 5.16, and the exchange of fibres of
-CrystalsAndSyntomicWindowsPartVI 0.8. 1.3 needs 1.1(b) and the bases modulo torsion of
-NeronModelsAndHeightsPartII 3.3.
+fibres, maps of fibres, frames and cup products of CrystalsAndSyntomicWindowsPartVI §§0.8 and 1.1 and
+Mathlib's triangle of mapping cones. 1.2 needs 1.1(g), the tame frames and the test of
+FunctionFieldLeadingTerms §5.16, and the exchange of fibres and the frames of
+CrystalsAndSyntomicWindowsPartVI §§0.8 and 1.1. 1.3 needs 1.1(b) and the bases modulo torsion of
+NeronModelsAndHeightsPartII §3.3.
 
 ## Layer 2: Windows of overconvergent Laurent matrices at the characteristic
 
@@ -485,10 +495,10 @@ for the entry `1`), so it has precision `Σ w − r`; then `B = pⁿ·adj(A)/det
 `AB = BA = pⁿ`. Status: T1. (OAI26lib, DworkTrace/Val.lean: Prec and its lemmas; DworkTrace/Poly.lean:
 Bound, exists_bound, eval, integrate; DworkTrace/Weighted.lean: char_bound, weighted_inv.)
 
-*Needs:* FunctionFieldLeadingTerms 1.1; FunctionFieldLeadingTerms 3.10; Mathlib `Padic.addValuation`,
-`Padic.valuation`,
-`Polynomial.gaussNorm`, `Polynomial.isNonarchimedean_gaussNorm`, `Polynomial.gaussNorm_mul`,
-`Matrix.det_apply`, `Matrix.adjugate_apply`, `Matrix.mul_adjugate`.
+*Needs:* Mathlib `Padic.addValuation`, `Padic.valuation`, `Polynomial.gaussNorm`,
+`Polynomial.isNonarchimedean_gaussNorm`, `Polynomial.gaussNorm_mul`, `Matrix.det_apply`,
+`Matrix.adjugate_apply`, `Matrix.mul_adjugate`; and the sections of FunctionFieldLeadingTerms that the
+Dependencies of this layer list for this section.
 
 **Checks.**
 
@@ -519,16 +529,13 @@ is `win M = {a ∈ ℤ : |a| < M}` (CrystalsAndSyntomicWindows §1.1, clause (k)
 is the matrix on `I × win M` with entry `V_ij(a − p·b)` at `((i, a), (j, b))`: the matrix, on the
 window, of "substitute `T ↦ T^p`, then multiply by `V`" on vectors of Laurent polynomials. Its transpose
 is the matrix, on the `T^a·e_i` cut to the window, of `θ = ψ∘U` with `U_ij(T) = V_ji(T⁻¹)` and
-`ψ(Σ c_n Tⁿ) = Σ c_(pn) Tⁿ`; for `V` overconvergent, `θ` acts on vectors of overconvergent Laurent
-series over `ℚ_p`, where it is a Dwork operator for the Frobenius lift `T ↦ T^p` of that dagger algebra
-(PadicDifferentialEquationsAndRigidCohomology §RD.6.6). For `diag ∈ ℕ^I` and `z ∈ ℕ` the *horizontal
+`ψ(Σ c_n Tⁿ) = Σ c_(pn) Tⁿ`. For `diag ∈ ℕ^I` and `z ∈ ℕ` the *horizontal
 matrix* of `(P, diag, M, z)` is `diag(diag_i) − z·(window matrix of P)` over `ℤ_p`, the diagonal entry
 at `(i, a)` being `diag_i`.
 
 (b) *Fredholm polynomials.* For `u ∈ ℚ_p`, `fro(V, M, u)` is `u` times the window matrix of `V` over
 `ℚ_p`, and `fred(V, M, u) = det(1 − X·fro(V, M, u))`, the reversed characteristic polynomial of
-`fro(V, M, u)` (Mathlib `Matrix.charpolyRev`), the Fredholm determinant of
-PadicDifferentialEquationsAndRigidCohomology §RD.6.5 for a finite matrix. For `b > 0`,
+`fro(V, M, u)` (Mathlib `Matrix.charpolyRev`). For `b > 0`,
 `floorCost(I, b) = −4·#(I × win 4b) = −4·#I·(8b − 1)`.
 
 (c) *The Fredholm bound.* If `V` is overconvergent of slope `c` and `u` has precision `−1`, then
@@ -554,12 +561,17 @@ apply 2.4(e) with `w = δ + e`, `t = π` and `r = 1 + ⌊M/b⌋`: the entries ha
 and `Σ δ ≥ floorCost(I, b)`. Status: T1. (OAI26lib, DworkTrace/Matrix.lean: Coefs, winMat, hor;
 DworkTrace/Window.lean: Dagger, fro, floorCost, fred, fred_bound, Columns, weight, hor_cost.)
 
-*Needs:* §2.4; CrystalsAndSyntomicWindows 1.1; FunctionFieldLeadingTerms 3.10; Mathlib
-`Matrix.charpolyRev`, `PadicInt`; Tau Ceti `Matrix.eval_charpolyRev_eq_det_one_sub_smul`.
+*Needs:* §2.4; CrystalsAndSyntomicWindows §1.1; Mathlib `Matrix.charpolyRev`, `PadicInt`; Tau Ceti
+`Matrix.eval_charpolyRev_eq_det_one_sub_smul`; and the sections of FunctionFieldLeadingTerms that the
+Dependencies of this layer list for this section.
 
-Counterparts. Dwork defines the characteristic series of `ψ∘F` as the limit of the determinants of its
-truncations to growing finite sets of monomials (Dwo62, §2, pp. 19–20); the windows here are such
-truncations, kept at one finite size and estimated, never passed to the limit.
+Counterparts. For `V` overconvergent, `θ` acts on vectors of overconvergent Laurent series over `ℚ_p`,
+where it is a Dwork operator for the Frobenius lift `T ↦ T^p` of that dagger algebra
+(PadicDifferentialEquationsAndRigidCohomology §RD.6.6), and `fred` is the Fredholm determinant of
+PadicDifferentialEquationsAndRigidCohomology §RD.6.5 for a finite matrix; no statement of this layer
+uses either comparison. Dwork defines the characteristic series of `ψ∘F` as the limit of the
+determinants of its truncations to growing finite sets of monomials (Dwo62, §2, pp. 19–20); the windows
+here are such truncations, kept at one finite size and estimated, never passed to the limit.
 
 **Checks.**
 
@@ -644,10 +656,11 @@ CrystalsAndSyntomicWindows §1.1, clauses (d) and (e). (OAI26lib, DworkTrace/Aff
 DworkTrace/Teich.lean: weakCoeffs, Rate, Rate.dagger, teichTrace, TeichMoment, match_teich;
 DworkTrace/Compare.lean: Match, cross.)
 
-*Needs:* §§2.4 and 2.5; FunctionFieldLeadingTerms 1.1; FunctionFieldLeadingTerms 1.2;
-CrystalsAndSyntomicWindows 1.1; PadicDifferentialEquationsAndRigidCohomology Layer RD.6 (its section on
-Dwork's trace formula for Laurent polynomials); Mathlib `LaurentPolynomial`,
-`WittVector.teichmuller`, `WittVector.instIsDomain`, `GaloisField`, `Matrix.trace`.
+*Needs:* §§2.4 and 2.5; CrystalsAndSyntomicWindows §1.1; PadicDifferentialEquationsAndRigidCohomology
+Layer RD.6 (its section on Dwork's trace formula for Laurent polynomials on windows); Mathlib
+`LaurentPolynomial`, `WittVector.teichmuller`, `WittVector.instIsDomain`, `GaloisField`,
+`Matrix.trace`; and the sections of FunctionFieldLeadingTerms that the Dependencies of this layer list
+for this section.
 
 Counterparts. The rigid Lefschetz trace formula and the Monsky–Washnitzer fixed point formula
 (PadicDifferentialEquationsAndRigidCohomology §§RD.6.23 and RD.6.26) are the cohomological forms of (a);
@@ -721,8 +734,9 @@ and the bottom sends `α·c` to `α·(B·c)`. Now (b), with `C = B`, gives the p
 (OAI26lib, DworkTrace/Square.lean: LangSES, profile_square; DworkTrace/WinScore.lean: Horizon, win_score;
 DworkTrace/WinCmp.lean: Slot, WinCmp.)
 
-*Needs:* §§1.2 and 2.5; FunctionFieldLeadingTerms 3.10; CrystalsAndSyntomicWindowsPartVI 2.3;
-CrystalsAndSyntomicWindowsPartVI 3.6; CrystalsAndSyntomicWindowsPartVI 0.8; CrystalsAndSyntomicWindows 1.1.
+*Needs:* §§1.2 and 2.5; CrystalsAndSyntomicWindowsPartVI §§0.8, 2.3 and 3.6; CrystalsAndSyntomicWindows
+§1.1; and the sections of FunctionFieldLeadingTerms that the Dependencies of this layer list for this
+section.
 
 **Checks.**
 
@@ -779,8 +793,9 @@ relation holds with `u = p⁻¹`, `e = 1` on the first block and `0` on the seco
 bound being FunctionFieldLeadingTerms §1.3(c); (b) T1 given 2.6(b), 2.6(c) and 2.7(c). (OAI26lib,
 DworkTrace/Horizon.lean: horizon; DworkTrace/Determinants.lean: Tags, dwork.)
 
-*Needs:* §§2.4, 2.5, 2.6 and 2.7; FunctionFieldLeadingTerms 1.3; CrystalsAndSyntomicWindows 1.1;
-CrystalsAndSyntomicWindowsPartVI 3.6; Mathlib `Padic.valuation_ratCast`.
+*Needs:* §§2.4, 2.5, 2.6 and 2.7; CrystalsAndSyntomicWindows §1.1; CrystalsAndSyntomicWindowsPartVI §3.6;
+Mathlib `Padic.valuation_ratCast`; and the sections of FunctionFieldLeadingTerms that the Dependencies of
+this layer list for this section.
 
 **Checks.**
 
@@ -807,18 +822,17 @@ CrystalsAndSyntomicWindowsPartVI 3.6; Mathlib `Padic.valuation_ratCast`.
 
 ### Dependencies
 
-2.4 needs Newton's recurrence and the inversion cost of FunctionFieldLeadingTerms 1.1 and
-FunctionFieldLeadingTerms 3.10, and Mathlib's `p`-adic valuation, Gauss norm and adjugate. 2.5 needs
-2.4, the window of CrystalsAndSyntomicWindows 1.1 and the inversion cost of FunctionFieldLeadingTerms 3.10.
-2.6 needs 2.4, 2.5, the ghost calculus of FunctionFieldLeadingTerms 1.1 and FunctionFieldLeadingTerms 1.2,
-the weak completion, Laurent coefficients, Teichmüller evaluation, Witt vectors and supports of
-CrystalsAndSyntomicWindows 1.1, and Dwork's trace formula for Laurent polynomials of
-PadicDifferentialEquationsAndRigidCohomology Layer RD.6. 2.7 needs 1.2, 2.5, the length of a square of
-FunctionFieldLeadingTerms 3.10, the squares, slots and window comparison of
-CrystalsAndSyntomicWindowsPartVI 2.3 and CrystalsAndSyntomicWindowsPartVI 3.6 with the fibres of
-CrystalsAndSyntomicWindowsPartVI 0.8, and the Witt vectors of CrystalsAndSyntomicWindows 1.1. 2.8 needs
-2.4–2.7, the growth bound of FunctionFieldLeadingTerms 1.3, the supports of CrystalsAndSyntomicWindows 1.1
-and the window comparison of CrystalsAndSyntomicWindowsPartVI 3.6.
+2.4 needs Newton's recurrence and the inversion cost of FunctionFieldLeadingTerms §§1.1 and 3.10, and
+Mathlib's `p`-adic valuation, Gauss norm and adjugate. 2.5 needs 2.4, the window of
+CrystalsAndSyntomicWindows §1.1 and the inversion cost of FunctionFieldLeadingTerms §3.10. 2.6 needs
+2.4, 2.5, the ghost calculus of FunctionFieldLeadingTerms §§1.1 and 1.2, the weak completion, Laurent
+coefficients, Teichmüller evaluation, Witt vectors and supports of CrystalsAndSyntomicWindows §1.1, and
+Dwork's trace formula for Laurent polynomials of PadicDifferentialEquationsAndRigidCohomology §RD.6.100.
+2.7 needs 1.2, 2.5, the length of a square of FunctionFieldLeadingTerms §3.10, the fibres, squares,
+slots and window comparison of CrystalsAndSyntomicWindowsPartVI §§0.8, 2.3 and 3.6, and the Witt
+vectors of CrystalsAndSyntomicWindows §1.1. 2.8 needs 2.4–2.7, the growth bound of
+FunctionFieldLeadingTerms §1.3, the supports of CrystalsAndSyntomicWindows §1.1 and the window
+comparison of CrystalsAndSyntomicWindowsPartVI §3.6.
 
 ## Layer 3: Readouts and the input over the torus
 
@@ -905,8 +919,9 @@ LeadingCoefficient/Level.lean: level; LeadingCoefficient/ReadScore.lean: Readout
 LeadingCoefficient/BirchSwinnertonDyer.lean: single_prime, conclude; CompactSupportDuality/Splits.lean:
 Splits, tors, coker.)
 
-*Needs:* §§1.1, 1.2 and 1.3; FunctionFieldLeadingTerms 3.10; CrystalsAndSyntomicWindowsPartVI 1.1;
-AbelianDualityOnTori 2.6; Mathlib `AddCircle`, `Nat.sqrt`, `padicValRat`.
+*Needs:* §§1.1, 1.2 and 1.3; CrystalsAndSyntomicWindowsPartVI §1.1; AbelianDualityOnTori §2.6; Mathlib
+`AddCircle`, `Nat.sqrt`, `padicValRat`; and the sections of FunctionFieldLeadingTerms that the
+Dependencies of this layer list for this section.
 
 **Checks.**
 
@@ -922,18 +937,23 @@ AbelianDualityOnTori 2.6; Mathlib `AddCircle`, `Nat.sqrt`, `padicValRat`.
 
 ### 3.10 The input over the torus
 
-Let `p` be a prime and `f` a family over the torus window (FunctionFieldLeadingTermsPartII §1.26): the
-torus `𝕋_p = Spec 𝔽_p[T, T⁻¹]` is the window of the projective line over `𝔽_p` with ends `0` and `∞`
-(NeronModelsAndHeights §1.1(b)), and `f` consists of projective abelian schemes `A`, `D` over `𝕋_p`
-forming a dual pair with a biadditive class `P`, abelian varieties `A_η`, `D_η` over `K = 𝔽_p(T)` with
+Let `p` be a prime and `f` a family over the torus window, that is, a family over the window of the
+line over `𝔽_p` in the sense of FunctionFieldLeadingTerms §1.27, clause (a): the torus
+`𝕋_p = Spec 𝔽_p[T, T⁻¹]` is the open of the window of the projective line over `𝔽_p` with ends `0` and
+`∞` (NeronModelsAndHeights §1.1(b)), and `f` consists of projective abelian schemes `A`, `D` over `𝕋_p`
+forming a dual pair with a biadditive class `P`, commutative groups `A_η`, `D_η` over `K = 𝔽_p(T)` with
 Néron models `N`, `M` over the line, and the cartesian arrows that identify `A`, `D` with the restrictions
-of `N`, `M` to `𝕋_p`; by clause (b) there, `A_η` and `D_η` are in duality by the generic class `P_η`.
+of `N`, `M` to `𝕋_p`. By clause (b) of that section, `A_η` and `D_η` are the generic fibres of `A` and `D`
+(through the unique cartesian arrows `a_η`, `d_η` compatible with the Néron models), abelian varieties
+over `K` in duality by the generic class `P_η`.
 
-(a) *L-fractions.* A fraction `L` over `ℚ` is an *L-fraction* of `A` if, for every `n > 0`, `gh_n(L)` is
-the sum, over the `𝔽_(p^n)`-points `x` of `𝕋_p`, of the trace of the fibre `A_x` (the trace of the
-geometric Frobenius polynomial, NeronModelsAndHeightsPartII §1.1). This is the predicate of the class of
-rationality of FunctionFieldLeadingTerms §1.5(a): an L-fraction is the incomplete L-function, over the
-points of the torus only, with no factor at the two ends.
+(a) *L-fractions.* An *L-fraction* of `A` is a fraction `L` over `ℚ` with `IsL(p, A, L)`, the predicate
+of FunctionFieldLeadingTerms §1.26(a) for the scheme `𝕋_p`: for every `n > 0`, `gh_n(L)` is the sum,
+over the `𝔽_(p^n)`-points `x` of `𝕋_p` (the morphisms `Spec 𝔽_(p^n) → 𝕋_p`), of the trace of the fibre
+`A_x` (the trace of the geometric Frobenius polynomial, NeronModelsAndHeightsPartII §1.1). This is the
+predicate of the class of rationality of FunctionFieldLeadingTerms §1.5(a): an L-fraction is the
+incomplete L-function, over the points of the torus only, with no factor at the two ends. Two
+L-fractions of `A` are cross-equal (FunctionFieldLeadingTerms §1.26(b)).
 
 (b) *The statement over the torus.* For a family `f`, `KT(f)` is the statement: if `Ш(A_η)[ℓ^∞]` is
 finite for some prime `ℓ` (`ℓ = p` allowed), `A_η(K)` and `D_η(K)` are finitely generated, `h` is a
@@ -945,10 +965,11 @@ height for `(A_η, D_η, P_η)` (NeronModelsAndHeightsPartII §3.3(b)) and `d > 
 
 (c) *The torus class* asks `KT(f)` for every prime `p` and every family `f` over `𝕋_p`.
 
-Families over a window of any base, L-fractions and the statement over a window of any base, the torus
-class and the transfer from the torus to every base belong in TransferToTheTorus, its first layer; (a)–(c)
-state them for the torus window of the line, the case this roadmap uses, and FunctionFieldLeadingTermsPartII
-§1.26 states the families of that case.
+The statement over a window of any base with its class, and the transfer from the torus to every base,
+are outside this roadmap: TransferToTheTorus plans them, in its first layer. (b) and (c) state the
+statement and its class for the window of the line, the case this roadmap uses, on the families of
+FunctionFieldLeadingTerms §1.27 and the L-fractions of FunctionFieldLeadingTerms §1.26, which that
+roadmap states over a window of any base and over any scheme.
 
 **Theorem.** Assume the following twelve classes, each stated where it is cited:
 
@@ -1011,16 +1032,12 @@ of the eventual filters being the formal library's. (OAI26lib, LeadingCoefficien
 instance of GmKT; LFunctions/KT.lean: Family.leading, Family.KT, GmKT; LFunctions/L.lean: traceSum, IsL;
 the assembly file: GmKT.functionBSD.)
 
-*Needs:* §§1.2, 2.6, 2.8 and 3.9; FunctionFieldLeadingTermsPartII 1.26; FunctionFieldLeadingTerms 1.1;
-FunctionFieldLeadingTerms 1.3; FunctionFieldLeadingTerms 1.5; FunctionFieldLeadingTerms 3.10;
-FunctionFieldLeadingTerms 5.16; FunctionFieldLeadingTerms 5.20; FunctionFieldLeadingTermsPartII 3.9;
-FunctionFieldLeadingTermsPartII 4.13; CrystalsAndSyntomicWindows 1.1;
-CrystalsAndSyntomicWindowsPartIV §3.4; CrystalsAndSyntomicWindowsPartV 2.2; CrystalsAndSyntomicWindowsPartVI 1.1;
-CrystalsAndSyntomicWindowsPartVI 3.6; CrystalsAndSyntomicWindowsPartVI 3.7;
-CrystalsAndSyntomicWindowsPartVII 1.1; CrystalsAndSyntomicWindowsPartVII 3.7;
-AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.5; AbelianDualityOnTori 2.6;
-NeronModelsAndHeights §§1.1 and 3.4; NeronModelsAndHeightsPartII 1.1; NeronModelsAndHeightsPartII 3.3;
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3.
+*Needs:* §§1.2, 2.6, 2.8 and 3.9; CrystalsAndSyntomicWindows §1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
+CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §§1.1, 3.6 and 3.7;
+AbelianDualityOnTori §2.6; NeronModelsAndHeights §§1.1 and 3.4; NeronModelsAndHeightsPartII §§1.1 and
+3.3; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3; and the sections of
+FunctionFieldLeadingTerms, FunctionFieldLeadingTermsPartII, CrystalsAndSyntomicWindowsPartVII and
+AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this section.
 
 **Checks.**
 
@@ -1081,12 +1098,10 @@ identity is stated by its home given six inputs, and the class of the sign is pl
 FunctionFieldLeadingTermsPartIV, so neither is discharged here.
 
 *Needs:* §3.10; CrystalsAndSyntomicWindowsPartIII §1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
-CrystalsAndSyntomicWindowsPartV 2.2; CrystalsAndSyntomicWindowsPartVI 3.7;
-CrystalsAndSyntomicWindowsPartVII 3.7; AbelianDualityAndLiftingPartII 1.2;
-AbelianDualityAndLiftingPartII 3.9; FunctionFieldLeadingTermsPartII 3.12;
-FunctionFieldLeadingTermsPartII 4.21; FunctionFieldLeadingTerms 1.3; FunctionFieldLeadingTerms 2.7;
-FunctionFieldLeadingTerms 2.25; FunctionFieldLeadingTerms 4.23; FunctionFieldLeadingTerms 5.20;
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3.
+CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §3.7;
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3; and the sections of FunctionFieldLeadingTerms,
+FunctionFieldLeadingTermsPartII, CrystalsAndSyntomicWindowsPartVII and AbelianDualityAndLiftingPartII
+that the Dependencies of this layer list for this section.
 
 **Checks.**
 
@@ -1102,27 +1117,21 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3.
 
 ### Dependencies
 
-3.9 needs Layer 1, the inversion cost of FunctionFieldLeadingTerms 3.10, the frames and cup products of
-CrystalsAndSyntomicWindowsPartVI 1.1 and the splittings of AbelianDualityOnTori 2.6. 3.10 needs 1.2,
-2.6, 2.8 and 3.9 and, from the family, the families over the torus window of
-FunctionFieldLeadingTermsPartII 1.26, the fractions, leads and classes of FunctionFieldLeadingTerms 1.1,
-FunctionFieldLeadingTerms 1.3, FunctionFieldLeadingTerms 1.5, FunctionFieldLeadingTerms 3.10,
-FunctionFieldLeadingTerms 5.16 and FunctionFieldLeadingTerms 5.20, the packages of
-FunctionFieldLeadingTermsPartII 3.9 and FunctionFieldLeadingTermsPartII 4.13,
-CrystalsAndSyntomicWindows 1.1, CrystalsAndSyntomicWindowsPartIV §3.4, CrystalsAndSyntomicWindowsPartV 2.2,
-CrystalsAndSyntomicWindowsPartVI 1.1, CrystalsAndSyntomicWindowsPartVI 3.6,
-CrystalsAndSyntomicWindowsPartVI 3.7, CrystalsAndSyntomicWindowsPartVII 1.1,
-CrystalsAndSyntomicWindowsPartVII 3.7, AbelianDualityAndLiftingPartII 1.2,
-AbelianDualityAndLiftingPartII 3.5, AbelianDualityOnTori 2.6, NeronModelsAndHeights §§1.1 and 3.4,
-NeronModelsAndHeightsPartII 1.1, NeronModelsAndHeightsPartII 3.3, and
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3. 3.12 needs 3.10 and the general forms
-CrystalsAndSyntomicWindowsPartIII §1.1, CrystalsAndSyntomicWindowsPartIV §3.4,
-CrystalsAndSyntomicWindowsPartVI 3.7, CrystalsAndSyntomicWindowsPartVII 3.7,
-AbelianDualityAndLiftingPartII 1.2, AbelianDualityAndLiftingPartII 3.9,
-FunctionFieldLeadingTermsPartII 3.12, FunctionFieldLeadingTermsPartII 4.21, FunctionFieldLeadingTerms 1.3,
-FunctionFieldLeadingTerms 2.7, FunctionFieldLeadingTerms 2.25, FunctionFieldLeadingTerms 4.23,
-FunctionFieldLeadingTerms 5.20 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3, with the
-crystalline trace identity of CrystalsAndSyntomicWindowsPartV 2.2.
+3.9 needs Layer 1, the inversion cost of FunctionFieldLeadingTerms §3.10, the frames and cup products of
+CrystalsAndSyntomicWindowsPartVI §1.1 and the splittings of AbelianDualityOnTori §2.6. 3.10 needs 1.2,
+2.6, 2.8 and 3.9 and, from the family, the fractions, leads, classes, L-fractions and families over the
+window of the line of FunctionFieldLeadingTerms §§1.1, 1.3, 1.5, 1.26, 1.27, 3.10, 5.16 and 5.20, the
+packages of FunctionFieldLeadingTermsPartII §§3.9 and 4.13, CrystalsAndSyntomicWindows §1.1,
+CrystalsAndSyntomicWindowsPartIV §3.4, CrystalsAndSyntomicWindowsPartV §2.2,
+CrystalsAndSyntomicWindowsPartVI §§1.1, 3.6 and 3.7, CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7,
+AbelianDualityAndLiftingPartII §§1.2 and 3.5, AbelianDualityOnTori §2.6, NeronModelsAndHeights §§1.1
+and 3.4, NeronModelsAndHeightsPartII §§1.1 and 3.3, and DivisorClassesOnSurfacesOverFiniteFieldsPartIII
+§§1.2 and 2.3. 3.12 needs 3.10, the general forms CrystalsAndSyntomicWindowsPartIII §1.1,
+CrystalsAndSyntomicWindowsPartIV §3.4, CrystalsAndSyntomicWindowsPartVI §3.7,
+CrystalsAndSyntomicWindowsPartVII §3.7, AbelianDualityAndLiftingPartII §§1.2 and 3.9,
+FunctionFieldLeadingTermsPartII §§3.12 and 4.21, FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23 and
+5.20 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3, and the crystalline trace identity of
+CrystalsAndSyntomicWindowsPartV §2.2.
 
 ## Downstream consumers
 
@@ -1175,27 +1184,27 @@ families, window and horizontal matrices, Fredholm polynomials of windows, the F
 relation and the horizontal cost (2.5); Dwork's trace formula on windows in one variable, Teichmüller sums,
 rates, moments, matching and the cross estimate (2.6); twisted Lang rows, the profile of a square and the
 window score (2.7); the horizon and the determinant theorem at `p` (2.8); single levels, readouts, the
-reading of a score and the readouts at one and at every prime (3.9); L-fractions, the statement over
-the torus `KT(f)` and the torus class for the torus window of the line (3.10(a)–(c)), the input over the
-torus under twelve classes (3.10) and under the classes its suppliers leave (3.12).
+reading of a score and the readouts at one and at every prime (3.9); the statement over the torus
+`KT(f)` and the torus class for the window of the line (3.10(b), (c)), the input over the torus under
+twelve classes (3.10) and under the classes its suppliers leave (3.12).
 
 It adds one section to PadicDifferentialEquationsAndRigidCohomology: §RD.6.100, Dwork's trace formula for
 Laurent polynomials in `n` variables, at the end of its Layer RD.6; the case `n = 1` is 2.6(a).
 
 It leaves to named roadmaps:
 
-- TransferToTheTorus: families over a window of any base, L-fractions and the statement over a window of
-  any base, the torus class and the transfer from the torus to every base; 3.10(a)–(c) state the case of
-  the torus window of the line, where this roadmap uses them;
+- TransferToTheTorus plans the statement over a window of any base with its class, and the transfer
+  from the torus to every base; 3.10(b), (c) state the statement and its class for the window of the
+  line, where this roadmap uses them;
 - FunctionFieldLeadingTerms: fractions, their ghost components, Newton's recurrence and the ghost
   calculus (§§1.1, 1.2), leads, the lead calculus,
   the `ℓ`-adic reading of a lead and the growth bound (§1.3), the classes of rationality and of the sign
   (§1.5) with rationality proved (§4.23), the class of cells and its instance (§§2.7, 2.25), inversion
   costs and the length of a square (§3.10), tame frames and the test (§5.16), the class of the twisted
-  length test and its proof (§5.20);
-- FunctionFieldLeadingTermsPartII: families over the torus window (§1.26), the package and the class of
-  the arithmetic package with its proof (§§3.9, 3.12), good depths and the depth package with its proof
-  (§§4.13, 4.21);
+  length test and its proof (§5.20), trace sums and L-fractions (§1.26), families over windows with
+  their generic triples (§1.27);
+- FunctionFieldLeadingTermsPartII: the package and the class of the arithmetic package with its proof
+  (§§3.9, 3.12), good depths and the depth package with its proof (§§4.13, 4.21);
 - CrystalsAndSyntomicWindows: the principal ideal domain `𝔽_p[T, T⁻¹]`, the weak completion `GW`, Laurent
   coefficients, Teichmüller evaluation, Witt vectors of the algebraic closure of `𝔽_p`, supports, windows
   and the matrix `E` (§1.1); CrystalsAndSyntomicWindowsPartIII: weak universality (§1.1);
@@ -1254,9 +1263,10 @@ and every `a`.
 
 ### From Tau Ceti
 
-- `CochainComplex.mappingCocone.relativeCoordinates` (the coordinates `(x, y)` with
-  `d(x, y) = (dx, f x − dy)`), `CochainComplex.mappingCocone.mapOfHomotopy` (maps of fibres of commutative
-  squares), `CochainComplex.mappingCocone.acyclic_mappingCocone_id` (the fibre of the identity is acyclic),
+- `CochainComplex.mappingCocone.relativeCoordinates` (for complexes of modules over a ring, here
+  `ℤ`-modules, the coordinates `(x, y)` with `d(x, y) = (dx, f x − dy)`),
+  `CochainComplex.mappingCocone.mapOfHomotopy` (maps of fibres of commutative squares),
+  `CochainComplex.mappingCocone.acyclic_mappingCocone_id` (the fibre of the identity is acyclic),
   in TauCeti/Algebra/Homology/HomotopyCategory (1.1(d)–(g)).
 - `Matrix.eval_charpolyRev_eq_det_one_sub_smul` (TauCeti/LinearAlgebra/Matrix/Charpoly/Reverse.lean:
   `det(1 − X·A)` evaluated at `t` is `det(1 − t·A)`, for a square matrix over a commutative ring with a
@@ -1272,19 +1282,22 @@ and every `a`.
 3.10; §1.1(b) (Newton's recurrence) and §1.2 (`gh_d det(1 − X·A) = −tr(A^d)`) for 2.4 and 2.6;
 §1.3(a)–(c) (leads with their existence and uniqueness, `v_ℓ(L(1 + ℓ^m)) = v_ℓ(a) + r·m` for all large
 `m`, the growth bound) for 2.8, 3.10 and 3.12; §1.5(a), (b) (the classes of rationality and of the sign,
-the first with the predicate that 3.10(a) calls an L-fraction) for 3.10; §3.10(a), (b) (inversion cost, the
-kernel length, the length of a square) for the Conventions, 2.4, 2.7 and 3.9; §5.16 (tame frames, the
-twist, the probe value and passing the test) for the Conventions, 1.2 and 3.10; §5.20(a) (the class of the
-twisted length test) for 3.10; §2.7(e), §4.23(d) and §5.20(c) (the class of cells with its instance in
-the route of §2.7(e), rationality with no hypothesis, the twisted length test from the class of cells)
-and §2.25 (the cells of a cut of the torus, through which that route proves the class of cells) for 3.12.
+stated with the predicate `IsL(p, A, L)` of §1.26) for 3.10; §1.26(a), (b) (trace sums of a commutative
+group over a scheme, the predicate `IsL(p, A, L)` of an L-fraction, and the cross-equality of two
+L-fractions) for 3.10(a); §1.27(a), (b) (families over a window, here over the window of the line over
+`𝔽_p`: projective abelian schemes `A`, `D` over `𝕋_p` forming a dual pair, commutative groups `A_η`,
+`D_η` over `𝔽_p(T)` with Néron models over the line and the cartesian arrows, with the unique generic
+arrows `a_η`, `d_η` and the duality of `A_η` and `D_η` by `P_η`) for 3.10 and 3.12; §3.10(a), (b)
+(inversion cost, the kernel length, the length of a square) for the Conventions, 2.4, 2.7 and 3.9; §5.16
+(tame frames, the twist, the probe value and passing the test) for the Conventions, 1.2 and 3.10;
+§5.20(a) (the class of the twisted length test) for 3.10; §2.7(e), §4.23(d) and §5.20(c) (the class of
+cells with its instance in the route of §2.7(e), rationality with no hypothesis, the twisted length test
+from the class of cells) and §2.25 (the cells of a cut of the torus, through which that route proves the
+class of cells) for 3.12.
 
 ### From TauCetiRoadmap.FunctionFieldLeadingTermsPartII
 
-§1.26 (families over the torus window: projective abelian schemes `A`, `D` over `𝕋_p` forming a dual
-pair, abelian varieties `A_η`, `D_η` over `𝔽_p(T)` with Néron models over the line and the cartesian
-arrows, with the generic arrows and the duality of `A_η` and `D_η` by `P_η` of its clauses (a) and (b)) for
-3.10 and 3.12; §3.9(a), (b) (the package and the class of the arithmetic package) and §4.13(a), (b) (good depths and the
+§3.9(a), (b) (the package and the class of the arithmetic package) and §4.13(a), (b) (good depths and the
 depth package: soundness, finiteness of `Q` with `#Q = vol·p^((2j − 1)g)`, bijectivity of `ℓ ≠ p` on the
 geometric local groups, the killing bound at depth `C·m²`) for 3.10; §3.12(b) and §4.21(b) (both classes
 hold) for 3.12.
@@ -1353,9 +1366,9 @@ torsion and regulators), for 1.3 and 3.10.
 ### From TauCetiRoadmap.PadicDifferentialEquationsAndRigidCohomology
 
 §RD.6.5 (Fredholm determinants, for finite matrices the reversed characteristic polynomial) and §RD.6.6
-(Dwork operators), in 2.5; §§RD.6.23 and RD.6.26, as counterparts in 2.6; and §RD.6.100 (Dwork's trace
-formula for Laurent polynomials on windows), the section this roadmap adds at the end of Layer RD.6, for
-2.6(a) and, through it, 2.6(c). It states, for a commutative ring `R`, integers `q > 1` and `n ≥ 1`, a
+(Dwork operators), as counterparts in 2.5; §§RD.6.23 and RD.6.26, as counterparts in 2.6; and
+§RD.6.100 (Dwork's trace formula for Laurent polynomials on windows), the section this roadmap adds at
+the end of Layer RD.6, for 2.6(a) and, through it, 2.6(c). It states, for a commutative ring `R`, integers `q > 1` and `n ≥ 1`, a
 matrix `U` of Laurent polynomials in `n` variables over `R` with exponents in `[−c, c]^n` and the operator
 `θ(w) = ψ(U·w)` (with `ψ(T^k) = T^(k/q)` when `q` divides every component of `k` and `0` otherwise), that
 `θ` preserves the window `W_M` of the monomials with every exponent of absolute value below `M` when
