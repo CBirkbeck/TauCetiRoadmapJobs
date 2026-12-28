@@ -34,7 +34,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers; same key as the family's other manifests"
-cited_for = ["Provenance"]
+cited_for = ["References"]
 
 [[source]]
 id = "Stacks"
