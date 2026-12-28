@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartIII~2",
+  "head": "bf267df35156e8004a5f98a3f479dd088575042f",
+  "pr": 9802,
+  "folder": "CrystalsAndSyntomicWindowsPartIII",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review at an unchanged head. Sample 1.1, 1.5, 2.2, 3.3, 3.6, 4.4, 4.7 checked against OAI26lib (WeakCompletion, CrystallineCohomology, InfinitesimalLifting files), OAI26TCD Definition 13.10 and Stacks 01Q3 (5); adversarial table with computed values; supplier citations resolved on main, at the open head of AbelianDualityAndLifting, in the CrystalsAndSyntomicWindowsPartII package and in the accepted designs of AbelianDualityAndLiftingPartII and CrystalsAndSyntomicWindows. Automatic checks all pass (dependency check 0 problems, section check 0 findings, targeted build and elaboration with sorry warnings only; one-tactic probe closes nothing). One finding (P2) in the supplier addition AdicSpacesPartIV F1.19: the route's noetherianity of the dagger ring at a composite p is circular against the pinned declarations it names. Filed text: 4 sections compared, no departure.",
+  "text": "8f859ae78261d463",
+  "supplier_gaps": "add"
+ }
+}
