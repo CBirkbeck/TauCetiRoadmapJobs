@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralizedInversesOfMatrices~3",
+  "head": "f9e5201f4c307da255777c0b2babe464fbfe6c22",
+  "pr": 4679,
+  "folder": "GeneralizedInversesOfMatrices",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 47 changed lines since 1c5deb5; checked the previous C01 repair, Layer 4 shared rank facts and proof routes, affected seeded sample sections 4.1, 4.2 and 5.1, the index justification used by 4.3, qualified library names, core metadata, ownership and PR prose. Computed rational, characteristic-2/3 and empty-matrix examples. All worker checks passed; independently reran the targeted build, dependency and section checks, Lean elaboration and 15 signature checks. Publisher records verified scope; Ben-Israel–Greville full text remains uncertified and source/provenance limitations are retained.",
+  "text": "3b7ba6976a8418e6",
+  "supplier_gaps": "add"
+ }
+}
