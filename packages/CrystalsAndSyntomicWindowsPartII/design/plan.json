@@ -142,8 +142,8 @@
      "prerequisites": [
       "target:1.1.c",
       "target:1.1.d",
-      "roadmap:AbelianDualityAndLifting 1.1(a)",
-      "roadmap:AbelianDualityAndLifting 1.1(g)"
+      "roadmap:AbelianDualityAndLifting §1.1(a)",
+      "roadmap:AbelianDualityAndLifting §1.1(g)"
      ],
      "api": [
       {
@@ -400,9 +400,9 @@
      "prerequisites": [
       "target:1.2.a",
       "target:1.2.b",
-      "roadmap:CrystalsAndSyntomicWindows 1.1(a)",
-      "roadmap:CrystalsAndSyntomicWindows 1.1(c)",
-      "roadmap:CrystalsAndSyntomicWindows 1.1(h)"
+      "roadmap:CrystalsAndSyntomicWindows §1.1(a)",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(c)",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(h)"
      ],
      "api": [],
      "tests": []
@@ -423,7 +423,7 @@
      },
      "prerequisites": [
       "target:1.2.a",
-      "roadmap:AbelianDualityAndLiftingPartII 1.1(b)"
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)"
      ],
      "api": [],
      "tests": [
@@ -447,7 +447,7 @@
       "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/DualPad.lean"
      },
      "prerequisites": [
-      "roadmap:AbelianDualityAndLiftingPartII 1.1(b)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)",
       "mathlib:DualNumber"
      ],
      "api": [],
@@ -486,7 +486,7 @@
       {
        "name": "dependent",
        "kind": "non-example",
-       "statement": "t_1 = T, t_2 = T² is not a p-basis: T² has two expansions."
+       "statement": "t_1 = T, t_2 = T² in 𝔽_p[T, T⁻¹] is not such a family: for p > 2, T² = 1^p·t_1^2 = 1^p·t_2; for p = 2 (exponent 2 not allowed), T² = T^2·t^(0,0) = 1^2·t_2."
       }
      ]
     }
@@ -500,7 +500,7 @@
      "id": "2.3.a",
      "kind": "theorem",
      "name": "exists_integrator",
-     "statement": "If D fixes s and v ∈ Tan_s G: a ring A with i : R → A, a retraction r with a^p = i(r a)^p, a derivation E above D and x ∈ G(s_A) with dlog_E x = v_A; for R local a local injective extension with D∘i = 0, G(Frob)(x) = 0, dlog_D x = v_A and dlog_(D^p) x = (v^[p])_A.",
+     "statement": "If D fixes s and v ∈ Tan_s G: a ring A with i : R → A, a retraction r with a^p = i(r a)^p, a derivation E of A with E∘i = i∘D and x ∈ G(s_A) with dlog_E x = v_A.",
      "hypotheses": [
       "G a commutative group over S",
       "p = 0 in R",
@@ -508,12 +508,11 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/Integrator.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/LocalIntegrator.lean"
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/Integrator.lean"
      },
      "prerequisites": [
       "target:1.1.c",
-      "target:1.1.e",
-      "target:2.3.c"
+      "target:1.1.e"
      ],
      "api": [],
      "tests": []
@@ -582,6 +581,27 @@
      ]
     },
     {
+     "id": "2.3.a_local",
+     "kind": "theorem",
+     "name": "exists_local_integrator",
+     "statement": "For R local and v ∈ Tan_s G: a local ring A, an injective i : R → A, a derivation D of A with D∘i = 0 and x ∈ G(s_A) with G(Frob)(x) = 0, dlog_D x = v_A and dlog_(D^p) x = (v^[p])_A; the last identity is the characterisation of v^[p] in 2.3(c) applied to (A, D, x).",
+     "hypotheses": [
+      "G a commutative group over S",
+      "p = 0 in R",
+      "R local"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SyntomicCohomology/LocalIntegrator.lean"
+     },
+     "prerequisites": [
+      "target:2.3.a",
+      "target:2.3.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
      "id": "2.3.d",
      "kind": "theorem",
      "name": "coord_transport",
@@ -597,7 +617,7 @@
      "prerequisites": [
       "target:2.3.b",
       "target:2.3.c",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(g)"
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)"
      ],
      "api": [],
      "tests": [
@@ -697,7 +717,7 @@
       "target:2.3.e",
       "target:2.3.f",
       "target:2.4.cross",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(g)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
       "roadmap:PCurvature §2.3",
       "tauceti:Derivation.exists_unit_horizontal_iff",
       "gap:unit-p-basis-logarithmic-units",
@@ -724,6 +744,11 @@
        "name": "henselian_needed",
        "kind": "non-example",
        "statement": "On 𝔽_p[T, T⁻¹], π − 1 misses 1."
+      },
+      {
+       "name": "milne_twist",
+       "kind": "computation",
+       "statement": "μ_p over 𝔽_p[T, T⁻¹], e^(p) = e, ω = dT/T: with f·ω = f^p ω on closed forms, (T e) ⊗ ω = e ⊗ T^p ω both go to (T − T^p) e ⊗ ω; with the plain action (T^p e) ⊗ ω and e ⊗ T^p ω go to (T^p − T^(p²)) e ⊗ ω and (T − T^p) e ⊗ ω."
       }
      ]
     },
@@ -775,9 +800,9 @@
      },
      "prerequisites": [
       "target:2.3.c",
-      "roadmap:AbelianDualityAndLifting 3.5(a)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(a)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(b)",
+      "roadmap:AbelianDualityAndLifting §3.5(a)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(a)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
       "roadmap:ShimuraCompactifications §6.18",
       "roadmap:FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.1",
       "tauceti:TauCeti.Bialgebra.leftInvariantDerivation",
@@ -828,19 +853,25 @@
       "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/Note.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/NoteMatrix.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/NoteDetect.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/FrameDetect.lean"
      },
      "prerequisites": [
-      "roadmap:AbelianDualityAndLifting 1.1(b)",
-      "roadmap:AbelianDualityAndLifting 1.1(f)",
-      "roadmap:AbelianDualityAndLifting 2.4",
-      "roadmap:AbelianDualityAndLifting 3.6(a)",
-      "roadmap:AbelianDualityAndLiftingPartII 1.2(b)",
-      "roadmap:AbelianDualityAndLiftingPartII 1.2(c)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(d)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(g)",
+      "roadmap:AbelianDualityAndLifting §1.1(b)",
+      "roadmap:AbelianDualityAndLifting §1.1(f)",
+      "roadmap:AbelianDualityAndLifting §2.4",
+      "roadmap:AbelianDualityAndLifting §3.6(a)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(b)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(c)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(d)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
       "roadmap:AbelianSchemesAndArithmeticModuli §A4.2",
       "gap:biextension-tangent-vector-extension"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "alpha_p",
+       "kind": "degenerate",
+       "statement": "k = 𝔽_p, X = 0, B trivial, n = 0, Y = α_p (tangent basis Tan_s α_p ≅ R, not smooth): G_B = 𝔾_a by Addition 2(d), N = 0, Q the empty 0 × 1 matrix; Addition 2(a) does not apply."
+      }
+     ]
     },
     {
      "id": "3.5.b",
@@ -878,12 +909,12 @@
      "prerequisites": [
       "target:1.1.e",
       "target:2.3.c",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(a)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(b)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(h)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(i)",
-      "roadmap:AbelianDualityAndLifting 3.5(a)",
-      "roadmap:AbelianDualityAndLifting 3.6(a)"
+      "roadmap:CrystalsAndSyntomicWindows §2.3(a)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(h)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(i)",
+      "roadmap:AbelianDualityAndLifting §3.5(a)",
+      "roadmap:AbelianDualityAndLifting §3.6(a)"
      ],
      "api": [],
      "tests": [
@@ -937,18 +968,18 @@
      },
      "prerequisites": [
       "target:1.1.b",
-      "target:2.3.a",
+      "target:2.3.a_local",
       "target:2.3.d",
       "target:3.5.a",
       "target:3.5.b",
       "target:3.5.c",
       "target:3.5.lifting",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(e)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(f)",
-      "roadmap:CrystalsAndSyntomicWindows 3.4",
-      "roadmap:AbelianDualityAndLifting 2.4",
-      "roadmap:AbelianDualityAndLifting 3.5(b)",
-      "roadmap:AbelianDualityAndLifting 3.6(c)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(e)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(f)",
+      "roadmap:CrystalsAndSyntomicWindows §3.4",
+      "roadmap:AbelianDualityAndLifting §2.4",
+      "roadmap:AbelianDualityAndLifting §3.5(b)",
+      "roadmap:AbelianDualityAndLifting §3.6(c)",
       "gap:biextension-tangent-vector-extension"
      ],
      "api": [],
@@ -971,9 +1002,9 @@
      "prerequisites": [
       "target:3.5.d",
       "target:2.8",
-      "roadmap:AbelianDualityAndLiftingPartII 1.2(e)",
-      "roadmap:AbelianDualityAndLifting 3.6(c)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(b)"
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(e)",
+      "roadmap:AbelianDualityAndLifting §3.6(c)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)"
      ],
      "api": [],
      "tests": [
@@ -1056,33 +1087,33 @@
   {
    "roadmap": "CrystalsAndSyntomicWindows",
    "sections": [
-    "1.1(a)",
-    "1.1(c)",
-    "1.1(h)",
-    "2.3(a)",
-    "2.3(b)",
-    "2.3(d)",
-    "2.3(e)",
-    "2.3(f)",
-    "2.3(g)",
-    "2.3(h)",
-    "2.3(i)",
-    "3.4"
+    "§1.1(a)",
+    "§1.1(c)",
+    "§1.1(h)",
+    "§2.3(a)",
+    "§2.3(b)",
+    "§2.3(d)",
+    "§2.3(e)",
+    "§2.3(f)",
+    "§2.3(g)",
+    "§2.3(h)",
+    "§2.3(i)",
+    "§3.4"
    ],
    "what": "points over ring maps, tangent maps and bases, Fr and V on fibres, pc, ṽ, (AS), rings of the punctured line"
   },
   {
    "roadmap": "AbelianDualityAndLifting",
    "sections": [
-    "1.1(a)",
-    "1.1(b)",
-    "1.1(f)",
-    "1.1(g)",
-    "2.4",
-    "3.5(a)",
-    "3.5(b)",
-    "3.6(a)",
-    "3.6(c)",
+    "§1.1(a)",
+    "§1.1(b)",
+    "§1.1(f)",
+    "§1.1(g)",
+    "§2.4",
+    "§3.5(a)",
+    "§3.5(b)",
+    "§3.6(a)",
+    "§3.6(c)",
     "(Rig)",
     "Addition 7"
    ],
@@ -1091,10 +1122,10 @@
   {
    "roadmap": "AbelianDualityAndLiftingPartII",
    "sections": [
-    "1.1(b)",
-    "1.2(b)",
-    "1.2(c)",
-    "1.2(e)"
+    "§1.1(b)",
+    "§1.2(b)",
+    "§1.2(c)",
+    "§1.2(e)"
    ],
    "what": "reductions, universal vector extensions in cocycle form, (UV)"
   }
@@ -1142,8 +1173,8 @@
     "3.5.a",
     "3.5.d"
    ],
-   "detail": "For commutative group schemes X, Y over S, Y smooth, and a biextension B by 𝔾_m: (a) G_B(T) = pairs (x, σ), σ an O_T-linear splitting of the tangent sequence of the row at x, is a commutative extension of X by V(ω_Y), affine and smooth over X, compatible with base change; (b) a morphism of biextensions over an adjoint pair (f, g) induces G_B → G_C over f, the transpose of dg on vectors; (c) a symmetric associative factor set μ on a Zariski-locally trivial V-torsor P → X gives exactly one commutative group structure. Rests on AbelianDualityAndLifting's Addition 7 (biextensions in AbelianSchemesAndArithmeticModuli Layer A2).",
-   "needs": "The extension of X by V(ω_Y) of tangent splittings of the rows of a biextension, with functoriality and factor sets.",
+   "detail": "For commutative group schemes X, Y over S, Y smooth, and a biextension B by 𝔾_m: (a) G_B(T) = pairs (x, σ), σ an O_T-linear splitting of the tangent sequence of the row at x, is a commutative extension of X by V(ω_Y), affine and smooth over X, compatible with base change; (b) a morphism of biextensions over an adjoint pair (f, g) induces G_B → G_C over f, the transpose of dg on vectors; (c) a symmetric associative factor set μ on a Zariski-locally trivial V-torsor P → X gives exactly one commutative group structure; (d) (a) holds, smooth or not, for every Y whose Lie algebra is finite locally free over O_S with Lie(Y_T) = Lie(Y) ⊗ O_T for every T → S (for example α_p, μ_p over an 𝔽_p-scheme), the case used by 3.5(a)(i), where Y has only a tangent basis. Rests on AbelianDualityAndLifting's Addition 7 (biextensions in AbelianSchemesAndArithmeticModuli Layer A2).",
+   "needs": "The extension of X by V(ω_Y) of tangent splittings of the rows of a biextension, with functoriality and factor sets, for Y smooth and for Y with a finite locally free Lie algebra compatible with base change.",
    "supplier": "AbelianSchemesAndArithmeticModuli",
    "section": "Layer A4: Realizations and deformations"
   },

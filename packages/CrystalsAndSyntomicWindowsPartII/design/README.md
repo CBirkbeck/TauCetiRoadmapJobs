@@ -53,21 +53,21 @@ Verschiebung; Layer 3 notes and pulses of a biextension.
   *strictly henselian* if it is a henselian local ring with separably closed residue field (Tau Ceti
   `TauCeti.IsStrictlyHenselianLocalRing`).
 - **Groups and points.** A commutative group over a scheme `S` is one of AbelianDualityAndLifting
-  1.1(a): a scheme separated and of finite type over `S` with a commutative group law on its points
+  §1.1(a): a scheme separated and of finite type over `S` with a commutative group law on its points
   `G(s)` over every ring point `s ∈ S(R)`, natural in ring maps. For `i : R → A`, `s_A = S(i)(s)`, and
   `v_A` is the image of `v` under the map that `i` induces. Over `S = Spec k`, `A(s)` for `s : k → R`
   is the group of points over `s`, homomorphisms of fibres and the base change `f^(p)` are those of
-  CrystalsAndSyntomicWindows 2.3, and `t = Frob ∘ s`. A point over `R` is read over `R[ε]` through the
+  CrystalsAndSyntomicWindows §2.3, and `t = Frob ∘ s`. A point over `R` is read over `R[ε]` through the
   inclusion.
-- **Tangent modules.** `Tan_s G` is the tangent module `Tan(G, s)` of AbelianDualityAndLifting 1.1(g):
+- **Tangent modules.** `Tan_s G` is the tangent module `Tan(G, s)` of AbelianDualityAndLifting §1.1(g):
   the kernel of reduction from the points of `G` over `s` followed by `R → R[ε]` to `G(s)`, an
   `R`-module, `a` acting through `ε ↦ aε`. A ring map `φ : R → R′` induces the semilinear map
   `φ_* : Tan_s G → Tan_(φ∘s) G`; `Frob_* : Tan_s G → Tan_(Frob∘s) G` is the one induced by `Frob`. A
   *tangent basis* of `G` over `Spec k` on a set `I` is a family of `R`-linear isomorphisms
-  `coord_s : Tan_s G ≅ R^I`, natural in `R` (CrystalsAndSyntomicWindows 2.3(g)); in a tangent basis
+  `coord_s : Tan_s G ≅ R^I`, natural in `R` (CrystalsAndSyntomicWindows §2.3(g)); in a tangent basis
   `Frob_*` is `v ↦ v^(p)`.
 - **Frames.** Frame values of a biextension are units written additively, as in
-  AbelianDualityAndLifting 3.6: for a frame value `a` standing for the unit `u`, `dlog_D a = u⁻¹·Du` and
+  AbelianDualityAndLifting §3.6: for a frame value `a` standing for the unit `u`, `dlog_D a = u⁻¹·Du` and
   `Frob(a)` stands for `u^p`. For a unit `u = a + bε` of `R[ε]`, `tick(u) = a⁻¹b ∈ R`.
 - **Routes and statuses.** A *complete route* (the status T1) uses only Mathlib, the pinned Tau Ceti,
   cited sections of other roadmaps with the three additions below, and earlier sections, and writes out
@@ -76,12 +76,12 @@ Verschiebung; Layer 3 notes and pulses of a biextension.
   formal library" means a declaration with a closed term there; the library works with `Scheme.{0}` and
   rings in `Type`, and the phrase refers to that case. The Provenance section below names the files.
 - **Named classes.** Some statements assume named classes, as the formal library does: (Dual), the
-  class of the dual (AbelianDualityAndLifting 2.4); (Rig), for every locally Noetherian `S` and every
+  class of the dual (AbelianDualityAndLifting §2.4); (Rig), for every locally Noetherian `S` and every
   abelian scheme `A` over `S`, `Γ(S, O_S) → Γ(A, O_A)` is bijective (the rigidity class among
   AbelianDualityAndLifting's instance arguments); (FV), the adjunction class of Frobenius and
-  Verschiebung (AbelianDualityAndLifting 3.5(b)); (AS), the Artin–Schreier class
-  (CrystalsAndSyntomicWindows 3.4); (UV), the existence of universal vector extensions over principal
-  ideal domains (AbelianDualityAndLiftingPartII 1.2(e)). Five classes are stated here: (PB) in 1.2(a),
+  Verschiebung (AbelianDualityAndLifting §3.5(b)); (AS), the Artin–Schreier class
+  (CrystalsAndSyntomicWindows §3.4); (UV), the existence of universal vector extensions over principal
+  ideal domains (AbelianDualityAndLiftingPartII §1.2(e)). Five classes are stated here: (PB) in 1.2(a),
   (Cross) and (Cart) in 2.4, (Pulse) in 3.5(d) and (RV) in 3.5(e). No statement here assumes the
   resolution statement (R₀) of DivisorClassesOnSurfacesOverFiniteFields §10.6; the closed terms of (Dual)
   and (AS) in the formal library pass through it, as AbelianDualityAndLifting records.
@@ -92,10 +92,11 @@ Verschiebung; Layer 3 notes and pulses of a biextension.
   other roadmaps are Addition 1, Addition 2 and Addition 3, stated in full at the end of this
   README; AbelianDualityAndLifting and its Part II number their own additions with the same words,
   and "Addition n" here is always this roadmap's.
-- **Citations of other roadmaps.** CrystalsAndSyntomicWindows, AbelianDualityAndLifting and
-  AbelianDualityAndLiftingPartII are cited by their section ids with no sign, the roadmap's name
-  before each id. The additions are cited on the lines of needs by the layer of the roadmap that
-  receives them, and by their own label in the routes.
+- **Citations of other roadmaps.** A section of another roadmap is cited by that roadmap's name and a
+  section sign before the id, the name repeated before each id; a letter after the id names the clause
+  of that section that is used (CrystalsAndSyntomicWindows §2.3(g) is clause (g) of its section 2.3).
+  The additions are cited on the lines of needs by the layer of the roadmap that receives them, and by
+  their own label in the routes.
 
 **Checks.**
 
@@ -174,7 +175,7 @@ For `𝔾_a` it is `x ↦ Dx` (`edge_D(x) − x = ε·Dx`); for `𝔾_m` it is `
 complete but for the sum formula. `G(edge_D)` and `G(edge_0)` are homomorphisms; the kernel is the
 definition of fixed; `edge_(rD)` is `edge_D` followed by `ε ↦ rε`, which is the module structure of
 `Tan`. The sum formula takes the library's route: equality in `Tan_s G` is tested after maps to local
-rings (AbelianDualityAndLifting 1.1(g)); for `R` local, the point `x + v` over `R[ε]` is determined by
+rings (AbelianDualityAndLifting §1.1(g)); for `R` local, the point `x + v` over `R[ε]` is determined by
 the `ε`-coefficients of the values at it of the functions defined near `x`, these are additive in `v`,
 and for `v = dlog_D x` the coefficient at `f` is `D(f(x))`, additive in `D`.
 
@@ -209,8 +210,8 @@ the multiplicative set, because `Q² = (Q ∩ R)²·S`.
 `D^p`, which take the library's route; (e) complete but for the sum formula, which takes the library's
 route. All proved in the formal library, with no class argument.
 
-*Needs:* PCurvature §§0.3 and 1.4; AbelianDualityAndLifting 1.1(a) and AbelianDualityAndLifting
-1.1(g); Mathlib `DualNumber`, `Derivation`, `IsLocalization`; Tau Ceti `Derivation.pPow`,
+*Needs:* PCurvature §§0.3 and 1.4; AbelianDualityAndLifting §1.1(a) and AbelianDualityAndLifting
+§1.1(g); Mathlib `DualNumber`, `Derivation`, `IsLocalization`; Tau Ceti `Derivation.pPow`,
 `Derivation.pPow_smul`, `Derivation.pow_add_iterate_eq_of_unit`, `Derivation.toDualNumberAut`,
 `TauCeti.derivationEquivInfinitesimalDualNumberAut`, `Derivation.extendOfIsLocalization`,
 `Derivation.extendOfIsLocalization_algebraMap`, `IsLocalization.eq_of_leibniz`,
@@ -293,14 +294,14 @@ these values.
 **Laurent examples.** For `R` perfect of characteristic `p`, (PB) holds for `T` in `R[T, T⁻¹]` and in
 `R((T))`; there `δ = T·d/dT` and `(πx)_j^p = x_(pj)` on coefficients, the expansion being read off the
 coefficients (`c_i` has the coefficients `(x_(pj+i))^(1/p)`). Likewise for the rings of the punctured
-line and of its two ends of CrystalsAndSyntomicWindows 1.1(a), with the image of `T` as the unit: `T`
+line and of its two ends of CrystalsAndSyntomicWindows §1.1(a), with the image of `T` as the unit: `T`
 in `𝔽_p[T, T⁻¹]` and `k[T, T⁻¹]`, and `ι_v(T)` in `𝔽_p((T))` and in `ℓ` at each end `v`. On these rings
 `δ` is given on coefficients, `(δx)_i = i·x_i` for Laurent polynomials and `(δx)_i = ε_v·i·x_i` for
-series at the end `v` (`ε_0 = 1`, `ε_∞ = −1`): the formulas by which CrystalsAndSyntomicWindows 1.1(c)
-and CrystalsAndSyntomicWindows 1.1(h) define `δ` on the lifts.
+series at the end `v` (`ε_0 = 1`, `ε_∞ = −1`): the formulas by which CrystalsAndSyntomicWindows §1.1(c)
+and CrystalsAndSyntomicWindows §1.1(h) define `δ` on the lifts.
 
 **Lifting.** Let `R` be a ring in which `p` is not a zero divisor, `r : R → k` a reduction at `p` (onto,
-with kernel `pR`, AbelianDualityAndLiftingPartII 1.1(b)) and (PB) for `(k, r(t))`. For a ring `S` that
+with kernel `pR`, AbelianDualityAndLiftingPartII §1.1(b)) and (PB) for `(k, r(t))`. For a ring `S` that
 is `p`-adically complete, a reduction `S → B`, a ring map `f : R → B` and `u ∈ S` above `f(t)`, there is
 exactly one ring map `g : R → S` above `f` with `g(t) = u`. The same holds for one step: a surjection
 `q : B′ → S′` every element `b` of whose kernel has `b² = 0` and `pb = 0`, a ring map `f : R → S′` and
@@ -336,9 +337,9 @@ the *Laurent examples*, *Lifting* and *Dual numbers* take the library's route. A
 library, with no class argument.
 
 *Needs:* §1.1; DerivedDeRhamCohomology §0.23; PCurvature §§2.0 and 2.1; SchemeAndStackFoundations
-§0.29; GaussManinAndKatzPCurvature Layer 2; CrystalsAndSyntomicWindows 1.1(a),
-CrystalsAndSyntomicWindows 1.1(c) and CrystalsAndSyntomicWindows 1.1(h); AbelianDualityAndLiftingPartII
-1.1(b); Mathlib `AlgebraicGeometry.Flat.epi_of_flat_of_surjective`,
+§0.29; GaussManinAndKatzPCurvature Layer 2; CrystalsAndSyntomicWindows §1.1(a),
+CrystalsAndSyntomicWindows §1.1(c) and CrystalsAndSyntomicWindows §1.1(h); AbelianDualityAndLiftingPartII
+§1.1(b); Mathlib `AlgebraicGeometry.Flat.epi_of_flat_of_surjective`,
 `AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine`, `Module.Free`,
 `TensorProduct`; Tau Ceti `TauCeti.IsPBasis`,
 `AlgebraicGeometry.Scheme.Hom.isIso_relativeFrobenius`, `TauCeti.StrictHenselization.algebra`,
@@ -372,8 +373,10 @@ coordinates whose images generate the fraction field over its `p`-th powers), wh
 
 - `k[T_1^(±1), T_2^(±1)]` over a perfect `k`: `δ_j = T_j·∂/∂T_j`, and `ker δ_1 ∩ ker δ_2 = k[T_1^(±p), T_2^(±p)]`,
   the subring of `p`-th powers; `ker δ_1` alone is `k[T_1^(±p), T_2^(±1)]`, which is larger.
-- `t_1 = T`, `t_2 = T²` in `𝔽_p[T, T⁻¹]` are not such a family: `T² = 1^p·t_1^2 t_2^0 = 1^p·t_1^0 t_2^1`
-  are two expansions.
+- `t_1 = T`, `t_2 = T²` in `𝔽_p[T, T⁻¹]` are not such a family: for `p > 2`,
+  `T² = 1^p·t_1^2 t_2^0 = 1^p·t_1^0 t_2^1` are two expansions; for `p = 2` the exponent `2` is not allowed,
+  and `T² = T^2·t_1^0 t_2^0 = 1^2·t_1^0 t_2^1` are two expansions (coefficient `T` at `(0, 0)` in the
+  first, `1` at `(0, 1)` in the second).
 
 *Status.* Complete route. The formal library defines the notion (its IsPBasis for finite families)
 and proves the one-element case.
@@ -393,12 +396,12 @@ and proves the one-element case.
 
 ### Dependencies
 
-1.1 needs PCurvature §§0.3 and 1.4, AbelianDualityAndLifting 1.1(a) and AbelianDualityAndLifting
-1.1(g), with Mathlib and Tau Ceti. 1.2 needs 1.1, DerivedDeRhamCohomology §0.23, PCurvature §§2.0 and
+1.1 needs PCurvature §§0.3 and 1.4, AbelianDualityAndLifting §1.1(a) and AbelianDualityAndLifting
+§1.1(g), with Mathlib and Tau Ceti. 1.2 needs 1.1, DerivedDeRhamCohomology §0.23, PCurvature §§2.0 and
 2.1 (comparison in (d)), SchemeAndStackFoundations §0.29 (the étale step of (e)),
 GaussManinAndKatzPCurvature Layer 2 (Addition 1, for the first laws of (a) and (b)),
-CrystalsAndSyntomicWindows 1.1(a), CrystalsAndSyntomicWindows 1.1(c) and CrystalsAndSyntomicWindows
-1.1(h) (the *Laurent examples*) and AbelianDualityAndLiftingPartII 1.1(b) (*Lifting*). 1.6 needs 1.1,
+CrystalsAndSyntomicWindows §1.1(a), CrystalsAndSyntomicWindows §1.1(c) and CrystalsAndSyntomicWindows
+§1.1(h) (the *Laurent examples*) and AbelianDualityAndLiftingPartII §1.1(b) (*Lifting*). 1.6 needs 1.1,
 1.2 and SchemeAndStackFoundations §0.29.
 
 ## Layer 2: Transport of logarithmic derivatives and the Cartier sequence
@@ -419,7 +422,9 @@ in `Y` is a point of `G` over `s_A`, and every point of `Y` over `A[ε]` that re
 through `Spec A` by a ring map `A → A[ε]`, an edge by 1.1(c). So for every `w ∈ Tan_(s_A) G` there is
 exactly one derivation `E` of `A` with `E ∘ i = i ∘ D` and `dlog_E x = w`; take `w = v_A`. The second
 statement is the case `D = 0`, `x` lying in the kernel of Frobenius by construction; `A` is local if `R`
-is, `a ∈ A` being a unit if and only if `r(a)` is (`a^p = i(r a)^p`).
+is, `a ∈ A` being a unit if and only if `r(a)` is (`a^p = i(r a)^p`). Its last identity,
+`dlog_(D^p) x = (v^[p])_A`, is the characterisation of `v^[p]` in (c) applied to `B = A`, `F = D` and
+`y = x`, so it is proved after (c); the transport (b), and with it (c), uses only the first statement.
 
 **(b) The transport.** Let `D` fix `s`; then `D^p` fixes `s` (1.1(d)). For `v ∈ Tan_s G` there is exactly
 one `Θ_D(v) ∈ Tan_s G` such that for every ring map `j : R → B`, every derivation `F` of `B` with
@@ -461,7 +466,7 @@ Proposition B.4 and Corollary B.5: the shape of (c) in coordinates, in another a
 of this section has a counterpart in the manuscript.
 
 **(d) Coordinates.** Let `G` be over `Spec k` with a tangent basis on a finite set `I`
-(CrystalsAndSyntomicWindows 2.3(g)), `s : k → R` and `D ∘ s = 0`. Then
+(CrystalsAndSyntomicWindows §2.3(g)), `s : k → R` and `D ∘ s = 0`. Then
 `coord_s(Θ_D v) = coord_s(v^[p]) + D^(p−1)(coord_s v)`, `D^(p−1)` acting coordinatewise; hence
 `coord_s(dlog_(D^p) x) = coord_s((dlog_D x)^[p]) + D^(p−1)(coord_s(dlog_D x))` for `x ∈ G(s)`. Route
 (complete, given (b) and (c)): let `k_0 = s(k)`, a subring of `R` in which `p = 0` and on which `D` is
@@ -506,7 +511,7 @@ over its residue field, so there is a retraction `ker E → R^p`; it extends to 
 complete. All proved in the formal library, with no class argument, except the comparison, which the
 library does not state.
 
-*Needs:* §§1.1 and 1.2; CrystalsAndSyntomicWindows 2.3(g); AbelianDualityAndLifting 1.1(g); PCurvature
+*Needs:* §§1.1 and 1.2; CrystalsAndSyntomicWindows §2.3(g); AbelianDualityAndLifting §1.1(g); PCurvature
 §§0.2 and 0.3; Tau Ceti `TauCeti.Bialgebra.leftInvariantDerivation`,
 `TauCeti.Bialgebra.counit_leftInvariantDerivation`, `TauCeti.Bialgebra.eq_leftInvariantDerivation`,
 `TauCeti.Bialgebra.iterate_leftInvariantDerivation_apply`, `TauCeti.IsStrictlyHenselianLocalRing`.
@@ -556,10 +561,14 @@ smooth surjective morphism is onto on the points of a strictly henselian ring.
 **Nearest text.** Milne, *Arithmetic Duality Theorems*, III, Theorem 5.6 (p. 268): for `X` smooth over
 a perfect scheme of characteristic `p` and a finite flat group scheme `N` of height one on `X` with Lie
 algebra `𝔫`, the direct images of `N` from the flat to the étale site of `X` vanish outside degree `1`,
-and there is an exact sequence `0 → R¹f_*N → 𝔫 ⊗ Ω¹_closed → 𝔫 ⊗ Ω¹ → 0` whose last map is
-`n ⊗ ω ↦ n ⊗ Cω − n^(p) ⊗ ω`, with `C` the Cartier operator of Lemma 5.8 there (p. 269) and `n ↦ n^(p)`
-the `p`-power of the Lie algebra; Example 5.9 there (p. 270) is, for `N = μ_p`, the sequence
-`0 → O^×/O^×p → Ω¹_closed → Ω¹ → 0` by `dlog` and `C − 1`. This is the shape of (2)–(5) and (7)–(10) for
+and there is an exact sequence `0 → R¹f_*N → 𝔫 ⊗_(O_X) Ω¹_(X′/S),closed → 𝔫 ⊗_(O_X) Ω¹_(X/S) → 0`
+whose last map is `n ⊗ ω ↦ n ⊗ Cω − n^(p) ⊗ ω`, with `C` the Cartier operator of Lemma 5.8 there
+(pp. 269–270) and `n ↦ n^(p)` the `p`-power of the Lie algebra. Here `X′` is `X` viewed over `S` through
+the Frobenius of `S`: its closed forms are those of `X`, with `f ∈ O_X` acting on them as multiplication
+by `f^p` (p. 270), for which both terms of the map are balanced; with the plain action of `O_X` on closed
+forms the formula is not defined on the tensor product (Checks below). Example 5.9 there (p. 270) is,
+for `N = μ_p`, the sequence `0 → O^×/O^×p → Ω¹_closed → Ω¹ → 0` of sheaves of abelian groups by `dlog`
+and `C − 1`. This is the shape of (2)–(5) and (7)–(10) for
 another object: sheaves on a smooth scheme over a perfect base and a group of height one, where this
 section takes the points of a commutative group with a tangent basis over a ring with a unit `p`-basis.
 Neither statement is derived from the other here.
@@ -572,6 +581,11 @@ Neither statement is derived from the other here.
   with `πx = 0` is `δ` of `Σ_(i≠0) i⁻¹·c_i^p·t^i`.
 - (Cross) is needed in (3): for `𝔾_m` with `J = 0`, (Cross) would say `v^p = 0`, and indeed
   `C(dlog_1 T) = π(1) = 1 ≠ 0` on `R = 𝔽_p[T, T⁻¹]`.
+- The twisted action in the Nearest text: for `X = Spec 𝔽_p[T, T⁻¹]`, `N = μ_p` with Lie generator `e`,
+  `e^(p) = e`, and `ω = dT/T`, `Cω = ω`. With `f·ω = f^p ω` on closed forms, `(T e) ⊗ ω = e ⊗ T^p ω`, and
+  both go to `(T − T^p) e ⊗ ω`. With the plain action, `(T^p e) ⊗ ω = e ⊗ T^p ω` would have to hold, but
+  the formula sends the two sides to `(T^p − T^(p²)) e ⊗ ω` and `(T − T^p) e ⊗ ω`, which differ (also at
+  `p = 2`).
 - Strict henselianity is needed in (10): on `R = 𝔽_p[T, T⁻¹]`, `π − 1` misses `1`, since
   `(πb − b)_0 = b_0 − b_0 = 0`; a solution would need a root of `x^p − x = −1`.
 
@@ -579,7 +593,7 @@ Neither statement is derived from the other here.
 with Addition 3; (6)–(10) complete with Addition 1. Proved in the formal library, with no class
 argument.
 
-*Needs:* §§1.1, 1.2 and 2.3; CrystalsAndSyntomicWindows 2.3(g); PCurvature §2.3;
+*Needs:* §§1.1, 1.2 and 2.3; CrystalsAndSyntomicWindows §2.3(g); PCurvature §2.3;
 GaussManinAndKatzPCurvature Layer 2; ReductiveGroupsPartII Layer RG2.3; Tau Ceti
 `TauCeti.IsStrictlyHenselianLocalRing`, `Derivation.exists_unit_horizontal_iff`.
 
@@ -632,9 +646,9 @@ after a further refinement. Surjectivity of `C` is 2.4(5) at `R^sh` in the same 
 ### 2.8 The restricted p-power and the differential of Verschiebung
 
 Let `S` be a scheme with `p = 0` in `Γ(S, O_S)`, `Y` a commutative group over `S` that is smooth over
-`S`, `s ∈ S(R)`, `t = Frob ∘ s`, and `V` the Verschiebung of `Y` (AbelianDualityAndLifting 3.5(a)), read
-on points as the homomorphism of fibres `V : (Y, t) → (Y, s)` of CrystalsAndSyntomicWindows 2.3(b), with
-tangent map `dV : Tan_t Y → Tan_s Y` (CrystalsAndSyntomicWindows 2.3(a)). Then for every `v ∈ Tan_t Y`,
+`S`, `s ∈ S(R)`, `t = Frob ∘ s`, and `V` the Verschiebung of `Y` (AbelianDualityAndLifting §3.5(a)), read
+on points as the homomorphism of fibres `V : (Y, t) → (Y, s)` of CrystalsAndSyntomicWindows §2.3(b), with
+tangent map `dV : Tan_t Y → Tan_s Y` (CrystalsAndSyntomicWindows §2.3(a)). Then for every `v ∈ Tan_t Y`,
 
     v^[p] = Frob_*(dV v),
 
@@ -650,13 +664,13 @@ Route (complete).
   `dV′ ∘ Frob_* = Frob_* ∘ dV`, with `dV′ : Tan_(Frob∘t) Y → Tan_t Y`. So the first form at `s` follows
   from the second at `t`.
 - *Verschiebung as a scheme map.* `V` is the Verschiebung of ShimuraCompactifications §6.18 for the
-  scheme `Y`, both being the unique homomorphism with `V ∘ F = [p]` (AbelianDualityAndLifting 3.5(a);
+  scheme `Y`, both being the unique homomorphism with `V ∘ F = [p]` (AbelianDualityAndLifting §3.5(a);
   ShimuraCompactifications §6.18). By §6.18 the kernel `K = ker F` of the relative Frobenius is finite
   locally free over `S`, `V` is natural in the group, and on affine groups `V` is the map of
   FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.1.
 - *Reduction to the Frobenius kernel.* A point of `Y` over `s` followed by `R → R[ε]` that reduces to
   `0` lies in `K`, because `Frob` on `R[ε]` factors through `ε ↦ 0`; so `Tan_s K = Tan_s Y`, and likewise
-  at `t`. By the naturality of `V` for `K → Y`, of `dV` (CrystalsAndSyntomicWindows 2.3(a)) and of `v^[p]`
+  at `t`. By the naturality of `V` for `K → Y`, of `dV` (CrystalsAndSyntomicWindows §2.3(a)) and of `v^[p]`
   (2.3(c)), it suffices to prove the second form for `K`, a finite locally free commutative group over
   `S`; over the affine `Spec R`, `K_s = Spec H` with `H` a finite projective commutative Hopf algebra over
   `R`.
@@ -685,8 +699,8 @@ Route (complete).
 
 *Status.* Complete route. The formal library proves the case of 3.5(e) only, given four named classes.
 
-*Needs:* §2.3; AbelianDualityAndLifting 3.5(a); CrystalsAndSyntomicWindows 2.3(a) and
-CrystalsAndSyntomicWindows 2.3(b); ShimuraCompactifications §6.18;
+*Needs:* §2.3; AbelianDualityAndLifting §3.5(a); CrystalsAndSyntomicWindows §2.3(a) and
+CrystalsAndSyntomicWindows §2.3(b); ShimuraCompactifications §6.18;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.1; Tau Ceti
 `TauCeti.Bialgebra.leftInvariantDerivation`, `TauCeti.Bialgebra.iterate_leftInvariantDerivation_apply`.
 
@@ -699,11 +713,11 @@ FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.1; Tau Ceti
 
 ### Dependencies
 
-2.3 needs 1.1, 1.2, CrystalsAndSyntomicWindows 2.3(g), AbelianDualityAndLifting 1.1(g) and PCurvature
-§§0.2 and 0.3 (the comparison in (c)). 2.4 needs 1.1, 1.2, 2.3, CrystalsAndSyntomicWindows 2.3(g),
+2.3 needs 1.1, 1.2, CrystalsAndSyntomicWindows §2.3(g), AbelianDualityAndLifting §1.1(g) and PCurvature
+§§0.2 and 0.3 (the comparison in (c)). 2.4 needs 1.1, 1.2, 2.3, CrystalsAndSyntomicWindows §2.3(g),
 PCurvature §2.3, GaussManinAndKatzPCurvature Layer 2 (Addition 1, for (6)–(10)) and
 ReductiveGroupsPartII Layer RG2.3 (Addition 3, for (5)). 2.7 needs 1.2 and 2.4. 2.8 needs 2.3,
-AbelianDualityAndLifting 3.5(a), CrystalsAndSyntomicWindows 2.3(a), CrystalsAndSyntomicWindows 2.3(b),
+AbelianDualityAndLifting §3.5(a), CrystalsAndSyntomicWindows §2.3(a), CrystalsAndSyntomicWindows §2.3(b),
 ShimuraCompactifications §6.18 and FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.1.
 
 ## Layer 3: The pulse of a biextension and the differential of Verschiebung
@@ -711,10 +725,10 @@ ShimuraCompactifications §6.18 and FiniteFlatGroupsAndIntegralPadicHodgeTheory 
 ### 3.5 Notes, pulses and the restricted p-power of a dual pair
 
 **Data.** `X`, `Y` are commutative groups over `Spec k`, `B = (L, l, r)` a biextension of `(X, Y)` by
-`𝔾_m` in frame coordinates (AbelianDualityAndLifting 3.6(a)), and `U = (E, q, i)` a universal vector
-extension of `X` of rank `n` in cocycle form (AbelianDualityAndLiftingPartII 1.2(b), (c)), compared
+`𝔾_m` in frame coordinates (AbelianDualityAndLifting §3.6(a)), and `U = (E, q, i)` a universal vector
+extension of `X` of rank `n` in cocycle form (AbelianDualityAndLiftingPartII §1.2(b), (c)), compared
 with `E(A)` of AbelianSchemesAndArithmeticModuli §A4.2 by the Comparison of AbelianDualityAndLiftingPartII
-1.2. Points over `R` are read over `R[ε]` by the inclusion; a tangent vector `v ∈ Tan_s Y` is a point of
+§1.2. Points over `R` are read over `R[ε]` by the inclusion; a tangent vector `v ∈ Tan_s Y` is a point of
 `Y` over `R[ε]`; `tick` is that of the Conventions.
 
 **(a) Notes.** An *ink note* of `(B, U)` assigns to every local ring `R`, `s : k → R` and `e ∈ E(s)` an
@@ -729,23 +743,24 @@ In the terms of Addition 2, `e ↦ (q e, N(e))` is a homomorphism over `X` from 
 
 - (i) if `Y` has a tangent basis on a finite set `I`, there are an ink note `N` and an `n × I` matrix
   `Q` over `k` with `N(i(w))(v) = w·(s(Q)·coord_s v)`;
-- (ii) given (Dual), if `(X, Y, [B])` is a dual pair (AbelianDualityAndLifting 1.1(b)) and `Y` has a
+- (ii) given (Dual), if `(X, Y, [B])` is a dual pair (AbelianDualityAndLifting §1.1(b)) and `Y` has a
   tangent basis on `{1, …, n}`, a Lie note exists.
 
-Route (the library's). (i) In the frames of AbelianDualityAndLifting 3.6(a), with the vectors `v_j` of
-the tangent basis of `Y`: a point of `G_B` (Addition 2(a)) over a local ring `R` is `(x, c)` with
-`c ∈ R^I` read in a frame; moving along `φ : R → R′` adds to `φ(c)` the values
+Route (the library's). (i) In the frames of AbelianDualityAndLifting §3.6(a), with the vectors `v_j` of
+the tangent basis of `Y`: a point of `G_B` (Addition 2(d), whose hypothesis the tangent basis gives,
+`Lie(Y_T) ≅ O_T^I` naturally in `T` over `Spec k`; `Y` need not be smooth) over a local ring `R` is
+`(x, c)` with `c ∈ R^I` read in a frame; moving along `φ : R → R′` adds to `φ(c)` the values
 `tick(gap(L, φ[ε], x, v_j))`, and the sum of `(x, c)` and `(x′, c′)` adds to `c + c′` the values
 `tick(l(x, x′, v_j))`, a symmetric 2-cocycle on `X` with values in `ω_Y`. This description is realised
 by a commutative group over `Spec k` (Addition 2(c)), smooth if `X` is (the formal library has only this
-model on local-ring points; that its points are the tangent splittings of Addition 2(a) is the
-dictionary of AbelianDualityAndLifting 3.6, not a statement of the library), and the universality of
-`U` (CrystalsAndSyntomicWindows 2.3(d)) gives `E → G_B` over `X`, linear on vectors with matrix `Q`.
+model on local-ring points; that its points are the tangent splittings of Addition 2(a), (d) is the
+dictionary of AbelianDualityAndLifting §3.6, not a statement of the library), and the universality of
+`U` (CrystalsAndSyntomicWindows §2.3(d)) gives `E → G_B` over `X`, linear on vectors with matrix `Q`.
 (ii) Let `K` be a field over `k` and `v` a tangent vector of `Y` over `K` with `N(i(w))(v) = 0` for all
 `w` over all local `K`-algebras. The note then gives frames trivialising the row of the point `v` of
 `Y` over `K[ε]`, so `v = 0`: a point of `Y` over `K[ε]` whose row is trivialised by frames is `0` (the
 library's lemma, which takes (Dual): faithfulness of the pair over `K`, AbelianDualityAndLifting
-1.1(f), carried to `K[ε]`). So `Q` is injective at every field point, hence invertible, and the basis is
+§1.1(f), carried to `K[ε]`). So `Q` is injective at every field point, hence invertible, and the basis is
 changed by `Q`.
 
 **(b) The pulse of a note.** For an ink note `N` (the formal library defines it for Lie notes and uses
@@ -775,9 +790,9 @@ with `p = 0`, `t = Frob ∘ s`, any derivation `D` of `R` (it fixes `t`), `e ∈
   Frobenius of `Spec k`, `B′` the base change of `B` to `(X′, Y′)`, every bend `σ` from `B′` to `B` over
   `(V_c, F_d)` (`V_c : X′ → X` the Verschiebung, `F_d : Y → Y′` the relative Frobenius), `x ∈ X′(s)`, so
   that `c x ∈ X(t)`, and `y ∈ Y(t)`: `P_D(ṽ(c x), y, σ(X′(Frob)x, y) + Frob(a)) = 0`, with `ṽ` of
-  CrystalsAndSyntomicWindows 2.3(i);
+  CrystalsAndSyntomicWindows §2.3(i);
 - (Cartier) if `D^p = D`: `P − D^(p−1)P − P^p = (pc(e)·coord_t(dlog_D y))^p` for `P = P_D(e, y, a)`, with
-  `pc` of CrystalsAndSyntomicWindows 2.3(h);
+  `pc` of CrystalsAndSyntomicWindows §2.3(h);
 
 and, for every ring `R` with `p = 0`, local or not, `s : k → R` and `t = Frob ∘ s`:
 
@@ -785,15 +800,15 @@ and, for every ring `R` with `p = 0`, local or not, `s : k → R` and `t = Frob 
   `v ∈ Tan_t Y`;
 - (restricted power) `v^[p] = dV(Frob_* v)` for `v ∈ Tan_s Y`;
 
-where `dV : Tan_t Y → Tan_s Y` is the tangent map (CrystalsAndSyntomicWindows 2.3(a)) of
-`V : (Y, t) → (Y, s)` (CrystalsAndSyntomicWindows 2.3(b)). As `pc(i(w)) = w^(p) − M w`
-(CrystalsAndSyntomicWindows 2.3(h)), (pc on vectors) says `(M w)·coord_t(v) = w·coord_s(dV v)`: the
+where `dV : Tan_t Y → Tan_s Y` is the tangent map (CrystalsAndSyntomicWindows §2.3(a)) of
+`V : (Y, t) → (Y, s)` (CrystalsAndSyntomicWindows §2.3(b)). As `pc(i(w)) = w^(p) − M w`
+(CrystalsAndSyntomicWindows §2.3(h)), (pc on vectors) says `(M w)·coord_t(v) = w·coord_s(dV v)`: the
 matrix of the lifted Frobenius on the vector part of `U` is the transpose of that of `dV`.
 
 **(d) Statement, the class (Pulse).** For every principal ideal domain `k`, commutative groups `X`, `Y`
 over `Spec k`, biextension `B` of `(X, Y)`, universal vector extension `U` of `X`, with `(X, Y, [B])` a
-dual pair (AbelianDualityAndLifting 1.1(b); so `X` and `Y` are abelian schemes, for which `V`, `ṽ` and
-`pc` are those of CrystalsAndSyntomicWindows 2.3(b), (h), (i)), and every prime `p` with `p = 0` in `k`,
+dual pair (AbelianDualityAndLifting §1.1(b); so `X` and `Y` are abelian schemes, for which `V`, `ṽ` and
+`pc` are those of CrystalsAndSyntomicWindows §2.3(b), (h), (i)), and every prime `p` with `p = 0` in `k`,
 a pulse of `(B, U)` for `p` exists.
 
 **Theorem.** (Pulse) holds given (Dual), (Rig), (FV) and (AS); it is proved in the formal library. The
@@ -805,11 +820,11 @@ Route (the library's).
 
 1. *Basis.* `Y` is an abelian scheme, so its tangent module at the identity of `k` is finitely generated
    projective, hence free over `k`; its rank is the dimension of the generic fibre of `Y`, that of `X` by
-   (Dual), which is `n` (CrystalsAndSyntomicWindows 2.3(f)); CrystalsAndSyntomicWindows 2.3(g) extends a
+   (Dual), which is `n` (CrystalsAndSyntomicWindows §2.3(f)); CrystalsAndSyntomicWindows §2.3(g) extends a
    basis to a tangent basis.
 2. A Lie note `N` by (a).
 3. *Bends.* (FV) gives the two identities of classes for `(F, V)` and `(V, F)`, and
-   AbelianDualityAndLifting 3.6(c), given (Rig), gives bends `σ : B → B′` over `(F_c, V_d)` and
+   AbelianDualityAndLifting §3.6(c), given (Rig), gives bends `σ : B → B′` over `(F_c, V_d)` and
    `σ′ : B′ → B` over `(V_c, F_d)`.
 4. `P` is the pulse of `N`. (move), (left), (right), (ink) and (vectors) follow from the laws of `N` and
    `B`: `tick` is linear in `v` on `l` and `gap` and vanishes on `r` at two tangent vectors. (Frobenius):
@@ -818,8 +833,8 @@ Route (the library's).
    function on the abelian scheme `X′` vanishing at `0`, which is `0` given (Rig); so
    `τ_D(ṽ(c x), y, a) = dlog_D(a − σ′(x, y))` for `x` fixed by `D`.
 6. (pc on vectors): `e ↦ N(F̃r e) − N(e) ∘ dV − (the derivative of σ at q e)`, `F̃r` the lift of `Fr`
-   (CrystalsAndSyntomicWindows 2.3(e)), is a natural scalar function on `E`, zero at `0` and affine
-   along vectors, so `0` (CrystalsAndSyntomicWindows 2.3(d)); evaluate at `i(w)`. In the terms of
+   (CrystalsAndSyntomicWindows §2.3(e)), is a natural scalar function on `E`, zero at `0` and affine
+   along vectors, so `0` (CrystalsAndSyntomicWindows §2.3(d)); evaluate at `i(w)`. In the terms of
    Addition 2: the homomorphism `G_B → G_(B′)` over `F_c` that `σ` induces has vector part the transpose
    of `dV` (its (b)), and the identity says that `F̃r` has the same vector part.
 7. (restricted power), with (AS): by 2.3(a), after an injective local extension, `v = dlog_D y` with
@@ -830,7 +845,7 @@ Route (the library's).
    injective local extension of differential rings, `e = ṽ(c x) + i(w)` with `x` fixed: `p = V ∘ F` on
    `X` is an isogeny ((Dual)), so flat and surjective, and fixed points lift (below). On `ṽ(c x)` use
    step 5, for `D` and for `D^p`, 1.1(b)(ii) and that `pc` vanishes on the image of the lift of
-   Verschiebung (CrystalsAndSyntomicWindows 2.3(i)); on `i(w)` use (vectors), 2.3(d), step 7 and
+   Verschiebung (CrystalsAndSyntomicWindows §2.3(i)); on `i(w)` use (vectors), 2.3(d), step 7 and
    (pc on vectors), `D^(p−1)` passing through the dot product with `w` because `D` kills the entries of
    `w` (`e` and the first summand are fixed, and `i` is injective). Apply this to `E(Frob)e`, which is
    fixed, with `D^p = D`.
@@ -853,10 +868,10 @@ also follows from 2.8, for every ring `R` with `p = 0` and with no class argumen
 scheme, hence smooth.
 
 Route (complete, given (d)): `(X, Y, P^t)` is a dual pair ((Dual), exchange); `P^t` is the class of a
-biextension of `(X, Y)` (AbelianDualityAndLifting 3.6(c), given (Rig)); `X` has a universal vector
+biextension of `(X, Y)` (AbelianDualityAndLifting §3.6(c), given (Rig)); `X` has a universal vector
 extension by (UV); take a pulse. Its law (restricted power) at `(t, Frob ∘ t)` reads
 `v^[p] = dV′(Frob_* v)`, with `dV′ : Tan_(Frob∘t) Y → Tan_t Y`, and `V` commutes with base change along
-`Frob` (CrystalsAndSyntomicWindows 2.3(b)), so `dV′ ∘ Frob_* = Frob_* ∘ dV`.
+`Frob` (CrystalsAndSyntomicWindows §2.3(b)), so `dV′ ∘ Frob_* = Frob_* ∘ dV`.
 
 The manuscript OAI26TCD has no counterpart of this section; it cites the Poincaré biextension and its
 bilinearity (its §13.2.2, in the proof of Lemma 13.7).
@@ -868,17 +883,21 @@ bilinearity (its §13.2.2, in the proof of Lemma 13.7).
 - Both sides of (RV) are `p`-semilinear in `v`: `(a·v)^[p] = a^p·v^[p]` by 2.3(c), and
   `Frob_*(dV(a·v)) = a^p·Frob_*(dV v)` by the linearity of `dV`.
 - (ink) and (vectors) agree at `w = 0`: `P_D(0, y, a + b) = dlog_D a + dlog_D b − 0`.
+- (a)(i) does not ask `Y` to be smooth: for `k = 𝔽_p`, `X = 0`, `B` trivial, `n = 0` and `Y = α_p`, which
+  has the tangent basis `Tan_s α_p = {εa : a ∈ R} ≅ R` (as `(εa)^p = 0`) and is not smooth, `G_B = 𝔾_a`
+  by Addition 2(d), `N = 0` is an ink note and `Q` is the empty `0 × 1` matrix; Addition 2(a), which asks
+  `Y` to be smooth, does not apply.
 
 *Status.* (a), (d) the library's route; (b), (c) definitions; (e) complete, given (d), and complete from
 2.8 with no class argument.
 
-*Needs:* §§1.1, 1.2, 2.3, 2.4 and 2.8; CrystalsAndSyntomicWindows 2.3(a), CrystalsAndSyntomicWindows
-2.3(b), CrystalsAndSyntomicWindows 2.3(d), CrystalsAndSyntomicWindows 2.3(e), CrystalsAndSyntomicWindows
-2.3(f), CrystalsAndSyntomicWindows 2.3(g), CrystalsAndSyntomicWindows 2.3(h), CrystalsAndSyntomicWindows
-2.3(i) and CrystalsAndSyntomicWindows 3.4; AbelianDualityAndLifting 1.1(b), AbelianDualityAndLifting
-1.1(f), AbelianDualityAndLifting 2.4, AbelianDualityAndLifting 3.5(a), AbelianDualityAndLifting 3.5(b),
-AbelianDualityAndLifting 3.6(a) and AbelianDualityAndLifting 3.6(c); AbelianDualityAndLiftingPartII
-1.2(b), AbelianDualityAndLiftingPartII 1.2(c) and AbelianDualityAndLiftingPartII 1.2(e);
+*Needs:* §§1.1, 1.2, 2.3, 2.4 and 2.8; CrystalsAndSyntomicWindows §2.3(a), CrystalsAndSyntomicWindows
+§2.3(b), CrystalsAndSyntomicWindows §2.3(d), CrystalsAndSyntomicWindows §2.3(e), CrystalsAndSyntomicWindows
+§2.3(f), CrystalsAndSyntomicWindows §2.3(g), CrystalsAndSyntomicWindows §2.3(h), CrystalsAndSyntomicWindows
+§2.3(i) and CrystalsAndSyntomicWindows §3.4; AbelianDualityAndLifting §1.1(b), AbelianDualityAndLifting
+§1.1(f), AbelianDualityAndLifting §2.4, AbelianDualityAndLifting §3.5(a), AbelianDualityAndLifting §3.5(b),
+AbelianDualityAndLifting §3.6(a) and AbelianDualityAndLifting §3.6(c); AbelianDualityAndLiftingPartII
+§1.2(b), AbelianDualityAndLiftingPartII §1.2(c) and AbelianDualityAndLiftingPartII §1.2(e);
 AbelianSchemesAndArithmeticModuli §A4.2; AbelianSchemesAndArithmeticModuli Layer A4.
 
 ### Examples
@@ -886,21 +905,21 @@ AbelianSchemesAndArithmeticModuli §A4.2; AbelianSchemesAndArithmeticModuli Laye
 - For `X = Y = 0` the pulse is `dlog_D a`, and (Cartier) is the vanishing
   `u⁻¹Du − D^(p−1)(u⁻¹Du) − (u⁻¹Du)^p = 0` for `D^p = D`, the case `a = u⁻¹Du` of 1.1(b)(ii).
 - For an elliptic curve `X = Y = C` over a principal ideal domain `k` with `p = 0`, with the class of its
-  principal polarisation, `n = 1`, the matrix `M` of CrystalsAndSyntomicWindows 2.3(h) is `1 × 1`, and
+  principal polarisation, `n = 1`, the matrix `M` of CrystalsAndSyntomicWindows §2.3(h) is `1 × 1`, and
   (pc on vectors) says that it is the matrix of `dV` in the coordinates at `t` and `s`; by 2.8 and
   ShimuraCompactifications §6.18 it is nonzero at a field point of `k` exactly when the fibre there is
   ordinary.
 
 ### Dependencies
 
-3.5 needs 1.1, 1.2, 2.3, 2.4 and 2.8; CrystalsAndSyntomicWindows 2.3(a), CrystalsAndSyntomicWindows
-2.3(b), CrystalsAndSyntomicWindows 2.3(d), CrystalsAndSyntomicWindows 2.3(e), CrystalsAndSyntomicWindows
-2.3(f), CrystalsAndSyntomicWindows 2.3(g), CrystalsAndSyntomicWindows 2.3(h), CrystalsAndSyntomicWindows
-2.3(i) and CrystalsAndSyntomicWindows 3.4 (the class (AS)); AbelianDualityAndLifting 1.1(b),
-AbelianDualityAndLifting 1.1(f), AbelianDualityAndLifting 2.4, AbelianDualityAndLifting 3.5(a),
-AbelianDualityAndLifting 3.5(b), AbelianDualityAndLifting 3.6(a) and AbelianDualityAndLifting 3.6(c)
-(biextensions, bends, and the rigidity class); AbelianDualityAndLiftingPartII 1.2(b),
-AbelianDualityAndLiftingPartII 1.2(c) and AbelianDualityAndLiftingPartII 1.2(e) (universal vector
+3.5 needs 1.1, 1.2, 2.3, 2.4 and 2.8; CrystalsAndSyntomicWindows §2.3(a), CrystalsAndSyntomicWindows
+§2.3(b), CrystalsAndSyntomicWindows §2.3(d), CrystalsAndSyntomicWindows §2.3(e), CrystalsAndSyntomicWindows
+§2.3(f), CrystalsAndSyntomicWindows §2.3(g), CrystalsAndSyntomicWindows §2.3(h), CrystalsAndSyntomicWindows
+§2.3(i) and CrystalsAndSyntomicWindows §3.4 (the class (AS)); AbelianDualityAndLifting §1.1(b),
+AbelianDualityAndLifting §1.1(f), AbelianDualityAndLifting §2.4, AbelianDualityAndLifting §3.5(a),
+AbelianDualityAndLifting §3.5(b), AbelianDualityAndLifting §3.6(a) and AbelianDualityAndLifting §3.6(c)
+(biextensions, bends, and the rigidity class); AbelianDualityAndLiftingPartII §1.2(b),
+AbelianDualityAndLiftingPartII §1.2(c) and AbelianDualityAndLiftingPartII §1.2(e) (universal vector
 extensions and (UV)); AbelianSchemesAndArithmeticModuli §A4.2 and AbelianSchemesAndArithmeticModuli
 Layer A4 (Addition 2, for (a) and step 6 of (d)).
 
@@ -1209,6 +1228,10 @@ scheme `S`, `Y` smooth, `ω_Y` the dual of `Lie(Y)`, and `B` a biextension of `(
   `μ` an isomorphism of `V`-torsors from the contracted product of `pr_1^*P` and `pr_2^*P` to `m^*P` over
   `X × X`, symmetric and associative. Then `P` has exactly one structure of commutative group scheme for
   which `V → P → X` is an extension with sum `μ`.
+- (d) *Groups with a locally free Lie algebra.* The statements of (a) hold, with `ω_Y` the dual of
+  `Lie(Y)`, for every commutative group scheme `Y` over `S`, smooth or not, whose Lie algebra is a finite
+  locally free `O_S`-module with `Lie(Y_T) = Lie(Y) ⊗ O_T` for every `T → S`: for example `α_p` and `μ_p`
+  over an `𝔽_p`-scheme, whose Lie algebra is `O_S`.
 
 Route. (a) A `𝔾_m`-torsor is smooth with fibres `𝔾_m`, whence the tangent sequence, split locally
 because `Lie(Y)` is locally free; the tangent sequence of a Baer sum is the Baer sum of the tangent
@@ -1219,9 +1242,14 @@ is a torsor under the fibre over `0` and splittings exist locally on `T`; repres
 trivial torsors over an open cover of `X` (SchemeAndStackFoundations §1.15). (b) The row operations of
 AbelianDualityAndLifting's Addition 7(c). (c) The sum is `μ`; its zero is the one point `e` of `P` over
 `0` with `μ(e, e) = e`, neutral by associativity; the negative of a point `a` over `x` is the one point
-`b` over `−x` with `μ(a, b) = e`, the fibres being torsors under `V`. The new section rests on §A4.2,
-on the biextensions of AbelianSchemesAndArithmeticModuli Layer A2 and on SchemeAndStackFoundations
-§1.15.
+`b` over `−x` with `μ(a, b) = e`, the fibres being torsors under `V`. (d) The row is a Zariski-locally
+trivial `𝔾_m`-torsor over `Y_T` whatever `Y` is, hence smooth over `Y_T`, so its tangent sequence at the
+origin is exact; it splits Zariski-locally on `T` because `Lie(Y_T)` is locally free; and by the
+hypothesis `Hom(Lie Y_T, O_T) = Γ(T, ω_Y ⊗ O_T)`, the points over `T` of the vector group `V(ω_Y)`,
+compatibly with base change. The rest of the route of (a) uses no smoothness of `Y`. On `Y = α_p`, `X = 0`
+and the trivial biextension, the row at `0` is `𝔾_m × α_p`, its tangent sequence `0 → O → O² → O → 0`,
+and `G_B = 𝔾_a`. The new section rests on §A4.2, on the biextensions of AbelianSchemesAndArithmeticModuli
+Layer A2 and on SchemeAndStackFoundations §1.15.
 
 ## References
 
