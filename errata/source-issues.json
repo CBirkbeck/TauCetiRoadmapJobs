@@ -258324,10 +258324,42 @@
    "reported": "2026-12-28",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48300#issuecomment-8149040925"
+  },
+  {
+   "kind": "misprint",
+   "source": "MilneADT",
+   "locator": "III §5, before Theorem 5.1, p. 266",
+   "says": "the relative Frobenius is that of the vector group of `ω_A`",
+   "should": "the vector group of `ω_N`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "job": "RT-CrystalsAndSyntomicWindows~2a",
+   "board_pr": 48300,
+   "head": "40ec6ac",
+   "reported": "2026-12-28",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48300#issuecomment-8152050023"
+  },
+  {
+   "kind": "gap",
+   "source": "Asok09",
+   "locator": "Proposition 4.3, p. 3",
+   "says": "to choose sections of the line bundles, without saying which",
+   "should": "the sections of Definition 4.1, with affine non-vanishing loci covering the scheme",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "job": "RT-CrystalsAndSyntomicWindows~2a",
+   "board_pr": 48300,
+   "head": "40ec6ac",
+   "reported": "2026-12-28",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48300#issuecomment-8152050023"
   }
  ],
- "scanned_to": "2026-12-28T12:20:36Z",
- "updated": "2026-12-28T12:26:34Z",
+ "scanned_to": "2026-12-28T13:37:01Z",
+ "updated": "2026-12-28T13:38:09Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
