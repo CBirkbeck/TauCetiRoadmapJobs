@@ -64,3 +64,20 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["6.15"]
+
+[[source]]
+id = "milne-adt"
+authors = "J. S. Milne"
+title = "Arithmetic Duality Theorems"
+year = 2006
+venue = "second edition, author text"
+locator_scheme = "theorem"
+locator = "I, Proposition 3.8, p. 46; II, Lemma 5.5 and (5.5.1), pp. 201–202; III, Proposition 9.2, pp. 295–296"
+url = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_at = "2026-12-28T21:19:46Z"
+sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-28"
+cited_for = ["6.16"]
