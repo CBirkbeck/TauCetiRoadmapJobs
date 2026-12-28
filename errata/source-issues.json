@@ -258052,10 +258052,42 @@
    "reporter": "claude fable",
    "comment": "",
    "found_in": "correction of a confirmed error report on HabiroCohomologyFoundations §1.7 (hand entry)"
+  },
+  {
+   "kind": "misprint",
+   "source": "MilneADT",
+   "locator": "III, paragraph following Lemma 5.8, printed p. 270",
+   "says": "the source attributes Cartier semilinearity to clause (ii)",
+   "should": "refer to clause (i)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "job": "REV-DESIGN-CrystalsAndSyntomicWindowsPartII",
+   "board_pr": 48181,
+   "head": "f2fd8a4",
+   "reported": "2026-12-28",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48181#issuecomment-8136804742"
+  },
+  {
+   "kind": "error",
+   "source": "MilneADT",
+   "locator": "III, proof of Theorem 5.6, printed p. 269",
+   "says": "connected schemes étale over the smooth perfect-base scheme are integral",
+   "should": "use reducedness, which suffices",
+   "affects": "the proof",
+   "note": "A connected reducible perfect scheme, with the identity smooth map and identity étale cover, refutes integrality",
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "job": "REV-DESIGN-CrystalsAndSyntomicWindowsPartII",
+   "board_pr": 48181,
+   "head": "f2fd8a4",
+   "reported": "2026-12-28",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48181#issuecomment-8136804742"
   }
  ],
- "scanned_to": "2026-12-26T16:36:32Z",
- "updated": "2026-12-26T16:48:43Z",
+ "scanned_to": "2026-12-28T02:31:50Z",
+ "updated": "2026-12-28T02:39:23Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
