@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~32",
+  "head": "ec8eeecbd44cf77b3839ed8a3865e73abdbed615",
+  "pr": 9835,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 13 changed lines since 8c4420f. Checked the added supplier section 1.20: clauses (a)-(e), route and four Checks, with an adversarial table; its locators against the cached texts (Milne ADT III Prop 9.2 p.295, App. C Prop C.12 p.323; Conrad Remark 9.9/Thm 9.10 p.34); 10 supplier citations; three Tau Ceti declarations at f98bd9c3. R01 (P2): the section is restricted to finite constant fields although nothing in it uses that. The seeded sample lies outside the change. Every automatic check passed: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 7 sorry warnings.",
+  "text": "ec8e4fc0157ed28a",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The entries for §1.20 in the supplier contract and in the Dependencies of Layer 1 can only land together with a classification record in `goals/fingerprint-changes/`, a file outside the two this ",
+    "where": "the contract and Layer 1 Dependencies entries need a goals/fingerprint-changes record",
+    "raised": "PRREVIEW-HeightsRationalPointsAndObstructions~32"
+   }
+  ]
+ }
+}
