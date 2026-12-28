@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MathematicalQuantumTheoryDictionary~4",
+  "head": "7f4d15aec96233c491416ac369ec0e611ee6afc5",
+  "pr": 8629,
+  "folder": "MathematicalQuantumTheoryDictionary",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review; no finding. C01: the PR description states two changes to WienerChaosAndMalliavinCalculus (scope sentence, Suggested.lean comment) that this head no longer makes. N01: fourierCoeff is a deprecated alias of AddCircle.fourierCoeff (third time raised). One question on 5.3 (homogeneous a against CKLW (114), which takes all a in V). Suggested.lean elaborates with five sorry warnings only; dependency and section checks pass.",
+  "text": "a35201d7b3f700e5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7f4d15aec96233c491416ac369ec0e611ee6afc5",
+   "head": "7f4d15aec96233c491416ac369ec0e611ee6afc5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
