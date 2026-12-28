@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartV~2",
+  "head": "2fbda0445c20d91d95616f29556524a9f7e7e640",
+  "pr": 9838,
+  "folder": "CrystalsAndSyntomicWindowsPartV",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (no change in the folder; that review had no findings). Seeded sample 0.3, 0.4, 1.1, 2.2 checked against OAI26lib (17 declarations in Corank, Recover, Height, CDegree, Criterion, CrystalSpec, CrystalInstance), OAI26TCD (6 locators) and Stix Prop. 48. Adversarial table recomputed by hand for every section and the four Lean theorems; supplier additions A6.44 and R07.1.45 rederived. 16 supplier citation rows resolved on main, at #9840, #9802, #9807, #9810, #9835 and in the board design of AbelianDualityAndLiftingPartII. Worker's automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with four sorry warnings only; one-tactic probe closes nothing. Filed text: 13 sections, no departure. Two small corrections (description sentence on consumers; clause (e) versus (f) of CrystalsAndSyntomicWindows 1.1) and two format notes carried from the previous review, unrepaired because the head is unchanged.",
+  "text": "a802693e99be6d63",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2fbda0445c20d91d95616f29556524a9f7e7e640",
+   "head": "513efd493d47088ed6bcceec60dda95b15111e63",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "CrystalsAndSyntomicWindowsPartV"
+   ],
+   "corrections": true
+  }
+ }
+}
