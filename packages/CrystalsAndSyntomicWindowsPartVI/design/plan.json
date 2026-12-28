@@ -1,0 +1,1272 @@
+{
+ "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+ "title": "Crystals and syntomic windows, part VI: frames and Selmer complexes over the punctured line, probes and Euler lifts, the local syntomic resolution and the syntomic window comparison",
+ "parent": "CrystalsAndSyntomicWindows",
+ "summary": "Supplier part of CrystalsAndSyntomicWindows serving, through FunctionFieldLeadingTerms Parts III and IV and FunctionFieldLeadingTerms, the finiteness of Ш and the BSD formula over global function fields stated by DivisorClassesOnSurfacesOverFiniteFields given named inputs. It builds frames (with the goodness criterion and cup product), Selmer complexes of a commutative group over Spec 𝔽_p[T, T⁻¹] with conditions at 0 and ∞ on Mathlib's small étale site, probes and Euler lifts, the local syntomic resolution modulo pⁿ, coefficient systems and dossiers, the window of the module coefficients, and the syntomic window comparison with constant a + 2b + 2.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Mapping fibres and frames in an abelian category",
+   "targets": [
+    {
+     "id": "0.8a",
+     "kind": "construction",
+     "name": "fibre",
+     "statement": "For a map f : X → Y of cochain complexes in an abelian category, the fibre has degree-i term X^i ⊞ Y^(i−1) and differential (dx, f x − dy); it is isomorphic to Mathlib's mapping cocone compatibly with the projections to X; its connecting map δ = −H(ι) sends the class of a cycle y to that of (0, −y); the long exact sequence H^(i−1)(X) → H^(i−1)(Y) → H^i(fibre f) → H^i(X) → H^i(Y) is exact; squares give maps of fibres; connecting maps of short exact sequences of maps anticommute with δ; fibre(u ⫽ n) ≅ (fibre u) ⫽ n.",
+     "hypotheses": [
+      "𝒜 abelian"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NumberTheory/Transcendence/Geo/Cx/Fiber.lean: fiber, π, ι, shortExact, map, δ, δ_cl, les, naturality"
+     },
+     "prerequisites": [
+      "mathlib:CochainComplex.mappingCocone",
+      "mathlib:CochainComplex.mappingCocone.fst",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact.δ",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact.homology_exact₂"
+     ],
+     "api": [
+      {
+       "name": "fibre.π",
+       "role": "projection",
+       "statement": "π : fibre f → X is (x, y) ↦ x, a map of complexes"
+      },
+      {
+       "name": "fibre.δ",
+       "role": "connecting map",
+       "statement": "δ[y] = [(0, −y)] for a cycle y"
+      },
+      {
+       "name": "fibre.map",
+       "role": "functoriality",
+       "statement": "a commutative square g∘a = b∘f gives (x, y) ↦ (a x, b y), functorially"
+      }
+     ],
+     "tests": [
+      {
+       "name": "delta_sign",
+       "kind": "computation",
+       "statement": "for f : 0 → ℤ (degree 0), δ(1) = −1 in H¹(fibre f) = ℤ; the convention (0, y) gives +1"
+      },
+      {
+       "name": "fibre_id_contractible",
+       "kind": "degenerate",
+       "statement": "fibre(id_X) is contractible: a cycle (v, w) is d(w, 0)"
+      }
+     ]
+    },
+    {
+     "id": "0.8b",
+     "kind": "definition",
+     "name": "Frame",
+     "statement": "A frame is (ar, geo, Φ, res) with Φ∘res = res; W = fibre(id − Φ); hs = (res, 0); good if hs ⫽ n is a quasi-isomorphism for all n > 0; cupMod = H(hs ⫽ n)⁻¹ ∘ δ ∘ δ ∘ H(res) and cup = H(π)∘cupMod of degree 2; cupMod and cup are natural for maps of good frames and commute with connecting maps of short exact sequences of good frames with no sign.",
+     "hypotheses": [
+      "𝒜 abelian"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Frame.lean: Frame, W, hs, Good, cupMod, cup; SelmerComplexes/FrameAPI.lean: Hom.cupMod, Hom.cup, ShortExact.δ_cup"
+     },
+     "prerequisites": [
+      "target:0.8a"
+     ],
+     "api": [
+      {
+       "name": "Frame.W",
+       "role": "Weil complex",
+       "statement": "W = fibre(id − Φ)"
+      },
+      {
+       "name": "Frame.hs",
+       "role": "comparison map",
+       "statement": "hs = (res, 0) : ar → W"
+      },
+      {
+       "name": "Frame.Good",
+       "role": "predicate",
+       "statement": "hs ⫽ n quasi-isomorphism for every n > 0"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "0.8c",
+     "kind": "theorem",
+     "name": "Frame.good_iff",
+     "statement": "A frame is good if and only if n·id is an automorphism of H^i(fibre hs) for every i and every n > 0 (for abelian groups: every H^i(fibre hs) is uniquely divisible).",
+     "hypotheses": [
+      "𝒜 abelian"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Frame.lean: Good (the definition; the criterion is stated here)"
+     },
+     "prerequisites": [
+      "target:0.8a",
+      "target:0.8b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point_Z_not_good",
+       "kind": "non-example",
+       "statement": "the point frame A = B = ℤ, r = φ = id is not good: 2 is not onto coker(id − φ) = ℤ"
+      }
+     ]
+    },
+    {
+     "id": "0.8d",
+     "kind": "theorem",
+     "name": "Frame.ShortExact.good_of_good",
+     "statement": "In a short exact sequence of frames any two good members make the third good.",
+     "hypotheses": [
+      "𝒜 abelian"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/FrameAPI.lean: left, mid (two of the three cases)"
+     },
+     "prerequisites": [
+      "target:0.8c",
+      "mathlib:CategoryTheory.Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.8e",
+     "kind": "theorem",
+     "name": "Frame.point_good_iff",
+     "statement": "The point frame (A, B, φ, r) with φ∘r = r is good iff n·id is an automorphism of ker r, of ker(id − φ)/im r and of coker(id − φ) for all n > 0; in particular if r is a monomorphism onto ker(id − φ) and n·id is an automorphism of coker(id − φ).",
+     "hypotheses": [
+      "𝒜 abelian",
+      "φ∘r = r"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/FrameSingle.lean: point, good_point (the sufficient condition)"
+     },
+     "prerequisites": [
+      "target:0.8c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point_r_zero",
+       "kind": "characterisation",
+       "statement": "A = B = ℚ, r = 0, φ = id is good although r is not injective"
+      },
+      {
+       "name": "point_Z_ell",
+       "kind": "non-example",
+       "statement": "A = B = ℤ/ℓ, r = φ = id is not good: ℓ kills coker(id − φ) = ℤ/ℓ"
+      }
+     ]
+    },
+    {
+     "id": "0.8f",
+     "kind": "theorem",
+     "name": "fibre_match",
+     "statement": "(i) For short exact sequences A → Q → Z, T → Q → P and κ = l∘i, the endomorphisms induced on H(fibre κ) and H(fibre(j∘k)) match; (ii) for α : T → Z, a short exact Z → M → B, T, M, B with cohomology in degree 1 only and a three-term complex C with compatible isomorphisms, H^i(fibre α) matches H^(i−1)(C).",
+     "hypotheses": [
+      "𝒜 abelian",
+      "endomorphisms commute with all maps"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/ComplexCalc.lean: Match, kernel_cmp, exchange, present, Shape, total"
+     },
+     "prerequisites": [
+      "target:0.8a",
+      "mathlib:CategoryTheory.Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degrees",
+       "kind": "computation",
+       "statement": "for T, M, B concentrated in degree 1, H^1, H^2, H^3 of fibre α are ker H¹α, H¹Z/im H¹α, coker H¹γ, matching H^0, H^1, H^2 of C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Selmer complexes of a commutative group over the punctured line",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "Sel.Frame",
+     "statement": "Frames of complexes of abelian groups (Mathlib CochainComplex AddCommGrpCat ℤ): (ar, geo, Φ, res) with Φ∘res = res, W = fibre(id − Φ), hs = (res, 0), good if hs ⫽ n is a quasi-isomorphism for all n > 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Frame.lean: Frame, W, hs, Good"
+     },
+     "prerequisites": [
+      "target:0.8b",
+      "mathlib:QuasiIso"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1b",
+     "kind": "definition",
+     "name": "Sel.Frame.cup",
+     "statement": "For a good frame, cupMod : H^i(ar) → H^(i+2)(ar ⫽ n) and cup : H^i(ar) → H^(i+2)(ar).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Frame.lean: cupMod, cup"
+     },
+     "prerequisites": [
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "Sel.Frame.ShortExact.good",
+     "statement": "In a short exact sequence F → G → K of frames, G, K good imply F good and F, K good imply G good; cupMod and cup are natural, and ∂(cup x) = cup(∂ x) for a short exact sequence of good frames.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/FrameAPI.lean: left, mid, Hom.cupMod, Hom.cup, ShortExact.δ_cupMod, ShortExact.δ_cup"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:0.8b",
+      "target:0.8d",
+      "mathlib:CategoryTheory.Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "Sel.Frame.good_point",
+     "statement": "For r : A → B injective with image ker(id − φ), φ∘r = r, and n bijective on B/(id − φ)B for every n > 0, the point frame is good.",
+     "hypotheses": [
+      "r injective",
+      "im r = ker(id − φ)",
+      "n bijective on B/(id − φ)B for all n > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/FrameSingle.lean: point, good_point"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:0.8e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1e",
+     "kind": "construction",
+     "name": "Sel.Cospan.tot",
+     "statement": "Banks (U, Lᵥ, resᵥ) with C = fibre(U → ∏ Lᵥ); cospans with tot = fibre(U × ∏ Dᵥ → ∏ Lᵥ); pockets of étale sheaves with banks of Godement complexes of global sections; short exact sequences (stalkwise for pockets) give degreewise short exact sequences of C and tot.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Cospan.lean: Bank, C, Cospan, tot, ShortExact.C, ShortExact.tot; SelmerComplexes/Pocket.lean: Pocket, bank, ShortExact.C; NumberTheory/Transcendence/Geo/Topos/GodExact.lean"
+     },
+     "prerequisites": [
+      "target:0.8a",
+      "roadmap:SchemeAndStackFoundations Layer 2",
+      "mathlib:AlgebraicGeometry.Scheme.smallEtaleTopology"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1f",
+     "kind": "construction",
+     "name": "Sel.pocket",
+     "statement": "The pocket of a commutative group A over Spec G (U = A_id, Lᵥ = A_tipᵥ) and its geometric pocket over Spec Gᵍ; base change c and Frobenius φ give maps of pockets with φ∘c = c.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/AGp.lean: pocket, pocketG, pocketBase, pocketFrob; SelmerComplexes/Condition.lean: tip, tipg"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:NeronModelsAndHeights §1.1",
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "roadmap:AbelianDualityAndLifting §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1g",
+     "kind": "definition",
+     "name": "Sel.Condition",
+     "statement": "A condition: subgroups arᵥ ⊆ A(tipᵥ), geoᵥ ⊆ A(tipᵍᵥ) with c(arᵥ) ⊆ geoᵥ and φ(geoᵥ) ⊆ geoᵥ; sound if base change is injective onto ker(id − φ) and n is bijective on geoᵥ/(id − φ)geoᵥ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Condition.lean: Condition, Sound"
+     },
+     "prerequisites": [
+      "target:1.1f"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_sound",
+       "kind": "degenerate",
+       "statement": "arᵥ = geoᵥ = 0 is sound"
+      },
+      {
+       "name": "full_geo_not_sound",
+       "kind": "non-example",
+       "statement": "arᵥ = 0, geoᵥ = A(tipᵍᵥ) is sound only if the φ-invariants vanish"
+      }
+     ]
+    },
+    {
+     "id": "1.1h",
+     "kind": "construction",
+     "name": "Sel.Condition.frame",
+     "statement": "The frame of a condition: ar = fibre(RΓ(Spec G, A) × ∏ arᵥ → ∏ RΓ(Spec Lᵥ, A)), geo the same geometrically, Φ and res induced by φ and c, Φ∘res = res.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Selmer.lean: sealAr, sealG, sealBase, sealFrob, frame"
+     },
+     "prerequisites": [
+      "target:1.1g",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_group",
+       "kind": "degenerate",
+       "statement": "for A = 0 the frame is zero and good"
+      }
+     ]
+    },
+    {
+     "id": "1.1i",
+     "kind": "construction",
+     "name": "Sel.compactFrame",
+     "statement": "The compact frame (C of the pocket and of the geometric pocket), A(tipᵥ) ≅ H⁰(Lᵥ), the end classes ∏ A(tipᵥ) → H¹(C), Q(d) = ∏ A(tipᵥ)/arᵥ, and loc with loc x = 0 iff x restricts into arᵥ at both ends.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Selmer.lean: compactFrame, endPair; SelmerComplexes/Condition.lean: Q, loc, loc_eq_zero_iff"
+     },
+     "prerequisites": [
+      "target:1.1f",
+      "target:1.1g",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:SchemeAndStackFoundations Layer 2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1j",
+     "kind": "theorem",
+     "name": "Sel.Low.exact",
+     "statement": "Under the low-degree hypotheses, 0 → H⁰(fibre d) → X → Q → H¹(fibre d) → ker H¹(d) → 0 is exact; boundary clause −∂b = δz; the hypotheses hold for a cospan with the maps qᵥ.",
+     "hypotheses": [
+      "right∘H⁰(d) = loc∘left",
+      "lifting and injectivity hypotheses",
+      "right onto",
+      "H^(−1)(T) = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Low.lean: Low, inj, exact_inc, delta, exact_delta, exact_out, out_surj, boundary; SelmerComplexes/CospanLow.lean: low"
+     },
+     "prerequisites": [
+      "target:0.8a",
+      "target:1.1e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "boundary_sign",
+       "kind": "computation",
+       "statement": "d₀ = 0 → ℤ, d′ = id_ℤ, d = ℤ → 0: ∂(1) = [(0, 1)] and δ(1) = [(0, −1)], so −∂b = δz"
+      }
+     ]
+    },
+    {
+     "id": "1.1k",
+     "kind": "theorem",
+     "name": "Sel.Frame.good_iff",
+     "statement": "A frame of abelian groups is good iff every H^i(fibre hs) is uniquely divisible; any two good members of a short exact sequence of frames make the third good; the point frame is good iff ker r, ker(id − φ)/r(A) and B/(id − φ)B are uniquely divisible.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Frame.lean: Good; SelmerComplexes/FrameSingle.lean: good_point (general form stated here)"
+     },
+     "prerequisites": [
+      "target:0.8c",
+      "target:0.8d",
+      "target:0.8e",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Probes, Euler lifts and the local syntomic resolution",
+   "targets": [
+    {
+     "id": "2.2a",
+     "kind": "definition",
+     "name": "Syn.Probe",
+     "statement": "A probe over π : R → k: rings T, S with s, r, ρ, σ, δ, T a good test ring, ρ a reduction, ρ∘s = r∘π, σ a Frobenius lift, δ(σx) = p·σ(δx); maps of probes, determined by the first component.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Probe.lean: Probe, Map, Map.ext, Map.id, Map.comp"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLiftingPartII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2b",
+     "kind": "theorem",
+     "name": "Syn.EulerLift.probe",
+     "statement": "An Euler lift (p-regular, p-adically complete T with reduction onto S, r(πτ) a unit p-basis, σ(sτ) = (sτ)^p, δ(sτ) = sτ, ρδ = δ_Sρ) satisfies δσ = pσδ and is a probe.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/EulerLift.lean: CoordBase, EulerLift, rel, probe"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2",
+      "mathlib:IsAdicComplete"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "euler_normalisation",
+       "kind": "non-example",
+       "statement": "δ = d/dT with σT = T^p gives δσT = pT^(p−1) ≠ p = pσδT"
+      }
+     ]
+    },
+    {
+     "id": "2.2c",
+     "kind": "theorem",
+     "name": "Syn.EulerLift.map",
+     "statement": "For Euler lifts X over r, Y over r′ and ψ with ψ∘r = r′ there is exactly one map of probes X → Y with second component ψ; these maps compose and the identity is one.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/EulerLift.lean: map_exists, map, map_ψ, map_ext, map_id, map_map"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2d",
+     "kind": "theorem",
+     "name": "Syn.EulerLift.exists_of_lift",
+     "statement": "A p-adically complete p-regular T with a reduction onto S in which r(πτ) is a unit p-basis carries an Euler lift over r.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/EulerLift.lean: exists_of_lift"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2e",
+     "kind": "theorem",
+     "name": "Syn.EulerLift.etale",
+     "statement": "Given an Euler lift over r : k → S, there is an Euler lift over i∘r for every étale i : S → B, and over x∘r for every geometric point x (strict localisation).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/LiftExist.lean: etale, stalk"
+     },
+     "prerequisites": [
+      "target:2.2d",
+      "roadmap:HabiroRings §0.2",
+      "roadmap:HabiroRings §0.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:SchemeAndStackFoundations Layer 2",
+      "mathlib:AdicCompletion"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2f",
+     "kind": "construction",
+     "name": "Syn.torusProbes",
+     "statement": "GW with τ = T is a coordinate base; G_c over Gᵍ and L_c over ℓ (via ιᵥ) are Euler lifts; ιᵥ, φ and base maps are maps of probes with ιᵥ∘φ = φ∘ιᵥ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/EulerLa.lean; SyntomicCohomology/Probes.lean"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sign_at_infinity",
+       "kind": "computation",
+       "statement": "δ_∞(ι_∞T) = δ_∞(T⁻¹) = T⁻¹ = ι_∞(δT) only with ε_∞ = −1"
+      }
+     ]
+    },
+    {
+     "id": "2.2g",
+     "kind": "theorem",
+     "name": "Syn.vecMod",
+     "statement": "(I → T) → (I → T/pⁿ) is onto with kernel pⁿ(I → T), natural, compatible with n+1 → n, and universal for additive maps killing pⁿ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/MV.lean"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2h",
+     "kind": "theorem",
+     "name": "Syn.EulerLift.indEtale",
+     "statement": "Given an Euler lift over r : k → S and B a small filtered colimit of étale S-algebras, there is an Euler lift over k → S → B; strict localisations are such, so 2.2(e)(ii) holds without integral base change.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/LiftExist.lean: etale, stalk (general form stated here)"
+     },
+     "prerequisites": [
+      "target:2.2c",
+      "target:2.2d",
+      "target:2.2e",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2",
+      "mathlib:AdicCompletion.isAdicComplete",
+      "tauceti:TauCeti.Algebra.IndEtale",
+      "tauceti:TauCeti.StrictHenselization.indEtale",
+      "tauceti:TauCeti.StrictHenselization.algebra"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "strict_hens_not_etale",
+       "kind": "non-example",
+       "statement": "the strict henselisation of k[T, T⁻¹] at T = 1 is ind-étale and not étale (a local domain of dimension one is not of finite type over a field)"
+      }
+     ]
+    },
+    {
+     "id": "2.3a",
+     "kind": "construction",
+     "name": "Syn.Qbar",
+     "statement": "Q̄ = Q/pⁿ ins(M), M̄ = I → T/pⁿ, ins̄ injective, point̄ onto with kernel im ins̄, liftP a = [pⁿq]; liftP∘point̄ = pⁿ, point̄∘liftP = pⁿ; natural; the reduction of liftP from n+1 to n is p·liftP.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Qbar.lean: Qbar, insBar, pointBar, liftP, liftP_pointBar, pointBar_liftP, qdown"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "target:2.2g",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "split_liftP",
+       "kind": "computation",
+       "statement": "for Q = M ⊕ A: liftP_n(a) = (0, pⁿa), and its reduction from n+1 is p·liftP_n(a)"
+      }
+     ]
+    },
+    {
+     "id": "2.3b",
+     "kind": "definition",
+     "name": "Syn.Square",
+     "statement": "A square (T, B, top, bot, left, right) with right∘top = bot∘left and its complex T → T × B → B, x ↦ (top x, left x), (y, z) ↦ right y − bot z; maps of squares give maps of complexes.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Square.lean: Square, Square.Hom, cx, map"
+     },
+     "prerequisites": [
+      "mathlib:CochainComplex"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_square",
+       "kind": "computation",
+       "statement": "all arrows id on ℤ: ℤ → ℤ² → ℤ is exact; with y + z the composite is 2x"
+      }
+     ]
+    },
+    {
+     "id": "2.3c",
+     "kind": "construction",
+     "name": "Syn.square",
+     "statement": "d̄, θ̄, ∇̄, bot̄ modulo pⁿ with ∇̄∘d̄ = bot̄∘θ̄, d̄∘liftP = θ̄∘liftP = 0; the square of a probe with top x = Dx − Pσ(x) and left x = ∇(Dx); natural in maps of probes.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/QSquare.lean: dbar, θbar, nablaBar, botBar, nablaBar_dbar, square"
+     },
+     "prerequisites": [
+      "target:2.3a",
+      "target:2.3b",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3d",
+     "kind": "theorem",
+     "name": "Syn.probeMod",
+     "statement": "The eight identities modulo p: ν∘bot = ψ∘ν; d₁ on vectors; the I_vec part −pc; H and J; ∇₁∘d₁ = ψ∘θ₁; θ₁ = H(dlog); existence of q with d₁q = Hy, θ₁q = 0 for δ_S-constant y; ∇₁H = Hδ_S.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/ProbeMod.lean: ν, B, H, F, ψ, ν_botHom, d₁_ins, d₁_right, fst_H, θ₁_til, nab_d₁, H_image, nab_H"
+     },
+     "prerequisites": [
+      "target:2.3c",
+      "roadmap:CrystalsAndSyntomicWindows §2.3",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.1",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4a",
+     "kind": "theorem",
+     "name": "Syn.ψ_surjective",
+     "statement": "If S is strictly henselian, ψ(y) = y − F(y^(p)) is onto.",
+     "hypotheses": [
+      "S strictly henselian"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/ProbeExact.lean: ψ_surjective"
+     },
+     "prerequisites": [
+      "target:2.3d",
+      "roadmap:ReductiveGroupsPartII Layer RG2.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4b",
+     "kind": "theorem",
+     "name": "Syn.Q_regular",
+     "statement": "Under (Cart) and Artin–Schreier and a unit p-basis of S, p is injective on Q(X); with ρδ = δ_Sρ, d₁q = θ₁q = 0 implies q ∈ pQ(X).",
+     "hypotheses": [
+      "(Cart)",
+      "Artin–Schreier",
+      "unit p-basis t"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/ProbeExact.lean: red₁_p, Q_regular, div_aux, exact_left"
+     },
+     "prerequisites": [
+      "target:2.3d",
+      "roadmap:CrystalsAndSyntomicWindows §3.4",
+      "roadmap:CrystalsAndSyntomicWindows §2.3",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4c",
+     "kind": "theorem",
+     "name": "Syn.exact_cycle",
+     "statement": "For S strictly henselian, (RV), a dual pair and the hypotheses of (b), every (a, b) with ∇₁a = ψb is (d₁q, θ₁q).",
+     "hypotheses": [
+      "S strictly henselian",
+      "(RV)",
+      "dual pair"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/ProbeExact.lean: diff_H, cycle_C, cycle_H, exact_cycle"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "target:2.4b",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §3.5",
+      "roadmap:AbelianDualityAndLifting §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4d",
+     "kind": "theorem",
+     "name": "Syn.pass_pow",
+     "statement": "For g∘f = 0, p injective on H, and the property at p, the property holds at pⁿ for every n.",
+     "hypotheses": [
+      "g∘f = 0",
+      "p injective on H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/ProbeResolution.lean: upgrade"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "p_injective_needed",
+       "kind": "non-example",
+       "statement": "F = 0, G = ℤ, H = ℤ/p: hypothesis holds, conclusion fails at n = 2, y = p"
+      }
+     ]
+    },
+    {
+     "id": "2.4e",
+     "kind": "theorem",
+     "name": "Syn.local_resolution",
+     "statement": "For an Euler lift over a strictly henselian S, under (Cart), Artin–Schreier, (RV) and a dual pair, 0 → A(X.r) → Q̄ → M̄ ⊕ M̄ → M̄ → 0 (liftP, (d̄, θ̄), ∇̄ − bot̄) is exact; point̄∘liftP = pⁿ.",
+     "hypotheses": [
+      "S strictly henselian",
+      "(Cart)",
+      "Artin–Schreier",
+      "(RV)",
+      "dual pair"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/ProbeResolution.lean: botBar_surjective, liftP_injective, pair, diff, liftP_of_zero, lift_cycle"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "target:2.4b",
+      "target:2.4c",
+      "target:2.4d",
+      "target:2.3c"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Coefficient systems, the window and the syntomic window comparison",
+   "targets": [
+    {
+     "id": "3.5a",
+     "kind": "theorem",
+     "name": "Et.EtPre.valid_ext",
+     "statement": "Presheaves on affine étale charts with stalks and germs; restriction, stalks, the attached sheaf on Mathlib's small étale site, validity; extensions of valid presheaves are valid; transport; acyclicity is closed under extensions; the structure presheaf and its finite powers on an affine scheme are acyclic.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EtaleCohomology/EtPre.lean: EtAff, EtPre, Restricts, Stalks, Valid, valid_ext, valid_of_equiv; EtaleCohomology/EtPreOK.lean: OK, OK.o, OK.vector"
+     },
+     "prerequisites": [
+      "mathlib:AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv",
+      "mathlib:AlgebraicGeometry.Scheme.pointSmallEtale",
+      "mathlib:AlgebraicGeometry.Scheme.isConservative_pointSmallEtale",
+      "roadmap:SchemeAndStackFoundations §2.10",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not_valid",
+       "kind": "non-example",
+       "statement": "Γ(U, ℤ) ⊕ ℤ with germs of the first summand has stalks but is not valid"
+      },
+      {
+       "name": "constant_not_acyclic",
+       "kind": "non-example",
+       "statement": "the constant presheaf ℤ/p on Spec 𝔽_p is valid with H¹ = ℤ/p"
+      }
+     ]
+    },
+    {
+     "id": "3.5b",
+     "kind": "theorem",
+     "name": "Syn.Coeff.Valid",
+     "statement": "Coefficient systems on probes over a coordinate base; F.pre Y on charts of Spec S; a valid F gives sheaves, maps and F(Y) ≅ global sections; products, middles of triples and kernels of valid systems are valid.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Coeff.lean: Coeff, pre, restricts, Valid, Valid.ab, Valid.arrow, global_secs; SyntomicCohomology/CoeffOps.lean"
+     },
+     "prerequisites": [
+      "target:3.5a",
+      "target:2.2c",
+      "target:2.2e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5c",
+     "kind": "construction",
+     "name": "Syn.Dossier",
+     "statement": "Dossiers over GW → G: a valid system with φ-stable deepᵥ; its cospan and tot, Φ; maps of dossiers; products, kernels; H^i(tot(F × F′)) ≅ H^i(tot F) × H^i(tot F′).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Dossier.lean: Dossier, tot, Φ, Hom, Hom.tot, natural_Φ, tot_add; SyntomicCohomology/DossierOps.lean"
+     },
+     "prerequisites": [
+      "target:3.5b",
+      "target:1.1e",
+      "target:2.2f",
+      "roadmap:SchemeAndStackFoundations Layer 2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5d",
+     "kind": "theorem",
+     "name": "Syn.Dossier.SES.tot",
+     "statement": "A short exact sequence of dossiers (triples at Euler lifts over strictly henselian rings and on deepᵥ) gives degreewise short exact total complexes; a map onto there gives ker f → F → G short exact.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Dossier.lean: SES, SES.ab, SES.tot"
+     },
+     "prerequisites": [
+      "target:3.5c",
+      "target:1.1e",
+      "target:2.2e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6a",
+     "kind": "theorem",
+     "name": "Syn.modules.valid",
+     "statement": "modules(m, n) : X ↦ I → T/pⁿ is valid with acyclic presheaves at Euler lifts; mFile(m, n, j) with deep = tails of order j.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Modules.lean: modules, reduction, triple, valid, mFile"
+     },
+     "prerequisites": [
+      "target:3.5a",
+      "target:3.5b",
+      "target:3.5c",
+      "roadmap:CrystalsAndSyntomicWindows §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6b",
+     "kind": "theorem",
+     "name": "Syn.window",
+     "statement": "For j > 0, H^i(tot mFile) = 0 for i ≠ 1; δ onto with kernel ι(global) + deep; unique window : H¹ ≅ Slot(I, n, j) with window∘δ = read_j; window∘Φ = φ_W∘window; the rule for an endomorphism with matrix of support b, b·n ≤ j.",
+     "hypotheses": [
+      "j > 0 for (i)",
+      "b·n ≤ j for (v)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/ModuleWindow.lean: δ, surj_δ, vanish, concentrated, read, existsWindow, window, window_δ, window_Φ, formula, rule; LaurentSeries/Window.lean: proj, proj_surjective, proj_eq_zero, proj_mul_σ"
+     },
+     "prerequisites": [
+      "target:3.6a",
+      "target:1.1e",
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "mathlib:WittVector",
+      "mathlib:LaurentSeries"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth_one",
+       "kind": "computation",
+       "statement": "I a point, n = j = 1: Slot = k and window = c_0(y_0) − c_0(y_∞)"
+      },
+      {
+       "name": "j_zero",
+       "kind": "non-example",
+       "statement": "j = 0: (1, (1, 1)) is a nonzero class in H⁰"
+      },
+      {
+       "name": "rule_p2",
+       "kind": "computation",
+       "statement": "p = 2, n = 1, j = 2, P = −T: h(x) = (a(x(−1)), 0, a(x(0)))"
+      }
+     ]
+    },
+    {
+     "id": "3.6c",
+     "kind": "theorem",
+     "name": "Syn.cmp_qiso",
+     "statement": "points(A) is valid with sheaf A_r; pointFile(d) with deep = geoᵥ; cmp : tot(pointFile d) → geo commutes with Φ and is a quasi-isomorphism.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/PointCoeff.lean: points, valid, pointFile, cmp, cmp_Φ, cmp_qiso"
+     },
+     "prerequisites": [
+      "target:3.5a",
+      "target:3.5c",
+      "target:1.1h",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "mathlib:CategoryTheory.Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6d",
+     "kind": "definition",
+     "name": "Index.WinCmp",
+     "statement": "WinCmp(P, V, w, n, m, X, Φ): a square on Slot(I, n, m) and Slot(I, n, ⌊m/2⌋) with top and bottom following the window rule (weights w, resp. 1, matrices P, resp. V, a_W on coordinates), an endomorphism φ_W of the square, and isomorphisms H^i(X) ≅ H^(i−1)(square complex) carrying H^i(Φ) to it.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DworkTrace/WinCmp.lean: Slot, Slot.Rule, WinCmp; LaurentSeries/WDefs.lean: win, Wn, aWn, φWn, zWn"
+     },
+     "prerequisites": [
+      "target:2.3b",
+      "mathlib:PadicInt",
+      "mathlib:WittVector.frobeniusEquiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "I = ∅: WinCmp holds iff X is acyclic"
+      }
+     ]
+    },
+    {
+     "id": "3.7a",
+     "kind": "definition",
+     "name": "Syn.Tail",
+     "statement": "Tail sides at v with deep E: B ⊆ Q̄ᵥ with the bijectivity of bot̄ on depth-⌊j/2⌋ tail vectors, φ-stability, ins̄-membership, point̄ into and onto E, θ̄ into depth ⌊j/2⌋, d̄ into and onto depth j, and exactness by liftP; Tail(c, d, n, j) at both ends with E = geoᵥ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Tail.lean: mtail, TailSide, Tail"
+     },
+     "prerequisites": [
+      "target:2.3c",
+      "target:1.1g",
+      "roadmap:CrystalsAndSyntomicWindows §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "geometric_half",
+       "kind": "characterisation",
+       "statement": "two conditions with equal geoᵥ have the same tail hypothesis"
+      }
+     ]
+    },
+    {
+     "id": "3.7b",
+     "kind": "construction",
+     "name": "Syn.Span",
+     "statement": "Q̄ as a coefficient system with the triple modules → Q̄ → points; the dossier Q_W; maps ins, point, lift, d̄, θ̄, bot̄, ∇̄, top, left, diff, Z = ker diff, pair.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Span.lean: middle, triple, Span, Q, ins, point, lift, T, B, diff, Z, pair"
+     },
+     "prerequisites": [
+      "target:3.7a",
+      "target:3.5b",
+      "target:3.5c",
+      "target:3.6a",
+      "target:3.6c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7c",
+     "kind": "theorem",
+     "name": "Syn.Span.exact",
+     "statement": "T → Q_W → pointFile(d) and Z → T × B → B are short exact; under (Cart), Artin–Schreier, (RV) and a dual pair pointFile(d) → Q_W → Z is short exact.",
+     "hypotheses": [
+      "(Cart), Artin–Schreier, (RV), dual pair for (iii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Span.lean: ses_point, diff_surj, diff_surj_deep, pair_exact_deep, pair_surj_deep; SyntomicCohomology/SpanExact.lean: ses_diff, ses_pair"
+     },
+     "prerequisites": [
+      "target:3.7b",
+      "target:2.4e",
+      "target:3.5d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7d",
+     "kind": "theorem",
+     "name": "Syn.ComplexCalc",
+     "statement": "The two lemmas on fibres (0.8(f)) for complexes of abelian groups.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/ComplexCalc.lean: Match, kernel_cmp, exchange, present, Shape, total"
+     },
+     "prerequisites": [
+      "target:0.8f"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7e",
+     "kind": "theorem",
+     "name": "Syn.Comparison",
+     "statement": "For every prime p, dual pair (A, B, P) over Spec G, universal vector extension U of A, model m over GW and package c, there is C such that for all n > 0, j ≥ C·n and conditions d with Tail(c, d, n, j), WinCmp holds for the coefficient sequences of P and V of c at the identity point with σGW, weights p on I_Lie and 1 on I_vec, n, j, geo ⫽ pⁿ and Φ ⫽ pⁿ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/ComparisonStatement.lean: Comparison; Assembly/BirchSwinnertonDyer.lean: Syn.Comparison.functionBSD (closed term)"
+     },
+     "prerequisites": [
+      "target:3.6d",
+      "target:3.7a",
+      "target:1.1h",
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7f",
+     "kind": "theorem",
+     "name": "Syn.Comparison.instance",
+     "statement": "(Cart), (RV) and Artin–Schreier, with integral base change and (QC), give the comparison with C = a + 2b + 2, a and b supports of the entries of P and V.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SyntomicCohomology/Comparison.lean: sq, phi, rule_top, rule_bot, shape, matched, conclusion, the instance"
+     },
+     "prerequisites": [
+      "target:3.7c",
+      "target:3.7d",
+      "target:3.6b",
+      "target:3.6c",
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "roadmap:CrystalsAndSyntomicWindows §3.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §3.5",
+      "roadmap:SchemeAndStackFoundations §2.10",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:SchemeAndStackFoundations Layer 2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "non-example",
+       "statement": "C = a + b with a = 0, b = 1 allows j = 1 with empty bottom window and b·n > ⌊j/2⌋; a + 2b + 2 forces j ≥ 2 and b·n ≤ ⌊j/2⌋"
+      },
+      {
+       "name": "zero_group",
+       "kind": "degenerate",
+       "statement": "A = 0: geo = 0, Slot = 0, holds with every C"
+      }
+     ]
+    },
+    {
+     "id": "3.7g",
+     "kind": "theorem",
+     "name": "Syn.comparison",
+     "statement": "For every (p, A, B, P, U, m, c), the conclusion of 3.7(e) holds with C = a + 2b + 2 (the instance with its five inputs supplied by their homes; 2.2(h) may replace integral base change).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Assembly/BirchSwinnertonDyer.lean: Syn.Comparison.functionBSD (general form stated here)"
+     },
+     "prerequisites": [
+      "target:3.7f",
+      "target:2.2h",
+      "roadmap:CrystalsAndSyntomicWindows §3.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §3.5",
+      "roadmap:SchemeAndStackFoundations §2.10",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§3.4"
+   ],
+   "what": "rings of the punctured line, readings, supports, tails and the window rule; pc and ṽ; the Artin–Schreier statement"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.4",
+    "§3.5"
+   ],
+   "what": "dlog; unit p-bases, Lifting, Laurent examples; (Cart) and ψ; (RV); its Addition 3 (case 𝔾_aⁿ)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIV",
+   "sections": [
+    "§3.4"
+   ],
+   "what": "display matrix and packages"
+  },
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "commutative groups over a base, dual pairs"
+  },
+  {
+   "roadmap": "AbelianDualityAndLiftingPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§3.5"
+   ],
+   "what": "weak completeness, universal vector extensions, models over GW"
+  },
+  {
+   "roadmap": "NeronModelsAndHeights",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "G, Lᵥ and the end maps"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "the étale sheaf A_s, its sections, stalks and pull-backs"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§2.6",
+    "§2.10",
+    "§2.11",
+    "§2.26",
+    "§2.27"
+   ],
+   "what": "(QC), integral base change, Godement cochains on the small étale site (§§2.26, 2.27 added by RankGapsOnThickCrosses)"
+  },
+  {
+   "roadmap": "HabiroRings",
+   "sections": [
+    "§0.2",
+    "§0.4"
+   ],
+   "what": "lifting étale algebras and completing"
+  },
+  {
+   "roadmap": "ReductiveGroupsPartII",
+   "sections": [
+    "Layer RG2.3"
+   ],
+   "what": "Lang's theorem over a strictly henselian ring (CrystalsAndSyntomicWindowsPartII's Addition 3)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVII",
+   "what": "1.1(g), 2.2(a), (f), 2.3, 3.6 tails, 3.7(a), (e)"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTerms",
+   "what": "1.1(a), (c)–(i)"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartII",
+   "what": "1.1(a)–(c), (g)–(j)"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIII",
+   "what": "1.1(a), (b); 2.3(b); 3.6(b), (d); 3.7(e), (g)"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "1.1(e); 3.7(e), (g)"
+  },
+  {
+   "roadmap": "AbelianDualityOnTori",
+   "what": "1.1 opening, (a)–(c), (e)–(g), (i)"
+  },
+  {
+   "roadmap": "AbelianDualityOnToriPartII",
+   "what": "1.1(e), (f)"
+  }
+ ],
+ "gaps": []
+}

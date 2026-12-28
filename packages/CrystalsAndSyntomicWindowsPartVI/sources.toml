@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by SyntomicCohomology/ComparisonStatement.lean; the other 57 files of the locator were read at the same commit through the sources service. Same key as the family's other manifests (AbelianDualityAndLiftingPartII, CrystalsAndSyntomicWindowsPartIII)."
-cited_for = ["1.1", "2.2", "2.3", "2.4", "3.5", "3.6", "3.7"]
+cited_for = ["0.8", "1.1", "2.2", "2.3", "2.4", "3.5", "3.6", "3.7"]
 
 [[source]]
 id = "OAI26TCD"
@@ -50,3 +50,19 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text; the locator is the one OAI26TCD gives (p. 541); same key as DivisorClassesOnSurfacesOverFiniteFields (PR #8015); provenance only (the formal library's instance replaces the syntomic comparison part of this work)"
 cited_for = ["3.7"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks Project Authors"
+title = "The Stacks Project, chapter Derived Categories"
+year = 2026
+locator_scheme = "tag"
+locator = "Definition 13.9.1, Tag 014E (the cone of a map of complexes)"
+url = "https://stacks.math.columbia.edu/tag/014E"
+fetched_from = "https://stacks.math.columbia.edu/download/derived.pdf#nameddest=014E"
+fetched_at = "2026-12-28T01:46:46Z"
+sha256 = "e10066b56819843906a32214d429d8a9cac41d355de3947150d516ebb57d42b9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-28"
+cited_for = ["0.8"]
