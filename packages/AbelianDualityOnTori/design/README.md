@@ -23,9 +23,10 @@ The headline theorems are these.
 - *The calibrated trace.* For every prime `p` and every such proof, a calibrated trace exists, and every
   calibrated trace takes, for each `n ≥ 1`, the value `1/n` on a class killed by `n`.
 - *The step away from the characteristic.* For such a trace, a dual pair as above and every prime `ℓ ≠ p`,
-  the pairing satisfies the lock at `ℓ` and no nonzero element of `HC^i(A)`, `i ≥ 3`, is killed by `ℓ`; with
-  the assembly lemma (a pairing into the characters of a finitely generated group with the lock at every
-  prime splits), duality reduces to the lock and the test at `p`.
+  the pairing satisfies the lock at `ℓ`, and if it is onto, no nonzero element of `HC^i(A)`, `i ≥ 3`, is
+  killed by `ℓ`. With the assembly lemma (a pairing into the characters of a finitely generated group with
+  the lock at every prime splits, in particular is onto), and since `HC^i(A)` is torsion for `i ≥ 2` under
+  the torsion statement (RE) of the Conventions, duality reduces to the lock and the conditional test at `p`.
 - *Compact supports.* If the local terms of a coefficient pocket `F` are the inverse images of a torsion
   global term `F_U`, then `H^i(C(F)) ≅ H^i_c(U_p, F_U)`; hence for lisse `F_U` killed by a prime `ℓ ≠ p` the
   groups `H^i(C(F))` are finite and vanish above `3`, `H³(C(μ_ℓ))` has order `ℓ`, and maps `F → μ_ℓ` are the
@@ -54,29 +55,31 @@ calibrated trace, and proves the step away from the characteristic.
   points of `A` over the strict localisation (its clause (a)); `A_id` is the sheaf of `A` on `S`. The
   formal library works on an étale site of its own with Godement cohomology and passes to Mathlib's
   site through a bridge; every statement here is made on Mathlib's site, so no bridge enters.
-- **Groups over a base and dual pairs.** Commutative groups over a scheme `S`, their homomorphisms and
-  their `S`-points `A(S)` are those of AbelianDualityAndLifting 1.1 (a). A *dual pair* `(A, D, P)` over
-  `U_p` is a dual pair of AbelianDualityAndLifting 1.1 (b) whose abelian schemes `A`, `D` are projective
-  over `U_p`; these are the dual pairs of the formal library (AbelianDualityAndLifting 1.1 (a3)).
+- **Groups over a base and dual pairs.** Commutative groups over a scheme `S` (commutative group objects
+  over `S`, separated and of finite type), their homomorphisms and their `S`-points `A(S)` are those of
+  AbelianDualityAndLifting, Conventions, used throughout its §1.1. A *dual pair* `(A, D, P)` over `U_p` is
+  a dual pair of AbelianDualityAndLifting §1.1 (b) whose abelian schemes `A`, `D` are projective over
+  `U_p`; these are the dual pairs of the formal library (AbelianDualityAndLifting §1.1 (a3), (b)).
   Biextensions by `𝔾_m`, their classes `[B]`, flips `B^t`, bends and row extensions are those of
-  AbelianDualityAndLifting 3.6 (a), (b), (d).
+  AbelianDualityAndLifting §3.6 (its opening paragraph and clauses (a), (b), (d)).
 - **Characters.** `ℚ/ℤ` is Mathlib's `AddCircle (1 : ℚ)`, the target of `CharacterModule`. A *character*
   of an abelian group `Y` is an additive map `Y → ℚ/ℤ`, an element of `CharacterModule Y`. For `n ≥ 1`,
   `frac_n : ℤ/n → ℚ/ℤ` sends `z` to `z/n`; it is injective with image the elements killed by `n`.
 - **Complexes and fibres.** Complexes are cochain complexes of abelian groups. The fibre of
   `f : X → Y` has terms `X^i ⊕ Y^(i−1)` and differential `d(x, y) = (dx, f(x) − dy)`; the connecting
-  map `H^i(Y) → H^(i+1)(fibre f)` is induced by `y ↦ (0, −y)` (CrystalsAndSyntomicWindowsPartVI 1.1,
+  map `H^i(Y) → H^(i+1)(fibre f)` is induced by `y ↦ (0, −y)` (CrystalsAndSyntomicWindowsPartVI §1.1,
   opening paragraph). `X/n` is the fibre of `n·id_X`. Every connecting map below uses this convention.
 - **The torus and its ends.** `p` is a prime, `G_p = 𝔽_p[T, T⁻¹]` (Mathlib `LaurentPolynomial`),
   `U_p = Spec G_p` and `L_p = 𝔽_p((T))` (Mathlib `LaurentSeries`). The ends are `v ∈ {0, ∞}` with
   `sgn(0) = 1` and `sgn(∞) = −1`; `ι_v : G_p → L_p` sends `T^i` to `T^(sgn(v)·i)`, and
-  `tip_v = Spec ι_v : Spec L_p → U_p` (NeronModelsAndHeights 1.1 (a)). `U_p` is the complement of `0` and
-  `∞` in `ℙ¹` over `𝔽_p` (NeronModelsAndHeights 1.1 (b)); `L_p` is the completion of `𝔽_p(T)` at `0`,
+  `tip_v = Spec ι_v : Spec L_p → U_p` (NeronModelsAndHeights §1.1 (a) for `ι_v`;
+  CrystalsAndSyntomicWindowsPartVI §1.1 (f) for `tip_v`). `U_p` is the complement of `0` and `∞` in `ℙ¹`
+  over `𝔽_p` (NeronModelsAndHeights §1.1 (b)); `L_p` is the completion of `𝔽_p(T)` at `0`,
   and through `1/T ↦ T` the completion at `∞`. `k` is an algebraic closure of `𝔽_p`, `G_k = k[T, T⁻¹]`,
   and `L_k` is the subfield of `k((T))` of the series fixed by some power of the coefficientwise
   Frobenius, which is `L_p ⊗ k`; the constant extensions `G_p → G_k`, `L_p → L_k`, the ends of `G_k`, and
   the geometric Frobenius `φ`, inverse of the coefficientwise `p`-th power, on `G_k` and `L_k` are those
-  of CrystalsAndSyntomicWindows 1.1 (a). `ord_v` on `L_p^×` and on `L_k^×` is the order of a Laurent
+  of CrystalsAndSyntomicWindows §1.1 (a). `ord_v` on `L_p^×` and on `L_k^×` is the order of a Laurent
   series. `GM_p` is `𝔾_m` over `U_p`.
 - **Named statements.** The formal library takes several statements as class arguments. Here each is a
   named statement, and a section that uses one names it among its hypotheses; no section asserts one
@@ -88,10 +91,11 @@ calibrated trace, and proves the step away from the characteristic.
     writes that section into SchemeAndStackFoundations Layer 2.
   - The tame class (1.3 (c)), the top class and the coinvariants class (1.4), the duality class (3.9 (e))
     and `(W_p)` (3.11 (b)) are defined below.
-  - The isogeny class is the conjunction of the statements of AbelianDualityAndLifting 2.3, and the
-    extension criteria are AbelianDualityAndLifting 3.6 (e), restated in 3.12. (Rig), the rigidity of
+  - The isogeny class is the conjunction of the statements of AbelianDualityAndLifting §2.3, and the
+    extension criteria are AbelianDualityAndLifting §3.6 (e), restated in 3.12. (Rig), the rigidity of
     functions on abelian schemes, is the statement of AbelianDualityAndLifting, Conventions, which that
-    roadmap proves and uses for the existence of bends.
+    roadmap records as holding over every base (through AbelianSchemesAndArithmeticModuli §A0.3) and uses
+    for the existence of bends.
 - **Statuses.** *T1*: the route written is complete from Mathlib, the pinned Tau Ceti, the cited sections
   of other roadmaps, the sections this roadmap adds to its suppliers (each with its route) and earlier
   sections, and every side condition it uses is written out. "Proved in the collection's Lean
@@ -121,29 +125,31 @@ calibrated trace, and proves the step away from the characteristic.
 The objects of this section are owned elsewhere and recalled here, with the conventions above.
 
 - (a) The torus `U_p`, its ends `tip_v`, the fields `L_p`, `L_k`, the rings `G_k` and the Frobenius `φ`
-  are those of the Conventions (NeronModelsAndHeights 1.1 (a), (b); CrystalsAndSyntomicWindows 1.1 (a)).
-- (b) Pockets on `(S; T_0, T_∞)`, their compact complexes `C(F)` and the long exact sequences of short
-  exact sequences of pockets are those of CrystalsAndSyntomicWindowsPartVI 1.1 (e), with the fibre
-  convention above for every connecting map. A *coefficient pocket* `F` is a pocket on the étale sites
+  are those of the Conventions (NeronModelsAndHeights §1.1 (a), (b); CrystalsAndSyntomicWindows §1.1 (a)).
+- (b) Pockets on `(S; T_0, T_∞)`, their compact complexes `C(F)`, and the short exact sequences of compact
+  complexes that short exact sequences of pockets give (hence long exact sequences in cohomology) are those
+  of CrystalsAndSyntomicWindowsPartVI §1.1 (e), with the fibre convention above for every connecting map. A
+  *coefficient pocket* `F` is a pocket on the étale sites
   of `U_p` and, at each end, of `Spec L_p`: a sheaf `F_U` on `U_p`, sheaves `F_v` on `Spec L_p` and arrows
   `res_v` from `F_U` to `F_v` over `tip_v` (pulling, 1.3 (a), asks that they be the arrows `tip_v`
   induces). Its geometric analogue uses `G_k` and `L_k`. `C(F)` is the fibre of restriction from the
   complex of `F_U` to the sum of the complexes of the `F_v`.
 - (c) The pocket of a commutative group `A` over `U_p`, its geometric pocket, and the base and Frobenius
-  arrows are those of CrystalsAndSyntomicWindowsPartVI 1.1 (f): the global term is `A_id`
+  arrows are those of CrystalsAndSyntomicWindowsPartVI §1.1 (f): the global term is `A_id`
   (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2) and the term at `v` is the sheaf of points of
   `A` on `Spec L_p` through `tip_v`, which is not the inverse image of `A_id`. Its compact frame is that of
-  CrystalsAndSyntomicWindowsPartVI 1.1 (i). `HC^i(A) = H^i(C(pocket of A))`, and `HC^i(f)` is the map a
+  CrystalsAndSyntomicWindowsPartVI §1.1 (i). `HC^i(A) = H^i(C(pocket of A))`, and `HC^i(f)` is the map a
   homomorphism `f` induces.
 - (d) Frames `(ar, geo, Φ, res)` with `Φ ∘ res = res`, the complex `W = fibre(1 − Φ)`, the map
   `hs = (res, 0) : ar → W`, and good frames, those for which `hs/n` is a quasi-isomorphism for every
-  `n ≥ 1`, are those of CrystalsAndSyntomicWindowsPartVI 1.1 (a). `cup_n : H^i(ar) → H^(i+2)(ar)` is the
-  cup of CrystalsAndSyntomicWindowsPartVI 1.1 (b); it is natural for maps of good frames and commutes
+  `n ≥ 1`, are those of CrystalsAndSyntomicWindowsPartVI §1.1 (a). `cup_n : H^i(ar) → H^(i+2)(ar)` is the
+  cup of CrystalsAndSyntomicWindowsPartVI §1.1 (b); it is natural for maps of good frames and commutes
   with connecting maps, with no sign, for short exact sequences of frames with good ends
-  (CrystalsAndSyntomicWindowsPartVI 1.1 (c)).
-- (e) `endPair` is that of CrystalsAndSyntomicWindowsPartVI 1.1 (i): for points `x_v ∈ A(L_p)` at the
-  two ends, `endPair(x) ∈ HC¹(A)` is the connecting map of the fibre applied to the class of
-  `(x_0, x_∞)` in `H⁰` of the local terms; `endPair_k` is defined likewise over `G_k` and `L_k`.
+  (CrystalsAndSyntomicWindowsPartVI §1.1 (c)).
+- (e) `endPair` is the map of end classes of CrystalsAndSyntomicWindowsPartVI §1.1 (i), which the formal
+  library calls `endPair`: for points `x_v ∈ A(L_p)` at the two ends, `endPair(x) ∈ HC¹(A)` is the
+  connecting map of the fibre applied to the class of `(x_0, x_∞)` in `H⁰` of the local terms; `endPair_k`
+  is defined likewise over `G_k` and `L_k`.
 
 *Comparison.* `C(F)` is the fibre of restriction to the local terms, as the finite compactly supported
 complex `C_c(G_(F,S), M)` of ArithmeticGaloisDuality §R02.4.5 is for Galois cochains with coefficients
@@ -155,7 +161,7 @@ cohomology `RΓ_c(U_p, F_U)` of EtaleCohomologyFoundations §F.2.5, the missing 
 
 Status. T1: definitions recalled from their owners.
 
-*Needs:* CrystalsAndSyntomicWindowsPartVI 1.1; CrystalsAndSyntomicWindows 1.1; NeronModelsAndHeights 1.1;
+*Needs:* CrystalsAndSyntomicWindowsPartVI §1.1; CrystalsAndSyntomicWindows §1.1; NeronModelsAndHeights §1.1;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Mathlib `LaurentPolynomial`, `LaurentSeries`.
 
 **Checks.**
@@ -256,7 +262,7 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Tau Ceti `CategoryTheory.
   `A_s` at `f(y)` to the stalk of `A_(s∘f)` at `y` is a bijection between the subsets killed by `n`.
 - (c) The *tame class* is the statement: for every prime `p`, every `n` prime to `p` and every abelian
   variety `A` over `U_p` in the formal library's sense (a projective abelian scheme,
-  AbelianDualityAndLifting 1.1 (a3)), `A` is tame for `n`; and `𝔾_m` over `U_p` is tame for every `n`
+  AbelianDualityAndLifting §1.1 (a3)), `A` is tame for `n`; and `𝔾_m` over `U_p` is tame for every `n`
   prime to `p`.
 - (d) Prove the tame class. The formal library closes it with no class argument.
 - (e) Prove, more generally, that for every prime `p` and every `n` prime to `p`, every abelian scheme over
@@ -272,7 +278,7 @@ locally free morphism of positive rank is surjective. For `𝔾_m`, the `n`-th p
 
 Status. T1; the formal library closes the tame class with no class argument (provenance below).
 
-*Needs:* §1.2; AbelianSchemesAndArithmeticModuli §A3.2; AbelianDualityAndLifting 1.1; Tau Ceti
+*Needs:* §1.2; AbelianSchemesAndArithmeticModuli §A3.2; AbelianDualityAndLifting §1.1; Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianScheme`.
 
 **Checks.**
@@ -340,11 +346,12 @@ development from the class arguments the provenance section lists; §§3.11 and 
 - (a) `ord_v : 𝔾_m(L_p) → ℤ` and `ord_v : 𝔾_m(L_k) → ℤ` are additive, unchanged by the constant extension
   and by `φ`, and onto (`T^i` has order `i`). The unit condition on `𝔾_m` takes at each end the kernel of
   `ord_v`, arithmetic and geometric.
-- (b) For a field `K`, `K[T, T⁻¹]` is a principal ideal domain (CrystalsAndSyntomicWindows 1.1 (b), Tau Ceti
+- (b) For a field `K`, `K[T, T⁻¹]` is a principal ideal domain (CrystalsAndSyntomicWindows §1.1 (b), Tau Ceti
   `LaurentPolynomial.instIsPrincipalIdealRing`), hence of Krull dimension at most one.
 - (c) For a principal ideal domain `R`, the group of line bundle classes on `Spec R` is trivial, and for
-  every field `K` and every morphism `Spec R → Spec K`, `H¹` on `Spec R` of the sheaf of points of `𝔾_m`
-  over `K`, which is `𝔾_m` of `Spec R`, is `0`.
+  every commutative ring `K` with `Spec K` locally noetherian and every morphism `Spec R → Spec K`, `H¹`
+  on `Spec R` of the sheaf of points of `𝔾_m` over `K` (the Conventions), which is `𝔾_m` of `Spec R`, is
+  `0`.
 
 Route. (a) The order of a Laurent series is additive and onto; the constant extension and `φ` act on
 coefficients and do not change which coefficients vanish. (b) Tau Ceti `LaurentPolynomial.instIsPrincipalIdealRing`;
@@ -352,14 +359,20 @@ a principal ideal domain has dimension at most one, its nonzero primes being max
 ideal domain is a GCD domain, so `CommRing.Pic R` is trivial (Mathlib's instance for GCD domains in
 RingTheory/PicardGroup.lean); line bundle classes on `Spec R` are `CommRing.Pic R` by Tau Ceti
 `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic` and `TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_spec`;
-`H¹(Spec R, 𝔾_m)` is the group of line bundle classes by SchemeAndStackFoundations §2.11 (`hilbert90`). The
-formal library's own route: a line bundle on `Spec R` has finitely presented flat, hence free, sections over
+`H¹(Spec R, 𝔾_m)` is the group of line bundle classes by SchemeAndStackFoundations §2.11 (`hilbert90`). For
+`s : Spec R → Spec K`, the sections of the sheaf of points of `𝔾_m` over `K` on an étale `V → Spec R` are
+the `K`-morphisms from `V` to `𝔾_m` over `K`, the units of `O(V)`
+(DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2), so that sheaf is `𝔾_m` of `Spec R` whatever `K`
+is; the base `K` enters only through the definition of the sheaf of points, which asks `Spec K` to be
+locally noetherian. The formal library's own route: a line bundle on `Spec R` has finitely presented flat,
+hence free, sections over
 a principal ideal domain; a basis vector is a nowhere vanishing section.
 
 Status. T1.
 
-*Needs:* CrystalsAndSyntomicWindows 1.1; SchemeAndStackFoundations §2.11; Tau Ceti
-`LaurentPolynomial.instIsPrincipalIdealRing`, `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic`,
+*Needs:* CrystalsAndSyntomicWindows §1.1; SchemeAndStackFoundations §2.11;
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Tau Ceti `LaurentPolynomial.instIsPrincipalIdealRing`,
+`TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_spec`; Mathlib `LaurentSeries`, `CommRing.Pic`.
 
 **Checks.**
@@ -369,6 +382,8 @@ Status. T1.
 - *`φ` keeps orders.* `φ(βT³) = (β² + β)T³` in the Check of the Conventions has order `3`.
 - *The principal ideal hypothesis is needed.* `ℤ[√−5]` is a Dedekind domain that is not principal, and its
   Picard group has two elements, the class of `(2, 1 + √−5)`.
+- *The base need not be a field.* For `R = K = ℤ` and the identity of `Spec ℤ`, which is noetherian, (c) gives
+  `H¹(Spec ℤ, 𝔾_m) = Pic(ℤ) = 0`, an instance that a form of (c) over fields `K` only does not reach.
 
 ### 1.13 The compact complex computes compact-support cohomology
 
@@ -381,12 +396,12 @@ pockets.
 Route.
 
 1. `C(F)` is the fibre of restriction from a complex computing `RΓ(U_p, F_U)` to the sum of complexes
-   computing `RΓ(Spec L_p, F_v)` (CrystalsAndSyntomicWindowsPartVI 1.1 (e); the supplier contract below
+   computing `RΓ(Spec L_p, F_v)` (CrystalsAndSyntomicWindowsPartVI §1.1 (e); the supplier contract below
    records that its complexes compute Mathlib's `CategoryTheory.Sheaf.H`).
 2. Since `F` pulls, `F_v` is the inverse image of `F_U` along `tip_v` and `res_v` is restriction along
    `tip_v`.
 3. `U_p` is the complement in `ℙ¹` over `𝔽_p` of the closed points `0` and `∞`, whose local rings are
-   discrete valuation rings (NeronModelsAndHeights 1.1 (b)). The section EtaleCohomologyFoundations §F.9
+   discrete valuation rings (NeronModelsAndHeights §1.1 (b)). The section EtaleCohomologyFoundations §F.9
    that this roadmap adds gives `RΓ_c(U_p, F_U)` as the fibre of `RΓ(U_p, F_U) → ⊕_v RΓ(Spec K^h_v, F_U)`,
    `K^h_v` the fraction field of the henselisation at `v`.
 4. `tip_v` factors through `Spec K^h_v`, and `L_p` is the completion of `K^h_v` (through `1/T ↦ T` at `∞`).
@@ -402,7 +417,7 @@ Route.
 Status. T1 with the addition §F.9. The formal library compares `C(F)` with no étale cohomology of the
 roadmaps cited here.
 
-*Needs:* §§1.1 and 1.3; CrystalsAndSyntomicWindowsPartVI 1.1; NeronModelsAndHeights 1.1;
+*Needs:* §§1.1 and 1.3; CrystalsAndSyntomicWindowsPartVI §1.1; NeronModelsAndHeights §1.1;
 EtaleCohomologyFoundations §F.2.5; EtaleCohomologyFoundations Layer EC.5 (its section on compact support
 on an open curve as a fibre over the henselian local fields, which this roadmap adds); DefectOfValuedFields
 §4.1; SchemeAndStackFoundations §2.15.
@@ -426,13 +441,14 @@ on an open curve as a fibre over the henselian local fields, which this roadmap 
 
 ### Dependencies
 
-§1.1 uses CrystalsAndSyntomicWindowsPartVI 1.1, CrystalsAndSyntomicWindows 1.1, NeronModelsAndHeights 1.1,
+§1.1 uses CrystalsAndSyntomicWindowsPartVI §1.1, CrystalsAndSyntomicWindows §1.1, NeronModelsAndHeights §1.1,
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 and Mathlib's Laurent polynomials and series. §1.2
 uses EtaleCohomologyFoundations §§F.0.1 and F.0.2, EtaleCohomologyFoundations Layer EC.2 (its section on
 the specialization criterion, which this roadmap adds) and DivisorClassesOnSurfacesOverFiniteFieldsPartIII
-§1.2. §1.3 uses §1.2, AbelianSchemesAndArithmeticModuli §A3.2 and AbelianDualityAndLifting 1.1. §1.4 uses
-§§1.1 and 1.3. §1.5 uses CrystalsAndSyntomicWindows 1.1 and SchemeAndStackFoundations §2.11. §1.13 uses
-§§1.1 and 1.3, CrystalsAndSyntomicWindowsPartVI 1.1, NeronModelsAndHeights 1.1, EtaleCohomologyFoundations
+§1.2. §1.3 uses §1.2, AbelianSchemesAndArithmeticModuli §A3.2 and AbelianDualityAndLifting §1.1. §1.4 uses
+§§1.1 and 1.3. §1.5 uses CrystalsAndSyntomicWindows §1.1, SchemeAndStackFoundations §2.11 and
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2. §1.13 uses
+§§1.1 and 1.3, CrystalsAndSyntomicWindowsPartVI §1.1, NeronModelsAndHeights §1.1, EtaleCohomologyFoundations
 §F.2.5, EtaleCohomologyFoundations Layer EC.5 (its section on compact support as a fibre over the henselian
 local fields, which this roadmap adds), DefectOfValuedFields §4.1 and SchemeAndStackFoundations §2.15.
 
@@ -449,9 +465,10 @@ local fields, which this roadmap adds), DefectOfValuedFields §4.1 and SchemeAnd
 - (b) For additive `d : X → Y`, *Splits(d)* holds if `d` is onto and, for every `n ≥ 1`, every `x` with
   `d(x) = 0` is `n·z` for some `z` with `d(z) = 0`. Prove: Splits is preserved by precomposition with an
   isomorphism; under Splits(d), if `d(x) = n·y` with `n ≥ 1` there is `z` with `d(z) = y` and `n·z = x`; for
-  `d : X → Hom(Y, ℚ/ℤ)` with Splits(d), `n ≥ 1` and `f : K → X` onto the elements of `X` killed by `n`, some
-  additive `q : K → Hom(Y, ℤ/n)` is onto with `frac_n(q(c)(y)) = d(f(c))(y)` for all `c`, `y`; and if
-  moreover `g : X → L` is onto with kernel `nX`, then `L ≅ Hom(Y[n], ℚ/ℤ)`.
+  `d : X → Hom(Y, ℚ/ℤ)` with Splits(d), `n ≥ 1` and an additive `f : K → X` onto the elements of `X` killed
+  by `n`, some additive `q : K → Hom(Y, ℤ/n)` is onto with `frac_n(q(c)(y)) = d(f(c))(y)` for all `c`, `y`;
+  and if moreover an additive `g : X → L` is onto with kernel `nX`, then `L ≅ Hom(Y[n], ℚ/ℤ)`, through the
+  map that sends `g(x)` to the restriction of `d(x)` to `Y[n]`.
 - (c) For pairings `d : X → Hom(Y, ℚ/ℤ)`, `d′ : X′ → Hom(Y′, ℚ/ℤ)` and additive `f : X → X′`, `g : Y′ → Y`,
   *Lock(d, d′, f, g)* holds if for every `x′ ∈ X′` and every character `χ` of `Y` with `d′(x′) = χ ∘ g` there
   is `x ∈ X` with `f(x) = x′` and `d(x) = χ`. Prove: locks compose (Lock(d, d′, f, g) and Lock(d′, d″, f′, g′)
@@ -472,9 +489,11 @@ injective map `x ↦ (h ↦ h(x))` between finite sets of the same size. A chara
 in the image of `frac_n`. (b) For `d(x) = n·y`, take `z₀` with `d(z₀) = y` and divide `x − n·z₀` within
 `ker d`. For the torsion clause, `n·d(f(c)) = 0` gives `q` by (a), and `q` is onto: for `u : Y → ℤ/n`, the
 previous clause with `x = 0` and `y = frac_n ∘ u` gives `z` with `d(z) = frac_n ∘ u` and `n·z = 0`, so
-`z = f(c)` and `q(c) = u`. For the cokernel, the restriction of `d(x)` to `Y[n]` vanishes exactly when
+`z = f(c)` and `q(c) = u`; `q(c)` is unique, `frac_n` being injective, and `q` is additive because `d ∘ f`
+is. For the cokernel, the restriction of `d(x)` to `Y[n]` vanishes exactly when
 `d(x) = n·χ` for a character `χ` (extend by (a) a character defined on `nY`), exactly when
-`x ∈ nX + ker d = nX`; every character of `Y[n]` extends, so `x ↦ d(x)|_(Y[n])` induces `L ≅ Hom(Y[n], ℚ/ℤ)`.
+`x ∈ nX + ker d = nX`; every character of `Y[n]` extends, so `x ↦ d(x)|_(Y[n])` induces an additive
+bijection from `X/nX` onto `Hom(Y[n], ℚ/ℤ)`, and the additive `g` identifies `X/nX` with `L`.
 (c) Composition and onto-ness are immediate. For the criterion, (2) gives `x₁` with `f(x₁) = x′`; by (1)
 `χ − d(x₁)` vanishes on the image of `g`, and (3) gives `z` with `f(z) = 0` and `d(z) = χ − d(x₁)`, so
 `x = x₁ + z` works. The annihilator statement: every character of the finite `Hom(Y, ℚ/ℤ)/image(d)` is
@@ -504,6 +523,14 @@ Status. T1.
   says that `X` is divisible, which (d) recovers from the locks at every prime.
 - *The cokernel clause.* For `d = id` on `Hom(ℤ/4, ℚ/ℤ) ≅ ℤ/4` and `n = 2`, `X/2X ≅ ℤ/2 ≅ Hom(Y[2], ℚ/ℤ)` with
   `Y[2] = 2ℤ/4ℤ`.
+- *The torsion clause needs an additive `f`.* Take `K = X = Y = ℤ/3`, `n = 3` and `d(x)(y) = xy/3`, an
+  isomorphism, so Splits(d) holds. For `f = id`, `q(c)(y) = cy` modulo `3`. For the bijection `f` that
+  exchanges `0` and `1` and fixes `2`, onto `X[3] = X`, the equation at `c = 0`, `y = 1` asks
+  `frac_3(q(0)(1)) = d(1)(1) = 1/3`, while every additive `q` has `q(0) = 0`: no `q` exists.
+- *The cokernel clause needs an additive `g`.* Take `X = Y = ℤ/4`, `n = 4` and `d(x)(y) = xy/4`. A bijection
+  `g : ℤ/4 → ℤ/2 × ℤ/2` with `g(0) = 0` is onto with `g⁻¹(0) = {0} = 4X`, but `ℤ/2 × ℤ/2` has exponent `2`
+  and `Hom(Y[4], ℚ/ℤ) ≅ ℤ/4` has exponent `4`, so they are not isomorphic; for the additive `g = id`,
+  `L = ℤ/4 ≅ Hom(ℤ/4, ℚ/ℤ)` through `x ↦ (y ↦ xy/4)`.
 
 ### 2.7 Torsion with supports
 
@@ -526,14 +553,14 @@ Route. (a) Kernels are computed stalkwise. (b) Bijectivity is the third field of
 stalk of the local `n`-torsion at a geometric point of `Spec L_p` is the `n`-torsion of the points over the
 strict localisation, which the same field identifies with the `n`-torsion at the image point of `U_p`.
 Exactness on stalks: the kernel injects, exactness in the middle holds by definition, and onto-ness is the
-first field of tameness. (c) Termwise on the complexes of CrystalsAndSyntomicWindowsPartVI 1.1 (e).
+first field of tameness. (c) Termwise on the complexes of CrystalsAndSyntomicWindowsPartVI §1.1 (e).
 (d) An arrow out of an inverse image is determined by, and exists from, the map on global sheaves, by the
 adjunction of inverse and direct image (SchemeAndStackFoundations §2.1); the middle term pulls by the five
 lemma on stalks.
 
 Status. T1.
 
-*Needs:* §§1.1 and 1.3; CrystalsAndSyntomicWindowsPartVI 1.1; DivisorClassesOnSurfacesOverFiniteFieldsPartIII
+*Needs:* §§1.1 and 1.3; CrystalsAndSyntomicWindowsPartVI §1.1; DivisorClassesOnSurfacesOverFiniteFieldsPartIII
 §1.2; SchemeAndStackFoundations §2.1.
 
 **Checks.**
@@ -629,7 +656,7 @@ section on top-degree duality on an open curve over a finite field, which this r
 ### Dependencies
 
 §2.6 uses Mathlib's character modules and the duality of finite abelian groups. §2.7 uses §§1.1 and 1.3,
-CrystalsAndSyntomicWindowsPartVI 1.1, DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 and
+CrystalsAndSyntomicWindowsPartVI §1.1, DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 and
 SchemeAndStackFoundations §2.1. §2.8 uses §§1.1, 1.5 and 2.7 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII
 §1.2. §2.14 uses §§1.4, 1.13 and 2.7, EtaleCohomologyFoundations §F.3 and ArithmeticGaloisDuality Layer R02.4
 (its section on top-degree duality on an open curve, which this roadmap adds).
@@ -638,13 +665,13 @@ SchemeAndStackFoundations §2.1. §2.8 uses §§1.1, 1.5 and 2.7 and DivisorClas
 
 ### 3.9 The duality class
 
-- (a) *Extensions at a point* (the row extensions of AbelianDualityAndLifting 3.6 (d), recalled). For a
+- (a) *Extensions at a point* (the row extensions of AbelianDualityAndLifting §3.6 (d), recalled). For a
   biextension `P` of `(D, A)` by `𝔾_m` over `U_p` and `y ∈ D(U_p)`, an *extension of `P` at `y`* is an
   extension `0 → 𝔾_m → G → A → 0` (maps `i`, `p`; 2.8 (a)) whose factor set is the restriction of `P` to
   `y × A`; one exists at every `y`. For such an `E`, `δ_E : HC^i(A) → HC^(i+1)(𝔾_m)` is the connecting map of
   the short exact sequence of pockets of `E`. For a biextension `B` of `(A, D)`, `B^t` is the biextension of
   `(D, A)` obtained by exchanging the factors, and `[B]` is the class of `B` on `A × D`
-  (AbelianDualityAndLifting 3.6 (a)).
+  (AbelianDualityAndLifting §3.6 (a)).
 - (b) A *trace* is an additive map `tr : HC³(GM_p) → ℚ/ℤ`. For `h` a proof that the compact frame of `GM_p`
   is good (1.1 (d)), `tr` is *calibrated for `h`* if for every `n ≥ 1` and every
   `u = (u_0, u_∞) ∈ 𝔾_m(L_p)²`, `tr(cup_n(endPair(u))) = frac_n(ord_0(u_0) + ord_∞(u_∞))`, the integer read
@@ -667,7 +694,7 @@ every `n`, carried to pockets; the users of the class supply it. AbelianDualityO
 
 Status. T1: definitions.
 
-*Needs:* §§1.1, 1.5, 2.6 and 2.8; AbelianDualityAndLifting 1.1; AbelianDualityAndLifting 3.6.
+*Needs:* §§1.1, 1.5, 2.6 and 2.8; AbelianDualityAndLifting §§1.1 and 3.6.
 
 **Checks.**
 
@@ -683,7 +710,7 @@ Status. T1: definitions.
 ### 3.10 The pairing from extension boundaries
 
 - (a) Let `P`, `P′` be biextensions of `(D, A)` and `(D′, A′)`, `g : D′ → D`, `f : A → A′` and `σ` a bend of
-  `P′` to `P` over `(g, f)` (AbelianDualityAndLifting 3.6 (b)). If `z ∈ D′(U_p)`, `g(z) = y`, `E` is an
+  `P′` to `P` over `(g, f)` (AbelianDualityAndLifting §3.6 (b)). If `z ∈ D′(U_p)`, `g(z) = y`, `E` is an
   extension of `P` at `y` and `F` one of `P′` at `z`, then `δ_F(HC^i(f)(x)) = δ_E(x)` for every
   `x ∈ HC^i(A)`. In particular `δ_E` depends only on `y`.
 - (b) For extensions `E`, `F`, `H` of `P` at `y`, `z` and `y + z`: `δ_H = δ_E + δ_F`.
@@ -700,10 +727,10 @@ Status. T1: definitions.
   is onto, no nonzero element of `HC^i(X)`, `i ≥ 3`, is killed by `n`; a watch for `(n·id, n·id)` gives the
   test at `n`.
 
-Route. (a) AbelianDualityAndLifting 3.6 (d) gives a map of extensions from `E` to `F` over `f`, the identity on
+Route. (a) AbelianDualityAndLifting §3.6 (d) gives a map of extensions from `E` to `F` over `f`, the identity on
 `𝔾_m`; then naturality of connecting maps (2.8 (b)). (b) The product extension `E × F` of `A × A` by `𝔾_m²`,
 pulled back along the diagonal of `A` (2.8 (a)), maps to `E` and to `F` over the two projections
-`𝔾_m² → 𝔾_m`, and AbelianDualityAndLifting 3.6 (d) gives a map to `H` over the sum map; by naturality
+`𝔾_m² → 𝔾_m`, and AbelianDualityAndLifting §3.6 (d) gives a map to `H` over the sum map; by naturality
 `δ_E = HC(pr_1) ∘ δ`, `δ_F = HC(pr_2) ∘ δ` and `δ_H = HC(pr_1 + pr_2) ∘ δ`, and `HC` is additive in the map
 (2.8 (b)). (c) Choose an extension at every `y` and set `d(x)(y) = tr(δ_(E_y)(x))`: additive in `x`, in `y` by
 (b), compatible by (a); naturality from (a) applied to the flipped bend. (d) A character with the value
@@ -713,7 +740,7 @@ along; for the test, `HC(n·id) = n` (2.8 (b)).
 
 Status. T1.
 
-*Needs:* §§2.6, 2.7, 2.8 and 3.9; AbelianDualityAndLifting 3.6.
+*Needs:* §§2.6, 2.7, 2.8 and 3.9; AbelianDualityAndLifting §3.6.
 
 **Checks.**
 
@@ -808,7 +835,7 @@ class arguments of the formal library's statement; (e) T1.
   `ℓ` (3.10 (e)).
 - (d) The conclusion of (c) holds with none of its four class hypotheses.
 
-*The extension criteria* (AbelianDualityAndLifting 3.6 (e)), for a scheme `S`, a dual pair `(A, D, [B])` over
+*The extension criteria* (AbelianDualityAndLifting §3.6 (e)), for a scheme `S`, a dual pair `(A, D, [B])` over
 `S`, `n ≠ 0` and `G_E` the middle group of an extension `E`: (divide) if `E` is an extension of `B^t` at
 `y ∈ D(S)` and some `f : A[n] → G_E` has `p ∘ f` the inclusion, then `y ∈ nD(S)`; (realize) every
 `c : A[n] → 𝔾_m` has some `y ∈ D(S)[n]`, zero only if `c = 0`, such that every extension `E` of `B^t` at `y`
@@ -849,15 +876,15 @@ step (3).
 (ii) of Top. For `i = 3` and a character `v` of `HC³(A)`, put `w = v ∘ H³(C(K → A))`: (4) gives `y` with
 `cap(x′)(y) = w(δ(x′)) = 0` for every `x′` (two consecutive maps of an exact sequence), so `y = 0` (cap onto,
 2.6 (a)), `w = 0` and `v(x) = w(κ) = 0`; hence `x = 0` (2.6 (a)).
-(d) Each hypothesis of (c) is a theorem: the extension criteria are AbelianDualityAndLifting 3.6 (e), stated
+(d) Each hypothesis of (c) is a theorem: the extension criteria are AbelianDualityAndLifting §3.6 (e), stated
 there over every scheme; the use of the isogeny class in step (1), that `[ℓ]` is étale on `A` and `A[ℓ]` étale
 over `U_p`, is AbelianSchemesAndArithmeticModuli §A3.2; the top class is §2.14; the tame class is 1.3 (d).
 
 Status. (a), (b) T1; (c) T1 given its four class hypotheses, the class arguments of the formal library's
 exported statement; (d) T1.
 
-*Needs:* §§1.2, 1.3, 1.4, 2.6, 2.7, 2.8, 2.14 and 3.10; AbelianDualityAndLifting 1.1; AbelianDualityAndLifting 2.3;
-AbelianDualityAndLifting 3.6; AbelianSchemesAndArithmeticModuli §A3.2.
+*Needs:* §§1.2, 1.3, 1.4, 2.6, 2.7, 2.8, 2.14 and 3.10; AbelianDualityAndLifting §§1.1, 2.3 and 3.6;
+AbelianSchemesAndArithmeticModuli §A3.2.
 
 **Checks.**
 
@@ -876,10 +903,10 @@ AbelianDualityAndLifting 3.6; AbelianSchemesAndArithmeticModuli §A3.2.
 
 ### Dependencies
 
-§3.9 uses §§1.1, 1.5, 2.6 and 2.8, AbelianDualityAndLifting 1.1 and AbelianDualityAndLifting 3.6. §3.10 uses
-§§2.6, 2.7, 2.8 and 3.9 and AbelianDualityAndLifting 3.6. §3.11 uses §§1.1, 1.4, 1.5, 2.7 and 2.8 and
+§3.9 uses §§1.1, 1.5, 2.6 and 2.8, AbelianDualityAndLifting §§1.1 and 3.6. §3.10 uses
+§§2.6, 2.7, 2.8 and 3.9 and AbelianDualityAndLifting §3.6. §3.11 uses §§1.1, 1.4, 1.5, 2.7 and 2.8 and
 SchemeAndStackFoundations §§2.11, 2.15 and 2.16. §3.12 uses §§1.2, 1.3, 1.4, 2.6, 2.7, 2.8, 2.14 and 3.10,
-AbelianDualityAndLifting 1.1, AbelianDualityAndLifting 2.3, AbelianDualityAndLifting 3.6 and
+AbelianDualityAndLifting §§1.1, 2.3 and 3.6, and
 AbelianSchemesAndArithmeticModuli §A3.2.
 
 ## Downstream consumers
@@ -916,7 +943,8 @@ folder lean/OAI/NumberTheory/Transcendence.
   Hochschild–Serre class at universe `0`, the class of local base change at universe `1` and the class of
   bounds; the top class at ASM lines 279–287 from the coinvariants class, the Hochschild–Serre class, the
   classes of bounds and of the compact-support bridge (which FunctionFieldLeadingTerms states), the curve
-  class of TwistedBundlesAndHermitianPencils (its section 2 (a)) and the tame class.
+  class of TwistedBundlesAndHermitianPencils (its §2.1 (a), the trace isomorphism on curves) and the tame
+  class.
 - §1.5: SC/Units.lean (22–80); CSD/High.lean (16, 22); CSD/Pic.lean (45); CSD/Trace.lean (32).
 - §2.6: CSD/Circ.lean (14–135); CSD/Splits.lean (18–58); CSD/Lock.lean (18–98).
 - §2.7: CSD/Kernel.lean (15, 66, 71); CSD/Torsion.lean (12, 52, 66, 71); CSD/Tame.lean (17, 23, 28);
@@ -931,7 +959,7 @@ folder lean/OAI/NumberTheory/Transcendence.
   AbelianDualityOnToriPartII with fourteen class arguments; of them the statements of this part take, away
   from `p`, (RE), the tame class, the top class, the isogeny class and the extension criteria. The extension
   criteria are closed at ASM lines 289–293 from (Rig) and the class of the dual of AbelianDualityAndLifting
-  2.4.
+  §2.4.
 - §3.10: CSD/Pair.lean (32, 40, 52, 76, 85, 87, 91, 99); FF/Biextensions/Skein.lean (34, 78); CSD/Rich.lean (18,
   24, 40); CSD/Watch.lean (20–38).
 - §3.11: CSD/Cup.lean (28, 60, 80, 107); CSD/Trace.lean (40, 49, 56, 69, 79, 89, 100, 120, 142, 153): `(W_p)` at
@@ -974,14 +1002,15 @@ the henselian local fields); ArithmeticGaloisDuality §R02.4.9 (top-degree duali
 finite field, in étale form) and §R02.4.10 (a trace on `H³_c` of `𝔾_m` calibrated on cup products of local
 units).
 
-Stated by other roadmaps and cited above: the torus, its ends and the end maps (NeronModelsAndHeights 1.1);
-the geometric rings, `φ` and the principal ideal property of `K[T, T⁻¹]` (CrystalsAndSyntomicWindows 1.1,
+Stated by other roadmaps and cited above: the torus, its ends and the end maps (NeronModelsAndHeights §1.1);
+the geometric rings, `φ` and the principal ideal property of `K[T, T⁻¹]` (CrystalsAndSyntomicWindows §1.1,
 with Tau Ceti's `LaurentPolynomial.instIsPrincipalIdealRing` already in the library); complexes and fibres,
 frames and good frames, `cup_n` and its naturality, pockets and their compact complexes, the pockets of a
-commutative group, conditions, the compact frame and `endPair` (CrystalsAndSyntomicWindowsPartVI 1.1);
+commutative group, conditions, the compact frame and `endPair` (CrystalsAndSyntomicWindowsPartVI §1.1);
 commutative groups over a base, dual pairs, the isogeny statements, the dual, biextensions with their
-classes and flips, bends, row extensions, the extension criteria and (Rig) (AbelianDualityAndLifting 1.1,
-2.3, 2.4, 3.6 and Conventions); the étale sheaf of a commutative group (DivisorClassesOnSurfacesOverFiniteFieldsPartIII
+classes and flips, bends, row extensions, the extension criteria and (Rig) (AbelianDualityAndLifting §§1.1,
+2.3, 2.4 and 3.6, and its Conventions); the étale sheaf of a commutative group
+(DivisorClassesOnSurfacesOverFiniteFieldsPartIII
 §1.2); torsion of cohomology above the non-torsion locus and the Frobenius fibre sequence over a finite field
 (the sections DivisorClassesOnSurfacesOverFiniteFieldsPartIII writes into SchemeAndStackFoundations Layer 2
 and GaloisActionOnEtaleCohomology Layer 2), which enter here as the named statement (RE) and as the source of
@@ -1026,6 +1055,14 @@ frame of `𝔾_m`, which the duality class and §3.11 take as the hypothesis `h`
 - `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic` and
   `TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_spec` (line bundle classes on an affine scheme).
 - `TauCeti.AlgebraicGeometry.AbelianScheme`.
+- For the routes of the two sections this roadmap adds to ArithmeticGaloisDuality:
+  `TauCeti.FiniteField.galoisGroupEquivZHat` (FieldTheory/Finite/GaloisZHat.lean: the absolute Galois group
+  of a finite field is `Ẑ`, the arithmetic Frobenius going to the generator),
+  `TauCeti.zHat.cohomologicalDimension_eq_one` and
+  `TauCeti.zHat.subsingleton_continuousCohomology_two_of_isAddTorsion`
+  (Topology/Algebra/Group/Profinite/ZHat/CohomologicalDimension.lean: continuous cohomology of `Ẑ` with
+  discrete primary torsion coefficients vanishes above degree `1`, and with discrete torsion coefficients in
+  degree `2`).
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
@@ -1081,9 +1118,15 @@ there. This roadmap adds two sections at the end of Layer R02.4:
   Theorem 3.1 and Corollary 3.3, p. 177, where compact support is the fibre over the henselian local fields.)
   Route: `H^i_c(U, F) = H^i(Spec 𝔽_q, Ra_!F)` for `a : U → Spec 𝔽_q`; through EtaleCohomologyFoundations §F.2.5
   (field-extension exchange) the geometric stalk of `H^b(Ra_!F)` is `H^b_c(U_k̄, F)`, and the hypercohomology
-  spectral sequence with SchemeAndStackFoundations §2.15 (`etale_galois_comparison`) and §R02.2.3a (the
-  cohomology of `Ẑ` with torsion coefficients is the invariants in degree `0`, the coinvariants in degree `1`
-  and `0` above) gives `0 → H^(i−1)_c(U_k̄, F)_φ → H^i_c(U, F) → H^i_c(U_k̄, F)^φ → 0`. `H^i_c(U_k̄, F)` is finite
+  spectral sequence `H^a(Gal(k̄/𝔽_q), H^b_c(U_k̄, F)) ⇒ H^(a+b)_c(U, F)` (SchemeAndStackFoundations §2.15,
+  `etale_galois_comparison`) has two columns. Indeed `Gal(k̄/𝔽_q)` is `Ẑ`, the arithmetic Frobenius going to
+  the generator (Tau Ceti `TauCeti.FiniteField.galoisGroupEquivZHat`); `H⁰` is the invariants and `H¹` the
+  coinvariants (§R02.2.3a); and `H^a = 0` for `a ≥ 2`, because the coefficients are discrete and killed by
+  `ℓ`, hence finite direct sums of their primary parts, and `Ẑ` has cohomological dimension one (Tau Ceti
+  `TauCeti.zHat.cohomologicalDimension_eq_one`; in degree `2` for every discrete torsion module,
+  `TauCeti.zHat.subsingleton_continuousCohomology_two_of_isAddTorsion`). For the trivial module `ℤ/2` the
+  three groups are `ℤ/2`, `ℤ/2` and `0`; §R02.2.3a alone gives only the middle one. So the spectral sequence
+  gives `0 → H^(i−1)_c(U_k̄, F)_φ → H^i_c(U, F) → H^i_c(U_k̄, F)^φ → 0`. `H^i_c(U_k̄, F)` is finite
   (EtaleCohomologyFoundations §F.3, `RΓ_c(U_k̄, F) = RΓ(X_k̄, j_!F)` on the proper curve) and `0` for `i > 2`
   (EtaleCohomologyFoundations §F.3.0), whence finiteness, vanishing above `3` and `H³_c(U, F) = H²_c(U_k̄, F)_φ`.
   Curve duality (EtaleCohomologyFoundations §0.11, `d = 1`, `Λ = ℤ/ℓ`, `F` locally free over `Λ` hence of
@@ -1100,16 +1143,22 @@ there. This roadmap adds two sections at the end of Layer R02.4:
   the `x_i`, and `RΓ_c(U, 𝔾_m)` the fibre of `RΓ(U, 𝔾_m) → ⊕_i RΓ(Spec K̂_i, 𝔾_m)` (a definition, `𝔾_m` not
   being torsion). Let `C̄` be the same fibre over `k̄` with the rings `K̂_i ⊗ k̄`, `φ` the Frobenius of `k̄` over
   `𝔽_q` acting on `C̄`, `W` the fibre of `1 − φ` on `C̄`, and `h : RΓ_c(U, 𝔾_m) → W` the map base change gives.
-  Prove first that for every `n ≥ 1`, `h/n` is a quasi-isomorphism: on each term of the fibre, the
-  Hochschild–Serre spectral sequence of the profinite Galois covering with group `Ẑ`
-  (SchemeAndStackFoundations §2.15) for the torsion complex `𝔾_m/n` has two columns, and the five lemma on the
-  resulting short exact sequences compares the two sides. For `n ≥ 1`, `cup_n : H¹_c(U, 𝔾_m) → H³_c(U, 𝔾_m)`
-  is the composite of base change `H¹_c(U, 𝔾_m) → H¹(C̄)`, the connecting map `H¹(C̄) → H²(W)` of the fibre of
+  The fibre of a map `f : P → Q` of complexes has terms `P^i ⊕ Q^(i−1)`, differential
+  `(x, y) ↦ (dx, f x − dy)` and connecting map `y ↦ (0, −y)`, and `P/n` is the fibre of `n·id_P`. Prove
+  first that for every `n ≥ 1`, `h/n` is a
+  quasi-isomorphism: on each term of the fibre, the Hochschild–Serre spectral sequence of the profinite
+  Galois covering with group `Ẑ` (SchemeAndStackFoundations §2.15; Tau Ceti
+  `TauCeti.FiniteField.galoisGroupEquivZHat`) for the complex `𝔾_m/n` has two columns, its coefficients being
+  discrete and killed by `n` (multiplication by `n` on a fibre of `n·id` is null-homotopic), so that their
+  cohomology vanishes above degree `1` by Tau Ceti `TauCeti.zHat.cohomologicalDimension_eq_one`, as in
+  §R02.4.9; and the five lemma on the resulting short exact sequences compares the two sides. For `n ≥ 1`,
+  `cup_n : H¹_c(U, 𝔾_m) → H³_c(U, 𝔾_m)` is the composite of base change `H¹_c(U, 𝔾_m) → H¹(C̄)`, the
+  connecting map `H¹(C̄) → H²(W)` of the fibre of
   `1 − φ`, the connecting map `H²(W) → H³(W/n)`, the inverse of `H³(h/n)` and the projection
   `H³(RΓ_c(U, 𝔾_m)/n) → H³_c(U, 𝔾_m)`. Then there is an additive `tr : H³_c(U, 𝔾_m) → ℚ/ℤ` with
   `tr(cup_n(∂u)) = Σ_i deg(x_i)·ord_i(u_i)/n` for every `n` and every family of local units `u_i ∈ K̂_i^×`, `∂`
   the connecting map; and if the `deg(x_i)` have greatest common divisor `1`, `tr` takes, for every `n`, the
-  value `frac_n(1)` on a class killed by `n` (namely `cup_n(∂u)` for `u` of total degree `1`). (Milne,
+  value `1/n` on a class killed by `n` (namely `cup_n(∂u)` for `u` of total degree `1`). (Milne,
   *Arithmetic Duality Theorems*, II, Proposition 2.6, p. 169, computes `H³_c(U, 𝔾_m) = ℚ/ℤ` with henselian local
   fields; the statement here is existence only, and the trace is not identified with the invariant map of
   §R02.4.5, which is for `μ_m`.) Route: `H²(U_k̄, 𝔾_m) = 0` (SchemeAndStackFoundations §2.16); `H¹` of `𝔾_m` on
@@ -1121,11 +1170,22 @@ there. This roadmap adds two sections at the end of Layer R02.4:
   over `x_i`, each with the order of `u_i`); it is well defined because the global units of `U_k̄` have degree
   `0` on `X_k̄` and `H¹(U_k̄, 𝔾_m) = 0` makes `∂` onto `H¹(C̄)`; `φ` permutes the geometric points over each
   `x_i`. So `H¹(C̄) → H²(W)` is onto with kernel the image of `1 − φ`, and the degree induces
-  `deg : H²(W) → ℤ`, zero on the image of the torsion group `H²_c(U, 𝔾_m)`. The rest is the algebra of 3.11 (a)
-  for the map `h`: the connecting map `H²(W) → H³(fibre h)` has kernel the image of `H²(h)`, `−deg` extends
-  along it to a map into `ℚ`, which modulo `ℤ` is zero on the kernel of `H³(fibre h) → H³_c(U, 𝔾_m)` and gives
-  a character of the image, extended to `tr`; the cocycle computation of 3.11 (a) gives
-  `tr(y) = deg(z)/n` when `y` comes from `z ∈ H²(W)` through the last three maps of `cup_n`.
+  `deg : H²(W) → ℤ`, zero on the image of the torsion group `H²_c(U, 𝔾_m)`. The trace: the connecting map
+  `δ_h : H²(W) → H³(fibre h)` has kernel the image of `H²(h)`, on which `deg` vanishes, so `−deg` defines an
+  additive map on the image of `δ_h`, which extends to `w : H³(fibre h) → ℚ` (`ℚ` is divisible). The kernel of
+  the projection `π_* : H³(fibre h) → H³_c(U, 𝔾_m)` is the image of `δ_h`, where `w` takes integer values, so
+  `w` modulo `ℤ` descends to the image of `π_*` and extends to `tr` (`ℚ/ℤ` is divisible). The formula: given
+  `x ∈ H¹_c(U, 𝔾_m)`, let `z ∈ H²(W)` be its image under the first two maps of `cup_n`, and `a` the class in
+  `H³(RΓ_c(U, 𝔾_m)/n)` whose image under `H³(h/n)` is the image `[(0, −z)]` of `z` in `H³(W/n)`, so that
+  `cup_n(x)` is the image of `a`. Write `a = [(a₁, a₂)]` with `da₁ = 0` and `da₂ = n·a₁`, and `z` also for a
+  cocycle of its class; then `(h(a₁), h(a₂)) − (0, −z) = d(u₁, u₂)` for some `(u₁, u₂)`, that is,
+  `h(a₁) = du₁` and `h(a₂) + z = n·u₁ − du₂`. The class `t = [(a₁, u₁)] ∈ H³(fibre h)` has `π_*(t) = cup_n(x)`,
+  and `(0, −z) + n·(a₁, u₁) = d(a₂, −u₂)`, so `δ_h(z) = −n·t`. Hence `n·w(t) = −w(δ_h(z)) = deg(z)` and
+  `tr(cup_n(x)) = w(t) = deg(z)/n` modulo `ℤ`; for `x = ∂u`, `deg(z) = Σ_i deg(x_i)·ord_i(u_i)`. Finally
+  `n·cup_n(x) = 0`, since the projection `H³(RΓ_c(U, 𝔾_m)/n) → H³_c(U, 𝔾_m)` followed by multiplication by
+  `n` is zero (two consecutive maps of the long exact sequence of the fibre of `n·id`); for `u` of total
+  degree `1`, which exists when the `deg(x_i)` have greatest common divisor `1`, the class `cup_n(∂u)` is
+  killed by `n` and has trace `1/n`.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1158,31 +1218,38 @@ the source of `h`.
 
 ### From TauCetiRoadmap.CrystalsAndSyntomicWindowsPartVI
 
-1.1, as that roadmap states it: complexes of abelian groups and fibres with the sign of the Conventions above;
-frames and good frames (a), the cup product `cup_n` (b) and its naturality and commutation with connecting
-maps (c); pockets, their compact complexes `C(F)` and the long exact sequences of short exact sequences of
-pockets (e); the pockets of a commutative group with the base and Frobenius arrows (f); conditions (g); the
-compact frame and `endPair` (i). Assumed of them: the complexes of a pocket's terms compute Mathlib's
-`CategoryTheory.Sheaf.H` (that roadmap places them on Mathlib's small étale site through the Godement
-cochains of SchemeAndStackFoundations), and maps of pockets act termwise and additively.
+§1.1, as that roadmap states it: complexes of abelian groups and fibres with the sign of the Conventions
+above (its opening paragraph); frames and good frames (a), the cup product `cup_n` (b) and its naturality
+and commutation with connecting maps (c); pockets, their compact complexes `C(F)`, and the short exact
+sequences of compact complexes that short exact sequences of pockets give, whence the long exact sequences
+(e); the pockets of a commutative group with the base and Frobenius arrows, and the ends `tip_v` (f);
+conditions (g); the compact frame and its end classes, written `endPair` here as in the formal library (i).
+Assumed of them: the complexes of a pocket's terms compute Mathlib's `CategoryTheory.Sheaf.H` (that
+roadmap's Conventions take them to be the Godement complexes of global sections on Mathlib's small étale
+site of the section of SchemeAndStackFoundations Layer 2 on Godement cochains, whose comparison with sheaf
+cohomology is part of that section), and maps of pockets act termwise and additively.
 
 ### From TauCetiRoadmap.CrystalsAndSyntomicWindows
 
-1.1, as that roadmap states it: (a) the algebraic closure `k`, the rings `G_k`, `L_k`, the constant extensions
-and the geometric Frobenius `φ`; (b) `K[T, T⁻¹]` is a principal ideal domain for every field `K`.
+§1.1, as that roadmap states it: (a) the algebraic closure `k`, the ring `G_k`, the field `L_k` of series
+returning under the coefficientwise Frobenius, the constant extensions and the geometric Frobenius `φ`;
+(b) `K[T, T⁻¹]` is a principal ideal domain for every field `K`.
 
 ### From TauCetiRoadmap.NeronModelsAndHeights
 
-1.1, as that roadmap states it: (a) `G_p`, `L_p`, the signs of the ends and the end maps `ι_v`; (b) the torus as
-the complement of `0` and `∞` in `ℙ¹` over `𝔽_p`, with its two ends.
+§1.1, as that roadmap states it: (a) `G_p`, `L_p`, the signs of the ends and the end maps `ι_v`; (b) the torus
+as the complement of `0` and `∞` in `ℙ¹` over `𝔽_p`, the two ends being closed points of degree one.
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 
-As that roadmap states them: 1.1 (a) commutative groups over a base and their comparison with the formal
-library's abelian varieties (a3); 1.1 (b) dual pairs; 2.3 the isogeny statements; 2.4 the dual; 3.6 (a)
-biextensions by `𝔾_m`, their classes and flips; 3.6 (b) bends; 3.6 (c) classes and the existence of bends; 3.6
-(d) row extensions, with the maps along bends and the Baer sum; 3.6 (e) the extension criteria (divide) and
-(realize), over every scheme; and (Rig), its Conventions, proved there over every base.
+As that roadmap states them: its Conventions, commutative groups over a base (commutative group objects,
+separated and of finite type), their homomorphisms and points, and (Rig), holding there over every base;
+§1.1 (a) the comparison of projective abelian schemes with the formal library's abelian varieties (a3);
+§1.1 (b) dual pairs, a dual pair of projective abelian schemes being one in the formal library's sense;
+§2.3 the isogeny statements, among them (étale multiplication); §2.4 the dual; §3.6, its opening paragraph
+and (a), biextensions by `𝔾_m`, their classes and flips; §3.6 (b) bends; §3.6 (c) classes and the existence
+of bends; §3.6 (d) row extensions, with the maps along bends and the Baer sum; §3.6 (e) the extension
+criteria (divide) and (realize), over every scheme.
 
 ## References
 
