@@ -613,9 +613,18 @@ the line whose frames form `E` is trivial (the lifting criterion of AbelianDuali
 (NeronModelsAndHeights §2.3, clause (c): good, with the extension, finite-index and lifting clauses of
 its clause (b)); the cartesian arrow of `A` lifts into `N⁰`. By HeightsRationalPointsAndObstructions
 §1.20 (clauses (a) and (e)), `P_η` extends to a class `𝒫`
-on `N⁰ ×_(ℙ¹) M⁰` rigidified along the zero section, and the row of `P` at `y` extends to exactly one line
-`𝒫_y` on `N⁰` rigidified along the zero section; by uniqueness the partial composition law of `B` at `y`
-extends to an isomorphism `m^*𝒫_y ≅ pr₁^*𝒫_y ⊗ pr₂^*𝒫_y` on `N⁰ ×_(ℙ¹) N⁰`. For `a ∈ G_E(L_p^g)` with
+on `N⁰ ×_(ℙ¹) M⁰` rigidified along the zero section, and the row of `P_η` at `ratD(y)` (2.6) extends to
+exactly one line `𝒫_y` on `N⁰` rigidified along the zero section. Over `𝕋_p`, where `N⁰` is `A`, `𝒫_y`
+restricts to the row `r_y` of `P` at `y`, the line whose frames form `E`: `N⁰` is integral and smooth over
+`ℙ¹_(𝔽_p)` with integral fibres (smooth connected groups over fields), hence regular (Tau Ceti
+`TauCeti.AlgebraicGeometry.IsRegular.of_smooth`) and locally factorial
+(`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`), so the excision clause of
+SchemeAndStackFoundations §3.4, applied to the fibres over `0` and `∞`, extends `r_y` to a line `r̃` on
+`N⁰`; the pull-back of `r̃` along the zero section is a line `ℓ` on `ℙ¹_(𝔽_p)` that is trivial over `𝕋_p`,
+`r_y` being rigidified, so `r̃ ⊗ π^*ℓ⁻¹` (`π : N⁰ → ℙ¹_(𝔽_p)`) is rigidified, restricts to `r_y` over
+`𝕋_p` and has generic fibre the row of `P_η`, and it is `𝒫_y` by that uniqueness. By uniqueness the
+partial composition law of `B` at `y` extends to an isomorphism `m^*𝒫_y ≅ pr₁^*𝒫_y ⊗ pr₂^*𝒫_y` on
+`N⁰ ×_(ℙ¹) N⁰`. For `a ∈ G_E(L_p^g)` with
 `p_E(a) ∈ geo_v(C)`, near zero (1.1) gives a `k_p[[u]]`-point `z` of `N` through the end with reduction `0`,
 hence of the open subgroup `N⁰`; `z^*𝒫_y` is a free `k_p[[u]]`-module of rank one, and `a` is a frame of its
 base change to `k_p((u))`; put `val_v(a)` = the `u`-adic order of `a` against a basis. (toric) holds
@@ -634,9 +643,11 @@ T1; (exists) T2, written here, beside the collection's instance recorded in 2.7(
 
 *Needs:* §§1.1, 2.6 and 2.7; NeronModelsAndHeights §§2.2 and 2.3; NeronModelsAndHeightsPartII (its
 section §3.3, clause (b)); HeightsRationalPointsAndObstructions Layer 1 (its section on the Néron–Tate
-pairing over a global function field by Néron models); AbelianDualityAndLifting (its section §3.6,
-clause (d)); AbelianDualityOnTori (its sections §1.5, clauses (b) and (c), and §3.9, clause (a));
-CrystalsAndSyntomicWindowsPartVII (its section §1.1, clause (g)).
+pairing over a global function field by Néron models); SchemeAndStackFoundations §3.4;
+AbelianDualityAndLifting (its section §3.6, clause (d)); AbelianDualityOnTori (its sections §1.5,
+clauses (b) and (c), and §3.9, clause (a)); CrystalsAndSyntomicWindowsPartVII (its section §1.1, clause
+(g)); Tau Ceti `TauCeti.AlgebraicGeometry.IsRegular.of_smooth`,
+`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`.
 
 **Checks.**
 
@@ -662,8 +673,9 @@ identity models in (c)) and NeronModelsAndHeightsPartII §3.3 (clause (b)). 2.8 
 AbelianDualityOnTori §1.5 (clause (a)) and §2.8 (clause (a)) and CrystalsAndSyntomicWindowsPartVI §1.1
 (clause (g)). 2.24 needs 1.1, 2.6, 2.7, NeronModelsAndHeights §2.2 and §2.3 (clauses (b), (c)),
 NeronModelsAndHeightsPartII §3.3 (clause (b)), HeightsRationalPointsAndObstructions §1.20 (clauses (a)
-and (e)), AbelianDualityAndLifting §3.6 (clause (d)), AbelianDualityOnTori §1.5 (clauses (b), (c)) and
-§3.9 (clause (a)) and CrystalsAndSyntomicWindowsPartVII §1.1 (clause (g)).
+and (e)), SchemeAndStackFoundations §3.4 (its excision clause), AbelianDualityAndLifting §3.6 (clause
+(d)), AbelianDualityOnTori §1.5 (clauses (b), (c)) and §3.9 (clause (a)) and
+CrystalsAndSyntomicWindowsPartVII §1.1 (clause (g)).
 
 ## Layer 3: The arithmetic package of a sound condition
 
@@ -1386,6 +1398,10 @@ cohomology on affine opens (Tau Ceti, named in the contracts below), which 4.15(
   (AlgebraicGeometry/Cohomology/EulerCharacteristic.lean): the Mayer–Vietoris sequence, vanishing above
   degree `1` for two affine opens with affine intersection, vanishing on affine schemes, and the
   truncated Euler characteristic over a field (4.15(b)).
+- `TauCeti.AlgebraicGeometry.IsRegular.of_smooth` (AlgebraicGeometry/Scheme/Regular/Scheme.lean) and the
+  instance `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`
+  (RingTheory/RegularLocalRing/UniqueFactorization.lean): a scheme smooth over a regular scheme is
+  regular, and a regular local ring is a unique factorisation domain (2.24).
 
 ### From TauCetiRoadmap.FunctionFieldLeadingTerms
 
@@ -1485,7 +1501,9 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII, for 1.23.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
-§2.6 (vanishing of quasi-coherent cohomology on affine schemes), for 4.15; §§0.14 and 1.15, on the route
+§2.6 (vanishing of quasi-coherent cohomology on affine schemes), for 4.15; §3.4, its excision clause
+(on a locally factorial integral locally Noetherian scheme, line bundles extend across an integral closed
+subscheme of codimension one), for 2.24; §§0.14 and 1.15, on the route
 of NeronModelsAndSemistableAbelianVarieties §6.16; and the sections of Layer 2 named under
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII and RankGapsOnThickCrosses above.
 
