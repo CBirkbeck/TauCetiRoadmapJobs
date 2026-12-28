@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~41",
+  "head": "77eb0e8446fbfa6046142eae21c5698b8acaa90a",
+  "pr": 7101,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 8c4420f. Checked the two paragraphs added to 5.1 and 5.5 (index convention computed on the first Check of 5.5 and on the C/R quaternion case; dimension count of the Wedderburn comparison), the three cross-roadmap citations, EGa 3.1, Remark 3.2 and Example 3.10 at their locators, the two editorial fingerprint entries, the record against the merge base (6 layers kept), the description against the head. Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only. One P2: the sentence added to 5.1 declares the owner of the scalar extension and its universal property undecided. One small correction on notation in 5.5.",
+  "text": "8e5b8f5e2385ec7b",
+  "supplier_gaps": "add"
+ }
+}
