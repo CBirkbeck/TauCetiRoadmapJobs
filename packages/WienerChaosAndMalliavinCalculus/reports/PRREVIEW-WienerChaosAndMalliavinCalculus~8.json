@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WienerChaosAndMalliavinCalculus~8",
+  "head": "7f4d15aec96233c491416ac369ec0e611ee6afc5",
+  "pr": 8629,
+  "folder": "WienerChaosAndMalliavinCalculus",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "incremental re-review of 13 changed lines since 506f2c7. Checked: the two changed Checks of 7.4 recomputed (T > 0 restriction, second moments 2T^2 against T^2, T = 0 degenerate case); the scope sentence of 'Not owned here', which this head puts back to main's wording and which now omits StochasticCalculus 5.4 and 6.4 (small correction); the Suggested.lean comment line, back to main's heading (format note); the seven cited StochasticCalculus ids resolved on main; title and description against the head (two stale clauses, small correction). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning (45), no set_option; no change outside the pull request's own folders; no layer or item removed; no fingerprint change in the folder. Sources behind paywalls not read (changed passages carry no locator).",
+  "text": "a35201d7b3f700e5",
+  "supplier_gaps": "add"
+ }
+}
