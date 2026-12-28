@@ -1,0 +1,1096 @@
+{
+ "roadmap": "AbelianDualityOnTori",
+ "title": "Abelian duality on tori, part I: coefficients on the torus, characters and splittings, the duality statement and the step away from the characteristic",
+ "parent": null,
+ "summary": "Supplier roadmap for the Birch-Swinnerton-Dyer theorem over global function fields stated in DivisorClassesOnSurfacesOverFiniteFields, through the planned FunctionFieldLeadingTerms roadmaps and AbelianDualityOnToriPartII. Over the torus U_p = Spec F_p[T,T^-1] with the two Laurent ends: coefficient pockets and compact complexes, lisse, pulling and tame coefficients, top-degree statements, characters, splittings and locks, torsion pockets, extensions, the duality class, the pairing from extension boundaries, the calibrated trace and the step at every prime l != p; the comparison of the compact complex with compact-support etale cohomology and the proof of the top class. Four additions: EtaleCohomologyFoundations F.0.A3 and F.9, ArithmeticGaloisDuality R02.4.9 and R02.4.10.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The torus, its coefficients and top compact cohomology",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Torus.compactComplex",
+     "statement": "Recalled from their owners: the torus U_p = Spec F_p[T,T^-1], its ends tip_v : Spec F_p((T)) -> U_p (v in {0, inf}, iota_v(T^i) = T^(sgn(v) i)), k, G_k, L_k and the geometric Frobenius phi; coefficient pockets on (U_p; Spec L_p, Spec L_p) with compact complex C(F) = fibre of restriction (fibre convention d(x,y) = (dx, f x - dy), connecting map y -> (0,-y)); the pocket of a commutative group A (global term A_id, local terms the points of A through tip_v) and HC^i(A); frames (ar, geo, Phi, res), W = fibre(1 - Phi), hs, good frames, cup_n; endPair.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SelmerComplexes/{Pocket, Cospan, AGp, Selmer, Condition, Frame, FrameAPI}.lean; LaurentSeries/Defs.lean"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "roadmap:NeronModelsAndHeights §1.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "mathlib:LaurentPolynomial",
+      "mathlib:LaurentSeries"
+     ],
+     "api": [
+      {
+       "name": "endPair_restriction",
+       "role": "characterisation",
+       "statement": "endPair(x) = 0 iff some y in A(U_p) restricts to x at both ends (2.8 c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "endPair_global_unit",
+       "kind": "computation",
+       "statement": "x = (T, T^-1) is the restriction of T, so endPair(x) = 0; x = (T, T) is not a restriction"
+      },
+      {
+       "name": "zero_group",
+       "kind": "degenerate",
+       "statement": "HC^i(0) = 0 for all i"
+      }
+     ]
+    },
+    {
+     "id": "1.2a",
+     "kind": "definition",
+     "name": "IsLisse",
+     "statement": "A sheaf of abelian groups on the small etale site is lisse if its underlying sheaf of sets is finite locally constant; preserved by isomorphisms, pull-back and maps bijective on stalks.",
+     "hypotheses": [
+      "X a scheme"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Lisse.lean, lines 20-34"
+     },
+     "prerequisites": [
+      "roadmap:EtaleCohomologyFoundations §F.0.1",
+      "tauceti:CategoryTheory.Sheaf.IsLocallyConstantIn",
+      "mathlib:AlgebraicGeometry.Scheme.isConservative_pointSmallEtale"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_lisse",
+       "kind": "computation",
+       "statement": "the constant Z/l is lisse with identity specialization maps"
+      }
+     ]
+    },
+    {
+     "id": "1.2b",
+     "kind": "theorem",
+     "name": "IsLisse.of_specialization",
+     "statement": "Specializations of y to x (lifts natural in V; a map over X from y to the strict localisation at x) and specialization maps on stalks. Lisse sheaves have bijective specialization maps; on a locally noetherian X a sheaf with finite stalks and bijective specialization maps is lisse; extensions of lisse by lisse are lisse; kernels of maps of lisse sheaves are lisse.",
+     "hypotheses": [
+      "X locally noetherian for the converse clauses"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Section 59.75 (Tag 0GJ2), Lemma 59.75.5 (Tag 0GJ7)"
+     },
+     "prerequisites": [
+      "target:1.2a",
+      "gap:specialization-criterion",
+      "mathlib:AddMonoidHom.bijective_of_surjective_of_bijective_of_bijective_of_injective",
+      "mathlib:AddMonoidHom.injective_of_surjective_of_injective_of_injective"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "extension_by_zero",
+       "kind": "non-example",
+       "statement": "j_!(Z/2) on A^1 has finite stalks and specialization map 0 -> Z/2 at the origin; not lisse"
+      },
+      {
+       "name": "kernel_l",
+       "kind": "computation",
+       "statement": "kernel of l on Z/l^2 is Z/l, lisse"
+      }
+     ]
+    },
+    {
+     "id": "1.2c",
+     "kind": "theorem",
+     "name": "StrictlyLocal.lift",
+     "statement": "For strictly local S at s and T at t, f : X -> Y proper and etale, g : S -> Y, u : T -> S, v : T -> X with f v = g u: exactly one a : S -> X with f a = g and a u = v; the lifts of g form a finite set; for f etale surjective a lift exists.",
+     "hypotheses": [
+      "S, T strictly local",
+      "f proper and etale (finiteness, uniqueness)",
+      "f etale surjective (existence)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Strict.lean, lines 46, 61, 81"
+     },
+     "prerequisites": [
+      "roadmap:EtaleCohomologyFoundations §F.0.2",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "open_immersion",
+       "kind": "non-example",
+       "statement": "the open immersion of the generic point of a strictly henselian DVR is etale, not proper, and id has no lift"
+      },
+      {
+       "name": "two_lifts",
+       "kind": "computation",
+       "statement": "S = Spec k separably closed, X = S + S: two lifts"
+      }
+     ]
+    },
+    {
+     "id": "1.2d",
+     "kind": "theorem",
+     "name": "kernel_isLisse",
+     "statement": "For a homomorphism f of commutative groups over locally noetherian S, etale and proper, the kernel of f on the sheaves of points over every locally noetherian X -> S is lisse; if multiplication by n on A over U_p is etale, proper and surjective, A is tame for n.",
+     "hypotheses": [
+      "S, X locally noetherian",
+      "f etale and proper"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Tame.lean, lines 43-99"
+     },
+     "prerequisites": [
+      "target:1.2b",
+      "target:1.2c",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "p_power_not_etale",
+       "kind": "non-example",
+       "statement": "x -> x^p on G_m over U_p has derivative 0, not etale"
+      }
+     ]
+    },
+    {
+     "id": "1.3a",
+     "kind": "definition",
+     "name": "Pocket.Pulls",
+     "statement": "A coefficient pocket pulls if each res_v is the arrow tip_v induces and is bijective on stalks.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Pulling.lean, line 19"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3b",
+     "kind": "definition",
+     "name": "Tame",
+     "statement": "A over U_p is tame for n: (surjective) n onto on stalks of A_s for every s : X -> U_p; (lisse) ker n on A_id lisse; (bijective) pull-back of stalks bijective on n-torsion.",
+     "hypotheses": [
+      "A a commutative group over U_p",
+      "n in N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Top.lean, lines 28-44"
+     },
+     "prerequisites": [
+      "target:1.2a",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Gm_not_tame_p",
+       "kind": "non-example",
+       "statement": "T is not a p-th power in a separable closure of F_p(T): G_m is not tame for p"
+      },
+      {
+       "name": "n_one",
+       "kind": "degenerate",
+       "statement": "every group is tame for 1"
+      }
+     ]
+    },
+    {
+     "id": "1.3c",
+     "kind": "definition",
+     "name": "TameClass",
+     "statement": "The tame class: for every prime p, every n prime to p and every projective abelian scheme A over U_p, A is tame for n; and G_m over U_p is tame for every n prime to p.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Top.lean, lines 28-46"
+     },
+     "prerequisites": [
+      "target:1.3b",
+      "roadmap:AbelianDualityAndLifting §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3d",
+     "kind": "theorem",
+     "name": "tameClass_holds",
+     "statement": "The tame class holds; more generally (1.3 e) every abelian scheme over U_p is tame for every n prime to p.",
+     "hypotheses": [
+      "n prime to p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Assembly/BirchSwinnertonDyer.lean, lines 174-176; CompactSupportCohomology/TameTheory.lean, line 37"
+     },
+     "prerequisites": [
+      "target:1.2d",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.2",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianScheme"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "n = 0 is not prime to p and G_m is not tame for 0"
+      },
+      {
+       "name": "mu_l_lisse",
+       "kind": "computation",
+       "statement": "mu_l is constant Z/l over U_p[zeta_l]"
+      }
+     ]
+    },
+    {
+     "id": "1.4a",
+     "kind": "definition",
+     "name": "Top",
+     "statement": "Top(p, l) for primes l != p: (i) H^2 of mu_l on Spec G_k is 0; for pulling pockets F, M with F_U lisse killed by l and M_U = mu_l: (ii) H^i(C(F)) = 0 for i > 3; (iii) H^i(C(F)) finite; (iv) #H^3(C(M)) = l; (v) Hom(F, M) -> Hom(H^3(C(F)), H^3(C(M))) bijective. The top class: Top(p, l) for all p and l != p.",
+     "hypotheses": [
+      "p, l primes, l != p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Top.lean, lines 46-72"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "affine_needed",
+       "kind": "non-example",
+       "statement": "H^2(P^1_k, mu_l) = Z/l != 0, while the affine torus has 0"
+      }
+     ]
+    },
+    {
+     "id": "1.4c",
+     "kind": "definition",
+     "name": "CoinvClass",
+     "statement": "The coinvariants class: for primes l != p, maps q_F : H^2(C((F_U)_k)) -> H^3(C(F)) (pockets over k with ends k((T))) for pulling F with F_U lisse killed by l, with finiteness, vanishing above 3, q_F onto with kernel the image of 1 - H^2(Phi), natural in F.",
+     "hypotheses": [
+      "p, l primes, l != p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Coinv.lean, lines 16-28; Assembly/BirchSwinnertonDyer.lean, lines 272-277"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "ord_and_pic",
+     "statement": "(a) ord_v on G_m(L_p) and G_m(L_k) additive, onto, unchanged by constant extension and phi; (b) K[T,T^-1] is a principal ideal domain, of dimension <= 1; (c) for a PID R, line bundle classes on Spec R are trivial and H^1(Spec R, G_m) = 0.",
+     "hypotheses": [
+      "K a field",
+      "R a principal ideal domain"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SelmerComplexes/Units.lean, lines 22-80; CompactSupportDuality/Pic.lean, line 45"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "tauceti:LaurentPolynomial.instIsPrincipalIdealRing",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_spec",
+      "mathlib:CommRing.Pic"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "orders_two_ends",
+       "kind": "computation",
+       "statement": "y = T + T^2: ord_0 = 1, ord_inf(iota_inf y) = -2"
+      },
+      {
+       "name": "non_pid",
+       "kind": "non-example",
+       "statement": "Z[sqrt -5] has Picard group of order 2"
+      }
+     ]
+    },
+    {
+     "id": "1.13",
+     "kind": "theorem",
+     "name": "compactComplex_iso_compactSupport",
+     "statement": "For a coefficient pocket F over U_p that pulls with torsion global term F_U, H^i(C(F)) = H^i_c(U_p, F_U) (EtaleCohomologyFoundations F.2.5, U_p -> Spec F_p) for every i, naturally in maps of such pockets.",
+     "hypotheses": [
+      "F pulls",
+      "F_U torsion"
+     ],
+     "locator": {
+      "source": "MilneADT",
+      "where": "II, Proposition 2.3 and Lemma 2.4, pp. 166-167"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3a",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:NeronModelsAndHeights §1.1",
+      "roadmap:EtaleCohomologyFoundations §F.2.5",
+      "gap:compact-support-henselian-fibre",
+      "roadmap:DefectOfValuedFields §4.1",
+      "roadmap:SchemeAndStackFoundations §2.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degree_zero",
+       "kind": "computation",
+       "statement": "F_U = Z/l: H^0(C(F)) = ker(Z/l -> (Z/l)^2) = 0 = H^0_c(U_p, Z/l)"
+      },
+      {
+       "name": "torsion_needed",
+       "kind": "non-example",
+       "statement": "for G_m the right side is undefined; the fibre is the definition"
+      },
+      {
+       "name": "henselian_vs_complete",
+       "kind": "compatibility",
+       "statement": "K^h_0 countable, F_p((T)) uncountable, isomorphic Galois groups"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Characters, splittings, torsion and extensions",
+   "targets": [
+    {
+     "id": "2.6a",
+     "kind": "theorem",
+     "name": "charQZ",
+     "statement": "Q/Z injective (extension of characters, factorisation through kernels), separation, #Hom(X, Q/Z) = #X for finite X, double dual, n-torsion characters are frac_n o g, frac_(mn)(m z) = frac_n(z).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Circ.lean, lines 14-135"
+     },
+     "prerequisites": [
+      "mathlib:CharacterModule",
+      "mathlib:CharacterModule.dual_surjective_of_injective",
+      "mathlib:CharacterModule.exists_character_apply_ne_zero_of_ne_zero",
+      "mathlib:CharacterModule.eq_zero_of_character_apply",
+      "mathlib:CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity",
+      "mathlib:AddCircle"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "count",
+       "kind": "computation",
+       "statement": "#Hom(Z/2 x Z/2, Q/Z) = 4"
+      },
+      {
+       "name": "frac",
+       "kind": "computation",
+       "statement": "frac_6(3) = 1/2 = frac_2(1)"
+      }
+     ]
+    },
+    {
+     "id": "2.6b",
+     "kind": "definition",
+     "name": "Splits",
+     "statement": "Splits(d): d onto and ker d divisible within itself; lifting of d(x) = n y; the n-torsion clause into Hom(Y, Z/n); X/nX = Hom(Y[n], Q/Z).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Splits.lean, lines 18-58"
+     },
+     "prerequisites": [
+      "target:2.6a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reduction_mod_2",
+       "kind": "non-example",
+       "statement": "Z -> Z/2 is onto, kernel 2Z not 2-divisible within itself: Splits fails"
+      },
+      {
+       "name": "divisible_kernel",
+       "kind": "computation",
+       "statement": "Q/Z + Q -> Q/Z, (a, b) -> a: Splits holds"
+      }
+     ]
+    },
+    {
+     "id": "2.6c",
+     "kind": "definition",
+     "name": "Lock",
+     "statement": "Lock(d, d', f, g) and its calculus: composition, onto-ness, the criterion (1)-(3), the finite annihilator statement, detection.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Lock.lean, lines 18-98"
+     },
+     "prerequisites": [
+      "target:2.6a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_Y",
+       "kind": "degenerate",
+       "statement": "Y = 0: Lock(d,d,l,l) iff X is l-divisible"
+      }
+     ]
+    },
+    {
+     "id": "2.6d",
+     "kind": "theorem",
+     "name": "splits_of_locks",
+     "statement": "If Y is finitely generated and Lock(d, d, l, l) holds for every prime l, then Splits(d).",
+     "hypotheses": [
+      "Y finitely generated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Lock.lean"
+     },
+     "prerequisites": [
+      "target:2.6b",
+      "target:2.6c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_Y",
+       "kind": "degenerate",
+       "statement": "Y = 0: locks at all primes give X divisible, which is Splits"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "torsionPockets",
+     "statement": "Kernels and torsion pockets; for A tame for n, torsion pockets pull and 0 -> A[n] -> A -> A -> 0 is short exact; additivity of C; maps out of pulling pockets determined by and extended from the global term; middle terms pull.",
+     "hypotheses": [
+      "A tame for n (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/{Kernel, Torsion, Tame, TameExact, Pulling}.lean; SelmerComplexes/PocketAdd.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3a",
+      "target:1.3b",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:SchemeAndStackFoundations §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mu_p_zero",
+       "kind": "non-example",
+       "statement": "mu_p is 0 on the small etale site of U_p and the Kummer sequence for p is not exact"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "extensionsCompact",
+     "statement": "(a) extensions of commutative groups give short exact sequences of sheaves and pockets; (b) functoriality and naturality of connecting maps; (c) endPair in low degrees; (d) split sequences, torsion sequences, four-term sequences; (e) under (RE), H^i torsion for i >= 2 on K[T,T^-1] and for C(F).",
+     "hypotheses": [
+      "(RE) for (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/{Extension, HC, Sections, End, ShortExact, ExactFour, High}.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5",
+      "target:2.7",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "endPair_T_1",
+       "kind": "computation",
+       "statement": "endPair(T, 1) != 0"
+      },
+      {
+       "name": "n_onto_needed",
+       "kind": "non-example",
+       "statement": "0 -> Z -> Z -> Z/2 -> 0 with n = 2: torsion sequence not exact"
+      },
+      {
+       "name": "Q_not_torsion",
+       "kind": "non-example",
+       "statement": "Q has no element killed by a prime and is nonzero"
+      }
+     ]
+    },
+    {
+     "id": "2.14",
+     "kind": "theorem",
+     "name": "topClass_holds",
+     "statement": "For every prime p and every prime l != p, Top(p, l) holds; the top class holds.",
+     "hypotheses": [
+      "l != p"
+     ],
+     "locator": {
+      "source": "MilneADT",
+      "where": "II, Theorem 3.1 and Corollary 3.3, p. 177"
+     },
+     "prerequisites": [
+      "target:1.4a",
+      "target:1.13",
+      "target:2.7",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "gap:open-curve-top-duality"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "p3_l2",
+       "kind": "computation",
+       "statement": "F_U = Z/2 over U_3: #H^3(C(F)) = gcd(2, 2) = 2 = #mu_2(F_3)"
+      },
+      {
+       "name": "p5_l3",
+       "kind": "computation",
+       "statement": "F_U = Z/3 over U_5: coinvariants Z/3/(1-2) = 0 and mu_3(F_5) = 1"
+      },
+      {
+       "name": "mu_l",
+       "kind": "computation",
+       "statement": "#H^3(C(mu_l)) = l"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The duality statement, the pairing, the trace and the step away from p",
+   "targets": [
+    {
+     "id": "3.9a",
+     "kind": "definition",
+     "name": "Skein",
+     "statement": "Extensions of a biextension P of (D, A) at y in D(U_p) (row extensions of AbelianDualityAndLifting 3.6 d) and their boundary maps delta_E : HC^i(A) -> HC^(i+1)(G_m); flips and classes.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Biextensions/Pic.lean, lines 21, 27"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "roadmap:AbelianDualityAndLifting §3.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9b",
+     "kind": "definition",
+     "name": "Trace.Calibrated",
+     "statement": "A trace is an additive tr : HC^3(GM_p) -> Q/Z; calibrated for h (goodness of the compact frame) if tr(cup_n(endPair u)) = frac_n(ord_0 u_0 + ord_inf u_inf) for all n >= 1 and u in G_m(L_p)^2.",
+     "hypotheses": [
+      "h : the compact frame of GM_p is good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Spec.lean, lines 40-64"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sign_immaterial",
+       "kind": "characterisation",
+       "statement": "tr satisfies the opposite-sign formula iff -tr is calibrated; Splits(-d) iff Splits(d)"
+      },
+      {
+       "name": "global_unit",
+       "kind": "compatibility",
+       "statement": "restriction of cT^i has order sum 0 and endPair 0; ord_0 - ord_inf would give 2i/n"
+      }
+     ]
+    },
+    {
+     "id": "3.9c",
+     "kind": "definition",
+     "name": "Pair.Compatible",
+     "statement": "A pairing d : HC^2(A) -> Hom(D(U_p), Q/Z) is compatible with tr if d(x)(y) = tr(delta_E x) for every extension E of B^t at y; unique when it exists.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Spec.lean, lines 40-64"
+     },
+     "prerequisites": [
+      "target:3.9a",
+      "target:3.9b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9d",
+     "kind": "definition",
+     "name": "Trace.Duality",
+     "statement": "tr satisfies duality: for all dual pairs (A, D, [B]) over U_p (projective abelian schemes) with D(U_p) finitely generated, HC^i(A) = 0 for i >= 3 and some compatible pairing has Splits.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Spec.lean, lines 40-64"
+     },
+     "prerequisites": [
+      "target:3.9c",
+      "target:2.6b",
+      "roadmap:AbelianDualityAndLifting §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_pair",
+       "kind": "degenerate",
+       "statement": "A = D = 0: duality holds with d = 0"
+      }
+     ]
+    },
+    {
+     "id": "3.9e",
+     "kind": "definition",
+     "name": "DualityClass",
+     "statement": "The duality class: for every prime p and every proof h that the compact frame of GM_p is good, a trace calibrated for h satisfying duality exists. Proved in AbelianDualityOnToriPartII.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Spec.lean, lines 40-64; Assembly/BirchSwinnertonDyer.lean, lines 295-311"
+     },
+     "prerequisites": [
+      "target:3.9b",
+      "target:3.9d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "cap",
+     "statement": "(a) boundaries along bends, delta_E depends only on y; (b) additivity in y; (c) cap(tr, B) the unique compatible pairing, natural along bends; (d) rich traces and the cyclic-group lemma; (e) watches and the test at n.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/{Pair, Rich, Watch}.lean; Biextensions/Skein.lean"
+     },
+     "prerequisites": [
+      "target:2.6c",
+      "target:2.7",
+      "target:2.8",
+      "target:3.9c",
+      "roadmap:AbelianDualityAndLifting §3.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_point",
+       "kind": "degenerate",
+       "statement": "cap(tr, B)(x)(0) = 0 from the split extension"
+      },
+      {
+       "name": "cyclic",
+       "kind": "non-example",
+       "statement": "on Z/2 x Z/2 no character takes 1/4"
+      }
+     ]
+    },
+    {
+     "id": "3.11a",
+     "kind": "theorem",
+     "name": "trace_of_degree",
+     "statement": "For a good frame and an additive deg : H^2(W) -> Z vanishing on the image of H^2(hs), a trace tr on H^3(ar) with tr(cup_n x) = frac_n(deg(delta(H^1(res) x))); n cup_n(x) = 0.",
+     "hypotheses": [
+      "the frame is good",
+      "deg vanishes on the image of H^2(hs)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Trace.lean, lines 40-120"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.11b",
+     "kind": "definition",
+     "name": "Wp",
+     "statement": "(W_p): every p-torsion class in H^2(Spec G_k, G_m) is 0; the p-part of SchemeAndStackFoundations 2.16.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Trace.lean, line 49"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §2.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kummer_l",
+       "kind": "compatibility",
+       "statement": "for l != p the l-torsion is a quotient of H^2(mu_l) = 0; for p the Kummer route is closed"
+      }
+     ]
+    },
+    {
+     "id": "3.11c",
+     "kind": "theorem",
+     "name": "trace_exists",
+     "statement": "Under (RE), the top class and the tame class, if (W_p) holds and h proves the compact frame of GM_p good, a trace calibrated for h exists; (d) a calibrated trace is rich.",
+     "hypotheses": [
+      "(RE)",
+      "top class",
+      "tame class",
+      "(W_p)",
+      "h"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Trace.lean, lines 142, 153"
+     },
+     "prerequisites": [
+      "target:3.11a",
+      "target:1.5",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:SchemeAndStackFoundations §2.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "richness_witness",
+       "kind": "computation",
+       "statement": "u = (T, 1), n = 6: tr(cup_6(endPair u)) = 1/6"
+      },
+      {
+       "name": "global_unit_zero",
+       "kind": "compatibility",
+       "statement": "u = (T, T^-1): order sum 0 and endPair 0"
+      }
+     ]
+    },
+    {
+     "id": "3.11e",
+     "kind": "theorem",
+     "name": "trace_exists_unconditional",
+     "statement": "For every prime p and every proof h that the compact frame of GM_p is good, a calibrated trace exists, and it is rich; no class hypothesis.",
+     "hypotheses": [
+      "h"
+     ],
+     "locator": {
+      "source": "MilneADT",
+      "where": "II, Proposition 2.6, p. 169 (the general computation of H^3_c(U, G_m))"
+     },
+     "prerequisites": [
+      "target:3.11a",
+      "target:3.11c",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:SchemeAndStackFoundations §2.15",
+      "roadmap:SchemeAndStackFoundations §2.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.12ab",
+     "kind": "theorem",
+     "name": "realize",
+     "statement": "(a) homomorphisms out of an etale A are the maps of sheaves of points; (b) A[n], realization of maps from the n-torsion of A_id, unique realization for etale A[n].",
+     "hypotheses": [
+      "S locally noetherian",
+      "A etale over S for (a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/{Full, Realizes}.lean"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "field_case",
+       "kind": "computation",
+       "statement": "S = Spec F_q, A = Z/l, B = G_m: maps Z/l -> G_m are 1 -> zeta, zeta in mu_l(F_q), each realized once"
+      }
+     ]
+    },
+    {
+     "id": "3.12c",
+     "kind": "theorem",
+     "name": "stepAway",
+     "statement": "Under the extension criteria, the isogeny class, the top class and the tame class: for primes l != p, a rich trace tr and a dual pair (A, D, [B]) over U_p with D(U_p) finitely generated, Lock(cap, cap, l, l) holds and, if cap is onto, HC^i(A), i >= 3, has no nonzero l-torsion.",
+     "hypotheses": [
+      "extension criteria",
+      "isogeny class",
+      "top class",
+      "tame class",
+      "l != p",
+      "tr rich"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Away.lean, lines 175-180"
+     },
+     "prerequisites": [
+      "target:1.2b",
+      "target:1.3b",
+      "target:1.4a",
+      "target:2.6c",
+      "target:2.7",
+      "target:2.8",
+      "target:3.10",
+      "target:3.12ab",
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:AbelianDualityAndLifting §2.3",
+      "roadmap:AbelianDualityAndLifting §3.6",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "l_equals_p",
+       "kind": "non-example",
+       "statement": "for l = p, mu_p = 0 on the etale site and the Kummer step fails"
+      },
+      {
+       "name": "zero_pair",
+       "kind": "degenerate",
+       "statement": "A = D = 0: lock and test hold trivially"
+      }
+     ]
+    },
+    {
+     "id": "3.12d",
+     "kind": "theorem",
+     "name": "stepAway_unconditional",
+     "statement": "The conclusion of 3.12 (c) with none of its four class hypotheses.",
+     "hypotheses": [
+      "l != p",
+      "tr rich"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CompactSupportDuality/Away.lean, lines 175-180 (the conditional form)"
+     },
+     "prerequisites": [
+      "target:3.12c",
+      "target:1.3d",
+      "target:2.14",
+      "roadmap:AbelianDualityAndLifting §3.6",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "complexes and fibres, frames, good frames, cup_n, pockets and compact complexes, pockets of a commutative group, the compact frame, endPair"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "k, G_k, L_k, phi; K[T,T^-1] a PID"
+  },
+  {
+   "roadmap": "NeronModelsAndHeights",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "G_p, L_p, the ends and end maps; the torus in P^1"
+  },
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§3.6"
+   ],
+   "what": "commutative groups over a base, dual pairs, isogeny statements, biextensions, bends, row extensions, extension criteria, (Rig)"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "the etale sheaf of points A_s of a commutative group scheme"
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§F.0.1",
+    "§F.0.2",
+    "§F.2.5",
+    "§F.3",
+    "§0.7",
+    "§0.11",
+    "§F.3.0"
+   ],
+   "what": "locally constant sheaves, finite etale covers, compact-support cohomology, Artin vanishing and finiteness, localization, curve duality; plus additions F.0.A3 and F.9"
+  },
+  {
+   "roadmap": "ArithmeticGaloisDuality",
+   "sections": [
+    "§R02.4.5",
+    "§R02.2.3a"
+   ],
+   "what": "finite compact support and function-field Poitou-Tate in Galois form, H^1 of procyclic groups; plus additions R02.4.9 and R02.4.10"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§2.1",
+    "§2.11",
+    "§2.15",
+    "§2.16"
+   ],
+   "what": "inverse and direct image, Hilbert 90, finite pushforward, Gabber, Galois comparison, limits, Hochschild-Serre for profinite coverings, G_m on curves"
+  },
+  {
+   "roadmap": "DefectOfValuedFields",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "henselian fields are separably closed in their completions; Krasner"
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A3.2"
+   ],
+   "what": "[n] finite locally free, etale where n is invertible"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "AbelianDualityOnToriPartII",
+   "what": "1.1, 1.1 d, 1.3 c, 1.4 b, 1.5, 2.6 a-d, 2.8, 2.8 e, 3.9 a, b, d, e, 3.10 c-e, 3.11 b-d, 3.12 c; proves the duality class"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTerms",
+   "what": "1.1, 1.1 a-c, 1.2 a, 1.3 a-c, 2.7 b"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartII",
+   "what": "1.5 a, 1.5 c, 2.6 b, 2.8 a, 3.9 e"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIII",
+   "what": "2.6 b"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "the closed terms of the tame, top and duality classes (provenance)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "specialization-criterion",
+   "title": "Finite locally constant sheaves through specialization maps",
+   "neededBy": [
+    "1.2b",
+    "1.2d"
+   ],
+   "detail": "Specialization maps sp : F_s -> F_t of an etale sheaf of sets for s a geometric point and t a geometric point of the strict localisation at s (Stacks 59.75, Tag 0GJ2), natural in F. On a scheme every quasi-compact open of which has finitely many irreducible components (for instance locally noetherian), F is finite locally constant iff its stalks are finite and its specialization maps bijective (Stacks Lemma 59.75.5, Tag 0GJ7); the same for sheaves of Lambda-modules (Lemma 59.75.6, Tag 0GKC). Route: constant sheaves have identity specialization maps; conversely sections over an etale neighbourhood give a map from a constant sheaf bijective at s; the bijectivity locus is stable under generization and specialization, hence everything on an affine neighbourhood whose components pass through s. Answers the specialization half of EtaleHomotopyTypes' request (gap:constructible-set-subsheaves).",
+   "needs": "EtaleCohomologyFoundations defines locally constant sheaves and geometric points but no specialization maps of stalks and no criterion of local constancy through them.",
+   "supplier": "EtaleCohomologyFoundations",
+   "section": "Layer EC.2: Étale sheaves and monodromy (new section F.0.A3)"
+  },
+  {
+   "slug": "compact-support-henselian-fibre",
+   "title": "Compact support on an open curve as a fibre over the henselian local fields",
+   "neededBy": [
+    "1.13"
+   ],
+   "detail": "Let k be a field, X a proper k-scheme, x_1..x_r closed points with discrete valuation local rings, j : U -> X the complement and F a torsion sheaf on U. Then RGamma_c(U, F) is naturally the fibre of RGamma(U, F) -> sum_i RGamma(Spec K^h_i, F), K^h_i the fraction field of the henselisation. Route: RGamma_c = RGamma(X, j_!F) (F.2.5); localization triangle of 0.7 for Rj_*F; RGamma(X, i_* -) = RGamma(Z, -) (SSF 2.11); Gabber for the henselian pairs (SSF 2.15) on each cohomology sheaf with the hypercohomology spectral sequence; limits (SSF 2.15). Milne ADT II Lemma 2.4 and Proposition 2.3 (d), pp. 166-167.",
+   "needs": "EtaleCohomologyFoundations defines RGamma_c through lower shriek and has the localization triangles, but does not identify compact support on an open curve with the fibre of restriction to the henselian local fields at the missing points.",
+   "supplier": "EtaleCohomologyFoundations",
+   "section": "Layer EC.5: Compact supports, finiteness and traits (new section F.9)"
+  },
+  {
+   "slug": "open-curve-top-duality",
+   "title": "Top-degree duality on an open curve over a finite field, in etale form",
+   "neededBy": [
+    "2.14"
+   ],
+   "detail": "U smooth geometrically connected affine curve over F_q, l >= 1 prime to q, F lisse killed by l with free Z/l stalks: H^i_c(U, F) finite, 0 for i > 3; #H^3_c(U, mu_l) = l; Hom(F, mu_l) -> Hom(H^3_c(U, F), H^3_c(U, mu_l)) bijective naturally; H^3_c(U, F) = H^2_c(U_kbar, F)_phi naturally; H^2(U_kbar, F) = 0. Route: hypercohomology of Ra_!F over Spec F_q with the cohomology of Zhat (SSF 2.15, AGD R02.2.3a) and F.2.5 field-extension exchange; ECF F.3, F.3.0 finiteness and vanishing; ECF 0.11 curve duality over the base Spec F_q; ECF F.3 affine Artin vanishing. Milne ADT II Theorem 3.1 and Corollary 3.3, p. 177.",
+   "needs": "ArithmeticGaloisDuality states finite compact support and Poitou-Tate duality in Galois form for G_{F,S}, not the etale-sheaf form of top-degree duality and Frobenius coinvariants on an open curve.",
+   "supplier": "ArithmeticGaloisDuality",
+   "section": "Layer R02.4: Arithmetic duality and local–global obstruction groups (new section R02.4.9)"
+  },
+  {
+   "slug": "open-curve-gm-trace",
+   "title": "A trace on H^3_c of G_m calibrated on cup products of local units",
+   "neededBy": [
+    "3.11c",
+    "3.11e"
+   ],
+   "detail": "U = X minus x_1..x_r (r >= 1) smooth geometrically connected affine over F_q with H^1(U_kbar, G_m) = 0; RGamma_c(U, G_m) the fibre over the complete local fields; Cbar over kbar, W = fibre(1 - phi), h base change, h/n quasi-isomorphisms (Hochschild-Serre, SSF 2.15); cup_n through W and W/n. Then an additive tr : H^3_c(U, G_m) -> Q/Z with tr(cup_n(du)) = sum_i deg(x_i) ord_i(u_i)/n exists, and if gcd deg(x_i) = 1 it takes frac_n(1) on a class killed by n. Existence only. 3.11 (c)-(e) are its case U = U_p, as the filed text records; the route of 3.11 does not pass through it. Milne ADT II Proposition 2.6, p. 169.",
+   "needs": "ArithmeticGaloisDuality has the invariant map on H^3_c(G_{F,S}, mu_m) for finite coefficients only, and no trace on compact-support cohomology of G_m on an open curve.",
+   "supplier": "ArithmeticGaloisDuality",
+   "section": "Layer R02.4: Arithmetic duality and local–global obstruction groups (new section R02.4.10)"
+  }
+ ]
+}
