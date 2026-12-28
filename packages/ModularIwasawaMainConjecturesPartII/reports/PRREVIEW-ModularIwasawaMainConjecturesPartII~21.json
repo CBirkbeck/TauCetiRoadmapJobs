@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjecturesPartII~21",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "ModularIwasawaMainConjecturesPartII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since ff00df2. Checked: the folder's diff against the merge base b25317f (README only, 10 insertions, 2 deletions: the §8.7a passage and the §AG2.0.4 contract sentence); the pull request's title and description against this head (the §8.7a entry, the sentence on single-section citations, the counts of 91 READMEs and 15 Suggested.lean files); the three citations of the pull request's passages resolved on main (KatoEulerSystems §§7.3, 7.9; AutomorphicGaloisRepresentationsPartII §AG2.0.4); one adversarial row with computed values for §8.7a; dependency check 0 problems; section check 0 findings; lake env lean on Suggested.lean clean (no declaration); all automatic checks passed. No seeded-sample target lies in a changed passage. The fingerprint report could not be made (head conflicts with its base in other folders), listed under Not verifiable. Three format notes carried from the previous review, two of them on untouched text.",
+  "text": "9d8b97b7b5f36468",
+  "supplier_gaps": "add"
+ }
+}
