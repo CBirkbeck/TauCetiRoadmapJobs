@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~39",
+  "head": "7c16df901637befec1188809c0ce40c218d32f07",
+  "pr": 9836,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 45 changed lines since 8c4420f. Checked the added section RG2.3.11 (statement, special case, route, three Checks) by computation; the four Tau Ceti declarations it names, opened at the pin; its one source locator (Milne AG v2.00 Prop. 27.54, p. 487), read on the author's page; duplication against main, the open heads and the pins; the consumer's use. No seeded-sample target lies in the changed text. Automatic checks all passed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry as the only warning. Folder text unchanged since the previous review; its two small corrections and one format note stand.",
+  "text": "63a5117b5040e773",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7c16df901637befec1188809c0ce40c218d32f07",
+   "head": "ae768a750e7b88cb2180c4e5f2d9b21b52a4488b",
+   "findings": 2,
+   "lines": 28,
+   "folders": [
+    "ReductiveGroupsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
