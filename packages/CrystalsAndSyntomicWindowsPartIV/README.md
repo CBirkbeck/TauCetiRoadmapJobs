@@ -55,9 +55,8 @@ and the functoriality of its display (3.7).
 - **Rings and universes.** Rings are commutative with `1` and lie in one universe. The formal library
   OAI26lib works in universe `0` (rings in `Type`), so its statements are the case of that universe;
   where a section says the collection's Lean development proves a statement, the universe-`0` case is
-  meant, it is a target beside the general one, and it follows from it by specialisation. That the
-  collection's Lean development proves a statement is the repository's own account; this roadmap reads
-  that development as text.
+  meant, it is a target beside the general one, and it follows from it by specialisation. This roadmap
+  reads the collection's proofs as text and does not build them.
 - **The integer `p`.** In 1.1, 1.5 and 2.3(a), (b), and in 3.4(a), (c) and (g), `p` is any natural
   number; it is a prime in 2.2, 3.4(b), (d), 3.6 and 3.7, and the prime of a model in 2.3(c) and
   3.4(e), (f), (h). Weak completeness, test rings (weakly complete, with `p = 0` or `p` regular; every
@@ -101,15 +100,17 @@ and the functoriality of its display (3.7).
   exactly and outlines the formal library's route step by step, the side conditions being the
   library's. The routes of 1.5, 3.6 and 3.7 are written here and are complete in the T1 sense.
 - **The family's suppliers.** CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartII,
-  CrystalsAndSyntomicWindowsPartIII and AbelianDualityAndLiftingPartII are cited by the ids their texts
-  give the filed sections: filed `§N(x)` of such a roadmap is section `N` of the layer that holds it,
-  with its clause letter (filed Part III `§4(c)` is CrystalsAndSyntomicWindowsPartIII §4.4(c)). The
-  *Needs:* lines name these four roadmaps without ids, and the `### Dependencies` of each layer list,
-  section by section and clause by clause, the ids each section uses.
-- **Numbering.** Filed `§N` is the section with minor id `N`: 1.1 (filed §1), 2.2 (filed §2), 2.3
-  (filed §3) and 3.4 (filed §4), so that filed `§1(g)(iv)` is 1.1(g)(iv) and `§4(e)` is 3.4(e). Clause
-  letters, numerals and the labels (S1)–(S13), (R1)–(R4), (L1)–(L7), (D1)–(D4), (M1)–(M3), (N) and
-  (C1)–(C4) are kept. The sections 1.5, 3.6 and 3.7 are new.
+  CrystalsAndSyntomicWindowsPartIII and AbelianDualityAndLiftingPartII are cited by the ids their
+  headings carry. The family also cites a section by its minor id alone: `§N(x)` of such a roadmap is
+  section `N` of the layer that holds it, with its clause letter (Part III `§4(c)` is
+  CrystalsAndSyntomicWindowsPartIII §4.4(c)). The *Needs:* lines name these four roadmaps without ids,
+  and the `### Dependencies` of each layer list, section by section and clause by clause, the ids each
+  section uses.
+- **Numbering.** In that short form this roadmap's `§N` is its section with minor id `N`: `§1`, `§2`,
+  `§3` and `§4` are 1.1, 2.2, 2.3 and 3.4, so that `§1(g)(iv)` is 1.1(g)(iv) and `§4(e)` is 3.4(e).
+  Clause letters, numerals and the labels (S1)–(S13), (R1)–(R4), (L1)–(L7), (D1)–(D4), (M1)–(M3), (N)
+  and (C1)–(C4) are those the family's citations of this roadmap use. The sections 1.5, 3.6 and 3.7
+  have no short form.
 - **Locators.** Paths in OAI26lib locators are relative to the folder
   `lean/OAI/AlgebraicGeometry/FunctionFieldBSD` of the repository, at the commit the references give;
   declaration names follow the path, in parentheses.
@@ -120,7 +121,8 @@ and the functoriality of its display (3.7).
   universal vector extensions with coordinates, homomorphisms of fibres, shells and initial shells, the
   weak logarithm and the class of weak universality), and the crystal headline (3.4(b)–(d)) also needs a
   display over a frame, which Tau Ceti does not define (it has the frame
-  `TauCeti.DisplayFrame.ofFrobeniusLift` and normal pairs). The module docstring names each of them as
+  `TauCeti.DisplayFrame.ofFrobeniusLift`, normal pairs and the tilde module `TauCeti.DisplayFrame.Tilde`
+  that carries a display's normal representation). The module docstring names each of them as
   not statable, with these missing carriers, and nothing is stated in their place.
 
 ## Layer 1: Shells and initial shells over weakly complete test rings
@@ -143,9 +145,10 @@ that reduces to `0` and has coordinates `v` in the tangent basis of `E`; `τ(0, 
 Base.down, Base.factors, Base.uniq; Shell.lean: Base.Idx, Base.M; LinearBasics.lean: Base.thick.)
 
 **Checks.**
-- The factorisation clause is `ker π ⊆ pR`: `ℤ → ℤ/p²` qualifies (`p²ℤ ⊆ pℤ`), while `ℤ[x] → ℤ`,
-  `x ↦ 0`, does not, since `ℤ[x] → 𝔽_p[x]` kills `p` but not `x`. With `K = R` and `π = id` the
-  clause holds for every `R`; the base of a lifting has this form.
+- The factorisation clause is `ker π ⊆ pR`: `ℤ → ℤ/p²` qualifies (`p²ℤ ⊆ pℤ`), while for `p ≠ 1`
+  `ℤ[x] → ℤ`, `x ↦ 0`, does not, since `ℤ[x] → (ℤ/p)[x]` kills `p` but not `x`; for `p = 1`,
+  `pR = R` and every surjection qualifies. With `K = R` and `π = id` the clause holds for every `R`;
+  the base of a lifting has this form.
 - For `n = 0`, `A = E = Spec K`, every `E(s)` is `0`, `Idx` is empty and `M(T) = 0`.
 
 **(b) Arrows.** For bases `X`, `Y`, a ring `T`, `s : R_X → T` and `t : R_Y → T`, an *arrow*
@@ -505,8 +508,9 @@ send_sp, send_jet, response, initial; for the cited notions Faint.lean, HasLog.l
 - Step 2 at `w`: the vector point `i(εw)` is `τ(0, w)`, so `λ_f(0, w)` is both the coefficient of `ε`
   in `F_c(i(εw))` and the value `Lw` of the linear part of `F`; this pins `λ_f(0, w) = Lw`.
 
-*Needs:* 1.1; and the sections of CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartIII and
-AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this section.
+*Needs:* 1.1; and the sections of CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartII,
+CrystalsAndSyntomicWindowsPartIII and AbelianDualityAndLiftingPartII that the Dependencies of this
+layer list for this section.
 
 ### 2.3 Retracts and the initial shell of a model
 
@@ -594,8 +598,9 @@ and AbelianDualityAndLiftingPartII that the Dependencies of this layer list for 
 ### Dependencies
 
 2.2 uses 1.1, CrystalsAndSyntomicWindows §§1.2(i), 2.3(d), 2.3(e) and 2.3(g),
-CrystalsAndSyntomicWindowsPartIII §§2.2(b), 2.2(c), 2.2(f), 4.4(a), 4.4(c), 4.4(d), 4.4(e), 4.4(f) and
-4.4(g), and AbelianDualityAndLiftingPartII §§1.2(b) and 1.2(c); 2.3 uses 1.1, 2.2,
+CrystalsAndSyntomicWindowsPartII §1.1(c), CrystalsAndSyntomicWindowsPartIII §§2.2(b), 2.2(c), 2.2(f),
+4.4(a), 4.4(c), 4.4(d), 4.4(e), 4.4(f) and 4.4(g), and AbelianDualityAndLiftingPartII §§1.1(a),
+1.1(b), 1.2(b) and 1.2(c); 2.3 uses 1.1, 2.2,
 CrystalsAndSyntomicWindows §§2.3(a), 2.3(e) and 2.3(g), CrystalsAndSyntomicWindowsPartIII §§1.1 and
 3.3(c), and AbelianDualityAndLiftingPartII §§1.1(b) and 3.5(e).
 
@@ -756,16 +761,21 @@ sense of FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.3, Tau Ceti's
 `F : M → M`, `F(x) = V(σ∘x)`, and `F₁ : M₁ → M`, `F₁(Dx) = P(σ∘x)` (well defined, `x ↦ Dx` being
 injective, and `σ` fixing the matrices `D` and `E`), satisfy the laws of a display over `F_σ`, which
 FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.11 states over the Dieudonné–Witt frame and Lau
-states over every frame (Lau14, Section 2.1 and Lemma 2.3, arXiv numbering; Section 2A of the published
-version): `F(Dx) = PED(σ∘x) = p·F₁(Dx)`; `F₁(pa·x) = σ_div(pa)·F(x) = σ(a)·F(x)`, because
-`pa·x = D(E(a·x))` and `V = PE`; and the image of `F₁` generates `M`, `P` being invertible. As
+states over every frame as the laws of his windows (Lau14, Section 2.1 and Lemma 2.3, arXiv
+numbering; Section 2A of the published version): `F(Dx) = PED(σ∘x) = p·F₁(Dx)`;
+`F₁(pa·x) = σ_div(pa)·F(x) = σ(a)·F(x)`, because `pa·x = D(E(a·x))` and `V = PE`; and the image of
+`F₁` generates `M`, `P` being invertible. As
 `F(x₁, 0) + F₁(0, x₂) = P(σ∘x)`, `P` is the matrix of the normal representation `Ψ` (defined by `F₁` on
-`L` and `F` on `T_Lie`) in the two blocks; and `Φ(F₁(y)) = σ∘y` on `M₁`, by (i), so `Φ` is the matrix
-of Lau's operator `V♯`, the unique linear map with `V♯(F₁(y)) = 1 ⊗ y` (Lau14, Lemma 2.3), while `V` is
-the matrix of the linearisation `F♯` of `F`. No identification with the display of a `p`-divisible
-group (FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.13, over a complete Noetherian local ring
-with perfect residue field) is stated; (i) below lists what a comparison with Dieudonné theory would
-need. (OAI26lib, CrystallineCohomology/Display.lean: D_mem,
+`L` and `F` on `T_Lie`) in the two blocks. Equivalently, the linear map `τ M₁ → M`, `[y]₁ ↦ F₁(y)`,
+`[x] ↦ F(x)`, out of Tau Ceti's tilde module `τ M₁` (`TauCeti.DisplayFrame.Tilde`; well defined by the
+second law) has matrix `P` in the basis of the symbols `[e]₁` of the unit vectors `e` of `L` and `[e]`
+of those of `T_Lie` (`TauCeti.DisplayFrame.tildeBasis`), so it is an isomorphism. And
+`Φ(F₁(y)) = σ∘y` on `M₁`, by (i), so `Φ` is the matrix of Lau's operator `V♯`, the unique linear map
+with `V♯(F₁(y)) = 1 ⊗ y` (Lau14, Lemma 2.3), while `V` is the matrix of the linearisation `F♯` of `F`.
+No identification with the display of a `p`-divisible group
+(FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.13, over a complete Noetherian local ring with
+perfect residue field) is stated; (i) below lists what a comparison with Dieudonné theory would need.
+(OAI26lib, CrystallineCohomology/Display.lean: D_mem,
 linP, P, φP, P_unit, V_PE, linP_apply, P_map, V_left, fst_P, theta_vtil, discrep, reduce_discrep, n,
 ins_n, d, d_eq, d_spec, d_pc, d_ins, d_map, nabla_d, nabla_P, d_p, map_thin, inf_d; the docstring of
 Display.lean calls `P` the display matrix and `D·M` the filtered lattice.)
@@ -872,8 +882,10 @@ CrystallineCohomology/Theory.lean: Model.Pt, FamilyData, Comparison, Theory.)
 **Checks.**
 - (C1) and (C2) make `c(f)` invertible for an isomorphism `f`, with inverse `c(f⁻¹)`.
 - (C4) has the direction of 3.4(b): `V` goes from the Frobenius twist `r_y = Frob∘r_x` to `r_x`, as
-  `Ver_s` goes from `(X, σ∘s)` to `(X, s)` with `s_y = σ∘s_x`; `c_(x,y)(V)` is not even defined, the
-  source of `V` being `(A, r_y)`.
+  `Ver_s` goes from `(X, σ∘s)` to `(X, s)` with `s_y = σ∘s_x`; the source of `V` being `(A, r_y)`,
+  `c_(x,y)(V)` is defined only when `r_y = r_x`, so whenever `r_y ≠ r_x` the type of `V` pins the
+  direction. For `T = ℤ_p`, `S = 𝔽_p` and `σ = id`, `s_y = s_x` and `r_y = Frob∘r_x = r_x`, so `y = x`
+  and both readings are `c_(x,x)(V)`.
 - For `p` not a prime there is no model (2.3(c)), and a comparison at `p` is the empty family.
 
 **(h) Theorem (the construction).** Given the class of weak universality, there is a crystal theory:
@@ -882,11 +894,10 @@ at `s_x`, `s_y` and `ρ`. Route T1 from (a)–(f) and 2.3(c), given the class of
 (C1)–(C3) are (a), the tangent bases being those of `X_m`, `X_m′`; (C4) is (b)(v) with (d)(iii). The
 class of weak universality is proved in the collection's Lean development by a term without hypotheses
 (CrystalsAndSyntomicWindowsPartIII §1.1), and the formal library's assembly file defines one crystal
-theory by applying this construction to that term; this definition is closed, by the repository's own
-account. The later parts take a crystal theory, or a package of a model, as given, and that assembly
-gives this one. (OAI26lib, CrystallineCohomology/TheoryProof.lean: Model.Pt.I, family, comparison
-and the instance of Theory; Assembly/BirchSwinnertonDyer.lean: WeakUniversality.functionBSD,
-Crystal.Theory.functionBSD.)
+theory by applying this construction to that term; this definition is closed. The later parts take a
+crystal theory, or a package of a model, as given, and that assembly gives this one. (OAI26lib,
+CrystallineCohomology/TheoryProof.lean: Model.Pt.I, family, comparison and the instance of Theory;
+Assembly/BirchSwinnertonDyer.lean: WeakUniversality.functionBSD, Crystal.Theory.functionBSD.)
 
 **Checks.**
 - (C1) for the construction: `C(id) = L([id]) = L(id) = 1`.
@@ -928,7 +939,8 @@ lifts and come from the universal vector extension.
 `Matrix.mulVec_surjective_iff_isUnit`, `Derivation`, `DualNumber`; Tau Ceti
 `TauCeti.DeltaRing.IsFrobeniusLift`, `TauCeti.DisplayFrame.ofFrobeniusLift`,
 `TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift`, `TauCeti.NormalPair`,
-`Submodule.NormalDecomposition`; and the sections of CrystalsAndSyntomicWindows,
+`Submodule.NormalDecomposition`, `TauCeti.DisplayFrame.Tilde`, `TauCeti.DisplayFrame.tildeBasis`; and
+the sections of CrystalsAndSyntomicWindows,
 CrystalsAndSyntomicWindowsPartII, CrystalsAndSyntomicWindowsPartIII and AbelianDualityAndLiftingPartII
 that the Dependencies of this layer list for this section.
 
@@ -1094,11 +1106,11 @@ Cited and not restated:
 - Weakly complete, test and dagger-finite rings with `1 − pa` a unit; reductions; homomorphisms of
   fibres over two bases; vector extensions, universality and universal vector extensions; models:
   AbelianDualityAndLiftingPartII §§1.1(a)–(c), 1.2(b), 1.2(c) and 3.5(e).
-- Frames, `p`-frames and strict maps; normal pairs; the laws of a display:
+- Frames, `p`-frames and strict maps; normal pairs; the tilde module; the laws of a display:
   FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.3, 0.6 and 0.11, and Tau Ceti's
-  `TauCeti.DisplayFrame.ofFrobeniusLift`, `TauCeti.DisplayFrame.Hom.ofFrobeniusLift` and
-  `TauCeti.NormalPair`.
-- Already in the libraries, and cited where the filed text has them: the determinant criterion for
+  `TauCeti.DisplayFrame.ofFrobeniusLift`, `TauCeti.DisplayFrame.Hom.ofFrobeniusLift`,
+  `TauCeti.NormalPair` and `TauCeti.DisplayFrame.Tilde`.
+- Already in the libraries, and cited at the sections that use them: the determinant criterion for
   invertible matrices and the reduction map on determinants (1.1(f)(i)); surjective matrices are
   invertible (3.4(d)(ii)); the `p`-frame of a Frobenius lift (3.4(d)).
 
@@ -1137,6 +1149,12 @@ Downstream consumers above state.
 - `TauCeti.NormalPair` and `Submodule.NormalDecomposition` (RingTheory/DisplayFrame/NormalPair.lean):
   a module with a submodule `M₁` admitting a decomposition `M = L ⊕ T`, `M₁ = L ⊕ I·T` with finite
   free summands.
+- `TauCeti.DisplayFrame.Tilde` and `TauCeti.DisplayFrame.tildeBasis`
+  (RingTheory/DisplayFrame/Tilde.lean): for a frame `(S, I, φ, φ₁)` and a submodule `M₁` of an
+  `S`-module `M` in the universe of `S`, the tilde module `τ M₁`, generated by `φ`-semilinear symbols
+  `[x]₁` for `x ∈ M₁` and `[y]` for `y ∈ M` with `[a·y]₁ = φ₁(a)·[y]` for `a ∈ I`; for a normal
+  decomposition `M = L ⊕ T` with finite bases `(lᵢ)` of `L` and `(tₖ)` of `T`, the basis `[lᵢ]₁`,
+  `[tₖ]`.
 
 ### From TauCetiRoadmap.CrystalsAndSyntomicWindows
 
@@ -1193,7 +1211,7 @@ Downstream consumers above state.
   relative dimension `n`, `E` smooth, universal at every `s` for all rings).
 - §3.5(e): models of `(A, U)` over a reduction `π : R → k` at a prime `p`: `R` weakly complete,
   dagger-finite, with `p` regular; `k` a principal ideal domain; `B` over `Spec R` with a universal
-  vector extension; `i`, `r` with `r∘i = id`.
+  vector extension; homomorphisms of fibres `j`, `r` with `r∘j = id` (written `i`, `r` there).
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII
 

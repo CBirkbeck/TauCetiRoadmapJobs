@@ -27,8 +27,9 @@ carriers it lacks.
   exactly one matrix `P` has `ΦP = diag(p, 1)`, it is invertible, `V = P·diag(1, p)`, and `P` is the
   matrix of a display over the `p`-frame of `σ`; for a derivation `δ` with `δσ = pσδ`,
   `∇(d q) = θ(q) − V(σ∘θ(q))`. Not statable: the matrices are defined only through an initial shell,
-  and Tau Ceti has the frame of a Frobenius lift (`TauCeti.DisplayFrame.ofFrobeniusLift`) and normal
-  pairs but no display or window over a frame.
+  and Tau Ceti has the frame of a Frobenius lift (`TauCeti.DisplayFrame.ofFrobeniusLift`), normal
+  pairs and the tilde module that carries a display's normal representation
+  (`TauCeti.DisplayFrame.Tilde`) but no display or window over a frame.
 * Crystal theories (README 3.4(g), (h)): given weak universality there is a crystal theory, a package
   of every model with comparison matrices between models. Not statable: packages, comparisons and
   the class of crystal theories are built on the carriers above.
