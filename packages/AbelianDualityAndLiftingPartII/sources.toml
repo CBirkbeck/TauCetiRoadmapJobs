@@ -51,6 +51,6 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Chapter PDFs as served on 2026-12-25; page numbers are those printed in the running heads of each chapter PDF. Descent and Quot chapters retained below."
-cited_for = ["2.3", "1.2"]
+cited_for = ["1.2", "1.6", "2.3", "2.4"]
 additional_fetched_from = ["https://stacks.math.columbia.edu/download/descent.pdf#nameddest=02VL", "https://stacks.math.columbia.edu/download/quot.pdf#nameddest=0D01"]
 additional_sha256 = ["90a60ab0e7182cf97328cbca6eb4be261dd6ab6e8089e40c6a0b15122ccbe3c2", "0db55d0d246f66a1f1242763b0d3100bd86454752c747a827605c55c1c04186e"]
