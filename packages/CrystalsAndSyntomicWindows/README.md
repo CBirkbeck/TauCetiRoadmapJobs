@@ -151,16 +151,21 @@ the section of NeronModelsAndHeights that the Dependencies of this layer list fo
 rings over `𝔽_p`, coefficient maps and the end maps).
 
 **(b) Laurent rings.** `K[T, T⁻¹]` is a principal ideal domain for every field `K`: Tau Ceti
-`LaurentPolynomial.instIsPrincipalIdealRing`. Prove: a coefficient map that is injective (onto) induces
-injective (onto) maps of Laurent polynomials and of Laurent series; `ι_0`, `ι_∞` are injective; and the
-maps of (a) commute wherever two composites are defined (`ι_v` with `a`, `φ` and the inclusions from
-`𝔽_p`; the inclusions with `a`, which fixes their images). Route T1 as written. (OAI26lib,
+`LaurentPolynomial.instIsPrincipalIdealRing`. The end maps `ι_0`, `ι_∞` are injective over every ring
+by NeronModelsAndHeights §1.1(a), hence so are the maps `k[T, T⁻¹] → ℓ` of (a). Prove: a coefficient
+map that is injective (onto) induces injective (onto) maps of Laurent polynomials and of Laurent series;
+and the maps of (a) commute wherever two composites are defined (`ι_v` with `a`, `φ` and the inclusions
+from `𝔽_p`; the inclusions with `a`, which fixes their images). Route T1: the first claim coefficient
+by coefficient; the commutation laws are the square of NeronModelsAndHeights §1.1(a) between the end
+maps and coefficientwise maps, for the coefficient maps `𝔽_p → k`, `a` and `φ`, together with its
+compatibility with composites (`a` restricted to `𝔽_p` is the identity), read inside the subring `ℓ`
+of `k((T))`. (OAI26lib,
 LaurentSeries/Basic.lean: G_principal, Gmap_injective, Gmap_surjective, Lmap_injective,
 Lmap_surjective, ι_injective; NumberTheory/Transcendence/MumfordTate/Laurent/Basic.lean.)
 
 *Needs:* (a); Tau Ceti `LaurentPolynomial.instIsPrincipalIdealRing`; Mathlib `LaurentPolynomial`,
 `LaurentSeries`; and the section of NeronModelsAndHeights that the Dependencies of this layer list for
-this clause (coefficient maps and the end maps).
+this clause (coefficient maps, the end maps, their injectivity and their square with coefficient maps).
 
 **(c) The weak completion `GW`.** Let `GW` be the dagger ring of `ℤ[T, T⁻¹]` at `p`, its weak
 completion relative to `ℤ` (AbelianDualityAndLiftingPartII §1.1(a)): Tau Ceti's
@@ -1321,7 +1326,8 @@ Cited and not restated:
   coordinates, universality, universal vector extensions and their comparison with `E(A)`, and lifting
   along henselian surjections out of weakly complete rings: AbelianDualityAndLiftingPartII §§1.1(a)–(c),
   1.2(a)–(c) and 3.5(d).
-- The Laurent rings over `𝔽_p`, coefficient maps and the end maps: NeronModelsAndHeights §1.1(a).
+- The Laurent rings over `𝔽_p`, coefficient maps and the end maps, with the injectivity of the end maps
+  and their commutation with coefficient maps: NeronModelsAndHeights §1.1(a).
 - Tangent modules of a group scheme over a base as homomorphisms out of `ω_G`, with base change: the
   section on them at the end of SchemeAndStackFoundations Layer 3, stated by AbelianDualityAndLifting.
   Lie bundles of smooth group schemes are locally free and commute with base change: the section on the
@@ -1445,7 +1451,8 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
 
 ### From TauCetiRoadmap.NeronModelsAndHeights
 
-- §1.1(a): `𝔽_p[T, T⁻¹]`, `𝔽_p((T))`, coefficient maps and the end maps `ι_0`, `ι_∞` over every ring.
+- §1.1(a): `𝔽_p[T, T⁻¹]`, `𝔽_p((T))`, coefficient maps and the end maps `ι_0`, `ι_∞` over every ring;
+  the injectivity of the end maps and the square relating them to coefficientwise maps, used in 1.1(b).
 
 ### From TauCetiRoadmap.DivisorClassesOnSurfacesOverFiniteFieldsPartII
 
