@@ -1,6 +1,8 @@
 module
 
+public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone
+public import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Algebra.Homology.Single
@@ -10,8 +12,6 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Homotopy
 public import TauCeti.RingTheory.Etale.IndEtale
 
 /-!
-# Crystals and syntomic windows, part VI: target signatures
-
 # Crystals and syntomic windows, part VI: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
@@ -24,6 +24,9 @@ and a commutative square induces the map of fibres
 `CochainComplex.mappingCocone.mapOfHomotopy` of Tau Ceti, applied to the square. The headline theorems stated here
 are:
 
+* README 0.8(b): the cup product of a good frame commutes with the connecting map of a short exact
+  sequence of frames with no sign (`Frame.cup_comp_δ`), with the connecting map of a fibre
+  (`fibreδ`), cupMod (`Frame.cupMod`) and the cup product (`Frame.cup`) that it needs;
 * README 0.8(c): a frame is good if and only if multiplication by every `n > 0` is an
   automorphism of every cohomology object of the fibre of `hs : ar → W` (`Frame.good_iff`);
 * README 0.8(d): in a short exact sequence of frames, any two good members make the third good
@@ -43,15 +46,18 @@ The headline theorems not statable at the pins:
   `Spec 𝔽_p[T, T⁻¹]` given by their groups of points and forming a dual pair
   (AbelianDualityAndLifting §1.1), a universal vector extension in cocycle form
   (AbelianDualityAndLiftingPartII §1.2(c)), a model over the weak completion `GW` and a package of
-  it (CrystalsAndSyntomicWindowsPartIV §§2.3(c), 3.4(e)); the pins have none of them. Its complex
-  `geo` of a condition is a total complex of Godement cochains on the small étale site, strictly
-  functorial along morphisms of schemes; the pins have Godement resolutions of sheaves on
-  topological spaces and the resolution of a natural monomorphism
+  it (CrystalsAndSyntomicWindowsPartIV §§2.3(c), 3.4(e)). The pins have commutative group objects
+  over a base (`CategoryTheory.GrpObj` with `CategoryTheory.IsCommMonObj` in `Over S`), abelian
+  schemes (`TauCeti.AlgebraicGeometry.AbelianScheme`) and weak completions
+  (`TauCeti.Dagger.weakCompletion`), but not universal vector extensions in cocycle form, models or
+  packages. Its complex `geo` of a condition is a total complex of Godement cochains on the small
+  étale site, strictly functorial along morphisms of schemes; the pins have Godement resolutions of
+  sheaves on topological spaces and the resolution of a natural monomorphism
   (`CategoryTheory.NatTrans.resolution`), but not the embedding of an étale sheaf into the product
   of its skyscrapers at all geometric points with its strict functoriality.
 * README 2.4(e), the local syntomic resolution `0 → A(S) → Q̄ → M̄ ⊕ M̄ → M̄ → 0` over a strictly
-  henselian ring. It speaks of the points of such a group, of the universal vector extension and of
-  the lift torsor `Q` of a package, which the pins do not have.
+  henselian ring. It speaks of the universal vector extension and of the lift torsor `Q` of a
+  package, which the pins do not have.
 * README 3.6(b), the window of the module coefficients. It speaks of the total complex of a dossier,
   built from the Godement cochains above and from the sheaf on affine étale charts of a coefficient
   system (README 3.5), a construction rather than a simple definition.
@@ -66,6 +72,16 @@ open CategoryTheory Limits
 namespace TauCetiRoadmap.CrystalsAndSyntomicWindowsPartVI
 
 /-! ## Layer 0: Mapping fibres and frames in an abelian category -/
+
+/-- The *connecting map of a fibre* (README 0.8(a)): for `f : X → Y` and `i + 1 = j`, the map
+`δ : Hⁱ(Y) → Hʲ(fibre f)` induced on cohomology by the third morphism `Y → (fibre f)[1]` of
+Mathlib's triangle `CochainComplex.mappingCocone.triangle f`. It sends the class of a cycle `y` to
+the class of `(0, −y)` in relative coordinates. -/
+noncomputable def fibreδ {C : Type u} [Category.{v} C] [Abelian C] {X Y : CochainComplex C ℤ}
+    (f : X ⟶ Y) (i j : ℤ) (h : i + 1 = j) :
+    Y.homology i ⟶ (CochainComplex.mappingCocone f).homology j :=
+  (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap
+    (CochainComplex.mappingCocone.triangle f).mor₃ i j (by omega)
 
 /-- A *frame* (README 0.8(b)): complexes `ar` and `geo` with maps `Φ : geo → geo` and
 `res : ar → geo` such that `Φ ∘ res = res`. -/
@@ -112,6 +128,41 @@ structure Hom {C : Type u} [Category.{v} C] [Abelian C] (F G : Frame C) where
   res_comm : F.res ≫ g = a ≫ G.res
   /-- `G.Φ ∘ g = g ∘ F.Φ`. -/
   Φ_comm : F.Φ ≫ g = g ≫ G.Φ
+
+/-- The operation *cupMod* `Hⁱ(ar) → Hʲ(ar ⫽ n)`, `i + 2 = j`, of a good frame and `n > 0`
+(README 0.8(b)): `Hⁱ(res)`, then the connecting map of the fibre `W` of `id − Φ`, then the
+connecting map of the fibre `W ⫽ n` of `n·id_W`, then the inverse of the isomorphism
+`Hʲ(hs ⫽ n)`. -/
+noncomputable def cupMod {C : Type u} [Category.{v} C] [Abelian C] (F : Frame C) (hF : F.Good)
+    (n : ℕ) (hn : 0 < n) (i j : ℤ) (h : i + 2 = j) :
+    F.ar.homology i ⟶ (CochainComplex.mappingCocone (n • 𝟙 F.ar)).homology j :=
+  haveI := hF n hn
+  HomologicalComplex.homologyMap F.res i ≫ fibreδ (𝟙 F.geo - F.Φ) i (i + 1) rfl ≫
+    fibreδ (n • 𝟙 F.weil) (i + 1) j (by omega) ≫
+    inv (HomologicalComplex.homologyMap (CochainComplex.mappingCocone.mapOfHomotopy
+      (f₁ := n • 𝟙 F.ar) (f₂ := n • 𝟙 F.weil) (u := F.hs) (v := F.hs)
+      (Homotopy.ofEq (by simp))) j)
+
+/-- The *cup product* `Hⁱ(ar) → Hʲ(ar)`, `i + 2 = j`, of a good frame and `n > 0`
+(README 0.8(b)): cupMod followed by the map `Hʲ(π)` of the projection `π : ar ⫽ n → ar`. -/
+noncomputable def cup {C : Type u} [Category.{v} C] [Abelian C] (F : Frame C) (hF : F.Good)
+    (n : ℕ) (hn : 0 < n) (i j : ℤ) (h : i + 2 = j) : F.ar.homology i ⟶ F.ar.homology j :=
+  F.cupMod hF n hn i j h ≫
+    HomologicalComplex.homologyMap (CochainComplex.mappingCocone.fst (n • 𝟙 F.ar)) j
+
+/-- **The cup product commutes with connecting maps** (README 0.8(b)): in a short exact sequence
+of frames `F → G → K` (short exact on `ar` and on `geo`) with `F` and `K` good (so `G` is good, by
+`good_two_out_of_three`), for every `n > 0` the cup product commutes with the connecting map `∂` of
+the short exact sequence of arithmetic complexes with no sign: `∂(cup x) = cup(∂ x)` for
+`x ∈ Hⁱ(K.ar)`, both in `H^(i+3)(F.ar)`. -/
+theorem cup_comp_δ {C : Type u} [Category.{v} C] [Abelian C] {F G K : Frame C}
+    (f : Hom F G) (g : Hom G K) (har : f.a ≫ g.a = 0) (hgeo : f.g ≫ g.g = 0)
+    (hSar : (ShortComplex.mk f.a g.a har).ShortExact)
+    (hSgeo : (ShortComplex.mk f.g g.g hgeo).ShortExact) (hF : F.Good) (hK : K.Good)
+    (n : ℕ) (hn : 0 < n) (i i' j j' : ℤ) (hi : i + 1 = i') (hj : j + 1 = j')
+    (hij : i + 2 = j) (hij' : i' + 2 = j') :
+    K.cup hK n hn i j hij ≫ hSar.δ j j' hj = hSar.δ i i' hi ≫ F.cup hF n hn i' j' hij' := by
+  sorry
 
 /-- **Goodness is unique divisibility** (README 0.8(c)): a frame is good if and only if
 multiplication by every `n > 0` is an automorphism of every cohomology object of the fibre of

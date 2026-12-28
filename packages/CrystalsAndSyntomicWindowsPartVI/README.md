@@ -95,10 +95,9 @@ coefficients (3.6), and tails, spans and the comparison with its constant (3.7).
   SchemeAndStackFoundations Layer 2, strictly functorial along morphisms of schemes. That section
   (*Godement cochains on the small étale site*) and the section *Étale direct images along integral
   morphisms: exactness, geometric lifts and stalks* are the two sections that RankGapsOnThickCrosses
-  adds at the end of SchemeAndStackFoundations Layer 2. Other additions to that layer may take their
-  numbers first, so this roadmap cites both by their titles, as SchemeAndStackFoundations Layer 2 (its
-  section on Godement cochains on the small étale site) and SchemeAndStackFoundations Layer 2 (its
-  section on étale direct images along integral morphisms), and never by a number.
+  adds at the end of SchemeAndStackFoundations Layer 2. This roadmap cites both by their titles, as
+  SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site) and
+  SchemeAndStackFoundations Layer 2 (its section on étale direct images along integral morphisms).
 - **Two theorems the formal library takes as hypotheses.** *Integral base change*: base change and
   stalk formulas for direct images along integral and finite morphisms, SchemeAndStackFoundations
   §2.11 (`finite_pushforward_exact`) and SchemeAndStackFoundations Layer 2 (its section on étale direct
@@ -140,26 +139,35 @@ coefficients (3.6), and tails, spans and the comparison with its constant (3.7).
   window projection of CrystalsAndSyntomicWindows §1.1(k); "tail" is the subgroup of Laurent series
   of order at least `j` of CrystalsAndSyntomicWindows §1.1(k), and the tail hypothesis is the predicate
   of 3.7(a); "frame" is the frame of 0.8 and 1.1.
+- **Local letters.** A letter introduced in a section, a clause or a lemma keeps that meaning there,
+  over the one fixed above: `k` is also the target of the coordinate base `π : R → k` of 2.2 and an
+  index of Laurent coefficients in 3.6; `F`, `G`, `H` are also objects of a lemma (2.4(d)), frames
+  (0.8) and, for `G`, a component of a package; `T` is also the ring of a probe or a lift and a complex
+  (0.8(f)); `c` is also a package; `d` is also a differential and the operator `d` of a package; `a`
+  is also a bound for supports (3.7); `B` is also a complex (0.8(f)), a group of window coefficients
+  (3.6(d)) and an ind-étale algebra (2.2(h)).
 - **Locators.** Paths in OAI26lib locators are relative to the folder
   `lean/OAI/AlgebraicGeometry/FunctionFieldBSD` of the repository, at the commit the references give,
   except those that begin with `NumberTheory/`, which are relative to `lean/OAI`; declaration names
   follow the path.
 - **Acceptance test.** The Lean file states against the pinned libraries the headlines they can
-  carry: the criterion of goodness by the fibre of `hs` (`Frame.good_iff`), the two-out-of-three
-  property (`Frame.good_two_out_of_three`), the point-frame criterion (`pointFrame_good_iff`) and the
-  two lemmas on fibres that end the comparison (`fibre_matches_of_shortExact`,
-  `fibre_matches_shift`), all in an abelian category on Mathlib's cochain complexes, with the
-  definitions they need (`Frame`, `Frame.weil`, `Frame.hs`, `Frame.Good`, `Frame.Hom`,
+  carry: the commutation of the cup product with connecting maps (`Frame.cup_comp_δ`), the criterion
+  of goodness by the fibre of `hs` (`Frame.good_iff`), the two-out-of-three property
+  (`Frame.good_two_out_of_three`), the point-frame criterion (`pointFrame_good_iff`) and the two
+  lemmas on fibres that end the comparison (`fibre_matches_of_shortExact`, `fibre_matches_shift`), all
+  in an abelian category on Mathlib's cochain complexes, with the definitions they need (`fibreδ`,
+  `Frame`, `Frame.weil`, `Frame.hs`, `Frame.Good`, `Frame.Hom`, `Frame.cupMod`, `Frame.cup`,
   `pointFrame`, `Matches`); and Euler lifts over ind-étale algebras (`EulerLift.exists_indEtale`),
   with the definitions `IsUnitPBasis`, `IsReduction`, `IsCoordBase` and `EulerLift`. Passing to `pⁿ`
   (2.4(d)), squares (2.3(b)) and WinCmp (3.6(d)) are not headlines and stay in this README. Three
   headlines are not stated there. The local resolution (2.4(e)) and the comparison (3.7) speak of
   commutative groups over a base given by their points, universal vector extensions, models and
-  packages, which neither Mathlib nor Tau Ceti has at the pins. The window (3.6(b)) speaks of the total
-  complex of the dossier `mFile(m, n, j)`, which needs the Godement cochains on the small étale site
-  (SchemeAndStackFoundations, its section on Godement cochains on the small étale site), which neither
-  pinned library has, and the sheaf on étale charts of a coefficient system (3.5), a construction
-  rather than a simple definition.
+  packages; the pins have commutative group objects over a base, abelian schemes and weak
+  completions, but not universal vector extensions in cocycle form, models or packages. The window
+  (3.6(b)) speaks of the total complex of the dossier `mFile(m, n, j)`, which needs the Godement
+  cochains on the small étale site (SchemeAndStackFoundations, its section on Godement cochains on the
+  small étale site), which neither pinned library has, and the sheaf on étale charts of a coefficient
+  system (3.5), a construction rather than a simple definition.
 
 ## Layer 0: Mapping fibres and frames in an abelian category
 
@@ -180,8 +188,8 @@ libraries give its form and its sign:
   `CochainComplex.mappingCocone.relativeCoordinates` (Mathlib's first coordinate and the negative of
   its second); Tau Ceti's `CochainComplex.mappingCocone.prodModel` is this model with literal
   products, isomorphic to the cocone (`CochainComplex.mappingCocone.prodModelIsoMappingCocone`);
-- the connecting map `δ : H^(i−1)(Y) → Hⁱ(fibre f)` of the triangle of the cocone sends the class of
-  a cycle `y` to the class of `(0, −y)`, that is, `δ = −Hⁱ(ι)` (Tau Ceti
+- the connecting map `δ : H^(i−1)(Y) → Hⁱ(fibre f)` of the triangle of the cocone (`fibreδ`) sends
+  the class of a cycle `y` to the class of `(0, −y)`, that is, `δ = −Hⁱ(ι)` (Tau Ceti
   `CochainComplex.mappingCocone.liftCycles_homologyπ_shiftMap_triangle_mor₃` and
   `CochainComplex.mappingCocone.relativeCoordinates_inr_v`), and with `H(f)` and `H(π)` it gives the
   exact sequence `⋯ → H^(i−1)(X) → H^(i−1)(Y) → Hⁱ(fibre f) → Hⁱ(X) → Hⁱ(Y) → ⋯`, the homology
@@ -206,13 +214,15 @@ Prove:
 `res : ar → geo` such that `Φ∘res = res`. Its Weil complex is `W = fibre(id − Φ)` (`Frame.weil`),
 and `hs : ar → W` is `(res, 0)` (`Frame.hs`), a map of complexes because `(id − Φ)∘res = 0`. The
 frame is *good* (`Frame.Good`) if `hs ⫽ n` is a quasi-isomorphism for every `n > 0`. For a good
-frame, `n > 0` and `i`, the operation cupMod `Hⁱ(ar) → H^(i+2)(ar ⫽ n)` is `Hⁱ(res)`, then `δ` of
-the fibre `W`, then `δ` of the fibre of `n·id_W`, then the inverse of the isomorphism
-`H^(i+2)(hs ⫽ n)`; cup `= H^(i+2)(π)∘cupMod`. Maps of frames (`Frame.Hom`) are pairs of maps on `ar`
-and `geo` commuting with `res` and `Φ`; a sequence of frames is short exact if it is short exact on
-`ar` and on `geo`, in the abelian category of complexes, that is, degreewise. Prove: cupMod and cup
-are natural for maps of good frames, and for a short exact sequence of good frames
-`∂(cup x) = cup(∂ x)`.
+frame, `n > 0` and `i`, the operation cupMod `Hⁱ(ar) → H^(i+2)(ar ⫽ n)` (`Frame.cupMod`) is
+`Hⁱ(res)`, then `δ` of the fibre `W`, then `δ` of the fibre of `n·id_W`, then the inverse of the
+isomorphism `H^(i+2)(hs ⫽ n)`; cup `= H^(i+2)(π)∘cupMod` (`Frame.cup`). Maps of frames (`Frame.Hom`)
+are pairs of maps on `ar` and `geo` commuting with `res` and `Φ`; a sequence of frames is short exact
+if it is short exact on `ar` and on `geo`, in the abelian category of complexes, that is, degreewise.
+Prove: cupMod and cup are natural for maps of good frames, and for a short exact sequence of frames
+`F → G → K` with `F` and `K` good (so `G` is good, by (d)), every `n > 0` and `x ∈ Hⁱ(K.ar)`,
+`∂(cup x) = cup(∂ x)` in `H^(i+3)(F.ar)`, with no sign, where `∂` is the connecting map of the
+sequence of arithmetic complexes (`Frame.cup_comp_δ`).
 
 **(c) Goodness is unique divisibility.** Prove: a frame is good if and only if `n·id` is an
 automorphism of `Hⁱ(fibre hs)` for every `i` and every `n > 0` (`Frame.good_iff`); for `𝒜` the abelian
@@ -297,8 +307,9 @@ converse in (e) are stated here.) The cone and its triangle are classical (Stack
 13.9.1, Tag 014E).
 
 *Needs:* Mathlib `CochainComplex.mappingCocone`, `CochainComplex.mappingCocone.fst`,
-`CochainComplex.mappingCocone.lift`, `CochainComplex.mappingCone.map`,
-`CategoryTheory.ShortComplex.ShortExact.δ`, `CategoryTheory.ShortComplex.ShortExact.homology_exact₂`,
+`CochainComplex.mappingCocone.lift`, `CochainComplex.mappingCocone.triangle`,
+`CochainComplex.mappingCone.map`, `CategoryTheory.ShortComplex.ShortExact.δ`,
+`CategoryTheory.ShortComplex.ShortExact.homology_exact₂`,
 `CategoryTheory.Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono`; Tau Ceti
 `CochainComplex.mappingCocone.relativeCoordinates`, `CochainComplex.mappingCocone.mapOfHomotopy`,
 `CochainComplex.mappingCocone.liftCycles_homologyπ_shiftMap_triangle_mor₃`,
@@ -363,7 +374,7 @@ complexes `a` on `ar` and `g` on `geo` with `G.res∘a = g∘F.res` and `G.Φ∘
 frames is short exact if it is so in each degree on `ar` and on `geo`. In a short exact sequence
 `F → G → K`: if `G` and `K` are good, `F` is good; if `F` and `K` are good, `G` is good. cupMod and cup
 are natural for maps of good frames, and for a short exact sequence of good frames cup commutes with
-the connecting maps with no sign: `∂(cup x) = cup(∂ x)`.
+the connecting maps with no sign: `∂(cup x) = cup(∂ x)` (`Frame.cup_comp_δ` over `AddCommGrpCat`).
 
 **(d) The point frame.** For abelian groups `A`, `B`, an additive `r : A → B` and an endomorphism `φ`
 of `B` with `φ∘r = r`, the point frame has `ar = A` and `geo = B` in degree `0`. If `r` is injective,
@@ -639,10 +650,10 @@ formal library's own lift of étale algebras along `T → S`.)
 2 (its section on étale direct images along integral morphisms); Mathlib `IsAdicComplete`,
 `AdicCompletion`, `AdicCompletion.isAdicComplete`; Tau Ceti `TauCeti.Algebra.IndEtale`,
 `TauCeti.StrictHenselization.indEtale`, `TauCeti.StrictHenselization.algebra`,
-`TauCeti.DisplayFrame.ofFrobeniusLift`, `TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift`; and the
-sections of CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartII,
-CrystalsAndSyntomicWindowsPartIV and AbelianDualityAndLiftingPartII that the Dependencies of this
-layer list for this section.
+`TauCeti.DisplayFrame.ofFrobeniusLift`, `TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift`; the
+Conventions of CrystalsAndSyntomicWindowsPartIII (good test rings); and the sections of
+CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartII, CrystalsAndSyntomicWindowsPartIV and
+AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this section.
 
 **Checks.**
 - *`δσ = pσδ` on the torus.* On `G_c`, `δ(σ(T^i)) = δ(T^(pi)) = pi·T^(pi) = p·σ(i·T^i) = p·σ(δ(T^i))`.
@@ -842,8 +853,9 @@ SchemeAndStackFoundations Layer 2 (its section on étale direct images along int
 henselisations for (h); of the family it uses CrystalsAndSyntomicWindowsPartII §1.2 (its clauses (a),
 (b) and (e) and its paragraphs *Lifting* and *Laurent examples*), CrystalsAndSyntomicWindowsPartIV §3.4
 (its clause (d), the display read over the frame of a probe), CrystalsAndSyntomicWindows §1.1 (its
-clauses (c), (h) and (i), the rings of the torus) and AbelianDualityAndLiftingPartII §1.1 (its clause
-(a), weak completeness and good test rings). 2.3 needs 2.2; of the family it uses
+clauses (c), (h) and (i), the rings of the torus), AbelianDualityAndLiftingPartII §1.1 (its clause
+(a), weak completeness and good test rings) and the Conventions of CrystalsAndSyntomicWindowsPartIII
+(good test rings, for (a)). 2.3 needs 2.2; of the family it uses
 AbelianDualityAndLifting §1.1 (its clause (a), points of a group), AbelianDualityAndLiftingPartII §1.2
 (its clause (c), universal vector extensions), AbelianDualityAndLiftingPartII §3.5 (its clause (e),
 models), CrystalsAndSyntomicWindowsPartIV §2.3 (its clause (c), the index set of a model),
@@ -1226,10 +1238,11 @@ QCEt; Assembly/BirchSwinnertonDyer.lean: the closed term Syn.Comparison.function
 says that it is used in place of the syntomic comparison part of the work of Kato and Trihan [KT03].
 The manuscript cites that work for the rank formula and the leading-coefficient formula when one
 primary part of `Ш` is finite (OAI26TCD, §1.1, p. 2) and for its general conditional theorem
-(OAI26TCD, §13.2, p. 63), and in §13.4 (pp. 69–70) derives its identity directly from its equation
-(13.4) to avoid the leading-coefficient formula. DivisorClassesOnSurfacesOverFiniteFields §5.3 states
-the theorem of Kato and Trihan, and PurityForFlatCohomology §2.1 states a key formula of this kind over
-perfect schemes; the torus `Spec G` is not perfect.
+(OAI26TCD, §13.2, p. 63), and in §13.4 (pp. 69–70) obtains its identity from its equation (13.4)
+and a lemma, without passing through the leading-coefficient formula.
+DivisorClassesOnSurfacesOverFiniteFields §5.3 states the theorem of Kato and Trihan, and
+PurityForFlatCohomology §2.1 states a key formula of this kind over perfect schemes; the torus
+`Spec G` is not perfect.
 
 *What this roadmap does not compare.* The formal library's complexes and étale sheaves are its own;
 this roadmap states 1.1 and Layer 3 on Mathlib's cochain complexes and small étale site, so no bridge
@@ -1238,10 +1251,10 @@ identify it is an isomorphism of the coefficient system `Q̄` on Euler lifts wit
 syntomic or crystalline sheaf of `A` modulo `pⁿ`, compatible with `ins̄` and `point̄`. `geo` of the
 frame of `d` is not compared with flat cohomology of `A[pⁿ]`: what would identify `geo ⫽ pⁿ` is an
 isomorphism, natural in `d`, with a compactly supported flat cohomology complex of `A[pⁿ]` over
-`Spec Gᵍ` with the local conditions of `d`. The manuscript computes another sheaf (of sections reducing
-to zero) in the Zariski topology, filtered by coherent additive groups (OAI26TCD, §13.3.1,
-pp. 68–69, after Definition 13.10); here the corresponding step for the module coefficients of 3.6(a)
-is (QC).
+`Spec Gᵍ` with the local conditions of `d`. The manuscript works instead with the subsheaf of sections
+with trivial reduction, which has a filtration with coherent graded pieces, and so needs no finer
+topology than Zariski's (OAI26TCD, §13.3.1, pp. 68–69, after Definition 13.10); here the
+corresponding step for the module coefficients of 3.6(a) is (QC).
 
 *Needs:* §§0.8, 1.1, 2.3, 2.4, 3.5, 3.6; SchemeAndStackFoundations §§2.10 and 2.11;
 SchemeAndStackFoundations Layer 2 (its section on étale direct images along integral morphisms); Tau
@@ -1280,15 +1293,15 @@ strict localisations, rigidity), DivisorClassesOnSurfacesOverFiniteFieldsPartIII
 SchemeAndStackFoundations §2.10, SchemeAndStackFoundations Layer 2 (its section on Godement cochains on
 the small étale site), Mathlib's affine étale site and Tau Ceti's strictly henselian local rings. 3.6
 needs 1.1, 2.2, 2.3, 3.5 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (its clause (a),
-stalks); of the family it uses CrystalsAndSyntomicWindows §1.1 (its clauses (f), (i), (j) and (k):
-readings, supports, tails and the window projection with its rule). 3.7 needs 0.8 (its clause (f)),
-1.1, 2.3, 2.4, 3.5 and 3.6 and, for (g), SchemeAndStackFoundations §§2.10 and 2.11 and
-SchemeAndStackFoundations Layer 2 (its section on étale direct images along integral morphisms); of the
-family it uses AbelianDualityAndLifting §1.1 (its clause (b)), AbelianDualityAndLiftingPartII §3.5 (its
-clause (e)), CrystalsAndSyntomicWindows §1.1 (its clause (j)), CrystalsAndSyntomicWindows §3.4 (the
-Artin–Schreier statement), CrystalsAndSyntomicWindowsPartII §2.4 (the Cartier statement),
-CrystalsAndSyntomicWindowsPartII §3.5 (its clause (e)) and CrystalsAndSyntomicWindowsPartIV §3.4 (its
-clause (e)).
+stalks); of the family it uses CrystalsAndSyntomicWindows §1.1 (its clauses (d), (f), (i), (j) and
+(k): Laurent coefficients in `ℤ_p`, readings, supports, tails and the window projection with its
+rule). 3.7 needs 0.8 (its clause (f)), 1.1, 2.3, 2.4, 3.5 and 3.6 and, for (g),
+SchemeAndStackFoundations §§2.10 and 2.11 and SchemeAndStackFoundations Layer 2 (its section on étale
+direct images along integral morphisms); of the family it uses AbelianDualityAndLifting §1.1 (its
+clause (b)), AbelianDualityAndLiftingPartII §3.5 (its clause (e)), CrystalsAndSyntomicWindows §1.1
+(its clauses (d) and (j)), CrystalsAndSyntomicWindows §3.4 (the Artin–Schreier statement),
+CrystalsAndSyntomicWindowsPartII §2.4 (the Cartier statement), CrystalsAndSyntomicWindowsPartII §3.5
+(its clause (e)) and CrystalsAndSyntomicWindowsPartIV §3.4 (its clause (e)).
 
 ## Downstream consumers
 
@@ -1381,6 +1394,8 @@ two ends of `𝔾_m` and the Laurent structure of `G_c` and `L_c`.
   `CochainComplex.mappingCocone.snd`, `CochainComplex.mappingCocone.lift`: the mapping cocone, which is
   the fibre of 0.8(a), its projection to the source, its second coordinate (a cochain of degree `−1`)
   and its maps in.
+- `CochainComplex.mappingCocone.triangle`: the triangle `fibre f → X → Y → (fibre f)[1]`, whose third
+  map induces on cohomology the connecting map `δ` of 0.8(a) (`fibreδ`).
 - `CochainComplex.mappingCone.map`: the map of mapping cones induced by a commutative square, whose
   shift by `−1` is the map of fibres of 0.8(a).
 - `HomologicalComplex.single`, `HomologicalComplex.homologyMap`,
@@ -1436,6 +1451,9 @@ two ends of `𝔾_m` and the Laurent structure of `G_c` and `L_c`.
 - §1.1(a), (c), (f), (h), (i): the rings `Gᵍ`, `ℓ`, `GW`, `G_c`, `L_c`, `W`, `Wₙ` with `c`, `a`, `φ`,
   `σ`, `δ`, `ιᵥ`, the reductions and the readings into Laurent series (injective at the ends,
   bijective globally).
+- §1.1(d): the Laurent coefficients `c_i : GW → ℤ_p`, read modulo `pⁿ` on the reduction to
+  `(ℤ/pⁿ)[T, T⁻¹]`; they give the coefficient sequences of `P` and `V` in 3.6(b)(v), 3.6(d) and
+  3.7(e).
 - §1.1(j): supports of elements of `GW`, and a common support for a matrix.
 - §1.1(k)(i)–(iii): tails, the window projection, its kernel and the multiplication rule.
 - §2.3(h), (i): the maps `pc` and `ṽ`.
