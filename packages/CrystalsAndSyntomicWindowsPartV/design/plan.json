@@ -16,7 +16,7 @@
      "id": "0.3",
      "kind": "theorem",
      "name": "Matrix.det_mem_maximalIdeal_pow_of_rank",
-     "statement": "For a commutative ring R, a maximal ideal m with residue field kappa and an N x N matrix M over R, det M lies in m^(N - r), r the rank over kappa of M modulo m.",
+     "statement": "For a commutative ring R, a maximal ideal m with residue field kappa and an N x N matrix M over R, det M lies in m^(N - r), r the rank over kappa of M modulo m. Its case of a local ring with m = (w) principal, w^(dim ker(M mod m)) divides det M, is Tau Ceti Matrix.pow_finrank_residueKer_dvd_det; 0.3 drops locality and principality.",
      "hypotheses": [
       "R commutative",
       "m maximal",
@@ -109,7 +109,7 @@
      "id": "1.1a",
      "kind": "theorem",
      "name": "Matrix.pow_corank_dvd_det_of_reduction",
-     "statement": "For a reduction pi : R -> k at p onto a field that is a local homomorphism and an N x N matrix M over R, p^(dim_k ker(M mod pi)) divides det M; if k has characteristic p and 0 < n <= p^d then n divides p^d in R.",
+     "statement": "For a reduction pi : R -> k at p onto a field that is a local homomorphism and an N x N matrix M over R, p^(dim_k ker(M mod pi)) divides det M (cited: Tau Ceti Matrix.pow_finrank_residueKer_dvd_det with w = p, R being local with maximal ideal pR and k its residue field); if k has characteristic p and 0 < n <= p^d then n divides p^d in R.",
      "hypotheses": [
       "pi reduction at p onto a field",
       "pi local",
@@ -120,7 +120,7 @@
       "where": "FrobeniusPolynomials/Corank.lean, corank and cast_dvd_power"
      },
      "prerequisites": [
-      "target:0.3",
+      "tauceti:Matrix.pow_finrank_residueKer_dvd_det",
       "roadmap:AbelianDualityAndLiftingPartII 1.1(b)"
      ],
      "api": [],
@@ -268,7 +268,7 @@
       "target:1.1c",
       "target:1.1d",
       "roadmap:CrystalsAndSyntomicWindowsPartIV 3.4(g)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII 1.3(d)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII 3.3(d)",
       "roadmap:CrystalsAndSyntomicWindows 2.3(f)",
       "roadmap:CrystalsAndSyntomicWindows 2.3(g)",
       "roadmap:AbelianDualityAndLiftingPartII 3.5(e)"
@@ -601,7 +601,7 @@
   {
    "roadmap": "CrystalsAndSyntomicWindowsPartIII",
    "sections": [
-    "1.3(d)"
+    "3.3(d)"
    ],
    "what": "tangent maps of lifted homomorphisms in coordinates; good test rings"
   },
@@ -617,9 +617,10 @@
    "roadmap": "AbelianDualityAndLifting",
    "sections": [
     "1.1",
-    "2.3"
+    "2.3",
+    "3.5(c)"
    ],
-   "what": "groups over a base, abelian schemes, tangent modules; isogenies and the image and degree theorems (Isog)"
+   "what": "groups over a base, abelian schemes, tangent modules; isogenies and the image and degree theorems (Isog); the degree of Verschiebung (3.5(c)), in an example of Layer 1"
   },
   {
    "roadmap": "AbelianDualityAndLiftingPartII",
@@ -700,7 +701,7 @@
    "neededBy": [
     "1.1b"
    ],
-   "detail": "For k a field of characteristic p and a finite group scheme N = Spec Lambda over k with trivial Frobenius, lifts u_1..u_r of a basis of m/m^2 give Lambda = k[X_1..X_r]/(X_i^p), r = dim Lie N, and N has order p^(dim Lie N) (Stix 2012, Proposition 48). Route through invariant derivations D_i = (id tensor d_i) o Delta. Checks: alpha_p, mu_p, the kernel of the p^2-power map of G_a.",
+   "detail": "For k a field of characteristic p and a finite group scheme N = Spec Lambda over k with trivial Frobenius, lifts u_1..u_r of a basis of m/m^2 give Lambda = k[X_1..X_r]/(X_i^p), r = dim Lie N, and N has order p^(dim Lie N) (the algebra isomorphism: Stix 2012, Proposition 48; Demazure 1972, Chapter II, §5, the reference Stix gives for his section on characteristic p). Route through invariant derivations D_i = (id tensor d_i) o Delta. Checks: alpha_p, mu_p, the kernel of the p^2-power map of G_a.",
    "needs": "The structure and order of a finite group scheme over a field whose Frobenius is trivial.",
    "supplier": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
    "section": "Layer R07.1: Finite flat group schemes and `p`-divisible groups"

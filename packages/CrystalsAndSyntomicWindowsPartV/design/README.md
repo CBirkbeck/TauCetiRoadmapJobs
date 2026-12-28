@@ -26,8 +26,8 @@ The headline theorems are these.
   ring homomorphism with `deg f ∣ det ρ(f)` for every isogeny `f`. If `v ∈ End G` acts on geometric points
   as `q` times the geometric Frobenius and `s` fixes the characteristic polynomial of `ρ(v)`, then that
   polynomial is `q^(2g) P_G(X/q)`, `P_G` the Frobenius polynomial of `G`, so `trace ρ(v) = q · tr G`; this
-  holds given the Frobenius-polynomial hypothesis and the identity of degrees with determinants on Tate
-  modules.
+  holds given the Frobenius-polynomial hypothesis, the identity of degrees with determinants on Tate
+  modules, and the image and degree theorems for isogenies.
 - *The crystalline trace identity.* Let `A` be an abelian scheme over `𝔾 = Spec 𝔽_p[T, T⁻¹]` with a model
   of its universal vector extension over the weak completion `GW` of `ℤ[T, T⁻¹]`, `V` the Verschiebung
   matrix of the crystal for the Frobenius lift `T ↦ T^p`, and `k` a field with `p^d` elements. Given the
@@ -61,7 +61,7 @@ proves the trace identity.
   `π(x) = 0` exactly when `p` divides `x` (AbelianDualityAndLiftingPartII 1.1 (b)); weak completeness at
   `p` and dagger-finiteness are those of AbelianDualityAndLiftingPartII 1.1 (a), and a *good test ring*
   is a ring weakly complete at `p` on which `p` is a non-zero-divisor (CrystalsAndSyntomicWindowsPartIII,
-  Notation). A *Frobenius lift* of a ring `T` is a ring endomorphism `σ` with `p ∣ σ(t) − t^p` for every
+  Conventions). A *Frobenius lift* of a ring `T` is a ring endomorphism `σ` with `p ∣ σ(t) − t^p` for every
   `t` (Tau Ceti `TauCeti.DeltaRing.IsFrobeniusLift`).
 - **Groups.** For a ring `S`, a *group over `S`* is a commutative group over `Spec S` in the sense of
   AbelianDualityAndLifting 1.1, with its points `A(s)` for every point `s` of `Spec S` with values in a
@@ -166,7 +166,9 @@ proves the trace identity.
 
 Let `R` be a commutative ring, `𝔪` a maximal ideal with residue field `κ = R/𝔪`, and `M` an `N × N` matrix
 over `R`. Then `det M ∈ 𝔪^(N − r)`, where `r` is the rank over `κ` of the reduction of `M` modulo `𝔪`. If
-`R` is local with maximal ideal `pR`, this says that `p^(dim_κ ker(M mod 𝔪))` divides `det M`.
+`R` is local with maximal ideal `ϖR`, this says that `ϖ^(dim_κ ker(M mod 𝔪))` divides `det M`, which is
+Tau Ceti's `Matrix.pow_finrank_residueKer_dvd_det`; §0.3 drops the hypotheses that `R` be local and `𝔪`
+principal (the last Check is over a ring that is not local).
 
 Route. Mathlib's `Matrix.exists_rank_normal_form` gives invertible `Ȳ`, `Z̄` over `κ` and a permutation `e`
 with `Ȳ · M̄ · Z̄` the block matrix with `1_r` in the corner and zeros elsewhere, read through `e`. Lift `Z̄`
@@ -245,10 +247,12 @@ AbelianSchemesAndArithmeticModuli Layer A6.
 (a) *Determinants over a lift of a field.* Let `π : R → k` be a reduction at `p` onto a field `k` that is a
 local homomorphism, and `M` an `N × N` matrix over `R`. Then `p^(dim_k ker(M mod π))` divides `det M`.
 Moreover, if `k` has characteristic `p` and `0 < n ≤ p^d` for natural numbers `n`, `d`, then `n` divides
-`p^d` in `R`. Route: `ker π = pR` is a maximal ideal, `(pR)^c = p^c R`, and
-`dim_k ker(M mod π) = N − rank_k(M mod π)`, so the first claim is §0.3 (locality is not used there). For the
-second write `n = p^a·b` with `p ∤ b`; `π(b) ≠ 0`, so `b` is a unit of `R` (`π` is local), and
-`p^a ≤ n ≤ p^d` gives `a ≤ d`; hence `p^d = n · b⁻¹ · p^(d−a)`. Status: T1.
+`p^d` in `R`. The first claim is Tau Ceti's `Matrix.pow_finrank_residueKer_dvd_det` with `ϖ = p`: an
+element `x` of `R` is a unit exactly when `π(x) ≠ 0` (`π` is local and `k` a field), so `R` is local with
+maximal ideal `ker π = pR`, and `π` identifies `k` with its residue field and `M mod π` with the reduction
+of `M` modulo that ideal. (§0.3 is the form of that bound over a maximal ideal of any commutative ring.)
+Route of the second claim: write `n = p^a·b` with `p ∤ b`; `π(b) ≠ 0`, so `b` is a unit of `R` (`π` is
+local), and `p^a ≤ n ≤ p^d` gives `a ≤ d`; hence `p^d = n · b⁻¹ · p^(d−a)`. Status: T1.
 
 (b) *Isogenies whose kernel is killed by Frobenius.* Let `k` be a field of characteristic `p`, `A`, `B`
 groups over `k` and `f : A → B` an isogeny such that for every ring `T` of characteristic `p`, every point
@@ -335,9 +339,9 @@ induction proves. Route. `#Idx = 2 dim A` (CrystalsAndSyntomicWindows 2.3 (f)). 
 most `dim_k ker(M mod π)`. Indeed, with `Θ` the tangent map of `f̃`, (C3) says that the coordinate
 isomorphisms carry `ker Θ` into `ker(M mod π)`; the vector inclusion is injective
 (CrystalsAndSyntomicWindows 2.3 (g)) and intertwines `f_vec` with `Θ` (CrystalsAndSyntomicWindowsPartIII
-1.3 (d)), so `dim ker f_vec ≤ dim ker Θ`; the projections of tangent spaces of the universal vector
+3.3 (d)), so `dim ker f_vec ≤ dim ker Θ`; the projections of tangent spaces of the universal vector
 extensions onto those of `A`, `B` are onto (CrystalsAndSyntomicWindows 2.3 (g)) and intertwine `Θ` with
-`Tan f` (CrystalsAndSyntomicWindowsPartIII 1.3 (d)), and the tangent spaces of `E_A`, `E_B`, respectively
+`Tan f` (CrystalsAndSyntomicWindowsPartIII 3.3 (d)), and the tangent spaces of `E_A`, `E_B`, respectively
 `A`, `B`, have equal dimensions `2 dim A`, respectively `dim A` (CrystalsAndSyntomicWindows 2.3 (f)), so
 the induced map from the cokernel of `Θ` onto that of `Tan f` is onto and `dim ker Tan f ≤ dim ker Θ`.
 *Induction on `deg f`*, for all abelian varieties at once. If `p ∤ deg f`, `deg f` is a unit of `R` (`π`
@@ -348,7 +352,7 @@ composite). As `deg q > 1`, `deg r < deg f`, and the induction gives `deg r ∣ 
 dimension of the kernel of its matrix modulo `π`. In the first case of (d), `deg q ≤ p^(dim ker Tan q) ≤ p^e`;
 in the second, `deg q = #ker ≤ p^(dim ker q_vec) ≤ p^e` by (c), `Ω` being perfect. So `deg q ∣ p^e` by (a),
 second claim, and `p^e ∣ det` by (a), first claim. The products divide. Status: T1, from (a)–(d), the
-tangent facts of CrystalsAndSyntomicWindowsPartIII 1.3 (d) and (C1)–(C3).
+tangent facts of CrystalsAndSyntomicWindowsPartIII 3.3 (d) and (C1)–(C3).
 
 (f) *Over every field of characteristic `p`.* The statements (d) and (e) hold with "`k` a finite field of
 characteristic `p`" replaced by "`k` a field of characteristic `p`", with the same routes: (b) and (c) hold
@@ -357,13 +361,13 @@ residue characteristic `p`. The formal library's proof of the inequality of (b) 
 and so needs `k` finite; the route of (b) above does not. (d) and (e) are the case `k` finite. Status: T2
 for the form of (d), T1 for the form of (e) given it.
 
-*Needs:* §0.3; CrystalsAndSyntomicWindows 1.1; CrystalsAndSyntomicWindows 2.3; CrystalsAndSyntomicWindows
-3.4; CrystalsAndSyntomicWindowsPartIII 1.3; CrystalsAndSyntomicWindowsPartIV 3.4; AbelianDualityAndLifting
+*Needs:* CrystalsAndSyntomicWindows 1.1; CrystalsAndSyntomicWindows 2.3; CrystalsAndSyntomicWindows
+3.4; CrystalsAndSyntomicWindowsPartIII 3.3; CrystalsAndSyntomicWindowsPartIV 3.4; AbelianDualityAndLifting
 1.1; AbelianDualityAndLifting 2.3; AbelianDualityAndLiftingPartII 1.1; AbelianDualityAndLiftingPartII 1.2;
 AbelianDualityAndLiftingPartII 3.5; AbelianSchemesAndArithmeticModuli §A3.1; SchemeAndStackFoundations
 §§3.8 and 4.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.1 (its section on finite group schemes
 of height one, which this roadmap adds); Mathlib `Matrix.rank`, `Matrix.det`,
-`exists_prime_orderOf_dvd_card`; Tau Ceti `Matrix.rank_map`,
+`exists_prime_orderOf_dvd_card`; Tau Ceti `Matrix.pow_finrank_residueKer_dvd_det`, `Matrix.rank_map`,
 `TauCeti.formallyEtale_iff_bijective_mapBaseChange`.
 
 **Checks.**
@@ -374,10 +378,11 @@ of height one, which this roadmap adds); Mathlib `Matrix.rank`, `Matrix.det`,
 - *(b), degenerate and sharp cases.* For `f = id`, `deg f = 1 = p^0`. For the relative Frobenius
   `Fr : E → E^(p)` of an elliptic curve, the kernel is killed by Frobenius, `Tan Fr = 0` and `deg Fr = p = p^1`.
 - *(b), the Frobenius hypothesis is needed.* `[p]` on an elliptic curve in characteristic `p` has `Tan [p] = 0`,
-  so `p^(dim ker Tan [p]) = p`, but `deg [p] = p²`. Its kernel is not killed by Frobenius: for `E` ordinary it
-  contains the constant group `ℤ/p`, whose coordinate ring has idempotents `e` with `e^p = e ≠ 0 = ι(e)^p`;
-  for `E` supersingular its coordinate ring is `k[u]/(u^(p²))`, local with one-dimensional cotangent space,
-  and `u^p ≠ 0`.
+  so `p^(dim ker Tan [p]) = p`, but `deg [p] = p²`. Its kernel is not killed by Frobenius: for `E` ordinary its
+  coordinate ring has an idempotent `e ≠ 0` vanishing at the identity, the complement of the identity
+  component (over an algebraic closure the kernel contains the constant group `ℤ/p`), and
+  `e^p = e ≠ 0 = ι(e)^p`; for `E` supersingular its coordinate ring is `k[u]/(u^(p²))`, local with
+  one-dimensional cotangent space, and `u^p ≠ 0`.
 - *(b), the characteristic is needed.* Over a field of characteristic `0` no ring of characteristic `p`
   receives a ring map from `k`, so the hypothesis holds vacuously, while `[2]` on an elliptic curve over `ℚ`
   has degree `4` and injective tangent map.
@@ -399,18 +404,19 @@ of height one, which this roadmap adds); Mathlib `Matrix.rank`, `Matrix.det`,
   `q`-Frobenius endomorphism `π_E` (degree `q`), (e) gives `q ∣ det ρ_m(π_E)` and `q ∣ det ρ_m(π̂_E)`, `π̂_E`
   the dual, and `det ρ_m([n]) = n²`.
 - For the Verschiebung of fibres, (C4) gives the matrix `P · E`, whose determinant is a unit times
-  `p^(dim A)`; the degree of the Verschiebung is `p^(dim A)` (AbelianDualityAndLifting 3.5), in agreement with
+  `p^(dim A)`; the degree of the Verschiebung is `p^(dim A)` (AbelianDualityAndLifting 3.5 (c)), in agreement with
   the form of (e) for homomorphisms between two models.
 
 ### Dependencies
 
-§1.1 (a) needs §0.3. §1.1 (b) needs CrystalsAndSyntomicWindows 3.4, AbelianDualityAndLifting 1.1 and the
-section that this roadmap adds to FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.1. §1.1 (c) needs
+§1.1 (a) needs Tau Ceti `Matrix.pow_finrank_residueKer_dvd_det` and AbelianDualityAndLiftingPartII 1.1.
+§1.1 (b) needs CrystalsAndSyntomicWindows 3.4, AbelianDualityAndLifting 1.1 and the section that this
+roadmap adds to FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.1. §1.1 (c) needs
 CrystalsAndSyntomicWindows 2.3 and CrystalsAndSyntomicWindows 3.4 and Tau Ceti `Matrix.rank_map`. §1.1 (d)
 needs §1.1 (b), CrystalsAndSyntomicWindows 2.3, CrystalsAndSyntomicWindows 3.4, AbelianDualityAndLifting
 2.3, AbelianSchemesAndArithmeticModuli §A3.1 and SchemeAndStackFoundations §§3.8 and 4.1. §1.1 (e) needs
 §1.1 (a)–(d), CrystalsAndSyntomicWindows 1.1, CrystalsAndSyntomicWindows 2.3,
-CrystalsAndSyntomicWindowsPartIII 1.3, CrystalsAndSyntomicWindowsPartIV 3.4, AbelianDualityAndLiftingPartII
+CrystalsAndSyntomicWindowsPartIII 3.3, CrystalsAndSyntomicWindowsPartIV 3.4, AbelianDualityAndLiftingPartII
 1.1, AbelianDualityAndLiftingPartII 1.2 and AbelianDualityAndLiftingPartII 3.5. §1.1 (f) needs what (d) and
 (e) need.
 
@@ -635,7 +641,9 @@ The formal library OAI26lib (folder lean/OAI, read as text, machine-written and 
 statements of §§1.1 and 2.2 on its own groups, models, packages and comparisons. Paths are under
 lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials unless they begin otherwise.
 
-- §0.3: the case `𝔪 = pR` is Corank.lean, corank; the general form over a maximal ideal is this roadmap's.
+- §0.3: the case `𝔪 = pR` of a local ring is Corank.lean, corank, and Tau Ceti's
+  `Matrix.pow_finrank_residueKer_dvd_det` has the case of any local ring with principal maximal ideal; the
+  general form over a maximal ideal is this roadmap's.
 - §0.4: Recover.lean, frobenius_recovery, which assumes `R` a domain of characteristic `0`, `S` a field of
   characteristic `0`, `s`, `ι`, `j` injective and a natural number for the integer; §0.4 weakens these.
 - §1.1: (a) Corank.lean, corank and cast_dvd_power; (b) Height.lean, degree_height (the inequality for
@@ -670,7 +678,9 @@ lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials unless they beg
 
 This roadmap owns §§0.3, 0.4, 1.1 and 2.2 above and writes two sections into suppliers on main:
 AbelianSchemesAndArithmeticModuli §A6.44 and FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.45 (Exact
-supplier contracts, below). §0.3 is owned here as the general form of the determinant bound that §1.1 (a) needs;
+supplier contracts, below). §0.3 is owned here as the general form of the determinant bound over a maximal
+ideal: it generalises Tau Ceti's `Matrix.pow_finrank_residueKer_dvd_det` (a local ring with principal maximal
+ideal), and §1.1 (a) uses the library's case;
 §0.4 is owned here because §2.2 is its only use and its hypotheses (a ring with a Frobenius-like endomorphism)
 are those of this roadmap.
 
@@ -681,13 +691,13 @@ Stated by other roadmaps and cited, not stated again:
   and Verschiebung of fibres, maps of universal vector extensions, dimensions, coordinates, the tangent
   sequence, `pc` and `ṽ` (2.3 (b), (e)–(i)); the Artin–Schreier sequence with its ingredient on
   differentials and the coordinate ring of the kernel of an isogeny (3.4, 3.4 (a), 3.4 (b)).
-- CrystalsAndSyntomicWindowsPartIII: tangent maps of lifted homomorphisms in coordinates (1.3 (d)) and good
-  test rings.
+- CrystalsAndSyntomicWindowsPartIII: tangent maps of lifted homomorphisms in coordinates (3.3 (d)) and good
+  test rings (its Conventions).
 - CrystalsAndSyntomicWindowsPartIV: packages, the Verschiebung matrix and the naturality of `P` (3.4 (e)),
   comparisons and the class of crystal theories (3.4 (g)). Its construction of a crystal theory (3.4 (h)) is
   not used.
 - AbelianDualityAndLifting: groups over a base, abelian schemes and tangent modules (1.1), isogenies with
-  the image and degree theorems (2.3).
+  the image and degree theorems (2.3), the degree of Verschiebung (3.5 (c), in an example of Layer 1).
 - AbelianDualityAndLiftingPartII: weak completeness and dagger-finiteness (1.1 (a)), reductions (1.1 (b)),
   universal vector extensions and their existence (1.2 (c), (e)), models and their existence (3.5 (e)).
 - NeronModelsAndHeightsPartII: the Frobenius polynomial, its trace, the theorem for `G` and the
@@ -697,7 +707,9 @@ Stated by other roadmaps and cited, not stated again:
   the product form of determinants of polynomials (§A6.9).
 - SchemeAndStackFoundations: invariant differentials (§3.8) and the étale criterion (§4.1).
 - FiniteFlatGroupsAndIntegralPadicHodgeTheory: Frobenius-fixed Witt vectors (§R07.2.18).
-- Already in the library: the determinant of a polynomial in a matrix as a resultant (Tau Ceti
+- Already in the library: for a square matrix `A` over a local ring whose maximal ideal is generated by `ϖ`,
+  `ϖ^(dim ker Ā)` divides `det A`, `Ā` the reduction of `A` (Tau Ceti `Matrix.pow_finrank_residueKer_dvd_det`),
+  which §1.1 (a) cites and §0.3 generalises; the determinant of a polynomial in a matrix as a resultant (Tau Ceti
   `Matrix.det_aeval_eq_resultant`), which §2.2 (a) cites; the descent of the characteristic polynomial of a
   `σ`-conjugation-invariant matrix (Tau Ceti `TauCeti.WittVector.exists_padic_charpoly`), which §2.2 (d) does
   not need.
@@ -724,6 +736,9 @@ default the natural degrees), `Polynomial.resultant_eq_prod_eval` (over a domain
 
 ### From Tau Ceti
 
+- `Matrix.pow_finrank_residueKer_dvd_det`: for a local ring `R` whose maximal ideal is generated by `ϖ` and a
+  square matrix `A` over `R`, `ϖ` to the dimension over the residue field of the kernel of the reduction of `A`
+  (`Matrix.residueKer`) divides `det A`; with `ϖ = p` it is the first claim of §1.1 (a).
 - `Matrix.rank_map`: the rank of a matrix over a field is unchanged by a ring homomorphism to another field.
 - `Matrix.det_mem_prod_col_ideals`: if every entry of column `j` lies in an ideal `J_j`, then
   `det A ∈ ∏_j J_j`.
@@ -749,8 +764,8 @@ injectivity of `ṽ`), 3.4 (a) and 3.4 (b): as listed in Scope and ownership, at
 
 ### From TauCetiRoadmap.CrystalsAndSyntomicWindowsPartIII
 
-1.3 (d): the tangent map of the map `f̃` of universal vector extensions covers `Tan f` and is `f_vec` on the
-vector block; the notion of good test ring.
+3.3 (d): the tangent map of the map `f̃` of universal vector extensions covers `Tan f` and is `f_vec` on the
+vector block; the notion of good test ring (its Conventions).
 
 ### From TauCetiRoadmap.CrystalsAndSyntomicWindowsPartIV
 
@@ -762,7 +777,9 @@ of crystal theories, which is data. Nothing of its construction is used.
 
 1.1 (groups over a base, abelian schemes; 1.1 (g), tangent modules and tangent maps at the identity); 2.3
 (isogenies and degrees over a field; the clauses (image), (surjectivity criterion), (dim), (positive
-degree), (degree of a composite) and (rank) form the input (Isog)).
+degree), (degree of a composite) and (rank) form the input (Isog)); 3.5 (c) (for an abelian variety `A` over
+a field of characteristic `p`, the Verschiebung is an isogeny of degree `p^(dim A)`; used only in the second
+example of Layer 1).
 
 ### From TauCetiRoadmap.AbelianDualityAndLiftingPartII
 
@@ -822,8 +839,10 @@ Section this roadmap adds to FiniteFlatGroupsAndIntegralPadicHodgeTheory:
   all `a ∈ Λ`, equivalently `u^p = 0` for all `u ∈ 𝔪`. Let `Lie N` be the kernel of `N(k[ε]) → N(k)`, a
   `k`-vector space with `c ∈ k` acting through `ε ↦ cε`, and let `u_1, …, u_r ∈ 𝔪` lift a basis of `𝔪/𝔪²`. Then
   `r = dim_k Lie N`, the map `X_i ↦ u_i` is an isomorphism of `k`-algebras `k[X_1, …, X_r]/(X_1^p, …, X_r^p) ≅ Λ`,
-  and `N` has order `p^(dim_k Lie N)` (Stix 2012, Proposition 48, p. 43). Route: (i) `𝔪` is spanned over `k` by
-  finitely many elements of `p`-th power `0`, so it is nilpotent. (ii) Onto: for `Λ′` the `k`-subalgebra
+  and `N` has order `p^(dim_k Lie N)`. The isomorphism is Stix 2012, Proposition 48, p. 43, whose proof takes
+  the same lifts (Demazure 1972, Chapter II, §5, is the reference Stix gives for his section on characteristic
+  `p`, which contains it); the equality `r = dim_k Lie N` is step (iii) of the route. Route: (i) `𝔪` is spanned
+  over `k` by finitely many elements of `p`-th power `0`, so it is nilpotent. (ii) Onto: for `Λ′` the `k`-subalgebra
   generated by the `u_i`, `𝔪 ⊆ Λ′ + 𝔪^j` for every `j`, by induction from `𝔪 ⊆ Λ′ + 𝔪²`, so `Λ′ = Λ`. (iii) `Lie N`
   is the space of `k`-linear `d : Λ → k` with `d(ab) = ι(a)d(b) + ι(b)d(a)`, through `d ↦ (a ↦ ι(a) + d(a)ε)`,
   compatibly with sums and scalars (Tau Ceti `TauCeti.derivationLinearEquivTangentKer`); such `d` vanish on `k`
@@ -842,6 +861,8 @@ Section this roadmap adds to FiniteFlatGroupsAndIntegralPadicHodgeTheory:
 
 ## References
 
+- **Demazure 1972.** Michel Demazure, *Lectures on p-divisible groups*, Lecture Notes in Mathematics 302,
+  Springer (1972), Chapter II, §5.
 - **OAI26lib.** OpenAI, formal library accompanying the OpenAI Math Release preprints, github.com/openai/math,
   folder lean/OAI, commit 25d68c0 (2026), Apache License 2.0; machine-written and not refereed, read as text.
   Files under AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials (Corank, Height, VecBound, SmallFactor,

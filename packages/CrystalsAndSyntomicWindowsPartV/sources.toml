@@ -53,3 +53,18 @@ status = "certified"
 accessed = "2026-12-28"
 version_note = "Revision of 18 September 2012 on the author's page; printed page numbers; cited for the section this roadmap adds to FiniteFlatGroupsAndIntegralPadicHodgeTheory (R07.1.45), used by 1.1 (b)"
 cited_for = ["1.1"]
+
+[[source]]
+id = "Dem72"
+authors = "Michel Demazure"
+title = "Lectures on p-Divisible Groups"
+year = 1972
+venue = "Lecture Notes in Mathematics 302, Springer"
+doi = "10.1007/bfb0060741"
+locator_scheme = "chapter"
+locator = "Chapter II, §5"
+url = "https://doi.org/10.1007/bfb0060741"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text: Chapter II, §5 is the reference Stix 2012 gives for its §8.5 (characteristic p), which contains Proposition 48; cited beside Stix 2012 for the section this roadmap adds to FiniteFlatGroupsAndIntegralPadicHodgeTheory (R07.1.45), used by 1.1 (b)"
+cited_for = ["1.1"]
