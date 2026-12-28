@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~210",
+  "head": "71c17c1b78390c12bd432ef54404dfddcba81d7a",
+  "pr": 9810,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 28 changed lines since 8c4420f. The one supplier addition, §3.15 (tangent modules of a group scheme over a base), was checked: statement, route and 3 Checks computed (Gm, Ga, GL2, mu_p, R = 0, constant S3) and all hold. R01 (P2): its core is already stated on main by JetSchemesAndArcSpaces §5.2 (m = 0) and FunctorOfPoints §5.1, both consumers of this roadmap. C01: the Tau Ceti declaration named for the affine case gives the group identification only. Seeded sample: none in changed text. Automatic checks rerun: depcheck 0 problems; sections 0 findings; gate clean except outside-folder for the PR's own AbelianDualityAndLifting folder; Suggested.lean elaborates (exit 0, sorry warnings only). Previous review (of #7685) left nothing open. Filed text: none.",
+  "text": "6c6f50705412cffd",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§3.15 restates what JetSchemesAndArcSpaces §5.2 (case m = 0) and FunctorOfPoints §5.1 already state, so the tangent kernel of a group scheme gets a second owner",
+    "where": "AbelianDualityAndLifting README: re-point its SchemeAndStackFoundations §3.15 citations",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~210"
+   }
+  ]
+ }
+}
