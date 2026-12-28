@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~43",
+  "head": "f95e1f4531c74744e64bb724a407564690b8687e",
+  "pr": 9836,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 58 changed lines since 8c4420f. Checked the one added supplier section A4.15 (vector extension of a biextension): clauses (a)-(d), three Checks and route recomputed (alpha_p/mu_p Lie algebras, unit and inverses of the factor-set group, transpose on vector parts, V(F)=Spec Sym(F^dual) convention against A4.2); its citations A2.12 (at #9810 head f3fbafb), A4.2 and SchemeAndStackFoundations 1.15; Tau Ceti baerSum/extClass_baerSum at the pin; duplication searched on main, open heads and the pins. Seeded sample lies wholly in untouched text; the change has no locators. Automatic checks: dependency check 0 problems; section check one UNRESOLVED (A2.12) set aside as a false positive, since it resolves to 0 findings on a merge with #9810; supplier-gap check passed; Suggested.lean elaborates with sorry warnings only. Corrections: Needs line omits SASF 1.16 and a Lie-algebra owner (probe with them: depcheck and sections 0); A4.15 also added by #9835.",
+  "text": "63a5117b5040e773",
+  "supplier_gaps": "add"
+ }
+}
