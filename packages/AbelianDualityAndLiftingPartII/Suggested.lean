@@ -33,9 +33,10 @@ The headline theorems stated here are:
 * README 3.8: the same along every henselian pair `(R, I)` with `R/I` Noetherian, for an abelian
   scheme over `R/I` with a relatively ample class (`exists_lift_of_separatesTorsionOnFibres`);
 * README 3.9: models over a henselian pair `(R, pR)` with `R/pR` Noetherian and every finite
-  projective `R/pR`-module free: the product of two abelian schemes with a class separating
-  `p`-torsion on the fibres is the reduction of a projective abelian scheme `B` over `R` with
-  `H¹(B, O_B)` free, and the first factor is a retract of it
+  projective `R/pR`-module free: for abelian schemes `A`, `D` over `R/pR` with relatively ample
+  classes and a class on `A × D` separating `p`-torsion on the fibres, there is a projective
+  abelian scheme `B` over `R` with `H¹(B, O_B)` free such that `A` is a retract of the reduction
+  `B_(R/pR)`, by homomorphisms `i : A → B_(R/pR)` and `r : B_(R/pR) → A` with `r ∘ i = id_A`
   (`exists_model_of_separatesTorsionOnFibres`).
 
 The headline theorems not statable at the pins:

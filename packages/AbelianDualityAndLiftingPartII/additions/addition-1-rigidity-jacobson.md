@@ -56,9 +56,12 @@ injective on it and `ob(Γ′) = 0`. A flat lift `Γ ⊆ X³` of `Γ′` maps is
 deformation of the graph of the group law of a fibre of `X₀` is a graph by (I), of a group law by
 (a), and it lifts along small extensions by the Artinian case; SchemeAndStackFoundations §4.27(b)
 lifts the graph of the group law of `X₀` to a closed subscheme `Γ ⊆ X³` flat over `R`, which is a
-graph by (I). Tau Ceti has the injectivity of restriction along a surjective base change
+graph by (I). Tau Ceti has the injectivity of restriction along a surjective base change, for a
+source `A` over `S` with `Γ(V, O_S) → Γ(A_V, O_A)` bijective for every affine open `V ⊆ S`
 (`TauCeti.AlgebraicGeometry.AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`); the
-reduction `Spec R/I → Spec R` is not surjective, which is why (1) passes through (J).
+reduction `Spec R/I → Spec R` has image `V(I)`, so it is surjective only when `I` lies in the
+nilradical of `R` (`Spec 𝔽_p → Spec ℤ_p` misses the generic point), which is why (1) passes through
+(J).
 *Needs:* A0.3, A1.2; SchemeAndStackFoundations §§3.8, 4.1, 4.26 and 4.27; JacobianChallenge §C.2;
 EllipticSurfacesAndUniruledness §0.4; Mathlib `HenselianRing`, `IsNoetherianRing`,
 `Ideal.iInf_pow_eq_bot_of_isLocalRing`; Tau Ceti
