@@ -1119,7 +1119,9 @@ Dependencies of this layer list for this section.
   coefficient of negative index), so `(g, (ι_0 g, ι_∞ g))` lies in the kernel of
   `H⁰(U × ∏ D) → H⁰(∏ L)`, `(g, e) ↦ (ιᵥ g − eᵥ)`, which is `H⁰(tot F)` as `H^(−1)(∏ L) = 0`; it is
   nonzero because the reading of `g` has the coefficient `1 ≠ 0` of `Wₙ`. For `n = 0` or `I = ∅`
-  every group of this section is `0`, and the conclusion of (i) holds at `j = 0` too.
+  the module coefficient system of (a), the total complex of `mFile(m, n, j)` and `Slot(I, n, j)`
+  are `0` (`T_0 = 0`, `W₀ = 0`), and the conclusion of (i) holds at `j = 0` too; the point
+  coefficients of (c), `X ↦ A(X.r)`, do not depend on `n` and need not vanish.
 - *The rule at `p = 2`.* For `n = 1`, `j = 2`, `D = 0` and `P` the scalar matrix `−T` (support `1`,
   `1·1 ≤ 2`), `f` acts in each coordinate by `a ↦ ιᵥ(T)·σ(a)`, and the rule gives, in one
   coordinate, in the window coordinates `l = −1, 0, 1` of `W₁^3`,
