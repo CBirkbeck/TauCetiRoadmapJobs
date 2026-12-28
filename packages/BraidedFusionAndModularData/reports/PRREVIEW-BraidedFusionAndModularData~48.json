@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~48",
+  "head": "6ae2edffd1a5be5cc95fed0abdfca04a175f7634",
+  "pr": 9792,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 113 changed lines since 83e3e2c; scope check passed (1.3 and 1.4 are in Nikshych, Contemp. Math. 728 (2019), Theorem 3.2 and Corollary 4.8, read on arXiv; 3.4 extends EGNO 8.13-8.16); the added sections 1.3, 1.4 and 3.4 were checked mathematically (proof of 1.4 step by step; Checks recomputed on Fibonacci, C3, Rep(A5), Rep(C3) and Vec(C3) over Q); the 14 PresentationsOfMonoidalCategories citations of 3.4 were resolved on main; seeded sample recomputed; EGNO 7.13, 8.5, 8.6 and DGNO Prop. 3.7 locators checked; gate OK (all counts 0), dependency check 0 problems, section check 0 findings, signs 0 problems; Suggested.lean unchanged and elaborates with 15 sorry warnings only; corrections: C01 cite Nikshych Cor. 4.8 for 1.4, C02 D != 0 for pre-modular C not given by 3.3, C03 two adders of ids 1.3 (#7707) and 3.4 (#6762); format note N01 on the splitting-condition Check",
+  "text": "3d7d069b6e06aa9e",
+  "supplier_gaps": "add"
+ }
+}
