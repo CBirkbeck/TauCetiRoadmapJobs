@@ -796,7 +796,8 @@ the Lie bundle of a smooth group scheme); CrystalsAndSyntomicWindows 1.1.
 ### Examples
 
 - The filtration `3ⁿℤ` of `ℤ` (not complete) and of `ℤ_3` (complete).
-- The grid `e = u⁻¹` of `𝔾_a`: levels `uⁿk[[u]]`, cells `u^(j+1)k[[u]]`, the sandwich attained.
+- The grid `e = u⁻¹` of `𝔾_a`, with gap `1`: levels `uⁿk[[u]]`; for `j ≥ 4` (that is `j > 3γ`), cells
+  `u^(j+1)k[[u]]`, attaining the lower bound of the sandwich.
 - `𝔾_m` over `𝔽_q[[u]]`: Lang's theorem on `1 + u^j k̄[[u]]`.
 
 ### Dependencies
