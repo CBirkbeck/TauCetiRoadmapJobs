@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~31",
+  "head": "f3fbafbf85be79701147b7654cc5adaff5b9f199",
+  "pr": 9810,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "review of the change against main: 27 changed lines since 8c4420f. Checked the supplier addition §6.19 (identities, degree, fppf epimorphism, uniqueness, induction route, four Checks) on G_m, G_a, elliptic curves, étale groups and α_p; opened the two Tau Ceti declarations it names and two more its route uses at the pin; placement and numbering; duplication on main and at the open heads; the consumer's use in AbelianDualityAndLifting §3.5; the pull request's description against the head. Seeded sample: no target falls in changed or affected text. Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning. Scope decided in scope by a maintainer; Scope line written as fact.",
+  "text": "eccc954572f1fab1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f3fbafbf85be79701147b7654cc5adaff5b9f199",
+   "head": "f3fbafbf85be79701147b7654cc5adaff5b9f199",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
