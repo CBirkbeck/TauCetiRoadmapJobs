@@ -167,7 +167,9 @@ def IsWeaklyComplete (p : ℕ) (A : Type u) [CommRing A] : Prop :=
       ∃ a : A, ∀ n : ℕ, a - ∑ j ∈ Finset.range n, (p : A) ^ j * x j ∈ Ideal.span {(p : A) ^ n}
 
 /-- **Conventions**, after AbelianDualityAndLiftingPartII §1.1 (a). A test ring at `p`: a ring
-weakly complete at `p` in which `p` is `0` or a nonzerodivisor. -/
+weakly complete at `p` in which `p` is `0` or a nonzerodivisor. This is not Tau Ceti's
+`TauCeti.IsTestRing`, which is another notion (absolutely integrally closed reduced rings in which
+any two elements are comparable for divisibility after splitting along an idempotent). -/
 def IsTestRing (p : ℕ) (A : Type u) [CommRing A] : Prop :=
   IsWeaklyComplete p A ∧ ((p : A) = 0 ∨ IsRegular (p : A))
 

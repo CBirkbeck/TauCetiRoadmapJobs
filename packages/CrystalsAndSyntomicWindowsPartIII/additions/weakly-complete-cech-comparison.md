@@ -19,7 +19,8 @@ function* assigns to every `T` in `𝒯`, every `x ∈ X(T)` and every `i` with 
 element `b(x; i) ∈ T`, and a *chart 1-cocycle* assigns `c(x; i, j) ∈ T` to every `x` lying in the charts
 `i` and `j`, both naturally in `T` (the value at `x∘Spec φ` is `φ` of the value at `x`), with
 `c(x; i, k) = c(x; i, j) + c(x; j, k)`; a local function is *compatible* if `b(x; i) = b(x; j)` whenever
-both are defined. Prove:
+both are defined. Prove the clauses (i) and (iii) below; the companion clause (ii), for all rings, is
+the library's and is recorded after them.
 
 - (i) Let `R` be dagger-finite at `p` (`p` need not be prime, nor a nonzerodivisor of `R`),
   `π : X → Spec R`, and suppose `(π, g) : X → Spec R × ℙ^ι` is a closed immersion. Every compatible

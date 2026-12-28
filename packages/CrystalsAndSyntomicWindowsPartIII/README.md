@@ -61,8 +61,8 @@ really use (4.7). Layers 1, 2 and 3 are independent of each other; Layer 4 uses 
   *dagger ring* `A†` (the weak completion of `A` at `p` relative to the image of `ℤ`), *test ring at `p`*
   (weakly complete, with `p = 0` or `p` a nonzerodivisor) and *dagger-finite at `p`* (a quotient of `B†`
   for `B` of finite type over `ℤ`) are those of AbelianDualityAndLiftingPartII §1.1(a); the Lean file
-  writes weak completeness and test rings out as `IsWeaklyComplete` and `IsTestRing`. Two facts on
-  dagger rings are used throughout, for every `p`: `A†` is weakly complete at `p`, and every ring map
+  writes weak completeness and test rings out as `IsWeaklyComplete` and `IsTestRing` (not Tau Ceti's
+  `TauCeti.IsTestRing`, another notion). Two facts on dagger rings are used throughout, for every `p`: `A†` is weakly complete at `p`, and every ring map
   from `A` to a ring weakly complete at `p` extends in exactly one way to `A†`. A *good test ring at
   `p`* is a ring weakly complete at `p` in which `p` is a nonzerodivisor.
 - **Groups given by their points.** `K` is a base ring. A commutative group `G` over `Spec K` is the
@@ -182,10 +182,12 @@ lying over the point `π∘x` of `A`. Prove: every abelian scheme over `K` has a
 probe is flat and Taylor-good (CrystalsAndSyntomicWindows §1.2(h): smooth, with a ring retraction
 `B → K`, and `B ⊗_K k` a domain for every field `k` over `K`); and for two probes `P`, `Q` of `A` there is
 a probe with maps to `P` and `Q` forming a fibre square over `A`, written `P ×_A Q`. Route (T2): `A` is
-projective over `K`, so it has an ample line bundle, and Jouanolou's device (the section on it that
-TransferToTheTorus adds to SchemeAndStackFoundations Layer 4, applied as in CrystalsAndSyntomicWindows
-§1.2(i)) gives an affine `Y` with `Y → A` a torsor under a vector bundle, Zariski-locally on `A` an
-affine space, through which every morphism from an affine scheme factors; `Y` is a probe. The
+projective over `K`, closed in `ℙ^ι_K` for a finite set `ι`, so the coordinates `x_j` are sections of
+the restriction of `O(1)` to `A` whose non-vanishing loci are affine (closed in the standard charts) and
+cover `A`. Jouanolou's device (the section on it that CrystalsAndSyntomicWindows adds at the end of
+SchemeAndStackFoundations Layer 4, applied as in CrystalsAndSyntomicWindows §1.2(i)) then gives an
+affine `Y` with `Y → A` a torsor under a vector bundle, Zariski-locally on `A` an affine space, through
+which every morphism from an affine scheme factors; `Y` is a probe. The
 retraction `B → K` is a lift of the zero section (the torsor is trivial over the affine `Spec K`); for a
 field `k` over `K`, `Y_k` is smooth over `k`, connected (it maps openly onto the connected `A_k` with
 connected fibres) and has a rational point, hence is geometrically integral (SchemeAndStackFoundations
@@ -304,8 +306,9 @@ gives (2) and (3). (OAI26lib, WeakCompletion/Unique.lean: universal.)
 *Needs:* AbelianDualityAndLifting 1.1 (groups over a base and abelian schemes);
 AbelianDualityAndLiftingPartII 1.1 (dagger-finite rings and their dagger rings);
 AbelianDualityAndLiftingPartII 1.2 (universal vector extensions); CrystalsAndSyntomicWindows 1.2 (testers,
-descent to dagger-finite rings, lifting of points); SchemeAndStackFoundations §0.8; SchemeAndStackFoundations
-Layer 4 (its section on Jouanolou's device, which TransferToTheTorus adds); AdicSpacesPartIV Layer F1 (its
+descent to dagger-finite rings, lifting of points); SchemeAndStackFoundations §0.8;
+SchemeAndStackFoundations Layer 4 (its section on Jouanolou's device, which CrystalsAndSyntomicWindows
+adds); AdicSpacesPartIV Layer F1 (its
 section on algebraic and weakly complete Čech cochains on projective schemes over dagger-finite rings);
 Tau Ceti
 `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`,
@@ -371,7 +374,7 @@ CrystalsAndSyntomicWindows 1.2 (testers); SchemeAndStackFoundations §§0.8 and 
 AbelianDualityAndLiftingPartII 1.2(b), AbelianDualityAndLiftingPartII 1.2(c),
 CrystalsAndSyntomicWindows 1.2(d), CrystalsAndSyntomicWindows 1.2(h), CrystalsAndSyntomicWindows 1.2(i),
 SchemeAndStackFoundations §0.8, SchemeAndStackFoundations Layer 4 (the section on Jouanolou's device that
-TransferToTheTorus adds), AdicSpacesPartIV Layer F1 (its section on algebraic and weakly complete Čech
+CrystalsAndSyntomicWindows adds), AdicSpacesPartIV Layer F1 (its section on algebraic and weakly complete Čech
 cochains on projective schemes over dagger-finite rings), and Tau Ceti's Čech comparison and affine
 vanishing. 1.5 uses 1.1, AbelianDualityAndLifting 1.1(a),
 AbelianDualityAndLiftingPartII 1.1(a), CrystalsAndSyntomicWindows 1.2(d) and SchemeAndStackFoundations §§0.8
@@ -896,8 +899,8 @@ It leaves to named roadmaps:
   §1.1;
 - Ferrand pushouts, of which 2.2(a) is the case of two surjections:
   NeronModelsAndSemistableAbelianVarietiesPartII §1.1;
-- Jouanolou's device: the section that TransferToTheTorus adds to SchemeAndStackFoundations Layer 4, used in
-  1.1(a) and through CrystalsAndSyntomicWindows §1.2(i);
+- Jouanolou's device: the section that CrystalsAndSyntomicWindows adds at the end of SchemeAndStackFoundations
+  Layer 4, used in 1.1(a) and through CrystalsAndSyntomicWindows §1.2(i);
 - spreading out and fibre loci, used in 1.5: SchemeAndStackFoundations §§0.8 and 0.9;
 - the formal logarithm with its radius, with which 4.4 is compared: HeightsRationalPointsAndObstructions
   §§1.15b and 1.16;
@@ -981,19 +984,20 @@ kernel of reduction on points over `R[ε]`, `R`-modules through `ε ↦ aε`, na
 `dlog_D : G(s) → Tan_s G`, additive and natural, with `dlog_D(x) = G(e_D)(x) − G(c)(x)`; for `𝔾_m` it is
 `x ↦ x⁻¹·Dx`.
 
-### From TauCetiRoadmap.TransferToTheTorus
-
-Its Addition (4)(ii), the section it adds to SchemeAndStackFoundations Layer 4 (Jouanolou's device): for a
-quasi-compact scheme `Y` with an ample line bundle, an affine morphism `W → Y` that is a torsor under a vector
-bundle, through which every morphism from an affine scheme to `Y` lifts.
-
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 §0.8 (*rational_point_component*: a connected scheme smooth over a field with a rational point is
 geometrically integral; *flat_proper_fibre_loci*: for a proper flat morphism of finite presentation the locus
 of geometrically integral fibres is open); §0.9 (*finite_presentation_limits*: schemes and morphisms of finite
 presentation over a limit descend to a finite stage, with flatness, smoothness, properness and closed
-immersions); Layer 4, the section on Jouanolou's device that TransferToTheTorus adds.
+immersions); Layer 4, the section *Jouanolou's device: affine torsors under vector bundles* that
+CrystalsAndSyntomicWindows adds at the end of that layer (*jouanolou_device*): for a scheme `X` with
+invertible sheaves `L_j` and global sections `s_j ∈ Γ(X, L_j)`, finitely many, whose non-vanishing loci are
+affine and cover `X` (so for a quasi-compact scheme with an ample invertible sheaf, the `L_j` powers of it),
+an affine scheme `X̃` with a morphism `π : X̃ → X` that is a torsor under the vector group of a finite locally
+free module, Zariski-locally on `X` the projection `U × 𝔸^m → U`, so affine, smooth and surjective, and
+through which every morphism from an affine scheme to `X` lifts. In 1.1(a) it is applied to an abelian
+scheme `A` closed in `ℙ^ι_K`, with the coordinates as the `s_j`.
 
 ### From TauCetiRoadmap.NeronModelsAndSemistableAbelianVarietiesPartII
 
@@ -1045,7 +1049,7 @@ module `F` is the sum of the images of the maps `Γ(X, F ⊗ L^n) ⊗ L^(−n) �
 rings it argues there (the extension property, `A†/pⁿA† = A/pⁿA`, Noetherianity and dagger-finiteness of `C†`
 for `C` of finite type over a dagger-finite ring, flatness of `C → C†`) are, for every `p`,
 AbelianDualityAndLiftingPartII §1.1(a)(ii), (iii) and (v), and the clauses (a) and (b) of the section on weak
-completeness relative to a subring above. Status, as filed: (i) is stated as the formal library states it and
+completeness relative to a subring above. Status: (i) is stated as the formal library states it and
 is proved there; (iii) for `F = O_X` is the step from which the library derives (i), and for a general `F` it
 is the library's statement for modules over the chart rings of `ℙ^ι` over `R`, read on `X` through the
 reduction to the chart rings; the route of §F1.19 is an outline of the library's (T2) (OAI26lib,
