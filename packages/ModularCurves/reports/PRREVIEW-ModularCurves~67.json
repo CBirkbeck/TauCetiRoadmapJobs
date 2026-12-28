@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurves~67",
+  "head": "c8edfcd1ba492d851d3800434b9da82651745443",
+  "pr": 9831,
+  "folder": "ModularCurves",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 51 changed lines since 8c4420f. Checked the rewritten spreading-out paragraph of §0.5 (agreement locus, enlargement, Check, Needs line) and the supplier-contracts bullet against the pinned Tau Ceti and Mathlib declarations they name; the previous R01 (quasi-compact S_i) and N01, N02 are repaired; the seeded sample's §0.5 has no source locator in the changed passages; automatic checks all pass, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates (31 sorry warnings); fingerprint kind strengthened is right; description agrees with the head; Katz-Mazur not readable.",
+  "text": "639dc55f2641aab2",
+  "supplier_gaps": "add"
+ }
+}
