@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianDualityOnToriPartII~2",
+  "head": "0cf6c37d7be0c7a2f0fd983d8d956f4c31183cf5",
+  "pr": 9800,
+  "folder": "AbelianDualityOnToriPartII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review at the head the earlier review read (no change in the folder). Sample: all 13 sections (0.11, 0.13, 1.1-1.3, 2.4-2.6, 3.7-3.10, 3.12); 32 printed locators read in Tate 1968, Milne ADT, Suzuki (arXiv v4) and the manuscript; 25 files of the formal library at commit 25d68c0 opened (15 whole). Automatic checks rerun: all pass; dependency check 157 roadmaps, 1031 edges, 0 problems; section check 0 findings; no supplier gap. Elaboration: six sorry warnings only; #check of the ten declarations matches the README; one-tactic probe closes none of the six theorems. Supplier addition SchemeAndStackFoundations 3.9 reviewed and recomputed. Supplier citations resolved on main, at two open heads and against six board texts of the family. Earlier review: no finding; its C01 partly repaired in the description, C02, C03 and N01 stand. New small correction C04: the pinned Tau Ceti lemma HomologicalComplex.HomologySequence.δ_comp_δ_eq_neg is the exact 3x3 case of 3.7(a) and is not named. Filed text (board issue 45409): 15 parts compared, no departure.",
+  "text": "7e026eca5ef999df",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0cf6c37d7be0c7a2f0fd983d8d956f4c31183cf5",
+   "head": "a882d7d4248a26379cdcb644578119566b05b622",
+   "findings": 4,
+   "lines": 11,
+   "folders": [
+    "AbelianDualityOnToriPartII",
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the rebase that follows the merge of another of these pull requests must renumber the second-merged §3.9 and its citations; no edit at this head can do it.",
+    "where": "renumbering at the rebase after another SchemeAndStackFoundations §3.9 merges first",
+    "raised": "PRREVIEW-AbelianDualityOnToriPartII~2"
+   }
+  ]
+ }
+}
