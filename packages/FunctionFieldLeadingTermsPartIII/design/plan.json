@@ -642,12 +642,17 @@
       {
        "name": "columns_blocks",
        "kind": "characterisation",
-       "statement": "with u = 1/p, V = P diag(1, p) satisfies the relation with e = (1, 0), diag = (p, 1)"
+       "statement": "for I two singleton blocks and P the identity, u = 1/p: V = P diag(1, p) forces e = (1, 0), diag = (p, 1); V = P diag(p, 1) forces e = (0, 1); u = 1 with V = P diag(1, p) needs 1 = p^(e_2 + 1), impossible"
       },
       {
        "name": "weight_value",
        "kind": "computation",
        "statement": "weight(e, M) = (2M - 1) g for e = 1 on the first of two blocks of size g"
+      },
+      {
+       "name": "columns_zero",
+       "kind": "non-example",
+       "statement": "zero columns do not determine their weights: P = V = 0 satisfies the relation with every e in {0, 1}^I and every u"
       }
      ]
     },
@@ -671,7 +676,7 @@
       "target:2.4e",
       "target:2.5c",
       "target:2.5d",
-      "mathlib:Matrix.eval_charpolyRev",
+      "tauceti:Matrix.eval_charpolyRev_eq_det_one_sub_smul",
       "roadmap:FunctionFieldLeadingTerms §3.10"
      ],
      "api": [],
@@ -766,7 +771,7 @@
       {
        "name": "match_constant",
        "kind": "computation",
-       "statement": "for V = 1 and L = (1 - X/p, 1 - X), (p^d - 1) 1 - p^d (1 - p^(-d)) = 0"
+       "statement": "for V = 1, L = (1 - X/p, 1 - X) and M >= 1, tr(W^d) = 1 and (p^d - 1) 1 - p^d (1 - p^(-d)) = 0; at M = 0 the trace is 0 and the discrepancy 1 - p^d is a unit, so they match at (0, n) only for n = 0"
       }
      ]
     },

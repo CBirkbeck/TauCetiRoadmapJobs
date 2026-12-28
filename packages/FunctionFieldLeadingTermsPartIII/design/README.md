@@ -146,12 +146,14 @@ that remain once their homes have proved the others.
   weighted bounds (2.4) on `ℚ_[p]`; the Fredholm bound and the horizontal cost (2.5(c), (e)) on window
   matrices over `ℤ_[p]` with Mathlib's `Matrix.charpolyRev`; Dwork's trace formula on windows (2.6(a))
   on Mathlib's `LaurentPolynomial`; the Teichmüller power sums (2.6(b)) in Mathlib's `WittVector` of
-  `GaloisField`; and the readouts (3.9(b), (d), (e)). Frames, window comparisons, the weak completion,
-  families, heights and `Ш` are not carried by the pinned libraries, so 1.1(d)–(g), 1.2, 2.6(c), 2.7,
-  2.8(b), 3.9(c), 3.10 and 3.12 stay in this README. The single level 3.9(a) (abelian groups, a
-  biadditive map to `ℚ`, a probe pair), the cross estimate 2.6(d) and the horizon 2.8(a) (coefficient
-  families, window matrices and fractions over `ℚ_p`) are statable on the same carriers as 1.1(b) and
-  2.5, but they are steps of the routes of 3.9(c) and 2.8(b), not headlines, and stay in this README too.
+  `GaloisField`; and the readouts (3.9(b), (d), (e)). The weak completion is Tau Ceti's
+  `TauCeti.Dagger.weakCompletion`, but frames, window comparisons, the Laurent coefficients and the
+  Teichmüller evaluation on it (CrystalsAndSyntomicWindows §1.1, clauses (d) and (e)), families, heights
+  and `Ш` are not carried by the pinned libraries, so 1.1(d)–(g), 1.2, 2.6(c), 2.7, 2.8(b), 3.9(c), 3.10
+  and 3.12 stay in this README. The single level 3.9(a) (abelian groups, a biadditive map to `ℚ`, a probe
+  pair), the cross estimate 2.6(d) and the horizon 2.8(a) (coefficient families, window matrices and
+  fractions over `ℚ_p`) are statable on the same carriers as 1.1(b) and 2.5, but they are steps of the
+  routes of 3.9(c) and 2.8(b), not headlines, and stay in this README too.
 
 ## Layer 1: Lengths at one finite level
 
@@ -519,14 +521,14 @@ otherwise (`b = c + 1 > c`): the window entry at `((i, a), (j, b′))` has preci
 `2π(b′) − π(a) − 1`, since `|a − p b′| ≥ 2b·π(b′) − |a| > b(2π(b′) − π(a) − 1)`; so `fro` has precision
 `δ(b′) + π(b′) − π(a) + 1` (as `π(b′) − 3 ≥ δ(b′)` in both cases); apply 2.4(d) with `w = δ`, `t = π`, and
 `Σ δ ≥ floorCost(I, b)`. (e) Over `ℚ_p`, `H = (1 − z·fro(V, M, u))·diag(p^(e_j))` by the column relation,
-so `det H = fred(V, M, u)(z)·p^weight(e, M)` (Mathlib `Matrix.eval_charpolyRev`); apply 2.4(e) with
-`w = δ + e`, `t = π` and `r = 1 + ⌊M/b⌋`: the entries have precision `δ(y) + π(y) − π(x) + e(y)` by (c),
-the cap holds as `δ ≤ 0`, `e ≤ 1`, `π(y) ≤ ⌊M/b⌋` and `π(x) ≥ 0`, and `Σ δ ≥ floorCost(I, b)`. Status:
-T1. (OAI26lib, DworkTrace/Matrix.lean: Coefs, winMat, hor; DworkTrace/Window.lean: Dagger, fro,
-floorCost, fred, fred_bound, Columns, weight, hor_cost.)
+so `det H = fred(V, M, u)(z)·p^weight(e, M)` (Tau Ceti `Matrix.eval_charpolyRev_eq_det_one_sub_smul`);
+apply 2.4(e) with `w = δ + e`, `t = π` and `r = 1 + ⌊M/b⌋`: the entries have precision
+`δ(y) + π(y) − π(x) + e(y)` by (c), the cap holds as `δ ≤ 0`, `e ≤ 1`, `π(y) ≤ ⌊M/b⌋` and `π(x) ≥ 0`,
+and `Σ δ ≥ floorCost(I, b)`. Status: T1. (OAI26lib, DworkTrace/Matrix.lean: Coefs, winMat, hor;
+DworkTrace/Window.lean: Dagger, fro, floorCost, fred, fred_bound, Columns, weight, hor_cost.)
 
 *Needs:* §2.4; CrystalsAndSyntomicWindows §1.1; FunctionFieldLeadingTerms §3.10; Mathlib
-`Matrix.charpolyRev`, `Matrix.eval_charpolyRev`, `PadicInt`.
+`Matrix.charpolyRev`, `PadicInt`; Tau Ceti `Matrix.eval_charpolyRev_eq_det_one_sub_smul`.
 
 Counterparts. Dwork defines the characteristic series of `ψ∘F` as the limit of the determinants of its
 truncations to growing finite sets of monomials (Dwo62, §2, pp. 19–20); the windows here are such
@@ -540,10 +542,15 @@ truncations, kept at one finite size and estimated, never passed to the limit.
   Gauss bounds `−1` and `−2`, both at least `floorCost(I, 2) = −4·15 = −60`.
 - *Weights.* For `I = {1, …, g} ⊔ {1, …, g}` and `e = 1` on the first block, `weight(e, M) = (2M − 1)·g`;
   for `M = 0` the window is empty and the weight is `0`, as `2·0 − 1 = 0` in `ℕ`.
-- *The column relation fixes the blocks.* With `u = p⁻¹`, `V = P·diag(1, p)` satisfies the relation
-  with `e = (1, 0)` and `diag = (p, 1)`, the weights of the window comparison of
-  CrystalsAndSyntomicWindowsPartVI §3.7(e); `V = P·diag(p, 1)` satisfies it only with `e = (0, 1)` and
-  `diag = (1, p)`, the two blocks exchanged, and `u = 1` would need `e = (0, −1)`, which is not allowed.
+- *The column relation fixes the blocks on nonzero columns.* A nonzero coefficient `P_ij(k)` forces
+  `p^(e_j) = P_ij(k)/(u·V_ij(k))`, so `(P, V, u)` determine `e_j` on every nonzero column of `P`. Take
+  `I` two singleton blocks and `P` the identity (`P_ii(0) = 1`, every other coefficient `0`). With
+  `u = p⁻¹` and `V = P·diag(1, p)` the relation reads `1 = p^(e_1 − 1)` and `1 = p^(e_2)`, so `e = (1, 0)`
+  and `diag = (p, 1)`, the weights of the window comparison of CrystalsAndSyntomicWindowsPartVI §3.7(e);
+  for `V = P·diag(p, 1)` it reads `1 = p^(e_1)` and `1 = p^(e_2 − 1)`, so `e = (0, 1)` and `diag = (1, p)`,
+  the two blocks exchanged; with `u = 1` and `V = P·diag(1, p)` the second equation becomes
+  `1 = p^(e_2 + 1)`, which no `e_2 ∈ ℕ` satisfies. Zero columns do not determine their weights: for
+  `P = V = 0` every `e ∈ {0, 1}^I` and every `u` satisfy the relation.
 
 ### 2.6 Dwork's trace formula in finite form and matching
 
@@ -758,8 +765,13 @@ CrystalsAndSyntomicWindowsPartVI §3.6; Mathlib `Padic.valuation_ratCast`.
 
 ### Examples
 
-- The coefficient family of the constant matrix `1` and the fraction `(1 − X/p, 1 − X)`: they match at
-  every window, and `L(1 + p^m) = (1 − (1 + p^m)/p)/(−p^m)` has valuation `−1 − m`.
+- The coefficient family of the constant matrix `1` and the fraction `L = (1 − X/p, 1 − X)`: they match
+  at every `(M, n)` with `M ≥ 1` (the Checks of 2.6), and for `m ≥ 1`,
+  `L(1 + p^m) = ((p − 1 − p^m)/p)/(−p^m)` has valuation `−1 − m`, as `p − 1 − p^m ≡ −1` modulo `p`
+  (for `p = 2`, `m = 1`: `L(3) = 1/4`, of valuation `−2`). Both bounds are needed. At the empty window
+  `M = 0` the window trace is `0` and the discrepancy is `−p^d(1 − p^(−d)) = 1 − p^d`, of valuation `0`, so
+  they match at `(0, n)` only for `n = 0`. At `m = 0` and `p = 2` the point is `2`, where the numerator
+  `1 − 2/2` vanishes, so `L(2) = 0` has valuation `0` (Conventions), not `−1`.
 - A window matrix of a monomial `T^s`: its entries are `1` exactly where `a − p·b = s`.
 
 ### Dependencies
@@ -1152,7 +1164,8 @@ Fredholm series of the Dwork operator on overconvergent Laurent series); its rou
 limit.
 
 Already in the library, and not restated: the reversed characteristic polynomial `det(1 − X·A)` and its
-evaluation (Mathlib `Matrix.charpolyRev`, `Matrix.eval_charpolyRev`), which is `fred`; the Gauss norm of a
+evaluation `det(1 − t·A)` at any point `t` (Mathlib `Matrix.charpolyRev`, Tau Ceti
+`Matrix.eval_charpolyRev_eq_det_one_sub_smul`), which is `fred`; the Gauss norm of a
 polynomial with its ultrametric and multiplicative laws (Mathlib `Polynomial.gaussNorm`), which reads the
 Gauss bounds of 2.4; multiplicativity and injectivity of Teichmüller representatives and the integrality
 of `W(k)` (Mathlib `WittVector.teichmuller`, `WittVector.instIsDomain`); the power sums over the units of
@@ -1176,7 +1189,7 @@ and every `a`.
   of `n·M` in a free module of rank `r` is `n^r`) (1.3); `Padic.addValuation`, `Padic.valuation`,
   `Padic.valuation_ratCast`, `padicValRat`, `Polynomial.gaussNorm`, `Polynomial.isNonarchimedean_gaussNorm`,
   `Polynomial.gaussNorm_mul`, `Matrix.det_apply`, `Matrix.adjugate_apply`, `Matrix.mul_adjugate` (2.4,
-  2.8); `Matrix.charpolyRev`, `Matrix.eval_charpolyRev`, `PadicInt` (2.5); `LaurentPolynomial`,
+  2.8); `Matrix.charpolyRev`, `PadicInt` (2.5); `LaurentPolynomial`,
   `WittVector.teichmuller`, `WittVector.instIsDomain`, `GaloisField`, `Matrix.trace`,
   `FiniteField.sum_pow_units` (2.6); `PadicInt.toZModPow` (Conventions, 2.7); `AddCircle`, `Nat.sqrt`
   (3.9).
@@ -1187,6 +1200,11 @@ and every `a`.
   `d(x, y) = (dx, f x − dy)`), `CochainComplex.mappingCocone.mapOfHomotopy` (maps of fibres of commutative
   squares), `CochainComplex.mappingCocone.acyclic_mappingCocone_id` (the fibre of the identity is acyclic),
   in TauCeti/Algebra/Homology/HomotopyCategory (1.1(d)–(g)).
+- `Matrix.eval_charpolyRev_eq_det_one_sub_smul` (TauCeti/LinearAlgebra/Matrix/Charpoly/Reverse.lean:
+  `det(1 − X·A)` evaluated at `t` is `det(1 − t·A)`, for a square matrix over a commutative ring with a
+  finite index type), for 2.5(e).
+- `TauCeti.Dagger.weakCompletion` (TauCeti/RingTheory/Dagger/WeakCompletion/Basic.lean), the carrier of
+  the weak completion `GW` of CrystalsAndSyntomicWindows §1.1, clause (c) (Conventions, 2.6(b)).
 - `CochainComplex.bockstein` (TauCeti/Algebra/Homology/CochainComplex/NormalizedDecalage/Bockstein.lean),
   for comparison only (Scope and ownership).
 
