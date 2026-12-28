@@ -1,0 +1,829 @@
+{
+ "roadmap": "NeronModelsAndHeights",
+ "title": "Néron models and heights: the line over F_p, Néron models over base curves, identity models and volumes",
+ "parent": null,
+ "summary": "Supplier part serving finiteness of Sha and the BSD rank and leading-coefficient formula over global function fields (stated in DivisorClassesOnSurfacesOverFiniteFields given named inputs), reached through NeronModelsAndHeightsPartII and FunctionFieldLeadingTerms. Over the base curves of DIV-III: the line over F_p with torus and ends, over-covers, covers etale over the torus and places of large degree (1.1); Neron models over a base with existence, quasi-projectivity given (R0)_k (T2, the formal library's construction, with the cube and multiplication theorems of AbelianSchemesAndArithmeticModuli), abelian reduction over an open set and bijectivity on points over DVRs of ramification index one (2.2); identity models (2.3); the Lie bundle, Euler characteristic and volumes (3.4). Three additions to NeronModelsAndSemistableAbelianVarieties: (A1) regular base change, (A2) finite index of identity-component sections, (A3) the Lie bundle of a smooth group scheme.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The projective line over F_p and tools on bases",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "Laurent.endMap",
+     "statement": "For a prime p: G_p = F_p[T, T^-1], L_p = F_p((T)); the ends 0 and infinity with sgn(0) = 1, sgn(infinity) = -1; for a ring map R -> S the coefficientwise maps R[T,T^-1] -> S[T,T^-1] and R((T)) -> S((T)); for every ring R and end e the end map iota_e : R[T,T^-1] -> R((T)), the ring map that is the identity on coefficients and sends T^i to T^(sgn(e) i).",
+     "hypotheses": [
+      "p prime",
+      "R, S commutative rings"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LaurentSeries/Defs.lean (G, L, sgn, Gmap, Lmap, endMonomial, ι, coeff_ι)"
+     },
+     "prerequisites": [
+      "mathlib:LaurentPolynomial",
+      "mathlib:LaurentSeries",
+      "mathlib:HahnSeries",
+      "mathlib:ZMod"
+     ],
+     "api": [
+      {
+       "name": "coeff_endMap",
+       "role": "evaluation",
+       "statement": "the coefficient of T^i in iota_e(a) is the coefficient of T^(sgn(e) i) in a; sgn(e)(sgn(e) i) = i; iota_e is injective"
+      },
+      {
+       "name": "coeffMap_functorial",
+       "role": "functoriality",
+       "statement": "coefficientwise maps are ring maps, preserve identities, composites and isomorphisms, and commute with iota_e"
+      },
+      {
+       "name": "endMap_infty",
+       "role": "structure",
+       "statement": "iota_0 is the inclusion of Laurent polynomials in Laurent series and iota_infinity is iota_0 composed with T |-> T^-1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "endMap_infty_value",
+       "kind": "computation",
+       "statement": "iota_infinity(T + T^-2) = T^-1 + T^2; a definition with iota_infinity = iota_0 would put T in F_p[[T]] at infinity"
+      },
+      {
+       "name": "endMap_naturality",
+       "kind": "computation",
+       "statement": "for Z -> F_3, the reduction of iota_infinity(2T - T^-1) = 2T^-1 - T is 2T^-1 + 2T = iota_infinity(2T + 2T^-1)"
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "construction",
+     "name": "Line.base",
+     "statement": "Line_p: the base with k = F_p, X = P^1 = Proj F_p[X0, X1], pi its structure map. The torus inclusion j : Spec G_p -> P^1 is Spec of F_p[T] -> G_p followed by the chart with coordinate T = X0/X1; it is an open immersion with image the intersection of the two standard charts. The ends 0 = [0:1] and infinity = [1:0] are places of degree one, distinct, ends = {0, infinity}, and a place is an end iff it is not in the image of j. The window of the line is (Spec G_p, j, the factorisation of eta, ends).",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/GlobalFunctionFields/Line.lean (B, j, endpt, ends, mem_ends, win)"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1",
+      "tauceti:TauCeti.AlgebraicGeometry.projectiveLine",
+      "tauceti:TauCeti.AlgebraicGeometry.projectiveLine.torusInclusion",
+      "tauceti:TauCeti.AlgebraicGeometry.projectiveLine.polynomialChartι",
+      "tauceti:TauCeti.AlgebraicGeometry.projectiveLine.infinity",
+      "mathlib:AlgebraicGeometry.IsOpenImmersion",
+      "mathlib:Polynomial.toLaurent",
+      "target:1.1a"
+     ],
+     "api": [
+      {
+       "name": "line_isBase",
+       "role": "structure",
+       "statement": "Line_p is a base: smooth of relative dimension one, projective, geometrically connected"
+      },
+      {
+       "name": "functionField",
+       "role": "evaluation",
+       "statement": "the function field is F_p(T) and eta factors through j by G_p -> F_p(T)"
+      },
+      {
+       "name": "tauceti_carrier",
+       "role": "compatibility",
+       "statement": "j is Tau Ceti's torusInclusion (ZMod p), landing in the chart of index 1 with Laurent parameter T"
+      }
+     ],
+     "tests": [
+      {
+       "name": "line_F2_places",
+       "kind": "computation",
+       "statement": "for p = 2 the degree-one places are T = 0, 1, infinity; the ends are T = 0 and infinity; T = 1 and T^2+T+1 = 0 lie in the torus"
+      },
+      {
+       "name": "tauceti_infinity_is_end_zero",
+       "kind": "non-example",
+       "statement": "Tau Ceti's projectiveLine.infinity is [0:1], where T = 0: it is the end 0; reading it as the end infinity swaps the signs"
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "definition",
+     "name": "OverCover",
+     "statement": "For a cover of bases f : B -> C and windows s of B, t of C, an over-cover of f from s to t is h : U_s -> U_t making the square (j_s, h; f, j_t) cartesian.",
+     "hypotheses": [
+      "f a cover of bases",
+      "s, t windows"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/GlobalFunctionFields/Window.lean (BaseCover, OverCover)"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1",
+      "mathlib:CategoryTheory.IsPullback"
+     ],
+     "api": [
+      {
+       "name": "overCover_unique",
+       "role": "characterisation",
+       "statement": "an over-cover is unique if it exists, and exists iff the image of j_s is f^-1 of the image of j_t; then w is an end of s iff f(w) is an end of t"
+      },
+      {
+       "name": "overCover_comp",
+       "role": "functoriality",
+       "statement": "the identity is an over-cover of the identity cover; over-covers compose along composite covers"
+      }
+     ],
+     "tests": [
+      {
+       "name": "overCover_cartesian",
+       "kind": "non-example",
+       "statement": "the torus minus T = 1 mapping into the torus over the identity cover commutes but is not cartesian"
+      },
+      {
+       "name": "overCover_frobenius",
+       "kind": "non-example",
+       "statement": "for the cover [X0:X1] |-> [X0^p:X1^p], the over-cover T |-> T^p is finite flat but nowhere etale"
+      }
+     ]
+    },
+    {
+     "id": "1.1L",
+     "kind": "theorem",
+     "name": "Belyi.misses",
+     "statement": "Let n > 0, AS_n : A^1 -> A^1 the map x |-> x^(p^n) - x, and f : X -> P^1_{F_p} with f o eta = c o AS_n o x for some x in K, c the chart of coordinate T. Then for every place v with deg v dividing n, f(v) is not in the image of the torus inclusion j.",
+     "hypotheses": [
+      "B a base",
+      "n > 0",
+      "deg v divides n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/GlobalFunctionFields/Tools.lean (AS, AS_etale, misses)"
+     },
+     "prerequisites": [
+      "mathlib:IsIntegrallyClosed",
+      "mathlib:FiniteField.pow_card_pow",
+      "target:1.1b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "AS_divisibility",
+       "kind": "non-example",
+       "statement": "on P^1 with x = T, n = 1: places T = a in F_p map to the end 0; a place of degree 2 maps into the torus, deg 2 not dividing 1"
+      },
+      {
+       "name": "AS_zero",
+       "kind": "degenerate",
+       "statement": "n = 0 is excluded: AS_0 is the zero map, not etale"
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "BaseTools",
+     "statement": "(i) For every base B and nonempty open U of X there are a cover of bases f : B -> Line_p, a window w of B with image in U, and an etale over-cover h of f from w to the window of the line. (ii) For every base B, nonempty open U and n in N there is a place v in U with deg v > n. (ii') For every scheme Y of finite type over a finite field of characteristic p, every open V containing a non-closed point and every n, V has a closed point y with #k(y) > p^n.",
+     "hypotheses": [
+      "B a base (DIV-III §1.1)",
+      "U nonempty open"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/GlobalFunctionFields/Spec.lean (class BaseTools); Tools.lean (instance); Finite.lean (finite_V_le, high_V); closed term BaseTools.functionBSD, Assembly/BirchSwinnertonDyer.lean"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1",
+      "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.5.6",
+      "roadmap:SchemeAndStackFoundations §0.8",
+      "roadmap:AlgebraicCurves §12G",
+      "mathlib:FiniteField.nonempty_algHom_of_finrank_dvd",
+      "mathlib:JacobsonSpace",
+      "mathlib:AlgebraicGeometry.Etale",
+      "mathlib:AlgebraicGeometry.IsFinite",
+      "mathlib:AlgebraicGeometry.Flat",
+      "target:1.1b",
+      "target:1.1c",
+      "target:1.1L"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tools_line",
+       "kind": "degenerate",
+       "statement": "B = Line_p, U the torus or X: identity cover and identity over-cover"
+      },
+      {
+       "name": "tools_naive_coordinate",
+       "kind": "non-example",
+       "statement": "for y^2 = x^3 - x over F_3, x : E -> P^1 ramifies over x = 1, 2 in the torus, so it is not etale there"
+      },
+      {
+       "name": "tools_high_F2",
+       "kind": "computation",
+       "statement": "Line_2, U the torus, n = 1: the place T^2+T+1 = 0 has degree 2"
+      },
+      {
+       "name": "tools_nonclosed_needed",
+       "kind": "non-example",
+       "statement": "Y = Spec F_q, V = Y has no non-closed point and only one closed point of size q"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Néron models and identity models over a base",
+   "targets": [
+    {
+     "id": "2.2a",
+     "kind": "definition",
+     "name": "NeronModel",
+     "statement": "Neron mapping property of p : Z -> Y relative to i : S -> Y: for every smooth t : T -> Y and g : T x_Y S -> Z with p g = t pr1 there is exactly one f : T -> Z with p f = t and f pr1 = g. A Neron model of a commutative group A over Spec K: a commutative group N over X with a cartesian arrow of groups from A along eta, smooth structure map, and the Neron mapping property relative to eta. c_v(G): the number of connected components of G x_X Spec k(v)^alg fixed by every k(v)-automorphism (Nat.card).",
+     "hypotheses": [
+      "B a base"
+     ],
+     "locator": {
+      "source": "BLR90",
+      "where": "Section 1.2, Definition 1, p. 12 (mapping property); OAI26lib lean/OAI/AlgebraicGeometry/FunctionFieldBSD/NeronModels/Definition.lean (NeronMapping, NeronModel, componentNumber)"
+     },
+     "prerequisites": [
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.1",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.2",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.3",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.4",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.5",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §2.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1",
+      "tauceti:TauCeti.AlgebraicGeometry.Neron.NeronMappingProperty",
+      "tauceti:TauCeti.AlgebraicGeometry.Neron.NeronModel",
+      "tauceti:TauCeti.AlgebraicGeometry.Neron.NeronModel.grpObj",
+      "tauceti:TauCeti.AlgebraicGeometry.Neron.NeronModel.existsUnique_grpObj_isMonHom",
+      "tauceti:TauCeti.AlgebraicGeometry.Neron.NeronModel.existsUnique_iso",
+      "tauceti:TauCeti.AlgebraicGeometry.Neron.NeronModel.extendHom",
+      "tauceti:TauCeti.AlgebraicGeometry.Neron.NeronModel.homMulEquiv",
+      "mathlib:CategoryTheory.IsPullback",
+      "mathlib:Nat.card"
+     ],
+     "api": [
+      {
+       "name": "toMarked",
+       "role": "compatibility",
+       "statement": "a Neron model is a marked Neron model of NM §1.2 for j = eta, with the group law of NM §1.5, and conversely"
+      },
+      {
+       "name": "unique_iso",
+       "role": "universal property",
+       "statement": "two Neron models of A are isomorphic by exactly one group isomorphism compatible with the arrows"
+      },
+      {
+       "name": "extendHom",
+       "role": "universal property",
+       "statement": "a homomorphism C -> A, C with a cartesian arrow to a smooth commutative H over X, extends uniquely to a homomorphism H -> N"
+      },
+      {
+       "name": "sections",
+       "role": "evaluation",
+       "statement": "restriction to the generic point is a group isomorphism N(X) = A(K)"
+      },
+      {
+       "name": "componentCount",
+       "role": "compatibility",
+       "statement": "c_v(G) is the number of k(v)-points of pi_0(G_v/k(v)) (NM §2.2); c_v >= 1 and c_v = 1 for connected G_v"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Gm_not_neron",
+       "kind": "non-example",
+       "statement": "G_m over X is smooth with generic fibre G_m but a nonconstant t in K^x does not extend to a unit of Gamma(X, O) = k"
+      },
+      {
+       "name": "cv_nonsplit_I5",
+       "kind": "computation",
+       "statement": "nonsplit I_5: orbits {0},{1,4},{2,3}: c_v = 1, three k(v)-components, five geometric ones"
+      },
+      {
+       "name": "cv_constant",
+       "kind": "computation",
+       "statement": "c_v((Z/2)_X) = 2, c_v(G_a) = 1"
+      }
+     ]
+    },
+    {
+     "id": "2.2b",
+     "kind": "theorem",
+     "name": "Neron",
+     "statement": "For every base B and abelian variety A over K: (1) A has a Neron model; (2) given (R0)_k of ResolutionInPositiveCharacteristic §8.1 for the constant field k of B, every Neron model N is quasi-projective (H-quasi-projective) over X; (3) for every Neron model N some open U containing the generic point has N x_X U good and H-projective over U; (4) for every Neron model N, place v, DVR R with fraction field F and ring map phi : O_v -> R with phi(m_v)R = m_R, N(s) -> N(t) is bijective for the R-point s through phi and its F-point t. Clauses (1), (3), (4) take no further hypothesis; (R0)_k holds for every k under (R0) of DivisorClassesOnSurfacesOverFiniteFields §10.6, a named input not asserted here.",
+     "hypotheses": [
+      "B a base",
+      "A an abelian variety over K (good and H-projective)",
+      "(R0)_k (ResolutionInPositiveCharacteristic §8.1), for clause (2) only"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/NeronModels/Spec.lean (class Neron); NeronModels/Existence.lean (instance); closed term Neron.functionBSD, Assembly/BirchSwinnertonDyer.lean"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.8",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.9",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.10",
+      "roadmap:SchemeAndStackFoundations §0.8",
+      "roadmap:SchemeAndStackFoundations §0.9",
+      "roadmap:SchemeAndStackFoundations §4.13",
+      "roadmap:DerivedDeRhamCohomology §0.23",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.6",
+      "roadmap:ResolutionInPositiveCharacteristic §8.1",
+      "roadmap:ResolutionInPositiveCharacteristic §9.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.5",
+      "tauceti:TauCeti.AlgebraicGeometry.Neron.NeronModel.isCommMonObj",
+      "tauceti:TauCeti.AlgebraicGeometry.Neron.NeronModel.restrict",
+      "tauceti:TauCeti.Excellence.RegularAlgebraMap",
+      "tauceti:TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials",
+      "tauceti:TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv",
+      "mathlib:IsDedekindDomain.flat_iff_torsion_eq_bot",
+      "mathlib:KaehlerDifferential.exact_mapBaseChange_map",
+      "gap:neron-regular-base-change"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_av",
+       "kind": "computation",
+       "statement": "A = E0 x K over P^1_{F_q}: N = E0 x X, H-projective, U = X, c_v = 1"
+      },
+      {
+       "name": "zero_av",
+       "kind": "degenerate",
+       "statement": "A = Spec K: N = X, c_v = 1, U = X"
+      },
+      {
+       "name": "index_two_fails",
+       "kind": "non-example",
+       "statement": "split I_1 at v and R the valuation ring of K_v(sqrt(pi)), phi(m_v)R = m_R^2: with q the Tate parameter (R-valuation 2), the class of sqrt(pi) (R-valuation 1) in F^x/q^Z = E(F) lies on the non-identity component, bijectivity fails"
+      },
+      {
+       "name": "identity_phi",
+       "kind": "degenerate",
+       "statement": "R = O_v, phi = id: every K-point extends over Spec O_v"
+      }
+     ]
+    },
+    {
+     "id": "2.2d",
+     "kind": "theorem",
+     "name": "Neron.comparisons",
+     "statement": "A Neron model in the sense of 2.2(a) is a Neron model in the sense of DIV §10.4 and conversely, with the same c_v, which for a Neron model is the Tamagawa number of DIV §4.5; it is a marked Neron model of NM §§1.1-1.2 (Tau Ceti NeronModel); the manuscript's c_v = #pi_0(A_v)(k(v)) agrees with c_v.",
+     "hypotheses": [
+      "B a base",
+      "A an abelian variety over K"
+     ],
+     "locator": {
+      "source": "OAI26TCD",
+      "where": "Section 1.2 (data of Theorem 1.2), p. 2; Section 13.2.1, p. 64; proof of Lemma 13.7, p. 65"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "target:2.2b",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.4",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §4.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3a",
+     "kind": "definition",
+     "name": "IdentityModel",
+     "statement": "Evaluation ev_a : G(X) -> A(K) for a cartesian arrow a from A to G along eta (additive). An identity model of a Neron model N: a good quasi-projective commutative group G over X, a homomorphism iota : G -> N that is an open immersion, a cartesian arrow c from A to G along eta compatible with iota and the arrow of N; unique extension of homomorphisms from good groups with cartesian arrows along eta; ev_c injective with finite cokernel; lifting of cartesian arrows from good groups over every T -> X.",
+     "hypotheses": [
+      "B a base",
+      "N a Neron model of an abelian variety A over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/NeronModels/Identity.lean (secEval, IdentityModel)"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "mathlib:AlgebraicGeometry.IsOpenImmersion"
+     ],
+     "api": [
+      {
+       "name": "ev_additive",
+       "role": "structure",
+       "statement": "ev_a is additive"
+      },
+      {
+       "name": "identityModel_unique",
+       "role": "universal property",
+       "statement": "iota(G) = N^0, so an identity model is unique up to the unique isomorphism compatible with iota"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_pinned",
+       "kind": "non-example",
+       "statement": "if a fibre of N is disconnected, (N, id) is not an identity model; an open subgroup inside N^0 equals N^0"
+      }
+     ]
+    },
+    {
+     "id": "2.3c",
+     "kind": "theorem",
+     "name": "NeronIdentity",
+     "statement": "For every Neron model N of every abelian variety over K, the identity component N^0 with its inclusion iota and arrow c is good and satisfies every clause of an identity model after the first, and N^0 is quasi-projective (so an identity model) whenever N is. In particular, given (R0)_k (via 2.2(b)(2)), every Neron model of every abelian variety over K has an identity model.",
+     "hypotheses": [
+      "B a base",
+      "A an abelian variety over K",
+      "(R0)_k (ResolutionInPositiveCharacteristic §8.1), for the last sentence only"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/NeronModels/Identity.lean (class NeronIdentity); ConnectedComponents/Identity.lean (instance); closed term NeronIdentity.functionBSD"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "target:2.3a",
+      "roadmap:GroupSchemesOverABase §0.2",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §2.1",
+      "roadmap:SchemeAndStackFoundations §0.8",
+      "roadmap:ResolutionInPositiveCharacteristic §8.1",
+      "tauceti:TauCeti.geometricallyConnected_of_section",
+      "mathlib:AlgebraicGeometry.QuasiCompact",
+      "gap:neron-identity-finite-index"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_identity",
+       "kind": "computation",
+       "statement": "A = E0 x K over P^1: G = N, ev_c bijective, cokernel 0"
+      },
+      {
+       "name": "cokernel_bound",
+       "kind": "characterisation",
+       "statement": "#coker(ev_c) <= product of c_v(N) over the places with disconnected fibre; 1 when every c_v = 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The Lie bundle and volumes",
+   "targets": [
+    {
+     "id": "3.4a",
+     "kind": "theorem",
+     "name": "LieBundle.vb",
+     "statement": "For f : Y -> S smooth, Omega^1_{Y/S} (StableReduction §0.1) is finite locally free; near y it is free on dz_1, ..., dz_r for etale chart coordinates z : V -> A^r_S, r the relative dimension at y.",
+     "hypotheses": [
+      "f smooth"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Morphisms, Lemma 29.35.12 (02G1)"
+     },
+     "prerequisites": [
+      "roadmap:StableReduction §0.1",
+      "roadmap:SchemeAndStackFoundations §0.8",
+      "mathlib:KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale",
+      "tauceti:AlgebraicGeometry.Scheme.relativeDifferentials",
+      "tauceti:TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4b",
+     "kind": "definition",
+     "name": "AGp.lieBundle",
+     "statement": "For a commutative group G over S with zero section e: omega_G = e^* Omega^1_{G/S}; for G smooth, finite locally free, and Lie G = Hom(omega_G, O_S), finite locally free of the same rank.",
+     "hypotheses": [
+      "G a commutative group over S",
+      "G smooth for Lie G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LieAlgebras/Bundle.lean (diffs, vb, invBundle, lieBundle)"
+     },
+     "prerequisites": [
+      "target:3.4a",
+      "roadmap:SchemeAndStackFoundations §3.8",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.11",
+      "roadmap:FunctorOfPoints §5.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §4.5",
+      "tauceti:Derivation.cotangentDualBaseChangeEquiv",
+      "gap:lie-bundle-smooth-group"
+     ],
+     "api": [
+      {
+       "name": "rank",
+       "role": "structure",
+       "statement": "rank of omega_G and Lie G at s is the relative dimension at e(s)"
+      },
+      {
+       "name": "invariance",
+       "role": "structure",
+       "statement": "Omega^1_{G/S} is the pull-back of omega_G (SSF §3.8; Stacks 047I)"
+      },
+      {
+       "name": "functoriality",
+       "role": "functoriality",
+       "statement": "homomorphisms induce omega_H -> omega_G and Lie G -> Lie H"
+      },
+      {
+       "name": "affine",
+       "role": "compatibility",
+       "statement": "for G = Spec H over Spec R, omega_G = I/I^2 and Lie G its dual, commuting with base change when finite projective"
+      },
+      {
+       "name": "dualNumbers",
+       "role": "compatibility",
+       "statement": "for s : Spec R -> S with R local, s^* Lie G is the kernel of G(s[eps]) -> G(s)"
+      },
+      {
+       "name": "neron",
+       "role": "compatibility",
+       "statement": "for a Neron model, omega_N is NM §1.11's lattice and Lie N is DIV §4.5's Lie"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Gm_lie",
+       "kind": "computation",
+       "statement": "omega of G_m is free on dt/t, Lie = O"
+      },
+      {
+       "name": "mu_p_nonsmooth",
+       "kind": "non-example",
+       "statement": "mu_p over F_p: e^*Omega^1 has rank 1, relative dimension 0: smoothness needed"
+      }
+     ]
+    },
+    {
+     "id": "3.4c",
+     "kind": "definition",
+     "name": "Base.volume",
+     "statement": "For a base B and G a commutative group over X: chi(G) = sum^f_i (-1)^i dim_k H^i(X, Lie G) for G smooth (junk 0 for infinite dimension or infinite support); vol_v(G) = #G(k(v)) / #Lie_v(G), Lie_v(G) the tangent space at the origin over the k(v)-point of X at v; volume(G, E) = q^chi(G) prod_{v in E} vol_v(G).",
+     "hypotheses": [
+      "B a base",
+      "G a commutative group over X (smooth for chi)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/NeronModels/Volume.lean (lieEuler, localVolume, volume); CoherentSheaves/Euler.lean (euler)"
+     },
+     "prerequisites": [
+      "target:3.4b",
+      "roadmap:SchemeAndStackFoundations §2.5",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.eulerCharBelow",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology",
+      "mathlib:Nat.card"
+     ],
+     "api": [
+      {
+       "name": "chi_curve",
+       "role": "evaluation",
+       "statement": "chi(G) = h^0 - h^1 = Tau Ceti eulerCharBelow of Lie G at degree 2"
+      },
+      {
+       "name": "vol_smooth",
+       "role": "evaluation",
+       "statement": "for G smooth of relative dimension d, #Lie_v(G) = q_v^d and vol_v(G) = #G(k(v))/q_v^d > 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Gm_volume",
+       "kind": "computation",
+       "statement": "G_m: Lie = O, chi = 1 - g, vol_v = (q_v - 1)/q_v"
+      },
+      {
+       "name": "lie_not_omega",
+       "kind": "non-example",
+       "statement": "vector group of sections of O(1) on P^1: chi(Lie) = 2, chi(omega) = 0, volume q^2 vs 1"
+      },
+      {
+       "name": "constant_E0",
+       "kind": "computation",
+       "statement": "E0 : y^2 = x^3 - x over F_3, G = E0 x P^1: chi = 1, vol_v = 4/3 at degree-one places, volume over two of them 16/3"
+      },
+      {
+       "name": "mu_p_volume",
+       "kind": "computation",
+       "statement": "mu_p: vol_v = 1/q_v"
+      },
+      {
+       "name": "group_not_component",
+       "kind": "non-example",
+       "statement": "(Z/2)_X: vol_v = 2 while its identity component has vol_v = 1"
+      },
+      {
+       "name": "trivial_group",
+       "kind": "degenerate",
+       "statement": "G = X: chi = 0, vol_v = 1, volume = 1 including E empty"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "NeronModelsAndSemistableAbelianVarieties",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.8",
+    "§1.9",
+    "§1.10",
+    "§1.11",
+    "§2.1",
+    "§2.2"
+   ],
+   "what": "Néron mapping property, marked models, extension, uniqueness, group law, abelian schemes, existence over Dedekind schemes, étale base change, invariant differentials, identity model, component group; plus additions (A1), (A3) at the end of Layer 1 and (A2) at the end of Layer 2"
+  },
+  {
+   "roadmap": "GroupSchemesOverABase",
+   "sections": [
+    "§0.2"
+   ],
+   "what": "identity component of a smooth group over any base"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.8",
+    "§0.9",
+    "§0.15",
+    "§0.21",
+    "§2.5",
+    "§2.6",
+    "§3.8",
+    "§4.13"
+   ],
+   "what": "étale coordinates, flatness over Dedekind bases, spreading out, Popescu, regular maps, vanishing and finiteness of cohomology, invariant differentials, regular vs smooth over perfect fields"
+  },
+  {
+   "roadmap": "StableReduction",
+   "sections": [
+    "§0.1"
+   ],
+   "what": "relative differentials of a morphism over a non-affine base, with base change"
+  },
+  {
+   "roadmap": "AlgebraicCurves",
+   "sections": [
+    "§12G",
+    "§5.6"
+   ],
+   "what": "extension of morphisms from a dense open of a curve; places of bounded degree"
+  },
+  {
+   "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+   "sections": [
+    "§RD.5.6"
+   ],
+   "what": "Kedlaya's finite projections étale off the hyperplane at infinity"
+  },
+  {
+   "roadmap": "DerivedDeRhamCohomology",
+   "sections": [
+    "§0.23"
+   ],
+   "what": "p-bases: [k:k^p] = p^(dim Omega^1)"
+  },
+  {
+   "roadmap": "FunctorOfPoints",
+   "sections": [
+    "§5.1"
+   ],
+   "what": "tangent spaces by dual numbers"
+  },
+  {
+   "roadmap": "JacobianChallenge",
+   "sections": [
+    "§E.2"
+   ],
+   "what": "abelian varieties are projective (Conventions comparison)"
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A1.3",
+    "§A1.5",
+    "§A3.2"
+   ],
+   "what": "theorem of the cube and multiplication by n on abelian schemes, for the formal library's route of 2.2(b)(2); Lie of an abelian scheme (named in 3.4(b) and (A3))"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "sections": [
+    "§4.5",
+    "§10.4",
+    "§10.6"
+   ],
+   "what": "Tamagawa numbers and Lie 𝒜; Néron models and volume data of the statement file; (R) and (R₀)"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "groups over a field, abelian varieties, Lie algebra by dual numbers"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "bases, places, windows, covers, finite point sets"
+  },
+  {
+   "roadmap": "ResolutionInPositiveCharacteristic",
+   "sections": [
+    "§8.1",
+    "§9.2"
+   ],
+   "what": "(R₀)_k, the hypothesis of 2.2(b)(2) and of the last sentence of 2.3(c), and models over a curve, for the formal library's route of 2.2(b)(2)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "NeronModelsAndHeightsPartII",
+   "what": "§1.1 with (A2), §1.1(d), §2.2(a)-(b), §2.3(b), §3.4(c)"
+  },
+  {
+   "roadmap": "TransferToTheTorus",
+   "what": "§§1.1-3.4, over-covers of §1.1(c)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "what": "§1.1(a) and (A3); Parts VI and VII use §1.1(a)-(b)"
+  },
+  {
+   "roadmap": "AbelianDualityOnTori",
+   "what": "§1.1(a)-(b), and its Part II"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTerms",
+   "what": "§1.1; Part II §§2.2, 2.3(c), 3.4(c), (A3); Part III §3.4(c); Part IV §§1.1, 2.2(a), 3.4(c)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "neron-regular-base-change",
+   "title": "Base change of Néron models along regular maps of discrete valuation rings (A1)",
+   "neededBy": [
+    "2.2b"
+   ],
+   "needs": "No section states that the Néron model over a connected Dedekind scheme base changes to the Néron model along every regular local map from a local ring of the base to a discrete valuation ring.",
+   "supplier": "NeronModelsAndSemistableAbelianVarieties",
+   "section": "Layer 1: Néron models and their uniqueness (a new section at its end, after §1.11)",
+   "detail": "Filed as addition (A1) of this roadmap to NeronModelsAndSemistableAbelianVarieties (filed home: after §1.10); stated in that roadmap's generality and cited on this roadmap's Needs lines by its title. Unit: **Addition (A1), *Base change of Néron models along regular maps of discrete valuation rings*, a new\nsection at the end of Layer 1 (Néron models and their uniqueness), after §1.11.** Let `S` be a connected\nDedekind scheme with function field `K`, `A` an abelian variety over `K` with Néron model `N`, `s` a\nclosed point of `S`, and `O_(S,s) → R` a local map to a discrete valuation ring that is a regular ring\nmap, flat with geometrically regular fibres (SchemeAndStackFoundations §0.21; Tau Ceti\n`TauCeti.Excellence.RegularAlgebraMap`); put `F = Frac R`. Then `N ×_S Spec R` is the Néron model of\n`A_F` over `R`; in particular `N(R) → N(F)` is bijective.\n\nRoute. `R` is a filtered colimit of smooth `O_(S,s)`-algebras `B_i` (Néron–Popescu,\nSchemeAndStackFoundations §0.15). A regular map has `m_s R = m_R`, its closed fibre `R/m_s R` being\nregular of dimension zero, hence a field; so `F = R ⊗_(O_(S,s)) K`. Let `T` be a smooth `R`-scheme and\n`g : T_F → A_F` an `F`-morphism.\n\n- An extension of `g` to `T → N ×_S Spec R` is unique: `N` is separated, and `T_F` is schematically\n  dense in `T`, which is flat over `R` (Tau Ceti `TauCeti.ext_of_genericFiberι_eq`). So existence is\n  local on `T`, and `T` may be taken affine.\n- By SchemeAndStackFoundations §0.9 (`finite_presentation_limits`: schemes of finite presentation over\n  a limit, their smoothness and their morphisms come from a finite stage), there are an index `i`, a\n  smooth `B_i`-scheme `T_i` of finite presentation with `T = T_i ×_(B_i) R`, and a `K`-morphism `g_i`\n  from `T_i ⊗ K` to `A` inducing `g`, `F` being the colimit of the `B_i ⊗ K`.\n- `T_i` is smooth over `O_(S,s)`, the colimit of the rings of the affine open neighbourhoods of `s`; by\n  SchemeAndStackFoundations §0.9 again it is the base change of a smooth scheme `T′` over such a\n  neighbourhood, with the same generic fibre.\n- `T′` is smooth over `S`, so the mapping property of `N` (§1.1) extends `g_i` to `T′ → N`, and the\n  pull-back of this map along `T → T_i → T′` extends `g`.\n- `N ×_S Spec R` is smooth, separated and of finite type over `R` with generic fibre `A_F`, so it is the\n  Néron model of `A_F` (§1.2); the case `T = Spec R` is the bijection.\n\n§1.7 takes the same compatibility for the completion of a discrete valuation ring, §1.10 states it for\nétale base change, and the pinned Tau Ceti has it for every smooth base change\n(`TauCeti.AlgebraicGeometry.Neron.NeronModel.baseChange`). Its prerequisites are §§1.1, 1.2 and 1.4,\nSchemeAndStackFoundations §§0.9, 0.15 and 0.21, and Tau Ceti `TauCeti.ext_of_genericFiberι_eq`. Checks:\nfor `R = O_(S,s)` and the identity, the statement is the compatibility of the Néron model with\nlocalisation at `s`; for an extension of discrete valuation rings of ramification index two,\n`R/m_s R = R/m_R²` is not reduced, so the map is not regular, and the split Tate curve of the last\nCheck of §1.1 shows that the conclusion fails. Used in §2.2(c)."
+  },
+  {
+   "slug": "neron-identity-finite-index",
+   "title": "Finite index of the sections of the identity component (A2)",
+   "neededBy": [
+    "2.3c"
+   ],
+   "needs": "No section states that the sections of the open identity model have finite index in the sections of the Néron model over every connected Dedekind scheme.",
+   "supplier": "NeronModelsAndSemistableAbelianVarieties",
+   "section": "Layer 2: special fibres and component groups (a new section at its end, after §2.9)",
+   "detail": "Filed as addition (A2) of this roadmap to NeronModelsAndSemistableAbelianVarieties (filed home: after §2.2); §6.4b has the case of opens of the spectrum of the integers of a number field. Unit: **Addition (A2), *Finite index of the sections of the identity component*, a new section at the end of\nLayer 2 (special fibres and component groups), after §2.9.** Let `S` be a connected Dedekind scheme with\nfunction field `K`, `A` an abelian variety over `K`, `N` its Néron model and `N⁰ ⊂ N` the open identity\nmodel of §2.1. Then the sections `N⁰(S)` form a subgroup of finite index of `N(S) = A(K)`. The quotient\n`N(S)/N⁰(S)` embeds into `∏_(t∈T) Φ_t(κ(t))`, where `T` is the finite set of closed points of `S` at\nwhich the fibre of `N` is not connected and `Φ_t` is the component group of that fibre (§2.2).\n\nRoute. `N(S) = A(K)` by the mapping property for `S` itself. `A` extends to an abelian scheme over a\nnonempty open `U` of `S` (§1.9), which is a Néron model of `A` over `U` (§1.8), as is the restriction of\n`N` to `U` (§1.10). By uniqueness (§1.4), `N` is an abelian scheme over `U`, so the fibres of `N` are\nconnected at the points of `U` and `T` is finite. Send a section `σ` to the classes of its values `σ(t)`,\n`t ∈ T`, in `∏_(t∈T) Φ_t(κ(t))`, a finite group, `Φ_t` being finite étale over `κ(t)` (§2.2); this is a\nhomomorphism. A section `σ` in its kernel lies in `N⁰` at every point. At `t ∈ T` its value lies in the\nidentity component of the fibre, the kernel of the projection onto `Φ_t` (§2.2), which is the fibre of\n`N⁰` (§2.1). Off `T` the fibre is connected, so `N⁰` is the whole fibre. A section whose image lies in an\nopen subscheme factors through it, so the kernel is `N⁰(S)`. Its prerequisites are §§1.4, 1.8, 1.9,\n1.10, 2.1 and 2.2. §6.4b has this embedding, at the start of its exact sequence, for `S` a nonempty open\nsubscheme of the spectrum of the integers of a number field; the addition is every connected Dedekind\nscheme. Checks: for `A` with good reduction at every closed point of `S`, `T` is empty and\n`N⁰(S) = N(S)`; for `S` the spectrum of a complete discrete valuation ring and a split Tate curve\nwith `ord(q) = n`, the quotient embeds into `ℤ/n`. Used in §2.3."
+  },
+  {
+   "slug": "lie-bundle-smooth-group",
+   "title": "The Lie bundle of a smooth group scheme (A3)",
+   "neededBy": [
+    "3.4b"
+   ],
+   "needs": "No section states that the dual of the invariant differentials of a smooth group scheme over any base is finite locally free of rank the relative dimension and commutes with every base change.",
+   "supplier": "NeronModelsAndSemistableAbelianVarieties",
+   "section": "Layer 1: Néron models and their uniqueness (a new section at its end, after §1.11)",
+   "detail": "Filed as addition (A3) of this roadmap to NeronModelsAndSemistableAbelianVarieties (filed home: after §1.11); §1.11 has the Néron-model case with étale base change. Unit: **Addition (A3), *The Lie bundle of a smooth group scheme*, a new section at the end of Layer 1 (Néron\nmodels and their uniqueness), after §1.11.** Let `G` be a smooth group scheme over a scheme `S` with unit\nsection `e`, commutative or not. Then `Lie(G) = Hom(e^*Ω¹_(G/S), O_S)` is finite locally free of rank the\nrelative dimension of `G` along `e`, and its formation commutes with every base change `S′ → S`. For `S`\nproper over a field `k`, every `Hⁱ(S, Lie G)` is finite-dimensional over `k` and vanishes above the\ndimension of `S`, so the Euler characteristic `χ(S, Lie G) = Σ_i (−1)^i dim_k Hⁱ(S, Lie G)` is a\nwell-defined integer.\n\nRoute. `Ω¹_(G/S)` is finite locally free of rank the relative dimension because `G` is smooth: étale\ncoordinates (SchemeAndStackFoundations §0.8) and the base change of Kähler differentials along an étale\nmap (Mathlib `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`). So its pull-back `e^*Ω¹_(G/S)` is\nfinite locally free; §1.11 has this for Néron models, and SchemeAndStackFoundations §3.8 gives\n`Ω¹_(G/S)` as the pull-back of `e^*Ω¹_(G/S)`. The pull-back of a finite locally free sheaf and its dual\ncommute with base change, and `Ω¹` commutes with base change (StableReduction §0.1). Over an affine\n`S` and for `G = Spec H` affine, the library has this base change for the dual of the cotangent space of\n`H` at the unit when that space is finite projective (Tau Ceti `Derivation.cotangentDualBaseChangeEquiv`).\nThe coherent cohomology of a proper `k`-scheme is finite-dimensional (SchemeAndStackFoundations §2.6)\nand vanishes above its dimension (SchemeAndStackFoundations §2.5, `noetherianSpace_vanishing`). Its\nprerequisites are §1.11, SchemeAndStackFoundations §§0.8, 2.5, 2.6 and 3.8 and StableReduction §0.1.\nAbelianSchemesAndArithmeticModuli §A1.3 states the case of abelian schemes, ShimuraCompactifications\n§6.1 that of semi-abelian schemes, and §1.11 that of Néron models with étale base change. Checks: `𝔾_(m,S)` has `Lie = O_S` of rank one; a finite étale group has `Lie = 0`; the vector group\nwhose points are the sections\nof a line bundle `L` has Lie bundle `L` and `ω = L^∨`; `μ_p` over `𝔽_p`, which is not smooth, has `e^*Ω¹` of\nrank one and relative dimension zero, so smoothness is needed. Used in §3.4."
+  }
+ ]
+}
