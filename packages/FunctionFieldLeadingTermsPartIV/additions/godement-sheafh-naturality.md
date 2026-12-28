@@ -29,9 +29,16 @@ site they are flasque (§2.5); on the étale site `p_*` is exact and preserves i
 small étale site of a separably closed field being abelian groups (§2.15), so a product of the `p_*A_p` is
 acyclic. A map of sheaves lifts to a map of injective resolutions compatible with the comparison maps
 from the Godement resolutions, unique up to homotopy, which gives naturality. For a short exact sequence,
-the horseshoe lemma gives a short exact sequence of injective resolutions; the comparison map of the middle
-term, corrected by a homotopy extended along the termwise split injection of Godement complexes, restricts
-to that of `F′` and induces that of `F″`, which gives the connecting maps. For pullback, inverse image is
+the horseshoe lemma gives a short exact sequence `0 → I′^• → I^• → I″^• → 0` of injective resolutions,
+split in each degree. Take any comparison map `G^•(F) → I^•` over `F`. Its composite to `I″^•` and the
+composite `G^•(F) → G^•(F″) → I″^•` both lie over `F → F″`, so they are homotopic; the homotopy lifts along
+the split surjection `I^• → I″^•`, and correcting by it makes the middle map induce that of `F″`. It then
+carries `G^•(F′)` into `I′^•` over the identity of `F′`, so its restriction is homotopic to the comparison
+map of `F′`; this homotopy extends along the termwise injection `G^•(F′) → G^•(F)`, which need not split,
+because the terms of `I′^•` are injective, and correcting by it makes the middle map restrict to that of
+`F′` without changing its composite to `I″^•`. `Γ(X, −)` keeps both sequences exact (the Godement terms
+are acyclic, the sequence of resolutions is split), so this map of short exact sequences gives the connecting
+maps. For pullback, inverse image is
 exact, so both composites `Sheaf.H F n → Sheaf.H (f^{-1}F) n` are maps of `δ`-functors in `F` out of the
 universal (effaceable) `δ`-functor `Sheaf.H (−) n`, the second by the compatibility of the pullback of
 §2.1 with connecting maps (Tau Ceti `CategoryTheory.Sheaf.H.pullback_δ`), and they agree in degree `0`,
@@ -52,6 +59,10 @@ isomorphism and its naturality in `F` are Tau Ceti's: the inverse of
   factor `ℤ` for each point of `P`, while `Sheaf.H ℤ 0 = ℤ`.
 - On a one-point space with coefficients `𝔽₂`, `γ_0` is the identity of the two-element group and both
   sides vanish in positive degrees.
+- The injection of Godement complexes need not split. On a one-point space `G` is the identity, so for
+  `0 → ℤ → ℤ → ℤ/2 → 0`, the first map multiplication by `2`, the injection `G(ℤ) → G(ℤ)` is
+  multiplication by `2`, and a retraction would give an integer `m` with `2m = 1`; a map `h` from the source
+  into an injective group still extends along it: for `h(1) = 1` in `ℚ` the extension is `m ↦ m/2`.
 - For `f` the identity of `X`, the projection map is the identity of `Γ(X, G^•(F))` and the pullback is the
   identity; for the inclusion of an open `U ⊂ X` on the Zariski site, the projection onto the factors at
   the points of `U` is the restriction of sections of `G^•(F)` to `U`, and the statement is the
