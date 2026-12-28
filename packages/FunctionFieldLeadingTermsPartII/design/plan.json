@@ -407,7 +407,7 @@
       {
        "name": "zero family",
        "kind": "degenerate",
-       "statement": "A = D = 0, P = 0, N = M = P^1 with identity arrows: (0, 0, 0) a dual pair; every group of Layer 2 is 0."
+       "statement": "A = D = 0, P = 0, N = M = P^1 with identity arrows: (0, 0, 0) a dual pair. The section and rational-point groups of A and D are 0; every row extension E has i_E : G_m -> E.G an isomorphism, so E.G(T_p) = F_p^x x T^Z is not 0, and its only calibration is val_v = ord (toric)."
       },
       {
        "name": "duality needed",

@@ -455,7 +455,10 @@ CrystalsAndSyntomicWindowsPartVII §1.1, clauses (g) and (h), are defined on exa
   generic fibre. It is the family of the Checks of 1.1, 2.6, 3.10 and Layer 4.
 - *The zero family.* `A = D = 𝕋_p` (the zero group), `P = 0`, `A_η = D_η = Spec K` and `N = M = ℙ¹_(𝔽_p)`
   (the Néron model of the zero group, NeronModelsAndHeights §2.2, Checks) with the identity arrows:
-  `(0, 0, 0)` is a dual pair (AbelianDualityAndLifting §1.1, Checks), and every group of Layer 2 is `0`.
+  `(0, 0, 0)` is a dual pair (AbelianDualityAndLifting §1.1, Checks). The groups of sections and of
+  rational points of 2.6 are `0` (`A(𝕋_p) = D(𝕋_p) = A_η(K) = D_η(K) = 0`); the row extensions of 2.7 are
+  not: every `E` has `i_E : GM → G_E` an isomorphism, so `G_E(𝕋_p) ≅ G_p^× = 𝔽_p^× × T^ℤ ∋ T ≠ 1`, and by
+  (toric) its only calibration is `val_v = ord` (2.7, Checks).
 - *Duality is a condition.* With `A = D = E₀ × 𝕋_p` and the rest of the constant family but `P = 0`, the
   triple is not a dual pair: the map `D_η → Pic⁰(A_η)` classifying `P_η = 0` is zero, not an isomorphism,
   as `E₀ ≠ 0`. A triple of abelian schemes with an arbitrary biadditive class is not a family.
