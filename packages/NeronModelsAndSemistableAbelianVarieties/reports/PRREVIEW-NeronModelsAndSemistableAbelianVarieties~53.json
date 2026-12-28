@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~53",
+  "head": "9bc99371a897f39f366665fb4ca93f48ad6c2185",
+  "pr": 9780,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 104 changed lines since bdc3f50. Checked the three supplier sections 1.12, 1.13 and 2.10 (computed instances, the 9 supplier citations they make, 6 pinned declarations, placement and numbering, duplication against main, the open pull requests, Mathlib and Tau Ceti). Of the seeded sample only 1.13 falls in changed text; it cites no external source. Gate passed; depcheck 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with sorry warnings only. Small corrections: lists not updated for the new suppliers and consumer, a nonexistent Tau Ceti name in 1.13, the description, and order with #6719.",
+  "text": "0dce515f8c5b30df",
+  "supplier_gaps": "add"
+ }
+}
