@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~55",
+  "head": "2acd001eec825bc09ef8f185a6a30de21fa7206a",
+  "pr": 9780,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 31 changed lines since 9bc9937: the two small corrections of the previous report are repaired; the changed passages (Layer 1 Dependencies, the supplier contracts for SchemeAndStackFoundations, StableReduction and Tau Ceti, the consumer entry, the renamed Tau Ceti declaration in 1.13) checked against the suppliers on main and three declarations at the pin, with computed instances; title and description checked against the head; 13 editorial fingerprint kinds confirmed; all automatic checks passed, dependency check and section check rerun with 0 problems, Suggested.lean elaborates with sorry as the only warning; one small correction (the declaration named in 1.13).",
+  "text": "27f31eab7feb805b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2acd001eec825bc09ef8f185a6a30de21fa7206a",
+   "head": "5ba7b08fa440d21107575c8b0b807292507ce5d0",
+   "findings": 1,
+   "lines": 14,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarieties"
+   ],
+   "corrections": true
+  }
+ }
+}
