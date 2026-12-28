@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~206",
+  "head": "5e3058669a6a2cbd3723ff8702cc6a6c4be37f0d",
+  "pr": 7685,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 341 changed lines since 703fe0c; all seven added sections (0.33-0.35, 2.27-2.30) recomputed on instances, text word-identical to the previously reviewed head apart from renumbering; 5 Stacks tags read; 25 library declarations opened at the pins; sampled targets 0.33 and 0.34 in the change checked; depcheck 0 problems, sections 0 findings, Suggested.lean elaborates (sorry only). One P2: the merge commit changes goals/GRH-items.md and goals/LMFDB-items.md outside the folders and conflicts with main. Fingerprint kinds not verifiable (head conflicts).",
+  "text": "652bff775d1595a2",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The head changes `goals/GRH-items.md` and `goals/LMFDB-items.md`, two generated lists outside the pull request's roadmap folders, and conflicts with `main` in both",
+    "where": "restore goals/GRH-items.md and goals/LMFDB-items.md to their text on main",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~206"
+   }
+  ]
+ }
+}
