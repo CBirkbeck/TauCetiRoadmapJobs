@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndHeights~3",
+  "head": "2acd001eec825bc09ef8f185a6a30de21fa7206a",
+  "pr": 9780,
+  "folder": "NeronModelsAndHeights",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 12 changed lines since 9bc9937: the three changed README passages (chi(G) of 3.4(c) as the Euler characteristic of NeronModelsAndSemistableAbelianVarieties 1.13, Scope and ownership, the 1.13 contract) computed on four instances and read against the supplier's 1.13 at this head; earlier C01, C02 and N01 repaired, C03 deferred (D01 stands); title and description read against the head (one wrong clause, C02); a Tau Ceti name absent from the pin in three places (C01); dependency check 0 problems, section check 0 findings, all automatic checks passed; Suggested.lean unchanged, 7 sorry warnings only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the four citations cannot go on the `*Needs:*` lines at this head.",
+    "where": "the branch, once main is merged into it (suppliers absent at its merge base)",
+    "raised": "PRREVIEW-NeronModelsAndHeights~2"
+   }
+  ],
+  "text": "27f31eab7feb805b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2acd001eec825bc09ef8f185a6a30de21fa7206a",
+   "head": "2acd001eec825bc09ef8f185a6a30de21fa7206a",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a9348a5a76a27bb2",
+   "to": "27f31eab7feb805b"
+  }
+ }
+}
