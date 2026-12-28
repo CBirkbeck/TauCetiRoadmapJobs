@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~163",
+  "head": "d4bfef37855d3e7e20d4e311f0cce6dc2d068d7d",
+  "pr": 7657,
+  "folder": "GeometricTopology",
+  "date": "2026-12-28",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 103 changed lines since 9ba955a; checked all added collar, marked-control and seam statements, subdivision examples, Hatcher prism locator, pinned APIs, ownership, previous remarks, fingerprint record and PR prose. None of the 15 seeded targets is changed or affected. Dependency and section checks passed; original Lean elaborated with 40 sorry warnings; 40 signatures inspected and simple tactic probes run, with one exact pinned duplicate. Worker targeted build and supplier-gap checks passed. Two findings: nonconstant-depth overclaim and outside goals edit. Rourke–Sanderson locators remain uncertified.",
+  "text": "e580a2365275b092",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The pull request changes the shared goals list outside this roadmap's scope",
+    "where": "goals/GRH-items.md",
+    "raised": "PRREVIEW-GeometricTopology~163"
+   }
+  ]
+ }
+}
