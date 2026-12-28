@@ -68,11 +68,10 @@ frames, the wide frame of a condition, the comparison of Selmer frames with comp
   instance of the class of cells (2.7(e)) uses. Sections 1.26 (trace sums and L-fractions) and 1.27
   (families over windows) hold the vocabulary in which 1.5 states the two classes; they stand before
   1.5 in the text.
-- **Citations.** On the *Needs:* lines, the sections of NeronModelsAndHeightsPartII,
-  CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartVI, AbelianDualityAndLifting and
-  AbelianDualityOnTori are named in parentheses after the roadmap's name, as in
-  `NeronModelsAndHeightsPartII (its section §1.1, clause (a))`; the Dependencies paragraphs and the
-  supplier contracts cite the same sections in the usual form.
+- **Citations.** On the *Needs:* lines, the sections of CrystalsAndSyntomicWindows are named in
+  parentheses after the roadmap's name, as in `CrystalsAndSyntomicWindows (its section §1.1, clause
+  (a))`; the Dependencies paragraphs and the supplier contracts cite the same sections in the usual
+  form.
 - **Primes and rings.** `p` is a prime, `G_p = 𝔽_p[T, T⁻¹]` and `𝕋_p = Spec G_p`, the torus, with its
   two ends `v ∈ {0, ∞}` and the end maps `ι_v` (`T ↦ T` at `0`, `T ↦ T⁻¹` at `∞`) into `𝔽_p((T))`
   (NeronModelsAndHeights §1.1). `k_p` is the algebraic closure of `𝔽_p`, `a` its arithmetic
@@ -356,8 +355,8 @@ finite type over a finite ring has finitely many points with values in a finite 
 (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1, clause (c)), so only finitely many `x` occur.
 Status: (a) definitions; (b) T1. (OAI26lib, LFunctions/L.lean, traceSum, IsL.)
 
-*Needs:* §1.1; NeronModelsAndHeightsPartII (its section §1.1, clause (a)); AbelianDualityAndLifting
-(its section §1.1, with the commutative groups and Cartesian arrows of its Conventions);
+*Needs:* §1.1; NeronModelsAndHeightsPartII §1.1 (clause (a)); AbelianDualityAndLifting §1.1 (with
+the commutative groups and Cartesian arrows of its Conventions);
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; Mathlib `finsum`, `GaloisField`,
 `CategoryTheory.Limits.pullback`.
 
@@ -407,9 +406,9 @@ dual pair along `η_w`, with these Cartesian arrows, is in duality by the pulled
 (AbelianDualityAndLifting §1.1, clause (b), at `u = η_w`). Status: (a) definitions; (b) T1. (OAI26lib,
 DualAbelianFamily.lean, Family, aη, dη, Pη, isDual.)
 
-*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; AbelianDualityAndLifting (its section
-§1.1, clauses (a3) and (b), with the Cartesian arrows of its Conventions); NeronModelsAndHeights §1.1
-(clause (b)) and NeronModelsAndHeights §2.2 (clause (a)).
+*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; AbelianDualityAndLifting §1.1 (clauses
+(a3) and (b), with the Cartesian arrows of its Conventions); NeronModelsAndHeights §1.1 (clause (b)) and
+NeronModelsAndHeights §2.2 (clause (a)).
 
 **Checks.**
 
@@ -441,7 +440,7 @@ instance is closed in the assembly file from five classes. (OAI26lib, LFunctions
 GmRational, GmSign; Assembly/BirchSwinnertonDyer.lean, GmSign.functionBSD, GmRational.functionBSD.)
 
 *Needs:* §§1.3, 1.26 and 1.27; NeronModelsAndHeights §1.1; NeronModelsAndHeightsPartII
-(its section §1.1); AbelianDualityAndLifting (its section §1.1).
+§1.1; AbelianDualityAndLifting §1.1.
 
 **Checks.**
 
@@ -474,9 +473,9 @@ and PadicDifferentialEquationsAndRigidCohomology §RD.6.24; 1.26 needs 1.1, Nero
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (finiteness of points); 1.27 needs
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (windows), AbelianDualityAndLifting §1.1
 (clauses (a3) and (b), dual pairs) and NeronModelsAndHeights §1.1 (clause (b), the window of the line)
-and §2.2 (clause (a), Néron models); 1.5 needs 1.3, 1.26, 1.27, NeronModelsAndHeights §1.1 (the torus
-and its window), NeronModelsAndHeightsPartII §1.1 (the trace of a fibre) and AbelianDualityAndLifting
-§1.1 (abelian schemes).
+and NeronModelsAndHeights §2.2 (clause (a), Néron models); 1.5 needs 1.3, 1.26, 1.27,
+NeronModelsAndHeights §1.1 (the torus and its window), NeronModelsAndHeightsPartII §1.1 (the trace of a
+fibre) and AbelianDualityAndLifting §1.1 (abelian schemes).
 
 ## Layer 2: Traces modulo `n`, functors with an operator and two cells
 
@@ -516,7 +515,7 @@ the unique module structure. Status: T1 (definitions and their elementary proper
 CompactSupportCohomology/ZTrace.lean, Kill, ZFree, ztr; CompactSupportCohomology/Obs.lean, Obs,
 LisseMod, LocalFree, Good; CompactSupportCohomology/CellTrace.lean, iter.)
 
-*Needs:* AbelianDualityOnTori (its section §1.2, clause (a)); Mathlib `LinearMap.trace`,
+*Needs:* AbelianDualityOnTori §1.2 (clause (a)); Mathlib `LinearMap.trace`,
 `AddCommGroup.zmodModule`, `CategoryTheory.GrothendieckTopology.Point`,
 `CategoryTheory.GrothendieckTopology.Point.sheafFiber`,
 `CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints`,
@@ -655,9 +654,9 @@ CompactSupportCohomology/Coast.lean, Coast (the chart condition and the puncture
 Assembly/BirchSwinnertonDyer.lean, BridgeTheory.functionBSD, BoundsTheory.functionBSD,
 SkeletonTrace.functionBSD, CellTheory.functionBSD.)
 
-*Needs:* §§2.6 and 2.25; CrystalsAndSyntomicWindowsPartVI (its section §1.1, clause (e));
-CrystalsAndSyntomicWindows (its section §1.1, clause (a)); AbelianDualityOnTori (its sections §§1.1,
-1.3 and 1.13); InverseGaloisAndArithmeticFundamentalGroups §IG.0.T2; EtaleCohomologyFoundations §§0.7,
+*Needs:* §§2.6 and 2.25; CrystalsAndSyntomicWindowsPartVI §1.1 (clause (e));
+CrystalsAndSyntomicWindows (its section §1.1, clause (a)); AbelianDualityOnTori §§1.1,
+1.3 and 1.13; InverseGaloisAndArithmeticFundamentalGroups §IG.0.T2; EtaleCohomologyFoundations §§0.7,
 F.2.5, F.3.0 and F.3; EtaleDualityAndPerverseSheaves §0.6; SchemeAndStackFoundations §§2.11 and 2.15;
 DefectOfValuedFields §4.1.
 
@@ -791,8 +790,8 @@ compact cohomology of a cut of the curve and the second cohomology of the fibre 
 cut; CompactSupportCohomology/CellTheory.lean, the instance of CellTheory.)
 
 *Needs:* §2.6; NeronModelsAndHeights §1.1 (clause (b)); CrystalsAndSyntomicWindows (its
-section §1.1, clause (a)); CrystalsAndSyntomicWindowsPartVI (its section §1.1, clause (e));
-AbelianDualityOnTori (its sections §§1.3 and 1.13); EtaleCohomologyFoundations §§0.7, F.2.5, F.3, F.6 and
+section §1.1, clause (a)); CrystalsAndSyntomicWindowsPartVI §1.1 (clause (e));
+AbelianDualityOnTori §§1.3 and 1.13; EtaleCohomologyFoundations §§0.7, F.2.5, F.3, F.6 and
 F.10.2; EtaleCohomologyFoundations Layer EC.5 (its section on compact support on a curve as a fibre over
 the henselian local fields); DefectOfValuedFields §4.1; SchemeAndStackFoundations §2.15; Mathlib
 `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`.
@@ -842,7 +841,8 @@ F.3 and EtaleDualityAndPerverseSheaves §0.6; 2.8 needs 2.7 (clause (a)), Crysta
 EtaleCohomologyFoundations §F.10.1 and Tau Ceti's points over a fixed field; 2.25 needs 2.6,
 NeronModelsAndHeights §1.1 (clause (b), the torus in the line), CrystalsAndSyntomicWindows §1.1
 (clause (a)), CrystalsAndSyntomicWindowsPartVI §1.1 (clause (e), pockets), AbelianDualityOnTori §1.3
-(clause (a), pulling) and §1.13 (the comparison over `𝔽_p`, whose route (d) follows),
+(clause (a), pulling) and AbelianDualityOnTori §1.13 (the comparison over `𝔽_p`, whose route (d)
+follows),
 EtaleCohomologyFoundations §§0.7, F.2.5, F.3, F.6 and F.10.2, EtaleCohomologyFoundations Layer EC.5 (its
 section on compact support on a curve as a fibre over the henselian local fields, which
 AbelianDualityOnTori adds), DefectOfValuedFields §4.1 and SchemeAndStackFoundations §2.15 (for the
@@ -903,7 +903,7 @@ IsLattice, of_ses, coord, coord_hom, ztr_eq; IntegralCellularCohomology/ShLattic
 IntegralCellularCohomology/Moment.lean, Coordinates, coordinates, trace;
 NumberTheory/Transcendence/Deep/ATower.lean and ATower/Finite.lean.)
 
-*Needs:* §2.6; AbelianDualityOnTori (its section §1.2, clause (a)); Mathlib
+*Needs:* §2.6; AbelianDualityOnTori §1.2 (clause (a)); Mathlib
 `nonempty_sections_of_finite_inverse_system`,
 `surjective_of_mkQ_comp_surjective`, `Module.free_of_finite_type_torsion_free'`, `Module.finBasis`,
 `PadicInt.toZModPow`, `CategoryTheory.GrothendieckTopology.Point.sheafFiber`; Tau Ceti
@@ -1086,8 +1086,8 @@ compatibility of the pocket's Frobenius with its base map (CrystalsAndSyntomicWi
 (AbelianDualityOnTori §1.3, clause (e)), and `ℓ^n` is prime to `p`. Status: T1.
 (OAI26lib, IntegralCellularCohomology/Kummer.lean, Ready, ready, lattice, compact, fiber.)
 
-*Needs:* §§2.7 and 3.9; AbelianDualityOnTori (its sections §§1.1, 1.3 and 2.7);
-CrystalsAndSyntomicWindowsPartVI (its section §1.1, clause (f)); DivisorClassesOnSurfacesOverFiniteFieldsPartIII
+*Needs:* §§2.7 and 3.9; AbelianDualityOnTori §§1.1, 1.3 and 2.7;
+CrystalsAndSyntomicWindowsPartVI §1.1 (clause (f)); DivisorClassesOnSurfacesOverFiniteFieldsPartIII
 §1.2; AbelianSchemesAndArithmeticModuli §A0.1; Tau Ceti `TauCeti.AlgebraicGeometry.AbelianScheme`.
 
 **Checks.**
@@ -1143,9 +1143,9 @@ holds for every good group. Status: T1 given the hypothesis; (b) T1. (OAI26lib,
 IntegralCellularCohomology/Fiber.lean, trace_fiber; FrobeniusPolynomials/Spec.lean, Division.lean,
 Tate.lean; NumberTheory/Transcendence/MixedTate/AV/Division.lean; IntegralCellularCohomology/FixEquiv.lean.)
 
-*Needs:* §§2.6, 2.8, 3.9 and 4.12; NeronModelsAndHeightsPartII (its sections §§1.1 and 1.6);
-AbelianDualityAndLifting (its section §2.3, the clause on étale multiplication); AbelianDualityOnTori (its
-sections §§1.3 and 2.7); DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Tau Ceti
+*Needs:* §§2.6, 2.7, 2.8, 3.9 and 4.12; NeronModelsAndHeightsPartII §§1.1 and 1.6;
+AbelianDualityAndLifting §2.3 (the clause on étale multiplication); AbelianDualityOnTori §§1.3 and 2.7;
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Tau Ceti
 `TauCeti.TateModule`, `TauCeti.TateModule.proj_eq_zero_iff`, `TauCeti.TateModule.proj_surjective`,
 `TauCeti.TateModule.nonempty_linearEquiv_of_natCard`.
 
@@ -1178,8 +1178,7 @@ Claim `−tr(Φ₁^r) + tr(Φ₂^r) = Σ_x t_x` in `ℤ_ℓ`; it suffices modulo
 tr(Φ₂^r) = Σ_x t_x = Σ_x tr(A_x)`. (b) as in 4.13(b). Status: T1 given 4.13; (b) T1. (OAI26lib,
 IntegralCellularCohomology/Moment.lean, Coordinates, coordinates, trace, ratio, moment.)
 
-*Needs:* §§1.1, 1.2, 1.26, 2.6, 2.7, 2.8, 3.9, 4.12 and 4.13; NeronModelsAndHeightsPartII (its section
-§1.6).
+*Needs:* §§1.1, 1.2, 1.26, 2.6, 2.7, 2.8, 3.9, 4.12 and 4.13; NeronModelsAndHeightsPartII §1.6.
 
 **Checks.**
 
@@ -1204,7 +1203,10 @@ with geometric Frobenius `σ_x^(n/d)`, whose trace is `tr` of the fibre (NeronMo
 term `1` and the ghost components of `IsL`, and by the recurrence of 1.1(b) over `ℚ_ℓ` it is the series
 of `L`, in the variable of 1.26. This is 4.23(a) for `X = 𝕋_p`. (ii)
 DeligneWeightsAndPurity §1.10 states that the Euler product of a constructible finite-model
-coefficient sheaf on a separated scheme of finite type over a finite field is
+coefficient sheaf (finite-model in the sense of DeligneWeightsAndPurity §5.2: on each stratum where the
+sheaf is lisse it has a lisse integral lattice over the ring of integers of a finite extension of
+`ℚ_ℓ`; for `V_ℓA` the lattice `T_ℓA` serves on all of `𝕋_p`, as in the route of 4.23(b)) on a
+separated scheme of finite type over a finite field is
 `∏_i det(1 − Tσ | H^i_c)^((−1)^(i+1))`, rational over the coefficient field, and over `ℚ` when the
 coefficients of its Euler series lie in `ℚ` (the descent of 1.4(a)); for `V_ℓA`, the `ℚ_ℓ`-sheaf of the
 system `(A[ℓ^n])_n` (`A[ℓ^n]` finite étale of rank `ℓ^(2gn)`, `g` the relative dimension,
@@ -1231,7 +1233,7 @@ holds with no hypothesis, 4.23(d). (OAI26lib, IntegralCellularCohomology/Rationa
 the instance of GmRational; Assembly/BirchSwinnertonDyer.lean, GmRational.functionBSD.)
 
 *Needs:* §§1.1, 1.4, 1.5, 1.26, 1.27, 2.7, 2.25, 3.9, 4.12, 4.14 and 4.23; FunctionFieldArithmetic §§5.1
-and 5.7; NeronModelsAndHeightsPartII (its section §1.1); DeligneWeightsAndPurity §1.10;
+and 5.7; NeronModelsAndHeightsPartII §1.1; DeligneWeightsAndPurity §§1.10 and 5.2;
 EtaleCohomologyFoundations §§F.4.1, F.4.2, F.4.4, F.4.5 and F.10.2b; AbelianSchemesAndArithmeticModuli
 §A3.2.
 
@@ -1311,10 +1313,10 @@ and its proof (p. 70), obtains the shape of the complete L-function of an abelia
 function field from the Kummer sequence and the curve trace formula with `ℚ_ℓ` coefficients; 4.23 is
 the form of that argument for the incomplete product over every scheme of finite type.)
 
-*Needs:* §§1.1, 1.2, 1.26 and 1.27; DeligneWeightsAndPurity §§0.10 and 1.10; EtaleCohomologyFoundations
+*Needs:* §§1.1, 1.2, 1.5, 1.26 and 1.27; DeligneWeightsAndPurity §§0.10 and 1.10; EtaleCohomologyFoundations
 §§F.4.1, F.4.5, F.10.1 and F.10.2b; AbelianSchemesAndArithmeticModuli §§A0.1, A3.2, A4.1 and A6.11;
-WeightsInEtaleCohomology §2.1; NeronModelsAndHeightsPartII (its sections §§1.1 and 1.6);
-AbelianDualityAndLifting (its section §1.1, clause (a3)); Mathlib `Matrix.charpoly_inv`; Tau Ceti
+WeightsInEtaleCohomology §2.1; NeronModelsAndHeightsPartII §§1.1 and 1.6;
+AbelianDualityAndLifting §1.1 (clause (a3)); Mathlib `Matrix.charpoly_inv`; Tau Ceti
 `AlgEquiv.fromSpecFixedFieldEquiv`, `TauCeti.AlgebraicGeometry.AbelianScheme`.
 
 **Checks.**
@@ -1344,17 +1346,19 @@ geometric pocket, tameness and its clause (e) for every abelian scheme, torsion 
 CrystalsAndSyntomicWindowsPartVI §1.1 (clause (f), the pockets of a group),
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (the sheaf of points) and, for (e),
 AbelianSchemesAndArithmeticModuli §A0.1;
-4.13 needs 2.6, 2.8, 3.9, 4.12, NeronModelsAndHeightsPartII §§1.1 and 1.6, AbelianDualityAndLifting §2.3,
+4.13 needs 2.6, 2.7 (fibre traces), 2.8, 3.9, 4.12, NeronModelsAndHeightsPartII §§1.1 and 1.6,
+AbelianDualityAndLifting §2.3,
 AbelianDualityOnTori §§1.3 and 2.7, DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 and Tau Ceti's
 Tate modules; 4.14 needs 1.1, 1.2, 1.26 (trace sums), 2.6, 2.7, 2.8, 3.9, 4.12, 4.13 and
 NeronModelsAndHeightsPartII §1.6; 4.15 needs 1.1, 1.4, 1.5, 1.26, 1.27 (the abelian scheme of a family),
 2.7, 3.9, 4.12, 4.14, and for its remark 4.23, 2.25 (clause (d)), FunctionFieldArithmetic §§5.1 and 5.7,
-NeronModelsAndHeightsPartII §1.1, DeligneWeightsAndPurity §1.10, EtaleCohomologyFoundations §§F.4.1,
-F.4.2, F.4.4, F.4.5 and F.10.2b and AbelianSchemesAndArithmeticModuli §A3.2; 4.23 needs 1.1, 1.2,
-DeligneWeightsAndPurity §0.10 (traces of powers) and §1.10 (the cohomological Euler product and its
-descent to `ℚ`), EtaleCohomologyFoundations §§F.4.1, F.4.5, F.10.1 and F.10.2b,
+NeronModelsAndHeightsPartII §1.1, DeligneWeightsAndPurity §§1.10 and 5.2, EtaleCohomologyFoundations
+§§F.4.1, F.4.2, F.4.4, F.4.5 and F.10.2b and AbelianSchemesAndArithmeticModuli §A3.2; 4.23 needs 1.1, 1.2,
+DeligneWeightsAndPurity §0.10 (traces of powers) and DeligneWeightsAndPurity §1.10 (the cohomological
+Euler product and its descent to `ℚ`), EtaleCohomologyFoundations §§F.4.1, F.4.5, F.10.1 and F.10.2b,
 AbelianSchemesAndArithmeticModuli §§A0.1, A3.2, A4.1 and A6.11, WeightsInEtaleCohomology §2.1,
-NeronModelsAndHeightsPartII §§1.1 and 1.6, and for (d) 1.26, 1.27 and AbelianDualityAndLifting §1.1.
+NeronModelsAndHeightsPartII §§1.1 and 1.6, and for (d) 1.5 (the class it proves), 1.26, 1.27 and
+AbelianDualityAndLifting §1.1.
 
 ## Layer 5: The twisted length test
 
@@ -1371,7 +1375,7 @@ and `TΦ(F, v)` the endomorphism `Φ` induces on it. For `z ∈ ℕ` and `i ∈ 
 
 Status: definitions. (OAI26lib, LeadingCoefficient/Tests.lean, T, TΦ, twist, probe, Tame, pass.)
 
-*Needs:* CrystalsAndSyntomicWindowsPartVI (its section §1.1, clause (a)).
+*Needs:* CrystalsAndSyntomicWindowsPartVI §1.1 (clause (a)).
 
 **Checks.**
 
@@ -1405,7 +1409,7 @@ term of `F[−1] → fib(id_F) → F`, whose middle term is acyclic; `fib(f)` is
 `G[−1]` and `F`; the product is the middle term of `0 → X₀ → X₀ × X_∞ → X_∞ → 0`. Status: T1.
 (OAI26lib, SelmerComplexes/FrameOps.lean.)
 
-*Needs:* CrystalsAndSyntomicWindowsPartVI (its section §1.1, clauses (a) and (c)).
+*Needs:* CrystalsAndSyntomicWindowsPartVI §1.1 (clauses (a) and (c)).
 
 **Checks.**
 
@@ -1443,7 +1447,7 @@ CrystalsAndSyntomicWindowsPartVI §1.1(d) at each end, and 5.17(b) the product. 
 long exact sequence of (a) for the arithmetic cospan, `H^(i−1)` and `Hⁱ` of the degree-`0` term vanish
 for `i ≥ 2`. Status: T1. (OAI26lib, SelmerComplexes/Wide.lean.)
 
-*Needs:* §5.17; CrystalsAndSyntomicWindowsPartVI (its section §1.1, clauses (c)–(i)).
+*Needs:* §5.17; CrystalsAndSyntomicWindowsPartVI §1.1 (clauses (c)–(i)).
 
 **Checks.**
 
@@ -1469,8 +1473,8 @@ which is acyclic; so the inclusion is a quasi-isomorphism after taking fibres of
 complex is `D`'s geometric complex. Frobenius compatibility is the naturality of both maps. Status:
 T1. (OAI26lib, IntegralCellularCohomology/Compact.lean, compare.)
 
-*Needs:* §§4.12, 5.16 and 5.18; AbelianDualityOnTori (its section §2.7, clause (b));
-CrystalsAndSyntomicWindowsPartVI (its section §1.1).
+*Needs:* §§4.12, 5.16 and 5.18; AbelianDualityOnTori §2.7 (clause (b));
+CrystalsAndSyntomicWindowsPartVI §1.1.
 
 **Checks.**
 
@@ -1517,8 +1521,8 @@ TwistTheory; IntegralCellularCohomology/Twist.lean, estimate, cost, ratio_value,
 Assembly/BirchSwinnertonDyer.lean, TwistTheory.functionBSD.)
 
 *Needs:* §§1.1, 1.2, 1.3, 1.26, 2.7, 3.9, 3.10, 3.11, 4.12, 4.13, 4.14, 5.16 and 5.19;
-CrystalsAndSyntomicWindowsPartVI (its section §1.1); AbelianDualityOnTori (its section §1.3);
-NeronModelsAndHeightsPartII (its section §1.6).
+CrystalsAndSyntomicWindowsPartVI §1.1; AbelianDualityOnTori §1.3;
+NeronModelsAndHeightsPartII §1.6.
 
 **Checks.**
 
@@ -1605,8 +1609,10 @@ DeligneWeightsAndPurity §0.8.
 
 ## Downstream consumers
 
-- FunctionFieldLeadingTermsPartII uses the goodness of fibres, shifts and products of frames (5.17(b))
-  and the wide map of a condition (5.18(b)–(d)) for the arithmetic package of a sound condition.
+- FunctionFieldLeadingTermsPartII uses the families over the window of the line, with their Néron
+  models and generic triples (1.27(a), (b)), throughout, and the goodness of fibres, shifts and products
+  of frames (5.17(b)) and the wide map of a condition (5.18(b)–(d)) for the arithmetic package of a
+  sound condition.
 - FunctionFieldLeadingTermsPartIII uses Newton's recurrence (1.1(b)), the determinant fraction (1.2),
   the lead calculus and the `ℓ`-adic reading (1.3(a)–(c)), the two classes (1.5(a), (b)), inversion cost
   and the length of a square (3.10(a), (b)), the test (5.16) and the class of the twisted length test
@@ -1615,7 +1621,9 @@ DeligneWeightsAndPurity §0.8.
   with the route of its instance (2.7(e)) through the cells of a cut (2.25); its probe calculus can apply
   3.22 directly.
 - FunctionFieldLeadingTermsPartIV uses fractions and the ghost calculus (1.1), the determinant fraction
-  (1.2), leads (1.3(a)) and the class of the sign (1.5(b)), which it proves; it names the classes of cells
+  (1.2), leads (1.3(a)), trace sums and L-fractions (1.26), families over windows with their abelian
+  schemes and generic triples (1.27) and the class of the sign (1.5(b)), which it proves; it names the
+  classes of cells
   (2.7), of rationality on the torus (4.15) and of the twisted length test (5.20) as the homes of the
   formal library's terms in its assembly; and through it the family reaches the formal library's form of
   the joint of DivisorClassesOnSurfacesOverFiniteFields.
@@ -1691,9 +1699,10 @@ It leaves to named roadmaps:
   finite rings (§1.1), and the étale sheaf of points of a commutative group (§1.2);
 - InverseGaloisAndArithmeticFundamentalGroups: the finite-coefficient trace formula (§IG.0.T2);
   DeligneWeightsAndPurity: the cohomological Euler product of a coefficient sheaf and its descent to `ℚ`
-  (§1.10); EtaleCohomologyFoundations: compact supports, finiteness, adic and rational realisations,
-  Frobenius and perfect-complex traces, with compact support on a curve as a fibre over the henselian
-  local fields (the section AbelianDualityOnTori adds to its Layer EC.5); SchemeAndStackFoundations:
+  (§1.10), and finite models (§5.2); EtaleCohomologyFoundations: compact supports, finiteness, adic and
+  rational realisations, Frobenius and perfect-complex traces, with compact support on a curve as a
+  fibre over the henselian local fields (the section AbelianDualityOnTori adds to its Layer EC.5);
+  SchemeAndStackFoundations:
   images on sites, finite direct images and the étale cohomology of fields and henselian pairs (§§2.1,
   2.11, 2.15); AbelianSchemesAndArithmeticModuli: abelian schemes,
   multiplication maps and Tate modules;
@@ -1874,11 +1883,13 @@ complexes and L-functions of local systems with finite coefficients), for the re
 ### From TauCetiRoadmap.DeligneWeightsAndPurity
 
 §0.8 (multiplicativity of the characteristic polynomial along an invariant subspace, for 5.24), §0.10
-(`−tD′/D = Σ tr(F^n)t^n` for `D = det(1 − tF)`, for 4.23) and §1.10 (rational finite-field zeta functions
+(`−tD′/D = Σ tr(F^n)t^n` for `D = det(1 − tF)`, for 4.23), §1.10 (rational finite-field zeta functions
 and the coefficient form: for a constructible finite-model coefficient sheaf the Euler product is the
 alternating product of the characteristic polynomials of Frobenius on compact cohomology, rational over
 the coefficient field and over `ℚ` when its Euler-series coefficients lie in `ℚ`; for 4.23(b), (c) and
-the remark 4.15(b)).
+the remark 4.15(b)) and §5.2 (finite models: a constructible sheaf is finite-model when, on each
+stratum where it is lisse, it has a lisse integral lattice over the ring of integers of a finite
+extension of `ℚ_ℓ`; for the remark 4.15(b)).
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 

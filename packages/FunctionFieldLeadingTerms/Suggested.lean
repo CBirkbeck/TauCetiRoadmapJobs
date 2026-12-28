@@ -50,6 +50,8 @@ namespace TauCetiRoadmap.FunctionFieldLeadingTerms
 
 open Polynomial
 
+/-! ## Layer 1: Fractions and the two classes on the torus -/
+
 /-- A fraction over a commutative ring `R` (README 1.1(a)): a pair of polynomials, the numerator and
 the denominator, each with constant term `1`. Product, inverse, maps, cross-equality, series and
 ghost components are the README's. -/
@@ -87,6 +89,8 @@ theorem IsLead.valuation_eval_probe {ℓ : ℕ} [Fact ℓ.Prime] {L : Fraction �
   sorry
 
 end Fraction
+
+/-! ## Layer 3: Lattices and lengths over `ℤ_ℓ` -/
 
 /-- The `ℓ`-adic length `len_ℓ(H)` of a group (README, Conventions): the `ℓ`-adic valuation of its
 order when it is finite, and `0` otherwise (`Nat.card` is `0` on an infinite type). -/
