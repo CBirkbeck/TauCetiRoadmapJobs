@@ -7,7 +7,11 @@ algebraic closure of `𝔽_q`, and assume `H¹(U_k̄, 𝔾_m) = 0` (for instance
 `Pic(U_k̄) = 0`). Let `K̂_i` be the completion of the function field of `X` at `x_i`, with normalized
 valuation `ord_i`. Fibres of maps of complexes `f : P → Q` have terms `Pⁱ ⊕ Q^(i−1)`, differential
 `(x, y) ↦ (dx, f(x) − dy)` and connecting map `H^(i−1)(Q) → Hⁱ(fibre f)` induced by `y ↦ (0, −y)`, and
-`P/n` is the fibre of `n·id_P`. Let `RΓ_c(U, 𝔾_m)` be the fibre of restriction
+`P/n` is the fibre of `n·id_P`. Here `RΓ(Y, −)` denotes complexes computing the étale cohomology of
+`Y` that are strictly functorial in `Y` and in the sheaf and exact in each degree on short exact
+sequences of sheaves, for instance the complexes of global sections of Godement resolutions; base
+change, restriction and `φ` then act on cochains, and the statement holds for each such choice. Let
+`RΓ_c(U, 𝔾_m)` be the fibre of restriction
 `RΓ(U, 𝔾_m) → ⊕_i RΓ(Spec K̂_i, 𝔾_m)` (a definition: `𝔾_m` is not torsion, so the compact support of
 EtaleCohomologyFoundations §F.2.5 does not apply), `C̄` the same fibre for `U_k̄` and the rings
 `K̂_i ⊗_(𝔽_q) k̄`, `φ` a Frobenius of `k̄` over `𝔽_q` (either one) acting on `C̄` by transport of

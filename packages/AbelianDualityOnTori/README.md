@@ -104,8 +104,12 @@ pairing and the calibrated trace, and proves the step away from the characterist
     existence of bends.
 - **Goodness of compact frames.** That a frame of étale cohomology is good is
   GaloisActionOnEtaleCohomology §2.7 (a) (the Frobenius fibre sequence over a finite field after
-  derived reduction modulo every `m ≥ 1`), carried to pockets. The duality class and 3.11 (c), (e)
-  take the goodness of the compact frame of `GM_p` as a hypothesis `h`, as the formal library does.
+  derived reduction modulo every `m ≥ 1`, in the section *The Frobenius fibre sequence over a finite
+  field and rational descent of Picard groups*, which DivisorClassesOnSurfacesOverFiniteFieldsPartIII
+  writes into GaloisActionOnEtaleCohomology), carried to pockets. The duality class and 3.11 (c), (e)
+  take the goodness of the compact frame of `GM_p` as a hypothesis `h`, as the formal library does. For
+  `GM_p` that goodness is also clause (a) of ArithmeticGaloisDuality §R02.4.10, read through the
+  dictionary of 3.11 (e).
 - **Statuses.** *T1*: the route written is complete from Mathlib, the pinned Tau Ceti, the cited
   sections of other roadmaps (among them EtaleCohomologyFoundations §§F.0.A3 and F.9 and
   ArithmeticGaloisDuality §§R02.4.9 and R02.4.10, each with its route) and earlier sections, and every side
@@ -166,13 +170,13 @@ The objects of this section are owned elsewhere and recalled here, with the conv
   `endPair_k` is defined likewise over `G_k` and `L_k`.
 
 *Comparison.* `C(F)` is the fibre of restriction to the local terms, as the finite compactly supported
-complex `C_c(G_(F,S), M)` of ArithmeticGaloisDuality §R02.4.5 is for Galois cochains with coefficients
-prime to the characteristic, and as compact support on an open curve is defined from the henselian
-local fields at the missing points (Milne, *Arithmetic Duality Theorems*, II, §2, p. 166). For a
-coefficient pocket that pulls with a torsion global term, §1.13 below identifies `C(F)` with the
-compact-support cohomology `RΓ_c(U_p, F_U)` of EtaleCohomologyFoundations §F.2.5, the missing points
-being `0` and `∞` of `ℙ¹` over `𝔽_p`; for `𝔾_m` and for `A` itself, which are not torsion, the fibre is
-the definition.
+complex `C_c(G_(F,S), M)` of ArithmeticGaloisDuality §R02.4.5, taken up for continuous cochains in
+ArithmeticGaloisDuality §D7.5, is for Galois cochains with coefficients prime to the characteristic,
+and as compact support on an open curve is defined from the henselian local fields at the missing
+points (Milne, *Arithmetic Duality Theorems*, II, §2, p. 166). For a coefficient pocket that pulls
+with a torsion global term, §1.13 below identifies `C(F)` with the compact-support cohomology
+`RΓ_c(U_p, F_U)` of EtaleCohomologyFoundations §F.2.5, the missing points being `0` and `∞` of `ℙ¹`
+over `𝔽_p`; for `𝔾_m` and for `A` itself, which are not torsion, the fibre is the definition.
 
 Status. T1: definitions recalled from their owners.
 
@@ -183,8 +187,8 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Mathlib `LaurentPolynomia
 **Checks.**
 
 - *Global units and `endPair`.* For `A = 𝔾_m` and `x = (T, T⁻¹) = (ι_0 T, ι_∞ T)`, `x` is the restriction
-  of the global unit `T`, so `endPair(x) = 0` (2.8 (c)). For `x = (T, T)` no global unit `y` has
-  `ι_0 y = T` and `ι_∞ y = T`: the units of `G_p` are the `cT^i`, `c ∈ 𝔽_p^×`, and `ι_∞(cT^i) = cT^(−i)`.
+  of the global unit `T`, so `endPair(x) = 0` (2.8 (c), used by this Check only). For `x = (T, T)` no
+  global unit `y` has `ι_0 y = T` and `ι_∞ y = T`: the units of `G_p` are the `cT^i`, `c ∈ 𝔽_p^×`, and `ι_∞(cT^i) = cT^(−i)`.
 - *The zero group.* For `A = 0` every term of the pocket is `0` and `HC^i(0) = 0` for every `i`.
 
 ### 1.2 Lisse sheaves
@@ -192,8 +196,12 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Mathlib `LaurentPolynomia
 - (a) A sheaf of abelian groups on the étale site of a scheme `X` is *lisse* if its underlying sheaf
   of sets is finite locally constant: locally constant in the sense of EtaleCohomologyFoundations
   §F.0.1 (Tau Ceti's `CategoryTheory.Sheaf.IsLocallyConstantIn` for the small étale site) with finite
-  values. Prove that lisse is preserved by isomorphisms, by pull-back along every morphism, and along
-  maps bijective on stalks.
+  values. This is what EtaleCohomologyFoundations §F.0.1 calls finite lisse. Tau Ceti's
+  `CategoryTheory.Sheaf.IsFiniteLisse`, for sheaves of `Λ`-modules, asks for finitely generated rather
+  than finite values: over `Λ = ℤ` the constant sheaf `ℤ` satisfies it and is not lisse here, while a
+  sheaf killed by `n ≥ 1`, read as a sheaf of `ℤ/n`-modules, is lisse exactly when it satisfies it for
+  `Λ = ℤ/n`. Prove that lisse is preserved by isomorphisms, by pull-back along every morphism, and
+  along maps bijective on stalks.
 - (b) *Specialization maps.* For geometric points `x`, `y` of `X`, a *specialization of `y` to `x`* is
   a choice, natural in `V`, of a lift of `y` to every étale `V → X` that carries a lift of `x`;
   equivalently, a morphism over `X` from `y` to the strict localisation of `X` at `x`. One exists when
@@ -234,7 +242,10 @@ middle or first term coming from the exact sequences of stalks. The kernel claus
 `CategoryTheory.Sheaf.IsLocallyConstantIn.kernel` for `Λ = ℤ`, abelian sheaves read as sheaves of
 `ℤ`-modules: it gives a locally constant kernel with finitely generated values, which are finite as
 subgroups of the finite stalks; that form needs no noetherian hypothesis on `X`. (c) The base change
-`X_S = X ×_Y S → S` is proper and étale, hence finite étale (EtaleCohomologyFoundations §F.0.2). `v` and
+`X_S = X ×_Y S → S` is proper and étale, hence finite étale: an étale morphism is locally quasi-finite
+(Tau Ceti `AlgebraicGeometry.LocallyQuasiFinite.of_formallyUnramified`), and a proper locally
+quasi-finite morphism is finite (Mathlib `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`);
+finite étale covers of `S` and their sections are those of EtaleCohomologyFoundations §F.0.2. `v` and
 `u` give a point `z` of `X_S` over `t`; `X_S → S` is closed, so `z` specializes to a point `z₀` of the
 closed fibre, and strict locality gives a section `a` through `z₀`. A section of a separated étale
 morphism is an open and closed immersion, so `a(S)` contains every generization of `z₀`, among them `z`;
@@ -258,7 +269,9 @@ on a noetherian scheme (whose stalks are finite), is also the second half of wha
 section on specialization maps and finite locally constant sheaves); the section of
 AbelianDualityAndLifting that the Dependencies of this layer list for this section;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Tau Ceti `CategoryTheory.Sheaf.IsLocallyConstantIn`,
-`CategoryTheory.Sheaf.IsLocallyConstantIn.kernel`, `TauCeti.IsStrictlyHenselianLocalRing`; Mathlib
+`CategoryTheory.Sheaf.IsLocallyConstantIn.kernel`, `TauCeti.IsStrictlyHenselianLocalRing`,
+`AlgebraicGeometry.LocallyQuasiFinite.of_formallyUnramified`; Mathlib
+`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`,
 `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`,
 `AddMonoidHom.bijective_of_surjective_of_bijective_of_bijective_of_injective`,
 `AddMonoidHom.injective_of_surjective_of_injective_of_injective`.
@@ -279,7 +292,8 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Tau Ceti `CategoryTheory.
   of `g = id` are the two inclusions, a finite set of two elements; exactly one of them has `a ∘ u = v`
   for `v` the inclusion of `T` into the first copy.
 - *Multiplication by `p` on `𝔾_m`.* Over `U_p` the map `x ↦ x^p` has derivative `p·x^(p−1) = 0` and is not
-  étale, so (d) does not apply to `𝔾_m` and `n = p`; 1.3 shows that `𝔾_m` is indeed not tame for `p`.
+  étale, so (d) does not apply to `𝔾_m` and `n = p`; a Check of 1.3, used by this Check only, shows that
+  `𝔾_m` is indeed not tame for `p`.
 
 ### 1.3 Pulling and tame coefficients
 
@@ -370,16 +384,18 @@ CrystalsAndSyntomicWindows that the Dependencies of this layer list for this sec
 **Checks.**
 
 - *Field (i) needs the affine curve.* For the proper `ℙ¹` over `k`, `H²(ℙ¹_k, μ_ℓ) ≅ ℤ/ℓ ≠ 0`; for the
-  affine `Spec G_k` it is `0` (§2.14).
+  affine `Spec G_k` it is `0` (§2.14, used by this Check only).
 - *Field (iv) against a plausible misreading.* `H³(C(M))` for `M_U = μ_ℓ` has `ℓ` elements, while for the
-  constant `F_U = ℤ/ℓ` the group `H³(C(F))` has `gcd(ℓ, p − 1)` elements (§2.14, Checks): the field fixes
-  the twist of the target.
+  constant `F_U = ℤ/ℓ` the group `H³(C(F))` has `gcd(ℓ, p − 1)` elements (the Checks of §2.14, used by
+  this Check only): the field fixes the twist of the target.
 
 ### 1.5 Units and Pic of a principal ideal domain
 
 - (a) `ord_v : 𝔾_m(L_p) → ℤ` and `ord_v : 𝔾_m(L_k) → ℤ` are additive, unchanged by the constant extension
-  and by `φ`, and onto (`T^i` has order `i`). The unit condition on `𝔾_m` takes at each end the kernel of
-  `ord_v`, arithmetic and geometric.
+  and by `φ`, and onto (`T^i` has order `i`). The unit condition on `𝔾_m` (a condition in the sense of
+  CrystalsAndSyntomicWindowsPartVI §1.1 (g)) takes at each end the kernel of `ord_v`, arithmetic and
+  geometric: base change maps the first kernel into the second and `φ` preserves the second, since
+  neither changes orders.
 - (b) For a field `K`, `K[T, T⁻¹]` is a principal ideal domain (CrystalsAndSyntomicWindows §1.1 (b), Tau
   Ceti `LaurentPolynomial.instIsPrincipalIdealRing`), hence of Krull dimension at most one.
 - (c) For a principal ideal domain `R`, the group of line bundle classes on `Spec R` is trivial, and
@@ -404,8 +420,8 @@ vector is a nowhere vanishing section.
 
 Status. T1.
 
-*Needs:* the sections of CrystalsAndSyntomicWindows and NeronModelsAndHeights that the Dependencies of
-this layer list for this section; SchemeAndStackFoundations §2.11;
+*Needs:* the sections of CrystalsAndSyntomicWindowsPartVI, CrystalsAndSyntomicWindows and
+NeronModelsAndHeights that the Dependencies of this layer list for this section; SchemeAndStackFoundations §2.11;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Tau Ceti `LaurentPolynomial.instIsPrincipalIdealRing`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_spec`; Mathlib `LaurentSeries`, `CommRing.Pic`.
@@ -456,7 +472,8 @@ cohomology of the roadmaps cited here.
 *Needs:* §§1.1 and 1.3; the sections of CrystalsAndSyntomicWindowsPartVI and NeronModelsAndHeights that
 the Dependencies of this layer list for this section; EtaleCohomologyFoundations §F.2.5;
 EtaleCohomologyFoundations Layer EC.5 (its section on compact support on a curve as a fibre over the
-henselian local fields); DefectOfValuedFields §4.1; SchemeAndStackFoundations §2.15.
+henselian local fields); DefectOfValuedFields §4.1; SchemeAndStackFoundations §2.15;
+SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site).
 
 **Checks.**
 
@@ -485,10 +502,12 @@ and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2. §1.3 needs §§1.1 a
 AbelianDualityAndLifting §1.1, AbelianSchemesAndArithmeticModuli §A3.2 and
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2. §1.4 needs §§1.1, 1.2 and 1.3,
 CrystalsAndSyntomicWindowsPartVI §1.1 and CrystalsAndSyntomicWindows §1.1. §1.5 needs
-CrystalsAndSyntomicWindows §1.1, NeronModelsAndHeights §1.1, SchemeAndStackFoundations §2.11 and
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2. §1.13 needs §§1.1 and 1.3,
-CrystalsAndSyntomicWindowsPartVI §1.1, NeronModelsAndHeights §1.1, EtaleCohomologyFoundations §§F.2.5
-and F.9, DefectOfValuedFields §4.1 and SchemeAndStackFoundations §2.15.
+CrystalsAndSyntomicWindowsPartVI §1.1, CrystalsAndSyntomicWindows §1.1, NeronModelsAndHeights §1.1,
+SchemeAndStackFoundations §2.11 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2. §1.13 needs
+§§1.1 and 1.3, CrystalsAndSyntomicWindowsPartVI §1.1, NeronModelsAndHeights §1.1,
+EtaleCohomologyFoundations §§F.2.5 and F.9, DefectOfValuedFields §4.1, SchemeAndStackFoundations §2.15
+and SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site, for
+the comparison of the complexes of a pocket with `CategoryTheory.Sheaf.H`).
 
 ## Layer 2: Characters, splittings, torsion and extensions
 
@@ -617,7 +636,7 @@ SchemeAndStackFoundations §2.1.
   of 1.3.
 - *Additivity.* For `f = id` on any pocket, `C(2·f)` is multiplication by `2`: it is `0` on the cohomology
   of the torsion pocket of `𝔾_m` for `n = 2`, and an isomorphism on that for `n = 3`, whose `H³` has three
-  elements (§2.14), for `p ∉ {2, 3}`.
+  elements (§2.14, used by this Check only), for `p ∉ {2, 3}`.
 
 ### 2.8 Extensions and compact cohomology
 
@@ -656,7 +675,8 @@ Status. T1; (e) given (RE), which holds (Conventions).
 
 *Needs:* §§1.1, 1.5 and 2.7; the sections of CrystalsAndSyntomicWindowsPartVI and
 AbelianDualityAndLifting that the Dependencies of this layer list for this section;
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; SchemeAndStackFoundations Layer 2 (its section on
+Godement cochains on the small étale site).
 
 **Checks.**
 
@@ -712,7 +732,8 @@ arguments instead (provenance below).
 §2.6 needs Mathlib's character modules and the duality of finite abelian groups. §2.7 needs §§1.1 and
 1.3, CrystalsAndSyntomicWindowsPartVI §1.1, DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 and
 SchemeAndStackFoundations §2.1. §2.8 needs §§1.1, 1.5 and 2.7, CrystalsAndSyntomicWindowsPartVI §1.1,
-AbelianDualityAndLifting §1.1 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2. §2.14 needs
+AbelianDualityAndLifting §1.1, DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 and, for (e),
+SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site). §2.14 needs
 §§1.2, 1.4, 1.13 and 2.7, EtaleCohomologyFoundations §F.3 and ArithmeticGaloisDuality §R02.4.9.
 
 ## Layer 3: The duality statement, the pairing, the trace and the step away from `p`
@@ -848,9 +869,10 @@ the image of `1 − Φ`, so `deg_k` induces `deg` on `H²(W)`; `deg` vanishes on
 of `𝔾_m` on an open curve), read through this dictionary. `U_p` is `ℙ¹` over `𝔽_p` without the points
 `0` and `∞`, both of degree one (NeronModelsAndHeights §1.1 (b)), so the greatest common divisor of the
 degrees is `1`, and `Pic(Spec G_k) = 0` (1.5 (b), (c)). The completions at `0` and `∞` are `L_p` through
-`ι_0` and `ι_∞`, the order at `∞` in the parameter `1/T` being `ord_∞` of the Conventions. The fibre
-`RΓ_c(U_p, 𝔾_m)` of that section is the compact complex of `GM_p`, the complexes of the pocket computing
-`CategoryTheory.Sheaf.H` (CrystalsAndSyntomicWindowsPartVI §1.1 (e) and its Conventions), and its complex
+`ι_0` and `ι_∞`, the order at `∞` in the parameter `1/T` being `ord_∞` of the Conventions. With the
+Godement complexes as that section's choice of complexes, its fibre `RΓ_c(U_p, 𝔾_m)` is the compact
+complex of `GM_p`, the complexes of the pocket computing `CategoryTheory.Sheaf.H`
+(CrystalsAndSyntomicWindowsPartVI §1.1 (e) and its Conventions), and its complex
 over `k̄ = k` is the compact complex of the geometric pocket, `L_p ⊗ k` being `L_k`; for `φ` the geometric
 Frobenius, its `W` and `h` are those of the compact frame (1.1 (d)), its `cup_n` is the cup of 1.1 (d),
 and its `∂u` is `endPair(u)` (1.1 (e)). Its formula is calibration (3.9 (b)), and its last clause is
@@ -860,10 +882,11 @@ calibrated for `h`.
 Status. (a), (d) T1; (b) a definition; (c) T1 given (RE), the top class, the tame class and `(W_p)`, the
 class arguments of the formal library's statement; (e) T1 with ArithmeticGaloisDuality §R02.4.10.
 
-*Needs:* §§1.1, 1.4, 1.5, 2.7, 2.8, 3.9 and 3.10; the sections of CrystalsAndSyntomicWindowsPartVI and
-NeronModelsAndHeights that the Dependencies of this layer list for this section;
-SchemeAndStackFoundations §2.16; ArithmeticGaloisDuality Layer R02.4 (its section on a trace on
-compactly supported H³ of the multiplicative group on an open curve).
+*Needs:* §§1.1, 1.3, 1.4, 1.5, 2.7, 2.8, 3.9 and 3.10; the sections of CrystalsAndSyntomicWindowsPartVI
+and NeronModelsAndHeights that the Dependencies of this layer list for this section;
+SchemeAndStackFoundations §2.16; SchemeAndStackFoundations Layer 2 (its section on Godement cochains on
+the small étale site); ArithmeticGaloisDuality Layer R02.4 (its section on a trace on compactly
+supported H³ of the multiplicative group on an open curve).
 
 **Checks.**
 
@@ -974,8 +997,9 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
 ### Dependencies
 
 §3.9 needs §§1.1, 1.5, 2.6 and 2.8 and AbelianDualityAndLifting §§1.1 and 3.6. §3.10 needs §§2.6, 2.7, 2.8
-and 3.9 and AbelianDualityAndLifting §3.6. §3.11 needs §§1.1, 1.4, 1.5, 2.7, 2.8, 3.9 and 3.10,
-CrystalsAndSyntomicWindowsPartVI §1.1, NeronModelsAndHeights §1.1, SchemeAndStackFoundations §2.16 and
+and 3.9 and AbelianDualityAndLifting §3.6. §3.11 needs §§1.1, 1.3, 1.4, 1.5, 2.7, 2.8, 3.9 and 3.10,
+CrystalsAndSyntomicWindowsPartVI §1.1, NeronModelsAndHeights §1.1, SchemeAndStackFoundations §2.16,
+SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site) and
 ArithmeticGaloisDuality §R02.4.10. §3.12 needs §§1.2, 1.3, 1.4, 2.6, 2.7, 2.8, 2.14 and 3.10,
 AbelianDualityAndLifting §§1.1, 2.3 and 3.6, AbelianSchemesAndArithmeticModuli §A3.2 and
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
@@ -1082,9 +1106,10 @@ Stated by other roadmaps and cited above: the torus, its ends and the end maps (
 §1.1); the geometric rings, `φ` and the principal ideal property of `K[T, T⁻¹]` (CrystalsAndSyntomicWindows
 §1.1, with Tau Ceti's `LaurentPolynomial.instIsPrincipalIdealRing` already in the library); complexes
 and fibres, frames and good frames, `cup_n` and its naturality, pockets and their compact complexes, the
-pockets of a commutative group, the compact frame and its end classes (CrystalsAndSyntomicWindowsPartVI
-§1.1); commutative groups over a base, dual pairs, the isogeny statements, the dual, biextensions with
-their classes and flips, bends, row extensions, the extension criteria and (Rig)
+pockets of a commutative group, conditions, the compact frame and its end classes
+(CrystalsAndSyntomicWindowsPartVI §1.1); commutative groups over a base, dual pairs, the isogeny
+statements, the dual, biextensions with their classes and flips, bends, row extensions, the extension
+criteria and (Rig)
 (AbelianDualityAndLifting §§1.1, 2.3, 2.4 and 3.6, and its Conventions); the étale sheaf of a
 commutative group (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2); torsion of cohomology above
 the non-torsion locus (SchemeAndStackFoundations §2.28), which enters here as the named statement (RE);
@@ -1124,6 +1149,8 @@ standard form (Milne, *Arithmetic Duality Theorems*, II, Theorem 5.2, p. 199).
 - `CommRing.Pic` and its instance of subsingleton for GCD domains (RingTheory/PicardGroup.lean).
 - The five and four lemmas `AddMonoidHom.bijective_of_surjective_of_bijective_of_bijective_of_injective`
   and `AddMonoidHom.injective_of_surjective_of_injective_of_injective` (Algebra/FiveLemma.lean).
+- `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite` (a proper locally quasi-finite morphism
+  of schemes is finite, AlgebraicGeometry/ZariskisMainTheorem.lean).
 
 ### From Tau Ceti
 
@@ -1133,6 +1160,9 @@ standard form (Milne, *Arithmetic Duality Theorems*, II, Theorem 5.2, p. 199).
   `CategoryTheory.Sheaf.IsLocallyConstantIn.kernel` (kernels of maps of locally constant sheaves of
   modules of finite type over a noetherian ring, CategoryTheory/Sites/LocallyConstant/Module.lean).
 - `TauCeti.IsStrictlyHenselianLocalRing` (RingTheory/Henselian/Strict.lean).
+- `AlgebraicGeometry.LocallyQuasiFinite.of_formallyUnramified` (a formally unramified morphism locally of
+  finite type, in particular an étale one, is locally quasi-finite,
+  AlgebraicGeometry/Morphisms/LocallyQuasiFinite.lean).
 - `LaurentPolynomial.instIsPrincipalIdealRing` (`K[T, T⁻¹]` is a principal ideal ring for every field
   `K`).
 - `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic` and
@@ -1181,14 +1211,19 @@ with the invariant map on `H³_c(G_(F,S), μ_m)`), §R02.2.1 and §D7.5, for the
   there is an additive `tr : H³_c(U, 𝔾_m) → ℚ/ℤ` with `tr(cup_n(∂u)) = (Σ_i deg(x_i)·ord_i(u_i))/n` for every
   `n` and every family of local units, with `n·cup_n(x) = 0`, taking the value `1/n` on a class killed by
   `n` when the degrees `deg(x_i)` have greatest common divisor `1` (Milne, *Arithmetic Duality Theorems*,
-  II, Proposition 2.6, p. 169, computes `H³_c(U, 𝔾_m) ≅ ℚ/ℤ`). Used in 3.11 (e) for `U = U_p`.
+  II, Proposition 2.6, p. 169, computes `H³_c(U, 𝔾_m) ≅ ℚ/ℤ`); its route uses that positive-degree
+  cohomology of a profinite group is torsion (Stacks, Lemma 59.57.6, Tag 0DV3). Used in 3.11 (e) for
+  `U = U_p`.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 §2.1 (pull-back and direct image on étale sites, with their adjunction), §2.11 (`hilbert90`,
 `finite_pushforward_exact`), §2.15 (`gabber_affine_proper_base_change`, `etale_galois_comparison`,
 `etale_cohomology_limits`, `hochschildSerre_galois_covering`) and §2.16 (`curve_Gm_cohomology`: for a
-smooth curve over an algebraically closed field, `H^q(X, 𝔾_m) = 0` for `q ≥ 2`), as stated there.
+smooth curve over an algebraically closed field, `H^q(X, 𝔾_m) = 0` for `q ≥ 2`), as stated there; and
+the section of its Layer 2 on Godement cochains on the small étale site (the Godement resolution built
+from geometric points, whose complex of global sections computes `CategoryTheory.Sheaf.H`), which
+CrystalsAndSyntomicWindowsPartVI takes for the complexes of a pocket, used in 1.13, 2.8 (e) and 3.11.
 
 ### From TauCetiRoadmap.DefectOfValuedFields
 
@@ -1216,7 +1251,8 @@ above (its opening paragraph); frames and good frames (a), the cup product `cup_
 naturality and commutation with connecting maps (c); pockets, their compact complexes `C(F)`, and the
 short exact sequences of compact complexes that short exact sequences of pockets give, whence the long
 exact sequences (e); the pockets of a commutative group with the base and Frobenius arrows, and the ends
-`tip_v` (f); the compact frame and its end classes, written `endPair` here as in the formal library (i).
+`tip_v` (f); conditions (g), of which the unit condition of 1.5 (a) is one; the compact frame and its
+end classes, written `endPair` here as in the formal library (i).
 Assumed of them: the complexes of a pocket's terms compute Mathlib's `CategoryTheory.Sheaf.H` (that
 roadmap takes them to be the Godement complexes of global sections on Mathlib's small étale site, whose
 comparison with sheaf cohomology belongs to the section of SchemeAndStackFoundations on Godement

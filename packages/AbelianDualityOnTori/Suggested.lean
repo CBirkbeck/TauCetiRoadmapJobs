@@ -11,8 +11,11 @@ states, against the pinned Mathlib and Tau Ceti, those headline theorems of the 
 statable there, each with `sorry`, together with the few definitions they need.
 
 The headline theorems of the roadmap, over the torus `U_p = Spec 𝔽_p[T, T⁻¹]` with the two Laurent
-ends `𝔽_p((T))`, are:
+ends `𝔽_p((T))`, grouped as in the README's summary, are:
 
+* the duality statement (README 3.9 (e)): the duality class, a statement this roadmap defines and
+  AbelianDualityOnToriPartII proves, asserting for every prime `p` and every proof that the compact
+  frame of `𝔾_m` is good a calibrated trace satisfying duality;
 * the calibrated trace (README 3.11 (d), (e)): for every prime `p` and every proof that the compact
   frame of `𝔾_m` is good, there is a trace `HC³(𝔾_m) → ℚ/ℤ` with
   `tr(cup_n(endPair(u))) = (ord_0(u_0) + ord_∞(u_∞))/n`, and every such trace takes the value `1/n` on a
@@ -20,32 +23,28 @@ ends `𝔽_p((T))`, are:
 * the step away from the characteristic (README 3.12 (d)): for a rich trace, commutative groups `A`,
   `D` over `U_p` made a dual pair by a biextension `B` with `D(U_p)` finitely generated, and a prime
   `ℓ ≠ p`, the pairing `cap(tr, B)` satisfies the lock at `ℓ`, and if it is onto, no nonzero element
-  of `HC^i(A)`, `i ≥ 3`, is killed by `ℓ`;
-* the comparison and the top class (README 1.13, 2.14): for a coefficient pocket that pulls with a
-  torsion global term `F_U`, `H^i(C(F)) ≅ H^i_c(U_p, F_U)`, and for lisse `F_U` killed by a prime
-  `ℓ ≠ p` the five fields of Top(p, ℓ) hold;
-* the tame class (README 1.3 (d), (e)): every abelian scheme over `U_p`, and `𝔾_m`, is tame for every
-  `n` prime to `p`;
-* the assembly lemma (README 2.6 (d)): a pairing into the characters of a finitely generated abelian
-  group with the lock at every prime splits.
+  of `HC^i(A)`, `i ≥ 3`, is killed by `ℓ`; with it go the tame class it uses (README 1.3 (d), (e):
+  every abelian scheme over `U_p`, and `𝔾_m`, is tame for every `n` prime to `p`) and the assembly
+  lemma (README 2.6 (d): a pairing into the characters of a finitely generated abelian group with the
+  lock at every prime splits);
+* compact supports (README 1.13, 2.14): for a coefficient pocket that pulls with a torsion global
+  term `F_U`, `H^i(C(F)) ≅ H^i_c(U_p, F_U)`, and for lisse `F_U` killed by a prime `ℓ ≠ p` the five fields
+  of Top(p, ℓ) hold.
 
-Only the last is statable at the pins, and it is stated below. The others are not:
+Only the assembly lemma is statable at the pins, and it is stated below. The others are not:
 
-* the calibrated trace and the step away from the characteristic need the compact complex `C(F)` of
-  a pocket, the compact frame of a commutative group with its cup product `cup_n` and its end classes
-  `endPair` (CrystalsAndSyntomicWindowsPartVI §1.1), none of which the pins have; the step also needs
-  biextensions by `𝔾_m` with their row extensions (AbelianDualityAndLifting §3.6) and the abelian
-  étale sheaf of points of a commutative group scheme (DivisorClassesOnSurfacesOverFiniteFieldsPartIII
-  §1.2), which the pins have only for `𝔾_m` and `μ_n` (Tau Ceti `AlgebraicGeometry.Scheme.GmEtale`,
-  `AlgebraicGeometry.Scheme.muEtale`);
-* the comparison and the top class need `C(F)` and compact-support étale cohomology `RΓ_c`
-  (EtaleCohomologyFoundations §F.2.5), which the pins lack;
+* the duality statement, the calibrated trace and the step away from the characteristic need the
+  compact complex `C(F)` of a pocket, the compact frame of a commutative group with its cup product
+  `cup_n` and its end classes `endPair` (CrystalsAndSyntomicWindowsPartVI §1.1), none of which the pins
+  have; the duality statement and the step also need biextensions by `𝔾_m` with their row extensions
+  (AbelianDualityAndLifting §3.6) and the abelian étale sheaf of points of a commutative group scheme
+  (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2), which the pins have only for `𝔾_m` and
+  `μ_n` (Tau Ceti `AlgebraicGeometry.Scheme.GmEtale`, `AlgebraicGeometry.Scheme.muEtale`);
 * the tame class needs the abelian étale sheaf of points `A_s` of an abelian scheme over every
   `s : X → U_p`, with its stalks at geometric points and its pull-back maps
-  (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2), which the pins lack.
-
-The duality class (README 3.9 (e)) is a definition of this roadmap, proved in
-AbelianDualityOnToriPartII; it needs the same carriers as the calibrated trace.
+  (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2), which the pins lack;
+* the comparison and the top class need `C(F)` and compact-support étale cohomology `RΓ_c`
+  (EtaleCohomologyFoundations §F.2.5), which the pins lack.
 -/
 
 @[expose] public section
