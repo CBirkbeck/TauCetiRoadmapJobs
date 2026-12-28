@@ -44,9 +44,10 @@ ShimuraCompactifications and HodgeTateAndCanonicalSubgroups for Frobenius and Ve
 schemes and of abelian schemes.
 
 Layer 1 below sets up groups over a base, pairings, rows, faithful pairings, adjoint pairs and tangent
-modules, and computes `h¹(A, O_A)`. Layer 2 proves the isogeny theorems and the theorems on the dual
-over a field. Layer 3 passes to a base: Frobenius and Verschiebung, biextensions by `𝔾_m` with the two
-extension criteria, and the openness of duality.
+modules, and computes `h¹(A, O_A)`. Layer 2 gathers the isogeny theorems, proving the new ones and citing
+the others from their owners, and proves the theorems on the dual over a field. Layer 3 passes to a base:
+Frobenius and Verschiebung, biextensions by `𝔾_m` with the two extension criteria, and the openness of
+duality.
 
 ## Conventions
 
@@ -130,14 +131,17 @@ extension criteria, and the openness of duality.
 
 Throughout, `S` is a scheme and groups are commutative groups over `S` (Conventions).
 
-(a) *Groups over a base.* Prove:
+(a) *Groups over a base.* Prove (a1) and (a3); (a2) is cited:
 
 - (a1) for a commutative group `G` over a field `k`, `G` is good and projective exactly when its
   structure morphism is proper and geometrically integral, so the good projective groups over `k` are
   Tau Ceti's abelian varieties, the abelian varieties of DivisorClassesOnSurfacesOverFiniteFields §10.4;
 - (a2) (coverage) for every field `k` and every group object `X` of `Over Spec k`, commutativity not
   assumed, whose structure morphism is proper and geometrically integral, `X` with its group law is an
-  abelian variety over `k`: it is commutative, smooth and projective;
+  abelian variety over `k`: it is commutative, smooth and projective. Cited: Tau Ceti's carrier is such a
+  group object (`TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral`, with group object `X`
+  itself), commutative (`TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj`) and smooth
+  (`TauCeti.AlgebraicGeometry.AbelianVariety.smooth`), and projective by JacobianChallenge §E.2;
 - (a3) a good projective commutative group over `S` is an abelian scheme, and an abelian scheme whose
   structure morphism is projective is a good projective commutative group. The projective abelian
   schemes are thus the abelian schemes of the formal library; projectivity of every abelian scheme over
@@ -147,10 +151,8 @@ Route. (a1) A closed immersion into a projective space over `k` is proper, so a 
 proper; a smooth scheme over `k` with geometrically connected fibres and a rational point (the origin)
 is geometrically integral (Tau Ceti `TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section`).
 Conversely an abelian variety is smooth with geometrically connected fibre (AbelianSchemesAndArithmeticModuli
-§A0.1, the field equivalence) and projective (JacobianChallenge §E.2). (a2) Commutativity is Mathlib's
-`AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`; smoothness and projectivity are
-JacobianChallenge §E.2. (a3) A closed immersion into `S × ℙ^N` is proper, and the remaining conditions
-are those of AbelianSchemesAndArithmeticModuli §A0.1.
+§A0.1, the field equivalence) and projective (JacobianChallenge §E.2). (a3) A closed immersion into
+`S × ℙ^N` is proper, and the remaining conditions are those of AbelianSchemesAndArithmeticModuli §A0.1.
 
 (b) *Pairings.* A *pairing* of `G` with `H` is a class `P ∈ Pic(G ×_S H)`. Its values `P(x, y)` are
 defined in the Conventions; `(f × g)^*P` is its pullback along homomorphisms `f`, `g`; `P^t ∈ Pic(H ×_S G)`
@@ -186,7 +188,8 @@ integer `n`; if `P` is biadditive and `j : H → E` is a kernel of `g`, then `(f
 faithful, two homomorphisms into `D` with the same pairings are equal, so `g` is determined by `f`. For
 abelian schemes `A`, `B` over `S` with their Poincaré classes on `A × A^∨` and `B × B^∨`
 (AbelianSchemesAndArithmeticModuli §A2.2), the dual homomorphism `f^∨ : B^∨ → A^∨` is the unique `g`
-adjoint to `f`. Route for the last clause: `f^∨` is pullback of rigidified line bundles along `f`, the
+adjoint to `f`; this last clause is argued here and is not in the formal library. Route for the last
+clause: `f^∨` is pullback of rigidified line bundles along `f`, the
 classifying map of `(f × 1)^*Q`, so `(1 × f^∨)^*P = (f × 1)^*Q`; uniqueness holds because two line
 bundles on `A_T` rigidified along zero with the same class in `Pic(A_T)` are isomorphic as rigidified
 bundles, by rescaling with a unit of `T` (AbelianSchemesAndArithmeticModuli §A0.3 (1)), so the
@@ -249,13 +252,18 @@ comparison of its abelian schemes over a general base with those of AbelianSchem
 §A0.1; (a3) is that comparison, argued here.
 
 Status. T1 for the definitions, and for (a2) through JacobianChallenge §E.2; (a2) and (c)–(g) are proved
-in the collection's Lean development with no class argument; Additions 1–8 are T1.
+in the collection's Lean development with no class argument, except the last clause of (e), the
+identification of the adjoint with the dual homomorphism of AbelianSchemesAndArithmeticModuli §A2.2,
+which is T1 by the route written there, through the classifying property of the Poincaré class, and is
+not in the formal library; Additions 1–8 are T1.
 
 *Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.1 and 1.2; DivisorClassesOnSurfacesOverFiniteFields
 §§10.1 and 10.4; AbelianSchemesAndArithmeticModuli §§A0.1, A0.3, A1.2, A2.2 and A2.10; JacobianChallenge §E.2;
 FunctorOfPoints §§4.4 and 5.1; SchemeAndStackFoundations Layer 3 (its section on tangent modules
 of a group scheme over a base, which this roadmap adds); Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianScheme`, `TauCeti.AlgebraicGeometry.AbelianVariety`,
+`TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral`,
+`TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj`, `TauCeti.AlgebraicGeometry.AbelianVariety.smooth`,
 `TauCeti.AlgebraicGeometry.LineBundleClass`, `TauCeti.AlgebraicGeometry.LineBundleClass.pullback`,
 `TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim`, `TauCeti.FunctorOfPoints.tangentSpace`;
@@ -344,27 +352,39 @@ surjective; over a field its *degree* is the rank of `f` at the origin of `H` (M
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, finite and surjective, flatness being automatic
 (clause (flat)); for abelian schemes it is Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny`.
 
-Prove the following fourteen statements, for a field `k`, commutative groups `A`, `B`, `C`, `G`, `H` over
-`k` and, in the last two, a base scheme `S`.
+The isogeny theory over a field consists of the following fourteen statements, for a field `k`,
+commutative groups `A`, `B`, `C`, `G`, `H` over `k` and, in the last two, a base scheme `S`. Seven are
+cited: (flat), (killed), (quasi-inverse), (positive degree), (rank), (residue degree) and (degree of a
+composite) are each the statement of the declaration or section named at it, which this section uses and
+does not prove again. (étale multiplication) is the section this roadmap adds to GroupSchemesOverABase
+(Addition 6). Prove the other six.
 
 - (image) For `A` an abelian variety and every `f : A → B` there are an abelian variety `C`, a surjective
   flat `q : A → C` and a closed immersion `i : C → B` with `i ∘ q = f`.
-- (flat) A surjective homomorphism of abelian varieties is flat.
+- (flat) A surjective homomorphism of abelian varieties is flat. Cited: Tau Ceti's
+  `TauCeti.AlgebraicGeometry.AbelianVariety.flat_of_surjective`; AbelianSchemesAndArithmeticModuli §A3.1
+  (surjectiveHom_flat) states it with faithful flatness.
 - (finite) For `A` an abelian variety and `f : A → B` with finite kernel, `f` is finite.
 - (finiteness criterion) For abelian varieties, a finite `f : A → B` with `dim B ≤ dim A` is an isogeny.
 - (surjectivity criterion) For abelian varieties, a surjective `f : A → B` with `dim A ≤ dim B` is an
   isogeny.
 - (dim) An isogeny of abelian varieties preserves dimension.
-- (killed) A finite `G` is killed by some integer `n ≠ 0`.
+- (killed) A finite `G` is killed by some integer `n ≠ 0`. Cited: Tau Ceti's
+  `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank` and ModularCurves §0.2: a
+  finite locally free commutative group scheme of constant rank `N` is killed by `N`.
 - (quasi-inverse) For an isogeny `f : G → H` there are an integer `n ≠ 0` and `g : H → G` with
-  `g ∘ f = [n]_G` and `f ∘ g = [n]_H`.
-- (positive degree) An isogeny has positive degree.
+  `g ∘ f = [n]_G` and `f ∘ g = [n]_H`. Cited: Tau Ceti's `TauCeti.GroupScheme.factorisationDual`, with
+  `TauCeti.GroupScheme.comp_factorisationDual` and `TauCeti.GroupScheme.factorisationDual_comp`, for `n`
+  the degree of `f`.
+- (positive degree) An isogeny has positive degree. Cited: Tau Ceti's `TauCeti.GroupScheme.degree_pos`.
 - (rank) For `B` an abelian variety and an isogeny `f : G → B`, the rank of `f` at every point of `B` is
-  its degree.
+  its degree. Cited: Tau Ceti's `TauCeti.GroupScheme.finrank_hom_hom_left`, which holds for every target.
 - (residue degree) For an isogeny `f : A → B` of abelian varieties and the generic point `x` of `A`,
-  `[κ(x) : κ(f x)] = deg f`.
+  `[κ(x) : κ(f x)] = deg f`. Cited: AbelianSchemesAndArithmeticModuli §A6.1, the degree of an isogeny as
+  the degree of the extension of function fields, inseparable degree included.
 - (degree of a composite) `deg(g ∘ f) = deg f · deg g` for isogenies `f : A → B`, `g : B → C` of abelian
-  varieties.
+  varieties. Cited: Tau Ceti's `TauCeti.GroupScheme.degree_comp`, for finite flat homomorphisms of group
+  schemes; AbelianSchemesAndArithmeticModuli §A6.1 for abelian varieties of equal dimension.
 - (étale multiplication) For every scheme `S`, every smooth commutative group `G` over `S` and every
   integer `n` invertible in `Γ(S, O_S)`, `[n] : G → G` is étale. The filed form, over a locally
   Noetherian `S`, is its special case.
@@ -372,33 +392,33 @@ Prove the following fourteen statements, for a field `k`, commutative groups `A`
   change along every `Spec K → S`, `K` a field, is an isogeny, `f` is an isogeny. The filed form, over a
   locally Noetherian `S` and for projective abelian schemes, is its special case.
 
-Route, clause by clause. (image) The factorisation of GroupSchemesOverABase §4.9
-(`exists_flat_closedImmersion_factorization`) writes `f` as the faithfully flat `A → A/ker f` followed by
-a closed immersion into `B`; `C = A/ker f` is proper (the image of a proper scheme in a separated one),
-geometrically connected and geometrically reduced, being faithfully flat under `A`, hence smooth (Mathlib
-`AlgebraicGeometry.smooth_of_grpObj`) and an abelian variety. This is AbelianSchemesAndArithmeticModuli §A6.3, whose proof uses of the target only that
-it is separated and of finite type; for `B` an abelian variety it is Tau Ceti's
-`TauCeti.AlgebraicGeometry.AbelianVariety.image` with `TauCeti.AlgebraicGeometry.AbelianVariety.toImage`,
-`TauCeti.AlgebraicGeometry.AbelianVariety.imageι` and `TauCeti.AlgebraicGeometry.AbelianVariety.toImage_imageι`.
-(flat) AbelianSchemesAndArithmeticModuli §A3.1, surjectiveHom_flat; Tau Ceti
-`TauCeti.AlgebraicGeometry.AbelianVariety.flat_of_surjective`. (finite) `f` is proper, `A` being proper and
-`B` separated, and its fibres over the points of `B` are empty or torsors under the finite kernel, so `f`
-is locally quasi-finite, hence finite (Mathlib `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`).
-(finiteness criterion) `f(A)` is closed, irreducible, of dimension `dim A ≥ dim B`, so `f` is surjective,
-and flat by (flat). (surjectivity criterion) A surjective `f` has `dim B ≤ dim A`, so the dimensions are
-equal and Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_of_surjective_of_dim_eq` applies.
-(dim) A finite surjective morphism preserves dimension. (killed) Over a field a finite group is finite
-locally free, killed by its rank (ModularCurves §0.2; Tau Ceti
-`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank`). (quasi-inverse) `ker f` is
-finite locally free, killed by its rank `m` (ModularCurves §0.2), and `f` is the fppf quotient by it
-(ModularCurves §0.10), so `[m]_G = g ∘ f` for exactly one `g`, and `f ∘ g ∘ f = [m]_H ∘ f` gives
-`f ∘ g = [m]_H`, `f` being an epimorphism; the degree of `f` is constant, its fibres being torsors under
-the kernel, so this is Tau Ceti's `TauCeti.GroupScheme.factorisationDual`. (positive degree) A finite flat
-surjective morphism has positive rank. (rank) The rank of a finite locally free morphism is locally
-constant (Mathlib `AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank`) and `B` is connected. (residue
-degree) The generic fibre of the finite flat `f` is the spectrum of `K(A)`, a field of degree the rank over
-`K(B)`. (degree of a composite) Ranks multiply (AbelianSchemesAndArithmeticModuli §A6.1). (étale
-multiplication) Addition 6 (GroupSchemesOverABase §5.6, which this roadmap adds); for abelian schemes it is
+Route, clause by clause; for a cited clause, how the citation covers it. (image) The factorisation of
+GroupSchemesOverABase §4.9 (`exists_flat_closedImmersion_factorization`) writes `f` as the faithfully flat
+`A → A/ker f` followed by a closed immersion into `B`; `C = A/ker f` is proper (the image of a proper
+scheme in a separated one), geometrically connected and geometrically reduced, being faithfully flat under
+`A`, hence smooth (Mathlib `AlgebraicGeometry.smooth_of_grpObj`) and an abelian variety. This is
+AbelianSchemesAndArithmeticModuli §A6.3, whose proof uses of the target only that it is separated and of
+finite type; for `B` an abelian variety it is Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianVariety.image`
+with `TauCeti.AlgebraicGeometry.AbelianVariety.toImage`, `TauCeti.AlgebraicGeometry.AbelianVariety.imageι`
+and `TauCeti.AlgebraicGeometry.AbelianVariety.toImage_imageι`. (flat) The cited theorem is this clause.
+(finite) `f` is proper, `A` being proper and `B` separated, and its fibres over the points of `B` are empty
+or torsors under the finite kernel, so `f` is locally quasi-finite, hence finite (Mathlib
+`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`). (finiteness criterion) `f(A)` is closed,
+irreducible, of dimension `dim A ≥ dim B`, so `f` is surjective, and flat by (flat). (surjectivity
+criterion) A surjective `f` has `dim B ≤ dim A`, so the dimensions are equal and Tau Ceti's
+`TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_of_surjective_of_dim_eq` applies. (dim) A finite
+surjective morphism preserves dimension. (killed) Over a field a finite group is finite locally free of
+constant rank `N`, the base being one point, and `N ≥ 1` as it has the zero section; the cited theorem
+gives `[N]_G = 0`. (positive degree), (rank) and (degree of a composite) Over `Spec k`, Tau Ceti's degree
+`TauCeti.GroupScheme.degree` at the one point is the rank of `f` at the origin of the target
+(`TauCeti.GroupScheme.degree_eq_finrank`), the degree here; the three cited theorems are stated for group
+schemes over every base, so they need no abelian variety. (quasi-inverse) Over a field `f` is locally of
+finite presentation and its degree is one integer `n`, positive by (positive degree), so `f` is an
+isogeny of degree `n` in Tau Ceti's sense and its factorisation dual `g` has both composites `[n]`; this is
+the route of ModularCurves §§0.2 and 0.10, the kernel being killed by its rank and `f` the fppf quotient by
+it. (residue degree) `f` is finite and surjective, so it sends the generic point of `A` to that of `B`, and
+`[κ(x) : κ(f x)] = [K(A) : K(B)]`, which the cited section equates with `deg f`. (étale multiplication)
+Addition 6 (GroupSchemesOverABase §5.6, which this roadmap adds); for abelian schemes it is
 AbelianSchemesAndArithmeticModuli §A3.2 (1), over a field JacobianChallenge §E.7, and for elliptic curves Tau
 Ceti's `TauCeti.AlgebraicGeometry.EllipticCurveGeom.etale_mulBy_left_of_forall_intCast_ne_zero`.
 (fibrewise criterion) `f` is proper, and its fibre over a point `b` of `B` lying over `s` is the fibre of
@@ -416,10 +436,14 @@ GroupSchemesOverABase Layer 5 (its section on étale multiplication, which this 
 `TauCeti.AlgebraicGeometry.AbelianVariety.flat_of_surjective`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_of_surjective_of_dim_eq`,
 `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank`,
-`TauCeti.GroupScheme.factorisationDual`, `TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny`,
+`TauCeti.GroupScheme.factorisationDual`, `TauCeti.GroupScheme.comp_factorisationDual`,
+`TauCeti.GroupScheme.factorisationDual_comp`, `TauCeti.GroupScheme.degree`,
+`TauCeti.GroupScheme.degree_eq_finrank`, `TauCeti.GroupScheme.degree_pos`,
+`TauCeti.GroupScheme.finrank_hom_hom_left`, `TauCeti.GroupScheme.degree_comp`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny`,
 `TauCeti.AlgebraicGeometry.AbelianScheme.isIsogeny_iff_isFinite_and_surjective`; Mathlib
 `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`, `AlgebraicGeometry.Scheme.Hom.finrank`,
-`AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank`, `AlgebraicGeometry.smooth_of_grpObj`.
+`AlgebraicGeometry.smooth_of_grpObj`.
 
 **Checks.**
 
@@ -445,8 +469,10 @@ the `B_i`* if there are `g_i : B_i → A` with `f_i ∘ g_i = 1`, `f_j ∘ g_i =
 `Σ g_i ∘ f_i = 1_A`, that is, a bicone whose total is the identity (Mathlib
 `CategoryTheory.Limits.isBilimitOfTotal`).
 
-Prove the following sixteen statements, for a field `k` and abelian varieties over `k` unless said
-otherwise.
+The theory of the dual over a field consists of the following sixteen statements, for a field `k` and
+abelian varieties over `k` unless said otherwise. Two are cited: (split) and (multiplication) are each the
+statement of the section named at it, which this section uses and does not prove again. Prove the other
+fourteen.
 
 - *Existence, pairing, exchange, dimension.* (existence) Every abelian variety `A` has some `D`, `P` with
   `A`, `D` in duality by `P`. (pair) If `A`, `D` are in duality by `P`, then `(A, D, P)` is a dual pair over
@@ -465,11 +491,15 @@ otherwise.
   biproducts, `A` and `D` are in duality by `Σ_i (f_i × g_i)^*Q_i`. (descent) For abelian varieties `A`, `D`,
   a biadditive `P`, a field `K` over `k` and base changes `A_K`, `D_K`: if `A_K`, `D_K` are in duality by
   `P_K`, then `A`, `D` are in duality by `P`. (split) For abelian varieties `A`, `B` and a closed immersion
-  `i : A → B` there are an integer `n ≠ 0` and `r : B → A` with `r ∘ i = [n]_A`.
+  `i : A → B` there are an integer `n ≠ 0` and `r : B → A` with `r ∘ i = [n]_A`. Cited:
+  DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.6 (b), for every finite homomorphism of proper
+  geometrically connected commutative group schemes over `k`.
 - *Cube.* (cube) For an abelian variety `A`, `L ∈ Pic A` and sections `x`, `y` of `A` over every
   `X → Spec k`: `(x + y)^*L + (x − y)^*L = 2·x^*L + y^*L + (−y)^*L`.
 - *Multiplication.* (multiplication) For every scheme `S`, every abelian scheme `A` over `S` and every
   integer `n ≠ 0`, `[n]` is an isogeny. The filed form, over a locally Noetherian `S`, is its special case.
+  Cited: AbelianSchemesAndArithmeticModuli §A3.2 (1), for an abelian scheme of constant relative dimension
+  `g`, where `[n]` is finite locally free of rank `|n|^(2g)`.
 
 The formal library takes `n` natural in (torsion), (split) and (multiplication); those forms are the
 cases `n > 0`, and the integer forms follow by `[−1]`.
@@ -507,18 +537,21 @@ has `ny = 0` by injectivity of rows. (universal) The universal property of `A^�
 by the biproduct presentations. (descent) The classifying map `D → A^∨` of (universal) becomes an isomorphism
 after `k → K` (DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2 (c) (iv)), and being an isomorphism descends
 along the surjective, flat, quasi-compact `A^∨_K → A^∨` (Mathlib
-`AlgebraicGeometry.descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact`). (split) A closed
-immersion is finite, so this is DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.6 (b); it also follows from
-AbelianSchemesAndArithmeticModuli §A6.5 and the quasi-inverses of §2.3. (cube) The theorem of the cube
-(AbelianSchemesAndArithmeticModuli §A1.5, JacobianChallenge §E.1) for the triple `(x, y, −y)`, the terms
-pulled back from `Spec k` vanishing. (multiplication) AbelianSchemesAndArithmeticModuli §A3.2 (1).
+`AlgebraicGeometry.descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact`). (split) An abelian
+variety is a proper geometrically connected commutative group scheme and a closed immersion is finite, so
+the cited statement applies; it also follows from AbelianSchemesAndArithmeticModuli §A6.5 and the
+quasi-inverses of §2.3. (cube) The theorem of the cube (AbelianSchemesAndArithmeticModuli §A1.5,
+JacobianChallenge §E.1) for the triple `(x, y, −y)`, the terms pulled back from `Spec k` vanishing.
+(multiplication) The relative dimension of `A` is locally constant (AbelianSchemesAndArithmeticModuli
+§A1.1), so `S` is the disjoint union of the open and closed sets on which it is a constant `g`; over each the
+cited section makes `[n]` an isogeny, and being finite, flat and surjective is local on `S`.
 
 Status. T1, by the routes through the homes above; proved in the collection's Lean development given (Rig),
 (Pic), (Tan) and §1.2 (a). The comparison clause is T1, argued here; the formal library does not state it.
 
 *Needs:* §§1.1, 1.2 and 2.3; DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.2, 2.3, 2.4 and 3.6;
-DivisorClassesOnSurfacesOverFiniteFields §10.4; AbelianSchemesAndArithmeticModuli §§A1.5, A2.1, A2.2, A2.3,
-A2.4, A2.5, A2.10, A3.2, A6.5 and A6.16; AbelianSchemesAndArithmeticModuli Layer A2 (its section on the duality
+DivisorClassesOnSurfacesOverFiniteFields §10.4; AbelianSchemesAndArithmeticModuli §§A1.1, A1.5, A2.1, A2.2,
+A2.3, A2.4, A2.5, A2.10, A3.2, A6.5 and A6.16; AbelianSchemesAndArithmeticModuli Layer A2 (its section on the duality
 locus, which this roadmap adds); JacobianChallenge §§E.1, E.2, E.3 and E.5; Mathlib
 `AlgebraicGeometry.descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact`,
 `CategoryTheory.Limits.isBilimitOfTotal`.
@@ -553,7 +586,7 @@ curve for inseparable degrees.
 GroupSchemesOverABase Layer 5 (its section on étale multiplication, which this roadmap adds), ModularCurves
 §§0.2 and 0.10, JacobianChallenge §E.7 and the Tau Ceti isogeny API. §2.4 uses §§1.1, 1.2 and 2.3,
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.2, 2.3, 2.4 and 3.6, DivisorClassesOnSurfacesOverFiniteFields
-§10.4, AbelianSchemesAndArithmeticModuli §§A1.5, A2.1–A2.5, A2.10, A3.2, A6.5 and A6.16,
+§10.4, AbelianSchemesAndArithmeticModuli §§A1.1, A1.5, A2.1–A2.5, A2.10, A3.2, A6.5 and A6.16,
 AbelianSchemesAndArithmeticModuli Layer A2 (its section on the duality locus, which this roadmap adds) and
 JacobianChallenge §§E.1, E.2, E.3 and E.5.
 
@@ -896,8 +929,11 @@ own objects, and this roadmap states them for Tau Ceti's.
 This roadmap owns the notions of §1.1 over a general base (pairings, biadditivity, dual pairs, rows, same rows
 and faithfulness, adjoint pairs, tangent modules of groups over a base as used here) with the comparison of
 the formal library's abelian schemes with those of AbelianSchemesAndArithmeticModuli §A0.1; the equality
-`h¹(A, O_A) = dim A` in the two inequalities of §1.2; the isogeny statements of §2.3 and the theorems on the dual
-of §2.4 in the form the formal route takes, with the comparison of dual pairs with the dual abelian scheme; the
+`h¹(A, O_A) = dim A` in the two inequalities of §1.2; of the isogeny statements of §2.3, the image theorem with a
+target that is any commutative group, finiteness for a finite kernel, the two criteria for isogenies, the
+invariance of dimension and the fibrewise criterion over a general base; the theorems on the dual of §2.4 that
+compare the formal library's duality by a class with the dual abelian variety, all its clauses but (split) and
+(multiplication), with the comparison of dual pairs with the dual abelian scheme; the
 Verschiebung along the `n`-fold Frobenius, its adjunction and degree (§3.5); biextensions in the formal
 library's frame coordinates, bends, row extensions and the two extension criteria (§3.6); and the openness and
 closedness of the duality locus (§3.7). It writes eight general statements into the roadmaps that own their
@@ -929,13 +965,21 @@ It leaves to named roadmaps:
   HodgeTateAndCanonicalSubgroups §0.27; the finite-group Verschiebung of truncated Barsotti–Tate groups:
   AbelianSchemesAndArithmeticModuli §A4.5a;
 - the exterior structure of the cohomology of an abelian scheme: AbelianSchemesAndArithmeticModuli §A4.4; coherent
-  Künneth: EllipticSurfacesAndUniruledness §0.4, named in the section on provenance only.
+  Künneth: EllipticSurfacesAndUniruledness §0.4, named in the section on provenance only;
+- the clauses carried above as citations: §1.1 (a2) to Tau Ceti and JacobianChallenge §E.2; (residue degree) and,
+  for abelian varieties, (degree of a composite) of §2.3 to AbelianSchemesAndArithmeticModuli §A6.1; (split) of
+  §2.4 to DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.6 (b); (multiplication) of §2.4 to
+  AbelianSchemesAndArithmeticModuli §A3.2 (1); (étale multiplication) of §2.3 to the section this roadmap adds
+  to GroupSchemesOverABase.
 
-Already in the library, and cited rather than restated: images of homomorphisms of abelian varieties, flatness of
-surjective homomorphisms, the surjectivity criterion for isogenies, finite flat groups killed by their rank, the
-factorisation dual of a constant-degree isogeny, finite surjective homomorphisms of abelian schemes as isogenies,
-the iterated relative Frobenius as a homomorphism and the rank of the relative Frobenius of a smooth morphism
-(Tau Ceti, under the supplier contracts below).
+Already in the library, and cited rather than restated: abelian varieties from proper geometrically integral
+group objects, with their commutativity and smoothness (§1.1 (a2)); images of homomorphisms of abelian varieties,
+flatness of surjective homomorphisms, the surjectivity criterion for isogenies, finite flat groups killed by their
+rank, the factorisation dual of a constant-degree isogeny with both composites, the positivity of the degree, the
+rank of a finite flat surjective homomorphism as its degree and the multiplicativity of degrees (§2.3 (flat),
+(killed), (quasi-inverse), (positive degree), (rank) and (degree of a composite)); finite surjective
+homomorphisms of abelian schemes as isogenies, the iterated relative Frobenius as a homomorphism and the rank of
+the relative Frobenius of a smooth morphism (Tau Ceti, under the supplier contracts below).
 
 This roadmap does not treat Néron models, weakly complete rings, universal vector extensions, crystals or
 Tate–Shafarevich groups, which are the subjects of the planned roadmaps under Downstream consumers above. No
@@ -955,8 +999,8 @@ section asserts an identification of the formal library's objects with Tau Ceti'
 - `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite` (AlgebraicGeometry/ZariskisMainTheorem.lean), and
   `AlgebraicGeometry.Scheme.Hom.isOpen_quasiFiniteAt` (same file), the openness of the quasi-finite locus of a
   morphism locally of finite type (§2.3, Addition 1).
-- `AlgebraicGeometry.Scheme.Hom.finrank` and `AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank`: the rank of a
-  finite locally free morphism and its local constancy (§2.3).
+- `AlgebraicGeometry.Scheme.Hom.finrank`: the rank of a finite locally free morphism, which defines the degree
+  (§2.3).
 - `AlgebraicGeometry.descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact`: being an isomorphism descends
   along surjective, flat, quasi-compact morphisms (§2.4 (descent), Addition 1).
 - `CategoryTheory.Limits.isBilimitOfTotal` (CategoryTheory/Preadditive/Biproducts.lean): a bicone whose total is the
@@ -971,6 +1015,10 @@ section asserts an identification of the formal library's objects with Tau Ceti'
   `TauCeti.AlgebraicGeometry.AbelianScheme.isIsogeny_iff_isFinite_and_surjective` (AbelianScheme/Isogeny.lean): abelian
   schemes and their isogenies; a finite surjective homomorphism of abelian schemes is flat, over every base (§2.3).
 - `TauCeti.AlgebraicGeometry.AbelianVariety` (AbelianVariety/Basic.lean), `TauCeti.AlgebraicGeometry.AbelianVariety.dim`,
+  `TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral`,
+  `TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj`, `TauCeti.AlgebraicGeometry.AbelianVariety.smooth`
+  (AbelianVariety/Basic.lean: the abelian variety of a proper geometrically integral group object over a field,
+  with that group object, and its commutativity and smoothness, §1.1 (a2)),
   `TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim` (AbelianVariety/TangentSpace.lean),
   `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny` (AbelianVariety/Isogeny/Basic.lean),
   `TauCeti.AlgebraicGeometry.AbelianVariety.image`, `TauCeti.AlgebraicGeometry.AbelianVariety.toImage`,
@@ -981,8 +1029,16 @@ section asserts an identification of the formal library's objects with Tau Ceti'
   surjective homomorphisms and the surjectivity criterion (§§1.1, 2.3).
 - `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank` (GroupScheme/KilledByRank.lean): a finite
   flat commutative group scheme of constant rank `n` is killed by `n`, over every base (§2.3 (killed)).
-- `TauCeti.GroupScheme.factorisationDual` (GroupScheme/Isogeny/FactorisationDual.lean): for an isogeny of constant
-  degree `n`, the unique `g` with `g ∘ f = [n]`, which also has `f ∘ g = [n]` (§2.3 (quasi-inverse)).
+- `TauCeti.GroupScheme.factorisationDual`, `TauCeti.GroupScheme.comp_factorisationDual` and
+  `TauCeti.GroupScheme.factorisationDual_comp` (GroupScheme/Isogeny/FactorisationDual.lean): for a locally finitely
+  presented isogeny of commutative group schemes of constant degree `n` over any base, the unique `g` with
+  `g ∘ f = [n]`, which also has `f ∘ g = [n]` (§2.3 (quasi-inverse)).
+- `TauCeti.GroupScheme.degree`, `TauCeti.GroupScheme.degree_eq_finrank`, `TauCeti.GroupScheme.degree_pos`,
+  `TauCeti.GroupScheme.finrank_hom_hom_left` and `TauCeti.GroupScheme.degree_comp` (GroupScheme/Degree.lean): for a
+  finite flat homomorphism of group schemes over a base `S`, the degree at `s ∈ S` is the rank of the kernel, which
+  is the rank of the homomorphism at the unit over `s`, and is positive; for a surjective one the rank at every
+  point is the degree at its image in `S`, and degrees multiply under composition (§2.3 (positive degree), (rank),
+  (degree of a composite)).
 - `TauCeti.AlgebraicGeometry.LineBundleClass` (LineBundle/Class.lean) with
   `TauCeti.AlgebraicGeometry.LineBundleClass.pullback`: `Pic` and pullback. `TauCeti.AlgebraicGeometry.LineBundleClass.pairing`
   and `TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw` (LineBundle/GroupPairing.lean): over a field the
@@ -1019,10 +1075,12 @@ dimension, locally constant), §A1.2 (rigidity, commutativity), §A1.5 (the cube
 morphisms over Dedekind bases), §A2.1 (Raynaud's representability, `Pic⁰` smooth proper of the relative dimension of
 `A`), §A2.2 (the dual abelian scheme, the doubly rigidified Poincaré bundle, base change, dual homomorphisms,
 biduality, products), §A2.3 (the Mumford map), §A2.4 (ample cohomology and `deg φ_L = χ(L)²`), §A2.5 (polarisations),
-§A2.10 (the Néron–Severi group), §A3.1 (isogenies over a base, surjectiveHom_flat), §A3.2 (multiplication maps), §A3.5
-(dual isogenies, Cartier-dual kernels with the fibre-coordinate convention, Weil pairings), §A6.1 (degrees), §A6.3
-(images), §A6.5 (Poincaré complete reducibility), §A6.16 (finiteness and torsion-freeness of the Néron–Severi group),
-§A7.2 (extensions by tori, with the sign of the Conventions).
+§A2.10 (the Néron–Severi group), §A3.1 (isogenies over a base, surjectiveHom_flat), §A3.2 (multiplication maps; (1) is
+§2.4 (multiplication) in each constant relative dimension), §A3.5 (dual isogenies, Cartier-dual kernels with the
+fibre-coordinate convention, Weil pairings), §A6.1 (degrees, as degrees of function-field extensions and
+multiplicative in equal dimensions: §2.3 (residue degree), (degree of a composite)), §A6.3 (images), §A6.5 (Poincaré
+complete reducibility), §A6.16 (finiteness and torsion-freeness of the Néron–Severi group), §A7.2 (extensions by tori,
+with the sign of the Conventions).
 
 Sections this roadmap adds to AbelianSchemesAndArithmeticModuli:
 
@@ -1122,7 +1180,8 @@ Sections this roadmap adds to AbelianSchemesAndArithmeticModuli:
 cohomology, with the description of the formal library's objects and what would identify them), §1.2 (families, the
 representing predicate and duality with a Poincaré class, its consequences (c) (i)–(vii) and the comparison (d)), §2.3
 (representability for smooth projective pointed varieties), §2.4 (the tangent space of a representing group) and §3.6
-(abelian quotients and the splitting (b) of finite homomorphisms), for §§1.1, 1.2, 2.4 and 3.7.
+(abelian quotients and the splitting (b) of finite homomorphisms, which is §2.4 (split) for closed immersions), for
+§§1.1, 1.2, 2.4 and 3.7.
 
 ### From TauCetiRoadmap.DivisorClassesOnSurfacesOverFiniteFields
 

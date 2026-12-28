@@ -2,7 +2,7 @@
  "roadmap": "AbelianDualityAndLifting",
  "title": "Abelian duality and lifting, part I: duality, isogenies, Frobenius and biextensions of abelian schemes",
  "parent": null,
- "summary": "Supplier roadmap for the Birch-Swinnerton-Dyer theorem over global function fields stated in DivisorClassesOnSurfacesOverFiniteFields, through the planned AbelianDualityAndLiftingPartII and the FunctionFieldLeadingTerms family. Over a general base: commutative groups by points, pairings, rows, faithful pairings, adjoint pairs, dual pairs and tangent modules; h^1(A, O_A) = dim A; the fourteen isogeny statements and the sixteen statements on the dual over a field, with the comparison of dual pairs with the dual abelian scheme; Verschiebung along the n-fold Frobenius, its adjunction and degree; biextensions by G_m in frame coordinates, row extensions and the extension criteria; the duality locus open and closed. Eight additions: ASAM A1.10, A2.11, A2.12, A3.14, A7.10, ShimuraCompactifications 6.19, GroupSchemesOverABase 5.6, SchemeAndStackFoundations 3.15.",
+ "summary": "Supplier roadmap for the Birch-Swinnerton-Dyer theorem over global function fields stated in DivisorClassesOnSurfacesOverFiniteFields, through the planned AbelianDualityAndLiftingPartII and the FunctionFieldLeadingTerms family. Over a general base: commutative groups by points, pairings, rows, faithful pairings, adjoint pairs, dual pairs and tangent modules; h^1(A, O_A) = dim A; the fourteen isogeny statements and the sixteen statements on the dual over a field (the clauses stated by Tau Ceti, ASAM and DIV-II carried as citations), with the comparison of dual pairs with the dual abelian scheme; Verschiebung along the n-fold Frobenius, its adjunction and degree; biextensions by G_m in frame coordinates, row extensions and the extension criteria; the duality locus open and closed. Eight additions: ASAM A1.10, A2.11, A2.12, A3.14, A7.10, ShimuraCompactifications 6.19, GroupSchemesOverABase 5.6, SchemeAndStackFoundations 3.15.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -16,7 +16,7 @@
      "id": "1.1",
      "kind": "definition",
      "name": "GroupOver.Pairing",
-     "statement": "Over a scheme S: commutative groups over S (commutative group objects of Over S, separated of finite type), sections over s : X -> S, Cartesian arrows; good groups; abelian schemes (Tau Ceti AbelianScheme) and projective ones (DIV 10.1 projectivity). Pairings P in Pic(G x_S H) with values P(x, y) = (x, y)^*P, pullback (f x g)^*P, exchange P^t, base change P_T; biadditivity; duality by P over a field (D represents (A, 0) with family P, DIV-II 1.2(b)); dual pairs (A, D, P): abelian schemes, P biadditive, A_K, D_K in duality by P_K for every field point. (a1) over a field, good and projective iff proper and geometrically integral; (a2) coverage: a group object of Over Spec k, proper and geometrically integral, is an abelian variety; (a3) good projective groups are exactly the projective abelian schemes.",
+     "statement": "Over a scheme S: commutative groups over S (commutative group objects of Over S, separated of finite type), sections over s : X -> S, Cartesian arrows; good groups; abelian schemes (Tau Ceti AbelianScheme) and projective ones (DIV 10.1 projectivity). Pairings P in Pic(G x_S H) with values P(x, y) = (x, y)^*P, pullback (f x g)^*P, exchange P^t, base change P_T; biadditivity; duality by P over a field (D represents (A, 0) with family P, DIV-II 1.2(b)); dual pairs (A, D, P): abelian schemes, P biadditive, A_K, D_K in duality by P_K for every field point. (a1) over a field, good and projective iff proper and geometrically integral; (a2) coverage: a group object of Over Spec k, proper and geometrically integral, is an abelian variety (cited: Tau Ceti AbelianVariety.ofGeometricallyIntegral with isCommMonObj and smooth, projective by JC E.2); (a3) good projective groups are exactly the projective abelian schemes.",
      "hypotheses": [
       "S a scheme",
       "G, H commutative groups over S"
@@ -35,6 +35,9 @@
       "roadmap:JacobianChallenge §E.2",
       "tauceti:TauCeti.AlgebraicGeometry.AbelianScheme",
       "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.smooth",
       "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass",
       "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.pullback",
       "tauceti:TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section",
@@ -67,7 +70,7 @@
       {
        "name": "coverage",
        "role": "constructor",
-       "statement": "a proper geometrically integral group object of Over Spec k is a commutative, smooth, projective abelian variety (JC E.2)"
+       "statement": "cited: a proper geometrically integral group object of Over Spec k is Tau Ceti's abelian variety ofGeometricallyIntegral, commutative and smooth, and projective by JC E.2"
       }
      ],
      "tests": [
@@ -79,7 +82,7 @@
       {
        "name": "zeroGroup",
        "kind": "degenerate",
-       "statement": "G = S: every pairing 0; (S, S, 0) is a dual pair"
+       "statement": "G = S: Tan(S, s) = 0; every biadditive pairing of S with H is 0 (P(0, y) = 0); an arbitrary pairing need not be (G = H = S = P^1_k: O(1) is a pairing of degree 1); (S, S, 0) is a dual pair"
       },
       {
        "name": "notBiadditive",
@@ -159,7 +162,7 @@
      "id": "1.1e",
      "kind": "theorem",
      "name": "IsAdjointPair",
-     "statement": "Adjoint pairs: (f, g) adjoint for P on A x D, Q on B x E if P(x, g y) = Q(f x, y), iff (1 x g)^*P = (f x 1)^*Q. They compose and base change; ([n], [n]) is adjoint for biadditive P, n in Z; for biadditive P and j a kernel of g, (f x j)^*Q = 0; for faithful P, g is determined by f. For Poincare classes of abelian schemes over S (ASAM A2.2), the unique g adjoint to f is the dual homomorphism f^vee.",
+     "statement": "Adjoint pairs: (f, g) adjoint for P on A x D, Q on B x E if P(x, g y) = Q(f x, y), iff (1 x g)^*P = (f x 1)^*Q. They compose and base change; ([n], [n]) is adjoint for biadditive P, n in Z; for biadditive P and j a kernel of g, (f x j)^*Q = 0; for faithful P, g is determined by f. For Poincare classes of abelian schemes over S (ASAM A2.2), the unique g adjoint to f is the dual homomorphism f^vee (argued here through the classifying property of the Poincare class; not in the formal library).",
      "hypotheses": [
       "S a scheme",
       "f : A -> B, g : E -> D homomorphisms"
@@ -333,7 +336,7 @@
      "id": "2.3",
      "kind": "theorem",
      "name": "isogeny_theorems",
-     "statement": "Isogenies (finite, flat, surjective homomorphisms; degree = rank at the origin of the target). Fourteen clauses: image, flat, finite, finiteness criterion, surjectivity criterion, dim, killed, quasi-inverse, positive degree, rank, residue degree, degree of a composite (over a field k); etale multiplication ([n] etale on a smooth commutative group over any S with n invertible; filed: S locally Noetherian); fibrewise criterion (f : A -> B of abelian schemes over any S whose field-point base changes are isogenies is an isogeny; filed: S locally Noetherian).",
+     "statement": "Isogenies (finite, flat, surjective homomorphisms; degree = rank at the origin of the target). Fourteen clauses: image, flat, finite, finiteness criterion, surjectivity criterion, dim, killed, quasi-inverse, positive degree, rank, residue degree, degree of a composite (over a field k); etale multiplication ([n] etale on a smooth commutative group over any S with n invertible; filed: S locally Noetherian); fibrewise criterion (f : A -> B of abelian schemes over any S whose field-point base changes are isogenies is an isogeny; filed: S locally Noetherian). Seven are cited, not proved again: flat (Tau Ceti AbelianVariety.flat_of_surjective), killed (Tau Ceti FiniteFlatCommGroupScheme.pow_eq_one_of_finrank, MC 0.2), quasi-inverse (Tau Ceti GroupScheme.factorisationDual), positive degree, rank and degree of a composite (Tau Ceti GroupScheme.degree_pos, finrank_hom_hom_left, degree_comp), residue degree (ASAM A6.1); etale multiplication is Addition 6; the other six (image, finite, the two criteria, dim, fibrewise criterion) are proved here.",
      "hypotheses": [
       "k a field",
       "A, B, C, G, H commutative groups over k",
@@ -360,9 +363,15 @@
       "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_of_surjective_of_dim_eq",
       "tauceti:TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank",
       "tauceti:TauCeti.GroupScheme.factorisationDual",
+      "tauceti:TauCeti.GroupScheme.comp_factorisationDual",
+      "tauceti:TauCeti.GroupScheme.factorisationDual_comp",
+      "tauceti:TauCeti.GroupScheme.degree",
+      "tauceti:TauCeti.GroupScheme.degree_eq_finrank",
+      "tauceti:TauCeti.GroupScheme.degree_pos",
+      "tauceti:TauCeti.GroupScheme.finrank_hom_hom_left",
+      "tauceti:TauCeti.GroupScheme.degree_comp",
       "tauceti:TauCeti.AlgebraicGeometry.AbelianScheme.isIsogeny_iff_isFinite_and_surjective",
       "mathlib:AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite",
-      "mathlib:AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank",
       "mathlib:AlgebraicGeometry.smooth_of_grpObj"
      ],
      "api": [],
@@ -398,7 +407,7 @@
      "id": "2.4",
      "kind": "theorem",
      "name": "dual_theorems",
-     "statement": "The dual over a field (sixteen clauses): existence, pair, swap, dim; isogenous, polar (P(x, f y) = (x+y)^*L - x^*L - y^*L), diagonal ((1, f)^*P = L + [-1]^*L); injective rows, injective rows after base change, torsion, universal; product (biproduct presentations), descent, split; cube ((x+y)^*L + (x-y)^*L = 2 x^*L + y^*L + (-y)^*L); multiplication ([n] an isogeny of every abelian scheme over every S, n != 0; filed: S locally Noetherian). Integer n; the library's natural-number forms are the cases n > 0.",
+     "statement": "The dual over a field (sixteen clauses; split cited from DIV-II 3.6(b), multiplication cited from ASAM A3.2(1) in each constant relative dimension): existence, pair, swap, dim; isogenous, polar (P(x, f y) = (x+y)^*L - x^*L - y^*L), diagonal ((1, f)^*P = L + [-1]^*L); injective rows, injective rows after base change, torsion, universal; product (biproduct presentations), descent, split; cube ((x+y)^*L + (x-y)^*L = 2 x^*L + y^*L + (-y)^*L); multiplication ([n] an isogeny of every abelian scheme over every S, n != 0; filed: S locally Noetherian). Integer n; the library's natural-number forms are the cases n > 0.",
      "hypotheses": [
       "k a field",
       "abelian varieties over k"
@@ -416,6 +425,7 @@
       "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §2.3",
       "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §2.4",
       "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.6",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.1",
       "roadmap:AbelianSchemesAndArithmeticModuli §A1.5",
       "roadmap:AbelianSchemesAndArithmeticModuli §A2.1",
       "roadmap:AbelianSchemesAndArithmeticModuli §A2.2",
