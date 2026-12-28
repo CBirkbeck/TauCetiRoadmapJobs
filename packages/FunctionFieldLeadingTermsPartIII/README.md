@@ -33,9 +33,9 @@ The headline theorems are these.
   over `𝕋_p` with one finite primary part of `Ш(A_η)`, finitely generated `A_η(K)`, `D_η(K)` and a
   height with regulator `d > 0`: `Ш(A_η)` is finite and some L-fraction of `A` has a lead of order
   `rank A_η(K)` and value `d·#Ш(A_η)·vol/(#tor A_η(K)·#tor D_η(K))`. When the other ten classes are
-  taken from the theorems that prove them in the roadmaps that own them, only the crystalline trace
-  identity (which its owner proves from six named inputs) and the class of the sign remain as
-  hypotheses.
+  taken from the theorems of the roadmaps that own them, three hypotheses remain: the crystalline trace
+  identity (which its owner proves from six named inputs), the class of cells (from which its owner
+  derives the class of the twisted length test) and the class of the sign.
 
 FunctionFieldLeadingTerms supplies fractions, leads, L-fractions, families over the window of the line,
 inversion costs and the twisted length test; FunctionFieldLeadingTermsPartII the arithmetic and depth
@@ -55,8 +55,10 @@ characteristic: `p`-adic precision and Gauss bounds, windows of overconvergent L
 their Fredholm polynomials, Dwork's trace formula on windows matched to the ghost components of a
 fraction, the profile of a square with twisted Lang rows and the window score, and the horizon and
 determinant theorem at `p`. Layer 3 reads a score at one level, assembles the readouts at every prime,
-and states and proves the input over the torus, first under the twelve classes and then under the two
-that remain once their homes have proved the others.
+and states and proves the input over the torus, first under the twelve classes and then under the three
+hypotheses that remain once the other classes are taken from the theorems of their homes: the
+crystalline trace identity, the class of cells (from which its home derives the class of the twisted
+length test) and the class of the sign.
 
 ## Conventions
 
@@ -1056,44 +1058,46 @@ for every prime `p` and every family `f` over `𝕋_p` under the hypotheses of `
 and some L-fraction of `A` has a lead `(R, a)` with `R = rank A_η(K)` and
 `|a| = d·#Ш(A_η)·vol/(#tor A_η(K)·#tor D_η(K))`.
 
-(b) *From the crystalline trace identity alone.* Given the crystalline trace identity
+(b) *From the crystalline trace identity and the class of cells.* Given the crystalline trace identity
 (CrystalsAndSyntomicWindowsPartV §2.2(e)) for the crystal theory that
-CrystalsAndSyntomicWindowsPartIV §3.4(h) constructs, and, in place of the ten other classes of 3.10
-besides the class of the sign, the theorems of their homes that the route names (that crystal theory,
-from CrystalsAndSyntomicWindowsPartIII §1.1; CrystalsAndSyntomicWindowsPartVI §3.7(g);
-CrystalsAndSyntomicWindowsPartVII §3.7(e); AbelianDualityAndLiftingPartII §§1.2(e) and 3.9;
-FunctionFieldLeadingTermsPartII §§3.12(b) and 4.21(b); FunctionFieldLeadingTerms §5.20(c) with the
-instance of the class of cells that FunctionFieldLeadingTerms §2.7 proves through
-FunctionFieldLeadingTerms §2.25; FunctionFieldLeadingTerms §4.23(d);
+CrystalsAndSyntomicWindowsPartIV §3.4(h) constructs, the class of cells (FunctionFieldLeadingTerms
+§2.7(e)) and, in place of the ten other classes of 3.10 besides the class of the sign, the theorems of
+their homes that the route names (that crystal theory, from CrystalsAndSyntomicWindowsPartIII §1.1;
+CrystalsAndSyntomicWindowsPartVI §3.7(g); CrystalsAndSyntomicWindowsPartVII §3.7(e);
+AbelianDualityAndLiftingPartII §§1.2(e) and 3.9; FunctionFieldLeadingTermsPartII §§3.12(b) and 4.21(b);
+FunctionFieldLeadingTerms §5.20(c), applied to the class of cells; FunctionFieldLeadingTerms §4.23(d);
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3(a)), the conclusion of (a) holds.
 
-(c) *With the sign.* Given the crystalline trace identity for that crystal theory, the theorems named in
-(b) and the class of the sign, the torus class holds. 3.10 follows from (c).
+(c) *With the sign.* Given the crystalline trace identity for that crystal theory, the class of cells,
+the theorems named in (b) and the class of the sign, the torus class holds. 3.10 follows from (a), the
+class of the sign giving `a > 0`.
 
 Route. (a) Steps (1)–(7) of 3.10 with `|a|` in place of `a`: `a ≠ 0` as the value of a lead
 (FunctionFieldLeadingTerms §1.3(a)), and `v_ℓ|a| = v_ℓ(a)`, so the readouts of step (6) are unchanged and
 3.9(e), applied with `|a| > 0`, gives the value of `|a|`. (b) In (a) the ten classes other than the
-crystalline trace identity are theorems of their homes: the crystal is the crystal theory of
-CrystalsAndSyntomicWindowsPartIV §3.4(h), built from the weak universality that
-CrystalsAndSyntomicWindowsPartIII §1.1 proves; the syntomic window comparison is
+crystalline trace identity are theorems of their homes, the class of the twisted length test given the
+class of cells: the crystal is the crystal theory of CrystalsAndSyntomicWindowsPartIV §3.4(h), built
+from the weak universality that CrystalsAndSyntomicWindowsPartIII §1.1 proves; the syntomic window comparison is
 CrystalsAndSyntomicWindowsPartVI §3.7(g), with its explicit constant; deep tails are proved in
 CrystalsAndSyntomicWindowsPartVII §3.7(e), with no class argument; (UV) is proved in
 AbelianDualityAndLiftingPartII §1.2(e), and (Mod) follows from AbelianDualityAndLiftingPartII §3.9 with no
 named class; the arithmetic package is FunctionFieldLeadingTermsPartII §3.12(b) and the depth package
 FunctionFieldLeadingTermsPartII §4.21(b); the class of the twisted length test is
-FunctionFieldLeadingTerms §5.20(c) given the class of cells (FunctionFieldLeadingTerms §2.7(e)), whose
-instance FunctionFieldLeadingTerms §2.7 proves in the route of its clause (e) from the cells of a cut of
-the torus (FunctionFieldLeadingTerms §2.25); rationality on the torus is FunctionFieldLeadingTerms
-§4.23(d); and `Ш` is torsion by DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3(a). (c) (b), with
-`a > 0` from the class of the sign, so `|a| = a`. Status: (a) T2, as 3.10; (b), (c) T2, and as far as
-the named owners prove their statements: several of them are T2 at their homes. The crystalline trace
-identity is stated by its home given six inputs, and the class of the sign is planned to be proved by
-FunctionFieldLeadingTermsPartIV, so neither is discharged here.
+FunctionFieldLeadingTerms §5.20(c) applied to the class of cells (FunctionFieldLeadingTerms §2.7(e)),
+which stays a hypothesis: FunctionFieldLeadingTerms states it as a class and gives a route to its
+instance through the cells of a cut of the torus (FunctionFieldLeadingTerms §2.25), as a known theorem
+and not as one of its targets; rationality on the torus is FunctionFieldLeadingTerms §4.23(d); and `Ш`
+is torsion by DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3(a). (c) (b), with `a > 0` from the class of the
+sign, so `|a| = a`; the same step turns (a) into 3.10. Status: (a) T2, as 3.10; (b), (c) T2, and as far
+as the named owners prove their statements: several of them are T2 at their homes. The crystalline
+trace identity is stated by its home given six inputs, the class of cells is a class at its home, and
+the class of the sign is planned to be proved by FunctionFieldLeadingTermsPartIV, so none of the three
+is discharged here.
 
 *Needs:* §3.10; CrystalsAndSyntomicWindowsPartIII §1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
 CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §3.7;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3;
-FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23 and 5.20; FunctionFieldLeadingTermsPartII §§3.12 and 4.21;
+FunctionFieldLeadingTerms §§1.3, 2.7, 4.23 and 5.20; FunctionFieldLeadingTermsPartII §§3.12 and 4.21;
 CrystalsAndSyntomicWindowsPartVII §3.7; AbelianDualityAndLiftingPartII 1.2;
 AbelianDualityAndLiftingPartII 3.9.
 
@@ -1124,7 +1128,7 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3. 3.12 needs 3.10
 CrystalsAndSyntomicWindowsPartIII §1.1, CrystalsAndSyntomicWindowsPartIV §3.4,
 CrystalsAndSyntomicWindowsPartVI §3.7, CrystalsAndSyntomicWindowsPartVII §3.7,
 AbelianDualityAndLiftingPartII 1.2 and AbelianDualityAndLiftingPartII 3.9,
-FunctionFieldLeadingTermsPartII §§3.12 and 4.21, FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23 and 5.20
+FunctionFieldLeadingTermsPartII §§3.12 and 4.21, FunctionFieldLeadingTerms §§1.3, 2.7, 4.23 and 5.20
 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3, and the crystalline trace identity of
 CrystalsAndSyntomicWindowsPartV §2.2.
 
@@ -1134,7 +1138,8 @@ CrystalsAndSyntomicWindowsPartV §2.2.
   assembly, as the formal library's class of the torus statement, and plans to deduce the rank and
   leading-coefficient formula over every base from the torus class (3.10(c)), the transfer from the
   torus to every base and the factors at the ends; 3.12 lets it take the input with only the
-  crystalline trace identity and the class of the sign, which it plans to prove.
+  crystalline trace identity, the class of cells and the class of the sign, the last of which it plans
+  to prove.
 - Through FunctionFieldLeadingTermsPartIV the family reaches the formal library's form of the joint of
   DivisorClassesOnSurfacesOverFiniteFields at which the formula follows from one finite primary part of
   `Ш`; that link is prose.
@@ -1194,10 +1199,10 @@ It leaves to named roadmaps:
 - FunctionFieldLeadingTerms: fractions, their ghost components, Newton's recurrence and the ghost
   calculus (§§1.1, 1.2), leads, the lead calculus,
   the `ℓ`-adic reading of a lead and the growth bound (§1.3), the classes of rationality and of the sign
-  (§1.5) with rationality proved (§4.23), the class of cells and its instance (§§2.7, 2.25), inversion
-  costs and the length of a square (§3.10), tame frames and the test (§5.16), the class of the twisted
-  length test and its proof (§5.20), trace sums and L-fractions (§1.26), families over windows with
-  their generic triples (§1.27);
+  (§1.5) with rationality proved (§4.23), the class of cells (§2.7), inversion costs and the length of
+  a square (§3.10), tame frames and the test (§5.16), the class of the twisted length test and its
+  derivation from the class of cells (§5.20), trace sums and L-fractions (§1.26), families over windows
+  with their generic triples (§1.27);
 - FunctionFieldLeadingTermsPartII: the package and the class of the arithmetic package with its proof
   (§§3.9, 3.12), good depths and the depth package with its proof (§§4.13, 4.21);
 - CrystalsAndSyntomicWindows: the principal ideal domain `𝔽_p[T, T⁻¹]`, the weak completion `GW`, Laurent
@@ -1286,9 +1291,8 @@ arrows `a_η`, `d_η` and the duality of `A_η` and `D_η` by `P_η`) for 3.10 a
 (inversion cost, the kernel length, the length of a square) for the Conventions, 2.4, 2.7 and 3.9; §5.16
 (tame frames, the twist, the probe value and passing the test) for the Conventions, 1.2 and 3.10;
 §5.20(a) (the class of the twisted length test) for 3.10; §2.7(e), §4.23(d) and §5.20(c) (the class of
-cells with its instance in the route of §2.7(e), rationality with no hypothesis, the twisted length test
-from the class of cells) and §2.25 (the cells of a cut of the torus, through which that route proves the
-class of cells) for 3.12.
+cells, stated there as a class and taken as a hypothesis of 3.12(b), (c); rationality with no
+hypothesis; the twisted length test from the class of cells) for 3.12.
 
 ### From TauCetiRoadmap.FunctionFieldLeadingTermsPartII
 
