@@ -47,7 +47,9 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII.
 Layer 1 below reads the Selmer complex of a condition in low degrees, maps and exact triples of
 conditions with the boundary against the cup product, the base change of the constant field with the
 goodness of compact frames, and the soundness of the unit condition on `𝔾_m` by Lang's theorem for
-units of power series. Layer 2 identifies global points of a family with rational points of its
+units of power series; it also states the family over the torus window (an abelian scheme in duality
+with a second one, with Néron models of their generic fibres over the line) on which every layer works.
+Layer 2 identifies global points of a family with rational points of its
 generic fibre, defines height calibrations (valuations at the two ends that read the height), proves
 the band and strip algebra that turns a calibration into an exact triple of conditions with local
 lifts, and proves that calibrations exist. Layer 3 states the arithmetic package and its class,
@@ -77,7 +79,7 @@ statements that give the depth package, for every admissible slack.
   homomorphisms, cartesian arrows and tangent modules `Tan_s` are those of AbelianDualityAndLifting §1.1
   (clauses (a) and (g)). `A(𝕋_p)` is the group of global points and `A(L_p)` (at the end `v`) the points
   over `tip_v`. `𝔾_m` over `𝕋_p` is written `GM`. A *family* over the torus window is that of
-  TransferToTheTorus §1.1: a dual pair `(A, D, P)` over `𝕋_p`, the generic fibres `A_η`, `D_η` over `K`
+  1.26: a dual pair `(A, D, P)` over `𝕋_p`, the generic fibres `A_η`, `D_η` over `K`
   with the class `P_η`, Néron models `N` of `A_η` and `M` of `D_η` over `ℙ¹_(𝔽_p)` (NeronModelsAndHeights
   §2.2), and cartesian arrows from `A` to `N` and from `D` to `M` over the torus inclusion.
 - **Frames, conditions and the fibre sign.** Frames, good frames, maps and short exact sequences of
@@ -125,7 +127,7 @@ statements that give the depth package, for every admissible slack.
   3.9(b), `§13(a)` is 4.13(a) and `§21` is 4.21. The comparison with the manuscript (`§22`) is the
   section on provenance below, and the id 22 is not used. The sections 1.23, 2.24 and 4.25 and the
   clauses 3.10(b), 3.12(b) and 4.21(b) are general forms beside the statements they generalise, which
-  follow from them.
+  follow from them. Section 1.26 states the family over the torus window, which every layer uses.
 - **Names.** Several words of the family have homonyms. The *arithmetic package* (3.9) and the *depth
   package* (4.13) are not the packages of a model of CrystalsAndSyntomicWindowsPartIV §3.4; *bands* and
   *strips* (2.8) are not the bands and rows of CrystalsAndSyntomicWindowsPartVII §3.5; a *height
@@ -167,7 +169,7 @@ whose reduction at `u = 0`, along the constant coefficient `k_p[[u]] → k_p`, i
 
 Status: definition (T1). (OAI26lib, Heights/NearZero.lean: NearZero.)
 
-*Needs:* TransferToTheTorus §1.1; NeronModelsAndHeights §1.1; CrystalsAndSyntomicWindowsPartVI §1.1;
+*Needs:* §1.26; NeronModelsAndHeights §1.1; CrystalsAndSyntomicWindowsPartVI §1.1;
 CrystalsAndSyntomicWindowsPartVII §1.1.
 
 **Checks.**
@@ -343,8 +345,9 @@ a root (Mathlib `IsAlgClosed.exists_root`), nonzero if `b ≠ 0`; if `b = 0` tak
 `σ = a^n` coefficientwise, the case of `1 × 1` matrices of Tau Ceti's Lang theorem over `k_p⟦u⟧`
 (`PowerSeries.exists_isUnit_mul_map_iterateFrobenius_eq`) applied to `x⁻¹ ∈ k_p⟦u⟧^×` gives a unit `y` with
 `σ(y) = y·x`; then `z = σ(y)` has order `0` and `φ^n(z)·x = y·x = z`. It is Lang's theorem for the
-pro-algebraic group of units of `k_p[[u]]`, the limit of the units of `𝔽_(p^n)[u]/(u^m)`
-(ReductiveGroupsPartII §RG2.3.7, its form for pro-algebraic groups). (c) Apply (a) with `M` the units of
+pro-algebraic group of units of `k_p[[u]]`, the inverse limit over `m` of the groups of `k_p`-points of
+the unit group schemes of `𝔽_(p^n)[u]/(u^m)` over `𝔽_(p^n)` (ReductiveGroupsPartII §RG2.3.7, its form for
+pro-algebraic groups). (c) Apply (a) with `M` the units of
 order `0` of `k_p((u))` written additively, `X` those of `L_p^g`, `i` the inclusion and `φ_M = φ`: the
 elements of `M` returning under `φ` are those of `L_p^g` (CrystalsAndSyntomicWindowsPartVII §2.3,
 clause (b)); `1 − φ^d` is onto `M` by (b) with `n = d`. The `φ`-fixed elements of `L_p^g` are those of
@@ -405,6 +408,61 @@ section on the Frobenius fibre sequence over a finite field); FunctionFieldLeadi
 - *Torsion coefficients.* For `X = Spec κ` and `F = ℤ/m`, `H¹(κ, ℤ/m) = ℤ/m` and `W` has
   `H⁰ = H¹ = ℤ/m` (the middle map `1 − φ` is `0`): `hs` is a quasi-isomorphism, as (b) says.
 
+### 1.26 Families over the torus window
+
+A *family over the torus window* `f` consists of:
+
+- projective abelian schemes `A`, `D` over `𝕋_p` and a biadditive `P ∈ Pic(A ×_(𝕋_p) D)` such that
+  `(A, D, P)` is a dual pair (AbelianDualityAndLifting §1.1, clause (b); with `A` and `D` projective
+  these are the dual pairs of the formal library, AbelianDualityAndLifting §1.1, clause (a), item (a3));
+- abelian varieties `A_η`, `D_η` over `K` and Néron models `N` of `A_η` and `M` of `D_η` over
+  `ℙ¹_(𝔽_p)`, each with its cartesian arrow along `η : Spec K → ℙ¹_(𝔽_p)` (NeronModelsAndHeights §2.2,
+  clause (a), for the line of NeronModelsAndHeights §1.1, clause (b));
+- cartesian arrows `a_U : A → N` and `d_U : D → M` along the torus inclusion `j : 𝕋_p → ℙ¹_(𝔽_p)`.
+
+In this section `D` is the second abelian scheme of the pair, not a condition. Prove:
+
+- (a) (generic arrows) for the factorisation `η = j ∘ η_U` that the window of the line carries
+  (NeronModelsAndHeights §1.1, clause (b)), the arrow `A_η → N` of the Néron model is `a_U ∘ a_η` for
+  exactly one morphism `a_η : A_η → A` over `η_U`, and `a_η` is a cartesian arrow of groups along `η_U`;
+  likewise there is exactly one `d_η : D_η → D` with `d_U ∘ d_η` the arrow of `M`, and it is cartesian;
+- (b) (generic class) for `P_η` the pull-back of `P` along `a_η × d_η`, `A_η` and `D_η` are in duality by
+  `P_η`.
+
+Route. (a) `a_U` identifies `A` with `N ×_(ℙ¹) 𝕋_p` and the arrow of the Néron model identifies `A_η` with
+`N ×_(ℙ¹) Spec K`. The arrow `A_η → N` and the structure map `A_η → Spec K → 𝕋_p` agree over `ℙ¹_(𝔽_p)`
+because `η = j ∘ η_U`, so they factor through the fibre product `A` in exactly one way; by the pasting of
+cartesian squares the factor identifies `A_η` with `A ×_(𝕋_p) Spec K`, and it is a homomorphism because
+the two composites of the group laws with it agree after `a_U`, which is an open immersion (the base
+change of `j`), hence a monomorphism. The same for `D` and `M`. (b) is the definition of a dual pair at
+the field point `η_U` with the cartesian arrows `a_η`, `d_η`. Status: definition, (a) and (b) T1.
+(OAI26lib, DualAbelianFamily.lean: Family, Family.aη, Family.dη, Family.aη_comp, Family.dη_comp,
+Family.Pη, Family.isDual.)
+
+Families over a window of any base belong in TransferToTheTorus Layer 1; this section states their case
+for the torus window of the line, the case every layer here uses. The ends, grids and deep conditions of
+CrystalsAndSyntomicWindowsPartVII §1.1, clauses (g) and (h), are defined on exactly these data.
+
+*Needs:* AbelianDualityAndLifting §1.1; NeronModelsAndHeights §§1.1 and 2.2.
+
+**Checks.**
+
+- *The constant family.* For an elliptic curve `E₀` over `𝔽_p`, `A = D = E₀ × 𝕋_p` with `P` the class of
+  the Mumford bundle `m^*O(0) ⊗ pr₁^*O(0)⁻¹ ⊗ pr₂^*O(0)⁻¹` (biadditive by the theorem of the cube, and
+  a duality on every fibre because `φ_(O(0)) : E₀ → E₀^∨` is an isomorphism), `N = M = E₀ × ℙ¹_(𝔽_p)`
+  (an abelian scheme over the line, hence a Néron model of `E₀ ⊗ K`, NeronModelsAndHeights §2.2, Checks)
+  and the inclusions over `j` form a family, with `A_η = D_η = E₀ ⊗ K` and `a_η` the inclusion of the
+  generic fibre. It is the family of the Checks of 1.1, 2.6, 3.10 and Layer 4.
+- *The zero family.* `A = D = 𝕋_p` (the zero group), `P = 0`, `A_η = D_η = Spec K` and `N = M = ℙ¹_(𝔽_p)`
+  (the Néron model of the zero group, NeronModelsAndHeights §2.2, Checks) with the identity arrows:
+  `(0, 0, 0)` is a dual pair (AbelianDualityAndLifting §1.1, Checks), and every group of Layer 2 is `0`.
+- *Duality is a condition.* With `A = D = E₀ × 𝕋_p` and the rest of the constant family but `P = 0`, the
+  triple is not a dual pair: the map `D_η → Pic⁰(A_η)` classifying `P_η = 0` is zero, not an isomorphism,
+  as `E₀ ≠ 0`. A triple of abelian schemes with an arbitrary biadditive class is not a family.
+- *The Néron models are over the line.* The point `b` of 1.1 at the end `0` is a `k_p[[u]]`-point of
+  `ℙ¹_(𝔽_p)` whose closed point maps to `0`, outside `𝕋_p`, so `N(b)` needs `N` over `ℙ¹_(𝔽_p)` and not
+  only `A` over `𝕋_p`. For the constant family `N(b) = E₀(k_p[[u]])`, reducing onto `E₀(k_p)`.
+
 ### Examples
 
 - The unit condition on `𝔾_m` (1.2, 1.5): `H⁰(D) = 𝔽_p^×`, `H¹(D) ≅ ℤ`, and soundness by Lang for units.
@@ -412,7 +470,7 @@ section on the Frobenius fibre sequence over a finite field); FunctionFieldLeadi
 
 ### Dependencies
 
-1.1 needs TransferToTheTorus §1.1, NeronModelsAndHeights §1.1, CrystalsAndSyntomicWindowsPartVI §1.1
+1.1 needs 1.26, NeronModelsAndHeights §1.1, CrystalsAndSyntomicWindowsPartVI §1.1
 (clause (g)) and CrystalsAndSyntomicWindowsPartVII §1.1 (clauses (d) and (g)). 1.2 needs
 CrystalsAndSyntomicWindowsPartVI §§0.8 and 1.1 (clauses (h)–(j)),
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (clause (a)), the section on Godement cochains on
@@ -427,7 +485,9 @@ CrystalsAndSyntomicWindowsPartVI §1.1 (clause (g)), CrystalsAndSyntomicWindowsP
 CrystalsAndSyntomicWindowsPartVI §§0.8 and 1.1, the section on Godement cochains on the small étale
 site that RankGapsOnThickCrosses adds to SchemeAndStackFoundations Layer 2, clause (a) of the section on
 the Frobenius fibre sequence over a finite field that DivisorClassesOnSurfacesOverFiniteFieldsPartIII
-adds to GaloisActionOnEtaleCohomology Layer 2, and FunctionFieldLeadingTerms §5.17.
+adds to GaloisActionOnEtaleCohomology Layer 2, and FunctionFieldLeadingTerms §5.17. 1.26 needs
+AbelianDualityAndLifting §1.1 (clauses (a) and (b)) and NeronModelsAndHeights §§1.1 (clause (b)) and
+2.2 (clause (a)).
 
 ## Layer 2: Heights as local orders at the two ends
 
@@ -452,8 +512,7 @@ scheme over the Dedekind scheme `𝕋_p`, hence the Néron model of its generic 
 clause (a), applies. Status: T1. (OAI26lib, Heights/Rat.lean: mappingA, mappingD, secA, secD, ratA,
 ratD; Heights/Mapping.lean: bijective, of_bijective, bijective_res, bijective_base, base, restrict.)
 
-*Needs:* TransferToTheTorus §1.1; NeronModelsAndHeights §2.2; NeronModelsAndSemistableAbelianVarieties
-§1.8.
+*Needs:* §1.26; NeronModelsAndHeights §2.2; NeronModelsAndSemistableAbelianVarieties §1.8.
 
 **Checks.**
 
@@ -506,8 +565,8 @@ Status: (a), (b) definitions (T1); (c) records the collection's instance and its
 Heights/CalibrationSpec.lean: Calibration, HeightCalibration; Heights/CalibrationProof.lean:
 locVal, toric, adds, frob, height, calibrate, heightCalibration; CompactSupportDuality/Pic.lean.)
 
-*Needs:* §§1.1 and 2.6; TransferToTheTorus §1.1; AbelianDualityAndLifting §3.6; AbelianDualityOnTori
-§§1.5 and 3.9; NeronModelsAndHeights §2.3; NeronModelsAndHeightsPartII §3.3.
+*Needs:* §§1.1, 1.26 and 2.6; AbelianDualityAndLifting §3.6; AbelianDualityOnTori §§1.5 and 3.9;
+NeronModelsAndHeights §2.3; NeronModelsAndHeightsPartII §3.3.
 
 **Checks.**
 
@@ -613,8 +672,8 @@ AbelianDualityOnTori §§1.5 and 3.9; CrystalsAndSyntomicWindowsPartVII §1.1.
 
 ### Dependencies
 
-2.6 needs TransferToTheTorus §1.1, NeronModelsAndHeights §2.2 (clause (a)) and
-NeronModelsAndSemistableAbelianVarieties §1.8. 2.7 needs 1.1, 2.6, TransferToTheTorus §1.1,
+2.6 needs 1.26, NeronModelsAndHeights §2.2 (clause (a)) and
+NeronModelsAndSemistableAbelianVarieties §1.8. 2.7 needs 1.1, 1.26, 2.6,
 AbelianDualityAndLifting §3.6 (clauses (a)–(d)), AbelianDualityOnTori §§1.5 (clause (c), for (c)) and 3.9
 (clause (a)), NeronModelsAndHeights §2.3 (clause (b), the class of identity models in (c)) and
 NeronModelsAndHeightsPartII §3.3 (clause (b)). 2.8 needs 1.3, 1.5, 2.6, 2.7, AbelianDualityOnTori §§1.5
@@ -648,8 +707,8 @@ and every condition `D` on `A` that is sound, near zero (1.1) and has torsion-fr
 Status: definitions (T1); the instance is 3.12. (OAI26lib, SelmerComplexes/Package.lean: Package;
 SelmerComplexes/Arithmetic.lean: Arithmetic.)
 
-*Needs:* §1.1; CrystalsAndSyntomicWindowsPartVI §1.1; AbelianDualityOnTori §2.6; TransferToTheTorus
-§1.1; NeronModelsAndHeightsPartII §3.3; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
+*Needs:* §§1.1 and 1.26; CrystalsAndSyntomicWindowsPartVI §1.1; AbelianDualityOnTori §2.6;
+NeronModelsAndHeightsPartII §3.3; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
 
 **Checks.**
 
@@ -685,8 +744,9 @@ T1. (OAI26lib, SelmerComplexes/Sha.lean: restrict_zero, mem_endKer, Condition.sh
 TateShafarevich/Spec.lean: Window.endKer, ShaOpen; GlobalFunctionFields/LineLocal.lean:
 completeEquiv, localEquiv, localEquiv_generic.)
 
-*Needs:* §1.2; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3; CrystalsAndSyntomicWindowsPartVII
-§1.1; NeronModelsAndHeights §1.1; NeronModelsAndSemistableAbelianVarieties Layer 6 (its section on
+*Needs:* §§1.2 and 1.26; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3;
+CrystalsAndSyntomicWindowsPartVII §1.1; NeronModelsAndHeights §1.1;
+NeronModelsAndSemistableAbelianVarieties Layer 6 (its section on
 connected Néron localization over an open of a curve over a finite field, which this roadmap adds);
 SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site).
 
@@ -779,9 +839,9 @@ SchemeAndStackFoundations Layer 2 (its section on torsion of cohomology above th
 
 ### Dependencies
 
-3.9 needs 1.1, CrystalsAndSyntomicWindowsPartVI §1.1 (frames, cup, conditions), AbelianDualityOnTori §2.6
-(clause (b)), TransferToTheTorus §1.1, NeronModelsAndHeightsPartII §3.3 (clause (b)) and
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2. 3.10 needs 1.2,
+3.9 needs 1.1, 1.26, CrystalsAndSyntomicWindowsPartVI §1.1 (frames, cup, conditions),
+AbelianDualityOnTori §2.6 (clause (b)), NeronModelsAndHeightsPartII §3.3 (clause (b)) and
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2. 3.10 needs 1.2, 1.26,
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3 (clause (b)), CrystalsAndSyntomicWindowsPartVII
 §1.1 (clause (c)), NeronModelsAndHeights §1.1 (clause (b)), the section this roadmap adds to
 NeronModelsAndSemistableAbelianVarieties Layer 6 (its abelian-scheme clause), and the section on Godement
@@ -992,7 +1052,7 @@ SelmerFiltrations/Chart.lean: chart_dense, order_eq, global, global_ι, r_inj, Q
 SelmerFiltrations/Euler.lean: read, read_surj, read_kernel, read_split, read_cut, lie_euler;
 LaurentSeries/Window.lean.)
 
-*Needs:* §4.15; CrystalsAndSyntomicWindowsPartVII §§1.1 and 2.2; AbelianDualityAndLifting §1.1;
+*Needs:* §§1.26 and 4.15; CrystalsAndSyntomicWindowsPartVII §§1.1 and 2.2; AbelianDualityAndLifting §1.1;
 NeronModelsAndHeights §3.4; CrystalsAndSyntomicWindows §2.3.
 
 **Checks.**
@@ -1021,7 +1081,8 @@ than `3·slack_v` at both ends, `Q = ∏_v A(L_p)/(arithmetic group)`, so
 `volume(N, {0, ∞})·p^((2j−1)d)`, as `q = p` for `ℙ¹_(𝔽_p)`. Status: T1 given the class of Néron models
 and 4.14, 4.16. (OAI26lib, SelmerFiltrations/Volume.lean: base_cost, along_ar, ar_volume, deep_volume.)
 
-*Needs:* §§4.14 and 4.16; NeronModelsAndHeights §§2.2 and 3.4; CrystalsAndSyntomicWindowsPartVII §1.1.
+*Needs:* §§1.26, 4.14 and 4.16; NeronModelsAndHeights §§2.2 and 3.4;
+CrystalsAndSyntomicWindowsPartVII §1.1.
 
 **Checks.**
 
@@ -1045,7 +1106,8 @@ disks, its clause (e)). (b) `n` is invertible in `k_p`, so it is bijective on th
 hence lies over `L_p^g`. Status: T1 given the cited statements. (OAI26lib, SelmerFiltrations/Sound.lean:
 deep_sound, deep_geo_bij.)
 
-*Needs:* §1.5; CrystalsAndSyntomicWindowsPartVI §1.1; CrystalsAndSyntomicWindowsPartVII §§1.1 and 2.3.
+*Needs:* §§1.5 and 1.26; CrystalsAndSyntomicWindowsPartVI §1.1; CrystalsAndSyntomicWindowsPartVII §§1.1
+and 2.3.
 
 **Checks.**
 
@@ -1164,11 +1226,12 @@ the admissible `γ`. Status: T1, written here.
 CrystalsAndSyntomicWindowsPartVII §§1.1 (clauses (e), (f)) and 2.2 (clauses (b), (c), (e), (f)) and
 AbelianDualityAndLifting §1.1 (clause (g)), and the section (A3) that NeronModelsAndHeights adds to
 NeronModelsAndSemistableAbelianVarieties Layer 1. 4.15 needs NeronModelsAndHeights §3.4 (clause (c)) and
-SchemeAndStackFoundations §2.6. 4.16 needs 4.15, CrystalsAndSyntomicWindowsPartVII §§1.1 (clauses (a), (f),
-(g)) and 2.2 (clauses (e), (f)), AbelianDualityAndLifting §1.1 (clause (g)), NeronModelsAndHeights §3.4
-(clauses (b), (c)) and CrystalsAndSyntomicWindows §2.3 (clause (g)). 4.17 needs 4.14, 4.16,
+SchemeAndStackFoundations §2.6. 4.16 needs 1.26, 4.15, CrystalsAndSyntomicWindowsPartVII §§1.1
+(clauses (a), (f), (g)) and 2.2 (clauses (e), (f)), AbelianDualityAndLifting §1.1 (clause (g)),
+NeronModelsAndHeights §3.4 (clauses (b), (c)) and CrystalsAndSyntomicWindows §2.3 (clause (g)). 4.17 needs
+1.26, 4.14, 4.16,
 NeronModelsAndHeights §§2.2 (clause (b)) and 3.4 (clause (c)) and CrystalsAndSyntomicWindowsPartVII §1.1
-(clauses (c), (g)). 4.18 needs 1.5, CrystalsAndSyntomicWindowsPartVI §1.1 (clause (g)) and
+(clauses (c), (g)). 4.18 needs 1.5, 1.26, CrystalsAndSyntomicWindowsPartVI §1.1 (clause (g)) and
 CrystalsAndSyntomicWindowsPartVII §§1.1 and 2.3 (clauses (b)–(e)). 4.19 needs 1.1, 2.6 and
 CrystalsAndSyntomicWindowsPartVII §§1.1, 2.2 (clause (f)) and 2.3 (clause (c)). 4.20 needs 4.14, 4.17 and
 CrystalsAndSyntomicWindowsPartVII §2.2 (clause (f)). 4.21 needs 4.13 and 4.17–4.20, and NeronModelsAndHeights
@@ -1241,11 +1304,13 @@ This roadmap owns, above: points near zero (1.1); the low-degree sequence of a c
 and exact triples of conditions with the boundary and cup-against-boundary identities (1.3); the tensor
 description of `G_p^g` and `L_p^g`, the named statement (HS) and the goodness of compact frames on the
 torus (1.4); the coinvariants lemma, Lang for units of power series and the soundness of the unit
-condition (1.5); the goodness of étale frames over a finite field on Godement cochains (1.23); rational
-points of a family (2.6); height calibrations, their class and its proof (2.7, 2.24); bands, strips and
-local lifts (2.8); the arithmetic package, its class, `Ш` from the frame, the assembler and the instance
-(3.9–3.12); good depths and the depth package, indices of congruence cells, counting with a cut, the
-Euler characteristic of the Lie bundle from windows of coefficients, volumes, soundness, near zero,
+condition (1.5); the goodness of étale frames over a finite field on Godement cochains (1.23); the
+family over the torus window (1.26), the case of the torus window of the families over a window of any
+base, which belong in TransferToTheTorus Layer 1; rational points of a family (2.6); height calibrations,
+their class and its proof (2.7, 2.24); bands, strips and local lifts (2.8); the arithmetic package, its
+class, `Ш` from the frame, the assembler and the instance (3.9–3.12); good depths and the depth package,
+indices of congruence cells, counting with a cut, the Euler characteristic of the Lie bundle from
+windows of coefficients, volumes, soundness, near zero,
 torsion-free kernels, killing and the instance (4.13–4.21), for every admissible slack (4.25). It adds
 one section to NeronModelsAndSemistableAbelianVarieties, at the end of its Layer 6 (Exact supplier
 contracts below).
@@ -1273,7 +1338,7 @@ It leaves to named roadmaps:
 - NeronModelsAndHeights: the line, its torus window and ends (§1.1), Néron models (§2.2), identity models
   (§2.3), the Lie bundle, `χ`, local volumes and volumes (§3.4); NeronModelsAndHeightsPartII: heights (§3.3)
   and the pairing by local orders on identity components that it adds to
-  HeightsRationalPointsAndObstructions Layer 1; TransferToTheTorus: families over a window (§1.1);
+  HeightsRationalPointsAndObstructions Layer 1;
 - DivisorClassesOnSurfacesOverFiniteFieldsPartIII: bases and points over finite local rings (§1.1), the
   sheaf of points and `Ш` (§1.2), `Ш` over windows (§2.3), and the sections it adds to
   GaloisActionOnEtaleCohomology Layer 2 (the Frobenius fibre sequence over a finite field), to
@@ -1364,11 +1429,11 @@ top class and (RE)); for 3.12.
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 
-§1.1, clauses (a) and (g) (commutative groups over a base, their points and tangent modules, with its
-Addition 8 for sections of the pull-back of the Lie bundle); §3.6, clauses (a)–(d) (biextensions by `𝔾_m`,
-bends, classes, the existence of a biextension with a given biadditive class on abelian schemes, row
-extensions and their lifting criterion); the named statement (Rig) of its Conventions; for 2.7, 2.24,
-3.12, 4.14 and 4.16.
+§1.1, clauses (a), (b) and (g) (commutative groups over a base, their points and tangent modules, with
+its Addition 8 for sections of the pull-back of the Lie bundle; projective abelian schemes and dual pairs,
+for 1.26); §3.6, clauses (a)–(d) (biextensions by `𝔾_m`, bends, classes, the existence of a biextension
+with a given biadditive class on abelian schemes, row extensions and their lifting criterion); the named
+statement (Rig) of its Conventions; for 1.26, 2.7, 2.24, 3.12, 4.14 and 4.16.
 
 ### From TauCetiRoadmap.NeronModelsAndHeights
 
@@ -1377,7 +1442,7 @@ ends); §2.2, clauses (a) and (b) (Néron models over a base, the mapping proper
 isomorphism, and the four clauses of existence, quasi-projectivity given (R₀), good reduction on a dense
 open, and points over discrete valuation rings); §2.3, clauses (b) and (c) (identity models and their
 existence); §3.4, clauses (b) and (c) (the Lie bundle, `χ`, `vol_v` and `volume`); for the Conventions, 1.1,
-2.6, 2.24, 3.10 and Layer 4.
+1.26, 2.6, 2.24, 3.10 and Layer 4.
 
 ### From TauCetiRoadmap.NeronModelsAndHeightsPartII
 
@@ -1386,11 +1451,6 @@ section it adds to HeightsRationalPointsAndObstructions Layer 1, *The Néron–T
 function field by Néron models*, its clauses (a) (the extension of the Poincaré class to the product of
 the identity components, unique once rigidified) and (e) (the extension of the row at a point to the
 identity component and the pairing by local orders), for 2.24.
-
-### From TauCetiRoadmap.TransferToTheTorus
-
-§1.1: families over a window (a dual pair over the window, generic fibres, Néron models of both and the
-cartesian arrows), for every section that speaks of a family.
 
 ### From TauCetiRoadmap.DivisorClassesOnSurfacesOverFiniteFieldsPartIII
 
@@ -1485,7 +1545,13 @@ SchemeAndStackFoundations §§0.14 and 1.15, and Layer 2 (its section on cohomol
 with arbitrary coefficients). Checks: for `U = B`, `B = ℙ¹_k` and the constant `A = E₀ ⊗ K` of an elliptic
 curve `E₀` over `k`, `M = E₀ × B`, every `Φ_v = 0` and `H¹(B, G) ≅ Ш(A/K) = 0`; for `A = 0`, every group is
 `0`; and the identity component is needed in (b): with `M` in place of `G`, `H¹(U, M) → H¹(K, A)` is
-injective (`M = j_*A`), so the cokernel of `A(K) → ⊕_v Φ_v(κ(v))` appears only for `G`.
+injective (`M = j_*A`), so the cokernel of `A(K) → ⊕_v Φ_v(κ(v))` appears only for `G`; and the restriction
+in (d) to classes trivial outside `U` is needed: for `K = 𝔽_3(T)`, `U = ℙ¹ ∖ {0, ∞}` and the constant
+`A = E₀ ⊗ K` with `E₀ : y² = x³ − x`, the point `(0, 0)` spans a constant subgroup `H ≅ ℤ/2 ≅ μ₂`, and the
+`H`-torsor `z² = T` over `U` pushed into `G = E₀ × U` is a class of `H¹(U, G)` whose image in `H¹(K_0, A)`,
+`K_0 = 𝔽_3((T))` with ring of integers `O_0 = 𝔽_3[[T]]`, is not `0`: the Kummer class of `T` has odd
+valuation, while the classes coming from `(E₀/H)(K_0) = (E₀/H)(O_0)` are unramified, `E₀ → E₀/H` being
+finite étale; so the image of `H¹(U, G)` is `L_U(A)`, larger than `Ш(A/K) = 0`.
 
 ## References
 

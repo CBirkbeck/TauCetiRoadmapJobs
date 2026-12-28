@@ -19,7 +19,7 @@
      "statement": "For a family f over the torus window and a condition D on its abelian scheme A: D is near zero if for each end v and each x in D.geo_v there are a k_p[[u]]-point b of P^1 over F_p restricting over k_p((u)) to tipg_v followed by the torus inclusion, and z in N(b) restricting over k_p((u)) to the image of x in N, with reduction at u = 0 equal to zero.",
      "hypotheses": [
       "p prime",
-      "f a family over the torus window (TransferToTheTorus §1.1)",
+      "f a family over the torus window (1.26)",
       "D a condition on f.A"
      ],
      "locator": {
@@ -27,7 +27,7 @@
       "where": "Heights/NearZero.lean: NearZero"
      },
      "prerequisites": [
-      "roadmap:TransferToTheTorus §1.1",
+      "target:1.26",
       "roadmap:NeronModelsAndHeights §1.1",
       "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
       "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1"
@@ -367,6 +367,59 @@
        "statement": "F = Z/m on Spec kappa: H^1(kappa, Z/m) = Z/m = H^1(W): hs a qiso."
       }
      ]
+    },
+    {
+     "id": "1.26",
+     "kind": "definition",
+     "name": "Family",
+     "statement": "A family over the torus window: projective abelian schemes A, D over T_p with a biadditive P in Pic(A x D) making (A, D, P) a dual pair; abelian varieties A_eta, D_eta over K = F_p(T) with Neron models N of A_eta and M of D_eta over P^1 over F_p (each with its cartesian arrow along eta); cartesian arrows A -> N and D -> M along the torus inclusion j. (a) The arrow A_eta -> N factors as a_U o a_eta for exactly one a_eta : A_eta -> A over eta_U (eta = j o eta_U), a cartesian arrow of groups; likewise d_eta. (b) A_eta and D_eta are in duality by P_eta, the pull-back of P along a_eta x d_eta. Families over a window of any base belong in TransferToTheTorus Layer 1 (its filed §1(a)); that roadmap is not on main and has no design, so the case of the torus window is stated here.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DualAbelianFamily.lean: Family, Family.aη, Family.dη, Family.aη_comp, Family.dη_comp, Family.Pη, Family.isDual"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:NeronModelsAndHeights §1.1",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "gap:family-over-the-torus-window"
+     ],
+     "api": [
+      {
+       "name": "Family.aη",
+       "role": "construction",
+       "statement": "The generic arrow a_eta : A_eta -> A, the unique factor of the Neron arrow through a_U; cartesian along eta_U (pasting of cartesian squares; a_U an open immersion, hence a monomorphism, gives additivity)."
+      },
+      {
+       "name": "Family.isDual",
+       "role": "structure",
+       "statement": "A_eta and D_eta are in duality by P_eta (the dual-pair condition at the field point eta_U)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "example",
+       "statement": "E0 elliptic over F_p: A = D = E0 x T_p, P the Mumford class of O(0), N = M = E0 x P^1, inclusions over j; A_eta = E0 (x) K."
+      },
+      {
+       "name": "zero family",
+       "kind": "degenerate",
+       "statement": "A = D = 0, P = 0, N = M = P^1 with identity arrows: (0, 0, 0) a dual pair; every group of Layer 2 is 0."
+      },
+      {
+       "name": "duality needed",
+       "kind": "non-example",
+       "statement": "A = D = E0 x T_p with P = 0: D_eta -> Pic^0(A_eta) is zero, not an isomorphism; not a family."
+      },
+      {
+       "name": "Neron models over the line",
+       "kind": "non-example",
+       "statement": "The point b of 1.1 at the end 0 has closed point 0, outside T_p: N(b) needs N over P^1, not A over T_p."
+      }
+     ]
     }
    ]
   },
@@ -387,7 +440,7 @@
       "where": "Heights/Rat.lean: mappingA, mappingD, secA, secD, ratA, ratD; Heights/Mapping.lean: bijective, of_bijective, bijective_res, bijective_base, base, restrict"
      },
      "prerequisites": [
-      "roadmap:TransferToTheTorus §1.1",
+      "target:1.26",
       "roadmap:NeronModelsAndHeights §2.2",
       "roadmap:NeronModelsAndSemistableAbelianVarieties §1.8"
      ],
@@ -425,7 +478,7 @@
      "prerequisites": [
       "target:1.1",
       "target:2.6",
-      "roadmap:TransferToTheTorus §1.1",
+      "target:1.26",
       "roadmap:AbelianDualityAndLifting §3.6",
       "roadmap:AbelianDualityOnTori §3.9"
      ],
@@ -638,7 +691,7 @@
      "prerequisites": [
       "target:3.9a",
       "target:1.1",
-      "roadmap:TransferToTheTorus §1.1",
+      "target:1.26",
       "roadmap:NeronModelsAndHeightsPartII §3.3",
       "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2"
      ],
@@ -658,6 +711,7 @@
       "where": "SelmerComplexes/Sha.lean: restrict_zero, mem_endKer, Condition.sha; TateShafarevich/Spec.lean: Window.endKer, ShaOpen; GlobalFunctionFields/LineLocal.lean: completeEquiv, localEquiv, localEquiv_generic"
      },
      "prerequisites": [
+      "target:1.26",
       "target:1.2",
       "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
       "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3",
@@ -957,6 +1011,7 @@
       "where": "SelmerFiltrations/ROT.lean; SelmerFiltrations/ChartGlue.lean; SelmerFiltrations/Chart.lean; SelmerFiltrations/Euler.lean: read_cut, lie_euler; LaurentSeries/Window.lean"
      },
      "prerequisites": [
+      "target:1.26",
       "target:4.15a",
       "target:4.15b",
       "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1",
@@ -987,6 +1042,7 @@
       "where": "SelmerFiltrations/Volume.lean: base_cost, along_ar, ar_volume, deep_volume"
      },
      "prerequisites": [
+      "target:1.26",
       "target:4.14",
       "target:4.16",
       "roadmap:NeronModelsAndHeights §2.2",
@@ -1015,6 +1071,7 @@
       "where": "SelmerFiltrations/Sound.lean: deep_sound, deep_geo_bij"
      },
      "prerequisites": [
+      "target:1.26",
       "target:1.5a",
       "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
       "roadmap:CrystalsAndSyntomicWindowsPartVII §1.1",
@@ -1245,13 +1302,6 @@
    "what": "IsHeight; its addition to HeightsRationalPointsAndObstructions Layer 1 (pairing by local orders on identity components)"
   },
   {
-   "roadmap": "TransferToTheTorus",
-   "sections": [
-    "§1.1"
-   ],
-   "what": "families over a window"
-  },
-  {
    "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
    "sections": [
     "§1.1",
@@ -1330,10 +1380,21 @@
    "neededBy": [
     "3.10"
    ],
-   "detail": "For a smooth projective geometrically connected curve B over a finite field with function field K, a dense open U, an abelian variety A over K with Neron model M over U and G = M^0: the image of H^1(U, G) -> H^1(K, A) is L_U(A), its kernel is coker(A(K) -> sum_v Phi_v(kappa(v))), Sha is the subgroup of L_U(A) trivial outside U, and for an abelian scheme over U the map is injective onto the classes trivial outside U. Route: M = j_*A, the localization description over a Dedekind scheme of finite type over Z, Lang and henselian lifting, the component sequence. Milne ADT III 9.2 (U = B), II 5.5.",
+   "detail": "For a smooth projective geometrically connected curve B over a finite field with function field K, a dense open U, an abelian variety A over K with Neron model M over U and G = M^0: the image of H^1(U, G) -> H^1(K, A) is L_U(A), its kernel is coker(A(K) -> sum_v Phi_v(kappa(v))), Sha is the subgroup of L_U(A) trivial outside U, and for an abelian scheme over U the map is injective, and its restriction to the classes trivial outside U is a bijection onto Sha (the full image is L_U(A): for K = F_3(T), U = G_m and E0 : y^2 = x^3 - x, the push-out of the torsor z^2 = T along (0,0) lies in the image and is nonzero at T = 0). Route: M = j_*A, the localization description over a Dedekind scheme of finite type over Z, Lang and henselian lifting, the component sequence. Milne ADT III 9.2 (U = B), II 5.5.",
    "needs": "The connected Néron localization sequence over a dense open of a curve over a finite field, with Ш the classes of L_U(A) trivial outside U.",
    "supplier": "NeronModelsAndSemistableAbelianVarieties",
    "section": "Layer 6: interfaces for modularity and finiteness"
+  },
+  {
+   "slug": "family-over-the-torus-window",
+   "title": "Families over the torus window",
+   "neededBy": [
+    "1.26"
+   ],
+   "detail": "A family over the torus window of the line over F_p: projective abelian schemes A, D over T_p with P making (A, D, P) a dual pair (AbelianDualityAndLifting §1.1(b)), abelian varieties A_eta, D_eta over K with Neron models N, M over P^1 (NeronModelsAndHeights §2.2(a)), and cartesian arrows A -> N, D -> M along the torus inclusion; with the generic arrows and the generic duality. It belongs in TransferToTheTorus Layer 1 (families over a window of any base, its filed §1(a)); that roadmap is not on main and has no design, so the torus-window case is stated here as 1.26.",
+   "needs": "Families over the torus window: the dual pair, generic fibres, Neron models over the line and cartesian arrows.",
+   "supplier": "FunctionFieldLeadingTermsPartII",
+   "section": "Layer 1: Selmer conditions over the torus"
   }
  ]
 }
