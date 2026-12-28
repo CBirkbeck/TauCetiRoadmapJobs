@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussManinAndKatzPCurvature~10",
+  "head": "f95e1f4531c74744e64bb724a407564690b8687e",
+  "pr": 9836,
+  "folder": "GaussManinAndKatzPCurvature",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 59 changed lines since 8c4420f. Checked: the supplier addition §2.5 (logarithmic sequence of units over a ring with a unit p-basis), clauses (1)-(5), route and both Checks recomputed at p = 2, 3 on F_p[T, T^-1], F_2[e]/(e^2) and a local ring of F_3[T]; its citations PCurvature §§0.3, 1.4, 2.3 on main and the Tau Ceti declarations realising them; the consumer's use (CrystalsAndSyntomicWindowsPartII 2.4(6)-(10)); placement, id and the tools' reading of its Needs edges; overlap with CrystallineCohomology §CR.4.8, KTheoryFiniteLocalFields §3.0 and DerivedDeRhamCohomology §0.27 (open revisions); Katz 1972 §7.1 read for the comparison. Seeded sample: §2.5 changed (no locators); §2.4 only by its fingerprint (editorial: the closing --- moved). Dependency check 0 problems, section check 0 findings, supplier-gap check no gap, Suggested.lean (unchanged) elaborates with no message; TeX-scan hits set aside (wrapped inline code, untouched text). Previous C01 (§0.1 Needs) not repaired, carried as an Untouched-text correction.",
+  "text": "63a5117b5040e773",
+  "supplier_gaps": "add"
+ }
+}
