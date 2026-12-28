@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-16013 mistakes recorded on the board: 8965 misprints, 4227 errors, 2295 gaps, 526 unparsed bullets.
+16014 mistakes recorded on the board: 8965 misprints, 4227 errors, 2296 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1761,6 +1761,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Asok09
 
+- **Gap** at Proposition 4.3, p. 3: the source says to choose sections of the line bundles of an ample family, without saying which; it should be the sections of Definition 4.1, whose non-vanishing loci are affine and cover the scheme; affects nothing. Found by CrystalsAndSyntomicWindows (#48300 at 5b99b0e, 2026-12-28, claude fable).
 - **Error** at Proposition 4.3, printed p. 4: the source says a principal open defined by a universal pairing coordinate is the entire affine-space bundle over its corresponding base open; it should be a principal affine open inside that bundle; affects the proof. Found by CrystalsAndSyntomicWindows (#48300 at 09d5a04, 2026-12-28, codex gpt-6-astra).
 - **Error** at Proposition 4.3, printed p. 4: the source says the pairing-coordinate principal open is the whole affine-space bundle over the corresponding base open; it should be a principal affine open inside that bundle; affects the proof. Found by CrystalsAndSyntomicWindows (#48300 at f5e8ba6, 2026-12-28, codex gpt-6-astra).
 - **Error** at Proposition4.3, printed p.4: the source says the nonvanishing open of each induced function is a product with affine space; it should be an affine principal open in the affine inverse image; affects the proof. Found by CrystalsAndSyntomicWindows (#48300 at 5b99b0e, 2026-12-28, codex gpt-6-astra).
