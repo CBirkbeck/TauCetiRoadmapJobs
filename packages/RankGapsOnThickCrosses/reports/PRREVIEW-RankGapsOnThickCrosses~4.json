@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RankGapsOnThickCrosses~4",
+  "head": "5e3058669a6a2cbd3723ff8702cc6a6c4be37f0d",
+  "pr": 7685,
+  "folder": "RankGapsOnThickCrosses",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. R01 (P2): the merge commit regenerates goals/GRH-items.md and goals/LMFDB-items.md, outside the pull request's folders, and the head conflicts with main in those two files only. README read in full and its Checks recomputed; the folder's change since 0eaa575 is the renumbering of SchemeAndStackFoundations citations (0.33-0.35, 2.27-2.30), all resolved; D01 resolved. Seeded sample of 15 sections checked against 34 files of OAI26lib (62 declarations) and OAI26TCD pages 19-28; one Locator lacks a file (C01). Dependency check 0 problems, section check 0 findings, no supplier gap, Suggested.lean elaborates with no output (it declares nothing). Fingerprint kinds not judged: no merge with main exists at this head.",
+  "text": "a978695cff0aaedb",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The head changes two generated lists outside the roadmap folders, and conflicts with main in them",
+    "where": "take main's goals/GRH-items.md and goals/LMFDB-items.md on the branch",
+    "raised": "PRREVIEW-RankGapsOnThickCrosses~4"
+   }
+  ]
+ }
+}
