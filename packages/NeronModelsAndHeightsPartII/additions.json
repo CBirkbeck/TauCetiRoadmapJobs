@@ -4,6 +4,5 @@
  {"slug": "nm-henselian-torsion-smooth-groups", "supplier": "NeronModelsAndSemistableAbelianVarieties", "layer": "Layer 5: Tate modules, conductors and local factors", "id": "5.8", "title": "Torsion of a smooth commutative group over a henselian local ring"},
  {"slug": "nm-local-polynomial-identity-component", "supplier": "NeronModelsAndSemistableAbelianVarieties", "layer": "Layer 5: Tate modules, conductors and local factors", "id": "5.9", "title": "The local Euler polynomial through the identity component"},
  {"slug": "asam-etale-h1-separably-closed", "supplier": "AbelianSchemesAndArithmeticModuli", "layer": "Layer A4: Realizations and deformations", "id": "A4.15", "title": "First étale cohomology over a separably closed field"},
- {"slug": "nm-special-fibre-point-count", "supplier": "NeronModelsAndSemistableAbelianVarieties", "layer": "Layer 6: interfaces for modularity and finiteness", "id": "6.16", "title": "Points of the special fibre of a Néron model over a finite residue field"},
  {"slug": "hrpo-neron-tate-pairing-by-neron-models", "supplier": "HeightsRationalPointsAndObstructions", "layer": "Layer 1: Mordell–Weil, local division and the trace", "id": "1.20", "title": "The Néron–Tate pairing over a global function field by Néron models"}
 ]}

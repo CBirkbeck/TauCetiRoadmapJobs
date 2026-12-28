@@ -38,8 +38,8 @@ regulators of dual triples. The headline theorems:
 It rests on NeronModelsAndHeights (Néron and identity models over the base curves, volumes) and on
 NeronModelsAndSemistableAbelianVarieties, AbelianVarietiesOverFiniteFields and
 HeightsRationalPointsAndObstructions, in which it states the local polynomial through the identity
-component with the point count of the special fibre, the Frobenius polynomial of a smooth connected
-commutative group, and the Néron–Tate pairing by degrees on Néron models.
+component, the Frobenius polynomial of a smooth connected commutative group, and the Néron–Tate
+pairing by degrees on Néron models.
 
 ## How to read the build
 
@@ -116,15 +116,18 @@ generation of sections of abelian schemes over the torus.
   §1.1 describes.
 - **Numbering.** Layer 1 holds §§1.1 and 1.6, Layer 2 §§2.1, 2.2, 2.7 and 2.8, Layer 3 §§3.3–3.6.
   Clause letters inside a section are cited with it (`§2.2 (g)`). The roadmaps of this family cite
-  seven sections of other roadmaps under the labels *addition (1)* to *addition (5)*, with *(3b)* and
-  *(3c)*: addition (1) is AbelianVarietiesOverFiniteFields §1.9, addition (2) SchemeAndStackFoundations
-  §3.9, addition (3c) NeronModelsAndSemistableAbelianVarieties §5.8, addition (3)
-  NeronModelsAndSemistableAbelianVarieties §5.9, addition (3b) AbelianSchemesAndArithmeticModuli §A4.15,
-  addition (4) NeronModelsAndSemistableAbelianVarieties §6.16 and addition (5)
+  six sections of other roadmaps and one count under the labels *addition (1)* to *addition (5)*, with
+  *(3b)* and *(3c)*: addition (1) is AbelianVarietiesOverFiniteFields §1.9, addition (2)
+  SchemeAndStackFoundations §3.9, addition (3c) NeronModelsAndSemistableAbelianVarieties §5.8,
+  addition (3) NeronModelsAndSemistableAbelianVarieties §5.9, addition (3b)
+  AbelianSchemesAndArithmeticModuli §A4.15, addition (4) the count `#N_k(k) = #Φ_A(k)·#N⁰_k(k)` in the
+  route of §2.7 (b), from RelativeJacobiansAndIntegralCurveModels §4.1 (the map `N_k(k) → Φ_A(k)` is
+  onto when the residue field is finite) and NeronModelsAndSemistableAbelianVarieties §2.2 (its kernel
+  is `N⁰_k(k)`, and `Φ_A(k)` is the set of Galois-fixed components of `N_k ⊗ k̄`), and addition (5)
   HeightsRationalPointsAndObstructions §1.20.
 - **Citations of the two base roadmaps of this family.** NeronModelsAndHeights and
   AbelianDualityAndLifting are cited on the lines of needs by their names, with the numbers and the
-  subjects of the sections used in parentheses; the seven sections above are cited there by the layer
+  subjects of the sections used in parentheses; the six sections above are cited there by the layer
   of their roadmap, with their numbers in parentheses. The Dependencies paragraph of each layer gives
   all of them as citations of sections.
 
@@ -455,9 +458,13 @@ NeronModels/LocalFactors: Kummer.lean, Dual.lean and Galois.lean, with KummerCoh
 - (e5) `V_ℓ G⁰ = V_ℓ G`, the identity component `G⁰` having finite index; by §1.6 and the determinant
   clause of §1.1 (d) for the good group `G⁰`, the reverse of `P_(G⁰)` is a local polynomial, and the
   only one, since two of them agree at every point of the infinite field `ℚ_ℓ` for one `ℓ ≠ p` and one
-  `σ`. Then `P(0) = 1`, `P(1) = #G⁰(k_v)/q_v^d > 0` (§1.1 (d)), and `#G(k_v) = c_v·#G⁰(k_v)` with
-  `c_v ≠ 0` (NeronModelsAndSemistableAbelianVarieties §6.16) and `#Lie(G)(k_v) = q_v^d` give the volume
-  `P(1)·c_v`; if `G` is good, `G⁰ = G`, `P` is the reverse of `P_G` and `c_v = 1`.
+  `σ`. Then `P(0) = 1` and `P(1) = #G⁰(k_v)/q_v^d > 0` (§1.1 (d)). The projection
+  `G → π₀(G/k_v)` is faithfully flat with kernel `G⁰` (NeronModelsAndSemistableAbelianVarieties §2.2),
+  so `0 → G⁰ → G → π₀(G/k_v) → 0` is exact with smooth terms and `G⁰` connected, and Lang's theorem
+  over the finite field `k_v` makes `G(k_v) → π₀(G/k_v)(k_v)` onto (ReductiveGroupsPartII §RG2.3.7 (c));
+  its kernel is `G⁰(k_v)`, and `c_v = #π₀(G/k_v)(k_v) ≥ 1` (NeronModelsAndHeights §2.2 (a)), so
+  `#G(k_v) = c_v·#G⁰(k_v)`. With `#Lie(G)(k_v) = q_v^d` this gives the volume `P(1)·c_v`; if `G` is
+  good, `G⁰ = G`, `P` is the reverse of `P_G` and `c_v = 1`.
 
 Status: T2. (OAI26lib, NeronModels/LocalFactors: Unram.lean, Model.lean, Reduction.lean, Special.lean,
 Dvr.lean, Count.lean and InertiaInvariants.lean.)
@@ -493,8 +500,8 @@ base and on volumes); AbelianDualityAndLifting (its section §2.4, on the dual);
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1;
 NeronModelsAndSemistableAbelianVarieties §§2.1 and 2.2; NeronModelsAndSemistableAbelianVarieties
 Layer 5 (its section §5.8, on torsion of a smooth commutative group over a henselian local ring);
-NeronModelsAndSemistableAbelianVarieties Layer 6 (its section §6.16, on points of the special fibre of a Néron model over a finite residue field);
-SchemeAndStackFoundations §§0.14, 2.1 and 2.11; EtaleCohomologyFoundations §F.3a; Mathlib
+ReductiveGroupsPartII §RG2.3.7; SchemeAndStackFoundations §§0.14, 2.1 and 2.11;
+EtaleCohomologyFoundations §F.3a; Mathlib
 `CategoryTheory.Sheaf.H`, `AlgebraicGeometry.Scheme.smallEtaleTopology`, `IsAdicComplete.henselianRing`,
 `AlgebraicClosure`, `LinearMap.det`.
 
@@ -536,19 +543,25 @@ Route. NeronModelsAndSemistableAbelianVarieties §5.9 gives `P_v(A, T) = det(1 �
 with `Φ` geometric Frobenius. The identity fibre `N⁰_k` is smooth and geometrically irreducible, hence
 good, so §1.6 and §1.1 (d) make the reverse of `P_(N⁰_k)` at `t` equal to `det(1 − tΦ | V_ℓ N⁰_k(k̄))`;
 take `t = qT`. For (b), `P_v(A, 1/q)` is the reverse of `P_(N⁰_k)` at `1`, which is
-`P_(N⁰_k)(1) = #N⁰_k(k)/q^d` (§1.1 (d)), and NeronModelsAndSemistableAbelianVarieties §6.16 gives
-`#N_k(k) = #Φ_A(k)·#N⁰_k(k)`. Status: T1.
+`P_(N⁰_k)(1) = #N⁰_k(k)/q^d` (§1.1 (d)). The map `N_k(k) → Φ_A(k)` is onto, the residue field being
+finite (RelativeJacobiansAndIntegralCurveModels §4.1), with kernel `N⁰_k(k)`, the kernel of
+`N_k → Φ_A` being `N⁰_k` (NeronModelsAndSemistableAbelianVarieties §2.2); so
+`#N_k(k) = #Φ_A(k)·#N⁰_k(k)`, and `#Φ_A(k)` is the number of components of `N_k ⊗ k̄` fixed by
+`Gal(k̄/k)` (NeronModelsAndSemistableAbelianVarieties §2.2). Status: T1.
 
 *Needs:* §§1.1 and 1.6; NeronModelsAndSemistableAbelianVarieties §§2.1 and 2.2;
 NeronModelsAndSemistableAbelianVarieties Layer 5 (its section §5.9, on the local Euler polynomial
-through the identity component); NeronModelsAndSemistableAbelianVarieties Layer 6 (its section
-§6.16, on points of the special fibre of a Néron model over a finite residue field);
+through the identity component); RelativeJacobiansAndIntegralCurveModels §4.1;
 ArithmeticGaloisRepresentations §6.3.
 
 **Checks.**
 
 - Split `I_n`: the reverse of `P_(𝔾_m) = X − 1/q` is `1 − X/q`, which at `qT` is `1 − T`, the factor of
   NeronModelsAndSemistableAbelianVarieties §5.6; `P_v(A, 1/q)·n = n(q − 1)/q = #N_k(k)/q`.
+- *Rational, not geometric, components.* Nonsplit `I_3` over `𝔽_2`: Frobenius acts on the geometric
+  component group `ℤ/3` by `−1`, so `#Φ_A(k) = 1`; `N⁰_k` is the norm-one torus, with `3` points, so
+  `#N_k(k) = 3` and `P_v(A, 1/2)·1 = (1 + 1/2)·1 = 3/2 = #N_k(k)/2`. The geometric count `3` in place of
+  `#Φ_A(k)` would give `9/2`.
 - Good elliptic reduction with `#E(k) = q + 1 − a`: the reverse of `X² − (a/q)X + 1/q` at `qT` is
   `1 − aT + qT²`, the factor of NeronModelsAndSemistableAbelianVarieties §5.0c.
 - *Evaluation point.* Evaluating the reverse at `T` instead of `qT` would give `1 − T/q` at a split
@@ -562,7 +575,7 @@ Prove, given the class of the dual: for every base `B`, every abelian variety `A
 `P(t) = P_v(A, t/q_v)` for every prime `ℓ ≠ p`, with `P_v(A, T)` the factor of
 ArithmeticGaloisRepresentations §6.3 for `A` over `K_v`. So §2.2 (c) is a statement about `P_v(A, T)`,
 whose value at `1/q_v` is `P(1)`, and its route (e2)–(e5) is the library's route to
-NeronModelsAndSemistableAbelianVarieties §§5.9 and 6.16.
+NeronModelsAndSemistableAbelianVarieties §5.9 and to the count of §2.7 (b).
 
 Route. By §2.2 (f) and (g), the inertia elements of §2.2 (a) are those of the inertia group `I_v`, the
 geometric Frobenius elements for `q_v` are the lifts of the geometric Frobenius `Φ`, and one exists.
@@ -609,9 +622,10 @@ ring `𝔽_p + t·𝔽_(p²)[[t]]`, where the residue tests and the root-of-unit
 fields and extension of embeddings. §2.2 uses §§1.1, 1.6 and 2.1; NeronModelsAndHeights §§2.2 and 3.4;
 AbelianDualityAndLifting §2.4; DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; NeronModelsAndSemistableAbelianVarieties §§2.1,
-2.2, 5.8 and 6.16; SchemeAndStackFoundations §§0.14, 2.1 and 2.11; EtaleCohomologyFoundations §F.3a.
-§2.7 uses §§1.1 and 1.6, NeronModelsAndSemistableAbelianVarieties §§2.1, 2.2, 5.9 and 6.16, and
-ArithmeticGaloisRepresentations §6.3. §2.8 uses §§2.1 and 2.2, AbelianDualityAndLifting §2.4,
+2.2 and 5.8; ReductiveGroupsPartII §RG2.3.7; SchemeAndStackFoundations §§0.14, 2.1 and 2.11;
+EtaleCohomologyFoundations §F.3a. §2.7 uses §§1.1 and 1.6, NeronModelsAndSemistableAbelianVarieties
+§§2.1, 2.2 and 5.9, RelativeJacobiansAndIntegralCurveModels §4.1 and ArithmeticGaloisRepresentations
+§6.3. §2.8 uses §§2.1 and 2.2, AbelianDualityAndLifting §2.4,
 AbelianSchemesAndArithmeticModuli §A4.15, ArithmeticGaloisRepresentations §6.3,
 NeronModelsAndSemistableAbelianVarieties §5.6 and EtaleCohomologyFoundations §F.3a.
 
@@ -900,9 +914,9 @@ commutative group over a finite field and its theorem; the residue tests in equa
 characteristic; local polynomials at the places of a base with their existence, uniqueness, values and
 comparison with the local Euler factors; absolute degrees, heights characterized by all good models,
 witnesses and regulators; the Mordell–Weil package; heights on proper models; and finite generation of
-the sections of abelian schemes over the torus. It states seven sections in other roadmaps, each in that
+the sections of abelian schemes over the torus. It states six sections in other roadmaps, each in that
 roadmap's generality: AbelianVarietiesOverFiniteFields §1.9, SchemeAndStackFoundations §3.9,
-NeronModelsAndSemistableAbelianVarieties §§5.8, 5.9 and 6.16, AbelianSchemesAndArithmeticModuli §A4.15
+NeronModelsAndSemistableAbelianVarieties §§5.8 and 5.9, AbelianSchemesAndArithmeticModuli §A4.15
 and HeightsRationalPointsAndObstructions §1.20 (Exact supplier contracts below).
 
 It leaves to named roadmaps:
@@ -918,7 +932,9 @@ It leaves to named roadmaps:
   DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2, whose predicate `Suggested.lean` restates.
 - Local Euler factors over local fields: ArithmeticGaloisRepresentations §6.3, with integrality and
   independence of `ℓ` in NeronModelsAndSemistableAbelianVarieties §5.6; the inertia group of a
-  henselian trait: EtaleCohomologyFoundations §F.3a.
+  henselian trait: EtaleCohomologyFoundations §F.3a. Surjectivity of `N_k(k) → Φ_A(k)` for a Néron
+  model over a discrete valuation ring with finite residue field: RelativeJacobiansAndIntegralCurveModels
+  §4.1; rational components as the Galois-fixed ones: NeronModelsAndSemistableAbelianVarieties §2.2.
 - The objects of the statement file (`NT`, `Setup(v)`, families of local polynomials, Néron models and
   volume data): stated by DivisorClassesOnSurfacesOverFiniteFields §10.4, which also proves that every
   place satisfies `Setup(v)`; §2.2 (g) is kept beside it for the equivalence of the residue tests with
@@ -932,7 +948,8 @@ It leaves to named roadmaps:
   heights and the height kernel: HeightsRationalPointsAndObstructions §§5.13b, 0.18–0.21 and 1.11.
 - The Chevalley decomposition, Lang's theorem and the structure of smooth connected unipotent groups,
   on the route of AbelianVarietiesOverFiniteFields §1.9: NeronModelsAndSemistableAbelianVarieties §2.3,
-  ReductiveGroupsPartII §RG2.3.7 and AdditivePolynomialsAndWoundUnipotentGroups §§4.2–4.3.
+  ReductiveGroupsPartII §RG2.3.7 and AdditivePolynomialsAndWoundUnipotentGroups §§4.2–4.3; Lang's
+  theorem also in step (e5) of §2.2.
 - Already in the library: factoriality of regular local rings (Tau Ceti
   `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`), regularity of schemes smooth over a regular
   base (Tau Ceti `TauCeti.AlgebraicGeometry.IsRegular.of_smooth`) and the surjection from Weil divisors
@@ -1047,10 +1064,11 @@ of §3.4 and in HeightsRationalPointsAndObstructions §1.20.
 
 §1.1 (the Néron mapping property), §1.8 (abelian schemes are Néron models), §1.9 (spreading out),
 §1.10 (étale and unramified base change), §2.1 (identity component; `M⁰_k` geometrically irreducible),
-§2.2 (component group; rational components are the Galois-fixed ones), §2.3 (the Chevalley
+§2.2 (component group: the projection `G → π₀(G/k)` is faithfully flat with kernel `G⁰`, and rational
+components are the Galois-fixed ones; used in §§2.2 and 2.7), §2.3 (the Chevalley
 decomposition of every smooth connected commutative group over a perfect field), §5.0a (finite-étale
 specialization of torsion of abelian schemes over a henselian discrete valuation ring), §§5.0b–5.0c and
-5.6 (local Euler polynomials at good and at bad places), and the three sections:
+5.6 (local Euler polynomials at good and at bad places), and the two sections:
 
 - §5.8 (addition (3c), *Torsion of a smooth commutative group over a henselian local ring*): for `R` a
   henselian local ring with residue field `k`, `G` a smooth commutative group scheme over `R` and `n`
@@ -1061,10 +1079,15 @@ specialization of torsion of abelian schemes over a henselian discrete valuation
   model `N`, identity component `N⁰` and `ℓ ≠ char k`, `V_ℓ A(K^sep)^I` is identified, equivariantly for
   the decomposition group, with `V_ℓ N⁰_k(k̄)`, and `P_v(A, T) = det(1 − qT·Φ | V_ℓ N⁰_k(k̄))` with `Φ`
   geometric Frobenius, for every reduction type; used in §2.7.
-- §6.16 (addition (4), *Points of the special fibre of a Néron model over a finite residue field*): for
-  `R` a discrete valuation ring with finite residue field `k`, `N_k(k) → Φ_A(k)` is onto, so
-  `#N_k(k) = #Φ_A(k)·#N⁰_k(k)`, and `#Φ_A(k)` is the number of components of `N_k ⊗ k̄` fixed by
-  `Gal(k̄/k)`; used in §§2.2 and 2.7.
+
+### From TauCetiRoadmap.RelativeJacobiansAndIntegralCurveModels
+
+§4.1, reduction to the full special fibre: for a Néron model `N` of `A` over a henselian discrete
+valuation ring with residue field `k`, the image of `A(K) = N(R)` in `Φ_A(k)` is that of `N_k(k)`, and
+when `H¹(k, N⁰_k) = 0`, in particular when `k` is finite (Lang's theorem), `N_k(k) → Φ_A(k)` is onto
+and `A(K)/A₀(K) ≅ Φ_A(k)`; used in §2.7 (b), with the kernel `N⁰_k(k)` from
+NeronModelsAndSemistableAbelianVarieties §2.2, for the count `#N_k(k) = #Φ_A(k)·#N⁰_k(k)` (addition (4)
+of the Conventions).
 
 ### From TauCetiRoadmap.AbelianVarietiesOverFiniteFields
 
@@ -1103,10 +1126,12 @@ defined; used in §2.8.
 ### From TauCetiRoadmap.HeightsRationalPointsAndObstructions
 
 §0.10 (polarized function fields, weights `[k_v : k]`), §§0.18–0.21 (Tate's limit, Néron–Tate heights,
-the symmetric form), §0.34 (model and local heights agree), §1.6 (weak Mordell–Weil), §1.10
-(Lang–Néron) and §1.11 (positive definiteness modulo the trace), on the route of
-DivisorClassesOnSurfacesOverFiniteFields §4.4, §5.13b (finite generation over a field
-finitely generated over its prime field); and §1.20 (addition (5), *The Néron–Tate pairing over a global
+the symmetric form) and §0.34 (model and local heights agree), in step (5) of §3.4, in §3.5 and on the
+route of §1.20 there;
+§1.6 (weak Mordell–Weil), in the route of §3.6; §1.10 (Lang–Néron) and §1.11 (positive definiteness
+modulo the trace), on the route of DivisorClassesOnSurfacesOverFiniteFields §4.4; §5.13b (finite
+generation over a field finitely generated over its prime field), in §§3.4 and 3.6; and §1.20
+(addition (5), *The Néron–Tate pairing over a global
 function field by Néron models*): for `K` the function field of a smooth projective geometrically
 connected curve `X` over a finite field `k` with `q` elements, `A` over `K` with dual `A^∨` and Poincaré
 class `P`, `N⁰` and `M⁰` the identity components of the Néron models of `A` and `A^∨`, and
@@ -1134,8 +1159,9 @@ geometric Frobenius.
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
 §RG2.3.7, Lang's theorem for smooth connected groups over a finite field, with (b) `H¹(𝔽_q, H) = 1` and
-(c) surjectivity on rational points in exact sequences with connected kernel; on the routes of
-AbelianVarietiesOverFiniteFields §1.9 and NeronModelsAndSemistableAbelianVarieties §6.16.
+(c) surjectivity on rational points in exact sequences with smooth terms and connected kernel; on the
+route of AbelianVarietiesOverFiniteFields §1.9, and (c) in step (e5) of §2.2, for
+`0 → G⁰ → G → π₀(G/k_v) → 0`.
 
 ### From TauCetiRoadmap.AdditivePolynomialsAndWoundUnipotentGroups
 
