@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~44",
+  "head": "ec8eeecbd44cf77b3839ed8a3865e73abdbed615",
+  "pr": 9835,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 33 changed lines since 8c4420f; checked the added supplier section A4.15 (statement, route, three Checks) by computation, including the direction of the Galois action on H1 and the Frobenius eigenvalues; its supplier citation EtaleCohomologyFoundations F.0.4 on main; duplication against main, the open heads and both pins (overlap with this roadmap's A5.7, small correction); the six citations of A4.15 from NeronModelsAndHeightsPartII; the id collision with the CrystalsAndSyntomicWindowsPartII pull request; Milne 2022 Theorem 15.1 and Remarks 15.4-15.5 read; automatic checks all passed; dependency check 0 problems; section check 0 findings; elaboration sorry warnings only; no sampled target lies in the changed or affected text",
+  "text": "ec8e4fc0157ed28a",
+  "supplier_gaps": "add"
+ }
+}
