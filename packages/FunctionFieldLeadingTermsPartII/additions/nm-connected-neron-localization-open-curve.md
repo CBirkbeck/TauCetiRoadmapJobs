@@ -36,7 +36,8 @@ as the cokernel of `M(U) = A(K) → ⊕_v Φ_v(κ(v))` and the exactness of
 only if its image in `⊕_v H¹(κ(v), Φ_v)` is `0`, if and only if it comes from `H¹(U, G)`: (a) and (b). (c)
 unwinds the definition of `Ш(A/K)`; (d) is (a)–(c) with every `Φ_v = 0` (1.10 for the restriction to `U`).
 Sources: for `U = B`, Milne, *Arithmetic Duality Theorems*, III, Proposition 9.2, p. 295, with its proof,
-pp. 295–296; for an open subscheme, II, Lemma 5.5 and (5.5.1), pp. 201–202; the local component
+pp. 295–296; for an abelian scheme over an open subscheme (clause (d)), II, Lemma 5.5 and (5.5.1),
+pp. 201–202; the local component
 calculation, I, Proposition 3.8, p. 46. *Needs:* 1.2, 1.8, 1.9, 1.10, 2.1, 2.2 and 6.4b; Layer 6 (its
 section on the localization description over a Dedekind scheme of finite type over `ℤ`);
 ReductiveGroupsPartII §RG2.3.7; AbelianSchemesAndArithmeticModuliPartII §F5.1; SchemeAndStackFoundations

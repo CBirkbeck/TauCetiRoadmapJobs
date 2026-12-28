@@ -141,13 +141,13 @@ over the torus window of FunctionFieldLeadingTerms.
   section on provenance below, and the id 22 is not used. The sections 1.23, 2.24 and 4.25 and the
   clauses 3.10(b), 3.12(b) and 4.21(b) are general forms beside the statements they generalise, which
   follow from them.
-- **Citations of other roadmaps.** On the lines of needs, the sections of FunctionFieldLeadingTerms,
-  CrystalsAndSyntomicWindows and CrystalsAndSyntomicWindowsPartVII are named in parentheses after the
-  roadmap's name, as in `CrystalsAndSyntomicWindowsPartVII (its section §1.1, clause (g))`, and a
-  section that another roadmap adds to a roadmap of the repository is named by its title; the sections
-  of every other roadmap are cited there by the roadmap's name, the sign and the id, with the clauses in
-  parentheses after it. The Dependencies paragraphs and the contracts at the end cite the sections of
-  the three roadmaps named first in that form as well.
+- **Citations of other roadmaps.** On the lines of needs, the sections of
+  CrystalsAndSyntomicWindowsPartVII are named in parentheses after the roadmap's name, as in
+  `CrystalsAndSyntomicWindowsPartVII (its section §1.1, clause (g))`, and a section that another roadmap
+  adds to a roadmap of the repository is named by its title; the sections of every other roadmap are
+  cited there by the roadmap's name, the sign and the id, with the clauses in parentheses after it. The
+  Dependencies paragraphs and the contracts at the end cite the sections of
+  CrystalsAndSyntomicWindowsPartVII by the sign and the id as well.
 - **Names.** Several words of the family have homonyms. The *arithmetic package* (3.9) and the *depth
   package* (4.13) are not the packages of a model of CrystalsAndSyntomicWindowsPartIV §3.4; *bands* and
   *strips* (2.8) are not the bands and rows of CrystalsAndSyntomicWindowsPartVII §3.5; a *height
@@ -189,7 +189,7 @@ whose reduction at `u = 0`, along the constant coefficient `k_p[[u]] → k_p`, i
 
 Status: definition (T1). (OAI26lib, Heights/NearZero.lean: NearZero.)
 
-*Needs:* FunctionFieldLeadingTerms (its section §1.27, clause (a)); NeronModelsAndHeights §1.1;
+*Needs:* FunctionFieldLeadingTerms §1.27 (clause (a)); NeronModelsAndHeights §1.1;
 CrystalsAndSyntomicWindowsPartVI §1.1 (clause (g)); CrystalsAndSyntomicWindowsPartVII (its sections §1.1,
 clauses (d) and (g), and §1.10).
 
@@ -241,7 +241,7 @@ globalClass_natural, endClass_natural, diffMap, q, inc_inj, inc_exact, q_res, lo
 *Needs:* CrystalsAndSyntomicWindowsPartVI §0.8 (clause (a)) and CrystalsAndSyntomicWindowsPartVI §1.1
 (clauses (h)–(j)); DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2;
 SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site);
-FunctionFieldLeadingTerms (its section §5.18, clause (b)); AbelianDualityOnTori §1.5 (clauses (a) and
+FunctionFieldLeadingTerms §5.18 (clause (b)); AbelianDualityOnTori §1.5 (clauses (a) and
 (c), for the Check only).
 
 **Checks.**
@@ -294,7 +294,7 @@ SelmerComplexes/ConditionMap.lean: Preserves, Preserves.map, Preserves.wide_squa
 Exact.boundary, Exact.cup_boundary.)
 
 *Needs:* §1.2; CrystalsAndSyntomicWindowsPartVI §1.1 (clauses (c), (e) and (j));
-FunctionFieldLeadingTerms (its sections §5.17, clause (b), and §5.18, clauses (b) and (d));
+FunctionFieldLeadingTerms §5.17 (clause (b)) and FunctionFieldLeadingTerms §5.18 (clauses (b) and (d));
 AbelianDualityOnTori §2.8 (clause (c), for the first Check only).
 
 **Checks.**
@@ -337,9 +337,9 @@ Status: (a) T1; (b) T1 given (HS). 1.23 proves (HS). (OAI26lib, LaurentSeries/Te
 finite_coeff_L, pushout_L; SelmerComplexes/Setup.lean: pullback_G, pullback_L, isFrob, setupG,
 setupL; SelmerComplexes/Compact.lean: compact_good; EtaleCohomology/HS.lean: HS.Setup, HS.Data, HS.)
 
-*Needs:* CrystalsAndSyntomicWindows (its section §1.1, clause (a)); CrystalsAndSyntomicWindowsPartVI §1.1
-(clauses (e) and (i)); DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; FunctionFieldLeadingTerms
-(its section §5.17, clause (b)); Mathlib `LaurentSeries`, `LaurentPolynomial`, `AlgebraicClosure`.
+*Needs:* CrystalsAndSyntomicWindows §1.1 (clause (a)); CrystalsAndSyntomicWindowsPartVI §1.1 (clauses (e)
+and (i)); DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; FunctionFieldLeadingTerms §5.17 (clause
+(b)); Mathlib `LaurentSeries`, `LaurentPolynomial`, `AlgebraicClosure`.
 
 **Checks.**
 
@@ -436,8 +436,7 @@ cited above.
 *Needs:* §1.4; CrystalsAndSyntomicWindowsPartVI §0.8 (clause (c)) and
 CrystalsAndSyntomicWindowsPartVI §1.1 (clauses (a), (e) and (i)); SchemeAndStackFoundations Layer 2 (its
 section on Godement cochains on the small étale site); GaloisActionOnEtaleCohomology Layer 2 (its section
-on the Frobenius fibre sequence over a finite field); FunctionFieldLeadingTerms (its section §5.17,
-clause (b)).
+on the Frobenius fibre sequence over a finite field); FunctionFieldLeadingTerms §5.17 (clause (b)).
 
 **Checks.**
 
@@ -500,7 +499,7 @@ scheme over the Dedekind scheme `𝕋_p`, hence the Néron model of its generic 
 clause (a), applies. Status: T1. (OAI26lib, Heights/Rat.lean: mappingA, mappingD, secA, secD, ratA,
 ratD; Heights/Mapping.lean: bijective, of_bijective, bijective_res, bijective_base, base, restrict.)
 
-*Needs:* FunctionFieldLeadingTerms (its section §1.27); NeronModelsAndHeights §2.2;
+*Needs:* FunctionFieldLeadingTerms §1.27; NeronModelsAndHeights §2.2;
 NeronModelsAndSemistableAbelianVarieties §1.8.
 
 **Checks.**
@@ -554,7 +553,7 @@ Status: (a), (b) definitions (T1); (c) records the collection's instance and its
 Heights/CalibrationSpec.lean: Calibration, HeightCalibration; Heights/CalibrationProof.lean:
 locVal, toric, adds, frob, height, calibrate, heightCalibration; CompactSupportDuality/Pic.lean.)
 
-*Needs:* §§1.1 and 2.6; FunctionFieldLeadingTerms (its section §1.27); AbelianDualityAndLifting §3.6
+*Needs:* §§1.1 and 2.6; FunctionFieldLeadingTerms §1.27; AbelianDualityAndLifting §3.6
 (clauses (a)–(d)); AbelianDualityOnTori §1.5 (clause (c)) and AbelianDualityOnTori §3.9 (clause (a));
 NeronModelsAndHeights §2.3; NeronModelsAndHeightsPartII §3.3 (clause (b)).
 
@@ -711,7 +710,7 @@ family.)
 Status: definitions (T1); the instance is 3.12. (OAI26lib, SelmerComplexes/Package.lean: Package;
 SelmerComplexes/Arithmetic.lean: Arithmetic.)
 
-*Needs:* §1.1; FunctionFieldLeadingTerms (its section §1.27); CrystalsAndSyntomicWindowsPartVI §1.1;
+*Needs:* §1.1; FunctionFieldLeadingTerms §1.27; CrystalsAndSyntomicWindowsPartVI §1.1;
 AbelianDualityOnTori §2.6 (clause (b)); NeronModelsAndHeightsPartII §3.3 (clause (b));
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
 
@@ -751,9 +750,9 @@ T1. (OAI26lib, SelmerComplexes/Sha.lean: restrict_zero, mem_endKer, Condition.sh
 TateShafarevich/Spec.lean: Window.endKer, ShaOpen; GlobalFunctionFields/LineLocal.lean:
 completeEquiv, localEquiv, localEquiv_generic.)
 
-*Needs:* §1.2; FunctionFieldLeadingTerms (its section §1.27); DivisorClassesOnSurfacesOverFiniteFieldsPartIII
-§§1.2 and 2.3; CrystalsAndSyntomicWindowsPartVII (its section §1.1, clause (c)); NeronModelsAndHeights
-§1.1; NeronModelsAndSemistableAbelianVarieties Layer 6 (its section on connected Néron localization over
+*Needs:* §1.2; FunctionFieldLeadingTerms §1.27; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3;
+CrystalsAndSyntomicWindowsPartVII (its section §1.1, clause (c)); NeronModelsAndHeights §1.1;
+NeronModelsAndSemistableAbelianVarieties Layer 6 (its section on connected Néron localization over
 an open of a curve over a finite field, whose clause (d) derives that window clause from the connected
 form); SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site).
 
@@ -782,7 +781,7 @@ compose a character with `e`; divisibility of the kernel: the kernel is transpor
 given `b`, `y`, put `x = wide_C⁻¹(cup_n b)`; then `dual(cup_n b)(e y) = −d(x)(y) = frac_n(z)`. Status: T1.
 (OAI26lib, SelmerComplexes/Assembler.lean: post, Low.tf, Low.assemble, Condition.assemble.)
 
-*Needs:* §§1.2 and 3.9; FunctionFieldLeadingTerms (its section §5.18, clause (d));
+*Needs:* §§1.2 and 3.9; FunctionFieldLeadingTerms §5.18 (clause (d));
 AbelianDualityOnTori §2.6 (clause (b)).
 
 **Checks.**
@@ -829,8 +828,8 @@ of Arithmetic; Biextensions/Construct.lean: exists_biext; the assembly file: Sel
 from HeightCalibration.functionBSD, ShaOpen.functionBSD, HS.functionBSD, RigidTheory.functionBSD and
 Flat.Theory.functionBSD.)
 
-*Needs:* §§1.2, 1.3, 1.4, 1.5, 1.23, 2.6, 2.7, 2.8, 2.24, 3.9, 3.10 and 3.11; FunctionFieldLeadingTerms
-(its section §5.18, clause (c)); AbelianDualityAndLifting §3.6 (clause (c));
+*Needs:* §§1.2, 1.3, 1.4, 1.5, 1.23, 2.6, 2.7, 2.8, 2.24, 3.9, 3.10 and 3.11;
+FunctionFieldLeadingTerms §5.18 (clause (c)); AbelianDualityAndLifting §3.6 (clause (c));
 AbelianSchemesAndArithmeticModuli §A0.3; AbelianDualityOnTori §§2.14 and 3.9;
 AbelianDualityOnToriPartII §3.12 (clause (b)); DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3;
 SchemeAndStackFoundations Layer 2 (its section on torsion of cohomology above the non-torsion locus);
@@ -838,7 +837,8 @@ AbelianDualityOnTori §2.8 (clause (c), for the Check only).
 
 **Checks.**
 
-- *Calibration against the trace.* For `u = (T, 1)` at the two ends, `ord_0 + ord_∞ = 1`, so
+- *Calibration against the trace.* For the local units `u = (ι_0(T), 1)` at the two ends (the series
+  variable at `0`, the unit `1` at `∞`), `ord_0 + ord_∞ = 1`, so
   `tr(cup_n(endPair u)) = frac_n(1)`. For `u` the restriction of a global unit `cT^i`, `endPair(u) = 0`
   (AbelianDualityOnTori §2.8, clause (c)) and `ord_0 + ord_∞ = i − i = 0`, as step (5) needs; a trace
   calibrated against `ord_0 − ord_∞` would need `frac_n(2i) = 0`, false for `i = 1`, `n = 4`.
@@ -912,7 +912,7 @@ Status: definitions (T1); the instance is 4.21. (OAI26lib, SelmerFiltrations/Pac
 Package.)
 
 *Needs:* §1.1; CrystalsAndSyntomicWindowsPartVI §1.1 (clause (g)); CrystalsAndSyntomicWindowsPartVII (its
-section §1.1, clause (h)); CrystalsAndSyntomicWindows (its section §2.3, clause (g));
+section §1.1, clause (h)); CrystalsAndSyntomicWindows §2.3 (clause (g));
 NeronModelsAndHeights §3.4; Mathlib `AddCommGroup.primaryComponent`.
 
 **Checks.**
@@ -1068,9 +1068,9 @@ SelmerFiltrations/Chart.lean: chart_dense, order_eq, global, global_ι, r_inj, Q
 SelmerFiltrations/Euler.lean: read, read_surj, read_kernel, read_split, read_cut, lie_euler;
 LaurentSeries/Window.lean.)
 
-*Needs:* §4.15; FunctionFieldLeadingTerms (its section §1.27); CrystalsAndSyntomicWindowsPartVII (its
+*Needs:* §4.15; FunctionFieldLeadingTerms §1.27; CrystalsAndSyntomicWindowsPartVII (its
 sections §1.1, clauses (a), (f) and (g), and §2.2, clauses (e) and (f)); AbelianDualityAndLifting §1.1
-(clause (g)); NeronModelsAndHeights §3.4; CrystalsAndSyntomicWindows (its section §2.3, clause (g)).
+(clause (g)); NeronModelsAndHeights §3.4; CrystalsAndSyntomicWindows §2.3 (clause (g)).
 
 **Checks.**
 
@@ -1098,7 +1098,7 @@ than `3·slack_v` at both ends, `Q = ∏_v A(L_p)/(arithmetic group)`, so
 `volume(N, {0, ∞})·p^((2j−1)d)`, as `q = p` for `ℙ¹_(𝔽_p)`. Status: T1 given the class of Néron models
 and 4.14, 4.16. (OAI26lib, SelmerFiltrations/Volume.lean: base_cost, along_ar, ar_volume, deep_volume.)
 
-*Needs:* §§4.14 and 4.16; FunctionFieldLeadingTerms (its section §1.27); NeronModelsAndHeights §§2.2 and
+*Needs:* §§4.14 and 4.16; FunctionFieldLeadingTerms §1.27; NeronModelsAndHeights §§2.2 and
 3.4; CrystalsAndSyntomicWindowsPartVII (its section §1.1, clauses (c) and (g)).
 
 **Checks.**
@@ -1124,7 +1124,7 @@ disks, its clause (e)). (b) `n` is invertible in `k_p`, so it is bijective on th
 hence lies over `L_p^g`. Status: T1 given the cited statements. (OAI26lib, SelmerFiltrations/Sound.lean:
 deep_sound, deep_geo_bij.)
 
-*Needs:* §1.5; FunctionFieldLeadingTerms (its section §1.27); CrystalsAndSyntomicWindowsPartVI §1.1
+*Needs:* §1.5; FunctionFieldLeadingTerms §1.27; CrystalsAndSyntomicWindowsPartVI §1.1
 (clause (g)); CrystalsAndSyntomicWindowsPartVII (its sections §1.1 and §2.3, clauses (b)–(e), and,
 for the Check only, §2.2, clause (f)).
 
