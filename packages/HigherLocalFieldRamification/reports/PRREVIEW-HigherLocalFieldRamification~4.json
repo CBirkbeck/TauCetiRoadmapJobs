@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HigherLocalFieldRamification~4",
+  "head": "afb6f2cb560424536dba842a4362a1aeb5125b34",
+  "pr": 9705,
+  "folder": "HigherLocalFieldRamification",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 50 changed lines since b8ef23d: previous R01-R03 and N01 verified repaired (vector ramification index recomputed on the inseparable tower K_0 < K < M; Witt addition weighted homogeneity and the Z/p^M-span reduction recomputed; F_9 example checked); three preprint locators of Abrashkin 2007 checked (sections 3.1, 3.2); three supplier citations of the changed sections resolved on main; automatic checks all passed, dependency and section checks rerun with 0 problems, Suggested.lean elaborates with sorry warnings only; one small correction on the description. Hyodo 1986, Ax 1970 and the published Abrashkin 2007 text not readable.",
+  "text": "e8b6a79c5bd36cca",
+  "supplier_gaps": "add"
+ }
+}
