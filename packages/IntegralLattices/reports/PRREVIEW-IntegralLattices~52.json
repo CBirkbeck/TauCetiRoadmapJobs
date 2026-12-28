@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralLattices~52",
+  "head": "cf6e8432e3197c962777d290a33214d4c20f8119",
+  "pr": 7831,
+  "folder": "IntegralLattices",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 3f88161. The change is a rewording of Layer 0's Dependencies paragraph, and it now cites no id. Checked: the README at the merge base against the head (all 11 layers kept; no heading, item or declaration changed); the Layer 0 text and the From Tau Ceti rows the paragraph describes; the two native declarations behind them at the pin (determinant_eq_mul_relIndex_sq, orthogonalSplittingIsometry); the editorial fingerprint classification of IntegralLattices.Layer0, which is right; overlaps with #4629 and #6810 (no conflict in this folder); the 8 Lean-name leads, all declared in Suggested.lean. Automatic checks: all passed; the dependency check (0 problems) and the section check (0 findings) were run again. Suggested.lean elaborates with only sorry warnings. The seeded sample B1-B8 is untouched and unaffected by the change, so it was not re-verified. Filed text: none.",
+  "text": "0b5c6f012e3740f2",
+  "supplier_gaps": "add"
+ }
+}
