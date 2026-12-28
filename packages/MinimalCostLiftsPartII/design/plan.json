@@ -33,7 +33,9 @@
       "roadmap:HyperfiniteLengthCategoriesPartVI §0.18",
       "roadmap:NonstandardExtensionsAndTransfer §0.13",
       "mathlib:Subring",
+      "mathlib:Subring.toIsStrictOrderedRing",
       "mathlib:RingHom",
+      "mathlib:ringHom_monotone",
       "mathlib:Monotone",
       "mathlib:LinearOrder",
       "mathlib:Field",
@@ -59,7 +61,7 @@
       {
        "name": "TauCetiRoadmap.MinimalCostLiftsPartII.PairLawCone.monotone_of_ringHom",
        "role": "lemma",
-       "statement": "every ring homomorphism from a convex subring of a field with square roots into an ordered field is monotone"
+       "statement": "every ring homomorphism from a convex subring of a field with square roots into an ordered field is monotone (the nonnegative elements of the subring are squares in it, by convexity; then Mathlib ringHom_monotone)"
       },
       {
        "name": "TauCetiRoadmap.MinimalCostLiftsPartII.PairLawCone.IsDrop.comp",
@@ -169,11 +171,11 @@
      "id": "1.2",
      "kind": "theorem",
      "name": "TauCetiRoadmap.MinimalCostLiftsPartII.move",
-     "statement": "(a) a cut map f : carrier V -> carrier W (V view of C, W view of D at g) descends if V-tiny over gives W-tiny over of images; then f_*(p) = the point f X represents for every X representing p is well defined, legal in (V,W,f,p), monotone, fixes c(a) and 0, commutes with shift and scaling. (b) D(x,y) is V-small; a cut isometry (read_W D(fx,fy) = read_V D(x,y)) keeps the reading of over, descends, keeps owe at every threshold, and f_* is an embedding of arena objects. (c) for u : carrier V = carrier W with u V = u W, the cut map is a cut isometry; move(u) is an isomorphism of arena objects with inverse move(u^-1), legal in (V,W,u); identities and composites; leak_f(move u p, q) = leak_(f o u)(p,q), leak_f(q, move u p) = leak_(u^-1 o f)(q,p), leak_u(p,q') = owe(move u p, q', 0); petit w, u and rich x give rich (u_i)_* x_i. (d) act(a) = move(a): a left action of Aut(carrier V) on Pt(V) (MulAction), legal, rich on petit a and rich x.",
+     "statement": "(a) a cut map f : carrier V -> carrier W (V view of C, W view of D at g) descends if V-tiny over gives W-tiny over of images; then f_*(p) = the point f X represents for every X representing p is well defined, legal in (V,W,f,p), monotone, fixes c(a) and 0, commutes with shift and scaling. (b) D(x,y) is V-small; a cut isometry (read_W D(fx,fy) = read_V D(x,y)) keeps the reading of over, descends, keeps owe at every threshold, and f_* is an embedding of arena objects. (c) for phi : carrier V = carrier W with u V = u W, the cut map is a cut isometry; move(phi) is an isomorphism of arena objects with inverse move(phi^-1), legal in (V,W,phi); identities and composites; leak_f(move phi p, q) = leak_(f o phi)(p,q), leak_f(q, move phi p) = leak_(phi^-1 o f)(q,p), leak_phi(p,q') = owe(move phi p, q', 0); petit w, phi and rich x give rich (phi_i)_* x_i. (d) act(a) = move(a): a left action of Aut(carrier V) on Pt(V) (MulAction), legal, rich on petit a and rich x.",
      "hypotheses": [
       "V view of C, W view of D, both at g (a)-(b)",
-      "u(V) = u(W) and u an isomorphism of C (c)",
-      "I internal of the probes' level; w, u petit; x rich (rich clauses)"
+      "u(V) = u(W) and phi an isomorphism of C (c)",
+      "I internal of the probes' level; w, phi petit; x rich (rich clauses)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -324,7 +326,7 @@
      "id": "1.4",
      "kind": "theorem",
      "name": "TauCetiRoadmap.MinimalCostLiftsPartII.drop",
-     "statement": "g <= h <= G, V view of C at g; refine(V) = (carrier V, u V) at h, legal in V. (a) readings in refine(V) track readings in V; refine(V)-tiny is V-tiny; a representing flag fitting g gives a point fitting g. (b) for any arena at h, any scale g, testable I, legal objects and legal points fitting g: a legal b : I -> R* with b_i >= 0 g-moderate and val d1(z_i, clip(z_i, res_h b_i)) g-tiny. (c) drop(x) for x fitting g is the point of V that every flag fitting g representing x in refine(V) represents (such flags exist), drop(x) = 0 otherwise; drop is a drop from refine(V) to V, legal in V; drop(project X) = project X; onto. (d) leak_f(x,z) tracks leak_f(drop x, drop z); drop commutes with move(u) (equal units) and act(a).",
+     "statement": "g <= h <= G, V view of C at g; refine(V) = (carrier V, u V) at h, legal in V. (a) readings in refine(V) track readings in V; refine(V)-tiny is V-tiny; a representing flag fitting g gives a point fitting g. (b) for any arena at h, any scale g, testable I, legal objects and legal points fitting g: a legal b : I -> R* with b_i >= 0 g-moderate and val d1(z_i, clip(z_i, res_h b_i)) g-tiny. (c) drop(x) for x fitting g is the point of V that every flag fitting g representing x in refine(V) represents (such flags exist), drop(x) = 0 otherwise; drop is a drop from refine(V) to V, legal in V; drop(project X) = project X; onto. (d) leak_f(x,z) tracks leak_f(drop x, drop z); drop commutes with move(phi) (equal units) and act(a).",
      "hypotheses": [
       "g <= h <= G",
       "V, W views of C at g",
