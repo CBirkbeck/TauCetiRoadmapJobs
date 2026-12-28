@@ -53,3 +53,35 @@ status = "certified"
 accessed = "2026-12-25"
 version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers, read from the running heads; same key as the family's other manifests"
 cited_for = ["3.4"]
+
+[[source]]
+id = "Asok09"
+authors = "Aravind Asok"
+title = "The Jouanolou-Thomason homotopy lemma"
+year = 2009
+venue = "note dated February 9, 2009, posted on the author's page"
+locator_scheme = "theorem"
+locator = "Proposition 4.3 and Remark 4.4 (an affine torsor under a vector bundle over a scheme with finitely many sections of line bundles whose non-vanishing loci are affine and cover it)"
+url = "https://dornsife.usc.edu/aravind-asok/wp-content/uploads/sites/213/2023/06/Jouanolou.pdf"
+fetched_from = "https://dornsife.usc.edu/aravind-asok/wp-content/uploads/sites/213/2023/06/Jouanolou.pdf"
+fetched_at = "2026-12-28T03:32:08Z"
+sha256 = "2b0e6a0e95be52062d36c47d277afff71733e0e1b47d562972d77d9705c7218e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-28"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Jou73"
+authors = "J. P. Jouanolou"
+title = "Une Suite exacte de Mayer-Vietoris en K-Theorie algebrique"
+year = 1973
+venue = "Algebraic K-theory I, Lecture Notes in Mathematics 341, Springer, 1973, pp. 293-316"
+doi = "10.1007/bfb0067063"
+locator_scheme = "theorem"
+locator = "Lemme 1.5 (Jouanolou's device)"
+url = "https://doi.org/10.1007/bfb0067063"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.2"]

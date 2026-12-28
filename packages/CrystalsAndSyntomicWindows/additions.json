@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "jouanolou-device",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 4: deformations, formal schemes, models and alterations",
+      "id": "4.27",
+      "title": "Jouanolou's device: affine torsors under vector bundles"
+    },
+    {
+      "slug": "weak-completion-derivations",
+      "supplier": "CrystalsAndSyntomicWindows",
+      "layer": "Layer 1: Rings of the punctured line, weakly complete test rings and the box algebra",
+      "id": "1.6",
+      "title": "Derivations of weak completions"
+    }
+  ]
+}
