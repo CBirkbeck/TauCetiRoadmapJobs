@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomTessellations~3",
+  "head": "d8cc149bc768bef36c644d03d95f5c8960d5c882",
+  "pr": 4859,
+  "folder": "RandomTessellations",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 49 changed lines since 9c0ef69. Checked: the new section 1.3 (Euler relation for polytopes) on point, segment, planar square in R^3, triangle, cube, octahedron and against the faces definition of Suggested.lean; the re-pointed route and Needs line of 3.1; the stated edges of 1.3, 2.1, 3.1 and of CombinatorialConvexPolytopes 2.1 with the content repository's closure; the fingerprint kinds (3.1 editorial, 1.3 strengthened); the pull request text; dependency check 0 problems, section check 0 findings, elaboration exit 0 with 37 sorry warnings; all automatic checks passed. Schneider-Weil (14.63) not readable (uncertified). Two small corrections are on untouched text, carried over from the previous review.",
+  "text": "ef192de28880d7bb",
+  "supplier_gaps": "add"
+ }
+}
