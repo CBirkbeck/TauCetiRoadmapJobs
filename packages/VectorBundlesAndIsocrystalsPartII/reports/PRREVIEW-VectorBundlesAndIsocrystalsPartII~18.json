@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystalsPartII~18",
+  "head": "2ed668622392d5bcb07aaffe1a89ac2fd5638d6b",
+  "pr": 9899,
+  "folder": "VectorBundlesAndIsocrystalsPartII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 7 changed lines since faf3c6c. Checked: the corrected definition of W_(0) in 1.3 against CN25 footnote 3 (p. 10) and Fontaine03 2.1, 2.3, 2.5 (pp. 296, 306, 308-309); W_(0) = K for C via Tate's splitting; the new Witt-vector Check; the values for B2 and C(1); the affected 1.4 (seeded sample, against CN25 Prop. 2.7 and Fontaine03 Th. 2.14 and Prop. 2.15), 1.6 and 1.7; supplier citations of 1.3 on main; merge-base record (nothing removed); the fingerprint record (strengthened, correct); the PR description. Automatic checks rerun: gate OK, dependency check 0 problems, section check 0 findings, supplier-gap check 0, elaboration with sorry warnings only. Four source issues recorded (two errors and two misprints in CN25 and Fontaine03).",
+  "text": "97dee0cd4085c526",
+  "supplier_gaps": "add"
+ }
+}
