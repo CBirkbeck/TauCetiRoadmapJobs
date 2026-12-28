@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartII~2",
+  "head": "914256acc4000c584e727f9e5208139af1d26dba",
+  "pr": 9836,
+  "folder": "CrystalsAndSyntomicWindowsPartII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01 and R02 repaired; C03 deferred (D01 stands). Sample 1.1, 1.2, 1.6, 2.3, 2.4, 2.7, 2.8, 3.5 checked against MilneADT, SGA3-VIIA, OAI26TCD and OAI26lib CartierSpec.lean (13 locators); adversarial table of 29 rows with computed values; 25 supplier citations resolved on main, at open heads and in the board design of AbelianDualityAndLiftingPartII; three supplier additions reviewed; 48 library declarations confirmed at the pins. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, one-tactic probe closes none of the four theorems. Filed text (board issue 45402): 5 sections and 3 additions compared, no departure.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: both open pull requests take `§A4.15`, the next free id of AbelianSchemesAndArithmeticModuli Layer A4 on main (this one for *The vector extension of a biextension*, NeronModelsAndHeightsPartII's ",
+    "where": "renumbering by whichever §A4.15 adder to AbelianSchemesAndArithmeticModuli merges second",
+    "raised": "PRREVIEW-CrystalsAndSyntomicWindowsPartII~1"
+   }
+  ],
+  "text": "5b50471f50e51bfd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "914256acc4000c584e727f9e5208139af1d26dba",
+   "head": "7c16df901637befec1188809c0ce40c218d32f07",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "CrystalsAndSyntomicWindowsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
