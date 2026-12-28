@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystals~21",
+  "head": "fcfcaf97b210895b4f02cdae02510aeb089871fe",
+  "pr": 9861,
+  "folder": "VectorBundlesAndIsocrystals",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since e6a60b0. Checked the three changed passages of Layer 5 Curvature against Colmez-Niziol Definitions 3.5 (p. 13) and 4.4(i) (p. 21), the affected sections (orthogonality, HN support, extension criterion) with computed instances, the five PadicHodgeTheory citations of the Needs line, and the fingerprint record (strengthened, right). Sample: the API bullet in changed text. Automatic checks all passed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry the only warning. One format note (a suggested Check).",
+  "text": "940f6608b5876d9f",
+  "supplier_gaps": "add"
+ }
+}
