@@ -1,9 +1,10 @@
 ### 2.5 The logarithmic sequence of units over a ring with a unit `p`-basis
 
 * **Statements:** Let `p` be a prime and `R` a ring with `p = 0` in `R` and a unit `t` such that
-  every `x ∈ R` is `Σ_(i<p) c_i^p t^i` for exactly one `(c_0, …, c_(p−1)) ∈ R^p`; that is, `{t}` is a
-  `p`-basis of `R` over its subring `R^p` of `p`-th powers. No finiteness is assumed: `R` need not be of
-  finite type, nor Noetherian, over anything. Put `πx = c_0` and `δx = Σ_(i<p) i·c_i^p t^i`.
+  every `x ∈ R` is `Σ_(i<p) c_i^p t^i` for exactly one `(c_0, …, c_(p−1)) ∈ R^p`; equivalently, `R` is
+  reduced and `1, t, …, t^(p−1)` form a basis of `R` over its subring `R^p` of `p`-th powers. No
+  finiteness is assumed: `R` need not be of finite type, nor Noetherian, over anything. Put
+  `πx = c_0` and `δx = Σ_(i<p) i·c_i^p t^i`.
   1. `x ↦ x^p` is injective and `π(x^p) = x`; `δ` is a derivation with `δt = t`; `δ^p = δ`; `δx = 0` if
      and only if `x` is a `p`-th power; and `δ^(p−1)x = x − (πx)^p`.
   2. `R = R^p[X]/(X^p − t^p)` over `R^p`, and `d` vanishes on `R^p`, so `Ω^1_(R/𝔽_p)` is free on `dt/t`
@@ -20,11 +21,15 @@
   5. If every equation `x^p − x = c` with `c ∈ R` has a root in `R`, then `π − 1` is onto; in particular
      it is onto when `R` is a strictly henselian local ring.
 
-  Route. (1): the uniqueness of the expansion gives injectivity and `π(x^p) = x`; `δ` is additive, and
-  Leibniz is checked on the products `c^p t^i · e^p t^j = (ce)^p t^(i+j)`, written as `(cet)^p t^(i+j−p)`
-  when `i + j ≥ p`, with `i + j − p = i + j` in `𝔽_p`; since `i^p = i` and `i^(p−1) = 1` for `0 < i < p`,
-  `δ^p = δ`, `δx = 0` exactly when `c_i = 0` for `i ≠ 0`, and `δ^(p−1)x = Σ_(i≠0) c_i^p t^i`. (3): a `p`-th
-  root of a unit is a unit. For `b = a⁻¹δa`, the operator `δ − b` is `x ↦ a·δ(a⁻¹x)`, whose `p`-th power
+  Route. The two forms of the hypothesis agree: as `p = 0` in `R`, `R` is reduced exactly when
+  `x ↦ x^p` is injective, so a basis `1, t, …, t^(p−1)` over `R^p` of a reduced `R` has coefficients
+  with unique `p`-th roots; conversely, uniqueness applied to `x^p·1 = y^p·1` gives injectivity of
+  `x ↦ x^p`, and applied to the expansions of `0` the linear independence. (1): the uniqueness of the
+  expansion gives injectivity and `π(x^p) = x`; `δ` is additive, and Leibniz is checked on the products
+  `c^p t^i · e^p t^j = (ce)^p t^(i+j)`, written as `(cet)^p t^(i+j−p)` when `i + j ≥ p`, with
+  `i + j − p = i + j` in `𝔽_p`; since `i^p = i` and `i^(p−1) = 1` for `0 < i < p`, `δ^p = δ`, `δx = 0`
+  exactly when `c_i = 0` for `i ≠ 0`, and `δ^(p−1)x = Σ_(i≠0) c_i^p t^i`. (3): a `p`-th root of a unit
+  is a unit. For `b = a⁻¹δa`, the operator `δ − b` is `x ↦ a·δ(a⁻¹x)`, whose `p`-th power
   is `x ↦ a·δ^p(a⁻¹x)`, that is `δ − b` again; the rank-one formula of PCurvature §1.4 gives
   `(δ − b)^p = δ^p − b^p − δ^(p−1)(b)`, hence `b = b^p + δ^(p−1)b = b^p + b − (πb)^p`, so `(πb)^p = b^p`
   and `πb = b`. (4): `∇x = δx − bx` is additive and `R^p`-linear, and PCurvature §1.4 gives
@@ -42,6 +47,12 @@
 
 *Needs:* §2.2; PCurvature §§0.3, 1.4 and 2.3.
 
-**Check.** On `R = 𝔽_p[T, T⁻¹]` with `t = T`, `π(Σ x_j T^j) = Σ x_(pj) T^j` and the units `c·T^n` give
-`a⁻¹δa = n ∈ 𝔽_p`; `πb = b` forces `b ∈ 𝔽_p`, as (4) requires. The constant coefficient of `πb − b` is
-always `0`, so `π − 1` misses `1` here: the roots asked in (5) are needed.
+**Checks.**
+
+- On `R = 𝔽_p[T, T⁻¹]` with `t = T`, `π(Σ x_j T^j) = Σ x_(pj) T^j` and the units `c·T^n` give
+  `a⁻¹δa = n ∈ 𝔽_p`; `πb = b` forces `b ∈ 𝔽_p`, as (4) requires. The constant coefficient of `πb − b`
+  is always `0`, so `π − 1` misses `1` here: the roots asked in (5) are needed.
+- On `R = 𝔽_2[ε]/(ε²)` with the unit `t = 1 + ε`, the subring of squares is `𝔽_2` and `1, t` is a basis
+  of `R` over it, but `R` is not reduced: `0 = 0²·1 + 0²·t = ε²·1 + 0²·t` are two expansions, and
+  `1² = t² = 1` with `1 ≠ t`, so the hypothesis fails and the first map of (3) is not injective. A basis
+  over the subring of `p`-th powers without reducedness is not the hypothesis.
