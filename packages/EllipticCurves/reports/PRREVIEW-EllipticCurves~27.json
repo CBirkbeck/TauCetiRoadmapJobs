@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~27",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "EllipticCurves",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since ff00df2; the folder is unchanged, so the round read the pull request's title and description against the head: section counts (3→6, 4.5a→7, 4.5b→6, 8→7), the three dropped Lean headlines opened as proved declarations at the Tau Ceti pin, the citations of ModularCurvesPartII §1.2 and EllipticCurvePeriodsAndModularParametrizations §§2.5 and 3.6 resolved, Layer 5 undivided, and the tree-wide counts (2469 = 2421 + 48 sections in 86 roadmaps; 91 READMEs, 15 Suggested.lean) recomputed; all agree. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with the one sorry warning, automatic checks all passed. Previous report had no finding; three format notes on untouched text carried; D01 stands. Fingerprint kinds not verifiable (the head conflicts with main outside this folder).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: ModularCurvesPartII §12.1 should cite EllipticCurves' supersingular count (§3.6 (iii), in Layer 3 before this pull request merges) for `Σ_E 1/h_E = (p − 1)/12`, instead of proving `gammaZeroPrime",
+    "where": "ModularCurvesPartII §12.1, which should cite EllipticCurves §3.6 (iii) for the mass identity",
+    "raised": "PRREVIEW-EllipticCurves~20"
+   }
+  ],
+  "text": "2fbef1367af85f4a",
+  "supplier_gaps": "add"
+ }
+}
