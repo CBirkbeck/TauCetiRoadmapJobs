@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~31",
+  "head": "89e4deac2c76912f4a107ea9e990f112e74f069a",
+  "pr": 7280,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 61292a5; checked the previous report's C01 (repaired) and N01 (carried), the pull request's title and description against the folder's change from the merge base and against this head (one small correction: two parts of the I.1 route change unstated), the citation ArithmeticGaloisDuality §R02.4.6 on main, the [SW99] p. 76 locator of the corrected route, one adversarial row with computed values (2 in the degree-8 subfield of Q(zeta_17)), the fingerprint report (seven editorial units, unchanged). Automatic checks: all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning.",
+  "text": "ee34ffb122118172",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "89e4deac2c76912f4a107ea9e990f112e74f069a",
+   "head": "89e4deac2c76912f4a107ea9e990f112e74f069a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "7b5c4348e4ac1f2b",
+   "to": "80c3711d9f54c4a2"
+  }
+ }
+}
