@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~29",
+  "head": "5e3058669a6a2cbd3723ff8702cc6a6c4be37f0d",
+  "pr": 7685,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 72 changed lines since 096c981: the renumbered citation of SchemeAndStackFoundations §0.33 in §2.30 resolved at this head; the new contracts bullet and Layer 2 Dependencies sentence checked against §2.30 and the supplier; previous C01 and C02 repaired, C03 and N01 carried; title and description read against the head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 7 sorry warnings; no seeded target lies in the changed passages. One finding: the merge commit changes goals/GRH-items.md and goals/LMFDB-items.md, outside the pull request's folders, and a trial merge into main conflicts in exactly those two files.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C05: whichever of #4629, #7690, #7710 and this pull request merges second must renumber its SchemeAndStackFoundations §0.32 addition and the citations of it.",
+    "where": "SchemeAndStackFoundations §0.32, renumbered by whichever adder merges second",
+    "raised": "PRREVIEW-HeightsRationalPointsAndObstructions~23"
+   },
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "The merge commit rewrites `goals/GRH-items.md` and `goals/LMFDB-items.md`, which are not the pull request's files, and the head no longer merges into main",
+    "where": "goals/GRH-items.md and goals/LMFDB-items.md restored to main's text",
+    "raised": "PRREVIEW-HeightsRationalPointsAndObstructions~29"
+   }
+  ],
+  "text": "652bff775d1595a2",
+  "supplier_gaps": "add"
+ }
+}
