@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdmissibleSets~4",
+  "head": "84ead1c505c9001e8bd4d18af8aede17cd1dcefd",
+  "pr": 6756,
+  "folder": "AdmissibleSets",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 126 changed lines since 63ad0fa. Checked: the three small corrections, the format note and the question of the previous review (all repaired or adopted); the rewritten §2.4 (Lévy Σ₁-elementarity, the witness bound by induction, steps 1–3, the Checks) by computation; the new Lean statement of condensation (elaborated type against the README, degenerate cases, one-tactic probe); the Small.{u} clause of §1.6; the changed needs and dependency lines; TransitiveModelsAndAbsoluteness §1.2 and HigherRecursionTheory §§1.2–1.3, 2.4, 4.2, 9.1, 9.3 on main; core = true; the description against the head. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 42 sorry warnings only. Barwise §III.7 and Devlin II.5 could not be read. The sources service wrote a manifest entry for Barwise into the package folder during the one fetch attempt; that file was removed, since a review edits no manifest.",
+  "text": "c1e871e9f79c92ee",
+  "supplier_gaps": "add"
+ }
+}
