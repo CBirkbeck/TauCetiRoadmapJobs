@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExchangeableHypergraphs~3",
+  "head": "ef57c53a4ce30b0338493eb50daf78ee321f9d1f",
+  "pr": 5467,
+  "folder": "ExchangeableHypergraphs",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 5 changed lines since 2bab342: the changed Check of §2.4 recomputed on the copied-bit example (trivial lower colours, grade zero carrying B, independent lower colours) against the definitions of assemble, enrich and sampleTop; core = true checked against the content README; previous report had no finding, its 2 small corrections and 3 format notes confirmed unrepaired and carried; dependency check 0 problems; Suggested.lean elaborates with eleven sorry warnings only; section check unavailable in the checkout; one form check hit set aside as a false positive; pull request text checked against the head.",
+  "text": "ee70f5bdab56d7c4",
+  "supplier_gaps": "add"
+ }
+}
