@@ -258116,10 +258116,42 @@
    "reported": "2026-12-28",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48181#issuecomment-8138199291"
+  },
+  {
+   "kind": "misprint",
+   "source": "MilneADT",
+   "locator": "Chapter III, after Lemma 5.8, printed p. 270",
+   "says": "item (ii) expresses p-inverse-linearity",
+   "should": "item (i)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "job": "REV-PKG-CrystalsAndSyntomicWindowsPartII",
+   "board_pr": 48315,
+   "head": "a935059",
+   "reported": "2026-12-28",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48315#issuecomment-8141820334"
+  },
+  {
+   "kind": "misprint",
+   "source": "MilneADT",
+   "locator": "Appendix B, proof of Proposition B.4, printed p. 315",
+   "says": "every finite group scheme over a field arises from a p-Lie algebra",
+   "should": "every finite commutative group scheme killed by relative Frobenius",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "job": "REV-PKG-CrystalsAndSyntomicWindowsPartII",
+   "board_pr": 48315,
+   "head": "a935059",
+   "reported": "2026-12-28",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48315#issuecomment-8141820334"
   }
  ],
- "scanned_to": "2026-12-28T03:42:40Z",
- "updated": "2026-12-28T03:53:47Z",
+ "scanned_to": "2026-12-28T06:41:50Z",
+ "updated": "2026-12-28T06:43:54Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
