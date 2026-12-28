@@ -1,0 +1,1338 @@
+{
+ "roadmap": "AbelianDualityAndLiftingPartII",
+ "title": "Abelian duality and lifting, part II: universal vector extensions, lifting of abelian schemes along henselian pairs, and models over weakly complete rings",
+ "parent": "AbelianDualityAndLifting",
+ "summary": "Serves the finiteness of Ш and the BSD formula over global function fields (DivisorClassesOnSurfacesOverFiniteFields) through CrystalsAndSyntomicWindows, AbelianDualityOnToriPartII and FunctionFieldLeadingTerms Parts III–IV. Builds weakly complete rings, universal vector extensions in cocycle form (existing iff H¹(A, O_A) is free), the lifting of projectively embedded abelian schemes along henselian surjections through embedded deformations, the lifting of abelian schemes with a class whose Mumford kernel has no p-torsion along every henselian pair with Noetherian quotient (through polarised lifting and the Siegel stacks), and models of abelian varieties over weakly complete rings and over henselian pairs (R, pR). Filed sections 1.1–3.5 carry the formal library's statements and statuses; 1.6 and 3.7–3.9 are the general forms; Additions 1–7 go to AbelianSchemesAndArithmeticModuli, SchemeAndStackFoundations, AdicSpacesPartIV and PadicDifferentialEquationsAndRigidCohomology.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Rings and universal vector extensions",
+   "targets": [
+    {
+     "id": "1.1.a",
+     "kind": "definition",
+     "name": "WeaklyCompleteOver",
+     "statement": "For a ring A, a subring C and p ∈ ℕ: linear growth over C, sums, weak completeness over C at p (⋂ pⁿA = 0 and every sequence of linear growth over C has a sum), weak completeness at p (C the image of ℤ), test rings at p, the weak completion W of A over C at p (reductions in ∏ A/pⁿA of partial sums of sequences of linear growth), A† and dagger-finite rings (quotients of B† for B of finite type over ℤ).",
+     "hypotheses": [
+      "A a ring, C ⊆ A a subring, p ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/Defs.lean (WC, DaggerRing, WTest, DagFinite); lean/OAI/NumberTheory/Transcendence/PeriodRelations/MonskyWashnitzer/WeakCompletion.lean (Growth, HasDigits, WeaklyComplete)"
+     },
+     "prerequisites": [
+      "mathlib:IsRegular",
+      "mathlib:Ideal.jacobson"
+     ],
+     "api": [
+      {
+       "name": "weaklyComplete_of_isAdicComplete",
+       "role": "constructor",
+       "statement": "A p-adically complete and separated ring is weakly complete over every subring at p."
+      },
+      {
+       "name": "weaklyComplete_self_iff",
+       "role": "characterisation",
+       "statement": "Weak completeness over C = A is p-adic completeness with separatedness."
+      },
+      {
+       "name": "WeaklyCompleteOver.mono",
+       "role": "structure",
+       "statement": "Weak completeness over C passes to every smaller subring."
+      },
+      {
+       "name": "WeaklyCompleteOver.isUnit_one_sub",
+       "role": "evaluation",
+       "statement": "If A is weakly complete over C at p, 1 − pa is a unit for every a, so p ∈ Jac(A)."
+      },
+      {
+       "name": "isTestRing_of_eq_zero",
+       "role": "constructor",
+       "statement": "Every ring in which p = 0 is a test ring at p."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zp_weaklyComplete",
+       "kind": "computation",
+       "statement": "ℤ_p is weakly complete at p and ℤ† = ℤ_p."
+      },
+      {
+       "name": "int_not_weaklyComplete",
+       "kind": "non-example",
+       "statement": "ℤ is not weakly complete at p ≥ 3 (1 − p not a unit); at p = 2, 1 − 4 = −3 is not a unit and 0,1,0,1,… has 2-adic sum −2/3 ∉ ℤ."
+      },
+      {
+       "name": "zp_localization_not",
+       "kind": "non-example",
+       "statement": "ℤ_(p) has every 1 − pa a unit but is not weakly complete: Σ p^(k²) is irrational."
+      },
+      {
+       "name": "p_zero_one",
+       "kind": "degenerate",
+       "statement": "At p = 0 every ring is weakly complete with W = A; at p = 1 only the zero ring is."
+      }
+     ]
+    },
+    {
+     "id": "1.1.a.weak_completion",
+     "kind": "theorem",
+     "name": "weakCompletionOver_spec",
+     "statement": "For all A, C and p (Addition 5(a)): W/pⁿW ≅ A/pⁿA for every n; W is weakly complete over the image of C; every ring map f from A to a ring weakly complete over f(C) at p extends uniquely to W (so weak completion is a functor and A → W is bijective when A is weakly complete over C); p is a nonzerodivisor of W if it is one of A; over C = A, W is the p-adic completion. For A finitely generated over C, W is Tau Ceti's weakCompletion with O = C and π = p.",
+     "hypotheses": [
+      "A a ring, C ⊆ A, p ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/PeriodRelations/MonskyWashnitzer/WeakRing.lean (weakSubalgebra, Weak, bijective_modPower, hom_ext, weaklyComplete, lift, inWeak_bijective, map, isRegular)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "gap:addition-5-weak-completeness-relative",
+      "tauceti:TauCeti.Dagger.weakCompletion",
+      "tauceti:TauCeti.Dagger.weakCompletion.quotientPowEquiv",
+      "tauceti:TauCeti.Dagger.weakCompletion.isHausdorff",
+      "tauceti:TauCeti.Dagger.weakCompletion.algHom_ext",
+      "tauceti:TauCeti.Dagger.weakCompletion.map",
+      "tauceti:TauCeti.Dagger.weakCompletion.isUnit_one_sub_algebraMap_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "int_dagger",
+       "kind": "computation",
+       "statement": "ℤ† is the whole p-adic completion ℤ_p (every integer sequence has linear growth, s = {1})."
+      },
+      {
+       "name": "compare_tauceti",
+       "kind": "compatibility",
+       "statement": "For A finitely generated over C, linear growth over C equals the degree growth deg Pⱼ ≤ c(j+1) of TauCeti.Dagger.weakCompletion."
+      }
+     ]
+    },
+    {
+     "id": "1.1.a.dagger_finite",
+     "kind": "theorem",
+     "name": "IsDaggerFinite.isNoetherian",
+     "statement": "A ring dagger-finite at p is Noetherian and weakly complete at p, and R′† is dagger-finite at p for every R′ of finite type over such R (Addition 5(b)); complete route for p prime, the library's route (faithful flatness of the completion of B over B†) otherwise.",
+     "hypotheses": [
+      "R dagger-finite at p",
+      "R′ of finite type over R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/Noetherian.lean (declarations before DagFinite.flat_unit)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "gap:addition-5-weak-completeness-relative",
+      "roadmap:AdicSpacesPartIV §F1.5",
+      "tauceti:TauCeti.Dagger.weakCompletion.isNoetherianRing",
+      "tauceti:TauCeti.Dagger.weakCompletion.faithfullyFlat_piAdicCompletion"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1.a.further_cases",
+     "kind": "theorem",
+     "name": "isDaggerFinite_of_finite_residues",
+     "statement": "For T weakly complete at p: if a finite s ⊆ T meets every class modulo pT, T is dagger-finite at p; if R is dagger-finite at p (a quotient of B†), f : R → T and X ⊆ T finite, the image of (B[X])† → T is a dagger-finite subring containing X and f(R).",
+     "hypotheses": [
+      "T weakly complete at p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/WC.lean"
+     },
+     "prerequisites": [
+      "target:1.1.a.weak_completion",
+      "target:1.1.a.dagger_finite"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1.a.flatness",
+     "kind": "theorem",
+     "name": "IsDaggerFinite.flat_dagger",
+     "statement": "For every p ∈ ℕ, R dagger-finite at p and R′ of finite type over R, the canonical map R′ → R′† is flat.",
+     "hypotheses": [
+      "R dagger-finite at p",
+      "R′ of finite type over R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/Noetherian.lean (DagFinite.flat_unit)"
+     },
+     "prerequisites": [
+      "target:1.1.a.dagger_finite",
+      "mathlib:AdicCompletion.flat_of_isNoetherian",
+      "tauceti:AdicCompletion.faithfullyFlat_of_le_jacobson"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1.b",
+     "kind": "definition",
+     "name": "IsReductionAt",
+     "statement": "π : R → k is a reduction at p if π is onto and ker π = pR.",
+     "hypotheses": [
+      "π : R → k a ring map",
+      "p ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CrystallineCohomology/Scalar.lean (Reduction)"
+     },
+     "prerequisites": [
+      "mathlib:RingHom.ker"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reduction_examples",
+       "kind": "computation",
+       "statement": "ℤ → 𝔽_p and ℤ_p → 𝔽_p are reductions at p; ℤ_p → 𝔽_p is not a reduction at p²."
+      }
+     ]
+    },
+    {
+     "id": "1.1.c",
+     "kind": "definition",
+     "name": "HomOverBases",
+     "statement": "Homomorphisms from a commutative group A over Spec k to B over Spec l over ring maps (s : k → R, t : l → R): natural additive maps on points after every j : R → T; they form an abelian group, compose, base change, and correspond to homomorphisms of Cartesian base changes over R.",
+     "hypotheses": [
+      "A over Spec k, B over Spec l",
+      "s : k → R, t : l → R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/HomOver.lean (HomOver); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/HomCart.lean (equiv)"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting 1.1"
+     ],
+     "api": [
+      {
+       "name": "HomOverBases.comp",
+       "role": "structure",
+       "statement": "Composition over a common middle base."
+      },
+      {
+       "name": "HomOverBases.baseChange",
+       "role": "functoriality",
+       "statement": "Base change along R → R′."
+      },
+      {
+       "name": "HomOverBases.equivCart",
+       "role": "universal property",
+       "statement": "Bijection with homomorphisms of Cartesian base changes over R, additive and compatible with composition."
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.1.d",
+     "kind": "definition",
+     "name": "HasFreeFlatModules",
+     "statement": "R has free flat modules if every finite flat R-module is free; every principal ideal domain does.",
+     "hypotheses": [
+      "R a ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/FFree.lean"
+     },
+     "prerequisites": [
+      "mathlib:Module.free_of_finite_type_torsion_free",
+      "mathlib:Module.Flat"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dedekind_nonexample",
+       "kind": "non-example",
+       "statement": "ℤ[√−5] does not: the ideal (2, 1 + √−5) is finite, flat, not free."
+      }
+     ]
+    },
+    {
+     "id": "1.2.a",
+     "kind": "definition",
+     "name": "AdditiveCocycle",
+     "statement": "Additive cocycles c(x, φ) on a scheme X with c(x, ψ∘φ) = ψ(c(x, φ)) + c(φ_*x, ψ); trivialisations t(φ_*x) = φ(t(x)) + c(x, φ); the 𝔾_a-torsor P_c, trivial over every affine scheme over X, with sections the trivialisations; every 𝔾_a-torsor arises so; cocycles modulo trivialisable ones ≅ H¹(X, O_X).",
+     "hypotheses": [
+      "X a scheme"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Cocy.lean (Cocy, Triv, pull)"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §1.15",
+      "roadmap:SchemeAndStackFoundations §2.3",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "roadmap:SchemeAndStackFoundations §2.9",
+      "roadmap:SchemeAndStackFoundations §2.10",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1"
+     ],
+     "api": [
+      {
+       "name": "AdditiveCocycle.pullback",
+       "role": "functoriality",
+       "statement": "Cocycles pull back along Y → X."
+      },
+      {
+       "name": "AdditiveCocycle.torsor",
+       "role": "construction",
+       "statement": "P_c with φ_*(x, t) = (φ_*x, φ(t) + c(x, φ)) is a 𝔾_a-torsor."
+      },
+      {
+       "name": "AdditiveCocycle.classEquiv",
+       "role": "characterisation",
+       "statement": "Cocycles modulo trivialisable ones form a group isomorphic to H¹(X, O_X)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sign_witness",
+       "kind": "computation",
+       "statement": "On Spec ℤ, t_R = 1 for fields and 0 otherwise gives c_t(φ : ℤ → ℚ) = 1, and x ↦ (x, t(x)) is a section of P_(c_t) but not of P_(−c_t)."
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "c(x, id) = 0 from the cocycle identity at φ = ψ = id."
+      }
+     ]
+    },
+    {
+     "id": "1.2.b",
+     "kind": "definition",
+     "name": "VectorExtensionWithCoordinates",
+     "statement": "For A over S: n, E over S, q : E → A and natural injective additive i_s : Tⁿ → E(s) with image ker q, q onto on points over every s.",
+     "hypotheses": [
+      "A a commutative group over S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/UVE.lean (UVBase)"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "roadmap:AbelianDualityAndLifting 1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.c",
+     "kind": "definition",
+     "name": "IsUniversalVectorExtension",
+     "statement": "Normalised cocycles over s : K → R for a class of rings, splittings σ with σ(0) = 0, σ(z + i(r·v)) = σ(z) + r·σ(i(v)), σ(φ_*z) = φ(σ(z)) + c(φ; qz); universality over s (unique splittings and constancy of natural functions on A × A); a universal vector extension: A an abelian scheme, n the relative dimension everywhere, E smooth, universal over every s for all rings.",
+     "hypotheses": [
+      "A over Spec K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/UVE.lean (Cocy, Split, IsUniversal, UVE)"
+     },
+     "prerequisites": [
+      "target:1.2.b",
+      "roadmap:AbelianDualityAndLifting 1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_A",
+       "kind": "degenerate",
+       "statement": "A = Spec K: n = 0, E = A, every cocycle and splitting is 0; a universal vector extension."
+      },
+      {
+       "name": "linearity_needed",
+       "kind": "non-example",
+       "statement": "For an elliptic curve over 𝔽_p, h : E(C) → 𝔾_a restricting to tᵖ − at satisfies every splitting clause for the zero cocycle except T-linearity on the kernel."
+      }
+     ]
+    },
+    {
+     "id": "1.2.d",
+     "kind": "theorem",
+     "name": "cohomology_flat_baseChange_of_const",
+     "statement": "(BC) R Noetherian domain, X projective smooth over R, i ∈ ℤ, n ∈ ℕ, dim Hⁱ(X_k, O) = n for every field point: Hⁱ(X, O_X) is finite flat and Hⁱ(X, O_X) ⊗ R′ ≅ Hⁱ(X′, O) for every R → R′.",
+     "hypotheses": [
+      "R a Noetherian domain",
+      "X → Spec R projective and smooth",
+      "constant fibre dimension n of Hⁱ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/UVFamily.lean (class UVBC); UVBCProof.lean (instance)"
+     },
+     "prerequisites": [
+      "roadmap:JacobianChallenge §C.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "field_case",
+       "kind": "degenerate",
+       "statement": "R a field: flat base change; X = ℙ¹_R, i = 1: n = 0, H¹ = 0."
+      },
+      {
+       "name": "tor_formula",
+       "kind": "computation",
+       "statement": "For K = [R →t R] over k[t], coker of H⁰(K)⊗κ(0) → H⁰(K⊗κ(0)) is k = Tor₁(R/t, κ(0))."
+      }
+     ]
+    },
+    {
+     "id": "1.2.e",
+     "kind": "theorem",
+     "name": "exists_universalVectorExtension_of_freeFlat",
+     "statement": "R a Noetherian domain with free flat modules, A an abelian scheme over Spec R; given (Rig), (BC) and the lower bound, A has a universal vector extension. (UV): over a principal ideal domain every abelian scheme has one.",
+     "hypotheses": [
+      "R Noetherian domain with free flat modules",
+      "A abelian scheme over Spec R",
+      "classes (Rig), (BC), lower bound"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/UVFamily.lean (nonempty_uve); UVSpec.lean (class UVExists); UVProof.lean (instance)"
+     },
+     "prerequisites": [
+      "target:1.2.c",
+      "target:1.2.d",
+      "target:1.1.d",
+      "target:1.2.comparison",
+      "roadmap:AbelianDualityAndLifting 1.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "elliptic_zp",
+       "kind": "computation",
+       "statement": "Over ℤ_p an elliptic curve has E(A) with a basis of ω_(A^∨) as universal vector extension."
+      }
+     ]
+    },
+    {
+     "id": "1.2.comparison",
+     "kind": "theorem",
+     "name": "isUniversal_iff_isIso",
+     "statement": "For A an abelian scheme of relative dimension n over Spec K and (E, q, i) of rank n, with u : ω_(A^∨) → Kⁿ and h : E(A) → E from §A4.2: E is a universal vector extension iff u is an isomorphism, and then h is an isomorphism.",
+     "hypotheses": [
+      "A abelian scheme over Spec K",
+      "(E, q, i) vector extension with coordinates of rank n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "argued in this roadmap (not in the library); E(A) as in AbelianSchemesAndArithmeticModuli §A4.2"
+     },
+     "prerequisites": [
+      "target:1.2.c",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.4",
+      "gap:addition-7-torsor-smooth"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "hasUniversalVectorExtension_iff_free",
+     "statement": "For every ring K and abelian scheme A over Spec K: A has a universal vector extension iff H¹(A, O_A) is a free K-module; its rank is then the (constant) relative dimension.",
+     "hypotheses": [
+      "K a ring",
+      "A an abelian scheme over Spec K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "generalises lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/UVFamily.lean (nonempty_uve); route through the Comparison of 1.2 and AbelianSchemesAndArithmeticModuli §A4.2"
+     },
+     "prerequisites": [
+      "target:1.2.comparison",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.4",
+      "gap:addition-7-torsor-smooth"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_ring",
+       "kind": "degenerate",
+       "statement": "K = 0: H¹ = 0 free, everything vacuous."
+      },
+      {
+       "name": "two_components",
+       "kind": "non-example",
+       "statement": "K = k × k, A = E ⊔ E² : H¹ = k × k² projective not free; no n fits the rank clause."
+      },
+      {
+       "name": "pid",
+       "kind": "computation",
+       "statement": "Over ℤ_p every abelian scheme has one."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Embedded lifting",
+   "targets": [
+    {
+     "id": "2.3.a",
+     "kind": "theorem",
+     "name": "isHenselianSurjection_iff",
+     "statement": "p : R → S is a henselian surjection (onto, kernel in Jac(R), sections of smooth algebras lift) iff p is onto and (R, ker p) is a henselian pair.",
+     "hypotheses": [
+      "p : R → S a ring map"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Hilbert.lean (Hensel)"
+     },
+     "prerequisites": [
+      "mathlib:HenselianRing",
+      "roadmap:SchemeAndStackFoundations §0.14",
+      "tauceti:TauCeti.henselianRing_iff_forall_comp_surjective"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "z5_localized",
+       "kind": "non-example",
+       "statement": "ℤ_(5) → 𝔽_5: kernel in Jac, but T² + 1 with T ↦ 2 has no section; ℤ → 𝔽_5 fails the Jacobson condition."
+      }
+     ]
+    },
+    {
+     "id": "2.3.b",
+     "kind": "definition",
+     "name": "Unobstructed",
+     "statement": "Small extensions (B local, ker q = (ε), ε ≠ 0 killed by the maximal ideal), liftable embeddings along q : B → A, and unobstructed i : X → Y over Spec p.",
+     "hypotheses": [
+      "p : R → S",
+      "X over S, Y over R, i : X → Y over Spec p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Hilbert.lean (Unobstructed); Step.lean"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "small_examples",
+       "kind": "computation",
+       "statement": "k[x]/(x³) → k[x]/(x²) is small with ε = x²; k[x]/(x³) → k is not."
+      }
+     ]
+    },
+    {
+     "id": "2.3.c",
+     "kind": "theorem",
+     "name": "Hilb.liftable",
+     "statement": "(Hilb) R Noetherian, S a PID, p a henselian surjection, X flat of finite type over S, Y flat projective over R, i : X → Y closed immersion over Spec p: if i is unobstructed, some closed X′ ⊆ Y flat over R has X′ ⊗ S = X. It is Addition 3(c) with two hypotheses added.",
+     "hypotheses": [
+      "R Noetherian",
+      "S a principal ideal domain",
+      "p : R → S henselian surjection",
+      "X flat finite type over S",
+      "Y flat projective over R",
+      "i closed immersion, unobstructed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Hilbert.lean (class Hilbert); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CoherentSheaves/HilbertSchemes/Proof.lean (instance)"
+     },
+     "prerequisites": [
+      "target:2.3.a",
+      "target:2.3.b",
+      "gap:addition-3-hilbert-smoothness",
+      "gap:addition-2-embedded-deformations",
+      "roadmap:SchemeAndStackFoundations §4.14",
+      "roadmap:SchemeAndStackFoundations §1.31",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §8.4",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_cases",
+       "kind": "degenerate",
+       "statement": "X = Y ⊗ S gives X′ = Y; X empty gives X′ empty."
+      }
+     ]
+    },
+    {
+     "id": "2.4.a",
+     "kind": "theorem",
+     "name": "Full.unobstructed",
+     "statement": "Given (Rig) and the lower bound: for G an abelian scheme over S, Y smooth proper over R and i : G → Y full, i is unobstructed.",
+     "hypotheses": [
+      "p : R → S",
+      "G abelian scheme over Spec S",
+      "Y smooth proper over R",
+      "i full",
+      "classes (Rig), lower bound"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Criterion.lean (Full, Full.unob)"
+     },
+     "prerequisites": [
+      "target:2.3.b",
+      "gap:addition-1-rigidity-jacobson",
+      "gap:addition-2-embedded-deformations",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.4",
+      "roadmap:AbelianDualityAndLifting 1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not_primitive",
+       "kind": "computation",
+       "statement": "In ∧V, dim V = 2, Δ(e₁∧e₂) has V⊗V component e₁⊗e₂ − e₂⊗e₁ ≠ 0."
+      }
+     ]
+    },
+    {
+     "id": "2.4.b",
+     "kind": "theorem",
+     "name": "lifts_of_full_embedding",
+     "statement": "R Noetherian, S a PID, p henselian surjection, G abelian scheme over S, Y smooth projective over R, i : G → Y closed immersion over Spec p; given (Rig), (Hilb) and the lower bound, if i is full then G lifts along p.",
+     "hypotheses": [
+      "R Noetherian",
+      "S PID",
+      "p henselian surjection",
+      "Y smooth projective over R",
+      "i full closed immersion",
+      "classes (Rig), (Hilb), lower bound"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Criterion.lean (Lifts, prodLift, criterion)"
+     },
+     "prerequisites": [
+      "target:2.4.a",
+      "target:2.3.c",
+      "gap:addition-1-rigidity-jacobson",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.7",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.8",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.12"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4.c",
+     "kind": "definition",
+     "name": "SeparatesTorsion",
+     "statement": "L ∈ Pic A separates p-torsion: every section z with p·z = 0 and δ_x(z) independent of x is 0, δ_x(z) = (x+z)*L − x*L; for A an abelian variety this is K(L)[p] = 0 (argued).",
+     "hypotheses": [
+      "A commutative group over a field k",
+      "L ∈ Pic A",
+      "p ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Separates.lean (delta, Separates)"
+     },
+     "prerequisites": [
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.6",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.3",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "elliptic_m",
+       "kind": "computation",
+       "statement": "On E, L = O(m·0): K(L) = E[m]."
+      },
+      {
+       "name": "twist_needs_p",
+       "kind": "non-example",
+       "statement": "L + H = O(2·0) has K = E[2] with E[2][2] ≠ 0, while L + 2H = O(3·0) has E[3][2] = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.4.c1",
+     "kind": "theorem",
+     "name": "Separates.dual",
+     "statement": "Given the class of the dual: if A, D are in duality by P, then K(P) = 0 on A × D.",
+     "hypotheses": [
+      "A, D in duality by P",
+      "class of the dual"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Separates.lean (dual)"
+     },
+     "prerequisites": [
+      "target:2.4.c",
+      "roadmap:AbelianDualityAndLifting 1.1",
+      "roadmap:AbelianDualityAndLifting 2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "elliptic_poincare",
+       "kind": "computation",
+       "statement": "E × E with Poincaré class: K(P) = 0 and P is not ample (trivial on E × 0)."
+      }
+     ]
+    },
+    {
+     "id": "2.4.c2",
+     "kind": "theorem",
+     "name": "Separates.twist",
+     "statement": "Given the class of the dual: for A an abelian variety, L, H ∈ Pic A, K(L)[p] = 0 implies K(L + p·H)[p] = 0.",
+     "hypotheses": [
+      "A abelian variety",
+      "class of the dual"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Separates.lean (twist)"
+     },
+     "prerequisites": [
+      "target:2.4.c",
+      "roadmap:AbelianDualityAndLifting 2.4",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "elliptic_twist",
+       "kind": "computation",
+       "statement": "L = H = O(0) in characteristic p: L + pH = O((p+1)·0), K = E[p+1], K[p] = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.4.d1",
+     "kind": "theorem",
+     "name": "direction_obstruct",
+     "statement": "For ℙ = ℙ^ι, A smooth commutative over k, i : A → ℙ, L = i*O(1): if p = 0 in k, L separates p-torsion and di(ξ_v) is the image of a section of L^ι, then v = 0.",
+     "hypotheses": [
+      "A commutative group smooth over a field k",
+      "i : A → ℙ^ι",
+      "p = 0 in k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Direction.lean (obstruct)"
+     },
+     "prerequisites": [
+      "target:2.4.c",
+      "gap:addition-4-euler-sequence"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4.d2",
+     "kind": "theorem",
+     "name": "direction_full",
+     "statement": "Given (Rig) and the lower bound: for A an abelian variety, p = 0 in k, K(L)[p] = 0 and L acyclic, H¹(di) : H¹(A, T_A) → H¹(A, i*T_ℙ) is onto.",
+     "hypotheses": [
+      "A abelian variety over k",
+      "p = 0 in k",
+      "K(L)[p] = 0",
+      "L acyclic",
+      "classes (Rig), lower bound"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/Direction.lean (full)"
+     },
+     "prerequisites": [
+      "target:2.4.d1",
+      "roadmap:AbelianDualityAndLifting 1.1",
+      "roadmap:AbelianDualityAndLifting 1.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.4",
+      "gap:addition-4-euler-sequence"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane_cubic",
+       "kind": "computation",
+       "statement": "E ⊆ ℙ² by |3·0|, p ≠ 3: H⁰(i*T) → H¹(O) → H¹(L³) = 0, β a bijection of lines."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Lifting with a separating class, and models",
+   "targets": [
+    {
+     "id": "3.5.a",
+     "kind": "definition",
+     "name": "SeparatesOnFibres",
+     "statement": "P ∈ Pic G separates p-torsion on the fibres if f*P separates p-torsion on Z for every field point a : S → k and Cartesian f : Z → G.",
+     "hypotheses": [
+      "G commutative group over Spec S",
+      "P ∈ Pic G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/ModelProof.lean (FiberSep)"
+     },
+     "prerequisites": [
+      "target:2.4.c",
+      "roadmap:AbelianDualityAndLifting 1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.b",
+     "kind": "theorem",
+     "name": "lifts_of_separates",
+     "statement": "(H1) R Noetherian, S PID, π henselian surjection, 0 < p with p = 0 in S, G abelian scheme over S, P separating p-torsion on the fibres; given (Rig), the lower bound, (Hilb) and the class of the dual, G lifts along π.",
+     "hypotheses": [
+      "R Noetherian",
+      "S a principal ideal domain",
+      "π : R → S henselian surjection",
+      "0 < p, p = 0 in S",
+      "G abelian scheme over S",
+      "P separates p-torsion on the fibres",
+      "classes (Rig), lower bound, (Hilb), class of the dual"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/ModelProof.lean (of_embedding, of_separates)"
+     },
+     "prerequisites": [
+      "target:3.5.a",
+      "target:2.4.b",
+      "target:2.4.c2",
+      "target:2.4.d2",
+      "roadmap:JacobianChallenge §C.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §1.4",
+      "roadmap:SchemeAndStackFoundations §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "composite_p",
+       "kind": "computation",
+       "statement": "p = 6, S = 𝔽₂[t]: the condition is K[2] = K[3] = 0; O(3·0) fails it on an elliptic fibre, O(0) satisfies it."
+      }
+     ]
+    },
+    {
+     "id": "3.5.c",
+     "kind": "theorem",
+     "name": "lifts_product",
+     "statement": "With R, S, π, p as in (H1), a dual pair (A, D, P) over Spec S and the same four classes, A × D lifts along π.",
+     "hypotheses": [
+      "as 3.5.b",
+      "(A, D, P) dual pair over Spec S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/ModelProof.lean (lifts_product)"
+     },
+     "prerequisites": [
+      "target:3.5.b",
+      "target:2.4.c1",
+      "roadmap:AbelianDualityAndLifting 1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.d",
+     "kind": "theorem",
+     "name": "henselianSurjection_of_weaklyComplete",
+     "statement": "R weakly complete at p and π : R → k a reduction at p ⇒ π is a henselian surjection; more generally sections of smooth algebras lift along φ : R → S onto with kernel in the radical of pR.",
+     "hypotheses": [
+      "R weakly complete at p",
+      "π a reduction at p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/ModelProof.lean (hensel); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/WeakCompletion/Lift.lean (WC.smooth_lift)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.b",
+      "target:2.3.a",
+      "gap:addition-6-weakly-complete-henselian",
+      "tauceti:Ideal.henselianRing_radical",
+      "tauceti:Ideal.henselianRing_of_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "z5_localized",
+       "kind": "non-example",
+       "statement": "5 ∈ Jac(ℤ_(5)) and ℤ_(5) → 𝔽_5 is a reduction, but not a henselian surjection; ℤ_(5) is not weakly complete."
+      }
+     ]
+    },
+    {
+     "id": "3.5.e",
+     "kind": "definition",
+     "name": "Model",
+     "statement": "A model of (A, U) over π at p: p prime, R weakly complete, p regular, R dagger-finite, π a reduction, k a domain and a principal ideal ring, B over Spec R with a universal vector extension, i : A → B_k over (id_k, π), r : B_k → A over (π, id_k) with r ∘ i = id.",
+     "hypotheses": [
+      "π : R → k",
+      "A over Spec k with universal vector extension U"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CrystallineCohomology/Model.lean (Model)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.b",
+      "target:1.1.c",
+      "target:1.2.c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "A = Spec k: B = Spec R, i = r = id."
+      },
+      {
+       "name": "elliptic_zp",
+       "kind": "computation",
+       "statement": "R = ℤ_p, k = 𝔽_p, A elliptic: B lifts A × A."
+      }
+     ]
+    },
+    {
+     "id": "3.5.e.Mod",
+     "kind": "theorem",
+     "name": "ModelExists",
+     "statement": "(Mod) p prime, R weakly complete and dagger-finite at p with p regular, π a reduction at p: (pair) k a PID and (A, D, P) a dual pair with U a universal vector extension of A give a model; (field) k a field and A with U give a model. Given (Rig), the lower bound, the class of the dual, (Hilb) and (BC).",
+     "hypotheses": [
+      "p prime",
+      "R weakly complete, dagger-finite at p, p regular",
+      "π reduction at p",
+      "classes (Rig), lower bound, class of the dual, (Hilb), (BC)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/ModelSpec.lean (class ModelExists); ModelProof.lean (model_pair, instance)"
+     },
+     "prerequisites": [
+      "target:3.5.e",
+      "target:3.5.c",
+      "target:3.5.d",
+      "target:1.2.e",
+      "target:1.1.a.dagger_finite",
+      "gap:addition-5-weak-completeness-relative",
+      "roadmap:AbelianDualityAndLifting 2.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "exists_polarized_lift_of_isHenselian",
+     "statement": "(R, I) henselian pair, S = R/I, G an abelian scheme over Spec S with a polarisation λ of degree invertible on S: there is a polarised abelian scheme (H, μ) over Spec R with (H, μ) ×_R S ≅ (G, λ), H projective over Spec R.",
+     "hypotheses": [
+      "(R, I) a henselian pair",
+      "G abelian scheme over R/I",
+      "λ polarisation of degree invertible on R/I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "generalises lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/ModelProof.lean (of_separates); route through PELModuli §M5.2 and SchemeAndStackFoundations §1.31"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §0.14",
+      "roadmap:SchemeAndStackFoundations §1.31",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.5",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.6",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.6",
+      "roadmap:PELModuli §M1.5",
+      "roadmap:PELModuli §M2.4",
+      "roadmap:PELModuli §M2.8",
+      "roadmap:PELModuli §M5.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.1",
+      "tauceti:RingHom.henselianRing_of_surjective",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianScheme",
+      "tauceti:TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dim_zero",
+       "kind": "degenerate",
+       "statement": "g = 0: H = Spec R."
+      },
+      {
+       "name": "elliptic_z5",
+       "kind": "computation",
+       "statement": "y² = x³ + x over 𝔽_5 lifts to ℤ_5; Δ = −64 a unit at 5."
+      },
+      {
+       "name": "nonunique",
+       "kind": "non-example",
+       "statement": "y² = x³ + x and y² = x³ + x + 5 over ℤ_5 have j = 1728 and 6912/679: two non-isomorphic lifts."
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "exists_lift_of_separating_class",
+     "statement": "(R, I) henselian pair with S = R/I Noetherian, p ≥ 1 with p = 0 in S, G an abelian scheme over S with a relatively ample line bundle, P ∈ Pic G with K(P_s)[p] = 0 for every s: some abelian scheme H over Spec R, projective, has H ×_R S ≅ G. (H1) and 3.5(c) follow.",
+     "hypotheses": [
+      "(R, I) henselian pair, R/I Noetherian",
+      "p ≥ 1, p = 0 in R/I",
+      "G projective abelian scheme over R/I",
+      "K(P_s)[p] = 0 for all s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "generalises lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/ModelProof.lean (of_separates, lifts_product)"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.5",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.6",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §1.4",
+      "tauceti:TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "G = Spec S: H = Spec R."
+      },
+      {
+       "name": "elliptic_degree",
+       "kind": "computation",
+       "statement": "E over 𝔽_p, P = H₀ = O(0): L = O((1+pn)·0), deg φ_L = (1+pn)² prime to p."
+      },
+      {
+       "name": "p_one",
+       "kind": "degenerate",
+       "statement": "p = 1 forces S = 0 and R = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "exists_model_of_henselian",
+     "statement": "(R, pR) henselian pair, k = R/pR Noetherian with finite projective modules free, A, D projective abelian schemes over k and P on A × D with K(P_s)[p] = 0: an abelian scheme B over R, projective, with H¹(B, O_B) free (so a universal vector extension), and i : A → B_k, r : B_k → A with r ∘ i = id. (Mod) follows.",
+     "hypotheses": [
+      "(R, pR) henselian pair",
+      "k = R/pR Noetherian, finite projective modules free",
+      "A, D projective abelian schemes over k",
+      "K(P_s)[p] = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "generalises lean/OAI/AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/ModelSpec.lean (ModelExists); route through 3.8 and 1.6"
+     },
+     "prerequisites": [
+      "target:3.8",
+      "target:1.6",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.4",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "mathlib:Submodule.eq_bot_of_le_smul_of_le_jacobson_bot",
+      "mathlib:Module.Projective"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zp_elliptic",
+       "kind": "computation",
+       "statement": "R = ℤ_p, A = D = E: B an abelian surface, H¹(B, O_B) ≅ ℤ_p²."
+      },
+      {
+       "name": "nonfree_base",
+       "kind": "non-example",
+       "statement": "k = 𝔽_p × 𝔽_p has the non-free projective module 𝔽_p × 0."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "1.1",
+    "1.2",
+    "2.4"
+   ],
+   "what": "objects over a base, dual pairs, faithful pairings, h¹ = dim and the lower bound, the class of the dual, (Rig)."
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "points, Pic, H¹(X, O_X), Lie algebra, the identification paragraph."
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "sections": [
+    "§10.1"
+   ],
+   "what": "projective morphisms."
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A0.1",
+    "§A0.3",
+    "§A1.1",
+    "§A1.3",
+    "§A2.1",
+    "§A2.2",
+    "§A2.3",
+    "§A2.5",
+    "§A2.6",
+    "§A3.6",
+    "§A4.2",
+    "§A4.4",
+    "§A4.7",
+    "§A4.8",
+    "§A4.12",
+    "Layer A1"
+   ],
+   "what": "abelian schemes, universal functions, duals, Mumford maps, polarisations, K(L), E(A), exterior cohomology; Addition 1."
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.14",
+    "§1.15",
+    "§1.31",
+    "§2.3",
+    "§2.6",
+    "§2.9",
+    "§2.10",
+    "§3.8",
+    "§4.1",
+    "§4.2",
+    "§4.6",
+    "§4.14",
+    "§5.4",
+    "Layer 1",
+    "Layer 4",
+    "Layer 5"
+   ],
+   "what": "henselian pairs and lifting, torsors, quasi-coherent cohomology, deformations, Hilbert schemes; Additions 2, 3, 4, 7."
+  },
+  {
+   "roadmap": "AdicSpacesPartIV",
+   "sections": [
+    "§F1.5",
+    "Layer F1"
+   ],
+   "what": "weak completions over a complete DVR; Addition 5."
+  },
+  {
+   "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+   "sections": [
+    "§RD.3.38",
+    "Layer RD.3"
+   ],
+   "what": "henselian property of A†; Addition 6."
+  },
+  {
+   "roadmap": "JacobianChallenge",
+   "sections": [
+    "§C.2"
+   ],
+   "what": "perfect complex, semicontinuity, cohomology and base change, Grauert."
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometry",
+   "sections": [
+    "§1.4",
+    "§8.4"
+   ],
+   "what": "relative very ampleness of fixed twists; tangent spaces of Hilbert spaces."
+  },
+  {
+   "roadmap": "EllipticSurfacesAndUniruledness",
+   "sections": [
+    "§0.4"
+   ],
+   "what": "coherent Künneth (Addition 1(7)(b))."
+  },
+  {
+   "roadmap": "PELModuli",
+   "sections": [
+    "§M1.5",
+    "§M2.4",
+    "§M2.8",
+    "§M5.2"
+   ],
+   "what": "smooth Siegel moduli stacks with finite diagonal."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "what": "1.1(a)–(c), 1.2(b), (c), 3.5(d) (Part I)."
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "what": "1.1(b), 1.2(b), (c), (e)."
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIII",
+   "what": "1.1(a), (b), (d), 1.2(b), (c), 3.5(e), Addition 5(b), (c)."
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIV",
+   "what": "1.1(a)–(c), 1.2(b), (c), 3.5(e)."
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartV",
+   "what": "1.2(e), 3.5(e)."
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "what": "1.2(c), 3.5(e)."
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVII",
+   "what": "1.1(a), 3.5(e)."
+  },
+  {
+   "roadmap": "AbelianDualityOnToriPartII",
+   "what": "1.2(b), (c), (e)."
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIII",
+   "what": "1.2(e), 3.5(e)."
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "1.2(d), (e), 2.3(c), 3.5(e) through the closed terms."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "addition-1-rigidity-jacobson",
+   "title": "Addition 1: rigidity along the Jacobson radical and lifting of group laws (clauses (6), (7) of §A1.2)",
+   "neededBy": [
+    "2.4.a",
+    "2.4.b"
+   ],
+   "supplier": "AbelianSchemesAndArithmeticModuli",
+   "section": "Layer A1: Rigidity and normalized line bundles",
+   "needs": "No section states rigidity of morphisms to smooth separated group schemes along an ideal in the Jacobson radical of a Noetherian ring, or the lifting of group laws of smooth proper deformations of abelian schemes over Artinian local rings and henselian pairs.",
+   "detail": "Section at the end of Layer A1, after the clause (5) of AbelianDualityAndLifting's Addition 1. R Noetherian, I ⊆ Jac(R). (J) closed subsets of proper R-schemes missing V(I) are empty; (I) u : W → W′ of proper R-schemes, W flat, u₀ iso ⇒ u iso. (6) Two T-morphisms P → Q (P proper flat over T proper over R, Q smooth separated, P₀ abelian, Q₀ group) agreeing on P₀ and along a section are equal; Hom_R(A, B) → Hom(A₀, B₀) injective. (7)(a) X smooth proper over R with X₀ abelian and m restricting to the addition: m is a commutative group law and X an abelian scheme. (b) m exists for R Artinian local with maximal ideal I, and for (R, I) henselian with X projective. Routes as in the README (SSF §§3.8, 4.1, §A0.3(1), JC §C.2, EllipticSurfacesAndUniruledness §0.4, Additions 2(c), 3(c))."
+  },
+  {
+   "slug": "addition-2-embedded-deformations",
+   "title": "Addition 2: embedded deformations of regularly immersed subschemes",
+   "neededBy": [
+    "2.3.c",
+    "2.4.a"
+   ],
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 4: deformations, formal schemes, models and alterations",
+   "needs": "No section states the obstruction class in H¹(Z, N) ⊗ J to lifting a regularly immersed flat closed subscheme along a small extension, its comparison with the obstruction to deforming smooth schemes, or its functoriality.",
+   "detail": "Section at the end of Layer 4 (home §4.6). B → A surjection of Artinian local rings, kernel J killed by m_B, Y flat of finite type over B, U ⊆ Y_A flat over A, Z = U_k regularly immersed with normal bundle N: (a) ob(U) ∈ H¹(Z, N) ⊗ J vanishes iff U lifts, lifts a torsor under H⁰(Z, N) ⊗ J; (b) the boundary of 0 → T_Z → T_(Y_k)|Z → N → 0 sends ob(U) to the obstruction of §4.6; (c) functoriality in morphisms Y → Y₂ and U → U₂. Čech route; Stacks Tag 0CZU."
+  },
+  {
+   "slug": "addition-3-hilbert-smoothness",
+   "title": "Addition 3: smoothness of Hilbert schemes and lifting over henselian pairs",
+   "neededBy": [
+    "2.3.c"
+   ],
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 4: deformations, formal schemes, models and alterations",
+   "needs": "No section states the pointwise smoothness criterion of a Hilbert scheme by lifting along small extensions, or the lifting over a Noetherian henselian pair of a flat closed subscheme satisfying it at every point of the closed fibre.",
+   "detail": "Section at the end of Layer 4 (home §4.14). (a) Tangent space H⁰(Z, N): cited from AlgebraicModuliForArithmeticGeometry §8.4. (b) H → S smooth at h if every closed subscheme of Y_A flat over A with fibre Z lifts to Y_B along small extensions of Artinian local O_S-algebras with residue field k; true if Z → Y_k is regular, Y flat near Z and H¹(Z, N) = 0. (c) (R, I) henselian, R Noetherian, Y projective over R, X₀ ⊆ Y₀ flat over R/I satisfying (b) at every point: some X ⊆ Y flat over R has X ⊗ R/I = X₀. Routes: Stacks Tag 02HX(4), Artin–Rees and the Jacobian criterion; §1.31 and §0.14."
+  },
+  {
+   "slug": "addition-4-euler-sequence",
+   "title": "Addition 4: the Euler sequence and first-order motions",
+   "neededBy": [
+    "2.4.d1",
+    "2.4.d2"
+   ],
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 5: intersection theory and Riemann–Roch",
+   "needs": "No section states the Euler sequence of the projective space ℙ^ι over ℤ pulled back along a morphism, or the description of first-order motions of a morphism to ℙ^ι by sections of L^ι.",
+   "detail": "Section at the end of Layer 5 (home §5.4). For f : X → ℙ^ι, L = f*O(1): (a) 0 → O_X → L^ι → f*T_ℙ → 0 exact, the second map sending (s_j) to the tangent section of f*X_j + ε s_j; (b) for a² = 0 and g : X[ε] → ℙ with tangent section the image of s, the composite with ε ↦ a is given by f*X_j + a s_j, so its pullback of O(1) is f*O(1). Chart computation and SSF §4.1."
+  },
+  {
+   "slug": "addition-5-weak-completeness-relative",
+   "title": "Addition 5: weak completeness relative to a subring",
+   "neededBy": [
+    "1.1.a.weak_completion",
+    "1.1.a.dagger_finite",
+    "3.5.e.Mod"
+   ],
+   "supplier": "AdicSpacesPartIV",
+   "section": "Layer F1: dagger geometry and overconvergent de Rham complexes",
+   "needs": "No section states weak completeness of a ring over a subring at an arbitrary p ∈ ℕ, the universal property of the relative weak completion for rings that are not finitely generated, the comparison of B† for B of finite type over ℤ with (B ⊗ ℤ_p)†, or the domain and free-module clauses.",
+   "detail": "Section at the end of Layer F1 (home §F1.5). (a) Relative form at p ∈ ℕ: linear growth, sums, weak completeness over C, weak completion W; 1 − pa units, W/pⁿW = A/pⁿA, W weakly complete over the image of C, unique extensions to rings weakly complete over f(C), regularity of p, integral extensions. (b) For p prime and B of finite type over ℤ, B† = (B ⊗ ℤ_p)† of §F1.5, Noetherian, faithfully flat completion, quotients weakly complete; R′† dagger-finite for R′ of finite type over a dagger-finite R. (c) R weakly complete at p with p regular and k = R/pR: k a domain ⇒ R a domain; R Noetherian and k with free flat modules ⇒ R with free flat modules. The finitely generated case of (a) is Tau Ceti's weakCompletion with O = C, π = p."
+  },
+  {
+   "slug": "addition-6-weakly-complete-henselian",
+   "title": "Addition 6: the henselian property of weakly complete rings",
+   "neededBy": [
+    "3.5.d"
+   ],
+   "supplier": "PadicDifferentialEquationsAndRigidCohomology",
+   "section": "Layer RD.3: Frames, convergent and overconvergent coefficients",
+   "needs": "No section states that a ring weakly complete over a subring at an arbitrary p ∈ ℕ forms a henselian pair with pA.",
+   "detail": "Section at the end of Layer RD.3 (home §RD.3.38). If A is weakly complete over a subring at p (Addition 5(a)), (A, pA) is henselian, so maps from smooth A-algebras to A/pA lift (SSF §0.14). Route: roots in 1 + pA of Tⁿ(T − 1) + Σ p bᵢ Tⁱ by the substitution T = 1 + pU and a power series in P whose coefficients u_m have degree ≤ (n+1)m + 1, hence linear growth."
+  },
+  {
+   "slug": "addition-7-torsor-smooth",
+   "title": "Addition 7: smoothness of torsors under smooth groups",
+   "neededBy": [
+    "1.2.comparison",
+    "1.6"
+   ],
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 1: descent, algebraic spaces and stacks",
+   "needs": "No section states that a torsor under a smooth group scheme over S is smooth over S.",
+   "detail": "Section at the end of Layer 1 (home §1.15). A torsor under a smooth group scheme G → S is smooth over S: smoothness is fpqc local on the base (Stacks Tag 02VL) and the torsor is fppf locally G."
+  }
+ ]
+}
