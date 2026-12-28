@@ -31,8 +31,8 @@ of CrystalsAndSyntomicWindowsPartVI. The headline theorems are these.
   by depth, and `n` acts bijectively on it whenever `n` is invertible in `k`.
 - *Lang on disks and levels.* If the geometric grid at an end has gap `γ`, then for `j > 3γ` and
   `d ≥ 1`, `x ↦ x − φ^d(x)` maps the geometric disk of depth `j` onto itself; and for a smooth
-  separated commutative group of finite type over `𝔽_q[[u]]` and `d` a multiple of `log_p q`, the same
-  map is onto on the points over `𝔽̄_p[[u]]` trivial modulo `u^j`, for every `j ≥ 1`.
+  separated commutative group of finite type over `𝔽_q[[u]]` and `d ≥ 1` a multiple of `log_p q`, the
+  same map is onto on the points over `𝔽̄_p[[u]]` trivial modulo `u^j`, for every `j ≥ 1`.
 
 It sits on CrystalsAndSyntomicWindows for the rings of the punctured line, the Lang property and tangent
 bases; on CrystalsAndSyntomicWindowsPartIV for packages of a model; on CrystalsAndSyntomicWindowsPartVI
@@ -399,9 +399,9 @@ clause of (cofinal) and (onto) are Tau Ceti's, read through this dictionary:
   `y − f(x)` lie in `B`, and `B ∩ G` is separated because `G` is;
 - (map) the image of a complete filtration under an injective additive map is complete from the same
   index;
-- (extension) if `f : X → Y` is injective, `g : Y → Z` additive, `G` decreasing from `i` on `Y`, `F` and
-  `H` complete from `i` on `X` and `Z`, `G(n) ∩ ker g = f(F(n))` and `g(G(n)) = H(n)` for `n ≥ i`, then
-  `G` is complete from `i`.
+- (extension) if `f : X → Y` is injective and additive, `g : Y → Z` additive, `G` decreasing from `i` on
+  `Y`, `F` and `H` complete from `i` on `X` and `Z`, `G(n) ∩ ker g = f(F(n))` and `g(G(n)) = H(n)` for
+  `n ≥ i`, then `G` is complete from `i`.
 
 Route T1. (cofinal): choose `m(n)` strictly increasing with `F′(m(n)) ≤ F(n)`; the subsequence
 `x(m(n))` is compatible for `F` and has a limit `a`; for `n ≥ j` take `l` with `F(l) ≤ F′(n)` and `N ≥ l`
@@ -409,9 +409,10 @@ with `m(N) ≥ n`, so `a − x(n) = (a − x(m(N))) + (x(m(N)) − x(n)) ∈ F�
 `TauCeti.IsCompleteFiltration.comp_add_right`. (onto): `TauCeti.IsCompleteFiltration.surjOn` through the
 dictionary above (successive approximation, the corrections summed by completeness of `F` and the limit
 identified by separatedness). (map): subtract `x(i)` and transport along the injective `f`.
-(extension): take the limit of `g(y_n)` in `H`, lift the differences into `G`, and take the limit in
-`f(F)`. (OAI26lib, SelmerFiltrations/Complete.lean: Complete, cofinal, mono, solve, onto_subgroup, onto,
-map, extension.)
+(extension): `f(F)` is complete from `i` by (map); take the limit `a` of `g(y_n)` in `H`, choose
+`b_n ∈ G(n)` with `g(b_n) = a − g(y_n)`, and take the limit in `f(F)` of `b_n + y_n`, whose successive
+differences lie in `G(n) ∩ ker g = f(F(n))`. (OAI26lib, SelmerFiltrations/Complete.lean: Complete,
+cofinal, mono, solve, onto_subgroup, onto, map, extension.)
 
 **Checks.**
 - The filtration `3ⁿℤ` of `ℤ` is separated but not complete: the partial sums of `Σ 3^k` would need a
@@ -420,6 +421,11 @@ map, extension.)
   `F(n) = G(n) = 3ⁿℤ_3` and `B = ℤ_3`, the induced map `F(n)/F(n+1) → G(n)/G(n+1)` is `0`
   (`3ⁿ − 3x ∉ 3^(n+1)ℤ_3` for every `x ∈ F(n)`), and the conclusion fails too: `1 ∈ G(0)` is not `3x`
   for any `x ∈ ℤ_3`.
+- (extension) needs `f` additive. Take `X = ℝ[[t]]` with `F(n) = tⁿX`, `Y = ℝ[t]` with `G(n) = tⁿY`,
+  `Z = 0` and `g = 0`, and let `f` be a bijection with `f(0) = 0` carrying the series of order exactly `n`
+  onto the polynomials of order exactly `n`, for each `n` (both sets have the cardinality of the
+  continuum). Then `f(F(n)) = G(n) = G(n) ∩ ker g` and `g(G(n)) = 0`, but `G` is not complete: a limit of
+  the partial sums `Σ_(r<n) tʳ` would be a polynomial with every coefficient `1`.
 
 **(b) Congruence subgroups.** For `G` over `S`, an `R`-point `s` and `w ∈ R`, the *congruence subgroup*
 `U(w) ⊂ G(s)` at `wR` is the kernel of the transport `G(cut_w)`. Prove: a point with ends `(0, x)` at `w`
@@ -688,6 +694,9 @@ needs no affineness, which Néron models lack.
   modulo `u^(j+1)`, onto the graded piece `k̄`.
 - `j ≥ 1` is needed: for the constant group `ℤ/2` over `O` (finite étale, so smooth), `level_0` is `ℤ/2`
   with trivial Frobenius action, so `x − G(φ^d)(x) = 0` is not onto; every `level_j`, `j ≥ 1`, is `0`.
+- `d ≥ 1` is needed: for `G = 𝔾_a` and `j = 1`, `φ⁰` is the identity, so `x − G(φ⁰)(x) = 0` for every
+  `x` and the image misses `u ∈ level_1 = u·k̄[[u]]`; for `d = 1` the graded map `z ↦ z − φ(z)` is onto
+  `k̄`, since `z = y^p` turns `z − φ(z) = c` into the Artin–Schreier equation `y^p − y = c`.
 - (b) for `𝔾_a` reads: the coefficientwise `φ^d`-fixed series in `k̄[[u]]` are those over `𝔽_(p^d)`.
 - An isomorphism of the graded piece with `Lie(G) ⊗ k̄` as groups alone does not fix the action of
   `G(φ^d)`; the naturality of clause (v) does. For `𝔾_a` over `𝔽_2[[u]]` and `d = 1` the piece is `k̄` and

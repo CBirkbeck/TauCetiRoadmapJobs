@@ -246,7 +246,7 @@
      "id": "2.2.a",
      "kind": "theorem",
      "name": "isCompleteFiltration_of_cofinal",
-     "statement": "F is complete from i when TauCeti.IsCompleteFiltration holds for n |-> F(n+i), subgroups read as Z-submodules. Prove: cofinality between two filtrations, images under injective maps, and extensions. Cited from Tau Ceti through that dictionary: complete from i implies complete from j >= i (IsCompleteFiltration.comp_add_right), and the onto criterion relative to a subgroup B containing f(X), graded-onto for B = Y (IsCompleteFiltration.surjOn applied to n |-> F(n+i) and n |-> B meet G(n+i)).",
+     "statement": "F is complete from i when TauCeti.IsCompleteFiltration holds for n |-> F(n+i), subgroups read as Z-submodules. Prove: cofinality between two filtrations, images under injective additive maps, and extensions (f : X -> Y injective and additive, g : Y -> Z additive, G decreasing, F and H complete, G(n) meet ker g = f(F(n)) and g(G(n)) = H(n): then G is complete). Cited from Tau Ceti through that dictionary: complete from i implies complete from j >= i (IsCompleteFiltration.comp_add_right), and the onto criterion relative to a subgroup B containing f(X), graded-onto for B = Y (IsCompleteFiltration.surjOn applied to n |-> F(n+i) and n |-> B meet G(n+i)).",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -270,6 +270,11 @@
        "name": "times_three_not_graded_onto",
        "kind": "non-example",
        "statement": "Multiplication by 3 on Z_3 with F(n) = G(n) = 3^n Z_3 and B = Z_3 is 0 on every graded piece, and 1 in G(0) is not 3x for any x in Z_3: the graded hypothesis of (onto) is genuine."
+      },
+      {
+       "name": "extension_needs_additive",
+       "kind": "non-example",
+       "statement": "With X = R[[t]], F(n) = t^n X, Y = R[t], G(n) = t^n Y, Z = 0, g = 0 and f a bijection with f(0) = 0 carrying the series of order exactly n onto the polynomials of order exactly n (both of the cardinality of the continuum), f(F(n)) = G(n) = G(n) meet ker g and g(G(n)) = 0, but G is not complete: a limit of the partial sums of sum t^r would be a polynomial with every coefficient 1. The extension clause needs f additive."
       }
      ]
     },
@@ -506,7 +511,7 @@
      "id": "2.8.a",
      "kind": "theorem",
      "name": "level_lang",
-     "statement": "For G smooth separated commutative of finite type over F_q[[u]], d a multiple of log_p q and j >= 1, x |-> x - G(phi^d)(x) maps the points over kbar[[u]] trivial modulo u^j onto themselves.",
+     "statement": "For G smooth separated commutative of finite type over F_q[[u]], d >= 1 a multiple of log_p q and j >= 1, x |-> x - G(phi^d)(x) maps the points over kbar[[u]] trivial modulo u^j onto themselves.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -533,6 +538,11 @@
        "name": "twisted_identification",
        "kind": "non-example",
        "statement": "An isomorphism of the graded piece as groups alone does not fix the Frobenius action: for G_a, p = 2, d = 1, composing the identification of the piece kbar with multiplication by alpha in F_4 minus F_2 transports G(phi) to z |-> alpha^2 phi(z), which is alpha^2 != 1 at z = 1; the naturality of clause (v) of the added section gives phi."
+      },
+      {
+       "name": "zero_iterate_fails",
+       "kind": "non-example",
+       "statement": "d = 0 is excluded: for G_a over F_p[[u]] and j = 1, x - G(phi^0)(x) = 0 for every x, so the image is 0 and misses u in level_1 = u kbar[[u]]."
       }
      ]
     },
@@ -540,7 +550,7 @@
      "id": "2.8.b",
      "kind": "theorem",
      "name": "level_frobenius_descent",
-     "statement": "G(F_(p^d)[[u]]) -> G(kbar[[u]]) is injective with image the G(phi^d)-fixed points, also on the points trivial modulo u^j.",
+     "statement": "For G smooth separated commutative of finite type over F_q[[u]] and d >= 1 a multiple of log_p q, G(F_(p^d)[[u]]) -> G(kbar[[u]]) is injective with image the G(phi^d)-fixed points, also on the points trivial modulo u^j.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
