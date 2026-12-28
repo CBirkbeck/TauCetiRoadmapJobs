@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~213",
+  "head": "ec8eeecbd44cf77b3839ed8a3865e73abdbed615",
+  "pr": 9835,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-28",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 37 changed lines since 8c4420f. Checked the added §3.9 (EGA IV4 Proposition 21.4.9 p. 358, Corollaire 21.4.11 p. 360, Corollaire 21.4.13 p. 361, read in the Numdam scan; all correct), its special case and three Checks recomputed (Check 2 false for a curve that is not geometrically connected), the Tau Ceti declarations at the pin (Cartier divisors only for integral schemes; the route's divisor theory on non-integral X is unowned), the consumers' use (regular case only), duplication by object on main and the open heads. Seeded sample outside the change. Dependency check 0 problems, section check 0 findings, signs 0, elaboration exit 0 with only sorry warnings; no automatic check failed.",
+  "text": "ec8e4fc0157ed28a",
+  "supplier_gaps": "add"
+ }
+}
