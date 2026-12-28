@@ -479,9 +479,9 @@ SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small
 
 - *Degree zero.* For `F_U = ℤ/ℓ` constant, `H⁰(C(F))` is the kernel of the diagonal `ℤ/ℓ → ℤ/ℓ ⊕ ℤ/ℓ`,
   which is `0`, and `H⁰_c(U_p, ℤ/ℓ) = 0` because `U_p` is not proper.
-- *The torsion hypothesis is needed.* The lower shriek of EtaleCohomologyFoundations §0.8, and with it
-  the right side, is defined on complexes with torsion cohomology; for `𝔾_m` the fibre is the
-  definition (1.1).
+- *The torsion hypothesis is needed.* The lower shriek of EtaleCohomologyFoundations §0.8 (used by this
+  Check only), and with it the right side, is defined on complexes with torsion cohomology; for `𝔾_m`
+  the fibre is the definition (1.1).
 - *Henselian and complete local fields.* At `0`, `K^h_0` is algebraic over the countable `𝔽_p(T)`, hence
   countable, while `𝔽_p((T))` is uncountable: the fields differ, yet their absolute Galois groups are
   isomorphic, which is all step 4 uses.
@@ -899,8 +899,12 @@ supported H³ of the multiplicative group on an open curve).
   is closed, `μ_p` being `0` on the étale site, and SchemeAndStackFoundations §2.16 gives the vanishing
   of all of `H²(Spec G_k, 𝔾_m)`.
 - *`H²` of the torus is torsion, not zero.* `H²(U_p, 𝔾_m) ≅ H²(Ẑ, G_k^×)`, and `G_k^× = k^× × T^ℤ` gives
-  `H²(Ẑ, k^×) ⊕ H²(Ẑ, ℤ) = 0 ⊕ ℚ/ℤ`: torsion and nonzero, which is why step 4 of (c) uses torsion and not
-  vanishing.
+  `H²(Ẑ, k^×) ⊕ H²(Ẑ, ℤ) = 0 ⊕ ℚ/ℤ`: torsion and nonzero. The group of step 4 of (c) is
+  `H²(ar) = HC²(GM_p)`, and it is `0`: as `H¹(Spec L_p, 𝔾_m) = 0` (1.5 (c), `L_p` a field), it is the kernel
+  of restriction from `H²(U_p, 𝔾_m)` to `H²(Spec L_p, 𝔾_m)²`, and the class `χ ∪ T` of a nonzero character
+  `χ` of `Ẑ` has at the end `0` the invariant `χ(φ)·ord_0(T)`, up to the sign of the normalisation, which
+  is nonzero (Milne, *Arithmetic Duality Theorems*, II, Proposition 2.6, p. 169, gives `H²_c(U, 𝔾_m) = 0`).
+  The route needs only that `H²(ar)` is torsion, which 2.8 (e) gives with no computation.
 
 ### 3.12 The step at a prime `ℓ ≠ p`
 
@@ -971,8 +975,8 @@ tame class is 1.3 (d).
 Status. (a), (b) T1; (c) T1 given its four class hypotheses, the class arguments of the formal library's
 exported statement; (d) T1.
 
-*Needs:* §§1.2, 1.3, 1.4, 2.6, 2.7, 2.8, 2.14 and 3.10; the sections of AbelianDualityAndLifting that the
-Dependencies of this layer list for this section; AbelianSchemesAndArithmeticModuli §A3.2;
+*Needs:* §§1.2, 1.3, 1.4, 2.6, 2.7, 2.8, 2.14, 3.9 and 3.10; the sections of AbelianDualityAndLifting
+that the Dependencies of this layer list for this section; AbelianSchemesAndArithmeticModuli §A3.2;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
 
 **Checks.**
@@ -1000,7 +1004,7 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
 and 3.9 and AbelianDualityAndLifting §3.6. §3.11 needs §§1.1, 1.3, 1.4, 1.5, 2.7, 2.8, 3.9 and 3.10,
 CrystalsAndSyntomicWindowsPartVI §1.1, NeronModelsAndHeights §1.1, SchemeAndStackFoundations §2.16,
 SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site) and
-ArithmeticGaloisDuality §R02.4.10. §3.12 needs §§1.2, 1.3, 1.4, 2.6, 2.7, 2.8, 2.14 and 3.10,
+ArithmeticGaloisDuality §R02.4.10. §3.12 needs §§1.2, 1.3, 1.4, 2.6, 2.7, 2.8, 2.14, 3.9 and 3.10,
 AbelianDualityAndLifting §§1.1, 2.3 and 3.6, AbelianSchemesAndArithmeticModuli §A3.2 and
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
 
@@ -1008,12 +1012,12 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
 
 Roadmaps of the same family use the sections above:
 
-- AbelianDualityOnToriPartII: §§1.1, 1.1 (d), 1.3 (c), 1.4 (b), 1.5, 1.5 (b), 2.6 (a)–(d), 2.8, 2.8 (e),
-  3.9 (a), (b), (d), (e), 3.10 (c)–(e), 3.11 (b)–(d) and 3.12 (c), to prove the test at `p` and the
-  instance of the duality class;
-- FunctionFieldLeadingTerms: §§1.1, 1.1 (a)–(c), 1.2 (a), 1.3 (a)–(c) and 2.7 (b);
-- FunctionFieldLeadingTermsPartII: §§1.5 (a), 1.5 (c), 2.6 (b), 2.8 (a) and 3.9 (e), applying the duality
-  class;
+- AbelianDualityOnToriPartII: §§1.1, 1.1 (c), (d), 1.2 (b), 1.3 (c), (d), 1.4 (b), 1.5, 1.5 (b),
+  2.6 (a)–(d), 2.7 (c), 2.8, 2.8 (b)–(e), 2.14, 3.9 (a)–(e), 3.10 (c)–(e), 3.11 (a)–(e), 3.12 (c) and
+  3.12 (d), to prove the test at `p` and the instance of the duality class;
+- FunctionFieldLeadingTerms: §§1.1, 1.1 (a)–(c), 1.2 (a), 1.3 (a)–(e), 1.13 and 2.7 (b);
+- FunctionFieldLeadingTermsPartII: §§1.5 (a)–(c), 2.6 (b), 2.8 (a), 2.8 (c), 2.14 and 3.9 (a)–(e), applying
+  the duality class;
 - FunctionFieldLeadingTermsPartIII: §2.6 (b);
 - FunctionFieldLeadingTermsPartIV: the formal library's closed terms of the tame, top and duality
   classes.
@@ -1214,8 +1218,9 @@ with the invariant map on `H³_c(G_(F,S), μ_m)`), §R02.2.1 and §D7.5, for the
   `n` and every family of local units, with `n·cup_n(x) = 0`, taking the value `1/n` on a class killed by
   `n` when the degrees `deg(x_i)` have greatest common divisor `1` (Milne, *Arithmetic Duality Theorems*,
   II, Proposition 2.6, p. 169, computes `H³_c(U, 𝔾_m) ≅ ℚ/ℤ`); its route uses that positive-degree
-  cohomology of a profinite group is torsion (Stacks, Lemma 59.57.6, Tag 0DV3). Used in 3.11 (e) for
-  `U = U_p`.
+  cohomology of a profinite group with discrete coefficients is torsion (Tau Ceti
+  `TauCeti.ContinuousCohomology.isAddTorsion_continuousCohomology`; Stacks, Lemma 59.57.6, Tag 0DV3). Used
+  in 3.11 (e) for `U = U_p`.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 

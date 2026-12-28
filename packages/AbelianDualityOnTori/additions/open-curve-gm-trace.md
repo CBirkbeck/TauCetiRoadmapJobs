@@ -35,16 +35,24 @@ only; it does not identify `tr` with the invariant map of §R02.4.5, which is de
 coefficients `μ_m`.)
 
 *Proof sketch.* (a) On each term of the two fibres, `RΓ(Y, 𝔾_m)/n` is `RΓ(Y, 𝔾_m/n)` for the complex
-`𝔾_m/n`, whose two cohomology sheaves, the kernel and the cokernel of `n` on `𝔾_m`, are torsion.
-For each of them the Hochschild–Serre spectral sequence of the profinite Galois covering
-`U_k̄ → U`, and of `Spec(K̂_i ⊗_(𝔽_q) k̄) → Spec K̂_i`, with group `Ẑ` (SchemeAndStackFoundations §2.15,
-`hochschildSerre_galois_covering`; Tau Ceti `TauCeti.FiniteField.galoisGroupEquivZHat`) has two
-columns, as in §R02.4.9 (`H⁰` the invariants, `H¹` the coinvariants by Tau Ceti
-`TauCeti.zHat.h1AddEquivCoinvariants`, nothing above by Tau Ceti
-`TauCeti.zHat.cohomologicalDimension_eq_one`), and so does the fibre of `1 − φ`, with the same two
-terms; the five lemma, applied to these short exact sequences and then to the long exact sequences
-of the kernel and the cokernel in `𝔾_m/n`, shows that `h/n` is a quasi-isomorphism on each term, and
-once more on the fibres.
+`𝔾_m/n`, whose two cohomology sheaves, the kernel and the cokernel of `n` on `𝔾_m`, are killed by `n`.
+Let `Y` be `U` or one of the `Spec K̂_i`, `Y_k̄` its base change to `k̄`, a profinite Galois covering of
+`Y` with group `Gal(k̄/𝔽_q) ≅ Ẑ` (Tau Ceti `TauCeti.FiniteField.galoisGroupEquivZHat`), and for a sheaf
+`G` of `ℤ/n`-modules on `Y` let `h_G` be the base-change map from `RΓ(Y, G)` to the fibre of `1 − φ` on
+`RΓ(Y_k̄, G)`. Then `G ↦ Hⁱ(Y, G)` and `G ↦ Hⁱ` of that fibre are cohomological δ-functors on sheaves of
+`ℤ/n`-modules (both complexes are exact in each degree on short exact sequences), and `h_G` is a map
+between them. It is bijective in degree `0`: the degree-`0` edge of the Hochschild–Serre spectral
+sequence of `Y_k̄ → Y` (SchemeAndStackFoundations §2.15, `hochschildSerre_galois_covering`) gives
+`H⁰(Y, G) = H⁰(Y_k̄, G)^(Gal(k̄/𝔽_q))`, the invariants of `φ`, whose powers are dense. Both vanish in
+positive degrees on an injective sheaf `I` of `ℤ/n`-modules: `Hⁱ(Y, I) = 0` for `i > 0`; the restriction
+of `I` to each finite constant extension of `Y` is again injective (restriction along an étale map has
+the exact left adjoint extension by zero), so `Hⁱ(Y_k̄, I) = 0` for `i > 0` (SchemeAndStackFoundations
+§2.15, `etale_cohomology_limits`); hence the fibre has no cohomology above degree `1`, and its `H¹`, the
+coinvariants `H⁰(Y_k̄, I)_φ`, is `H¹(Ẑ, H⁰(Y_k̄, I))` (Tau Ceti `TauCeti.zHat.h1AddEquivCoinvariants`,
+the module being killed by `n`), which injects into `H¹(Y, I) = 0` by the same spectral sequence. Both
+δ-functors are therefore universal, and `h_G`, bijective in degree `0`, is bijective in every degree.
+The five lemma, applied to the long exact sequences of the kernel and the cokernel in `𝔾_m/n`, shows
+that `h/n` is a quasi-isomorphism on each term, and once more on the fibres.
 (b) `H²(U_k̄, 𝔾_m) = 0` (SchemeAndStackFoundations §2.16, `curve_Gm_cohomology`) and `H¹` of `𝔾_m` on the
 rings `K̂_i ⊗_(𝔽_q) k̄` is `0` (SchemeAndStackFoundations §2.11, `hilbert90`, on the finite products of
 fields of which these rings are filtered colimits, with §2.15, `etale_cohomology_limits`), so
@@ -58,7 +66,8 @@ unit of `U_k̄` is a rational function on `X_k̄` whose divisor, of degree `0`, 
 vanishes on the image of `H²(h)`: since `H¹(Spec K̂_i, 𝔾_m) = 0`, `H²_c(U, 𝔾_m)` injects into
 `H²(U, 𝔾_m)`, which the Hochschild–Serre sequence of `U_k̄ → U` (`H^b(U_k̄, 𝔾_m) = 0` for `b = 1, 2`)
 identifies with `H²(Ẑ, Γ(U_k̄, O)^×)`, torsion as every positive-degree cohomology group of a profinite
-group (Stacks, Lemma 59.57.6, Tag 0DV3); and `ℤ` is torsion-free. In the exact sequence of the fibre of
+group with discrete coefficients (Tau Ceti `TauCeti.ContinuousCohomology.isAddTorsion_continuousCohomology`;
+Stacks, Lemma 59.57.6, Tag 0DV3); and `ℤ` is torsion-free. In the exact sequence of the fibre of
 `h`, the connecting map `δ_h : H²(W) → H³(fibre h)` has kernel the image of `H²(h)`, so `−deg` defines an
 additive map on the image of `δ_h`, which extends to `w : H³(fibre h) → ℚ` (`ℚ` is divisible). The kernel
 of the projection `π_* : H³(fibre h) → H³_c(U, 𝔾_m)` is the image of `δ_h`, on which `w` takes integer
@@ -75,7 +84,8 @@ multiplication by `n` is zero (two consecutive maps of the long exact sequence o
 `cup_n(∂u)` is killed by `n` and has trace `1/n`.
 *Needs:* §R02.4.9 *Top-degree duality on an open curve over a finite field*; SchemeAndStackFoundations
 §§2.11, 2.15 and 2.16; Tau Ceti `TauCeti.FiniteField.galoisGroupEquivZHat`,
-`TauCeti.zHat.h1AddEquivCoinvariants` and `TauCeti.zHat.cohomologicalDimension_eq_one`.
+`TauCeti.zHat.h1AddEquivCoinvariants` and
+`TauCeti.ContinuousCohomology.isAddTorsion_continuousCohomology`.
 
 **Checks.**
 
