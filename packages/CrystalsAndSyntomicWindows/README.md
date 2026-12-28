@@ -90,17 +90,24 @@ coordinate form of the formal library (3.4) and over every base of characteristi
   NeronModelsAndHeights are the roadmaps of the family this one builds on. Their sections are cited by
   id, with clause letters, in the statements and routes and in the `### Dependencies` of each layer, which
   lists them clause by clause (AbelianDualityAndLifting §§1.1(a), 1.1(g), 2.3, 3.5(a)–(c);
-  AbelianDualityAndLiftingPartII §§1.1(a)–(c), 1.2(a)–(c), 3.5(d); NeronModelsAndHeights §1.1(a)). The
-  lines of needs name those three roadmaps with the subject used and refer to the Dependencies of their
-  layer for the ids; the other roadmaps are cited there by id directly. Statements of the family that
-  have their homes in other roadmaps are cited at those homes by layer and title: the tangent modules of
+  AbelianDualityAndLiftingPartII §§1.1(a)–(c), 1.2(a)–(c), 2.3(a), 3.5(d); NeronModelsAndHeights
+  §1.1(a)). The lines of needs name those three roadmaps with the subject used and refer to the
+  Dependencies of their layer for the ids; the other roadmaps are cited there by id directly.
+  Statements of the family that have their homes in other roadmaps are cited at those homes by layer
+  and title: the tangent modules of
   a group scheme over a base, at the end of SchemeAndStackFoundations Layer 3; the Lie bundle of a smooth
   group scheme, at the end of NeronModelsAndSemistableAbelianVarieties Layer 1; weak completeness
   relative to a subring, at the end of AdicSpacesPartIV Layer F1; and the henselian property of rings
   weakly complete over a subring, at the end of PadicDifferentialEquationsAndRigidCohomology Layer RD.3.
   The first two are stated by AbelianDualityAndLifting and NeronModelsAndHeights, the last two by
-  AbelianDualityAndLiftingPartII, which restates them in its §§1.1(a) and 3.5(d), through which this
-  roadmap cites them.
+  AbelianDualityAndLiftingPartII. Its §1.1(a) takes from the third the definitions (linear growth,
+  sums, weak completeness relative to a subring, the weak completion, dagger-finite rings) and proves
+  its clauses (i)–(v); the facts of clause (a) of the third that this roadmap uses (the quotients of the
+  weak completion modulo `pⁿ`, its weak completeness, the unique extension of ring maps, the regularity
+  of `p` on it, the units `1 − pa` and the integral clause) are cited at the third directly. Its §3.5(d)
+  derives from the fourth that maps from smooth algebras lift along surjections out of weakly complete
+  rings whose kernel lies in the radical of `pR`, and its §2.3(a) shows that such a surjection has a
+  henselian kernel; this roadmap cites the fourth through those two clauses.
 - **Numbering.** A citation `§N` of this roadmap by the other roadmaps of the family is the section with
   minor id `N`, clause letters and numerals kept: `§1` is 1.1, `§2` is 1.2, `§3` is 2.3 and `§4` is 3.4,
   so that `§1(f)(ii)` is 1.1(f)(ii), `§3(h)` is 2.3(h) and `§4(a)` is 3.4(a); `§4(c)` is 1.5. The sections
@@ -185,11 +192,13 @@ modulo every `pⁿ` on the dense image of `ℤ[T, T⁻¹]`, and `GW` is `p`-adic
 follows the formal library (T2): the reduction and the isomorphisms modulo `pⁿ` from
 `quotientPowEquiv`; `σ` from the functoriality of the weak completion, and the Frobenius-lift property
 because every `x ∈ GW` is `y + pz` with `y ∈ ℤ[T, T⁻¹]` and `(Σ a_i T^i)^p ≡ Σ a_i T^(pi)` modulo `p` by
-Fermat's little theorem; `δ` from 1.6 with `C = ℤ`; weak completeness, the test-ring property and
-dagger-finiteness from AbelianDualityAndLiftingPartII §1.1(a) (`GW = B†` for `B = ℤ[T, T⁻¹]`), and
-regularity of `p` because `GW` lies in the `p`-adic completion of the `p`-torsion-free ring
-`ℤ[T, T⁻¹]`. (OAI26lib, LaurentSeries/GWDefs.lean: GW, GW.of, rGW, rGWn; LaurentSeries/GW.lean: wc,
-dagFinite, regular, reduction_rGW, σGW, δGW, δGW_σ, rGW_δ, frob_σGW; LaurentSeries/Weak.lean: weakD.)
+Fermat's little theorem; `δ` from 1.6 with `C = ℤ`; `GW = B†` for `B = ℤ[T, T⁻¹]`, so it is
+dagger-finite by the definition of AbelianDualityAndLiftingPartII §1.1(a), weakly complete because a
+weak completion is (clause (a) of the section on weak completeness relative to a subring at the end of
+AdicSpacesPartIV Layer F1), and a test ring once `p` is regular on it; and regularity of `p` because
+`GW` lies in the `p`-adic completion of the `p`-torsion-free ring `ℤ[T, T⁻¹]`. (OAI26lib,
+LaurentSeries/GWDefs.lean: GW, GW.of, rGW, rGWn; LaurentSeries/GW.lean: wc, dagFinite, regular,
+reduction_rGW, σGW, δGW, δGW_σ, rGW_δ, frob_σGW; LaurentSeries/Weak.lean: weakD.)
 
 **Checks.**
 - `δσ = pσδ` at `T⁻¹` for `p = 2`: `δ(σ(T⁻¹)) = δ(T⁻²) = −2T⁻²` and `2σ(δ(T⁻¹)) = 2σ(−T⁻¹) = −2T⁻²`.
@@ -200,7 +209,8 @@ dagFinite, regular, reduction_rGW, σGW, δGW, δGW_σ, rGW_δ, frob_σGW; Laure
   polynomial.
 
 *Needs:* 1.6; Tau Ceti `TauCeti.Dagger.weakCompletion`, `TauCeti.Dagger.weakCompletion.quotientPowEquiv`,
-`TauCeti.Dagger.weakCompletion.map`, `TauCeti.DeltaRing.IsFrobeniusLift`; and the section of
+`TauCeti.Dagger.weakCompletion.map`, `TauCeti.DeltaRing.IsFrobeniusLift`; AdicSpacesPartIV Layer F1
+(its section on weak completeness relative to a subring); and the section of
 AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this clause (weak
 completions, weakly complete, test and dagger-finite rings, reductions).
 
@@ -223,11 +233,13 @@ LaurentSeries/GWDefs.lean: coeff_exists, coeffAdd, coeff.)
 **(e) Teichmüller evaluation.** For a perfect ring `R` of characteristic `p` and a unit `u` of `R`, let
 `ev_u : GW → W(R)` be the ring map extending `T ↦ [u]`, the Teichmüller representative (Mathlib
 `WittVector.teichmuller`; `[u]` is a unit with inverse `[u⁻¹]`, and `W(R)` is weakly complete, being
-`p`-adically complete). Prove: `ev_u(σx) = ev_(u^p)(x)`; `W(g)∘ev_u = ev_(g(u))` for every ring map `g`
-of perfect rings; `F(ev_u x) = ev_u(σx)` for the Witt Frobenius `F`; and the zeroth component of
-`ev_u(x)` is the reduction of `x` evaluated at `u`, and likewise modulo `pⁿ`. Route T2: from the
-extension property of AbelianDualityAndLiftingPartII §1.1(a), the laws on `T` and the
-uniqueness of extensions into the separated ring `W(R)`: `[u]^p = [u^p] = F([u])` and `W(g)[u] = [g(u)]`.
+`p`-adically complete and separated, Mathlib `WittVector.isAdicCompleteIdealSpanP`, with
+AbelianDualityAndLiftingPartII §1.1(a)(i)). Prove: `ev_u(σx) = ev_(u^p)(x)`; `W(g)∘ev_u = ev_(g(u))`
+for every ring map `g` of perfect rings; `F(ev_u x) = ev_u(σx)` for the Witt Frobenius `F`; and the
+zeroth component of `ev_u(x)` is the reduction of `x` evaluated at `u`, and likewise modulo `pⁿ`. Route
+T2: from the extension property of weak completions (clause (a) of the section on weak completeness
+relative to a subring at the end of AdicSpacesPartIV Layer F1), the laws on `T` and the uniqueness of
+extensions into the separated ring `W(R)`: `[u]^p = [u^p] = F([u])` and `W(g)[u] = [g(u)]`.
 (OAI26lib, LaurentSeries/GWDefs.lean: GW.evalTeich; LaurentSeries/Ops.lean.)
 
 **Checks.**
@@ -236,9 +248,10 @@ uniqueness of extensions into the separated ring `W(R)`: `[u]^p = [u^p] = F([u])
 - For `p = 2`, `R = 𝔽_4` and `u ∈ 𝔽_4 ∖ 𝔽_2`: `ev_u(σT) = ev_u(T²) = [u]² = [u²] = ev_(u²)(T)`, which
   differs from `ev_u(T) = [u]` as `u² ≠ u`; the law `ev_u∘σ = ev_(u^p)` holds with `u^p`, not with `u`.
 
-*Needs:* (c); Mathlib `WittVector.teichmuller`, `WittVector.frobenius`, `WittVector.equiv`; and the
-section of AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this clause (the
-extension property of weak completions).
+*Needs:* (c); Mathlib `WittVector.teichmuller`, `WittVector.frobenius`, `WittVector.equiv`,
+`WittVector.isAdicCompleteIdealSpanP`; AdicSpacesPartIV Layer F1 (its section on weak completeness
+relative to a subring); and the section of AbelianDualityAndLiftingPartII that the Dependencies of this
+layer list for this clause (complete rings are weakly complete).
 
 **(f) Witt vectors of `k`.** `W = W(k)` with `ℤ_p → W`; `a_W` is the Witt Frobenius (Mathlib's
 `WittVector.frobenius`, an automorphism of `W` by `WittVector.frobenius_bijective`), `φ_W = a_W⁻¹`,
@@ -311,8 +324,8 @@ periodic_complete, lang_Gequiv.)
 - Saturation needs `p` regular: in `A = k((T))` with `f = a`, where `p = 0`, every `px = 0` is
   periodic, while a series whose coefficients lie in no finite subfield of `k` is not periodic (modulo
   `p` periodic means returning).
-- Returning elements are periodic, not conversely: (f)(iii) gives a periodic element of `W` that does not
-  return.
+- Returning elements are periodic, not conversely: the first Check of (f) gives a periodic element of
+  `W` that does not return.
 
 *Needs:* Mathlib `surjective_of_mkQ_comp_surjective`, `IsAdicComplete`, `LaurentPolynomial`,
 `LaurentSeries`; Tau Ceti `WittVector.surjective_map_sub_mul_map`; and the section of
@@ -339,9 +352,10 @@ lang_aGc, rLf, aLf, σLf, δLf, δLf_σ, frob_σLf, lang_aLf, periodic_Gc, cGW, 
 ιf_a, ιf_σ, ιf_δ.)
 
 Comparison. `L_f` is the integral Amice ring `O_E` of PadicDifferentialEquationsAndRigidCohomology
-§RD.0.5 for `O_K = W`, uniformiser `p` and `σ_K = a_W`, and `σ` is the Frobenius lift of §RD.0.4 there with
-`t ↦ t^p`; Tau Ceti's `TauCeti.AmiceRing` is the Amice ring over a complete ultrametric normed ring.
-This roadmap defines `L_f` as a completion and uses no statement of those sections.
+§RD.0.5 for `O_K = W`, uniformiser `p` and `σ_K = a_W`, and `σ` is the Frobenius lift of
+PadicDifferentialEquationsAndRigidCohomology §RD.0.4 with `t ↦ t^p`; Tau Ceti's `TauCeti.AmiceRing`
+is the Amice ring over a complete ultrametric normed ring. This roadmap defines `L_f` as a completion
+and uses no statement of those sections.
 
 **Checks.**
 - `ι_∞` commutes with `δ` only with the sign `ε_∞ = −1`: `ι_∞(δ T) = ι_∞(T) = T⁻¹`, and
@@ -394,7 +408,7 @@ GW.exists_support_uniform, GW.exists_support_matrix.)
 - `1/(1 − pT)` has support `1` and not support `0`: its reduction modulo `pⁿ` is `Σ_{m<n} p^m T^m`,
   whose coefficients vanish for `|i| > n − 1`, while at `n = 2` the coefficient of `T` is `p ≠ 0` and
   `|1| > 0·2`.
-- At `n = 0` every condition is empty, as `(ℤ/p⁰)[T, T⁻¹] = 0`.
+- At `n = 0` every condition holds trivially, as `(ℤ/p⁰)[T, T⁻¹] = 0`.
 
 *Needs:* (c), (d); Mathlib `LaurentSeries`; and the section of AbelianDualityAndLiftingPartII that the
 Dependencies of this layer list for this clause (weak completions relative to a subring).
@@ -473,8 +487,13 @@ fields.
 Weak completeness, weak completions relative to a subring, `A†` (the weak completion relative to `ℤ`),
 test rings (weakly complete with `p = 0` or `p` regular) and dagger-finite rings (quotients of `B†` for
 `B` of finite type over `ℤ`) are those of AbelianDualityAndLiftingPartII §1.1(a), at a natural number
-`p`, with its extension property: every ring map from `A` into a ring weakly complete relative to the
-image of a subring `C` extends uniquely to the weak completion of `A` relative to `C`.
+`p`. Clause (a) of the section on weak completeness relative to a subring at the end of
+AdicSpacesPartIV Layer F1, from which AbelianDualityAndLiftingPartII §1.1(a) takes its definitions,
+gives what the routes below use of them: the weak completion `W` of `A` relative to `C` has `W/pⁿW ≅ A/pⁿA` and is weakly complete
+relative to the image of `C`, with `p` regular on `W` when it is on `A`; every ring map from `A` into a
+ring weakly complete relative to the image of `C` extends uniquely to `W` (the extension property); in
+a weakly complete ring every `1 − pa` is a unit; and an integral algebra over a weakly complete ring
+that is `p`-adically separated is weakly complete (the integral clause).
 
 **(a) Finite projective algebras.** For every natural number `p`, prove: if `A` is `p`-adically
 separated and `B` is a projective `A`-algebra, `B` is `p`-adically separated; if `A` is weakly complete
@@ -497,18 +516,21 @@ that the Dependencies of this layer list for this clause (weak completeness and 
 ring maps with `π(f(a)) = π(g(a))` for all `a ∈ A`. Prove `π∘f = π∘g`; the ideal `ker π` need not be
 closed. Route T2: the pairs `(b, b′) ∈ B × B` with `π(b) = π(b′)` form a subring `D`, integral over the
 diagonal copy of `B` (`(b, b′)` is a root of `(X − (b, b))(X − (b′, b′))`) and `p`-adically separated,
-hence weakly complete; `(f, g)` restricted to `A` lands in `D` and extends to `A† → D`, which equals
-`(f, g)` by uniqueness of extensions into the weakly complete `B × B`. (OAI26lib,
-WeakCompletion/Interpolation.lean: WC.hom_congr.)
+hence weakly complete by the integral clause, as is `B × B`; `(f, g)` restricted to `A` lands in `D` and
+extends to `A† → D` by the extension property, and this equals `(f, g)` by uniqueness of extensions
+into the weakly complete `B × B`. (OAI26lib, WeakCompletion/Interpolation.lean: WC.hom_congr.)
 
-*Needs:* the section of AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this
-clause (weak completions, weakly complete rings and the extension property).
+*Needs:* AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring: the
+integral clause and the extension property); and the section of AbelianDualityAndLiftingPartII that
+the Dependencies of this layer list for this clause (weak completions and weakly complete rings).
 
 **(c) Interpolation.** For every test ring `A` there are a test ring `S`, a ring map `i : A → S`, an
 element `u ∈ S` and a ring map `δ : S → A[ε]` such that `δ∘i` is the inclusion `A → A[ε]`, `δ(u) = ε`,
 `u²` divides every `x` with `δ(x) = 0`, and for every `a ∈ A` some ring map `ψ : S → A` has `ψ∘i = id`
-and `ψ(u) = a`. Route T2: `S` is the dagger ring of `A[X]`, `u = X`, `δ` the extension of `X ↦ ε`, `ψ`
-that of `X ↦ a`. Divisibility: by (b) for `S → S/(u)`, every `x` is congruent modulo `u` to `i` of its
+and `ψ(u) = a`. Route T2: `S` is the dagger ring of `A[X]`, a test ring because a weak completion is
+weakly complete, with `p` regular on it when it is on `A[X]` and `p = 0` in it when `p = 0` in `A`; `u = X`,
+and `δ` and `ψ` are the extensions (the extension property) of `X ↦ ε` into `A[ε]`, weakly complete by
+(a), and of `X ↦ a`. Divisibility: by (b) for `S → S/(u)`, every `x` is congruent modulo `u` to `i` of its
 value under `X ↦ 0`, so `δ(x) = 0` gives `x = u·y`; then `δ(x) = ε·(value of y under X ↦ 0) = 0` gives
 `y = u·z` the same way. (OAI26lib, WeakCompletion/Interpolation.lean: WTest.interpolation.)
 
@@ -516,8 +538,9 @@ value under `X ↦ 0`, so `δ(x) = 0` gives `x = u·y`; then `δ(x) = ε·(value
 - For `A = 𝔽_p` (a test ring, `p = 0` in it), `S = 𝔽_p[X]` (weak completion changes nothing when
   `p = 0`), `δ : 𝔽_p[X] → 𝔽_p[ε]` sends `X` to `ε`, its kernel is `(X²)`, and `ψ` is evaluation at `a`.
 
-*Needs:* (a), (b); Mathlib `DualNumber`; and the section of AbelianDualityAndLiftingPartII that the
-Dependencies of this layer list for this clause (weak completions and test rings).
+*Needs:* (a), (b); Mathlib `DualNumber`; AdicSpacesPartIV Layer F1 (its section on weak completeness
+relative to a subring); and the section of AbelianDualityAndLiftingPartII that the Dependencies of this
+layer list for this clause (weak completions and test rings).
 
 **(d) Testers.** For ring maps `s : K → R` and `a : K → A`, a *tester* is a ring `Alg` with maps
 `R → Alg`, `A → Alg` making `Alg` the pushout `R ⊗_K A`; its test ring `W` is the dagger ring of `Alg`,
@@ -525,16 +548,18 @@ with `i : R → W` and `x : A → W`, `x∘a = i∘s`. For every natural number 
 weakly complete; if `a` is flat and `R` is a test ring, `W` is a test ring. *Universal property*: for
 every weakly complete `T` and ring maps `i′ : R → T`, `x′ : A → T` with `x′∘a = i′∘s` there is exactly
 one ring map `W → T` restricting to `i′` and `x′`; it is natural in `T` (for weakly complete targets), and
-for `(i, x)` it is the identity. Route T2: the pushout and the extension property of
-AbelianDualityAndLiftingPartII §1.1(a); for the test-ring clause, `Alg` is flat over `R` (a base change
-of `a`), so `p` is regular on `Alg` when it is on `R`, and the weak completion keeps the regularity of
-`p` (AbelianDualityAndLiftingPartII §1.1(a)); when `p = 0` in `R`, `p = 0` in `W`. (OAI26lib,
+for `(i, x)` it is the identity. Route T2: the pushout, and clause (a) of the section on weak
+completeness relative to a subring at the end of AdicSpacesPartIV Layer F1 for the weak completeness
+of `W` and the extension property; for the test-ring clause, `Alg` is flat over `R` (a base change of
+`a`), so `p` is regular on `Alg` when it is on `R`, and the weak completion keeps the regularity of `p`
+(the same clause); when `p = 0` in `R`, `p = 0` in `W`. (OAI26lib,
 WeakCompletion/Tester.lean: Tester, Tester.W, Tester.i, Tester.x, Tester.over, Tester.wc, Tester.test,
 Tester.ext, Tester.eval, Tester.eval_nat.)
 
-*Needs:* Mathlib `Module.Flat`; and the section of AbelianDualityAndLiftingPartII that the Dependencies
-of this layer list for this clause (weak completions, their extension property and the regularity of `p`
-on them).
+*Needs:* Mathlib `Module.Flat`; AdicSpacesPartIV Layer F1 (its section on weak completeness relative
+to a subring: weak completeness of the weak completion, its extension property and the regularity of
+`p` on it); and the section of AbelianDualityAndLiftingPartII that the Dependencies of this layer list
+for this clause (weak completions and test rings).
 
 **(e) Jets.** If `A` is a formally smooth `R`-algebra (Mathlib `Algebra.FormallySmooth`) with an
 `R`-algebra section `ε : A → R`, then `A/(ker ε)^m` is a projective `R`-module for every `m`; if `A` is of
@@ -582,7 +607,10 @@ section `ε` such that `k ⊗_R A` is a domain for every field `k` over `R`, and
 - (ii) If `R → S` is an injective map of weakly complete rings, the dagger ring of `A` maps injectively to
   that of `S ⊗_R A`.
 
-Route T2. (i) Modulo `pⁿ` the element lies in `⋂_m (ker ε)^m·A_n`; by Krull's intersection theorem
+Route T2. (i) A dagger ring is `p`-adically separated and reduces modulo `pⁿ` to the ring it completes
+(clause (a) of the section on weak completeness relative to a subring at the end of AdicSpacesPartIV
+Layer F1), so it suffices to show that the image of the element in `A_n` is `0` for every `n`. That
+image lies in `⋂_m (ker ε)^m·A_n`; by Krull's intersection theorem
 (Mathlib `Ideal.mem_iInf_smul_pow_eq_bot_iff`) it is killed by some `1 − r` with `r ∈ ker ε`, and
 multiplication by `1 − r` is injective on `A_n`, by (f) applied to multiplication by `1 − r` on `A`
 (injective on each fibre `k ⊗ A`, a domain in which `1 − r` is nonzero since `ε(1 − r) = 1`) tensored
@@ -597,8 +625,9 @@ injective_map_includeRight.)
   fibre `k × k` is not a domain.
 
 *Needs:* (a), (e), (f); Mathlib `IsNoetherianRing`, `Algebra.Smooth`,
-`Ideal.mem_iInf_smul_pow_eq_bot_iff`; and the section of AbelianDualityAndLiftingPartII that the
-Dependencies of this layer list for this clause (weak completions and weakly complete rings).
+`Ideal.mem_iInf_smul_pow_eq_bot_iff`; AdicSpacesPartIV Layer F1 (its section on weak completeness
+relative to a subring); and the section of AbelianDualityAndLiftingPartII that the Dependencies of
+this layer list for this clause (weak completions and weakly complete rings).
 
 **(h) Descent.** A ring map `a : K → A` is *Taylor-good* if it is smooth, has a ring retraction
 `A → K`, and `A ⊗_K k` is a domain for every field `k` over `K`. For every natural number `p`:
@@ -632,14 +661,19 @@ Jou73, Lemme 1.5; Asok09, Proposition 4.3 and Remark 4.4); the coordinate ring o
 `k`-algebra and the `S`-point factors through `Y`, where it lifts by the lifting of smooth algebras over
 weakly complete rings (AbelianDualityAndLiftingPartII §3.5(d), second statement); for `E`, lift the
 image in `A`, then correct by a vector point, `φ` being onto. This is the case of (j) for the henselian
-pair `(R, ker φ)` (AbelianDualityAndLiftingPartII §3.5(d)). (OAI26lib,
+pair `(R, ker φ)`: `ker φ` lies in the Jacobson radical of `R` (it lies in the radical of `pR`, and every
+`1 − pa` is a unit), maps from smooth `R`-algebras to `S` lift along `φ` (AbelianDualityAndLiftingPartII
+§3.5(d), second statement, with `A = R`), and such a surjection has a henselian kernel
+(AbelianDualityAndLiftingPartII §2.3(a)). (OAI26lib,
 WeakCompletion/LiftPoint.lean: WC.smooth_lift_point, WC.smooth_lift_agp, WC.smooth_lift_av,
 WC.smooth_lift_uve; NumberTheory/Transcendence/PeriodRelations/LocalMotives/Pair/AffineLift.lean for
 the device.)
 
 *Needs:* (j); Mathlib `Algebra.Smooth`; SchemeAndStackFoundations Layer 4 (its section on Jouanolou's
-device); and the sections of AbelianDualityAndLiftingPartII that the Dependencies of this layer list for
-this clause (universal vector extensions, and lifting along surjections out of weakly complete rings).
+device); AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring: the units
+`1 − pa`); and the sections of AbelianDualityAndLiftingPartII that the Dependencies of this layer list
+for this clause (universal vector extensions, henselian surjections, and lifting along surjections out
+of weakly complete rings).
 
 **(j) Lifting points along henselian pairs.** Let `(R, I)` be a henselian pair (Mathlib
 `HenselianRing R I`), `s : k → R` a ring map and `X` smooth and quasi-projective over `Spec k`. Prove:
@@ -652,7 +686,8 @@ scheme is trivial); so the point lifts to `y : B → R/I` over `k`; `B ⊗_k R` 
 gives an `R`-algebra map `B ⊗_k R → R/I`, which lifts to `R` by *henselian_smooth_lifting* of
 SchemeAndStackFoundations §0.14; compose with `Y → X`. For `E`, lift the image in `A` and correct by a
 vector point, `R → R/I` being onto. (i) is the case `I = ker φ`, `(R, ker φ)` being henselian for `R`
-weakly complete and `ker φ` in the radical of `pR` (AbelianDualityAndLiftingPartII §3.5(d)).
+weakly complete and `ker φ` in the radical of `pR`, as the route of (i) shows from
+AbelianDualityAndLiftingPartII §§2.3(a) and 3.5(d).
 
 **Checks.**
 - `X = 𝔾_m = Spec ℤ[x, x⁻¹]` over `k = ℤ`: along the henselian pair `(ℤ_5, (5))` every unit of `𝔽_5`
@@ -737,7 +772,9 @@ sequence `(d x_m)` has linear growth over `C` with the finite set `s ∪ d(s)`: 
 derivation of `∏_n A/pⁿA`, maps `W` (the elements that are reductions of partial sums of one sequence of
 linear growth) into itself, and restricts to a derivation of `W` extending `d`. Uniqueness: the
 difference `D` of two extensions is additive, vanishes on the image of `A`, and `W = A + pⁿW` because
-`W/pⁿW = A/pⁿA`; so `D(W) ⊂ pⁿW` for every `n`, and `W` is `p`-adically separated. The formal library
+`W/pⁿW = A/pⁿA`; so `D(W) ⊂ pⁿW` for every `n`, and `W` is `p`-adically separated (both facts are clause
+(a) of the section on weak completeness relative to a subring at the end of AdicSpacesPartIV Layer F1,
+`W` being weakly complete). The formal library
 has the extension for weak completions relative to a subring and for `p`-adic completions (OAI26lib,
 LaurentSeries/Weak.lean: growth_derivation, weakDAdd, weakD, weakD_in; LaurentSeries/Completion.lean:
 deriv).
@@ -749,9 +786,10 @@ deriv).
   `Σ_m p^m T^m` to `Σ_m m p^m T^(m−1)`; in `GW` (`C = ℤ`) the same series has the image
   `p/(1 − pT)²` under `d/dT`, while `δ = T d/dT` gives `pT/(1 − pT)²`.
 
-*Needs:* Mathlib `Derivation`; and the section of AbelianDualityAndLiftingPartII that the Dependencies of
-this layer list for this section (weak completions relative to a subring and their quotients modulo
-`pⁿ`).
+*Needs:* Mathlib `Derivation`; AdicSpacesPartIV Layer F1 (its section on weak completeness relative to
+a subring: the quotients of the weak completion modulo `pⁿ` and its separatedness); and the section of
+AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this section (weak
+completions relative to a subring).
 
 ### Examples
 
@@ -762,18 +800,23 @@ this layer list for this section (weak completions relative to a subring and the
 
 ### Dependencies
 
-1.1(a) and 1.1(b) use NeronModelsAndHeights §1.1 (clause (a)); 1.1(c) uses 1.6 and
-AbelianDualityAndLiftingPartII §1.1 (clauses (a) and (b)); 1.1(e) and 1.1(j) use
-AbelianDualityAndLiftingPartII §1.1 (clause (a)); 1.1(f), 1.1(g), 1.1(i) and 1.1(l) use
+1.1(a) and 1.1(b) use NeronModelsAndHeights §1.1 (clause (a)); 1.1(c) uses 1.6,
+AbelianDualityAndLiftingPartII §1.1 (clauses (a) and (b)) and the section on weak completeness relative
+to a subring at the end of AdicSpacesPartIV Layer F1 (its clause (a)); 1.1(e) uses
+AbelianDualityAndLiftingPartII §1.1 (clause (a)) and that section of AdicSpacesPartIV Layer F1; 1.1(j)
+uses AbelianDualityAndLiftingPartII §1.1 (clause (a)); 1.1(f), 1.1(g), 1.1(i) and 1.1(l) use
 AbelianDualityAndLiftingPartII §1.1 (clause (b)); 1.1(h) uses 1.6 and AbelianDualityAndLiftingPartII §1.1
 (clause (b)); 1.1(d) and 1.1(k) use the libraries and earlier clauses of their section. 1.2(a)–(d), 1.2(g)
-and 1.2(h) use AbelianDualityAndLiftingPartII §1.1 (clause (a)), and 1.2(a) also the section on weak
-completeness relative to a subring at the end of AdicSpacesPartIV Layer F1 (its integral clause);
-1.2(e) and 1.2(f) use only Mathlib; 1.2(i) uses AbelianDualityAndLiftingPartII §§1.2 and 3.5 (clauses
-1.2(c) and 3.5(d)), SchemeAndStackFoundations §4.27 (Jouanolou's device) and clause (j) of its section;
-1.2(j) uses SchemeAndStackFoundations §§0.14 and 4.27 and AbelianDualityAndLiftingPartII §1.2 (clause
-(c)). 1.5 uses Mathlib and Tau Ceti; 1.6
-uses AbelianDualityAndLiftingPartII §1.1 (clause (a)).
+and 1.2(h) use AbelianDualityAndLiftingPartII §1.1 (clause (a)), and 1.2(a)–(d) and 1.2(g) also the
+section on weak completeness relative to a subring at the end of AdicSpacesPartIV Layer F1 (its clause
+(a): the integral clause, the extension property, the quotients modulo `pⁿ`, the weak completeness and
+separatedness of the weak completion and the regularity of `p` on it); 1.2(e) and 1.2(f) use only
+Mathlib; 1.2(i) uses AbelianDualityAndLiftingPartII §§1.2, 2.3 and 3.5 (clause (c) of the first, clause
+(a) of the second and clause (d) of the third), that section of AdicSpacesPartIV Layer F1 (the units
+`1 − pa`), SchemeAndStackFoundations §4.27 (Jouanolou's device) and clause (j) of its section; 1.2(j)
+uses SchemeAndStackFoundations §§0.14 and 4.27 and AbelianDualityAndLiftingPartII §1.2 (clause (c)).
+1.5 uses Mathlib and Tau Ceti; 1.6 uses AbelianDualityAndLiftingPartII §1.1 (clause (a)) and that
+section of AdicSpacesPartIV Layer F1 (its clause (a)).
 
 ## Layer 2: Maps on universal vector extensions
 
@@ -873,7 +916,8 @@ on the vector part to `v ↦ v^(p) − Mv`, an additive polynomial, so it is not
 in the sense of §A4.2; the last Check of that section builds a map of this shape for an elliptic curve
 `C` over `𝔽_p`, `E(C) → 𝔾_a` restricting to `t ↦ t^p − at` on the kernel.
 
-*Needs:* (d).
+*Needs:* (d); and the section of AbelianDualityAndLiftingPartII that the Dependencies of this layer list
+for this clause (universal vector extensions).
 
 **(f) Dimensions.** For a universal vector extension `U` of rank `n` of `A` and every ring map from `k` to
 a field `K`, the Lie algebra of `A` over `K` has dimension `n` and that of `E` dimension `2n`; a group over a
@@ -912,7 +956,7 @@ exists_from_global, exists_tanBasis, exists_tanBasis_of_finrank; LieAlgebras/BC.
 - For an elliptic curve (`n = 1`), `Tan_s E` is free of rank `2` with coordinates `(Lie, vector)`, and
   `i(εv)` has coordinates `(0, v)`; the block convention matches the matrices `D` and `E` of 1.1(l).
 
-*Needs:* (a), 1.1(l); the section of AbelianDualityAndLifting that the Dependencies of this layer list
+*Needs:* (a); the section of AbelianDualityAndLifting that the Dependencies of this layer list
 for this clause (tangent modules); SchemeAndStackFoundations Layer 3 (its section on tangent modules of a
 group scheme over a base); NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on the Lie
 bundle of a smooth group scheme); and
@@ -974,12 +1018,13 @@ of abelian schemes) that the Dependencies of this layer list for this clause.
 2.3(a) uses 1.2(a), AbelianDualityAndLifting §1.1 (clause (g)) and AbelianDualityAndLiftingPartII §1.1
 (clause (c)); 2.3(b) and 2.3(c) use AbelianDualityAndLifting §3.5 (clause (a)) and
 AbelianDualityAndLiftingPartII §1.1 (clause (c)); 2.3(d) uses AbelianDualityAndLiftingPartII §1.2
-(clauses (b) and (c)); 2.3(e) uses clause (d) of its section; 2.3(f) uses
-DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 and AbelianDualityAndLiftingPartII §1.2 (clause
-(c)); 2.3(g) uses 1.1(l), AbelianDualityAndLifting §1.1 (clause (g)), SchemeAndStackFoundations Layer 3
-(its section on tangent modules of a group scheme over a base), NeronModelsAndSemistableAbelianVarieties
-Layer 1 (its section on the Lie bundle of a smooth group scheme) and AbelianDualityAndLiftingPartII §1.2
-(clause (b)); 2.3(h) uses 1.5; 2.3(i) uses AbelianDualityAndLifting §3.5 (clause (a)) and
+(clauses (b) and (c)); 2.3(e) uses clause (d) of its section and AbelianDualityAndLiftingPartII §1.2
+(clause (c)); 2.3(f) uses DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 and
+AbelianDualityAndLiftingPartII §1.2 (clause (c)); 2.3(g) uses AbelianDualityAndLifting §1.1 (clause
+(g)), SchemeAndStackFoundations Layer 3 (its section on tangent modules of a group scheme over a base),
+NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on the Lie bundle of a smooth group
+scheme) and AbelianDualityAndLiftingPartII §1.2 (clause (b)), and its Check also uses 1.1(l); 2.3(h)
+uses 1.5; 2.3(i) uses AbelianDualityAndLifting §3.5 (clause (a)) and
 AbelianDualityAndLiftingPartII §1.2 (clause (c)).
 
 ## Layer 3: The Artin–Schreier sequence
@@ -1074,17 +1119,19 @@ CrystallineCohomology/Primitive.lean: primitive_independent, primitive_equiv.)
 Comparison. For `G` a commutative affine group scheme of finite type over `K` with coordinate ring `R`,
 the `w` with `Δ(w) = w ⊗ 1 + 1 ⊗ w` are its primitive elements (Mathlib `Bialgebra.IsPrimitiveElem`), the
 homomorphisms `G → 𝔾_a`, a left module over `K{F}` (AdditivePolynomialsAndWoundUnipotentGroups §1.4); by
-the equivalence of §3.3 there between elementary unipotent groups and finitely generated `K{F}`-modules,
-with the largest elementary quotient `G^el` and the groups killed by `p` of §3.4 there, primitive and
+the equivalence of AdditivePolynomialsAndWoundUnipotentGroups §3.3 between elementary unipotent groups
+and finitely generated `K{F}`-modules, with the largest elementary quotient `G^el` and the groups killed
+by `p` of AdditivePolynomialsAndWoundUnipotentGroups §3.4, primitive and
 independent `w_i` with `w_i^p = Σ_j a_ij w_j` embed `M = K^I` in `P(G^el)`, so `G → U(M)` is a quotient
 map, `K(a) → R` is injective, and a dimension count gives the second statement of (d) for such `R`. (d)
 asks of `R` only the maps `Δ` and `e`, which is wider.
 
 **Checks.**
-- The exponent bound uses characteristic `p`: in characteristic `0`, `R = K[w]` (the coordinate ring of
-  `𝔾_a`) has the independent monomials `1, w, …, w^p` and no relation `w^p = a w`; in characteristic `p`
-  over `R = K[w]/(w^p)` (`α_p`) the box monomials `1, …, w^(p−1)` are independent and `w^p = 0·w`, so
-  `K(0) ≅ R`.
+- The exponent bound is sharp: `R = K[w]/(w^p)` (the coordinate ring of `α_p`), with `e(w) = 0` and
+  `Δ(w) = w ⊗ 1 + 1 ⊗ w` (an algebra map, as `(w ⊗ 1 + 1 ⊗ w)^p = w^p ⊗ 1 + 1 ⊗ w^p = 0` in
+  characteristic `p`), has the independent box monomials `1, w, …, w^(p−1)`, while the monomial `w^p`
+  is `0`: independence of all monomials fails exactly at exponent `p`, where the inductive step of the
+  route would multiply by `p = 0`. Here `w^p = 0·w` and `dim_K R = p`, so `K(0) ≅ R`.
 
 *Needs:* 1.5; Mathlib `Bialgebra.IsPrimitiveElem`.
 
@@ -1125,12 +1172,18 @@ Dependencies of this layer list for this clause (the degree of Verschiebung).
 
 **(h) Proof of the headline.** Present `A` over `t` and `E` over `s` as smooth groups `X` and `Y` over
 `Spec R` (base change), and `Rⁿ` as the vector group `Z = 𝔾_aⁿ` with its coordinates
-(SchemeAndStackFoundations §2.9); `ṽ` and `pc` become homomorphisms `X → Y → Z` with composite `0`. By
-(g) the fibre conditions of (a) hold, and `dim Lie Z + dim Lie X = n + n = dim Lie Y` (2.3(f)); so `pc` is
-smooth and `ṽ` is a kernel of `pc`, which gives (1) and (2); `pc` is onto as a smooth homomorphism onto a
-group with connected fibres. (3): for `z ∈ Z(R)` the fibre of `pc` over `z` is a smooth `R`-scheme whose
-special fibre is nonempty; a nonempty smooth scheme over the separably closed residue field has a
-rational point, its rational points being dense (Tau Ceti
+(SchemeAndStackFoundations §2.9): `Z` is the affine space `𝔸ⁿ_R = Spec R[x_1, …, x_n]` (Mathlib
+`AlgebraicGeometry.AffineSpace`) with the addition of its ring-scheme structure (Tau Ceti
+`AlgebraicGeometry.AffineSpace.commRingObjAsOver`), whose points over an `R`-algebra `T` are `Tⁿ`, so
+that its sheaf of points is the `n`-th power of the `𝔾_a` of SchemeAndStackFoundations §2.9; it is
+affine of finite type, smooth of relative dimension `n` over `Spec R` (Mathlib
+`AlgebraicGeometry.AffineSpace.smoothOfRelativeDimension`), and its fibres `𝔸ⁿ_κ`, spectra of the
+domains `κ[x_1, …, x_n]`, are connected. `ṽ` and `pc` become homomorphisms `X → Y → Z` with composite
+`0`. By (g) the fibre conditions of (a) hold, and `dim Lie Z + dim Lie X = n + n = dim Lie Y` (2.3(f));
+so `pc` is smooth and `ṽ` is a kernel of `pc`, which gives (1) and (2); `pc` is onto as a smooth
+homomorphism onto a group with connected fibres. (3): for `z ∈ Z(R)` the fibre of `pc` over `z` is a
+smooth `R`-scheme whose special fibre is nonempty; a nonempty smooth scheme over the separably closed
+residue field has a rational point, its rational points being dense (Tau Ceti
 `AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`), which lifts to an `R`-point because `R` is
 henselian (Tau Ceti `TauCeti.HenselianLocalRing.comp_surjective_of_smooth`, applied to the coordinate
 ring of an affine open neighbourhood of the point in the fibre, a smooth `R`-algebra). (4) is 2.3(h).
@@ -1139,9 +1192,11 @@ smooth_surjective_isKernel; NumberTheory/Transcendence/Deep/Et/Hensel.lean; Etal
 EtaleCohomology/AGpEtExtras.lean; NumberTheory/Transcendence/MixedTate/AV/Rational.lean;
 NumberTheory/Transcendence/MixedTate/AV/GeomProof.lean.)
 
-*Needs:* (a), (g), 2.3(f), 2.3(h); SchemeAndStackFoundations §2.9; Mathlib `HenselianLocalRing`; Tau Ceti
+*Needs:* (a), (g), 2.3(f), 2.3(h); SchemeAndStackFoundations §2.9; Mathlib `HenselianLocalRing`,
+`AlgebraicGeometry.AffineSpace`, `AlgebraicGeometry.AffineSpace.smoothOfRelativeDimension`; Tau Ceti
 `TauCeti.IsStrictlyHenselianLocalRing`, `AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`,
-`TauCeti.HenselianLocalRing.comp_surjective_of_smooth`; and the section of
+`TauCeti.HenselianLocalRing.comp_surjective_of_smooth`,
+`AlgebraicGeometry.AffineSpace.commRingObjAsOver`; and the section of
 AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this clause (homomorphisms
 after base change).
 
@@ -1194,6 +1249,12 @@ for an `O_S`-linear `u_h`. Prove:
 On the vector kernel, `pc` is the relative Frobenius `v ↦ v^(p)` of the vector group minus the linear map
 `V(u_F)`; in a basis of `ω_{A^∨}`, `v ↦ v^(p) − Mv`.
 
+The constancy of the relative dimension is no restriction. It is locally constant on `S` (`A → S` is
+smooth with connected fibres and has the unit section), so `S` is the disjoint union of the open and
+closed subschemes on which it takes each value; `E(A)`, the vector groups and the maps above restrict to
+these pieces (compatibility with base change, §A4.2), and every clause of (c) is local on `S`, a local
+`S`-scheme lying over one piece. So (a)–(c) hold for every abelian scheme over `S`.
+
 Comparison with 3.4. This section gives (1)–(3) of 3.4. For an abelian scheme `A` over `Spec k` in the
 sense of 3.4 and `s : k → R`, apply (c) to the base change `A_R` over `S = Spec R`: by the Comparison
 of AbelianDualityAndLiftingPartII §1.2 a universal vector extension of `A` is `E(A)` with a basis of
@@ -1231,7 +1292,11 @@ Route, written here: the steps of 3.4, with the universal property of §A4.2 in 
   onto the solution scheme of `v^(p) = Mv`; hence, as in 3.4(g), `ṽ` is injective on points over every
   `K`-algebra, with image the kernel of `pc`.
 - *Conclusion* by 3.4(a): `A^(p)`, `E(A)` and `V(F_S^* ω_{A^∨})` are smooth of relative dimensions `g`,
-  `2g` (`E(A) → A` is a torsor under the vector group) and `g`, and `g + g = 2g`; so `pc` is smooth and
+  `2g` (`E(A) → A` is a torsor under the vector group) and `g` (the vector group of a module locally free
+  of rank `g` is Zariski-locally on `S` the affine space `𝔸^g` with its addition, Tau Ceti
+  `TauCeti.AlgebraicGeometry.totalSpaceFreeIso`, smooth of relative dimension `g` by Mathlib
+  `AlgebraicGeometry.AffineSpace.smoothOfRelativeDimension`, with connected fibres), and `g + g = 2g`;
+  so `pc` is smooth and
   `ṽ` is a kernel of `pc`, a closed immersion as the kernel of a homomorphism to a separated group; `pc`
   is onto as a smooth homomorphism onto a group with connected fibres, and onto on points over strictly
   henselian local `S`-schemes as in 3.4(h)(3): a fibre of `pc` over such a point is smooth with nonempty
@@ -1262,9 +1327,11 @@ Route, written here: the steps of 3.4, with the universal property of §A4.2 in 
 *Needs:* 3.4(a), 3.4(b), 3.4(d); AbelianSchemesAndArithmeticModuli §§A0.3, A1.2 and A4.2; Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianScheme`, `AlgebraicGeometry.Scheme.relativeFrobeniusCommGrpHom`,
 `TauCeti.IsStrictlyHenselianLocalRing`, `AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`,
-`TauCeti.HenselianLocalRing.comp_surjective_of_smooth`; Mathlib `AlgebraicGeometry.Smooth`,
-`Module.FaithfullyFlat`; and the section of AbelianDualityAndLifting that the Dependencies of this layer
-list for this section (Verschiebung over a base, its naturality and its degree).
+`TauCeti.HenselianLocalRing.comp_surjective_of_smooth`, `TauCeti.AlgebraicGeometry.totalSpaceFreeIso`;
+Mathlib `AlgebraicGeometry.Smooth`, `Module.FaithfullyFlat`,
+`AlgebraicGeometry.AffineSpace.smoothOfRelativeDimension`; and the section of AbelianDualityAndLifting
+that the Dependencies of this layer list for this section (Verschiebung over a base, its naturality and
+its degree).
 
 ### Examples
 
@@ -1277,12 +1344,13 @@ list for this section (Verschiebung over a base, its naturality and its degree).
 3.4(a) uses DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 and AbelianDualityAndLifting §1.1
 (clause (a)); 3.4(b) uses AbelianDualityAndLifting §2.3 and AbelianDualityAndLiftingPartII §1.1 (clause
 (c)); 3.4(d) and 3.4(f) use 1.5; 3.4(e) uses 2.3(d); 3.4(g) uses 2.3(c), 2.3(f), 2.3(h), 2.3(i) and
-AbelianDualityAndLifting §3.5 (clause (c)); 3.4(h) uses 2.3(f), 2.3(h), SchemeAndStackFoundations §2.9 and
-AbelianDualityAndLiftingPartII §1.1 (clause (c)); the headline of 3.4 uses 2.3(h), 2.3(i),
-AbelianDualityAndLifting §§1.1 and 3.5 (clauses 1.1(a) and 3.5(c)) and AbelianDualityAndLiftingPartII
-§1.2 (clause (c)). 3.7 uses 3.4(a), 3.4(b), 3.4(d), AbelianSchemesAndArithmeticModuli §§A0.3, A1.2 and
-A4.2, and AbelianDualityAndLifting §3.5 (clauses (a) and (c)); its last Check also uses
-AbelianDualityAndLifting §3.5 (clause (b)) and AbelianSchemesAndArithmeticModuli §A3.5.
+AbelianDualityAndLifting §3.5 (clause (c)); 3.4(h) uses 2.3(f), 2.3(h), SchemeAndStackFoundations §2.9
+(the sheaf of points of the vector group) and AbelianDualityAndLiftingPartII §1.1 (clause (c)); the
+headline of 3.4 uses 2.3(h), 2.3(i), AbelianDualityAndLifting §§1.1 and 3.5 (clause (a) of the first and
+clause (c) of the second) and AbelianDualityAndLiftingPartII §1.2 (clause (c)). 3.7 uses 3.4(a), 3.4(b),
+3.4(d), AbelianSchemesAndArithmeticModuli §§A0.3, A1.2 and A4.2, and AbelianDualityAndLifting §3.5
+(clauses (a) and (c)); its last Check also uses AbelianDualityAndLifting §3.5 (clause (b)) and
+AbelianSchemesAndArithmeticModuli §A3.5.
 
 ## Downstream consumers
 
@@ -1321,11 +1389,11 @@ Cited and not restated:
   isogenies and their degrees over a field, Frobenius, Verschiebung and the degree of Verschiebung:
   AbelianDualityAndLifting §§1.1(a), 1.1(g), 2.3, 3.5(a) and 3.5(c); the adjunction of Frobenius and
   Verschiebung, AbelianDualityAndLifting §3.5(b), for the last Check of 3.7 only.
-- Weak completions relative to a subring with their extension property, weakly complete, test and
-  dagger-finite rings, reductions, homomorphisms after base change, cocycles, vector extensions with
-  coordinates, universality, universal vector extensions and their comparison with `E(A)`, and lifting
-  along henselian surjections out of weakly complete rings: AbelianDualityAndLiftingPartII §§1.1(a)–(c),
-  1.2(a)–(c) and 3.5(d).
+- Weak completions relative to a subring, weakly complete, test and dagger-finite rings, reductions,
+  homomorphisms after base change, cocycles, vector extensions with coordinates, universality, universal
+  vector extensions and their comparison with `E(A)`, henselian surjections, and lifting along
+  surjections out of weakly complete rings: AbelianDualityAndLiftingPartII §§1.1(a)–(c), 1.2(a)–(c),
+  2.3(a) and 3.5(d).
 - The Laurent rings over `𝔽_p`, coefficient maps and the end maps, with the injectivity of the end maps
   and their commutation with coefficient maps: NeronModelsAndHeights §1.1(a).
 - Tangent modules of a group scheme over a base as homomorphisms out of `ω_G`, with base change: the
@@ -1333,13 +1401,16 @@ Cited and not restated:
   Lie bundles of smooth group schemes are locally free and commute with base change: the section on the
   Lie bundle of a smooth group scheme at the end of NeronModelsAndSemistableAbelianVarieties Layer 1,
   stated by NeronModelsAndHeights.
-- The integral clause of weak completeness relative to a subring: the section on weak completeness
-  relative to a subring at the end of AdicSpacesPartIV Layer F1, stated by AbelianDualityAndLiftingPartII.
+- The quotients modulo `pⁿ`, weak completeness, extension property and regularity of `p` of weak
+  completions, the units `1 − pa` of weakly complete rings and the integral clause: clause (a) of the
+  section on weak completeness relative to a subring at the end of AdicSpacesPartIV Layer F1, stated by
+  AbelianDualityAndLiftingPartII.
 - Jouanolou's device: SchemeAndStackFoundations §4.27, at the end of its Layer 4.
 - Commutative groups over a field, their points and Lie algebras:
   DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1.
 - Henselian pairs and the lifting of smooth algebras along them: SchemeAndStackFoundations §0.14; the
-  vector groups `𝔾_aⁿ`: SchemeAndStackFoundations §2.9.
+  sheaf `𝔾_a` on the big site, whose `n`-th power is the sheaf of points of the vector group `𝔾_aⁿ`:
+  SchemeAndStackFoundations §2.9.
 - The universal vector extension `E(A)` with its universal property and base change, and the functions on
   an abelian scheme: AbelianSchemesAndArithmeticModuli §§A4.2 and A0.3; the commutativity of an abelian
   scheme over any base, AbelianSchemesAndArithmeticModuli §A1.2(2); the Cartier-dual kernel of a
@@ -1350,7 +1421,9 @@ Cited and not restated:
   quotients modulo `pⁿ` and its functoriality (1.1(c)); Krull's intersection theorem (1.2(g)); the basis
   of standard monomials for a Gröbner basis with unit leading coefficients and Buchberger's criterion
   (1.5); the ingredient of 3.4(a) that an étale, universally injective and surjective morphism is an
-  isomorphism.
+  isomorphism; the vector group `𝔾_aⁿ` as affine space with the addition of its ring-scheme structure,
+  smooth of relative dimension `n`, and the identification of the vector group of a free module with it
+  (3.4(h), 3.7).
 
 Not in this part: logarithmic derivatives and the Cartier sequence, weak universality and the weak
 logarithm, the crystal itself, degrees and traces on it, Selmer complexes and windows, and deep tails, which
@@ -1371,7 +1444,9 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
   coefficients), `WittVector.equiv` (`W(𝔽_p) ≅ ℤ_p`), `WittVector.frobenius_frobeniusRotation` and
   `WittVector.RecursionBase.solution_ne_zero` (for `k` algebraically closed of characteristic `p` and
   Witt vectors `a₁`, `a₂` with nonzero zeroth components, a solution `x` of `φ(x)·a₁ = x·a₂` with nonzero
-  zeroth component), `WittVector.isUnit_of_coeff_zero_ne_zero` (over a field).
+  zeroth component), `WittVector.isUnit_of_coeff_zero_ne_zero` (over a field),
+  `WittVector.isAdicCompleteIdealSpanP` (for a perfect ring `k` of characteristic `p`, `W(k)` is
+  `p`-adically complete and separated; used in 1.1(e)).
 - `Module.Projective`, `Module.Flat`, `Module.FaithfullyFlat`, `IsNoetherianRing`,
   `Algebra.FormallySmooth`, `Algebra.Smooth`, `DualNumber`, `MvPolynomial`, `Module.Basis`,
   `Ideal.Quotient`, `Derivation`, `IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime`
@@ -1379,7 +1454,9 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
   primes and extensions), `Ideal.mem_iInf_smul_pow_eq_bot_iff` (for `R` Noetherian and `M` finite,
   `x` lies in every `Iⁿ M` exactly when `r x = x` for some `r ∈ I`), `HenselianRing`, `HenselianLocalRing`,
   `IsLocalRing`, `Bialgebra.IsPrimitiveElem`.
-- `AlgebraicGeometry.Smooth`, `AlgebraicGeometry.Etale`.
+- `AlgebraicGeometry.Smooth`, `AlgebraicGeometry.Etale`; `AlgebraicGeometry.AffineSpace` (the affine
+  space `𝔸(n; S)` over a scheme `S`) and `AlgebraicGeometry.AffineSpace.smoothOfRelativeDimension` (for
+  `n` finite it is smooth of relative dimension `n` over `S`), used in 3.4(h) and 3.7.
 
 ### From Tau Ceti
 
@@ -1415,6 +1492,11 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
 - `TauCeti.AlgebraicGeometry.AbelianScheme` (AlgebraicGeometry/AbelianScheme/Basic.lean: a group object
   over `S`, proper and smooth with geometrically connected fibres) and
   `AlgebraicGeometry.Scheme.relativeFrobeniusCommGrpHom` (AlgebraicGeometry/Frobenius/Relative.lean).
+- `AlgebraicGeometry.AffineSpace.commRingObjAsOver` (AlgebraicGeometry/AffineSpace/Ring.lean: `𝔸(n; S)`
+  is a commutative ring object of schemes over `S` whose points over `T` form the ring `Γ(T, O_T)ⁿ`; its
+  additive group is the vector group, used in 3.4(h)) and `TauCeti.AlgebraicGeometry.totalSpaceFreeIso`
+  (AlgebraicGeometry/VectorBundle/TotalSpace/AffineSpace.lean: the total space `Spec_X(Sym (O_X^I)^∨)` of
+  a free sheaf is `𝔸(I; X)`, an isomorphism of additive group schemes, used in 3.7).
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 
@@ -1434,20 +1516,25 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
 
 ### From TauCetiRoadmap.AbelianDualityAndLiftingPartII
 
-- §1.1(a): linear growth, sums and weak completeness relative to a subring at a natural number `p`, the
-  weak completion `W` of `A` relative to `C` with `W/pⁿW = A/pⁿA`, weak completeness of `W`, the unique
-  extension of ring maps into rings weakly complete relative to the image of `C`, regularity of `p`,
-  test rings, dagger-finite rings (Noetherian and weakly complete, with dagger-finite subrings containing
-  given finite sets), and the flatness of `R′ → R′†`, with the section on weak completeness relative to
-  a subring at the end of AdicSpacesPartIV Layer F1, which it cites for them.
+- §1.1(a): linear growth, sums, weak completeness relative to a subring at a natural number `p`, the
+  weak completion `W` of `A` relative to `C`, `A†` and dagger-finite rings, as the definitions of the
+  section on weak completeness relative to a subring at the end of AdicSpacesPartIV Layer F1; test
+  rings; and its clauses (i) (a `p`-adically complete and separated ring is weakly complete, and weak
+  completeness relative to `A` itself is `p`-adic completeness), (ii) (functoriality, `A → W` bijective
+  for `A` weakly complete, the weak completion relative to `A` itself is the `p`-adic completion), (iii)
+  (dagger-finite rings are Noetherian and weakly complete), (iv) (dagger-finite subrings containing
+  given finite sets) and (v) (the flatness of `R′ → R′†`).
 - §1.1(b): reductions. §1.1(c): homomorphisms after base change and their Cartesian description.
+- §2.3(a): a henselian surjection (onto, with kernel in the Jacobson radical, along which maps from
+  smooth algebras lift) is a surjection whose kernel makes a henselian pair; used by 1.2(i).
 - §1.2(a)–(c): additive and normalised cocycles, vector extensions with coordinates, splittings,
   universality and the universal vector extension; the Comparison of §1.2: a vector extension with
   coordinates of rank the relative dimension is universal exactly when its map `u : ω_{A^∨} → Kⁿ` is an
   isomorphism, and then `E(A) → E` is an isomorphism.
 - §3.5(d): for `R` weakly complete at `p`, `φ : R → S` onto with kernel in the radical of `pR`, and a
   smooth ring map `A → B`, lifts of maps `B → S` to `B → R`, resting on the section at the end of
-  PadicDifferentialEquationsAndRigidCohomology Layer RD.3 by which `(R, pR)` is a henselian pair.
+  PadicDifferentialEquationsAndRigidCohomology Layer RD.3 by which `(R, pR)` is a henselian pair; with
+  §2.3(a) it makes `(R, ker φ)` a henselian pair (1.2(i)).
 
 ### From TauCetiRoadmap.NeronModelsAndHeights
 
@@ -1461,7 +1548,8 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 - §0.14: *henselian_smooth_lifting*, for a henselian pair `(R, I)` and a smooth `R`-algebra `A`, every
-  `R`-algebra map `A → R/I` lifts to `R`. §2.9: `𝔾_a` on the big site and the vector groups.
+  `R`-algebra map `A → R/I` lifts to `R`. §2.9: the sheaf `𝔾_a` on the big site, whose `n`-th power is
+  the sheaf of points of the vector group of 3.4(h).
 - §4.27, at the end of Layer 4: Jouanolou's device. For a scheme `X` with
   invertible sheaves `L_0, …, L_m` and sections `s_j` whose non-vanishing loci are affine and cover `X`
   (for instance a quasi-compact scheme with an ample invertible sheaf, in particular a scheme
@@ -1481,9 +1569,13 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
 ### From TauCetiRoadmap.AdicSpacesPartIV
 
 - The section on weak completeness relative to a subring at the end of Layer F1, stated by
-  AbelianDualityAndLiftingPartII: its integral clause, that an integral algebra `B` over a ring weakly
-  complete over a subring `C` at `p` with `⋂ pⁿB = 0` is weakly complete over the image of `C`. Used by
-  1.2(a).
+  AbelianDualityAndLiftingPartII: its definitions, and its clause (a): for every ring `A`, subring `C`
+  and `p ∈ ℕ`, the weak completion `W` has `W/pⁿW ≅ A/pⁿA` and is weakly complete over the image of
+  `C`, every ring map from `A` into a ring weakly complete over the image of `C` extends uniquely to
+  `W`, and `p` is regular on `W` when it is on `A`; in a ring weakly complete over a subring every
+  `1 − pa` is a unit; and an integral algebra `B` over a ring weakly complete over a subring `C` at `p`
+  with `⋂ pⁿB = 0` is weakly complete over the image of `C` (the integral clause). Used by 1.1(c),
+  1.1(e), 1.2(a)–(d), 1.2(g), 1.2(i) and 1.6.
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 

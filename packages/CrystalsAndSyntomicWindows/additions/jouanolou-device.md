@@ -25,7 +25,9 @@ of that affine scheme, hence affine, and `X̃` is affine by Mathlib's
 `AlgebraicGeometry.isAffine_of_isAffineOpen_basicOpen`. For a morphism
 `g` from an affine scheme, `g^*X̃` is a torsor under the vector group of the finite locally free
 sheaf `g^*F^∨`, trivial on an open cover; its class lies in the first cohomology of the quasi-coherent
-sheaf `g^*F^∨` on the affine scheme `T` (§2.3), which vanishes (§2.6), so it has a section. The device
+sheaf `g^*F^∨` on the affine scheme `T`, and is trivial exactly when the torsor has a section (§2.3, the
+class of a torsor in the first cohomology); that cohomology vanishes (§2.6, the vanishing of the higher
+cohomology of a quasi-coherent module on an affine scheme), so it has a section. The device
 is Jouanolou's (Jouanolou 1973, *Une suite exacte de Mayer–Vietoris en K-théorie algébrique*, LNM 341,
 Lemme 1.5); the form for a family of sections with affine non-vanishing loci is Thomason's (Asok 2009,
 *The Jouanolou–Thomason homotopy lemma*, Proposition 4.3 and Remark 4.4).
