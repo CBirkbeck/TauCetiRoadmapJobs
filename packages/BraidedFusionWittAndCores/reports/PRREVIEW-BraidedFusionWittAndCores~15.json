@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionWittAndCores~15",
+  "head": "158e1d920734a0cbdcbdd5b192bbe3af479437bf",
+  "pr": 6418,
+  "folder": "BraidedFusionWittAndCores",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 831061e; this round read the title and description against the head: the earlier C01 (Suggested-modules sentence) is repaired, and the new opening section (merge of main ece7efb, 42 fingerprint changes classified, seven Suggested modules, pins) agrees with the head. One new small correction: metadata.toml lacks core = true. Checked: no change outside the pull request's own folders and record file; 36 cited supplier headings resolved at this head; dependency check 0 problems; section check 0 findings; all automatic checks passed; Suggested.lean elaborates with no message and declares nothing; adversarial row for 4.2 computed on Z(Rep(S3)) and Ising. Seeded sample not in a changed passage; no source locator read again.",
+  "text": "5ebdb0fa0574897f",
+  "supplier_gaps": "add"
+ }
+}
