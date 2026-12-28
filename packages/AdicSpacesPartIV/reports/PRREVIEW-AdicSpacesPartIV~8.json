@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIV~8",
+  "head": "a0af1737688f246bac332b0f1cf72374b37ef505",
+  "pr": 9802,
+  "folder": "AdicSpacesPartIV",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 141 changed lines since 83e3e2c. Reviewed the supplier addition §F1.19 (definitions, clauses (i) and (iii), the recorded clause (ii), the whole route including the reduction of noetherianity to primes, the four Checks) and the added consumer line against CrystalsAndSyntomicWindowsPartIII §1.1(c); 12 Mathlib and Tau Ceti declarations opened at the pins; Stacks Tag 01Q3 (5) read; the seeded sample lies in untouched text. Dependency check 0 problems, section check 0 findings, no supplier gap; Suggested.lean (unchanged) elaborates with sorry warnings only. Two gate hits set aside as false positives (a Tau Ceti name that exists at the pin; the pull request's own CrystalsAndSyntomicWindowsPartIII folder). Corrections: generality of §F1.19 against the layer's DVR setting; two adders of id F1.19. Format notes: π notation clash, a negative-control Check, Krull intersection uncited.",
+  "text": "ae9317279498dfd8",
+  "supplier_gaps": "add"
+ }
+}
