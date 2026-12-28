@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartVII~2",
+  "head": "01b9836fdc68af72b62a13f79c981d738bcc7247",
+  "pr": 9849,
+  "folder": "CrystalsAndSyntomicWindowsPartVII",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Earlier findings: R01 not repaired (re-raised as R01), R02 deferred as D01 and now resolved in FunctionFieldLeadingTerms §1.27, C01, C02 and N01 repaired, C03 partly (C01 here). Seeded sample: all ten sections; 448 declaration names of 41 OAI26lib locators found at commit 25d68c0 and the statements of the sampled sections read; OAI26TCD §13.2.2 p. 67 read. Adversarial table of 22 rows with computed values; 43 supplier citations resolved at main or the open heads; filed text (board issue 45407) compared, no departure. Automatic checks all passed; dependency check and needs checker rerun (0 problems; the needs checker does not see the unsigned AbelianDualityAndLiftingPartII ids, and reports them unresolved when signed). Suggested.lean elaborates with sorry as the only warning; one-tactic probe on level_lang fails. Supplier addition NeronModelsAndSemistableAbelianVarieties §2.11 and its two list lines reviewed. Scope line in the second form for the headline 2.8(a); a maintainer has decided the pull request is in scope, so the review was made in full.",
+  "text": "8a7b2dfae13f59d4",
+  "supplier_gaps": "add"
+ }
+}
