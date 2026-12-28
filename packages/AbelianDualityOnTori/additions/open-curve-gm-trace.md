@@ -48,29 +48,29 @@ once more on the fibres.
 (b) `H²(U_k̄, 𝔾_m) = 0` (SchemeAndStackFoundations §2.16, `curve_Gm_cohomology`) and `H¹` of `𝔾_m` on the
 rings `K̂_i ⊗_(𝔽_q) k̄` is `0` (SchemeAndStackFoundations §2.11, `hilbert90`, on the finite products of
 fields of which these rings are filtered colimits, with §2.15, `etale_cohomology_limits`), so
-`H²(C̄) = 0`, and `H¹(C̄)` is the cokernel of the global units of `U_k̄` in `⊕_i (K̂_i ⊗_(𝔽_q) k̄)^×`, since
-`H¹(U_k̄, 𝔾_m) = 0`. The degree `deg̅ : H¹(C̄) → ℤ` is the sum of the orders at the geometric points
-over the `x_i`, `deg(x_i)` of them over `x_i`, at each of which a unit of `K̂_i` has its order
-`ord_i`; it is well defined because a global unit of `U_k̄` is a rational function on `X_k̄` whose
-divisor, of degree `0`, lies over the `x_i`; and `deg̅ ∘ φ = deg̅`, `φ` permuting the geometric points
-over each `x_i`. As `H²(C̄) = 0`, the connecting map `H¹(C̄) → H²(W)` is onto with kernel the image of
-`1 − φ`, so `deg̅` induces `deg : H²(W) → ℤ`. `deg` vanishes on the image of `H²(h)`: since
-`H¹(Spec K̂_i, 𝔾_m) = 0`, `H²_c(U, 𝔾_m)` injects into `H²(U, 𝔾_m)`, which the Hochschild–Serre sequence
-of `U_k̄ → U` (`H^b(U_k̄, 𝔾_m) = 0` for `b = 1, 2`) identifies with `H²(Ẑ, Γ(U_k̄, O)^×)`, torsion as every
-positive-degree cohomology group of a profinite group (Stacks, Lemma 59.57.6, Tag 0DV3); and `ℤ` is
-torsion-free. In the exact sequence of the fibre of `h`, the connecting map `δ_h : H²(W) → H³(fibre h)`
-has kernel the image of `H²(h)`, so `−deg` defines an additive map on the image of `δ_h`, which
-extends to `w : H³(fibre h) → ℚ` (`ℚ` is divisible). The kernel of the projection
-`π_* : H³(fibre h) → H³_c(U, 𝔾_m)` is the image of `δ_h`, on which `w` takes integer values, so `w`
-modulo `ℤ` descends to the image of `π_*` and extends to `tr` (`ℚ/ℤ` is divisible). For the formula,
-let `x ∈ H¹_c(U, 𝔾_m)`, `z ∈ H²(W)` its image under the first two maps of `cup_n`, and
+`H²(C̄) = 0`, and `H¹(C̄)` is the cokernel of the global units of `U_k̄` in `⊕_i (K̂_i ⊗_(𝔽_q) k̄)^×`,
+through the connecting map `∂̄` of the fibre `C̄`, since `H¹(U_k̄, 𝔾_m) = 0`. The degree
+`deg̅ : H¹(C̄) → ℤ` is the sum of the orders at the geometric points over the `x_i`, `deg(x_i)` of them
+over `x_i`, at each of which a unit of `K̂_i` has its order `ord_i`; it is well defined because a global
+unit of `U_k̄` is a rational function on `X_k̄` whose divisor, of degree `0`, lies over the `x_i`; and
+`deg̅ ∘ φ = deg̅`, `φ` permuting the geometric points over each `x_i`. As `H²(C̄) = 0`, the connecting map
+`H¹(C̄) → H²(W)` is onto with kernel the image of `1 − φ`, so `deg̅` induces `deg : H²(W) → ℤ`. `deg`
+vanishes on the image of `H²(h)`: since `H¹(Spec K̂_i, 𝔾_m) = 0`, `H²_c(U, 𝔾_m)` injects into
+`H²(U, 𝔾_m)`, which the Hochschild–Serre sequence of `U_k̄ → U` (`H^b(U_k̄, 𝔾_m) = 0` for `b = 1, 2`)
+identifies with `H²(Ẑ, Γ(U_k̄, O)^×)`, torsion as every positive-degree cohomology group of a profinite
+group (Stacks, Lemma 59.57.6, Tag 0DV3); and `ℤ` is torsion-free. In the exact sequence of the fibre of
+`h`, the connecting map `δ_h : H²(W) → H³(fibre h)` has kernel the image of `H²(h)`, so `−deg` defines an
+additive map on the image of `δ_h`, which extends to `w : H³(fibre h) → ℚ` (`ℚ` is divisible). The kernel
+of the projection `π_* : H³(fibre h) → H³_c(U, 𝔾_m)` is the image of `δ_h`, on which `w` takes integer
+values, so `w` modulo `ℤ` descends to the image of `π_*` and extends to `tr` (`ℚ/ℤ` is divisible). For the
+formula, let `x ∈ H¹_c(U, 𝔾_m)`, `z ∈ H²(W)` its image under the first two maps of `cup_n`, and
 `a = [(a₁, a₂)] ∈ H³(RΓ_c(U, 𝔾_m)/n)` with `H³(h/n)(a) = [(0, −z)]`, so `da₁ = 0`, `da₂ = n·a₁` and
 `cup_n(x) = [a₁]`. Then `(h(a₁), h(a₂)) − (0, −z) = d(u₁, u₂) = (du₁, n·u₁ − du₂)` for some `(u₁, u₂)`,
-the class `t = [(a₁, u₁)] ∈ H³(fibre h)` has `π_*(t) = cup_n(x)`, and
-`(0, −z) + n·(a₁, u₁) = d(a₂, −u₂)`, so `δ_h(z) = −n·t`. Hence `n·w(t) = deg(z)` and
-`tr(cup_n(x)) = w(t) = deg(z)/n` modulo `ℤ`; for `x = ∂u`, `deg(z) = Σ_i deg(x_i)·ord_i(u_i)`. The
-projection `H³(RΓ_c(U, 𝔾_m)/n) → H³_c(U, 𝔾_m)` followed by multiplication by `n` is zero (two consecutive
-maps of the long exact sequence of the fibre of `n·id`), so `n·cup_n(x) = 0`.
+the class `t = [(a₁, u₁)] ∈ H³(fibre h)` has `π_*(t) = cup_n(x)`, and `(0, −z) + n·(a₁, u₁) = d(a₂, −u₂)`,
+so `δ_h(z) = −n·t`. Hence `n·w(t) = deg(z)` and `tr(cup_n(x)) = w(t) = deg(z)/n` modulo `ℤ`; for `x = ∂u`,
+`deg(z) = Σ_i deg(x_i)·ord_i(u_i)`. The projection `H³(RΓ_c(U, 𝔾_m)/n) → H³_c(U, 𝔾_m)` followed by
+multiplication by `n` is zero (two consecutive maps of the long exact sequence of the fibre of `n·id`), so
+`n·cup_n(x) = 0`.
 (c) Choose integers `m_i` with `Σ_i m_i·deg(x_i) = 1` and `u_i = ϖ_i^(m_i)` for uniformizers `ϖ_i`; then
 `cup_n(∂u)` is killed by `n` and has trace `1/n`.
 *Needs:* §R02.4.9 *Top-degree duality on an open curve over a finite field*; SchemeAndStackFoundations
@@ -85,6 +85,10 @@ maps of the long exact sequence of the fibre of `n·id`), so `n·cup_n(x) = 0`.
   has total order `1` and gives a class killed by `6` with trace `1/6` for `n = 6`.
 - Points of degrees `2` and `3` with local units of orders `−1` and `1` have total degree
   `−2 + 3 = 1`, so (c) applies although no point is rational.
-- The fibre convention fixes the sign of the formula: with connecting maps induced by `y ↦ (0, y)`,
-  `∂` changes sign while `cup_n`, built from two connecting maps, and the construction of `tr` do not,
-  so the formula would read `−(Σ_i deg(x_i)·ord_i(u_i))/n`.
+- The `tr` of the sketch has `tr(cup_n(x)) = deg̅(x_k̄)/n` for every `x ∈ H¹_c(U, 𝔾_m)`, not only for
+  `x = ∂u`, and in either convention for connecting maps: with `y ↦ (0, y)` the same computation gives
+  `δ_h(z) = −n·t` again. The convention enters the formula of (b) only through `∂`, and `deg̅` is read
+  through `∂̄`, which changes sign with it, so `deg̅` of the base change of `∂u` is
+  `+Σ_i deg(x_i)·ord_i(u_i)` in both. Extending `+deg` instead of `−deg` along `δ_h` gives
+  `−deg̅(x_k̄)/n`, which this identity detects; (b) alone cannot, since `−tr` satisfies its formula
+  with the opposite sign.

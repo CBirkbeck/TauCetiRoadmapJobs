@@ -64,7 +64,7 @@ year = 2006
 venue = "Second edition, BookSurge, 2006; electronic version on the author's page"
 version_note = "second edition as posted by the author; page numbers are the printed ones of that edition (the PDF has eight front pages, so PDF page = printed page + 8); same key as the family's other manifests"
 locator_scheme = "theorem"
-locator = "II, section 2: compact support from the henselian local fields (pp. 165-166), Proposition 2.3 (p. 166), Lemma 2.4 (p. 167), Proposition 2.6 (p. 169); Theorem 3.1 and Corollary 3.3 (p. 177); Theorem 5.2 (p. 199); III, Lemma 8.1 (p. 289)"
+locator = "II, section 2: compact support from the henselian local fields (pp. 165-166), Proposition 2.3 (p. 166), Lemma 2.4 (p. 167), Proposition 2.6 (p. 169); Theorem 3.1 and Corollary 3.3 (p. 177); Theorem 5.2 (p. 199); III, Lemma 8.1 (p. 289), Appendix B, Proposition B.4 (p. 314) and Corollary B.5 (p. 315)"
 url = "https://www.jmilne.org/math/Books/ADTnot.pdf"
 fetched_from = "https://www.jmilne.org/math/Books/ADTnot.pdf"
 fetched_at = "2026-12-25T19:17:46Z"

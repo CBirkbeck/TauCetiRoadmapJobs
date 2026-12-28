@@ -31,7 +31,11 @@ ends `𝔽_p((T))`, grouped as in the README's summary, are:
   term `F_U`, `H^i(C(F)) ≅ H^i_c(U_p, F_U)`, and for lisse `F_U` killed by a prime `ℓ ≠ p` the five fields
   of Top(p, ℓ) hold.
 
-Only the assembly lemma is statable at the pins, and it is stated below. The others are not:
+None of the four headline statements is statable at the pins. Of the statements that go with them,
+the assembly lemma, the one algebraic step of the third, is statable: it is a statement about abelian
+groups and a pairing into characters, with the definitions `Splits` and `Lock` of README 2.6 (b), (c),
+and mentions none of the roadmap's geometric objects; it is the one theorem stated below. What the
+others lack:
 
 * the duality statement, the calibrated trace and the step away from the characteristic need the
   compact complex `C(F)` of a pocket, the compact frame of a commutative group with its cup product

@@ -40,10 +40,14 @@ makes `H²_c(U_k̄, F)` dual to `H⁰(U_k̄, Hom(F, μ_ℓ)) = Hom(F_k̄, μ_ℓ
 followed by the trace `H²_c(U_k̄, μ_ℓ) ≅ ℤ/ℓ` (`U_k̄` is connected); on `H⁰` classes the pairing is
 functoriality followed by the trace. Curve duality is stated over the base `Spec 𝔽_q` with base
 change, so the duality and the trace commute with `φ`, which acts trivially on `ℤ/ℓ`. The dual of the
-coinvariants is the invariants of the dual, and `Hom(F_k̄, μ_ℓ)^φ = Hom(F, μ_ℓ)` (the column `a = 0` of
-the same spectral sequence for the sheaf `Hom(F, μ_ℓ)`); this gives the duality, and for `F = μ_ℓ`,
-`H³_c(U, μ_ℓ) = (ℤ/ℓ)_φ = ℤ/ℓ`. Finally `H²(U_k̄, F) = 0` by the affine Artin vanishing of
-EtaleCohomologyFoundations §F.3 (`affineArtinVanishing`), `U_k̄` being affine of dimension one.
+coinvariants is the invariants of the dual, and `Hom(F_k̄, μ_ℓ)^φ = Hom(F, μ_ℓ)`: sections without
+supports descend, the degree-`0` edge of the Hochschild–Serre spectral sequence of the profinite Galois
+covering `U_k̄ → U` (SchemeAndStackFoundations §2.15, `hochschildSerre_galois_covering`) for the sheaf
+`Hom(F, μ_ℓ)` giving `H⁰(U, Hom(F, μ_ℓ)) = H⁰(U_k̄, Hom(F, μ_ℓ))^(Gal(k̄/𝔽_q))`, and the invariants of
+`Gal(k̄/𝔽_q)` on a discrete module being those of `φ`, whose powers are dense. This gives the duality,
+and for `F = μ_ℓ`, `H³_c(U, μ_ℓ) = (ℤ/ℓ)_φ = ℤ/ℓ`. Finally `H²(U_k̄, F) = 0` by the affine Artin
+vanishing of EtaleCohomologyFoundations §F.3 (`affineArtinVanishing`), `U_k̄` being affine of dimension
+one.
 *Needs:* EtaleCohomologyFoundations §§0.11, F.0.1, F.2.5, F.3 and F.3.0; SchemeAndStackFoundations
 §2.15; Tau Ceti `TauCeti.FiniteField.galoisGroupEquivZHat`, `TauCeti.zHat.h1AddEquivCoinvariants`,
 `TauCeti.zHat.cohomologicalDimension_eq_one` and
@@ -62,3 +66,6 @@ EtaleCohomologyFoundations §F.3 (`affineArtinVanishing`), `U_k̄` being affine 
 - Affineness is needed for the last clause: on the proper `ℙ¹_k̄`, `H²(ℙ¹_k̄, μ_ℓ) ≅ ℤ/ℓ ≠ 0`.
 - For the trivial module `ℤ/2` of `Ẑ` the three groups `H⁰`, `H¹`, `H²` are `ℤ/2`, `ℤ/2` and `0`: the
   vanishing in degree `2` is what makes the spectral sequence two columns wide.
+- Homomorphisms descend through sections without supports, not through the compact-support sequence:
+  for `U = 𝔾_m` over `𝔽_q` and `F = μ_ℓ`, `H⁰(U_k̄, Hom(F, μ_ℓ))^φ = (ℤ/ℓ)^φ = ℤ/ℓ = Hom(F, μ_ℓ)`, while the
+  compact-support term `H⁰_c(U_k̄, ℤ/ℓ)^φ` is `0`, `U_k̄` being affine.

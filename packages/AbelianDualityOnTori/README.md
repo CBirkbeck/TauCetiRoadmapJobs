@@ -89,10 +89,10 @@ pairing and the calibrated trace, and proves the step away from the characterist
   a named statement, and a section that uses one names it among its hypotheses; no section asserts
   one unless it proves it.
   - (RE): for every scheme `X` whose underlying space is noetherian of Krull dimension at most `d`,
-    every abelian sheaf `F` on `X` and every `i > d`, `H^i(X, F)` is torsion. It is the case of
-    SchemeAndStackFoundations §2.28 (torsion of cohomology above the non-torsion locus, the section
-    DivisorClassesOnSurfacesOverFiniteFieldsPartIII writes into SchemeAndStackFoundations) in which no
-    point has a closure of dimension above `d`, so it holds.
+    every abelian sheaf `F` on `X` and every `i > d`, `H^i(X, F)` is torsion. It is the case of the
+    section of SchemeAndStackFoundations Layer 2 on torsion of cohomology above the non-torsion locus
+    (the section DivisorClassesOnSurfacesOverFiniteFieldsPartIII writes into SchemeAndStackFoundations)
+    in which no point has a closure of dimension above `d`, so it holds.
   - The tame class (1.3 (c)), the top class and the coinvariants class (1.4), the duality class
     (3.9 (e)) and `(W_p)` (3.11 (b)) are defined below.
   - The isogeny class is the formal library's class whose fields are the statements of
@@ -120,8 +120,8 @@ pairing and the calibrated trace, and proves the step away from the characterist
   Layer 1 holds §§1.1–1.5 and §1.13, Layer 2 §§2.6–2.8 and §2.14, and Layer 3 §§3.9–3.12. Clause
   letters name the clauses of a section.
 - **Citations of other roadmaps.** On the lines of needs, the roadmaps CrystalsAndSyntomicWindowsPartVI,
-  CrystalsAndSyntomicWindows, NeronModelsAndHeights and AbelianDualityAndLifting are named with no
-  section id, and the Dependencies of each layer give the sections used, with their ids.
+  CrystalsAndSyntomicWindows and AbelianDualityAndLifting are named with no section id, and the
+  Dependencies of each layer give the sections used, with their ids.
 
 **Checks.**
 
@@ -180,8 +180,8 @@ over `𝔽_p`; for `𝔾_m` and for `A` itself, which are not torsion, the fibre
 
 Status. T1: definitions recalled from their owners.
 
-*Needs:* the sections of CrystalsAndSyntomicWindowsPartVI, CrystalsAndSyntomicWindows and
-NeronModelsAndHeights that the Dependencies of this layer list for this section;
+*Needs:* the sections of CrystalsAndSyntomicWindowsPartVI and CrystalsAndSyntomicWindows that the
+Dependencies of this layer list for this section; NeronModelsAndHeights §1.1;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Mathlib `LaurentPolynomial`, `LaurentSeries`.
 
 **Checks.**
@@ -420,8 +420,8 @@ vector is a nowhere vanishing section.
 
 Status. T1.
 
-*Needs:* the sections of CrystalsAndSyntomicWindowsPartVI, CrystalsAndSyntomicWindows and
-NeronModelsAndHeights that the Dependencies of this layer list for this section; SchemeAndStackFoundations §2.11;
+*Needs:* the sections of CrystalsAndSyntomicWindowsPartVI and CrystalsAndSyntomicWindows that the
+Dependencies of this layer list for this section; NeronModelsAndHeights §1.1; SchemeAndStackFoundations §2.11;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Tau Ceti `LaurentPolynomial.instIsPrincipalIdealRing`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_spec`; Mathlib `LaurentSeries`, `CommRing.Pic`.
@@ -430,7 +430,7 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; Tau Ceti `LaurentPolynomi
 
 - *Orders at the two ends.* For `y = T + T²`, `ord_0(ι_0 y) = 1` and `ord_∞(ι_∞ y) = ord(T⁻¹ + T⁻²) = −2`; the
   sum `−1` is nonzero, and `y` is not a unit of `G_p`. The units `cT^i` have order sum `i − i = 0`.
-- *`φ` keeps orders.* `φ(βT³) = (β² + β)T³` in the Check of the Conventions has order `3`.
+- *`φ` keeps orders.* With `β` as in the Check of the Conventions, `φ(βT³) = (β² + β)T³` has order `3`.
 - *The principal ideal hypothesis is needed.* `ℤ[√−5]` is a Dedekind domain that is not principal, and
   its Picard group has two elements, the class of `(2, 1 + √−5)`.
 - *The base need not be a field.* For `R = K = ℤ` and the identity of `Spec ℤ`, which is noetherian, (c)
@@ -469,8 +469,8 @@ Route.
 Status. T1 with EtaleCohomologyFoundations §F.9. The formal library compares `C(F)` with no étale
 cohomology of the roadmaps cited here.
 
-*Needs:* §§1.1 and 1.3; the sections of CrystalsAndSyntomicWindowsPartVI and NeronModelsAndHeights that
-the Dependencies of this layer list for this section; EtaleCohomologyFoundations §F.2.5;
+*Needs:* §§1.1 and 1.3; the sections of CrystalsAndSyntomicWindowsPartVI that the Dependencies of this
+layer list for this section; NeronModelsAndHeights §1.1; EtaleCohomologyFoundations §F.2.5;
 EtaleCohomologyFoundations Layer EC.5 (its section on compact support on a curve as a fibre over the
 henselian local fields); DefectOfValuedFields §4.1; SchemeAndStackFoundations §2.15;
 SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site).
@@ -883,7 +883,7 @@ Status. (a), (d) T1; (b) a definition; (c) T1 given (RE), the top class, the tam
 class arguments of the formal library's statement; (e) T1 with ArithmeticGaloisDuality §R02.4.10.
 
 *Needs:* §§1.1, 1.3, 1.4, 1.5, 2.7, 2.8, 3.9 and 3.10; the sections of CrystalsAndSyntomicWindowsPartVI
-and NeronModelsAndHeights that the Dependencies of this layer list for this section;
+that the Dependencies of this layer list for this section; NeronModelsAndHeights §1.1;
 SchemeAndStackFoundations §2.16; SchemeAndStackFoundations Layer 2 (its section on Godement cochains on
 the small étale site); ArithmeticGaloisDuality Layer R02.4 (its section on a trace on compactly
 supported H³ of the multiplicative group on an open curve).
@@ -1070,7 +1070,8 @@ the folder lean/OAI/NumberTheory/Transcendence.
 *The manuscript.* OAI26TCD, §13.2.1 (p. 64), takes duality on the open set of good reduction from its
 references: Suzuki, *Duality for cohomology of curves with coefficients in abelian varieties*,
 Proposition 3.2.1 and Theorem 3.1.3 (the `p`-part, through groups of height one and their duals), and
-Milne, *Arithmetic Duality Theorems*, III, Lemma 8.1 (p. 289) and Appendix B; its Theorem 1.2 (p. 2) is
+Milne, *Arithmetic Duality Theorems*, III, Lemma 8.1 (p. 289) and Appendix B, Proposition B.4 and
+Corollary B.5 (pp. 314–315); its Theorem 1.2 (p. 2) is
 where that chain ends. The differences, one line each:
 
 - the manuscript works on the open set of the base where `A` has good reduction; the formal library on
@@ -1112,7 +1113,8 @@ statements, the dual, biextensions with their classes and flips, bends, row exte
 criteria and (Rig)
 (AbelianDualityAndLifting §§1.1, 2.3, 2.4 and 3.6, and its Conventions); the étale sheaf of a
 commutative group (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2); torsion of cohomology above
-the non-torsion locus (SchemeAndStackFoundations §2.28), which enters here as the named statement (RE);
+the non-torsion locus (the section of SchemeAndStackFoundations Layer 2 that
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII writes), which enters here as the named statement (RE);
 the Frobenius fibre sequence over a finite field (GaloisActionOnEtaleCohomology §2.7 (a)), the source of
 the hypothesis `h`; Hilbert 90, Gabber's theorem, étale cohomology of fields and limits and `𝔾_m` on
 curves (SchemeAndStackFoundations §§2.11, 2.15, 2.16).
@@ -1222,8 +1224,9 @@ with the invariant map on `H³_c(G_(F,S), μ_m)`), §R02.2.1 and §D7.5, for the
 `etale_cohomology_limits`, `hochschildSerre_galois_covering`) and §2.16 (`curve_Gm_cohomology`: for a
 smooth curve over an algebraically closed field, `H^q(X, 𝔾_m) = 0` for `q ≥ 2`), as stated there; and
 the section of its Layer 2 on Godement cochains on the small étale site (the Godement resolution built
-from geometric points, whose complex of global sections computes `CategoryTheory.Sheaf.H`), which
-CrystalsAndSyntomicWindowsPartVI takes for the complexes of a pocket, used in 1.13, 2.8 (e) and 3.11.
+from geometric points, whose complex of global sections computes `CategoryTheory.Sheaf.H`), the section
+RankGapsOnThickCrosses writes into that layer, which CrystalsAndSyntomicWindowsPartVI takes for the
+complexes of a pocket, used in 1.13, 2.8 (e) and 3.11.
 
 ### From TauCetiRoadmap.DefectOfValuedFields
 
