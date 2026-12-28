@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIII~21",
+  "head": "dfdb36e6610a6075ff82e75c793d44222093924e",
+  "pr": 9677,
+  "folder": "AdicSpacesPartIII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 7614413. Checked the one changed item of R2.6 (the finite part over a henselian local base) against EGA IV4 18.5.11(c) and the proof of Conrad's Lemma A.1.4, recomputed its four Checks including the square-zero counterexample, and checked its consumer fibral-finiteness-scheme-lemma; Mathlib's LocallyQuasiFinite, Algebra.QuasiFinite and LocallyOfFiniteType opened at the pin. The seeded sample has no target in the changed or affected passages. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 22 sorry warnings and no error; fingerprint record strengthened, correct. Three small corrections: the description's account of Mathlib's class, and two on untouched text of Suggested.lean.",
+  "text": "a30cd8132b4340bc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "dfdb36e6610a6075ff82e75c793d44222093924e",
+   "head": "dfdb36e6610a6075ff82e75c793d44222093924e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
