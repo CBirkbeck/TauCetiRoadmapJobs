@@ -383,8 +383,7 @@
      "prerequisites": [
       "roadmap:AbelianDualityAndLifting §1.1",
       "roadmap:NeronModelsAndHeights §1.1",
-      "roadmap:NeronModelsAndHeights §2.2",
-      "gap:family-over-the-torus-window"
+      "roadmap:NeronModelsAndHeights §2.2"
      ],
      "api": [
       {
@@ -1384,17 +1383,6 @@
    "needs": "The connected Néron localization sequence over a dense open of a curve over a finite field, with Ш the classes of L_U(A) trivial outside U.",
    "supplier": "NeronModelsAndSemistableAbelianVarieties",
    "section": "Layer 6: interfaces for modularity and finiteness"
-  },
-  {
-   "slug": "family-over-the-torus-window",
-   "title": "Families over the torus window",
-   "neededBy": [
-    "1.26"
-   ],
-   "detail": "A family over the torus window of the line over F_p: projective abelian schemes A, D over T_p with P making (A, D, P) a dual pair (AbelianDualityAndLifting §1.1(b)), abelian varieties A_eta, D_eta over K with Neron models N, M over P^1 (NeronModelsAndHeights §2.2(a)), and cartesian arrows A -> N, D -> M along the torus inclusion; with the generic arrows and the generic duality. It belongs in TransferToTheTorus Layer 1 (families over a window of any base, its filed §1(a)); that roadmap is not on main and has no design, so the torus-window case is stated here as 1.26.",
-   "needs": "Families over the torus window: the dual pair, generic fibres, Neron models over the line and cartesian arrows.",
-   "supplier": "FunctionFieldLeadingTermsPartII",
-   "section": "Layer 1: Selmer conditions over the torus"
   }
  ]
 }
