@@ -437,9 +437,10 @@ LiftShell.lean: vmap, map, map_fromE, map_vec, red_surj, red_ker, sp, sp_eq, she
 **Checks.**
 - `p = 0` in `T`: the only point trivial modulo `p` is `0`, so `Rel(s) = {(i(u), −(0, u))}` and
   `H_Λ(s)` is the pushout of `E(s) ← Tⁿ → M(T)` along `i` and `u ↦ (0, u)`.
-- The kernel of `κ` contains every point `x` trivial modulo `p` with `p·x = 0`, when `p` is regular on
-  `T`: its weak logarithm `v` has `p·v = 0` (additivity and uniqueness), so `v = 0` and
-  `κ(x) = vec(0) = 0`.
+- The kernel of `κ` contains every point `x` trivial modulo `p` with `p·x = 0`, when `T` is a good test
+  ring: `x` has a weak logarithm `v` (`E` is arc-liftable, CrystalsAndSyntomicWindowsPartIII §§4.4(d)
+  and 4.4(f)), `p·v` is one of `p·x = 0`, and so is `0`, so `p·v = 0` (additivity and uniqueness over a
+  test ring), `v = 0` as `p` is regular on `T`, and `κ(x) = vec(0) = 0`.
 - The points trivial modulo `p` must enter `Rel(s)`. With the vector points alone, the pushout `H°(s)`
   of `E(s) ← Tⁿ → M(T)` at a good test ring `T`, (S5) fails as soon as some `y ∈ E(s)` is trivial
   modulo `p` with `q(y) ≠ 0` (for `T = ℤ_p` and `n ≥ 1`, lift a nonzero point of `A(s)` that dies
@@ -767,9 +768,10 @@ numbering; Section 2A of the published version): `F(Dx) = PED(σ∘x) = p·F₁(
 `F₁` generates `M`, `P` being invertible. As
 `F(x₁, 0) + F₁(0, x₂) = P(σ∘x)`, `P` is the matrix of the normal representation `Ψ` (defined by `F₁` on
 `L` and `F` on `T_Lie`) in the two blocks. Equivalently, the linear map `τ M₁ → M`, `[y]₁ ↦ F₁(y)`,
-`[x] ↦ F(x)`, out of Tau Ceti's tilde module `τ M₁` (`TauCeti.DisplayFrame.Tilde`; well defined by the
-second law) has matrix `P` in the basis of the symbols `[e]₁` of the unit vectors `e` of `L` and `[e]`
-of those of `T_Lie` (`TauCeti.DisplayFrame.tildeBasis`), so it is an isomorphism. And
+`[x] ↦ F(x)`, out of the tilde module `τ M₁` (FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.8,
+read over `F_σ`; Tau Ceti `TauCeti.DisplayFrame.Tilde`; well defined by the second law) has matrix
+`P` in the basis of the symbols `[e]₁` of the unit vectors `e` of `L` and `[e]` of those of `T_Lie`
+(`TauCeti.DisplayFrame.tildeBasis`), so it is an isomorphism. And
 `Φ(F₁(y)) = σ∘y` on `M₁`, by (i), so `Φ` is the matrix of Lau's operator `V♯`, the unique linear map
 with `V♯(F₁(y)) = 1 ⊗ y` (Lau14, Lemma 2.3), while `V` is the matrix of the linearisation `F♯` of `F`.
 No identification with the display of a `p`-divisible group
@@ -789,8 +791,10 @@ Display.lean calls `P` the display matrix and `D·M` the filtered lattice.)
 - The normal decomposition: for `n = 1`, `M₁ = D·M = pT × T`; with the blocks swapped one gets
   `E·M = T × pT`, which is not `M₁`.
 - `p = 2`: `F_σ` has frame constant exactly `2` (`σ(2a) = 2σ(a) = 2·σ_div(2a)`), so it is a `2`-frame,
-  unlike Zink's frame, whose constant `2 − [4]` differs from `2`
-  (FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.3, Checks); for instance `T = ℤ_2`, `σ = id`.
+  unlike Zink's frame over `ℤ_2`, whose constant `2 − [4]` has ghost components `2 − 4^(2ⁿ)`, that is
+  `−2, −14, −254, …`, and differs from `2` (Zink's frame over a ring `R` has constant `2` exactly when
+  `4R = 0`, as for `R = ℤ/4` or `𝔽_2`: FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.3,
+  Checks); for instance `T = ℤ_2`, `σ = id`.
 
 **(e) Packages.** Let `m` be a model (2.3(c)). A *package* `c` of `m` consists of coordinates for `U`
 (CrystalsAndSyntomicWindows §2.3(g)) and: for every ring `T` and `s : R → T`, an abelian group `Q(s)`
@@ -935,7 +939,8 @@ to be the substitution `t ↦ t^p` on `p`-typical curves of a formal group and `
 `FV = VF = p`, on a rational Dieudonné module; the modules here are integral, live on weakly complete
 lifts and come from the universal vector extension.
 
-*Needs:* 1.1, 2.3; FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.3, 0.6 and 0.11; Mathlib
+*Needs:* 1.1, 2.3; FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.3, 0.6, 0.8 and 0.11;
+AbelianSchemesAndArithmeticModuli §§A4.2, A4.6, A4.7 and A4.CR.7.2 (for the comparison of (i) only); Mathlib
 `Matrix.mulVec_surjective_iff_isUnit`, `Derivation`, `DualNumber`; Tau Ceti
 `TauCeti.DeltaRing.IsFrobeniusLift`, `TauCeti.DisplayFrame.ofFrobeniusLift`,
 `TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift`, `TauCeti.NormalPair`,
@@ -1015,7 +1020,8 @@ Prove:
   homomorphisms of fibres over `ρ` to displays over `F_σ`;
 - (b) for a map `φ : T → T′` of good test rings and a Frobenius lift `σ′` of `T′` with `φσ = σ′φ`, a
   strict map of frames `F_σ → F_σ′` (Tau Ceti `TauCeti.DisplayFrame.Hom.ofFrobeniusLift`), the base
-  change of `Δ_X(s, σ)` along it is `Δ_X(φ∘s, σ′)`: base change along a strict frame homomorphism
+  change of `Δ_X(s, σ)` along it (FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.12, its
+  displays read over `F_σ` as above) is `Δ_X(φ∘s, σ′)`: base change along a strict frame homomorphism
   applies `φ` to the matrix of the normal representation (Lau14, Section 2.1, arXiv numbering), and
   `φ(V_(s,σ)) = V_(φ∘s,σ′)` and `φ(P_(s,σ)) = P_(φ∘s,σ′)`; and
   `φ(C(g)) = C(g′)` for the base change `g′` of `g` along the map `S → T′/pT′` induced by `φ`.
@@ -1026,8 +1032,12 @@ and `Ver_t∘σ^*[g] = [g]∘Ver_s` as arrows; apply `L` (1.1(e)), with `L(σ^*[
 has the shape `[[∗, 0], [∗, ∗]]` in (Lie, vector) blocks (1.1(e)), so `D⁻¹CD` is integral. Then
 `Φ_Y·P_Y·σ(D⁻¹CD) = D·σ(D⁻¹CD) = σ(C)·D = σ(C)·Φ_X·P_X = Φ_Y·C·P_X`, and `Φ_Y` is injective
 (3.4(b)(vi)); `C·V_X = V_Y·σ(C)` is `F`-compatibility, and `C·P_X = P_Y·σ(D⁻¹CD)` is
-`F₁`-compatibility on `M₁ = D·M`. (b) 3.4(b)(ii), 3.4(d)(iv) with `V = PE`, and
-`φ(L([g])) = L(φ^*[g])` with `φ^*[g] = [g′]` (1.1(b), 1.1(e)).
+`F₁`-compatibility on `M₁ = D·M`. (b) The base-changed pair is `(M(T′), D·M(T′))` (`φ` entrywise,
+with the extended filtration), and the base change transports `Ψ` through the isomorphism of
+FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.9 from `T′ ⊗ τ(M₁)` to its tilde module, which
+sends `1 ⊗ [e]₁` and `1 ⊗ [e]` to the symbols of the unit vectors of `M(T′)`; so the new `Ψ` has
+matrix `φ(P_(s,σ))`; then 3.4(b)(ii), 3.4(d)(iv) with `V = PE`, and `φ(L([g])) = L(φ^*[g])` with
+`φ^*[g] = [g′]` (1.1(b), 1.1(e)).
 
 **Checks.**
 - For `n = 1` and `C = [[a, b], [c, d]]`, `D⁻¹CD = [[a, b/p], [pc, d]]`: integral exactly when `p`
@@ -1036,7 +1046,7 @@ has the shape `[[∗, 0], [∗, ∗]]` in (Lie, vector) blocks (1.1(e)), so `D�
   `D·M`, its first block vanishing modulo `p` (3.4(b)(iii)).
 - `g = p·id` gives `C = p·1`, a morphism of displays; `g = id` gives `C = 1`.
 
-*Needs:* 1.1, 3.4; FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.11; Tau Ceti
+*Needs:* 1.1, 3.4; FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.9, 0.11 and 0.12; Tau Ceti
 `TauCeti.DisplayFrame.Hom.ofFrobeniusLift`; and the section of CrystalsAndSyntomicWindows that the
 Dependencies of this layer list for this section.
 
@@ -1057,13 +1067,14 @@ Dependencies of this layer list for this section.
 
 3.4 uses 1.1 and, for (h), 2.3; CrystalsAndSyntomicWindows §§1.1(l), 1.2(a), 2.3(a), 2.3(b), 2.3(e),
 2.3(g), 2.3(h) and 2.3(i); CrystalsAndSyntomicWindowsPartII §§1.1(c), 1.1(d) and 1.1(e);
-CrystalsAndSyntomicWindowsPartIII §1.1; AbelianDualityAndLiftingPartII §§1.1(b) and 3.5(e); and
-FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.3, 0.6 and 0.11.
+CrystalsAndSyntomicWindowsPartIII §1.1; AbelianDualityAndLiftingPartII §§1.1(b) and 3.5(e);
+FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.3, 0.6, 0.8 and 0.11; and, for the comparison
+of (i) only, AbelianSchemesAndArithmeticModuli §§A4.2, A4.6, A4.7 and A4.CR.7.2.
 
 3.6 uses 1.5 and 3.4, and 2.3 for its last Check; its Checks use CrystalsAndSyntomicWindows §1.1(c).
 
 3.7 uses 1.1, 3.4, CrystalsAndSyntomicWindows §2.3(b) and
-FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.11.
+FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.9, 0.11 and 0.12.
 
 ## Downstream consumers
 
@@ -1106,8 +1117,9 @@ Cited and not restated:
 - Weakly complete, test and dagger-finite rings with `1 − pa` a unit; reductions; homomorphisms of
   fibres over two bases; vector extensions, universality and universal vector extensions; models:
   AbelianDualityAndLiftingPartII §§1.1(a)–(c), 1.2(b), 1.2(c) and 3.5(e).
-- Frames, `p`-frames and strict maps; normal pairs; the tilde module; the laws of a display:
-  FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.3, 0.6 and 0.11, and Tau Ceti's
+- Frames, `p`-frames and strict maps; normal pairs; the tilde module and its base change along strict
+  maps; the laws of a display and its base change:
+  FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.3, 0.6, 0.8, 0.9, 0.11 and 0.12, and Tau Ceti's
   `TauCeti.DisplayFrame.ofFrobeniusLift`, `TauCeti.DisplayFrame.Hom.ofFrobeniusLift`,
   `TauCeti.NormalPair` and `TauCeti.DisplayFrame.Tilde`.
 - Already in the libraries, and cited at the sections that use them: the determinant criterion for
@@ -1218,9 +1230,25 @@ Downstream consumers above state.
 - §0.3: frames `(S, I, φ, φ₁)` with `I + pS` in the Jacobson radical, the frame constant `θ` with
   `φ(a) = θφ₁(a)`, `p`-frames (`θ = p`) and strict maps.
 - §0.6: normal pairs `(M, M₁)` with `M = L ⊕ T`, `M₁ = L ⊕ IT`, finite free summands.
+- §0.8: the tilde module `τ(M, M₁)` of a normal pair over a frame, functorial in the pair, which is
+  `φ*L ⊕ φ*T` in normal coordinates (3.4(d)).
+- §0.9: for a strict frame map and a normal pair, the canonical isomorphism from the base change of
+  the tilde module to the tilde module of the base-changed pair, natural and compatible with
+  composites (3.7(b)).
 - §0.11: displays over the Dieudonné–Witt frame, with semilinear `Φ`, `Φ₁` satisfying
   `Φ₁(ax) = φ₁(a)Φ(x)`, `Φ = θΦ₁` on `M₁` and `Φ₁(M₁)` generating `M`, and the equivalent normal
   representation `Ψ`; this roadmap reads these laws over the frame of a Frobenius lift.
+- §0.12: the base change of a display along a strict frame map, transporting `Ψ` through the
+  isomorphism of §0.9, functorial on morphisms of displays; read, as §0.11, over the frame of a
+  Frobenius lift (3.7(b)).
+
+### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
+
+- §§A4.2, A4.6, A4.7 and A4.CR.7.2: the universal vector extension `E(A)` of an abelian scheme, with
+  `Lie E(A)` dual to `H¹_dR` and the Hodge sequence `0 → ω_A → H¹_dR → Lie(A^∨) → 0`; the degree-one
+  divided-power realization; Grothendieck–Messing for abelian schemes; and the contravariant
+  crystalline Dieudonné crystal of a Barsotti–Tate group. Used only by the comparison of 3.4(i), by no
+  route.
 
 ## References
 
