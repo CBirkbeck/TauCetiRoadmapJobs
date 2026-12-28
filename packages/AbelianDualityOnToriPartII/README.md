@@ -73,7 +73,11 @@ the two watches whose composite is the test at `p`, and assembles the duality th
   of this roadmap is on Mathlib's small étale site (`AlgebraicGeometry.Scheme.smallEtaleTopology`). For a
   commutative group `A` over a scheme `S` and a morphism `s : X → S`, `A_s` is the étale sheaf of points of
   DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2, whose stalk at a geometric point `x` is `A(O_x)`,
-  `O_x` the strictly henselian local ring of `X` at `x`. No comparison of sites enters.
+  `O_x` the strictly henselian local ring of `X` at `x`. No comparison of sites enters. The formal library
+  OAI26lib works on an étale site of its own, its sheaves given by stalks at geometric points and germs, with
+  Godement cohomology, and identifies that cohomology with Mathlib's `CategoryTheory.Sheaf.H` naturally in maps,
+  pull-backs and connecting maps (StatementComparison/EtalePullback.lean: isoH, isoH_map, isoH_pull, isoH_conn);
+  a statement or closed term of the library that a section records is about the library's own site.
 - **Pockets and cohomology with supports.** Pockets, their compact complexes `C`, the fibre with the sign
   of its connecting map (the class of a cycle `y` goes to that of `(0, −y)`), the pocket of a commutative
   group over `U_p`, the compact frame and the end classes are those of CrystalsAndSyntomicWindowsPartVI
@@ -86,7 +90,7 @@ the two watches whose composite is the test at `p`, and assembles the duality th
   `tr : HC³(𝔾_m) → ℚ/ℤ`; it is *rich* if for every `n ≥ 1` some `x` with `n·x = 0` has `tr(x) = 1/n`. For a
   biextension `B` of `(X, Y)` by `𝔾_m` (AbelianDualityAndLifting 3.6(a)), `B^t` is its flip and `[B]` its
   class; an *extension of `B` at* `x ∈ X(U_p)` is the row extension `0 → 𝔾_m → D → Y → 0` of
-  AbelianDualityAndLifting 3.6(d), called a skein in AbelianDualityOnTori 3.9(a), with connecting map
+  AbelianDualityAndLifting 3.6(d), recalled in AbelianDualityOnTori 3.9(a), with connecting map
   `δ_D` on `HC`; and `cap(tr, B) : HC²(X) → Hom(Y(U_p), ℚ/ℤ)` is the pairing of AbelianDualityOnTori
   3.10(c), `cap(tr, B)(x)(y) = tr(δ_E x)` for every extension `E` of `B^t` at `y`. Locks, `Splits`, watches
   and the test at `n` are those of AbelianDualityOnTori 2.6(b), (c) and 3.10(e).
@@ -349,7 +353,7 @@ is `act` at the seed of `x` (the stamp). Prove:
 **(f) The specialization criterion.** Let `X` be a locally noetherian scheme and `F` an étale sheaf on `X`
 whose specialization maps `F_x → F_y` are injective, along every map of strictly henselian local rings
 `O_x → O_y` over `X` from a geometric point `x` to a geometric point `y` that generalises it (the
-generisation maps of AbelianDualityOnTori 1.2(b)). Prove:
+specialization maps of AbelianDualityOnTori 1.2(b)). Prove:
 
 - a family of stalk values `(f_x)` over the geometric points of an étale `V → X`, compatible with all
   specialization maps, is the family of germs of exactly one section of `F` over `V`;
@@ -487,7 +491,13 @@ The residue duality of the completed cohomology with supports of a vector bundle
 SchemeAndStackFoundations §3.9; its case of the torus over `𝔽_p` is 0.13, and the reading in residues of
 (d) is that case.
 
-Route. (a) The laws are modeled (1.1(e)); the Four clause by clause from (Cart); `power.compact i` is
+Route. (a) `power` is modeled (1.1(e)), the `p`-th power being a homomorphism `𝔾_m → 𝔾_m` of group schemes;
+`dlog`, `wild` and `scale z` are made from their leads (make, 1.1(e)): the formulas `dlog₁`, `C₁` and
+multiplication by `s(z)` at each seed, which commute with the maps `move` (1.1(c)), `δ` and `π` being
+determined by the `p`-basis that a map of seeded local rings preserves. `dlog` is not modeled: a homomorphism
+`𝔾_m → 𝔾_a` over `U_p` is given by a Laurent polynomial `h` over `G_p` with `h(XY) = h(X) + h(Y)`, and comparing
+the monomials `X^i·Y^i` gives `h = 0`, while `dlog₁ T = 1`. The Four clause by clause from (Cart);
+`power.compact i` is
 `H^i(C(p·id)) = p·id` (AbelianDualityOnTori 2.8(b)). (b) The sheaf of points of `𝔾_a` on `X_ét` is
 `U ↦ Γ(U, O_U)`, the étale sheaf of `O_X`, so the vanishing is (QC). `HC^i(𝔾_a)` lies, in the long exact
 sequence of the fibre, between `H^(i−1)` at the two ends and `H^i` of the torus, all affine, so it vanishes for
@@ -1044,19 +1054,32 @@ finiteness of `Ш`.
   the étale cohomology with compact support agree. Here `HC²` of `X` is paired with `Y(U_p)`, not finite flat
   groups, and the `p`-part comes from the watches.
 - (d) Milne, III, Propositions 9.1–9.2 (p. 295), Theorem 9.4 and Corollary 9.5 (p. 297) and Corollary 9.7
-  (p. 298), and II, Proposition 5.1 (p. 197) and Theorem 5.2 (pp. 199–200), treat the duality of `H⁰(U, A)` with
-  `H²_c(U, B)` given finiteness of `Ш`, the Cassels–Tate pairing, and the case of the Jacobian of a fibred surface
-  in which one primary part of `Ш` is finite (9.7, `ℓ = p` allowed); II, 5.1 gives the vanishing above degree two
-  away from `p`. The form here is `Splits` (onto all characters of the rational points, with divisible kernel),
-  with no hypothesis on `Ш`; the vanishing above two holds at `p` as well; 9.7 is not proved here.
+  (p. 298), and II, Proposition 5.1 (p. 197) and Theorem 5.2 (pp. 199–200). III, 9.4 works on `U` with subgroup
+  schemes of the Néron models of `A` and of its dual `B`, given by subgroups of the component groups that are
+  exact annihilators of each other at every closed point: (a) the kernels of the pairing of `H¹(U, B)` with the
+  torsion of `H¹_c(U, A)` are exactly the divisible subgroups; (b) if `Ш(K, A)` is finite, the completion
+  `H⁰(U, A)^` is dual to `H²_c(U, B)`. By 9.5 the Cassels–Tate pairing annihilates only the divisible subgroups;
+  by 9.7, for the Jacobian of the generic fibre of a regular surface fibred over the curve with local fibres of
+  index one, finiteness of one `ℓ`-primary part of `Ш` (`ℓ = p` allowed) is equivalent to the finiteness of `Ш`
+  with the formula of Birch and Swinnerton-Dyer. II, 5.1 and 5.2 give the same away from `p`, for the
+  `m`-primary parts with `m` invertible on `U`, with `H^r_c(U, A)(m) = 0` for `r ≥ 3` (5.1). The form here is
+  `Splits` (onto all characters of the rational points, with divisible kernel), with no hypothesis on `Ш`,
+  where III, 9.4(b) and II, 5.2(c) state the duality of the completed `H⁰` with `H²_c` given finiteness of `Ш`
+  (of `D¹(U, A^t)(m)` in II, 5.2); the vanishing above degree two is that of II, 5.1, here at `p` as well; 9.7
+  is not proved here.
 - (e) Suzuki, *Duality for cohomology of curves with coefficients in abelian varieties*, Theorem 3.1.3 (p. 40):
-  for finite flat `N` over a dense open `U` of a proper smooth curve over a perfect field, `RΓ(U, N^CD)` is dual to
-  `RΓ_c(U, N)` up to shift, by reduction to `U = X`, local duality and a filtration by groups of height one or
-  dual of height one; Proposition 3.2.1 (p. 41), mod `n` duality for Néron models; Theorem A (p. 3) with
-  Theorem 3.4.1 (p. 61), Serre duality for Néron models; Proposition 4.1.4 (p. 65); and over finite fields
-  Propositions 4.2.2, 4.2.3 (p. 67), 4.2.5 (p. 69), 4.2.8 (p. 72), 4.2.10 and Remark 4.2.11 (p. 73), which recovers
-  Milne's III, 8.2. These work in fppf cohomology with Serre duality on a site; here there are the étale site, the
-  torus and one pairing in degree two.
+  for finite flat `N` over a dense open `U` of a proper smooth curve `X` over a perfect field, cup product and
+  trace give an isomorphism `RΓ(U, N^CD) ≅ RΓ_c(U, N)^SD[−1]`, `N^CD` the Cartier dual and `SD` the Serre dual,
+  by reduction to `U = X`, local duality and a filtration by groups of height one or dual of height one;
+  Proposition 3.2.1 (p. 41), mod `n` duality for Néron models over `X`; Theorem A (p. 3) with Theorem 3.4.1
+  (p. 61), Serre duality for Néron models, through a distinguished triangle whose third term is the rational
+  Tate module of the maximal divisible part of `H¹(X, A∨0)`, `A∨0` the identity component of the Néron model of
+  the dual; Proposition 4.1.4 (p. 65), the same over `U`; and over finite fields Propositions 4.2.2 and 4.2.3
+  (p. 67: Pontryagin duality, and the exact sequence for `H²`), 4.2.5 (p. 69: `Ш` is finite exactly when a term
+  formed from a rational Tate module vanishes), 4.2.8 (p. 72: agreement with the Cassels–Tate pairing), 4.2.10
+  and Remark 4.2.11 (p. 73: a Weil-étale triangle, and the recovery of Milne's III, 8.2). These work in fppf
+  cohomology with Serre duality on a site; here there are the étale site, the torus and one pairing in degree
+  two.
 - (f) The manuscript OAI26TCD, Section 13.2.1 (p. 64), works over the open set of good reduction of its base and
   takes the duality from Suzuki, Proposition 3.2.1 and Theorem 3.1.3, and Milne, III, Lemma 8.1 and Proposition
   B.4–Corollary B.5, for the groups `A[n]` and `A^∨[n]`, with groups of height one and their duals for the
@@ -1167,11 +1190,12 @@ complexes in an abelian category; they are stated here, where their first use is
 What it leaves to named roadmaps, by section, as the contracts below record:
 
 - AbelianDualityOnTori: the torus, its ends, pockets and `HC^i`, frames and `cup_n`, `endPair`, the compact frame
-  of `𝔾_m` and good frames (1.1, 1.1(c), (d)); generisation maps (1.2(b)); the tame class and its proof (1.3(c),
+  of `𝔾_m` and good frames (1.1, 1.1(c), (d)); specialization maps (1.2(b)); the tame class and its proof (1.3(c),
   (d)); the top class (1.4(b)) and its proof (2.14); Laurent rings over a field as principal ideal domains
   (1.5(b)); characters, `Splits`, locks and the assembly (2.6(a)–(d)); additivity of `C` (2.7(c)); extensions,
-  functoriality, `endPair` in low degrees, four-term sequences and torsion of `HC^i` (2.8(b)–(e)); skeins, traces,
-  calibration, duality and the duality class (3.9(a)–(e)); the pairing `cap`, rich traces, watches and the test
+  functoriality, `endPair` in low degrees, four-term sequences and torsion of `HC^i` (2.8(b)–(e)); extensions
+  at a point, traces, calibration, duality and the duality class (3.9(a)–(e)); the pairing `cap`, rich traces,
+  watches and the test
   at `n` (3.10(c)–(e)); the statement (W_p), the calibrated trace, with and without class arguments, and richness
   (3.11(a)–(e)); the step at `ℓ ≠ p`, with and without class arguments (3.12(c), (d)).
 - CrystalsAndSyntomicWindowsPartII: unit `p`-bases, `δ`, `π` and the *Laurent examples* (1.2(a), (b), (e)),
@@ -1233,7 +1257,7 @@ coefficients, and does not plan flat duality on curves (Milne, III, Theorem 8.2)
 ### From TauCetiRoadmap.AbelianDualityOnTori
 
 The base. Used as stated there: §1.1 (the torus, ends, pockets, `HC^i`, `endPair`, frames and `cup_n`), §1.1(c)
-(the compact frame of `𝔾_m`) and §1.1(d) (good frames); §1.2(b) (generisation maps of étale sheaves); §1.3(c),
+(the compact frame of `𝔾_m`) and §1.1(d) (good frames); §1.2(b) (specialization maps of étale sheaves); §1.3(c),
 (d) (the tame class and its proof), §1.4(b) (the top class) and §2.14 (its proof); §1.5(b) (`K[T, T⁻¹]` a
 principal ideal domain); §2.6(a) (`ℚ/ℤ` injective: characters extend and factor through maps whose kernel they
 kill), §2.6(b) (`Splits`), §2.6(c) (locks, composition and the criterion from commutation, cokernel and kernel
@@ -1242,9 +1266,9 @@ conditions) and §2.6(d) (the assembly: a finitely generated `Y` with `Lock(d, d
 connecting maps), §2.8(c) (`endPair(x) = 0` exactly when `x` comes from a point over `U_p`; `endPair` onto
 `HC¹(A)` when `H¹(U_p, A_id) = 0`; naturality), §2.8(d) (a four-term exact sequence splits into two short exact
 ones) and §2.8(e) (under (RE), `HC^i` of a coefficient pocket is torsion for `i ≥ 2`; a torsion group with no
-nonzero element killed by a prime is `0`); §3.9(a)–(e) (skeins and `δ_E`, traces and calibration, compatible
-pairings, satisfying duality for dual pairs of projective abelian schemes with `D(U_p)` finitely generated, the
-duality class); §3.10(c) (`cap(tr, B)`, the compatible pairing, natural along bends), §3.10(d) (rich traces; a
+nonzero element killed by a prime is `0`); §3.9(a)–(e) (extensions at a point and `δ_E`, traces and calibration,
+compatible pairings, satisfying duality for dual pairs of projective abelian schemes with `D(U_p)` finitely
+generated, the duality class); §3.10(c) (`cap(tr, B)`, the compatible pairing, natural along bends), §3.10(d) (rich traces; a
 character with the value `1/n` on a group of order `n`) and §3.10(e) (watches, their composition, the test at `n`
 from a watch for `(n, n)`); §3.11(a) (the trace of a good frame, `n·cup_n(x) = 0`), §3.11(b) (the statement (W_p)),
 §3.11(c) (under (RE), (Top) and (Tame), a calibrated trace from (W_p) and `h`), §3.11(d) (calibrated traces are
@@ -1365,6 +1389,7 @@ point with uniformizer `t`, the residue of `f·dt` is the coefficient of `t⁻¹
   folder lean/OAI, commit 25d68c0; machine-written, not refereed, read as text. Files under
   lean/OAI/AlgebraicGeometry/FunctionFieldBSD: CompactSupportDuality/{Gen, Law, LawEt, PocketLaw, Scalar, Residue,
   Column, High, WildBr, Trace, Steps, Transpose, Shift, Whistle, Grid, Weave, Loom, Grids, Cotype, Wild, Watch,
-  Lock, Duality, Spec}.lean, EtaleCohomology/QC.lean and Assembly/BirchSwinnertonDyer.lean.
+  Lock, Duality, Spec}.lean, EtaleCohomology/QC.lean, StatementComparison/EtalePullback.lean and
+  Assembly/BirchSwinnertonDyer.lean.
 - [OAI26TCD] OpenAI, *The Tate conjecture for divisors in positive characteristic*, OpenAI Math Release preprint,
   December 19, 2026 edition, not peer reviewed. Section 13.2.1, duality over the locus of good reduction (p. 64).
