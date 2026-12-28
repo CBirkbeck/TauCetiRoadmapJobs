@@ -86,7 +86,7 @@
      "id": "1.1c",
      "kind": "definition",
      "name": "Crystal.Shell",
-     "statement": "A shell H on a base X: groups H(s) for every ring T and s : R → T; for test rings additive H(φ), vec : M(T) → H(s), jet : M(T) → H(c∘s); for p = 0 in T an additive sp : E(s_id) → H(s); axioms (S1)–(S13) on test rings: functoriality, naturality of vec, injectivity of vec, H(ρ) onto with kernel vec(M) for reductions, naturality of sp, sp(i(w)) = vec(0, w), sp(x) = vec(v) ⇒ q(x) = 0, naturality of jet, H(e₀)(jet v) = 0, H(m_a)(jet v) = jet(av), jet(pv) = vec(ε·pv), and jet(v) = sp(τ(v)) when p = 0.",
+     "statement": "A shell H on a base X: groups H(s) for every ring T and s : R → T; for test rings additive H(φ), vec : M(T) → H(s), jet : M(T) → H(c∘s); for p = 0 in T an additive sp : E(s_id) → H(s); axioms (S1)–(S13) on test rings: functoriality, naturality of vec, injectivity of vec, for a reduction ρ, H(ρ) onto and every element of its kernel of the form vec(v), naturality of sp, sp(i(w)) = vec(0, w), sp(x) = vec(v) ⇒ q(x) = 0, naturality of jet, H(e₀)(jet v) = 0, H(m_a)(jet v) = jet(av), jet(pv) = vec(ε·pv), and jet(v) = sp(τ(v)) when p = 0.",
      "hypotheses": [
       "p a natural number",
       "X a base"
@@ -111,6 +111,11 @@
        "name": "vectors_alone",
        "kind": "non-example",
        "statement": "H(s) = M(T) with vec = id is no shell once A has a nonzero point over some s_id with p = 0 in T: (S8) would force q(x) = 0 on E(s_id) while q is onto."
+      },
+      {
+       "name": "kernel_inclusion",
+       "kind": "non-example",
+       "statement": "(S5) is an inclusion: for p = 0 in a nonzero T, n ≥ 1 and ρ = id_T, ker H(ρ) = 0 by (S1) while vec(M(T)) ≅ T^(2n) ≠ 0; with (S2) and (S3) the kernel of H(ρ) is exactly vec(p·M(T))."
       }
      ]
     },

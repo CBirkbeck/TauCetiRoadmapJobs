@@ -110,12 +110,17 @@ of its display (3.7).
 - **Locators.** Paths in OAI26lib locators are relative to the folder
   `lean/OAI/AlgebraicGeometry/FunctionFieldBSD` of the repository, at the commit the references give;
   declaration names follow the path, in parentheses.
-- **Acceptance test.** The Lean file states 1.1(f) at its general level and, for a good test ring
-  with a Frobenius lift `σ` and matrices `Φ`, `P` with `ΦP = D`, `P` invertible and `V = PE`, the
-  display laws of 3.4(d) over Tau Ceti's frame `TauCeti.DisplayFrame.ofFrobeniusLift`. The other
-  headlines speak of objects that neither Mathlib nor Tau Ceti has at the pins (groups given by their
-  points over a base, universal vector extensions with coordinates, homomorphisms of fibres, the weak
-  logarithm and the class of weak universality), so they are not stated there.
+- **Acceptance test.** The Lean file states 1.1(f) at its general level, on Mathlib's matrices. The
+  four headlines of the summary speak of objects that neither Mathlib nor Tau Ceti has at the pins
+  (groups given by their points over a base, universal vector extensions with coordinates,
+  homomorphisms of fibres, shells and initial shells, the weak logarithm and the class of weak
+  universality), and the crystal headline (3.4(b)–(d)) also needs a display over a frame, which Tau
+  Ceti does not define (it has the frame `TauCeti.DisplayFrame.ofFrobeniusLift` and normal pairs).
+  The module docstring names each of them as not statable, with these missing carriers, and nothing
+  is stated in their place. In particular the display laws for matrices assumed to satisfy
+  `ΦP = D`, `P` invertible and `V = PE` are not stated: such a statement mentions no base and no
+  initial shell (`P = 1`, `Φ = D` and `V = E` over `ℤ_3` meet its hypotheses), so it does not test
+  the construction of `P` that 3.4(d) asserts.
 
 ## Layer 1: Shells and initial shells over weakly complete test rings
 
@@ -190,6 +195,9 @@ jet_p, jet_sp.)
 - Vectors alone are no shell once `A` has a nonzero point over some `s_id` with `p = 0` in `T`: with
   `H(s) = M(T)` and `vec = id`, every `sp(x)` lies in `vec(M(T))`, so (S8) would force `q(x) = 0` for
   every `x ∈ E(s_id)`, while `q` is onto `A(s_id)`.
+- (S5) is an inclusion, not an equality: for `p = 0` in a nonzero `T` and `n ≥ 1`, `id_T` is a
+  reduction and `H(id_T) = id` by (S1) has kernel `0`, while `vec(M(T)) ≅ T^(2n)` is nonzero. By
+  (S5), (S2) and (S3) at `S`, the kernel of `H(ρ)` is exactly `vec(p·M(T))`, which is `0` there.
 
 **(d) First consequences**, for a shell `H` and test rings.
 - (i) For `p = 0` in `T`: `sp(x) = vec(v)` exactly when `x = i(w)` and `v = (0, w)` for some `w`; `sp`
@@ -563,7 +571,10 @@ and AbelianDualityAndLiftingPartII that the Dependencies of this layer list for 
 ### Examples
 
 - For `p = 0` in `T`, `H_Λ(s)` is the pushout of `E(s)` and `M(T)` along the vector points.
-- For `n = 0` every shell of this layer is `0`.
+- For `n = 0`, `H_Λ` is `0` at every ring (2.2(b), Checks), and every initial shell on a base of rank
+  `0`, `H_m` among them, is `0` at every test ring (1.5(a), against the zero shell). At a ring that is
+  not a test ring the axioms of a shell and of initiality impose nothing: the zero shell given the
+  group `ℤ/2` at those rings alone is still an initial shell, and 2.3(b) keeps all of `H(s∘γ)` there.
 - For a model whose `j` and `r` are inverse isomorphisms (`B` lifts `A`), `ι∘r = [j∘r] = id`, so
   `e = 1`, `pr_s = id`, and `H_m(s) = H_Λ(s)` as groups, with `vec` composed with `s(I)`.
 
@@ -799,8 +810,8 @@ MapLaw, Law, and the complex in its docstring; Package.lean: ModLaw, Package.)
 - The composite at `x`: `∇(Dx − P(σ∘x)) − ∇(Dx) + PE(σ∘∇(Dx)) = −∇(P(σ∘x)) + V(σ∘∇(Dx)) = 0` by (L7).
 - The induced map is well defined: two `q` with `pt(q) = a` differ by `ins(x)` (D3), whose image
   under `(d, θ)` is the image of `x` under the first map.
-- `n = 0`: `M(T) = 0`, every `Q(s)` with (L1) and (D3), (D4) is `A(r)`, a point, and the complex is
-  `0 → 0 → 0`.
+- `n = 0`: `M(T) = 0`; at a good test ring, where (L1), (D3) and (D4) apply, `Q(s)` is `A(r)`, a
+  point, and the complex is `0 → 0 → 0`. At other rings no law applies, and `Q(s)` may be any group.
 
 **(f) The package of an initial shell.** Let `m` be a model and `H` an initial shell on `X_m`. The
 following is a package `c_H` of `m`: the coordinates of `X_m`; `Q(s)` of 1.1(g) for every `T`; for a
@@ -986,7 +997,10 @@ Dependencies of this layer list for this section.
 
 - `T = ℤ_p` with `σ = id`: the frame `(ℤ_p, pℤ_p, id, pa ↦ a)` and, for every initial shell, a display
   `(M(ℤ_p), D·M(ℤ_p), V, P)` with `VΦ = p`.
-- For `n = 0` every package is zero and the three-term complex is `0 → 0 → 0`.
+- For `n = 0` every package has `Q(s) = 0` at every good test ring `T`, since `M(T)` and `A(r)` are `0`
+  ((L1), (D3), (D4)); its matrices there are empty and the three-term complex is `0 → 0 → 0`. The laws
+  say nothing at other rings: a package may give `Q(s) = ℤ/2` for `s` into a field of characteristic
+  `p`, which is not a good test ring (`p` is not regular on it).
 - The rescaled shell of 1.5 over `GW` with `U = (1 + pT)·1`, transporting `Φ` to
   `(1 + pT^p)Φ(1 + pT)⁻¹`.
 
