@@ -2,7 +2,7 @@
  "roadmap": "CrystalsAndSyntomicWindowsPartIV",
  "title": "Crystals and syntomic windows, part IV: the crystal of a universal vector extension",
  "parent": "CrystalsAndSyntomicWindows",
- "summary": "Fourth of seven parts serving, through CrystalsAndSyntomicWindowsPartV–VII and the planned FunctionFieldLeadingTermsPartIII and PartIV, the Birch–Swinnerton-Dyer statement over global function fields of DivisorClassesOnSurfacesOverFiniteFields. Builds bases, arrows, shells, responses and initial shells over weakly complete test rings with the group Q (1.1) and their uniqueness (1.5); the initial shell of a lifting (2.2) and, through retracts, of a model given weak universality (2.3); and on an initial shell the comparison matrices, Frobenius and Verschiebung matrices with VΦ = ΦV = p, the connection ∇ = δ + G, the display matrix P with ΦP = D, V = PE and its display over the p-frame of a Frobenius lift, the map d, packages with their laws and three-term complex, and the class of crystal theories with its construction (3.4), plus transport between initial shells (3.6) and functoriality of the display (3.7). Plan ids 1.1a, 2.2d, 3.4g, … are the README clauses 1.1(a), 2.2(d), 3.4(g), …; 3.4(g), (h) are the headline.",
+ "summary": "Fourth of seven parts serving, through CrystalsAndSyntomicWindowsPartV–VII and the planned FunctionFieldLeadingTermsPartIII and PartIV, the Birch–Swinnerton-Dyer statement over global function fields of DivisorClassesOnSurfacesOverFiniteFields. Builds bases, arrows, shells, responses and initial shells over weakly complete test rings with the group Q (1.1) and their uniqueness at test rings (1.5); the initial shell of a lifting (2.2) and, through retracts, of a model given weak universality (2.3); and on an initial shell the comparison matrices, Frobenius and Verschiebung matrices with VΦ = ΦV = p, the connection ∇ = δ + G, the display matrix P with ΦP = D, V = PE and its display over the p-frame of a Frobenius lift, the map d, packages with their laws and three-term complex, and the class of crystal theories with its construction (3.4), plus transport between initial shells (3.6) and functoriality of the display (3.7). Plan ids 1.1a, 2.2d, 3.4g, … are the README clauses 1.1(a), 2.2(d), 3.4(g), …; 3.4(g), (h) are the headline.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -339,12 +339,12 @@
       "target:2.2a",
       "target:1.1c",
       "roadmap:CrystalsAndSyntomicWindows §1.2(i)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §1.2(b)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §1.2(c)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.4(a)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.4(d)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.4(f)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.4(g)"
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.2(b)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.2(c)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(a)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(d)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(f)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(g)"
      ],
      "api": [],
      "tests": [
@@ -405,11 +405,11 @@
       "target:2.2b",
       "target:2.2c",
       "target:1.1e",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §1.2(f)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.4(c)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.4(d)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.4(e)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.4(f)"
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.2(f)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(c)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(d)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(e)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §4.4(f)"
      ],
      "api": [],
      "tests": [
@@ -504,7 +504,7 @@
       "target:2.3b",
       "target:1.1b",
       "roadmap:CrystalsAndSyntomicWindowsPartIII §1.1",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII §1.3(c)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §3.3(c)",
       "roadmap:AbelianDualityAndLiftingPartII §1.1(b)",
       "roadmap:AbelianDualityAndLiftingPartII §3.5(e)"
      ],
@@ -820,7 +820,7 @@
      "id": "3.6",
      "kind": "theorem",
      "name": "Crystal.Initial.transport",
-     "statement": "For a prime p, initial shells H, H′ on one base with u_s, U = U_s of 1.5, a good test ring T, a Frobenius lift σ and a derivation δ: θ′∘u = U·θ and G′ = (UG − δ(U))U⁻¹; Φ′ = σ(U)ΦU⁻¹, V′ = UVσ(U)⁻¹; P′ = U·P·W with DW = σ(U)⁻¹D (W = 1 + END for σ(U)⁻¹ = 1 + pN); d′∘u = U·d and u∘ins = ins′∘(D⁻¹UD); C′(g) = Ū_t C(g) U_s⁻¹. So the package of a model is determined by its base up to this transport.",
+     "statement": "For a prime p, initial shells H, H′ on one base with u_s, U = U_s of 1.5, a good test ring T, a Frobenius lift σ and a derivation δ: θ′∘u = U·θ and G′ = (UG − δ(U))U⁻¹; Φ′ = σ(U)ΦU⁻¹, V′ = UVσ(U)⁻¹; P′ = U·P·W with DW = σ(U)⁻¹D (W = 1 + END for σ(U)⁻¹ = 1 + pN); d′∘u = U·d and u∘ins = ins′∘(D⁻¹UD); C′(g) = Ū_t C(g) U_s⁻¹. So at every test ring the package of a model is determined by its base up to this transport and the bijections u_s; at a ring that is not a test ring Q(s) = H(s) is not constrained by the base.",
      "hypotheses": [
       "p prime",
       "T a good test ring",
@@ -848,12 +848,17 @@
       {
        "name": "swapped_formula",
        "kind": "non-example",
-       "statement": "For U = (1 + pT)·1 over GW with σ(T) = T^p, Φ″ = UΦσ(U)⁻¹ would give V′Φ″ = p·((1 + pT)/(1 + pT^p))² ≠ p."
+       "statement": "For rank n ≥ 1 and U = (1 + pT)·1 over GW with σ(T) = T^p, Φ″ = UΦσ(U)⁻¹ would give V′Φ″ = p·((1 + pT)/(1 + pT^p))² ≠ p; for n = 0 the empty matrices agree."
       },
       {
        "name": "G_sign",
        "kind": "non-example",
        "statement": "For U = u·1, G′ = G − u⁻¹δ(u); the opposite sign leaves 2δ(u)e_i in ∇′(ue_i) − U∇(e_i)."
+      },
+      {
+       "name": "off_test_rings",
+       "kind": "non-example",
+       "statement": "Rank-zero model, H = H_m and H′ the zero shell with ℤ/2 at the rings that are not test rings: at s : R → R[1/p] (1 − p·(1/p) = 0 not a unit) Q(s) = 0 and Q′(s) = ℤ/2, and no u_s is defined; both are 0 at every test ring."
       }
      ]
     },
@@ -933,16 +938,16 @@
    "roadmap": "CrystalsAndSyntomicWindowsPartIII",
    "sections": [
     "§1.1",
-    "§1.2(b)",
-    "§1.2(c)",
-    "§1.2(f)",
-    "§1.3(c)",
-    "§2.4(a)",
-    "§2.4(c)",
-    "§2.4(d)",
-    "§2.4(e)",
-    "§2.4(f)",
-    "§2.4(g)"
+    "§2.2(b)",
+    "§2.2(c)",
+    "§2.2(f)",
+    "§3.3(c)",
+    "§4.4(a)",
+    "§4.4(c)",
+    "§4.4(d)",
+    "§4.4(e)",
+    "§4.4(f)",
+    "§4.4(g)"
    ],
    "what": "good test rings; weak universality; tiny points and points trivial modulo a; divisibility of the logarithmic derivative; coordinates of a model; the weak logarithm, arcs, arc-liftability and interpolation"
   },

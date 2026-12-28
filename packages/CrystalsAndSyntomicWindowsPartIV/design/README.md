@@ -42,11 +42,11 @@ models; and on FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII and Tau Ceti fo
 ## How to read the build
 
 Layer 1 below builds bases, arrows, shells, responses, initial shells and the group `Q` of a shell
-(1.1), and the uniqueness of initial shells up to a canonical isomorphism (1.5). Layer 2 builds
-initial shells: for a lifting (2.2), then for retracts and models (2.3). Layer 3 builds the crystal of
-an initial shell, its Frobenius, Verschiebung, connection, display matrix, packages and the class of
-crystal theories (3.4), its transport between initial shells on one base (3.6) and the functoriality
-of its display (3.7).
+(1.1), and the uniqueness of initial shells on one base, at test rings, up to a canonical isomorphism
+(1.5). Layer 2 builds initial shells: for a lifting (2.2), then for retracts and models (2.3). Layer 3
+builds the crystal of an initial shell, its Frobenius, Verschiebung, connection, display matrix,
+packages and the class of crystal theories (3.4), its transport between initial shells on one base (3.6)
+and the functoriality of its display (3.7).
 
 ## Conventions
 
@@ -110,17 +110,15 @@ of its display (3.7).
 - **Locators.** Paths in OAI26lib locators are relative to the folder
   `lean/OAI/AlgebraicGeometry/FunctionFieldBSD` of the repository, at the commit the references give;
   declaration names follow the path, in parentheses.
-- **Acceptance test.** The Lean file states 1.1(f) at its general level, on Mathlib's matrices. The
-  four headlines of the summary speak of objects that neither Mathlib nor Tau Ceti has at the pins
-  (groups given by their points over a base, universal vector extensions with coordinates,
-  homomorphisms of fibres, shells and initial shells, the weak logarithm and the class of weak
-  universality), and the crystal headline (3.4(b)–(d)) also needs a display over a frame, which Tau
-  Ceti does not define (it has the frame `TauCeti.DisplayFrame.ofFrobeniusLift` and normal pairs).
-  The module docstring names each of them as not statable, with these missing carriers, and nothing
-  is stated in their place. In particular the display laws for matrices assumed to satisfy
-  `ΦP = D`, `P` invertible and `V = PE` are not stated: such a statement mentions no base and no
-  initial shell (`P = 1`, `Φ = D` and `V = E` over `ℤ_3` meet its hypotheses), so it does not test
-  the construction of `P` that 3.4(d) asserts.
+- **Acceptance test.** The Lean file states no theorem. The lifting lemmas of 1.1(f) are statable on
+  Mathlib's matrices, but they are lemmas on arbitrary matrices over an arbitrary ring, not headlines,
+  and stay README targets; the module docstring says so. The four headlines of the summary speak of
+  objects that neither Mathlib nor Tau Ceti has at the pins (groups given by their points over a base,
+  universal vector extensions with coordinates, homomorphisms of fibres, shells and initial shells, the
+  weak logarithm and the class of weak universality), and the crystal headline (3.4(b)–(d)) also needs a
+  display over a frame, which Tau Ceti does not define (it has the frame
+  `TauCeti.DisplayFrame.ofFrobeniusLift` and normal pairs). The module docstring names each of them as
+  not statable, with these missing carriers, and nothing is stated in their place.
 
 ## Layer 1: Shells and initial shells over weakly complete test rings
 
@@ -386,9 +384,9 @@ CrystalsAndSyntomicWindowsPartII §1.2 and AbelianDualityAndLiftingPartII §§1.
 
 Throughout this section `p` is a prime. Points trivial modulo `p`, their congruence subgroups, tiny
 points and the coordinates of the logarithmic derivative are those of CrystalsAndSyntomicWindowsPartIII
-§§1.2(b), 1.2(c) and 1.2(f): a point `x ∈ G(s)` is *trivial modulo `a ∈ T`* if every ring map out of `T`
+§§2.2(b), 2.2(c) and 2.2(f): a point `x ∈ G(s)` is *trivial modulo `a ∈ T`* if every ring map out of `T`
 killing `a` sends it to `0`. Weak logarithms, arcs, arc-liftable groups and interpolation are those of
-CrystalsAndSyntomicWindowsPartIII §§2.4(a) and 2.4(c)–(g).
+CrystalsAndSyntomicWindowsPartIII §§4.4(a) and 4.4(c)–(g).
 
 **(a) Liftings.** A *lifting* `Λ` consists of a ring `R`; a commutative group `A` over `Spec R`; a
 universal vector extension `U = (E, q, i)` of `A` of rank `n`; coordinates for `U`; and the hypothesis
@@ -400,10 +398,10 @@ CrystalsAndSyntomicWindows §2.3(d) has its theorem for that class. Its base `X_
 **(b) The shell of a lifting.** For `s : R → T` let `Rel(s) ⊆ E(s) × M(T)` be the set of pairs
 `(i(u) + x, −((0, u) + v))` with `u ∈ Tⁿ`, `x ∈ E(s)` trivial modulo `p`, and `v` a weak logarithm of
 `x` in the tangent basis of `E`. It is a subgroup: the points trivial modulo `p` form a subgroup
-(CrystalsAndSyntomicWindowsPartIII §1.2(c)); `0` is a weak logarithm of `0` and weak logarithms add
-(CrystalsAndSyntomicWindowsPartIII §2.4(f)); `−v` is a weak logarithm of `−x` by the definition
-(CrystalsAndSyntomicWindowsPartIII §2.4(a)), tiny points being additive in their vector
-(CrystalsAndSyntomicWindowsPartIII §1.2(b)). Put `H_Λ(s) = (E(s) × M(T))/Rel(s)`, with
+(CrystalsAndSyntomicWindowsPartIII §2.2(c)); `0` is a weak logarithm of `0` and weak logarithms add
+(CrystalsAndSyntomicWindowsPartIII §4.4(f)); `−v` is a weak logarithm of `−x` by the definition
+(CrystalsAndSyntomicWindowsPartIII §4.4(a)), tiny points being additive in their vector
+(CrystalsAndSyntomicWindowsPartIII §2.2(b)). Put `H_Λ(s) = (E(s) × M(T))/Rel(s)`, with
 `κ : E(s) → H_Λ(s)` and `vec : M(T) → H_Λ(s)` from the two factors; `H_Λ(φ)` is induced by `E(φ) × φ`;
 `sp = κ` (for `p = 0` in `T`); `jet(v) = κ(τ(v))`, where `τ(v) ∈ E(c∘s)` is the first-order point with
 coordinates `v`. So `κ(i(u)) = vec(0, u)`, `κ(x) = vec(v)` for `x` trivial modulo `p` with weak
@@ -411,16 +409,16 @@ logarithm `v`, and every element is `κ(y) + vec(w)`. *Theorem*: `H_Λ` is a she
 
 Route T2, by axiom. (S3): if `vec(w) = 0` then `0 = i(u) + x` and `w = −((0, u) + v)`; `x = i(−u)` is
 a vector point trivial modulo `p`, whose weak logarithm is `(0, −u)`
-(CrystalsAndSyntomicWindowsPartIII §2.4(g)(iii)), and weak logarithms over a test ring are unique
-(CrystalsAndSyntomicWindowsPartIII §2.4(f)), so `w = 0`. (S7): the relation with `x = 0`. (S8): for
+(CrystalsAndSyntomicWindowsPartIII §4.4(g)(iii)), and weak logarithms over a test ring are unique
+(CrystalsAndSyntomicWindowsPartIII §4.4(f)), so `w = 0`. (S7): the relation with `x = 0`. (S8): for
 `p = 0` in `T` a point trivial modulo `p` is `0`, so `κ(y) = vec(w)` gives `y = i(u)`. (S4):
 `E(s) → E(ρ∘s)` is onto (CrystalsAndSyntomicWindows §1.2(i)), as is `M(T) → M(S)`. (S5): if
 `κ(y) + vec(w)` dies under `ρ`, then `E(ρ)(y) = i(ū)` and `ρ∘w = −(0, ū)` (points trivial modulo `p`
 over `S` vanish); lift `ū` to `u`; `y − i(u)` maps to `0` under `ρ`, hence is trivial modulo `p`
 (every map killing `p` factors through `ρ`) and has a weak logarithm `l` (`T` is a test ring, `p` a
-prime and `E` arc-liftable, CrystalsAndSyntomicWindowsPartIII §§2.4(d) and 2.4(f)); so
+prime and `E` arc-liftable, CrystalsAndSyntomicWindowsPartIII §§4.4(d) and 4.4(f)); so
 `κ(y) + vec(w) = vec(l + (0, u) + w)`. (S12): `τ(pv)` is trivial modulo `p` with weak logarithm `ε·pv`
-(CrystalsAndSyntomicWindowsPartIII §2.4(g)(ii)). (S13) is the definition; (S1), (S2), (S6) and
+(CrystalsAndSyntomicWindowsPartIII §4.4(g)(ii)). (S13) is the definition; (S1), (S2), (S6) and
 (S9)–(S11) are naturality. (OAI26lib, CrystallineCohomology/LiftQuot.lean: M, Log, exists_log,
 neg_log, relations, Group, pair, fromE, vec, decomp, fromE_eq_vec, fromE_i, fromE_log, vec_inj;
 LiftShell.lean: vmap, map, map_fromE, map_vec, red_surj, red_ker, sp, sp_eq, shell.)
@@ -464,14 +462,14 @@ problem.)
 - *Step 4 (constancy).* Let `δ` be a derivation of `T` whose map `1 + εδ : T → T[ε]` agrees with `c`
   on `s(R)` and on `t(R_Y)`, with `(1 + εδ)^*f = f[ε]`. Then `δ(w(x)) = 0` coordinatewise:
   `E(1 + εδ)(x) = E(c)(x) + τ(u)` with `u` divisible by `p` for `x` trivial modulo `p`
-  (CrystalsAndSyntomicWindowsPartIII §1.2(f)), so naturality, additivity and Step 3 give, for the
+  (CrystalsAndSyntomicWindowsPartIII §2.2(f)), so naturality, additivity and Step 3 give, for the
   arrow `f[ε]`, `w(x) + εδ(w(x)) = w(x) + 0`.
 - *Step 5 (vanishing).* `w(x) = 0`. If `p = 0` in `T`, `x = 0`. Otherwise `T` is a good test ring and
   there is an arc over it: a good test ring `S` with `i₁ : T → S`, retractions `left, right : S → T` of
   `i₁`, a derivation `δ` of `S` vanishing on `i₁(T)` and an additive `ℓ : S → T` with
-  `p·ℓ(δr) = right(r) − left(r)` (CrystalsAndSyntomicWindowsPartIII §2.4(c), `p` being a prime), and a
+  `p·ℓ(δr) = right(r) − left(r)` (CrystalsAndSyntomicWindowsPartIII §4.4(c), `p` being a prime), and a
   point `y` of `E` over `S`, trivial modulo `p`, with `E(left)(y) = 0` and `E(right)(y) = p·x`
-  (interpolation, CrystalsAndSyntomicWindowsPartIII §§2.4(d) and 2.4(e)). By Step 4 for `i₁^*f` (`δ`
+  (interpolation, CrystalsAndSyntomicWindowsPartIII §§4.4(d) and 4.4(e)). By Step 4 for `i₁^*f` (`δ`
   vanishes on `i₁(T)`), `δ(w(y)) = 0`, so `right∘w(y) = left∘w(y)`, that is `p·w(x) = w(p·x) = w(0) = 0`,
   and `p` is regular on `T`.
 
@@ -549,17 +547,17 @@ vector extension `U` of rank `n`; a commutative group `B` over `Spec R` with a u
 `U_B`; and homomorphisms of fibres `j : (A, id_k) → (B, π)` and `r : (B, π) → (A, id_k)` with
 `r∘j = id`. So `A` is a retract of `B` modulo `p`; `B` is not required to lift `A`.
 `Idx_m = {1, …, n} ⊔ {1, …, n}`. Its base `X_m` is `(R, k, π, A, U)` with coordinates for `U`, which
-exist (CrystalsAndSyntomicWindowsPartIII §1.3(c)) and are chosen. *Theorem.* Given the class of weak
+exist (CrystalsAndSyntomicWindowsPartIII §3.3(c)) and are chosen. *Theorem.* Given the class of weak
 universality (CrystalsAndSyntomicWindowsPartIII §1.1: for every natural number `p`, every ring `K`
 dagger-finite at `p`, every universal vector extension over `Spec K`, every test ring `T` and every
 `s : K → T`, the extension is universal at `s` for the class of test rings), `X_m` has an initial shell
 `H_m`. Route T1 from (b) and 2.2(d): `(R, B, U_B)` with chosen coordinates (which exist,
-CrystalsAndSyntomicWindowsPartIII §1.3(c)) is a lifting `Λ` by the class; with `γ = id_R`, the arrows
+CrystalsAndSyntomicWindowsPartIII §3.3(c)) is a lifting `Λ` by the class; with `γ = id_R`, the arrows
 `ι = [j]` and `[r]` of 1.1(b) for the reduction `π` satisfy `[r]∘ι = [r∘j] = id`; apply (b) to the
 initial shell `H_Λ` of 2.2(d). `H_m` depends on the choices made (two systems of coordinates and the
 pair `(I, J)`); what follows uses only that `H_m` is an initial shell on `X_m`, and 1.5 relates any two
-such. (OAI26lib, CrystallineCohomology/Model.lean: Model; ModelInitial.lean: base, lifting, summand,
-initial; WeakCompletion/WeakUniversality.lean: WeakUniversality.)
+such at every test ring. (OAI26lib, CrystallineCohomology/Model.lean: Model; ModelInitial.lean: base,
+lifting, summand, initial; WeakCompletion/WeakUniversality.lean: WeakUniversality.)
 
 **Checks.**
 - `A = Spec k` (`n = 0`): `B = Spec R` with `j = r = id` is a model, and `H_m = 0`.
@@ -581,10 +579,10 @@ and AbelianDualityAndLiftingPartII that the Dependencies of this layer list for 
 ### Dependencies
 
 2.2 uses 1.1, CrystalsAndSyntomicWindows §§1.2(i), 2.3(d), 2.3(e) and 2.3(g),
-CrystalsAndSyntomicWindowsPartIII §§1.2(b), 1.2(c), 1.2(f), 2.4(a), 2.4(c), 2.4(d), 2.4(e), 2.4(f) and
-2.4(g), and AbelianDualityAndLiftingPartII §§1.2(b) and 1.2(c); 2.3 uses 1.1, 2.2,
+CrystalsAndSyntomicWindowsPartIII §§2.2(b), 2.2(c), 2.2(f), 4.4(a), 4.4(c), 4.4(d), 4.4(e), 4.4(f) and
+4.4(g), and AbelianDualityAndLiftingPartII §§1.2(b) and 1.2(c); 2.3 uses 1.1, 2.2,
 CrystalsAndSyntomicWindows §§2.3(a), 2.3(e) and 2.3(g), CrystalsAndSyntomicWindowsPartIII §§1.1 and
-1.3(c), and AbelianDualityAndLiftingPartII §§1.1(b) and 3.5(e).
+3.3(c), and AbelianDualityAndLiftingPartII §§1.1(b) and 3.5(e).
 
 ## Layer 3: The crystal of an initial shell and the class of crystal theories
 
@@ -727,10 +725,12 @@ factors through `e₀`, so `H(σ₁)(q) = 0` and `vec(Φ·d(q)) = (Fr)_*(q)`; ap
 `vec(p·d(q)) = p·q = jet(pv) = vec(ε·pv)` by 1.1(g)(vii) and (S12); `p` is regular on `T[ε]`; then
 1.1(g)(vii) for `pt`.
 
-*The display (T1, from (i)–(iii)).* Let `F_σ = (T, pT, σ, pa ↦ σ(a))`: as `p` is regular on `T` and
-lies in its Jacobson radical (`T` is weakly complete), this is a `p`-frame in the sense of
-FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.3, Tau Ceti's `TauCeti.DisplayFrame.ofFrobeniusLift`
-with frame constant `p` (`TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift`). Put `M = M(T)` and
+*The display (T1, from (i)–(iii)).* Let `F_σ = (T, pT, σ, σ_div)`, where the divided Frobenius
+`σ_div : pT → T` is `pa ↦ σ(a)` (well defined, `p` being regular; it is not the `σ₁` of (xii)): as `p`
+is regular on `T` and lies in its Jacobson radical (`T` is weakly complete), this is a `p`-frame in the
+sense of FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.3, Tau Ceti's
+`TauCeti.DisplayFrame.ofFrobeniusLift` with frame constant `p`
+(`TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift`). Put `M = M(T)` and
 `M₁ = D·M`. Then `M = L ⊕ T_Lie` with `L` the vector block and `T_Lie` the Lie block, and
 `M₁ = L ⊕ pT_Lie`, so `(M, M₁)` is a normal pair (FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII
 §0.6; Tau Ceti `TauCeti.NormalPair`, `Submodule.NormalDecomposition`). The `σ`-semilinear maps
@@ -738,8 +738,8 @@ with frame constant `p` (`TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift`). Put `
 injective, and `σ` fixing the matrices `D` and `E`), satisfy the laws of a display over `F_σ`, which
 FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.11 states over the Dieudonné–Witt frame and Lau
 states over every frame (Lau14, Section 2.1 and Lemma 2.3, arXiv numbering; Section 2A of the published
-version): `F(Dx) = PED(σ∘x) = p·F₁(Dx)`; `F₁(pa·x) = σ(a)·F(x)`, because `pa·x = D(E(a·x))` and
-`V = PE`; and the image of `F₁` generates `M`, `P` being invertible. As
+version): `F(Dx) = PED(σ∘x) = p·F₁(Dx)`; `F₁(pa·x) = σ_div(pa)·F(x) = σ(a)·F(x)`, because
+`pa·x = D(E(a·x))` and `V = PE`; and the image of `F₁` generates `M`, `P` being invertible. As
 `F(x₁, 0) + F₁(0, x₂) = P(σ∘x)`, `P` is the matrix of the normal representation `Ψ` (defined by `F₁` on
 `L` and `F` on `T_Lie`) in the two blocks; and `Φ(F₁(y)) = σ∘y` on `M₁`, by (i), so `Φ` is the matrix
 of Lau's operator `V♯`, the unique linear map with `V♯(F₁(y)) = 1 ⊗ y` (Lau14, Lemma 2.3), while `V` is
@@ -759,7 +759,7 @@ Display.lean calls `P` the display matrix and `D·M` the filtered lattice.)
   with `σ₁(ε) = 0`; writing `σ(a) − a^p = pt`, `σ₁(a + bε) − (a + bε)^p = p(t − a^(p−1)bε)`.
 - The normal decomposition: for `n = 1`, `M₁ = D·M = pT × T`; with the blocks swapped one gets
   `E·M = T × pT`, which is not `M₁`.
-- `p = 2`: `F_σ` has frame constant exactly `2` (`σ(2a) = 2σ(a) = 2·F₁(2a)`), so it is a `2`-frame,
+- `p = 2`: `F_σ` has frame constant exactly `2` (`σ(2a) = 2σ(a) = 2·σ_div(2a)`), so it is a `2`-frame,
   unlike Zink's frame, whose constant `2 − [4]` differs from `2`
   (FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §0.3, Checks); for instance `T = ℤ_2`, `σ = id`.
 
@@ -824,7 +824,9 @@ Frobenius lift `σ`, `P` and `d` of (d); in every other case the map or the matr
 holds without `δσ = pσδ`); (L5) is the definition of `∇`; the other naturality laws are (c)(ii),
 (c)(iii), (d)(iv) and (d)(viii). Because of the zeros the laws say nothing outside good test rings and
 Frobenius lifts; because coordinates and the pair `(I, J)` of 2.3 are chosen, a model has a package,
-not a distinguished one, and 3.6 relates any two packages so obtained. (OAI26lib,
+not a distinguished one, and 3.6 relates, at every test ring, any two packages so obtained from
+initial shells on one base `X_m`; at a ring that is not a test ring, `Q(s) = H(s)` depends on the
+initial shell. (OAI26lib,
 CrystallineCohomology/TheoryProof.lean: total, yes, qc, qc_ins, qc_map, qc_red, qc_point, qc_G,
 qc_nabla, qc_theta, qc_P, qc_d, qc_V, localLaw, redLaw, mapLaw, modLaw, package.)
 
@@ -925,9 +927,11 @@ the data of 3.4 for `H′`. Prove:
 - (e) for initial shells `H̄`, `H̄′` on a base `Y` with their maps `Ū`, and `C`, `C′` of 3.4(a) taken from
   `H` to `H̄` and from `H′` to `H̄′`: `C′(g) = Ū_t·C(g)·U_s⁻¹`.
 
-So the package `c_H` of a model (3.4(f)) is determined by the base `X_m` up to this transport, whatever
-initial shell on `X_m` is used, and in particular whatever coordinates of `U_B` and pair `(I, J)`
-produced it in 2.3.
+So at every test ring the data of the package `c_H` of a model (3.4(f)) are determined by the base
+`X_m` up to this transport and the bijections `u_s` of 1.5(a), whatever initial shell on `X_m` is used,
+and in particular whatever coordinates of `U_B` and pair `(I, J)` produced it in 2.3. At a ring that is
+not a test ring, `Q(s) = H(s)` is not constrained by the base, and 1.5 gives no map there (Checks
+below).
 
 Route, written here. (a) `u` is natural and commutes with the identity arrows of 3.4(c) (1.5(a), (c)),
 and carries `jet(v)` to `jet′(Uv)`, so `diff′_(pδ)(u x) = u(diff_(pδ)(x)) = jet′(U·pθ(x))`, and
@@ -945,13 +949,21 @@ injective (3.4(b)(vi)); for `ins`, `u(vec(Dv)) = vec′(UDv) = vec′(D·D⁻¹U
 **Checks.**
 - Compatibility: `V′Φ′ = UVσ(U)⁻¹σ(U)ΦU⁻¹ = p`; `Φ′P′ = D`; and
   `P′E = UPWE = UPEσ(U)⁻¹ = V′`, since `WE = E + ENDE = E(1 + pN) = Eσ(U)⁻¹`.
-- The swapped formula fails. For the rescaled shell of 1.5 on a base with `R = T = GW` and `s = id`
-  (CrystalsAndSyntomicWindows §1.1(c), `σ(T) = T^p`), with `N₀ = −T(1 + pT)⁻¹·1`, `U = (1 + pT)·1` and
-  `σ(U) = (1 + pT^p)·1`; the variant `Φ″ = UΦσ(U)⁻¹` would give
-  `V′Φ″ = p·((1 + pT)/(1 + pT^p))²`, which is not `p`.
+- The swapped formula fails. For the rescaled shell of 1.5 on a base of rank `n ≥ 1` with
+  `R = T = GW` and `s = id` (CrystalsAndSyntomicWindows §1.1(c), `σ(T) = T^p`), with
+  `N₀ = −T(1 + pT)⁻¹·1`, `U = (1 + pT)·1` and `σ(U) = (1 + pT^p)·1`; the variant `Φ″ = UΦσ(U)⁻¹` would
+  give the `2n × 2n` scalar matrix `V′Φ″ = p·((1 + pT)/(1 + pT^p))²`, which is not `p`. For `n = 0` all
+  these matrices are empty and the two formulas agree.
 - The sign of `G′`: for `U = u·1`, `G′ = G − u⁻¹δ(u)·1`; at a constant basis vector,
   `∇′(ue_i) = δ(u)e_i + uG′e_i = uGe_i = U∇(e_i)`, while `G + u⁻¹δ(u)·1` would leave `2δ(u)e_i` over.
   For `u = 1 + pT` and `δ = T d/dT` on `GW`, `u⁻¹δ(u) = pT(1 + pT)⁻¹`.
+- Nothing is transported outside test rings. On the base `X_m` of the model of rank `0` of the Check of
+  2.3(c) (`A = Spec k`, `B = Spec R`), take `H = H_m`, which is `0` at every ring, and `H′` the zero
+  shell given the group `ℤ/2` at the rings that are not test rings, an initial shell (Examples of
+  Layer 2). The ring `R[1/p]` is nonzero (`p` is regular on `R ≠ 0`) and not weakly complete
+  (`1 − p·(1/p) = 0` is not a unit), so at `s : R → R[1/p]` the packages `c_H` and `c_H′` have
+  `Q(s) = 0` and `Q′(s) = ℤ/2`, of orders `1` and `2`, and no `u_s` is defined; at every test ring both
+  are `0`.
 
 *Needs:* 1.5, 3.4.
 
@@ -1030,12 +1042,12 @@ FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.3, 0.6 and 0.11. 3.6 use
 
 This roadmap owns bases, arrows, shells, responses, initial shells and the group `Q` of a shell (1.1),
 with the lifting of invertible matrices and of splittings of idempotents along a surjection whose kernel
-lies in the Jacobson radical (1.1(f)), and the uniqueness of initial shells up to a canonical
-isomorphism (1.5); the initial shell of a lifting (2.2), of a retract and of a model (2.3); and the
-crystal of an initial shell: comparison matrices, the Frobenius and Verschiebung matrices, the
-connection, the display matrix with the display over the frame of a Frobenius lift, packages, the class
-of crystal theories and its construction from weak universality (3.4), the transport of the crystal
-between initial shells on one base (3.6) and the functoriality of its display (3.7).
+lies in the Jacobson radical (1.1(f)), and the uniqueness of initial shells on one base, at test rings,
+up to a canonical isomorphism (1.5); the initial shell of a lifting (2.2), of a retract and of a model
+(2.3); and the crystal of an initial shell: comparison matrices, the Frobenius and Verschiebung
+matrices, the connection, the display matrix with the display over the frame of a Frobenius lift,
+packages, the class of crystal theories and its construction from weak universality (3.4), the transport
+of the crystal between initial shells on one base (3.6) and the functoriality of its display (3.7).
 
 Cited and not restated:
 
@@ -1048,8 +1060,8 @@ Cited and not restated:
   CrystalsAndSyntomicWindowsPartII §§1.1(c)–(e) and 1.2.
 - Good test rings, weak universality, tiny points and points trivial modulo `a`, the coordinates of the
   logarithmic derivative, coordinates of a model, the weak logarithm, arcs, arc-liftable groups and
-  interpolation: CrystalsAndSyntomicWindowsPartIII §§1.1, 1.2(b), 1.2(c), 1.2(f), 1.3(c), 2.4(a) and
-  2.4(c)–(g).
+  interpolation: CrystalsAndSyntomicWindowsPartIII §§1.1, 2.2(b), 2.2(c), 2.2(f), 3.3(c), 4.4(a) and
+  4.4(c)–(g).
 - Weakly complete, test and dagger-finite rings with `1 − pa` a unit; reductions; homomorphisms of
   fibres over two bases; vector extensions, universality and universal vector extensions; models:
   AbelianDualityAndLiftingPartII §§1.1(a)–(c), 1.2(b), 1.2(c) and 3.5(e).
@@ -1125,16 +1137,16 @@ Downstream consumers above plan.
 - §1.1: the class of weak universality: for every natural number `p`, every `K` dagger-finite at `p`,
   every universal vector extension over `Spec K`, every test ring `T` and every `s : K → T`, the
   extension is universal at `s` for the class of test rings.
-- §1.2(b): jets and tiny points `tiny_a(v)` for `a² = 0`, additive in `v` and natural. §1.2(c): points
+- §2.2(b): jets and tiny points `tiny_a(v)` for `a² = 0`, additive in `v` and natural. §2.2(c): points
   trivial modulo `a` form the congruence subgroup at `aT`; a point trivial modulo `0` is `0`; for
-  `a² = 0` they are the tiny points. §1.2(f): for a derivation `δ` with `δ∘s = 0` and `x` trivial
+  `a² = 0` they are the tiny points. §2.2(f): for a derivation `δ` with `δ∘s = 0` and `x` trivial
   modulo a natural number `d`, `d` divides the coordinates of `G(1 + εδ)(x) − G(c)(x)`.
-- §1.3(c): for a model, `U` and `U_B` have coordinates.
-- §2.4(a): weak logarithms. §2.4(c): for `p` prime, every good test ring has an arc. §2.4(d): the total
-  space of a universal vector extension is arc-liftable. §2.4(e): interpolation along an arc. §2.4(f):
+- §3.3(c): for a model, `U` and `U_B` have coordinates.
+- §4.4(a): weak logarithms. §4.4(c): for `p` prime, every good test ring has an arc. §4.4(d): the total
+  space of a universal vector extension is arc-liftable. §4.4(e): interpolation along an arc. §4.4(f):
   for `p` prime, an arc-liftable group and a test ring, a point trivial modulo `p` has a weak logarithm;
   for every `p`, `0` is one of `0`, weak logarithms add and are natural, and over a test ring they are
-  unique. §2.4(g): values on tiny points, on jets (`ε·pv` for `τ(pv)`) and on vector points (`(0, v)`
+  unique. §4.4(g): values on tiny points, on jets (`ε·pv` for `τ(pv)`) and on vector points (`(0, v)`
   for `i(v)` when `p` divides `v`).
 
 ### From TauCetiRoadmap.AbelianDualityAndLiftingPartII
