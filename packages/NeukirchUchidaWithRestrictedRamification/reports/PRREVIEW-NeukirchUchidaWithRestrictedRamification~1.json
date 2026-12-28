@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NeukirchUchidaWithRestrictedRamification~1",
+  "head": "9e1f4db507d70a4657da00460861f09946f1ee7c",
+  "pr": 9839,
+  "folder": "NeukirchUchidaWithRestrictedRamification",
+  "date": "2026-12-28",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (Theorem A is a case of Shimizu 2022, Cor. 5.2; venues verified in Crossref). All 15 sampled targets and every proof of Layers 0-5 recomputed; 27 source locators read in the arXiv versions of Shimizu 2022, Ivanov 2017, Shimizu 2023+ and Ivanov 2014 (the locators the README flags as unverified were found); NSW and Labute 1967 not readable. 33 supplier citations resolved on main; 14 library declarations opened at the pin. Dependency check and section check: 0 problems. All 8 Lean declarations elaborate; one-tactic probe closes none. Findings: R01 (2.1 restriction to open subgroups unsupported), R02 (headline narrower than the published theorem).",
+  "text": "5c50f83b6f80ad8e",
+  "supplier_gaps": "add"
+ }
+}
