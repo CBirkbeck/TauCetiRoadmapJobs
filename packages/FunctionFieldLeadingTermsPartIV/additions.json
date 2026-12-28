@@ -1,0 +1,4 @@
+{"additions": [
+  {"slug": "arith-normalised-weil", "supplier": "DeligneWeightsAndPurity", "layer": "Layer DWP.4: Laumon's estimate and smooth projective purity", "id": "4.8", "title": "Weil's theorems in the arithmetic normalisation"},
+  {"slug": "godement-sheafh-naturality", "supplier": "SchemeAndStackFoundations", "layer": "Layer 2: sites and scheme cohomology", "id": "2.27", "title": "Naturality of the Godement comparison on the Zariski and small étale sites"}
+]}
