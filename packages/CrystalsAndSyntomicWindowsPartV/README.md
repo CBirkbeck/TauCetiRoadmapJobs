@@ -5,7 +5,7 @@ fields: for every abelian variety over a global function field the Tate–Shafar
 the rank and leading-coefficient formula holds, which DivisorClassesOnSurfacesOverFiniteFields states
 given named inputs. One of those inputs, that the formula follows once one primary part of the
 Tate–Shafarevich group is finite, is reached at the characteristic through the planned roadmaps
-FunctionFieldLeadingTermsPartIII, whose filed target applies the trace identity of this roadmap, and
+FunctionFieldLeadingTermsPartIII, which applies the trace identity of this roadmap, and
 FunctionFieldLeadingTermsPartIV, which takes that identity among the inputs of its assembly; both rest on
 the crystal of a universal vector extension that
 CrystalsAndSyntomicWindowsPartIV constructs. This roadmap compares degrees and Frobenius traces of
@@ -28,7 +28,9 @@ The headline theorems are these.
   as `q` times the geometric Frobenius and `s` fixes the characteristic polynomial of `ρ(v)`, then that
   polynomial is `q^(2g) P_G(X/q)`, `P_G` the Frobenius polynomial of `G`, so `trace ρ(v) = q · tr G`; this
   holds given the Frobenius-polynomial hypothesis, the identity of degrees with determinants on Tate
-  modules, and the image and degree theorems for isogenies.
+  modules, and the image and degree theorems for isogenies, and as these three follow, for abelian
+  varieties over finite fields, from theorems of NeronModelsAndHeightsPartII,
+  AbelianSchemesAndArithmeticModuli and AbelianDualityAndLifting, it also holds with none of them assumed.
 - *The crystalline trace identity.* Let `A` be an abelian scheme over `𝔾 = Spec 𝔽_p[T, T⁻¹]` with a model
   of its universal vector extension over the weak completion `GW` of `ℤ[T, T⁻¹]`, `V` the Verschiebung
   matrix of the crystal for the Frobenius lift `T ↦ T^p`, and `k` a field with `p^d` elements. Given the
@@ -712,7 +714,7 @@ and A6.11. §2.2 (g) needs
 
 ## Downstream consumers
 
-- FunctionFieldLeadingTermsPartIII, a planned roadmap, applies by its filed target the trace identity
+- FunctionFieldLeadingTermsPartIII, a planned roadmap, applies the trace identity
   §2.2 (e) in its input at the characteristic (the Teichmüller moments of the Verschiebung matrix).
 - FunctionFieldLeadingTermsPartIV, a planned roadmap, lists the statement of §2.2 (e) among the inputs of
   its assembly.
@@ -769,7 +771,7 @@ ideal), and §1.1 (a) uses the library's case. §0.4 is owned here because §2.2
 hypotheses (a ring with a Frobenius-like endomorphism) are those of this roadmap.
 
 The left side of the trace identity §2.2 (e) is written out above as a finite sum over the points of the
-torus `𝔾` with values in `k`. TransferToTheTorus is a planned roadmap whose subject, by its filed target,
+torus `𝔾` with values in `k`. TransferToTheTorus is a planned roadmap whose subject
 includes the trace sums of abelian schemes over the points of a window such as the torus; this roadmap
 takes nothing from it.
 
@@ -810,7 +812,8 @@ This roadmap does not identify the crystal with Dieudonné modules or with cryst
 sections compared in §0.4 and at the end of §2.2 (AbelianSchemesAndArithmeticModuliPartII §§F1.1, F1.3 and F2.3,
 AbelianVarietiesOverFiniteFields §§1.2 and 6.2, PadicDifferentialEquationsAndRigidCohomology §§RD.6.23 and
 RD.7.7, FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.19, KloostermanSheavesAndBesselIsocrystals §4.4) are
-comparisons, not suppliers. It does not treat the instance routes of (FP) and (Det).
+comparisons, not suppliers. It does not treat the formal library's instance routes of (FP) and (Det); the
+form of §2.2 (f) without the inputs takes both from the sections named there.
 
 ## Exact supplier contracts
 
