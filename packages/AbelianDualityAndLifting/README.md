@@ -209,17 +209,18 @@ injective rows; faithfulness is preserved by base change and by pullback along a
 *adjoint pair* if `P(x, g y) = Q(f x, y)` for all sections `x` of `A` and `y` of `E` over the same
 `X → S`, equivalently `(1 × g)^*P = (f × 1)^*Q` in `Pic(A ×_S E)`. Prove: adjoint pairs compose and
 commute with base change; `([n], [n])` is an adjoint pair of `P` with itself for biadditive `P` and every
-integer `n`; if `P` is biadditive and `j : H → E` is a kernel of `g`, then `(f × j)^*Q = 0`; if `P` is
-faithful, two homomorphisms into `D` with the same pairings are equal, so `g` is determined by `f`. For
-abelian schemes `A`, `B` over `S` with their Poincaré classes on `A × A^∨` and `B × B^∨`
-(AbelianSchemesAndArithmeticModuli §A2.2), the dual homomorphism `f^∨ : B^∨ → A^∨` is the unique `g`
-adjoint to `f`; this last clause is argued here and is not in the formal library, and over a field it is
-the characterisation of the dual homomorphism by `(f × 1)^*P_B ≅ (1 × f^∨)^*P_A` in JacobianChallenge
-§E.4. Route for the last clause: `f^∨` is pullback of rigidified line bundles along `f`, the
-classifying map of `(f × 1)^*Q`, so `(1 × f^∨)^*P = (f × 1)^*Q`; uniqueness holds because two line
-bundles on `A_T` rigidified along zero with the same class in `Pic(A_T)` are isomorphic as rigidified
-bundles, by rescaling with a unit of `T` (AbelianSchemesAndArithmeticModuli §A0.3 (1)), so the
-Poincaré class is faithful.
+integer `n` (the formal library's form is the case `n ≥ 0`; the case `n < 0` follows by composing with
+`([−1], [−1])`, adjoint by (c)); if `P` is biadditive and `j : H → E` is a kernel of `g`, then
+`(f × j)^*Q = 0`; if `P` is faithful, two homomorphisms into `D` with the same pairings are equal, so
+`g` is determined by `f`. For abelian schemes `A`, `B` over `S` with their Poincaré classes on
+`A × A^∨` and `B × B^∨` (AbelianSchemesAndArithmeticModuli §A2.2), the dual homomorphism
+`f^∨ : B^∨ → A^∨` is the unique `g` adjoint to `f`; this last clause is argued here and is not in the
+formal library, and over a field it is the characterisation of the dual homomorphism by
+`(f × 1)^*P_B ≅ (1 × f^∨)^*P_A` in JacobianChallenge §E.4. Route for the last clause: `f^∨` is pullback
+of rigidified line bundles along `f`, the classifying map of `(f × 1)^*Q`, so
+`(1 × f^∨)^*P = (f × 1)^*Q`; uniqueness holds because two line bundles on `A_T` rigidified along zero
+with the same class in `Pic(A_T)` are isomorphic as rigidified bundles, by rescaling with a unit of `T`
+(AbelianSchemesAndArithmeticModuli §A0.3 (1)), so the Poincaré class is faithful.
 
 (f) *Representing classes.* Over a field `k`, let `D` represent `(A, 0)` with family `P`
 (DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2 (b)). Prove: `P` is faithful; `P(0, y) = 0 = P(x, 0)`;
@@ -331,10 +332,12 @@ AbelianSchemesAndArithmeticModuli §§A2.1 and A2.2.
 
 - `A = Spec k`: `h¹ = 0 = rdim`.
 - `A` an elliptic curve: both sides are `1`.
-- `A = E₁ × E₂`: both sides are `2`, by coherent Künneth.
+- `A = E₁ × E₂`: both sides are `2`, by coherent Künneth (EllipticSurfacesAndUniruledness §0.4).
 - *Smoothness is needed for (a).* For the proper geometrically connected commutative group `G = E × α_p`
-  over a field of characteristic `p`, Künneth gives `h¹(G, O) = h¹(E, O)·h⁰(α_p, O) + h⁰(E, O)·h¹(α_p, O)
-  = 1·p + 1·0 = p`, while `rdim_x(G) = 1`: the upper bound fails for this non-smooth group.
+  over a field of characteristic `p`, coherent Künneth (EllipticSurfacesAndUniruledness §0.4, both factors
+  being quasi-compact with affine diagonal) gives
+  `h¹(G, O) = h¹(E, O)·h⁰(α_p, O) + h⁰(E, O)·h¹(α_p, O) = 1·p + 1·0 = p`, while `rdim_x(G) = 1`: the upper
+  bound fails for this non-smooth group.
 - *Properness is needed for (b).* For `𝔾_a`, affine, `h¹ = 0 < 1 = rdim`.
 
 ### Examples
@@ -439,8 +442,8 @@ isogeny over every base (Tau Ceti `TauCeti.AlgebraicGeometry.AbelianScheme.isIso
 
 Status. T1; proved in the collection's Lean development with no class argument.
 
-*Needs:* §1.1; AbelianSchemesAndArithmeticModuli §§A3.1, A3.2, A6.1 and A6.3; GroupSchemesOverABase §4.9;
-GroupSchemesOverABase Layer 5 (its section §5.6, on multiplication by an invertible integer); ModularCurves
+*Needs:* §1.1; AbelianSchemesAndArithmeticModuli §§A3.1, A3.2, A6.1 and A6.3; GroupSchemesOverABase §§4.9
+and 4.10; GroupSchemesOverABase Layer 5 (its section §5.6, on multiplication by an invertible integer); ModularCurves
 §§0.2 and 0.10; JacobianChallenge §E.7; Tau Ceti `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.image`, `TauCeti.AlgebraicGeometry.AbelianVariety.toImage`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.imageι`, `TauCeti.AlgebraicGeometry.AbelianVariety.toImage_imageι`,
@@ -599,6 +602,14 @@ on the duality locus); JacobianChallenge §§E.1, E.2, E.3 and E.5; Mathlib
   `O([−a]) = O([a])`, false as `[−a] − [a]` is principal only if `2a = 0`.
 - *Biadditivity is needed in (universal).* For a nontrivial `M ∈ Pic B`, `Q = pr₂^*M` on `A × B` has
   `Q(0, y) = y^*M`, not `0`; no `g` has `(1 × g)^*P = Q`, whose restriction to `{0} × B` is `0`.
+- *Universality without biadditivity is not duality.* For `A = Spec k`, `D = E` an elliptic curve and
+  `P = O(0)` on `A × D = E`, `P` is universal: a biadditive `Q` on `Spec k × B` is `Q(0, id_B) = 0`, and
+  `(1 × g)^*P = g^*O(0)` is `0` for `g = 0` and for no other `g`, since a nonzero `g : B → E` is surjective
+  and flat (§2.3 (image) and (flat)) and `g^*O(0)` is then the class of the nonzero effective divisor
+  `ker g`, which is not `0` as `Γ(B, O_B) = k`. But `P(0, id_E) = O(0) ≠ 0`, so `P` is not biadditive, and
+  `dim E = 1 ≠ 0 = dim A`, so `A`, `E` are not in duality by `P`: (characterisation) needs `P` biadditive.
+  The same argument shows that `(1 × pr₁)^*P₀ + pr_E^*O(0)` on `A × (A^∨ × E)` is universal and not
+  biadditive for every `A` with dual `A^∨` and Poincaré class `P₀`.
 - *Universality separates duality from isogeny.* For `A = D = E` and `P` the Poincaré class under the
   positive self-duality, the Poincaré class transported by `[2]`, `(1 × [2])^*P = 2P`, is biadditive but not
   universal: `P` is `(1 × g)^*(2P)` only for `g` with `[2] ∘ g = 1`, which does not exist; and `E`, `E` are not
@@ -612,8 +623,8 @@ curve for inseparable degrees.
 
 ### Dependencies
 
-§2.3 uses §1.1, AbelianSchemesAndArithmeticModuli §§A3.1, A3.2, A6.1 and A6.3, GroupSchemesOverABase §§4.9 and
-5.6, ModularCurves §§0.2 and 0.10, JacobianChallenge §E.7 and the Tau Ceti isogeny API. §2.4 uses §§1.1, 1.2
+§2.3 uses §1.1, AbelianSchemesAndArithmeticModuli §§A3.1, A3.2, A6.1 and A6.3, GroupSchemesOverABase §§4.9,
+4.10 and 5.6, ModularCurves §§0.2 and 0.10, JacobianChallenge §E.7 and the Tau Ceti isogeny API. §2.4 uses §§1.1, 1.2
 and 2.3, DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.2, 2.3, 2.4 and 3.6, DivisorClassesOnSurfacesOverFiniteFields
 §10.4, AbelianSchemesAndArithmeticModuli §§A1.1, A1.5, A2.1–A2.5, A2.10, A2.11, A3.2, A6.5 and A6.16, and
 JacobianChallenge §§E.1, E.2, E.3 and E.5.
@@ -882,7 +893,7 @@ Planned roadmaps of the same family use the sections above:
   instance arguments, for universal vector extensions and the lifting of an abelian scheme with its dual to
   weakly complete rings;
 - NeronModelsAndHeights and its second part: §§1.1 (a) and (g) and 2.4;
-- TransferToTheTorus: §§1.1 (a), 1.1 (g) with SchemeAndStackFoundations §3.15, 2.4 and 3.7;
+- TransferToTheTorus: §§1.1 (a) and (g), 2.4 and 3.7, with SchemeAndStackFoundations §3.15;
 - CrystalsAndSyntomicWindows and its parts: §§1.1 (a), (b), (f) and (g), 2.3, 2.4, 3.5 (a) and (c), 3.6 (a) and
   (c), and SchemeAndStackFoundations §3.15;
 - AbelianDualityOnTori and its second part: §§1.1 (b), 2.3, 2.4, 3.5 (b) and (c), and 3.6 (a)–(e);
@@ -1035,7 +1046,8 @@ It leaves to named roadmaps:
   Frobenius on line bundles, `(F_X^e)^*L ≅ L^(⊗p^e)`: the section of SchemeAndStackFoundations Layer 0 on
   Frobenius on line bundles, thickenings and fibres;
 - the exterior structure of the cohomology of an abelian scheme: AbelianSchemesAndArithmeticModuli §A4.4; coherent
-  Künneth: EllipticSurfacesAndUniruledness §0.4, named in the section on provenance only;
+  Künneth: EllipticSurfacesAndUniruledness §0.4, named in the section on provenance and in two Checks of
+  §1.2;
 - the clauses carried above as citations: §1.1 (a2) to Tau Ceti and JacobianChallenge §E.2; the module
   structure, functoriality and base change of tangent modules in §1.1 (g) to SchemeAndStackFoundations §3.15;
   (residue degree) and, for abelian varieties, (degree of a composite) of §2.3 to AbelianSchemesAndArithmeticModuli
@@ -1218,7 +1230,7 @@ line bundles, thickenings and fibres ((a): for a scheme `X` of characteristic `p
 homomorphism followed by a closed immersion), for §2.3 (image); §5.6 (multiplication by an integer invertible on the
 base is étale on every smooth commutative group scheme over any base), for §2.3 (étale multiplication); §4.10
 (`etale_zsmul_id`: over a field, the same for every smooth commutative group scheme, connected or not), the case of a
-field of §5.6, named in the route of §2.3 (étale multiplication).
+field of §5.6, for the route of §2.3 (étale multiplication).
 
 ### From TauCetiRoadmap.ModularCurves
 
@@ -1247,7 +1259,9 @@ its agreement with the Verschiebung of ShimuraCompactifications §6.18, its comp
 
 ### From TauCetiRoadmap.EllipticSurfacesAndUniruledness
 
-§0.4 (coherent Künneth over a field), named in the section on provenance only.
+§0.4 (coherent Künneth over a field, for quasi-compact schemes with affine diagonal and quasi-coherent
+coefficients), named in the section on provenance and used by the Checks of §1.2 on `E₁ × E₂` and
+`E × α_p`.
 
 ## References
 

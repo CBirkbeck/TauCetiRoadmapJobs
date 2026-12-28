@@ -19,8 +19,9 @@ restriction of extensions to `A[n]`, which gives (1) over every `S`-scheme and (
 `(𝔾_m × A)/{(c(h), −h) : h ∈ A[n]}`; its functions of weight one are the functions `F` on `A` with
 `F(v + h) = c(h)·F(v)`, which by the convention of A7.2 are the sections of the line of `∂c`, and this is
 `β^(−1)(c)` in the convention of A3.5. For (3), `s(a)` is the class of `(1, a)`, and `s(h)` for
-`h ∈ A[n]` is the class of `(c(h), 0)`. *Needs:* A0.3, A3.5, A7.2; SchemeAndStackFoundations §§2.9 and
-2.9a; Mathlib `CategoryTheory.Abelian.Ext`.
+`h ∈ A[n]` is the class of `(c(h), 0)`. *Needs:* A0.3, A3.2 (`[n]` is an isogeny), A3.5, A6.43
+(additivity of the dual map, so `[n]^∨ = [n]`), A7.2; SchemeAndStackFoundations §§2.9 and 2.9a; Mathlib
+`CategoryTheory.Abelian.Ext`.
 
 **Checks.**
 
