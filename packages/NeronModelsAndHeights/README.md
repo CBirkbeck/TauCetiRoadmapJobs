@@ -21,9 +21,10 @@ over `K` with their identity models, and the Lie bundle and volumes of a smooth 
   the maximal ideal of `R`, the `R`-points of `N` over `v` map bijectively to its points over the
   fraction field of `R`. Given the resolution statement (R₀) over `k` (every integral projective
   `k`-variety receives a projective morphism from a smooth integral one that is an isomorphism over a
-  prescribed nonempty smooth open subset), every Néron model of `A` is quasi-projective over `X`.
+  prescribed nonempty smooth open subset), every Néron model of `A` is H-quasi-projective over `X`
+  (it embeds in some `ℙⁿ_X` by a quasi-compact immersion).
 - *Identity models.* The identity components of the fibres of `N` form an open subgroup `G`, smooth
-  with geometrically connected fibres, and quasi-projective whenever `N` is. Every homomorphism into
+  with geometrically connected fibres, and H-quasi-projective whenever `N` is. Every homomorphism into
   `A` from the generic fibre of a smooth separated commutative group of finite type over `X` with
   geometrically connected fibres extends uniquely to a homomorphism into `G`, and the sections `G(X)`
   form a subgroup of finite index of `A(K)`.
@@ -93,10 +94,12 @@ builds identity models. Layer 3 builds the invariant differentials, the Lie bund
   groups over `S` from `G` to the base change `H ×_T S`. These are the groups over a base and the
   cartesian arrows that the family's AbelianDualityAndLifting plans.
 - **Projectivity.** A morphism `f : Y → S` is *H-projective* if it factors as a closed immersion
-  `Y → ℙⁿ_S` over `S`. It is *quasi-projective* if it factors as a quasi-compact immersion `Y → ℙⁿ_S`
-  over `S`, that is, H-quasi-projective (Stacks, Definitions 29.44.1 (01W8) and 29.41.1 (01VW)). These
-  are the projective and quasi-projective morphisms of the formal library, and `IsHProjective` and
-  `IsHQuasiProjective` in `Suggested.lean`, where `ℙⁿ_S` is the product of `S` with
+  `Y → ℙⁿ_S` over `S` (Stacks, Definition 29.44.1 (2) (01W8)). It is *H-quasi-projective* if it
+  factors as a quasi-compact immersion `Y → ℙⁿ_S` over `S` (Stacks, Definition 29.41.1 (2) (01VW)); the
+  word *quasi-projective* of part (1) of that definition, finite type with a relatively ample invertible
+  sheaf, is not used here. These notions are StableReduction §2.9, which
+  ResolutionInPositiveCharacteristic §8.1 takes; the formal library calls them projective and
+  quasi-projective, and they are `IsHProjective` and `IsHQuasiProjective` in `Suggested.lean`, where `ℙⁿ_S` is the product of `S` with
   `Proj ℤ[x₀, …, xₙ]`. Tau Ceti's `TauCeti.AlgebraicGeometry.IsProjective` is the Stacks project's
   projectivity of a morphism, a closed subscheme of the projective bundle of a finite-type
   quasi-coherent module; it is weaker in general, and the two agree over an affine base, a finite-type
@@ -261,17 +264,22 @@ For `d ≤ n`, the residue field of a closed point `y` with `#κ(y) = p^d` embed
 is the image of a point of `Y` with values in that field, distinct closed points giving distinct points.
 A scheme of finite type over a finite field has finitely many points with values in a finite local ring
 (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1(c)), so the closed points with `#κ(y) ≤ pⁿ` are
-finite in number. `V` has infinitely many closed points: removing finitely many closed points from `V`
-leaves an open set that still contains the non-closed point, hence a closed point of `Y`, `Y` being
+finite in number. For schemes of universe `0` this finiteness is in Tau Ceti:
+`AlgebraicGeometry.Scheme.Hom.finite_setOf_natCard_residueField_eq` says that a scheme quasi-compact and
+locally of finite type over `Spec ℤ`, as `Y` is, has finitely many points with residue field of `q`
+elements for each `q ≠ 0`, and the set above is the union of these sets over `1 ≤ q ≤ pⁿ`. `V` has
+infinitely many closed points: removing finitely many closed points from `V` leaves an open set that
+still contains the non-closed point, hence a closed point of `Y`, `Y` being
 Jacobson (Mathlib `JacobsonSpace`). For a base, `U` contains the generic point, which is not closed
 because `X` has dimension one (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1(a)), and `deg v > n`
 means `q_v > pⁿ`. The finiteness of the places of bounded degree is also AlgebraicCurves §5.6 for
 function fields over finite fields, and FunctionFieldArithmetic §5.1 takes it from there.
 
-Route of (i). `X` is H-projective over `𝔽_p`: `π` is projective over the field `k`, hence H-projective,
-`Spec k → Spec 𝔽_p` is H-projective, `Spec k` being a closed point of `ℙ¹_(𝔽_p)`, and composites of
-H-projective morphisms are H-projective (Stacks, Lemma 29.44.7 (01WE)). `X` is smooth over `𝔽_p`, `k`
-being étale over `𝔽_p`, so it is geometrically reduced, and it has pure dimension one. Let `D = X ∖ U`,
+Route of (i). `X` is H-projective over `𝔽_p`: `π` is projective over the field `k`, hence H-projective
+(StableReduction §2.9 (c)), `Spec k → Spec 𝔽_p` is H-projective, `Spec k` being a closed point of
+`ℙ¹_(𝔽_p)`, and composites of H-projective morphisms are H-projective (StableReduction §2.9 (b);
+Stacks, Lemma 29.44.7 (01WE)). `X` is smooth over `𝔽_p`, `k` being étale over `𝔽_p`, so it is
+geometrically reduced, and it has pure dimension one. Let `D = X ∖ U`,
 a finite set of places (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1(a)), and let `S` be one
 place in `U`. Apply PadicDifferentialEquationsAndRigidCohomology §RD.5.6 to `X` over `𝔽_p` with an ample
 line bundle and with `D` and `S`, taking for the hyperplane at infinity the end `∞`. It gives a finite
@@ -336,14 +344,14 @@ PadicDifferentialEquationsAndRigidCohomology §RD.5.6; SchemeAndStackFoundations
 ### Dependencies
 
 §1.1 uses DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (bases, places, windows, covers, finite
-point sets), PadicDifferentialEquationsAndRigidCohomology §RD.5.6 (Kedlaya's projections) for its first
-route of (d)(i), SchemeAndStackFoundations §0.8 and AlgebraicCurves §12G for the second route, and the
-Tau Ceti projective line.
+point sets), PadicDifferentialEquationsAndRigidCohomology §RD.5.6 (Kedlaya's projections) and
+StableReduction §2.9 (H-projective morphisms) for its first route of (d)(i), SchemeAndStackFoundations
+§0.8 and AlgebraicCurves §12G for the second route, and the Tau Ceti projective line.
 
 ## Layer 2: Néron models and identity models over a base
 
 This layer defines Néron models over a base in the shape of groups over a base, proves their existence
-and three properties (quasi-projectivity given the resolution statement (R₀), abelian reduction over an
+and three properties (H-quasi-projectivity given the resolution statement (R₀), abelian reduction over an
 open set, and bijectivity on points over discrete valuation rings of ramification index one), and
 builds their identity models.
 
@@ -391,7 +399,10 @@ The API of the definitions:
   It extends by the mapping property, its additivity holds because two morphisms from the smooth
   `H ×_X H` agreeing on the generic fibre are equal, and uniqueness is the mapping property
   (NeronModelsAndSemistableAbelianVarieties §§1.3 and 1.5; Tau Ceti
-  `TauCeti.AlgebraicGeometry.Neron.NeronModel.extendHom`).
+  `TauCeti.AlgebraicGeometry.Neron.Model.extend`, the extension from any smooth test object, with
+  `TauCeti.AlgebraicGeometry.Neron.Model.hom_ext` for the additivity;
+  `TauCeti.AlgebraicGeometry.Neron.NeronModel.extendHom` is the case in which `H` is itself a Néron
+  model).
 - *Sections.* Restriction to the generic point followed by the arrow is a group isomorphism
   `N(X) ≅ A(K)`: this is the mapping property for `T = X` (Tau Ceti
   `TauCeti.AlgebraicGeometry.Neron.NeronModel.homMulEquiv`).
@@ -417,7 +428,7 @@ The API of the definitions:
 
 - (1) `A` has a Néron model;
 - (2) given the resolution statement (R₀)_k of ResolutionInPositiveCharacteristic §8.1 for the
-  constant field `k` of `B`, every Néron model `N` of `A` is quasi-projective over `X`
+  constant field `k` of `B`, every Néron model `N` of `A` is H-quasi-projective over `X`
   (`neronModel_isHQuasiProjective`);
 - (3) for every Néron model `N` of `A` there is an open `U ⊆ X` containing the generic point such that
   `N ×_X U` is an abelian variety over `U`, good and H-projective (`neronModel_exists_open_abelian`:
@@ -467,8 +478,10 @@ Route of (1). `X` is a connected Dedekind scheme: integral, Noetherian, regular 
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.isCommMonObj`), and the agreement in the API of (a) makes
 it a Néron model.
 
-Route of (3). Let `A ⊆ ℙⁿ_K` be a closed immersion and `Ā` the scheme-theoretic closure of `A` in
-`ℙⁿ_X`. It is H-projective over `X`, reduced with every component dominating `X`, hence flat
+Route of (3). `A` is projective over `K` (JacobianChallenge §E.2), hence H-projective
+(StableReduction §2.9 (c)). Let `A ⊆ ℙⁿ_K` be a closed immersion and `Ā` the scheme-theoretic
+closure of `A` in `ℙⁿ_X`. It is H-projective over `X`, reduced with every component dominating `X`,
+hence flat
 (SchemeAndStackFoundations §0.8, `flat_over_dedekind`), with generic fibre `A`. By
 SchemeAndStackFoundations §0.8 (`generic_fibre_spreading`, smoothness and geometric connectedness) and
 §0.9 (`spreading_out_models`, `finite_presentation_limits`, applied to the zero section, the group law
@@ -513,7 +526,7 @@ four clauses:
   the addition and the negation extend uniquely, and the group laws hold by uniqueness. So `Y^sm` is a
   Néron model.
 - Every Néron model is isomorphic to `Y^sm`, an open subscheme of the H-projective `Y`, hence
-  quasi-projective.
+  H-quasi-projective, an open immersion into the Noetherian `Y` being quasi-compact.
 - Let `U` be the complement of the image of `Y ∖ Y^sm`. It is open, `Y` being proper, and it contains
   the generic point. Over `U` the model is all of `Y`, projective and smooth. Its fibres are
   geometrically connected because multiplication by every `n ≠ 0` on `A` is surjective (the
@@ -523,7 +536,8 @@ four clauses:
 The model `Y` is built in four steps:
 
 - (i) An initial projective model `X₀` over `X` with smooth total space, of dimension `dim A + 1`. It is
-  the model over a curve of ResolutionInPositiveCharacteristic §9.2 (c), given (R₀)_k.
+  the model over a curve of ResolutionInPositiveCharacteristic §9.2 (c), given (R₀)_k. This is the only
+  place where the route of (2) uses (R₀)_k; steps (ii)–(v) use no further hypothesis.
 - (ii) Test points: at each place, a generic point of a component of the fibre of the smooth locus of
   `X₀` at which an integer order, computed from a basis of the tangent module at the point and a fixed
   basis of `Lie A` over `K`, is least.
@@ -560,16 +574,19 @@ maps to `N` by the mapping property.
   that of the dual to be quasi-projective, which clause (2) and §2.3 provide given (R₀)_k.
 
 *Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1;
-DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; NeronModelsAndSemistableAbelianVarieties §§1.1–1.5,
-1.8–1.10 and 2.2; NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on base change of Néron
-models along regular maps of discrete valuation rings); SchemeAndStackFoundations §§0.8, 0.9, 0.21 and
-4.13; DerivedDeRhamCohomology §0.23; DivisorClassesOnSurfacesOverFiniteFields §§4.5, 10.4 and 10.6;
-ResolutionInPositiveCharacteristic §§8.1 and 9.2; AbelianSchemesAndArithmeticModuli §§A1.5 and A3.2; Tau
-Ceti `TauCeti.AlgebraicGeometry.Neron.NeronMappingProperty`,
+DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; JacobianChallenge §E.2;
+NeronModelsAndSemistableAbelianVarieties §§1.1–1.5, 1.8–1.10 and 2.2;
+NeronModelsAndSemistableAbelianVarieties Layer 1 (its section 1.12 on base change of Néron models along
+regular maps of discrete valuation rings, which this roadmap adds at the end of that layer);
+SchemeAndStackFoundations §§0.8, 0.9, 0.21 and 4.13; DerivedDeRhamCohomology §0.23;
+DivisorClassesOnSurfacesOverFiniteFields §§4.5, 10.4 and 10.6; ResolutionInPositiveCharacteristic §§8.1
+and 9.2; AbelianSchemesAndArithmeticModuli §§A1.5 and A3.2; Tau Ceti
+`TauCeti.AlgebraicGeometry.Neron.NeronMappingProperty`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel`, `TauCeti.AlgebraicGeometry.Neron.NeronModel.grpObj`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.existsUnique_grpObj_isMonHom`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.isCommMonObj`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.existsUnique_iso`,
+`TauCeti.AlgebraicGeometry.Neron.Model.extend`, `TauCeti.AlgebraicGeometry.Neron.Model.hom_ext`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.extendHom`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.homMulEquiv`,
 `TauCeti.AlgebraicGeometry.Neron.NeronModel.restrict`, `TauCeti.Excellence.RegularAlgebraMap`,
@@ -605,7 +622,7 @@ transports it along `a`. It is additive.
 
 (b) *Identity models.* An *identity model* of `N` consists of:
 
-- a commutative group `G` over `X`, good and quasi-projective over `X`;
+- a commutative group `G` over `X`, good and H-quasi-projective over `X`;
 - a homomorphism `ι : G → N` that is an open immersion;
 - a cartesian arrow `c` from `A` to `G` along `η` such that `ι`, `c`, the arrow of `N` and the identity
   of `A` commute;
@@ -619,8 +636,8 @@ transports it along `a`. It is additive.
 
 (c) *Existence.* Prove: for every Néron model `N` of every abelian variety `A` over `K`, the identity
 component `G = N⁰` of the route below, with its inclusion `ι` and the arrow `c` there, is good and
-satisfies every clause of (b) after the first; and `G` is quasi-projective over `X`, so that
-`(G, ι, c)` is an identity model of `N`, whenever `N` is quasi-projective over `X`. In particular,
+satisfies every clause of (b) after the first; and `G` is H-quasi-projective over `X`, so that
+`(G, ι, c)` is an identity model of `N`, whenever `N` is H-quasi-projective over `X`. In particular,
 given (R₀)_k of ResolutionInPositiveCharacteristic §8.1 for the constant field `k` of `B`, every Néron
 model of every abelian variety over `K` has an identity model (§2.2(b)(2)).
 
@@ -638,10 +655,10 @@ smooth and quasi-compact over `X`, whose fibres are the identity components of t
 whose formation commutes with base change. It is NeronModelsAndSemistableAbelianVarieties §2.1's open
 identity model.
 
-- *Good and quasi-projective.* Each fibre of `G` is connected with a rational point, the origin, hence
+- *Good and H-quasi-projective.* Each fibre of `G` is connected with a rational point, the origin, hence
   geometrically connected (SchemeAndStackFoundations §0.8, `rational_point_component`; Tau Ceti
   `TauCeti.geometricallyConnected_of_section`). `G` is separated and of finite type, being a
-  quasi-compact open subscheme of `N`. When `N` is quasi-projective over `X`, as it is given (R₀)_k by
+  quasi-compact open subscheme of `N`. When `N` is H-quasi-projective over `X`, as it is given (R₀)_k by
   §2.2(b)(2), so is `G`: the inclusion of `G` followed by a quasi-compact immersion `N → ℙⁿ_X` is a
   quasi-compact immersion.
 - *Lifting.* For a good `H` over `T` with a cartesian arrow to `N` along `j`, `H ≅ N ×_X T` has
@@ -673,8 +690,9 @@ open subgroup differ by finite groups; the finite cokernel of (b) is that compar
 only.
 
 *Needs:* §2.2; GroupSchemesOverABase §0.2; NeronModelsAndSemistableAbelianVarieties §2.1;
-NeronModelsAndSemistableAbelianVarieties Layer 2 (its section on the finite index of the sections of
-the identity component); SchemeAndStackFoundations §0.8;
+NeronModelsAndSemistableAbelianVarieties Layer 2 (its section 2.10 on the finite index of the sections
+of the identity component, which this roadmap adds at the end of that layer); SchemeAndStackFoundations
+§0.8;
 ResolutionInPositiveCharacteristic §8.1; Tau Ceti
 `TauCeti.geometricallyConnected_of_section`; Mathlib `AlgebraicGeometry.IsOpenImmersion`,
 `AlgebraicGeometry.QuasiCompact`.
@@ -702,7 +720,9 @@ ResolutionInPositiveCharacteristic §8.1; Tau Ceti
 §2.2 uses DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (bases) and
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 (groups over a field). It uses
 NeronModelsAndSemistableAbelianVarieties §§1.1–1.5, 1.8–1.10, 1.12 (base change along regular maps of
-discrete valuation rings) and 2.2, SchemeAndStackFoundations §§0.8 and 0.9 (spreading out), and
+discrete valuation rings) and 2.2, JacobianChallenge §E.2 (abelian varieties are projective) and
+StableReduction §2.9 (H-projective morphisms) for the route of (3), SchemeAndStackFoundations §§0.8 and
+0.9 (spreading out), and
 DerivedDeRhamCohomology §0.23 (p-bases) for the regularity in (4). For the
 formal library's route of (2) it uses ResolutionInPositiveCharacteristic §§8.1 and 9.2,
 DivisorClassesOnSurfacesOverFiniteFields §10.6, AbelianSchemesAndArithmeticModuli §§A1.5 and A3.2 and
@@ -740,10 +760,11 @@ locally free of the same rank.
   of `Lie G`, and its formation commutes with every base change `R → R′` when `I/I²` is finite
   projective (Tau Ceti `Derivation.cotangentDualBaseChangeEquiv`). For Néron models this is the
   affine-chart description of NeronModelsAndSemistableAbelianVarieties §1.11.
-- *Dual numbers.* For a point `s : Spec R → S` with `R` local and `G` smooth, the `R`-module `s^*Lie G`
-  is the kernel of `G(s[ε]) → G(s)`, `s[ε]` the composite `Spec R[ε] → Spec R → S`. A tangent vector
-  over `s` at the origin is an `R`-linear map `s^*ω_G → R` (FunctorOfPoints §5.1). For `R` a field this
-  is the Lie algebra of the fibre in DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1.
+- *Dual numbers.* For `G` smooth, every ring `R` and every point `s : Spec R → S`, the `R`-module of
+  sections of `s^*Lie G` over `Spec R` is the kernel of `G(s[ε]) → G(s)`, `s[ε]` the composite
+  `Spec R[ε] → Spec R → S`. A tangent vector over `s` at the origin is an `R`-linear map from the
+  sections of `s^*ω_G` to `R` (FunctorOfPoints §5.1, for `G ×_S Spec R` over `Spec R`). For `R` a
+  field this is the Lie algebra of the fibre in DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1.
 - For the Néron model `N` of an abelian variety over a connected Dedekind scheme, `ω_N` is the lattice
   of invariant differentials of NeronModelsAndSemistableAbelianVarieties §1.11, and `Lie N` is the
   `Lie 𝒜` of DivisorClassesOnSurfacesOverFiniteFields §4.5. For an abelian scheme, `Lie G = ω_G^∨` with
@@ -778,28 +799,31 @@ the base (Mathlib `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`), so `
 preserves finite locally free sheaves, and the dual of one is one. The rank, invariance and base change
 are NeronModelsAndSemistableAbelianVarieties §1.11 for Néron models and
 NeronModelsAndSemistableAbelianVarieties §1.13, the Lie bundle of a smooth group scheme, in general. The
-dual-number clause follows: `s^*Lie G = Hom_R(s^*ω_G, R)`, the formation of the dual of a finite locally
-free sheaf commuting with pull-back, and FunctorOfPoints §5.1 identifies the tangent vectors over the
-affine `s` with the derivations at the origin, that is with `Hom_R(s^*ω_G, R)`.
+dual-number clause follows for every ring `R`: the sections of `s^*Lie G` are `Hom_R(s^*ω_G, R)`, the
+formation of the dual of a finite locally free sheaf commuting with pull-back; and FunctorOfPoints §5.1,
+by its comparison with the sheaf of differentials for `G_R = G ×_S Spec R` over `Spec R` at the origin
+`e_R`, identifies the kernel of `G(s[ε]) → G(s)` with the `R`-linear maps to `R` from the sections of
+`e_R^*Ω¹_(G_R/R) = s^*ω_G`, `Ω¹` commuting with base change (StableReduction §0.1).
 
 Status: (a) and (b) are T1; (c) gives definitions with the computations above.
 
 *Comparisons.* DivisorClassesOnSurfacesOverFiniteFields §10.4's volume data ask a Zariski sheaf whose
 sections over each affine open `U` are the `U[ε]`-points of `M` reducing to zero, with
 `#Hⁱ = q^(d_i)`, `d_i = 0` for `i > 1` and `χ = d₀ − d₁`. (c) defines `χ` from the dual of `ω_G`
-instead. The identification of the kernel of `G(s[ε]) → G(s)` with `Hom_R(s^*ω_G, R)`, the sections
-over `Spec R` of the pull-back of `Lie G`, for every ring `R` and every `R`-point `s`, naturally in `R`,
-is outside this roadmap: the family's AbelianDualityAndLifting plans it, as its Addition 8 at
-SchemeAndStackFoundations §3.8. This roadmap makes that identification over local rings only, in the
-dual-number clause of (b). The manuscript OAI26TCD (§1.2, p. 2) names `χ(B, Lie A)`, the Euler
-characteristic of the Lie algebra bundle of the Néron model over `𝔽_q`, and defines no Lie bundle
-beyond that name.
+instead. The dual-number clause of (b) identifies the kernel of `G(s[ε]) → G(s)` with
+`Hom_R(s^*ω_G, R)`, the sections over `Spec R` of the pull-back of `Lie G`, for each ring `R` and each
+`R`-point `s`. The naturality of these identifications in `R`, which makes the kernels a sheaf
+isomorphic to `Lie G`, is outside this roadmap: the family's AbelianDualityAndLifting plans it, as its
+Addition 8 at SchemeAndStackFoundations §3.8. The manuscript OAI26TCD (§1.2, p. 2) names
+`χ(B, Lie A)`, the Euler characteristic of the Lie algebra bundle of the Néron model over `𝔽_q`, and
+defines no Lie bundle beyond that name.
 
 *Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1;
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; StableReduction §0.1; SchemeAndStackFoundations
 §§0.8, 2.5, 2.6 and 3.8; NeronModelsAndSemistableAbelianVarieties §1.11;
-NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on the Lie bundle of a smooth group
-scheme); FunctorOfPoints §5.1; DivisorClassesOnSurfacesOverFiniteFields §4.5; Tau Ceti
+NeronModelsAndSemistableAbelianVarieties Layer 1 (its section 1.13 on the Lie bundle of a smooth group
+scheme, which this roadmap adds at the end of that layer); FunctorOfPoints §5.1;
+DivisorClassesOnSurfacesOverFiniteFields §§4.5 and 10.4; AbelianSchemesAndArithmeticModuli §A1.3; Tau Ceti
 `AlgebraicGeometry.Scheme.relativeDifferentials`,
 `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials`,
 `Derivation.cotangentDualBaseChangeEquiv`, `AlgebraicGeometry.Scheme.Modules.eulerCharBelow`,
@@ -839,8 +863,9 @@ scheme); FunctorOfPoints §5.1; DivisorClassesOnSurfacesOverFiniteFields §4.5; 
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 (groups over a field and their Lie algebras),
 StableReduction §0.1 (differentials over a non-affine base), SchemeAndStackFoundations §§0.8, 2.5, 2.6
 and 3.8, NeronModelsAndSemistableAbelianVarieties §§1.11 and 1.13 (the Lie bundle of a smooth group
-scheme), FunctorOfPoints §5.1 (dual numbers), and
-DivisorClassesOnSurfacesOverFiniteFields §4.5 for its comparison. It uses neither Layer 1 nor Layer 2.
+scheme), FunctorOfPoints §5.1 (dual numbers), and DivisorClassesOnSurfacesOverFiniteFields §§4.5 and
+10.4 and AbelianSchemesAndArithmeticModuli §A1.3 for its comparisons only. It uses neither Layer 1 nor
+Layer 2.
 
 ## Downstream consumers
 
@@ -862,7 +887,7 @@ DivisorClassesOnSurfacesOverFiniteFields §4.5 for its comparison. It uses neith
 ## Provenance: the formal library and the manuscript
 
 The formal library OAI26lib (repository openai/math, commit 25d68c0, folder lean/OAI; machine-written
-and not refereed; read as text, nothing built) states the sections of this roadmap for its own objects
+and not refereed) states the sections of this roadmap for its own objects
 (Conventions), with these files under lean/OAI/AlgebraicGeometry/FunctionFieldBSD:
 
 - §1.1: LaurentSeries/Defs.lean (the rings G p and L p, the sign, the coefficientwise maps and the
@@ -906,8 +931,10 @@ This roadmap owns:
 - Néron models over a base in the shape of groups over a base, the count `c_v`, the four properties of
   §2.2(b), and the comparisons of §2.2(d);
 - identity models and their existence (§2.3);
-- invariant differentials and the Lie bundle of a smooth commutative group, the Euler characteristic and
-  the volumes over a base (§3.4).
+- the invariant differentials of a commutative group and the Lie bundle of a smooth one with their
+  functoriality, affine charts and dual-number clause, the local freeness, rank and base change being
+  taken from NeronModelsAndSemistableAbelianVarieties §1.13; the Euler characteristic `χ(G)` and the
+  volumes over a base (§3.4).
 
 It leaves to named roadmaps:
 
@@ -919,10 +946,11 @@ It leaves to named roadmaps:
   group scheme with its rank, base change and Euler characteristic, and the finite index of the sections
   of the identity component over a connected Dedekind scheme: NeronModelsAndSemistableAbelianVarieties
   §§1.12, 1.13 and 2.10, stated there in that roadmap's generality;
-- the H-projective and H-quasi-projective morphisms (Stacks, Definitions 29.44.1 and 29.41.1) and the
-  resolution statement (R₀)_k, which `Suggested.lean` restates with the bodies
-  ResolutionInPositiveCharacteristic gives them, as `IsHProjective`, `IsHQuasiProjective` and
-  `ResolutionByProjectiveModifications`;
+- the H-projective and H-quasi-projective morphisms (Stacks, Definitions 29.44.1 (2) and 29.41.1 (2)),
+  with their composites and their agreement with projectivity over a ring: StableReduction §2.9; the
+  resolution statement (R₀)_k: ResolutionInPositiveCharacteristic §8.1; `Suggested.lean` restates them
+  with the bodies ResolutionInPositiveCharacteristic gives them, as `IsHProjective`,
+  `IsHQuasiProjective` and `ResolutionByProjectiveModifications`;
 - the identity component over a base: GroupSchemesOverABase §0.2;
 - étale coordinates, spreading out, regular ring maps, Grothendieck vanishing, quasi-coherent
   cohomology, invariant differentials and regularity against smoothness: SchemeAndStackFoundations
@@ -976,9 +1004,14 @@ used as stated at the pin.
   (the open, schematically dominant torus chart `Spec R[t, t⁻¹] → ℙ¹_R` in the chart of index `1`),
   `TauCeti.AlgebraicGeometry.projectiveLine.polynomialChartι`,
   `TauCeti.AlgebraicGeometry.projectiveLine.infinity` (the point `[0 : 1]`) for §1.1(b).
+- `AlgebraicGeometry.Scheme.Hom.finite_setOf_natCard_residueField_eq` (for a scheme of universe `0`,
+  quasi-compact and locally of finite type over `Spec ℤ`, and `q ≠ 0`, finitely many points have a
+  residue field of `q` elements) for the route of §1.1(d)(ii′) in universe `0`.
 - `TauCeti.AlgebraicGeometry.Neron.NeronMappingProperty`, `TauCeti.AlgebraicGeometry.Neron.NeronModel`
-  and its API `grpObj`, `existsUnique_grpObj_isMonHom`, `isCommMonObj`, `existsUnique_iso`, `extendHom`,
-  `homMulEquiv`, `restrict` and `baseChange` (smooth base change) for §§2.2 and 2.3.
+  and its API `grpObj`, `existsUnique_grpObj_isMonHom`, `isCommMonObj`, `existsUnique_iso`, `extendHom`
+  (between two Néron models), `homMulEquiv`, `restrict` and `baseChange` (smooth base change), with
+  `TauCeti.AlgebraicGeometry.Neron.Model.extend` (extension from any smooth test object) and
+  `TauCeti.AlgebraicGeometry.Neron.Model.hom_ext`, for §§2.2 and 2.3.
 - `TauCeti.Excellence.RegularAlgebraMap` (flat with geometrically regular fibres),
   `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials` and
   `TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv` (the generic stalk of `Ω_(X/k)` is
@@ -1039,7 +1072,9 @@ formal library's route of §2.2(b)(4).
 ### From TauCetiRoadmap.StableReduction
 
 §0.1 (the sheaf `Ω_(X/S)` of a morphism over a non-affine base, glued from the affine case, with its
-base-change isomorphism), for §3.4.
+base-change isomorphism), for §3.4; §2.9 (H-projective and H-quasi-projective morphisms, with (b) their
+composites, base changes and closed immersions and (c) H-projectivity over `Spec R` as projectivity over
+`R`), for the Conventions and the routes of §1.1(d)(i) and §2.2(b)(3).
 
 ### From TauCetiRoadmap.AlgebraicCurves
 
@@ -1066,7 +1101,8 @@ derivations into the point's ring), for §3.4(b).
 
 ### From TauCetiRoadmap.JacobianChallenge
 
-§E.2 (abelian varieties are projective), for the comparison of abelian varieties in the Conventions.
+§E.2 (abelian varieties are projective), for the comparison of abelian varieties in the Conventions and
+the route of §2.2(b)(3).
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 

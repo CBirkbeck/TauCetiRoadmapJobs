@@ -24,9 +24,11 @@ connected; `X` is then integral, and the binder `[IsIntegral X]` that Mathlib's 
   full preimage of the torus `𝔾_m ⊂ ℙ¹_(𝔽_p)` under a finite flat morphism `X ⟶ ℙ¹_(𝔽_p)` that is
   étale over the torus, `exists_cover_etale_over_torus`;
 * places of large degree (README 1.1(d)(ii) and (ii′)): `exists_place_card_residueField_gt` on a
-  base and `exists_closedPoint_card_residueField_gt` on every scheme of finite type over a finite
-  field;
-* Néron models over a base (README 2.2(b)): clause (2), quasi-projectivity given the resolution
+  base, the form in which the formal library states it, and
+  `exists_closedPoint_card_residueField_gt` on every scheme of finite type over a finite field, from
+  which the first follows (the generic point of a base lies in every nonempty open set and is not
+  closed);
+* Néron models over a base (README 2.2(b)): clause (2), H-quasi-projectivity given the resolution
   statement `(R₀)_k`, `neronModel_isHQuasiProjective`; clause (3), an abelian scheme over an open
   set containing the generic point, `neronModel_exists_open_abelian`; clause (4), points over
   discrete valuation rings of ramification index one, `neronModel_existsUnique_extend_dvr`;
@@ -120,7 +122,10 @@ theorem exists_cover_etale_over_torus (p : ℕ) [Fact p.Prime] (k : Type u) [Fie
 
 /-- **Places of large degree on a base** (README 1.1(d)(ii)). For a base `π : X ⟶ Spec k` over a
 finite field of characteristic `p`, every nonempty open `U ⊆ X` and every `n`, some closed point
-`v ∈ U` has residue field with more than `pⁿ` elements, that is `deg v > n`. -/
+`v ∈ U` has residue field with more than `pⁿ` elements, that is `deg v > n`. This is the form in
+which the formal library states it; it follows from `exists_closedPoint_card_residueField_gt`,
+applied to `π`, which is of finite type, and to the generic point of `X`, which lies in `U` and is not
+closed, `X` having dimension one. -/
 theorem exists_place_card_residueField_gt (p : ℕ) [Fact p.Prime] (k : Type u) [Field k]
     [Finite k] [CharP k p] (X : Scheme.{u}) (π : X ⟶ Spec (.of k))
     [SmoothOfRelativeDimension 1 π] [TauCeti.AlgebraicGeometry.IsProjective π]
@@ -141,7 +146,7 @@ theorem exists_closedPoint_card_residueField_gt (p : ℕ) [Fact p.Prime] (F : Ty
 
 /-! ## Layer 2: Néron models and identity models over a base -/
 
-/-- **Quasi-projectivity of Néron models** (README 2.2(b)(2)). Given the resolution statement
+/-- **H-quasi-projectivity of Néron models** (README 2.2(b)(2)). Given the resolution statement
 `(R₀)_k` of ResolutionInPositiveCharacteristic §8.1 for the constant field `k` of a base `X`, every
 Néron model of every abelian variety over the function field of `X` is H-quasi-projective over `X`.
 -/
