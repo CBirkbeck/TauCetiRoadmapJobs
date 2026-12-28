@@ -7,28 +7,35 @@ site (Mathlib `AlgebraicGeometry.Scheme.pointSmallEtale`) with stalk functor `p^
 skyscraper functor `p_*`. For an abelian sheaf `F` on `C` let `G(F)` be the product over the points of the
 skyscraper sheaves of the stalks of `F` (`∏_x (i_x)_* F_x` on the Zariski site, `∏_(p∈P) p_* p^{-1}F` on the
 étale site), `F → G(F)` its unit, and `G^•(F)` the Godement resolution obtained by iterating it. Its terms
-are acyclic for global sections, and `H^n` of `Γ(X, G^•(F))` is identified with Mathlib's `Sheaf.H F n` by
-the isomorphism `γ_n(F)` induced by any map over `F` from `G^•(F)` into an injective resolution of `F`, the
-identity in degree `0`. Prove:
+are acyclic for global sections (flasque on the Zariski site, §2.5; on the étale site, by the section of
+this layer on Godement cochains on the small étale site, for the point system `P`), and `H^n` of
+`Γ(X, G^•(F))` is identified with Mathlib's `Sheaf.H F n` by an isomorphism `γ_n(F)`, the identity in
+degree `0`: on the Zariski site, the isomorphism induced by any map over `F` from `G^•(F)` into an injective
+resolution of `F`; on the étale site, the isomorphism of `δ`-functors of that section (its
+*etaleGodement_cohomology*, which its *etaleGodement_pointSystem* gives for `P`). Prove:
 
-- *godement_comparison_natural*: `γ_n(F)` is natural in `F`, and for every short exact sequence
-  `0 → F′ → F → F″ → 0` of abelian sheaves on `C` it carries the connecting map of the short exact sequence
-  of complexes `0 → Γ(X, G^•(F′)) → Γ(X, G^•(F)) → Γ(X, G^•(F″)) → 0` to the connecting map of `Sheaf.H`;
-  so the `γ_n` form an isomorphism of `δ`-functors.
+- *godement_comparison_natural*: on the Zariski site, `γ_n(F)` is natural in `F`, and for every short exact
+  sequence `0 → F′ → F → F″ → 0` of abelian sheaves it carries the connecting map of the short exact
+  sequence of complexes `0 → Γ(X, G^•(F′)) → Γ(X, G^•(F)) → Γ(X, G^•(F″)) → 0` to the connecting map of
+  `Sheaf.H`; so the `γ_n` form an isomorphism of `δ`-functors, as they do on the étale site by the section
+  on Godement cochains on the small étale site.
 - *godement_comparison_pullback*: let `f : Y → X` be a morphism of schemes, `C_X`, `C_Y` the sites of the
   same kind, and, on the étale sites, the point sets chosen so that `f ∘ q` lies in the set of `X` for every
   `q` in the set of `Y`. The map `f^{-1}G_X(F) → G_Y(f^{-1}F)` that projects onto the factors indexed by the
   points `f(y)` (Zariski) or `f ∘ q` (étale), applied at each stage of the resolution, and the adjunction
   `Γ(X, −) → Γ(Y, f^{-1}(−))` give a map of complexes `Γ(X, G_X^•(F)) → Γ(Y, G_Y^•(f^{-1}F))`, natural in
   `F`; through `γ_n` on both sides it induces the pullback `Sheaf.H F n → Sheaf.H (f^{-1}F) n` of §2.1
-  (Tau Ceti `CategoryTheory.Sheaf.H.pullback` for the inverse image of `f`).
+  (Tau Ceti `CategoryTheory.Sheaf.H.pullback` for the inverse image of `f`). For the sets of all geometric
+  points with algebraically closed fields, the projection map is that of *etaleGodement_functorial* in the
+  section on Godement cochains on the small étale site.
 
-Route. The functor `F ↦ G(F)` is exact, stalks and products of abelian groups being exact, so
-`F ↦ G^•(F)` is an exact functor to complexes. Its terms are acyclic for global sections: on the Zariski
-site they are flasque (§2.5); on the étale site `p_*` is exact and preserves injectives, sheaves on the
-small étale site of a separably closed field being abelian groups (§2.15), so a product of the `p_*A_p` is
-acyclic. A map of sheaves lifts to a map of injective resolutions compatible with the comparison maps
-from the Godement resolutions, unique up to homotopy, which gives naturality. For a short exact sequence,
+Route. The functor `F ↦ G(F)` is exact, so `F ↦ G^•(F)` is an exact functor to complexes: stalks and
+products of abelian groups are exact, and on the étale site the sections of `p_*A` over an étale `U → X`
+are a product of copies of `A`, one for each lift of `p` to `U` (Mathlib
+`CategoryTheory.GrothendieckTopology.Point.skyscraperSheafFunctor`). Its terms are acyclic for global
+sections, as said above. On the Zariski site, a map of sheaves lifts to a map of injective resolutions
+compatible with the comparison maps from the Godement resolutions, unique up to homotopy, which gives
+naturality. For a short exact sequence,
 the horseshoe lemma gives a short exact sequence `0 → I′^• → I^• → I″^• → 0` of injective resolutions,
 split in each degree. Take any comparison map `G^•(F) → I^•` over `F`. Its composite to `I″^•` and the
 composite `G^•(F) → G^•(F″) → I″^•` both lie over `F → F″`, so they are homotopic; the homotopy lifts along
@@ -40,15 +47,20 @@ because the terms of `I′^•` are injective, and correcting by it makes the mi
 are acyclic, the sequence of resolutions is split), so this map of short exact sequences gives the connecting
 maps. For pullback, inverse image is
 exact, so both composites `Sheaf.H F n → Sheaf.H (f^{-1}F) n` are maps of `δ`-functors in `F` out of the
-universal (effaceable) `δ`-functor `Sheaf.H (−) n`, the second by the compatibility of the pullback of
-§2.1 with connecting maps (Tau Ceti `CategoryTheory.Sheaf.H.pullback_δ`), and they agree in degree `0`,
-where both are the restriction of sections; so they are equal. On a topological space, for sheaves of modules over a commutative ring, the
+universal (effaceable) `δ`-functor `Sheaf.H (−) n`: the first because the map of complexes, natural in `F`,
+is a map of short exact sequences of complexes for every short exact sequence of sheaves on `C_X` and its
+inverse image on `C_Y`, and `γ_n` is an isomorphism of `δ`-functors on both sides (by the first statement on
+the Zariski site, by the section on Godement cochains on the small étale site on the étale site); the
+second by the compatibility of the pullback of §2.1 with connecting maps (Tau Ceti
+`CategoryTheory.Sheaf.H.pullback_δ`). They agree in degree `0`, where both are the restriction of
+sections; so they are equal. On a topological space, for sheaves of modules over a commutative ring, the
 isomorphism and its naturality in `F` are Tau Ceti's: the inverse of
 `TauCeti.Topology.rightDerivedΓIsoGodement` after forgetting the module structure, followed by
 `TauCeti.Topology.moduleCohomologyForgetComparison`.
 
-*Needs:* §2.1, §2.5, §2.15; Mathlib `CategoryTheory.Sheaf.H`, `AlgebraicGeometry.Scheme.pointSmallEtale`,
-`AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`; Tau Ceti `TauCeti.Topology.godementResolution`,
+*Needs:* §2.1, §2.5 and the section of this layer on Godement cochains on the small étale site; Mathlib
+`CategoryTheory.Sheaf.H`, `AlgebraicGeometry.Scheme.pointSmallEtale`,
+`CategoryTheory.GrothendieckTopology.Point.skyscraperSheafFunctor`; Tau Ceti `TauCeti.Topology.godementResolution`,
 `TauCeti.Topology.rightDerivedΓIsoGodement`, `TauCeti.Topology.moduleCohomologyForgetComparison`,
 `CategoryTheory.Sheaf.H.pullback`, `CategoryTheory.Sheaf.H.pullback_δ`.
 

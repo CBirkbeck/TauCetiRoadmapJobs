@@ -136,10 +136,14 @@ Kato and Trihan.
 - **Frobenius.** For a finite field `k` and an algebraically closed `Ω` with `i : k → Ω`, `σ` is the
   arithmetic Frobenius `a ↦ a^(#k)` of `Ω`, and for `X` over `k` and `Y = X ⊗_k Ω`, `f : Y → Y` is the
   base change of the identity of `X` along `Spec σ`. Pullback by `f` is the inverse of the geometric
-  Frobenius on cohomology (EtaleCohomologyFoundations §F.10.2), so its eigenvalues on `H^i` have
-  absolute value `(#k)^(−i/2)`. Witness: for `X = ℙ¹_k`, `H²(Y, ℚ_ℓ) = ℚ_ℓ(−1)`, on which `f^*` acts
-  by `1/q`; `Σ_i (−1)^i tr(f^* | H^i) = 1 + 1/q = #ℙ¹(k)/q`, and `|1/q|² = q^(−2)`, the weight `2`.
-  The geometric Frobenius would give `1 + q`, which is not `#ℙ¹(k)/q`.
+  Frobenius on cohomology (EtaleCohomologyFoundations §F.10.2). When `X` is smooth and projective over
+  `k`, the eigenvalues of `f^*` on `H^i` are algebraic with every complex conjugate of absolute value
+  `(#k)^(−i/2)` (DeligneWeightsAndPurity §4.8). Witness: for `X = ℙ¹_k`, `H²(Y, ℚ_ℓ) = ℚ_ℓ(−1)`, on
+  which `f^*` acts by `1/q`; `Σ_i (−1)^i tr(f^* | H^i) = 1 + 1/q = #ℙ¹(k)/q`, and `|1/q|² = q^(−2)`, the
+  weight `2`. The geometric Frobenius would give `1 + q`, which is not `#ℙ¹(k)/q`. Off the smooth
+  projective case the weight sentence fails: for the torus `X = 𝔾_m` over `𝔽₂` and `ℓ = 3`, the Kummer
+  class of the coordinate, fixed by `f^*`, spans `H¹(Y, ℚ₃(1))`, so `H¹(Y, ℚ₃) = ℚ₃(−1)`, on which `f^*`
+  acts by `1/2` (it raises roots of unity to the square), and `|1/2|² = 1/4`, not `2^(−1)`.
 - **Normalisations.** The incomplete L-function over a window is a fraction in `z = p^(1−s)`, so that
   `q_v^(1−s) = z^(deg v)`; continuations are in `q^(1−s) = z^(deg B)`; leading terms are coefficients
   of `(s − 1)^r`; heights are rational, measured with logarithms to base `p`, and the factor `log p`
@@ -1087,11 +1091,11 @@ is `Ш(A/K; R_A)`, formed with Mathlib's `Sheaf.H` of `A_K` and `A_(K_v)`, whose
 universe in which Mathlib's sheaf cohomology of the small étale site is formed (the formal library lifts
 them from universe `0` to universe `1`); the Godement complex, a product of stalks in each degree, commutes
 with this lift. The identification is the isomorphism `H^n_God(X, F) ≅ Sheaf.H F n` on the small étale site
-of a scheme `X`, the identity in degree `0` and independent of the family of geometric points used
-(SchemeAndStackFoundations Layer 2, its section on Godement cochains on the small étale site), natural in
-the coefficients and compatible with pullback along morphisms of schemes and with the connecting maps of
-short exact sequences of sheaves (SchemeAndStackFoundations §2.27). Naturality and compatibility with
-pullback carry each
+of a scheme `X`, the identity in degree `0`, independent of the family of geometric points used, and an
+isomorphism of `δ`-functors, so natural in the coefficients and compatible with the connecting maps of
+short exact sequences of sheaves (SchemeAndStackFoundations Layer 2, its section on Godement cochains on
+the small étale site); it is compatible with pullback along morphisms of schemes
+(SchemeAndStackFoundations §2.27). Naturality and compatibility with pullback carry each
 Godement restriction map to the restriction map of `R_A`, so the isomorphism in degree one restricts to an
 additive bijection `Ш_God(A/K) → Ш(A/K; R_A)`; with the comparison above, the formal library's `Ш` is
 `Ш(A)`. (OAI26lib, StatementComparison/EtalePullback.lean, isoH, isoH_map, isoH_pull, isoH_conn;
@@ -1187,7 +1191,7 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.1 and 1.2; DivisorClassesO
 §1.2; NeronModelsAndHeightsPartII (its sections §§2.2, 2.8, 3.3, 3.4 and 3.5); NeronModelsAndHeights §2.2;
 AbelianDualityAndLifting (its section §1.1, clauses (a1), (a2), (b) and (g)); SchemeAndStackFoundations
 Layer 2 (its section on Godement cochains on the small étale site, and its section §2.27, on the
-naturality of the Godement comparison); Tau Ceti
+compatibility of the Godement comparison with pullback and, on the Zariski site, with connecting maps); Tau Ceti
 `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`, `TauCeti.Topology.godementResolution`,
 `TauCeti.Topology.rightDerivedΓIsoGodement`, `TauCeti.Topology.moduleCohomologyForgetComparison`; Mathlib
 `meromorphicOrderAt`, `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`.
@@ -1415,8 +1419,9 @@ It leaves to named roadmaps:
   EtaleCohomologyFoundations §§F.3.0, F.3, F.4.2, F.4.5 and F.10.2; the Lefschetz–Verdier formula:
   GL2AutomorphicRepresentationsAndTransfer §§R17.6.3a and R17.6.3b;
 - coherent and étale cohomology foundations, Kummer sequences: SchemeAndStackFoundations §§2.1, 2.5, 2.6 and
-  2.11; Godement cochains on the small étale site: SchemeAndStackFoundations Layer 2, its section on them;
-  the naturality of the Godement comparison: SchemeAndStackFoundations §2.27; uniform point counts:
+  2.11; Godement cochains on the small étale site, with their isomorphism of `δ`-functors with `Sheaf.H`:
+  SchemeAndStackFoundations Layer 2, its section on them; the compatibility of the Godement comparison with
+  pullback, and on the Zariski site with connecting maps: SchemeAndStackFoundations §2.27; uniform point counts:
   SieveMethodsAndPrimePatterns §5.4.
 
 The headline of the statement file is DivisorClassesOnSurfacesOverFiniteFields §10.8, which 5.13 cites and
@@ -1541,8 +1546,9 @@ invertible); the section of Layer 2 on Godement cochains on the small étale sit
 RankGapsOnThickCrosses adds to it (the Godement resolution along geometric points, its acyclicity, the
 isomorphism of `δ`-functors with `Sheaf.H` that is the identity in degree `0`, and independence of the
 family of geometric points), in 5.12 (c); §2.27 (the comparison of the cohomology of the Godement complex
-with `Sheaf.H`, on the Zariski site and on the small étale site, is natural in the sheaf and compatible
-with connecting maps and with pullback along morphisms of schemes), in 5.12 (c), (h).
+with `Sheaf.H` is, on the Zariski site, natural in the sheaf and compatible with connecting maps, and, on
+the Zariski site and on the small étale site, compatible with pullback along morphisms of schemes), in
+5.12 (c), (h).
 
 ### From TauCetiRoadmap.SieveMethodsAndPrimePatterns
 
