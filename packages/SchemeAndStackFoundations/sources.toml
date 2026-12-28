@@ -621,3 +621,21 @@ status = "certified"
 accessed = "2026-12-25"
 version_note = "arXiv v4"
 cited_for = ["5.14", "References"]
+
+[[source]]
+id = "ega-iv-4"
+authors = "Alexander Grothendieck"
+title = "Éléments de géométrie algébrique IV, Étude locale des schémas et des morphismes de schémas, quatrième partie"
+year = 1967
+venue = "Publ. Math. IHÉS 32 (1967), 5–361"
+locator_scheme = "theorem"
+locator = "Définition 21.1.2 (p. 255); Proposition 21.2.11 (p. 262); Définition 21.4.2 (p. 265); Proposition 21.4.5 (i) (p. 266); Proposition 21.4.8 (p. 267); Proposition 21.4.9 (p. 358), Corollaires 21.4.11 (p. 360) and 21.4.13 (p. 361), in the closing Errata et addenda, liste 3"
+url = "https://www.numdam.org/item/PMIHES_1967__32__5_0/"
+fetched_from = "https://www.numdam.org/item/PMIHES_1967__32__5_0.pdf"
+fetched_at = "2026-12-28T20:19:37Z"
+sha256 = "b4277fb99c6edf8feec5b01f54368e4b8521bcd52871316c0edf6ff4ae69389e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-28"
+version_note = "Numdam scan of the published volume; printed page numbers"
+cited_for = ["3.9", "References"]
