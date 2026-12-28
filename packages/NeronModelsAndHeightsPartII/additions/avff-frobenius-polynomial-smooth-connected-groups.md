@@ -5,7 +5,9 @@ connected, of dimension `d`. For a finite extension `L` of `K` of degree `r`, th
 `L`-points is finite, and its order depends only on `r` (the argument of 1.2: any two extensions of
 degree `r` are `K`-isomorphic), written `#G(𝔽_{q^r})`. Geometric Frobenius is the inverse of the arithmetic Frobenius `x ↦ x^q`
 of `K^{sep}`, acting on `G(K^{sep})` through points. This section is stated with geometric Frobenius,
-while the Frobenius `π_A` of the Conventions is arithmetic: on `V_ℓ A` of an abelian variety `A` of
+acting on `V_ℓ G` for every such `G`; it is an exception to the Frobenius row of the Conventions,
+which admits geometric Frobenius only as `π_A⁻¹` on `V_ℓ A` in 2.1. The Frobenius `π_A` of the
+Conventions is arithmetic: on `V_ℓ A` of an abelian variety `A` of
 dimension `g` geometric Frobenius acts as `π_A⁻¹` (WeightsInEtaleCohomology §2.1), so the polynomial
 below is `q^(−g)` times the reverse of `P_A`, as (c) says. Prove:
 

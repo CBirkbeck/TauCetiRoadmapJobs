@@ -351,8 +351,11 @@ algebraic over `F`. Status: T1.
   local domain with residue field `𝔽_p` and fraction field `𝔽_(p²)((t))`. Every `σ ∈ Gal_F` fixes
   `𝔽_(p²) ⊂ F`, but `σ(ζ)^p = ζ` would force `σ(ζ) = ζ^p ≠ ζ` for `ζ ∈ 𝔽_(p²) ∖ 𝔽_p`: no automorphism
   passes the test for `m = q = p`.
-- *The exponent in (c) is the residue cardinality.* For `p` odd and `m = 2`, no `σ` has
-  `σ(ζ)² = ζ` for every root of unity: on `C` it would invert the squaring map, which is not additive.
+- *The exponents that occur are the powers of `q`.* If `σ(ζ)^m = ζ` for every root of unity `ζ`, then
+  `x ↦ x^m` is the inverse of `σ` on `C`, a field automorphism fixing `F ∩ C = 𝔽_q`. Additivity forces
+  `m` to be a power of `p` (for `p` odd, `m = 2` fails: squaring is not additive), and fixing `𝔽_q`
+  forces a power of `q` (for `O = 𝔽_4[[t]]`, `m = 2` fails: squaring swaps the two roots of
+  `X² + X + 1` in `𝔽_4 ⊂ F`). Conversely the identity passes for `m = 1` and `1 ⊗ φ^(−j)` for `m = q^j`.
 - For `O = 𝔽_q[[t]]`: an automorphism acting on `t^(1/n)` through `μ_n` (`n` prime to `p`) and trivially
   on `C` passes the test for `m = 1`; one acting on `𝔽_q((t)) ⊗ 𝔽̄_q` by `1 ⊗ φ⁻¹` passes it for `m = q`.
 - *Direction.* For `O = 𝔽_2[[t]]` and `m = q = 2`, `1 ⊗ φ⁻¹` passes the test and `1 ⊗ φ`, which squares
