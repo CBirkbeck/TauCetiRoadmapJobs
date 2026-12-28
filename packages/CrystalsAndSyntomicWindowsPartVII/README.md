@@ -400,7 +400,10 @@ point `η_w`. (OAI26lib, DualAbelianFamily.lean: Family, aη, dη, aη_comp, dη
 **Checks.**
 - The zero family: `A = D = U` with `P = 0` is a dual pair (AbelianDualityAndLifting §1.1(b): its
   fibres are `Spec` of a field, dual to itself with the trivial class), `A_η = D_η = Spec K`, and
-  `N = M = B` are Néron models of them; `a_η` is the identity of `Spec K`.
+  `N = M = B` are Néron models of them, with `a_U = d_U = j`. Then `a_η = d_η = η_w : Spec K → U`, a
+  morphism into `U`, not an endomorphism of `Spec K`; the map it induces from `A_η` to the generic fibre
+  `A ×_U Spec K = Spec K` is the identity of the trivial group over `K`, and `a_U ∘ a_η = j ∘ η_w = η`
+  is the arrow of `N`.
 - The Cartesian condition on `a_U` is needed for `a_η` to exist: with `a_U` only a homomorphism, take
   `a_U = 0` with `A_η` nonzero; every composite `A_η → A → G_N` is then the zero homomorphism, while the
   arrow of `N` identifies `A_η` with the generic fibre of `G_N` and is not zero.
