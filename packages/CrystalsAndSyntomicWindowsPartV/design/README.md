@@ -170,19 +170,23 @@ over `R`. Then `det M ∈ 𝔪^(N − r)`, where `r` is the rank over `κ` of th
 Tau Ceti's `Matrix.pow_finrank_residueKer_dvd_det`; §0.3 drops the hypotheses that `R` be local and `𝔪`
 principal (the last Check is over a ring that is not local).
 
-Route. Mathlib's `Matrix.exists_rank_normal_form` gives invertible `Ȳ`, `Z̄` over `κ` and a permutation `e`
-with `Ȳ · M̄ · Z̄` the block matrix with `1_r` in the corner and zeros elsewhere, read through `e`. Lift `Z̄`
-entrywise to `Z` over `R`; `det Z` reduces to `det Z̄ ≠ 0`. The `N − r` columns of `M · Z` indexed by the
-zero block reduce to `0` modulo `𝔪`, so Tau Ceti's `Matrix.det_mem_prod_col_ideals` (with the ideal `𝔪` on
-those columns and `R` on the others) gives `det M · det Z ∈ 𝔪^(N − r)`. The ring `R/𝔪^(N − r)` is local with
-maximal ideal `𝔪/𝔪^(N − r)`, so the image of `det Z` is a unit there and `det M ∈ 𝔪^(N − r)`. Status: T1.
+Route. If `r = N` (in particular if `N = 0`), then `𝔪^(N − r) = 𝔪^0 = R` and there is nothing to prove;
+so let `N − r ≥ 1`. Mathlib's `Matrix.exists_rank_normal_form` gives invertible `Ȳ`, `Z̄` over `κ` and a
+permutation `e` with `Ȳ · M̄ · Z̄` the block matrix with `1_r` in the corner and zeros elsewhere, read through
+`e`. Lift `Z̄` entrywise to `Z` over `R`; `det Z` reduces to `det Z̄ ≠ 0`. The `N − r` columns of `M · Z`
+indexed by the zero block reduce to `0` modulo `𝔪`, so Tau Ceti's `Matrix.det_mem_prod_col_ideals` (with the
+ideal `𝔪` on those columns and `R` on the others) gives `det M · det Z ∈ 𝔪^(N − r)`. As `N − r ≥ 1`, the ring
+`R/𝔪^(N − r)` is nonzero and local with maximal ideal `𝔪/𝔪^(N − r)` (a prime ideal containing `𝔪^(N − r)`
+contains `𝔪`), so the image of `det Z` is a unit there and `det M ∈ 𝔪^(N − r)`. Status: T1.
 
 *Needs:* nothing beyond the libraries: Mathlib `Matrix.exists_rank_normal_form`, `Matrix.rank`,
 `Matrix.det`; Tau Ceti `Matrix.det_mem_prod_col_ideals`.
 
 **Checks.**
 
-- `N = 0`: `det M = 1 ∈ 𝔪^0 = R`. For `R` a field (`𝔪 = 0`), the statement says that a singular matrix has
+- `N = 0`: `det M = 1 ∈ 𝔪^0 = R`. Full rank, `r = N`: for `M = [1]` over `ℤ` with `𝔪 = 2ℤ`,
+  `det M = 1 ∈ 𝔪^0 = ℤ`, while `ℤ/𝔪^0` is the zero ring, which is not local; so the route treats `r = N`
+  before it passes to the quotient. For `R` a field (`𝔪 = 0`), the statement says that a singular matrix has
   determinant `0` and says nothing for an invertible one.
 - *The exponent is sharp.* Over `ℤ_p` with `𝔪 = pℤ_p`, `diag(1, …, 1, p)` has `r = N − 1` and determinant
   `p ∉ p²ℤ_p`; `diag(p, p)` has `r = 0` and determinant `p² ∈ 𝔪²`.
@@ -202,8 +206,10 @@ ideal of `ℤ_p` containing no power of `p`); neither `s` nor `j` need be inject
 domain.
 
 Route. The coefficients of `P` are fixed by `s`, so `P = ι(P₀)` with `P₀ ∈ ℤ_p[X]` monic of the same degree.
-Let `F ∈ ℤ[X]` with `Res(Q, F) = n ≠ 0`. The leading coefficient of `F` is a nonzero integer, nonzero in
-`R`, so the degrees agree and `Res(P, F) = ι(Res(P₀, F))` (Mathlib `Polynomial.resultant_map_map`).
+Let `F ∈ ℤ[X]` with `Res(Q, F) = n ≠ 0`. The maps `ℤ → R` (a nonzero integer is a non-zero-divisor of the
+nonzero ring `R`, so it is not `0`) and `ι` are injective, so `F` and its images in `ℤ_p[X]` and `R[X]` have
+the same natural degree, also when `F = 0` (possible only for `P = Q = 1`, where `Res(Q, 0) = 1`); hence
+`Res(P, F) = ι(Res(P₀, F))` at these degrees (Mathlib `Polynomial.resultant_map_map`).
 `Res(P, F)` is a polynomial with integer coefficients in the coefficients of `P` and `F`, so `s` fixes it;
 writing `Res(P, F) = n·y`, `n·(s(y) − y) = 0`, so `s(y) = y`, `y = ι(z)`, and `Res(P₀, F) = n·z` by
 injectivity of `ι`. Hence `|Res(P₀, F)|_p ≤ |n|_p = |Res(Q, F)|_p` for every such `F`, and the one-sided
@@ -217,7 +223,9 @@ this roadmap adds); Mathlib `Polynomial.resultant`, `Polynomial.resultant_map_ma
 
 **Checks.**
 
-- Degree `0`: `P = Q = 1`.
+- Degree `0`: `P = Q = 1`, and every test, `F = 0` included, has `Res(Q, F) = Res(P, F) = 1` (at the degrees
+  `0` and `0`, `Res(1, 0) = 0^0 = 1`); so the zero test enters the hypothesis, and the route does not assume
+  that the leading coefficient of a test is nonzero.
 - *The divisibility is needed.* `R = ℤ_p`, `s = id`, `P = X − 1`, `Q = X`: `F = X + p` has `Res(Q, F) = F(0) = p`
   and `Res(P, F) = F(1) = 1 + p`, not divisible by `p`, as `P ≠ Q` requires.
 - *Integrality is forced.* For `Q = X − 1/p`, the test `F = X` gives `Res(Q, F) = 1/p`, not an integer, so no
@@ -361,10 +369,9 @@ residue characteristic `p`. The formal library's proof of the inequality of (b) 
 and so needs `k` finite; the route of (b) above does not. (d) and (e) are the case `k` finite. Status: T2
 for the form of (d), T1 for the form of (e) given it.
 
-*Needs:* CrystalsAndSyntomicWindows 1.1; CrystalsAndSyntomicWindows 2.3; CrystalsAndSyntomicWindows
-3.4; CrystalsAndSyntomicWindowsPartIII 3.3; CrystalsAndSyntomicWindowsPartIV 3.4; AbelianDualityAndLifting
-1.1; AbelianDualityAndLifting 2.3; AbelianDualityAndLiftingPartII 1.1; AbelianDualityAndLiftingPartII 1.2;
-AbelianDualityAndLiftingPartII 3.5; AbelianSchemesAndArithmeticModuli §A3.1; SchemeAndStackFoundations
+*Needs:* CrystalsAndSyntomicWindows §§1.1, 2.3 and 3.4; CrystalsAndSyntomicWindowsPartIII §3.3;
+CrystalsAndSyntomicWindowsPartIV §3.4; AbelianDualityAndLifting §§1.1 and 2.3; AbelianDualityAndLiftingPartII
+§§1.1, 1.2 and 3.5; AbelianSchemesAndArithmeticModuli §A3.1; SchemeAndStackFoundations
 §§3.8 and 4.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.1 (its section on finite group schemes
 of height one, which this roadmap adds); Mathlib `Matrix.rank`, `Matrix.det`,
 `exists_prime_orderOf_dvd_card`; Tau Ceti `Matrix.pow_finrank_residueKer_dvd_det`, `Matrix.rank_map`,
@@ -409,16 +416,14 @@ of height one, which this roadmap adds); Mathlib `Matrix.rank`, `Matrix.det`,
 
 ### Dependencies
 
-§1.1 (a) needs Tau Ceti `Matrix.pow_finrank_residueKer_dvd_det` and AbelianDualityAndLiftingPartII 1.1.
-§1.1 (b) needs CrystalsAndSyntomicWindows 3.4, AbelianDualityAndLifting 1.1 and the section that this
+§1.1 (a) needs Tau Ceti `Matrix.pow_finrank_residueKer_dvd_det` and AbelianDualityAndLiftingPartII §1.1.
+§1.1 (b) needs CrystalsAndSyntomicWindows §3.4, AbelianDualityAndLifting §1.1 and the section that this
 roadmap adds to FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.1. §1.1 (c) needs
-CrystalsAndSyntomicWindows 2.3 and CrystalsAndSyntomicWindows 3.4 and Tau Ceti `Matrix.rank_map`. §1.1 (d)
-needs §1.1 (b), CrystalsAndSyntomicWindows 2.3, CrystalsAndSyntomicWindows 3.4, AbelianDualityAndLifting
-2.3, AbelianSchemesAndArithmeticModuli §A3.1 and SchemeAndStackFoundations §§3.8 and 4.1. §1.1 (e) needs
-§1.1 (a)–(d), CrystalsAndSyntomicWindows 1.1, CrystalsAndSyntomicWindows 2.3,
-CrystalsAndSyntomicWindowsPartIII 3.3, CrystalsAndSyntomicWindowsPartIV 3.4, AbelianDualityAndLiftingPartII
-1.1, AbelianDualityAndLiftingPartII 1.2 and AbelianDualityAndLiftingPartII 3.5. §1.1 (f) needs what (d) and
-(e) need.
+CrystalsAndSyntomicWindows §§2.3 and 3.4 and Tau Ceti `Matrix.rank_map`. §1.1 (d) needs §1.1 (b),
+CrystalsAndSyntomicWindows §§2.3 and 3.4, AbelianDualityAndLifting §2.3, AbelianSchemesAndArithmeticModuli
+§A3.1 and SchemeAndStackFoundations §§3.8 and 4.1. §1.1 (e) needs §1.1 (a)–(d), CrystalsAndSyntomicWindows
+§§1.1 and 2.3, CrystalsAndSyntomicWindowsPartIII §3.3, CrystalsAndSyntomicWindowsPartIV §3.4 and
+AbelianDualityAndLiftingPartII §§1.1, 1.2 and 3.5. §1.1 (f) needs what (d) and (e) need.
 
 ## Layer 2: Frobenius traces from matrix realisations and the crystalline trace identity
 
@@ -577,16 +582,16 @@ reciprocal roots of slope below `1`, by a correspondence on a surface (§13.4.1)
 `det V^f` on the typical curves of a formal group. The identity here is fibre by fibre, for abelian varieties
 over finite fields, by degrees and resultants.
 
-*Needs:* §0.4; §1.1; CrystalsAndSyntomicWindows 1.1; CrystalsAndSyntomicWindows 2.3; CrystalsAndSyntomicWindows
-3.4; CrystalsAndSyntomicWindowsPartIV 3.4; AbelianDualityAndLifting 2.3; AbelianDualityAndLiftingPartII 1.1;
-AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.5; NeronModelsAndHeightsPartII 1.1;
-TransferToTheTorus 1.3; AbelianSchemesAndArithmeticModuli §A6.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory
-§R07.2.18; Tau Ceti `Matrix.det_aeval_eq_resultant`, `TauCeti.WittVector.padicConstants`,
-`TauCeti.WittVector.padicConstants_injective`, `TauCeti.WittVector.frobenius_eq_self_iff`,
-`TauCeti.Dagger.weakCompletion`; Mathlib `Polynomial.resultant`, `Polynomial.resultant_eq_prod_eval`,
-`Polynomial.aeval_algHom_apply`, `Matrix.charpoly_mul_comm'`, `Matrix.charpoly_mul_comm`, `Matrix.charpoly_map`,
-`Matrix.trace_mul_comm`, `Matrix.trace_eq_neg_charpoly_coeff`, `WittVector.frobenius`,
-`WittVector.frobeniusEquiv`, `WittVector.teichmuller`.
+*Needs:* §0.4; §1.1; CrystalsAndSyntomicWindows §§1.1, 2.3 and 3.4; CrystalsAndSyntomicWindowsPartIV §3.4;
+AbelianDualityAndLifting §2.3; AbelianDualityAndLiftingPartII §§1.1, 1.2 and 3.5; NeronModelsAndHeightsPartII
+§1.1; TransferToTheTorus §1.3; AbelianSchemesAndArithmeticModuli §A6.9;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.18; Tau Ceti `Matrix.det_aeval_eq_resultant`,
+`TauCeti.WittVector.padicConstants`, `TauCeti.WittVector.padicConstants_injective`,
+`TauCeti.WittVector.frobenius_eq_self_iff`, `TauCeti.Dagger.weakCompletion`; Mathlib `Polynomial.resultant`,
+`Polynomial.resultant_eq_prod_eval`, `Polynomial.aeval_algHom_apply`, `Matrix.charpoly_mul_comm'`,
+`Matrix.charpoly_mul_comm`, `Matrix.charpoly_map`, `Matrix.trace_mul_comm`,
+`Matrix.trace_eq_neg_charpoly_coeff`, `WittVector.frobenius`, `WittVector.frobeniusEquiv`,
+`WittVector.teichmuller`.
 
 **Checks.**
 
@@ -621,13 +626,13 @@ TransferToTheTorus 1.3; AbelianSchemesAndArithmeticModuli §A6.9; FiniteFlatGrou
 ### Dependencies
 
 §2.2 (a) needs Tau Ceti `Matrix.det_aeval_eq_resultant` and AbelianSchemesAndArithmeticModuli §A6.9. §2.2 (b)
-needs §2.2 (f). §2.2 (c) needs §2.2 (b), §1.1, CrystalsAndSyntomicWindows 1.1, CrystalsAndSyntomicWindowsPartIV
-3.4, AbelianDualityAndLiftingPartII 1.1, AbelianDualityAndLiftingPartII 1.2, AbelianDualityAndLiftingPartII 3.5
-and FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.18. §2.2 (d) needs CrystalsAndSyntomicWindows 1.1,
-CrystalsAndSyntomicWindows 2.3 and CrystalsAndSyntomicWindowsPartIV 3.4. §2.2 (e) needs §2.2 (c), §2.2 (d) and
-TransferToTheTorus 1.3. §2.2 (f) needs §0.4, §2.2 (a), NeronModelsAndHeightsPartII 1.1 and
-AbelianDualityAndLifting 2.3. §2.2 (g) needs §2.2 (c), (d) and (f). The inputs (AS) and (Isog) enter through
-§1.1 and the statements that assume them (CrystalsAndSyntomicWindows 3.4, AbelianDualityAndLifting 2.3).
+needs §2.2 (f). §2.2 (c) needs §2.2 (b), §1.1, CrystalsAndSyntomicWindows §1.1,
+CrystalsAndSyntomicWindowsPartIV §3.4, AbelianDualityAndLiftingPartII §§1.1, 1.2 and 3.5 and
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.18. §2.2 (d) needs CrystalsAndSyntomicWindows §§1.1 and
+2.3 and CrystalsAndSyntomicWindowsPartIV §3.4. §2.2 (e) needs §2.2 (c), §2.2 (d) and TransferToTheTorus §1.3.
+§2.2 (f) needs §0.4, §2.2 (a), NeronModelsAndHeightsPartII §1.1 and AbelianDualityAndLifting §2.3. §2.2 (g)
+needs §2.2 (c), (d) and (f). The inputs (AS) and (Isog) enter through §1.1 and the statements that assume
+them (CrystalsAndSyntomicWindows §3.4, AbelianDualityAndLifting §2.3).
 
 ## Downstream consumers
 

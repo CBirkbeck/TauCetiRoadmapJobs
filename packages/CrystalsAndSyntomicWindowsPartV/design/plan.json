@@ -35,9 +35,9 @@
      "api": [],
      "tests": [
       {
-       "name": "empty and field cases",
+       "name": "empty, full-rank and field cases",
        "kind": "degenerate",
-       "statement": "N = 0 gives det = 1 in m^0 = R; over a field (m = 0) a singular matrix has determinant 0."
+       "statement": "N = 0 gives det = 1 in m^0 = R; full rank (r = N), e.g. M = [1] over Z with m = 2Z: det = 1 in m^0 = Z, while Z/m^0 is the zero ring, not local, so the route treats r = N first; over a field (m = 0) a singular matrix has determinant 0."
       },
       {
        "name": "sharp exponent",
@@ -80,7 +80,7 @@
       {
        "name": "degree zero",
        "kind": "degenerate",
-       "statement": "P = Q = 1."
+       "statement": "P = Q = 1; every test, F = 0 included, has Res(Q,F) = Res(P,F) = 1 (Res(1,0) = 0^0 = 1), so the route assumes no nonzero leading coefficient."
       },
       {
        "name": "divisibility needed",
@@ -121,7 +121,7 @@
      },
      "prerequisites": [
       "tauceti:Matrix.pow_finrank_residueKer_dvd_det",
-      "roadmap:AbelianDualityAndLiftingPartII 1.1(b)"
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)"
      ],
      "api": [],
      "tests": [
@@ -152,8 +152,8 @@
       "where": "FrobeniusPolynomials/Height.lean, degree_height (inequality, k finite)"
      },
      "prerequisites": [
-      "roadmap:CrystalsAndSyntomicWindows 3.4(b)",
-      "roadmap:AbelianDualityAndLifting 1.1(g)",
+      "roadmap:CrystalsAndSyntomicWindows §3.4(b)",
+      "roadmap:AbelianDualityAndLifting §1.1(g)",
       "gap:height-one-finite-group-schemes"
      ],
      "api": [],
@@ -190,10 +190,10 @@
       "where": "FrobeniusPolynomials/VecBound.lean, vec_bound"
      },
      "prerequisites": [
-      "roadmap:CrystalsAndSyntomicWindows 2.3(e)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(h)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(i)",
-      "roadmap:CrystalsAndSyntomicWindows 3.4",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(e)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(h)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(i)",
+      "roadmap:CrystalsAndSyntomicWindows §3.4",
       "tauceti:Matrix.rank_map"
      ],
      "api": [],
@@ -226,10 +226,10 @@
      },
      "prerequisites": [
       "target:1.1b",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(b)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(g)",
-      "roadmap:CrystalsAndSyntomicWindows 3.4(a)",
-      "roadmap:AbelianDualityAndLifting 2.3",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
+      "roadmap:CrystalsAndSyntomicWindows §3.4(a)",
+      "roadmap:AbelianDualityAndLifting §2.3",
       "roadmap:AbelianSchemesAndArithmeticModuli §A3.1",
       "roadmap:SchemeAndStackFoundations §3.8",
       "roadmap:SchemeAndStackFoundations §4.1",
@@ -267,11 +267,11 @@
       "target:1.1b",
       "target:1.1c",
       "target:1.1d",
-      "roadmap:CrystalsAndSyntomicWindowsPartIV 3.4(g)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIII 3.3(d)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(f)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(g)",
-      "roadmap:AbelianDualityAndLiftingPartII 3.5(e)"
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(g)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §3.3(d)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(f)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5(e)"
      ],
      "api": [
       {
@@ -400,11 +400,11 @@
      "prerequisites": [
       "target:2.2b",
       "target:1.1e",
-      "roadmap:CrystalsAndSyntomicWindows 1.1(f)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIV 3.4(g)",
-      "roadmap:AbelianDualityAndLiftingPartII 1.1(a)",
-      "roadmap:AbelianDualityAndLiftingPartII 1.2(e)",
-      "roadmap:AbelianDualityAndLiftingPartII 3.5(e)",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(f)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(g)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(e)",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5(e)",
       "roadmap:FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.18",
       "tauceti:TauCeti.WittVector.padicConstants_injective",
       "tauceti:TauCeti.WittVector.frobenius_eq_self_iff",
@@ -441,10 +441,10 @@
       "where": "FrobeniusPolynomials/CrystalSpec.lean, orbitProd; CrystalInstance.lean, realize_one, orbit_succ, orbit_shift, fixed_orbit, realize"
      },
      "prerequisites": [
-      "roadmap:CrystalsAndSyntomicWindows 1.1(e)",
-      "roadmap:CrystalsAndSyntomicWindows 2.3(b)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIV 3.4(e)",
-      "roadmap:CrystalsAndSyntomicWindowsPartIV 3.4(g)",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(e)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(e)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(g)",
       "mathlib:Matrix.charpoly_mul_comm",
       "mathlib:Matrix.charpoly_map",
       "mathlib:WittVector.teichmuller"
@@ -497,8 +497,8 @@
      "prerequisites": [
       "target:2.2c",
       "target:2.2d",
-      "roadmap:TransferToTheTorus 1.3",
-      "roadmap:CrystalsAndSyntomicWindowsPartIV 3.4(g)"
+      "roadmap:TransferToTheTorus §1.3",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(g)"
      ],
      "api": [],
      "tests": [
@@ -530,9 +530,9 @@
      "prerequisites": [
       "target:0.4",
       "target:2.2a",
-      "roadmap:NeronModelsAndHeightsPartII 1.1(b)",
-      "roadmap:NeronModelsAndHeightsPartII 1.1(c)",
-      "roadmap:AbelianDualityAndLifting 2.3",
+      "roadmap:NeronModelsAndHeightsPartII §1.1(b)",
+      "roadmap:NeronModelsAndHeightsPartII §1.1(c)",
+      "roadmap:AbelianDualityAndLifting §2.3",
       "mathlib:Matrix.trace_eq_neg_charpoly_coeff"
      ],
      "api": [],
@@ -582,70 +582,70 @@
   {
    "roadmap": "CrystalsAndSyntomicWindows",
    "sections": [
-    "1.1(c)",
-    "1.1(e)",
-    "1.1(f)",
-    "1.1(l)",
-    "2.3(b)",
-    "2.3(e)",
-    "2.3(f)",
-    "2.3(g)",
-    "2.3(h)",
-    "2.3(i)",
-    "3.4",
-    "3.4(a)",
-    "3.4(b)"
+    "§1.1(c)",
+    "§1.1(e)",
+    "§1.1(f)",
+    "§1.1(l)",
+    "§2.3(b)",
+    "§2.3(e)",
+    "§2.3(f)",
+    "§2.3(g)",
+    "§2.3(h)",
+    "§2.3(i)",
+    "§3.4",
+    "§3.4(a)",
+    "§3.4(b)"
    ],
    "what": "GW, Teichmuller evaluations, Witt vectors, D and E; Frobenius and Verschiebung of fibres, maps of universal vector extensions, coordinates, pc and v-tilde; the Artin-Schreier sequence (first statement), the ingredient on differentials, the coordinate ring of the kernel"
   },
   {
    "roadmap": "CrystalsAndSyntomicWindowsPartIII",
    "sections": [
-    "3.3(d)"
+    "§3.3(d)"
    ],
    "what": "tangent maps of lifted homomorphisms in coordinates; good test rings"
   },
   {
    "roadmap": "CrystalsAndSyntomicWindowsPartIV",
    "sections": [
-    "3.4(e)",
-    "3.4(g)"
+    "§3.4(e)",
+    "§3.4(g)"
    ],
    "what": "packages, Verschiebung matrix V = P E with the naturality of P; comparisons (C1)-(C4) and the class of crystal theories"
   },
   {
    "roadmap": "AbelianDualityAndLifting",
    "sections": [
-    "1.1",
-    "2.3",
-    "3.5(c)"
+    "§1.1",
+    "§2.3",
+    "§3.5(c)"
    ],
    "what": "groups over a base, abelian schemes, tangent modules; isogenies and the image and degree theorems (Isog); the degree of Verschiebung (3.5(c)), in an example of Layer 1"
   },
   {
    "roadmap": "AbelianDualityAndLiftingPartII",
    "sections": [
-    "1.1(a)",
-    "1.1(b)",
-    "1.2(c)",
-    "1.2(e)",
-    "3.5(e)"
+    "§1.1(a)",
+    "§1.1(b)",
+    "§1.2(c)",
+    "§1.2(e)",
+    "§3.5(e)"
    ],
    "what": "weak completeness and dagger-finiteness, reductions, universal vector extensions and (UV), models and (Mod)"
   },
   {
    "roadmap": "NeronModelsAndHeightsPartII",
    "sections": [
-    "1.1(a)",
-    "1.1(b)",
-    "1.1(c)"
+    "§1.1(a)",
+    "§1.1(b)",
+    "§1.1(c)"
    ],
    "what": "Frobenius polynomial and trace, the theorem for G, the Frobenius-polynomial hypothesis (FP)"
   },
   {
    "roadmap": "TransferToTheTorus",
    "sections": [
-    "1.3"
+    "§1.3"
    ],
    "what": "the trace sum over the points of the torus"
   },
