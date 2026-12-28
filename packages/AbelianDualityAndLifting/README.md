@@ -265,7 +265,7 @@ not in the formal library.
 *Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.1 and 1.2; DivisorClassesOnSurfacesOverFiniteFields
 §§10.1 and 10.4; AbelianSchemesAndArithmeticModuli §§A0.1, A0.3, A1.2, A2.2 and A2.10;
 JacobianChallenge §§E.2 and E.4; FunctorOfPoints §§4.4 and 5.1; SchemeAndStackFoundations Layer 3 (its
-section on tangent modules of a group scheme over a base); Tau Ceti
+section §3.15, on tangent modules of a group scheme over a base); Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianScheme`, `TauCeti.AlgebraicGeometry.AbelianVariety`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj`, `TauCeti.AlgebraicGeometry.AbelianVariety.smooth`,
@@ -345,8 +345,8 @@ non-smooth proper group `E × α_p` against the bound of §1.2 (a).
 
 §1.1 uses DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.1 and 1.2, DivisorClassesOnSurfacesOverFiniteFields
 §§10.1 and 10.4, AbelianSchemesAndArithmeticModuli §§A0.1, A0.3, A1.2, A2.2 and A2.10,
-JacobianChallenge §§E.2 and E.4, FunctorOfPoints §§4.4 and 5.1, and SchemeAndStackFoundations Layer 3 (its
-section on tangent modules of a group scheme over a base). §1.2 uses §1.1,
+JacobianChallenge §§E.2 and E.4, FunctorOfPoints §§4.4 and 5.1, and SchemeAndStackFoundations §3.15. §1.2 uses
+§1.1,
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.2, 2.3 and 2.4 and AbelianSchemesAndArithmeticModuli
 §§A2.1 and A2.2.
 
@@ -438,7 +438,7 @@ isogeny over every base (Tau Ceti `TauCeti.AlgebraicGeometry.AbelianScheme.isIso
 Status. T1; proved in the collection's Lean development with no class argument.
 
 *Needs:* §1.1; AbelianSchemesAndArithmeticModuli §§A3.1, A3.2, A6.1 and A6.3; GroupSchemesOverABase §4.9;
-GroupSchemesOverABase Layer 5 (its section on multiplication by an invertible integer); ModularCurves
+GroupSchemesOverABase Layer 5 (its section §5.6, on multiplication by an invertible integer); ModularCurves
 §§0.2 and 0.10; JacobianChallenge §E.7; Tau Ceti `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.image`, `TauCeti.AlgebraicGeometry.AbelianVariety.toImage`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.imageι`, `TauCeti.AlgebraicGeometry.AbelianVariety.toImage_imageι`,
@@ -574,8 +574,8 @@ library states neither.
 
 *Needs:* §§1.1, 1.2 and 2.3; DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.2, 2.3, 2.4 and 3.6;
 DivisorClassesOnSurfacesOverFiniteFields §10.4; AbelianSchemesAndArithmeticModuli §§A1.1, A1.5, A2.1, A2.2,
-A2.3, A2.4, A2.5, A2.10, A3.2, A6.5 and A6.16; AbelianSchemesAndArithmeticModuli Layer A2 (its section on the
-duality locus); JacobianChallenge §§E.1, E.2, E.3 and E.5; Mathlib
+A2.3, A2.4, A2.5, A2.10, A3.2, A6.5 and A6.16; AbelianSchemesAndArithmeticModuli Layer A2 (its section §A2.11,
+on the duality locus); JacobianChallenge §§E.1, E.2, E.3 and E.5; Mathlib
 `AlgebraicGeometry.descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact`,
 `CategoryTheory.Limits.isBilimitOfTotal`.
 
@@ -609,13 +609,11 @@ curve for inseparable degrees.
 
 ### Dependencies
 
-§2.3 uses §1.1, AbelianSchemesAndArithmeticModuli §§A3.1, A3.2, A6.1 and A6.3, GroupSchemesOverABase §4.9 and
-GroupSchemesOverABase Layer 5 (its section on multiplication by an invertible integer), ModularCurves
-§§0.2 and 0.10, JacobianChallenge §E.7 and the Tau Ceti isogeny API. §2.4 uses §§1.1, 1.2 and 2.3,
-DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.2, 2.3, 2.4 and 3.6, DivisorClassesOnSurfacesOverFiniteFields
-§10.4, AbelianSchemesAndArithmeticModuli §§A1.1, A1.5, A2.1–A2.5, A2.10, A3.2, A6.5 and A6.16,
-AbelianSchemesAndArithmeticModuli Layer A2 (its section on the duality locus) and JacobianChallenge §§E.1,
-E.2, E.3 and E.5.
+§2.3 uses §1.1, AbelianSchemesAndArithmeticModuli §§A3.1, A3.2, A6.1 and A6.3, GroupSchemesOverABase §§4.9 and
+5.6, ModularCurves §§0.2 and 0.10, JacobianChallenge §E.7 and the Tau Ceti isogeny API. §2.4 uses §§1.1, 1.2
+and 2.3, DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.2, 2.3, 2.4 and 3.6, DivisorClassesOnSurfacesOverFiniteFields
+§10.4, AbelianSchemesAndArithmeticModuli §§A1.1, A1.5, A2.1–A2.5, A2.10, A2.11, A3.2, A6.5 and A6.16, and
+JacobianChallenge §§E.1, E.2, E.3 and E.5.
 
 ## Layer 3: Frobenius, biextensions and spreading over a base
 
@@ -624,15 +622,17 @@ E.2, E.3 and E.5.
 Let `p` be a prime, `S` a scheme with `p = 0` in `Γ(S, O_S)`, `n ≥ 0`, and `c : H → G` a Cartesian arrow
 along `F_S^n`, with relative Frobenius `F_c : G → H` (Conventions). The scheme morphism of `F_c` is finite,
 surjective and universally injective, and for `G` smooth of relative dimension `g` it is finite locally
-free of rank `p^(ng)` (ShimuraCompactifications §6.19; for `n = 1`, Tau Ceti
-`AlgebraicGeometry.Scheme.Hom.finrank_relativeFrobenius_of_smoothOfRelativeDimension`).
+free of rank `p^(ng)` (ShimuraCompactifications §6.19 for `n ≥ 1`; for `n = 1`, Tau Ceti
+`AlgebraicGeometry.Scheme.Hom.finrank_relativeFrobenius_of_smoothOfRelativeDimension`; for `n = 0`, `c` is an
+isomorphism and `F_c = c⁻¹`, of rank `1`).
 
 Prove (b)–(d); (a) is cited:
 
 - (a) (Verschiebung) if `G` is smooth over `S`, there is a homomorphism `V_c : H → G` with
   `V_c ∘ F_c = [pⁿ]_G` and `F_c ∘ V_c = [pⁿ]_H`, natural in ring maps; it is the only homomorphism `V`
-  with `V ∘ F_c = [pⁿ]_G`, `F_c` being an epimorphism of fppf sheaves. Cited: ShimuraCompactifications
-  §6.19, read through the identification of `H` with the twist `G^(pⁿ)` that `c` gives;
+  with `V ∘ F_c = [pⁿ]_G`, `F_c` being an epimorphism of fppf sheaves. Cited for `n ≥ 1`:
+  ShimuraCompactifications §6.19, read through the identification of `H` with the twist `G^(pⁿ)` that `c`
+  gives; for `n = 0` it is immediate (route below);
 - (b) (adjunction) for `S` locally Noetherian, abelian schemes `A`, `D`, a biadditive `P` on `A × D` and
   Cartesian arrows `a : A′ → A`, `d : D′ → D` along `F_S^n`, with `P′` the base change of `P` along `(a, d)`:
   `(1 × V_d)^*P = (F_a × 1)^*P′` on `A × D′` and `(1 × F_d)^*P′ = (V_a × 1)^*P` on `A′ × D`;
@@ -651,7 +651,9 @@ for the twists `(Over.pullback F_S^n)` of Mathlib and the Frobenius
 homomorphism `V` with `F ∘ V`, in Lean `F ≫ V`, equal to `pⁿ` times the identity, which by the uniqueness
 in (a) is `V_d`, respectively `V_a`. The first identity of (b′) is stated; the second is the first for `P^t`.
 
-Route. (a) The cited section is this clause for the twist `G^(pⁿ)`, and `c` identifies `H` with it. (d) For `n = 1` it is HodgeTateAndCanonicalSubgroups §0.27,
+Route. (a) For `n ≥ 1` the cited section is this clause for the twist `G^(pⁿ)`, and `c` identifies `H` with it.
+For `n = 0`, `c` is a Cartesian arrow along the identity of `S`, hence an isomorphism, `F_c = c⁻¹`, and `V_c = c`
+is the only homomorphism with `V_c ∘ F_c = 1 = [p⁰]`. (d) For `n = 1` it is HodgeTateAndCanonicalSubgroups §0.27,
 which defines `V_A` as the dual of the Frobenius of `A^∨` and proves its agreement with the Verschiebung of
 ShimuraCompactifications §6.18 and its compatibility with base change, read through biduality; the `n`-fold
 maps are composites of the one-fold maps of the successive twists, whose duals compose in the opposite order
@@ -671,15 +673,15 @@ it is pulled back from `ker F_d`, so `χ = 1` and `M = 0`. The second identity i
 (c′), hence (c): (d). The formal library's route of (c): with `D` dual to `A` (§2.4), (b) makes `(V_a, F_d)`
 an adjoint pair for the base-changed duality, so `V_a` is the dual of `F_d` (§1.1 (e)), an isogeny of the
 degree of `F_d` (AbelianSchemesAndArithmeticModuli §§A3.5 and A6.1), which is `(pⁿ)^(dim D) = (pⁿ)^(dim A)`
-(ShimuraCompactifications §6.19, §2.4 (dim)).
+(ShimuraCompactifications §6.19 for `n ≥ 1`, `F_d` being an isomorphism for `n = 0`; §2.4 (dim)).
 
 Status. (a) T1, proved in the collection's Lean development with no class argument (the uniqueness clause is
 not in it); (b) T1, proved there given (Rig); (c) T1, proved there given (Rig), the class of §2.4 and (b).
 (b′), (c′) and (d) are T1 and are not in the formal library.
 
 *Needs:* §§1.1, 2.3 and 2.4; AbelianSchemesAndArithmeticModuli §§A0.3, A2.2, A3.5 and A6.1;
-AbelianSchemesAndArithmeticModuli Layer A3 (its section on line bundles with trivial pullback along an
-isogeny); ShimuraCompactifications §6.18; ShimuraCompactifications Layer 6 (its section on iterated
+AbelianSchemesAndArithmeticModuli Layer A3 (its section §A3.14, on line bundles with trivial pullback along
+an isogeny); ShimuraCompactifications §6.18; ShimuraCompactifications Layer 6 (its section §6.19, on iterated
 Frobenius and Verschiebung); HodgeTateAndCanonicalSubgroups §0.27; Tau Ceti
 `AlgebraicGeometry.Scheme.iterateFrobenius`, `AlgebraicGeometry.Scheme.iterateFrobenius_pullback`,
 `AlgebraicGeometry.Scheme.Hom.iterateRelativeFrobenius`, `AlgebraicGeometry.Scheme.iterateRelativeFrobeniusCommGrpHom`,
@@ -783,8 +785,8 @@ clauses of (c) given (Rig); (e) T1 with AbelianSchemesAndArithmeticModuli §A7.1
 Noetherian `Spec k` given (Rig) and the class of §2.4.
 
 *Needs:* §§1.1 and 2.4; AbelianSchemesAndArithmeticModuli §§A0.3, A1.2, A2.2, A2.3, A3.5 and A7.2;
-AbelianSchemesAndArithmeticModuli Layer A2 (its section on biextensions by the multiplicative group);
-AbelianSchemesAndArithmeticModuli Layer A7 (its section on the boundary map on `A[n]` and splittings of
+AbelianSchemesAndArithmeticModuli Layer A2 (its section §A2.12, on biextensions by the multiplicative group);
+AbelianSchemesAndArithmeticModuli Layer A7 (its section §A7.10, on the boundary map on `A[n]` and splittings of
 extensions by the multiplicative group).
 
 **Checks.**
@@ -830,7 +832,7 @@ Status. (a) T1 with AbelianSchemesAndArithmeticModuli §A2.11; proved in the col
 given (Rig) and the class of §2.4. (b) is T1 and is not in the formal library.
 
 *Needs:* §§1.1, 2.3 and 2.4; DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2;
-AbelianSchemesAndArithmeticModuli Layer A2 (its section on the duality locus).
+AbelianSchemesAndArithmeticModuli Layer A2 (its section §A2.11, on the duality locus).
 
 **Checks.**
 
@@ -854,14 +856,11 @@ extensions; `𝔾_a` over `ℤ_(p)` against the closedness of isomorphism loci.
 
 ### Dependencies
 
-§3.5 uses §§1.1, 2.3 and 2.4, AbelianSchemesAndArithmeticModuli §§A0.3, A2.2, A3.5 and A6.1,
-AbelianSchemesAndArithmeticModuli Layer A3 (its section on line bundles with trivial pullback along an
-isogeny), ShimuraCompactifications §6.18 and ShimuraCompactifications Layer 6 (its section on iterated
-Frobenius and Verschiebung), HodgeTateAndCanonicalSubgroups §0.27, and the Tau Ceti Frobenius API. §3.6 uses
-§§1.1 and 2.4, AbelianSchemesAndArithmeticModuli §§A0.3, A1.2, A2.2, A2.3, A3.5 and A7.2, and
-AbelianSchemesAndArithmeticModuli Layers A2 and A7 (their sections on biextensions and on the boundary map
-on `A[n]` and splittings). §3.7 uses §§1.1, 2.3 and 2.4, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2
-and AbelianSchemesAndArithmeticModuli Layer A2 (its section on the duality locus).
+§3.5 uses §§1.1, 2.3 and 2.4, AbelianSchemesAndArithmeticModuli §§A0.3, A2.2, A3.5, A3.14 and A6.1,
+ShimuraCompactifications §§6.18 and 6.19, HodgeTateAndCanonicalSubgroups §0.27, and the Tau Ceti Frobenius
+API. §3.6 uses §§1.1 and 2.4, and AbelianSchemesAndArithmeticModuli §§A0.3, A1.2, A2.2, A2.3, A2.12, A3.5, A7.2
+and A7.10. §3.7 uses §§1.1, 2.3 and 2.4, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2 and
+AbelianSchemesAndArithmeticModuli §A2.11.
 
 ## Downstream consumers
 
@@ -1028,8 +1027,8 @@ It leaves to named roadmaps:
   (residue degree) and, for abelian varieties, (degree of a composite) of §2.3 to AbelianSchemesAndArithmeticModuli
   §A6.1; (étale multiplication) of §2.3 to GroupSchemesOverABase §5.6; (split) of §2.4 to
   DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.6 (b); (multiplication) of §2.4 to
-  AbelianSchemesAndArithmeticModuli §A3.2 (1); (a) of §3.5 to ShimuraCompactifications §6.19, of which it is the
-  form for a Cartesian arrow; the existence clauses of §3.6 (c) and the row operations and lifting criterion
+  AbelianSchemesAndArithmeticModuli §A3.2 (1); (a) of §3.5 for `n ≥ 1` to ShimuraCompactifications §6.19, of which
+  it is the form for a Cartesian arrow; the existence clauses of §3.6 (c) and the row operations and lifting criterion
   of §3.6 (d) to AbelianSchemesAndArithmeticModuli §A2.12.
 
 Already in the library, and cited rather than restated: abelian varieties from proper geometrically integral

@@ -15,7 +15,8 @@ the row extension at `x`.
 Prove biextensionCalculus. (1) For abelian schemes `X, Y` over any `S`, a line bundle `L` on `X ×_S Y`
 that is trivial on the axes and whose additivity bundles `(m × 1)^*L ⊗ p₁₃^*L^(−1) ⊗ p₂₃^*L^(−1)` on
 `X ×_S X ×_S Y` and `(1 × m)^*L ⊗ p₁₂^*L^(−1) ⊗ p₁₃^*L^(−1)` on `X ×_S Y ×_S Y` are trivial carries
-exactly one biextension structure with a given unit at the origin; the morphisms between two
+exactly one biextension structure with a given unit at the origin (a frame of `L` at `(0, 0)`, which the
+trivialisations of the structure on the axes are to give there); the morphisms between two
 biextensions of `(X, Y)` are the isomorphisms of their line bundles that respect the units at the
 origin, and there is at most one; so for biextensions `B` of `(X, Y)` and `C` of `(X′, Y′)` with `X` and
 `Y′` abelian schemes and homomorphisms `f : X → X′`, `g : Y′ → Y`, a morphism `(1 × g)^*B → (f × 1)^*C`
