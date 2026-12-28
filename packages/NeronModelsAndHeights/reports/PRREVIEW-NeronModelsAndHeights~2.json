@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndHeights~2",
+  "head": "9bc99371a897f39f366665fb4ca93f48ad6c2185",
+  "pr": 9780,
+  "folder": "NeronModelsAndHeights",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change in the folder, the supplier addition or the description). Seeded sample 1.1, 2.2, 2.3, 3.4: Stacks 29.35.12, 29.41.1, 29.44.1, 29.44.7 and 39.6.3 read at their locators; OAI26TCD §1.2, §13.2.1, Definition 13.6 and the proof of Lemma 13.7 read; five OAI26lib files opened (the classes Neron, BaseTools, NeronIdentity, the volume definitions, the closed terms). BLR90 not readable (paywalled, cited by locator). Adversarial table of 23 rows with computed values, the three sections added to NeronModelsAndSemistableAbelianVarieties included; every cross-roadmap citation resolved on main or at the open heads of the DivisorClassesOnSurfacesOverFiniteFields family. All automatic checks passed; rerun here: dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 7 sorry warnings only; one-tactic probe closed 0 of 7. Filed text: 4 sections compared, no departure (corrected: F01 rows checked). Scope: in scope by maintainers' decision 1. Three small corrections and one format note carried over from the previous review, none blocking; one question for the author; one licence note for the human reviewers.",
+  "text": "0dce515f8c5b30df",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9bc99371a897f39f366665fb4ca93f48ad6c2185",
+   "head": "f376c6a40cd67fe86832861906458def664d5df0",
+   "findings": 3,
+   "lines": 12,
+   "folders": [
+    "NeronModelsAndHeights"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the four citations cannot go on the `*Needs:*` lines at this head.",
+    "where": "the branch, once main is merged into it (suppliers absent at its merge base)",
+    "raised": "PRREVIEW-NeronModelsAndHeights~2"
+   }
+  ]
+ }
+}
