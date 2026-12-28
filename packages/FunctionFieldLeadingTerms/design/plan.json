@@ -382,9 +382,9 @@
      "id": "2.6b",
      "kind": "definition",
      "name": "FunctorWithOperator",
-     "statement": "A functor with an operator on the small etale site of a scheme S: abelian groups D(A), additive D(f) additive in f with D(id) = id and D(fg) = D(f)D(g), and endomorphisms phi_A natural in A; lisse of exponent n, locally Z/n-free, good at n, and the r-th iterate.",
+     "statement": "A site S with a conservative set of points (a category with a Grothendieck topology and points of it whose fibre functors jointly reflect isomorphisms, stalks the fibres at the points): a functor with an operator on S assigns abelian groups D(A) to abelian sheaves A on S, additive D(f) additive in f with D(id) = id and D(fg) = D(f)D(g), and endomorphisms phi_A natural in A; a sheaf is lisse if its underlying sheaf of sets is locally constant with finite values; lisse of exponent n, locally Z/n-free, good at n, and the r-th iterate. The small etale site of a scheme with geometric points at separable closures of the residue fields is such a site, where lisse is AbelianDualityOnTori 1.2(a); 2.7, 2.25 and Layers 4, 5 use it for T_p.",
      "hypotheses": [
-      "S a scheme"
+      "S a site with a conservative set of points"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -393,10 +393,27 @@
      "prerequisites": [
       "roadmap:AbelianDualityOnTori §1.2",
       "target:2.6a",
-      "mathlib:AlgebraicGeometry.Scheme.smallEtaleTopology"
+      "mathlib:CategoryTheory.GrothendieckTopology.Point",
+      "mathlib:CategoryTheory.GrothendieckTopology.Point.sheafFiber",
+      "mathlib:AlgebraicGeometry.Scheme.smallEtaleTopology",
+      "mathlib:AlgebraicGeometry.Scheme.pointSmallEtale",
+      "tauceti:CategoryTheory.Sheaf.IsLocallyConstantIn",
+      "mathlib:CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints",
+      "mathlib:AlgebraicGeometry.Scheme.isConservativeFamilyOfPoints_pointSmallEtale'"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "conservative points",
+       "kind": "non-example",
+       "statement": "On the etale site of Spec k_p with no points, constant Z/l^2 would be lisse of exponent l while global sections (good at every n) give Z/l^2, not killed by l; with the geometric point its stalk is not killed by l."
+      },
+      {
+       "name": "goodness is exactness",
+       "kind": "non-example",
+       "statement": "A -> A[l] is good at l but not at l^2: 0 -> Z/l -> Z/l^2 -> Z/l -> 0 goes to Z/l -> Z/l -> Z/l with zero second map."
+      }
+     ]
     },
     {
      "id": "2.7a",
@@ -503,12 +520,13 @@
      },
      "prerequisites": [
       "target:2.7d",
+      "target:2.25",
       "roadmap:InverseGaloisAndArithmeticFundamentalGroups §IG.0.T2",
       "roadmap:EtaleCohomologyFoundations §F.3",
       "roadmap:EtaleCohomologyFoundations §F.3.0",
-      "roadmap:EtaleCohomologyFoundations §F.10.4",
       "roadmap:EtaleDualityAndPerverseSheaves §0.6",
-      "roadmap:AbelianDualityOnTori §1.1"
+      "roadmap:AbelianDualityOnTori §1.13",
+      "roadmap:DefectOfValuedFields §4.1"
      ],
      "api": [],
      "tests": []
@@ -538,7 +556,7 @@
      "id": "2.7g",
      "kind": "definition",
      "name": "BridgeTheory",
-     "statement": "The bridge class: isomorphisms s_w : H^i(U, A) = H^i(V, R) for witnesses w of finite g : V -> U, natural in maps of witnesses, and b_w from H^i_c of the pocket of A over a curve with two missing points to H^i of the fibre of the restriction of cochains of R from X to the two disks, natural in maps of pockets and in semilinear endomorphisms.",
+     "statement": "The bridge class: isomorphisms s_w : H^i(U, A) = H^i(V, R) for witnesses w of finite g : V -> U, natural in maps of witnesses, and b_w from H^i_c of the pocket of A over a curve with two marked disks to H^i of the fibre of the restriction of cochains of R from X to the two disks, natural in maps of pockets and in semilinear endomorphisms. The curve: U affine, open in a connected P smooth of relative dimension 1, separated and quasi-compact over k algebraically closed, with complement two distinct k-points x_0, x_inf; disks d_v : Spec k[[X]] -> P centred at x_v satisfying the chart condition (for some h : P -> Y and open immersion c : A^1 -> Y, h o d_v = c o (formal disk at the origin)); and maps t_v : Spec k((X)) -> U with j o t_v = d_v o puncture; the pocket uses the pull-backs along t_v.",
      "hypotheses": [
       "none (a proposition)"
      ],
@@ -550,10 +568,16 @@
       "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
       "roadmap:SchemeAndStackFoundations §2.11",
       "roadmap:EtaleCohomologyFoundations §0.7",
-      "roadmap:AbelianDualityOnTori §1.1"
+      "roadmap:AbelianDualityOnTori §1.13"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "chart condition needed",
+       "kind": "non-example",
+       "statement": "char 3, P = P^1, U = G_m, f = id, R = Z/2 constant witness, disks T -> X^2 and T^-1 -> X^2: H^1_c of the pocket has order 4 (the Kummer class of T restricts to 0), the fibre for the full disks has H^1 of order 2; these disks fail the chart condition. Standard disks T -> X give order 2 on both sides."
+      }
+     ]
     },
     {
      "id": "2.8",
@@ -583,6 +607,53 @@
        "name": "p = 2, r = 2",
        "kind": "computation",
        "statement": "T_2(F_4) and Fix(2, 2) both have three points; for r = 1 both are {1}."
+      }
+     ]
+    },
+    {
+     "id": "2.25",
+     "kind": "theorem",
+     "name": "cutCells",
+     "statement": "For primes l != p and a cut Z (a nonempty finite set of closed points of T_p), with X_Z = P^1 minus Z (affine), U_Z = T_p minus Z, j : T_p -> P^1 and j_Z : U_Z -> X_Z: C_1^Z(A) = H^1(X_Z over k_p, j_Z!(A|U_Z)) and C_2^Z(A) = H^2 with supports in Z over k_p of j_!A on P^1 over k_p, d the connecting map of the localisation sequence, operators induced by Spec phi. (a) C_1^Z, C_2^Z are functors with an operator on the small etale site of T_p and d is natural and Frobenius-compatible. (b) For A lisse of exponent l^k, C_1^Z is the only nonzero cohomology of X_Z and C_2^Z the only nonzero local cohomology at Z; both are good at l^k; 0 -> H^1_c(T_kbar, A) -> C_1^Z(A) -> C_2^Z(A) -> H^2_c(T_kbar, A) -> 0 is exact, natural and Frobenius-compatible, and C_1^Z(A) -> C_2^Z(A) in degrees 1, 2 represents RG_c(T_kbar, A) with Frobenius. (c) For A locally Z/l^k-free, C_1^Z(A) and C_2^Z(A) are Z/l^k-free.",
+     "hypotheses": [
+      "p, l primes, l != p",
+      "Z a nonempty finite set of closed points of T_p",
+      "k >= 0 the level in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/BuildSkeleton.lean: skeleton, build; CompactSupportCohomology/CellTheory.lean: the instance of CellTheory"
+     },
+     "prerequisites": [
+      "target:2.6b",
+      "roadmap:NeronModelsAndHeights §1.1",
+      "roadmap:EtaleCohomologyFoundations §0.7",
+      "roadmap:EtaleCohomologyFoundations §F.2.5",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.6",
+      "roadmap:EtaleCohomologyFoundations §F.10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cut at T = 1",
+       "kind": "computation",
+       "statement": "For Z = {1} and A = Z/l^k: C_1 = coker(A -> A + A) = A with operator 1, C_2 = A(-1) with operator p, d = 0."
+      },
+      {
+       "name": "cells depend on the cut",
+       "kind": "computation",
+       "statement": "p = 2, Z = {1, T^2 + T + 1}, A = Z/l^k: ranks (3, 3); tr(phi | C_2) = 2, tr(phi^2 | C_2) = 12, and -tr C_1 + tr C_2 = 2^r - 1 (1 and 3), as for the cut at 1 with ranks (1, 1)."
+      },
+      {
+       "name": "nonempty cut",
+       "kind": "degenerate",
+       "statement": "Z empty: H^2(P^1_kbar, j_!A) = A(-1) is nonzero while C_2 = 0, so the sequence fails."
+      },
+      {
+       "name": "l != p",
+       "kind": "non-example",
+       "statement": "l = p, A = Z/p, Z = {1}: C_1 maps onto the infinite H^1(A^1_kbar, Z/p) (Artin-Schreier), so C_1 is not good at p."
       }
      ]
     }
@@ -629,8 +700,9 @@
      "id": "3.9b",
      "kind": "theorem",
      "name": "ShLattice.tower_isLattice",
-     "statement": "A locally free lisse Z_l-sheaf given by its reductions (F_n lisse of exponent l^n with transitions and short exact F_n -> F_{n+m} -> F_m) gives, for D a functor with an operator good at every l^n, the tower of a lattice n -> D(F_n) with the operator; each F_n is locally Z/l^n-free.",
+     "statement": "On a site S with a conservative set of points (2.6(b)), a locally free lisse Z_l-sheaf given by its reductions (F_n lisse of exponent l^n with transitions and short exact F_n -> F_{n+m} -> F_m) gives, for D a functor with an operator good at every l^n, the tower of a lattice n -> D(F_n) with the operator; each F_n is locally Z/l^n-free (the stalk functor at each point is good at every l^n). On the small etale site of a scheme, (F_n) is a Z_l-local system (IG.0.3) and an adic system (ECF F.4.1).",
      "hypotheses": [
+      "S a site with a conservative set of points",
       "D good at every l^n"
      ],
      "locator": {
@@ -641,6 +713,8 @@
       "target:3.9a",
       "target:2.6b",
       "roadmap:AbelianDualityOnTori §1.2",
+      "mathlib:CategoryTheory.GrothendieckTopology.Point.sheafFiber",
+      "tauceti:CategoryTheory.Sheaf.IsLocallyConstantIn.exists_sheafFiber_iso",
       "roadmap:InverseGaloisAndArithmeticFundamentalGroups §IG.0.3",
       "roadmap:EtaleCohomologyFoundations §F.4.1"
      ],
@@ -1094,7 +1168,7 @@
       "roadmap:EtaleCohomologyFoundations §F.4.4",
       "roadmap:EtaleCohomologyFoundations §F.10.2b",
       "roadmap:AbelianSchemesAndArithmeticModuli §A3.2",
-      "roadmap:AbelianDualityOnTori §1.1",
+      "roadmap:AbelianDualityOnTori §1.13",
       "roadmap:NeronModelsAndHeightsPartII §1.1"
      ],
      "api": [],
@@ -1633,9 +1707,10 @@
     "§1.1",
     "§1.2",
     "§1.3",
+    "§1.13",
     "§2.7"
    ],
-   "what": "lisse sheaves, pulling, tameness and the tame class, torsion with supports, the comparison with etale compact support"
+   "what": "lisse sheaves, pulling, tameness and the tame class, torsion with supports, the comparison of pulling pockets with etale compact support (1.13)"
   },
   {
    "roadmap": "AbelianDualityAndLifting",
@@ -1643,7 +1718,7 @@
     "§1.1",
     "§2.3"
    ],
-   "what": "commutative groups and abelian schemes over a base; etale multiplication"
+   "what": "commutative groups, good groups and abelian schemes over a base (its Conventions, 1.1(a3)); etale multiplication"
   },
   {
    "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
@@ -1690,16 +1765,23 @@
     "§F.10.2",
     "§F.10.2b",
     "§F.10.3",
-    "§F.10.4"
+    "§F.6"
    ],
-   "what": "compact supports, finiteness, adic and rational realisations, Frobenius, perfect-complex traces, free-torsor perfectness"
+   "what": "compact supports, localisation, finiteness and affine vanishing, smooth purity, adic and rational realisations, Frobenius, perfect-complex traces"
   },
   {
    "roadmap": "EtaleDualityAndPerverseSheaves",
    "sections": [
     "§0.6"
    ],
-   "what": "vanishing of H^0_c on smooth connected affine schemes"
+   "what": "vanishing of H^0_c on smooth connected affine schemes of dimension d >= 1 with O/pi^m (l invertible) or Q_l coefficients"
+  },
+  {
+   "roadmap": "DefectOfValuedFields",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "Krasner's lemma over a henselian field; a henselian field is separably closed in its completion (route of 2.7 over k_p)"
   },
   {
    "roadmap": "SchemeAndStackFoundations",

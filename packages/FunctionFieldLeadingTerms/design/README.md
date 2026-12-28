@@ -42,18 +42,18 @@ with the `ℓ`-adic compact cohomology of EtaleCohomologyFoundations.
 
 ## How to read the build
 
-Layer 1 below is the algebra of fractions: ghost components, the determinant fraction
-`det(1 − X·A)` with Newton's identity, leads and their `ℓ`-adic reading, descent of rationality,
-and the two classes on the torus. Layer 2 sets up traces modulo `n`, functors with an operator, fibre
-and compact models and the class of cells, the formal library's form of the finite-coefficient trace
-formula on `𝕋_p`. Layer 3 is the linear algebra of lattices and lengths over `ℤ_ℓ`: towers of
-lattices, inversion costs, the length of a square, lengths for two cells and the length identity
-for two-term complexes. Layer 4 builds the tower of `ℓ^n`-torsion of an abelian scheme over `𝕋_p`,
-its fibre traces and the moment identity, proves rationality on the torus by the library's route,
+Layer 1 below is the algebra of fractions: ghost components, the determinant fraction `det(1 − X·A)`
+with Newton's identity, leads and their `ℓ`-adic reading, descent of rationality, and the two classes on
+the torus. Layer 2 sets up traces modulo `n`, functors with an operator, fibre and compact models and
+the class of cells, the formal library's form of the finite-coefficient trace formula on `𝕋_p`, with the
+cells of a cut of the torus for its instance. Layer 3 is the linear algebra of lattices and lengths over
+`ℤ_ℓ`: towers of lattices, inversion costs, the length of a square, lengths for two cells and the length
+identity for two-term complexes. Layer 4 builds the tower of `ℓ^n`-torsion of an abelian scheme over
+`𝕋_p`, its fibre traces and the moment identity, proves rationality on the torus by the library's route,
 and proves rationality and independence of `ℓ` on every base. Layer 5 is the twisted length test:
 operations on frames, the wide frame of a condition, the comparison of Selmer frames with compact
-cohomology of the `ℓ^n`-torsion, the class of the test with its instance, and the étale test on
-every open curve.
+cohomology of the `ℓ^n`-torsion, the class of the test with its instance, and the étale test on every
+open curve.
 
 ## Conventions
 
@@ -64,7 +64,8 @@ every open curve.
   2.7(f) (bounds) and 2.7(g) (bridge). `§21`, what the manuscript states, is the section on provenance
   below, and the id 21 is not used. The sections 3.22, 4.23 and 5.24 and the
   clauses 1.1(d), 3.10(c), 4.12(e), 4.13(b), 4.14(b) and 5.20(c) are general forms beside the
-  statements they generalise, which follow from them.
+  statements they generalise, which follow from them. Section 2.25 constructs the cells that the
+  instance of the class of cells (2.7(e)) uses.
 - **Primes and rings.** `p` is a prime, `G_p = 𝔽_p[T, T⁻¹]` and `𝕋_p = Spec G_p`, the torus, with its
   two ends `v ∈ {0, ∞}` and the end maps `ι_v` (`T ↦ T` at `0`, `T ↦ T⁻¹` at `∞`) into `𝔽_p((T))`
   (NeronModelsAndHeights §1.1). `k_p` is the algebraic closure of `𝔽_p`, `a` its arithmetic
@@ -75,18 +76,20 @@ every open curve.
   and its abelian scheme `A_f` are those of TransferToTheTorus §1.1.
 - **Groups.** A commutative group over a scheme, a good group (smooth with geometrically connected
   fibres) and an abelian scheme over `𝕋_p` (a good, projective commutative group) are those of
-  AbelianDualityAndLifting §1.1; by its clause (a3) such an abelian scheme is an abelian scheme in the
+  AbelianDualityAndLifting (its Conventions, used throughout its §1.1); by §1.1, clause (a3), of that
+  roadmap such an abelian scheme is an abelian scheme in the
   sense of AbelianSchemesAndArithmeticModuli §A0.1, Tau Ceti's
   `TauCeti.AlgebraicGeometry.AbelianScheme`. Sections 4.23 and 5.24 use abelian schemes in the latter
   sense over any base.
 - **Sheaves.** Sheaves are abelian sheaves on Mathlib's small étale site
-  (`AlgebraicGeometry.Scheme.smallEtaleTopology`). For a commutative group `A` over `S` and
-  `s : X → S`, `A_s` is the sheaf of points of DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2,
-  with sections, stalks (points over strict localisations) and pull-back maps. For a morphism
-  `f : X → Y`, an *arrow over `f`* from a sheaf `B` on `Y` to a sheaf `M` on `X` is a map
-  `f⁻¹B → M`, equivalently `B → f_*M` (SchemeAndStackFoundations §2.1); it has stalk maps
-  `B_(f x̄) → M_x̄` and arrows compose. A sheaf is *lisse* in the sense of AbelianDualityOnTori §1.2,
-  clause (a): its underlying sheaf of sets is a finite local system.
+  (`AlgebraicGeometry.Scheme.smallEtaleTopology`), except in 2.6(b) and 3.9(b), which are stated on
+  every site with a conservative set of points and applied to that site. For a commutative group `A`
+  over `S` and `s : X → S`, `A_s` is the sheaf of points of
+  DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2, with sections, stalks (points over strict
+  localisations) and pull-back maps. For a morphism `f : X → Y`, an *arrow over `f`* from a sheaf `B` on
+  `Y` to a sheaf `M` on `X` is a map `f⁻¹B → M`, equivalently `B → f_*M` (SchemeAndStackFoundations
+  §2.1); it has stalk maps `B_(f x̄) → M_x̄` and arrows compose. A sheaf is *lisse* in the sense of
+  AbelianDualityOnTori §1.2, clause (a): its underlying sheaf of sets is a finite local system.
 - **Fractions.** Fractions over a commutative ring, their product, inverse, maps, cross-equality,
   series, logarithmic derivative, ghost components `gh_n`, evaluation over a field (`0` where the
   denominator vanishes) and leads are those of TransferToTheTorus §1.2; trace sums and the predicate
@@ -96,9 +99,11 @@ every open curve.
 - **Valuations and lengths.** `ℓ` is a prime and `v_ℓ` the `ℓ`-adic valuation on `ℤ_ℓ ∖ 0`
   (Mathlib `PadicInt.valuation`), on `ℚ_ℓ ∖ 0` (Mathlib `Padic.valuation`) and on `ℚ` (Mathlib
   `padicValRat`, `0` at `0`); `Padic.valuation_ratCast` says that the last is the second on the image
-  of `ℚ`. For an abelian group `H`, `len_ℓ(H) = v_ℓ(#H)` if `H` is finite and `0` otherwise. For finite
-  groups `len_ℓ` is additive on short exact sequences, `len_ℓ(H) = len_ℓ(ker f) + len_ℓ(f(H))` for `f`
-  additive on `H`, and `len_ℓ(ker f) = len_ℓ(coker f)` for an endomorphism `f` of `H`; the order of the
+  of `ℚ`. For a group `H`, commutative or not, `len_ℓ(H) = v_ℓ(#H)` if `H` is finite and `0` otherwise.
+  For finite groups `len_ℓ` is additive on short exact sequences (the order of the middle term is the
+  product of the outer orders) and `len_ℓ(H) = len_ℓ(ker f) + len_ℓ(f(H))` for a homomorphism `f` on
+  `H`: for `A₃ → S₃ → C₂` the lengths are `0, 1, 1` at `ℓ = 2` and `1, 1, 0` at `ℓ = 3`. For an
+  endomorphism `f` of a finite abelian group `H`, `len_ℓ(ker f) = len_ℓ(coker f)`; the order of the
   `ℓ`-primary part of a finite abelian group is `ℓ^(len_ℓ)`.
 - **Frobenius.** Throughout, the Frobenius acting on points, Tate modules and cohomology is the
   geometric one, the inverse of the `q`-th power map, as in EtaleCohomologyFoundations §F.10.1. The
@@ -363,13 +368,25 @@ invariant under conjugation by additive isomorphisms of `ℤ/n`-free groups, sat
 `tr_n(fg) = tr_n(gf)` for additive `f`, `g` between two `ℤ/n`-free groups, and on `(ℤ/n)^I`, `I` finite,
 is the matrix trace.
 
-(b) Let `S` be a scheme. A *functor with an operator* on the small étale site of `S` assigns to each
-abelian sheaf `A` an abelian group `D(A)`, to each map `f : A → B` an additive map `D(f)`, additively
-in `f`, with `D(id) = id` and `D(fg) = D(f)D(g)`, and to each `A` an endomorphism `φ_A` of `D(A)` with
-`φ_B D(f) = D(f) φ_A`; its `r`-th iterate at `A` is `φ_A^r`. A sheaf `A` is *lisse of exponent `n`* if
-it is lisse with every stalk killed by `n`, and *locally `ℤ/n`-free* if it is lisse with every stalk
-`ℤ/n`-free. `D` is *good at `n`* if `D(A)` is finite for every `A` lisse of exponent `n` and `D` takes
-every short exact sequence of such sheaves to a short exact sequence.
+(b) Let `S` be a site with a conservative set of points: a category with a Grothendieck topology
+(Mathlib `CategoryTheory.GrothendieckTopology`) and a set of points of it (Mathlib
+`CategoryTheory.GrothendieckTopology.Point`) whose fibre functors jointly reflect isomorphisms (Mathlib
+`CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints`), the stalk of a sheaf at a point being its
+fibre there (Mathlib `CategoryTheory.GrothendieckTopology.Point.sheafFiber`); so a sheaf whose stalks
+are all killed by `n` is killed by `n`, and exactness is tested on stalks. A *functor with an operator* on `S`
+assigns to each abelian sheaf `A` on `S` an abelian group `D(A)`, to each map `f : A → B` an additive
+map `D(f)`, additively in `f`, with `D(id) = id` and `D(fg) = D(f)D(g)`, and to each `A` an endomorphism
+`φ_A` of `D(A)` with `φ_B D(f) = D(f) φ_A`; its `r`-th iterate at `A` is `φ_A^r`. A sheaf `A` on `S` is
+*lisse* if its underlying sheaf of sets is locally constant with finite values (Tau Ceti
+`CategoryTheory.Sheaf.IsLocallyConstantIn`, the values being finite sets); it is *lisse of exponent
+`n`* if it is lisse with every stalk killed by `n`, and *locally `ℤ/n`-free* if it is lisse with every
+stalk `ℤ/n`-free. `D` is *good at `n`* if `D(A)` is finite for every `A` lisse of exponent `n` and `D`
+takes every short exact sequence of such sheaves to a short exact sequence. The small étale site of a
+scheme, with the points given by geometric points at separable closures of the residue fields (Mathlib
+`AlgebraicGeometry.Scheme.pointSmallEtale`, conservative by
+`AlgebraicGeometry.Scheme.isConservativeFamilyOfPoints_pointSmallEtale'`), is such a site, on which
+lisse is the notion of AbelianDualityOnTori §1.2, clause (a); 2.7, 2.25 and Layers 4 and 5 use this
+case for `𝕋_p`.
 
 Route. Definitions; the properties of `tr_n` are Mathlib's `LinearMap.trace` facts transported along
 the unique module structure. Status: T1 (definitions and their elementary properties). (OAI26lib,
@@ -377,7 +394,11 @@ CompactSupportCohomology/ZTrace.lean, Kill, ZFree, ztr; CompactSupportCohomology
 LisseMod, LocalFree, Good; CompactSupportCohomology/CellTrace.lean, iter.)
 
 *Needs:* AbelianDualityOnTori §1.2; Mathlib `LinearMap.trace`, `AddCommGroup.zmodModule`,
-`AlgebraicGeometry.Scheme.smallEtaleTopology`.
+`CategoryTheory.GrothendieckTopology.Point`, `CategoryTheory.GrothendieckTopology.Point.sheafFiber`,
+`CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints`,
+`AlgebraicGeometry.Scheme.smallEtaleTopology`, `AlgebraicGeometry.Scheme.pointSmallEtale`,
+`AlgebraicGeometry.Scheme.isConservativeFamilyOfPoints_pointSmallEtale'`; Tau Ceti
+`CategoryTheory.Sheaf.IsLocallyConstantIn`.
 
 **Checks.**
 
@@ -385,6 +406,13 @@ LisseMod, LocalFree, Good; CompactSupportCohomology/CellTrace.lean, iter.)
 - *The junk value.* `ℤ/4` is not killed by `2`, so `tr₂` of every endomorphism of `ℤ/4` is `0`;
   `ℤ/4 ⊕ ℤ/2` is killed by `4` but is not `ℤ/4`-free, so `tr₄` of its identity is `0`, while a trace
   taken on a set of generators would give `2`.
+- *The points are conservative.* On the small étale site of `Spec k_p` with the empty set of points the
+  constant sheaf `ℤ/ℓ²` would be lisse of exponent `ℓ`, while global sections, a functor good at every
+  `n` there, take it to `ℤ/ℓ²`, not killed by `ℓ`. With its one geometric point, a conservative set, the
+  stalk `ℤ/ℓ²` is not killed by `ℓ`, and the sheaf is lisse of exponent `ℓ²` only.
+- *Goodness is exactness on lisse sheaves.* On the same site with its point, `A ↦ A[ℓ]` with the
+  identity operator is good at `ℓ` but not at `ℓ²`: it takes `0 → ℤ/ℓ → ℤ/ℓ² → ℤ/ℓ → 0` to
+  `ℤ/ℓ → ℤ/ℓ → ℤ/ℓ` with zero second map, which is not short exact.
 
 ### 2.7 Two cells, fibre and compact models, and the class of cells
 
@@ -436,12 +464,17 @@ is a pair `w = (A, e)` of a sheaf `A` on `U` and an arrow `e` over `g` from `A` 
 1. `s_w : Hⁱ(U, A) ≅ Hⁱ(V, R)` for every finite `g`, `R` and witness `w`;
 2. `s_(w′)∘Hⁱ(a) = ψ_*∘r^*∘s_w` for a witness `w′ = (A′, e′)` of `g′ : V′ → U′` and `R′`, a map
    `a : A → A′`, a morphism `r : V′ → V` and an additive `ψ : R → R′` with `e′∘a = ψ∘r^*∘e`;
-3. for `k` algebraically closed, `U` affine, open in a connected `P` smooth of relative dimension `1`,
-   separated and quasi-compact over `k`, whose complement is two `k`-points, each the centre of a disk
-   `Spec k⟦X⟧ → P`, a finite `f : X → P` with `X` smooth of relative dimension `1` over `k` and
-   `V = f⁻¹(U)` dense, and a witness `w` of `V → U`: `b_w` from `Hⁱ_c` of the pocket of `A` and its
-   pull-backs to the punctured disks to `Hⁱ` of the fibre of the restriction of the cochains of `R`
-   from `X` to its pull-backs to the two disks;
+3. for `k` algebraically closed, `U` affine with an open immersion `j_U : U → P` into a connected `P`
+   smooth of relative dimension `1`, separated and quasi-compact over `k`, whose complement is two
+   distinct `k`-points `x_0`, `x_∞`; for each `v ∈ {0, ∞}` a disk `d_v : Spec k⟦X⟧ → P` with centre
+   `x_v` that is standard in a chart (*the chart condition*: for some scheme `Y`, morphism `h : P → Y`
+   and open immersion `c : 𝔸¹_k → Y`, `h∘d_v` is `c` composed with the formal disk
+   `Spec k⟦X⟧ → 𝔸¹_k` at the origin, given by `k[X] → k⟦X⟧`) and a morphism `t_v : Spec k((X)) → U`
+   with `j_U∘t_v` equal to `d_v` composed with the puncture `Spec k((X)) → Spec k⟦X⟧`; a finite
+   `f : X → P` with `X` smooth of relative dimension `1` over `k` and `V = f⁻¹(U)` dense; and a
+   witness `w` of `V → U`: `b_w` from `Hⁱ_c` of the pocket of `A` and its pull-backs along the `t_v`
+   to `Hⁱ` of the fibre of the restriction of the cochains of `R` from `X` to its pull-backs to the
+   two disks;
 4. `b_(w′)∘Hⁱ_c(a) = ψ_*∘b_w` for `w′` of the same `g` and a map `a` of these pockets with
    `e′∘a_U = ψ∘e`;
 5. `b_(w′)∘Hⁱ_c(a) = ψ_*∘t^*∘b_w` for a ring map `σ : k → k`, a `σ`-semilinear endomorphism of
@@ -461,33 +494,38 @@ support is `0`; EtaleDualityAndPerverseSheaves §0.6, clause (b)); the same hold
 `RΓ_c` is the derived reduction modulo `ℓ` of `RΓ_c(𝕋_k̄, A)`, which is therefore represented by free
 modules `C₁ → C₂` in degrees `1`, `2`; with the sign `−1` in degree `1` this gives (vanish), (finite),
 (trace) and the sequence of (present) for `H^j_c(𝕋_k̄, A)`. The two specialisations that (d) asks are
-cells functorial and exact in all `A` at once (from EtaleCohomologyFoundations §F.10.4, equivariant
-perfectness for a free torsor over a smooth affine curve: the perfect `Λ[G]`-complex of a Galois cover
-trivialising `A`, tensored over `Λ[G]` with the stalk of `A`), and (present) for every compact model,
-the comparison of the compact cohomology of a pocket that pulls with `H^j_c` (AbelianDualityOnTori
-§1.1, its comparison). (f) Known: (i) and (iii) are the finiteness theorems of
-EtaleCohomologyFoundations §F.3, (ii) its affine vanishing above the dimension; (iv) is
+cells functorial and exact in all `A` at once, which are the cells of a cut of the torus (2.25, for one
+nonempty finite set of closed points of `𝕋_p`, for instance the point `T = 1`): their complex
+`C₁(A) → C₂(A)` is such a two-term representative of `RΓ_c(𝕋_k̄, A)` with Frobenius, chosen naturally
+in every `A` and at every level `ℓ^k` at once; and (present) for every compact model, the comparison of
+the compact cohomology of a pocket that pulls with `H^j_c` (AbelianDualityOnTori §1.13, stated there
+over `𝔽_p`; its route applies over `k_p`, whose end fields `L_p^g` are henselian and contain the
+henselisations of `k_p(T)` at the ends as dense subfields). (f) Known: (i) and (iii) are the finiteness
+theorems of EtaleCohomologyFoundations §F.3, (ii) its affine vanishing above the dimension; (iv) is
 EtaleCohomologyFoundations §F.3.0 on the compactification for `i > 2` and, for `i = 0`, the vanishing
 shown for (e); (v) follows from (iv) at `i = 3` by the long exact sequence
 (CrystalsAndSyntomicWindowsPartVI §1.1, clause (e)); (iii)–(v) pass through the comparison of
-AbelianDualityOnTori §1.1. (g) Known: clauses 1 and 2 by exactness of finite direct images
-(SchemeAndStackFoundations §2.11, its exactness of finite direct images); for torsion `R`, clauses 3 and 4 by that,
-excision at the two points (EtaleCohomologyFoundations §0.7) and the comparison of henselian with
-complete local cohomology (AbelianDualityOnTori §1.1, its addition to EtaleCohomologyFoundations §F.2.5
-and the step to the completions after it).
+AbelianDualityOnTori §1.13, over `k_p` as for (e). (g) Known: clauses 1 and 2 by exactness of finite
+direct images (SchemeAndStackFoundations §2.11, its exactness of finite direct images); for torsion `R`,
+clauses 3 and 4 by that, excision at the two points (EtaleCohomologyFoundations §0.7) and the comparison
+of henselian with complete local cohomology (the route of AbelianDualityOnTori §1.13: its addition to
+EtaleCohomologyFoundations on compact support as a fibre over the henselian local fields, and the step
+to the completions).
 
-Status: (a)–(d) definitions; (e) a class, applied in 4.14, 4.15 and 5.20 (its instance a known
-theorem; the formal library's term is closed in its assembly file, building the cells from a skeleton
-of the curve by finite monodromy, permutation sheaves and detection of traces on the regular
-representation); (f) and (g) classes stated here only, class arguments of the library's term for
-(e). (OAI26lib, CompactSupportCohomology/CellTrace.lean, Fix, FiberModel, CompactModel, Cells,
+Status: (a)–(d) definitions; (e) a class, applied in 4.14, 4.15 and 5.20 (its instance a known theorem,
+by the route above through 2.25; the formal library's term is closed in its assembly file, building the
+cells from a skeleton of the curve by finite monodromy, permutation sheaves and detection of traces on
+the regular representation); (f) and (g) classes stated here only, class arguments of the library's term
+for (e). (OAI26lib, CompactSupportCohomology/CellTrace.lean, Fix, FiberModel, CompactModel, Cells,
 CellTheory; CompactSupportCohomology/Bounds.lean; CompactSupportCohomology/Bridge.lean;
+CompactSupportCohomology/Coast.lean, Coast (the chart condition and the punctured-disk maps);
 Assembly/BirchSwinnertonDyer.lean, BridgeTheory.functionBSD, BoundsTheory.functionBSD,
 SkeletonTrace.functionBSD, CellTheory.functionBSD.)
 
-*Needs:* §2.6; CrystalsAndSyntomicWindowsPartVI §1.1; CrystalsAndSyntomicWindows §1.1; AbelianDualityOnTori §§1.1, 1.2 and 1.3;
-InverseGaloisAndArithmeticFundamentalGroups §IG.0.T2; EtaleCohomologyFoundations §§0.7, F.2.5, F.3.0, F.3 and F.10.4;
-EtaleDualityAndPerverseSheaves §0.6; SchemeAndStackFoundations §2.11.
+*Needs:* §§2.6 and 2.25; CrystalsAndSyntomicWindowsPartVI §1.1; CrystalsAndSyntomicWindows §1.1;
+AbelianDualityOnTori §§1.1, 1.2, 1.3 and 1.13; InverseGaloisAndArithmeticFundamentalGroups §IG.0.T2;
+EtaleCohomologyFoundations §§0.7, F.2.5, F.3.0 and F.3; EtaleDualityAndPerverseSheaves §0.6;
+SchemeAndStackFoundations §2.11; DefectOfValuedFields §4.1.
 
 **Checks.**
 
@@ -496,6 +534,16 @@ EtaleDualityAndPerverseSheaves §0.6; SchemeAndStackFoundations §2.11.
   ends are rational) and `H²_c = ℤ/ℓ^k(−1)` with geometric Frobenius `p`, all free, so
   `−tr(φ^r on C₁) + tr(φ^r on C₂) = −1 + p^r`. The opposite sign gives `1 − p^r`.
 - *`r > 0` in (fixed).* `Fix(p, 0)` is the set of all `k_p`-points of `𝕋_p`, which is infinite.
+- *The chart condition of the bridge class is needed.* Let `k` be algebraically closed of
+  characteristic `3`, `P = ℙ¹`, `U = 𝔾_m`, `f = id`, `R = ℤ/2` with the constant witness, and take at
+  `0` and `∞` the disks `T ↦ X²` and `T⁻¹ ↦ X²`, with the punctured disks mapping into `U`. The Kummer
+  class of `T` generates `H¹(𝔾_m, ℤ/2) = ℤ/2` and restricts to `0` on both punctured disks, `X²` being
+  a square, so `H¹_c` of the pocket is an extension of `ℤ/2` by `coker(ℤ/2 → (ℤ/2)²) = ℤ/2`, of
+  order `4`; the fibre of the cochains of `ℤ/2` from `ℙ¹` to the two disks has
+  `H¹ = coker(ℤ/2 → (ℤ/2)²)`, of order `2`. No isomorphism exists, and these disks fail the chart
+  condition: no regular function `g` near `0` has `g(X²) = X`. With the standard disks `T ↦ X`,
+  `T⁻¹ ↦ X` the Kummer class restricts to the class of the uniformiser at both ends, the restriction
+  is injective on `H¹`, and both groups have order `2`.
 
 ### 2.8 Points fixed by powers of Frobenius
 
@@ -519,6 +567,79 @@ IntegralCellularCohomology/FixEquiv.lean.)
 - For `p = 2`, `𝕋₂(𝔽₄)` is `𝔽₄^×`, with three points, and `Fix(2, 2)` is the set of `x ∈ k₂^×` with
   `x⁴ = x`, again three; for `r = 1` both are `{1}`.
 
+### 2.25 Cells of a cut of the torus
+
+Let `p`, `ℓ` be primes with `ℓ ≠ p`, and view `𝕋_p` as the complement of the two ends in
+`ℙ¹ = ℙ¹_(𝔽_p)` (NeronModelsAndHeights §1.1, clause (b)), with `j : 𝕋_p → ℙ¹` the inclusion. A *cut*
+is a nonempty finite set `Z` of closed points of `𝕋_p`. Put `X_Z = ℙ¹ ∖ Z`, which is affine (the
+complement of the zeros of a homogeneous form of positive degree), `U_Z = 𝕋_p ∖ Z` and
+`j_Z : U_Z → X_Z` the inclusion, and write `Y_k̄` for the base change to `k_p` of an `𝔽_p`-scheme `Y`.
+For an abelian sheaf `A` on the small étale site of `𝕋_p` put
+
+    C₁^Z(A) = H¹(X_Z,k̄, j_Z!(A|U_Z)),    C₂^Z(A) = H²_(Z_k̄)(ℙ¹_k̄, j_!A),
+
+the second with supports in `Z_k̄`, and let `d_A : C₁^Z(A) → C₂^Z(A)` be the connecting map of the
+localisation sequence of `j_!A` for the closed `Z_k̄ ⊂ ℙ¹_k̄` and its complement `X_Z,k̄`, on which
+`j_!A` restricts to `j_Z!(A|U_Z)` (EtaleCohomologyFoundations §0.7). The operators `φ_A` are induced,
+as `F` is on a compact model (2.7(c)), by `Spec φ`, which fixes `ℙ¹`, `Z`, the ends and the pull-back
+of `A`, all defined over `𝔽_p`.
+
+(a) Prove: `C₁^Z` and `C₂^Z` are functors with an operator on the small étale site of `𝕋_p` (2.6(b)),
+and `d` is natural in `A` and commutes with the operators.
+
+(b) Prove, for every `k` and every `A` lisse of exponent `ℓ^k`: `Hⁱ(X_Z,k̄, j_Z!A) = 0` for `i ≠ 1` and
+`Hⁱ_(Z_k̄)(ℙ¹_k̄, j_!A) = 0` for `i ≠ 2`; `C₁^Z` and `C₂^Z` are good at `ℓ^k`; and the localisation
+sequence is an exact sequence `0 → H¹_c(𝕋_k̄, A) → C₁^Z(A) → C₂^Z(A) → H²_c(𝕋_k̄, A) → 0`, natural in
+`A` and compatible with the operators and the geometric Frobenius, in which the complex
+`C₁^Z(A) → C₂^Z(A)` in degrees `1`, `2` is isomorphic to `RΓ_c(𝕋_k̄, A)` compatibly with Frobenius.
+
+(c) Prove: if `A` is locally `ℤ/ℓ^k`-free, `C₁^Z(A)` and `C₂^Z(A)` are `ℤ/ℓ^k`-free.
+
+Route. (a) Cohomology with and without supports is additive and functorial in the sheaf, extension by
+zero and restriction are exact, and the localisation triangle is natural (EtaleCohomologyFoundations
+§0.7); `Spec φ` acts on all of it. (b) `X_Z,k̄` is an affine curve over the algebraically closed `k_p`,
+so `Hⁱ(X_Z,k̄, ·) = 0` for `i ≥ 2` on torsion sheaves (EtaleCohomologyFoundations §F.3, affine Artin
+vanishing). A global section of `j_Z!A` restricts on the connected `U_Z,k̄` to a section of the lisse
+`A`, whose support is open and closed; it vanishes near the ends, where `j_Z!A` has zero stalks, and
+the ends lie in the closure of `U_Z,k̄`, so the section is `0`. By excision `Hⁱ_(Z_k̄)(ℙ¹_k̄, j_!A)` is the
+sum over the points `z` of `Z_k̄` of `Hⁱ_z(𝕋_k̄, A)`, and smooth purity for the point `z` of the smooth
+curve `𝕋_k̄` (EtaleCohomologyFoundations §F.6), applied where `A` is constant, gives `Hⁱ_z = 0` for
+`i ≠ 2` and `H²_z ≅ A_z(−1)`, finite. So a short exact sequence of sheaves lisse of exponent `ℓ^k` gives
+long exact sequences in which only the degree of `C₁^Z`, and only that of `C₂^Z`, survives: both
+functors are exact on such sequences. `C₂^Z(A)` is finite, and `C₁^Z(A)` lies between the finite
+`H¹_c(𝕋_k̄, A)` (EtaleCohomologyFoundations §F.3) and `C₂^Z(A)`. Since `RΓ(ℙ¹_k̄, j_!A) = RΓ_c(𝕋_k̄, A)`
+(EtaleCohomologyFoundations §F.2.5), the localisation triangle with the two concentrations gives the
+sequence and identifies `RΓ_c(𝕋_k̄, A)` with `C₁^Z(A) → C₂^Z(A)` in degrees `1`, `2`; the geometric
+Frobenius on these groups (EtaleCohomologyFoundations §F.10.2) is the operator, `Z`, the ends and `A`
+coming from `𝔽_p`. (c) `C₂^Z(A)` is a sum of twisted stalks, which are free. For `C₁^Z`, the kernel of
+`ℓ` on a locally `ℤ/ℓ^k`-free `A` is `ℓ^(k−1)A`, and `ℓ^(k−1)A`, `ℓA` are lisse of exponent `ℓ^k`;
+exactness on `0 → ℓ^(k−1)A → A → ℓA → 0` and on the inclusion `ℓ^(k−1)A → A` gives `M[ℓ] = ℓ^(k−1)M`
+for `M = C₁^Z(A)`, and a finite `ℤ/ℓ^k`-module with this property is free. Status: T1. (OAI26lib,
+CompactSupportCohomology/BuildSkeleton.lean, skeleton: the library's cells are the first compact
+cohomology of a cut of the curve and the second cohomology of the fibre of restriction to the cut;
+CompactSupportCohomology/CellTheory.lean, the instance of CellTheory.)
+
+*Needs:* §2.6; NeronModelsAndHeights §1.1; EtaleCohomologyFoundations §§0.7, F.2.5, F.3, F.6 and F.10.2.
+
+**Checks.**
+
+- *The cut at `T = 1` and the constant sheaf.* For `Z = {1}` and `A = ℤ/ℓ^k`, `X_Z,k̄ ≅ 𝔸¹` and `j_Z!A`
+  is `A` extended by zero across `0` and `∞`, so `C₁^Z(A) = coker(A → A ⊕ A) ≅ A` with operator `1`,
+  the two ends being rational, and `C₂^Z(A) = A(−1)` with operator `p`; `H¹_c(𝕋_k̄, A) → C₁^Z(A)` is
+  an isomorphism, so `d = 0`. These are the cells of the Example of this layer.
+- *The cells depend on the cut, the alternating trace does not.* For `p = 2`, `Z` the points `T = 1`
+  and `T² + T + 1 = 0`, and `A = ℤ/ℓ^k`: `C₂^Z(A)` has rank `3`, and so has `C₁^Z(A)` (Euler
+  characteristic `(2 − 3) − 2 = −3`, concentrated in degree `1`). `φ` acts by `2` on the summand at
+  `1` and exchanges the two summands at the conjugate points of degree two, `φ²` acting on each by `4`,
+  so `tr(φ | C₂^Z) = 2` and `tr(φ² | C₂^Z) = 12`. By the exact sequence
+  `tr(φ^r | C₁^Z) = 1 + tr(φ^r | C₂^Z) − 2^r`, so `−tr(φ^r | C₁^Z) + tr(φ^r | C₂^Z) = 2^r − 1`, which is
+  `1` and `3`, the numbers of points of `𝕋₂` over `𝔽₂` and `𝔽₄`, as for the cut at `1` with ranks
+  `(1, 1)`.
+- *The cut is nonempty.* For `Z = ∅`, `ℙ¹` is proper and `H²(ℙ¹_k̄, j_!A) = H²_c(𝕋_k̄, A) = A(−1) ≠ 0`
+  for `A = ℤ/ℓ^k`, `k ≥ 1`, while `C₂^∅ = 0` cannot map onto it.
+- *`ℓ ≠ p` is needed.* For `ℓ = p`, `A = ℤ/p` and `Z = {1}`, `C₁^Z(A)` maps onto `H¹(𝔸¹_k̄, ℤ/p)`, which
+  is infinite by the Artin–Schreier sequence; `C₁^Z` is not good at `p`.
+
 ### Examples
 
 - For the constant sheaf `ℤ/ℓ^k` the two-term complex `ℤ/ℓ^k → ℤ/ℓ^k` with zero differential and
@@ -526,13 +647,16 @@ IntegralCellularCohomology/FixEquiv.lean.)
 
 ### Dependencies
 
-2.6 needs AbelianDualityOnTori §1.2 (clause (a), lisse sheaves) and Mathlib's traces; 2.7 needs 2.6,
-CrystalsAndSyntomicWindowsPartVI §1.1 (clause (e), pockets and their compact complexes),
-CrystalsAndSyntomicWindows §1.1 (clause (a), `k_p`, `G_p^g`, `L_p^g`, `φ`), AbelianDualityOnTori §1.3
-(clause (a), pulling) and, for the routes of its classes, AbelianDualityOnTori §1.1 (the comparison),
-InverseGaloisAndArithmeticFundamentalGroups §IG.0.T2, EtaleCohomologyFoundations §§0.7, F.2.5, F.3.0, F.3 and
-F.10.4, EtaleDualityAndPerverseSheaves §0.6 and SchemeAndStackFoundations §2.11; 2.8 needs 2.7 (clause
-(a)), CrystalsAndSyntomicWindows §1.1, EtaleCohomologyFoundations §F.10.1 and Tau Ceti's points over a fixed field.
+2.6 needs AbelianDualityOnTori §1.2 (clause (a), lisse sheaves), Mathlib's traces and points of sites
+and Tau Ceti's locally constant sheaves; 2.7 needs 2.6, CrystalsAndSyntomicWindowsPartVI §1.1 (clause
+(e), pockets and their compact complexes), CrystalsAndSyntomicWindows §1.1 (clause (a), `k_p`, `G_p^g`,
+`L_p^g`, `φ`), AbelianDualityOnTori §1.3 (clause (a), pulling) and, for the routes of its classes, 2.25
+(the cells of a cut), AbelianDualityOnTori §§1.1 and 1.13 (the comparison), DefectOfValuedFields §4.1,
+InverseGaloisAndArithmeticFundamentalGroups §IG.0.T2, EtaleCohomologyFoundations §§0.7, F.2.5, F.3.0 and
+F.3, EtaleDualityAndPerverseSheaves §0.6 and SchemeAndStackFoundations §2.11; 2.8 needs 2.7 (clause
+(a)), CrystalsAndSyntomicWindows §1.1, EtaleCohomologyFoundations §F.10.1 and Tau Ceti's points over a
+fixed field; 2.25 needs 2.6, NeronModelsAndHeights §1.1 (clause (b), the torus in the line) and
+EtaleCohomologyFoundations §§0.7, F.2.5, F.3, F.6 and F.10.2.
 
 ## Layer 3: Lattices and lengths over `ℤ_ℓ`
 
@@ -550,16 +674,17 @@ an endomorphism of such a tower (additive endomorphisms of the `H_n` commuting w
 acts at level `n` by the reduction modulo `ℓ^n` of its matrix on `H_∞`; and `tr_(ℓ^n)` at level `n` is
 the reduction of the trace on `H_∞`.
 
-(b) A *locally free lisse `ℤ_ℓ`-sheaf* on the small étale site of a scheme, given by its reductions,
-is a family of sheaves `F_n`, lisse of exponent `ℓ^n`, with transitions `F_(n+1) → F_n` (identities and
-composites compatible), such that for all `n`, `m` some map `F_n → F_(n+m)` makes
-`F_n → F_(n+m) → F_m` short exact and the transition `F_(n+m) → F_n` followed by it is `ℓ^m` on
-`F_(n+m)`. Prove: if `D` is a functor with an operator good at every `ℓ^n`, `n ↦ D(F_n)` is the tower of
-a lattice with the operator `φ`, and each `F_n` is locally `ℤ/ℓ^n`-free. Known: `F_(n+m)/ℓ^m ≅ F_m` by
-the transition (its kernel, the image of `F_n`, is `ℓ^m·F_(n+m)`, as `F_(n+m) → F_n` is onto), so
-`(F_n)_(n ≥ 1)` is a `ℤ_ℓ`-local system in the sense of InverseGaloisAndArithmeticFundamentalGroups
-§IG.0.3 and, placed in degree `0` (its terms are flat), an adic system for `(ℤ_ℓ, (ℓ))` in the sense of
-EtaleCohomologyFoundations §F.4.1 (a remark, not in the formal library).
+(b) A *locally free lisse `ℤ_ℓ`-sheaf* on a site `S` with a conservative set of points (2.6(b)), given
+by its reductions, is a family of sheaves `F_n`, lisse of exponent `ℓ^n`, with transitions
+`F_(n+1) → F_n` (identities and composites compatible), such that for all `n`, `m` some map
+`F_n → F_(n+m)` makes `F_n → F_(n+m) → F_m` short exact and the transition `F_(n+m) → F_n` followed by
+it is `ℓ^m` on `F_(n+m)`. Prove: if `D` is a functor with an operator good at every `ℓ^n`, `n ↦ D(F_n)`
+is the tower of a lattice with the operator `φ`, and each `F_n` is locally `ℤ/ℓ^n`-free. Known:
+`F_(n+m)/ℓ^m ≅ F_m` by the transition (its kernel, the image of `F_n`, is `ℓ^m·F_(n+m)`, as
+`F_(n+m) → F_n` is onto), so on the small étale site of a scheme `(F_n)_(n ≥ 1)` is a `ℤ_ℓ`-local system
+in the sense of InverseGaloisAndArithmeticFundamentalGroups §IG.0.3 and, placed in degree `0` (its terms
+are flat), an adic system for `(ℤ_ℓ, (ℓ))` in the sense of EtaleCohomologyFoundations §F.4.1 (a remark,
+not in the formal library).
 
 (c) *Coordinates* of `D` on a lisse `ℤ_ℓ`-sheaf `F = (F_n)` are a rank `s`, a matrix `Φ ∈ M_s(ℤ_ℓ)` and
 isomorphisms `e_n : D(F_n) ≅ (ℤ/ℓ^n)^s` with `e_n∘φ = (Φ mod ℓ^n)∘e_n`. Prove: they exist when `D` is
@@ -572,22 +697,27 @@ nonempty and compatible, so (Mathlib `nonempty_sections_of_finite_inverse_system
 `ker(H_∞ → H_n) = ℓ^n H_∞` (`H_n` is killed by `ℓ^n`), `H_∞` is `ℓ`-adically separated and complete, and
 `H_∞/ℓ` embeds in the finite `H₁`, so `H_∞` is finitely generated (Mathlib
 `surjective_of_mkQ_comp_surjective`). `H_∞ → H_n` is onto by the same compactness. `ℓ^m` is injective on
-`H_∞`: `ℓ^m x = ℓ^m y` gives `j(x_n) = ℓ^m x_(n+m) = ℓ^m y_(n+m) = j(y_n)`. So `H_∞` is finitely generated
-and torsion-free over `ℤ_ℓ`, hence free (Mathlib `Module.free_of_finite_type_torsion_free'`), and
-`H_n ≅ H_∞/ℓ^n ≅ (ℤ/ℓ^n)^rank` in a basis `b`; maps and traces reduce (2.6(a)). (b) `D` is additive, so
-`D(F_n)` is killed by `ℓ^n` and `D` carries multiplication by `ℓ^m` to multiplication by `ℓ^m`; `D` is
-good at `ℓ^(n+m)`, and `F_n`, `F_(n+m)`, `F_m` have exponent `ℓ^(n+m)`: the short exact sequences of
-sheaves become those of the criterion, with finiteness; local freeness is the same argument for the
-stalk functors. (c) Take `Φ` the matrix of the limit of `φ` in a basis of `H_∞` (Mathlib
-`Module.finBasis`); `e_n∘φ^r = (Φ^r mod ℓ^n)∘e_n` by induction on `r`, and 2.6(a) gives the trace.
-Status: T1. (OAI26lib, IntegralCellularCohomology/Lattice.lean, IsLattice, of_ses, coord, coord_hom,
-ztr_eq; IntegralCellularCohomology/ShLattice.lean; IntegralCellularCohomology/Moment.lean, Coordinates,
-coordinates, trace; NumberTheory/Transcendence/Deep/ATower.lean and ATower/Finite.lean.)
+`H_∞`: `ℓ^m x = ℓ^m y` gives `j(x_n) = ℓ^m x_(n+m) = ℓ^m y_(n+m) = j(y_n)`. So `H_∞` is finitely
+generated and torsion-free over `ℤ_ℓ`, hence free (Mathlib `Module.free_of_finite_type_torsion_free'`),
+and `H_n ≅ H_∞/ℓ^n ≅ (ℤ/ℓ^n)^rank` in a basis `b`; maps and traces reduce (2.6(a)). (b) `F_n` is killed
+by `ℓ^n`, its stalks being so and the points conservative, and `D` is additive, so `D(F_n)` is killed by
+`ℓ^n` and `D` carries multiplication by `ℓ^m` to multiplication by `ℓ^m`; `D` is good at `ℓ^(n+m)`, and
+`F_n`, `F_(n+m)`, `F_m` have exponent `ℓ^(n+m)`: the short exact sequences of sheaves become those of
+the criterion, with finiteness; local freeness is the same argument for the stalk functor at each point
+of `S`, with the identity operator, which is good at every `ℓ^n`: it is exact, Mathlib's fibre functor
+of a point commuting with finite limits and finite colimits, and finite on lisse sheaves (Tau Ceti
+`CategoryTheory.Sheaf.IsLocallyConstantIn.exists_sheafFiber_iso`). (c) Take `Φ` the matrix of the limit
+of `φ` in a basis of `H_∞` (Mathlib `Module.finBasis`); `e_n∘φ^r = (Φ^r mod ℓ^n)∘e_n` by induction on
+`r`, and 2.6(a) gives the trace. Status: T1. (OAI26lib, IntegralCellularCohomology/Lattice.lean,
+IsLattice, of_ses, coord, coord_hom, ztr_eq; IntegralCellularCohomology/ShLattice.lean;
+IntegralCellularCohomology/Moment.lean, Coordinates, coordinates, trace;
+NumberTheory/Transcendence/Deep/ATower.lean and ATower/Finite.lean.)
 
 *Needs:* §2.6; AbelianDualityOnTori §1.2; Mathlib `nonempty_sections_of_finite_inverse_system`,
 `surjective_of_mkQ_comp_surjective`, `Module.free_of_finite_type_torsion_free'`, `Module.finBasis`,
-`PadicInt.toZModPow`; for the remark in (b), InverseGaloisAndArithmeticFundamentalGroups §IG.0.3 and
-EtaleCohomologyFoundations §F.4.1.
+`PadicInt.toZModPow`, `CategoryTheory.GrothendieckTopology.Point.sheafFiber`; Tau Ceti
+`CategoryTheory.Sheaf.IsLocallyConstantIn.exists_sheafFiber_iso`; for the remark in (b),
+InverseGaloisAndArithmeticFundamentalGroups §IG.0.3 and EtaleCohomologyFoundations §F.4.1.
 
 **Checks.**
 
@@ -706,7 +836,8 @@ free of sheaves.
 
 ### Dependencies
 
-3.9 needs 2.6, AbelianDualityOnTori §1.2 and Mathlib's inverse systems and adic completion, with
+3.9 needs 2.6, AbelianDualityOnTori §1.2, Mathlib's inverse systems, adic completion and fibres at
+points of sites, and Tau Ceti's fibres of locally constant sheaves, with
 InverseGaloisAndArithmeticFundamentalGroups §IG.0.3 and EtaleCohomologyFoundations §F.4.1 for the
 remark of (b); 3.10 needs only Mathlib's `p`-adic integers, adjugates and Smith normal form
 and Tau Ceti's cokernel length over a discrete valuation ring; 3.11 needs 3.10; 3.22 needs 1.2, 1.3,
@@ -875,7 +1006,8 @@ system `(A[ℓ^n])_n` (`A[ℓ^n]` finite étale of rank `ℓ^(2gn)`, `g` the rel
 AbelianSchemesAndArithmeticModuli §A3.2; a lisse system of fixed rank, normalised in the sense of
 EtaleCohomologyFoundations §F.4.1), this is the classical form of (a), proved as 4.23(b), (c). If the
 complexes `C₁(F_n) → C₂(F_n)` of 4.14 represent `RΓ_c(𝕋_k̄, A[ℓ^n])` with Frobenius compatibly in `n`
-(beyond (present) of 2.7(d): the comparison of AbelianDualityOnTori §1.1), their limit computes
+(beyond (present) of 2.7(d): the comparison of AbelianDualityOnTori §1.13, over `k_p` as in the
+route of 2.7), their limit computes
 `H^i_c(𝕋_k̄, V_ℓA)` with Frobenius after `⊗ ℚ_ℓ` (EtaleCohomologyFoundations §§F.4.2, F.4.4, F.4.5 and
 F.10.2b), and the product is `ratio(Φ₁, Φ₂)` (FunctionFieldArithmetic §5.7).
 
@@ -896,7 +1028,7 @@ the instance of GmRational; Assembly/BirchSwinnertonDyer.lean, GmRational.functi
 
 *Needs:* §§1.1, 1.4, 1.5, 2.7, 3.9, 4.12, 4.14 and 4.23; FunctionFieldArithmetic §§5.1 and 5.7; NeronModelsAndHeightsPartII §1.1;
 DeligneWeightsAndPurity §1.10; EtaleCohomologyFoundations §§F.4.1, F.4.2, F.4.4, F.4.5 and F.10.2b;
-AbelianSchemesAndArithmeticModuli §A3.2; AbelianDualityOnTori §1.1.
+AbelianSchemesAndArithmeticModuli §A3.2; AbelianDualityOnTori §1.13.
 
 **Checks.**
 
@@ -1003,7 +1135,7 @@ Tate modules; 4.14 needs 1.1, 1.2, 2.6, 2.7, 2.8, 3.9, 4.12, 4.13, TransferToThe
 NeronModelsAndHeightsPartII §1.6; 4.15 needs 1.1, 1.4, 1.5, 2.7, 3.9, 4.12, 4.14, and for its remark 4.23,
 FunctionFieldArithmetic §§5.1 and 5.7, NeronModelsAndHeightsPartII §1.1, DeligneWeightsAndPurity §1.10,
 EtaleCohomologyFoundations §§F.4.1, F.4.2, F.4.4, F.4.5 and F.10.2b, AbelianSchemesAndArithmeticModuli
-§A3.2 and AbelianDualityOnTori §1.1; 4.23 needs 1.1, 1.2, 1.4,
+§A3.2 and AbelianDualityOnTori §1.13; 4.23 needs 1.1, 1.2, 1.4,
 InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3, EtaleCohomologyFoundations §§F.4.1, F.4.5, F.10.1
 and F.10.2b, AbelianSchemesAndArithmeticModuli §§A0.1, A3.2, A4.1 and A6.11, WeightsInEtaleCohomology
 §2.1, DeligneWeightsAndPurity §0.10, NeronModelsAndHeightsPartII §§1.1 and 1.6, and for (d) TransferToTheTorus §§1.1 and 1.3 and
@@ -1178,7 +1310,7 @@ CrystalsAndSyntomicWindowsPartVI §1.1; AbelianDualityOnTori §1.3; NeronModelsA
   `0` (5.19: the compact cohomology of the zero pocket vanishes).
 - *The value can be nonzero.* The fraction `(1 − X, 1)`, the determinant fraction of the identity on
   one copy of `ℤ_ℓ`, has lead `(1, 1)` and value `v_ℓ(−ℓ^m) = m = v_ℓ(1) + 1·m` at `1 + ℓ^m`, the value
-  of the frame of the first Check of 5.16.
+  of the frame of the second Check of 5.16.
 
 ### 5.24 The étale twisted length test on an open curve
 
@@ -1305,7 +1437,8 @@ compact cohomology of the `ℓ^n`-torsion (5.16–5.20, 5.24) have no counterpar
 This roadmap owns, above: the calculus of ghost components and leads of fractions beyond their
 definitions (1.1(b)–(d), 1.3), the determinant fraction (1.2), descent (1.4), the two classes on the
 torus as statements (1.5), traces modulo `n`, functors with an operator, fibre and compact models, cells
-and the bounds and bridge classes (2.6, 2.7), points fixed by powers of Frobenius on the torus (2.8),
+and the bounds and bridge classes (2.6, 2.7), points fixed by powers of Frobenius on the torus (2.8), the
+cells of a cut of the torus (2.25),
 towers of lattices, inversion costs, lengths of squares and of two cells and the length identity for
 two-term complexes (3.9–3.11, 3.22), the tower of `ℓ^n`-torsion of a commutative group over the torus
 with its models, fibre traces, the moment identity and rationality on the torus (4.12–4.15), the
@@ -1345,8 +1478,8 @@ which 1.2 reads on fractions; the uniqueness of a power series with given consta
 `PowerSeries.eq_of_X_mul_derivative_eq_mul`), which 1.1(d) reads on fractions; and the bijection between
 the points of every scheme over a fixed field and the points over a larger field fixed by a set of
 automorphisms (Tau Ceti `RingHom.fromSpecEquivOfRangeEq` and `AlgEquiv.fromSpecFixedFieldEquiv`), whose
-case `𝕋_p` is 2.8. The class of cells is stated and applied, not proved: its instance needs cells
-functorial and exact in every lisse sheaf at once, which this roadmap does not treat; 4.23 and 5.24 give
+case `𝕋_p` is 2.8. The class of cells is stated and applied; its instance needs cells functorial and
+exact in every lisse sheaf at once, which 2.25 constructs from a cut of the torus; 4.23 and 5.24 give
 rationality and the length identity without it.
 
 ## Exact supplier contracts
@@ -1357,11 +1490,17 @@ rationality and the length identity without it.
   `RingHom.map_det` (1.2); `Polynomial.rootMultiplicity`,
   `Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd`, `Padic.valuation`,
   `Padic.valuation_ratCast`, `padicValRat` (1.3, 5.24); `LinearMap.trace`, `AddCommGroup.zmodModule`,
-  `AlgebraicGeometry.Scheme.smallEtaleTopology` (2.6); `GaloisField`, `IsAlgClosed.lift` (2.8);
-  `nonempty_sections_of_finite_inverse_system`, `surjective_of_mkQ_comp_surjective`,
-  `Module.free_of_finite_type_torsion_free'`, `Module.finBasis`, `PadicInt.toZModPow` (3.9);
-  `PadicInt.valuation`, `Submodule.smithNormalForm`, `Module.length`, `Matrix.adjugate` (3.10);
-  `Matrix.charpoly_inv` (4.23).
+  `CategoryTheory.GrothendieckTopology.Point` (points of a site),
+  `CategoryTheory.GrothendieckTopology.Point.sheafFiber` (stalks at a point, commuting with finite
+  limits and finite colimits), `CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints` (fibre
+  functors jointly reflecting isomorphisms), `AlgebraicGeometry.Scheme.smallEtaleTopology`,
+  `AlgebraicGeometry.Scheme.pointSmallEtale` (the point of the small étale site given by a geometric
+  point) and `AlgebraicGeometry.Scheme.isConservativeFamilyOfPoints_pointSmallEtale'` (geometric points
+  at separable closures of the residue fields form a conservative family) (2.6, 3.9); `GaloisField`,
+  `IsAlgClosed.lift` (2.8); `nonempty_sections_of_finite_inverse_system`,
+  `surjective_of_mkQ_comp_surjective`, `Module.free_of_finite_type_torsion_free'`, `Module.finBasis`,
+  `PadicInt.toZModPow` (3.9); `PadicInt.valuation`, `Submodule.smithNormalForm`, `Module.length`,
+  `Matrix.adjugate` (3.10); `Matrix.charpoly_inv` (4.23).
 
 ### From Tau Ceti
 
@@ -1382,6 +1521,10 @@ rationality and the length identity without it.
   `TauCeti.TateModule.nonempty_linearEquiv_of_natCard` (Algebra/Module/Torsion/TateModule.lean) (4.13).
 - `TauCeti.AlgebraicGeometry.AbelianScheme` (AlgebraicGeometry/AbelianScheme/Basic.lean), the abelian
   schemes of AbelianSchemesAndArithmeticModuli §A0.1 (4.23, 5.24).
+- `CategoryTheory.Sheaf.IsLocallyConstantIn` and
+  `CategoryTheory.Sheaf.IsLocallyConstantIn.exists_sheafFiber_iso`
+  (CategoryTheory/Sites/LocallyConstant/Basic.lean): sheaves on any site that are locally constant with
+  values in a given class, and their fibres at a point lie in that class (2.6, 3.9).
 
 ### From TauCetiRoadmap.TransferToTheTorus
 
@@ -1393,7 +1536,7 @@ the variable `z = p^(1−s)`), for 1.1, 1.3, 1.5, 4.14 and 4.23.
 ### From TauCetiRoadmap.NeronModelsAndHeights
 
 §1.1, clauses (a) and (b): `G_p`, the end maps, the torus with its two ends and the window of the line,
-for 1.5 and the Conventions.
+the torus being the complement of the ends in the projective line, for 1.5, 2.25 and the Conventions.
 
 ### From TauCetiRoadmap.NeronModelsAndHeightsPartII
 
@@ -1417,18 +1560,20 @@ frame; for 2.7, 4.12 and 5.16–5.19.
 
 ### From TauCetiRoadmap.AbelianDualityOnTori
 
-§1.1 (the pockets recalled there, and the comparison of the compact complex of a pocket that pulls,
-with torsion coefficients, with étale compact support, with its addition to EtaleCohomologyFoundations
-§F.2.5), §1.2 clause (a) (lisse sheaves), §1.3 clauses (a)–(d) (pulling, tameness for `n`, the tame
-class, and the tame class as a theorem), §2.7 clause (b) (torsion with supports: Kummer sequences of a
-tame group and pulling of its torsion pockets); for 2.6, 2.7, 3.9, 4.12, 4.13, 4.15, 5.19 and 5.20.
+§1.1 (the pockets recalled there), §1.13 (the comparison of the compact complex of a pocket over the
+torus that pulls, with torsion coefficients, with étale compact support, through the section on compact
+support as a fibre over the henselian local fields that it adds to EtaleCohomologyFoundations; stated
+over `𝔽_p`, its route is used over `k_p` in 2.7 and 4.15), §1.2 clause (a) (lisse sheaves), §1.3 clauses
+(a)–(d) (pulling, tameness for `n`, the tame class, and the tame class as a theorem), §2.7 clause (b)
+(torsion with supports: Kummer sequences of a tame group and pulling of its torsion pockets); for 2.6,
+2.7, 3.9, 4.12, 4.13, 4.15, 5.19 and 5.20.
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 
-§1.1 (commutative groups over a base, good groups, abelian schemes, and clause (a3) comparing them with
-the abelian schemes of AbelianSchemesAndArithmeticModuli) and §2.3, its clause on étale multiplication
-(multiplication by an integer invertible on the base is étale on a smooth commutative group), for 1.5,
-4.13 and 4.23.
+its Conventions (commutative groups over a base, good groups and abelian schemes), §1.1 (clause (a3),
+comparing them with the abelian schemes of AbelianSchemesAndArithmeticModuli) and §2.3, its clause on
+étale multiplication (multiplication by an integer invertible on the base is étale on a smooth
+commutative group), for 1.5, 4.13 and 4.23.
 
 ### From TauCetiRoadmap.DivisorClassesOnSurfacesOverFiniteFieldsPartIII
 
@@ -1452,18 +1597,29 @@ systems, for the remark of 3.9(b)).
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
-§0.7 (localisation with supports), §F.2.5 (compact supports computed on a compactification), §F.3.0
-(the dimension bound), §F.3 (finiteness and perfectness of `RΓ_c`), §F.4.1 (normalised adic systems),
-§F.4.2 (realisation and limits), §F.4.4 (integral finiteness, perfectness and derived reduction), §F.4.5
-(rational realisation, finite-dimensional `Hⁱ_c`), §F.10.1 (rational points as Frobenius-fixed points),
-§§F.10.2 and F.10.2b (Frobenius on cohomology, at finite level and through realisation), §F.10.3 (lifts
-of endomorphisms of perfect complexes to bounded finite-projective representatives), §F.10.4
-(equivariant perfectness for a free torsor); for 2.7, 2.8, 3.9, 4.15, 4.23 and 5.24.
+§0.7 (localisation with supports), §F.2.5 (compact supports computed on a compactification), §F.3.0 (the
+dimension bound), §F.3 (finiteness and perfectness of `RΓ_c`, and affine Artin vanishing), §F.4.1
+(normalised adic systems), §F.4.2 (realisation and limits), §F.4.4 (integral finiteness, perfectness and
+derived reduction), §F.4.5 (rational realisation, finite-dimensional `Hⁱ_c`), §F.10.1 (rational points
+as Frobenius-fixed points), §§F.10.2 and F.10.2b (Frobenius on cohomology, at finite level and through
+realisation), §F.10.3 (lifts of endomorphisms of perfect complexes to bounded finite-projective
+representatives), §F.6 (smooth purity: local cohomology at a closed point of a smooth curve, with
+coefficients killed by an invertible integer, is the twisted stalk in degree `2`); for 2.7, 2.8, 2.25,
+3.9, 4.15, 4.23 and 5.24.
 
 ### From TauCetiRoadmap.EtaleDualityAndPerverseSheaves
 
-§0.6, clause (b): `H⁰_c(X, F) = 0` for a locally constant constructible `F` on a smooth connected affine
-`X` over a separably closed field, for 2.7 and 5.24.
+§0.6, clause (b): `H⁰_c(X, F) = 0` for a smooth, separated, connected and affine `X` of dimension
+`d ≥ 1` over a separably closed field `k` and a locally constant constructible sheaf `F` of
+`O/π^m`-modules, `O` a discrete valuation ring of residue characteristic `ℓ` invertible in `k` and
+`m ≥ 1` (or a lisse `ℚ_ℓ`-sheaf); 2.7 and 5.24 apply it with `O = ℤ_ℓ` to connected smooth affine curves
+over `k̄`. The bound `d ≥ 1` excludes `X = Spec k`, where `H⁰_c(X, ℤ/ℓ) = ℤ/ℓ`.
+
+### From TauCetiRoadmap.DefectOfValuedFields
+
+§4.1 (Krasner's lemma over a henselian field, and separable algebraic closedness of a henselian field in
+its completion), for the route of 2.7: the end fields `L_p^g` over `k_p` are henselian and contain the
+henselisations of `k_p(T)` at the ends as dense subfields, so their absolute Galois groups agree.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1498,8 +1654,9 @@ the Frobenius endomorphism, for 4.23.
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, github.com/openai/math,
   folder `lean/OAI`, commit 25d68c0 (2026). Machine-written, not refereed; read as text. Files under
   `AlgebraicGeometry/FunctionFieldBSD`: LFunctions (Defs, Ghost, Det, Lead, Padic, Descend, Special),
-  CompactSupportCohomology (ZTrace, Obs, CellTrace, Bounds, Bridge), IntegralCellularCohomology
-  (FixEquiv, Lattice, ShLattice, Moment, Square, Kummer, Fiber, Rational, Compact, Twist),
+  CompactSupportCohomology (ZTrace, Obs, CellTrace, Bounds, Bridge, Coast, BuildSkeleton, CellTheory),
+  IntegralCellularCohomology (FixEquiv, Lattice, ShLattice, Moment, Square, Kummer, Fiber, Rational,
+  Compact, Twist),
   LeadingCoefficient (DetSquare, Tests, TwistTheory), SelmerComplexes (FrameOps, Wide) and
   Assembly/BirchSwinnertonDyer.lean; and `LinearAlgebra/DeterminantDerivative.lean`.
 - [OAI26TCD] OpenAI, *The Tate conjecture for divisors in positive characteristic*, OpenAI Math Release
