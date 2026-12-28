@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankGapsOnThickCrosses~6",
+  "head": "73c59dee51e5a1fc0137000f8cc6a09b02e3dc1a",
+  "pr": 7685,
+  "folder": "RankGapsOnThickCrosses",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 2895bfd; this round checked the pull request's title and description against the head: supplier section ids after the merge of main, the three lists of citing places recomputed from the README, the supplier Lean addition counted, four other pull requests' ids read at their heads. One small correction (the description says the Lean states definitions and theorems; it states none). D01 resolved: no change outside the four folders and the record file. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no output, worker's automatic checks all passed. Fingerprint kinds not judged (worker's report unavailable).",
+  "text": "9b83263d1127d49b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "73c59dee51e5a1fc0137000f8cc6a09b02e3dc1a",
+   "head": "73c59dee51e5a1fc0137000f8cc6a09b02e3dc1a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1a8dd1cf1c05cb0c",
+   "to": "9b83263d1127d49b"
+  }
+ }
+}
