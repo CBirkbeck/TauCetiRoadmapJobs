@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Subfactors~9",
+  "head": "7f4d15aec96233c491416ac369ec0e611ee6afc5",
+  "pr": 8629,
+  "folder": "Subfactors",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 7f4d15a: the pull request's title and description read against the folder's 99-line change and the head (the four parts of the Subfactors addition and the fingerprint record all match; nothing contradicted or left unstated); two index Checks of 2.7 recomputed; previous small corrections carried as untouched text; D01 stands; all automatic checks passed, dependency check and section check rerun with 0 problems, Suggested.lean elaborates with sorry as the only warning; no change outside the pull request's folders and record; no seeded-sample target falls in a changed passage",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the Scope and ownership sentence at line 1664 (\"The only von Neumann algebra statements planned here are two that VonNeumannAlgebras does not make, both in 2.5: …\") is out of date now that 2.7 pl",
+    "where": "a separate pull request revising Subfactors' Scope and ownership after this one merges",
+    "raised": "PRREVIEW-Subfactors~6"
+   }
+  ],
+  "text": "8f7d535ec7c54c07",
+  "supplier_gaps": "add"
+ }
+}
