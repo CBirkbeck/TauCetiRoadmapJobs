@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyNilpotentDerivationsAndExponentialMaps~7",
+  "head": "61292a5f7540998c121113ac0c5a7b355f86919e",
+  "pr": 7280,
+  "folder": "LocallyNilpotentDerivationsAndExponentialMaps",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 51 changed lines since cc81feb: the change is the generated STATUS.md and PROGRESS.md brought by the merge of main; README.md and Suggested.lean unchanged. Checked: previous format note (carried, untouched base text); dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; fingerprint record 26 units all classified; supplier citations resolved on main; the two regenerated goals lists outside the folder equal the generator's output at this head (set aside as a false positive, description asked to mention them, flagged to the human reviewers); adversarial rows computed for the 1.1 identities the changed text cites.",
+  "text": "2a7f813f7963a846",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61292a5f7540998c121113ac0c5a7b355f86919e",
+   "head": "61292a5f7540998c121113ac0c5a7b355f86919e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
