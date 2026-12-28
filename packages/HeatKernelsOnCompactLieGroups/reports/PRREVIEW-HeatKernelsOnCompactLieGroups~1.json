@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeatKernelsOnCompactLieGroups~1",
+  "head": "ae07f899d7f535deee49b32ff89fbfe0d672a2be",
+  "pr": 9788,
+  "folder": "HeatKernelsOnCompactLieGroups",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Scope: mainstream mathematics. All 15 sampled targets and the headline theorems recomputed (adversarial table with values); 5 source locators read in arXiv copies (Applebaum, Choi-Takhtajan, Keller-Lenz-Vogt-Wojciechowski, Levy, Huebschmann-Rudolph-Schmidt); Urakawa, Sugiura and the cited books not readable legally (listed as not verifiable, no request filed since the review edits no manifest). 12 supplier citations resolved on main and read. Targeted build passes; dependency check 0 problems; section check 0 findings; no supplier gap; nothing outside the folder. One-tactic probe elaborated: isSelfAdjoint_negLaplacian closes with one library lemma (C01). TeX-syntax scan set aside as a false positive (code spans continued over line ends).",
+  "text": "9a7572837d94c1e7",
+  "supplier_gaps": "add"
+ }
+}
