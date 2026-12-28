@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinearSystemsAndControl~4",
+  "head": "38a87dfaea444b6792006a126fe7aadaa899166a",
+  "pr": 9693,
+  "folder": "LinearSystemsAndControl",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 76 changed lines since 6a8afe1. Checked: the added section 5.6 (definition, spectral-radius equivalence, four Checks recomputed, degenerate cases n empty, [[i]], [[i/2]]), the three new Lean declarations (elaborated, #check, one-tactic probe), the changed overview, Conventions, Examples, Dependencies and Scope sentences; README at the merge base against the head (no layer or item removed); Sontag Proposition C.5.1 and Definition C.5.2 read at pp. 491-492; Mathlib spectralRadius opened at the pin; ownership against main and open roadmaps; dependency check 0 problems, section check 0 findings, elaboration 23 sorry warnings only, automatic checks all passed. Small corrections: description omits the revision of this roadmap, fingerprints unclassified, an Iff.rfl statement, a missing locator, two on untouched text.",
+  "text": "733f364f0172a2b4",
+  "supplier_gaps": "add"
+ }
+}
