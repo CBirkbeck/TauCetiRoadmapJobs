@@ -1,4 +1,4 @@
-### 4.27 Smoothness of Hilbert schemes at a point and lifting over henselian pairs
+### 4.28 Smoothness of Hilbert schemes at a point and lifting over henselian pairs
 
 Prove *hilbert_smooth_at_of_lifting* and *hilbert_henselian_lifting*.
 
@@ -9,7 +9,7 @@ Prove *hilbert_smooth_at_of_lifting* and *hilbert_henselian_lifting*.
   killed by the maximal ideal of `B`, every closed subscheme of `Y_A` flat over `A` with fibre `Z`
   is the base change of a closed subscheme of `Y_B` flat over `B`. This lifting condition holds when
   `Z → Y_k` is a regular immersion, `Y` is flat over `S` at the points of `Z` and `H¹(Z, N) = 0`, `N`
-  the normal bundle, by §4.26(a).
+  the normal bundle, by §4.27(a).
 - (b) Let `(R, I)` be a henselian pair with `R` Noetherian, `Y` projective over `R`, and `X₀ ⊆ Y ×_R
   R/I` a closed subscheme flat over `R/I` such that the lifting condition of (a) holds at the point
   of the Hilbert scheme given by the fibre of `X₀` over every point of `Spec R/I`. Then some closed
@@ -26,7 +26,7 @@ the smooth locus `W` of `H′ → Spec R`, which is open, smooth and separated o
 `R`-point of `W` (§1.31, *Stacks.henselian_essSurj*; for `W` affine, §0.14,
 *henselian_smooth_lifting*), and that point is `X`. Tau Ceti has the Hilbert functor of finite locally
 free closed subschemes of an affine scheme (`TauCeti/AlgebraicGeometry/Hilbert/Affine/Representability.lean`).
-*Needs:* §0.14, §1.31, §4.2, §4.14, §4.26.
+*Needs:* §0.14, §1.31, §4.2, §4.14, §4.27.
 
 **Checks.**
 - `X₀ = Y ×_R R/I`: the lift is `Y`. `X₀` empty: the lift is empty.

@@ -89,9 +89,8 @@ proves the lifting theorems and the existence of models.
 - **Numbering.** The sections are numbered across the layers: Layer 1 holds 1.1, 1.2 and 1.6, Layer 2
   holds 2.3 and 2.4, Layer 3 holds 3.5, 3.7, 3.8 and 3.9. The clause letters and the labels (BC),
   (UV), (Hilb), (Mod), (H1), (H2), (c1), (c2), (d1), (d2) are fixed.
-- **Needs lines and Dependencies.** They cite the sections of the other roadmaps by number after a
-  section sign, except those of AbelianDualityAndLifting, the first part of this pair, which they cite
-  by the roadmap's name before each number, with no sign.
+- **Needs lines and Dependencies.** They cite the sections of the other roadmaps, AbelianDualityAndLifting
+  included, by the roadmap's name and the section's number after a section sign.
 - **Cocycle sign.** A trivialisation `t` of an additive cocycle `c` satisfies
   `t(φ_*x) = φ(t(x)) + c(x, φ)`; so every rule `t`, natural or not, defines the cocycle
   `c_t(x, φ) = t(φ_*x) − φ(t(x))`, of which it is a trivialisation.
@@ -208,7 +207,7 @@ library for every `p ∈ ℕ`, with a complete route for `p` prime and the libra
 AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring); Mathlib
 `AdicCompletion.flat_of_isNoetherian`, `Module.free_of_finite_type_torsion_free`, `Module.Flat`; Tau
 Ceti `AdicCompletion.faithfullyFlat_of_le_jacobson`, `TauCeti.Dagger.weakCompletion`,
-`TauCeti.Dagger.IsWeaklyCompleteFG`; AbelianDualityAndLifting 1.1.
+`TauCeti.Dagger.IsWeaklyCompleteFG`; AbelianDualityAndLifting §1.1.
 
 ### 1.2 Universal vector extensions in cocycle form
 
@@ -325,8 +324,8 @@ complete route, proved in the formal library with no class argument; the Compari
 SchemeAndStackFoundations §§1.15, 2.3, 2.6, 2.9 and 2.10; SchemeAndStackFoundations Layer 1 (its
 section on smoothness of torsors under smooth group schemes); AbelianSchemesAndArithmeticModuli
 §§A0.3, A1.3, A2.1, A4.2 and A4.4; Tau Ceti
-`TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection`; AbelianDualityAndLifting 1.1;
-AbelianDualityAndLifting 1.2.
+`TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection`; AbelianDualityAndLifting §§1.1 and
+1.2.
 
 ### 1.6 Universal vector extensions over every ring
 
@@ -368,9 +367,9 @@ SchemeAndStackFoundations Layer 1 (its section on smoothness of torsors under sm
 
 ### Dependencies
 
-1.1 needs DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1, AbelianDualityAndLifting 1.1,
+1.1 needs DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1, AbelianDualityAndLifting §1.1,
 AdicSpacesPartIV §F1.5 and AdicSpacesPartIV §F1.19, with Mathlib and Tau Ceti. 1.2 needs 1.1,
-AbelianDualityAndLifting 1.1, AbelianDualityAndLifting 1.2,
+AbelianDualityAndLifting §§1.1 and 1.2,
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1, JacobianChallenge §C.2,
 SchemeAndStackFoundations §§1.15, 1.35, 2.3, 2.6, 2.9 and 2.10, and
 AbelianSchemesAndArithmeticModuli §§A0.3, A1.3, A2.1, A4.2 and A4.4. 1.6 needs 1.2,
@@ -406,15 +405,15 @@ compatibly with `j` and `i`, the map `j` is liftable along `q`.
 `R`, and `i : X → Y` a closed immersion over `Spec p`. If `i` is unobstructed, then `i` is liftable
 along `p`: some closed subscheme `X′ ⊆ Y`, flat over `R`, has `X′ ⊗_R S = X`. Route: `Y` carries a
 relatively very ample sheaf and `X` is a closed subscheme of `Y ⊗ S` flat over `S`. Unobstructedness
-is the lifting condition of SchemeAndStackFoundations §4.27(a) at every point of `Spec S`, the
-kernels there being reached by small extensions; SchemeAndStackFoundations §4.27(b) for the henselian
+is the lifting condition of SchemeAndStackFoundations §4.28(a) at every point of `Spec S`, the
+kernels there being reached by small extensions; SchemeAndStackFoundations §4.28(b) for the henselian
 pair `(R, ker p)` of (a) gives `X′`. The route uses neither that `S` is a principal ideal domain nor
-flatness of `Y`: (Hilb) is the case of SchemeAndStackFoundations §4.27(b) with those hypotheses added.
+flatness of `Y`: (Hilb) is the case of SchemeAndStackFoundations §4.28(b) with those hypotheses added.
 At a point `s` of `Spec S`, the tangent space of the fibre of the Hilbert scheme at the point given by
 `X` is `H⁰(X_s, N)`, `N` the dual of the conormal sheaf of `X_s` in `Y_s`
 (AlgebraicModuliForArithmeticGeometry §8.4, where it is `Hom(I_(X_s), O_(X_s))`); when `X_s` is
 regularly immersed in `Y_s`, unobstructedness asks the obstruction of SchemeAndStackFoundations
-§4.26(a) in `H¹(X_s, N) ⊗ J` to vanish on every small extension. Recorded, the library's route,
+§4.27(a) in `H¹(X_s, N) ⊗ J` to vanish on every small extension. Recorded, the library's route,
 which builds no Hilbert scheme: it forms a chart, an
 `R`-algebra `P` of finite type with a point `v : P → S` over `p` whose points cut out closed
 subschemes of base changes of `Y`, the one at `v` being `X`; the points at which the subscheme cut
@@ -432,13 +431,13 @@ sets over a henselian pair gives `x : P → R` over `v`, and the subscheme at `x
 - `k[x]/(x³) → k[x]/(x²) → k` is a small extension with `ε = x²`; `q : k[x]/(x³) → k` is not, as its
   kernel `(x)` is not killed by `x`.
 
-*Status.* Complete route with SchemeAndStackFoundations §4.27; (Hilb) is proved in the formal library
+*Status.* Complete route with SchemeAndStackFoundations §4.28; (Hilb) is proved in the formal library
 with no class argument.
 
 *Needs:* DivisorClassesOnSurfacesOverFiniteFields §10.1; SchemeAndStackFoundations §§0.14, 1.31,
 4.2 and 4.14; SchemeAndStackFoundations Layer 4 (its sections on embedded deformations of regularly
 immersed subschemes and on smoothness of Hilbert schemes at a point); Mathlib `HenselianRing`; Tau
-Ceti `TauCeti.henselianRing_iff_forall_comp_surjective`; AbelianDualityAndLifting 1.1.
+Ceti `TauCeti.henselianRing_iff_forall_comp_surjective`; AbelianDualityAndLifting §1.1.
 
 ### 2.4 The lifting criterion, separation of `p`-torsion and the direction lemma
 
@@ -454,15 +453,15 @@ full, then `i` is unobstructed (2.3(b)). Route: in the data of 2.3(b), `Z = U_k 
 variety, `J = (ε) ≅ k`, and `U`, flat and proper over the Artinian local `A` with smooth fibre, is
 smooth. (1) AbelianSchemesAndArithmeticModuli §A1.10(2)(b) gives `m : U ×_A U → U` lifting the group
 law of `Z`. (2) The obstruction `o ∈ H²(Z, T_Z)` to lifting `U` to a flat `B`-scheme is `0`: `T_Z` is
-trivialised by a basis `θ₁, …, θ_g` of invariant 1-forms, and SchemeAndStackFoundations §4.26(c) for
+trivialised by a basis `θ₁, …, θ_g` of invariant 1-forms, and SchemeAndStackFoundations §4.27(c) for
 `pr₁`, `pr₂` and `m` gives `m^*θⱼ(o) = pr₁^*θⱼ(o) + pr₂^*θⱼ(o)`, invariant forms being additive; so
 `θⱼ(o) ∈ H²(Z, O)` is primitive; a primitive class of degree `d ≥ 2` is `0`, because `H*(Z, O)` is the
 exterior algebra on `V = H¹(Z, O)` compatibly with products and pullbacks
 (AbelianSchemesAndArithmeticModuli §A4.4, with AbelianDualityAndLifting §1.2) and the component
 `∧^d V → V ⊗ ∧^(d−1) V` of the coproduct is injective. (3) In `0 → T_Z → T_Y|Z → N → 0` on `Z ⊆ Y_k`
-the boundary of `ob(U) ∈ H¹(Z, N)` is `o = 0` (SchemeAndStackFoundations §4.26(b)), so `ob(U)` comes
+the boundary of `ob(U) ∈ H¹(Z, N)` is `o = 0` (SchemeAndStackFoundations §4.27(b)), so `ob(U)` comes
 from `H¹(Z, T_Y|Z)`; fullness makes `H¹(Z, T_Y|Z) → H¹(Z, N)` zero; so `ob(U) = 0` and `j` is liftable
-(SchemeAndStackFoundations §4.26(a)). The library obtains (1) by the induction of
+(SchemeAndStackFoundations §4.27(a)). The library obtains (1) by the induction of
 AbelianSchemesAndArithmeticModuli §A1.10(2)(b).
 
 **(b) The criterion.** An abelian scheme `G` over `Spec S` *lifts along* `p : R → S` if there are an
@@ -548,7 +547,7 @@ vector field with value `v`.
   `e₁ ∧ e₂` in `V ⊗ V` is `e₁ ⊗ e₂ − e₂ ⊗ e₁ ≠ 0` in every characteristic, so `e₁ ∧ e₂` is not primitive.
 
 *Status.* (a) and (b): complete routes with AbelianSchemesAndArithmeticModuli §A1.10 and
-SchemeAndStackFoundations §§4.26 and 4.27, proved in the formal library given (Rig), the lower bound
+SchemeAndStackFoundations §§4.27 and 4.28, proved in the formal library given (Rig), the lower bound
 and, for (b), (Hilb); (c): definition, the description by `K(L)` argued; (c1), (c2): complete routes,
 proved given the class of the dual; (d1): complete route with SchemeAndStackFoundations §5.14, proved
 with no class argument; (d2): complete route, proved given (Rig) and the lower bound.
@@ -558,7 +557,7 @@ AbelianSchemesAndArithmeticModuli Layer A1 (its section on rigidity along the Ja
 lifting of group laws); SchemeAndStackFoundations Layer 4 (its sections on embedded deformations of
 regularly immersed subschemes and on smoothness of Hilbert schemes at a point);
 SchemeAndStackFoundations Layer 5 (its section on the Euler sequence and first-order motions);
-AbelianDualityAndLifting 1.1; AbelianDualityAndLifting 1.2; AbelianDualityAndLifting 2.4.
+AbelianDualityAndLifting §§1.1, 1.2 and 2.4.
 
 ### Examples
 
@@ -569,11 +568,11 @@ AbelianDualityAndLifting 1.1; AbelianDualityAndLifting 1.2; AbelianDualityAndLif
 
 ### Dependencies
 
-2.3 needs DivisorClassesOnSurfacesOverFiniteFields §10.1, AbelianDualityAndLifting 1.1 (Cartesian
-arrows), SchemeAndStackFoundations §§0.14, 1.31, 4.2, 4.14, 4.26 and 4.27. 2.4 needs 2.3,
-AbelianDualityAndLifting 1.1, AbelianDualityAndLifting 1.2 and AbelianDualityAndLifting 2.4,
+2.3 needs DivisorClassesOnSurfacesOverFiniteFields §10.1, AbelianDualityAndLifting §1.1 (Cartesian
+arrows), SchemeAndStackFoundations §§0.14, 1.31, 4.2, 4.14, 4.27 and 4.28. 2.4 needs 2.3,
+AbelianDualityAndLifting §§1.1, 1.2 and 2.4,
 AbelianSchemesAndArithmeticModuli §§A1.10, A2.3, A3.6 and A4.4, and SchemeAndStackFoundations
-§§4.26, 4.27 and 5.14.
+§§4.27, 4.28 and 5.14.
 
 ## Layer 3: Lifting with a separating class, and models
 
@@ -667,8 +666,8 @@ route, proved given (Rig), the lower bound, the class of the dual, (Hilb) and (B
 AlgebraicModuliForArithmeticGeometry §1.4; AdicSpacesPartIV Layer F1 (its section on weak
 completeness relative to a subring); PadicDifferentialEquationsAndRigidCohomology Layer RD.3 (its
 section on the henselian property of rings weakly complete over a subring); Tau Ceti
-`Ideal.henselianRing_radical`, `Ideal.henselianRing_of_le`; AbelianDualityAndLifting 1.1;
-AbelianDualityAndLifting 2.4.
+`Ideal.henselianRing_radical`, `Ideal.henselianRing_of_le`; AbelianDualityAndLifting §§1.1 and
+2.4.
 
 ### 3.7 Lifting polarised abelian schemes along henselian pairs
 
@@ -813,7 +812,7 @@ so `Q = 0`.
 
 ### Dependencies
 
-3.5 needs 1.1, 1.2, 2.3, 2.4, AbelianDualityAndLifting 1.1 and AbelianDualityAndLifting 2.4,
+3.5 needs 1.1, 1.2, 2.3, 2.4, AbelianDualityAndLifting §§1.1 and 2.4,
 JacobianChallenge §C.2, SchemeAndStackFoundations §§0.14 and 2.6,
 AlgebraicModuliForArithmeticGeometry §1.4, AdicSpacesPartIV §F1.19 and
 PadicDifferentialEquationsAndRigidCohomology §RD.3.56. 3.7 needs
@@ -873,8 +872,8 @@ It leaves to the named roadmaps, each earlier in the merge order:
 - SchemeAndStackFoundations: henselian pairs (§0.14), lifting over them (§1.31), torsors (§1.15) and
   the smoothness of torsors under smooth groups (§1.35), quasi-coherent cohomology (§§2.6, 2.9, 2.10),
   deformations of smooth schemes (§4.6), embedded deformations of regularly immersed subschemes with
-  their obstruction (§4.26), Hilbert schemes (§4.14) with the smoothness criterion at a point and the
-  lifting over henselian pairs (§4.27), and the Euler sequence of `ℙ^ι` with first-order motions
+  their obstruction (§4.27), Hilbert schemes (§4.14) with the smoothness criterion at a point and the
+  lifting over henselian pairs (§4.28), and the Euler sequence of `ℙ^ι` with first-order motions
   (§5.14).
 - AlgebraicModuliForArithmeticGeometry: relative very ampleness of fixed twists (§1.4) and the tangent
   spaces `Hom(I_Z, O_Z)` of Hilbert spaces (§8.4).
@@ -969,12 +968,12 @@ rings and, for projective deformations, over henselian pairs; used in 2.4(a), (b
 torsor classes), §2.6 (*qcoh_higherDirectImages*, *ample_serre_vanishing*, vanishing on affines),
 §§2.9 and 2.10 (*quasiCoherent_topology_comparison*), §4.2 (small extensions), §4.14
 (*hilbert_quot_schemes*). §1.35 (*Torsor.smooth_of_smooth*): a torsor under a smooth group scheme is
-smooth over the base, used in the Comparison of 1.2 and in 1.6. §4.26
+smooth over the base, used in the Comparison of 1.2 and in 1.6. §4.27
 (*embedded_deformation_obstruction*): for a surjection `B → A` of Artinian local rings with kernel `J`
 killed by the maximal ideal and a flat closed subscheme `U` of `Y_A` with regularly immersed closed
 fibre `Z`, (a) the obstruction `ob(U) ∈ H¹(Z, N) ⊗ J` to a flat embedded lift and the torsor of lifts,
 (b) its image under the boundary map is the obstruction of §4.6 to deforming `U`, (c) its
-naturality; used in 2.3 and 2.4(a). §4.27 (*hilbert_smooth_at_of_lifting*,
+naturality; used in 2.3 and 2.4(a). §4.28 (*hilbert_smooth_at_of_lifting*,
 *hilbert_henselian_lifting*): (a) smoothness of a Hilbert scheme at a point from lifting along small
 extensions, (b) the lifting of a flat closed subscheme over a Noetherian henselian pair when (a)'s
 lifting condition holds over every point of the closed fibre; used in 2.3(c) and 2.4. §5.14
@@ -1061,4 +1060,4 @@ smooth, separated, of finite type).
   universal vector extensions or weak completions, and is listed for provenance only.
 - [Stacks] The Stacks project authors, *The Stacks project*: Tag 02HX (More on Morphisms, Lemma
   37.12.1), Tag 02VL (Descent, Lemma 35.23.29), Tag 0CZU (Quot and Hilbert Spaces, Remark 99.7.9),
-  cited in SchemeAndStackFoundations §§1.35, 4.26 and 4.27.
+  cited in SchemeAndStackFoundations §§1.35, 4.27 and 4.28.

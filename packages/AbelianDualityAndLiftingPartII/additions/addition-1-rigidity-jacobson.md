@@ -47,14 +47,14 @@ connected. The route of (b), Artinian case, by induction on the length along `R 
 `ε` killed by `I`: the law `m′` on `X′ = X ⊗ R′` is a group law by (a), and its unit lifts to
 `x ∈ X(R)` by smoothness. The graph `Γ′ ⊆ X′ ×_(R′) X′ ×_(R′) X′` of `m′` has special fibre
 `X_k ×_k X_k` with normal bundle the pullback of the tangent bundle of `X_k`, which is trivial.
-SchemeAndStackFoundations §4.26(c), applied to `u ↦ (u, x, u)` and `u ↦ (x, u, u)` from `X ⊇ X′`,
+SchemeAndStackFoundations §4.27(c), applied to `u ↦ (u, x, u)` and `u ↦ (x, u, u)` from `X ⊇ X′`,
 whose obstruction is `0`, to `X³ ⊇ Γ′`, shows that `ob(Γ′)` restricts to `0` on both axes; the group
 `H¹(X_k ×_k X_k, O)` is the sum of the pullbacks of `H¹(X_k, O)` along the two projections
 (EllipticSurfacesAndUniruledness §0.4, with `H⁰(X_k, O) = k`), so restriction to the axes is
 injective on it and `ob(Γ′) = 0`. A flat lift `Γ ⊆ X³` of `Γ′` maps isomorphically to `X ×_R X` by
 (I): it is the graph of the required `m`. Henselian case: over an Artinian local `R`-algebra, a flat
 deformation of the graph of the group law of a fibre of `X₀` is a graph by (I), of a group law by
-(a), and it lifts along small extensions by the Artinian case; SchemeAndStackFoundations §4.27(b)
+(a), and it lifts along small extensions by the Artinian case; SchemeAndStackFoundations §4.28(b)
 lifts the graph of the group law of `X₀` to a closed subscheme `Γ ⊆ X³` flat over `R`, which is a
 graph by (I). Tau Ceti has the injectivity of restriction along a surjective base change, for a
 source `A` over `S` with `Γ(V, O_S) → Γ(A_V, O_A)` bijective for every affine open `V ⊆ S`
@@ -62,7 +62,7 @@ source `A` over `S` with `Γ(V, O_S) → Γ(A_V, O_A)` bijective for every affin
 reduction `Spec R/I → Spec R` has image `V(I)`, so it is surjective only when `I` lies in the
 nilradical of `R` (`Spec 𝔽_p → Spec ℤ_p` misses the generic point), which is why (1) passes through
 (J).
-*Needs:* A0.3, A1.2; SchemeAndStackFoundations §§3.8, 4.1, 4.26 and 4.27; JacobianChallenge §C.2;
+*Needs:* A0.3, A1.2; SchemeAndStackFoundations §§3.8, 4.1, 4.27 and 4.28; JacobianChallenge §C.2;
 EllipticSurfacesAndUniruledness §0.4; Mathlib `HenselianRing`, `IsNoetherianRing`,
 `Ideal.iInf_pow_eq_bot_of_isLocalRing`; Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`.

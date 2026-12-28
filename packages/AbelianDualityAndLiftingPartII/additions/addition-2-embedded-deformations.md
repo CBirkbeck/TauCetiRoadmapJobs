@@ -1,4 +1,4 @@
-### 4.26 Embedded deformations of regularly immersed subschemes
+### 4.27 Embedded deformations of regularly immersed subschemes
 
 Prove *embedded_deformation_obstruction*. Let `B → A` be a surjection of Artinian local rings with
 residue field `k` whose kernel `J` is killed by the maximal ideal of `B`, `Y` a scheme flat and of
