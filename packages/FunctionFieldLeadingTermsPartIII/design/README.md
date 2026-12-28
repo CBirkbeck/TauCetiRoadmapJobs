@@ -30,8 +30,9 @@ The headline theorems are these.
 - *The input over the torus.* Given twelve named statements of the family (classes), for every family
   over `𝕋_p` with one finite primary part of `Ш(A_η)`, finitely generated `A_η(K)`, `D_η(K)` and a
   height with regulator `d > 0`: `Ш(A_η)` is finite and some L-fraction of `A` has a lead of order `rank A_η(K)` and
-  value `d·#Ш(A_η)·vol/(#tor A_η(K)·#tor D_η(K))`. Once the classes that their homes prove are
-  discharged, only the crystalline trace identity and the class of the sign remain.
+  value `d·#Ш(A_η)·vol/(#tor A_η(K)·#tor D_η(K))`. When the other ten classes are taken from the
+  theorems that prove them in the roadmaps that own them, only the crystalline trace identity (which
+  its owner proves from six named inputs) and the class of the sign remain as hypotheses.
 
 FunctionFieldLeadingTerms supplies fractions, leads, inversion costs and the twisted length test;
 FunctionFieldLeadingTermsPartII the arithmetic and depth packages; CrystalsAndSyntomicWindowsPartVI
@@ -132,6 +133,9 @@ that remain once their homes have proved the others.
   of TransferToTheTorus §1.1 nor the window isomorphism of CrystalsAndSyntomicWindowsPartVI §3.6(b);
   *squares* are those of CrystalsAndSyntomicWindowsPartVI §2.3(b); a *score* (1.2), a *horizon* (2.7),
   a *level* (the exponent `k` of `ℓ^k`) and a *frame* (as above) are named only here or as cited.
+  `fro`, `fred`, `floorCost`, `weight` and `win M` (2.5), `cupMod_n` (Frames, above), `KT(f)` (3.10)
+  and `Splits(d)` (3.9(c)) are mathematical notation for the objects defined or recalled there, not
+  proposed Lean names.
 - **Locators.** OAI26lib locators are files of the folder `lean/OAI/AlgebraicGeometry/FunctionFieldBSD`
   of the repository at the commit the references give, with declaration names after the path; paths
   beginning with `NumberTheory/` are relative to `lean/OAI`. "The assembly file" is
@@ -144,7 +148,10 @@ that remain once their homes have proved the others.
   on Mathlib's `LaurentPolynomial`; the Teichmüller power sums (2.6(b)) in Mathlib's `WittVector` of
   `GaloisField`; and the readouts (3.9(b), (d), (e)). Frames, window comparisons, the weak completion,
   families, heights and `Ш` are not carried by the pinned libraries, so 1.1(d)–(g), 1.2, 2.6(c), 2.7,
-  2.8(b), 3.9(a), (c), 3.10 and 3.12 stay in this README.
+  2.8(b), 3.9(c), 3.10 and 3.12 stay in this README. The single level 3.9(a) (abelian groups, a
+  biadditive map to `ℚ`, a probe pair), the cross estimate 2.6(d) and the horizon 2.8(a) (coefficient
+  families, window matrices and fractions over `ℚ_p`) are statable on the same carriers as 1.1(b) and
+  2.5, but they are steps of the routes of 3.9(c) and 2.8(b), not headlines, and stay in this README too.
 
 ## Layer 1: Lengths at one finite level
 
@@ -351,8 +358,9 @@ determinant of the images of `x′` in the basis of `X/tor X` given by `x` (Math
 
 Route. (a) An `ℓ`-primary element of `T` killed by `down` comes from `Q[ℓ^∞]` (lift it along `bd` and
 take the `ℓ`-primary component of the lift; `Q` is finite), so it is killed by `ℓ^c`. The restriction
-`f` of `down` to `T[ℓ^m]` has kernel `image(bd) ∩ T[ℓ^m] = image(bd)` (killed by `ℓ^c`, `c < m`), of
-length `len Q − len image(loc)` by exactness, so `len T[ℓ^m] = len Q − len image(loc) + len image f`,
+`f` of `down` to `T[ℓ^m]` has kernel `image(bd) ∩ T[ℓ^m] = image(bd)[ℓ^∞]` (the image of `Q[ℓ^∞]`,
+killed by `ℓ^c`, `c < m`), whose `ℓ`-length is `len image(bd) = len Q − len image(loc)` by exactness,
+so `len T[ℓ^m] = len Q − len image(loc) + len image f`,
 and in either case of the hypothesis `len image f ≤ t`. Then `ℓ^(c+t)` kills `T[ℓ^m]`, hence `T[ℓ^∞]`
 (the improvement of 1.1(b), step (iii), as `c + t < m`), and `image f = S[ℓ^∞]` (lift an `ℓ`-primary
 `s` to an `ℓ`-primary element of `T`). (b) `X[ℓ^c] = (tor X)[ℓ^c]`, and `(tor X)[ℓ^∞]`, of length
@@ -377,6 +385,10 @@ val_abs, deep_basis; Heights/Reg.lean: BasisMod; Heights/RegAPI.lean: det_change
 - *Stabilisation on a finite `S`.* For `X = Q = 0` and `T = S = ℤ/ℓ^a` with `down = id`, `a ≤ t < m`:
   `len T[ℓ^m] = a = 0 − 0 + len S[ℓ^∞]` and `ℓ^t` kills `T`. For `T = S = ℚ_ℓ/ℤ_ℓ` neither case of the
   trigger holds (`S[ℓ^∞]` is infinite and `len T[ℓ^m] = m > t`), as the conclusion would fail.
+- *A second prime in `Q`.* For `ℓ = 2`, `X = 0`, `Q = T = ℤ/3`, `bd = id`, `S = 0` and `c = t = 0`,
+  `m = 1`: `image(bd) = ℤ/3` is not killed by `2⁰` and meets `T[2] = 0` in `0`, its `2`-primary part, of
+  length `0 = len_2 Q − 0`; (a) reads `len_2 T[2] = 0 = 0 − 0 + 0`. Only the `ℓ`-primary part of
+  `image(bd)` lies in `T[ℓ^m]`.
 - *The deep basis.* `X = ℤ`, `B = ℓℤ` with `i` the inclusion, `Q = ℤ/ℓ`, `f` the reduction, `c = 1`,
   `r = 1`, `Y = ℤ`, `h(x, y) = xy`, `x = (1)`, `y = (1)`: `δ = len image f − 0 = 1 ≤ c·r`, the basis
   `b = (ℓ)` of `B` has `D(h, i∘b, y) = ℓ`, and `v_ℓ(ℓ) = v_ℓ(1) + 1`.
@@ -478,7 +490,8 @@ is `win M = {a ∈ ℤ : |a| < M}` (CrystalsAndSyntomicWindows §1.1, clause (k)
 is the matrix on `I × win M` with entry `V_ij(a − p·b)` at `((i, a), (j, b))`: the matrix, on the
 window, of "substitute `T ↦ T^p`, then multiply by `V`" on vectors of Laurent polynomials. Its transpose
 is the matrix, on the `T^a·e_i` cut to the window, of `θ = ψ∘U` with `U_ij(T) = V_ji(T⁻¹)` and
-`ψ(Σ c_n Tⁿ) = Σ c_(pn) Tⁿ`, which for `V` overconvergent is a Dwork operator for `T ↦ T^p`
+`ψ(Σ c_n Tⁿ) = Σ c_(pn) Tⁿ`; for `V` overconvergent, `θ` acts on vectors of overconvergent Laurent
+series over `ℚ_p`, where it is a Dwork operator for the Frobenius lift `T ↦ T^p` of that dagger algebra
 (PadicDifferentialEquationsAndRigidCohomology §RD.6.6). For `diag ∈ ℕ^I` and `z ∈ ℕ` the *horizontal
 matrix* of `(P, diag, M, z)` is `diag(diag_i) − z·(window matrix of P)` over `ℤ_p`, the diagonal entry
 at `(i, a)` being `diag_i`.
@@ -512,8 +525,8 @@ the cap holds as `δ ≤ 0`, `e ≤ 1`, `π(y) ≤ ⌊M/b⌋` and `π(x) ≥ 0`,
 T1. (OAI26lib, DworkTrace/Matrix.lean: Coefs, winMat, hor; DworkTrace/Window.lean: Dagger, fro,
 floorCost, fred, fred_bound, Columns, weight, hor_cost.)
 
-*Needs:* §2.4; CrystalsAndSyntomicWindows §1.1; Mathlib `Matrix.charpolyRev`, `Matrix.eval_charpolyRev`,
-`PadicInt`.
+*Needs:* §2.4; CrystalsAndSyntomicWindows §1.1; FunctionFieldLeadingTerms §3.10; Mathlib
+`Matrix.charpolyRev`, `Matrix.eval_charpolyRev`, `PadicInt`.
 
 Counterparts. Dwork defines the characteristic series of `ψ∘F` as the limit of the determinants of its
 truncations to growing finite sets of monomials (Dwo62, §2, pp. 19–20); the windows here are such
@@ -752,11 +765,12 @@ CrystalsAndSyntomicWindowsPartVI §3.6; Mathlib `Padic.valuation_ratCast`.
 ### Dependencies
 
 2.4 needs Newton's recurrence and the inversion cost of FunctionFieldLeadingTerms §§1.1 and 3.10, and
-Mathlib's `p`-adic valuation, Gauss norm and adjugate. 2.5 needs 2.4 and the window of
-CrystalsAndSyntomicWindows §1.1. 2.6 needs 2.4, 2.5, the ghost calculus of FunctionFieldLeadingTerms
-§§1.1 and 1.2, the weak completion, Laurent coefficients, Teichmüller evaluation, Witt vectors and supports
-of CrystalsAndSyntomicWindows §1.1, and the section on Dwork's trace formula for Laurent polynomials that
-this roadmap adds at the end of PadicDifferentialEquationsAndRigidCohomology Layer RD.6. 2.7 needs 1.2,
+Mathlib's `p`-adic valuation, Gauss norm and adjugate. 2.5 needs 2.4, the window of
+CrystalsAndSyntomicWindows §1.1 and the inversion cost of FunctionFieldLeadingTerms §3.10. 2.6 needs
+2.4, 2.5, the ghost calculus of FunctionFieldLeadingTerms §§1.1 and 1.2, the weak completion, Laurent
+coefficients, Teichmüller evaluation, Witt vectors and supports of CrystalsAndSyntomicWindows §1.1, and
+the section on Dwork's trace formula for Laurent polynomials that this roadmap adds at the end of
+PadicDifferentialEquationsAndRigidCohomology Layer RD.6. 2.7 needs 1.2,
 2.5, the length of a square of FunctionFieldLeadingTerms §3.10, the squares, slots and window comparison of
 CrystalsAndSyntomicWindowsPartVI §§2.3 and 3.6 with the fibres of its §0.8, and the Witt vectors of
 CrystalsAndSyntomicWindows §1.1. 2.8 needs 2.4–2.7, the growth bound of FunctionFieldLeadingTerms §1.3,
@@ -975,10 +989,17 @@ and some L-fraction of `A` has a lead `(R, a)` with `R = rank A_η(K)` and
 
 (b) *From the crystalline trace identity alone.* Given the crystalline trace identity
 (CrystalsAndSyntomicWindowsPartV §2.2(e)) for the crystal theory that
-CrystalsAndSyntomicWindowsPartIV §3.4(h) constructs, the conclusion of (a) holds.
+CrystalsAndSyntomicWindowsPartIV §3.4(h) constructs, and, in place of the ten other classes of 3.10
+besides the class of the sign, the theorems of their homes that the route names (that crystal theory,
+from CrystalsAndSyntomicWindowsPartIII §1.1; CrystalsAndSyntomicWindowsPartVI §3.7(g);
+CrystalsAndSyntomicWindowsPartVII §3.7(e); AbelianDualityAndLiftingPartII §§1.2(e) and 3.9;
+FunctionFieldLeadingTermsPartII §§3.12(b) and 4.21(b); FunctionFieldLeadingTerms §5.20(c) with the
+instance of the class of cells that FunctionFieldLeadingTerms §2.7 proves through
+FunctionFieldLeadingTerms §2.25; FunctionFieldLeadingTerms §4.23(d);
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3(a)), the conclusion of (a) holds.
 
-(c) *With the sign.* Given the crystalline trace identity for that crystal theory and the class of the
-sign, the torus class holds. 3.10 follows from (c).
+(c) *With the sign.* Given the crystalline trace identity for that crystal theory, the theorems named in
+(b) and the class of the sign, the torus class holds. 3.10 follows from (c).
 
 Route. (a) Steps (1)–(7) of 3.10 with `|a|` in place of `a`: `a ≠ 0` as the value of a lead
 (FunctionFieldLeadingTerms §1.3(a)), and `v_ℓ|a| = v_ℓ(a)`, so the readouts of step (6) are unchanged and
@@ -991,18 +1012,20 @@ CrystalsAndSyntomicWindowsPartVII §3.7(e), with no class argument; (UV) is prov
 AbelianDualityAndLiftingPartII §1.2(e), and (Mod) follows from AbelianDualityAndLiftingPartII §3.9 with no
 named class; the arithmetic package is FunctionFieldLeadingTermsPartII §3.12(b) and the depth package
 FunctionFieldLeadingTermsPartII §4.21(b); the class of the twisted length test is
-FunctionFieldLeadingTerms §5.20(c), with the class of cells of FunctionFieldLeadingTerms §2.7(e);
-rationality on the torus is FunctionFieldLeadingTerms §4.23(d); and `Ш` is torsion by
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3(a). (c) (b), with `a > 0` from the class of the sign,
-so `|a| = a`. Status: (a) T2, as 3.10; (b), (c) T2, and as far as the named owners prove their statements:
-several of them are T2 at their homes. The crystalline trace identity is stated by its home given six
-inputs, and the class of the sign is planned to be proved by FunctionFieldLeadingTermsPartIV, so neither
-is discharged here.
+FunctionFieldLeadingTerms §5.20(c) given the class of cells (FunctionFieldLeadingTerms §2.7(e)), whose
+instance FunctionFieldLeadingTerms §2.7 proves in the route of its clause (e) from the cells of a cut of
+the torus (FunctionFieldLeadingTerms §2.25); rationality on the torus is FunctionFieldLeadingTerms
+§4.23(d); and `Ш` is torsion by DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3(a). (c) (b), with
+`a > 0` from the class of the sign, so `|a| = a`. Status: (a) T2, as 3.10; (b), (c) T2, and as far as
+the named owners prove their statements: several of them are T2 at their homes. The crystalline trace
+identity is stated by its home given six inputs, and the class of the sign is planned to be proved by
+FunctionFieldLeadingTermsPartIV, so neither is discharged here.
 
 *Needs:* §3.10; CrystalsAndSyntomicWindowsPartIII §1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
 CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §3.7; CrystalsAndSyntomicWindowsPartVII
 §3.7; AbelianDualityAndLiftingPartII §§1.2 and 3.9; FunctionFieldLeadingTermsPartII §§3.12 and 4.21;
-FunctionFieldLeadingTerms §§1.3, 2.7, 4.23 and 5.20; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3.
+FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23 and 5.20; DivisorClassesOnSurfacesOverFiniteFieldsPartIII
+§2.3.
 
 **Checks.**
 
@@ -1030,8 +1053,8 @@ NeronModelsAndHeightsPartII §§1.1 and 3.3, and DivisorClassesOnSurfacesOverFin
 2.3. 3.12 needs 3.10 and the general forms CrystalsAndSyntomicWindowsPartIII §1.1,
 CrystalsAndSyntomicWindowsPartIV §3.4, CrystalsAndSyntomicWindowsPartVI §3.7,
 CrystalsAndSyntomicWindowsPartVII §3.7, AbelianDualityAndLiftingPartII §§1.2 and 3.9,
-FunctionFieldLeadingTermsPartII §§3.12 and 4.21, FunctionFieldLeadingTerms §§2.7, 4.23 and 5.20 and
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3, with the crystalline trace identity of
+FunctionFieldLeadingTermsPartII §§3.12 and 4.21, FunctionFieldLeadingTerms §§2.7, 2.25, 4.23 and 5.20
+and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3, with the crystalline trace identity of
 CrystalsAndSyntomicWindowsPartV §2.2.
 
 ## Downstream consumers
@@ -1100,9 +1123,9 @@ It leaves to named roadmaps:
   leads, trace sums and L-fractions, the statement `KT(f)`, the torus class and the transfer (§§1.1–1.6);
 - FunctionFieldLeadingTerms: Newton's recurrence and the ghost calculus (§§1.1, 1.2), the lead calculus,
   the `ℓ`-adic reading of a lead and the growth bound (§1.3), the classes of rationality and of the sign
-  (§1.5) with rationality proved (§4.23), the class of cells (§2.7), inversion costs and the length of a
-  square (§3.10), tame frames and the test (§5.16), the class of the twisted length test and its proof
-  (§5.20);
+  (§1.5) with rationality proved (§4.23), the class of cells and its instance (§§2.7, 2.25), inversion
+  costs and the length of a square (§3.10), tame frames and the test (§5.16), the class of the twisted
+  length test and its proof (§5.20);
 - FunctionFieldLeadingTermsPartII: the package and the class of the arithmetic package with its proof
   (§§3.9, 3.12), good depths and the depth package with its proof (§§4.13, 4.21);
 - CrystalsAndSyntomicWindows: the principal ideal domain `𝔽_p[T, T⁻¹]`, the weak completion `GW`, Laurent
@@ -1181,8 +1204,9 @@ their existence and uniqueness), §1.3 (trace sums and L-fractions), §1.4 (the 
 §1.5(a), (b) (the classes of rationality and of the sign) for 3.10; §3.10(a), (b) (inversion cost, the
 kernel length, the length of a square) for the Conventions, 2.4, 2.7 and 3.9; §5.16 (tame frames, the
 twist, the probe value and passing the test) for the Conventions, 1.2 and 3.10; §5.20(a) (the class of the
-twisted length test) for 3.10; §2.7(e), §4.23(d) and §5.20(c) (the class of cells, rationality with no
-hypothesis, the twisted length test from the class of cells) for 3.12.
+twisted length test) for 3.10; §2.7(e), §4.23(d) and §5.20(c) (the class of cells with its instance in
+the route of §2.7(e), rationality with no hypothesis, the twisted length test from the class of cells)
+and §2.25 (the cells of a cut of the torus, through which that route proves the class of cells) for 3.12.
 
 ### From TauCetiRoadmap.FunctionFieldLeadingTermsPartII
 
@@ -1261,11 +1285,11 @@ section at the end of Layer RD.6, which 2.6(a) applies:
 integers, `c ∈ ℕ`, `I` a finite set, `U` an `I × I` matrix of Laurent polynomials in `T = (T_1, …, T_n)`
 over `R` with exponents in `[−c, c]^n`, `ψ` the `R`-linear map with `ψ(T^k) = T^(k/q)` if `q` divides every
 component of `k` and `0` otherwise (applied to each coordinate of a vector), and `θ(w) = ψ(U·w)` on
-vectors of Laurent polynomials, so that `θ(σ(a)·w) = a·θ(w)` for `σ : T_l ↦ T_l^q` (a Dwork operator in the
-sense of §RD.6.6 when `R` is a dagger algebra). (i) For `M ∈ ℕ` with `c < (q − 1)·M`, in particular for
-`M > c`, `θ` preserves the span `W_M` of the `T^a·e_i` with all `|a_l| < M`. (ii) If moreover `d > 0` and
-`(u_s)` is a finite family of `n`-tuples of units of `R` with `Σ_s u_s^k = (q^d − 1)^n` if `q^d − 1` divides
-every component of `k` and `0` otherwise, for every `k ∈ ℤ^n`, then
+vectors of Laurent polynomials, so that `θ(σ(a)·w) = a·θ(w)` for `σ : T_l ↦ T_l^q` (the identity that
+defines a Dwork operator in §RD.6.6, there over a dagger algebra with a Frobenius lift). (i) For `M ∈ ℕ`
+with `c < (q − 1)·M`, in particular for `M > c`, `θ` preserves the span `W_M` of the `T^a·e_i` with all
+`|a_l| < M`. (ii) If moreover `d > 0` and `(u_s)` is a finite family of `n`-tuples of units of `R` with
+`Σ_s u_s^k = (q^d − 1)^n` if `q^d − 1` divides every component of `k` and `0` otherwise, for every `k ∈ ℤ^n`, then
 `(q^d − 1)^n·tr(θ^d on W_M) = Σ_s tr(U(u_s^(q^(d−1)))⋯U(u_s^q)·U(u_s))`. Route:
 `θ(T^b·e_j) = Σ_(i,a) U_ij(q·a − b)·T^a·e_i`, `U_ij(k)` the coefficient of `T^k`; `|q·a − b| ≤ c` and `|b| ≤ M − 1`
 componentwise give `q·|a| ≤ c + M − 1 < q·M`. So `tr(θ^d on W_M)` is the sum, over cyclic sequences

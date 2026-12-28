@@ -671,7 +671,8 @@
       "target:2.4e",
       "target:2.5c",
       "target:2.5d",
-      "mathlib:Matrix.eval_charpolyRev"
+      "mathlib:Matrix.eval_charpolyRev",
+      "roadmap:FunctionFieldLeadingTerms §3.10"
      ],
      "api": [],
      "tests": []
@@ -1178,9 +1179,10 @@
      "id": "3.12b",
      "kind": "theorem",
      "name": "torus_abs_lead_of_crystalTrace",
-     "statement": "Given the crystalline trace identity of CrystalsAndSyntomicWindowsPartV 2.2(e) for the crystal theory of CrystalsAndSyntomicWindowsPartIV 3.4(h), the conclusion of 3.12(a) holds, the other ten classes being theorems of their homes.",
+     "statement": "Given the crystalline trace identity of CrystalsAndSyntomicWindowsPartV 2.2(e) for the crystal theory of CrystalsAndSyntomicWindowsPartIV 3.4(h) and, in place of the ten other classes of 3.10 besides the sign, the theorems of their homes (that crystal theory from CrystalsAndSyntomicWindowsPartIII 1.1; CrystalsAndSyntomicWindowsPartVI 3.7(g); CrystalsAndSyntomicWindowsPartVII 3.7(e); AbelianDualityAndLiftingPartII 1.2(e), 3.9; FunctionFieldLeadingTermsPartII 3.12(b), 4.21(b); FunctionFieldLeadingTerms 5.20(c) with the instance of the class of cells that FunctionFieldLeadingTerms 2.7 proves through 2.25; FunctionFieldLeadingTerms 4.23(d); DivisorClassesOnSurfacesOverFiniteFieldsPartIII 2.3(a)), the conclusion of 3.12(a) holds.",
      "hypotheses": [
-      "the crystalline trace identity"
+      "the crystalline trace identity",
+      "the ten cited theorems of the homes"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -1198,6 +1200,7 @@
       "roadmap:FunctionFieldLeadingTermsPartII §3.12",
       "roadmap:FunctionFieldLeadingTermsPartII §4.21",
       "roadmap:FunctionFieldLeadingTerms §2.7",
+      "roadmap:FunctionFieldLeadingTerms §2.25",
       "roadmap:FunctionFieldLeadingTerms §4.23",
       "roadmap:FunctionFieldLeadingTerms §5.20",
       "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3"
@@ -1209,9 +1212,10 @@
      "id": "3.12c",
      "kind": "theorem",
      "name": "torusClass_of_crystalTrace_sign",
-     "statement": "Given the crystalline trace identity for that crystal theory and the class of the sign, the torus class holds; 3.10 follows.",
+     "statement": "Given the crystalline trace identity for that crystal theory, the theorems named in 3.12(b) and the class of the sign, the torus class holds; 3.10 follows.",
      "hypotheses": [
       "the crystalline trace identity",
+      "the theorems named in 3.12(b)",
       "the class of the sign"
      ],
      "locator": {
@@ -1248,12 +1252,13 @@
     "§1.3",
     "§1.5",
     "§2.7",
+    "§2.25",
     "§3.10",
     "§4.23",
     "§5.16",
     "§5.20"
    ],
-   "what": "Newton's recurrence and ghost determinants, leads and their l-adic reading and growth bound, the classes of rationality and of the sign, the class of cells, inversion cost and the length of a square, tame frames and the test, the class of the twisted length test and its proof, rationality with no hypothesis"
+   "what": "Newton's recurrence and ghost determinants, leads and their l-adic reading and growth bound, the classes of rationality and of the sign, the class of cells and its instance through the cells of a cut, inversion cost and the length of a square, tame frames and the test, the class of the twisted length test and its proof, rationality with no hypothesis"
   },
   {
    "roadmap": "FunctionFieldLeadingTermsPartII",
