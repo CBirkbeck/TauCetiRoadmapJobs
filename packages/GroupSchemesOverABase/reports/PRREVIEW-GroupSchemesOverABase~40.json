@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GroupSchemesOverABase~40",
+  "head": "0da11d37f12722e961cb068f7a70fb806852e097",
+  "pr": 9810,
+  "folder": "GroupSchemesOverABase",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 25 changed lines since 8c4420f; checked added section 5.6, its three Checks, differential/lifting route, SchemeAndStackFoundations 3.8 and 4.1, field comparison 4.10, downstream use, previous remarks, ownership and PR text. No seeded source locator lies in the addition. All automatic checks passed; independently ran dependency and section checks, elaborated Suggested.lean, and checked a general-base signature with explicit retained binders. One finding: absent statable supplier signature.",
+  "text": "eccc954572f1fab1",
+  "supplier_gaps": "add"
+ }
+}
