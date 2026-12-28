@@ -51,7 +51,7 @@ coordinate form of the formal library (3.4) and over every base of characteristi
   are the case of that universe; where a section says the collection's Lean development proves a
   statement, the universe-`0` case is meant, it is a target beside the general one, and it follows from
   it by specialisation. This roadmap says of those statements only that Lean accepts a proof, by the
-  repository's own account; nothing was built for it.
+  repository's own account.
 - **The prime.** `p` is a prime, except in the order bound of 1.1(j) and in 1.1(l), 1.2(a), (d), (g), (h),
   (i) and 1.6, which are stated for every natural number `p`, as the formal library has them; weak
   completeness, test rings, dagger-finite rings and reductions at a natural number `p` are those of
@@ -87,8 +87,8 @@ coordinate form of the formal library (3.4) and over every base of characteristi
   own objects only through the identifications that DivisorClassesOnSurfacesOverFiniteFieldsPartII
   §1.1 describes.
 - **Citations of the family's roadmaps.** AbelianDualityAndLifting, AbelianDualityAndLiftingPartII and
-  NeronModelsAndHeights come before this roadmap in the merge order. Their sections are cited by id,
-  with clause letters, in the statements and routes and in the `### Dependencies` of each layer, which
+  NeronModelsAndHeights are the roadmaps of the family this one builds on. Their sections are cited by
+  id, with clause letters, in the statements and routes and in the `### Dependencies` of each layer, which
   lists them clause by clause (AbelianDualityAndLifting §§1.1(a), 1.1(g), 2.3, 3.5(a)–(c);
   AbelianDualityAndLiftingPartII §§1.1(a)–(c), 1.2(a)–(c), 3.5(d); NeronModelsAndHeights §1.1(a)). The
   lines of needs name those three roadmaps with the subject used and refer to the Dependencies of their
@@ -548,10 +548,13 @@ finite. (OAI26lib, WeakCompletion/JetProjective.lean: jet_projective, jet_finite
 **(f) Fibrewise injectivity.** Let `R` be a Noetherian ring, `M` and `N` flat `R`-modules and
 `f : M → N` an `R`-linear map with `K ⊗ f` injective for every field `K` over `R`. Then `L ⊗ f` is
 injective for every `R`-module `L`, and `f` is injective. Route T1, written in full: for `L` finite,
-induction along a filtration with quotients `R/𝔭`, `𝔭` prime (Mathlib's prime filtrations of finite
-modules over a Noetherian ring); `R/𝔭` embeds in its fraction field `K`, and `K ⊗ M ← (R/𝔭) ⊗ M` is
-injective by flatness of `M`, so `(R/𝔭) ⊗ f` is injective; a short exact sequence `0 → L′ → L → L″ → 0`
-stays exact after `⊗ M` and `⊗ N` (flatness), and the snake argument passes injectivity from `L′`, `L″`
+induction along a filtration with quotients `R/𝔭`, `𝔭` prime (Mathlib
+`IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime`: a property of finite modules over a
+Noetherian ring that holds for the zero module and for every `R/𝔭`, and passes from the outer terms of a
+short exact sequence to its middle term, holds for every finite module); `R/𝔭` embeds in its fraction
+field `K`, and `K ⊗ M ← (R/𝔭) ⊗ M` is injective by flatness of `M`, so `(R/𝔭) ⊗ f` is injective; a
+short exact sequence `0 → L′ → L → L″ → 0` stays exact after `⊗ M` and `⊗ N` (flatness), and the snake
+argument passes injectivity from `L′`, `L″`
 to `L`. For general `L`, an element `x` of `L ⊗ M` with `(L ⊗ f)(x) = 0` comes from some `x₀ ∈ L₀ ⊗ M`
 with `L₀ ⊂ L` finitely generated; the image of `(L₀ ⊗ f)(x₀)` in `L ⊗ N` is `0` and `L₀ ⊗ N → L ⊗ N` is
 injective by flatness of `N`, so `(L₀ ⊗ f)(x₀) = 0`, hence `x₀ = 0` by the finite case and `x = 0`. Then
@@ -562,7 +565,8 @@ injective by flatness of `N`, so `(L₀ ⊗ f)(x₀) = 0`, hence `x₀ = 0` by t
   hypothesis is what gives injectivity after every tensor product.
 - Over the zero ring there is no field over `R`, the hypothesis is empty, and `M = N = 0`.
 
-*Needs:* Mathlib `IsNoetherianRing`, `Module.Flat`.
+*Needs:* Mathlib `IsNoetherianRing`, `Module.Flat`,
+`IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime`.
 
 **(g) Taylor coefficients.** Let `R` be Noetherian and `A` a smooth `R`-algebra with an `R`-algebra
 section `ε` such that `k ⊗_R A` is a domain for every field `k` over `R`, and let `p` be a natural number.
@@ -659,8 +663,8 @@ Let `R` be a ring, `I` a finite set, `p > 1` an integer and `a : I × I → R`. 
 `K(a) = R[x_i : i ∈ I]/(x_i^p − Σ_j a_ij x_j)`, and call the monomials `∏ x_i^(b_i)` with `0 ≤ b_i < p`
 the *box monomials*; there are `p^|I|` of them. Prove: `K(a)` is free over `R` with basis the box
 monomials; in particular the `x_i` are linearly independent over `R`. The `R`-algebra maps from `K(a)` to
-an `R`-algebra `S` are the solutions `y ∈ S^I` of `y_i^p = Σ_j a_ij y_j`. The family cites it as `§4(c)`;
-it uses nothing about groups, and 2.3(h) needs it. The ideal is `boxIdeal`, the algebra `BoxAlgebra`,
+an `R`-algebra `S` are the solutions `y ∈ S^I` of `y_i^p = Σ_j a_ij y_j`. The statement uses nothing
+about groups, and 2.3(h) needs it. The ideal is `boxIdeal`, the algebra `BoxAlgebra`,
 and the basis statement is `exists_basis_boxMonomials`.
 
 Route T1. Fix a monomial order refining the total degree. The leading term of
@@ -918,8 +922,10 @@ pc_i, pc_natural; CrystallineCohomology/VectorPC.lean: vecFr, pc_i_bc, pc_i_eq_z
 **Checks.**
 - Totality needs local rings, not fields: for `n = 1` and `M = 0` (as for a supersingular elliptic curve
   over `𝔽_p`), the only solution of `w^p = 0` over a field is `w = 0`, so a "totality over fields" would
-  allow `v = 1`; over the local ring `S = 𝔽̄_p[w]/(w^p)` the point `w` solves it and `w·v = 0` forces
-  `v = 0`.
+  allow `v = 1`; for `R` a field (`𝔽_p`, say), over the local ring `S = 𝔽̄_p[w]/(w^p)` the point `w`
+  solves it and `w·v = 0` forces `v = 0`, the image of `v` in `S` being `0` or a unit. For `R = S` itself
+  the sentence fails (`v = w^(p−1)` has `w·v = 0`), and totality is then carried by the local ring
+  `S[u]/(u^p)` with the point `u`, for which `u·v ≠ 0`.
 - `n = 0`: `Rⁿ = 0` and totality is empty; for `R = 0` no ring map goes to a local ring and `v = 0` holds
   anyway.
 
@@ -1111,15 +1117,20 @@ Dependencies of this layer list for this clause (the degree of Verschiebung).
 smooth and `ṽ` is a kernel of `pc`, which gives (1) and (2); `pc` is onto as a smooth homomorphism onto a
 group with connected fibres. (3): for `z ∈ Z(R)` the fibre of `pc` over `z` is a smooth `R`-scheme whose
 special fibre is nonempty; a nonempty smooth scheme over the separably closed residue field has a
-rational point, which lifts to an `R`-point because `R` is henselian. (4) is 2.3(h). (OAI26lib,
-CrystallineCohomology/ASProof.lean: vtilHom, pcOver, pcHom, vtilHom_pcHom, smooth_surjective_isKernel;
-NumberTheory/Transcendence/Deep/Et/Hensel.lean; EtaleCohomology/Smooth.lean;
+rational point, its rational points being dense (Tau Ceti
+`AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`), which lifts to an `R`-point because `R` is
+henselian (Tau Ceti `TauCeti.HenselianLocalRing.comp_surjective_of_smooth`, applied to the coordinate
+ring of an affine open neighbourhood of the point in the fibre, a smooth `R`-algebra). (4) is 2.3(h).
+(OAI26lib, CrystallineCohomology/ASProof.lean: vtilHom, pcOver, pcHom, vtilHom_pcHom,
+smooth_surjective_isKernel; NumberTheory/Transcendence/Deep/Et/Hensel.lean; EtaleCohomology/Smooth.lean;
 EtaleCohomology/AGpEtExtras.lean; NumberTheory/Transcendence/MixedTate/AV/Rational.lean;
 NumberTheory/Transcendence/MixedTate/AV/GeomProof.lean.)
 
 *Needs:* (a), (g), 2.3(f), 2.3(h); SchemeAndStackFoundations §2.9; Mathlib `HenselianLocalRing`; Tau Ceti
-`TauCeti.IsStrictlyHenselianLocalRing`; and the section of AbelianDualityAndLiftingPartII that the
-Dependencies of this layer list for this clause (homomorphisms after base change).
+`TauCeti.IsStrictlyHenselianLocalRing`, `AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`,
+`TauCeti.HenselianLocalRing.comp_surjective_of_smooth`; and the section of
+AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this clause (homomorphisms
+after base change).
 
 Nearest text. Milne's *Arithmetic Duality Theorems* gives, for a finite flat group scheme `N` of height
 one over a scheme of characteristic `p`, a short exact sequence `0 → N^D → ω_N → ω_N^(p) → 0` whose last
@@ -1146,12 +1157,13 @@ the headline of this section.
 
 ### 3.7 The sequence for the universal vector extension of an abelian scheme
 
-Let `S` be a scheme on which a prime `p` vanishes, `A → S` an abelian scheme of relative dimension `g`
-(Tau Ceti `TauCeti.AlgebraicGeometry.AbelianScheme`, whose group law is commutative, of constant relative
-dimension `g`), and `0 → V(ω_{A^∨}) → E(A) → A → 0` its universal vector extension
-(AbelianSchemesAndArithmeticModuli §A4.2, with `V(F) = Spec_S Sym(F^∨)` and the compatibility with base
-change, so that the Frobenius twist `E(A)^(p)` along `F_S` is `E(A^(p))`, with vector kernel
-`V(F_S^* ω_{A^∨})`). Let `F = F_{A/S} : A → A^(p)` be the relative Frobenius (Tau Ceti
+Let `S` be a scheme on which a prime `p` vanishes, `A → S` an abelian scheme (Tau Ceti
+`TauCeti.AlgebraicGeometry.AbelianScheme`, a group object whose group law is commutative by
+AbelianSchemesAndArithmeticModuli §A1.2(2)) whose relative dimension is constant, equal to `g`, and
+`0 → V(ω_{A^∨}) → E(A) → A → 0` its universal vector extension (AbelianSchemesAndArithmeticModuli
+§A4.2, with `V(F) = Spec_S Sym(F^∨)` and the compatibility with base change, so that the Frobenius
+twist `E(A)^(p)` along `F_S` is `E(A^(p))`, with vector kernel `V(F_S^* ω_{A^∨})`). Let
+`F = F_{A/S} : A → A^(p)` be the relative Frobenius (Tau Ceti
 `AlgebraicGeometry.Scheme.relativeFrobeniusCommGrpHom`) and `V = V_{A/S} : A^(p) → A` the Verschiebung
 (AbelianDualityAndLifting §3.5(a)). For a homomorphism `h` of abelian schemes write `E(h)` for the
 homomorphism of extensions over `h` that the universal property of §A4.2 gives, with kernel map `V(u_h)`
@@ -1209,14 +1221,22 @@ Route, written here: the steps of 3.4, with the universal property of §A4.2 in 
   `2g` (`E(A) → A` is a torsor under the vector group) and `g`, and `g + g = 2g`; so `pc` is smooth and
   `ṽ` is a kernel of `pc`, a closed immersion as the kernel of a homomorphism to a separated group; `pc`
   is onto as a smooth homomorphism onto a group with connected fibres, and onto on points over strictly
-  henselian local `S`-schemes as in 3.4(h)(3).
+  henselian local `S`-schemes as in 3.4(h)(3): a fibre of `pc` over such a point is smooth with nonempty
+  special fibre, which has a rational point (Tau Ceti
+  `AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`) that lifts (Tau Ceti
+  `TauCeti.HenselianLocalRing.comp_surjective_of_smooth`, on an affine open neighbourhood).
 
 **Checks.**
 - An elliptic curve `C` over a field `K` of characteristic `p` (`g = 1`): `M = (m)` and `pc` on the
   kernel is `t ↦ t^p − mt`, the shape of the last Check of AbelianSchemesAndArithmeticModuli §A4.2. If `C`
-  is ordinary, `ker V` is étale of order `p` (the kernel of `F` being the connected `μ_p`), and the
-  solution scheme `t^p = mt` is étale exactly when `m ≠ 0`; if `C` is supersingular, `ker V = α_p`, which
-  is the solution scheme exactly when `m = 0`. So the section forces `m ≠ 0` exactly for ordinary `C`.
+  is ordinary, `ker V` is étale of order `p` (the kernel of `F` being connected of multiplicative type, a
+  form of `μ_p`), and the solution scheme `t^p = mt` is étale exactly when `m ≠ 0`; if `C` is
+  supersingular, `ker V = α_p`, which is the solution scheme exactly when `m = 0`. So the section forces
+  `m ≠ 0` exactly for ordinary `C`. Over a field that is not separably closed `ker F` need not be `μ_p`
+  itself: `y² = x³ + x` over `𝔽_5` has `4` rational points, trace `2` and so is ordinary, but `ker V` has
+  no nonzero rational point (`C(𝔽_5)[5] = 0`), so it is not `ℤ/5` and its Cartier dual `ker F` is not
+  `μ_5`; accordingly `m ≠ 1` (for `m = 1` the solution scheme `t⁵ = t` is the constant group `ℤ/5`),
+  and `t⁵ = mt` has the single root `0` in `𝔽_5`.
 - `g = 0`: `A = S`, `E(A) = S` and `V(0) = S`, and the sequence is `0 → S → S → S → 0` of trivial groups.
 - On the vector part over a field the sequence is `0 → ker V → V(ω_{A^∨}) → V(F_S^* ω_{A^∨}) → 0`, which
   is Milne's (MilneADT, III, Theorem 5.1), up to the sign of the last map, for his `N` equal to
@@ -1226,11 +1246,12 @@ Route, written here: the steps of 3.4, with the universal property of §A4.2 in 
   AbelianSchemesAndArithmeticModuli §A3.5). Milne's `N` is not `ker V`: for an ordinary elliptic curve
   `ker V` is étale, not of height one, with cotangent space `0`, while the middle term here is `𝔾_a`.
 
-*Needs:* 3.4(a), 3.4(b), 3.4(d); AbelianSchemesAndArithmeticModuli §§A0.3 and A4.2; Tau Ceti
+*Needs:* 3.4(a), 3.4(b), 3.4(d); AbelianSchemesAndArithmeticModuli §§A0.3, A1.2 and A4.2; Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianScheme`, `AlgebraicGeometry.Scheme.relativeFrobeniusCommGrpHom`,
-`TauCeti.IsStrictlyHenselianLocalRing`; Mathlib `AlgebraicGeometry.Smooth`, `Module.FaithfullyFlat`; and
-the section of AbelianDualityAndLifting that the Dependencies of this layer list for this section
-(Verschiebung over a base, its naturality and its degree).
+`TauCeti.IsStrictlyHenselianLocalRing`, `AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`,
+`TauCeti.HenselianLocalRing.comp_surjective_of_smooth`; Mathlib `AlgebraicGeometry.Smooth`,
+`Module.FaithfullyFlat`; and the section of AbelianDualityAndLifting that the Dependencies of this layer
+list for this section (Verschiebung over a base, its naturality and its degree).
 
 ### Examples
 
@@ -1246,28 +1267,28 @@ the section of AbelianDualityAndLifting that the Dependencies of this layer list
 AbelianDualityAndLifting §3.5 (clause (c)); 3.4(h) uses 2.3(f), 2.3(h), SchemeAndStackFoundations §2.9 and
 AbelianDualityAndLiftingPartII §1.1 (clause (c)); the headline of 3.4 uses 2.3(h), 2.3(i),
 AbelianDualityAndLifting §§1.1 and 3.5 (clauses 1.1(a) and 3.5(c)) and AbelianDualityAndLiftingPartII
-§1.2 (clause (c)). 3.7 uses 3.4, AbelianSchemesAndArithmeticModuli §§A0.3 and A4.2, and
-AbelianDualityAndLifting §3.5 (clauses (a) and (c)); its last Check also uses AbelianDualityAndLifting §3.5
-(clause (b)) and AbelianSchemesAndArithmeticModuli §A3.5.
+§1.2 (clause (c)). 3.7 uses 3.4(a), 3.4(b), 3.4(d), AbelianSchemesAndArithmeticModuli §§A0.3, A1.2 and
+A4.2, and AbelianDualityAndLifting §3.5 (clauses (a) and (c)); its last Check also uses
+AbelianDualityAndLifting §3.5 (clause (b)) and AbelianSchemesAndArithmeticModuli §A3.5.
 
 ## Downstream consumers
 
-- CrystalsAndSyntomicWindowsPartII plans to use 1.1(a), (c), (h), 2.3(a), (b), (d)–(i) and 3.4
+- CrystalsAndSyntomicWindowsPartII uses 1.1(a), (c), (h), 2.3(a), (b), (d)–(i) and 3.4
   (logarithmic derivatives, the Cartier sequence and the pulse of a biextension).
-- CrystalsAndSyntomicWindowsPartIII plans to use 1.1, 1.1(e), 1.1(f)(i), 1.2(a), (d), (h)(i), (h)(ii),
+- CrystalsAndSyntomicWindowsPartIII uses 1.1, 1.1(e), 1.1(f)(i), 1.2(a), (d), (h)(i), (h)(ii),
   (i), 2.3(a), (e), (f), (g) and 3.4 (weak universality and the weak logarithm).
-- CrystalsAndSyntomicWindowsPartIV plans to use 1.1(l), 1.2(a), (i), 2.3(a), (b), (d), (e), (g), (h), (i)
+- CrystalsAndSyntomicWindowsPartIV uses 1.1(l), 1.2(a), (i), 2.3(a), (b), (d), (e), (g), (h), (i)
   and 3.4 (the crystal of a universal vector extension).
-- CrystalsAndSyntomicWindowsPartV plans to use 1.1(c), (e), (f), 2.3(b), (e)–(i), 3.4, 3.4(a) and (b)
+- CrystalsAndSyntomicWindowsPartV uses 1.1(c), (e), (f), 2.3(b), (e)–(i), 3.4, 3.4(a) and (b)
   (degrees of isogenies and traces on the crystal).
-- CrystalsAndSyntomicWindowsPartVI plans to use 1.1, 1.1(a), (c), (f), (h), (i), (j), (k)(i)–(iii),
+- CrystalsAndSyntomicWindowsPartVI uses 1.1, 1.1(a), (c), (f), (h), (i), (j), (k)(i)–(iii),
   2.3(h), (i) and 3.4 (Selmer complexes and the syntomic window comparison).
-- CrystalsAndSyntomicWindowsPartVII plans to use 1.1, 1.1(a), (c), (f), (f)(ii), (g), (h), (j), (l),
+- CrystalsAndSyntomicWindowsPartVII uses 1.1, 1.1(a), (c), (f), (f)(ii), (g), (h), (j), (l),
   2.3(g) and 3.4 (deep tails).
-- AbelianDualityOnTori plans to use 1.1(a), (b); AbelianDualityOnToriPartII plans to use 1.1(f)(ii),
+- AbelianDualityOnTori uses 1.1(a), (b); AbelianDualityOnToriPartII uses 1.1(f)(ii),
   2.3(h), (i) and 3.4.
-- FunctionFieldLeadingTerms plans to use 1.1 and 1.1(a); FunctionFieldLeadingTermsPartIII and
-  FunctionFieldLeadingTermsPartIV plan to build on this roadmap.
+- FunctionFieldLeadingTerms uses 1.1 and 1.1(a); FunctionFieldLeadingTermsPartIII and
+  FunctionFieldLeadingTermsPartIV build on this roadmap.
 
 ## Scope and ownership
 
@@ -1306,7 +1327,8 @@ Cited and not restated:
 - Henselian pairs and the lifting of smooth algebras along them: SchemeAndStackFoundations §0.14; the
   vector groups `𝔾_aⁿ`: SchemeAndStackFoundations §2.9.
 - The universal vector extension `E(A)` with its universal property and base change, and the functions on
-  an abelian scheme: AbelianSchemesAndArithmeticModuli §§A4.2 and A0.3; the Cartier-dual kernel of a
+  an abelian scheme: AbelianSchemesAndArithmeticModuli §§A4.2 and A0.3; the commutativity of an abelian
+  scheme over any base, AbelianSchemesAndArithmeticModuli §A1.2(2); the Cartier-dual kernel of a
   dual isogeny, AbelianSchemesAndArithmeticModuli §A3.5, for the last Check of 3.7 only.
 - Already in the libraries, and cited in the clauses that use them: the principal ideal domain
   `K[T, T⁻¹]` (1.1(b)); the Witt-vector clauses 1.1(f)(i), (ii) on `W`, (iv), (v) and (vi), and the lifting
@@ -1336,7 +1358,9 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
   zeroth component), `WittVector.isUnit_of_coeff_zero_ne_zero` (over a field).
 - `Module.Projective`, `Module.Flat`, `Module.FaithfullyFlat`, `IsNoetherianRing`,
   `Algebra.FormallySmooth`, `Algebra.Smooth`, `DualNumber`, `MvPolynomial`, `Module.Basis`,
-  `Ideal.Quotient`, `Derivation`, `Ideal.mem_iInf_smul_pow_eq_bot_iff` (for `R` Noetherian and `M` finite,
+  `Ideal.Quotient`, `Derivation`, `IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime`
+  (induction on finite modules over a Noetherian ring through the zero module, the quotients `R/𝔭` by
+  primes and extensions), `Ideal.mem_iInf_smul_pow_eq_bot_iff` (for `R` Noetherian and `M` finite,
   `x` lies in every `Iⁿ M` exactly when `r x = x` for some `r ∈ I`), `HenselianRing`, `HenselianLocalRing`,
   `IsLocalRing`, `Bialgebra.IsPrimitiveElem`.
 - `AlgebraicGeometry.Smooth`, `AlgebraicGeometry.Etale`.
@@ -1364,7 +1388,12 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
   classes of the standard monomials form a basis of the quotient) and
   `MonomialOrder.isGroebnerBasis_span_of_isRemainder_sPolynomial_zero` (Groebner/Buchberger.lean:
   Buchberger's criterion under the same hypothesis).
-- `TauCeti.IsStrictlyHenselianLocalRing` (RingTheory/Henselian/Strict.lean).
+- `TauCeti.IsStrictlyHenselianLocalRing` (RingTheory/Henselian/Strict.lean);
+  `TauCeti.HenselianLocalRing.comp_surjective_of_smooth` (RingTheory/Henselian/SmoothSection.lean: over a
+  henselian local ring `R`, every `R`-algebra map from a smooth `R`-algebra to the residue field lifts to
+  `R`); `AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`
+  (AlgebraicGeometry/Morphisms/Smooth/RationalPoint.lean: the rational points of a scheme smooth over a
+  separably closed field are dense). Used by 3.4(h) and 3.7.
 - `AlgebraicGeometry.isIso_of_etale_of_universallyInjective_of_surjective`
   (AlgebraicGeometry/Morphisms/Etale/Basic.lean).
 - `TauCeti.AlgebraicGeometry.AbelianScheme` (AlgebraicGeometry/AbelianScheme/Basic.lean: a group object
@@ -1442,6 +1471,7 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 
 - §A0.3(1): for an abelian scheme `A → S`, `O_T → (π_T)_* O_{A_T}` is an isomorphism for every `T → S`.
+- §A1.2(2): the group law of an abelian scheme over any base is commutative.
 - §A3.5: the kernel of the dual isogeny is the Cartier dual of the kernel, used by the last Check of 3.7
   only.
 - §A4.2: the universal vector extension `0 → V(ω_{A^∨}) → E(A) → A → 0`, its universal property among
