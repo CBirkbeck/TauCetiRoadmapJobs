@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartIV~1",
+  "head": "c26df87a754c00bde69f6b231790f958aa26cd20",
+  "pr": 9807,
+  "folder": "CrystalsAndSyntomicWindowsPartIV",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample 1.1, 1.5, 2.2, 2.3, 3.4, 3.6, 3.7: all 22 OAI26lib locator groups checked against 28 files read at commit 25d68c0 (every named declaration found; key structures read); Lau14 Section 2.1, Lemma 2.3 and the frame constant for p = 2; OAI26TCD 13.3.1 pp. 68-69. Adversarial pass with 29 computed rows; no mathematical error. Mathlib and Tau Ceti declarations opened at the pins; no universal vector extension and no display structure at the pins, so the empty Suggested.lean and its docstring hold; lake env lean elaborates cleanly. Automatic checks all passed; reruns: dependency check 0 problems, section check 0 findings, but 6 UNRESOLVED on a copy whose 1.1 Needs line carries the ids its Dependencies paragraph lists (R01, re-raising the red-team N01 deferred to the port). Supplier citations: 6 on main, 3 at the PartIII head, 10 in board designs of CrystalsAndSyntomicWindows, its Part II and AbelianDualityAndLiftingPartII, which are not in the repository. Filed text: 4 sections, no departure. Overlap: none. Scope: third form, decision 1.",
+  "text": "6f28b1eede34ba1f",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The *Needs:* lines of 1.1, 2.2, 2.3, 3.4, 3.6 and 3.7 leave out every section they use from CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartII and AbelianDualityAndLiftingPartII, so those su",
+    "where": "pull requests adding CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartII and AbelianDualityAndLiftingPartII to the repository",
+    "raised": "PRREVIEW-CrystalsAndSyntomicWindowsPartIV~1"
+   }
+  ]
+ }
+}
