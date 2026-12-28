@@ -30,8 +30,8 @@ Not statable at the pins:
 * Clauses (1)–(4) of (Cart), the Cartier sequence `0 → A(s) → A(s′) → R^I → R^I → 0` of a
   commutative group `A` (2.4), and its form on the small étale site (2.7). They need a commutative
   group over a scheme with its groups of points over ring points and its tangent modules there
-  (AbelianDualityAndLifting §1.1(a), (g)), tangent bases (CrystalsAndSyntomicWindows §2.3(g)), and
-  the logarithmic derivative and the restricted `p`-power of tangent vectors built on them
+  (the Conventions of AbelianDualityAndLifting and its §1.1(g)), tangent bases
+  (CrystalsAndSyntomicWindows §2.3(g)), and the logarithmic derivative and the restricted `p`-power of tangent vectors built on them
   (README 1.1(e), 2.3(c)); 2.7 needs in addition the sheaves on the small étale site formed from
   these. Tau Ceti's tangent spaces of functors of points (`TauCeti.FunctorOfPoints.tangentSpace`,
   with its module structure for infinitesimally linear functors) carry none of this structure.

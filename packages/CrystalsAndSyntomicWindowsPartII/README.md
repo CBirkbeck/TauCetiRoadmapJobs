@@ -54,13 +54,15 @@ Verschiebung; Layer 3 notes and pulses of a biextension.
   coordinatewise `p`-th power and `w·v` the dot product; `R[ε]` is the ring of dual numbers. A ring is
   *strictly henselian* if it is a henselian local ring with separably closed residue field (Tau Ceti
   `TauCeti.IsStrictlyHenselianLocalRing`).
-- **Groups and points.** A commutative group over a scheme `S` is one of AbelianDualityAndLifting
-  §1.1(a): a scheme separated and of finite type over `S` with a commutative group law on its points
-  `G(s)` over every ring point `s ∈ S(R)`, natural in ring maps. For `i : R → A`, `s_A = S(i)(s)`, and
-  `v_A` is the image of `v` under the map that `i` induces. Over `S = Spec k`, `A(s)` for `s : k → R`
-  is the group of points over `s`, homomorphisms of fibres and the base change `f^(p)` are those of
-  CrystalsAndSyntomicWindows §2.3, and `t = Frob ∘ s`. A point over `R` is read over `R[ε]` through the
-  inclusion.
+- **Groups and points.** A commutative group over a scheme `S` is one in the sense of the Conventions of
+  AbelianDualityAndLifting (*Groups over a base*, where Cartesian arrows are defined as well): a
+  commutative group object of the schemes over `S` whose structure morphism is separated and of finite
+  type, that is, a scheme separated and of finite type over `S` with a commutative group law on its
+  points `G(s)` over every ring point `s ∈ S(R)`, natural in ring maps. For `i : R → A`,
+  `s_A = S(i)(s)`, and `v_A` is the image of `v` under the map that `i` induces. Over `S = Spec k`,
+  `A(s)` for `s : k → R` is the group of points over `s`, homomorphisms of fibres and the base change
+  `f^(p)` are those of CrystalsAndSyntomicWindows §2.3, and `t = Frob ∘ s`. A point over `R` is read
+  over `R[ε]` through the inclusion.
 - **Tangent modules.** `Tan_s G` is the tangent module `Tan(G, s)` of AbelianDualityAndLifting §1.1(g):
   the kernel of reduction from the points of `G` over `s` followed by `R → R[ε]` to `G(s)`, an
   `R`-module, `a` acting through `ε ↦ aε`. A ring map `φ : R → R′` induces the semilinear map
@@ -186,7 +188,8 @@ Then:
 - `dlog_0 = 0`, `dlog_(rD) = r·dlog_D` for `r ∈ R`, and `dlog_(D+E) = dlog_D + dlog_E` whenever `D`,
   `E` and `D + E` fix `s`.
 
-For `𝔾_a` it is `x ↦ Dx` (`edge_D(x) − x = ε·Dx`); for `𝔾_m` it is `x ↦ x⁻¹Dx` (2.3(e)). Route:
+For `𝔾_a` it is `x ↦ Dx` (`edge_D(x) − x = ε·Dx`; this case is not in the formal library); for `𝔾_m`
+it is `x ↦ x⁻¹Dx` (2.3(e)). Route:
 complete but for the sum formula. `G(edge_D)` and `G(edge_0)` are homomorphisms; the kernel is the
 definition of fixed; `edge_(rD)` is `edge_D` followed by `ε ↦ rε`, which is the module structure of
 `Tan`. The sum formula takes the library's route: equality in `Tan_s G` is tested after maps to local
@@ -223,7 +226,7 @@ and `s·x ∈ Q²` with `s = a/b` gives `m·a·x ∈ (Q ∩ R)²` for some `m` i
 
 *Status.* (a)–(c) and (f) complete routes; (d) complete but for its last sentence and the clause on
 `D^p`, which take the library's route; (e) complete but for the sum formula, which takes the library's
-route. All proved in the formal library, with no class argument.
+route. All proved in the formal library, with no class argument, except the case of `𝔾_a` in (e).
 
 *Needs:* PCurvature §§0.3 and 1.4; Mathlib `DualNumber`, `Derivation`, `IsLocalization`; Tau Ceti
 `Derivation.pPow`, `Derivation.pPow_smul`, `Derivation.pow_add_iterate_eq_of_unit`,
@@ -336,7 +339,9 @@ exactly one ring map `g : R → S` above `f` with `g(t) = u`. The same holds for
 `u ∈ B′` above `f(t)`. Route (the library's): for a surjection `C → R` whose kernel is killed by
 squaring and by `p`, `C` is the fibre product of `R` and `C/p` over `k`, `p` being regular on `R`;
 `C/p → k` is onto and the `p`-th power of every element of its kernel is `0`, so by the `p`-basis of
-`k` it has exactly one ring section with a prescribed value at `r(t)`: `Σ c_i^p·r(t)^i` goes to
+`k` it has exactly one ring section with a prescribed value at `r(t)` (clause (d) of the section
+*p-bases of rings* of DerivedDeRhamCohomology Layer 0, for `σ : C/p → k`, `f = id_k` and the family
+`{r(t)}`): `Σ c_i^p·r(t)^i` goes to
 `Σ x_i^p·u^i` for any lifts `x_i` of the `c_i`. This gives the one step by pull-back along `f`, then
 `S/pⁿ` by induction and `S` in the limit; a reduction `S → B` is `S → S/p`.
 
@@ -430,14 +435,16 @@ rings); Mathlib `AlgebraicGeometry.Flat.epi_of_flat_of_surjective`,
 
 ### Dependencies
 
-1.1 needs PCurvature §§0.3 and 1.4, with Mathlib and Tau Ceti; of the family it uses
-AbelianDualityAndLifting §1.1 (its clauses (a) and (g): commutative groups over a base and their tangent
-modules). 1.2 needs 1.1, DerivedDeRhamCohomology §§0.23 and 0.27 (`p`-bases of fields; the `p`-basis of
-a ring and its Cartier coefficients, in the section *p-bases of local rings and regularity over a
-perfect field* that ResolutionInPositiveCharacteristicPartV adds at the end of Layer 0 there, for (a)),
-the section *p-bases of rings* that ResolutionInPositiveCharacteristicPartII adds at the end of the same
-layer (reducedness, localisation and derivations on a `p`-basis, for (a), (b) and (e)), PCurvature §§2.0
-and 2.1 (comparison in (d)), SchemeAndStackFoundations §0.29 (the étale step of (e)) and
+1.1 needs PCurvature §§0.3 and 1.4, with Mathlib and Tau Ceti; of the family it uses the Conventions of
+AbelianDualityAndLifting (commutative groups over a base and Cartesian arrows) and
+AbelianDualityAndLifting §1.1 (its clause (g): tangent modules). 1.2 needs 1.1, DerivedDeRhamCohomology
+§§0.23 and 0.27 (`p`-bases of fields; the `p`-basis of a ring and its Cartier coefficients, in the
+section *p-bases of local rings and regularity over a perfect field* that
+ResolutionInPositiveCharacteristicPartV adds at the end of Layer 0 there, for (a)), the section *p-bases
+of rings* that ResolutionInPositiveCharacteristicPartII adds at the end of the same layer (reducedness,
+localisation and derivations on a `p`-basis, for (a), (b) and (e); its clause (d), lifting along a
+surjection whose kernel has vanishing `p`-th powers, for *Lifting*), PCurvature §§2.0 and 2.1
+(comparison in (d)), SchemeAndStackFoundations §0.29 (the étale step of (e)) and
 GaussManinAndKatzPCurvature §2.5 (for the first laws of (a) and (b)); of the family it uses
 CrystalsAndSyntomicWindows §1.1 (its clauses (a), (c) and (h): the rings of the punctured line and of
 its ends, for the *Laurent examples*) and AbelianDualityAndLiftingPartII §1.1 (its clause (b):
@@ -530,9 +537,12 @@ Route (complete): `edge_D(x)/x = 1 + ε·x⁻¹Dx`; for `r ∈ R` take `B = R[z,
 derivation `E` above `δ` with `dlog_E x = v_A`. Then `dlog_(E^p) x = Θ_δ(v)_A = v_A` and `E^p` lies
 above `δ^p = δ`, so `E^p = E`. As `E t = t`, 1.2(d) makes `A` free over `ker E` on the `t^i`, so
 `A = R ⊗ ker E` over the ring `R^p` of `p`-th powers, and `ker E` is smooth over `R^p`, smoothness
-descending along the faithfully flat `R^p → R`. `R^p ≅ R` is strictly henselian and `ker E` has a point
-over its residue field, so there is a retraction `ker E → R^p`; it extends to `r : A → R` with
-`δ ∘ r = r ∘ E`, and `a = G(r)(x)`.
+descending along the faithfully flat `R^p → R` (Mathlib
+`Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat`). `R^p ≅ R` is strictly henselian and
+`ker E` has a point over its residue field, so there is a retraction `ker E → R^p` (Tau Ceti
+`TauCeti.HenselianLocalRing.comp_surjective_of_smooth`: over a henselian local ring, every algebra map
+from a smooth algebra to the residue field lifts); it extends to `r : A → R` with `δ ∘ r = r ∘ E`, and
+`a = G(r)(x)`.
 
 **Checks.**
 
@@ -550,11 +560,13 @@ over its residue field, so there is a retraction `ker E → R^p`; it extends to 
 complete. All proved in the formal library, with no class argument, except the comparison, which the
 library does not state.
 
-*Needs:* §§1.1 and 1.2; PCurvature §§0.2 and 0.3; Tau Ceti
+*Needs:* §§1.1 and 1.2; PCurvature §§0.2 and 0.3; Mathlib
+`Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat`; Tau Ceti
 `TauCeti.Bialgebra.leftInvariantDerivation`, `TauCeti.Bialgebra.counit_leftInvariantDerivation`,
 `TauCeti.Bialgebra.eq_leftInvariantDerivation`, `TauCeti.Bialgebra.iterate_leftInvariantDerivation_apply`,
-`TauCeti.IsStrictlyHenselianLocalRing`; and the sections of CrystalsAndSyntomicWindows and
-AbelianDualityAndLifting that the Dependencies of this layer list for this section.
+`TauCeti.IsStrictlyHenselianLocalRing`, `TauCeti.HenselianLocalRing.comp_surjective_of_smooth`; and the
+sections of CrystalsAndSyntomicWindows and AbelianDualityAndLifting that the Dependencies of this layer
+list for this section.
 
 ### 2.4 The Cartier sequence
 
@@ -633,6 +645,11 @@ a tangent basis over a ring with a unit `p`-basis. Neither statement is derived 
   and both go to `(T − T^p) e ⊗ ω`. With the plain action, `(T^p e) ⊗ ω = e ⊗ T^p ω` would have to hold,
   but the formula sends the two sides to `(T^p − T^(p²)) e ⊗ ω` and `(T − T^p) e ⊗ ω`, which differ
   (also at `p = 2`).
+- Smoothness is needed in (4): `A = μ_p` over `𝔽_p` has the tangent basis `1 + bε ↦ b`, and with
+  `J = id` (Cross) holds, `v^[p] = v^p` as for `𝔾_m` (2.3(c), (e), through the inclusion
+  `μ_p → 𝔾_m`, which is the identity on tangent modules). `R` is reduced, so `μ_p(R) = 1` and
+  `dlog = 0`, while `C = π − 1` kills `1`: for every nonzero strictly henselian `R` with (PB) the
+  kernel of `C` is not the image of `dlog`, whereas (1)–(3) and (5) hold.
 - Strict henselianity is needed in (10): on `R = 𝔽_p[T, T⁻¹]`, `π − 1` misses `1`, since
   `(πb − b)_0 = b_0 − b_0 = 0`; a solution would need a root of `x^p − x = −1`.
 
@@ -739,7 +756,9 @@ Route (complete).
   `d^(⊗p) ∘ N = p!·d^(⊗p) = 0`, and sends `c·h^(⊗p)` to `c·d(h)^p`; so the coefficient of `dV(Frob_* w)`
   is `d^(⊗p) ∘ Δ^p`, the `p`-th convolution power of `d`. On the other hand
   `d^(⊗p) ∘ Δ^p = ε_H ∘ (δ_w)^p` for the invariant derivation `δ_w = (id ⊗ d) ∘ Δ` (induction on the
-  exponent, from coassociativity and the counit law; SGA 3, Exposé VII_A, 6.1), which is the coefficient
+  exponent, from coassociativity and the counit law; SGA 3, Exposé VII_A, 6.1, and 6.2, pp. 483–484,
+  where the `p`-th power of a derivation at the origin is the coefficient of `d_1⋯d_p` in the product of
+  the `p` points over the `p`-fold product of the dual numbers), which is the coefficient
   of `w^[p]` by the comparison of 2.3(c).
 
 **Checks.**
@@ -925,9 +944,11 @@ fixing the tautological point.)
 (Cross) holds for `A = Y`, `s′ = t` and `J = dV`. Only members of a dual pair over a principal ideal
 domain are covered.
 
-**Theorem.** (RV) holds given (Dual), (Rig), (UV) and (Pulse); it is proved in the formal library. It
-also follows from 2.8, for every ring `R` with `p = 0` and with no class argument, `Y` being an abelian
-scheme, hence smooth.
+**Theorem.** (RV) holds given (Dual), (Rig), (UV) and (Pulse); it is proved in the formal library. What
+the closed term of (UV) there takes is recorded in AbelianDualityAndLiftingPartII §1.2(e): (Rig), the
+class (BC) of AbelianDualityAndLiftingPartII §1.2(d) and the lower bound of AbelianDualityAndLifting
+§1.2(b). It also follows from 2.8, for every ring `R` with `p = 0` and with no class argument, `Y` being
+an abelian scheme, hence smooth.
 
 Route (complete, given (d)): `(X, Y, P^t)` is a dual pair ((Dual), exchange); `P^t` is the class of a
 biextension of `(X, Y)` (AbelianDualityAndLifting §3.6(c), given (Rig)); `X` has a universal vector
@@ -954,7 +975,7 @@ bilinearity (its §13.2.2, in the proof of Lemma 13.7).
 *Status.* (a), (d) the library's route; (b), (c) definitions; (e) complete, given (d), and complete from
 2.8 with no class argument.
 
-*Needs:* §§1.1, 1.2, 2.3, 2.4 and 2.8; AbelianSchemesAndArithmeticModuli §A4.2,
+*Needs:* §§1.1, 2.3, 2.4 and 2.8; AbelianSchemesAndArithmeticModuli §A4.2,
 AbelianSchemesAndArithmeticModuli Layer A2 (its section A2.12 on biextensions by `𝔾_m`, which
 AbelianDualityAndLifting adds at the end of that layer) and AbelianSchemesAndArithmeticModuli Layer A4
 (its section A4.15 on the vector extension of a biextension, which this roadmap adds at the end of that
@@ -973,7 +994,7 @@ AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this
 
 ### Dependencies
 
-3.5 needs 1.1, 1.2, 2.3, 2.4, 2.8 and AbelianSchemesAndArithmeticModuli §§A2.12, A4.2 and A4.15 (the
+3.5 needs 1.1, 2.3, 2.4, 2.8 and AbelianSchemesAndArithmeticModuli §§A2.12, A4.2 and A4.15 (the
 biextensions by `𝔾_m` with their row extensions and Baer sums, the section that AbelianDualityAndLifting
 adds at the end of Layer A2 there; the universal vector extension; and the vector extension of a
 biextension, which rests on the first, for (a) and step 6 of (d)); of the family it uses
@@ -1040,9 +1061,9 @@ TR/PeriodRelations/PadicHeights.
   instance, given DualTheory, RigidTheory, UVExists and PulseTheory); closed terms
   PulseTheory.functionBSD and RestrictedV.functionBSD in FF/Assembly/BirchSwinnertonDyer.lean.
 
-Sections 1.6, 2.7 and 2.8, the comparison of 2.3(c), and the statements of GaussManinAndKatzPCurvature
-§2.5, ReductiveGroupsPartII §RG2.3.11 and AbelianSchemesAndArithmeticModuli §A4.15 in the generality
-stated there, are not in the library. The
+Sections 1.6, 2.7 and 2.8, the case of `𝔾_a` in 1.1(e), the comparison of 2.3(c), and the statements
+of GaussManinAndKatzPCurvature §2.5, ReductiveGroupsPartII §RG2.3.11 and
+AbelianSchemesAndArithmeticModuli §A4.15 in the generality stated there, are not in the library. The
 manuscript OAI26TCD that the library accompanies has no counterpart of any statement of this roadmap;
 its §13.2.1 and §13.2.2 are the two contacts named in 2.3(c) and 3.5(e).
 
@@ -1073,9 +1094,10 @@ It leaves to the named roadmaps, which state them:
   the punctured line and its ends (§1.1(a), (c), (h)). Its own logarithm of §2.3(a), a point over `R[ε]`
   minus the lift of its reduction, is another notion than `dlog` here.
 - AbelianDualityAndLifting: commutative groups over a base, abelian schemes and Cartesian arrows
-  (§1.1(a)); pairings and dual pairs (§1.1(b)); faithfulness over a field (§1.1(f)); tangent modules
-  (§1.1(g)); the class (Dual) (§2.4); Verschiebung and the class (FV) (§3.5(a), (b)); frames,
-  biextensions, gauges and bends (§3.6, with §3.6(a), (c)); the rigidity class (Rig).
+  (its Conventions), with the comparison of its good projective groups with abelian varieties and
+  abelian schemes (§1.1(a)); pairings and dual pairs (§1.1(b)); faithfulness over a field (§1.1(f));
+  tangent modules (§1.1(g)); the class (Dual) (§2.4); Verschiebung and the class (FV) (§3.5(a), (b));
+  frames, biextensions, gauges and bends (§3.6, with §3.6(a), (c)); the rigidity class (Rig).
 - AbelianDualityAndLiftingPartII: reductions (§1.1(b)); vector extensions with coordinates and
   universality, with the Comparison with `E(A)` (§1.2(b), (c)); the class (UV) (§1.2(e)).
 - GaussManinAndKatzPCurvature §2.5: the logarithmic sequence of units over a ring with a unit
@@ -1091,7 +1113,8 @@ It leaves to the named roadmaps, which state them:
   coefficients and their laws, of which (PB), the coefficient map of 1.2(a) and the hypothesis of 1.6
   are cases. The section *p-bases of rings* of DerivedDeRhamCohomology Layer 0: reducedness,
   localisation and derivations on a `p`-basis, of which clauses of 1.2(a), (b), (e) and of 1.6 are
-  cases. SchemeAndStackFoundations §0.29: the relative
+  cases, and lifting along a surjection whose kernel has vanishing `p`-th powers (its clause (d)), a
+  step of the route of *Lifting* in 1.2. SchemeAndStackFoundations §0.29: the relative
   Frobenius of an étale morphism is an isomorphism. ShimuraCompactifications §6.18 and
   FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.1: Frobenius and Verschiebung of flat commutative
   group schemes, by symmetric tensors on affine groups.
@@ -1132,6 +1155,8 @@ build them on this roadmap.
   `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale` (the geometric points of the small étale
   site form a conservative family), and `CommRingCat.preservesFilteredColimits_coyoneda` (maps out of a
   finitely presented algebra commute with filtered colimits), for 2.7.
+- `Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat` (smoothness descends along a faithfully
+  flat ring map), for 2.3(f).
 
 ### From Tau Ceti
 
@@ -1146,7 +1171,9 @@ build them on this roadmap.
 - Frobenius of étale morphisms: `AlgebraicGeometry.Scheme.Hom.isIso_relativeFrobenius`.
 - Strictly henselian rings: `TauCeti.IsStrictlyHenselianLocalRing`,
   `TauCeti.StrictHenselization.algebra`, `TauCeti.StrictHenselization.algebraIsoColimitDiagram`,
-  `TauCeti.StrictHenselization.isStrictlyHenselianLocalRing_algebra_of_residueField`.
+  `TauCeti.StrictHenselization.isStrictlyHenselianLocalRing_algebra_of_residueField`,
+  `TauCeti.HenselianLocalRing.comp_surjective_of_smooth` (over a henselian local ring, every algebra map
+  from a smooth algebra to the residue field lifts to the ring, for 2.3(f)).
 - Invariant derivations: `TauCeti.Bialgebra.leftInvariantDerivation`,
   `TauCeti.Bialgebra.counit_leftInvariantDerivation`, `TauCeti.Bialgebra.eq_leftInvariantDerivation`,
   `TauCeti.Bialgebra.iterate_leftInvariantDerivation_apply`.
@@ -1171,10 +1198,12 @@ extensions, dimensions, tangent bases, `pc` with `pc(i w) = w^(p) − M w` and t
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 
-Its §1.1(a), (b), (f), (g) (groups over a base, pairings, dual pairs, faithfulness over a field, tangent
-modules with equality tested at local rings), §2.4 ((Dual)), §3.5(a), (b) (Verschiebung, unique with
-`V ∘ F = [p]`, and (FV)), §3.6 with §3.6(a), (c) (frames, biextensions `(L, l, r)`, gauges, bends, and
-the existence of biextensions and bends given (Rig)), and the class (Rig). The biextensions by `𝔾_m` of
+Its Conventions (groups over a base, Cartesian arrows, abelian schemes), its §1.1(a) (the comparison
+of good projective groups with abelian varieties and abelian schemes), its §1.1(b), (f), (g) (pairings,
+dual pairs, faithfulness over a field, tangent modules with equality tested at local rings), §2.4
+((Dual)), §3.5(a), (b) (Verschiebung, unique with `V ∘ F = [p]`, and (FV)), §3.6 with §3.6(a), (c)
+(frames, biextensions `(L, l, r)`, gauges, bends, and the existence of biextensions and bends given
+(Rig)), and the class (Rig). The biextensions by `𝔾_m` of
 commutative group schemes over a base, with their row extensions and Baer sums, are the section
 AbelianSchemesAndArithmeticModuli §A2.12 that it adds at the end of that roadmap's Layer A2, and its
 §3.6(a) reads the biextensions `(L, l, r)` as biextensions of that section.
@@ -1206,7 +1235,10 @@ finitely many units.
 The section *p-bases of rings*, which ResolutionInPositiveCharacteristicPartII adds at the end of
 Layer 0: its clause (a) (a ring with a `p`-independent family is reduced, and `p`-bases pass to every
 localisation) and its clause (b) (for a `p`-basis, a derivation into an `R`-module is determined by its
-values on the members, which may be prescribed freely), used in 1.2(a), (b), (e) and 1.6.
+values on the members, which may be prescribed freely), used in 1.2(a), (b), (e) and 1.6; and its
+clause (d) (for a surjection `σ : S → T` with `p = 0` in `S` whose kernel has vanishing `p`-th powers, a
+ring map `f` from a ring with a `p`-basis `x` to `T` and lifts `y_i` of the `f(x_i)`, exactly one ring
+map `g` into `S` with `σ ∘ g = f` and `g(x_i) = y_i`), used in the route of *Lifting* in 1.2.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1274,6 +1306,7 @@ gives exactly one commutative group structure (its (c)). They are used in 3.5(a)
 - [SGA3-VIIA] P. Gabriel, *Étude infinitésimale des schémas en groupes*, SGA 3, Exposé VII_A, re-edition
   by P. Gille and P. Polo, Documents Mathématiques 7, SMF, 2011: 4.2.1 (p. 470, the map from symmetric
   tensors), 4.3 (p. 471, Verschiebung of a flat commutative group through symmetric tensors), 4.3.3 (pp.
-  472–473, its algebra map for a finite locally free group) and 6.1 (p. 482, the `p`-Lie algebra of a
+  472–473, its algebra map for a finite locally free group), 6.1 (p. 482, the `p`-Lie algebra of a
   group scheme: the `p`-th power of a left-invariant derivation is the left-invariant derivation of the
-  `p`-th power in the distribution algebra).
+  `p`-th power in the distribution algebra) and 6.2 (pp. 483–484, the `p`-th power of a derivation at
+  the origin through the product of `p` points over the `p`-fold product of the dual numbers).
