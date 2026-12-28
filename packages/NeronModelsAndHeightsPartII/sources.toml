@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers. The filing cites lines of a text of the manuscript that matches neither paper.pdf nor build/main.tex; cite the printed numbers only. Same key as the family's other manifests."
-cited_for = ["2.7", "2.8", "3.3", "3.4", "3.5"]
+cited_for = ["2.8", "3.3", "3.4", "3.5"]
 
 [[source]]
 id = "OAI26lib"
@@ -34,7 +34,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by FrobeniusPolynomials/Spec.lean; the 46 files named in the filed Source lines were read at the same commit (Defs.lean, LocalFactors/InertiaInvariants.lean and Heights/Reg.lean through their GitHub blob pages). Same key as the family's other manifests."
-cited_for = ["1.1", "1.6", "2.1", "2.2", "3.3", "3.4", "3.5", "3.6"]
+cited_for = ["1.1", "2.2", "3.3", "3.4", "3.5"]
 
 [[source]]
 id = "EGA4-4"
@@ -79,7 +79,7 @@ title = "Chow's K/k-image and K/k-trace, and the Lang-Neron theorem"
 year = 2006
 venue = "L'Enseignement Mathematique 52"
 locator_scheme = "theorem"
-locator = "Theorem 7.1 and Corollary 7.2 (p. 23); Remark 9.9 and Theorem 9.10 (p. 34); Theorem 9.15 (p. 35); Corollary 9.17 (p. 37)"
+locator = "Theorem 7.1 and Corollary 7.2 (p. 23); Remark 9.9 and Theorem 9.10 (p. 34)"
 url = "https://math.stanford.edu/~conrad/papers/Kktrace.pdf"
 fetched_from = "https://math.stanford.edu/~conrad/papers/Kktrace.pdf"
 fetched_at = "2026-12-25T17:43:01Z"

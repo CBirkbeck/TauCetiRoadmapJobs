@@ -1,0 +1,8 @@
+{"additions": [
+ {"slug": "avff-frobenius-polynomial-smooth-connected-groups", "supplier": "AbelianVarietiesOverFiniteFields", "layer": "Layer 1: the Frobenius, the `L`-polynomial and the isogeny relation", "id": "1.9", "title": "Frobenius polynomials of smooth connected commutative groups"},
+ {"slug": "ssf-picard-faithfully-flat-family", "supplier": "SchemeAndStackFoundations", "layer": "Layer 3: curves, divisors and Picard objects", "id": "3.9", "title": "Picard groups of faithfully flat families"},
+ {"slug": "nm-henselian-torsion-smooth-groups", "supplier": "NeronModelsAndSemistableAbelianVarieties", "layer": "Layer 5: Tate modules, conductors and local factors", "id": "5.8", "title": "Torsion of a smooth commutative group over a henselian local ring"},
+ {"slug": "nm-local-polynomial-identity-component", "supplier": "NeronModelsAndSemistableAbelianVarieties", "layer": "Layer 5: Tate modules, conductors and local factors", "id": "5.9", "title": "The local Euler polynomial through the identity component"},
+ {"slug": "asam-etale-h1-separably-closed", "supplier": "AbelianSchemesAndArithmeticModuli", "layer": "Layer A4: Realizations and deformations", "id": "A4.15", "title": "First étale cohomology over a separably closed field"},
+ {"slug": "hrpo-neron-tate-pairing-by-neron-models", "supplier": "HeightsRationalPointsAndObstructions", "layer": "Layer 1: Mordell–Weil, local division and the trace", "id": "1.20", "title": "The Néron–Tate pairing over a global function field by Néron models"}
+]}

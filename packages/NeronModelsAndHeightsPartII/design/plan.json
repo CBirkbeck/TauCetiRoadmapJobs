@@ -301,7 +301,6 @@
       "roadmap:NeronModelsAndSemistableAbelianVarieties §2.1",
       "roadmap:NeronModelsAndSemistableAbelianVarieties §2.2",
       "gap:nm-henselian-torsion-smooth-groups",
-      "gap:nm-special-fibre-point-count",
       "roadmap:SchemeAndStackFoundations §0.14",
       "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1"
      ],
@@ -403,7 +402,6 @@
       "target:1.1d",
       "target:1.6",
       "gap:nm-local-polynomial-identity-component",
-      "gap:nm-special-fibre-point-count",
       "roadmap:NeronModelsAndSemistableAbelianVarieties §2.1",
       "roadmap:NeronModelsAndSemistableAbelianVarieties §2.2",
       "roadmap:ArithmeticGaloisRepresentations §6.3"
@@ -849,18 +847,6 @@
    "needs": "AbelianSchemesAndArithmeticModuli §A4.4 (2) states the comparison over algebraically closed fields without the equivariance for automorphisms.",
    "supplier": "AbelianSchemesAndArithmeticModuli",
    "section": "Layer A4: Realizations and deformations"
-  },
-  {
-   "slug": "nm-special-fibre-point-count",
-   "title": "Points of the special fibre of a Neron model over a finite residue field (addition (4))",
-   "neededBy": [
-    "2.2c",
-    "2.7"
-   ],
-   "detail": "With R complete, k finite of q elements, A of dimension d, Neron model N, N^0 and Phi_A = pi_0(N_k/k): #N_k(k) = #Phi_A(k) #N^0_k(k), and #Phi_A(k) is the number of Galois-fixed components of N_k over k-bar. Route: Lang (ReductiveGroupsPartII §RG2.3.7) and §2.2.",
-   "needs": "NeronModelsAndSemistableAbelianVarieties counts rational components only for elliptic curves (§§2.6, 6.8).",
-   "supplier": "NeronModelsAndSemistableAbelianVarieties",
-   "section": "Layer 6: interfaces for modularity and finiteness"
   },
   {
    "slug": "hrpo-neron-tate-pairing-by-neron-models",
