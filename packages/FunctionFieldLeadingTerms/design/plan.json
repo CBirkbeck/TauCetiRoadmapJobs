@@ -1,0 +1,1844 @@
+{
+ "roadmap": "FunctionFieldLeadingTerms",
+ "title": "Function-field leading terms, part I: the incomplete L-function of an abelian scheme as a fraction, two cells and the twisted length test",
+ "parent": null,
+ "summary": "Supplier of the rank and leading-coefficient formula of Birch and Swinnerton-Dyer over global function fields (DivisorClassesOnSurfacesOverFiniteFields, given named inputs), through FunctionFieldLeadingTerms Parts II-IV. Part I: the incomplete L-function of an abelian scheme over the torus over F_p as a fraction over Q, its ghost components and l-adic reading at 1 + l^m; rationality and independence of l on every scheme of finite type over a finite field; the formal library's two cells, lattices of l^n-torsion, the moment identity and descent; inversion costs and the length of a square; the twisted length test on Selmer frames and its etale form on every open curve.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Fractions and the two classes on the torus",
+   "targets": [
+    {
+     "id": "1.1b",
+     "kind": "theorem",
+     "name": "Fraction.ghost_mul",
+     "statement": "For fractions L, M over a commutative ring R: gh_0(L) = 0; gh_n(LM) = gh_n(L) + gh_n(M); gh_n(L^-1) = -gh_n(L); gh_n(1) = 0; gh_n of a finite product is the sum; gh_n(f_*L) = f(gh_n(L)) for a ring map f; L and M are cross-equal iff their series are equal, and cross-equal fractions have equal ghost components; Newton's recurrence (n+1) s_{n+1} = sum_{i+j=n} gh_{i+1}(L) s_j for the coefficients s_j of the series of L.",
+     "hypotheses": [
+      "R a commutative ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Ghost.lean: cross_iff, ghost_mul, ghost_inv, ghost_map, ghost_recurrence"
+     },
+     "prerequisites": [
+      "roadmap:TransferToTheTorus §1.2",
+      "tauceti:PowerSeries.xLogDeriv",
+      "tauceti:PowerSeries.signedLogDerivCoeff_mul",
+      "tauceti:PowerSeries.signedLogDerivCoeff_inv",
+      "tauceti:PowerSeries.signedLogDerivCoeff_one",
+      "tauceti:PowerSeries.signedLogDerivCoeff_prod",
+      "mathlib:PowerSeries.derivative"
+     ],
+     "api": [
+      {
+       "name": "seriesHom",
+       "role": "compatibility",
+       "statement": "L -> series of L is a monoid homomorphism from fractions to units of R[[X]] with constant term 1, and gh_n(L) is the coefficient of X^n of Tau Ceti's xLogDeriv of that unit"
+      },
+      {
+       "name": "signedLogDerivCoeff comparison",
+       "role": "compatibility",
+       "statement": "gh_{n+1}(L) = (-1)^n times Tau Ceti's signedLogDerivCoeff n of the series of L"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Euler factor sign",
+       "kind": "computation",
+       "statement": "For L = (1, 1 - aX), gh_0 = 0 and gh_n = a^n; for (1 - aX, 1) it is -a^n; signedLogDerivCoeff 1 gives -a^2, not gh_2 = a^2."
+      },
+      {
+       "name": "Newton recurrence",
+       "kind": "computation",
+       "statement": "For L = (1 + X, 1): s_0 = s_1 = 1, gh_n = (-1)^(n-1), and 2 s_2 = gh_1 s_1 + gh_2 s_0 = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "Fraction.cross_of_ghost",
+     "statement": "If R is a domain of characteristic zero and gh_n(L) = gh_n(M) for all n > 0, then L and M are cross-equal.",
+     "hypotheses": [
+      "R a domain of characteristic zero"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Ghost.lean: cross_of_ghost"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.1d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "characteristic p fails",
+       "kind": "non-example",
+       "statement": "Over F_p, (1 - X^p, 1) has all ghost components 0 and is not cross-equal to 1."
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "Fraction.cross_of_ghost_of_hasUniqueDiv",
+     "statement": "If R is a commutative ring in which multiplication by every positive integer is injective (HasUniqueDiv R) and gh_n(L) = gh_n(M) for all n > 0, then L and M are cross-equal; 1.1(c) is the case of a domain of characteristic zero.",
+     "hypotheses": [
+      "R commutative with HasUniqueDiv R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Ghost.lean: cross_of_ghost (general form beside it)"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "tauceti:PowerSeries.eq_of_X_mul_derivative_eq_mul",
+      "mathlib:HasUniqueDiv"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Fraction.ghost_det",
+     "statement": "For a square matrix A over a commutative ring R indexed by a finite type, the determinant fraction Det(A) = (charpolyRev A, 1) has det(1 - X A) evaluated at t equal to det(1 - t A) for t in R, and gh_n(Det(A)) = -tr(A^n) for every n > 0.",
+     "hypotheses": [
+      "R a commutative ring",
+      "A a square matrix over R with finite index type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Det.lean; lean/OAI/LinearAlgebra/DeterminantDerivative.lean"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "roadmap:RepresentationTheory (SchurWeyl) §7.8",
+      "mathlib:Matrix.charpolyRev",
+      "mathlib:Matrix.eval_charpolyRev",
+      "mathlib:RingHom.map_det",
+      "tauceti:Matrix.mul_coeff_charpolyRev_eq_neg_sum",
+      "tauceti:Matrix.mk_trace_pow_succ_mul_charpolyRev"
+     ],
+     "api": [
+      {
+       "name": "Fraction.det_map",
+       "role": "functoriality",
+       "statement": "Det(A) maps along a ring map to Det of the image matrix"
+      },
+      {
+       "name": "Fraction.det_conj",
+       "role": "invariance",
+       "statement": "Det is invariant under conjugation by invertible matrices and reindexing"
+      },
+      {
+       "name": "Fraction.det_blockDiagonal",
+       "role": "structure",
+       "statement": "Det of a block-diagonal matrix is the product of the Det of the blocks"
+      }
+     ],
+     "tests": [
+      {
+       "name": "swap matrix",
+       "kind": "computation",
+       "statement": "For A = [[0,1],[1,0]], det(1 - XA) = 1 - X^2, gh_1 = 0 = -tr A and gh_2 = -2 = -tr A^2."
+      },
+      {
+       "name": "nilpotent and empty",
+       "kind": "degenerate",
+       "statement": "For A = [[0,1],[0,0]] and the empty matrix, Det(A) = 1 and all traces vanish."
+      },
+      {
+       "name": "sign of XA",
+       "kind": "non-example",
+       "statement": "For A = (a), (1 + aX, 1) has gh_1 = a while gh_1(Det A) = -a."
+      }
+     ]
+    },
+    {
+     "id": "1.3a",
+     "kind": "theorem",
+     "name": "Fraction.IsLead.mul",
+     "statement": "Over a field K, for leads (r, a) of L and (s, b) of M (TransferToTheTorus 1.2): a is nonzero; (r + s, ab) is a lead of LM and (-r, a^-1) a lead of L^-1; a lead maps along a field map to a lead of the image; if L, M are cross-equal and both denominators are nonzero at x then L(x) = M(x).",
+     "hypotheses": [
+      "K a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Lead.lean: exists_lead, mul, inv, unique_cross, eval_eq"
+     },
+     "prerequisites": [
+      "roadmap:TransferToTheTorus §1.2",
+      "target:1.1b",
+      "mathlib:Polynomial.rootMultiplicity",
+      "mathlib:Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3b",
+     "kind": "theorem",
+     "name": "Fraction.IsLead.padicVal_eval_probe",
+     "statement": "If L is a fraction over Q_l with lead (r, a), then for all large m, L(1 + l^m) is nonzero and v_l(L(1 + l^m)) = v_l(a) + r m; the same holds for L over Q with padicValRat.",
+     "hypotheses": [
+      "l prime",
+      "(r, a) a lead of L"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Padic.lean: IsLead.padic, padic_rat"
+     },
+     "prerequisites": [
+      "target:1.3a",
+      "mathlib:Padic.valuation",
+      "mathlib:Padic.valuation_ratCast",
+      "mathlib:padicValRat"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lead (2, -1)",
+       "kind": "computation",
+       "statement": "L = ((1 - X)^2, 1 - 2X): L(1 + l^m) = l^(2m)/(-1 - 2 l^m), valuation 2m."
+      },
+      {
+       "name": "large m needed",
+       "kind": "non-example",
+       "statement": "L = (1 - 3X, 1), l = 2: valuation 3 at m = 1 and 1 = v_2(-2) for m >= 2."
+      },
+      {
+       "name": "v_l(a) nonzero",
+       "kind": "computation",
+       "statement": "L = (1 - 4X, 1), l = 3: a = -3 and L(1 + 3^m) has valuation 1."
+      }
+     ]
+    },
+    {
+     "id": "1.3c",
+     "kind": "theorem",
+     "name": "Polynomial.padicVal_eval_probe_le",
+     "statement": "If P in Q_l[X] is nonzero and c in Q_l is nonzero, there is C in N with P(c(1 + l^m)) nonzero and v_l(P(c(1 + l^m))) <= C m for all large m.",
+     "hypotheses": [
+      "P nonzero",
+      "c nonzero"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Padic.lean: padic_poly"
+     },
+     "prerequisites": [
+      "mathlib:Polynomial.rootMultiplicity",
+      "mathlib:Padic.valuation"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4a",
+     "kind": "theorem",
+     "name": "Fraction.descend_series",
+     "statement": "For a map of fields i : K -> E and F in K[[X]] whose image in E[[X]] is the series of a fraction over E, F is the series of a fraction over K.",
+     "hypotheses": [
+      "i a map of fields"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Descend.lean: descend_series"
+     },
+     "prerequisites": [
+      "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.6.24",
+      "target:1.1b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4b",
+     "kind": "theorem",
+     "name": "Fraction.descend",
+     "statement": "If E has characteristic zero and L is a fraction over E with gh_n(L) in i(K) for every n > 0, there is a fraction M over K whose image along i is cross-equal to L.",
+     "hypotheses": [
+      "E of characteristic zero"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Descend.lean: descend"
+     },
+     "prerequisites": [
+      "target:1.4a",
+      "target:1.1b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Lucas numbers",
+       "kind": "computation",
+       "statement": "Over Q_11, L = ((1 - aX)^2 (1 - bX), 1 - aX) with a, b roots of X^2 - X - 1 has integer ghost components and descends to (1 - X - X^2, 1)."
+      },
+      {
+       "name": "characteristic p",
+       "kind": "non-example",
+       "statement": "K = F_p in E = F_p(t), L = (1 - t X^p, 1): all ghost components 0 in K, no M exists."
+      }
+     ]
+    },
+    {
+     "id": "1.5a",
+     "kind": "definition",
+     "name": "GmRational",
+     "statement": "The class of rationality on the torus: for every prime p and every family f over the window of the line over F_p, some fraction L over Q has IsL(p, A_f, L).",
+     "hypotheses": [
+      "none (a proposition)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Special.lean: GmRational"
+     },
+     "prerequisites": [
+      "roadmap:TransferToTheTorus §1.1",
+      "roadmap:TransferToTheTorus §1.3",
+      "roadmap:NeronModelsAndHeights §1.1",
+      "roadmap:NeronModelsAndHeightsPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero abelian scheme",
+       "kind": "degenerate",
+       "statement": "For the trivial group over T_p, IsL forces L cross-equal to 1, lead (0, 1)."
+      }
+     ]
+    },
+    {
+     "id": "1.5b",
+     "kind": "definition",
+     "name": "GmSign",
+     "statement": "The class of the sign on the torus: for every prime p, every abelian scheme A over T_p, every fraction L over Q with IsL(p, A, L) and every lead (r, a) of L, a > 0.",
+     "hypotheses": [
+      "none (a proposition)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Special.lean: GmSign"
+     },
+     "prerequisites": [
+      "target:1.3a",
+      "roadmap:TransferToTheTorus §1.3",
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:NeronModelsAndHeightsPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "For A = E x T_p with #E(F_p) = p + 1 - a, the L-fraction (1 - (a/p)X + X^2/p, 1 - aX + pX^2) has lead (0, 1/p); for p = 2 and y^2 + xy = x^3 + x^2 + 1, gh_1 = 1/2 = tr(E)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Traces modulo n, functors with an operator and two cells",
+   "targets": [
+    {
+     "id": "2.6a",
+     "kind": "definition",
+     "name": "ztr",
+     "statement": "For an abelian group H and n in N: H is killed by n if n x = 0 for all x; ZFree(n, H) if some Z/n-module structure makes H finite free; tr_n(f) in Z/n is the trace of f for that structure if it exists and 0 otherwise. A group killed by n has exactly one Z/n-module structure; tr_n is additive, conjugation invariant on Z/n-free groups, cyclic for maps between two Z/n-free groups, and the matrix trace on (Z/n)^I.",
+     "hypotheses": [
+      "n in N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/ZTrace.lean: Kill, ZFree, ztr"
+     },
+     "prerequisites": [
+      "mathlib:LinearMap.trace",
+      "mathlib:AddCommGroup.zmodModule"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity and swap",
+       "kind": "computation",
+       "statement": "tr_n(id on (Z/n)^r) = r mod n; tr_2(swap on (Z/2)^2) = 0."
+      },
+      {
+       "name": "junk value",
+       "kind": "non-example",
+       "statement": "Every endomorphism of Z/4 has tr_2 = 0; the identity of Z/4 + Z/2 has tr_4 = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.6b",
+     "kind": "definition",
+     "name": "FunctorWithOperator",
+     "statement": "A site S with a conservative set of points (a category with a Grothendieck topology and points of it whose fibre functors jointly reflect isomorphisms, stalks the fibres at the points): a functor with an operator on S assigns abelian groups D(A) to abelian sheaves A on S, additive D(f) additive in f with D(id) = id and D(fg) = D(f)D(g), and endomorphisms phi_A natural in A; a sheaf is lisse if its underlying sheaf of sets is locally constant with finite values; lisse of exponent n, locally Z/n-free, good at n, and the r-th iterate. The small etale site of a scheme with geometric points at separable closures of the residue fields is such a site, where lisse is AbelianDualityOnTori 1.2(a); 2.7, 2.25 and Layers 4, 5 use it for T_p.",
+     "hypotheses": [
+      "S a site with a conservative set of points"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Obs.lean: Obs, LisseMod, LocalFree, Good; CellTrace.lean: iter"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityOnTori §1.2",
+      "target:2.6a",
+      "mathlib:CategoryTheory.GrothendieckTopology.Point",
+      "mathlib:CategoryTheory.GrothendieckTopology.Point.sheafFiber",
+      "mathlib:AlgebraicGeometry.Scheme.smallEtaleTopology",
+      "mathlib:AlgebraicGeometry.Scheme.pointSmallEtale",
+      "tauceti:CategoryTheory.Sheaf.IsLocallyConstantIn",
+      "mathlib:CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints",
+      "mathlib:AlgebraicGeometry.Scheme.isConservativeFamilyOfPoints_pointSmallEtale'"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "conservative points",
+       "kind": "non-example",
+       "statement": "On the etale site of Spec k_p with no points, constant Z/l^2 would be lisse of exponent l while global sections (good at every n) give Z/l^2, not killed by l; with the geometric point its stalk is not killed by l."
+      },
+      {
+       "name": "goodness is exactness",
+       "kind": "non-example",
+       "statement": "A -> A[l] is good at l but not at l^2: 0 -> Z/l -> Z/l^2 -> Z/l -> 0 goes to Z/l -> Z/l -> Z/l with zero second map."
+      }
+     ]
+    },
+    {
+     "id": "2.7a",
+     "kind": "definition",
+     "name": "Fix",
+     "statement": "Fix(p, r) is the set of k_p-points x of T_p with x o Spec(phi^r) = x.",
+     "hypotheses": [
+      "p prime",
+      "r in N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/CellTrace.lean: Fix"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "roadmap:NeronModelsAndHeights §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7b",
+     "kind": "definition",
+     "name": "FiberModel",
+     "statement": "A fibre model of a sheaf A on T_p at x in Fix(p, r): a sheaf M on Spec k_p, an arrow i : A -> M over x bijective on stalks, and an arrow F : M -> M over Spec(phi^r) with F o i = i; its fibre trace at level k is tr_{l^k} of the map F induces on H^0(M).",
+     "hypotheses": [
+      "x in Fix(p, r)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/CellTrace.lean: FiberModel"
+     },
+     "prerequisites": [
+      "target:2.7a",
+      "target:2.6a",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7c",
+     "kind": "definition",
+     "name": "CompactModel",
+     "statement": "A compact model (B, F, i) of A: a pocket B over the geometric torus and its two ends, F : B -> B, i : A -> B_U over Spec c bijective on stalks, F_U over Spec phi with F_U o i = i, B pulls along the ends, and each F_v over Spec phi on L_p^g; H^j_c(B) is the cohomology of the compact complex of B.",
+     "hypotheses": [
+      "A a sheaf on T_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/CellTrace.lean: CompactModel"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:AbelianDualityOnTori §1.3",
+      "roadmap:CrystalsAndSyntomicWindows §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7d",
+     "kind": "definition",
+     "name": "Cells",
+     "statement": "Cells for (p, l): functors with an operator C_1, C_2 on T_p, good at every l^k, with C_i(A) Z/l^k-free for A locally Z/l^k-free, a natural d_A : C_1(A) -> C_2(A) commuting with the operators, and for every k the conditions (present), (vanish), (finite), (fixed) and (trace) as in the README.",
+     "hypotheses": [
+      "p, l primes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/CellTrace.lean: Cells"
+     },
+     "prerequisites": [
+      "target:2.6b",
+      "target:2.7b",
+      "target:2.7c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sign of (trace)",
+       "kind": "computation",
+       "statement": "For the constant sheaf Z/l^k on T_p: the fibre traces sum to p^r - 1 and -tr(C_1) + tr(C_2) = -1 + p^r; the opposite sign gives 1 - p^r."
+      },
+      {
+       "name": "r > 0",
+       "kind": "degenerate",
+       "statement": "Fix(p, 0) is infinite."
+      }
+     ]
+    },
+    {
+     "id": "2.7e",
+     "kind": "definition",
+     "name": "CellTheory",
+     "statement": "The class of cells: for all primes p, l with l != p, cells for (p, l) exist.",
+     "hypotheses": [
+      "none (a proposition)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/CellTrace.lean: CellTheory; Assembly/BirchSwinnertonDyer.lean: CellTheory.functionBSD"
+     },
+     "prerequisites": [
+      "target:2.7d",
+      "target:2.25",
+      "roadmap:InverseGaloisAndArithmeticFundamentalGroups §IG.0.T2",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.3.0",
+      "roadmap:EtaleDualityAndPerverseSheaves §0.6",
+      "roadmap:AbelianDualityOnTori §1.13",
+      "roadmap:DefectOfValuedFields §4.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7f",
+     "kind": "definition",
+     "name": "BoundsTheory",
+     "statement": "The bounds class: for primes l != p, j in N and A lisse of exponent l^j on Spec G_p^g, with P_A the pocket of A and its pull-backs to Spec k_p((X)): H^i(A) finite, H^i(A) = 0 for i != 0, 1, H^i_c(P_A) finite, H^i_c(P_A) = 0 for i != 1, 2, and H^2_c(P_B) -> H^2_c(P_C) onto for short exact 0 -> A -> B -> C -> 0 of sheaves lisse of exponent l.",
+     "hypotheses": [
+      "none (a proposition)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Bounds.lean"
+     },
+     "prerequisites": [
+      "target:2.6b",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.3.0"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7g",
+     "kind": "definition",
+     "name": "BridgeTheory",
+     "statement": "The bridge class: isomorphisms s_w : H^i(U, A) = H^i(V, R) for witnesses w of finite g : V -> U, natural in maps of witnesses, and b_w from H^i_c of the pocket of A over a curve with two marked disks to H^i of the fibre of the restriction of cochains of R from X to the two disks, natural in maps of pockets and in semilinear endomorphisms. The curve: U affine, open in a connected P smooth of relative dimension 1, separated and quasi-compact over k algebraically closed, with complement two distinct k-points x_0, x_inf; disks d_v : Spec k[[X]] -> P centred at x_v satisfying the chart condition (for some h : P -> Y and open immersion c : A^1 -> Y, h o d_v = c o (formal disk at the origin)); and maps t_v : Spec k((X)) -> U with j o t_v = d_v o puncture; the pocket uses the pull-backs along t_v.",
+     "hypotheses": [
+      "none (a proposition)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/Bridge.lean"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:EtaleCohomologyFoundations §0.7",
+      "roadmap:AbelianDualityOnTori §1.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "chart condition needed",
+       "kind": "non-example",
+       "statement": "char 3, P = P^1, U = G_m, f = id, R = Z/2 constant witness, disks T -> X^2 and T^-1 -> X^2: H^1_c of the pocket has order 4 (the Kummer class of T restricts to 0), the fibre for the full disks has H^1 of order 2; these disks fail the chart condition. Standard disks T -> X give order 2 on both sides."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "fixEquiv",
+     "statement": "For r > 0 and a finite field K of order p^r with a field map i : K -> k_p, x -> x o Spec(i) is a bijection from T_p(K) onto Fix(p, r); the Galois field of order p^r has such a map.",
+     "hypotheses": [
+      "r > 0",
+      "#K = p^r"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/FixEquiv.lean"
+     },
+     "prerequisites": [
+      "target:2.7a",
+      "roadmap:CrystalsAndSyntomicWindows §1.1",
+      "roadmap:EtaleCohomologyFoundations §F.10.1",
+      "tauceti:RingHom.fromSpecEquivOfRangeEq",
+      "tauceti:TauCeti.natCard_fixedField_zpowers_frobeniusAlgEquivOfAlgebraic_pow",
+      "mathlib:GaloisField",
+      "mathlib:IsAlgClosed.lift"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "p = 2, r = 2",
+       "kind": "computation",
+       "statement": "T_2(F_4) and Fix(2, 2) both have three points; for r = 1 both are {1}."
+      }
+     ]
+    },
+    {
+     "id": "2.25",
+     "kind": "theorem",
+     "name": "cutCells",
+     "statement": "For primes l != p and a cut Z (a nonempty finite set of closed points of T_p), with X_Z = P^1 minus Z (affine), U_Z = T_p minus Z, j : T_p -> P^1 and j_Z : U_Z -> X_Z: C_1^Z(A) = H^1(X_Z over k_p, j_Z!(A|U_Z)) and C_2^Z(A) = H^2 with supports in Z over k_p of j_!A on P^1 over k_p, d the connecting map of the localisation sequence, operators induced by Spec phi. (a) C_1^Z, C_2^Z are functors with an operator on the small etale site of T_p and d is natural and Frobenius-compatible. (b) For A lisse of exponent l^k, C_1^Z is the only nonzero cohomology of X_Z and C_2^Z the only nonzero local cohomology at Z; both are good at l^k; 0 -> H^1_c(T_kbar, A) -> C_1^Z(A) -> C_2^Z(A) -> H^2_c(T_kbar, A) -> 0 is exact, natural and Frobenius-compatible, and C_1^Z(A) -> C_2^Z(A) in degrees 1, 2 represents RG_c(T_kbar, A) with Frobenius. (c) For A locally Z/l^k-free, C_1^Z(A) and C_2^Z(A) are Z/l^k-free.",
+     "hypotheses": [
+      "p, l primes, l != p",
+      "Z a nonempty finite set of closed points of T_p",
+      "k >= 0 the level in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/CompactSupportCohomology/BuildSkeleton.lean: skeleton, build; CompactSupportCohomology/CellTheory.lean: the instance of CellTheory"
+     },
+     "prerequisites": [
+      "target:2.6b",
+      "roadmap:NeronModelsAndHeights §1.1",
+      "roadmap:EtaleCohomologyFoundations §0.7",
+      "roadmap:EtaleCohomologyFoundations §F.2.5",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.6",
+      "roadmap:EtaleCohomologyFoundations §F.10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cut at T = 1",
+       "kind": "computation",
+       "statement": "For Z = {1} and A = Z/l^k: C_1 = coker(A -> A + A) = A with operator 1, C_2 = A(-1) with operator p, d = 0."
+      },
+      {
+       "name": "cells depend on the cut",
+       "kind": "computation",
+       "statement": "p = 2, Z = {1, T^2 + T + 1}, A = Z/l^k: ranks (3, 3); tr(phi | C_2) = 2, tr(phi^2 | C_2) = 12, and -tr C_1 + tr C_2 = 2^r - 1 (1 and 3), as for the cut at 1 with ranks (1, 1)."
+      },
+      {
+       "name": "nonempty cut",
+       "kind": "degenerate",
+       "statement": "Z empty: H^2(P^1_kbar, j_!A) = A(-1) is nonzero while C_2 = 0, so the sequence fails."
+      },
+      {
+       "name": "l != p",
+       "kind": "non-example",
+       "statement": "l = p, A = Z/p, Z = {1}: C_1 maps onto the infinite H^1(A^1_kbar, Z/p) (Artin-Schreier), so C_1 is not good at p."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Lattices and lengths over Z_l",
+   "targets": [
+    {
+     "id": "3.9a",
+     "kind": "theorem",
+     "name": "ATower.IsLattice.of_ses",
+     "statement": "A tower (H_n) for l (H_n killed by l^n, transitions H_{n+1} -> H_n) is the tower of a lattice if its limit is finite free over Z_l, strict and onto every level. Criterion: finite levels, onto transitions and injections H_n -> H_{n+m} with image the kernel of H_{n+m} -> H_m whose composite with H_{n+m} -> H_n is l^m make it the tower of a lattice. For such a tower, levels are (Z/l^n)^rank compatibly with reduction, endomorphisms act by the reductions of their matrices, and tr_{l^n} is the reduction of the trace.",
+     "hypotheses": [
+      "l prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Lattice.lean: IsLattice, of_ses, coord, coord_hom, ztr_eq"
+     },
+     "prerequisites": [
+      "target:2.6a",
+      "mathlib:nonempty_sections_of_finite_inverse_system",
+      "mathlib:surjective_of_mkQ_comp_surjective",
+      "mathlib:Module.free_of_finite_type_torsion_free'",
+      "mathlib:PadicInt.toZModPow"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant Z/l",
+       "kind": "non-example",
+       "statement": "H_n = Z/l (n >= 1) with identity transitions fails the criterion; its limit Z/l is not free."
+      },
+      {
+       "name": "one level",
+       "kind": "computation",
+       "statement": "diag(1,1) and diag(1, 1 + l^r) on Z_l^2 agree at level r with traces 2 and 2 + l^r on the limit."
+      }
+     ]
+    },
+    {
+     "id": "3.9b",
+     "kind": "theorem",
+     "name": "ShLattice.tower_isLattice",
+     "statement": "On a site S with a conservative set of points (2.6(b)), a locally free lisse Z_l-sheaf given by its reductions (F_n lisse of exponent l^n with transitions and short exact F_n -> F_{n+m} -> F_m) gives, for D a functor with an operator good at every l^n, the tower of a lattice n -> D(F_n) with the operator; each F_n is locally Z/l^n-free (the stalk functor at each point is good at every l^n). On the small etale site of a scheme, (F_n) is a Z_l-local system (IG.0.3) and an adic system (ECF F.4.1).",
+     "hypotheses": [
+      "S a site with a conservative set of points",
+      "D good at every l^n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/ShLattice.lean"
+     },
+     "prerequisites": [
+      "target:3.9a",
+      "target:2.6b",
+      "roadmap:AbelianDualityOnTori §1.2",
+      "mathlib:CategoryTheory.GrothendieckTopology.Point.sheafFiber",
+      "tauceti:CategoryTheory.Sheaf.IsLocallyConstantIn.exists_sheafFiber_iso",
+      "roadmap:InverseGaloisAndArithmeticFundamentalGroups §IG.0.3",
+      "roadmap:EtaleCohomologyFoundations §F.4.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9c",
+     "kind": "theorem",
+     "name": "Coordinates.trace",
+     "statement": "Coordinates (rank s, Phi in M_s(Z_l), e_n : D(F_n) = (Z/l^n)^s with e_n o phi = (Phi mod l^n) o e_n) exist when D is good at every l^n, and tr_{l^n}(phi^r on D(F_n)) = tr(Phi^r) mod l^n.",
+     "hypotheses": [
+      "D good at every l^n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Moment.lean: Coordinates, coordinates, trace"
+     },
+     "prerequisites": [
+      "target:3.9b",
+      "target:3.9a",
+      "mathlib:Module.finBasis"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10a",
+     "kind": "theorem",
+     "name": "InvCost.len_red_ker",
+     "statement": "For A in M_iota(Z_l): if det A != 0 and v_l(det A) <= t, A has inversion cost t (AB = BA = l^t for some B); cost t <= n gives cost n; at cost n, len_l(ker(A mod l^n)) = v_l(det A).",
+     "hypotheses": [
+      "iota finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LeadingCoefficient/DetSquare.lean: InvCost, invCost_of_det, InvCost.of_le, len_red_ker"
+     },
+     "prerequisites": [
+      "mathlib:PadicInt.toZModPow",
+      "mathlib:PadicInt.valuation",
+      "mathlib:Submodule.smithNormalForm",
+      "mathlib:Matrix.adjugate",
+      "tauceti:Matrix.length_quotient_span_range_eq_addVal_det"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "A = (l)",
+       "kind": "computation",
+       "statement": "Cost n with B = (l^(n-1)); the kernel of l on Z/l^n has len 1 = v_l(l)."
+      },
+      {
+       "name": "cost needed",
+       "kind": "non-example",
+       "statement": "A = (l^5), n = 2: A mod l^2 = 0 has kernel of len 2, not 5; A has no cost 2."
+      }
+     ]
+    },
+    {
+     "id": "3.10b",
+     "kind": "theorem",
+     "name": "len_square",
+     "statement": "For A in M_iota(Z_l), B in M_kappa(Z_l), additive u, v : (Z/l^n)^iota -> (Z/l^n)^kappa with v o (A mod l^n) = (B mod l^n) o u, and A, B of inversion cost floor(n/2): len_l(ker(A mod l^n) cap ker u) - len_l((Z/l^n)^kappa/(im(B mod l^n) + im v)) = v_l(det A) - v_l(det B).",
+     "hypotheses": [
+      "A, B of inversion cost floor(n/2)",
+      "the square commutes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LeadingCoefficient/DetSquare.lean: len_square"
+     },
+     "prerequisites": [
+      "target:3.10a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "square",
+       "kind": "computation",
+       "statement": "A = (l), B = (1), u = l, v = id, n >= 2: left side 1 - 0, right side 1."
+      }
+     ]
+    },
+    {
+     "id": "3.10c",
+     "kind": "theorem",
+     "name": "len_square_of_isDiscreteValuationRing",
+     "statement": "Over a discrete valuation ring O with uniformiser pi, with inversion cost defined by pi^t and lengths of O-modules, (a) holds verbatim and (b) holds for O-linear u, v; (a) and (b) are the case O = Z_l.",
+     "hypotheses": [
+      "O a discrete valuation ring",
+      "u, v O-linear"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LeadingCoefficient/DetSquare.lean (general form beside len_red_ker and len_square)"
+     },
+     "prerequisites": [
+      "target:3.10a",
+      "target:3.10b",
+      "mathlib:Module.length",
+      "tauceti:Matrix.length_quotient_span_range_eq_addVal_det"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "O-linearity",
+       "kind": "non-example",
+       "statement": "Over F_p[[t]], x -> x^p on O/t^n (n >= 2) is additive with an image that is not an O-submodule."
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "len_cells",
+     "statement": "For 0 -> H_1 -> X -> Y -> H_2 -> 0 exact with commuting endomorphisms h, f, g, k, additive isomorphisms X = (Z/l^n)^iota, Y = (Z/l^n)^kappa carrying f, g to F mod l^n, G mod l^n, and z in N with 1 - zF, 1 - zG of inversion cost floor(n/2): len_l(ker(1 - zh)) - len_l(ker(1 - zk)) = v_l(det(1 - zF)) - v_l(det(1 - zG)); an additive isomorphism carrying one endomorphism to another preserves len_l(ker(1 - z.)).",
+     "hypotheses": [
+      "inversion cost floor(n/2)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Square.lean: fixator, fixator_len, len_cells"
+     },
+     "prerequisites": [
+      "target:3.10b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero differential",
+       "kind": "degenerate",
+       "statement": "X = Y = Z/l^n, d = 0, F = (1), G = (c): the lengths are v_l(1 - z) and v_l(1 - zc)."
+      }
+     ]
+    },
+    {
+     "id": "3.22",
+     "kind": "theorem",
+     "name": "len_twoTerm",
+     "statement": "For d : P^1 -> P^2 a map of finite free Z_l-modules and endomorphisms F_1, F_2 with d F_1 = F_2 d, with H^1_n = ker(d mod l^n), H^2_n = coker(d mod l^n) and R the image in Q_l of Det(F_1) Det(F_2)^-1: there is m_0 depending only on F_1, F_2 such that for m >= m_0, n = m^2, z = 1 + l^m, det(1 - zF_i) != 0 and len_l ker(1 - z h_n) - len_l ker(1 - z k_n) = v_l(R(z)).",
+     "hypotheses": [
+      "P^1, P^2 finite free over Z_l",
+      "d F_1 = F_2 d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Twist.lean: estimate, cost, ratio_value (the algebra of the instance, free of sheaves)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3c",
+      "target:1.3a",
+      "target:3.10a",
+      "target:3.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero differential",
+       "kind": "computation",
+       "statement": "P^1 = Z_l, F_1 = (1), P^2 = 0: R = 1 - X, v_l(R(z)) = m, kernel of -l^m on Z/l^(m^2) of length m."
+      },
+      {
+       "name": "isomorphism",
+       "kind": "degenerate",
+       "statement": "d = id, F_1 = F_2: both groups vanish and R = 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The tower of l^n-torsion and rationality",
+   "targets": [
+    {
+     "id": "4.12a",
+     "kind": "theorem",
+     "name": "Ready.of_tame",
+     "statement": "A commutative group A over T_p is ready at l if it is tame for l^n for every n (AbelianDualityOnTori 1.3(b)). If the tame class holds, l != p and A is an abelian scheme, A is ready at l.",
+     "hypotheses": [
+      "the tame class",
+      "l != p",
+      "A an abelian scheme over T_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Kummer.lean: Ready, ready"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityOnTori §1.3",
+      "roadmap:AbelianDualityAndLifting §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12b",
+     "kind": "theorem",
+     "name": "Ready.lattice",
+     "statement": "For A ready at l, the sheaves F_n = A_id[l^n] with transitions multiplication by l^(m-n) form a lisse Z_l-sheaf (3.9(b)).",
+     "hypotheses": [
+      "A ready at l"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Kummer.lean: lattice"
+     },
+     "prerequisites": [
+      "target:4.12a",
+      "target:3.9b",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:AbelianDualityOnTori §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "For E x T_p and l != p, the stalks of F_n are (Z/l^n)^2, rank 2 = 2 dim E."
+      },
+      {
+       "name": "zero group",
+       "kind": "degenerate",
+       "statement": "F_n = 0 and the lattice has rank 0."
+      }
+     ]
+    },
+    {
+     "id": "4.12c",
+     "kind": "theorem",
+     "name": "Ready.compact",
+     "statement": "The l^n-torsion of the geometric pocket of A with the torsion of its Frobenius and base maps is a compact model of F_n.",
+     "hypotheses": [
+      "A ready at l"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Kummer.lean: compact"
+     },
+     "prerequisites": [
+      "target:4.12b",
+      "target:2.7c",
+      "roadmap:AbelianDualityOnTori §2.7",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12d",
+     "kind": "theorem",
+     "name": "Ready.fiber",
+     "statement": "For x in Fix(p, r), the l^n-torsion of the sheaf A_x on Spec k_p through x with the torsion of the pull-back arrows is a fibre model of F_n at x.",
+     "hypotheses": [
+      "A ready at l"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Kummer.lean: fiber"
+     },
+     "prerequisites": [
+      "target:4.12b",
+      "target:2.7b",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:AbelianDualityOnTori §1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12e",
+     "kind": "theorem",
+     "name": "ready_of_abelianScheme",
+     "statement": "Every abelian scheme over T_p is ready at every prime l != p.",
+     "hypotheses": [
+      "l != p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Kummer.lean: ready (with the tame class as a theorem)"
+     },
+     "prerequisites": [
+      "target:4.12a",
+      "roadmap:AbelianDualityOnTori §1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.13a",
+     "kind": "theorem",
+     "name": "Ready.trace_fiber",
+     "statement": "Assume the Frobenius-polynomial hypothesis. For A ready at l and good over T_p, K finite of order p^r with i : K -> k_p, l != 0 in K and x in T_p(K): some t in Z_l has image tr(A_x) in Q_l and, for every n, the fibre trace at level n of the fibre model of 4.12(d) at the point of Fix(p, r) of x is t mod l^n.",
+     "hypotheses": [
+      "the Frobenius-polynomial hypothesis",
+      "A ready at l and good",
+      "l != 0 in K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Fiber.lean: trace_fiber"
+     },
+     "prerequisites": [
+      "target:2.6a",
+      "target:2.8",
+      "target:3.9a",
+      "target:4.12d",
+      "roadmap:NeronModelsAndHeightsPartII §1.1",
+      "roadmap:AbelianDualityAndLifting §2.3",
+      "roadmap:AbelianDualityOnTori §1.3",
+      "roadmap:AbelianDualityOnTori §2.7",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "tauceti:TauCeti.TateModule",
+      "tauceti:TauCeti.TateModule.proj_eq_zero_iff",
+      "tauceti:TauCeti.TateModule.proj_surjective",
+      "tauceti:TauCeti.TateModule.nonempty_linearEquiv_of_natCard"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "geometric convention",
+       "kind": "computation",
+       "statement": "Constant E with trace a, r = 1: t = a/p (not a); for p = 2, a = 1, l = 3 the level-1 fibre trace is 2 mod 3."
+      }
+     ]
+    },
+    {
+     "id": "4.13b",
+     "kind": "theorem",
+     "name": "Ready.trace_fiber'",
+     "statement": "The conclusion of 4.13(a) holds for every A ready at l and good over T_p without the Frobenius-polynomial hypothesis, which is a theorem.",
+     "hypotheses": [
+      "A ready at l and good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Fiber.lean: trace_fiber (with FFPoly.Available as a theorem)"
+     },
+     "prerequisites": [
+      "target:4.13a",
+      "roadmap:NeronModelsAndHeightsPartII §1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.14a",
+     "kind": "theorem",
+     "name": "moment",
+     "statement": "Assume the Frobenius-polynomial hypothesis. For l != p, A ready at l and good over T_p, cells for (p, l) and coordinates (Phi_1, e^1), (Phi_2, e^2) of C_1, C_2 on the lisse Z_l-sheaf of 4.12(b): for r > 0, gh_r(ratio(Phi_1, Phi_2)) is the trace sum of A over the Galois field of order p^r, read in Q_l, where ratio is the image in Q_l of Det(Phi_1) Det(Phi_2)^-1.",
+     "hypotheses": [
+      "the Frobenius-polynomial hypothesis",
+      "l != p",
+      "A ready and good",
+      "cells for (p, l)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Moment.lean: ratio, moment"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.2",
+      "target:2.6a",
+      "target:2.7d",
+      "target:2.8",
+      "target:3.9c",
+      "target:4.12b",
+      "target:4.12d",
+      "target:4.13a",
+      "roadmap:TransferToTheTorus §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "At r = 1 both sides are (p - 1) a/p."
+      }
+     ]
+    },
+    {
+     "id": "4.14b",
+     "kind": "theorem",
+     "name": "moment'",
+     "statement": "4.14(a) holds without the Frobenius-polynomial hypothesis.",
+     "hypotheses": [
+      "l != p",
+      "A ready and good",
+      "cells for (p, l)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Moment.lean: moment (with FFPoly.Available as a theorem)"
+     },
+     "prerequisites": [
+      "target:4.14a",
+      "target:4.13b",
+      "roadmap:NeronModelsAndHeightsPartII §1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.15a",
+     "kind": "theorem",
+     "name": "rational",
+     "statement": "Assume the tame class, the class of cells and the Frobenius-polynomial hypothesis. For every prime p and every abelian scheme A over T_p there is a fraction L over Q with IsL(p, A, L); hence the class of rationality on the torus holds.",
+     "hypotheses": [
+      "the tame class",
+      "the class of cells",
+      "the Frobenius-polynomial hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Rational.lean: rational, instance GmRational; Assembly/BirchSwinnertonDyer.lean: GmRational.functionBSD"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.4b",
+      "target:1.5a",
+      "target:2.7e",
+      "target:3.9c",
+      "target:4.12a",
+      "target:4.14a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.15b",
+     "kind": "example",
+     "name": "comparison with the Euler product",
+     "statement": "Remark: the L-fraction of (a) has the series of the incomplete L-function prod_x det(1 - T^deg(x) sigma_x | V_l A_x)^-1 over the closed points of T_p (4.23(a) for X = T_p); its cohomological form is DeligneWeightsAndPurity 1.10 and 4.23(b); if the cells represent RG_c(T, A[l^n]) compatibly in n, the product is ratio(Phi_1, Phi_2).",
+     "hypotheses": [
+      "remark"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Rational.lean (remark, not in the library)"
+     },
+     "prerequisites": [
+      "target:4.23a",
+      "roadmap:FunctionFieldArithmetic §5.1",
+      "roadmap:FunctionFieldArithmetic §5.7",
+      "roadmap:DeligneWeightsAndPurity §1.10",
+      "roadmap:EtaleCohomologyFoundations §F.4.4",
+      "roadmap:EtaleCohomologyFoundations §F.10.2b",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.2",
+      "roadmap:AbelianDualityOnTori §1.13",
+      "roadmap:NeronModelsAndHeightsPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "Numerator det(1 - T sigma) on H^1_c = V_l E, denominator on H^2_c = V_l E(-1), with eigenvalues 1/alpha, 1/beta and beta, alpha."
+      }
+     ]
+    },
+    {
+     "id": "4.23a",
+     "kind": "theorem",
+     "name": "incompleteL_ghost",
+     "statement": "For a finite field k with q elements, X separated of finite type over k, A an abelian scheme over X and l != p: gh_n(L_l(X, A, T)) = sum over y in X(k_n) of tr(sigma_{k_n} | V_l A_y), and this equals sum_y tr(A_y), rational and independent of l.",
+     "hypotheses": [
+      "k finite",
+      "X separated of finite type over k",
+      "A an abelian scheme over X",
+      "l != char k"
+     ],
+     "locator": {
+      "source": "OAI26TCD",
+      "where": "Lemma 13.12 and its proof (p. 70): the curve case through the trace formula"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.2",
+      "roadmap:DeligneWeightsAndPurity §0.10",
+      "roadmap:EtaleCohomologyFoundations §F.10.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.11",
+      "roadmap:WeightsInEtaleCohomology §2.1",
+      "mathlib:Matrix.charpoly_inv",
+      "roadmap:NeronModelsAndHeightsPartII §1.1",
+      "roadmap:NeronModelsAndHeightsPartII §1.6",
+      "tauceti:AlgEquiv.fromSpecFixedFieldEquiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a point",
+       "kind": "computation",
+       "statement": "X = Spec k, A = E: L = (1 - (a/q)T + T^2/q)^-1 and gh_1 = a/q = tr(E)."
+      },
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "X empty or A of relative dimension 0: L = 1."
+      },
+      {
+       "name": "arithmetic convention",
+       "kind": "non-example",
+       "statement": "With the arithmetic Frobenius the factor at Spec k of E would be (1 - aT + qT^2)^-1 with gh_1 = a, not the trace sum a/q."
+      }
+     ]
+    },
+    {
+     "id": "4.23b",
+     "kind": "theorem",
+     "name": "incompleteL_cohomological",
+     "statement": "L_l(X, A, T) = prod_i det(1 - T F | H^i_c(X_kbar, V_l A))^((-1)^(i+1)) with V_l A the rational lisse sheaf of the normalised system (A[l^n]) and F the geometric Frobenius; the groups are finite-dimensional and vanish above 2 dim X.",
+     "hypotheses": [
+      "as in 4.23(a)"
+     ],
+     "locator": {
+      "source": "OAI26TCD",
+      "where": "Lemma 13.12 and its proof (p. 70)"
+     },
+     "prerequisites": [
+      "target:4.23a",
+      "roadmap:InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3",
+      "roadmap:EtaleCohomologyFoundations §F.4.1",
+      "roadmap:EtaleCohomologyFoundations §F.4.5",
+      "roadmap:EtaleCohomologyFoundations §F.10.2b",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A4.1",
+      "tauceti:PowerSeries.eq_of_X_mul_derivative_eq_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "affine line",
+       "kind": "computation",
+       "statement": "X = A^1, A = E x A^1: L = (1 - aT + qT^2)^-1, the inverse of det(1 - TF) on H^2_c = V_l E(-1)."
+      }
+     ]
+    },
+    {
+     "id": "4.23c",
+     "kind": "theorem",
+     "name": "incompleteL_rational",
+     "statement": "The coefficients of L_l(X, A, T) are rational and independent of l, and it is the series of a fraction L(X, A) over Q, unique up to cross-equality and independent of l.",
+     "hypotheses": [
+      "as in 4.23(a)"
+     ],
+     "locator": {
+      "source": "OAI26TCD",
+      "where": "Lemma 13.12 (p. 70): rationality and independence of l of N(t)"
+     },
+     "prerequisites": [
+      "target:4.23a",
+      "target:4.23b",
+      "target:1.1b",
+      "target:1.4a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.23d",
+     "kind": "theorem",
+     "name": "gmRational",
+     "statement": "For every abelian scheme A over T_p, IsL(p, A, L(T_p, A)); hence the class of rationality on the torus holds with no hypothesis.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Special.lean: GmRational (proved without class arguments)"
+     },
+     "prerequisites": [
+      "target:4.23c",
+      "target:1.5a",
+      "roadmap:TransferToTheTorus §1.1",
+      "roadmap:TransferToTheTorus §1.3",
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.1",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianScheme"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The twisted length test",
+   "targets": [
+    {
+     "id": "5.16",
+     "kind": "definition",
+     "name": "Index.pass",
+     "statement": "For a frame F: T(F, v) the fibre of v on the geometric complex, TPhi(F, v) the induced endomorphism, the twist id - z H^i(TPhi(F, v)) on H^i(T(F, v)), the probe 1 + l^m, tameness at l (H^i(T(F, l^k)) finite and zero for i != 1, 2) and passing the test at (l, m) with value w (len_l ker of the twist at (l^(m^2), 1 + l^m, 1) minus that at degree 2 equals w).",
+     "hypotheses": [
+      "F a frame"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LeadingCoefficient/Tests.lean: T, TPhi, twist, probe, Tame, pass"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero frame",
+       "kind": "degenerate",
+       "statement": "The zero frame is tame and passes with value 0."
+      },
+      {
+       "name": "degree placement",
+       "kind": "computation",
+       "statement": "ar = 0, geo = Z in degree 0, Phi = id: passes with value m; with geo = Z in degree 1 the value is -m."
+      }
+     ]
+    },
+    {
+     "id": "5.17a",
+     "kind": "construction",
+     "name": "Frame.fib",
+     "statement": "For a map of frames f : F -> G, the fibre frame fib(f), the shifts F[i], the short exact sequence G[-1] -> fib(f) -> F of frames, and the complexwise product of two frames indexed by the ends.",
+     "hypotheses": [
+      "f a map of frames"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/SelmerComplexes/FrameOps.lean"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.17b",
+     "kind": "theorem",
+     "name": "Frame.good_fib",
+     "statement": "A frame with acyclic complexes is good; F good gives F[-1] good; F and G good give fib(f) good; a pair of good frames has a good product.",
+     "hypotheses": [
+      "as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/SelmerComplexes/FrameOps.lean"
+     },
+     "prerequisites": [
+      "target:5.17a",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fib of identity",
+       "kind": "computation",
+       "statement": "fib(id_F) is good for F with ar = geo = Z in degree 0, res = Phi = id, while F is not (H^2 of W // n is Z/n)."
+      }
+     ]
+    },
+    {
+     "id": "5.18a",
+     "kind": "theorem",
+     "name": "Cospan.tot_ses",
+     "statement": "For a cospan, its compact complex C, its total complex and the product of the D_v form a short exact sequence; for the cospans of a condition the last term has cohomology in degree 0 only.",
+     "hypotheses": [
+      "a cospan"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/SelmerComplexes/Wide.lean"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.18b",
+     "kind": "construction",
+     "name": "Condition.wide",
+     "statement": "The wide map from the compact frame of A to the frame of a condition D, the ends frame of D, and the short exact sequence of frames formed by the wide map and the projection.",
+     "hypotheses": [
+      "D a condition on A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/SelmerComplexes/Wide.lean"
+     },
+     "prerequisites": [
+      "target:5.18a",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero local groups",
+       "kind": "degenerate",
+       "statement": "With all local groups 0 the ends frame is 0 and the wide map is the identity."
+      }
+     ]
+    },
+    {
+     "id": "5.18c",
+     "kind": "theorem",
+     "name": "Condition.good_frame",
+     "statement": "If the compact frame of A and the ends frame of D are good, the frame of D is good; if the compact frame is good and D is sound, the frame of D is good.",
+     "hypotheses": [
+      "as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/SelmerComplexes/Wide.lean"
+     },
+     "prerequisites": [
+      "target:5.18b",
+      "target:5.17b",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.18d",
+     "kind": "theorem",
+     "name": "Condition.wide_bijective",
+     "statement": "For i >= 2 the wide map is bijective on H^i of the arithmetic complexes.",
+     "hypotheses": [
+      "i >= 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/SelmerComplexes/Wide.lean"
+     },
+     "prerequisites": [
+      "target:5.18a",
+      "target:5.18b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "i >= 2 needed",
+       "kind": "non-example",
+       "statement": "U = 0, L_v = Z, D_v = Z with inc_v = id: H^1(C) = Z^2 while the total complex is acyclic."
+      }
+     ]
+    },
+    {
+     "id": "5.19",
+     "kind": "theorem",
+     "name": "compare",
+     "statement": "For A ready at l and a condition D with l bijective on the geometric local groups at both ends, for every n and i an additive isomorphism from H^i_c of the l^n-torsion of the geometric pocket onto H^i(T(D's frame, l^n)), compatible with Frobenius.",
+     "hypotheses": [
+      "A ready at l",
+      "l bijective on D_v^g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Compact.lean: compare"
+     },
+     "prerequisites": [
+      "target:4.12c",
+      "target:5.16",
+      "target:5.18a",
+      "roadmap:AbelianDualityOnTori §2.7",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Kummer step",
+       "kind": "non-example",
+       "statement": "For Y = Q_l/Z_l the torsion is quasi-isomorphic to the fibre of l^n; for Y = Z/l^(2n) the fibre has H^1 = Z/l^n."
+      }
+     ]
+    },
+    {
+     "id": "5.20a",
+     "kind": "definition",
+     "name": "TwistTheory",
+     "statement": "The class of the twisted length test: (tame) for l != p, every abelian scheme A over T_p and every condition D with l bijective on D_v^g, D's frame is tame at l; (length) for every L over Q with IsL(p, A, L), for all large m and every such D, D's frame passes the test at (l, m) with value padicValRat_l(L(1 + l^m)).",
+     "hypotheses": [
+      "none (a proposition)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LeadingCoefficient/TwistTheory.lean: TwistTheory"
+     },
+     "prerequisites": [
+      "target:5.16",
+      "roadmap:TransferToTheTorus §1.3",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1",
+      "roadmap:AbelianDualityAndLifting §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.20b",
+     "kind": "theorem",
+     "name": "instTwistTheory",
+     "statement": "The tame class, the class of cells and the Frobenius-polynomial hypothesis give the class of the twisted length test.",
+     "hypotheses": [
+      "the tame class",
+      "the class of cells",
+      "the Frobenius-polynomial hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Twist.lean: instTwistTheory; Assembly/BirchSwinnertonDyer.lean: TwistTheory.functionBSD"
+     },
+     "prerequisites": [
+      "target:5.20a",
+      "target:1.1c",
+      "target:1.2",
+      "target:1.3a",
+      "target:1.3c",
+      "target:2.7e",
+      "target:3.9c",
+      "target:3.10a",
+      "target:3.11",
+      "target:4.12a",
+      "target:4.12c",
+      "target:4.14a",
+      "target:5.19"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero abelian scheme",
+       "kind": "degenerate",
+       "statement": "Every L-fraction is cross-equal to 1 and every frame passes with value 0."
+      }
+     ]
+    },
+    {
+     "id": "5.20c",
+     "kind": "theorem",
+     "name": "twistTheory_of_cellTheory",
+     "statement": "The class of cells alone gives the class of the twisted length test.",
+     "hypotheses": [
+      "the class of cells"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/IntegralCellularCohomology/Twist.lean: instTwistTheory (with TameTheory and FFPoly.Available as theorems)"
+     },
+     "prerequisites": [
+      "target:5.20b",
+      "roadmap:AbelianDualityOnTori §1.3",
+      "roadmap:NeronModelsAndHeightsPartII §1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.24a",
+     "kind": "theorem",
+     "name": "etaleTest_vanish",
+     "statement": "For k finite of characteristic p, U a smooth affine curve over k, A an abelian scheme over U and l != p: every H^i_c(U_kbar, A[l^n]) is finite and vanishes for i != 1, 2.",
+     "hypotheses": [
+      "U smooth affine of pure dimension 1",
+      "l != p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LeadingCoefficient/TwistTheory.lean: TwistTheory, tame (its etale form on every open curve)"
+     },
+     "prerequisites": [
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.3.0",
+      "roadmap:EtaleCohomologyFoundations §F.2.5",
+      "roadmap:EtaleDualityAndPerverseSheaves §0.6",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "affineness",
+       "kind": "non-example",
+       "statement": "For U = P^1 and A = E x P^1, H^0_c = E[l^n] is nonzero."
+      }
+     ]
+    },
+    {
+     "id": "5.24b",
+     "kind": "theorem",
+     "name": "etaleTest_length",
+     "statement": "There is m_0 such that for m >= m_0, n = m^2, z = 1 + l^m: len_l ker(1 - zF | H^1_c(U_kbar, A[l^n])) - len_l ker(1 - zF | H^2_c(U_kbar, A[l^n])) = padicValRat_l(L(U, A)(z)), with F the geometric Frobenius and L(U, A) the fraction of 4.23(c).",
+     "hypotheses": [
+      "as in 5.24(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LeadingCoefficient/TwistTheory.lean: TwistTheory, length (its etale form on every open curve)"
+     },
+     "prerequisites": [
+      "target:5.24a",
+      "target:3.22",
+      "target:4.23b",
+      "target:4.23c",
+      "target:1.3a",
+      "roadmap:EtaleCohomologyFoundations §F.4.4",
+      "roadmap:EtaleCohomologyFoundations §F.4.5",
+      "roadmap:EtaleCohomologyFoundations §F.10.2b",
+      "roadmap:EtaleCohomologyFoundations §F.10.3",
+      "roadmap:DeligneWeightsAndPurity §0.8",
+      "mathlib:Padic.valuation_ratCast"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve on G_m",
+       "kind": "computation",
+       "statement": "k = F_3, E: y^2 = x^3 - x, l = 2: both kernels have length 2 for m >= 2 and the value is 0 = v_2((1 + z^2/3)/(1 + 3z^2))."
+      }
+     ]
+    },
+    {
+     "id": "5.24c",
+     "kind": "theorem",
+     "name": "etaleTest_lead",
+     "statement": "If (r, a) is the lead of L(U, A), the value in 5.24(b) is v_l(a) + r m for all large m.",
+     "hypotheses": [
+      "as in 5.24(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LFunctions/Padic.lean: IsLead.padic, padic_rat"
+     },
+     "prerequisites": [
+      "target:5.24b",
+      "target:1.3b"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "TransferToTheTorus",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "families over windows; fractions, series, ghost components, leads; trace sums and IsL"
+  },
+  {
+   "roadmap": "NeronModelsAndHeights",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "the torus over F_p, its ends and the window of the line"
+  },
+  {
+   "roadmap": "NeronModelsAndHeightsPartII",
+   "sections": [
+    "§1.1",
+    "§1.6"
+   ],
+   "what": "geometric Frobenius polynomials and their trace; the Frobenius-polynomial hypothesis and its proof"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "k_p, G_p^g, L_p^g, phi and base change"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "frames, goodness, point frames, cospans, pockets, the pockets of a group, conditions, Selmer frames, the compact frame"
+  },
+  {
+   "roadmap": "AbelianDualityOnTori",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.13",
+    "§2.7"
+   ],
+   "what": "lisse sheaves, pulling, tameness and the tame class, torsion with supports, the comparison of pulling pockets with etale compact support (1.13)"
+  },
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1",
+    "§2.3"
+   ],
+   "what": "commutative groups, good groups and abelian schemes over a base (its Conventions, 1.1(a3)); etale multiplication"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "the etale sheaf of points of a commutative group scheme"
+  },
+  {
+   "roadmap": "RepresentationTheory",
+   "sections": [
+    "SchurWeyl §7.8"
+   ],
+   "what": "the matrix Newton identities over every commutative ring"
+  },
+  {
+   "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+   "sections": [
+    "§RD.6.24"
+   ],
+   "what": "descent of rationality of a power series"
+  },
+  {
+   "roadmap": "InverseGaloisAndArithmeticFundamentalGroups",
+   "sections": [
+    "§IG.0.T2",
+    "§IG.0.T3",
+    "§IG.0.3"
+   ],
+   "what": "finite-coefficient and rational trace formulas; local systems"
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§0.7",
+    "§F.2.5",
+    "§F.3.0",
+    "§F.3",
+    "§F.4.1",
+    "§F.4.2",
+    "§F.4.4",
+    "§F.4.5",
+    "§F.10.1",
+    "§F.10.2",
+    "§F.10.2b",
+    "§F.10.3",
+    "§F.6"
+   ],
+   "what": "compact supports, localisation, finiteness and affine vanishing, smooth purity, adic and rational realisations, Frobenius, perfect-complex traces"
+  },
+  {
+   "roadmap": "EtaleDualityAndPerverseSheaves",
+   "sections": [
+    "§0.6"
+   ],
+   "what": "vanishing of H^0_c on smooth connected affine schemes of dimension d >= 1 with O/pi^m (l invertible) or Q_l coefficients"
+  },
+  {
+   "roadmap": "DefectOfValuedFields",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "Krasner's lemma over a henselian field; a henselian field is separably closed in its completion (route of 2.7 over k_p)"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§2.1",
+    "§2.11"
+   ],
+   "what": "inverse and direct images; exactness of finite direct images"
+  },
+  {
+   "roadmap": "FunctionFieldArithmetic",
+   "sections": [
+    "§5.1",
+    "§5.7"
+   ],
+   "what": "logarithmic derivative of Euler products; characteristic series and L-functions with finite coefficients (remark 4.15(b))"
+  },
+  {
+   "roadmap": "DeligneWeightsAndPurity",
+   "sections": [
+    "§0.8",
+    "§0.10",
+    "§1.10"
+   ],
+   "what": "multiplicativity of characteristic polynomials; traces of powers; rational zeta functions"
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A0.1",
+    "§A3.2",
+    "§A4.1",
+    "§A6.11"
+   ],
+   "what": "abelian schemes, multiplication maps, the integral Tate module, characteristic polynomials on V_l"
+  },
+  {
+   "roadmap": "WeightsInEtaleCohomology",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "geometric Frobenius on V_l A is the inverse of the Frobenius endomorphism"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartII",
+   "what": "5.17(b), 5.18(b)-(d)"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIII",
+   "what": "1.1(b), 1.2, 1.3(a)-(c), 1.5(a), (b), 3.10(a), (b), 5.16, 5.20(a); general forms 4.23(d), 5.20(c), 3.22"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "1.1(a), (b), 1.3(a), 1.5, 2.7, 4.15, 5.20; it proves 1.5(b)"
+  }
+ ],
+ "gaps": []
+}
