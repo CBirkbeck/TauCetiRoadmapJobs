@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveClassNumbers~24",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "EffectiveClassNumbers",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since a634f00; this round read the title and description against the head: no sentence contradicts the folder's change (five citation lines of README.md), and the counts 91 READMEs, 15 Suggested.lean files and 48 strengthened entries were recounted. The six supplier section citations of those lines (EllipticCurves 3.4; EllipticCurveModularity R29.3.5, R29.4.3, R29.4.4) resolve at this head and state what is used. Adversarial rows computed for the Hasse bound on E5077 at p = 3..13, the divisor bound up to 5000 and the point counts at 3 and 5. Automatic checks all pass: dependency check 0 problems, section check 0 findings, elaboration with ten sorry warnings only. Three format notes carried over (two on untouched text). Not verifiable: the fingerprint kinds (no fingerprint report at a conflicting head) and the description's whole-pull-request section counts.",
+  "text": "c8000e3fabe17291",
+  "supplier_gaps": "add"
+ }
+}
