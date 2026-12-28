@@ -562,6 +562,7 @@ CrystalsAndSyntomicWindowsPartVI
 CrystalsAndSyntomicWindowsPartVII
 AbelianDualityOnTori
 FunctionFieldLeadingTerms
+FunctionFieldLeadingTermsPartIV
 AbelianDualityOnToriPartII
 FunctionFieldLeadingTermsPartII
 ArithmeticTensorProductFormula
