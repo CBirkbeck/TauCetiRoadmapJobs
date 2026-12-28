@@ -455,6 +455,11 @@
        "name": "gauss_bound_basic",
        "kind": "computation",
        "statement": "1 has bound 0 and X has bound -1"
+      },
+      {
+       "name": "gauss_bound_zero_value",
+       "kind": "non-example",
+       "statement": "at p = 2, P = 4(X - 1) has bound 1 and not 2; P(1) = 0 has precision 1 although v(0) = 0 < 1; Q = 4X^2 - 2X has every value on v(x) >= -1 of precision 1 but best bound 0"
       }
      ]
     },

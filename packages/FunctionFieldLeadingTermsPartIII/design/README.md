@@ -115,7 +115,8 @@ that remain once their homes have proved the others.
 - **Valuations and precision.** In Layer 2, `p` is a prime and `v = v_p` on `ℚ_p` (Mathlib
   `Padic.valuation`, `0` at `0`, and `Padic.addValuation`, `⊤` at `0`); on `ℚ`, `v_ℓ` is Mathlib's
   `padicValRat` (`0` at `0`), and `Padic.valuation_ratCast` identifies the two on the image of `ℚ`.
-  Every bound of Layer 2 is a lower bound for valuations.
+  Every bound of Layer 2 is a lower bound in the sense of precision (2.4(a)): it bounds the valuations
+  of nonzero elements from below, and `0` meets every bound.
 - **Statuses.** *T1*: the route written is complete from Mathlib, the pinned Tau Ceti, the cited
   sections of other roadmaps and earlier sections, every side condition recomputed here. *T2*: the
   statement is exact and the route names the formal library's steps in order, its side conditions being
@@ -412,8 +413,8 @@ FunctionFieldLeadingTerms §5.16, and the exchange of fibres of CrystalsAndSynto
 
 ## Layer 2: Windows of overconvergent Laurent matrices at the characteristic
 
-Throughout this layer `p` is a prime, `v = v_p` on `ℚ_p`, and every bound is a lower bound for
-valuations.
+Throughout this layer `p` is a prime, `v = v_p` on `ℚ_p`, and every bound is a lower bound in the sense
+of precision (2.4(a)): it bounds the valuations of nonzero elements from below, and `0` meets every bound.
 
 ### 2.4 Precision and Gauss bounds
 
@@ -426,10 +427,11 @@ the integers have precision `0`, and `p` precision `1`; if `xy` has precision `n
 `x`.
 
 (b) *Gauss bounds.* A polynomial `P ∈ ℚ_p[X]` has *Gauss bound* `n ∈ ℤ` if its `j`-th coefficient has
-precision `n + j` for every `j`: a lower bound `n` for the valuations of the values of `P` on the disc
-`v(x) ≥ −1`. Prove: `P = 1` has bound `0` and `X` has bound `−1`; bounds add under sums (with the same
-`n`) and under products (`n + n′`); every `P` has some bound, and a bound `n` is a bound `n′` for every
-`n′ ≤ n`; if `P` has bound `n` and `x` has precision `0`, then `P(x)` has precision `n`.
+precision `n + j` for every `j`. Then every value of `P` on the disc `v(x) ≥ −1` (the points of precision
+`−1`, `0` among them) has precision `n`; equivalently, every nonzero value there has valuation at least `n`.
+Prove: `P = 1` has bound `0` and `X` has bound `−1`; bounds add under sums (with the same `n`) and under
+products (`n + n′`); every `P` has some bound, and a bound `n` is a bound `n′` for every `n′ ≤ n`; if `P`
+has bound `n` and `x` has precision `0`, then `P(x)` has precision `n`.
 
 - *Compatibility.* `P` has Gauss bound `n` if and only if Mathlib's Gauss norm of `P` at radius `p` for
   the `p`-adic absolute value (`Polynomial.gaussNorm`, the supremum of `‖a_j‖·p^j`) is at most `p^(−n)`;
@@ -450,12 +452,14 @@ integer weights with `A_ij` of precision `w_j + t_j − t_i` and `w_j + t_j − 
 
 Route. (a) The ultrametric inequality and additivity of `v` on products (Mathlib
 `Padic.addValuation`). (b) Coefficientwise from (a); the coefficient of `X^j` in a product is a sum of
-products of coefficients of degrees adding to `j`; an existing bound is `min_j(v(a_j) − j)`; and
-`v(a_j x^j) ≥ n + j ≥ n`. (c) Let `s = num/den` as a power series (`s₀ = 1`). Newton's recurrence
-(FunctionFieldLeadingTerms §1.1, clause (b)), `j·s_j = Σ_(a+b=j) gh_a(R)·s_b`, gives by induction on
-`0 < j ≤ d` that `s_j` has precision `d`: the right side has precision `2d`, since `3d − a ≥ 2d`, and
-`v(j) ≤ j ≤ d`. Then `num − den = (s − 1)·den`, so for `j < d` the `j`-th coefficient of `num − den` has
-precision `d + C + b ≥ C + d` term by term, and for `j ≥ d` its coefficient has precision `C + j ≥ C + d`
+products of coefficients of degrees adding to `j`; for `P ≠ 0` a bound is the minimum of `v(a_j) − j` over
+the support of `P` (a coefficient `a_j = 0` has every precision), and for `P = 0` every integer is a bound;
+for `x` of precision `0` each term `a_j x^j` has precision `n + j ≥ n` by (a), hence so has their sum
+`P(x)`, and for `x` of precision `−1` each term has precision `n` directly. (c) Let `s = num/den` as a
+power series (`s₀ = 1`). Newton's recurrence (FunctionFieldLeadingTerms §1.1, clause (b)),
+`j·s_j = Σ_(a+b=j) gh_a(R)·s_b`, gives by induction on `0 < j ≤ d` that `s_j` has precision `d`: the
+right side has precision `2d`, since `3d − a ≥ 2d`, and `v(j) ≤ j ≤ d`. Then `num − den = (s − 1)·den`,
+so for `j < d` the `j`-th coefficient of `num − den` has precision `d + C + b ≥ C + d` term by term, and for `j ≥ d` its coefficient has precision `C + j ≥ C + d`
 by the bounds of `num` and `den`; so every coefficient of `num − den` has precision `C + d`, and so has
 its value at `x`. (d) Each entry of `1 − X·A` has bound `w_j + t_j − t_i` (the diagonal `1` needs
 `w_j ≤ 0`); in the Leibniz expansion of the determinant each term has bound `Σ_j w_j`, the `t` telescoping
@@ -472,6 +476,13 @@ Bound, exists_bound, eval, integrate; DworkTrace/Weighted.lean: char_bound, weig
 
 **Checks.**
 
+- *Zero values.* For `p = 2`, `P = 4(X − 1)` has Gauss bound `1` and not `2`: its coefficients `−4` and
+  `4` both have valuation `2`, the bound `1` asks for precisions `1` and `2`, the bound `2` for `2` and
+  `3`. Its value `P(1) = 0` has precision `1`, as (b) says, although the ordinary valuation `v(0) = 0` is
+  below `1`: for `n > 0`, a reading of the bound as `v(P(x)) ≥ n` fails at every root. The disc statement
+  does not reverse: `Q = 4X² − 2X` has every value on the disc `v(x) ≥ −1` of precision `1` (with
+  `x = y/2` and `y ∈ ℤ_2`, `Q(x) = y(y − 1)` is even), but its best Gauss bound is `0`, the coefficient
+  `−2` having valuation `1 < 1 + 1`.
 - *Integration.* For `R = (1 − p⁵X, 1)` and `d = 2`, `gh_j(R) = −p^(5j)` has precision `5j ≥ 6 − j`
   for every `j ≥ 1`, `num` and `den` have Gauss bound `C = 0` (a constant term `1` forces `C ≤ 0`), and
   `num(1) − den(1) = −p⁵` has precision `5 ≥ C + d = 2`. For `R = (1 − pX, 1)` and `d = 2` the
