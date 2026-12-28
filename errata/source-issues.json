@@ -258308,10 +258308,26 @@
    "reported": "2026-12-28",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48315#issuecomment-8147314026"
+  },
+  {
+   "kind": "gap",
+   "source": "Asok09",
+   "locator": "Proposition 4.3, p. 3",
+   "says": "to choose sections of the line bundles of an ample family, without saying which",
+   "should": "the sections of Definition 4.1, whose non-vanishing loci are affine and cover the scheme",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "job": "RT-CrystalsAndSyntomicWindows~1b",
+   "board_pr": 48300,
+   "head": "5b99b0e",
+   "reported": "2026-12-28",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48300#issuecomment-8149040925"
   }
  ],
- "scanned_to": "2026-12-28T10:34:04Z",
- "updated": "2026-12-28T10:36:33Z",
+ "scanned_to": "2026-12-28T11:40:45Z",
+ "updated": "2026-12-28T11:46:17Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
