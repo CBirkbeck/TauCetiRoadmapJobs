@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CategoricalOperatorAlgebras~39",
+  "head": "e73d0dc51e90ecd739fbd5e8e557c42ed0fe9cd1",
+  "pr": 9794,
+  "folder": "CategoricalOperatorAlgebras",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since e73d0dc; this round checked the pull request's title and description against the head and the folder's change from the merge base (all sentences hold, fingerprint counts 16+7=23 confirmed); nine pinned declarations opened; OperatorKTheory §2.3 resolved on main; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no output; seeded sample fell in no changed passage; two corrections carried from the previous review, one split in two by ownership of the text",
+  "text": "0d81bc2a151fe954",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e73d0dc51e90ecd739fbd5e8e557c42ed0fe9cd1",
+   "head": "15671b037b1a9d571a8b3d3d4e3942b5bb04c4b0",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "CategoricalOperatorAlgebras"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "b5c2411d8b11090f",
+   "to": "0d81bc2a151fe954"
+  }
+ }
+}
