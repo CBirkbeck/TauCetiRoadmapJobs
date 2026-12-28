@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~45",
+  "head": "2fbda0445c20d91d95616f29556524a9f7e7e640",
+  "pr": 9838,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 27 changed lines since ece7efb. Checked the added A6.44 (one-sided integer resultant recognition over Q_p): route step by step, the three Checks and negative controls computed (equal-degree hypothesis necessary: X^2 vs X), Mathlib resultant lemmas and Tau Ceti ResultantRecognition at the pins, duplication against A6.9, AbelianSchemesAndArithmeticModuliPartII Layer F2 and Tau Ceti, the consumer CrystalsAndSyntomicWindowsPartV section 0.4, Milne 2008 Lemma 10.21 and Milne 2022 Lemma 12.10, and the OpenAI library's recovery. Seeded sample outside the changed text. Automatic checks all passed; dependency check 0 problems; section check 0 findings; elaboration 21 sorry warnings only. Previous report was of #9835 and does not apply. Filed text: none found.",
+  "text": "7435ac01dfb8c2b5",
+  "supplier_gaps": "add"
+ }
+}
