@@ -89,9 +89,9 @@ proves the lifting theorems and the existence of models.
 - **Numbering.** The sections are numbered across the layers: Layer 1 holds 1.1, 1.2 and 1.6, Layer 2
   holds 2.3 and 2.4, Layer 3 holds 3.5, 3.7, 3.8 and 3.9. The clause letters and the labels (BC),
   (UV), (Hilb), (Mod), (H1), (H2), (c1), (c2), (d1), (d2) are fixed.
-- **Needs lines and Dependencies.** The *Needs:* lines cite the sections of the other roadmaps by
-  number. The sections of AbelianDualityAndLifting, the first part of this pair, that a section uses
-  are listed for that section in the Dependencies of its layer, and its *Needs:* line points there.
+- **Needs lines and Dependencies.** They cite the sections of the other roadmaps by number after a
+  section sign, except those of AbelianDualityAndLifting, the first part of this pair, which they cite
+  by the roadmap's name before each number, with no sign.
 - **Cocycle sign.** A trivialisation `t` of an additive cocycle `c` satisfies
   `t(φ_*x) = φ(t(x)) + c(x, φ)`; so every rule `t`, natural or not, defines the cocycle
   `c_t(x, φ) = t(φ_*x) − φ(t(x))`, of which it is a trivialisation.
@@ -208,8 +208,7 @@ library for every `p ∈ ℕ`, with a complete route for `p` prime and the libra
 AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring); Mathlib
 `AdicCompletion.flat_of_isNoetherian`, `Module.free_of_finite_type_torsion_free`, `Module.Flat`; Tau
 Ceti `AdicCompletion.faithfullyFlat_of_le_jacobson`, `TauCeti.Dagger.weakCompletion`,
-`TauCeti.Dagger.IsWeaklyCompleteFG`; and the sections of AbelianDualityAndLifting that the
-Dependencies of this layer list for this section.
+`TauCeti.Dagger.IsWeaklyCompleteFG`; AbelianDualityAndLifting 1.1.
 
 ### 1.2 Universal vector extensions in cocycle form
 
@@ -326,8 +325,8 @@ complete route, proved in the formal library with no class argument; the Compari
 SchemeAndStackFoundations §§1.15, 2.3, 2.6, 2.9 and 2.10; SchemeAndStackFoundations Layer 1 (its
 section on smoothness of torsors under smooth group schemes); AbelianSchemesAndArithmeticModuli
 §§A0.3, A1.3, A2.1, A4.2 and A4.4; Tau Ceti
-`TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection`; and the sections of
-AbelianDualityAndLifting that the Dependencies of this layer list for this section.
+`TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection`; AbelianDualityAndLifting 1.1;
+AbelianDualityAndLifting 1.2.
 
 ### 1.6 Universal vector extensions over every ring
 
@@ -369,10 +368,11 @@ SchemeAndStackFoundations Layer 1 (its section on smoothness of torsors under sm
 
 ### Dependencies
 
-1.1 needs DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1, AbelianDualityAndLifting §1.1,
+1.1 needs DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1, AbelianDualityAndLifting 1.1,
 AdicSpacesPartIV §F1.5 and AdicSpacesPartIV §F1.19, with Mathlib and Tau Ceti. 1.2 needs 1.1,
-AbelianDualityAndLifting §§1.1 and 1.2, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1,
-JacobianChallenge §C.2, SchemeAndStackFoundations §§1.15, 1.35, 2.3, 2.6, 2.9 and 2.10, and
+AbelianDualityAndLifting 1.1, AbelianDualityAndLifting 1.2,
+DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1, JacobianChallenge §C.2,
+SchemeAndStackFoundations §§1.15, 1.35, 2.3, 2.6, 2.9 and 2.10, and
 AbelianSchemesAndArithmeticModuli §§A0.3, A1.3, A2.1, A4.2 and A4.4. 1.6 needs 1.2,
 AbelianSchemesAndArithmeticModuli §§A1.3, A2.1, A4.2 and A4.4, and SchemeAndStackFoundations §1.35.
 
@@ -438,8 +438,7 @@ with no class argument.
 *Needs:* DivisorClassesOnSurfacesOverFiniteFields §10.1; SchemeAndStackFoundations §§0.14, 1.31,
 4.2 and 4.14; SchemeAndStackFoundations Layer 4 (its sections on embedded deformations of regularly
 immersed subschemes and on smoothness of Hilbert schemes at a point); Mathlib `HenselianRing`; Tau
-Ceti `TauCeti.henselianRing_iff_forall_comp_surjective`; and the sections of AbelianDualityAndLifting
-that the Dependencies of this layer list for this section.
+Ceti `TauCeti.henselianRing_iff_forall_comp_surjective`; AbelianDualityAndLifting 1.1.
 
 ### 2.4 The lifting criterion, separation of `p`-torsion and the direction lemma
 
@@ -558,8 +557,8 @@ with no class argument; (d2): complete route, proved given (Rig) and the lower b
 AbelianSchemesAndArithmeticModuli Layer A1 (its section on rigidity along the Jacobson radical and
 lifting of group laws); SchemeAndStackFoundations Layer 4 (its sections on embedded deformations of
 regularly immersed subschemes and on smoothness of Hilbert schemes at a point);
-SchemeAndStackFoundations Layer 5 (its section on the Euler sequence and first-order motions); and the
-sections of AbelianDualityAndLifting that the Dependencies of this layer list for this section.
+SchemeAndStackFoundations Layer 5 (its section on the Euler sequence and first-order motions);
+AbelianDualityAndLifting 1.1; AbelianDualityAndLifting 1.2; AbelianDualityAndLifting 2.4.
 
 ### Examples
 
@@ -570,10 +569,11 @@ sections of AbelianDualityAndLifting that the Dependencies of this layer list fo
 
 ### Dependencies
 
-2.3 needs DivisorClassesOnSurfacesOverFiniteFields §10.1, AbelianDualityAndLifting §1.1 (Cartesian
+2.3 needs DivisorClassesOnSurfacesOverFiniteFields §10.1, AbelianDualityAndLifting 1.1 (Cartesian
 arrows), SchemeAndStackFoundations §§0.14, 1.31, 4.2, 4.14, 4.26 and 4.27. 2.4 needs 2.3,
-AbelianDualityAndLifting §§1.1, 1.2 and 2.4, AbelianSchemesAndArithmeticModuli §§A1.10, A2.3, A3.6
-and A4.4, and SchemeAndStackFoundations §§4.26, 4.27 and 5.14.
+AbelianDualityAndLifting 1.1, AbelianDualityAndLifting 1.2 and AbelianDualityAndLifting 2.4,
+AbelianSchemesAndArithmeticModuli §§A1.10, A2.3, A3.6 and A4.4, and SchemeAndStackFoundations
+§§4.26, 4.27 and 5.14.
 
 ## Layer 3: Lifting with a separating class, and models
 
@@ -667,8 +667,8 @@ route, proved given (Rig), the lower bound, the class of the dual, (Hilb) and (B
 AlgebraicModuliForArithmeticGeometry §1.4; AdicSpacesPartIV Layer F1 (its section on weak
 completeness relative to a subring); PadicDifferentialEquationsAndRigidCohomology Layer RD.3 (its
 section on the henselian property of rings weakly complete over a subring); Tau Ceti
-`Ideal.henselianRing_radical`, `Ideal.henselianRing_of_le`; and the sections of
-AbelianDualityAndLifting that the Dependencies of this layer list for this section.
+`Ideal.henselianRing_radical`, `Ideal.henselianRing_of_le`; AbelianDualityAndLifting 1.1;
+AbelianDualityAndLifting 2.4.
 
 ### 3.7 Lifting polarised abelian schemes along henselian pairs
 
@@ -813,9 +813,10 @@ so `Q = 0`.
 
 ### Dependencies
 
-3.5 needs 1.1, 1.2, 2.3, 2.4, AbelianDualityAndLifting §§1.1 and 2.4, JacobianChallenge §C.2,
-SchemeAndStackFoundations §§0.14 and 2.6, AlgebraicModuliForArithmeticGeometry §1.4, AdicSpacesPartIV
-§F1.19 and PadicDifferentialEquationsAndRigidCohomology §RD.3.56. 3.7 needs
+3.5 needs 1.1, 1.2, 2.3, 2.4, AbelianDualityAndLifting 1.1 and AbelianDualityAndLifting 2.4,
+JacobianChallenge §C.2, SchemeAndStackFoundations §§0.14 and 2.6,
+AlgebraicModuliForArithmeticGeometry §1.4, AdicSpacesPartIV §F1.19 and
+PadicDifferentialEquationsAndRigidCohomology §RD.3.56. 3.7 needs
 DivisorClassesOnSurfacesOverFiniteFields §10.1, SchemeAndStackFoundations §§0.14 and 1.31,
 AbelianSchemesAndArithmeticModuli §§A0.1, A1.1, A2.5, A2.6 and A3.6, and PELModuli §§M1.5, M2.4, M2.8
 and M5.2. 3.8 needs 2.4, 3.7, AbelianSchemesAndArithmeticModuli §§A2.3, A2.5 and A3.6 and
