@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~42",
+  "head": "71c17c1b78390c12bd432ef54404dfddcba81d7a",
+  "pr": 9810,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 203 changed lines since 8c4420f; reviewed the five supplier sections A1.10, A2.11, A2.12, A3.14 and A7.10 and the new Lean theorem AbelianScheme.isClopen_setOf_isIso_baseChange: statements, Checks and routes recomputed (16 table rows), 7 supplier citations resolved on main (SchemeAndStackFoundations 0.9, 1.1, 1.15, 2.9, 2.9a; AlgebraicModuliForArithmeticGeometry 3.1), 7 Mathlib/Tau Ceti declarations opened at the pins, EGA IV4 17.9.5 (p. 80), 18.12.6 (p. 182) and Stacks 054F read; SGA 7 VII not readable; seeded sample falls outside the changed text (A1.8 and the A3.5 convention read as cited inputs); automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with only sorry warnings; one-tactic probe fails on the new theorem; no duplication on main, open heads, Mathlib or Tau Ceti; two small corrections (missing References entries, PR description omits the new Lean declaration) and two format notes",
+  "text": "6c6f50705412cffd",
+  "supplier_gaps": "add"
+ }
+}
