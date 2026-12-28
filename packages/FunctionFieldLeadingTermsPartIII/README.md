@@ -6,10 +6,11 @@ function fields, which DivisorClassesOnSurfacesOverFiniteFields states given nam
 that the formula follows once one primary part of `Ш` is finite, is reached through the four parts of
 FunctionFieldLeadingTerms: this third part derives its form over the torus `𝕋_p = Spec 𝔽_p[T, T⁻¹]`,
 for a family of dual abelian schemes and its incomplete L-function, and FunctionFieldLeadingTermsPartIV
-carries it to every base through TransferToTheTorus. This part builds the lengths of finite abelian
-groups at one finite level (probe pairs, Kummer complexes `X ⫽ n`, Bocksteins, scores of frames at
-`1 + ℓ^m`) and the `p`-adic linear algebra of windows of overconvergent Laurent matrices (Gauss bounds,
-Fredholm polynomials and Dwork's trace formula on windows).
+carries it to every base through the transfer class, whose proof from the form over the torus
+TransferToTheTorus plans. This part builds the lengths of finite abelian groups at one finite level
+(probe pairs, Kummer complexes `X ⫽ n`, Bocksteins, scores of frames at `1 + ℓ^m`) and the `p`-adic
+linear algebra of windows of overconvergent Laurent matrices (Gauss bounds, Fredholm polynomials and
+Dwork's trace formula on windows).
 
 The headline theorems are these.
 
@@ -80,8 +81,9 @@ length test) and the class of the sign.
   family's citations of the first section of TransferToTheTorus (its clauses (a) and (c)–(f): families,
   L-fractions, the statement over the torus, the torus class and the transfer) are carried in 3.10:
   families and L-fractions are those of FunctionFieldLeadingTerms §§1.27 and 1.26, fractions and leads
-  those of FunctionFieldLeadingTerms §§1.1 and 1.3, and 3.10 states the statement over the torus and the
-  torus class for the window of the line and says where the general forms are planned.
+  those of FunctionFieldLeadingTerms §§1.1 and 1.3, the leading-term statement `KT(f)`, the torus class
+  and the transfer class those of FunctionFieldLeadingTermsPartIV §§4.16(b), 4.17(a) and 4.17(b), and
+  3.10 recalls the first two for the window of the line.
 - **Citations on the lines of needs.** Every section a section uses is cited on its line of needs,
   section by section. On the lines of needs and in the Dependencies paragraphs, a section of
   AbelianDualityAndLiftingPartII is written as its id after the roadmap's full name, with no sign, the
@@ -157,8 +159,9 @@ length test) and the class of the sign.
   window isomorphism of CrystalsAndSyntomicWindowsPartVI §3.6(b);
   *squares* are those of CrystalsAndSyntomicWindowsPartVI §2.3(b); a *score* (1.2), a *horizon* (2.7),
   a *level* (the exponent `k` of `ℓ^k`) and a *frame* (as above) are named only here or as cited.
-  `fro`, `fred`, `floorCost`, `weight` and `win M` (2.5), `cupMod_n` (Frames, above), `KT(f)` (3.10),
-  `IsL(p, A, L)` (3.10(a), after FunctionFieldLeadingTerms §1.26) and `Splits(d)` (3.9(c)) are
+  `fro`, `fred`, `floorCost`, `weight` and `win M` (2.5), `cupMod_n` (Frames, above), `KT(f)` (3.10(b),
+  after FunctionFieldLeadingTermsPartIV §4.16(b)), `IsL(p, A, L)` (3.10(a), after
+  FunctionFieldLeadingTerms §1.26) and `Splits(d)` (3.9(c)) are
   mathematical notation for the objects defined or recalled there, not
   proposed Lean names.
 - **Locators.** OAI26lib locators are files of the folder `lean/OAI/AlgebraicGeometry/FunctionFieldBSD`
@@ -949,19 +952,25 @@ predicate of the class of rationality of FunctionFieldLeadingTerms §1.5(a): an 
 incomplete L-function, over the points of the torus only, with no factor at the two ends. Two
 L-fractions of `A` are cross-equal (FunctionFieldLeadingTerms §1.26(b)).
 
-(b) *The statement over the torus.* For a family `f`, `KT(f)` is the statement: if `Ш(A_η)[ℓ^∞]` is
-finite for some prime `ℓ` (`ℓ = p` allowed), `A_η(K)` and `D_η(K)` are finitely generated, `h` is a
-height for `(A_η, D_η, P_η)` (NeronModelsAndHeightsPartII §3.3(b)) and `d > 0` is a regulator of `h`
-(NeronModelsAndHeightsPartII §3.3(d)), then `Ш(A_η)` is finite and some L-fraction `L` of `A` has a lead
-(FunctionFieldLeadingTerms §1.3(a)) of order `rank A_η(K)` and value
-`d·#Ш(A_η)·vol/(#tor A_η(K)·#tor D_η(K))`, where `vol = volume(N, {0, ∞})` (NeronModelsAndHeights
-§3.4(c)) and `Ш` is the group of DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2.
+(b) *The statement over the torus.* For a family `f`, `KT(f)` is the leading-term statement of
+FunctionFieldLeadingTermsPartIV §4.16(b) for `f`, with the leading value of its §4.16(a); over the window
+of the line it reads: if `Ш(A_η)[ℓ^∞]` is finite for some prime `ℓ` (`ℓ = p` allowed), `A_η(K)` and
+`D_η(K)` are finitely generated, `h` is a height for `(A_η, D_η, P_η)` (NeronModelsAndHeightsPartII
+§3.3(b)) and `d > 0` is a regulator of `h` (NeronModelsAndHeightsPartII §3.3(d)), then `Ш(A_η)` is
+finite and some L-fraction `L` of `A` has a lead (FunctionFieldLeadingTerms §1.3(a)) of order
+`rank A_η(K)` and value `d·#Ш(A_η)·vol/(#tor A_η(K)·#tor D_η(K))`, where `vol = volume(N, {0, ∞})`
+(NeronModelsAndHeights §3.4(c)) and `Ш` is the group of DivisorClassesOnSurfacesOverFiniteFieldsPartIII
+§1.2.
 
-(c) *The torus class* asks `KT(f)` for every prime `p` and every family `f` over `𝕋_p`.
+(c) *The torus class* is FunctionFieldLeadingTermsPartIV §4.17(a): it asks `KT(f)` for every prime `p`
+and every family `f` over `𝕋_p`.
 
-The statement over a window of any base with its class, and the transfer from the torus to every base,
-are outside this roadmap: TransferToTheTorus plans them, in its first layer. (b) and (c) state the
-statement and its class for the window of the line, the case this roadmap uses, on the families of
+FunctionFieldLeadingTermsPartIV states the leading-term statement for a family over a window of any
+base (its §4.16(b)) and the transfer class (its §4.17(b)), by which a property that holds for the
+generic data of every family `f` with `KT(f)` over every window of a base holds for every pair of
+abelian varieties in duality over its function field, with Néron models; TransferToTheTorus plans the
+proof of the transfer class from the torus class and further classes. (b) and (c) recall the statement
+and its class for the window of the line, the case this roadmap proves, on the families of
 FunctionFieldLeadingTerms §1.27 and the L-fractions of FunctionFieldLeadingTerms §1.26, which that
 roadmap states over a window of any base and over any scheme.
 
@@ -988,9 +997,9 @@ arguments, and the assembly file's closed term of the class applies that instanc
 the twelve (eleven theorems and, for the crystal, a definition), all outside this part. So here the
 statement is conditional on the twelve classes, and it is the input over the torus, for a family and
 the incomplete L-function: it is not the rank and leading-coefficient formula, which
-FunctionFieldLeadingTermsPartIV deduces over every base from this input, the transfer and the factors
-at the ends. It has the form, for the library's objects, of the theorem of Kato and Trihan (section on
-provenance below).
+FunctionFieldLeadingTermsPartIV deduces over every base (its §4.10) from the transfer class, whose
+proof TransferToTheTorus plans from this input, and the factors at the ends. It has the form, for the
+library's objects, of the theorem of Kato and Trihan (section on provenance below).
 
 Route, the formal library's, in order. (1) The regulator gives `r` and bases modulo torsion `x`, `y` with
 `d = |D(h, x, y)| ≠ 0`. (2) The class of rationality gives an L-fraction `L` of `A`; a lead `(R, a)` of
@@ -1032,6 +1041,7 @@ AbelianDualityOnTori §2.6; NeronModelsAndHeights §§1.1 and 3.4; NeronModelsAn
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3;
 FunctionFieldLeadingTerms §§1.1, 1.3, 1.5, 1.26, 1.27, 3.10, 5.16 and 5.20;
 FunctionFieldLeadingTermsPartII §§3.9 and 4.13; CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7;
+FunctionFieldLeadingTermsPartIV §§4.16 and 4.17;
 AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.5.
 
 **Checks.**
@@ -1091,15 +1101,15 @@ is torsion by DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3(a). (c) (b),
 sign, so `|a| = a`; the same step turns (a) into 3.10. Status: (a) T2, as 3.10; (b), (c) T2, and as far
 as the named owners prove their statements: several of them are T2 at their homes. The crystalline
 trace identity is stated by its home given six inputs, the class of cells is a class at its home, and
-the class of the sign is planned to be proved by FunctionFieldLeadingTermsPartIV, so none of the three
-is discharged here.
+the class of the sign is FunctionFieldLeadingTermsPartIV §3.9(c) given the resolution statement (R₀)
+over `𝔽_p` for every prime `p`, so none of the three is discharged here.
 
 *Needs:* §3.10; CrystalsAndSyntomicWindowsPartIII §1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
 CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §3.7;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3;
 FunctionFieldLeadingTerms §§1.3, 2.7, 4.23 and 5.20; FunctionFieldLeadingTermsPartII §§3.12 and 4.21;
-CrystalsAndSyntomicWindowsPartVII §3.7; AbelianDualityAndLiftingPartII 1.2;
-AbelianDualityAndLiftingPartII 3.9.
+CrystalsAndSyntomicWindowsPartVII §3.7; FunctionFieldLeadingTermsPartIV §§4.16 and 4.17;
+AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.9.
 
 **Checks.**
 
@@ -1123,8 +1133,10 @@ FunctionFieldLeadingTermsPartII §§3.9 and 4.13, CrystalsAndSyntomicWindows §1
 CrystalsAndSyntomicWindowsPartIV §3.4, CrystalsAndSyntomicWindowsPartV §2.2,
 CrystalsAndSyntomicWindowsPartVI §§1.1, 3.6 and 3.7, CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7,
 AbelianDualityAndLiftingPartII 1.2 and AbelianDualityAndLiftingPartII 3.5, AbelianDualityOnTori §2.6,
-NeronModelsAndHeights §§1.1 and 3.4, NeronModelsAndHeightsPartII §§1.1 and 3.3, and
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3. 3.12 needs 3.10, the general forms
+NeronModelsAndHeights §§1.1 and 3.4, NeronModelsAndHeightsPartII §§1.1 and 3.3,
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3, and the leading-term statement and the
+torus class of FunctionFieldLeadingTermsPartIV §§4.16 and 4.17. 3.12 needs 3.10, the statement and the
+class of FunctionFieldLeadingTermsPartIV §§4.16 and 4.17, the general forms
 CrystalsAndSyntomicWindowsPartIII §1.1, CrystalsAndSyntomicWindowsPartIV §3.4,
 CrystalsAndSyntomicWindowsPartVI §3.7, CrystalsAndSyntomicWindowsPartVII §3.7,
 AbelianDualityAndLiftingPartII 1.2 and AbelianDualityAndLiftingPartII 3.9,
@@ -1134,12 +1146,14 @@ CrystalsAndSyntomicWindowsPartV §2.2.
 
 ## Downstream consumers
 
-- FunctionFieldLeadingTermsPartIV plans to name the input over the torus (3.10) among the inputs of its
-  assembly, as the formal library's class of the torus statement, and plans to deduce the rank and
-  leading-coefficient formula over every base from the torus class (3.10(c)), the transfer from the
-  torus to every base and the factors at the ends; 3.12 lets it take the input with only the
-  crystalline trace identity, the class of cells and the class of the sign, the last of which it plans
-  to prove.
+- FunctionFieldLeadingTermsPartIV, which states `KT(f)`, the torus class and the transfer class (its
+  §§4.16 and 4.17), names 3.10 in the provenance of its assembly (its §5.14), as the place where the
+  formal library's closed term of the torus class is derived from twelve classes, and deduces the rank
+  and leading-coefficient formula over every base from the transfer class and five classes of other
+  roadmaps (its §4.10). The torus class proved here is a hypothesis of the proof of the transfer class
+  that TransferToTheTorus plans; 3.12 gives it under the crystalline trace identity, the class of cells
+  and the class of the sign, the last of which FunctionFieldLeadingTermsPartIV §3.9(c) proves given the
+  resolution statement (R₀) over `𝔽_p` for every prime `p`.
 - Through FunctionFieldLeadingTermsPartIV the family reaches the formal library's form of the joint of
   DivisorClassesOnSurfacesOverFiniteFields at which the formula follows from one finite primary part of
   `Ш`; that link is prose.
@@ -1166,12 +1180,12 @@ incomplete L-function, under twelve classes. The theorem of Kato and Trihan is
 DivisorClassesOnSurfacesOverFiniteFields §5.3: `KT(f)` has the form, for the library's objects, of its
 part (a) for the projective line over `𝔽_p` and the open `𝕋_p`, with `L` read at `p^(1−s)`, the regulator
 `d·(log p)^r` in natural logarithms and `vol` in the place of its volume `vol(∏_(v∉U) A(K_v))`, which
-the local factors turn into the right side of its part (b), as FunctionFieldLeadingTermsPartIV plans to
-show; no identification of the objects is made here. KT03 is named only as the manuscript prints it,
-and nothing here compares the route of 3.10 with it. Nothing in Layers 1–3 identifies an L-fraction with
-an Euler product or with an L-function of another roadmap: an L-fraction is given by its ghost
-components, and its relation to the Euler product over the closed points of the torus is planned in
-FunctionFieldLeadingTermsPartIV.
+the local factors turn into the right side of its part (b), as FunctionFieldLeadingTermsPartIV
+§4.10(e), (f) states; no identification of the objects is made here. KT03 is named only as the
+manuscript prints it, and nothing here compares the route of 3.10 with it. Nothing in Layers 1–3
+identifies an L-fraction with an Euler product or with an L-function of another roadmap: an L-fraction is
+given by its ghost components, and its relation to the Euler product over the closed points of the torus
+is FunctionFieldLeadingTermsPartIV §2.3(c), given the Frobenius-polynomial hypothesis.
 
 ## Scope and ownership
 
@@ -1184,18 +1198,16 @@ families, window and horizontal matrices, Fredholm polynomials of windows, the F
 relation and the horizontal cost (2.5); Dwork's trace formula on windows in one variable, Teichmüller sums,
 rates, moments, matching and the cross estimate (2.6); twisted Lang rows, the profile of a square and the
 window score (2.7); the horizon and the determinant theorem at `p` (2.8); single levels, readouts, the
-reading of a score and the readouts at one and at every prime (3.9); the statement over the torus
-`KT(f)` and the torus class for the window of the line (3.10(b), (c)), the input over the torus under
-twelve classes (3.10) and under the classes its suppliers leave (3.12).
+reading of a score and the readouts at one and at every prime (3.9); the input over the torus, that is
+the torus class proved under twelve classes (3.10) and under the classes its suppliers leave (3.12).
 
 It adds one section to PadicDifferentialEquationsAndRigidCohomology: §RD.6.100, Dwork's trace formula for
 Laurent polynomials in `n` variables, at the end of its Layer RD.6; the case `n = 1` is 2.6(a).
 
 It leaves to named roadmaps:
 
-- TransferToTheTorus plans the statement over a window of any base with its class, and the transfer
-  from the torus to every base; 3.10(b), (c) state the statement and its class for the window of the
-  line, where this roadmap uses them;
+- TransferToTheTorus plans the proof of the transfer class (FunctionFieldLeadingTermsPartIV §4.17(b))
+  from the torus class and further classes;
 - FunctionFieldLeadingTerms: fractions, their ghost components, Newton's recurrence and the ghost
   calculus (§§1.1, 1.2), leads, the lead calculus,
   the `ℓ`-adic reading of a lead and the growth bound (§1.3), the classes of rationality and of the sign
@@ -1222,8 +1234,11 @@ It leaves to named roadmaps:
   (§2.3);
 - PadicDifferentialEquationsAndRigidCohomology: Fredholm determinants of nuclear operators and Dwork
   operators (§§RD.6.5, RD.6.6) and the cohomological trace formulas (§§RD.6.23, RD.6.26);
-- FunctionFieldLeadingTermsPartIV: the proof of the class of the sign, the passage from L-fractions to
-  Euler products, and the formula over every base.
+- FunctionFieldLeadingTermsPartIV: the leading value and the leading-term statement `KT(f)` of a
+  family over a window (§4.16), which 3.10(b) recalls for the window of the line, the torus class and
+  the transfer class (§4.17), which 3.10(c) and its closing paragraph recall, the class of the sign
+  given the resolution statement (R₀) (§3.9), the passage from L-fractions to Euler products (§2.3),
+  and the formula over every base (§4.10).
 
 This roadmap does not treat the limit of the window Fredholm polynomials as the window grows (the
 Fredholm series of the Dwork operator on overconvergent Laurent series); its routes never pass to that
@@ -1300,6 +1315,15 @@ hypothesis; the twisted length test from the class of cells) for 3.12.
 depth package: soundness, finiteness of `Q` with `#Q = vol·p^((2j − 1)g)`, bijectivity of `ℓ ≠ p` on the
 geometric local groups, the killing bound at depth `C·m²`) for 3.10; §3.12(b) and §4.21(b) (both classes
 hold) for 3.12.
+
+### From TauCetiRoadmap.FunctionFieldLeadingTermsPartIV
+
+§4.16(a), (b) (the leading value `lead(f, d)` of a family over a window of a base and the leading-term
+statement `KT(f)`: under one finite primary part of `Ш(A_η)` and finite generation of `A_η(K)` and
+`D_η(K)`, for every height and every positive regulator `d`, `Ш(A_η)` is finite and some L-fraction of
+`A` has the lead `(rank A_η, lead(f, d))`; here over the window of the line, whose ends are `0` and `∞`)
+and §4.17(a) (the torus class: `KT(f)` for every prime `p` and every family over the window of the line
+over `𝔽_p`), for 3.10 and 3.12; §4.17(b) (the transfer class) is named in 3.10 and not used.
 
 ### From TauCetiRoadmap.CrystalsAndSyntomicWindows
 
