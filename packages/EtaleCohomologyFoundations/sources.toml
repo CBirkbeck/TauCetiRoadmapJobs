@@ -610,3 +610,21 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["F.2.5a"]
+
+[[source]]
+id = "MilneADT"
+authors = "J. S. Milne"
+title = "Arithmetic Duality Theorems"
+year = 2006
+venue = "Second edition, BookSurge, 2006; electronic version on the author's page"
+version_note = "second edition as posted by the author; page numbers are the printed ones of that edition (the PDF has eight front pages, so PDF page = printed page + 8); same key as the family's other manifests"
+locator_scheme = "theorem"
+locator = "II, Proposition 2.3 (d) and Lemma 2.4, pp. 166-167"
+url = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_at = "2026-12-28T16:56:09Z"
+sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-28"
+cited_for = ["F.9"]

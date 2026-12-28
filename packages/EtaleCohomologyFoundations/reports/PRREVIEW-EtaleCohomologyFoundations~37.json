@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~37",
+  "head": "3f6cbd817eb2d3ab905beb4ad42890476ecc2785",
+  "pr": 9832,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-28",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 92 changed lines since 8c4420f. Read the two added sections (F.0.A3 specialization maps and finite locally constant sheaves, end of Layer EC.2; F.9 compact support on a curve as a fibre over the henselian local fields, end of Layer EC.5) against Stacks Section 59.75 (0GJ2, 0GJ5, 0GJ6, 0GJ7, 0GKC) and Milne ADT II Prop. 2.3(d) and Lemma 2.4, pp. 166-167 (second edition); opened the cited Tau Ceti and Mathlib declarations and SchemeAndStackFoundations 2.11 and 2.15 on main; checked the consumers AbelianDualityOnTori 1.2 and 1.13 and FunctionFieldLeadingTerms 2.25. One P2: the last clause of F.9's third Check is false over a separably closed imperfect field. Small corrections: the F.9 id is also added by #8224 (the second to merge renumbers), Milne missing from References with its edition, the Tau Ceti limit declaration is for an affine base, the pullback compatibility of sp (Stacks 59.75.4) is not among the targets, and the untouched F.0.1 Needs line. depcheck 0 problems; sections 0 findings; every worker check passed; Suggested.lean unchanged, 6 sorry warnings only. Seeded sample sections 0.5-0.11 lie outside the change; 0.7 and 0.8 read for what F.9 uses.",
+  "text": "3b833123372764d1",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: #8224 adds `### F.9 Gerbes neutralised along a closed subscheme` at the end of Layer EC.3 (line 856 at its head), and this pull request adds `### F.9 Compact support on a curve as a fibre over th",
+    "where": "the rebase of whichever of #8224 and #9832 merges second",
+    "raised": "PRREVIEW-EtaleCohomologyFoundations~37"
+   }
+  ]
+ }
+}
