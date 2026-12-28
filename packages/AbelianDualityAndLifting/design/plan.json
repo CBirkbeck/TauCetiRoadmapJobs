@@ -1,0 +1,943 @@
+{
+ "roadmap": "AbelianDualityAndLifting",
+ "title": "Abelian duality and lifting, part I: duality, isogenies, Frobenius and biextensions of abelian schemes",
+ "parent": null,
+ "summary": "Supplier roadmap for the Birch-Swinnerton-Dyer theorem over global function fields stated in DivisorClassesOnSurfacesOverFiniteFields, through the planned AbelianDualityAndLiftingPartII and the FunctionFieldLeadingTerms family. Over a general base: commutative groups by points, pairings, rows, faithful pairings, adjoint pairs, dual pairs and tangent modules; h^1(A, O_A) = dim A; the fourteen isogeny statements and the sixteen statements on the dual over a field (the clauses stated by Tau Ceti, ASAM and DIV-II carried as citations), with the comparison of dual pairs with the dual abelian scheme; Verschiebung along the n-fold Frobenius, its adjunction and degree; biextensions by G_m in frame coordinates, row extensions and the extension criteria; the duality locus open and closed. Eight additions: ASAM A1.10, A2.11, A2.12, A3.14, A7.10, ShimuraCompactifications 6.19, GroupSchemesOverABase 5.6, SchemeAndStackFoundations 3.15.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Groups over a base, pairings and h^1",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "GroupOver.Pairing",
+     "statement": "Over a scheme S: commutative groups over S (commutative group objects of Over S, separated of finite type), sections over s : X -> S, Cartesian arrows; good groups; abelian schemes (Tau Ceti AbelianScheme) and projective ones (DIV 10.1 projectivity). Pairings P in Pic(G x_S H) with values P(x, y) = (x, y)^*P, pullback (f x g)^*P, exchange P^t, base change P_T; biadditivity; duality by P over a field (D represents (A, 0) with family P, DIV-II 1.2(b)); dual pairs (A, D, P): abelian schemes, P biadditive, A_K, D_K in duality by P_K for every field point. (a1) over a field, good and projective iff proper and geometrically integral; (a2) coverage: a group object of Over Spec k, proper and geometrically integral, is an abelian variety (cited: Tau Ceti AbelianVariety.ofGeometricallyIntegral with isCommMonObj and smooth, projective by JC E.2); (a3) good projective groups are exactly the projective abelian schemes.",
+     "hypotheses": [
+      "S a scheme",
+      "G, H commutative groups over S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/IsDual.lean (Bi, IsDual), Bi.lean (IsBi, DualPair); NumberTheory/Transcendence/MixedTate/AV/CoverageGroupObj.lean, CoverageProper.lean"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.4",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.2",
+      "roadmap:JacobianChallenge §E.2",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianScheme",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.smooth",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.pullback",
+      "tauceti:TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section",
+      "mathlib:CategoryTheory.GrpObj",
+      "mathlib:CategoryTheory.IsCommMonObj",
+      "mathlib:CategoryTheory.IsMonHom",
+      "mathlib:AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral"
+     ],
+     "api": [
+      {
+       "name": "value_pullback",
+       "role": "evaluation",
+       "statement": "P(x o t, y o t) = t^*P(x, y) for t : X' -> X over S"
+      },
+      {
+       "name": "value_add_class",
+       "role": "structure",
+       "statement": "(P + Q)(x, y) = P(x, y) + Q(x, y)"
+      },
+      {
+       "name": "value_exchange",
+       "role": "compatibility",
+       "statement": "P^t(y, x) = P(x, y); (f x g)^*P(x, y) = P(f x, g y); P_T(x_T, y_T) = P(x, y) after base change"
+      },
+      {
+       "name": "abelianVariety_iff",
+       "role": "compatibility",
+       "statement": "over a field, good + projective iff proper + geometrically integral (Tau Ceti AbelianVariety)"
+      },
+      {
+       "name": "coverage",
+       "role": "constructor",
+       "statement": "cited: a proper geometrically integral group object of Over Spec k is Tau Ceti's abelian variety ofGeometricallyIntegral, commutative and smooth, and projective by JC E.2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "emptyBase",
+       "kind": "degenerate",
+       "statement": "S empty: every pairing is 0 and every triple is a dual pair"
+      },
+      {
+       "name": "zeroGroup",
+       "kind": "degenerate",
+       "statement": "G = S: Tan(S, s) = 0; every biadditive pairing of S with H is 0 (P(0, y) = 0); an arbitrary pairing need not be (G = H = S = P^1_k: O(1) is a pairing of degree 1); (S, S, 0) is a dual pair"
+      },
+      {
+       "name": "notBiadditive",
+       "kind": "non-example",
+       "statement": "pr_1^*O(0) on E x E has P(id, 0) = O(0) != 0, not biadditive"
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "Pairing.ext_values",
+     "statement": "Rows and values: P is determined by its values (value at the two projections); values natural in X, additive in P, compatible with pullback, exchange and base change; row y = P(id_A, y) in Pic A with x^*(row y) = P(x, y); for biadditive P: y |-> row y additive, P(0, y) = 0 = P(x, 0), P(nx, y) = n P(x, y) = P(x, ny) for n in Z; P^t, (f x g)^*P, P_T biadditive.",
+     "hypotheses": [
+      "S a scheme",
+      "P a pairing of A with D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/BiAPI.lean (row)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "row_add",
+       "role": "structure",
+       "statement": "row (y + z) = row y + row z for biadditive P"
+      },
+      {
+       "name": "row_baseChange",
+       "role": "compatibility",
+       "statement": "rows commute with base change and pullback"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zsmul",
+       "kind": "computation",
+       "statement": "biadditive P: P(2x, y) = 2 P(x, y) = P(x, 2y)"
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "definition",
+     "name": "Pairing.IsFaithful",
+     "statement": "Same row: sections y, z of D over u : T -> S have the same row if P(x, t^*y) = P(x, t^*z) for all t : X -> T and sections x of A over u o t; P faithful if same row implies equal, for all T, u. A faithful P has injective rows; faithfulness is preserved by base change and by pullback along a homomorphism i : D' -> D whose scheme morphism is a monomorphism.",
+     "hypotheses": [
+      "S a scheme",
+      "P a pairing of A with D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/Slice.lean (same row, faithful)"
+     },
+     "prerequisites": [
+      "target:1.1c"
+     ],
+     "api": [
+      {
+       "name": "faithful_baseChange",
+       "role": "compatibility",
+       "statement": "faithful P_T for every Cartesian base change"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zeroNotFaithful",
+       "kind": "non-example",
+       "statement": "P = 0 on E x E is biadditive with all rows 0, not faithful"
+      }
+     ]
+    },
+    {
+     "id": "1.1e",
+     "kind": "theorem",
+     "name": "IsAdjointPair",
+     "statement": "Adjoint pairs: (f, g) adjoint for P on A x D, Q on B x E if P(x, g y) = Q(f x, y), iff (1 x g)^*P = (f x 1)^*Q. They compose and base change; ([n], [n]) is adjoint for biadditive P, n in Z; for biadditive P and j a kernel of g, (f x j)^*Q = 0; for faithful P, g is determined by f. For Poincare classes of abelian schemes over S (ASAM A2.2), the unique g adjoint to f is the dual homomorphism f^vee (argued here through the classifying property of the Poincare class; not in the formal library).",
+     "hypotheses": [
+      "S a scheme",
+      "f : A -> B, g : E -> D homomorphisms"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/PairAdj.lean"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.2"
+     ],
+     "api": [
+      {
+       "name": "adjoint_comp",
+       "role": "structure",
+       "statement": "adjoint pairs compose"
+      },
+      {
+       "name": "adjoint_dual",
+       "role": "compatibility",
+       "statement": "the adjoint of f for Poincare classes is f^vee"
+      }
+     ],
+     "tests": [
+      {
+       "name": "twoTwo",
+       "kind": "computation",
+       "statement": "([2], [2]) adjoint for the Poincare class of E, both sides 2P; ([2] x j)^*P = 0 for j : E[2] -> E"
+      }
+     ]
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "Represents.faithful",
+     "statement": "Over a field k, if D represents (A, 0) with family P (DIV-II 1.2(b)): P is faithful; P(0, y) = 0 = P(x, 0); P additive in the second variable; for B geometrically connected and Q biadditive on A x B exactly one homomorphism g : B -> D with (1 x g)^*P = Q; representing is preserved by field extension; for i : D' -> D, (1 x i)^*P represents (A, 0) iff i is an isomorphism. Duality by P is faithful. A good group over k has relative dimension dim G at every point.",
+     "hypotheses": [
+      "k a field",
+      "A an abelian variety",
+      "D represents (A, 0) with family P"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/PicBridge.lean; AbelianVarieties/Rdim.lean"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.10",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "isoCriterion",
+       "kind": "non-example",
+       "statement": "(1 x [2])^*P = 2P does not represent (E, 0): its classifying map is [2]"
+      }
+     ]
+    },
+    {
+     "id": "1.1g",
+     "kind": "definition",
+     "name": "tangentModule",
+     "statement": "Tan(G, s) = ker(G(s_eps) -> G(s)) for an R-point s of S: an R-module under the group law with a acting through eps |-> a eps; semilinear in R, linear and additive in homomorphisms, functorial; Cartesian arrows give R-linear isomorphisms; equality tested after localisations at primes; R-linearly the tangent space of FunctorOfPoints 5.1 of the functor of points of G x_S Spec R at its zero point, and for R a field the Lie algebra of DIV-II 1.1.",
+     "hypotheses": [
+      "S a scheme",
+      "R a ring",
+      "s an R-point of S",
+      "G a commutative group over S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/LieAlgebras/Tan.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "gap:tangent-modules-group-scheme-over-base",
+      "roadmap:FunctorOfPoints §4.4",
+      "roadmap:FunctorOfPoints §5.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1",
+      "tauceti:TauCeti.FunctorOfPoints.tangentSpace",
+      "mathlib:DualNumber"
+     ],
+     "api": [
+      {
+       "name": "tan_module",
+       "role": "structure",
+       "statement": "R-module with addition the group law"
+      },
+      {
+       "name": "tan_eq_functorOfPoints",
+       "role": "compatibility",
+       "statement": "agrees with FunctorOfPoints 5.1 tangentSpace at the zero point"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gm",
+       "kind": "computation",
+       "statement": "Tan(G_m, s) = {1 + b eps}, a acting by b |-> ab, so = R (not a^-1)"
+      },
+      {
+       "name": "mup",
+       "kind": "computation",
+       "statement": "Tan(mu_p, s) = R over an F_p-algebra although mu_p has one point over every field"
+      },
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "Tan(S, s) = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "finrank_cohomology_one_eq_dim",
+     "statement": "For every field k, abelian variety A over k and point x of A: (a) h^1(A, O_A) <= rdim_x(A); (b) rdim_x(A) <= h^1(A, O_A). So h^1(A, O_A) = dim A.",
+     "hypotheses": [
+      "k a field",
+      "A an abelian variety over k",
+      "x a point of A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/InfinitesimalLifting/HopSpec.lean, classes AVUpper and AVLower"
+     },
+     "prerequisites": [
+      "target:1.1f",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §2.3",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §2.4",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "A = Spec k: h^1 = 0 = rdim"
+      },
+      {
+       "name": "elliptic",
+       "kind": "computation",
+       "statement": "E: both 1; E1 x E2: both 2"
+      },
+      {
+       "name": "nonSmooth",
+       "kind": "non-example",
+       "statement": "E x alpha_p: h^1 = 1*p + 1*0 = p > 1 = rdim, so smoothness is needed for (a)"
+      },
+      {
+       "name": "affine",
+       "kind": "non-example",
+       "statement": "G_a: h^1 = 0 < 1 = rdim, so properness is needed for (b)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Isogenies and duality over a field",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "isogeny_theorems",
+     "statement": "Isogenies (finite, flat, surjective homomorphisms; degree = rank at the origin of the target). Fourteen clauses: image, flat, finite, finiteness criterion, surjectivity criterion, dim, killed, quasi-inverse, positive degree, rank, residue degree, degree of a composite (over a field k); etale multiplication ([n] etale on a smooth commutative group over any S with n invertible; filed: S locally Noetherian); fibrewise criterion (f : A -> B of abelian schemes over any S whose field-point base changes are isogenies is an isogeny; filed: S locally Noetherian). Seven are cited, not proved again: flat (Tau Ceti AbelianVariety.flat_of_surjective), killed (Tau Ceti FiniteFlatCommGroupScheme.pow_eq_one_of_finrank, MC 0.2), quasi-inverse (Tau Ceti GroupScheme.factorisationDual), positive degree, rank and degree of a composite (Tau Ceti GroupScheme.degree_pos, finrank_hom_hom_left, degree_comp), residue degree (ASAM A6.1); etale multiplication is Addition 6; the other six (image, finite, the two criteria, dim, fibrewise criterion) are proved here.",
+     "hypotheses": [
+      "k a field",
+      "A, B, C, G, H commutative groups over k",
+      "S a scheme in the last two clauses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/IsogenySpec.lean, class IsogenyTheory"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.3",
+      "roadmap:GroupSchemesOverABase §4.9",
+      "gap:multiplication-etale-over-base",
+      "roadmap:ModularCurves §0.2",
+      "roadmap:ModularCurves §0.10",
+      "roadmap:JacobianChallenge §E.7",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.image",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.flat_of_surjective",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_of_surjective_of_dim_eq",
+      "tauceti:TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank",
+      "tauceti:TauCeti.GroupScheme.factorisationDual",
+      "tauceti:TauCeti.GroupScheme.comp_factorisationDual",
+      "tauceti:TauCeti.GroupScheme.factorisationDual_comp",
+      "tauceti:TauCeti.GroupScheme.degree",
+      "tauceti:TauCeti.GroupScheme.degree_eq_finrank",
+      "tauceti:TauCeti.GroupScheme.degree_pos",
+      "tauceti:TauCeti.GroupScheme.finrank_hom_hom_left",
+      "tauceti:TauCeti.GroupScheme.degree_comp",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianScheme.isIsogeny_iff_isFinite_and_surjective",
+      "mathlib:AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite",
+      "mathlib:AlgebraicGeometry.smooth_of_grpObj"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "G = H = Spec k: f = id, n = 1, degree 1"
+      },
+      {
+       "name": "two",
+       "kind": "computation",
+       "statement": "[2] on E has degree 4 in every characteristic"
+      },
+      {
+       "name": "frobenius",
+       "kind": "computation",
+       "statement": "relative Frobenius of E: residue degree p = deg F; quasi-inverse V with VF = [p], no n = 1"
+      },
+      {
+       "name": "dims",
+       "kind": "non-example",
+       "statement": "x |-> (x, 0) finite with dim B > dim A; projection E x E -> E surjective with dim A > dim B: not isogenies"
+      },
+      {
+       "name": "invertible",
+       "kind": "non-example",
+       "statement": "[2] on G_a over F_2 is 0, not etale"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "dual_theorems",
+     "statement": "The dual over a field (sixteen clauses; split cited from DIV-II 3.6(b), multiplication cited from ASAM A3.2(1) in each constant relative dimension): existence, pair, swap, dim; isogenous, polar (P(x, f y) = (x+y)^*L - x^*L - y^*L), diagonal ((1, f)^*P = L + [-1]^*L); injective rows, injective rows after base change, torsion, universal; product (biproduct presentations), descent, split; cube ((x+y)^*L + (x-y)^*L = 2 x^*L + y^*L + (-y)^*L); multiplication ([n] an isogeny of every abelian scheme over every S, n != 0; filed: S locally Noetherian). Integer n; the library's natural-number forms are the cases n > 0.",
+     "hypotheses": [
+      "k a field",
+      "abelian varieties over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/DualSpec.lean, class DualTheory"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.1f",
+      "target:1.2",
+      "target:2.3",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §2.3",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §2.4",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.6",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.5",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.4",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.5",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.10",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.5",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.16",
+      "roadmap:JacobianChallenge §E.1",
+      "roadmap:JacobianChallenge §E.2",
+      "roadmap:JacobianChallenge §E.3",
+      "roadmap:JacobianChallenge §E.5",
+      "mathlib:AlgebraicGeometry.descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact",
+      "mathlib:CategoryTheory.Limits.isBilimitOfTotal"
+     ],
+     "api": [
+      {
+       "name": "polarEquation",
+       "role": "definition",
+       "statement": "f satisfies the polarisation equation for L w.r.t. P"
+      },
+      {
+       "name": "biproductPresentation",
+       "role": "definition",
+       "statement": "(f_i) with g_i: f_i g_i = 1, f_j g_i = 0, sum g_i f_i = 1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "A = Spec k: D = Spec k, P = 0, n = 1 in split"
+      },
+      {
+       "name": "ellipticSign",
+       "kind": "computation",
+       "statement": "phi_{O(0)}(a) = O([-a] - [0]); the negative fails the polarisation equation for O(0)"
+      },
+      {
+       "name": "diagonal",
+       "kind": "computation",
+       "statement": "(1, phi)^*P = 2 O(0), degree 4 - 2 = 2"
+      },
+      {
+       "name": "torsion",
+       "kind": "computation",
+       "statement": "O([t] - [0]), t in E[2], has 2L = 0 and point t"
+      },
+      {
+       "name": "cubeNotParallelogram",
+       "kind": "non-example",
+       "statement": "L = O([a]), 2a != 0: cube gives [2]^*L = 3L + [-1]^*L; ParallelogramLaw would need 4L"
+      },
+      {
+       "name": "universalNeedsBiadditive",
+       "kind": "non-example",
+       "statement": "Q = pr_2^*M has Q(0, y) = y^*M != 0"
+      }
+     ]
+    },
+    {
+     "id": "2.4cmp",
+     "kind": "theorem",
+     "name": "DualPair.classifying_isIso",
+     "statement": "Comparison: for abelian schemes A, D over a scheme S and a dual pair (A, D, P), the classifying homomorphism D -> A^vee of P is an isomorphism under which P is the Poincare class.",
+     "hypotheses": [
+      "S a scheme",
+      "(A, D, P) a dual pair"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/StatementComparison/Dual.lean (field comparison only)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "gap:duality-locus-open-closed",
+      "gap:isomorphism-locus-open-closed",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "field",
+       "kind": "compatibility",
+       "statement": "over a field this is DIV-II 1.2(c)(iv)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Frobenius, biextensions and spreading over a base",
+   "targets": [
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "verschiebung_adjunction_degree",
+     "statement": "Frobenius and Verschiebung along the n-fold Frobenius of S (p = 0 on S): (a) G smooth: V_c with V_c F_c = [p^n], F_c V_c = [p^n], natural, unique; (b) S locally Noetherian, abelian schemes A, D, P biadditive: (1 x V_d)^*P = (F_a x 1)^*P' and (1 x F_d)^*P' = (V_a x 1)^*P; (b') the same over every S; (c) over a field of characteristic p, V_a is an isogeny of degree (p^n)^dim A; (c') over every S, V is an isogeny of degree p^(ng); (d) (Addition 3 (ii), n-fold instance) F_A^vee = V_(A^vee), V_A^vee = F_(A^vee), F_A and V_A isogenies of degree p^(ng).",
+     "hypotheses": [
+      "p a prime",
+      "S a scheme with p = 0",
+      "n >= 0",
+      "c : H -> G Cartesian along F_S^n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/RelativeFrobenius/Versch.lean; AbelianVarieties/FrobSpec.lean (FVAdjunction); AbelianVarieties/VerschSpec.lean (VerschDegree)"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "target:1.1e",
+      "target:2.3",
+      "target:2.4",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.5",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.1",
+      "gap:line-bundles-trivial-pullback-characters",
+      "roadmap:ShimuraCompactifications §6.18",
+      "gap:iterated-frobenius-verschiebung",
+      "roadmap:HodgeTateAndCanonicalSubgroups §0.27",
+      "tauceti:AlgebraicGeometry.Scheme.iterateFrobenius",
+      "tauceti:AlgebraicGeometry.Scheme.iterateFrobenius_pullback",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.iterateRelativeFrobenius",
+      "tauceti:AlgebraicGeometry.Scheme.iterateRelativeFrobeniusCommGrpHom",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.finrank_relativeFrobenius_of_smoothOfRelativeDimension"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nZero",
+       "kind": "degenerate",
+       "statement": "n = 0: F = V = 1"
+      },
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "A = Spec k: V = 1, degree 1"
+      },
+      {
+       "name": "gm",
+       "kind": "computation",
+       "statement": "G_m over F_p, n = 1: F = x^p, V = 1"
+      },
+      {
+       "name": "ga",
+       "kind": "non-example",
+       "statement": "G_a: V = 0, VF = 0 = [p], V not an isogeny"
+      },
+      {
+       "name": "alphap",
+       "kind": "non-example",
+       "statement": "alpha_p: F = 0 = [p], every V works, uniqueness fails without smoothness"
+      },
+      {
+       "name": "elliptic",
+       "kind": "computation",
+       "statement": "deg V = p, deg [p] = p^2 for an elliptic curve"
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "Biextension",
+     "statement": "Biextensions of (X, Y) by G_m (Addition 7 (a)) and the formal library's frame coordinates (a): frames on local-ring points, tr, gap, unit families l, r with vanishing, symmetry, associativity and compatibility identities; gauges; (b) bends B -> C over (f, g) = morphisms (1 x g)^*B -> (f x 1)^*C, compose, flip, base change, vanish on axes; (c) classes biadditive, bends give adjoint pairs, every biadditive class on abelian schemes is a biextension class, bends exist for matching classes; (d) row extensions exist, smooth when Y is, operations (bend maps, Baer sum, splitting at 0) and lifting criterion; over every base S (filed: Spec k locally Noetherian, existence given (Rig)).",
+     "hypotheses": [
+      "S a scheme",
+      "X, Y commutative groups over S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NumberTheory/Transcendence/PeriodRelations/PadicHeights/Frame.lean (Biext), IntegralFrame.lean (Skein); AlgebraicGeometry/FunctionFieldBSD/Biextensions/Bend.lean, Pic.lean, Construct.lean, Skein.lean"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "gap:biextensions-by-gm",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "L = O, l = r = 0: row extensions split"
+      },
+      {
+       "name": "frameSign",
+       "kind": "characterisation",
+       "statement": "frames of the line of y under scaling form E_(-y); under Tau Ceti frameTorsor's inverse action E_y"
+      }
+     ]
+    },
+    {
+     "id": "3.6e",
+     "kind": "theorem",
+     "name": "extension_criteria",
+     "statement": "Extension criteria over any S: B a biextension of (A, D) whose class makes (A, D, [B]) a dual pair, n != 0. (divide) a homomorphism A[n] -> E over the inclusion, E a row extension of B^t at y in D(S), gives z with nz = y. (realize) every character c of A[n] gives y in D(S) with ny = 0, y = 0 only if c = 0, and for every row extension E of B^t at y a homomorphism s : A -> E over [n] restricting to c. Filed: S = Spec k locally Noetherian.",
+     "hypotheses": [
+      "S a scheme",
+      "(A, D, [B]) a dual pair",
+      "n a nonzero integer"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/ExtensionSpec.lean, class ExtensionCriteria"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "target:2.4cmp",
+      "gap:boundary-and-splittings-gm-extensions",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.5",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nOne",
+       "kind": "degenerate",
+       "statement": "n = 1: divide gives z = y, realize gives y = 0"
+      },
+      {
+       "name": "sign",
+       "kind": "characterisation",
+       "statement": "c of order 3: y = -dc != dc; at y = dc the lift restricts to c^-1"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "isClopen_dualityLocus",
+     "statement": "(a) S locally Noetherian, p = 0, abelian schemes A, D, P biadditive, u : Spec k -> S with A_k, D_k in duality by P_k: an open U containing the image of u over which every base change is a dual pair. (b) Over every S, the duality locus U_P is open and closed and every base change with image in U_P is a dual pair; (a) follows with U = U_P and no hypothesis on the characteristic.",
+     "hypotheses": [
+      "S a scheme",
+      "A, D abelian schemes over S",
+      "P biadditive on A x D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/PairSpec.lean, class PairSpreadTheory"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "gap:duality-locus-open-closed",
+      "gap:isomorphism-locus-open-closed",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "field",
+       "kind": "degenerate",
+       "statement": "S = Spec k: U = S"
+      },
+      {
+       "name": "zeroDim",
+       "kind": "degenerate",
+       "statement": "A = D = S: U = S"
+      },
+      {
+       "name": "notClosedForGa",
+       "kind": "non-example",
+       "statement": "x |-> px on G_a over Z_(p): iso locus = generic fibre, open not closed"
+      },
+      {
+       "name": "emptyLocus",
+       "kind": "computation",
+       "statement": "P transported by [p] on E over Z_(p): U_P empty"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A0.1",
+    "§A0.3",
+    "§A1.1",
+    "§A1.2",
+    "§A1.5",
+    "§A1.8",
+    "§A2.1",
+    "§A2.2",
+    "§A2.3",
+    "§A2.4",
+    "§A2.5",
+    "§A2.10",
+    "§A3.1",
+    "§A3.2",
+    "§A3.5",
+    "§A6.1",
+    "§A6.3",
+    "§A6.5",
+    "§A6.16",
+    "§A7.2"
+   ],
+   "what": "abelian schemes, rigidity, cube, Raynaud representability, dual and Poincare bundle, Mumford map, polarisations, NS, isogenies, multiplication, dual isogenies and Cartier kernels, degrees, images, Poincare reducibility, torus extensions; plus five additions A1.10, A2.11, A2.12, A3.14, A7.10"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3",
+    "§2.4",
+    "§3.6"
+   ],
+   "what": "points, Lie, the representing predicate and its consequences, representability of Pic^0, its tangent space, splitting of finite homomorphisms"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "sections": [
+    "§10.1",
+    "§10.4"
+   ],
+   "what": "projective morphisms; abelian varieties and the duality predicate of the statement file"
+  },
+  {
+   "roadmap": "JacobianChallenge",
+   "sections": [
+    "§E.1",
+    "§E.2",
+    "§E.3",
+    "§E.5",
+    "§E.7"
+   ],
+   "what": "cube, projectivity, dual abelian variety, polarisations, multiplication"
+  },
+  {
+   "roadmap": "FunctorOfPoints",
+   "sections": [
+    "§4.4",
+    "§5.1"
+   ],
+   "what": "tangent spaces of functors of points through dual numbers"
+  },
+  {
+   "roadmap": "GroupSchemesOverABase",
+   "sections": [
+    "§4.9"
+   ],
+   "what": "flat factorisation of homomorphisms over a field; plus the addition 5.6"
+  },
+  {
+   "roadmap": "ModularCurves",
+   "sections": [
+    "§0.2",
+    "§0.10"
+   ],
+   "what": "finite locally free groups killed by rank; fppf quotients"
+  },
+  {
+   "roadmap": "ShimuraCompactifications",
+   "sections": [
+    "§6.18"
+   ],
+   "what": "Frobenius and Verschiebung at level p; plus the addition 6.19"
+  },
+  {
+   "roadmap": "HodgeTateAndCanonicalSubgroups",
+   "sections": [
+    "§0.27"
+   ],
+   "what": "the Verschiebung of an abelian scheme as dual of Frobenius of the dual (Addition 3 (ii))"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.9",
+    "§1.15",
+    "§2.9",
+    "§2.9a",
+    "§3.8",
+    "§4.1"
+   ],
+   "what": "Noetherian approximation, torsors, big fppf sheaves, invariant differentials, lifting criterion (used by the additions); plus the addition 3.15"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometry",
+   "sections": [
+    "§7.2"
+   ],
+   "what": "universal_functions, the general form of (Rig), through ASAM A0.3 (1)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "AbelianDualityAndLiftingPartII",
+   "what": "1.1 (a), (b), (f), 1.2, 2.4 and the instance arguments (planned)"
+  },
+  {
+   "roadmap": "NeronModelsAndHeights",
+   "what": "1.1 (a), (g), 2.4 (planned)"
+  },
+  {
+   "roadmap": "TransferToTheTorus",
+   "what": "1.1 (a), (g) with Addition 8, 2.4, 3.7 (planned)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "what": "1.1, 2.3, 2.4, 3.5 (a), (c), 3.6 (a), (c) and Addition 8 (planned family)"
+  },
+  {
+   "roadmap": "AbelianDualityOnTori",
+   "what": "1.1 (b), 2.3, 2.4, 3.5 (b), (c), 3.6 (a)-(e) (planned)"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTerms",
+   "what": "1.1, 2.4, 3.6 and Addition 6; Part IV states the library's comparisons of 1.1 (a) and 2.4 (planned family)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "isomorphism-locus-open-closed",
+   "title": "The isomorphism locus of a homomorphism of abelian schemes is open and closed",
+   "neededBy": [
+    "2.4cmp",
+    "3.7"
+   ],
+   "needs": "AbelianSchemesAndArithmeticModuli states rigidity (§A1.2) but not that the set of points where a homomorphism of abelian schemes is a fibrewise isomorphism is open, closed, and an isomorphism locus.",
+   "supplier": "AbelianSchemesAndArithmeticModuli",
+   "section": "§A1.10 (new, at the end of Layer A1: Rigidity and normalized line bundles)",
+   "detail": "Addition 1 (filed as a clause (5) of §A1.2). Let A, B be abelian schemes over a scheme S and f : A -> B a homomorphism. (a) The set U_f of s with f_s an isomorphism is open and f is an isomorphism over it: kernel K proper over S; U_0 = {K_s finite} open (Mathlib Scheme.Hom.isOpen_quasiFiniteAt, image of a closed set under the proper K -> S); K finite over U_0; fibre rank 1 locus U open by Nakayama; over U each f_s is a proper monomorphism, a closed immersion (EGA IV 18.12.6); on U' = U with equal relative dimensions (§A1.1) f_s is an isomorphism; U' = U_f; f finite, f.p., A flat, so flat by Tau Ceti flat_of_flat_pullback_fiberi and an isomorphism over U' (EGA IV 17.9.5). (b) U_f is closed: for S locally Noetherian specialisations are realised by DVRs (Stacks 054F), the generic inverse extends (§A1.8 (2)), uniqueness gives an inverse, descent along field extensions; an open set stable under specialisation in a locally Noetherian scheme is closed; general S by Noetherian approximation (SchemeAndStackFoundations §0.9). Checks: f = id; [n] on positive and zero relative dimension; px on G_a over Z_(p) not closed. Written out under the supplier contracts of the README."
+  },
+  {
+   "slug": "duality-locus-open-closed",
+   "title": "The duality locus of a biadditive class on two abelian schemes is open and closed",
+   "neededBy": [
+    "2.4cmp",
+    "3.7"
+   ],
+   "needs": "AbelianSchemesAndArithmeticModuli §A2.2 has the classifying property of the Poincare bundle and normalizedPoincare (uniqueness) but not the openness and closedness of the locus where a classifying map is an isomorphism.",
+   "supplier": "AbelianSchemesAndArithmeticModuli",
+   "section": "§A2.11 (new, at the end of Layer A2: Duality, polarizations and ample classes)",
+   "detail": "Addition 2 (filed as a clause of §A2.2). For abelian schemes A, B over S and a class P on A x_S B trivial on both axes (e.g. biadditive), doubly rigidified, the set of s where the classifying map B_s -> (A_s)^vee is an isomorphism is open and closed, and B -> A^vee is an isomorphism over it. Route: b |-> P|A x b is a zero-preserving morphism to Pic^0 = A^vee, a homomorphism by §A1.2 (1); apply §A1.10. Checks: Poincare class: S; P = 0, positive dimension: empty."
+  },
+  {
+   "slug": "biextensions-by-gm",
+   "title": "Biextensions of commutative group schemes by the multiplicative group",
+   "neededBy": [
+    "3.6",
+    "3.6e"
+   ],
+   "needs": "AbelianSchemesAndArithmeticModuli §A2.3 states the biextension identities of the Mumford bundle but no notion of a biextension by G_m with its two partial laws, morphisms, row extensions and lifting criterion.",
+   "supplier": "AbelianSchemesAndArithmeticModuli",
+   "section": "§A2.12 (new, at the end of Layer A2: Duality, polarizations and ample classes)",
+   "detail": "Addition 7 (filed as a new paragraph after §A2.3). (a) Definition: line bundle L on X x_S Y with two partial composition laws, associative, commutative, compatible, trivial on the axes; morphisms; pullback, base change, exchange; row extension at an S-point x = G_m-torsor of frames (scaling) of L|x x Y with the second law. (b) For abelian schemes X, Y over any S: a line bundle trivial on the axes with trivial additivity bundles has exactly one biextension structure with given unit at the origin; morphisms = isomorphisms trivial at the origin, unique; adjoint pairs; Mumford and Poincare bundles are examples. (c) Row operations: pullback along morphisms over adjoint pairs, Baer sum = row at x + x', splitting at 0 (unique if Hom(Y, G_m) = 0). (d) Lifting criterion: y lifts to the row extension at x iff L_(x, y) is trivial. Route: uniqueness of normalised trivialisations by §A0.3 (1); torsors SchemeAndStackFoundations §1.15; SGA7VII for the general notion. Checks: trivial biextension; Mumford bundle of O(0) on E x E."
+  },
+  {
+   "slug": "line-bundles-trivial-pullback-characters",
+   "title": "Line bundles with trivial pullback along an isogeny are its characters",
+   "neededBy": [
+    "3.5"
+   ],
+   "needs": "AbelianSchemesAndArithmeticModuli §A3.5 states ker f^vee = H^D with its fibre-coordinate convention on points of the dual, but not that every rigidified line bundle with trivial pullback along f is such a point, nor the descent of the trivial bundle by a character along the H-torsor f.",
+   "supplier": "AbelianSchemesAndArithmeticModuli",
+   "section": "§A3.14 (new, at the end of Layer A3: Isogenies, finite-flat quotients, torsion and pairings)",
+   "detail": "Addition 3 (i) (filed against §A3.5). For an isogeny f : A -> B of abelian schemes over S with kernel H, rigidified line bundles M on B with f^*M trivial correspond bijectively and additively to characters chi : H -> G_m, sections of M being functions F on A with F(v + h) = chi(h) F(v); chi independent of the trivialisation by §A0.3 (1); conversely a character descends the trivial bundle along the H-torsor f (§A3.1, SchemeAndStackFoundations §1.15); on ker f^vee this is beta of §A3.5. Checks: f = id; f = [2] on E: four characters, four O([t] - [0])."
+  },
+  {
+   "slug": "boundary-and-splittings-gm-extensions",
+   "title": "The boundary form of A^vee[n] and splittings of extensions by G_m",
+   "neededBy": [
+    "3.6e"
+   ],
+   "needs": "AbelianSchemesAndArithmeticModuli §A7.2 classifies extensions of an abelian scheme by tori but does not identify A^vee[n] with the characters of A[n] through push-outs, nor state the splitting criterion for E_y restricted to A[n].",
+   "supplier": "AbelianSchemesAndArithmeticModuli",
+   "section": "§A7.10 (new, at the end of Layer A7: Semi-abelian schemes and 1-motives)",
+   "detail": "Addition 5 (filed as two clauses of §A7.2). (i) c |-> push-out of 0 -> A[n] -> A -> A -> 0 along c is an isomorphism of fppf sheaves Hom(A[n], G_m) = A^vee[n], inverse to beta of §A3.5 for f = [n]. (ii) If A[n] -> A lifts to E_y then y = nz with z in A^vee(S); for each character c, the point y_c has n y_c = 0, y_c = 0 only if c = 0, and E_(y_c) has s : A -> E over [n] restricting to c. Route: Hom(A, G_m) = 0 (§A0.3 (1)), Ext^1(A, G_m) = A^vee (§A7.2), long exact Ext sequence in abelian fppf sheaves (SchemeAndStackFoundations §§2.9, 2.9a; Mathlib CategoryTheory.Abelian.Ext); weight-one functions on the push-out satisfy F(v + h) = c(h) F(v); s(a) = class of (1, a). Checks: n = 1; E[2] over an algebraically closed field."
+  },
+  {
+   "slug": "iterated-frobenius-verschiebung",
+   "title": "Iterated Frobenius and Verschiebung of commutative group schemes",
+   "neededBy": [
+    "3.5"
+   ],
+   "needs": "ShimuraCompactifications §6.18 states Frobenius and Verschiebung at level p only; the n-fold maps with V_n F_n = [p^n], F_n V_n = [p^n], the degree p^(ng) and the uniqueness of V_n are not stated.",
+   "supplier": "ShimuraCompactifications",
+   "section": "§6.19 (new, at the end of Layer 6: degenerations of polarized abelian schemes)",
+   "detail": "Addition 4 (filed as a clause on iterates of §6.18). For G flat f.p. commutative over an F_p-scheme S, F_n : G -> G^(p^n) the n-fold relative Frobenius and V_n the composite of the Verschiebungen of G^(p^(n-1)), ..., G: V_n F_n = [p^n], F_n V_n = [p^n]; for G smooth of relative dimension g, F_n finite locally free of degree p^(ng), an fppf epimorphism, V_n unique. Route: induction on n; ranks multiply (Tau Ceti finrank_relativeFrobenius_of_smoothOfRelativeDimension); F_n homomorphism (Tau Ceti iterateRelativeFrobeniusCommGrpHom). Checks: G_m: F_n = x^(p^n), V_n = 1; supersingular E: deg F_n = p^n."
+  },
+  {
+   "slug": "multiplication-etale-over-base",
+   "title": "Multiplication by an invertible integer is etale on a smooth commutative group scheme over any base",
+   "neededBy": [
+    "2.3"
+   ],
+   "needs": "GroupSchemesOverABase has no statement that [n] is etale on a smooth commutative group scheme over an arbitrary base when n is invertible (only abelian schemes, abelian varieties and elliptic curves are covered elsewhere).",
+   "supplier": "GroupSchemesOverABase",
+   "section": "§5.6 (new, at the end of Layer 5: smooth group schemes over a base)",
+   "detail": "Addition 6 (filed as a paragraph of Layer 5 with its own hypotheses). For a smooth commutative group scheme G over any S and n invertible in Gamma(S, O_S), [n] is etale. Route: [n]^* acts on omega_G by n; Omega^1 = pi^* omega_G (SchemeAndStackFoundations §3.8); lifts across first-order thickenings correspond bijectively (§4.1 smooth_lifting_torsor); formally etale and lfp, hence etale (§4.1 etale_iff_formallyEtale). Checks: [n] on G_m over Z[1/n]; [p] on G_a over F_p is 0."
+  },
+  {
+   "slug": "tangent-modules-group-scheme-over-base",
+   "title": "Tangent modules of a group scheme over a base",
+   "neededBy": [
+    "1.1g"
+   ],
+   "needs": "SchemeAndStackFoundations §3.8 has omega_G = e^*Omega for a group scheme over a base but not the kernel of reduction on dual-number points over an R-point as an R-module under the group law, identified with Hom_R(s^*omega_G, R) and, for G smooth, with sections of Lie(G).",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "§3.15 (new, at the end of Layer 3: curves, divisors and Picard objects)",
+   "detail": "Addition 8 (filed as a clause of §3.8). For a group scheme G over S, a ring R and an R-point s of S: ker(G(R[eps]) -> G(R)) over s is a group under the group law, isomorphic to Hom_R(s^*omega_G, R) by the universal property of differentials, R-linearly for a acting through eps |-> a eps, naturally in G and R, compatibly with base change; for G smooth these are the sections over Spec R of the pullback of Lie(G) = Hom(omega_G, O_S). Route: universal property of differentials; R[eps] x_R R[eps] = R[eps1, eps2]/(eps1, eps2)^2; the group law is the identity on the axes. The affine case is Tau Ceti derivationLinearEquivTangentKer. Checks: G_m: {1 + b eps} = R; G_a: {b eps}. Stated without FunctorOfPoints, which is downstream of SchemeAndStackFoundations; this roadmap's 1.1(g) makes the comparison with FunctorOfPoints 5.1."
+  }
+ ]
+}
