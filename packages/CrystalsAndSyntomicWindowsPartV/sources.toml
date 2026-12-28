@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by FrobeniusPolynomials/CrystalSpec.lean; the other 29 files of the locator were read at the same commit. Same key as the family's other manifests (AbelianDualityAndLiftingPartII, CrystalsAndSyntomicWindowsPartIII)."
-cited_for = ["1.1", "2.2"]
+cited_for = ["0.3", "0.4", "1.1", "2.2"]
 
 [[source]]
 id = "OAI26TCD"
@@ -35,3 +35,36 @@ status = "certified"
 accessed = "2026-12-25"
 version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers; same key as the family's other manifests"
 cited_for = ["2.2"]
+
+[[source]]
+id = "Stix12"
+authors = "Jakob Stix"
+title = "A course on finite flat group schemes and p-divisible groups"
+year = 2012
+venue = "Course notes, Heidelberg, revised 18 September 2012 (author's page)"
+locator_scheme = "theorem"
+locator = "Proposition 48 (structure of Frobenius height one), p. 43"
+url = "https://www.math.uni-frankfurt.de/~stix/skripte/STIXfinflatGrpschemes20120918.pdf"
+fetched_from = "https://www.math.uni-frankfurt.de/~stix/skripte/STIXfinflatGrpschemes20120918.pdf"
+fetched_at = "2026-12-28T01:17:24Z"
+sha256 = "6a618eb8c6d9ab59e91b2b3edf2a63e7a637fbabf547c0ba7ad0849e39bae489"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-28"
+version_note = "Revision of 18 September 2012 on the author's page; printed page numbers; cited for the section this roadmap adds to FiniteFlatGroupsAndIntegralPadicHodgeTheory (R07.1.45), used by 1.1 (b)"
+cited_for = ["1.1"]
+
+[[source]]
+id = "Dem72"
+authors = "Michel Demazure"
+title = "Lectures on p-Divisible Groups"
+year = 1972
+venue = "Lecture Notes in Mathematics 302, Springer"
+doi = "10.1007/bfb0060741"
+locator_scheme = "chapter"
+locator = "Chapter II, §5"
+url = "https://doi.org/10.1007/bfb0060741"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text: Chapter II, §5 is the reference Stix 2012 gives for its §8.5 (characteristic p), which contains Proposition 48; cited beside Stix 2012 for the section this roadmap adds to FiniteFlatGroupsAndIntegralPadicHodgeTheory (R07.1.45), used by 1.1 (b)"
+cited_for = ["1.1"]

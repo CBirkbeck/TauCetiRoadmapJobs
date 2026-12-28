@@ -1,0 +1,710 @@
+{
+ "roadmap": "CrystalsAndSyntomicWindowsPartV",
+ "title": "Crystals and syntomic windows, part V: degrees of isogenies, Frobenius traces and the crystalline trace identity",
+ "parent": "CrystalsAndSyntomicWindows",
+ "summary": "Serves the Birch-Swinnerton-Dyer theorem over global function fields stated in DivisorClassesOnSurfacesOverFiniteFields given named inputs, through FunctionFieldLeadingTermsPartIII and FunctionFieldLeadingTermsPartIV. Compares degrees and Frobenius traces of abelian varieties over finite fields with matrices on the crystal of a universal vector extension (CrystalsAndSyntomicWindowsPartIV): the degree of an isogeny divides the determinant of its matrix at a local lift of a field of characteristic p; a ring homomorphism from End G to 2g x 2g matrices with that divisibility over a ring with a Frobenius-like endomorphism whose fixed ring is Z_p recovers q^(2g) P_G(X/q) and so the Frobenius trace; and the crystalline trace identity over the punctured line, p^d times the trace sum over G(F_{p^d}) equals the sum over a in k^x of the traces of the ordered products of the Verschiebung matrix at the Teichmuller points of a, a^p, ..., a^(p^(d-1)). Adds one-sided integer resultant recognition to AbelianSchemesAndArithmeticModuli Layer A6 and the structure of height-one finite group schemes to FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.1.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Determinants modulo a maximal ideal and recognition by resultant tests",
+   "targets": [
+    {
+     "id": "0.3",
+     "kind": "theorem",
+     "name": "Matrix.det_mem_maximalIdeal_pow_of_rank",
+     "statement": "For a commutative ring R, a maximal ideal m with residue field kappa and an N x N matrix M over R, det M lies in m^(N - r), r the rank over kappa of M modulo m. Its case of a local ring with m = (w) principal, w^(dim ker(M mod m)) divides det M, is Tau Ceti Matrix.pow_finrank_residueKer_dvd_det; 0.3 drops locality and principality.",
+     "hypotheses": [
+      "R commutative",
+      "m maximal",
+      "M square of size N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials/Corank.lean, corank (the case m = pR of a local ring)"
+     },
+     "prerequisites": [
+      "mathlib:Matrix.exists_rank_normal_form",
+      "mathlib:Matrix.rank",
+      "mathlib:Matrix.det",
+      "tauceti:Matrix.det_mem_prod_col_ideals"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty, full-rank and field cases",
+       "kind": "degenerate",
+       "statement": "N = 0 gives det = 1 in m^0 = R; full rank (r = N), e.g. M = [1] over Z with m = 2Z: det = 1 in m^0 = Z, while Z/m^0 is the zero ring, not local, so the route treats r = N first; over a field (m = 0) a singular matrix has determinant 0."
+      },
+      {
+       "name": "sharp exponent",
+       "kind": "non-example",
+       "statement": "Over Z_p, diag(1,...,1,p) has r = N - 1 and det = p not in p^2 Z_p; diag(p,p) has r = 0 and det p^2."
+      },
+      {
+       "name": "non-local ring",
+       "kind": "computation",
+       "statement": "Over Z with m = 2Z, [[2,1],[2,3]] has rank 1 mod 2 and det 4 in 2Z."
+      }
+     ]
+    },
+    {
+     "id": "0.4",
+     "kind": "theorem",
+     "name": "Polynomial.eq_map_of_resultant_tests_of_fixed",
+     "statement": "Let R be a nonzero commutative ring in which nonzero integers are non-zero-divisors, iota : Z_p -> R a ring map, s a ring endomorphism of R with every fixed element in iota(Z_p), P in R[X] monic with s(P) = P and Q in Q[X] monic of the same degree, such that for every F in Z[X] with Res(Q, F) nonzero, Res(Q, F) is an integer dividing Res(P, F) in R. Then the coefficients of Q lie in Q cap Z_p, P = iota(Q), and j(P) = Q for every ring map j from R to a Q-algebra.",
+     "hypotheses": [
+      "R nonzero, nonzero integers non-zero-divisors",
+      "Fix(s) in iota(Z_p)",
+      "P monic and s-fixed",
+      "Q monic, same degree",
+      "integer divisibility of resultants"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/FrobeniusPolynomials/Recover.lean, frobenius_recovery (under stronger hypotheses)"
+     },
+     "prerequisites": [
+      "gap:one-sided-resultant-recognition",
+      "mathlib:Polynomial.resultant",
+      "mathlib:Polynomial.resultant_map_map",
+      "mathlib:Polynomial.lifts",
+      "mathlib:PadicInt",
+      "mathlib:Padic"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degree zero",
+       "kind": "degenerate",
+       "statement": "P = Q = 1; every test, F = 0 included, has Res(Q,F) = Res(P,F) = 1 (Res(1,0) = 0^0 = 1), so the route assumes no nonzero leading coefficient."
+      },
+      {
+       "name": "divisibility needed",
+       "kind": "non-example",
+       "statement": "R = Z_p, s = id, P = X - 1, Q = X: F = X + p gives Res(Q,F) = p not dividing Res(P,F) = 1 + p."
+      },
+      {
+       "name": "integrality forced",
+       "kind": "characterisation",
+       "statement": "Q = X - 1/p and F = X give Res(Q,F) = 1/p, not an integer."
+      },
+      {
+       "name": "non-domain",
+       "kind": "compatibility",
+       "statement": "R = W(kappa) x W(kappa), iota diagonal, s(x,y) = (F(y), x): fixed ring is the diagonal Z_p (FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.18), R not a domain, s not onto for imperfect kappa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Degrees of isogenies against determinants on the crystal",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "theorem",
+     "name": "Matrix.pow_corank_dvd_det_of_reduction",
+     "statement": "For a reduction pi : R -> k at p onto a field that is a local homomorphism and an N x N matrix M over R, p^(dim_k ker(M mod pi)) divides det M (cited: Tau Ceti Matrix.pow_finrank_residueKer_dvd_det with w = p, R being local with maximal ideal pR and k its residue field); if k has characteristic p and 0 < n <= p^d then n divides p^d in R.",
+     "hypotheses": [
+      "pi reduction at p onto a field",
+      "pi local",
+      "0 < n <= p^d for the second claim"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/Corank.lean, corank and cast_dvd_power"
+     },
+     "prerequisites": [
+      "tauceti:Matrix.pow_finrank_residueKer_dvd_det",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(b)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "locality needed",
+       "kind": "non-example",
+       "statement": "3 divides 4 in Z_(2) but not in Z, pi : Z -> F_2 a non-local reduction."
+      },
+      {
+       "name": "bound needed",
+       "kind": "non-example",
+       "statement": "8 does not divide 4 in Z_(2)."
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "theorem",
+     "name": "degree_eq_pow_finrank_ker_tangent_of_frobenius_kills",
+     "statement": "For k a field of characteristic p and an isogeny f : A -> B of groups over k whose kernel is killed by the p-power map of every ring of characteristic p, deg f = p^(dim_k ker Tan f).",
+     "hypotheses": [
+      "k field of characteristic p",
+      "f isogeny",
+      "kernel killed by Frobenius on all test rings of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/Height.lean, degree_height (inequality, k finite)"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §3.4(b)",
+      "roadmap:AbelianDualityAndLifting §1.1(g)",
+      "gap:height-one-finite-group-schemes"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity and Frobenius",
+       "kind": "computation",
+       "statement": "f = id: 1 = p^0; relative Frobenius of an elliptic curve: deg p, Tan = 0."
+      },
+      {
+       "name": "multiplication by p",
+       "kind": "non-example",
+       "statement": "[p] on an elliptic curve has Tan [p] = 0 but degree p^2; its kernel is not killed by Frobenius."
+      },
+      {
+       "name": "characteristic 0",
+       "kind": "non-example",
+       "statement": "Over Q the hypothesis is vacuous while [2] on an elliptic curve has degree 4 and injective tangent map."
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "card_ker_le_pow_finrank_ker_vec",
+     "statement": "For K perfect of characteristic p, s : k -> K and a homomorphism f : A -> B of groups over k with universal vector extensions, if every element of the kernel of f on A(s) is killed by p, the kernel has at most p^(dim_k ker f_vec) elements; given the injectivity of the lift of Verschiebung (CrystalsAndSyntomicWindows 3.4).",
+     "hypotheses": [
+      "K perfect of characteristic p",
+      "kernel killed by p",
+      "(AS), first statement"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/VecBound.lean, vec_bound"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §2.3(e)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(h)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(i)",
+      "roadmap:CrystalsAndSyntomicWindows §3.4",
+      "tauceti:Matrix.rank_map"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "attained",
+       "kind": "computation",
+       "statement": "[p] on an ordinary elliptic curve over F_p, K = algebraic closure: p kernel points, f_vec = 0, bound p."
+      },
+      {
+       "name": "killed by p needed",
+       "kind": "non-example",
+       "statement": "[p^2]: kernel Z/p^2 with p^2 elements, bound p."
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "exists_small_factor_of_p_dvd_degree",
+     "statement": "Given the image and degree theorems for isogenies, for k finite of characteristic p, an isogeny f : A -> B of abelian varieties with p | deg f and Omega algebraically closed over k: f = r o q with q, r isogenies through an abelian variety D, deg q > 1, and either deg q <= p^(dim ker Tan q) or the kernel of q on A(Omega) has exactly deg q elements, all killed by p.",
+     "hypotheses": [
+      "(Isog)",
+      "k finite of characteristic p",
+      "p | deg f"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/SmallFactor.lean, smallFactor"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
+      "roadmap:CrystalsAndSyntomicWindows §3.4(a)",
+      "roadmap:AbelianDualityAndLifting §2.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.1",
+      "roadmap:SchemeAndStackFoundations §3.8",
+      "roadmap:SchemeAndStackFoundations §4.1",
+      "tauceti:TauCeti.formallyEtale_iff_bijective_mapBaseChange",
+      "mathlib:exists_prime_orderOf_dvd_card"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two cases",
+       "kind": "computation",
+       "statement": "[p] on ordinary E: q has kernel ker Fr, r = Ver; Ver : E^(p) -> E etale: q has kernel ker Ver with p points, r an isomorphism."
+      }
+     ]
+    },
+    {
+     "id": "1.1e",
+     "kind": "theorem",
+     "name": "degree_dvd_det_comparison",
+     "statement": "For k finite of characteristic p, pi : R -> k local, a model m over pi of a universal vector extension of an abelian variety A, and a comparison c at pi: rho_m(f) = c(o, o)(f) is a ring homomorphism End A -> M_Idx(R), and deg f divides det rho_m(f) for every isogeny f; more generally for f : A -> B with models m, n and reindexing bijections. Given (Isog), (AS) and models over pi for every abelian variety over k.",
+     "hypotheses": [
+      "k finite of characteristic p",
+      "pi local reduction",
+      "c comparison at pi",
+      "(Isog)",
+      "(AS)",
+      "models over pi exist"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/CDegree.lean, fieldRep, field_div, detDiv"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1b",
+      "target:1.1c",
+      "target:1.1d",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(g)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §3.3(d)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(f)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5(e)"
+     ],
+     "api": [
+      {
+       "name": "rho_m",
+       "role": "construction",
+       "statement": "f maps to c(o, o)(f); additive, multiplicative by (C2), unital by (C1)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "multiplication maps",
+       "kind": "computation",
+       "statement": "rho_m([n]) = n, det = n^(2g) = deg [n]."
+      },
+      {
+       "name": "dimension zero",
+       "kind": "degenerate",
+       "statement": "Empty index set, det = 1, every endomorphism of degree 1."
+      }
+     ]
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "degree_dvd_det_comparison_of_field",
+     "statement": "1.1(d) and 1.1(e) hold for every field k of characteristic p in place of a finite field.",
+     "hypotheses": [
+      "as 1.1(d), 1.1(e), with k any field of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/SmallFactor.lean and CDegree.lean (the finite case)"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1b",
+      "target:1.1c",
+      "target:1.1d",
+      "target:1.1e"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Frobenius traces from matrix realisations and the crystalline trace identity",
+   "targets": [
+    {
+     "id": "2.2a",
+     "kind": "theorem",
+     "name": "Matrix.det_aeval_eq_resultant",
+     "statement": "For a ring homomorphism rho : Lambda -> M_N(R), x in Lambda and F in Z[X], det rho(F(x)) = Res(charpoly rho(x), F_R) at degrees N and any m >= deg F_R; for monic charpoly with roots lambda_i, the product of F_R(lambda_i). Cited: Tau Ceti Matrix.det_aeval_eq_resultant.",
+     "hypotheses": [
+      "R commutative",
+      "rho ring homomorphism"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/Criterion.lean, det_matrix"
+     },
+     "prerequisites": [
+      "tauceti:Matrix.det_aeval_eq_resultant",
+      "mathlib:Polynomial.aeval_algHom_apply",
+      "mathlib:Polynomial.resultant_eq_prod_eval",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rotation",
+       "kind": "computation",
+       "statement": "rho(i) = [[0,-1],[1,0]]: det = 1 = Res(X^2+1, X); det(rho(i) - 1) = 2."
+      }
+     ]
+    },
+    {
+     "id": "2.2b",
+     "kind": "theorem",
+     "name": "trace_eq_of_matrixRealisation",
+     "statement": "Given (FP), (Det), (Isog): for R a domain of characteristic 0, S a field of characteristic 0, j, iota, s injective with Fix(s) in iota(Z_p), G an abelian variety over a field with q elements, #I = 2 dim G, rho : End G -> M_I(R) a ring homomorphism with deg f | det rho(f) for isogenies, v acting on geometric points as q times the geometric Frobenius, charpoly rho(v) s-fixed: q tr G = j(trace rho(v)).",
+     "hypotheses": [
+      "(FP)",
+      "(Det)",
+      "(Isog)",
+      "R domain char 0",
+      "S field char 0",
+      "j, iota, s injective",
+      "Fix(s) in iota(Z_p)",
+      "divisibility",
+      "Verschiebung hypothesis on v",
+      "s-fixed charpoly"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/Criterion.lean, criterion"
+     },
+     "prerequisites": [
+      "target:2.2f"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "elliptic curve over F_5",
+       "kind": "computation",
+       "statement": "y^2 = x^3 + x + 1: trace rho(v) = -3 = 5 tr E."
+      }
+     ]
+    },
+    {
+     "id": "2.2c",
+     "kind": "theorem",
+     "name": "trace_eq_at_wittPoint",
+     "statement": "Definition: v : A_(r') -> A_r satisfies the Verschiebung condition of exponent q if for every field Omega, u : k -> Omega and x in A(u o r) there are phi with phi(z) = z^q and y = phi_*(x) in A(u o r') with v(y) = q x. Given the six inputs: for k finite of characteristic p, a model over some rho, a comparison c at pi_W, a point x at pi_W and v in End(A_(x.r)) with the condition of exponent #k and sigma_W-fixed charpoly of c(x,x)(v): #k tr(A_(x.r)) = trace c(x,x)(v) in Frac W(k).",
+     "hypotheses": [
+      "six inputs",
+      "k finite of characteristic p",
+      "Verschiebung condition of exponent #k",
+      "sigma_W-fixed charpoly"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/CrystalInstance.lean, VCondition and fibreTrace"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "target:1.1e",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(f)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(g)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(e)",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5(e)",
+      "roadmap:FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.18",
+      "tauceti:TauCeti.WittVector.padicConstants_injective",
+      "tauceti:TauCeti.WittVector.frobenius_eq_self_iff",
+      "mathlib:Matrix.charpoly_mul_comm'",
+      "mathlib:Matrix.trace_mul_comm"
+     ],
+     "api": [
+      {
+       "name": "Verschiebung condition",
+       "role": "definition",
+       "statement": "As in the statement; composites of homomorphisms with the conditions of exponents q and q' have the condition of exponent q q' when the base points match."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dual of Frobenius",
+       "kind": "non-example",
+       "statement": "For E over F_5 with a = -3, the dual of the 5-Frobenius satisfies the condition; the Frobenius itself would need pi^2 = 5, false."
+      }
+     ]
+    },
+    {
+     "id": "2.2d",
+     "kind": "definition",
+     "name": "teichmullerProduct",
+     "statement": "O(V, d, a) = e_a(V) e_(a^p)(V) ... e_(a^(p^(d-1)))(V) over W(k), O(V,0,a) = 1. Prove the recursion O(n+1) = e_a(V) sigma_W(O(n)) = O(n) e_(a^(p^n))(V); sigma_W-invariance of the charpoly when a^(p^n) = a; twisted conjugation O(U V sigmaGW(U)^-1, d, a) = e_a(U) O(V,d,a) e_a(U)^-1 when a^(p^d) = a; c(t_(a^p), t_a)(Ver) = e_a(V_m); for a^(p^n) = b a homomorphism v : A_b -> A_a with the Verschiebung condition of exponent p^n and matrix O(V_m, n, a).",
+     "hypotheses": [
+      "V square over GW",
+      "a in k^x",
+      "for the matrices: a model over rGW and a comparison at pi_W"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/CrystalSpec.lean, orbitProd; CrystalInstance.lean, realize_one, orbit_succ, orbit_shift, fixed_orbit, realize"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §1.1(e)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(b)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(e)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(g)",
+      "mathlib:Matrix.charpoly_mul_comm",
+      "mathlib:Matrix.charpoly_map",
+      "mathlib:WittVector.teichmuller"
+     ],
+     "api": [
+      {
+       "name": "recursion",
+       "role": "evaluation",
+       "statement": "O(n+1) = e_a(V) sigma_W(O(n)) = O(n) e_(a^(p^n))(V)."
+      },
+      {
+       "name": "semilinear power",
+       "role": "characterisation",
+       "statement": "For Psi(y) = e_a(V) sigma_W(y), Psi^d(y) = O(V,d,a) sigma_W^d(y)."
+      },
+      {
+       "name": "twisted conjugation",
+       "role": "functoriality",
+       "statement": "O(U V sigmaGW(U)^-1, d, a) = e_a(U) O(V,d,a) e_a(U)^-1 when a^(p^d) = a."
+      }
+     ],
+     "tests": [
+      {
+       "name": "order of factors",
+       "kind": "non-example",
+       "statement": "V = [[1,T],[T^2,0]]: trace V(x)V(y)V(z) - trace V(z)V(y)V(x) = (y-x)(z-x)(z-y), nonzero at Teichmuller lifts of a of degree 3."
+      },
+      {
+       "name": "empty product",
+       "kind": "degenerate",
+       "statement": "O(V, 0, a) = 1."
+      }
+     ]
+    },
+    {
+     "id": "2.2e",
+     "kind": "theorem",
+     "name": "crystallineTraceIdentity",
+     "statement": "Given the six inputs, for every crystal theory, prime p, group A over Spec F_p[T,T^-1] with a universal vector extension, model m over rGW and finite field k with p^d elements: p^d sum_(x in G(k)) tr(A_x) = sum_(a in k^x) trace O(V_m, d, a) in Frac W(k).",
+     "hypotheses": [
+      "six inputs",
+      "crystal theory",
+      "model over rGW",
+      "#k = p^d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/CrystalSpec.lean, class CrystalTrace; CrystalInstance.lean, instCrystalTrace; Assembly/BirchSwinnertonDyer.lean, CrystalTrace.functionBSD"
+     },
+     "prerequisites": [
+      "target:2.2c",
+      "target:2.2d",
+      "roadmap:TransferToTheTorus §1.3",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(g)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "A = E x G with E : y^2 = x^3 + x + 1 over F_5, k = F_5: left side 5 * 4 * (-3/5) = -12."
+      }
+     ]
+    },
+    {
+     "id": "2.2f",
+     "kind": "theorem",
+     "name": "charpoly_eq_of_matrixRealisation",
+     "statement": "Given (FP), (Det), (Isog): for R nonzero with nonzero integers non-zero-divisors, iota : Z_p -> R, s with Fix(s) in iota(Z_p), G of dimension g over a field with q elements, #I = 2g, rho with the divisibility and v as in 2.2(b) with s-fixed charpoly: b_G = q^(2g) P_G(X/q) has coefficients in Q cap Z_p and charpoly rho(v) = iota(b_G); hence j(trace rho(v)) = q tr G and j(det rho(v)) = q^g for every ring map j into a Q-algebra.",
+     "hypotheses": [
+      "(FP)",
+      "(Det)",
+      "(Isog)",
+      "hypotheses of 0.4 on R, iota, s",
+      "divisibility",
+      "Verschiebung hypothesis on v",
+      "s-fixed charpoly"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/Criterion.lean, criterion (whose route proves the polynomial identity)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:2.2a",
+      "roadmap:NeronModelsAndHeightsPartII §1.1(b)",
+      "roadmap:NeronModelsAndHeightsPartII §1.1(c)",
+      "roadmap:AbelianDualityAndLifting §2.3",
+      "mathlib:Matrix.trace_eq_neg_charpoly_coeff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "elliptic curve over F_5",
+       "kind": "computation",
+       "statement": "b_E = X^2 + 3X + 5: trace -3, det 5."
+      },
+      {
+       "name": "dimension zero",
+       "kind": "degenerate",
+       "statement": "I empty, both polynomials 1, traces 0."
+      }
+     ]
+    },
+    {
+     "id": "2.2g",
+     "kind": "theorem",
+     "name": "charpoly_teichmullerProduct",
+     "statement": "Under the hypotheses of 2.2(c), charpoly c(x,x)(v) is the image of b_(A_(x.r)); under those of 2.2(e), charpoly O(V_m, d, a) = b_(A_a) with q = p^d, so det O(V_m,d,a) = p^(dg) and trace O(V_m,d,a) = p^d tr(A_a).",
+     "hypotheses": [
+      "as 2.2(c), 2.2(e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FrobeniusPolynomials/CrystalInstance.lean, fibreTrace (whose route passes through the polynomial identity)"
+     },
+     "prerequisites": [
+      "target:2.2c",
+      "target:2.2d",
+      "target:2.2f"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "determinant constraint",
+       "kind": "characterisation",
+       "statement": "det O = p^(dg) times the product of the sigma_W-conjugates of e_a(det P), which (g) forces to be 1; invariant under P -> U P D^-1 sigmaGW(U)^-1 D by telescoping."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1(c)",
+    "§1.1(e)",
+    "§1.1(f)",
+    "§1.1(l)",
+    "§2.3(b)",
+    "§2.3(e)",
+    "§2.3(f)",
+    "§2.3(g)",
+    "§2.3(h)",
+    "§2.3(i)",
+    "§3.4",
+    "§3.4(a)",
+    "§3.4(b)"
+   ],
+   "what": "GW, Teichmuller evaluations, Witt vectors, D and E; Frobenius and Verschiebung of fibres, maps of universal vector extensions, coordinates, pc and v-tilde; the Artin-Schreier sequence (first statement), the ingredient on differentials, the coordinate ring of the kernel"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIII",
+   "sections": [
+    "§3.3(d)"
+   ],
+   "what": "tangent maps of lifted homomorphisms in coordinates; good test rings"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIV",
+   "sections": [
+    "§3.4(e)",
+    "§3.4(g)"
+   ],
+   "what": "packages, Verschiebung matrix V = P E with the naturality of P; comparisons (C1)-(C4) and the class of crystal theories"
+  },
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§3.5(c)"
+   ],
+   "what": "groups over a base, abelian schemes, tangent modules; isogenies and the image and degree theorems (Isog); the degree of Verschiebung (3.5(c)), in an example of Layer 1"
+  },
+  {
+   "roadmap": "AbelianDualityAndLiftingPartII",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(b)",
+    "§1.2(c)",
+    "§1.2(e)",
+    "§3.5(e)"
+   ],
+   "what": "weak completeness and dagger-finiteness, reductions, universal vector extensions and (UV), models and (Mod)"
+  },
+  {
+   "roadmap": "NeronModelsAndHeightsPartII",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(b)",
+    "§1.1(c)"
+   ],
+   "what": "Frobenius polynomial and trace, the theorem for G, the Frobenius-polynomial hypothesis (FP)"
+  },
+  {
+   "roadmap": "TransferToTheTorus",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "the trace sum over the points of the torus"
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A3.1",
+    "§A6.9"
+   ],
+   "what": "isogenies over a base, kernels, degree one; product form of determinants of polynomials; home of the addition §A6.44"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§3.8",
+    "§4.1"
+   ],
+   "what": "invariant differentials; etale iff formally etale"
+  },
+  {
+   "roadmap": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+   "sections": [
+    "§R07.2.18"
+   ],
+   "what": "Frobenius-fixed Witt vectors are Z_p; home of the addition §R07.1.45"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIII",
+   "what": "applies the crystalline trace identity 2.2(e) in its input at the characteristic"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "lists the statement of 2.2(e) among the inputs of its assembly"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "one-sided-resultant-recognition",
+   "title": "One-sided integer resultant tests for a p-adic polynomial",
+   "neededBy": [
+    "0.4"
+   ],
+   "detail": "For a prime p and monic P, Q in Q_p[X] of the same degree, if |Res(P,F)|_p <= |Res(Q,F)|_p for every F in Z[X] with Res(Q,F) nonzero, then P = Q. Route: extend to all F by F + p^N and continuity; approximate cQ by integer polynomials to find a common root; cancel its minimal polynomial; induct on the degree. Checks: degree 0; P = X + p, Q = X, F = X + p^2.",
+   "needs": "A one-sided recognition of a monic p-adic polynomial by integer resultant tests, beside the two-sided first lemma of §A6.9.",
+   "supplier": "AbelianSchemesAndArithmeticModuli",
+   "section": "Layer A6: Arithmetic Hom and exports"
+  },
+  {
+   "slug": "height-one-finite-group-schemes",
+   "title": "Finite group schemes of height one",
+   "neededBy": [
+    "1.1b"
+   ],
+   "detail": "For k a field of characteristic p and a finite group scheme N = Spec Lambda over k with trivial Frobenius, lifts u_1..u_r of a basis of m/m^2 give Lambda = k[X_1..X_r]/(X_i^p), r = dim Lie N, and N has order p^(dim Lie N) (the algebra isomorphism: Stix 2012, Proposition 48; Demazure 1972, Chapter II, §5, the reference Stix gives for his section on characteristic p). Route through invariant derivations D_i = (id tensor d_i) o Delta. Checks: alpha_p, mu_p, the kernel of the p^2-power map of G_a.",
+   "needs": "The structure and order of a finite group scheme over a field whose Frobenius is trivial.",
+   "supplier": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+   "section": "Layer R07.1: Finite flat group schemes and `p`-divisible groups"
+  }
+ ]
+}
