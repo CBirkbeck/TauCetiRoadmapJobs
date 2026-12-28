@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CategoricalOperatorAlgebras~37",
+  "head": "62d2d5302bc50576be53123e794de5d4a47a41f4",
+  "pr": 9794,
+  "folder": "CategoricalOperatorAlgebras",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 29 changed lines since ce70b86; checked the five Tau Ceti declarations added to the CA2 Dependencies and the four named in the docstring at the pin, the OperatorKTheory §2.3 citations of CA7 against main, 7 Katsura locators (seeded sample drew no target found by heading), the docstring's library claims, both editorial fingerprint kinds; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no output; 4 small corrections (2 in untouched text)",
+  "text": "94bb0096489ed316",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "62d2d5302bc50576be53123e794de5d4a47a41f4",
+   "head": "478f5687ca87322b6373f278a546b8c4cdfbfd88",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "CategoricalOperatorAlgebras"
+   ],
+   "corrections": true
+  }
+ }
+}
