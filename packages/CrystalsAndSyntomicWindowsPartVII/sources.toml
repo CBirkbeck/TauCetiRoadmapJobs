@@ -34,4 +34,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by OverconvergentLifts/Package.lean (the class TailPackage); the other 44 files of the locator were read at the same commit through the sources service. Same key as the family's other manifests."
-cited_for = ["1.1", "2.2", "2.3", "3.4", "3.5", "3.6", "3.7"]
+cited_for = ["1.1", "2.2", "2.3", "2.8", "3.4", "3.5", "3.6", "3.7", "3.9"]

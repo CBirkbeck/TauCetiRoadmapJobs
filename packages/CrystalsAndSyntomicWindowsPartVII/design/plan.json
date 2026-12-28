@@ -1,0 +1,1098 @@
+{
+ "roadmap": "CrystalsAndSyntomicWindowsPartVII",
+ "title": "Crystals and syntomic windows, part VII: the ends of the punctured line, congruence cells of Néron models, disks with Frobenius, and deep tails at the two ends",
+ "parent": "CrystalsAndSyntomicWindows",
+ "summary": "Serves finite Sha and the BSD rank and leading-coefficient formula over global function fields (DivisorClassesOnSurfacesOverFiniteFields, given named inputs) through CrystalsAndSyntomicWindowsPartVI and FunctionFieldLeadingTermsPartIII/IV: proves that the deep Selmer conditions of a family over the torus window of P^1 over F_p satisfy the tail hypothesis of the syntomic window comparison once the depth is at least a constant times n; builds the ends of the line in chart coordinates, the pair ring and matching, grids, congruence cells and disks, complete filtrations, smooth lifting, Lang's theorem on disks and on congruence levels, and adds the congruence filtration of a smooth group scheme to NeronModelsAndSemistableAbelianVarieties.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The ends of the line and the deep condition",
+   "targets": [
+    {
+     "id": "1.1.a",
+     "kind": "theorem",
+     "name": "chart_torusInclusion",
+     "statement": "For a ring R and an end v, Spec of toLaur_v : R[X] -> R[T,T^-1] (X |-> T^(sgn v)) followed by the chart of the end v of P^1_R is the torus inclusion; it is an open immersion; the two charts and the two maps form a pullback square over P^1_R; the torus over S is the pullback of the torus over R along P^1(f) for f : R -> S; and iota_v o toLaur_v is R[X] -> R[[X]] -> R((X)).",
+     "hypotheses": [
+      "R a commutative ring",
+      "v an end (0 or infinity)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GlobalFunctionFields/Chart.lean: toLaur, chart_j, chart_pullback, map_pullback, iota_toLaur"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.AlgebraicGeometry.projectiveLine",
+      "tauceti:TauCeti.AlgebraicGeometry.projectiveLine.polynomialChartι",
+      "tauceti:TauCeti.AlgebraicGeometry.projectiveLine.torusInclusion",
+      "mathlib:Polynomial.toLaurent",
+      "mathlib:LaurentPolynomial",
+      "mathlib:LaurentSeries",
+      "roadmap:NeronModelsAndHeights §1.1(a)",
+      "roadmap:NeronModelsAndHeights §1.1(b)"
+     ],
+     "tests": [
+      {
+       "name": "iota_infty_toLaur_infty",
+       "kind": "non-example",
+       "statement": "toLaur_inf(X) = T^-1 and iota_inf(T^-1) = T, so iota_inf o toLaur_inf sends X to X in R[[X]]; with iota_0 in its place and R nonzero, T^-1 has coefficient 1 != 0 in degree -1 and is not in the image of R[[X]] (over the zero ring the control says nothing)."
+      }
+     ]
+    },
+    {
+     "id": "1.1.b",
+     "kind": "theorem",
+     "name": "exists_ringHom_adicCompletion_comp",
+     "statement": "If S is b-adically complete and f : R -> S has f(a)S in b, some ring map from the a-adic completion of R to S restricts to f; hence every local map O_v -> S into a complete local ring extends to the completion at a place v of a base (existence). If R is a complete discrete valuation ring, k a field and f : R -> k[[X]] sends the maximal ideal into (X), takes the value X and is onto after the constant coefficient, then f is bijective.",
+     "hypotheses": [
+      "a ideal of R, b ideal of S, S b-adically complete",
+      "f(a)S contained in b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GlobalFunctionFields/Lift.lean: exists_completion_factor, Base.V.lift_completion; GlobalFunctionFields/LineLocal.lean: dvr_powerSeries_bijective"
+     },
+     "prerequisites": [
+      "mathlib:IsAdicComplete.liftRingHom",
+      "mathlib:AdicCompletion",
+      "mathlib:surjective_of_mk_map_comp_surjective",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1"
+     ],
+     "tests": [
+      {
+       "name": "X_value_needed",
+       "kind": "non-example",
+       "statement": "k[[t]] -> k[[X]], t |-> X^2 is local and onto on constant coefficients but not onto."
+      },
+      {
+       "name": "zero_ideal",
+       "kind": "degenerate",
+       "statement": "For a = 0 the completion is R and g = f."
+      }
+     ]
+    },
+    {
+     "id": "1.1.c",
+     "kind": "theorem",
+     "name": "completedLocalRing_end_equiv",
+     "statement": "For an end v of P^1 over F_p there is a unique ring isomorphism e_v from the completed local ring at v onto F_p[[X]] carrying the completed local point to the series point of the chart of v; it induces K_v = F_p((T)), under which F_p[T,T^-1] -> F_p(T) -> K_v is iota_v.",
+     "hypotheses": [
+      "p prime",
+      "v an end of the base Line_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GlobalFunctionFields/LineLocal.lean: seriesPt, completion_exists, completeEquiv, completeEquiv_pt, localEquiv, localEquiv_generic"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.b",
+      "mathlib:AlgebraicGeometry.SpecToEquivOfLocalRing",
+      "mathlib:IsFractionRing",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1",
+      "roadmap:NeronModelsAndHeights §1.1(b)"
+     ],
+     "api": [
+      {
+       "name": "uniqueness",
+       "role": "uniqueness",
+       "statement": "Two such isomorphisms agree: they agree on O_v and are continuous for the adic topologies."
+      }
+     ],
+     "tests": [
+      {
+       "name": "end_infinity_coordinate",
+       "kind": "computation",
+       "statement": "At infinity e_inf(T^-1) = X, so T goes to X^-1 = iota_inf(T) after renaming."
+      }
+     ]
+    },
+    {
+     "id": "1.1.d",
+     "kind": "theorem",
+     "name": "Joint.glue",
+     "statement": "A family f_i : R -> B_i is joint if it is jointly injective. For X -> S separated two R-points with equal images in S and over every B_i are equal; if the B_i are local and points x_i have a common closed point a and every function at a has a common preimage r, there is y in X(R) with images x_i; the same for points of a commutative group over a separated S lying over a given s.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Point.lean: Joint, Joint.pt, Joint.abs, Joint.agp, Joint.glue, Joint.glue_agp"
+     },
+     "prerequisites": [
+      "mathlib:AlgebraicGeometry.SpecToEquivOfLocalRing",
+      "mathlib:AlgebraicGeometry.Scheme.fromSpecStalk",
+      "mathlib:AlgebraicGeometry.IsSeparated",
+      "roadmap:AbelianDualityAndLifting §1.1(a)"
+     ],
+     "tests": [
+      {
+       "name": "pair_joint_iff_regular",
+       "kind": "non-example",
+       "statement": "Over Z/4 with w = 2 the element 2*omega of Pair(w) has start 0 and stop 0: (start, stop) is not joint."
+      }
+     ]
+    },
+    {
+     "id": "1.1.e",
+     "kind": "definition",
+     "name": "Matches",
+     "statement": "Pair(w) = QuadraticAlgebra R 0 w with start, stop and tangent_g; x matches t at w if some point over the path interval(s, w) has ends (0, x) and direction t. Matches w 0 0; matching is closed under sums and negatives and carried along ring maps f with f(w) = w'.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Pair.lean: Pair, Pair.start, Pair.stop, Pair.tangent, interval, Ends, Direction, Matches, Matches.zero, Matches.sub, Matches.map"
+     },
+     "prerequisites": [
+      "mathlib:QuadraticAlgebra",
+      "mathlib:DualNumber",
+      "roadmap:AbelianDualityAndLifting §1.1(g)"
+     ],
+     "tests": [
+      {
+       "name": "Ga_matches",
+       "kind": "computation",
+       "statement": "For G_a, Matches w x t iff x - w t lies in w^2 R."
+      },
+      {
+       "name": "Gm_matches",
+       "kind": "computation",
+       "statement": "For G_m, Matches w x t iff x = 1 + w t modulo w^2."
+      },
+      {
+       "name": "w_zero_or_unit",
+       "kind": "degenerate",
+       "statement": "Matches 0 x t iff x = 0; for w a unit every x matches every t."
+      }
+     ]
+    },
+    {
+     "id": "1.1.f",
+     "kind": "definition",
+     "name": "Grid.cell",
+     "statement": "A grid of G over k is an O(k)-point s with a K(k)-linear isomorphism e of the tangent module at s_K with K(k)^I; depth, gap gamma, hitting (gamma, j) and the congruence cell cell_gamma(j), a subgroup.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Cell.lean: Grid, Grid.coord, Grid.At, Grid.Gap, Grid.Hits, Grid.cell, Grid.mem_cell"
+     },
+     "prerequisites": [
+      "target:1.1.e",
+      "mathlib:PowerSeries",
+      "mathlib:LaurentSeries"
+     ],
+     "tests": [
+      {
+       "name": "Ga_grid_gap_one",
+       "kind": "computation",
+       "statement": "For G_a over Spec k, k a nonzero ring, with e = u^-1: gap 1, not gap 0; cell_1(j) = u^(j+1) k[[u]] for j >= 3 and u^2 k[[u]] for j = 2. Over the zero ring every gap, 0 included, holds."
+      }
+     ]
+    },
+    {
+     "id": "1.1.g",
+     "kind": "definition",
+     "name": "Family.disk",
+     "statement": "Base paths at an end, ar_v, path_v(R), geo_v with Frobenius; for a family over the torus window and a tangent basis b: grid(P), along_P, BothGaps_v, the slack slack_v (Hilbert choice), disks disk_P(gamma, j) = along_P(cell_gamma(j)) and expand_v; naturality of grid, along and disks along maps of base paths; tangent modules of N.G at path points finite projective.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Defs.lean: ProbeEnd, ar, path, geo, Family.grid, Family.along, Family.BothGaps, Family.slack, Family.disk, Family.expandDisk"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.c",
+      "target:1.1.f",
+      "roadmap:TransferToTheTorus §1.1",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(a)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.11",
+      "roadmap:AbelianDualityAndLifting §1.1(g)",
+      "roadmap:AbelianDualityAndLifting Addition 8"
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.1.h",
+     "kind": "definition",
+     "name": "Family.deep",
+     "statement": "deep_b(j) is the Selmer condition with arithmetic subgroup disk_ar_v(slack_v, j) and geometric subgroup expand_v^-1(disk_geo_v(slack_v, j)) at both ends; base change and Frobenius preserve it.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Defs.lean: Family.deep"
+     },
+     "prerequisites": [
+      "target:1.1.g",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1(g)"
+     ],
+     "tests": [
+      {
+       "name": "zero_family",
+       "kind": "degenerate",
+       "statement": "For A = 0 the deep condition is the zero condition."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Complete filtrations, congruence cells, disks and Frobenius",
+   "targets": [
+    {
+     "id": "2.2.a",
+     "kind": "theorem",
+     "name": "isCompleteFiltration_of_cofinal",
+     "statement": "F is complete from i when TauCeti.IsCompleteFiltration holds for n |-> F(n+i), subgroups read as Z-submodules. Prove: cofinality between two filtrations, images under injective additive maps, and extensions (f : X -> Y injective and additive, g : Y -> Z additive, G decreasing, F and H complete, G(n) meet ker g = f(F(n)) and g(G(n)) = H(n): then G is complete). Cited from Tau Ceti through that dictionary: complete from i implies complete from j >= i (IsCompleteFiltration.comp_add_right), and the onto criterion relative to a subgroup B containing f(X), graded-onto for B = Y (IsCompleteFiltration.surjOn applied to n |-> F(n+i) and n |-> B meet G(n+i)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Complete.lean: Complete, cofinal, mono, solve, onto_subgroup, onto, map, extension"
+     },
+     "prerequisites": [
+      "mathlib:AddSubgroup",
+      "mathlib:AddSubgroup.toIntSubmodule",
+      "mathlib:AddMonoidHom.toIntLinearMap",
+      "tauceti:TauCeti.IsCompleteFiltration",
+      "tauceti:TauCeti.IsCompleteFiltration.comp_add_right",
+      "tauceti:TauCeti.IsCompleteFiltration.surjOn"
+     ],
+     "tests": [
+      {
+       "name": "three_adic_Z",
+       "kind": "non-example",
+       "statement": "3^n Z on Z is separated but not complete (the partial sums of sum 3^k need 2a + 1 in every 3^n Z)."
+      },
+      {
+       "name": "times_three_not_graded_onto",
+       "kind": "non-example",
+       "statement": "Multiplication by 3 on Z_3 with F(n) = G(n) = 3^n Z_3 and B = Z_3 is 0 on every graded piece, and 1 in G(0) is not 3x for any x in Z_3: the graded hypothesis of (onto) is genuine."
+      },
+      {
+       "name": "extension_needs_additive",
+       "kind": "non-example",
+       "statement": "With X = R[[t]], F(n) = t^n X, Y = R[t], G(n) = t^n Y, Z = 0, g = 0 and f a bijection with f(0) = 0 carrying the series of order exactly n onto the polynomials of order exactly n (both of the cardinality of the continuum), f(F(n)) = G(n) = G(n) meet ker g and g(G(n)) = 0, but G is not complete: a limit of the partial sums of sum t^r would be a polynomial with every coefficient 1. The extension clause needs f additive."
+      }
+     ]
+    },
+    {
+     "id": "2.2.b",
+     "kind": "theorem",
+     "name": "Matches.finer",
+     "statement": "U(w) = ker G(cut_w); Matches w x t implies x in U(w); U(w) <= U(a) for a | w; scaling; dependence on t modulo w; Pair(w) local for w a nonunit of a local R; for R a local domain, w != 0 and a | w a nonunit, x in U(wa) iff t = 0 modulo a; for S separated every x in U(w) is the stop of a path; for S affine U(w) is the congruence subgroup of CSW III 2.2(c).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Matches.lean: U, U_mono, Matches.mem, Matches.change, Matches.scale; SelmerFiltrations/Finer.lean: Pair.isLocalRing, Matches.finer, exists_interval"
+     },
+     "prerequisites": [
+      "target:1.1.d",
+      "target:1.1.e",
+      "roadmap:CrystalsAndSyntomicWindowsPartIII §2.2(c)"
+     ],
+     "tests": [
+      {
+       "name": "domain_needed",
+       "kind": "non-example",
+       "statement": "Over k[s,t]_(s,t)/(st), w = a = s: 0 matches t at s and lies in U(s^2), but t is not 0 modulo s."
+      }
+     ]
+    },
+    {
+     "id": "2.2.c",
+     "kind": "theorem",
+     "name": "smooth_lift",
+     "statement": "For R local, p : R -> D onto with R complete for ker p and X -> S smooth, every point of X over D above s lifts to R; for G smooth, G(s) -> G(s over D) is onto.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Hensel.lean: smooth_lift, agp_lift"
+     },
+     "prerequisites": [
+      "mathlib:Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete",
+      "mathlib:AlgebraicGeometry.SpecToEquivOfLocalRing",
+      "mathlib:AlgebraicGeometry.Smooth"
+     ],
+     "tests": [
+      {
+       "name": "completeness_needed",
+       "kind": "non-example",
+       "statement": "x^2 = 1 + t over F_p[t]_(t), p odd: x = 1 modulo t does not lift."
+      }
+     ]
+    },
+    {
+     "id": "2.2.d",
+     "kind": "theorem",
+     "name": "realize",
+     "statement": "For G smooth and R local noetherian w-adically complete, every tangent vector is matched at w; for S separated, R a local domain and Tan onto modulo w, every x in U(w) matches some t; for R local w-adically complete and S separated, U(w^n) is complete from 1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Realize.lean: realize, exists_matches; SelmerFiltrations/Cauchy.lean: complete_multiples, complete_U"
+     },
+     "prerequisites": [
+      "target:2.2.a",
+      "target:2.2.b",
+      "target:2.2.c",
+      "target:1.1.d",
+      "mathlib:AdicCompletion.ofTensorProductEquivOfFiniteNoetherian",
+      "gap:congruence-filtration-smooth-group",
+      "tauceti:TauCeti.isCompleteFiltration_pow_smul_top"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.2.e",
+     "kind": "theorem",
+     "name": "IsBC.eq_zero_iff_of_surjective",
+     "statement": "For a surjection with kernel a and a base change M -> N, x dies iff x in aM; the transposed stalk map of a base change along a closed immersion is onto with kernel J_x M_x; for G smooth Tan_s G is finite projective and its formation is a base change.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CoherentSheaves/CutPush.lean: IsBC.eq_zero_iff_of_surjective, IsBC.surjective_transpose_closed, IsBC.ker_transpose_closed; SelmerFiltrations/Grid.lean: tan_cut_surj, tan_cut_eq_zero"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §1.1(g)",
+      "roadmap:AbelianDualityAndLifting Addition 8",
+      "roadmap:NeronModelsAndHeights (A3)"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.2.f",
+     "kind": "theorem",
+     "name": "Gap.level_le_cell",
+     "statement": "Absorption and eventual gaps for finite I; lattices; levels complete from 1 with the matching criteria and n level(l) <= level(2l) for (n : k) = 0; cells below levels, decreasing, realising every vector; for 3 gamma < j: membership through L_gamma, the sandwich level(j+gamma) <= cell_gamma(j), completeness from j, the residue step, and bijectivity of n with (n : k) != 0.",
+     "hypotheses": [
+      "k a field",
+      "G smooth over a separated S",
+      "a grid with index set I over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Absorb.lean: absorb; SelmerFiltrations/Grid.lean: eventually_gap, lattice, Gap.lattice_cancel; SelmerFiltrations/Depth.lean: level, level_complete, level_double, cell_le_level, Gap.mem_iff, Gap.level_le_cell, Gap.complete, Gap.next, Gap.cell_bij"
+     },
+     "prerequisites": [
+      "target:2.2.a",
+      "target:2.2.b",
+      "target:2.2.d",
+      "target:2.2.e",
+      "target:1.1.f",
+      "mathlib:Module.FinitePresentation.exists_lift_of_isLocalizedModule",
+      "mathlib:IsLocalization.Away"
+     ],
+     "tests": [
+      {
+       "name": "Ga_sandwich_attained",
+       "kind": "computation",
+       "statement": "For the grid e = u^-1 of G_a, cell_1(j) = level(j+1) for j >= 4."
+      },
+      {
+       "name": "Gm_level_double",
+       "kind": "computation",
+       "statement": "For G_m in characteristic p, (1 + u^l y)^p lies in level(pl) inside level(2l)."
+      },
+      {
+       "name": "char_p_not_bijective",
+       "kind": "non-example",
+       "statement": "For (n : k) = 0 and G_a, n x = 0: not injective on a nonzero cell."
+      }
+     ]
+    },
+    {
+     "id": "2.3.a",
+     "kind": "theorem",
+     "name": "fixed_phi",
+     "statement": "x in kbar is fixed by phi iff x in F_p; a periodic series is fixed by coefficientwise phi iff its coefficients lie in F_p.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerComplexes/Fixed.lean: fixed_φk, fixed_φL"
+     },
+     "prerequisites": [
+      "mathlib:ZMod.pow_card",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(a)"
+     ],
+     "tests": [
+      {
+       "name": "F4_not_fixed",
+       "kind": "computation",
+       "statement": "p = 2, alpha in F_4 \\ F_2: phi(alpha) = alpha + 1."
+      }
+     ]
+    },
+    {
+     "id": "2.3.b",
+     "kind": "theorem",
+     "name": "returns_disk",
+     "statement": "Finitely many returning points have a common period; for G smooth, R local and phi local fixing s, x returns iff its function values return; a series returns iff periodic; x returns under phi_v iff it is in the image of expand_v, which is injective.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Periodic.lean: syncReturns, returns_pt, returns_full, expandDisk_inj, returns_disk"
+     },
+     "prerequisites": [
+      "mathlib:Function.periodicPts",
+      "mathlib:Function.IsPeriodicPt.mul_const",
+      "target:1.1.d",
+      "target:1.1.g",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(a)"
+     ],
+     "tests": [
+      {
+       "name": "nonperiodic_series",
+       "kind": "non-example",
+       "statement": "A series with coefficients generating F_(p^(2^i)) does not return."
+      }
+     ]
+    },
+    {
+     "id": "2.3.c",
+     "kind": "theorem",
+     "name": "disk_complete",
+     "statement": "For a base path over a field with grid of gap gamma and 3 gamma < j: along_P injective; disks complete from j; signals exist, characterise disks, subtract, are natural, vanish exactly on the next disk and are unique; n with (n : R) != 0 is bijective; for I finite BothGaps_v(slack_v).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Disk.lean: along_inj, slack_spec, Signal, signal_iff, disk_complete, disk_bij, signal_surj, Signal.next, Signal.unique"
+     },
+     "prerequisites": [
+      "target:2.2.f",
+      "target:2.2.a",
+      "target:1.1.g"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.3.d",
+     "kind": "theorem",
+     "name": "disk_fixed",
+     "statement": "If BothGaps_v(gamma), 3 gamma < j and y in the geometric disk is phi_v-fixed, y is the base change of a point of the arithmetic disk.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Disk.lean: disk_fixed"
+     },
+     "prerequisites": [
+      "target:2.3.a",
+      "target:2.3.c",
+      "target:2.2.a"
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.3.e",
+     "kind": "theorem",
+     "name": "disk_lang",
+     "statement": "If grid(geo_v) has gap gamma, 3 gamma < j and d >= 1, x |-> x - phi_v^d(x) maps the geometric disk of depth j onto itself.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SelmerFiltrations/Disk.lean: Signal.φiter, disk_lang"
+     },
+     "prerequisites": [
+      "target:2.3.c",
+      "target:2.2.a",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(f)"
+     ],
+     "tests": [
+      {
+       "name": "arithmetic_path_fails",
+       "kind": "non-example",
+       "statement": "For a family with A of positive relative dimension (I nonempty), gamma = slack_v and 3 gamma < j, 2.3(c) gives a point of disk_ar_v(gamma, j) with nonzero signal in F_p^I; phi is the identity on F_p((T)), so x - phi^d(x) = 0 misses it. For the zero family both disks are 0 and the map is onto."
+      }
+     ]
+    },
+    {
+     "id": "2.8.a",
+     "kind": "theorem",
+     "name": "level_lang",
+     "statement": "For G smooth separated commutative of finite type over F_q[[u]], d >= 1 a multiple of log_p q and j >= 1, x |-> x - G(phi^d)(x) maps the points over kbar[[u]] trivial modulo u^j onto themselves.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "route written here: the level form of SelmerFiltrations/Disk.lean disk_lang, with the levels of SelmerFiltrations/Depth.lean (level, level_complete)"
+     },
+     "prerequisites": [
+      "target:2.2.a",
+      "gap:congruence-filtration-smooth-group",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(f)",
+      "roadmap:NeronModelsAndHeights (A3)"
+     ],
+     "tests": [
+      {
+       "name": "Gm_levels",
+       "kind": "computation",
+       "statement": "For G_m, x/phi^d(x) = 1 + u^j (z - phi^d z) modulo u^(j+1)."
+      },
+      {
+       "name": "level_zero_fails",
+       "kind": "non-example",
+       "statement": "For the constant group Z/2, level_0 = Z/2 with trivial Frobenius: x - phi^d x = 0 is not onto."
+      },
+      {
+       "name": "twisted_identification",
+       "kind": "non-example",
+       "statement": "An isomorphism of the graded piece as groups alone does not fix the Frobenius action: for G_a, p = 2, d = 1, composing the identification of the piece kbar with multiplication by alpha in F_4 minus F_2 transports G(phi) to z |-> alpha^2 phi(z), which is alpha^2 != 1 at z = 1; the naturality of clause (v) of the added section gives phi."
+      },
+      {
+       "name": "zero_iterate_fails",
+       "kind": "non-example",
+       "statement": "d = 0 is excluded: for G_a over F_p[[u]] and j = 1, x - G(phi^0)(x) = 0 for every x, so the image is 0 and misses u in level_1 = u kbar[[u]]."
+      }
+     ]
+    },
+    {
+     "id": "2.8.b",
+     "kind": "theorem",
+     "name": "level_frobenius_descent",
+     "statement": "For G smooth separated commutative of finite type over F_q[[u]] and d >= 1 a multiple of log_p q, G(F_(p^d)[[u]]) -> G(kbar[[u]]) is injective with image the G(phi^d)-fixed points, also on the points trivial modulo u^j.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "route written here: the level form of SelmerFiltrations/Disk.lean disk_fixed and SelmerComplexes/Fixed.lean fixed_φk"
+     },
+     "prerequisites": [
+      "target:2.3.a",
+      "mathlib:AlgebraicGeometry.SpecToEquivOfLocalRing"
+     ],
+     "tests": [
+      {
+       "name": "Ga_fixed",
+       "kind": "computation",
+       "statement": "For G_a the fixed series are those over F_(p^d)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The construction at an end",
+   "targets": [
+    {
+     "id": "3.4.a",
+     "kind": "definition",
+     "name": "sea",
+     "statement": "The sea probe sea_v (L_f over kbar((u)) with s, r, rho, sigma, delta_v), ocean_v from the local probe, turn_v and twist_v.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Ocean.lean: sea, ocean, turn, turn_ocean, twist"
+     },
+     "prerequisites": [
+      "target:1.1.g",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(h)",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §2.2(a)",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §2.2(f)"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.4.b",
+     "kind": "construction",
+     "name": "fleet",
+     "statement": "Arrays, knob(h), hall_v(I), the fleet ring Fleet_I = K(W^I)-dagger with joint out_i, the fleet probe, peaks, the order bound and big(h) with out_i(big h) = u^(h_i).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Array.lean: jointO, jointK, knob, hall; OverconvergentLifts/Fleet.lean: Fleet, out, joint, fleet, peak, bound; LaurentSeries/Bound.lean: order_bound; OverconvergentLifts/Reindex.lean: big, out_big"
+     },
+     "prerequisites": [
+      "target:1.1.d",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1(a)",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(j)",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(h)"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.4.c",
+     "kind": "definition",
+     "name": "fast",
+     "statement": "Ticks (n, j), n > 0, and the fast filter generated by {C n <= j}; closure of eventual properties under j' >= j, n + 1 and floor(j/2).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Fast.lean: Tick, fast, eventually_fast, fast_enough, fast_min, fast_later, fast_more, fast_half"
+     },
+     "prerequisites": [
+      "mathlib:Filter"
+     ],
+     "tests": [
+      {
+       "name": "exponential_not_eventual",
+       "kind": "non-example",
+       "statement": "n <= j holds eventually; 2^n <= j does not."
+      }
+     ]
+    },
+    {
+     "id": "3.4.d",
+     "kind": "construction",
+     "name": "Tube.probe",
+     "statement": "Tubes (w, wbar, lambda) and their probes on Pair(w) with sigma(x + y omega) = sigma x + w^(p-1) sigma(y) omega and delta(x + y omega) = delta x + (lambda y + delta y) omega, Pair(w) being a good test ring (free of rank two over T); start, stop, base and scaled maps; the fibre F and the kiss map to the good test ring F[eps].",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Tube.lean: Pair.good, Tube, frob, rel, probe, start, stop, base, scale_exists; OverconvergentLifts/Kiss.lean: Fiber, fiber_good, goodDual, kiss, kissFrob"
+     },
+     "prerequisites": [
+      "target:1.1.d",
+      "target:1.1.e",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §2.2(a)",
+      "roadmap:CrystalsAndSyntomicWindows §1.2(a)"
+     ],
+     "tests": [
+      {
+       "name": "sigma_omega_consistent",
+       "kind": "computation",
+       "statement": "(w^(p-1) omega)^2 = w^p (w^(p-1) omega) = sigma(w) sigma(omega)."
+      }
+     ]
+    },
+    {
+     "id": "3.4.e",
+     "kind": "theorem",
+     "name": "lift_matches",
+     "statement": "Lifts with dev prescribed modulo w^2 over a tube; near(Z); the kernel clause; lifts of a point matching a tangent vector at wbar; near carried along maps.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Germ.lean: lift, near, near_adv, Tube.near_kernel; OverconvergentLifts/Lift.lean: lift_matches"
+     },
+     "prerequisites": [
+      "target:3.4.d",
+      "target:1.1.e",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(e)",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §2.3(a)"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.4.f",
+     "kind": "theorem",
+     "name": "gather",
+     "statement": "Gathering: points of the geometric disks of depths h_i + gamma (h_i > 2 gamma) are the coordinates of a point over hall_v(I) matching a tangent vector at knob(h) with coordinates u^gamma z_i and residues signals.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Gather.lean: matches_product, gather"
+     },
+     "prerequisites": [
+      "target:3.4.b",
+      "target:2.2.e",
+      "target:2.2.f",
+      "target:2.3.c",
+      "target:1.1.d"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.5.a",
+     "kind": "theorem",
+     "name": "band_lang",
+     "statement": "Bands, rows, completeness, reduction onto, spin and Lang on bands.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Row.lean: digit, spread_bij, band, row, band_step, row_surj, band_down_surj, band_complete, spin, row_spin, band_lang"
+     },
+     "prerequisites": [
+      "target:2.2.a",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(f)",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(h)"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.5.b",
+     "kind": "theorem",
+     "name": "bot_bij",
+     "statement": "Eventual estimates for H x, H sigma(x), Insertion, Correction, theta and bot, with bot bijective on bands.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Waves.lean: matrix_estimate, band_sig, matrix_gain, Insertion, insertion, Insertion.correct, θ_insert, bot_gain, bot_bij"
+     },
+     "prerequisites": [
+      "target:3.5.a",
+      "target:3.4.c",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(j)",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §2.3(c)"
+     ],
+     "tests": [
+      {
+       "name": "correction_p3",
+       "kind": "computation",
+       "statement": "In W_2 for p = 3, 3r = 0 forces r in 3 W_2, reducing to 0 in W_1; at the same precision 3*1 = 0 in W_1 with 1 != 0, so the precision must drop; at n + 1 = 1 the conclusion lies in W_0 = 0."
+      },
+      {
+       "name": "orders_superadditive",
+       "kind": "non-example",
+       "statement": "At p = 3, 3 + u in W_2((u)) has order >= 0 and not >= 1, while (3 + u)^2 = 6u + u^2 has order >= 1: only lower bounds for orders add under products."
+      }
+     ]
+    },
+    {
+     "id": "3.6.a",
+     "kind": "definition",
+     "name": "Picture",
+     "statement": "Pictures, key, reading at j, places and wings, trays, accurate, faithful and coherent trays.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Picture.lean: Picture, key, key_zero, Reads, Place, wing, Tray, Accurate, Fidelity, Coherent"
+     },
+     "prerequisites": [
+      "target:1.1.h",
+      "target:2.3.c",
+      "target:3.4.a",
+      "target:3.5.a",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §2.3(a)"
+     ],
+     "tests": [
+      {
+       "name": "key_criterion",
+       "kind": "characterisation",
+       "statement": "key(z) = 0 iff z = D y; with diag(1, p) the criterion would test I_2 instead."
+      }
+     ]
+    },
+    {
+     "id": "3.6.b",
+     "kind": "construction",
+     "name": "spring",
+     "statement": "Springs spring_v(h) with w = big(h), and reindexing maps of fleets under which spring(e).w divides the image of spring(h).w.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Reindex.lean: reindex, spring, spring_reindex"
+     },
+     "prerequisites": [
+      "target:3.4.b",
+      "target:3.4.d"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.6.c",
+     "kind": "theorem",
+     "name": "ticket",
+     "statement": "Order estimates for multiples of big(h) and big(h)^2, and tickets.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Error.lean: first_order, second_order, ticket"
+     },
+     "prerequisites": [
+      "target:3.4.b",
+      "target:3.4.c"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.6.d",
+     "kind": "theorem",
+     "name": "launch",
+     "statement": "There is q in near(spring_v(wing)) whose tray is accurate and eventually faithful.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Launch.lean: launch"
+     },
+     "prerequisites": [
+      "target:3.4.e",
+      "target:3.4.f",
+      "target:3.6.b",
+      "target:3.6.c"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.6.e",
+     "kind": "theorem",
+     "name": "tray_exists",
+     "statement": "That tray is eventually coherent; a tray accurate, eventually faithful and coherent exists.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Coherence.lean: coherent, tray_exists"
+     },
+     "prerequisites": [
+      "target:3.6.d",
+      "target:3.5.b",
+      "target:3.4.e"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.7.a",
+     "kind": "definition",
+     "name": "Collar.B",
+     "statement": "Collar groups B(n, j) generated by ships; Good(n, j); Good holds eventually.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Collar.lean: Ship, B, Good, good"
+     },
+     "prerequisites": [
+      "target:3.6.e",
+      "target:3.5.b"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.7.b",
+     "kind": "theorem",
+     "name": "Collar.pt_surj",
+     "statement": "At a good tick: B(n, j) is the set of ships, contains net, meets ins exactly in the strip, reads at j, maps onto disk(j) with kernel net, is Frobenius-stable, decreasing, and reduces onto B(m, j).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Collar.lean: unpack, net_le, ins_iff, reads, pt_surj, kernel, spin_mem, dec, down_map"
+     },
+     "prerequisites": [
+      "target:3.7.a",
+      "target:3.5.a"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.7.c",
+     "kind": "theorem",
+     "name": "Steady.d_exact",
+     "statement": "Steady(n, j): completeness, d-bar onto the strip, exactness and injectivity of lift.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Exact.lean: Steady, Steady.complete, Steady.d_surj, Steady.d_exact, Steady.lift_inj"
+     },
+     "prerequisites": [
+      "target:3.7.b",
+      "target:2.2.a",
+      "target:3.5.b"
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.7.d",
+     "kind": "theorem",
+     "name": "per_lang",
+     "statement": "Periodic subgroups: extension and Lang lemmas; returning elements at an end.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/Return.lean: per_extension, per_lang; OverconvergentLifts/Enter.lean: perM, perQ, perPt, injectQ"
+     },
+     "prerequisites": [
+      "target:2.3.b",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(i)",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §3.6"
+     ],
+     "tests": [
+      {
+       "name": "torsion_needed",
+       "kind": "non-example",
+       "statement": "Z^2 with f(x, y) = (x, x + y), g = first projection, A' = X: (1, 0) does not return."
+      }
+     ]
+    },
+    {
+     "id": "3.7.e",
+     "kind": "theorem",
+     "name": "deep_tails",
+     "statement": "For p prime, a family over the torus window, a universal vector extension U of A, a model m over GW and a package c of m with tangent basis b, there is C with Tail(c, deep_b(j), n, j) for all n > 0 and j >= C n.",
+     "hypotheses": [
+      "p prime",
+      "f a family over the torus window of P^1 over F_p",
+      "U a universal vector extension of A",
+      "m a model of U over GW",
+      "c a package of m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "OverconvergentLifts/ExactResolution.lean: side, the instance of TailPackage; OverconvergentLifts/Package.lean: TailPackage; SyntomicCohomology/Tail.lean: TailSide, Tail; Assembly/BirchSwinnertonDyer.lean: Depth.TailPackage.functionBSD"
+     },
+     "prerequisites": [
+      "target:3.7.b",
+      "target:3.7.c",
+      "target:3.7.d",
+      "target:2.3.e",
+      "target:3.5.a",
+      "target:3.5.b",
+      "target:3.4.c",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §3.7(a)",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1(g)",
+      "roadmap:CrystalsAndSyntomicWindowsPartIV §3.4(e)",
+      "roadmap:TransferToTheTorus §1.1",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5(e)"
+     ],
+     "tests": [
+      {
+       "name": "zero_family",
+       "kind": "degenerate",
+       "statement": "For A = 0 every field holds with B = 0 and any C."
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "deep_tails_any_slack",
+     "statement": "For every pair gamma of gaps of grid(geo_v) at the two ends there is C (depending on gamma) with Tail(c, deep_(b,gamma)(j), n, j) for all n > 0 and j >= C n; 3.7(e) is the case gamma_v = slack_v.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "route written here: OverconvergentLifts (Picture.lean: r, gap) with gamma_v for slack_v; SyntomicCohomology/Tail.lean: Tail reads only the geometric half"
+     },
+     "prerequisites": [
+      "target:3.7.e",
+      "target:2.3.c",
+      "target:1.1.h",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §3.7(a)",
+      "target:2.2.e",
+      "target:3.4.c",
+      "target:3.5.b",
+      "target:3.6.e"
+     ],
+     "tests": [
+      {
+       "name": "admissible_not_slack",
+       "kind": "characterisation",
+       "statement": "The arithmetic and geometric grids have the same gaps (faithfully flat base change of lattices), so the admissible gamma_v are the numbers at least the least gap, slack_v among them."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(c)",
+    "§1.1(f)",
+    "§1.1(g)",
+    "§1.1(h)",
+    "§1.1(i)",
+    "§1.1(j)",
+    "§1.1(k)",
+    "§1.1(l)",
+    "§1.2(a)",
+    "§2.3(g)"
+   ],
+   "what": "rings of the punctured line, returning elements and periodic series, the Lang property, the order bound and supports, tails of order j, the matrix D, finite projective algebras over test rings, tangent bases"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIII",
+   "sections": [
+    "§2.2(c)"
+   ],
+   "what": "the congruence subgroup over an affine base (comparison clause of 2.2(b))"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIV",
+   "sections": [
+    "§3.4(e)"
+   ],
+   "what": "packages of a model, their laws and the first-order law (N)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "sections": [
+    "§1.1(g)",
+    "§2.2(a)",
+    "§2.2(f)",
+    "§2.3",
+    "§3.6",
+    "§3.7",
+    "§3.7(a)"
+   ],
+   "what": "Selmer conditions, probes and local probes, the lift torsor modulo p^n, tails of order j (§3.6), tail vectors (opening of §3.7), tail sides and the tail hypothesis (§3.7(a))"
+  },
+  {
+   "roadmap": "NeronModelsAndHeights",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(b)",
+    "§2.2",
+    "(A3)"
+   ],
+   "what": "Laurent rings and end maps, the line over F_p with its torus window and ends, Néron models over a base, the Lie bundle"
+  },
+  {
+   "roadmap": "TransferToTheTorus",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "families over a window"
+  },
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(g)",
+    "Addition 8"
+   ],
+   "what": "commutative groups over a base, points, transport, tangent modules"
+  },
+  {
+   "roadmap": "AbelianDualityAndLiftingPartII",
+   "sections": [
+    "§1.1(a)",
+    "§1.2(c)",
+    "§3.5(e)"
+   ],
+   "what": "weak completions relative to a subring, universal vector extensions, models"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "bases, places and the completions"
+  },
+  {
+   "roadmap": "NeronModelsAndSemistableAbelianVarieties",
+   "sections": [
+    "§1.11",
+    "Layer 2"
+   ],
+   "what": "the invariant-differential lattice of a Néron model; the added section on the congruence filtration of a smooth group scheme"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartII",
+   "what": "1.1(c), (e)-(h), 2.2(c), (e), (f), 2.3(a)-(e) and the added congruence filtration: deep local conditions, volumes, killing bounds"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIII",
+   "what": "1.1(h), 3.7(e) (and 3.9): deep conditions and the constant of their tails"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "3.7(e): the class of deep tails in the assembly"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "congruence-filtration-smooth-group",
+   "title": "The congruence filtration of a smooth group scheme",
+   "neededBy": [
+    "2.2.d",
+    "2.8.a"
+   ],
+   "detail": "Let R be a local noetherian ring, w-adically complete for a nonunit w, G a smooth separated group scheme over R, Lie(G) its tangent module at the identity, G_j the points trivial modulo w^j (j >= 1). (i) G(R) -> G(R/w^j) is onto. (ii) The G_j decrease, meet in the identity, and every sequence with x_n^-1 x_(n+1) in G_n has x with x_n^-1 x in G_n (needs only R local, w-adically complete, G separated). (iii) For 1 <= i <= j, G_j/G_(j+i) = Lie(G) tensor (w^j)/(w^(j+i)); over a DVR, G_j/G_(j+1) = Lie(G_k) tensor (w^j)/(w^(j+1)); for local R and ideals J in I != R with I^2 in J and R J-adically complete, G_I/G_J = Lie(G) tensor I/J. (iv) For G commutative, integers invertible in R are bijective on G_1. (v) The isomorphisms of (iii) can be taken to be those induced by x |-> (x* - eps) restricted to the identity ideal, and so taken they are natural: for a local homomorphism f : R -> R' to a local noetherian ring R', w'-adically complete for a nonunit w' with f(w) in w'R', and G' = G x_R R', transport maps G_j into G'_j and the induced map G_j/G_(j+i) -> G'_j/G'_(j+i) is l tensor a |-> l' tensor f(a), with l |-> l' the base-change map Lie(G) -> Lie(G'); likewise in the ideal form when f(I) in I' and f(J) in J'. Route: formal smoothness lifting on an affine neighbourhood of the closed point (Mathlib Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete, AlgebraicGeometry.SpecToEquivOfLocalRing); gluing by completeness; the conormal map x |-> (x* - eps) restricted to the identity ideal; (iv) from (ii) and (iii); (v) from the base change of the conormal module of the identity section (e*Omega) along the local map f.",
+   "needs": "NeronModelsAndSemistableAbelianVarieties, whose Layer 2 has only the elliptic reduction filtration (§2.6), must state the congruence filtration with graded pieces Lie(G) tensor (w^j)/(w^(j+i)) of a smooth separated group scheme, not assumed affine, over a local noetherian adically complete ring, with the isomorphisms natural along local homomorphisms of such rings.",
+   "supplier": "NeronModelsAndSemistableAbelianVarieties",
+   "section": "Layer 2: special fibres and component groups (a new section at its end, after §2.9 and after NeronModelsAndHeights' (A2))"
+  }
+ ]
+}
