@@ -3,7 +3,7 @@
 Let `R` be a henselian local ring with residue field `k`, `G` a smooth commutative group scheme over
 `R` and `n` a positive integer invertible in `R`. Prove that reduction `G(R)[n] → G(k)[n]` is
 bijective; hence, for every prime `ℓ` invertible in `R`, reduction induces isomorphisms
-`TateModule ℓ (G(R)) ≅ TateModule ℓ (G(k))` and `V_ℓ G(R) ≅ V_ℓ G(k)`. No properness and no discrete
+`TauCeti.TateModule ℓ (G(R)) ≅ TauCeti.TateModule ℓ (G(k))` and `V_ℓ G(R) ≅ V_ℓ G(k)`. No properness and no discrete
 valuation is assumed; 5.0a is the case of an abelian scheme over a henselian discrete valuation ring,
 with its Galois equivariance.
 
@@ -17,7 +17,7 @@ affine open `Spec B` with `B` étale over `R`, and the `R`-algebra maps `B → k
 surjectivity, and two sections with the same reduction both factor through that affine open, `Spec R`
 being local, so they agree. The isomorphisms on Tate modules follow level by level, compatibly with
 the transition maps.
-*Needs:* 5.0a; SchemeAndStackFoundations §§0.14, 3.8 and 4.1; Tau Ceti `TateModule`.
+*Needs:* SchemeAndStackFoundations §§0.14, 3.8 and 4.1; Tau Ceti `TauCeti.TateModule`.
 
 **Checks.**
 

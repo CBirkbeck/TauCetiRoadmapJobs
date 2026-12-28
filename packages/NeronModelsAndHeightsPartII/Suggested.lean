@@ -45,11 +45,17 @@ Headline theorems stated here (README section, Lean name):
 Not statable at the pins:
 
 * 2.2 (c), the local factors theorem, and with it 2.2 (d) and 2.8: their local polynomial is
-  defined by geometric Frobenius on the inertia invariants of `H¹(A_K̄, ℚ_ℓ)`, which needs the
-  action of automorphisms of `K̄` on first `ℓ`-adic étale cohomology. Mathlib's
-  `AlgebraicGeometry.Scheme.EllAdicCohomology` is a bare group with no pullback along morphisms of
-  schemes and no `ℚ_ℓ`-structure, and no other carrier at the pins gives the action; 2.8 also
-  needs the local Euler factor of ArithmeticGaloisRepresentations §6.3, which the pins lack.
+  defined by geometric Frobenius on the inertia invariants of `H¹(A_K̄, ℚ_ℓ)`, the `ℚ_ℓ`-vector
+  space `ℚ_ℓ ⊗ lim_n H¹(A_K̄, ℤ/ℓⁿ)` with the linear action of automorphisms of `K̄`. At each finite
+  level the pins give the action: Tau Ceti's `CategoryTheory.Sheaf.H.pullback`, with
+  `AlgebraicGeometry.Scheme.Hom.smallEtalePullback` and
+  `AlgebraicGeometry.Scheme.Hom.smallEtalePullbackConstantSheafIso`, pulls `H¹(A_K̄, ℤ/ℓⁿ)` back
+  along `id × Spec σ`. What the pins lack is the `ℓ`-adic carrier: `Sheaf.H` is an additive group
+  only, with no limit over `n` carrying a `ℚ_ℓ`-structure; Mathlib's
+  `AlgebraicGeometry.Scheme.EllAdicCohomology` is a bare additive group with no pullback and no
+  `ℚ_ℓ`-structure; and the rational limit with its linear action is a construction, not a simple
+  definition. 2.8 also needs the local Euler factor of ArithmeticGaloisRepresentations §6.3, which
+  the pins lack.
 
 A roadmap file cannot import another, so the duality predicate of
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2 (b) is restated here with that roadmap's

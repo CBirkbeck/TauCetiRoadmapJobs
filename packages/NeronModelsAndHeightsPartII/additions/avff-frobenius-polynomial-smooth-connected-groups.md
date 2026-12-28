@@ -4,13 +4,16 @@ Let `G` be a smooth commutative group scheme over `K`, separated and of finite t
 connected, of dimension `d`. For a finite extension `L` of `K` of degree `r`, the group `G(L)` of
 `L`-points is finite, and its order depends only on `r` (the argument of 1.2: any two extensions of
 degree `r` are `K`-isomorphic), written `#G(𝔽_{q^r})`. Geometric Frobenius is the inverse of the arithmetic Frobenius `x ↦ x^q`
-of `K^{sep}`, acting on `G(K^{sep})` through points. Prove:
+of `K^{sep}`, acting on `G(K^{sep})` through points. This section is stated with geometric Frobenius,
+while the Frobenius `π_A` of the Conventions is arithmetic: on `V_ℓ A` of an abelian variety `A` of
+dimension `g` geometric Frobenius acts as `π_A⁻¹` (WeightsInEtaleCohomology §2.1), so the polynomial
+below is `q^(−g)` times the reverse of `P_A`, as (c) says. Prove:
 
 - (a) there is exactly one monic `P^geom_G ∈ ℚ[X]`, the *geometric Frobenius polynomial* of `G`, with
   `P^geom_G(0) ≠ 0`, every complex root of absolute value at most `q^(−1/2)`, and
   `∏_α (1 − α^r) = #G(𝔽_{q^r})/q^(rd)` for every `r ≥ 1`, the product running over the complex roots
   with multiplicity;
-- (b) for every prime `ℓ ≠ p`, `G(K^{sep})[ℓ]` is finite, `V_ℓ G = ℚ_ℓ ⊗ TateModule ℓ (G(K^{sep}))` is
+- (b) for every prime `ℓ ≠ p`, `G(K^{sep})[ℓ]` is finite, `V_ℓ G = ℚ_ℓ ⊗ TauCeti.TateModule ℓ (G(K^{sep}))` is
   finite-dimensional, and `P^geom_G` is the characteristic polynomial of geometric Frobenius on `V_ℓ G`;
 - (c) for `G = A` an abelian variety of dimension `g`, `P^geom_A` has degree `2g`, `P^geom_A(0) = q^(−g)`,
   and `P^geom_A(X) = q^(−g)·X^(2g)·P_A(1/X)`: its roots are the inverses `α_i⁻¹` of the roots of `P_A`;
@@ -39,7 +42,7 @@ geometric Frobenius acts on `V_ℓ B` as `π_B⁻¹`, with eigenvalues `α_i⁻�
 (WeightsInEtaleCohomology §2.1); this also gives (c).
 *Needs:* 1.2; NeronModelsAndSemistableAbelianVarieties §2.3; ReductiveGroupsPartII §RG2.3.7;
 AdditivePolynomialsAndWoundUnipotentGroups §§4.2–4.3; AdelicAlgebraicGroups §2.4;
-WeightsInEtaleCohomology §2.1; Tau Ceti `TauCeti.GroupScheme.surjective_langMap`, `TateModule`; Mathlib
+WeightsInEtaleCohomology §2.1; Tau Ceti `TauCeti.GroupScheme.surjective_langMap`, `TauCeti.TateModule`; Mathlib
 `FiniteField.algEquivExtension`.
 
 **Checks.**

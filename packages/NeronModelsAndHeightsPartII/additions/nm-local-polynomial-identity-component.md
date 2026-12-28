@@ -4,10 +4,10 @@ Let `K` be a nonarchimedean local field with ring of integers `R`, residue field
 `q`, `A` an abelian variety over `K` with Néron model `N` over `R`, `N⁰` its identity component (2.1)
 and `ℓ ≠ char k`. Prove that reduction identifies `V_ℓ A(K^sep)^(I)` with `V_ℓ N⁰_k(k̄)`, equivariantly
 for the decomposition group, which acts on the special-fibre side through `Gal(k̄/k)`, and that the
-local Euler polynomial of 5.6 is
-`P_v(A, T) = det(1 − qT·Frob_q | V_ℓ N⁰_k(k̄))`, with `Frob_q` geometric Frobenius. No semistability is
-assumed: the formula holds for every reduction type, and 5.6's integrality and independence of `ℓ`
-are not used.
+local Euler polynomial `P_v(A, T)` of ArithmeticGaloisRepresentations §6.3 **Local Euler factors** is
+`det(1 − qT·Frob_q | V_ℓ N⁰_k(k̄))`, with `Frob_q` geometric Frobenius. No semistability is
+assumed: the formula holds for every reduction type, and the integrality and independence of `ℓ`
+of 5.6 are not used.
 
 Route. Let `R^sh` be the strict henselisation of `R`, with fraction field `K^sh`, the maximal
 unramified extension, and residue field `k̄` (`k` is finite, hence perfect). Galois descent on the
@@ -22,7 +22,7 @@ polarization defined over `K` with the dual pairing identifies it with `V_ℓ A(
 `ℚ_ℓ(−1)` and geometric Frobenius acts on it by `q`, so
 `(H¹_ℓ)^I ≅ V_ℓ A(K^sep)^I ⊗ ℚ_ℓ(−1)` with `Frob_q` acting as `q` times its action on the first factor,
 which gives the formula.
-*Needs:* 1.1, 1.10, 2.1, 2.2, 5.6, 5.8; ArithmeticGaloisRepresentations §6.3 **Local Euler factors**;
+*Needs:* 1.1, 1.10, 2.1, 2.2, 5.8; ArithmeticGaloisRepresentations §6.3 **Local Euler factors**;
 AbelianSchemesAndArithmeticModuli §A4.1.
 
 **Checks.**

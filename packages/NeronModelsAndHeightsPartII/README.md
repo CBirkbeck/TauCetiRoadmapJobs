@@ -74,7 +74,9 @@ generation of sections of abelian schemes over the torus.
   (`IsGoodGroup` also records separatedness and quasi-compactness). Over a field, every relative
   dimension of a group of finite type is its dimension. An abelian variety is Tau Ceti's
   `TauCeti.AlgebraicGeometry.AbelianVariety`; an abelian scheme is one in the sense of
-  AbelianSchemesAndArithmeticModuli Layer A0.
+  AbelianSchemesAndArithmeticModuli Layer A0, which is Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianScheme`
+  (a group object over the base whose structure morphism is proper and smooth with geometrically
+  connected fibres).
 - **Tate modules.** For an abelian group `M` and a prime `ℓ`, `V_ℓ M = ℚ_ℓ ⊗ T_ℓ M` with `T_ℓ M` the
   plain inverse limit of the `M[ℓ^n]` under multiplication by `ℓ` (Tau Ceti `TauCeti.TateModule`;
   `RationalTateModule` in `Suggested.lean`). A homomorphism induces a `ℚ_ℓ`-linear map on `V_ℓ`
@@ -121,8 +123,10 @@ generation of sections of abelian schemes over the torus.
   addition (4) NeronModelsAndSemistableAbelianVarieties §6.16 and addition (5)
   HeightsRationalPointsAndObstructions §1.20.
 - **Citations of the two base roadmaps of this family.** NeronModelsAndHeights and
-  AbelianDualityAndLifting are cited on the lines of needs by their names and the subjects of the
-  sections used; the Dependencies paragraph of each layer gives those sections by number.
+  AbelianDualityAndLifting are cited on the lines of needs by their names, with the numbers and the
+  subjects of the sections used in parentheses; the seven sections above are cited there by the layer
+  of their roadmap, with their numbers in parentheses. The Dependencies paragraph of each layer gives
+  all of them as citations of sections.
 
 ## Layer 1: Frobenius polynomials of commutative groups over finite fields
 
@@ -257,7 +261,7 @@ itself and restricts there to its geometric Frobenius, and `V_ℓ G(Ω) = V_ℓ 
 `σ_*`, so AbelianVarietiesOverFiniteFields §1.9 (b) gives the characteristic polynomial. (v) and (vi)
 are AbelianVarietiesOverFiniteFields §1.9 (c). Status: T1.
 
-*Needs:* §1.1; AbelianVarietiesOverFiniteFields Layer 1 (its section on Frobenius polynomials of
+*Needs:* §1.1; AbelianVarietiesOverFiniteFields Layer 1 (its section §1.9, on Frobenius polynomials of
 smooth connected commutative groups); Mathlib `FiniteField.algEquivExtension`,
 `AlgebraicGeometry.SmoothOfRelativeDimension`.
 
@@ -484,12 +488,12 @@ Lean development (OAI26lib, StatementComparison/LocalSetup.lean, the class Local
 StatementComparison.LocalSetup.functionBSD, with no class argument; route in
 NeronModels/LocalFactors/Residue.lean).
 
-*Needs:* §§1.1, 1.6 and 2.1; NeronModelsAndHeights (its sections on Néron models over a base and on
-volumes); AbelianDualityAndLifting (its section on the dual); DivisorClassesOnSurfacesOverFiniteFieldsPartII
-§1.2; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; NeronModelsAndSemistableAbelianVarieties
-§§2.1 and 2.2; NeronModelsAndSemistableAbelianVarieties Layer 5 (its section on torsion of a smooth
-commutative group over a henselian local ring); NeronModelsAndSemistableAbelianVarieties Layer 6 (its
-section on points of the special fibre of a Néron model over a finite residue field);
+*Needs:* §§1.1, 1.6 and 2.1; NeronModelsAndHeights (its sections §§2.2 and 3.4, on Néron models over a
+base and on volumes); AbelianDualityAndLifting (its section §2.4, on the dual);
+DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1;
+NeronModelsAndSemistableAbelianVarieties §§2.1 and 2.2; NeronModelsAndSemistableAbelianVarieties
+Layer 5 (its section §5.8, on torsion of a smooth commutative group over a henselian local ring);
+NeronModelsAndSemistableAbelianVarieties Layer 6 (its section §6.16, on points of the special fibre of a Néron model over a finite residue field);
 SchemeAndStackFoundations §§0.14, 2.1 and 2.11; EtaleCohomologyFoundations §F.3a; Mathlib
 `CategoryTheory.Sheaf.H`, `AlgebraicGeometry.Scheme.smallEtaleTopology`, `IsAdicComplete.henselianRing`,
 `AlgebraicClosure`, `LinearMap.det`.
@@ -536,9 +540,10 @@ take `t = qT`. For (b), `P_v(A, 1/q)` is the reverse of `P_(N⁰_k)` at `1`, whi
 `#N_k(k) = #Φ_A(k)·#N⁰_k(k)`. Status: T1.
 
 *Needs:* §§1.1 and 1.6; NeronModelsAndSemistableAbelianVarieties §§2.1 and 2.2;
-NeronModelsAndSemistableAbelianVarieties Layer 5 (its section on the local Euler polynomial through the
-identity component); NeronModelsAndSemistableAbelianVarieties Layer 6 (its section on points of the
-special fibre of a Néron model over a finite residue field); ArithmeticGaloisRepresentations §6.3.
+NeronModelsAndSemistableAbelianVarieties Layer 5 (its section §5.9, on the local Euler polynomial
+through the identity component); NeronModelsAndSemistableAbelianVarieties Layer 6 (its section
+§6.16, on points of the special fibre of a Néron model over a finite residue field);
+ArithmeticGaloisRepresentations §6.3.
 
 **Checks.**
 
@@ -579,10 +584,10 @@ it argues place by place with the unramified ring of §2.2 (e) rather than with 
 it uses étaleness of multiplication by `ℓ^n` on the whole Néron model and on every smooth commutative
 group (NeronModelsAndSemistableAbelianVarieties §5.8), where the manuscript uses the identity component.
 
-*Needs:* §§2.1 and 2.2; AbelianDualityAndLifting (its section on the dual);
-AbelianSchemesAndArithmeticModuli Layer A4 (its section on first étale cohomology over a separably
-closed field); ArithmeticGaloisRepresentations §6.3; NeronModelsAndSemistableAbelianVarieties §5.6;
-EtaleCohomologyFoundations §F.3a.
+*Needs:* §§2.1 and 2.2; AbelianDualityAndLifting (its section §2.4, on the dual);
+AbelianSchemesAndArithmeticModuli Layer A4 (its section §A4.15, on first étale cohomology over a
+separably closed field); ArithmeticGaloisRepresentations §6.3; NeronModelsAndSemistableAbelianVarieties
+§5.6; EtaleCohomologyFoundations §F.3a.
 
 **Checks.**
 
@@ -732,10 +737,15 @@ Route.
 - (5) *Regulator.* `G` and `J`, open subgroups with connected fibres containing the generic fibres, are
   the identity components `N⁰`, `M⁰` (NeronModelsAndSemistableAbelianVarieties §2.1), so `L` is the
   rigidified extension `𝒫` of HeightsRationalPointsAndObstructions §1.20 (a), `absdeg = λ/log p`, and by
-  §1.20 (a) and (b) there the height is `⟨x, y⟩/log p` for its pairing `⟨ , ⟩`, whose left and right
-  kernels are the torsion subgroups (§1.20 (d) there). The free quotients of `A(K)` and `D(K)` therefore
-  have equal rank and `h` is nondegenerate on them, so `r = |det|` on bases modulo torsion exists and is
-  positive.
+  §1.20 (a) and (b) there the height is `⟨x, y⟩/log p` for its pairing `⟨ , ⟩`. By §1.20 (d) there,
+  `⟨ , ⟩` is `log q` times the Néron–Tate height of `P` in the normalization of
+  HeightsRationalPointsAndObstructions §0.10, through a polarization the form of its §0.21; after `D`
+  is identified with `A^∨` by `P`, this is the Néron–Tate pairing of
+  DivisorClassesOnSurfacesOverFiniteFields §4.4 (b), defined by the same height. That pairing is
+  nondegenerate modulo torsion, with `rank A(K) = rank D(K)` (DivisorClassesOnSurfacesOverFiniteFields
+  §4.4 (c)), and its absolute determinant on bases modulo torsion is `Reg(A/K) ≠ 0` (§4.4 (d) there). So
+  bases modulo torsion of `A(K)` and `D(K)` (finitely generated by step (4)) have the same length `n`,
+  and `r = |det(h(x_i, y_j))|`, which is `Reg(A/K)/(log p)^n`, is a regulator of `h` and is positive.
 
 Status: T2 for the library's route below; the route above is T1. The theorem is proved in the
 collection's Lean development (OAI26lib, Heights/MWSpec.lean, the class MWPackage; the closed term
@@ -757,12 +767,13 @@ DivisorClassesOnSurfacesOverFiniteFields §4.4 states finite generation over a g
 the Néron–Tate pairing through the Poincaré bundle, its nondegeneracy modulo torsion and
 `Reg(A/K) ≠ 0`.
 
-*Needs:* §3.3; NeronModelsAndHeights (its sections on Néron models over a base and on identity models);
-DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2; NeronModelsAndSemistableAbelianVarieties §2.1;
-SchemeAndStackFoundations §3.4; SchemeAndStackFoundations Layer 3 (its section on Picard groups of
-faithfully flat families); HeightsRationalPointsAndObstructions §5.13b;
-HeightsRationalPointsAndObstructions Layer 1 (its section on the Néron–Tate pairing over a global
-function field by Néron models); Tau Ceti `TauCeti.AlgebraicGeometry.AbelianVariety`,
+*Needs:* §3.3; NeronModelsAndHeights (its sections §§2.2 and 2.3, on Néron models over a base and on
+identity models); DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2;
+NeronModelsAndSemistableAbelianVarieties §2.1; SchemeAndStackFoundations §3.4;
+SchemeAndStackFoundations Layer 3 (its section §3.9, on Picard groups of faithfully flat families);
+HeightsRationalPointsAndObstructions §5.13b; HeightsRationalPointsAndObstructions Layer 1 (its section
+§1.20, on the Néron–Tate pairing over a global function field by Néron models);
+DivisorClassesOnSurfacesOverFiniteFields §4.4; Tau Ceti `TauCeti.AlgebraicGeometry.AbelianVariety`,
 `TauCeti.AlgebraicGeometry.IsRegular.of_smooth`, `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`,
 `TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.weilToLineBundleClassHom_surjective`.
 
@@ -807,10 +818,10 @@ identity models and the class of the dual to their closed terms). DivisorClasses
 §10.4 uses the same three facts in its clause `NT`. The manuscript argues the comparison by a projective
 compactification and very ample differences (OAI26TCD, proof of Lemma 13.7, p. 65).
 
-*Needs:* §§3.3 and 3.4; NeronModelsAndHeights (its sections on Néron models over a base and on identity
-models); HeightsRationalPointsAndObstructions §0.34; HeightsRationalPointsAndObstructions Layer 1 (its
-section on the Néron–Tate pairing over a global function field by Néron models);
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; Mathlib
+*Needs:* §§3.3 and 3.4; NeronModelsAndHeights (its sections §§2.2 and 2.3, on Néron models over a base
+and on identity models); HeightsRationalPointsAndObstructions §0.34;
+HeightsRationalPointsAndObstructions Layer 1 (its section §1.20, on the Néron–Tate pairing over a global
+function field by Néron models); DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; Mathlib
 `AlgebraicGeometry.IsProper.eq_valuativeCriterion`; Tau Ceti `TauCeti.AlgebraicGeometry.IsProjective`.
 
 **Checks.**
@@ -837,7 +848,8 @@ Route. `A` is the Néron model of its generic fibre `A_K`
 (HeightsRationalPointsAndObstructions §5.13b). The same follows for `n` prime to `p` from
 HeightsRationalPointsAndObstructions §1.6. Status: T1.
 
-*Needs:* NeronModelsAndSemistableAbelianVarieties §1.8; HeightsRationalPointsAndObstructions §5.13b.
+*Needs:* NeronModelsAndSemistableAbelianVarieties §1.8; HeightsRationalPointsAndObstructions §5.13b;
+Tau Ceti `TauCeti.AlgebraicGeometry.AbelianScheme`.
 
 **Checks.**
 
@@ -860,11 +872,13 @@ schemes over the torus.
 §1.2, Tau Ceti's line classes and degrees and Mathlib's torsion, bases and determinants. §3.4 uses §3.3,
 NeronModelsAndHeights §§2.2 and 2.3, DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2,
 NeronModelsAndSemistableAbelianVarieties §2.1, SchemeAndStackFoundations §§3.4 and 3.9,
-HeightsRationalPointsAndObstructions §§5.13b and 1.20, and Tau Ceti's regularity of schemes smooth over
-a regular base, factoriality of regular local rings and Weil divisors on factorial schemes. §3.5 uses
+HeightsRationalPointsAndObstructions §§5.13b and 1.20, DivisorClassesOnSurfacesOverFiniteFields §4.4,
+and Tau Ceti's regularity of schemes smooth over a regular base, factoriality of regular local rings
+and Weil divisors on factorial schemes. §3.5 uses
 §§3.3 and 3.4, NeronModelsAndHeights §§2.2 and 2.3, HeightsRationalPointsAndObstructions §§0.34 and
 1.20, DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 and Mathlib's valuative criterion. §3.6 uses
-NeronModelsAndSemistableAbelianVarieties §1.8 and HeightsRationalPointsAndObstructions §5.13b.
+NeronModelsAndSemistableAbelianVarieties §1.8, HeightsRationalPointsAndObstructions §5.13b and Tau Ceti's
+abelian schemes.
 
 ## Downstream consumers
 
@@ -954,7 +968,8 @@ comparison, `WeierstrassCurve.localPolynomial`, whose four values (`1 − aT + q
 ### From Tau Ceti
 
 `TauCeti.TateModule` (the plain `ℓ`-adic Tate module of an abelian group);
-`TauCeti.AlgebraicGeometry.AbelianVariety`; `TauCeti.AlgebraicGeometry.LineBundleClass` with
+`TauCeti.AlgebraicGeometry.AbelianVariety`; `TauCeti.AlgebraicGeometry.AbelianScheme` (abelian schemes,
+in §§3.4 (a) and 3.6); `TauCeti.AlgebraicGeometry.LineBundleClass` with
 `TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree` (the degree `χ(L) − χ(O)` on a proper curve);
 `TauCeti.AlgebraicGeometry.IsProjective`; `TauCeti.AlgebraicGeometry.IsRegular.of_smooth` (a scheme
 smooth over a regular scheme is regular); `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid` (a
@@ -991,7 +1006,10 @@ and the diagonal formula).
 ### From TauCetiRoadmap.DivisorClassesOnSurfacesOverFiniteFields
 
 §10.4 (bases, completions, the statement-file notions `NT`, `Setup(v)`, families of local polynomials,
-Néron models and volume data, with the proof that every place satisfies `Setup(v)`); §§4.3 (a), 4.4 and
+Néron models and volume data, with the proof that every place satisfies `Setup(v)`); §4.4 (b)–(d) (the
+Néron–Tate pairing `A(K) × A^∨(K) → ℝ` through the Poincaré bundle, `log q` times the form of
+HeightsRationalPointsAndObstructions §0.21 in the normalization of its §0.10, nondegenerate modulo
+torsion with `rank A(K) = rank A^∨(K)`, and `Reg(A/K) ≠ 0`; used in step (5) of §3.4); §§4.3 (a) and
 4.5 (for comparison, as stated under Scope and ownership above); §10.6 ((R₀), named in the statuses of
 the library's closed terms only).
 
@@ -1086,7 +1104,8 @@ defined; used in §2.8.
 
 §0.10 (polarized function fields, weights `[k_v : k]`), §§0.18–0.21 (Tate's limit, Néron–Tate heights,
 the symmetric form), §0.34 (model and local heights agree), §1.6 (weak Mordell–Weil), §1.10
-(Lang–Néron), §1.11 (positive definiteness modulo the trace), §5.13b (finite generation over a field
+(Lang–Néron) and §1.11 (positive definiteness modulo the trace), on the route of
+DivisorClassesOnSurfacesOverFiniteFields §4.4, §5.13b (finite generation over a field
 finitely generated over its prime field); and §1.20 (addition (5), *The Néron–Tate pairing over a global
 function field by Néron models*): for `K` the function field of a smooth projective geometrically
 connected curve `X` over a finite field `k` with `q` elements, `A` over `K` with dual `A^∨` and Poincaré
@@ -1096,12 +1115,12 @@ rigidified along the zero section, and `⟨x, y⟩ = λ(s^*𝒫)`, extended by f
 is well defined, biadditive and independent of the smooth models with connected fibres used; (b) it is
 a sum of local orders `Σ_v log q_v·ord_v(t)`; (c) on every proper model with a class restricting to `P`
 the degree differs from it by a bounded amount, so it is the limit of normalized degrees; (d) it is
-`log q` times the Néron–Tate height of §0.19 for `P` in the normalization of §0.10, its kernels are the
-torsion subgroups and its regulator is positive; (e) for `x` extending to a section of `N⁰`, it is
+`log q` times the Néron–Tate height of §0.19 for `P` (through a polarization, the form of §0.21) in the
+normalization of §0.10; (e) for `x` extending to a section of `N⁰`, it is
 `λ(s_x^*𝒫_y)` for the rigidified extension `𝒫_y` of the restriction of `P` to `A × {y}`. Its route cites
 MilneADT (Chapter III, Proposition 9.2, p. 295, and Appendix C, Proposition C.12, p. 323) and Conrad06
-(Remark 9.9 and Theorem 9.10, p. 34; Theorem 9.15, p. 35; Corollary 9.17, p. 37). Used in steps (2) and
-(5) of §3.4 and in §3.5.
+(Remark 9.9 and Theorem 9.10, p. 34). Used in steps (2) and (5) of §3.4, with the kernels and the
+regulator from DivisorClassesOnSurfacesOverFiniteFields §4.4 (c)–(d), and in §3.5.
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations
 
@@ -1139,5 +1158,5 @@ scheme; on the route of AbelianVarietiesOverFiniteFields §1.9.
 - [MilneADT] J. S. Milne, *Arithmetic Duality Theorems*, second edition, 2006: Chapter III, Proposition
   9.2 (p. 295), and Chapter III, Appendix C, Proposition C.12 (p. 323).
 - [Conrad06] B. Conrad, *Chow's K/k-image and K/k-trace, and the Lang–Néron theorem*, Enseign. Math. 52
-  (2006): Theorem 7.1 and Corollary 7.2 (p. 23), Remark 9.9 and Theorem 9.10 (p. 34), Theorem 9.15
-  (p. 35), Corollary 9.17 (p. 37), in the pagination of the author's preprint.
+  (2006): Theorem 7.1 and Corollary 7.2 (p. 23), Remark 9.9 and Theorem 9.10 (p. 34), in the
+  pagination of the author's preprint.
