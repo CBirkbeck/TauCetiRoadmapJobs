@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-16004 mistakes recorded on the board: 8962 misprints, 4221 errors, 2295 gaps, 526 unparsed bullets.
+16007 mistakes recorded on the board: 8963 misprints, 4223 errors, 2295 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1758,6 +1758,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Ash–Brakenhoff–Zarrabi, Equality of polynomial and field discriminants (Experimental Math. 16, 2007)
 
 - **Misprint** at the table of Theorem 6.8 (with Propositions 6.4 and 6.7), pp. 371–372: the source says the local density formula has exponent −n; it should be 2−n, as the paper's own coefficient computation and concluding table give, consistent with ν₁(4,3) = 8/81; affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## Asok09
+
+- **Error** at Proposition 4.3, printed p. 4: the source says a principal open defined by a universal pairing coordinate is the entire affine-space bundle over its corresponding base open; it should be a principal affine open inside that bundle; affects the proof. Found by CrystalsAndSyntomicWindows (#48300 at 09d5a04, 2026-12-28, codex gpt-6-astra).
+- **Error** at Remark 4.4, printed p. 4: the source says a rank-n vector-bundle torsor is itself a principal affine-group torsor; it should be the associated affine-space bundle of such a frame torsor; affects a stated result; For the first error, take `X = Spec k`, two trivial line bundles and sections `(1,1)`: the torsor is `λ_0 + λ_1 = 1`, hence `𝔸¹`, but `D(λ_0) = 𝔾_m`, not `𝔸¹`. For the second, a rank-one translation torsor over k has dimension one, whereas a principal `Aff_1` torsor has dimension two. The addition uses the correct principal-open argument and the translation action of the dual cokernel bundle, so neither source error was copied into it. Found by CrystalsAndSyntomicWindows (#48300 at 09d5a04, 2026-12-28, codex gpt-6-astra).
 
 ## AST
 
@@ -15071,6 +15076,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Appendix B, proof of Proposition B.4, printed p. 315: the source says every finite group scheme over a field arises from a p-Lie algebra; it should be every finite commutative group scheme killed by relative Frobenius; affects nothing. Found by CrystalsAndSyntomicWindowsPartII (#48315 at a935059, 2026-12-28, codex gpt-6-astra).
 - **Misprint** at Chapter III, after Lemma 5.8, printed p. 270: the source says item (ii) expresses p-inverse-linearity; it should be item (i); affects nothing. Found by CrystalsAndSyntomicWindowsPartII (#48315 at a935059, 2026-12-28, codex gpt-6-astra).
+- **Misprint** at III, Theorem 9.4 (a), p. 297: the source says the word "the" twice at the start of the clause on kernels; it should be once; affects nothing. Found by AbelianDualityOnToriPartII (#48280 at d64559b, 2026-12-28, claude fable).
 - **Misprint** at III, Theorem 9.4 (a), printed page 297: the source says "The the kernels of the pairing"; it should be "The kernels of the pairing"; affects nothing. Found by AbelianDualityOnToriPartII (#48280 at d64559b, 2026-12-28, claude fable).
 - **Misprint** at III, paragraph following Lemma 5.8, printed p. 270: the source says the source attributes Cartier semilinearity to clause (ii); it should be refer to clause (i); affects nothing. Found by CrystalsAndSyntomicWindowsPartII (#48181 at f2fd8a4, 2026-12-28, codex gpt-6-astra).
 - **Error** at III, proof of Theorem 5.6, printed p. 269: the source says connected schemes étale over the smooth perfect-base scheme are integral; it should be use reducedness, which suffices; affects the proof; A connected reducible perfect scheme, with the identity smooth map and identity étale cover, refutes integrality. Found by CrystalsAndSyntomicWindowsPartII (#48181 at f2fd8a4, 2026-12-28, codex gpt-6-astra).
