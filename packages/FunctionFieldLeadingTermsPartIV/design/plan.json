@@ -1,0 +1,1564 @@
+{
+ "roadmap": "FunctionFieldLeadingTermsPartIV",
+ "title": "Function-field leading terms, part IV: Euler products, rational continuation, the sign of the leading coefficient and the formula from one finite primary part of Sha",
+ "parent": "FunctionFieldLeadingTerms",
+ "summary": "Supplier part of the family serving the finiteness of Sha and the Birch and Swinnerton-Dyer formula over global function fields stated in DivisorClassesOnSurfacesOverFiniteFields: the predicates of the internal statement; the incomplete Euler product over a window as a germ in p^(1-s), its rational continuation in q^(1-s) and its leading term; positivity of the leading coefficient over the torus by point counts, Weil's theorems and the Picard variety; the one-primary class over every base from the torus and the transfer, and from the theorem of Kato and Trihan; the internal statement; and the comparison with the statement file.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The internal statement",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "BSD.atShift",
+     "statement": "For a prime power q, P in Q[t] and s in C, P at shift s is P(q^(1-s)), q^(1-s) = exp((1-s) log q); for num, den, L(s) = num(q^(1-s))/den(q^(1-s)), 0 where the denominator vanishes (recalled from DivisorClassesOnSurfacesOverFiniteFields 10.4).",
+     "hypotheses": [
+      "q = #k for a base B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, atShift and lValue"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.4",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shift at s = 1",
+       "kind": "computation",
+       "statement": "q^(1-1) = 1, so P at shift 1 is P(1)"
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "definition",
+     "name": "BSD.Continuation",
+     "statement": "Continuation(P, num, den): den != 0 and for some real c and all s with Re s > c, P_v(q_v^(1-s)) != 0 for all places v, den(q^(1-s)) != 0, L(s) != 0, and the product over all places of P_v(q_v^(1-s))^(-1) converges unconditionally (HasProd) to L(s); the predicate of DivisorClassesOnSurfacesOverFiniteFields 10.4, recalled.",
+     "hypotheses": [
+      "B a base",
+      "P a family of rational polynomials indexed by the places"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, Continuation"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.4",
+      "target:1.1a",
+      "mathlib:HasProd"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero quotient excluded",
+       "kind": "non-example",
+       "statement": "for all P_v = 1, (1,1) is a continuation and (0,1) is not, L = 0 violating L(s) != 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "definition",
+     "name": "BSD.Leading",
+     "statement": "Leading(L, r, a) for L : C -> C, r in N, a in C: a != 0 and L(s)/(s-1)^r -> a as s -> 1, s != 1; no meromorphy and no order clause.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, Leading"
+     },
+     "prerequisites": [],
+     "api": [
+      {
+       "name": "uniqueness",
+       "role": "determines r and a",
+       "statement": "Leading(L, r, a) and Leading(L, r', a') imply r = r' and a = a'"
+      },
+      {
+       "name": "products",
+       "role": "multiplicativity",
+       "statement": "Leading(L, r, a) and Leading(M, r', b) imply Leading(LM, r + r', ab)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "simple zero",
+       "kind": "non-example",
+       "statement": "L(s) = s - 1 has Leading(L, 1, 1) and no Leading(L, 0, a), the limit 0 being excluded by a != 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "definition",
+     "name": "BSD.FiniteCoh",
+     "statement": "FiniteCoh(M) for an O_X-module M: every H^i(X, M) is finite-dimensional over k and H^i(X, M) = 0 for i > 1.",
+     "hypotheses": [
+      "B a base"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, FiniteCoh"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1e",
+     "kind": "definition",
+     "name": "BSD.LocalPolynomials",
+     "statement": "LocalPolynomials(A, P): for every place v, P_v is a local polynomial of A at loc_v for q_v (NeronModelsAndHeightsPartII 2.2(b)); rank A = finrank_Z A(K).",
+     "hypotheses": [
+      "A an abelian variety over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, LocalPolynomials and rank"
+     },
+     "prerequisites": [
+      "roadmap:NeronModelsAndHeightsPartII §2.2",
+      "mathlib:Module.finrank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero variety",
+       "kind": "degenerate",
+       "statement": "for A = 0 every P_v = 1 and rank A = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1f",
+     "kind": "definition",
+     "name": "BSD.Regulator",
+     "statement": "Regulator(h, r) for biadditive h : A(K) x D(K) -> Q and r real: there are n and x_1..x_n in A(K), y_1..y_n in D(K), images bases of A(K)/tors and D(K)/tors, with r = |det(log p * h(x_i, y_j))|, the empty determinant being 1; equivalently r is a regulator of log p * h in the sense of DivisorClassesOnSurfacesOverFiniteFields 10.4.",
+     "hypotheses": [
+      "A, D abelian varieties over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, Regulator"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.4",
+      "roadmap:NeronModelsAndHeightsPartII §3.3",
+      "mathlib:Matrix.det"
+     ],
+     "api": [
+      {
+       "name": "statement-file form",
+       "role": "comparison",
+       "statement": "Regulator(h, r) iff r is a regulator of log p * h in the sense of DivisorClassesOnSurfacesOverFiniteFields 10.4 (n = rank A forced by the bases)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "log p not log q",
+       "kind": "non-example",
+       "statement": "deg B = 2, h(x, y) = 2 on generators: r = 2 log p; weighting by log q gives 4 log p"
+      },
+      {
+       "name": "rank zero",
+       "kind": "degenerate",
+       "statement": "empty bases give r = 1"
+      }
+     ]
+    },
+    {
+     "id": "1.1g",
+     "kind": "definition",
+     "name": "BSD.formula",
+     "statement": "formula(A, D, N, reg) = (#Sha(A) reg)/(torOrd A(K) torOrd D(K)) * q^(chi(Lie N)) * finprod_v c_v(N), with Nat.card and finprod.",
+     "hypotheses": [
+      "N a Neron model of A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, formula"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "roadmap:NeronModelsAndHeights §3.4",
+      "mathlib:Nat.card",
+      "mathlib:finprod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "A = E x K over P^1_Fp with #E(Fp) = N0: formula = p/N0^2 (chi = 1, c_v = 1, Sha = 0, reg = 1)"
+      }
+     ]
+    },
+    {
+     "id": "1.1h",
+     "kind": "definition",
+     "name": "BSD.Heights",
+     "statement": "Heights(A, D, P): rank A = rank D; a height witness exists; exactly one h with IsHeight(A, D, P, h); for each such h exactly one r with Regulator(h, r).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, Heights"
+     },
+     "prerequisites": [
+      "roadmap:NeronModelsAndHeightsPartII §3.3",
+      "target:1.1f"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1i",
+     "kind": "definition",
+     "name": "BSD.Finiteness",
+     "statement": "Finiteness(N): FiniteCoh(Lie N); c_v(N) != 0 for every v; c_v(N) = 1 for all but finitely many v.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, Finiteness"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "roadmap:NeronModelsAndHeights §3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1j",
+     "kind": "definition",
+     "name": "BSD.Claim",
+     "statement": "Claim(A), ten fields: Sha(A) finite; A(K) finitely generated; torOrd A(K) != 0; some dual (D, P); Heights(A, D, P) for every dual; a Neron model exists; Finiteness(N) for every Neron model; exactly one P with LocalPolynomials(A, P); every such P has a continuation; for every dual, height, regulator, local polynomials, continuation and Neron model, Leading(L, rank A, formula(A, D, N, reg)).",
+     "hypotheses": [
+      "A an abelian variety over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, Claim"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.1c",
+      "target:1.1e",
+      "target:1.1g",
+      "target:1.1h",
+      "target:1.1i",
+      "roadmap:AbelianDualityAndLifting §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "A = 0",
+       "kind": "degenerate",
+       "statement": "all fields hold with Sha = 0, torOrd = 1, P_v = 1, num = den = 1, chi = 0, c_v = 1, reg = 1, formula = 1, Leading(1, 0, 1)"
+      },
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "over P^1_Fp, Leading(L, 0, p/N0^2) with (num, den) = (1, (1 - a t + p t^2)(1 - (a/p) t + t^2/p)); p = 2, a = 1 gives 1/2"
+      }
+     ]
+    },
+    {
+     "id": "1.1k",
+     "kind": "theorem",
+     "name": "BSD.Covers",
+     "statement": "Covers: every group object over Spec k, proper and geometrically integral over a field k, underlies an abelian variety with the same group structure; it holds (AbelianDualityAndLifting 1.1 (a2)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, Covers; NumberTheory/Transcendence/MixedTate/AV/CoverageProper.lean"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:JacobianChallenge §E.2",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral",
+      "mathlib:AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1l",
+     "kind": "definition",
+     "name": "TheoremA",
+     "statement": "The class of the internal statement: Covers; FiniteCoh(L) for every line bundle L on every base; Claim(A) for every base and every abelian variety A over K.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/BirchSwinnertonDyer.lean, the class TheoremA"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.1j",
+      "target:1.1k"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "KatoTrihan",
+     "statement": "The one-primary class: for every base B, every abelian variety A over K and every prime l (l = p allowed) with Sha(A)[l^infinity] finite, Claim(A).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/KatoTrihan.lean, the class KatoTrihan"
+     },
+     "prerequisites": [
+      "target:1.1j",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "mathlib:AddCommGroup.primaryComponent",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "A = 0",
+       "kind": "degenerate",
+       "statement": "Sha = 0, every primary part finite, Claim(0) as in 1.1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Euler products and rational continuation",
+   "targets": [
+    {
+     "id": "2.3a",
+     "kind": "theorem",
+     "name": "Count.bound",
+     "statement": "For Y quasi-compact, locally of finite type over Fp, of Krull dimension <= d: some C has #Y(k) <= C (#k)^d for every finite field k; if Y is irreducible of dimension <= d + 1 and U -> Y an open immersion with U nonempty, some C has #U(k) <= #Y(k) <= #U(k) + C (#k)^d.",
+     "hypotheses": [
+      "Y quasi-compact, locally of finite type over Fp"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Count.lean, bound and open_bound"
+     },
+     "prerequisites": [
+      "mathlib:exists_finite_inj_algHom_of_fg",
+      "mathlib:linearIndependent_algHom_toLinearMap",
+      "roadmap:SieveMethodsAndPrimePatterns §5.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "affine line",
+       "kind": "computation",
+       "statement": "#A^1(F_{p^n}) = p^n: C = 1; a bound independent of k fails"
+      },
+      {
+       "name": "torus in the line",
+       "kind": "computation",
+       "statement": "#A^1(k) - #G_m(k) = 1 <= (#k)^0"
+      }
+     ]
+    },
+    {
+     "id": "2.3b",
+     "kind": "theorem",
+     "name": "Closed.closedEquiv",
+     "statement": "For a window w with open U and a finite field k, morphisms Spec k -> U correspond to pairs (inner place v, ring map k_v -> k); #Hom(k_v, F_{p^n}) = deg v if deg v | n and 0 otherwise.",
+     "hypotheses": [
+      "w a window of a base"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Closed.lean, closedEquiv"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1",
+      "mathlib:AlgebraicGeometry.Scheme.SpecToEquivOfField",
+      "mathlib:FiniteField.nonempty_algHom_iff_finrank_dvd",
+      "mathlib:FiniteField.natCard_algHom_of_finrank_dvd",
+      "roadmap:WeilConjectures §0.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degree-two place",
+       "kind": "computation",
+       "statement": "T^2 + T + 1 on P^1_F2: two points over F4, none over F2 or F8"
+      }
+     ]
+    },
+    {
+     "id": "2.3c",
+     "kind": "theorem",
+     "name": "Euler.incomplete",
+     "statement": "Given the Frobenius-polynomial hypothesis: for a window w with open U, an abelian scheme A over U, P_v the reverse of the Frobenius polynomial of A_{x_v} at inner places and IsL(p, A, L), for z near 0 the product over inner places of P_v(z^(deg v))^(-1) converges unconditionally to L(z).",
+     "hypotheses": [
+      "the Frobenius-polynomial hypothesis (NeronModelsAndHeightsPartII 1.1(c))",
+      "A an abelian scheme over U",
+      "IsL(p, A, L)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Euler.lean, incomplete (with exponential and roots)"
+     },
+     "prerequisites": [
+      "target:2.3a",
+      "target:2.3b",
+      "target:2.4a",
+      "roadmap:NeronModelsAndHeightsPartII §1.1",
+      "roadmap:TransferToTheTorus §1.3",
+      "roadmap:TransferToTheTorus §1.2",
+      "roadmap:FunctionFieldLeadingTerms §1.1",
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "mathlib:Complex.hasSum_taylorSeries_neg_log",
+      "mathlib:HasSum.cexp",
+      "roadmap:DeligneWeightsAndPurity §1.5",
+      "roadmap:SieveMethodsAndPrimePatterns §5.4",
+      "roadmap:WeilConjectures §0.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero abelian scheme",
+       "kind": "degenerate",
+       "statement": "all traces 0, L cross-equal to 1, all P_v = 1, product 1"
+      },
+      {
+       "name": "constant elliptic curve",
+       "kind": "compatibility",
+       "statement": "product over closed points of the torus = Z(T_p, z/alpha) Z(T_p, z/beta) = (1 - (a/p)z + z^2/p)/(1 - a z + p z^2)"
+      },
+      {
+       "name": "degree factor",
+       "kind": "non-example",
+       "statement": "omitting the factor deg v in the regrouping gives prod (1 - alpha z^deg v)^(-1/deg v), not rational"
+      }
+     ]
+    },
+    {
+     "id": "2.3d",
+     "kind": "theorem",
+     "name": "Euler.incomplete_unconditional",
+     "statement": "The conclusion of 2.3(c) holds with no hypothesis.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Euler.lean, incomplete (general form without FFPoly.Available)"
+     },
+     "prerequisites": [
+      "target:2.3c",
+      "roadmap:NeronModelsAndHeightsPartII §1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4a",
+     "kind": "theorem",
+     "name": "PolyFrac.eventually_hasSum_log",
+     "statement": "For a fraction F over C with num(0) = den(0) = 1: near 0, sum_n gh_n(F)/n z^n converges to log F(z); if the series converges on |z| < r then den(z) exp(sum) = num(z) there.",
+     "hypotheses": [
+      "F a fraction over C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Analytic.lean, eventually_hasSum_log and exp_sum_eq"
+     },
+     "prerequisites": [
+      "roadmap:TransferToTheTorus §1.2",
+      "mathlib:Complex.hasSum_taylorSeries_on_ball",
+      "mathlib:AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Euler factor",
+       "kind": "computation",
+       "statement": "F = (1, 1 - X): gh_n = 1, sum = -log(1 - z), den exp = 1 = num"
+      }
+     ]
+    },
+    {
+     "id": "2.4b",
+     "kind": "theorem",
+     "name": "PolyFrac.eval_nonneg_of_bounded_ghost",
+     "statement": "If |gh_n(F)| <= C for all n the series converges on |z| < 1, and for F over R, F(x) >= 0 for real |x| < 1.",
+     "hypotheses": [
+      "bounded ghost components"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Analytic.lean, summable_of_bounded_ghost and eval_nonneg_of_bounded_ghost"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "roadmap:FunctionFieldLeadingTerms §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unbounded ghosts",
+       "kind": "non-example",
+       "statement": "F = (1 - 2X, 1): gh_n = -2^n, F(0.9) = -0.8 < 0"
+      }
+     ]
+    },
+    {
+     "id": "2.4c",
+     "kind": "theorem",
+     "name": "PolyFrac.IsLead.tendsto",
+     "statement": "If (r, a) is a lead of F over a topological field, F(z)/(1 - z)^r -> a as z -> 1, z != 1; if F(1) != 0 then (0, F(1)) is a lead.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Analytic.lean, IsLead.tendsto and lead_of_nonzero"
+     },
+     "prerequisites": [
+      "roadmap:TransferToTheTorus §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "simple zero",
+       "kind": "computation",
+       "statement": "F = (1 - X, 1): lead (1, 1), F(x)/(1 - x) = 1"
+      }
+     ]
+    },
+    {
+     "id": "2.4d",
+     "kind": "theorem",
+     "name": "PolyFrac.IsLead.pos",
+     "statement": "Over R (and over Q): a lead (r, a) of F with bounded ghost components has a > 0.",
+     "hypotheses": [
+      "bounded ghost components"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Analytic.lean, IsLead.pos and IsLead.pos_rat"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "target:2.4c",
+      "roadmap:FunctionFieldLeadingTerms §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two signs",
+       "kind": "computation",
+       "statement": "F = (1 + X, 1): bounded ghosts, lead (0, 2) > 0"
+      }
+     ]
+    },
+    {
+     "id": "2.4e",
+     "kind": "theorem",
+     "name": "PolyFrac.IsLead.pos_rat_mul",
+     "statement": "Over Q: if (r, a) is a lead of F, G(1) > 0, C >= 0 and |gh_n(F) + gh_n(G)| <= C for n > 0, then a > 0.",
+     "hypotheses": [
+      "G(1) > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Analytic.lean, IsLead.pos_rat_mul"
+     },
+     "prerequisites": [
+      "target:2.4c",
+      "target:2.4d",
+      "roadmap:FunctionFieldLeadingTerms §1.1",
+      "roadmap:FunctionFieldLeadingTerms §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "G(1) > 0 needed",
+       "kind": "non-example",
+       "statement": "F = (1 - 2X, 1), G = F^(-1): ghost sum 0, G(1) = -1, lead of F is (0, -1)"
+      }
+     ]
+    },
+    {
+     "id": "2.5germ",
+     "kind": "definition",
+     "name": "Germ",
+     "statement": "Germ(P, F): for z near 0 the product over all places of P_v(z^(deg v))^(-1) converges unconditionally to F(z).",
+     "hypotheses": [
+      "B a base, P a family over all places, F a fraction over Q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Continue.lean, Germ"
+     },
+     "prerequisites": [
+      "roadmap:TransferToTheTorus §1.2",
+      "mathlib:HasProd"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5a",
+     "kind": "theorem",
+     "name": "rotation",
+     "statement": "For d > 0, zeta in C a primitive d-th root of unity, Q in Q[X], z in C: sum_{i<d} Q(zeta^i z) = d (contract_d Q)(z^d); the same over every domain R containing a primitive d-th root of unity, for Q in R[X], z in R.",
+     "hypotheses": [
+      "zeta primitive d-th root of unity"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Continue.lean, rotation"
+     },
+     "prerequisites": [
+      "mathlib:Polynomial.contract"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "d = 2",
+       "kind": "computation",
+       "statement": "Q = 1 + X + X^2: Q(z) + Q(-z) = 2(1 + z^2), contract_2 Q = 1 + X"
+      }
+     ]
+    },
+    {
+     "id": "2.5b",
+     "kind": "theorem",
+     "name": "Germ.continuation",
+     "statement": "If Germ(P, F) then Continuation(P, contract_{deg B}(num F), contract_{deg B}(den F)).",
+     "hypotheses": [
+      "Germ(P, F)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Continue.lean, descend, shift, Germ.continuation"
+     },
+     "prerequisites": [
+      "target:2.5germ",
+      "target:2.5a",
+      "target:1.1b",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "contraction needed",
+       "kind": "non-example",
+       "statement": "deg B = 2, F = (1, 1 - X^2): (1, 1 - X^2) at q^(1-s) = z^2 gives 1/(1 - z^4); contracted (1, 1 - X) gives F(z)"
+      }
+     ]
+    },
+    {
+     "id": "2.5c",
+     "kind": "theorem",
+     "name": "Germ.leading",
+     "statement": "If Germ(P, F), Continuation(P, N', D'), r in N and (r, a) a lead of F with a in Q, then Leading(L', r, a (log p)^r) for L'(s) = N'(q^(1-s))/D'(q^(1-s)).",
+     "hypotheses": [
+      "Germ(P, F)",
+      "Continuation(P, N', D')"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Continue.lean, unique and Germ.leading"
+     },
+     "prerequisites": [
+      "target:2.5germ",
+      "target:1.1b",
+      "target:1.1c",
+      "target:2.4c",
+      "mathlib:AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq",
+      "mathlib:AnalyticAt.eventually_eq_zero_or_eventually_ne_zero"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two normalisations",
+       "kind": "compatibility",
+       "statement": "deg B = 2, F = (1 - X^2, 1): lead (1, 2), L' = 1 - q^(1-s), limit log q = 2 log p; the mixture 2 log q is wrong"
+      }
+     ]
+    },
+    {
+     "id": "2.5d",
+     "kind": "theorem",
+     "name": "Germ.continuation_general",
+     "statement": "For an integer p > 1, a countable set V with degrees all positive and divisible by e > 0, q = p^e, q_v = p^(deg v): the analogues of 2.5(b) (with contract_e) and 2.5(c) hold.",
+     "hypotheses": [
+      "e divides every deg v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Continue.lean, Germ.continuation and Germ.leading (general form)"
+     },
+     "prerequisites": [
+      "target:2.5a",
+      "target:2.4c",
+      "mathlib:HasProd",
+      "mathlib:Polynomial.contract"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty index set",
+       "kind": "degenerate",
+       "statement": "V empty: the product is 1, F cross-equal to 1, (1, 1) continues"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The sign over the torus",
+   "targets": [
+    {
+     "id": "3.6a",
+     "kind": "theorem",
+     "name": "fiber_estimate",
+     "statement": "Given the Frobenius-polynomial hypothesis, for A an abelian scheme over S with fibres of relative dimension d and x in S(k): |#A_x(k)/(#k)^d - (1 - tr A_x)| <= 3^(2d)/#k.",
+     "hypotheses": [
+      "the Frobenius-polynomial hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Sign.lean, product_estimate and fiber_estimate"
+     },
+     "prerequisites": [
+      "roadmap:NeronModelsAndHeightsPartII §1.1",
+      "roadmap:AbelianDualityAndLifting §1.1"
+     ],
+     "api": [
+      {
+       "name": "product estimate",
+       "role": "lemma",
+       "statement": "for a multiset of n complex numbers of absolute value <= rho <= 1, |prod(1 - alpha) - (1 - sum alpha)| <= 3^n rho^2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "elliptic curve",
+       "kind": "computation",
+       "statement": "#E/q - (1 - a/q) = 1/q <= 9/q; the trace a instead of a/q is unbounded"
+      },
+      {
+       "name": "induction",
+       "kind": "computation",
+       "statement": "{1/2, 1/2}: 1/4 <= 9/4"
+      }
+     ]
+    },
+    {
+     "id": "3.6b",
+     "kind": "theorem",
+     "name": "total_estimate",
+     "statement": "Given the Frobenius-polynomial hypothesis, for A an abelian scheme over the torus of relative dimension d: |#A(k)/(#k)^d - (#k - 1 - sum_{x in T_p(k)} tr A_x)| <= 3^(2d).",
+     "hypotheses": [
+      "the Frobenius-polynomial hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Sign.lean, total_estimate"
+     },
+     "prerequisites": [
+      "target:3.6a",
+      "roadmap:NeronModelsAndHeights §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "difference (p^n - 1)/p^n <= 1"
+      }
+     ]
+    },
+    {
+     "id": "3.6c",
+     "kind": "theorem",
+     "name": "total_estimate_general",
+     "statement": "For S with finitely many k-points and A abelian over S of relative dimension d, with no hypothesis: |#A(k)/(#k)^d - (#S(k) - sum tr A_x)| <= #S(k) 3^(2d)/#k.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Sign.lean, total_estimate (general form)"
+     },
+     "prerequisites": [
+      "target:3.6a",
+      "roadmap:NeronModelsAndHeightsPartII §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "d = 0",
+       "kind": "degenerate",
+       "statement": "A = S, every fibre one point, trace 0, error 0"
+      }
+     ]
+    },
+    {
+     "id": "3.7a",
+     "kind": "theorem",
+     "name": "Correction.correction",
+     "statement": "Given the Picard-variety class and the Frobenius-polynomial hypothesis: for X smooth projective geometrically connected over finite k with a k-point, Y = X tensor Omega, sigma(a) = a^(#k), l invertible with H^1(Y, Q_l) finite-dimensional, there are f : Y -> Y over Spec sigma and over the identity of X and a fraction L over Q with L(1) > 0 and gh_n(L) = -(#k)^n tr((f^*|H^1)^n) for n > 0.",
+     "hypotheses": [
+      "the Picard-variety class (DivisorClassesOnSurfacesOverFiniteFieldsPartII 3.8(b))",
+      "the Frobenius-polynomial hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Correction.lean, correction; KummerCohomology/PicTate.lean, toPicQ_bijective; KummerCohomology/AdicCoord.lean, semilinear_expQ"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8",
+      "roadmap:NeronModelsAndHeightsPartII §1.1",
+      "roadmap:FunctionFieldLeadingTerms §1.2",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:SchemeAndStackFoundations §2.1",
+      "tauceti:TauCeti.TateModule"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "elliptic curve",
+       "kind": "computation",
+       "statement": "X = E: L = (1 - aX + pX^2, 1), L(1) = #E(Fp), gh_n = -(alpha^n + beta^n) = -p^n (alpha^-n + beta^-n)"
+      },
+      {
+       "name": "point and line",
+       "kind": "degenerate",
+       "statement": "X = Spec k or P^1: Picard variety 0, H^1 = 0, L = 1"
+      }
+     ]
+    },
+    {
+     "id": "3.7b",
+     "kind": "theorem",
+     "name": "Correction.correction_unconditional",
+     "statement": "The conclusion of 3.7(a) holds with neither class as a hypothesis, H^1(Y, Q_l) being finite-dimensional.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Correction.lean, correction (general form)"
+     },
+     "prerequisites": [
+      "target:3.7a",
+      "roadmap:NeronModelsAndHeightsPartII §1.6",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.4.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8a",
+     "kind": "definition",
+     "name": "Mu.Weil",
+     "statement": "The class of Weil's theorems: high (H^i(X, Q_l) = 0 for i > 2d), semi (semilinear fixed points finite and counted by the alternating trace), arith (alternating trace of f^* = #X(k)/(#k)^d and |roots on H^i|^2 = (#k)^(-i)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/KummerCohomology/Weil.lean, semiFixed, ArithResults, the class Weil"
+     },
+     "prerequisites": [
+      "roadmap:EtaleCohomologyFoundations §F.4.5",
+      "roadmap:SchemeAndStackFoundations §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "arith on P^1",
+       "kind": "computation",
+       "statement": "1 + 1/q = #P^1(k)/q; geometric normalisation gives 1 + q"
+      },
+      {
+       "name": "semi on a point",
+       "kind": "degenerate",
+       "statement": "one fixed point, trace 1"
+      }
+     ]
+    },
+    {
+     "id": "3.8b",
+     "kind": "theorem",
+     "name": "two_terms",
+     "statement": "Given the class of Weil's theorems, the Frobenius-polynomial hypothesis, the Picard-variety class and the finiteness class: for X smooth projective geometrically connected of relative dimension d + 1 over Fp with an Fp-point there are a fraction L over Q with L(1) > 0 and C >= 0 with |#X(K)/(#K)^d - (#K + gh_n(L))| <= C for every finite K with #K = p^n, n > 0.",
+     "hypotheses": [
+      "the four classes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/MainTerms.lean, two_terms; LFunctions/Arith.lean, arith_power_lift"
+     },
+     "prerequisites": [
+      "target:3.7a",
+      "target:3.8a",
+      "roadmap:TransferToTheTorus §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "P^1 x P^1",
+       "kind": "computation",
+       "statement": "#X(K)/q - q = 2 + 1/q <= 3"
+      },
+      {
+       "name": "a curve",
+       "kind": "computation",
+       "statement": "d = 0: difference 1 = dim H^2"
+      }
+     ]
+    },
+    {
+     "id": "3.8c",
+     "kind": "theorem",
+     "name": "two_terms_general",
+     "statement": "For every finite field k with q elements and X smooth projective geometrically connected of relative dimension d + 1 over k with a k-point, with no hypothesis: a fraction L over Q with L(1) > 0 and C >= 0 with |#X(k_n)/q^(nd) - (q^n + gh_n(L))| <= C for all n > 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/MainTerms.lean, two_terms (general form)"
+     },
+     "prerequisites": [
+      "target:3.8b",
+      "target:3.8d",
+      "target:3.7b",
+      "roadmap:NeronModelsAndHeightsPartII §1.6",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.4.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8d",
+     "kind": "theorem",
+     "name": "Mu.Weil.holds",
+     "statement": "The class of Weil's theorems holds for the cohomology of the Conventions: high by EtaleCohomologyFoundations F.3.0, semi by the Lefschetz-Verdier formula for the Frobenius-twisted endomorphism, arith by Addition 1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/KummerCohomology/Weil.lean, the class Weil (statement whose instance is given here)"
+     },
+     "prerequisites": [
+      "target:3.8a",
+      "gap:arith-normalised-weil",
+      "roadmap:DeligneWeightsAndPurity §4.3",
+      "roadmap:EtaleCohomologyFoundations §F.3.0",
+      "roadmap:EtaleCohomologyFoundations §F.10.2",
+      "roadmap:EtaleCohomologyFoundations §F.4.2",
+      "roadmap:GL2AutomorphicRepresentationsAndTransfer §R17.6.3a",
+      "roadmap:GL2AutomorphicRepresentationsAndTransfer §R17.6.3b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9a",
+     "kind": "theorem",
+     "name": "smooth_qp",
+     "statement": "With the classes of 3.8(b) and (R0)_Fp: for U quasi-projective, geometrically connected, smooth of relative dimension d + 1 over Fp with an Fp-point, the conclusion of 3.8(b) holds for U.",
+     "hypotheses": [
+      "the classes of 3.8(b)",
+      "(R0)_Fp of ResolutionInPositiveCharacteristic 8.1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/NonProper.lean, geom_target and smooth_qp"
+     },
+     "prerequisites": [
+      "target:3.8b",
+      "target:2.3a",
+      "roadmap:ResolutionInPositiveCharacteristic §8.1",
+      "roadmap:ResolutionInPositiveCharacteristic §9.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9b",
+     "kind": "theorem",
+     "name": "GmSign.instance",
+     "statement": "Given the class of Weil's theorems, the Frobenius-polynomial hypothesis, the Picard-variety class, the finiteness class and the resolution class, the class of the sign on the torus holds: for every abelian scheme A over T_p and every L with IsL(p, A, L) and lead (r, a), a > 0.",
+     "hypotheses": [
+      "the five classes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/Special.lean, the class GmSign; LFunctions/Sign.lean, line_geom and the instance; closed term GmSign.functionBSD"
+     },
+     "prerequisites": [
+      "target:3.9a",
+      "target:3.6b",
+      "target:2.4e",
+      "roadmap:FunctionFieldLeadingTerms §1.5",
+      "roadmap:TransferToTheTorus §1.3",
+      "roadmap:NeronModelsAndHeights §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "gh_n(L) + gh_n(F) = -a_n/p^n, bounded; lead (0, 1/p) > 0"
+      },
+      {
+       "name": "removal needed",
+       "kind": "non-example",
+       "statement": "gh_n(L) alone is of size up to 2 p^(n/2)"
+      }
+     ]
+    },
+    {
+     "id": "3.9c",
+     "kind": "theorem",
+     "name": "GmSign.of_resolution",
+     "statement": "For every finite field k with (R0)_k, the conclusion of 3.8(c) holds for smooth quasi-projective geometrically connected U with a k-point; the class of the sign on the torus holds given (R0)_Fp for every prime p alone.",
+     "hypotheses": [
+      "(R0)_k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/NonProper.lean, smooth_qp; LFunctions/Sign.lean (general form)"
+     },
+     "prerequisites": [
+      "target:3.8c",
+      "target:3.6c",
+      "target:3.9b",
+      "roadmap:ResolutionInPositiveCharacteristic §9.4"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The deductions",
+   "targets": [
+    {
+     "id": "4.10",
+     "kind": "theorem",
+     "name": "KatoTrihan.instance",
+     "statement": "Under the local factors class, the Frobenius-polynomial hypothesis, the Mordell-Weil package, the class of Neron models, the transfer class and the class of the dual, the one-primary class (1.2) holds; steps (a)-(i).",
+     "hypotheses": [
+      "NeronModelsAndHeightsPartII 2.2(c), 1.1(c), 3.4(b)",
+      "NeronModelsAndHeights 2.2(b)",
+      "TransferToTheTorus 1.5",
+      "AbelianDualityAndLifting 2.4"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/BirchSwinnertonDyer.lean, finiteCoh to claim and the instance of KatoTrihan; LFunctions/KT.lean; closed term KatoTrihan.functionBSD"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.1j",
+      "target:2.5b",
+      "target:2.5c",
+      "target:4.10e",
+      "target:4.10f",
+      "roadmap:NeronModelsAndHeightsPartII §2.2",
+      "roadmap:NeronModelsAndHeightsPartII §3.3",
+      "roadmap:NeronModelsAndHeightsPartII §3.4",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "roadmap:TransferToTheTorus §1.4",
+      "roadmap:TransferToTheTorus §1.5",
+      "roadmap:AbelianDualityAndLifting §2.4",
+      "roadmap:SchemeAndStackFoundations §2.5",
+      "roadmap:SchemeAndStackFoundations §2.6"
+     ],
+     "api": [
+      {
+       "name": "regulator lemma (c)",
+       "role": "conversion",
+       "statement": "IsRegulator(h, d) implies Regulator(h, r) iff r = (log p)^(rank A) d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank one",
+       "kind": "computation",
+       "statement": "h = 2 on generators: d = 2, r = 2 log p; torsion in the basis changes nothing"
+      }
+     ]
+    },
+    {
+     "id": "4.10e",
+     "kind": "theorem",
+     "name": "complete",
+     "statement": "Ends restored: for a window, A abelian over U, P_v(0) = 1, u = prod_{ends} P_v(1) != 0, P_v reverse Frobenius at inner places, IsL(p, A, L) with lead (r, a): F = L * (1, prod_{ends} P_v(X^(deg v))) satisfies Germ(P, F) with lead (r, a/u).",
+     "hypotheses": [
+      "the Frobenius-polynomial hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/BirchSwinnertonDyer.lean, unitValue and complete"
+     },
+     "prerequisites": [
+      "target:2.3c",
+      "target:2.4c",
+      "target:2.5germ",
+      "roadmap:FunctionFieldLeadingTerms §1.3",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "u = (N0/p)^2, a/u = (1/p)/(N0/p)^2 = p/N0^2"
+      }
+     ]
+    },
+    {
+     "id": "4.10f",
+     "kind": "theorem",
+     "name": "scale",
+     "statement": "For a family f over a window with Neron model N and the local factor facts at every place: inner P_v are reverse Frobenius polynomials with c_v = 1, Finiteness(N), and (lead(f, d)/u)(log p)^r = formula(A_eta, D_eta, N, (log p)^r d), r = rank A_eta.",
+     "hypotheses": [
+      "local factor facts at every place"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/BirchSwinnertonDyer.lean, good, fin and scale"
+     },
+     "prerequisites": [
+      "target:1.1g",
+      "target:1.1i",
+      "roadmap:TransferToTheTorus §1.1",
+      "roadmap:TransferToTheTorus §1.4",
+      "roadmap:NeronModelsAndHeights §3.4",
+      "roadmap:NeronModelsAndHeightsPartII §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "volume = N0^2/p, lead(f, 1) = 1/p, divided by u = (N0/p)^2 gives p/N0^2 = formula"
+      },
+      {
+       "name": "A = 0",
+       "kind": "degenerate",
+       "statement": "u = 1, lead = 1 = formula"
+      }
+     ]
+    },
+    {
+     "id": "4.10j",
+     "kind": "theorem",
+     "name": "KatoTrihan.of_transfer",
+     "statement": "The one-primary class holds given the transfer class alone, the other five hypotheses of 4.10 being theorems at their homes.",
+     "hypotheses": [
+      "the transfer class (TransferToTheTorus 1.5)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Assembly/BirchSwinnertonDyer.lean, KatoTrihan.functionBSD (general form)"
+     },
+     "prerequisites": [
+      "target:4.10",
+      "roadmap:NeronModelsAndHeightsPartII §1.6",
+      "roadmap:NeronModelsAndHeightsPartII §2.2",
+      "roadmap:NeronModelsAndHeightsPartII §3.4",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "roadmap:AbelianDualityAndLifting §2.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "theoremA",
+     "statement": "The one-primary class and the minimal finiteness statement at every prime (DivisorClassesOnSurfacesOverFiniteFieldsPartIII 1.3) give the internal statement 1.1(l).",
+     "hypotheses": [
+      "the class 1.2",
+      "DivisorClassesOnSurfacesOverFiniteFieldsPartIII 1.3"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/BirchSwinnertonDyer.lean, the instance theoremA; closed term TheoremA.functionBSD"
+     },
+     "prerequisites": [
+      "target:1.1l",
+      "target:1.2",
+      "target:4.10",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.3",
+      "roadmap:AbelianDualityAndLifting §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "A = 0",
+       "kind": "degenerate",
+       "statement": "any l != p serves; Claim(0) as in 1.1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Comparison with the statement file",
+   "targets": [
+    {
+     "id": "5.12",
+     "kind": "theorem",
+     "name": "StatementComparison.birch",
+     "statement": "Given the local setup, the proper-height class and the internal statement, the function-field headline of the statement file holds in the form of DivisorClassesOnSurfacesOverFiniteFields 10.8 (packages, good bases, completions, degrees, Setup(v), restriction data and volume data with (1)-(9) of its 10.7); clause comparisons (a)-(j).",
+     "hypotheses": [
+      "NeronModelsAndHeightsPartII 2.2(g)",
+      "NeronModelsAndHeightsPartII 3.5",
+      "the internal statement 1.1(l)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/StatementComparison/BirchSwinnertonDyer.lean, formula_eq, result, for_curve, birch"
+     },
+     "prerequisites": [
+      "target:1.1l",
+      "target:4.10",
+      "gap:godement-sheafh-naturality",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.4",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.7",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.8",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2",
+      "roadmap:NeronModelsAndHeightsPartII §2.8",
+      "roadmap:NeronModelsAndHeightsPartII §3.5",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology",
+      "mathlib:meromorphicOrderAt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "A = 0",
+       "kind": "degenerate",
+       "statement": "order 0, formula 1"
+      },
+      {
+       "name": "degrees",
+       "kind": "computation",
+       "statement": "O(1) on P^1 over F4: absolute degree 2, statement degree 2 log 2 = log 4"
+      },
+      {
+       "name": "order",
+       "kind": "computation",
+       "statement": "L' = 1 - p^(1-s): Leading(L', 1, log p) and meromorphic order 1"
+      }
+     ]
+    },
+    {
+     "id": "5.13",
+     "kind": "theorem",
+     "name": "birch_swinnerton_dyer",
+     "statement": "The headline of the statement file is DivisorClassesOnSurfacesOverFiniteFields 10.8, cited; this section states nothing beyond it and records that the formal library's headline applies 5.12 to its closed terms.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ArithmeticGeometry/FunctionField/BirchSwinnertonDyerTheorem.lean, birch_swinnerton_dyer"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.14",
+     "kind": "example",
+     "name": "Assembly",
+     "statement": "Provenance: the closed term of the formal library's assembly file that gives each class, with the section of the tree that states it; no prerequisite.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/Assembly/BirchSwinnertonDyer.lean"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.15a",
+     "kind": "theorem",
+     "name": "KatoTrihan.of_published",
+     "statement": "The one-primary class holds: for every base, every abelian variety A over K with one finite l-primary part of Sha(A) (l = p allowed), Claim(A); from DivisorClassesOnSurfacesOverFiniteFields 10.7(c) read back through 5.12.",
+     "hypotheses": [],
+     "locator": {
+      "source": "KT03",
+      "where": "the main theorem of Chapter I, p. 541 (through DivisorClassesOnSurfacesOverFiniteFields 5.3 and 10.7(c))"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.12",
+      "target:4.10",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §5.3",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.7",
+      "roadmap:NeronModelsAndHeightsPartII §3.4",
+      "roadmap:NeronModelsAndHeightsPartII §3.5",
+      "roadmap:NeronModelsAndHeightsPartII §2.2",
+      "roadmap:NeronModelsAndHeights §2.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §4.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant elliptic curve",
+       "kind": "computation",
+       "statement": "Sha = 0; Leading(L, 0, p/N0^2)"
+      },
+      {
+       "name": "c_v of I5 nonsplit",
+       "kind": "non-example",
+       "statement": "c_v = 1, not the 3 components over k_v"
+      }
+     ]
+    },
+    {
+     "id": "5.15b",
+     "kind": "theorem",
+     "name": "theoremA.of_minimal_finiteness",
+     "statement": "The internal statement 1.1(l) holds given the minimal finiteness statement at every prime alone; with DivisorClassesOnSurfacesOverFiniteFieldsPartIII 5.2(c) and DivisorClassesOnSurfacesOverFiniteFieldsPartII 3.8(a), given Strong(p) for every p.",
+     "hypotheses": [
+      "DivisorClassesOnSurfacesOverFiniteFieldsPartIII 1.3 at every prime"
+     ],
+     "locator": {
+      "source": "KT03",
+      "where": "the main theorem of Chapter I, p. 541 (through 5.15(a))"
+     },
+     "prerequisites": [
+      "target:5.15a",
+      "target:4.11",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.3",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §5.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "sections": [
+    "§4.2",
+    "§4.5",
+    "§5.3",
+    "§10.1",
+    "§10.2",
+    "§10.4",
+    "§10.6",
+    "§10.7",
+    "§10.8"
+   ],
+   "what": "statement-file notions, continuations and regulators recalled, the joints, Kato-Trihan, the headline"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+   "sections": [
+    "§1.2",
+    "§3.8"
+   ],
+   "what": "duals of the statement file; the Picard variety (exists_picVar); Jacobian retracts"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§5.2"
+   ],
+   "what": "bases, windows, Sha with its comparison, the minimal finiteness statement"
+  },
+  {
+   "roadmap": "ResolutionInPositiveCharacteristic",
+   "sections": [
+    "§8.1",
+    "§9.4"
+   ],
+   "what": "(R0)_k and compactification given it"
+  },
+  {
+   "roadmap": "NeronModelsAndHeights",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§3.4"
+   ],
+   "what": "the torus, Neron models and c_v, the Lie bundle and volumes"
+  },
+  {
+   "roadmap": "NeronModelsAndHeightsPartII",
+   "sections": [
+    "§1.1",
+    "§1.6",
+    "§2.2",
+    "§2.8",
+    "§3.3",
+    "§3.4",
+    "§3.5"
+   ],
+   "what": "Frobenius polynomials and the hypothesis, local polynomials, local setup, heights, Mordell-Weil package, proper heights"
+  },
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1",
+    "§2.4"
+   ],
+   "what": "groups, abelian varieties, coverage, duality, tangent modules; the class of the dual"
+  },
+  {
+   "roadmap": "TransferToTheTorus",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5"
+   ],
+   "what": "families, fractions and leads, IsL, KT(f), the transfer class"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTerms",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.5"
+   ],
+   "what": "ghost and lead calculus, determinant fractions, the class of the sign"
+  },
+  {
+   "roadmap": "DeligneWeightsAndPurity",
+   "sections": [
+    "§1.4",
+    "§1.5",
+    "§4.3"
+   ],
+   "what": "Weil estimate, point counts of abelian varieties, purity; home of Addition 1"
+  },
+  {
+   "roadmap": "WeilConjectures",
+   "sections": [
+    "§0.2"
+   ],
+   "what": "closed points as Frobenius orbits"
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§F.2.2",
+    "§F.3.0",
+    "§F.3",
+    "§F.4.2",
+    "§F.4.5",
+    "§F.5",
+    "§F.6",
+    "§F.10.1",
+    "§F.10.2",
+    "§F.10.2b"
+   ],
+   "what": "base change, dimension bound, finiteness, rational realisation, duality, Frobenius comparisons"
+  },
+  {
+   "roadmap": "InverseGaloisAndArithmeticFundamentalGroups",
+   "sections": [
+    "§IG.0.T3"
+   ],
+   "what": "the rational trace formula (in Addition 1)"
+  },
+  {
+   "roadmap": "GL2AutomorphicRepresentationsAndTransfer",
+   "sections": [
+    "§R17.6.3a",
+    "§R17.6.3b"
+   ],
+   "what": "Lefschetz-Verdier formula and local terms (field semi)"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§2.1",
+    "§2.5",
+    "§2.6",
+    "§2.11"
+   ],
+   "what": "pullback, Godement and vanishing, coherent cohomology, Kummer sequences; home of Addition 2"
+  },
+  {
+   "roadmap": "SieveMethodsAndPrimePatterns",
+   "sections": [
+    "§5.4"
+   ],
+   "what": "uniform algebraic point counts (alternative route to 2.3(a))"
+  },
+  {
+   "roadmap": "JacobianChallenge",
+   "sections": [
+    "§E.2"
+   ],
+   "what": "projectivity of abelian varieties (coverage)"
+  },
+  {
+   "roadmap": "HeightsRationalPointsAndObstructions",
+   "sections": [
+    "§0.31"
+   ],
+   "what": "limits of model heights (comparison in 5.12(d))"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "what": "its 10.7(a) and 10.8 are the statement-file forms of 1.2 and of 5.12; provenance only (it proves them through Kato-Trihan and is earlier in the order)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "arith-normalised-weil",
+   "title": "Weil's theorems in the arithmetic normalisation (Addition 1)",
+   "neededBy": [
+    "3.8d",
+    "3.8c"
+   ],
+   "detail": "Let X0 be smooth and projective of pure dimension d over a finite field k, Omega algebraically closed containing k, l invertible in k, X = X0 tensor Omega and g the base change of the identity of X0 along Spec tau, tau(a) = a^(#k). Then sum_i (-1)^i tr(g^*|H^i(X, Q_l)) = #X0(k)/(#k)^d, and the eigenvalues of g^* on H^i have absolute value (#k)^(-i/2) under every embedding into C. Route: invariance under extension of algebraically closed fields (EtaleCohomologyFoundations F.2.2); g^* is the inverse of the pullback by the Omega-linear #k-power Frobenius (EtaleCohomologyFoundations F.10.2, F.10.2b); purity (DeligneWeightsAndPurity 4.3) and Poincare duality (EtaleCohomologyFoundations F.5, F.6) turn the eigenvalues into (#k)^(-d) times those on H^(2d-i), and the trace formula (InverseGaloisAndArithmeticFundamentalGroups IG.0.T3) gives the count. Check: X0 = P^1, 1 + 1/q = #P^1(k)/q.",
+   "needs": "The arithmetic normalisation of Weil's theorems (alternating trace and weights of pullback by the arithmetic Frobenius over an algebraically closed extension) is stated nowhere in DeligneWeightsAndPurity, which states purity for the geometric Frobenius.",
+   "supplier": "DeligneWeightsAndPurity",
+   "section": "Layer DWP.4: Laumon's estimate and smooth projective purity"
+  },
+  {
+   "slug": "godement-sheafh-naturality",
+   "title": "Naturality of the Godement comparison on the Zariski and small etale sites (Addition 2)",
+   "neededBy": [
+    "5.12"
+   ],
+   "detail": "On the Zariski site of a scheme and on its small etale site with geometric points, the isomorphism of the cohomology of the Godement complex of an abelian sheaf F with Mathlib's Sheaf.H F n is natural in F and compatible with the connecting maps of short exact sequences of sheaves and with pullback along morphisms of schemes. Route: induced by any map over F from the Godement complex to an injective resolution; the Godement complex is exact in F with acyclic terms; horseshoe lemma with a homotopy correction for naturality and connecting maps; pullback through the maps of points, both pullbacks being maps of delta-functors out of a universal one agreeing in degree 0. On topological spaces the isomorphism and its naturality are Tau Ceti's rightDerivedGammaIsoGodement and moduleCohomologyForgetComparison.",
+   "needs": "Compatibility of the Godement comparison with connecting maps and with pullback along morphisms of schemes, on the Zariski and small etale sites, is stated nowhere in SchemeAndStackFoundations, whose 2.5 has the Godement resolution and the comparison with Sheaf.H.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 2: sites and scheme cohomology"
+  }
+ ]
+}
