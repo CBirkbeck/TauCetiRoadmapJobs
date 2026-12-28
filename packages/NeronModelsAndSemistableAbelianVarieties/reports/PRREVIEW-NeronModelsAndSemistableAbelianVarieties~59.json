@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~59",
+  "head": "01b9836fdc68af72b62a13f79c981d738bcc7247",
+  "pr": 9849,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 94 changed lines since ece7efb; checked every clause, route step and Check of the added §2.11 with computed instances, the added Dependencies line and downstream-consumer entry, the six Mathlib and Tau Ceti declarations 2.11 names (opened at the pins), its supplier citation SchemeAndStackFoundations §3.8 and its neighbours, and its use in CrystalsAndSyntomicWindowsPartVII 2.2(d) and 2.8(a); placement and numbering (2.10 skipped, taken by NeronModelsAndHeights); duplication by object on main and open heads; the seeded sample lies outside the changed text; dependency check 0 problems, section check 0 findings, supplier gaps 0, Suggested.lean (unchanged) elaborates with sorry as the only warning; three small corrections (ten unclassified editorial fingerprint changes, restatement of §1.13's Lie bundle facts, separatedness unused in clause (ii))",
+  "text": "8a7b2dfae13f59d4",
+  "supplier_gaps": "add"
+ }
+}
