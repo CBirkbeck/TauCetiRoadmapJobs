@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~38",
+  "head": "1a23d363e37a3749f8d4b5522036108a7ea6f26e",
+  "pr": 9793,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 40 changed lines since ce70b86. Checked: every step of the rewritten route of 1.5 (Donkin induction, kernel closure, the quiver counterexample, the truncation proof of the Ext² vanishing, with a rank-one instance N = 4 and the torus case); the three QuantumEnvelopingAlgebras sections the Needs line adds; the editorial fingerprint kind of 1.5; Mathlib and Tau Ceti at the pins for the two uncited inputs; dependency check (0 problems), section check (0 findings), elaboration of Suggested.lean (exit 0, sorry only); all automatic checks passed. No source locator added by the change; no filed text.",
+  "text": "04df1e22d16814a4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1a23d363e37a3749f8d4b5522036108a7ea6f26e",
+   "head": "4873ad80f78f898313e96dc5b9bf9e3c0feb28c7",
+   "findings": 1,
+   "lines": 15,
+   "folders": [
+    "QuantumGroupsAtRootsOfUnity"
+   ],
+   "corrections": true
+  }
+ }
+}
