@@ -16,11 +16,11 @@ statable there, each with `sorry`, together with the few definitions they need.
 
 The headline theorems of the roadmap are:
 
-* the incomplete Euler product (README 2.3 (c), (d)): for an abelian scheme `A` over a window `U` of a
-  smooth projective geometrically connected curve over a finite field and an L-fraction `L` of `A`, the
-  product over the closed points `v` of `U` of `P_v(z^(deg v))⁻¹`, `P_v` the reverse Frobenius
-  polynomial of the fibre, converges unconditionally to `L(z)` near `z = 0`; stated below in the
-  unconditional form 2.3 (d) as `incomplete_euler_product`;
+* the incomplete Euler product (README 2.3 (c), (d)): for an abelian scheme `A` over a window `U` of
+  a smooth projective geometrically connected curve over a finite field and an L-fraction `L` of
+  `A`, the product over the closed points `v` of `U` of `P_v(z^(deg v))⁻¹`, `P_v` the reverse
+  Frobenius polynomial of the fibre, converges unconditionally to `L(z)` near `z = 0`; stated below
+  in the unconditional form 2.3 (d) as `incomplete_euler_product`;
 * the rational continuation in `q^(1−s)` and the leading term of every continuation (README 2.5 (b),
   (c), in the general form 2.5 (d)), stated below as `continuation_of_germ` and `leading_of_germ`;
 * positivity of a lead with bounded ghost components after a positive factor is removed (README
@@ -34,16 +34,16 @@ The headline theorems of the roadmap are:
   the statement of DivisorClassesOnSurfacesOverFiniteFields (README 5.12).
 
 The Frobenius polynomial of a fibre of an abelian scheme at a point with values in a finite field is
-the polynomial fitted to the point counts of the fibre (NeronModelsAndHeightsPartII §1.1 (a)), unique
-by NeronModelsAndHeightsPartII §1.6, and its trace is minus its subleading coefficient. A roadmap's
-Lean file imports no other roadmap's, so `pointOver` and `IsFittedToCounts` restate the definitions of
-NeronModelsAndHeightsPartII with its bodies (over a commutative ring `k`, which for the fields where
-they are used is the same predicate and lets a residue field of a scheme keep its own ring structure),
-and `IsHProjective` and `ResolutionByProjectiveModifications` restate those of
+the polynomial fitted to the point counts of the fibre (NeronModelsAndHeightsPartII §1.1 (a)),
+unique by NeronModelsAndHeightsPartII §1.6, and its trace is minus its subleading coefficient. A
+roadmap's Lean file imports no other roadmap's, so `pointOver` and `IsFittedToCounts` restate the
+definitions of NeronModelsAndHeightsPartII with its bodies (over a commutative ring `k`, which for
+the fields where they are used is the same predicate and lets a residue field of a scheme keep its
+own ring structure), and `IsHProjective` and `ResolutionByProjectiveModifications` restate those of
 ResolutionInPositiveCharacteristic (H-projective morphisms, and the statement (R₀)_k of its §8.1).
-Abelian schemes are Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianScheme` with an H-projective structure
-morphism. The two statements that use these definitions are made in universe `0`, where the fields
-`GaloisField p n` of the trace sums lie.
+Abelian schemes are Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianScheme` with an H-projective
+structure morphism. The two statements that use these definitions are made in universe `0`, where
+the fields `GaloisField p n` of the trace sums lie.
 
 Not statable at the pins, and not stated here:
 
@@ -51,11 +51,11 @@ Not statable at the pins, and not stated here:
   function field of a curve over a finite field, and three of its fields are about the local
   polynomials of `A` at every place: the characteristic polynomials of geometric Frobenius on the
   inertia invariants of `H¹(A_K̄, ℚ_ℓ)` at the completions. The pins have abelian schemes and Néron
-  models (`TauCeti.AlgebraicGeometry.AbelianScheme`, `TauCeti.AlgebraicGeometry.Neron.NeronModel`) and
-  étale cohomology with finite coefficients, but Mathlib's `AlgebraicGeometry.Scheme.EllAdicCohomology`
-  is an additive group with no pullback and no `ℚ_ℓ`-structure, so there is no `ℓ`-adic cohomology with
-  a Galois action and no local polynomial (NeronModelsAndHeightsPartII leaves its local factors
-  theorem unstated for the same reason).
+  models (`TauCeti.AlgebraicGeometry.AbelianScheme`, `TauCeti.AlgebraicGeometry.Neron.NeronModel`)
+  and étale cohomology with finite coefficients, but Mathlib's
+  `AlgebraicGeometry.Scheme.EllAdicCohomology` is an additive group with no pullback and no
+  `ℚ_ℓ`-structure, so there is no `ℓ`-adic cohomology with a Galois action and no local polynomial
+  (NeronModelsAndHeightsPartII leaves its local factors theorem unstated for the same reason).
 * README 5.12 needs, besides `Claim(A)`, the statement file's packages, restriction data and volume
   data, and Godement cohomology on the small étale site; the pins have Godement resolutions on
   topological spaces only.
@@ -73,8 +73,8 @@ universe u
 
 /-- The ghost components of the pair `(num, den)` over a field `K` (README Conventions, the ghost
 components of FunctionFieldLeadingTerms §1.1 (a)): `ghost num den n` is the coefficient of `X^n` in
-`X·S′·S⁻¹` for the power series `S = num·den⁻¹`. For `(1, 1 − aX)` it is `a^n` for `n ≥ 1` and `0` for
-`n = 0`. -/
+`X·S′·S⁻¹` for the power series `S = num·den⁻¹`. For `(1, 1 − aX)` it is `a^n` for `n ≥ 1` and `0`
+for `n = 0`. -/
 noncomputable def ghost {K : Type*} [Field K] (num den : K[X]) (n : ℕ) : K :=
   let S : PowerSeries K := (num : PowerSeries K) * (den : PowerSeries K)⁻¹
   PowerSeries.coeff n (PowerSeries.X * PowerSeries.derivative (R := K) S * S⁻¹)
@@ -96,10 +96,10 @@ noncomputable abbrev pointOver {k R : Type u} [CommRing k] [CommRing R] (i : k �
     Over (Spec (.of k)) :=
   Over.mk (Spec.map (CommRingCat.ofHom i))
 
-/-- `P ∈ ℚ[X]` is *fitted to the counts* of a scheme `G` over a finite field `k` all of whose relative
-dimensions are `d` (NeronModelsAndHeightsPartII §1.1 (a)): `P` is monic, `P(0) ≠ 0`, every complex
-root `α` has `|α|² ≤ 1/#k`, and for every finite field `k′` with a ring map `i : k → k′` and every `n`
-with `#k′ = (#k)ⁿ`, the product of `1 − αⁿ` over the complex roots with multiplicity is
+/-- `P ∈ ℚ[X]` is *fitted to the counts* of a scheme `G` over a finite field `k` all of whose
+relative dimensions are `d` (NeronModelsAndHeightsPartII §1.1 (a)): `P` is monic, `P(0) ≠ 0`, every
+complex root `α` has `|α|² ≤ 1/#k`, and for every finite field `k′` with a ring map `i : k → k′` and
+every `n` with `#k′ = (#k)ⁿ`, the product of `1 − αⁿ` over the complex roots with multiplicity is
 `#G(k′)/(#k′)^d`. For a good commutative group the fitted polynomial exists and is unique
 (NeronModelsAndHeightsPartII §1.6): it is the Frobenius polynomial, and its trace is `-P.nextCoeff`.
 For an elliptic curve with `#E(k) = q + 1 − a` it is `X² − (a/q)X + 1/q`. -/
@@ -124,9 +124,9 @@ def IsHProjective {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
 end Projectivity
 
 /-- The statement `(R₀)_k`, resolution by projective modifications (README 3.9, the statement of
-ResolutionInPositiveCharacteristic §8.1 with its body): every integral scheme `X` projective over `k`
-with a nonempty open `U` smooth over `k` has an integral scheme `Y` smooth over `k` and an H-projective
-dominant `f : Y ⟶ X` that is an isomorphism over `U`. -/
+ResolutionInPositiveCharacteristic §8.1 with its body): every integral scheme `X` projective over
+`k` with a nonempty open `U` smooth over `k` has an integral scheme `Y` smooth over `k` and an
+H-projective dominant `f : Y ⟶ X` that is an isomorphism over `U`. -/
 def ResolutionByProjectiveModifications (k : Type u) [Field k] : Prop :=
   ∀ (X : Scheme.{u}) [IsIntegral X] [X.Over (Spec (.of k))] [X.IsProjectiveOver k]
     (U : X.Opens), (U : Set X).Nonempty → Smooth (U.ι ≫ X ↘ Spec (.of k)) →
@@ -149,10 +149,10 @@ denominator vanishes. -/
 noncomputable def lValue (q : ℝ) (num den : ℚ[X]) (s : ℂ) : ℂ :=
   shiftValue q num s / shiftValue q den s
 
-/-- `Continuation(P, num, den)` (README 1.1 (b), the predicate of DivisorClassesOnSurfacesOverFiniteFields
-§10.4 with `q` and the `q_v` as parameters): `den ≠ 0`, and on a right half-plane no factor
-`P_v(q_v^(1−s))` and no `den(q^(1−s))` vanishes, `L(s) ≠ 0`, and the product of the
-`P_v(q_v^(1−s))⁻¹` over `V` converges unconditionally to `L(s)`. -/
+/-- `Continuation(P, num, den)` (README 1.1 (b), the predicate of
+DivisorClassesOnSurfacesOverFiniteFields §10.4 with `q` and the `q_v` as parameters): `den ≠ 0`, and
+on a right half-plane no factor `P_v(q_v^(1−s))` and no `den(q^(1−s))` vanishes, `L(s) ≠ 0`, and the
+product of the `P_v(q_v^(1−s))⁻¹` over `V` converges unconditionally to `L(s)`. -/
 def Continuation {V : Type*} (q : ℝ) (qv : V → ℝ) (P : V → ℚ[X]) (num den : ℚ[X]) : Prop :=
   den ≠ 0 ∧ ∃ c : ℝ, ∀ s : ℂ, c < s.re →
     (∀ v, shiftValue (qv v) (P v) s ≠ 0) ∧ shiftValue q den s ≠ 0 ∧ lValue q num den s ≠ 0 ∧
@@ -169,15 +169,16 @@ converges unconditionally to `F(z) = num(z)/den(z)`. -/
 def Germ {V : Type*} (deg : V → ℕ) (P : V → ℚ[X]) (num den : ℚ[X]) : Prop :=
   ∀ᶠ z in 𝓝 (0 : ℂ), HasProd (fun v => (aeval (z ^ deg v) (P v))⁻¹) (aeval z num / aeval z den)
 
-/-- The incomplete Euler product (README 2.3 (d)): let `X` be a smooth projective geometrically connected
-curve over a finite field `k` of characteristic `p`, `j : U ⟶ X` a window (an open immersion of a
-nonempty scheme), and `A` an abelian scheme over `U` (Tau Ceti's, with an H-projective structure
-morphism) of relative dimension `d`. Let `P_v` be the Frobenius polynomial of the fibre of `A` at the
-point `x_v : Spec κ(v) ⟶ U` of each closed point `v` of `U`, and `Q n x` that of the fibre at each
-`x : Spec 𝔽_(p^n) ⟶ U` (each the polynomial fitted to the counts of the fibre), and let
-`L = (num, den)` be an L-fraction of `A`: for `n > 0`, `gh_n(L)` is the sum over all such `x` of the
-traces `-(Q n x).nextCoeff`. Then for `z ∈ ℂ` near `0` the product over the closed points of
-`reverse(P_v)(z^(deg v))⁻¹`, `deg v = log_p #κ(v)`, converges unconditionally to `num(z)/den(z)`. -/
+/-- The incomplete Euler product (README 2.3 (d)): let `X` be a smooth projective geometrically
+connected curve over a finite field `k` of characteristic `p`, `j : U ⟶ X` a window (an open
+immersion of a nonempty scheme), and `A` an abelian scheme over `U` (Tau Ceti's, with an
+H-projective structure morphism) of relative dimension `d`. Let `P_v` be the Frobenius polynomial of
+the fibre of `A` at the point `x_v : Spec κ(v) ⟶ U` of each closed point `v` of `U`, and `Q n x`
+that of the fibre at each `x : Spec 𝔽_(p^n) ⟶ U` (each the polynomial fitted to the counts of the
+fibre), and let `L = (num, den)` be an L-fraction of `A`: for `n > 0`, `gh_n(L)` is the sum over all
+such `x` of the traces `-(Q n x).nextCoeff`. Then for `z ∈ ℂ` near `0` the product over the closed
+points of `reverse(P_v)(z^(deg v))⁻¹`, `deg v = log_p #κ(v)`, converges unconditionally to
+`num(z)/den(z)`. -/
 theorem incomplete_euler_product {k : Type} [Field k] [Finite k] (p : ℕ) [Fact p.Prime]
     [CharP k p] {X : Scheme.{0}} (π : X ⟶ Spec (.of k)) [SmoothOfRelativeDimension 1 π]
     [TauCeti.AlgebraicGeometry.IsProjective π] [GeometricallyConnected π]
@@ -224,8 +225,8 @@ theorem continuation_of_germ {V : Type*} (p e : ℕ) (hp : 1 < p) (he : 0 < e)
 
 /-- The leading term of every continuation (README 2.5 (d), clause (c)): in the setting of
 `continuation_of_germ`, if `(r, a)` is a lead of the germ's fraction with `r ≥ 0`, then every
-continuation `(N′, D′)` has `L′(s)/(s − 1)^r → a·(log p)^r` as `s → 1`, with `a·(log p)^r ≠ 0`. For the
-places of a base this is README 2.5 (c). -/
+continuation `(N′, D′)` has `L′(s)/(s − 1)^r → a·(log p)^r` as `s → 1`, with `a·(log p)^r ≠ 0`. For
+the places of a base this is README 2.5 (c). -/
 theorem leading_of_germ {V : Type*} (p e : ℕ) (hp : 1 < p) (he : 0 < e)
     (deg : V → ℕ) (hdeg : ∀ v, 0 < deg v ∧ e ∣ deg v) (P : V → ℚ[X]) (num den : ℚ[X])
     (hnum : num.coeff 0 = 1) (hden : den.coeff 0 = 1) (hgerm : Germ deg P num den)
@@ -244,11 +245,11 @@ noncomputable def pointCount {k : Type u} [Field k] {X : Scheme.{u}}
     x ≫ π = Spec.map (CommRingCat.ofHom (algebraMap k K))}
 
 /-- Two main terms (README 3.8 (c)): for a finite field `k` with `q` elements and `X` projective,
-smooth of relative dimension `d + 1` and geometrically connected over `k` with a `k`-point, there are a
-fraction `L = (num, den)` over `ℚ` with `L(1) > 0` and `C ≥ 0` such that for every finite extension `K`
-of `k`, of degree `n`, `|#X(K)/q^(nd) − (q^n + gh_n(L))| ≤ C`. Its route is Weil's theorems in the
-arithmetic normalisation (DeligneWeightsAndPurity §4.8) with the degree-one term of the Picard
-variety (README 3.7). -/
+smooth of relative dimension `d + 1` and geometrically connected over `k` with a `k`-point, there
+are a fraction `L = (num, den)` over `ℚ` with `L(1) > 0` and `C ≥ 0` such that for every finite
+extension `K` of `k`, of degree `n`, `|#X(K)/q^(nd) − (q^n + gh_n(L))| ≤ C`. Its route is Weil's
+theorems in the arithmetic normalisation (DeligneWeightsAndPurity §4.8) with the degree-one term of
+the Picard variety (README 3.7). -/
 theorem two_main_terms {k : Type u} [Field k] [Finite k] {X : Scheme.{u}}
     (π : X ⟶ Spec (CommRingCat.of k)) (d : ℕ) [TauCeti.AlgebraicGeometry.IsProjective π]
     [SmoothOfRelativeDimension (d + 1) π] [GeometricallyConnected π]
@@ -256,17 +257,18 @@ theorem two_main_terms {k : Type u} [Field k] [Finite k] {X : Scheme.{u}}
     ∃ num den : ℚ[X], num.coeff 0 = 1 ∧ den.coeff 0 = 1 ∧ 0 < num.eval 1 / den.eval 1 ∧
       ∃ C : ℝ, 0 ≤ C ∧ ∀ (K : Type u) [Field K] [Finite K] [Algebra k K],
         |(pointCount π K : ℝ) / (Nat.card k : ℝ) ^ (Module.finrank k K * d) -
-          ((Nat.card k : ℝ) ^ Module.finrank k K + ((ghost num den (Module.finrank k K) : ℚ) : ℝ))| ≤
-          C := by
+          ((Nat.card k : ℝ) ^ Module.finrank k K +
+            ((ghost num den (Module.finrank k K) : ℚ) : ℝ))| ≤ C := by
   sorry
 
 /-- The sign over the torus (README 3.9 (b), in the form 3.9 (c)): for a prime `p` for which the
 resolution statement (R₀) holds over `𝔽_p`, an abelian scheme `A` over `𝕋_p` (Tau Ceti's, with an
 H-projective structure morphism) of relative dimension `d`, the Frobenius polynomials `Q n x` of its
-fibres at the points `x : Spec 𝔽_(p^n) ⟶ 𝕋_p` (each the polynomial fitted to the counts of the fibre),
-and an L-fraction `L = (num, den)` of `A` (for `n > 0`, `gh_n(L)` is the sum over these `x` of the traces
-`-(Q n x).nextCoeff`), every lead `(r, a)` of `L` has `a > 0`. For `A = E × 𝕋_p` with `E` an elliptic curve
-over `𝔽_p` with `p + 1 − t` points, `L = (1 − (t/p)X + X²/p, 1 − tX + pX²)` has the lead `(0, 1/p)`. -/
+fibres at the points `x : Spec 𝔽_(p^n) ⟶ 𝕋_p` (each the polynomial fitted to the counts of the
+fibre), and an L-fraction `L = (num, den)` of `A` (for `n > 0`, `gh_n(L)` is the sum over these `x`
+of the traces `-(Q n x).nextCoeff`), every lead `(r, a)` of `L` has `a > 0`. For `A = E × 𝕋_p` with
+`E` an elliptic curve over `𝔽_p` with `p + 1 − t` points, `L = (1 − (t/p)X + X²/p, 1 − tX + pX²)`
+has the lead `(0, 1/p)`. -/
 theorem sign_on_torus (p : ℕ) [Fact p.Prime] (hR : ResolutionByProjectiveModifications (ZMod p))
     (A : TauCeti.AlgebraicGeometry.AbelianScheme (torus p)) (hA : IsHProjective A.toOver.hom)
     (d : ℕ) [SmoothOfRelativeDimension d A.toOver.hom]

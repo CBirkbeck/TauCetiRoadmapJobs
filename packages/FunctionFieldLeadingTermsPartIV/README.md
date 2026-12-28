@@ -1307,7 +1307,7 @@ GmSign. This section is provenance: none of the roadmaps it names is a prerequis
 (closed terms; the roadmaps named are those that state the classes). (OAI26lib,
 FunctionFieldBSD/Assembly/BirchSwinnertonDyer.lean.)
 
-*Needs:* nothing beyond the libraries; this section states no result.
+*Needs:* nothing beyond the libraries.
 
 ### 5.15 The one-primary class from the theorem of Kato and Trihan
 
@@ -1382,7 +1382,8 @@ and 3.5 and NeronModelsAndHeights §2.2.
   heights on proper models in 5.12 (d), (f)) and AbelianDualityAndLifting (coverage and duals in 5.12 (b),
   (e)).
 - FunctionFieldLeadingTermsPartIII derives the torus class of 4.17 (a), with `KT(f)` of 4.16 (b), from
-  twelve classes (its §3.10); TransferToTheTorus plans the reduction of the leading-term statement from
+  twelve classes (its §3.10); 4.16 and 4.17 state `KT(f)`, the torus class and the transfer class for the
+  whole family. TransferToTheTorus plans the reduction of the leading-term statement from
   every base to families over windows by Weil restriction along covers of bases étale over a window,
   which is the transfer class of 4.17 (b), and 4.10 (h) applies that class to one predicate.
 
@@ -1447,9 +1448,9 @@ It leaves to named roadmaps:
   GL2AutomorphicRepresentationsAndTransfer §§R17.6.3a and R17.6.3b;
 - coherent and étale cohomology foundations, Kummer sequences: SchemeAndStackFoundations §§2.1, 2.5, 2.6 and
   2.11; Godement cochains on the small étale site, with their isomorphism of `δ`-functors with `Sheaf.H`:
-  SchemeAndStackFoundations Layer 2, its section on them; the compatibility of the Godement comparison with
-  pullback, and on the Zariski site with connecting maps: SchemeAndStackFoundations §2.27; uniform point counts:
-  SieveMethodsAndPrimePatterns §5.4.
+  SchemeAndStackFoundations Layer 2, its section on them, which RankGapsOnThickCrosses contributes to that
+  layer; the compatibility of the Godement comparison with pullback, and on the Zariski site with connecting
+  maps: SchemeAndStackFoundations §2.27; uniform point counts: SieveMethodsAndPrimePatterns §5.4.
 
 The headline of the statement file is DivisorClassesOnSurfacesOverFiniteFields §10.8, which 5.13 cites and
 does not restate. The other parts of FunctionFieldLeadingTerms, CrystalsAndSyntomicWindows,
