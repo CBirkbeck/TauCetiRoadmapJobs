@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ErdosProgressionPowers~20",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "ErdosProgressionPowers",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since e330f9b. Checked: the pull request's title and description against this head (for this folder: only citations change, single-section citations name the section; counts 91 READMEs, 15 Suggested.lean, 2421 editorial and 48 strengthened units confirmed); the three supplier sections the pull request's six changed lines cite (EllipticCurves §8.4, EllipticCurveModularity §§R29.3.5 and R29.4.3) re-resolved at this head, heading and statement read; adversarial rows computed for §8.4 (discriminant −11⁵ and ratio 5 for 11.a2) and §R29.4.3. Dependency check 0 problems; section check 0 findings; elaboration of Suggested.lean: eight sorry warnings, no error; automatic checks all passed. The previous report had no remark. Seeded sample: no target in a changed passage. Fingerprint kinds not verifiable (no fingerprint report at this head).",
+  "text": "2fbef1367af85f4a",
+  "supplier_gaps": "add"
+ }
+}
