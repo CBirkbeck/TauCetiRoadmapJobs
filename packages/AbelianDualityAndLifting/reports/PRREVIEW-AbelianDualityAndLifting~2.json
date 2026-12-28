@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianDualityAndLifting~2",
+  "head": "71c17c1b78390c12bd432ef54404dfddcba81d7a",
+  "pr": 9810,
+  "folder": "AbelianDualityAndLifting",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change since): its C01-C03 and N01 are unrepaired and repeated. Seeded sample 1.1, 1.2, 2.3, 2.4, 3.5, 3.6, 3.7 checked against OAI26lib (DualSpec, IsogenySpec, HopSpec, FrobSpec, VerschSpec, ExtensionSpec, PairSpec, PairAdj), OAI26TCD printed pp. 62-70, EGA4-4 Cor. 17.9.5 and 18.12.6, Stacks Tag 054F: all as cited. 71 Needs citations resolved on main, at the DivisorClasses open heads or on this branch's supplier additions; the SchemeAndStackFoundations Layer 0 section on Frobenius on line bundles exists only in the open pull request adding RankGapsOnThickCrosses (C01). Worker's checks all passed; dependency check 0 problems; section check 0 findings. lake env lean with #check for all 13 declarations: no error, sorry the only warning, binders as in the README; one-tactic probe closes none of the 8 theorems. Filed text: 12 sections compared, no departure. Adversarial table with computed values in the board report. Scope: third form, maintainers' decision 1.",
+  "text": "6c6f50705412cffd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "71c17c1b78390c12bd432ef54404dfddcba81d7a",
+   "head": "0da11d37f12722e961cb068f7a70fb806852e097",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "AbelianDualityAndLifting"
+   ],
+   "corrections": true
+  }
+ }
+}
