@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartV~1",
+  "head": "2fbda0445c20d91d95616f29556524a9f7e7e640",
+  "pr": 9838,
+  "folder": "CrystalsAndSyntomicWindowsPartV",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 0.3, 0.4, 1.1, 2.2 checked against OAI26lib (Corank, Recover, Height, VecBound, SmallFactor, CDegree, Criterion, CrystalInstance, CrystalSpec), OAI26TCD (section 1.2, Definitions 13.5 and 13.10, (13.2), 13.4.1, Lemma 13.12, printed pages) and Stix Proposition 48 p. 43: all hold. Adversarial pass with computed values on every statement and on the supplier additions A6.44 and R07.1.45. All 29 supplier citation rows resolved (main, open heads, accepted board design of AbelianDualityAndLiftingPartII). Gate passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; #check matches the README; one-tactic probe closes nothing. Filed text: 13 sections, no departure. Scope: third form, maintainers' decision 1.",
+  "text": "a802693e99be6d63",
+  "supplier_gaps": "add"
+ }
+}
