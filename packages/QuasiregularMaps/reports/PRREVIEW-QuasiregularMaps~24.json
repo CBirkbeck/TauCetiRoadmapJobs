@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiregularMaps~24",
+  "head": "61292a5f7540998c121113ac0c5a7b355f86919e",
+  "pr": 7280,
+  "folder": "QuasiregularMaps",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 73 changed lines since cc81feb: the README changes only in §2.5 (the hypothesis 1 ≤ K of the locality statement and its Check, brought by the merge of main), computed on five instances; Suggested.lean unchanged and re-elaborated (one sorry warning); previous C01 repaired, N01 carried; dependency check 0 problems, section check 0 findings, targeted build passed; fingerprint record reads as written; the outside-folder hit on the two generated goals items files set aside, since the merge into main as it is now leaves them as main has them.",
+  "text": "2a7f813f7963a846",
+  "supplier_gaps": "add"
+ }
+}
