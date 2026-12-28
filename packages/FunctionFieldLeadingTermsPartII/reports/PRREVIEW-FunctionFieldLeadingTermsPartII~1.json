@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldLeadingTermsPartII~1",
+  "head": "ccd0601c6f7bc50ed2a72ad4245c50004ad9fe33",
+  "pr": 9869,
+  "folder": "FunctionFieldLeadingTermsPartII",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 targets (1.3, 1.5, 1.23, 2.7, 3.9-3.12, 4.13, 4.15, 4.17-4.20, 4.25) checked against OAI26lib at commit 25d68c0 (26 files fetched through the sources service), OAI26TCD printed pages and MilneADT locators of the supplier addition; adversarial table of 31 rows; 112 supplier citations resolved against main and the open heads; filed text of board issue 45411 compared, 22 sections, no departures. Automatic checks all passed at this head; rerun here: dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry as the only warning. Four small corrections: section id 6.16 of NeronModelsAndSemistableAbelianVarieties also added by pull request 8864, stale title of HeightsRationalPointsAndObstructions §1.20, Mathlib AddMonoidAlgebra.scalarTensorEquiv for half of 1.4(a), one sentence of the description.",
+  "text": "c6d2ce2fc17ad23f",
+  "supplier_gaps": "add"
+ }
+}
