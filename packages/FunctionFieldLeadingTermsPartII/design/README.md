@@ -1544,8 +1544,8 @@ Proposition 9.2 (p. 295) with its proof (pp. 295–296); the open case follows I
 (pp. 201–202); the local component calculation is I, Proposition 3.8 (p. 46). *Needs:* §§1.8, 1.10, 2.1 and
 6.4b, and Layer 6 (its section on the localization description over a Dedekind scheme of finite type over
 `ℤ`); ReductiveGroupsPartII §RG2.3.7; AbelianSchemesAndArithmeticModuliPartII §F5.1;
-SchemeAndStackFoundations §§0.14 and 1.15, and Layer 2 (its section on cohomology of henselian local rings
-with arbitrary coefficients). Checks: for `U = B`, `B = ℙ¹_k` and the constant `A = E₀ ⊗ K` of an elliptic
+SchemeAndStackFoundations §§0.14 and 1.15, and SchemeAndStackFoundations Layer 2 (its section on cohomology
+of henselian local rings with arbitrary coefficients). Checks: for `U = B`, `B = ℙ¹_k` and the constant `A = E₀ ⊗ K` of an elliptic
 curve `E₀` over `k`, `M = E₀ × B`, every `Φ_v = 0` and `H¹(B, G) ≅ Ш(A/K) = 0`; for `A = 0`, every group is
 `0`; and the identity component is needed in (b): with `M` in place of `G`, `H¹(U, M) → H¹(K, A)` is
 injective (`M = j_*A`), so the cokernel of `A(K) → ⊕_v Φ_v(κ(v))` appears only for `G`; and the restriction
