@@ -1,0 +1,105 @@
+module
+
+public import TauCeti.RingTheory.Henselian.Strict
+
+/-!
+# Crystals and syntomic windows, part II: target signatures
+
+The roadmap is README.md; this file is not the roadmap. It states the roadmap's headline theorems
+that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`, with only the simple
+definitions they need.
+
+A ring `R` with a unit `p`-basis `t` (README 1.2(a), the hypothesis (PB)) is `HasUnitPBasis p t`:
+`p = 0` in `R`, `t` is a unit, and `(c_0, …, c_(p−1)) ↦ Σ c_i^p t^i` is a bijection `R^p → R`. Its
+inverse is the coefficient map `HasUnitPBasis.coeff`; `HasUnitPBasis.pi` is `π x = c_0` and
+`HasUnitPBasis.euler` is the Euler derivation `δ(Σ c_i^p t^i) = Σ i·c_i^p t^i` of 1.2(b), written
+as a function by its formula.
+
+Stated here, from the class (Cart) of README 2.4, the clauses that concern the ring alone:
+clause (5) in coordinates (`cartier_surjective`), and the sequence of units
+`1 → R^× → R^× → R → R → 0`, clauses (6)–(8) for every ring with (PB) (`cartier_units_complex`)
+and (9), (10) over strictly henselian rings (`cartier_units_exact`).
+
+Not statable at the pins:
+
+* Clauses (1)–(4) of (Cart), the Cartier sequence `0 → A(s) → A(s′) → R^I → R^I → 0` of a
+  commutative group `A` (2.4), and its form on the small étale site (2.7). They need a commutative
+  group over a scheme with its groups of points over ring points and its tangent modules there
+  (AbelianDualityAndLifting §1.1(a), (g)), tangent bases (CrystalsAndSyntomicWindows §2.3(g)), and
+  the logarithmic derivative and the restricted `p`-power of tangent vectors built on them
+  (README 1.1(e), 2.3(c)); 2.7 needs in addition the sheaves on the small étale site formed from
+  these. Tau Ceti's tangent spaces of functors of points (`TauCeti.FunctorOfPoints.tangentSpace`,
+  with its module structure for infinitesimally linear functors) carry none of this structure.
+* The identity `v^[p] = Frob_*(dV v)` for smooth commutative group schemes (2.8) and the class
+  (RV) (3.5(e)). They need the restricted `p`-power of tangent vectors (2.3(c)) and the
+  Verschiebung of a smooth commutative group scheme over a base (ShimuraCompactifications §6.18);
+  Tau Ceti has the Verschiebung of elliptic curves only.
+* The existence of a pulse, the class (Pulse) (3.5(d)). It needs biextensions by `𝔾_m` in frame
+  coordinates, universal vector extensions in cocycle form, dual pairs of abelian schemes and the
+  classes (Dual), (Rig), (FV) and (AS); none of them is at the pins.
+-/
+
+@[expose] public section
+
+namespace TauCetiRoadmap.CrystalsAndSyntomicWindowsPartII
+
+/-- The hypothesis (PB) of README 1.2(a) for `(R, t)`: `p = 0` in `R`, `t` is a unit, and every
+element of `R` is `Σ_(i<p) c_i^p t^i` for exactly one `p`-tuple `(c_0, …, c_(p−1))` of elements of
+`R`. -/
+structure HasUnitPBasis (p : ℕ) {R : Type*} [CommRing R] (t : R) : Prop where
+  /-- `p = 0` in `R`. -/
+  natCast_eq_zero : (p : R) = 0
+  /-- `t` is a unit. -/
+  isUnit : IsUnit t
+  /-- Every element is `Σ_(i<p) c_i^p t^i` for exactly one `(c_0, …, c_(p−1))`. -/
+  bijective : Function.Bijective fun c : Fin p → R => ∑ i : Fin p, c i ^ p * t ^ (i : ℕ)
+
+namespace HasUnitPBasis
+
+/-- The coefficient map `x ↦ (c_0, …, c_(p−1))` of README 1.2(a), the inverse of
+`(c_i) ↦ Σ c_i^p t^i`. -/
+noncomputable def coeff {p : ℕ} {R : Type*} [CommRing R] {t : R} (h : HasUnitPBasis p t) :
+    R ≃ (Fin p → R) :=
+  (Equiv.ofBijective _ h.bijective).symm
+
+/-- The operator `π` of README 1.2(a): `π x = c_0` for `x = Σ c_i^p t^i`. -/
+noncomputable def pi {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R] {t : R}
+    (h : HasUnitPBasis p t) (x : R) : R :=
+  h.coeff x ⟨0, (Fact.out : p.Prime).pos⟩
+
+/-- The Euler derivation `δ` of README 1.2(b), by its formula
+`δ(Σ c_i^p t^i) = Σ i·c_i^p t^i`; it is the unique derivation of `R` with `δ t = t`. -/
+noncomputable def euler {p : ℕ} {R : Type*} [CommRing R] {t : R} (h : HasUnitPBasis p t)
+    (x : R) : R :=
+  ∑ i : Fin p, ((i : ℕ) : R) * h.coeff x i ^ p * t ^ (i : ℕ)
+
+end HasUnitPBasis
+
+/-- Clause (5) of the class (Cart), README 2.4, in coordinates: over a strictly henselian ring `R`
+with (PB), for every finite `I` and every `R`-linear `L : R^I → R^I`, the map
+`y ↦ π(y) − L(y)` (`π` coordinatewise) is onto `R^I`. Its route is the case `𝔾_aⁿ` of the
+relative form of Lang's theorem over strictly henselian rings (ReductiveGroupsPartII §RG2.3.11). -/
+theorem cartier_surjective {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
+    [TauCeti.IsStrictlyHenselianLocalRing R] {t : R} (h : HasUnitPBasis p t)
+    {I : Type*} [Fintype I] (L : (I → R) →ₗ[R] (I → R)) :
+    Function.Surjective fun y : I → R => (fun i => h.pi (y i)) - L y := sorry
+
+/-- Clauses (6)–(8) of the class (Cart), README 2.4: for a ring `R` with (PB), `a ↦ a^p` is
+injective on `R^×`, its image is the kernel of `dlog_1 : a ↦ a⁻¹·δa`, and `C_1 = π − 1` vanishes
+on the image of `dlog_1`. -/
+theorem cartier_units_complex {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R] {t : R}
+    (h : HasUnitPBasis p t) :
+    Function.Injective (fun a : Rˣ => a ^ p) ∧
+      (∀ a : Rˣ, (↑a⁻¹ : R) * h.euler a = 0 ↔ ∃ b : Rˣ, b ^ p = a) ∧
+      ∀ a : Rˣ, h.pi ((↑a⁻¹ : R) * h.euler a) = (↑a⁻¹ : R) * h.euler a := sorry
+
+/-- Clauses (9) and (10) of the class (Cart), README 2.4: for a strictly henselian ring `R` with
+(PB), every `b` with `π b = b` is `a⁻¹·δa` for a unit `a`, and `π − 1` is onto `R`. With
+`cartier_units_complex`, `1 → R^× → R^× → R → R → 0` (maps `a ↦ a^p`, `a ↦ a⁻¹·δa`, `π − 1`) is
+exact. -/
+theorem cartier_units_exact {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
+    [TauCeti.IsStrictlyHenselianLocalRing R] {t : R} (h : HasUnitPBasis p t) :
+    (∀ b : R, h.pi b = b → ∃ a : Rˣ, (↑a⁻¹ : R) * h.euler a = b) ∧
+      Function.Surjective fun b : R => h.pi b - b := sorry
+
+end TauCetiRoadmap.CrystalsAndSyntomicWindowsPartII

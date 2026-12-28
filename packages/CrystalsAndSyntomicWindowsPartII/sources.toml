@@ -49,7 +49,7 @@ sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
-cited_for = ["2.3", "2.4", "2.7"]
+cited_for = ["2.3", "2.4"]
 version_note = "Second edition (BookSurge 2006), author-hosted electronic version; printed page numbers; same key as DivisorClassesOnSurfacesOverFiniteFieldsPartIII."
 
 [[source]]
