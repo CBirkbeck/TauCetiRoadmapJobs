@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-EffectiveDiophantineMethods~14",
+  "head": "1a49267b3a5a59266dccd0f0c87aa587e95e8522",
+  "pr": 9796,
+  "folder": "EffectiveDiophantineMethods",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 161 changed lines since ce70b86. Step 0 (scope and fit of what the change adds, §§0.14–0.17) failed on importance and fit and on personal mathematics: no section of this roadmap and no roadmap on main or in an open pull request cites the new sections; §0.15 is computing practice (array layout, machine-word overflow, shards); §0.17 concerns quantum integers; the description calls the statements on candidates, word kernels, shards and reduction of periods its own formulation; §§0.14, 0.15, 0.17 cite no source. Washington GTM (Springer 1997) verified from the publisher's Crossref record. Dependency check (0 problems) and section check (0 findings) rerun and clean; no other step done.",
+  "text": "77b446ca86d595af",
+  "supplier_gaps": "add"
+ }
+}
