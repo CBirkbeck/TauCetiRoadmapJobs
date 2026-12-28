@@ -80,11 +80,11 @@ that remain once their homes have proved the others.
   families and L-fractions are those of FunctionFieldLeadingTerms §§1.27 and 1.26, fractions and leads
   those of FunctionFieldLeadingTerms §§1.1 and 1.3, and 3.10 states the statement over the torus and the
   torus class for the window of the line and says where the general forms are planned.
-- **Citations on the lines of needs.** The sections of FunctionFieldLeadingTerms,
-  FunctionFieldLeadingTermsPartII, CrystalsAndSyntomicWindowsPartVII and AbelianDualityAndLiftingPartII
-  that a section uses are named on its line of needs by the roadmap's name, with a pointer to the
-  Dependencies paragraph of its layer, which lists them section by section with the sign; the sections
-  of the other roadmaps are cited on the lines of needs themselves.
+- **Citations on the lines of needs.** Every section a section uses is cited on its line of needs,
+  section by section. On the lines of needs and in the Dependencies paragraphs, a section of
+  FunctionFieldLeadingTermsPartII, CrystalsAndSyntomicWindowsPartVII or AbelianDualityAndLiftingPartII
+  is written as its id after the roadmap's full name, with no sign, the name repeated before each id;
+  the sections of every other roadmap carry the sign.
 - **Lengths and primary parts.** `ℓ` is a prime. For a group `H`, `len_ℓ(H) = v_ℓ(#H)` if `H` is
   finite and `0` otherwise (Mathlib `Nat.card`, `padicValNat`, with `Nat.card H = 0` for infinite `H`).
   For an abelian group `A`, `A[ℓ^∞]` is its `ℓ`-primary component (Mathlib
@@ -344,8 +344,7 @@ the net at `k = m²` is `w`. Status: T1. (OAI26lib, LeadingCoefficient/Score.lea
 Score; LeadingCoefficient/ScoreFiber.lean: run_shift, tame_score; LeadingCoefficient/Tests.lean: T, TΦ,
 twist, probe, Tame, pass.)
 
-*Needs:* §1.1(g); CrystalsAndSyntomicWindowsPartVI §§0.8 and 1.1; and the sections of
-FunctionFieldLeadingTerms that the Dependencies of this layer list for this section.
+*Needs:* §1.1(g); CrystalsAndSyntomicWindowsPartVI §§0.8 and 1.1; FunctionFieldLeadingTerms §5.16.
 
 **Checks.**
 
@@ -497,8 +496,7 @@ Bound, exists_bound, eval, integrate; DworkTrace/Weighted.lean: char_bound, weig
 
 *Needs:* Mathlib `Padic.addValuation`, `Padic.valuation`, `Polynomial.gaussNorm`,
 `Polynomial.isNonarchimedean_gaussNorm`, `Polynomial.gaussNorm_mul`, `Matrix.det_apply`,
-`Matrix.adjugate_apply`, `Matrix.mul_adjugate`; and the sections of FunctionFieldLeadingTerms that the
-Dependencies of this layer list for this section.
+`Matrix.adjugate_apply`, `Matrix.mul_adjugate`; FunctionFieldLeadingTerms §§1.1 and 3.10.
 
 **Checks.**
 
@@ -562,8 +560,7 @@ and `Σ δ ≥ floorCost(I, b)`. Status: T1. (OAI26lib, DworkTrace/Matrix.lean: 
 DworkTrace/Window.lean: Dagger, fro, floorCost, fred, fred_bound, Columns, weight, hor_cost.)
 
 *Needs:* §2.4; CrystalsAndSyntomicWindows §1.1; Mathlib `Matrix.charpolyRev`, `PadicInt`; Tau Ceti
-`Matrix.eval_charpolyRev_eq_det_one_sub_smul`; and the sections of FunctionFieldLeadingTerms that the
-Dependencies of this layer list for this section.
+`Matrix.eval_charpolyRev_eq_det_one_sub_smul`; FunctionFieldLeadingTerms §3.10.
 
 Counterparts. For `V` overconvergent, `θ` acts on vectors of overconvergent Laurent series over `ℚ_p`,
 where it is a Dwork operator for the Frobenius lift `T ↦ T^p` of that dagger algebra
@@ -656,11 +653,10 @@ CrystalsAndSyntomicWindows §1.1, clauses (d) and (e). (OAI26lib, DworkTrace/Aff
 DworkTrace/Teich.lean: weakCoeffs, Rate, Rate.dagger, teichTrace, TeichMoment, match_teich;
 DworkTrace/Compare.lean: Match, cross.)
 
-*Needs:* §§2.4 and 2.5; CrystalsAndSyntomicWindows §1.1; PadicDifferentialEquationsAndRigidCohomology
-Layer RD.6 (its section on Dwork's trace formula for Laurent polynomials on windows); Mathlib
-`LaurentPolynomial`, `WittVector.teichmuller`, `WittVector.instIsDomain`, `GaloisField`,
-`Matrix.trace`; and the sections of FunctionFieldLeadingTerms that the Dependencies of this layer list
-for this section.
+*Needs:* §§2.4 and 2.5; CrystalsAndSyntomicWindows §1.1; FunctionFieldLeadingTerms §§1.1 and 1.2;
+PadicDifferentialEquationsAndRigidCohomology Layer RD.6 (its section on Dwork's trace formula for
+Laurent polynomials on windows); Mathlib `LaurentPolynomial`, `WittVector.teichmuller`,
+`WittVector.instIsDomain`, `GaloisField`, `Matrix.trace`.
 
 Counterparts. The rigid Lefschetz trace formula and the Monsky–Washnitzer fixed point formula
 (PadicDifferentialEquationsAndRigidCohomology §§RD.6.23 and RD.6.26) are the cohomological forms of (a);
@@ -734,9 +730,8 @@ and the bottom sends `α·c` to `α·(B·c)`. Now (b), with `C = B`, gives the p
 (OAI26lib, DworkTrace/Square.lean: LangSES, profile_square; DworkTrace/WinScore.lean: Horizon, win_score;
 DworkTrace/WinCmp.lean: Slot, WinCmp.)
 
-*Needs:* §§1.2 and 2.5; CrystalsAndSyntomicWindowsPartVI §§0.8, 2.3 and 3.6; CrystalsAndSyntomicWindows
-§1.1; and the sections of FunctionFieldLeadingTerms that the Dependencies of this layer list for this
-section.
+*Needs:* §§1.2 and 2.5; CrystalsAndSyntomicWindowsPartVI §§0.8, 2.3 and 3.6;
+CrystalsAndSyntomicWindows §1.1; FunctionFieldLeadingTerms §3.10.
 
 **Checks.**
 
@@ -794,8 +789,7 @@ bound being FunctionFieldLeadingTerms §1.3(c); (b) T1 given 2.6(b), 2.6(c) and 
 DworkTrace/Horizon.lean: horizon; DworkTrace/Determinants.lean: Tags, dwork.)
 
 *Needs:* §§2.4, 2.5, 2.6 and 2.7; CrystalsAndSyntomicWindows §1.1; CrystalsAndSyntomicWindowsPartVI §3.6;
-Mathlib `Padic.valuation_ratCast`; and the sections of FunctionFieldLeadingTerms that the Dependencies of
-this layer list for this section.
+Mathlib `Padic.valuation_ratCast`; FunctionFieldLeadingTerms §1.3.
 
 **Checks.**
 
@@ -920,8 +914,7 @@ LeadingCoefficient/BirchSwinnertonDyer.lean: single_prime, conclude; CompactSupp
 Splits, tors, coker.)
 
 *Needs:* §§1.1, 1.2 and 1.3; CrystalsAndSyntomicWindowsPartVI §1.1; AbelianDualityOnTori §2.6; Mathlib
-`AddCircle`, `Nat.sqrt`, `padicValRat`; and the sections of FunctionFieldLeadingTerms that the
-Dependencies of this layer list for this section.
+`AddCircle`, `Nat.sqrt`, `padicValRat`; FunctionFieldLeadingTerms §3.10.
 
 **Checks.**
 
@@ -1035,9 +1028,11 @@ the assembly file: GmKT.functionBSD.)
 *Needs:* §§1.2, 2.6, 2.8 and 3.9; CrystalsAndSyntomicWindows §1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
 CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §§1.1, 3.6 and 3.7;
 AbelianDualityOnTori §2.6; NeronModelsAndHeights §§1.1 and 3.4; NeronModelsAndHeightsPartII §§1.1 and
-3.3; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3; and the sections of
-FunctionFieldLeadingTerms, FunctionFieldLeadingTermsPartII, CrystalsAndSyntomicWindowsPartVII and
-AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this section.
+3.3; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3; FunctionFieldLeadingTerms §§1.1,
+1.3, 1.5, 1.26, 1.27, 3.10, 5.16 and 5.20; FunctionFieldLeadingTermsPartII 3.9;
+FunctionFieldLeadingTermsPartII 4.13; CrystalsAndSyntomicWindowsPartVII 1.1;
+CrystalsAndSyntomicWindowsPartVII 3.7; AbelianDualityAndLiftingPartII 1.2;
+AbelianDualityAndLiftingPartII 3.5.
 
 **Checks.**
 
@@ -1099,9 +1094,10 @@ FunctionFieldLeadingTermsPartIV, so neither is discharged here.
 
 *Needs:* §3.10; CrystalsAndSyntomicWindowsPartIII §1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
 CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §3.7;
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3; and the sections of FunctionFieldLeadingTerms,
-FunctionFieldLeadingTermsPartII, CrystalsAndSyntomicWindowsPartVII and AbelianDualityAndLiftingPartII
-that the Dependencies of this layer list for this section.
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3; FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23
+and 5.20; FunctionFieldLeadingTermsPartII 3.12; FunctionFieldLeadingTermsPartII 4.21;
+CrystalsAndSyntomicWindowsPartVII 3.7; AbelianDualityAndLiftingPartII 1.2;
+AbelianDualityAndLiftingPartII 3.9.
 
 **Checks.**
 
@@ -1121,15 +1117,18 @@ that the Dependencies of this layer list for this section.
 CrystalsAndSyntomicWindowsPartVI §1.1 and the splittings of AbelianDualityOnTori §2.6. 3.10 needs 1.2,
 2.6, 2.8 and 3.9 and, from the family, the fractions, leads, classes, L-fractions and families over the
 window of the line of FunctionFieldLeadingTerms §§1.1, 1.3, 1.5, 1.26, 1.27, 3.10, 5.16 and 5.20, the
-packages of FunctionFieldLeadingTermsPartII §§3.9 and 4.13, CrystalsAndSyntomicWindows §1.1,
-CrystalsAndSyntomicWindowsPartIV §3.4, CrystalsAndSyntomicWindowsPartV §2.2,
-CrystalsAndSyntomicWindowsPartVI §§1.1, 3.6 and 3.7, CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7,
-AbelianDualityAndLiftingPartII §§1.2 and 3.5, AbelianDualityOnTori §2.6, NeronModelsAndHeights §§1.1
+packages of FunctionFieldLeadingTermsPartII 3.9 and FunctionFieldLeadingTermsPartII 4.13,
+CrystalsAndSyntomicWindows §1.1, CrystalsAndSyntomicWindowsPartIV §3.4,
+CrystalsAndSyntomicWindowsPartV §2.2, CrystalsAndSyntomicWindowsPartVI §§1.1, 3.6 and 3.7,
+CrystalsAndSyntomicWindowsPartVII 1.1 and CrystalsAndSyntomicWindowsPartVII 3.7,
+AbelianDualityAndLiftingPartII 1.2 and AbelianDualityAndLiftingPartII 3.5, AbelianDualityOnTori §2.6,
+NeronModelsAndHeights §§1.1
 and 3.4, NeronModelsAndHeightsPartII §§1.1 and 3.3, and DivisorClassesOnSurfacesOverFiniteFieldsPartIII
 §§1.2 and 2.3. 3.12 needs 3.10, the general forms CrystalsAndSyntomicWindowsPartIII §1.1,
 CrystalsAndSyntomicWindowsPartIV §3.4, CrystalsAndSyntomicWindowsPartVI §3.7,
-CrystalsAndSyntomicWindowsPartVII §3.7, AbelianDualityAndLiftingPartII §§1.2 and 3.9,
-FunctionFieldLeadingTermsPartII §§3.12 and 4.21, FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23 and
+CrystalsAndSyntomicWindowsPartVII 3.7, AbelianDualityAndLiftingPartII 1.2 and
+AbelianDualityAndLiftingPartII 3.9, FunctionFieldLeadingTermsPartII 3.12 and
+FunctionFieldLeadingTermsPartII 4.21, FunctionFieldLeadingTerms §§1.3, 2.7, 2.25, 4.23 and
 5.20 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3, and the crystalline trace identity of
 CrystalsAndSyntomicWindowsPartV §2.2.
 
