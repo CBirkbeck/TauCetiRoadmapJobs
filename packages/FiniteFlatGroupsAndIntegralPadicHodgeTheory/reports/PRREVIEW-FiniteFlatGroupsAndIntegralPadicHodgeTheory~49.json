@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~49",
+  "head": "2fbda0445c20d91d95616f29556524a9f7e7e640",
+  "pr": 9838,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 42 changed lines since ece7efb; the one supplier addition §R07.1.45 (finite group schemes of height one) checked in full: statement, each proof step and the three Checks recomputed, Stix 2012 Proposition 48 read at printed p. 43 with the §8.5 reference to Demazure II.5, SchemeAndStackFoundations §0.29 and TauCeti.derivationLinearEquivTangentKer opened, no earlier owner on main, at open heads, in Mathlib or in Tau Ceti; consumer CrystalsAndSyntomicWindowsPartV §1.1 (b) matches; no seeded target in the changed text; dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean (unchanged) elaborates with 7 sorry warnings only; one small correction: the downstream consumers list lacks the new consumer",
+  "text": "7435ac01dfb8c2b5",
+  "supplier_gaps": "add"
+ }
+}
