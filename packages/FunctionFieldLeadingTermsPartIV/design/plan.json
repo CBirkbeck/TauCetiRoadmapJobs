@@ -444,7 +444,7 @@
       {
        "name": "degree factor",
        "kind": "non-example",
-       "statement": "omitting the factor deg v in the regrouping gives prod (1 - alpha z^deg v)^(-1/deg v), not rational"
+       "statement": "omitting the factor deg v in the regrouping gives prod_rho (1 - rho z^deg v)^(-1/deg v), the (deg v)-th root of the right local factor: for y^2 + y = x^3 over F2 (a = 0) at the degree-two place T^2 + T + 1, rho = -1/2 twice, the right factor (1 + z^2/2)^(-2) is 64/81 at z = 1/2 and the multiplicity-free (1 + z^2/2)^(-1) is 8/9"
       }
      ]
     },
@@ -804,7 +804,7 @@
       {
        "name": "d = 0",
        "kind": "degenerate",
-       "statement": "A = S, every fibre one point, trace 0, error 0"
+       "statement": "A = S, every fibre one point, trace 0: error 0, against the bound 1/#k of (a)"
       }
      ]
     },
@@ -1220,7 +1220,7 @@
      "id": "5.12",
      "kind": "theorem",
      "name": "StatementComparison.birch",
-     "statement": "Given the local setup, the proper-height class and the internal statement, the function-field headline of the statement file holds in the form of DivisorClassesOnSurfacesOverFiniteFields 10.8 (packages, good bases, completions, degrees, Setup(v), restriction data and volume data with (1)-(9) of its 10.7); clause comparisons (a)-(j).",
+     "statement": "Given the local setup, the proper-height class and the internal statement, the function-field headline of the statement file holds in the form of DivisorClassesOnSurfacesOverFiniteFields 10.8 (packages, good bases, completions, degrees, Setup(v), restriction data and volume data with (1)-(9) of its 10.7); clause comparisons (a)-(j), each between an object of the Conventions and the statement file's object; in (c) and (h) the formal library's objects, defined through Godement cohomology (Conventions), are also carried to them: (c) source Sha_God(A/K), the kernel of the Godement H^1 restriction maps of the sheaf of points (stalks A(O^sh) at geometric points, germs of K-morphisms U -> A, which is A_K of DivisorClassesOnSurfacesOverFiniteFieldsPartIII 1.2), target Sha(A/K; R_A) formed with Mathlib's Sheaf.H of A_K, A_(K_v) with groups in the larger universe (the Godement complex commutes with the lift), identification the isomorphism H^n_God(X, F) = Sheaf.H F n on the small etale site (SchemeAndStackFoundations Layer 2, its section on Godement cochains on the small etale site), natural in the coefficients and compatible with pullback and connecting maps (Addition 2), restricting in degree one to an additive bijection Sha_God(A/K) -> Sha(A/K; R_A) = Sha(A); (h) source the Godement cohomology of Lie N on the Zariski site as a sheaf of k-modules, target Mathlib's Sheaf.H of the underlying abelian sheaf (TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology), identification Tau Ceti's rightDerivedGammaIsoGodement composed with moduleCohomologyForgetComparison, so the cardinalities q^(d_i) and chi agree. Status T2 with (c), (d), (h), (i) outlines.",
      "hypotheses": [
       "NeronModelsAndHeightsPartII 2.2(g)",
       "NeronModelsAndHeightsPartII 3.5",
@@ -1246,7 +1246,13 @@
       "roadmap:NeronModelsAndHeights §2.2",
       "roadmap:AbelianDualityAndLifting §1.1",
       "tauceti:TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology",
-      "mathlib:meromorphicOrderAt"
+      "mathlib:meromorphicOrderAt",
+      "roadmap:SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site)",
+      "tauceti:TauCeti.Topology.godementResolution",
+      "tauceti:TauCeti.Topology.rightDerivedΓIsoGodement",
+      "tauceti:TauCeti.Topology.moduleCohomologyForgetComparison",
+      "mathlib:AlgebraicGeometry.Scheme.isConservative_pointSmallEtale",
+      "mathlib:CategoryTheory.Sheaf.H.equiv₀"
      ],
      "api": [],
      "tests": [
@@ -1264,6 +1270,11 @@
        "name": "order",
        "kind": "computation",
        "statement": "L' = 1 - p^(1-s): Leading(L', 1, log p) and meromorphic order 1"
+      },
+      {
+       "name": "transport in degree 0",
+       "kind": "non-example",
+       "statement": "H^0_God(X, F) is the equaliser of the two cofaces Gamma(X, G(F)) => Gamma(X, G^2(F)), which is Gamma(X, F), and the identification is the identity there (Sheaf.H.equiv0); the first Godement term alone is too large: for X = Spec F_p, F = Z and all geometric points it is a product of copies of Z, one per geometric point, while H^0 = Z"
       }
      ]
     },
@@ -1287,7 +1298,7 @@
      "id": "5.14",
      "kind": "example",
      "name": "Assembly",
-     "statement": "Provenance: the closed term of the formal library's assembly file that gives each class, with the section of the tree that states it; no prerequisite.",
+     "statement": "Provenance: the closed term of the formal library's assembly file that gives each class, with the section of the tree that states it, class by class as filed (among them Crystal.AS at CrystalsAndSyntomicWindows 3.4, Syn.Cartier at CrystalsAndSyntomicWindowsPartII 2.4, PulseTheory and RestrictedV at its 3.5(d), (e), WeakUniversality at CrystalsAndSyntomicWindowsPartIII 1.1, Crystal.Theory at CrystalsAndSyntomicWindowsPartIV 3.4(g), (h), CrystalTrace at CrystalsAndSyntomicWindowsPartV 2.2(e), Syn.Comparison at CrystalsAndSyntomicWindowsPartVI 3.7(e), TailPackage at CrystalsAndSyntomicWindowsPartVII 3.7(e), the parts of FunctionFieldLeadingTerms, AbelianDualityOnTori 1.3, 1.4, 3.9) and the twenty-two terms of the surface assembly by name; no prerequisite.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",

@@ -35,7 +35,8 @@ headline theorems:
 - *Comparison.* These objects are those of the statement of DivisorClassesOnSurfacesOverFiniteFields:
   given the internal statement (for every base and every abelian variety the conclusions above), the
   local setup at every place and the comparison of heights with degrees on proper models, its
-  function-field statement holds.
+  function-field statement holds; and the formal library's Tate–Shafarevich group and the cohomology of
+  its Lie bundles, defined through Godement resolutions, are carried to the statement's groups.
 
 It rests on NeronModelsAndHeights and its Part II for Néron models, volumes, Frobenius polynomials,
 local polynomials and heights; on TransferToTheTorus for fractions, L-fractions, families and the
@@ -132,7 +133,12 @@ Kato and Trihan.
   that library works in universe `0` with objects of its own (its étale site, Godement cohomology,
   line classes and groups given by points), the status refers to those objects, and its closed terms
   pass through the library's resolution term. The statements below are made on the objects of these
-  Conventions; no statement here asserts an identification of the library's objects with them.
+  Conventions, and two objects of the library are carried to them, in 5.12 (c) and (h): its étale
+  cohomology and its cohomology of `O_X`-modules are *Godement cohomology* `H^n_God(X, F)`, the `n`-th
+  cohomology of the global sections of the Godement resolution of an abelian sheaf `F`, built from the
+  stalks of `F` at the geometric points of `X` on the small étale site and at the points of `X` on the
+  Zariski site, its sheaves being given by their stalks and the germs of their sections, with groups in
+  the universe of the schemes.
 - **Acceptance test.** The Lean file of the package states what the pinned libraries carry with simple
   definitions: fractions as pairs of polynomials with constant term `1` with ghost components and
   leads, the analytic statements of 2.4 and 2.5 (a), (d), the product estimate of 3.6, and the
@@ -278,13 +284,13 @@ Conventions, of the theorem of Kato and Trihan with the passage from the product
 BSD(A) (DivisorClassesOnSurfacesOverFiniteFields §5.3; KT03, the main theorem of Chapter I, p. 541),
 with `Claim(A)` in place of BSD(A). For the Jacobian of the generic fibre of a proper map from a
 regular surface with smooth geometrically connected generic fibre of index one at every place, the
-finiteness of one primary part, the order of `L` at `1` and the finiteness of `Ш` with the formula are
-equivalent (MilneADT, III, Corollary 9.7, p. 298, with the hypotheses stated before Proposition 9.6,
-p. 297). The manuscript states the finiteness of all of `Ш` and the formula (OAI26TCD, Theorem 1.2,
-p. 2), proves it by another route (§13.5, pp. 73–74), names the theorem of Kato and Trihan as its
-reference for the conditional form (§1, p. 2; §13.2, p. 63), and derives the identity it needs
-directly so as not to use the leading-coefficient formula (§13.4, p. 70). (OAI26lib,
-LFunctions/KatoTrihan.lean, the class KatoTrihan.)
+finiteness of one primary part, the vanishing of `L` at `1` to order equal to the rank of `A(K)`, and the
+finiteness of `Ш` with the formula are equivalent (MilneADT, III, Corollary 9.7, p. 298, with the
+hypotheses stated before Proposition 9.6, p. 297). The manuscript states the finiteness of all of `Ш` and
+the formula (OAI26TCD, Theorem 1.2, p. 2), proves it by another route (§13.5, pp. 73–74), names the
+theorem of Kato and Trihan as its reference for the conditional form (§1, p. 2; §13.2, p. 63), and
+derives the identity it needs directly so as not to use the leading-coefficient formula (§13.4, p. 70).
+(OAI26lib, LFunctions/KatoTrihan.lean, the class KatoTrihan.)
 
 *Needs:* §1.1; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; DivisorClassesOnSurfacesOverFiniteFields
 §4.2.
@@ -401,7 +407,11 @@ WeilConjectures §0.2; DeligneWeightsAndPurity §1.5; SieveMethodsAndPrimePatter
   points of `𝕋_p` of `P_v(z^(deg v))⁻¹` is `Z(𝕋_p, z/α)·Z(𝕋_p, z/β)` with `Z(𝕋_p, t) = (1 − t)/(1 − pt)`,
   which is `L(z)`. Dropping the multiplicity `deg v` of the points over `v` in the regrouping (iv) would
   give, at each place, the logarithm of `∏_ρ (1 − ρ z^(deg v))^(−1/deg v)` over the roots `ρ` of
-  `P_(A_(x_v))`, which is not a rational function.
+  `P_(A_(x_v))`, the `(deg v)`-th root of the right factor, which differs from it at every place of degree
+  `> 1`, `P_v` having degree `2`. For `E : y² + y = x³` over `𝔽_2` (three points, `a = 0`,
+  `α² = β² = −2`) and the place `T² + T + 1` of degree `2`, `ρ = −1/2` twice: the right factor is
+  `(1 + z²/2)^(−2)`, which is `64/81` at `z = 1/2`, and the multiplicity-free one is `(1 + z²/2)^(−1)`,
+  which is `8/9` there.
 
 ### 2.4 Ghost components and positivity
 
@@ -571,7 +581,8 @@ and the error is the sum of the errors of (a). For `𝕋_p`, `𝕋_p(k) = k^×`,
   unbounded as `q` grows with `a ≈ 2√q`.
 - *The induction.* For `S = {ρ, ρ}` with `ρ = 1/2`, `∏(1 − α) = 1/4`, `1 − Σα = 0`, and
   `1/4 ≤ 3²·(1/4)`.
-- *`d = 0`.* `A = S`, `#A_x = 1`, `tr = 0`, and both sides of (a) vanish.
+- *`d = 0`.* `A = S`, `#A_x = 1`, `tr = 0`: the error `|1 − (1 − 0)|` vanishes, and the estimate of (a)
+  reads `0 ≤ 1/#k`, the bound being kept coarse rather than exact.
 - *The constant elliptic curve over the torus.* For `A = E × 𝕋_p`, `#A(𝔽_(p^n))/p^n = (p^n + 1 − a_n)(p^n − 1)/p^n`
   and `#k − 1 − Σ tr = (p^n − 1)(1 − a_n/p^n)`; the difference is `(p^n − 1)/p^n ≤ 1 ≤ 9`.
 
@@ -925,9 +936,10 @@ DivisorClassesOnSurfacesOverFiniteFields §10.7 (among them, `Ш(A/K; R)` is fin
 L-function has order `rank A` at `1` with leading coefficient the formula).
 
 Route, clause by clause. Each step compares an object of the Conventions with the statement file's object
-of the same name in DivisorClassesOnSurfacesOverFiniteFields §10.4; (a), (b), (e), (f), (g) and (j) are
-complete, and (c), (d), (h) and (i) are outlines of the formal library's steps, with the statements of the
-tree that carry them.
+of the same name in DivisorClassesOnSurfacesOverFiniteFields §10.4, and (c) and (h) also carry to it the
+formal library's object, defined through Godement cohomology (Conventions); (a), (b), (e), (f), (g) and (j)
+are complete, and (c), (d), (h) and (i) are outlines of the formal library's steps, with the statements of
+the tree that carry them.
 
 (a) *Curves, places, completions.* A base is a base of DivisorClassesOnSurfacesOverFiniteFields §10.4
 (DivisorClassesOnSurfacesOverFiniteFieldsPartIII, Conventions), and every such base is good: `X` is
@@ -945,9 +957,26 @@ arises so, with its group structure.
 (c) *`Ш`.* The sheaves `A_K`, `A_(K_v)` of DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 are
 restriction data `R_A`, and `Ш(A)` is `Ш(A/K; R_A)` (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (e));
 for every restriction data `R`, `Ш(A/K; R)` is that group (DivisorClassesOnSurfacesOverFiniteFields §10.4).
-The formal library reaches Mathlib's `Sheaf.H` from its own étale cohomology, defined by Godement
-resolutions, through the comparison that Addition 2 makes natural in the coefficients and compatible with
-pullback and connecting maps.
+The formal library's `Ш` is carried to the same group. Its source is `Ш_God(A/K)`, the intersection over
+the places `v` of the kernels of the maps `H¹_God(Spec K, A_K) → H¹_God(Spec K_v, A_(K_v))`, each Godement
+pullback along `Spec loc_v` followed by the map of coefficients of
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (c); the library's sheaf of points of `A`, given by
+the stalks `A(O^sh)` at the geometric points and the families of germs of the `K`-morphisms `U → A`, is
+`A_K` (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (a)), since a section of an abelian sheaf on
+the small étale site is determined by its germs, the stalk functors at geometric points meeting every point
+being jointly conservative (Mathlib `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`). Its target
+is `Ш(A/K; R_A)`, formed with Mathlib's `Sheaf.H` of `A_K` and `A_(K_v)`, whose groups lie in the larger
+universe in which Mathlib's sheaf cohomology of the small étale site is formed (the formal library lifts
+them from universe `0` to universe `1`); the Godement complex, a product of stalks in each degree, commutes
+with this lift. The identification is the isomorphism `H^n_God(X, F) ≅ Sheaf.H F n` on the small étale site
+of a scheme `X`, the identity in degree `0` and independent of the family of geometric points used
+(SchemeAndStackFoundations Layer 2, its section on Godement cochains on the small étale site), natural in
+the coefficients and compatible with pullback along morphisms of schemes and with the connecting maps of
+short exact sequences of sheaves (Addition 2). Naturality and compatibility with pullback carry each
+Godement restriction map to the restriction map of `R_A`, so the isomorphism in degree one restricts to an
+additive bijection `Ш_God(A/K) → Ш(A/K; R_A)`; with the comparison above, the formal library's `Ш` is
+`Ш(A)`. (OAI26lib, StatementComparison/EtalePullback.lean, isoH, isoH_map, isoH_pull, isoH_conn;
+StatementComparison/TateShafarevich.lean, shaEquiv.)
 
 (d) *Points and heights.* Rational points, rank, torsion and finite generation are those of the same group
 `A(K)`. For the unique height `h₀` of a dual `(A, D, P)` (NeronModelsAndHeightsPartII §3.4 (b)), the
@@ -994,8 +1023,16 @@ points of `N` over that open reducing to the zero section (AbelianDualityAndLift
 its Addition 8); its cohomology is Mathlib's `Sheaf.H` of the underlying abelian sheaf (Tau Ceti
 `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`), so `#H^i = q^(dim H^i)`, `d_i = dim_k H^i(X, Lie N)`
 vanishes for `i > 1` and `χ = d₀ − d₁ = χ(Lie N)`; `c_v(M) ≠ 0` for every `v` and `c_v(M) = 1` for almost
-every `v` by `Finiteness(N)`. The formal library computes the cohomology of `Lie N` by its Godement
-complex and passes to `Sheaf.H` through the comparison of Addition 2.
+every `v` by `Finiteness(N)`. The formal library's cohomology of `Lie N` gives the same numbers. Its source
+is `H^n_God(X, Lie N)` on the Zariski site, the cohomology of the global sections of the Godement
+resolution of `Lie N` regarded as a sheaf of `k`-modules on the underlying space of `X` (Tau Ceti
+`TauCeti.Topology.godementResolution`); its target is Mathlib's `Sheaf.H` of the underlying abelian sheaf,
+which is `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`; and the identification, additive and natural
+in the sheaf, is Tau Ceti's `TauCeti.Topology.rightDerivedΓIsoGodement` (derived global sections are
+computed by the Godement resolution) composed with `TauCeti.Topology.moduleCohomologyForgetComparison`
+(derived global sections are `Sheaf.H` of the underlying abelian sheaf), Addition 2 adding its compatibility
+with connecting maps and pullback. So `#H^i_God(X, Lie N) = #H^i(X, Lie N) = q^(d_i)`, and the library's `χ`
+is `χ(Lie N)`. (OAI26lib, StatementComparison/Volume.lean, isoZar, card, volume, exists_volume.)
 
 (i) *Packages.* The statement file's Picard package is supplied by line bundles with their framings on the
 charts of an atlas, and its system of `H¹`-packages, for every prime `ℓ` an adic package of degree one with
@@ -1027,9 +1064,12 @@ LineBundles.lean, Adic.lean and AdicOne.lean for the clauses.)
 *Needs:* §§1.1 and 4.10; DivisorClassesOnSurfacesOverFiniteFields §§10.1, 10.2, 10.4, 10.7 and 10.8;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.1 and 1.2; DivisorClassesOnSurfacesOverFiniteFieldsPartII
 §1.2; NeronModelsAndHeightsPartII §§2.2, 2.8, 3.3, 3.4 and 3.5; NeronModelsAndHeights §2.2;
-AbelianDualityAndLifting §1.1; SchemeAndStackFoundations Layer 2 (Addition 2, its section on the
-naturality of the Godement comparison, which this roadmap adds); Tau Ceti
-`TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`; Mathlib `meromorphicOrderAt`.
+AbelianDualityAndLifting §1.1; SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the
+small étale site); SchemeAndStackFoundations Layer 2 (Addition 2, its section on the naturality of the
+Godement comparison, which this roadmap adds); Tau Ceti
+`TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`, `TauCeti.Topology.godementResolution`,
+`TauCeti.Topology.rightDerivedΓIsoGodement`, `TauCeti.Topology.moduleCohomologyForgetComparison`; Mathlib
+`meromorphicOrderAt`, `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`.
 
 **Checks.**
 
@@ -1040,6 +1080,11 @@ naturality of the Godement comparison, which this roadmap adds); Tau Ceti
   `log p` the factor would be `2 log 4`.
 - *Order from `Leading`.* `L′(s) = 1 − p^(1−s)` has `Leading(L′, 1, log p)`, a simple zero at `1`, and
   `meromorphicOrderAt L′ 1 = 1`.
+- *The transport of (c) in degree `0`.* `H⁰_God(X, F)` is the equaliser of the two cofaces
+  `Γ(X, G(F)) ⇉ Γ(X, G²(F))`, which is `Γ(X, F)`, and the identification is the identity there, as
+  `Sheaf.H F 0 = Γ(X, F)` (Mathlib `CategoryTheory.Sheaf.H.equiv₀`). The first Godement term alone would not
+  do: for `X = Spec 𝔽_p`, `F = ℤ` and all geometric points, `Γ(X, G(F))` is a product of copies of `ℤ`, one
+  for each geometric point, while `H⁰ = ℤ`.
 
 ### 5.13 The headline
 
@@ -1072,25 +1117,38 @@ section of the tree that states the class:
 - the local factors class, the Mordell–Weil package, the proper-height class and the local setup:
   LocalFactors, MWPackage, ProperHeights and StatementComparison.LocalSetup (NeronModelsAndHeightsPartII
   §§2.2 (c), 3.4 (b), 3.5 and 2.2 (g)), with the statements of FFPoly.Available (its §1.1 (c)) and WeakMW
-  (its §3.4 (a));
+  (its §3.4 (a)), and WeilTheory, the Weil-restriction class that its §3.4 names, with its home;
 - the class of Néron models and the base tools: Neron, NeronIdentity and BaseTools (NeronModelsAndHeights
   §§2.2, 2.3 and 1.1);
 - the class of the dual and its companions: AGp.DualTheory, RigidTheory, IsogenyTheory, Lift.AVUpper,
   Lift.AVLower, FVAdjunction, VerschDegree, ExtensionCriteria and PairSpreadTheory (AbelianDualityAndLifting),
-  and Lift.UVBC, Lift.UVExists, Lift.Hilbert, Lift.ModelExists (AbelianDualityAndLiftingPartII);
-- the Picard package and the Picard variety: PicCore.Picard, PicCore.Tangent, PicVar and JacobianRetract
-  (DivisorClassesOnSurfacesOverFiniteFieldsPartII §§2.3, 2.4 and 3.8);
-- the transfer: VolumeTransfer and SpreadKT, with the statement of GmKT (TransferToTheTorus §§2.6 and 1.5);
-- the classes on `Ш` over windows: ShaOpen and MinSha (DivisorClassesOnSurfacesOverFiniteFieldsPartIII
-  §§2.3 and 1.3);
-- the classes of the other parts of FunctionFieldLeadingTerms (GmRational, CellTheory, TwistTheory;
-  HeightCalibration, Sel.Arithmetic, Depth.Package; GmKT), of CrystalsAndSyntomicWindows and of
-  AbelianDualityOnTori, at the sections of those roadmaps that state them;
-- known results with a home that the library closes by its own proofs (FPQC, Mu.Weil, Fld.Gysin.Available,
-  FFPoly.Determinant, Elle.BridgeTheory, BoundsTheory, CoinvTheory, SkeletonTrace, QCEt, Mu.SurfaceBr), and
-  twenty-two terms from the surface assembly of DivisorClassesOnSurfacesOverFiniteFields and its parts,
-  among them Resolution.Available, the finiteness class, EtaleOrientation, CycleThm, FixedPointThm and
-  EtProperBaseChange.
+  and Lift.UVBC and Lift.UVExists (AbelianDualityAndLiftingPartII §1.2 (d), (e)), Lift.Hilbert (its
+  §2.3 (c)) and Lift.ModelExists (its §3.5 (e));
+- the Picard package and the Picard variety: PicCore.Picard (DivisorClassesOnSurfacesOverFiniteFieldsPartII
+  §2.3), PicCore.Tangent (its §2.4), and PicVar and JacobianRetract (its §3.8);
+- the transfer: VolumeTransfer (TransferToTheTorus §2.6) and SpreadKT (its §1.5), with the statement of GmKT;
+- the classes on `Ш` over windows: ShaOpen (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3) and MinSha
+  (its §1.3);
+- the other parts of FunctionFieldLeadingTerms: GmRational (FunctionFieldLeadingTerms §4.15), CellTheory (its
+  §2.7) and TwistTheory (its §5.20), with GmSign above (its §1.5 (b)); HeightCalibration
+  (FunctionFieldLeadingTermsPartII §2.7), Sel.Arithmetic (its §3.12) and Depth.Package (its §4.21); GmKT
+  (FunctionFieldLeadingTermsPartIII §3.10);
+- the crystals and syntomic windows: Crystal.AS (CrystalsAndSyntomicWindows §3.4); Syn.Cartier
+  (CrystalsAndSyntomicWindowsPartII §2.4), PulseTheory and RestrictedV (its §3.5 (d), (e)); WeakUniversality
+  (CrystalsAndSyntomicWindowsPartIII §1.1); Crystal.Theory, a definition (CrystalsAndSyntomicWindowsPartIV
+  §3.4 (g), (h)); CrystalTrace (CrystalsAndSyntomicWindowsPartV §2.2 (e)); Syn.Comparison
+  (CrystalsAndSyntomicWindowsPartVI §3.7 (e)); TailPackage (CrystalsAndSyntomicWindowsPartVII §3.7 (e));
+- duality on the torus: TameTheory (AbelianDualityOnTori §1.3), TopTheory (its §1.4) and Flat.Theory (its
+  §3.9);
+- known results with a home that the library closes by its own proofs: FPQC
+  (DivisorClassesOnSurfacesOverFiniteFieldsPartII §2.3), Mu.Weil (3.8 (a)), Fld.Gysin.Available,
+  FFPoly.Determinant, Elle.BridgeTheory, BoundsTheory, CoinvTheory, SkeletonTrace, QCEt and Mu.SurfaceBr
+  (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §5.1, a term of the assembly of its §5.2);
+- twenty-two terms from the surface assembly of DivisorClassesOnSurfacesOverFiniteFields and its parts: HS,
+  Mu.Curves, Mu.Descent, Mu.HOne, Mu.Purity, Mu.SurfaceStrong, RationalEt, Resolution.Available,
+  EtCoherence, EtHomotopy, EtIntegralBC, EtLineLocalSurj, EtLocalBC, EtProperBaseChange, CycleThm,
+  EtaleBundleFormula, EtaleOrientation, FixedPointThm, AffineVanishing, the finiteness class,
+  SiteTower.Continuity and Spread.BasicFacts.
 
 Resolution.Available enters PicCore.Picard, Neron, FFPoly.Determinant, FFPoly.Available, ShaOpen, MinSha and
 GmSign. This section is provenance: none of the roadmaps it names is a prerequisite through it. Status: T1
@@ -1150,8 +1208,10 @@ formula `q^χ·∏ c_v·#Ш/#tors² = p/N₀²`.
 10.2, 10.4, 10.7 and 10.8 (the statement-file notions and packages), DivisorClassesOnSurfacesOverFiniteFieldsPartIII
 §§1.1 and 1.2 (bases, `Ш` and its comparison), DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.2 (duals),
 NeronModelsAndHeightsPartII §§2.2, 2.8, 3.3, 3.4 and 3.5 (the local setup, local polynomials, heights),
-NeronModelsAndHeights §2.2 (Néron models), AbelianDualityAndLifting §1.1 (coverage, tangent modules) and the
-section Addition 2 adds at the end of SchemeAndStackFoundations Layer 2. 5.13 needs
+NeronModelsAndHeights §2.2 (Néron models), AbelianDualityAndLifting §1.1 (coverage, tangent modules), the
+section of SchemeAndStackFoundations Layer 2 on Godement cochains on the small étale site and the section
+Addition 2 adds at the end of that layer (the transport of the formal library's `Ш`), and Tau Ceti's
+Godement comparison on topological spaces (that of its Lie-bundle cohomology). 5.13 needs
 DivisorClassesOnSurfacesOverFiniteFields §10.8. 5.14 needs nothing. 5.15 needs 1.1, 1.2, 4.10, 4.11, 5.12,
 DivisorClassesOnSurfacesOverFiniteFields §§4.5, 5.3 and 10.7, DivisorClassesOnSurfacesOverFiniteFieldsPartIII
 §§1.3 and 5.2, DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.8, NeronModelsAndHeightsPartII §§2.2, 3.4
@@ -1222,7 +1282,8 @@ It leaves to named roadmaps:
   EtaleCohomologyFoundations §§F.2.2, F.3.0, F.3, F.4.5, F.5, F.6, F.10.1, F.10.2 and F.10.2b; the
   Lefschetz–Verdier formula: GL2AutomorphicRepresentationsAndTransfer §§R17.6.3a and R17.6.3b;
 - coherent and étale cohomology foundations, Kummer sequences: SchemeAndStackFoundations §§2.1, 2.5, 2.6 and
-  2.11; uniform point counts: SieveMethodsAndPrimePatterns §5.4.
+  2.11; Godement cochains on the small étale site: SchemeAndStackFoundations Layer 2, its section on them;
+  uniform point counts: SieveMethodsAndPrimePatterns §5.4.
 
 The headline of the statement file is DivisorClassesOnSurfacesOverFiniteFields §10.8, which 5.13 cites and
 does not restate. The other parts of FunctionFieldLeadingTerms, CrystalsAndSyntomicWindows and
@@ -1240,13 +1301,19 @@ AbelianDualityOnTori enter only the provenance of 5.14.
 normalisation), `linearIndependent_algHom_toLinearMap` (Dedekind), `AlgebraicGeometry.Scheme.SpecToEquivOfField`,
 `FiniteField.nonempty_algHom_iff_finrank_dvd`, `FiniteField.natCard_algHom_of_finrank_dvd`,
 `AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`, `AddCommGroup.primaryComponent`,
-`Module.finrank`, `Nat.card`, `finprod`, `CategoryTheory.Sheaf.H`.
+`Module.finrank`, `Nat.card`, `finprod`, `CategoryTheory.Sheaf.H` with `CategoryTheory.Sheaf.H.equiv₀`
+(degree `0` is global sections), `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale` (the stalk
+functors at geometric points meeting every point are jointly conservative).
 
 ### From Tau Ceti
 
 `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology` (Mathlib's `Sheaf.H` of the underlying abelian sheaf
 on the Zariski site), `TauCeti.AlgebraicGeometry.AbelianVariety` with
-`TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral`, `TauCeti.TateModule`.
+`TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral`, `TauCeti.TateModule`;
+`TauCeti.Topology.godementResolution`, `TauCeti.Topology.rightDerivedΓIsoGodement` and
+`TauCeti.Topology.moduleCohomologyForgetComparison` (on a topological space, Godement cohomology of a sheaf
+of modules is its derived global sections and these are `Sheaf.H` of the underlying abelian sheaf,
+naturally in the sheaf), in 5.12 (h).
 
 ### From TauCetiRoadmap.DivisorClassesOnSurfacesOverFiniteFields
 
@@ -1348,7 +1415,10 @@ isolated fixed points), for the field semi.
 
 §2.1 (pullback on étale cohomology), §2.5 (Godement resolutions, Grothendieck vanishing), §2.6 (coherent
 cohomology of a proper scheme over a field is finite-dimensional), §2.11 (Kummer sequences for `n`
-invertible).
+invertible); the section of Layer 2 on Godement cochains on the small étale site, which
+RankGapsOnThickCrosses adds to it (the Godement resolution along geometric points, its acyclicity, the
+isomorphism of `δ`-functors with `Sheaf.H` that is the identity in degree `0`, and independence of the
+family of geometric points), in 5.12 (c).
 
 **A section this roadmap adds (Addition 2), at the end of Layer 2.** On the Zariski site of a scheme and on
 its small étale site with geometric points, the isomorphism of the cohomology of the Godement complex of an
