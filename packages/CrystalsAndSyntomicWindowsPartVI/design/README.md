@@ -60,7 +60,9 @@ coefficients (3.6), and tails, spans and the comparison with its constant (3.7).
 
 ## Conventions
 
-- **Rings, schemes and universes.** Rings are commutative with `1`. Rings and schemes lie in one
+- **Rings, schemes and universes.** Rings are commutative with `1`. A *strictly henselian* ring is a
+  strictly henselian local ring, Tau Ceti's `TauCeti.IsStrictlyHenselianLocalRing` (henselian, with
+  separably closed residue field). Rings and schemes lie in one
   universe; Godement cochains on the small étale site are products over geometric points and lie one
   universe higher (SchemeAndStackFoundations §2.27), and so do the complexes of 1.1(e)–(i) and of
   Layer 3. The formal library OAI26lib works in universe `0`; where a section says that the
@@ -70,7 +72,9 @@ coefficients (3.6), and tails, spans and the comparison with its constant (3.7).
 - **The prime and the rings of the punctured line.** `p` is a prime. `G = 𝔽_p[T, T⁻¹]`; the ends are
   `v ∈ {0, ∞}`, with `Lᵥ = 𝔽_p((T))` and `ιᵥ : G → Lᵥ` sending `T` to `T` at `0` and to `T⁻¹` at `∞`
   (NeronModelsAndHeights §1.1(a)). `k` is the algebraic closure of `𝔽_p`, `a` its arithmetic
-  Frobenius and `φ = a⁻¹`; `Gᵍ = k[T, T⁻¹]` and `Lᵍᵥ = ℓ`, the series over `k` returning under `a`;
+  Frobenius and `φ = a⁻¹`; `Gᵍ = k[T, T⁻¹]` and `Lᵍᵥ = ℓ`, the subfield of `k((T))` of series
+  returning under `a` (fixed by some power of `a`, that is, with all coefficients in one finite
+  subfield of `k`);
   `c` denotes the base-change maps `G → Gᵍ` and `Lᵥ → Lᵍᵥ`, and `φ∘c = c` (CrystalsAndSyntomicWindows
   §1.1(a)). `GW` is the weak completion of `ℤ[T, T⁻¹]` at `p` with reduction `rGW : GW → G` and
   Frobenius lift `σGW : T ↦ T^p` (CrystalsAndSyntomicWindows §1.1(c)); `G_c` is the `p`-adic
@@ -132,12 +136,16 @@ coefficients (3.6), and tails, spans and the comparison with its constant (3.7).
   follow the path.
 - **Acceptance test.** The Lean file states against the pinned libraries what they can carry: the
   mapping-fibre criterion of goodness and the two-out-of-three property in an abelian category
-  (0.8(c), (d)), the point-frame criterion (0.8(e)), the two closing lemmas (0.8(f)), passing to `pⁿ`
-  (2.4(d)), squares and their complexes (2.3(b)), the window rule and the predicate WinCmp (3.6(d)) on
-  Mathlib's cochain complexes, and Euler lifts over ind-étale algebras (2.2(h)) with a simple
-  definition of a unit `p`-basis. The headlines of 2.4(e) and 3.7 speak of commutative groups over a
-  base, universal vector extensions, models and packages, which neither Mathlib nor Tau Ceti has at
-  the pins, so they are not stated there.
+  (0.8(c), (d)), the point-frame criterion (0.8(e)) and the two closing lemmas (0.8(f)) on Mathlib's
+  cochain complexes, with the definitions of frames and goodness they need, and Euler lifts over
+  ind-étale algebras (2.2(h)) with a simple definition of a unit `p`-basis. Passing to `pⁿ` (2.4(d)),
+  squares (2.3(b)) and WinCmp (3.6(d)) are not headlines and stay in this README. Three headlines are
+  not stated there. The local resolution (2.4(e)) and the comparison (3.7) speak of commutative groups
+  over a base, universal vector extensions, models and packages, which neither Mathlib nor Tau Ceti
+  has at the pins. The window (3.6(b)) speaks of the total complex of the dossier `mFile(m, n, j)`,
+  which needs the Godement cochains on the small étale site (SchemeAndStackFoundations §2.27), which
+  neither pinned library has, and the sheaf on étale charts of a coefficient system (3.5), a
+  construction rather than a simple definition.
 
 ## Layer 0: Mapping fibres and frames in an abelian category
 
@@ -290,9 +298,11 @@ converse in (e) are stated here.) The cone and its triangle are classical (Stack
 *Complexes.* Complexes are Mathlib's `CochainComplex AddCommGrpCat ℤ`, with their maps, cohomology
 and quasi-isomorphisms (`QuasiIso`). The fibre of `f : X → Y` is that of 0.8(a) for `𝒜` the abelian
 groups: degree-`i` term `Xⁱ × Y^(i−1)`, `d(x, y) = (dx, f x − dy)`, `π(x, y) = x`, `ι(y) = (0, y)`,
-isomorphic to Mathlib's `CochainComplex.mappingCocone f` through `(x, y) ↦ (x, −y)`; its connecting
-map `δ : H^(i−1)(Y) → Hⁱ(fibre f)` sends the class of a cycle `y` to that of `(0, −y)`, and this sign
-is kept everywhere. A commutative square gives a map of fibres. For `n ∈ ℕ`, `X ⫽ n` is the fibre of
+isomorphic to Mathlib's `CochainComplex.mappingCocone f` through `(x, y) ↦ (x, −y)`, read in the
+coordinates given by `CochainComplex.mappingCocone.fst` and `CochainComplex.mappingCocone.snd` (in
+which the cocone's differential is `(x, y′) ↦ (dx, −f x − dy′)`); its connecting map
+`δ : H^(i−1)(Y) → Hⁱ(fibre f)` sends the class of a cycle `y` to that of `(0, −y)`, and this sign is
+kept everywhere. A commutative square gives a map of fibres. For `n ∈ ℕ`, `X ⫽ n` is the fibre of
 `n·id_X`, and a map `u` gives `u ⫽ n`.
 
 **(a) Frames.** A frame is complexes `ar` and `geo`, a map `Φ : geo → geo` and a map `res : ar → geo`
@@ -435,7 +445,8 @@ complexes and Mathlib's small étale site.)
 
 *Needs:* §0.8; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2;
 SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site); NeronModelsAndHeights §1.1; CrystalsAndSyntomicWindows §1.1; AbelianDualityAndLifting §1.1;
-Mathlib `CochainComplex.mappingCocone`, `QuasiIso`, `AlgebraicGeometry.Scheme.smallEtaleTopology`.
+Mathlib `CochainComplex.mappingCocone`, `CochainComplex.mappingCocone.fst`,
+`CochainComplex.mappingCocone.snd`, `QuasiIso`, `AlgebraicGeometry.Scheme.smallEtaleTopology`.
 
 **Checks.**
 - *The zero group.* For `A = 0` every condition is `0`, `ar` and `geo` are `0`, and the frame is
@@ -574,8 +585,10 @@ SchemeAndStackFoundations Layer 2 (its section on étale direct images along int
 
 **Checks.**
 - *`δσ = pσδ` on the torus.* On `G_c`, `δ(σ(T^i)) = δ(T^(pi)) = pi·T^(pi) = p·σ(i·T^i) = p·σ(δ(T^i))`;
-  at the end `∞`, `δ_∞(ι_∞(T)) = δ_∞(T⁻¹) = ε_∞·(−1)·T⁻¹ = T⁻¹ = ι_∞(δ T)` with `ε_∞ = −1`, so
-  `ι_∞` is a map of probes only with that sign.
+  at the end `∞`, where the derivation sends `T^i` to `ε_∞·i·T^i` with the sign `ε_∞ = −1` of the
+  Euler derivation at that end (whose parameter is `T⁻¹`, CrystalsAndSyntomicWindows §1.1(h)),
+  `δ_∞(ι_∞(T)) = δ_∞(T⁻¹) = ε_∞·(−1)·T⁻¹ = T⁻¹ = ι_∞(δ T)`, so `ι_∞` is a map of probes only with
+  that sign.
 - *The Euler normalisation.* With `δ = d/dT` instead of `T·d/dT` on `ℤ_p[T]` and `σ(T) = T^p`,
   `δ(σ T) = p·T^(p−1)` while `p·σ(δ T) = p`, so the law `δσ = pσδ` of (b) fails; with `δ(s τ) = s τ`,
   `δ(σ T) = p·T^p = p·σ(T) = p·σ(δ T)`.
@@ -610,15 +623,15 @@ commuting with the four arrows; it gives a map of complexes, functorially.
 representative `x`, `top x = D x − P·σ(x)` with `D` the diagonal matrix with `p` on `I_Lie` and `1` on
 `I_vec`, and `left x = ∇(D x)`. All are natural in maps of probes.
 
-**(d) Modulo `p`.** Let `ν : M(X) → (I → S)` be the reduction and `B = P mod ρ`, which is bijective;
-`H` sends `y : I_Lie → S` to `B(y, 0)` and is injective, `F` is `H` on the Lie part, and
+**(d) Modulo `p`.** Let `ν : M(X) → (I → S)` be the reduction and `P₁ = P mod ρ`, which is bijective;
+`H` sends `y : I_Lie → S` to `P₁(y, 0)` and is injective, `F` is `H` on the Lie part, and
 `ψ(y) = y − F(y^(p))` is the map `x ↦ x − L(x^(p))` of CrystalsAndSyntomicWindowsPartII §2.4, clause
 (5), and of its Addition 3. Write `d₁`, `θ₁` for `d`, `θ` followed by `ν`, and `q̄` for the reduction
 of `q ∈ Q(X)` to a point of the vector extension over `r` (the map `red` of
 CrystalsAndSyntomicWindowsPartIV §3.4(e)). Then:
 - (1) `ν∘bot = ψ∘ν`;
-- (2) if `ν v` vanishes on `I_vec`, `d₁(ins v) = −B((ν v)^(p))`;
-- (3) if `d₁ q = B y`, the `I_vec`-part of `y` is `−pc(q̄)` (`pc` of CrystalsAndSyntomicWindows
+- (2) if `ν v` vanishes on `I_vec`, `d₁(ins v) = −P₁((ν v)^(p))`;
+- (3) if `d₁ q = P₁ y`, the `I_vec`-part of `y` is `−pc(q̄)` (`pc` of CrystalsAndSyntomicWindows
   §2.3(h));
 - (4) for a tangent vector `w` of `A` at `Frob∘r`, the Lie part of `H(coordinates of w)` is the
   coordinates of `J w`, `J` the tangent map of Verschiebung.
@@ -667,7 +680,15 @@ CrystalsAndSyntomicWindowsPartIV §3.4.
 
 ### 2.4 The local resolution
 
-Let `X` be a probe as in 2.3. Fix `n ≥ 0`.
+Let `X` be a probe as in 2.3. Fix `n ≥ 0`. The Cartier statement (Cart) of
+CrystalsAndSyntomicWindowsPartII §2.4, the Artin–Schreier statement of CrystalsAndSyntomicWindows §3.4
+and the restricted Verschiebung statement (RV) of CrystalsAndSyntomicWindowsPartII §3.5(e) are
+universally quantified statements; where one of them is assumed below, it is assumed in the generality
+of its home, and the data at hand lie within it: `A` is an abelian scheme over `Spec G`, since it has
+a universal vector extension (AbelianDualityAndLiftingPartII §1.2(c)), and `G` is a principal ideal
+domain. The routes use them only at the data of `X`: the Artin–Schreier statement for `A` and `U` at
+`r` and `Frob∘r`, (Cart) for `A` over `S`, with the unit `p`-basis `t` of (b), at the same maps, and
+(RV) for the dual pair `(A, B, 𝒫)` of (c) at the same maps.
 
 **(a)** If `S` is strictly henselian, `ψ` is onto.
 
@@ -677,7 +698,7 @@ Artin–Schreier statement of CrystalsAndSyntomicWindows §3.4 hold, and let `t`
 derivation condition), `d₁ q = 0` and `θ₁ q = 0` imply `q ∈ p·Q(X)`.
 
 **(c)** If `S` is strictly henselian, the restricted Verschiebung statement (RV) of
-CrystalsAndSyntomicWindowsPartII §3.5(e) holds, and `A` has a dual pair `(B, P)`
+CrystalsAndSyntomicWindowsPartII §3.5(e) holds, and `A` has a dual pair `(B, 𝒫)`
 (AbelianDualityAndLifting §1.1(b)), then under the hypotheses of (b) every pair `(a, b)` with
 `∇₁ a = ψ b` is `(d₁ q, θ₁ q)` for some `q`.
 
@@ -723,8 +744,10 @@ SyntomicCohomology/ProbeResolution.lean: upgrade, botBar_surjective, liftP_injec
 liftP_of_zero, lift_cycle.)
 
 *Needs:* §2.3; CrystalsAndSyntomicWindows §§2.3 and 3.4; CrystalsAndSyntomicWindowsPartII §§2.4 and
-3.5; AbelianDualityAndLifting §1.1; ReductiveGroupsPartII Layer RG2.3 (the section on Lang's theorem
-over a strictly henselian ring that CrystalsAndSyntomicWindowsPartII adds to it as its Addition 3).
+3.5; AbelianDualityAndLifting §1.1; AbelianDualityAndLiftingPartII §1.2;
+ReductiveGroupsPartII Layer RG2.3 (the section on Lang's theorem over a strictly henselian ring that
+CrystalsAndSyntomicWindowsPartII adds to it as its Addition 3); Tau Ceti
+`TauCeti.IsStrictlyHenselianLocalRing`.
 
 **Checks.**
 - *`p` must be injective on `H` in (d).* With `F = 0`, `G = ℤ`, `H = ℤ/p` and `g` the reduction, the
@@ -749,14 +772,16 @@ over a strictly henselian ring that CrystalsAndSyntomicWindowsPartII adds to it 
 (e) and the paragraphs *Lifting* and *Laurent examples*), CrystalsAndSyntomicWindowsPartIV §3.4
 (clause (d), the setting a probe supplies), CrystalsAndSyntomicWindows §1.1 (clauses (c), (h) and
 (i), the rings of the torus), AbelianDualityAndLiftingPartII §1.1 (clause (a), good test
-rings), SchemeAndStackFoundations §§2.11 and 2.26 for (e)(ii), and Tau Ceti's ind-étale algebras and
+rings), SchemeAndStackFoundations §§2.11 and 2.26 (the latter its section on étale direct images
+along integral morphisms) for (e)(ii), and Tau Ceti's ind-étale algebras and
 strict henselisations for (h). 2.3 needs 2.2, AbelianDualityAndLiftingPartII §§1.2 and 3.5 (clauses
 1.2(c) and 3.5(e)), CrystalsAndSyntomicWindowsPartIV §3.4 (clause (e), packages),
 CrystalsAndSyntomicWindows §2.3 (clauses (h) and (i)) and CrystalsAndSyntomicWindowsPartII §§1.1 and
 2.4 (clause 1.1(e) and clause (5) of 2.4). 2.4 needs 2.3, CrystalsAndSyntomicWindows §3.4,
 CrystalsAndSyntomicWindowsPartII §§2.4 and 3.5 (clause 3.5(e)), AbelianDualityAndLifting §1.1 (clause
-(b), dual pairs) and, for (a), the case `𝔾_aⁿ` of CrystalsAndSyntomicWindowsPartII's Addition 3 to
-ReductiveGroupsPartII Layer RG2.3.
+(b), dual pairs), AbelianDualityAndLiftingPartII §1.2 (clause (c): a group with a universal vector
+extension is an abelian scheme), Tau Ceti's strictly henselian local rings and, for (a), the case
+`𝔾_aⁿ` of CrystalsAndSyntomicWindowsPartII's Addition 3 to ReductiveGroupsPartII Layer RG2.3.
 
 ## Layer 3: Coefficient systems, the window and the syntomic window comparison
 
@@ -817,13 +842,13 @@ over a strictly henselian ring and on `deepᵥ`, then `ker f → F → G` is sho
 
 Routes. (a) T2, the formal library's: its sheaf is built from the presheaf on the basis of charts by
 its own construction of sheaves from stalks and germs. On Mathlib's site the same object is the sheaf
-on the affine étale site of `X` attached to the presheaf (by `F.pre`'s restriction maps where the
-presheaf restricts), transported by `AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv` (sheaves on the
-small affine étale site are sheaves on the small étale site), with the given stalks at the points
-`AlgebraicGeometry.Scheme.pointSmallEtale`; its sections over a chart are the families of stalk
-elements that near every point are germs of a section on an affine chart, and for a valid presheaf
-those over a chart are the germs of its sections. (i) With `f`, `g` on charts and `i`, `j` on stalks:
-for `b` in a stalk take a chart section `c` of `F″` with germ `j b` and `d` with `g d = c`;
+on the affine étale site of `X` whose sections over a chart are the families of stalk elements that
+near every point are germs of a section on an affine chart, as in (a), transported by
+`AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv` (sheaves on the small affine étale site are sheaves
+on the small étale site), with the given stalks at the points
+`AlgebraicGeometry.Scheme.pointSmallEtale`; for a valid presheaf its sections over a chart are exactly
+the families of germs of the elements of the chart's group. (i) With `f`, `g` on charts and `i`,
+`j` on stalks: for `b` in a stalk take a chart section `c` of `F″` with germ `j b` and `d` with `g d = c`;
 `b − germ(d)` is `i` of the germ of a chart section `a` of `F′`, and `f a + d`, on a common chart, has
 germ `b`. If the germ at `t` of `b ∈ F(U)` is `0`, `g b` has zero germs on a chart `V` through `t`
 (`F″` has stalks), so the restriction `b′` of `b` to `V` has `g b′ = 0` (`F″` valid) and `b′ = f a`
@@ -866,7 +891,8 @@ the class EtIntegralBC); SyntomicCohomology/DossierOps.lean.)
 *Needs:* §§1.1, 2.2; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; SchemeAndStackFoundations
 §2.10; SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site); Mathlib `AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv`,
 `AlgebraicGeometry.Scheme.pointSmallEtale`, `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`;
-Tau Ceti `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine`.
+Tau Ceti `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine`,
+`TauCeti.IsStrictlyHenselianLocalRing`.
 
 **Checks.**
 - *Valid is more than having stalks.* The presheaf on charts with group `Γ(U, ℤ) ⊕ ℤ` on a chart
@@ -875,8 +901,13 @@ Tau Ceti `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAff
   maps to the zero section.
 - *The structure presheaf on a point.* For `X = Spec k` with `k` separably closed, the charts are the
   finite products of copies of `k`, the stalk is `k`, and the structure presheaf is valid with sheaf
-  `O`; its cohomology vanishes in positive degrees, as (iv) asserts, while the constant presheaf `ℤ/p`
-  on `X = Spec 𝔽_p` is valid with `H¹ = ℤ/p ≠ 0`, so (iv) is special to quasi-coherent coefficients.
+  `O`; its cohomology vanishes in positive degrees, as (iv) asserts, while on `X = Spec 𝔽_p` the
+  presheaf `U ↦ Γ(U, ℤ/p)` of sections of the constant sheaf `ℤ/p`, with stalks `ℤ/p`, is valid by
+  (ii) with `H¹ = Hom(Ẑ, ℤ/p) = ℤ/p ≠ 0`, so (iv) is special to quasi-coherent coefficients.
+- *The constant presheaf is not valid.* On `X = Spec 𝔽_p`, the presheaf with group `ℤ/p` on every
+  chart, stalk `ℤ/p` and the identity as every germ map restricts and has stalks, and its sheaf is the
+  constant sheaf `ℤ/p`; it is not valid, since over the chart `Spec(𝔽_p × 𝔽_p)` the sheaf has sections
+  `(ℤ/p)²` while the presheaf has `ℤ/p`, and over the empty chart (the zero ring) the sheaf has `0`.
 
 ### 3.6 Modules, points and the window
 
@@ -1025,7 +1056,9 @@ sides `W`, the dossier `Q_W` has `c = Q̄` (valid by 3.5(b), an extension of val
 
 **(c) Exactness.** (i) `T → Q_W → pointFile(d)` is a short exact sequence of dossiers. (ii)
 `Z → T × B → B` is short exact. (iii) If the Cartier, Artin–Schreier and restricted Verschiebung
-statements hold and `A` has a dual pair, `pointFile(d) → Q_W → Z` (`lift`, `pair`) is short exact.
+statements hold, in the generality of their homes as in 2.4 (the route uses them at the data of each
+Euler lift over a strictly henselian ring), and `A` has a dual pair, `pointFile(d) → Q_W → Z` (`lift`,
+`pair`) is short exact.
 
 **(d) Homological algebra.** The two lemmas of 0.8(f) for complexes of abelian groups: (i) for short
 exact sequences `A → Q → Z` (maps `i`, `j`) and `T → Q → P` (maps `k`, `l`) of complexes,
@@ -1039,7 +1072,7 @@ complex `C` concentrated in degrees `0, 1, 2` with an endomorphism `ν` and isom
 `(t, z)` on the fibre of `α` matches `H^(i−1)(ν)`.
 
 **(e) The syntomic window comparison, the class (headline).** For every prime `p`, all commutative
-groups `A` and `B` over `Spec G` with a class `P` making them a dual pair (AbelianDualityAndLifting
+groups `A` and `B` over `Spec G` with a class `𝒫` making them a dual pair (AbelianDualityAndLifting
 §1.1(b)), every universal vector extension `U` of `A`, every model `m` over `GW`
 (AbelianDualityAndLiftingPartII §3.5(e)) and every package `c` of `m`
 (CrystalsAndSyntomicWindowsPartIV §3.4(e)), there is `C ∈ ℕ` such that for all `n > 0`, all `j` with
@@ -1054,7 +1087,7 @@ coefficient sequences (in `ℤ_p`) of the matrices `P` and `V` of `c` at the ide
 `C = a + 2b + 2`, where `a` and `b` bound the supports of all entries of `P` and `V`
 (CrystalsAndSyntomicWindows §1.1(j)).
 
-**(g) The comparison, general form.** For every `(p, A, B, P, U, m, c)` as in (e), the conclusion of
+**(g) The comparison, general form.** For every `(p, A, B, 𝒫, U, m, c)` as in (e), the conclusion of
 (e) holds with `C = a + 2b + 2`, `a` and `b` supports of all entries of `P` and `V`. This is (f) with
 its five inputs supplied by their homes: the Cartier statement is a theorem of
 CrystalsAndSyntomicWindowsPartII §2.4, the restricted Verschiebung statement of
@@ -1159,14 +1192,16 @@ Tau Ceti `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAff
 
 3.5 needs 1.1 (cospans, Godement complexes and their exactness), 2.2 (Euler lifts over charts and
 strict localisations, rigidity), DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2,
-SchemeAndStackFoundations §§2.10 and 2.27 and Mathlib's affine étale site. 3.6 needs 1.1, 2.2, 2.3,
-3.5, CrystalsAndSyntomicWindows §1.1 (clauses (f), (i), (j) and (k): readings, supports, tails and
-the window projection with its rule) and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (clause
+SchemeAndStackFoundations §§2.10 and 2.27 (the latter its section on Godement cochains on the small
+étale site), Mathlib's affine étale site and Tau Ceti's strictly henselian local rings. 3.6 needs 1.1,
+2.2, 2.3, 3.5, CrystalsAndSyntomicWindows §1.1 (clauses (f), (i), (j) and (k): readings, supports,
+tails and the window projection with its rule) and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (clause
 (a), stalks). 3.7 needs 0.8 (clause (f)), 1.1, 2.3, 2.4, 3.5 and 3.6, AbelianDualityAndLifting §1.1
 (clause (b)), AbelianDualityAndLiftingPartII §3.5 (clause (e)), CrystalsAndSyntomicWindows §§1.1 and
 3.4 (clause 1.1(j) and the Artin–Schreier statement), CrystalsAndSyntomicWindowsPartII §§2.4 and 3.5
 (clause 3.5(e)), CrystalsAndSyntomicWindowsPartIV §3.4 (clause (e)) and, for (g),
-SchemeAndStackFoundations §§2.10, 2.11 and 2.26.
+SchemeAndStackFoundations §§2.10, 2.11 and 2.26 (the last its section on étale direct images along
+integral morphisms).
 
 ## Downstream consumers
 
@@ -1241,8 +1276,9 @@ two ends of `𝔾_m` and the Laurent structure of `G_c` and `L_c`.
 ### From Mathlib
 
 - `CochainComplex`, `AddCommGrpCat`, `QuasiIso`: complexes of abelian groups and quasi-isomorphisms.
-- `CochainComplex.mappingCocone`, `CochainComplex.mappingCocone.fst`: the mapping cocone and its
-  projection, isomorphic to the fibre of 0.8(a).
+- `CochainComplex.mappingCocone`, `CochainComplex.mappingCocone.fst`,
+  `CochainComplex.mappingCocone.snd`: the mapping cocone, its projection to the source and its second
+  coordinate (a cochain of degree `−1`); the cocone is isomorphic to the fibre of 0.8(a).
 - `CategoryTheory.ShortComplex.ShortExact.δ`, `CategoryTheory.ShortComplex.ShortExact.homology_exact₁`,
   `CategoryTheory.ShortComplex.ShortExact.homology_exact₂`,
   `CategoryTheory.ShortComplex.ShortExact.homology_exact₃`: the long exact homology sequence of a short
@@ -1260,6 +1296,8 @@ two ends of `𝔾_m` and the Laurent structure of `G_c` and `L_c`.
 ### From Tau Ceti
 
 - `TauCeti.Algebra.IndEtale`: an algebra that is a small filtered colimit of étale algebras.
+- `TauCeti.IsStrictlyHenselianLocalRing`: strictly henselian local rings (henselian, with separably
+  closed residue field).
 - `TauCeti.StrictHenselization.algebra`, `TauCeti.StrictHenselization.indEtale`: the strict
   henselisation at a geometric point as the colimit of pointed étale neighbourhoods, which is
   ind-étale.
@@ -1343,6 +1381,7 @@ two ends of `𝔾_m` and the Laurent structure of `G_c` and `L_c`.
   19, 2026 edition, same repository and commit; not peer reviewed. Cited: §1.1, p. 2; §13.2, p. 63;
   Definition 13.6, p. 65; §13.3.1, pp. 68–69; §13.4, pp. 69–70; reference [39], p. 77.
 - [KT03] K. Kato and F. Trihan, *On the conjectures of Birch and Swinnerton-Dyer in characteristic
-  p > 0*, Invent. Math. 153 (2003), 537–592; the main theorem of Chapter I, p. 541.
+  p > 0*, Invent. Math. 153 (2003), 537–592; p. 541 (the rank and leading-coefficient formulas when
+  one primary part of `Ш` is finite), as cited in [OAI26TCD], §1.1.
 - [Stacks] The Stacks Project Authors, *The Stacks Project*, chapter Derived Categories,
   Definition 13.9.1 (Tag 014E): the cone of a map of complexes.

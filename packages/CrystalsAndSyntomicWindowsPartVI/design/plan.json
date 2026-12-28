@@ -28,7 +28,8 @@
       "mathlib:CochainComplex.mappingCocone",
       "mathlib:CochainComplex.mappingCocone.fst",
       "mathlib:CategoryTheory.ShortComplex.ShortExact.δ",
-      "mathlib:CategoryTheory.ShortComplex.ShortExact.homology_exact₂"
+      "mathlib:CategoryTheory.ShortComplex.ShortExact.homology_exact₂",
+      "mathlib:CochainComplex.mappingCocone.snd"
      ],
      "api": [
       {
@@ -550,7 +551,7 @@
       {
        "name": "sign_at_infinity",
        "kind": "computation",
-       "statement": "δ_∞(ι_∞T) = δ_∞(T⁻¹) = T⁻¹ = ι_∞(δT) only with ε_∞ = −1"
+       "statement": "δ_∞ sends T^i to ε_∞·i·T^i (parameter T⁻¹ at ∞); δ_∞(ι_∞T) = δ_∞(T⁻¹) = T⁻¹ = ι_∞(δT) only with ε_∞ = −1"
       }
      ]
     },
@@ -697,7 +698,8 @@
      },
      "prerequisites": [
       "target:2.3d",
-      "roadmap:ReductiveGroupsPartII Layer RG2.3"
+      "roadmap:ReductiveGroupsPartII Layer RG2.3",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing"
      ],
      "api": [],
      "tests": []
@@ -710,7 +712,8 @@
      "hypotheses": [
       "(Cart)",
       "Artin–Schreier",
-      "unit p-basis t"
+      "unit p-basis t",
+      "the three statements assumed in the generality of their homes (A is an abelian scheme, having a universal vector extension; G is a principal ideal domain)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -720,7 +723,8 @@
       "target:2.3d",
       "roadmap:CrystalsAndSyntomicWindows §3.4",
       "roadmap:CrystalsAndSyntomicWindows §2.3",
-      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4"
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2"
      ],
      "api": [],
      "tests": []
@@ -733,7 +737,8 @@
      "hypotheses": [
       "S strictly henselian",
       "(RV)",
-      "dual pair"
+      "dual pair",
+      "the three statements assumed in the generality of their homes (A is an abelian scheme, having a universal vector extension; G is a principal ideal domain)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -743,7 +748,8 @@
       "target:2.4a",
       "target:2.4b",
       "roadmap:CrystalsAndSyntomicWindowsPartII §3.5",
-      "roadmap:AbelianDualityAndLifting §1.1"
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing"
      ],
      "api": [],
      "tests": []
@@ -781,7 +787,8 @@
       "(Cart)",
       "Artin–Schreier",
       "(RV)",
-      "dual pair"
+      "dual pair",
+      "the three statements assumed in the generality of their homes (A is an abelian scheme, having a universal vector extension; G is a principal ideal domain)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -792,7 +799,8 @@
       "target:2.4b",
       "target:2.4c",
       "target:2.4d",
-      "target:2.3c"
+      "target:2.3c",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing"
      ],
      "api": [],
      "tests": []
@@ -830,7 +838,12 @@
       {
        "name": "constant_not_acyclic",
        "kind": "non-example",
-       "statement": "the constant presheaf ℤ/p on Spec 𝔽_p is valid with H¹ = ℤ/p"
+       "statement": "on Spec 𝔽_p the presheaf U ↦ Γ(U, ℤ/p) of sections of the constant sheaf, stalks ℤ/p, is valid by (ii) with H¹ = Hom(Ẑ, ℤ/p) = ℤ/p ≠ 0"
+      },
+      {
+       "name": "constant_presheaf_not_valid",
+       "kind": "non-example",
+       "statement": "on Spec 𝔽_p the presheaf with ℤ/p on every chart and identity germs restricts and has stalks but is not valid: over Spec(𝔽_p × 𝔽_p) the sheaf has (ℤ/p)², over the empty chart 0"
       }
      ]
     },
@@ -884,7 +897,8 @@
      "prerequisites": [
       "target:3.5c",
       "target:1.1e",
-      "target:2.2e"
+      "target:2.2e",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing"
      ],
      "api": [],
      "tests": []
@@ -1041,7 +1055,8 @@
      "name": "Syn.Span.exact",
      "statement": "T → Q_W → pointFile(d) and Z → T × B → B are short exact; under (Cart), Artin–Schreier, (RV) and a dual pair pointFile(d) → Q_W → Z is short exact.",
      "hypotheses": [
-      "(Cart), Artin–Schreier, (RV), dual pair for (iii)"
+      "(Cart), Artin–Schreier, (RV), dual pair for (iii)",
+      "the three statements assumed in the generality of their homes (A is an abelian scheme, having a universal vector extension; G is a principal ideal domain)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -1075,7 +1090,7 @@
      "id": "3.7e",
      "kind": "theorem",
      "name": "Syn.Comparison",
-     "statement": "For every prime p, dual pair (A, B, P) over Spec G, universal vector extension U of A, model m over GW and package c, there is C such that for all n > 0, j ≥ C·n and conditions d with Tail(c, d, n, j), WinCmp holds for the coefficient sequences of P and V of c at the identity point with σGW, weights p on I_Lie and 1 on I_vec, n, j, geo ⫽ pⁿ and Φ ⫽ pⁿ.",
+     "statement": "For every prime p, dual pair (A, B, 𝒫) over Spec G, universal vector extension U of A, model m over GW and package c, there is C such that for all n > 0, j ≥ C·n and conditions d with Tail(c, d, n, j), WinCmp holds for the coefficient sequences of P and V of c at the identity point with σGW, weights p on I_Lie and 1 on I_vec, n, j, geo ⫽ pⁿ and Φ ⫽ pⁿ.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
