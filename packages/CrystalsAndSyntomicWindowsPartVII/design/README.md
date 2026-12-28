@@ -110,14 +110,15 @@ uses a section of Layer 3.
   class argument. The T1 routes prove the statements for the objects of the cited roadmaps; they reach
   the formal library's own groups, families and Néron models only through the identifications that
   DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 describes.
-- **Numbering.** Filed `§N` is the section with minor id `N`, its clause letters kept: 1.1 (filed §1);
-  2.2 and 2.3 (filed §§2, 3); 3.4–3.7 (filed §§4–7). So filed `§1(h)` is 1.1(h), `§2(f)` is 2.2(f),
-  `§3(e)` is 2.3(e) and `§7(e)` is 3.7(e). The sections 2.8 and 3.9 are new.
+- **Numbering.** In the family's numbering of this part, `§N` is the section with minor id `N`, its
+  clause letters kept: 1.1 is `§1`; 2.2 and 2.3 are `§§2, 3`; 3.4–3.7 are `§§4–7`. So `§1(h)` is 1.1(h),
+  `§2(f)` is 2.2(f), `§3(e)` is 2.3(e) and `§7(e)` is 3.7(e). The sections 2.8 and 3.9 have no such
+  counterpart.
 - **Citations of other roadmaps.** The family's roadmaps CrystalsAndSyntomicWindows,
   CrystalsAndSyntomicWindowsPartIII, CrystalsAndSyntomicWindowsPartIV,
   CrystalsAndSyntomicWindowsPartVI, NeronModelsAndHeights, TransferToTheTorus, AbelianDualityAndLifting
-  and AbelianDualityAndLiftingPartII are cited by the ids their plans give to the filed sections (filed
-  `§N(x)` of such a roadmap is section `N` of the layer that holds it, with its clause letter), and
+  and AbelianDualityAndLiftingPartII are cited by the ids of their sections (`§N(x)` in the family's
+  numbering of such a roadmap is section `N` of the layer that holds it, with its clause letter), and
   their additions keep their labels ((A3) of NeronModelsAndHeights, Addition 8 of
   AbelianDualityAndLifting). The lines of needs of a section name these roadmaps without ids, and the
   `### Dependencies` of each layer list, section by section, the ids used.
@@ -130,8 +131,10 @@ uses a section of Layer 3.
   file states, against the pinned libraries, the ring-theoretic and group-theoretic headlines of
   Layers 1–2: the lift out of an adic completion and the bijectivity criterion of 1.1(b); the pair ring
   as Mathlib's `QuadraticAlgebra R 0 w` with its two ring maps to `R` and their joint injectivity for
-  regular `w` (1.1(e)); complete filtrations with the graded-onto criterion (2.2(a)); and the absorption
-  lemma of 2.2(f).
+  regular `w` (1.1(e)); and the absorption lemma of 2.2(f). Complete filtrations, their tails and the
+  graded-onto criterion of 2.2(a) are Tau Ceti's (`TauCeti.IsCompleteFiltration`,
+  `TauCeti.IsCompleteFiltration.comp_add_right`, `TauCeti.IsCompleteFiltration.surjOn`) and are not
+  restated there.
 
 ## Layer 1: The ends of the line and the deep condition
 
@@ -162,8 +165,9 @@ map_toLaur, map_pullback, iota_toLaur.)
 
 **Checks.**
 - At the end `∞`: `toLaur_∞(X) = T⁻¹` and `ι_∞(T⁻¹) = T^((−1)·(−1)) = T`, so `ι_∞ ∘ toLaur_∞` sends `X`
-  to `X ∈ R[[X]]`. With `ι_0` in its place, `ι_0(T⁻¹) = T⁻¹` is not in the image of `R[[X]]`: the end
-  map must match the chart.
+  to `X ∈ R[[X]]`. With `ι_0` in its place and `R` nonzero, `ι_0(T⁻¹) = T⁻¹` has coefficient `1 ≠ 0` in
+  degree `−1`, so it is not in the image of `R[[X]]`: the end map must match the chart. (Over the zero
+  ring every element is `0`, and this negative control says nothing.)
 
 **(b) Completions.** Let `𝔞 ⊂ R` and `𝔟 ⊂ S` be ideals, `S` be `𝔟`-adically complete (Mathlib's
 `IsAdicComplete`, Hausdorff and precomplete), and `f : R → S` a ring map with `f(𝔞)S ⊂ 𝔟`. Prove: there
@@ -289,10 +293,11 @@ by (e). (OAI26lib, SelmerFiltrations/Cell.lean: Grid, Grid.coord, Grid.At, Grid.
 Grid.cell, Grid.mem_cell.)
 
 **Checks.**
-- For `G = 𝔾_a` over `Spec k`, `I` a point and `e = u⁻¹·id`: `t` is at depth `j` with vector `a` exactly
-  when `t = u^(j+1)a`; the grid has gap `1` and not gap `0` (`t = 1` gives `u⁰·t` with coordinate `u⁻¹`);
-  and `cell_1(j) = u^(j+1)k[[u]] + u^(2j−2)k[[u]]`, which is `u^(j+1)k[[u]]` for `j ≥ 3` and `u²k[[u]]`
-  for `j = 2`.
+- For `G = 𝔾_a` over `Spec k`, `k` a nonzero ring, `I` a point and `e = u⁻¹·id`: `t` is at depth `j`
+  with vector `a` exactly when `t = u^(j+1)a`; the grid has gap `1` and not gap `0` (`t = 1` gives `u⁰·t`
+  with coordinate `u⁻¹`, whose coefficient `1 ≠ 0` in degree `−1` keeps it out of `O(k)`); and
+  `cell_1(j) = u^(j+1)k[[u]] + u^(2j−2)k[[u]]`, which is `u^(j+1)k[[u]]` for `j ≥ 3` and `u²k[[u]]` for
+  `j = 2`. Over the zero ring every module here is `0` and every gap, `0` included, holds.
 
 **(g) Ends of a family.** A *base path* at an end over a ring `R` is an `O(R)`-point `s` of `ℙ¹_(𝔽_p)`
 with a ring map `r : 𝔽_p[T, T⁻¹] → K(R)` such that the torus point given by `r` equals `s` transported
@@ -377,14 +382,21 @@ projective, being dual to the lattice of invariant differentials).
 **(a) Complete filtrations.** For an abelian group `X`, subgroups `F(n)` (`n ∈ ℕ`) and `i ∈ ℕ`, `F` is
 *complete from `i`* if `F(n+1) ≤ F(n)` for `n ≥ i`; `x = 0` whenever `x ∈ F(n)` for all `n ≥ i`; and every
 sequence with `x(n+1) − x(n) ∈ F(n)` for `n ≥ i` has some `a ∈ X` with `a − x(n) ∈ F(n)` for all `n ≥ i`.
-Prove:
+This is Tau Ceti's `TauCeti.IsCompleteFiltration` for the shifted filtration `n ↦ F(n + i)`, subgroups
+read as `ℤ`-submodules (Mathlib's `AddSubgroup.toIntSubmodule`, the same sets) and additive maps as
+`ℤ`-linear maps (`AddMonoidHom.toIntLinearMap`, the same functions). Prove the following; the second
+clause of (cofinal) and (onto) are Tau Ceti's, read through this dictionary:
 - (cofinal) if `F` is complete from `i` and `F′` is decreasing from `j`, each `F(n)` (`n ≥ i`) containing
   some `F′(m)` with `m ≥ j` and each `F′(n)` (`n ≥ j`) containing some `F(m)` with `m ≥ i`, then `F′` is
-  complete from `j`; and complete from `i` implies complete from every `j ≥ i`;
+  complete from `j`; and complete from `i` implies complete from every `j ≥ i`
+  (`TauCeti.IsCompleteFiltration.comp_add_right` with `d = j − i`);
 - (onto) let `F`, `G` be complete from `i` on `X`, `Y`, `f : X → Y` additive with `f(F(n)) ⊂ G(n)` for
   `n ≥ i`, and `B ⊂ Y` a subgroup containing `f(X)`, and suppose that for `n ≥ i` every
   `y ∈ B ∩ G(n)` has some `x ∈ F(n)` with `y − f(x) ∈ G(n+1)`; then every `y ∈ B ∩ G(i)` is `f(x)` for
-  some `x ∈ F(i)`; with `B = Y` this is the graded-onto criterion;
+  some `x ∈ F(i)`; with `B = Y` this is the graded-onto criterion. This is
+  `TauCeti.IsCompleteFiltration.surjOn`, which asks of the target filtration only that it be separated,
+  applied to `n ↦ F(n + i)` and `n ↦ B ∩ G(n + i)`: as `f(X) ⊂ B`, both `f(F(n + i))` and each residual
+  `y − f(x)` lie in `B`, and `B ∩ G` is separated because `G` is;
 - (map) the image of a complete filtration under an injective additive map is complete from the same
   index;
 - (extension) if `f : X → Y` is injective, `g : Y → Z` additive, `G` decreasing from `i` on `Y`, `F` and
@@ -393,9 +405,10 @@ Prove:
 
 Route T1. (cofinal): choose `m(n)` strictly increasing with `F′(m(n)) ≤ F(n)`; the subsequence
 `x(m(n))` is compatible for `F` and has a limit `a`; for `n ≥ j` take `l` with `F(l) ≤ F′(n)` and `N ≥ l`
-with `m(N) ≥ n`, so `a − x(n) = (a − x(m(N))) + (x(m(N)) − x(n)) ∈ F′(n)`. (onto): successive
-approximation, the corrections chosen by recursion on `n` and summed by completeness of `F`; the
-separatedness of `G` gives `f(x) = y`. (map): subtract `x(i)` and transport along the injective `f`.
+with `m(N) ≥ n`, so `a − x(n) = (a − x(m(N))) + (x(m(N)) − x(n)) ∈ F′(n)`; the tail clause is
+`TauCeti.IsCompleteFiltration.comp_add_right`. (onto): `TauCeti.IsCompleteFiltration.surjOn` through the
+dictionary above (successive approximation, the corrections summed by completeness of `F` and the limit
+identified by separatedness). (map): subtract `x(i)` and transport along the injective `f`.
 (extension): take the limit of `g(y_n)` in `H`, lift the differences into `G`, and take the limit in
 `f(F)`. (OAI26lib, SelmerFiltrations/Complete.lean: Complete, cofinal, mono, solve, onto_subgroup, onto,
 map, extension.)
@@ -403,7 +416,10 @@ map, extension.)
 **Checks.**
 - The filtration `3ⁿℤ` of `ℤ` is separated but not complete: the partial sums of `Σ 3^k` would need a
   limit `a` with `2a + 1 ∈ 3ⁿℤ` for every `n`. On `ℤ_3` it is complete, the limit being `−1/2`.
-- (onto) with `f = id` and `F = G` is the identity, and with `B = 0` the conclusion is empty.
+- The hypothesis on graded pieces in (onto) is not automatic: for multiplication by `3` on `ℤ_3` with
+  `F(n) = G(n) = 3ⁿℤ_3` and `B = ℤ_3`, the induced map `F(n)/F(n+1) → G(n)/G(n+1)` is `0`
+  (`3ⁿ − 3x ∉ 3^(n+1)ℤ_3` for every `x ∈ F(n)`), and the conclusion fails too: `1 ∈ G(0)` is not `3x`
+  for any `x ∈ ℤ_3`.
 
 **(b) Congruence subgroups.** For `G` over `S`, an `R`-point `s` and `w ∈ R`, the *congruence subgroup*
 `U(w) ⊂ G(s)` at `wR` is the kernel of the transport `G(cut_w)`. Prove: a point with ends `(0, x)` at `w`
@@ -546,7 +562,9 @@ levels only by the sandwich; nothing here identifies them with levels.
 
 Status of 2.2: T1 throughout.
 
-*Needs:* 1.1; Mathlib `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`,
+*Needs:* 1.1; Tau Ceti `TauCeti.IsCompleteFiltration`, `TauCeti.IsCompleteFiltration.comp_add_right`,
+`TauCeti.IsCompleteFiltration.surjOn`; Mathlib `AddSubgroup.toIntSubmodule`,
+`AddMonoidHom.toIntLinearMap`, `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`,
 `AdicCompletion.ofTensorProductEquivOfFiniteNoetherian`,
 `Module.FinitePresentation.exists_lift_of_isLocalizedModule`, `IsLocalization.Away`,
 `AlgebraicGeometry.SpecToEquivOfLocalRing`, `AlgebraicGeometry.Smooth`; NeronModelsAndSemistableAbelianVarieties
@@ -615,8 +633,12 @@ case of the inverse-limit statement of §RG2.3.7. The manuscript OAI26TCD applie
 connected groups over a finite field in its §13.2.2 (proof of Lemma 13.7, p. 67) and has no disk form.
 
 **Checks.**
-- (e) is false for the arithmetic path: `φ` is the identity on `𝔽_p((T))`, so `x − φ^d(x) = 0` on
-  `disk_(ar_v)(γ, j)`, which is not `0`. On signals this is `z ↦ z − z^(p^(−d)) = 0` on `𝔽_p^I`.
+- (e) is false for the arithmetic path when `A` has positive relative dimension, so that the index set
+  `I` of `b` is nonempty (the constant family of an elliptic curve over `𝔽_p` is one): with
+  `γ = slack_v` and `3γ < j`, (c) gives a point of `disk_(ar_v)(γ, j)` whose signal is a nonzero
+  `z ∈ 𝔽_p^I`, so that disk is not `0`; but `φ` is the identity on `𝔽_p((T))`, so `x − φ^d(x) = 0` there
+  and misses that point. On signals this is `z ↦ z − φ^d(z) = 0` on `𝔽_p^I`. For the zero family both
+  disks are `0` and `0 → 0` is onto, so the Check needs `I` nonempty.
 - (d) is the statement that the fixed signals are `𝔽_p^I`: for `p = 2` a signal `z = (α)` with
   `α ∈ 𝔽_4 ∖ 𝔽_2` is not fixed, and its point is not a base change.
 
@@ -676,7 +698,9 @@ of this layer list for this section.
 
 ### Dependencies
 
-2.2 uses 1.1; CrystalsAndSyntomicWindowsPartIII §2.2(c) (the comparison clause of (b));
+2.2 uses 1.1; Tau Ceti's complete filtrations (`TauCeti.IsCompleteFiltration`,
+`TauCeti.IsCompleteFiltration.comp_add_right` and `TauCeti.IsCompleteFiltration.surjOn`, for (a));
+CrystalsAndSyntomicWindowsPartIII §2.2(c) (the comparison clause of (b));
 AbelianDualityAndLifting §1.1(g) with its Addition 8 and NeronModelsAndHeights, its addition (A3) (for
 (e) and (f)); NeronModelsAndSemistableAbelianVarieties Layer 2, its section on the congruence filtration
 of a smooth group (clause (ii), for the completeness clause of (d)). 2.3 uses 1.1, 2.2 and
@@ -835,21 +859,26 @@ entries of `H` modulo `pⁿ` have order `≥ −a·n` for every `n`. Prove, each
   `d̄(ins̄ x) ∈ band(n+1, k)`, then `x` modulo `pⁿ` lies in `band(n, k)` (a row `r` with `D·r = 0` at
   precision `n+1` has `p·r_i = 0` for `i ∈ I₁` and `r_i = 0` for `i ∈ I₂`, so its reduction to precision
   `n` is `0`);
-- `x ∈ band(n, j)` implies `θ̄(ins̄ x) ∈ band(n, ⌊j/2⌋)` (`δ` keeps orders; the first estimate with
-  `a′ = j`, `b′ = ⌊j/2⌋`, as `⌊j/2⌋ + ⌊j/4⌋ ≤ j`);
+- `x ∈ band(n, j)` implies `θ̄(ins̄ x) ∈ band(n, ⌊j/2⌋)` (`δ` keeps lower bounds for orders; the first
+  estimate with `a′ = j`, `b′ = ⌊j/2⌋`, as `⌊j/2⌋ + ⌊j/4⌋ ≤ j`);
 - `bot̄ : x ↦ x − V·σ(x)` (CrystalsAndSyntomicWindowsPartVI §2.3(c)) satisfies
   `x − bot̄(x) ∈ band(n, j+1)` for `x ∈ band(n, j)` (the estimate for `H·σ`, as `⌊3j/4⌋ ≤ j`), and `bot̄` is
   a bijection of `band(n, j)` onto itself.
 
-Route T2: orders add under products; the window `⌊j/4⌋` absorbs `a·n`; the inequalities above are those
-the formal library's arithmetic closes; bijectivity of `bot̄` by 2.2(a) (onto) and separatedness.
+Route T2: lower bounds for orders add under products (an element of order `≥ m` times one of order
+`≥ m′` has order `≥ m + m′`); the window `⌊j/4⌋` absorbs `a·n`; the inequalities above are those the
+formal library's arithmetic closes; bijectivity of `bot̄` by 2.2(a) (onto) and separatedness.
 (OAI26lib, OverconvergentLifts/Waves.lean: matrix_estimate, band_sig, matrix_gain, row_D, Insertion,
 insertion, Insertion.eq, Insertion.mem, Insertion.correct, beach, θ_insert, bot_gain, bot_bij.)
 
 **Checks.**
 - Correction at `p = 3`, `n = 1`: in `W_2 = W/9W`, `3r = 0` forces `r ∈ 3W_2`, whose reduction to
-  `W_1 = k̄` is `0`; at precision `n + 1 = 1` the statement would be false, `W_1` having `3r = 0` for all
-  `r`.
+  `W_1 = k̄` is `0`. The precision must drop by one: in `W_1 = k̄`, `3·1 = 0` while `1 ≠ 0`, so `D·r = 0`
+  does not make a row vanish at its own precision. At `n + 1 = 1` the statement holds, its conclusion
+  lying in `W_0 = 0`.
+- Orders over `W_n` only bound products from below: at `p = 3`, `3 + u ∈ W_2((u))` has order `≥ 0` and
+  not `≥ 1`, while its square `9 + 6u + u² = 6u + u²` has order `≥ 1`. The estimates use only that lower
+  bounds add.
 - `σ(u^j) = u^(pj)`, so `σ` doubles orders only for `p = 2` and more than doubles them for `p ≥ 3`; the
   estimate `band(n, j) → band(n, 2j)` holds for every `p ≥ 2`.
 
@@ -974,9 +1003,11 @@ Steady.lift_inj.)
   return if and only if they lie in the image of `expand_v` (2.3(b)).
 
 Route T2. Extension: a returning `g`-image lifts to `x′ ∈ A′`; `f^d(x′) − x′ ∈ ker g ∩ A′` returns, and `N`
-kills its multiples, so `x′` returns; then `x − x′ ∈ ker g` returns, so lies in `A′`. Lang: correct by `w`
-with `w − α^d(w) = f^d(x) − x`. At the end: the description of the returning elements of `L_f/pⁿ` in
-CrystalsAndSyntomicWindows §1.1(i), coordinatewise and through the exact sequence
+kills its multiples, so `x′` returns; then `x − x′ ∈ ker g` returns, so lies in `A′`. Lang: take `x ∈ A′`
+with `g(x) = y` and `d > 0` with `β^d(y) = y`; then `f^d(x) − x ∈ A′ ∩ ker g`, so it is `i(z)` for some
+`z ∈ B′`; choose `w ∈ B′` with `w − α^d(w) = z` and replace `x` by `x + i(w)`, which lies in `A′`, maps to
+`y`, and is fixed by `f^d`, as `f^d(i(w)) = i(α^d(w))`. At the end: the description of the returning
+elements of `L_f/pⁿ` in CrystalsAndSyntomicWindows §1.1(i), coordinatewise and through the exact sequence
 `0 → bank → Q̄ → points → 0`. (OAI26lib, OverconvergentLifts/Return.lean: per_shift, per_sub,
 per_extension, per_lang; OverconvergentLifts/Enter.lean: per_sea_mp, bay, ePt, eQ, eM, inject_pt,
 injectM, perM, band_eM, pt_eQ, eQ_ins, d_eQ, θ_eQ, spinQ_eQ, point_zero, injectQ, perPt, perQ.)
@@ -1085,9 +1116,10 @@ CrystalsAndSyntomicWindowsPartIV §3.4(e), TransferToTheTorus §1.1 and AbelianD
   2.3(a)–(e), with the section on the congruence filtration this roadmap adds to
   NeronModelsAndSemistableAbelianVarieties, for the class of deep local conditions, their volumes and
   their killing bounds.
-- FunctionFieldLeadingTermsPartIII plans to use 1.1(h) and 3.7(e) (and 3.9, whose constant depends on no
-  choice): the deep conditions and the constant of their tails enter its input at `p`, joined there with
-  the syntomic window comparison of CrystalsAndSyntomicWindowsPartVI.
+- FunctionFieldLeadingTermsPartIII plans to use 1.1(h) and 3.7(e) (and 3.9, which removes the need for
+  a distinguished choice of the slack, its constant depending on the pair chosen): the deep conditions
+  and the constant of their tails enter its input at `p`, joined there with the syntomic window
+  comparison of CrystalsAndSyntomicWindowsPartVI.
 - FunctionFieldLeadingTermsPartIV plans to use 3.7(e): the class of deep tails, with its closed term, is
   among the classes of its assembly.
 - Through FunctionFieldLeadingTermsPartIII and FunctionFieldLeadingTermsPartIV the family reaches the
@@ -1102,8 +1134,8 @@ window comparison takes as a hypothesis the tail hypothesis that 3.7(e) proves.
 This roadmap owns the charts of `ℙ¹` at its two ends, the lift out of adic completions and the
 bijectivity criterion onto `k[[X]]`, and the completed local rings at the ends of `ℙ¹_(𝔽_p)` in chart
 coordinates (1.1(a)–(c)); joint families of ring maps, the pair ring with the matching relation, grids,
-congruence cells, base paths, disks and the deep condition of a family (1.1(d)–(h)); complete
-filtrations of abelian groups with their cofinality, graded-onto, image and extension lemmas, congruence
+congruence cells, base paths, disks and the deep condition of a family (1.1(d)–(h)); the cofinality,
+image and extension lemmas for complete filtrations of abelian groups, congruence
 subgroups of points of a commutative group over any base, smooth lifting along complete surjections of
 local rings, first-order realisation, the base-change lemma for tangent modules, and grids over `k[[u]]`
 with levels, lattices, the sandwich, completeness and bijectivity on cells (2.2); fixed and returning
@@ -1140,9 +1172,11 @@ Stated by other roadmaps, cited and not restated:
 - Already in the libraries: adic completions and their universal property, the lifting of formally
   smooth algebras along adically complete quotients, completion of finite modules over noetherian rings,
   finite presentation and localisation, the pair ring as `QuadraticAlgebra R 0 w`, periodic points,
-  Laurent series and the completion of `K(X)` (Mathlib, named in the contracts below); the projective line
-  over a ring with its charts and torus inclusion, the weak completion of a finitely generated algebra,
-  and the congruence subgroups of affine groups with their successive quotients (Tau Ceti).
+  Laurent series and the completion of `K(X)`, abelian groups as `ℤ`-modules (Mathlib, named in the
+  contracts below); the projective line over a ring with its charts and torus inclusion, the weak
+  completion of a finitely generated algebra, the congruence subgroups of affine groups with their
+  successive quotients, and complete separated filtrations with their tails and the graded-onto criterion,
+  which 2.2(a) cites (Tau Ceti).
 
 Comparisons, used by no route: AlgebraicCurves §5.7 (completions of a function field at every place, for
 1.1(c)); ReductiveGroupsPartII §§RG2.0.3 and RG2.3.7 (congruence subgroups of smooth affine groups over the
@@ -1172,6 +1206,9 @@ conditions (FunctionFieldLeadingTermsPartII).
   for 2.2(d).
 - `Module.FinitePresentation.exists_lift_of_isLocalizedModule` (Algebra/Module/FinitePresentation.lean) and
   `IsLocalization.Away`, for 2.2(f).
+- `AddSubgroup.toIntSubmodule` (Algebra/Module/Submodule/Lattice.lean: the subgroups of an abelian group
+  are its `ℤ`-submodules, as an order isomorphism) and `AddMonoidHom.toIntLinearMap`
+  (Algebra/Module/LinearMap/Defs.lean: an additive map is `ℤ`-linear), for 2.2(a).
 - `AlgebraicGeometry.SpecToEquivOfLocalRing` (AlgebraicGeometry/Stalk.lean: morphisms from the spectrum of
   a local ring are pairs of a point and a local homomorphism out of its stalk) and
   `AlgebraicGeometry.Scheme.fromSpecStalk`, for 1.1(c), (d), 2.2(c) and 2.8.
@@ -1185,6 +1222,13 @@ conditions (FunctionFieldLeadingTermsPartII).
   (the two charts, open immersions) and `TauCeti.AlgebraicGeometry.projectiveLine.torusInclusion` (the
   open, schematically dense torus chart, `Spec` of `Polynomial.toLaurent` followed by the chart of index
   `1`), for 1.1(a)–(c).
+- `TauCeti.IsCompleteFiltration` (LinearAlgebra/Submodule/CompleteFiltration.lean: a filtration of a
+  module by submodules, indexed by `ℕ`, that is decreasing, separated, and complete in the sense that
+  every sequence with `x(n+1) − x(n) ∈ F(n)` for all `n` has a limit), with
+  `TauCeti.IsCompleteFiltration.comp_add_right` (the tail `n ↦ F(n + d)` of a complete filtration is
+  complete) and `TauCeti.IsCompleteFiltration.surjOn` (a linear map sending a complete filtration into a
+  separated one, term by term, and onto on graded pieces maps `F(0)` onto `G(0)`), for 2.2(a) and every
+  use of 2.2(a) (onto).
 - Comparisons for the added section: `TauCeti.HopfAlgebra.congruenceSubgroup`,
   `TauCeti.HopfAlgebra.iInf_congruenceSubgroup_pow_eq_bot` (`R` noetherian local, a proper ideal),
   `TauCeti.HopfAlgebra.congruenceCotangentHom_surjective_of_formallySmooth` and

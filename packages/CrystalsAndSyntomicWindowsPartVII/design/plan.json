@@ -39,7 +39,7 @@
       {
        "name": "iota_infty_toLaur_infty",
        "kind": "non-example",
-       "statement": "toLaur_inf(X) = T^-1 and iota_inf(T^-1) = T, so iota_inf o toLaur_inf sends X to X in R[[X]]; with iota_0 in its place T^-1 is not in the image of R[[X]]."
+       "statement": "toLaur_inf(X) = T^-1 and iota_inf(T^-1) = T, so iota_inf o toLaur_inf sends X to X in R[[X]]; with iota_0 in its place and R nonzero, T^-1 has coefficient 1 != 0 in degree -1 and is not in the image of R[[X]] (over the zero ring the control says nothing)."
       }
      ]
     },
@@ -187,7 +187,7 @@
       {
        "name": "Ga_grid_gap_one",
        "kind": "computation",
-       "statement": "For G_a over Spec k with e = u^-1: gap 1, not gap 0; cell_1(j) = u^(j+1) k[[u]] for j >= 3 and u^2 k[[u]] for j = 2."
+       "statement": "For G_a over Spec k, k a nonzero ring, with e = u^-1: gap 1, not gap 0; cell_1(j) = u^(j+1) k[[u]] for j >= 3 and u^2 k[[u]] for j = 2. Over the zero ring every gap, 0 included, holds."
       }
      ]
     },
@@ -209,7 +209,8 @@
       "roadmap:CrystalsAndSyntomicWindows §1.1(a)",
       "roadmap:CrystalsAndSyntomicWindows §2.3(g)",
       "roadmap:NeronModelsAndSemistableAbelianVarieties §1.11",
-      "roadmap:AbelianDualityAndLifting §1.1(g)"
+      "roadmap:AbelianDualityAndLifting §1.1(g)",
+      "roadmap:AbelianDualityAndLifting Addition 8"
      ],
      "tests": []
     },
@@ -244,15 +245,20 @@
     {
      "id": "2.2.a",
      "kind": "theorem",
-     "name": "exists_eq_of_isCompleteFrom",
-     "statement": "Complete filtrations from i: cofinality, monotonicity in i, the onto criterion relative to a subgroup B containing f(X) (graded-onto for B = Y), images under injective maps, and extensions.",
+     "name": "isCompleteFiltration_of_cofinal",
+     "statement": "F is complete from i when TauCeti.IsCompleteFiltration holds for n |-> F(n+i), subgroups read as Z-submodules. Prove: cofinality between two filtrations, images under injective maps, and extensions. Cited from Tau Ceti through that dictionary: complete from i implies complete from j >= i (IsCompleteFiltration.comp_add_right), and the onto criterion relative to a subgroup B containing f(X), graded-onto for B = Y (IsCompleteFiltration.surjOn applied to n |-> F(n+i) and n |-> B meet G(n+i)).",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
       "where": "SelmerFiltrations/Complete.lean: Complete, cofinal, mono, solve, onto_subgroup, onto, map, extension"
      },
      "prerequisites": [
-      "mathlib:AddSubgroup"
+      "mathlib:AddSubgroup",
+      "mathlib:AddSubgroup.toIntSubmodule",
+      "mathlib:AddMonoidHom.toIntLinearMap",
+      "tauceti:TauCeti.IsCompleteFiltration",
+      "tauceti:TauCeti.IsCompleteFiltration.comp_add_right",
+      "tauceti:TauCeti.IsCompleteFiltration.surjOn"
      ],
      "tests": [
       {
@@ -261,9 +267,9 @@
        "statement": "3^n Z on Z is separated but not complete (the partial sums of sum 3^k need 2a + 1 in every 3^n Z)."
       },
       {
-       "name": "identity",
-       "kind": "degenerate",
-       "statement": "onto with f = id and F = G is the identity."
+       "name": "times_three_not_graded_onto",
+       "kind": "non-example",
+       "statement": "Multiplication by 3 on Z_3 with F(n) = G(n) = 3^n Z_3 and B = Z_3 is 0 on every graded piece, and 1 in G(0) is not 3x for any x in Z_3: the graded hypothesis of (onto) is genuine."
       }
      ]
     },
@@ -345,7 +351,8 @@
      },
      "prerequisites": [
       "roadmap:AbelianDualityAndLifting §1.1(g)",
-      "roadmap:NeronModelsAndHeights §1.1(a)"
+      "roadmap:AbelianDualityAndLifting Addition 8",
+      "roadmap:NeronModelsAndHeights (A3)"
      ],
      "tests": []
     },
@@ -490,7 +497,7 @@
       {
        "name": "arithmetic_path_fails",
        "kind": "non-example",
-       "statement": "On ar_v, phi is the identity and x - phi^d(x) = 0: not onto."
+       "statement": "For a family with A of positive relative dimension (I nonempty), gamma = slack_v and 3 gamma < j, 2.3(c) gives a point of disk_ar_v(gamma, j) with nonzero signal in F_p^I; phi is the identity on F_p((T)), so x - phi^d(x) = 0 misses it. For the zero family both disks are 0 and the map is onto."
       }
      ]
     },
@@ -508,7 +515,7 @@
       "target:2.2.a",
       "gap:congruence-filtration-smooth-group",
       "roadmap:CrystalsAndSyntomicWindows §1.1(f)",
-      "roadmap:NeronModelsAndHeights §1.1(a)"
+      "roadmap:NeronModelsAndHeights (A3)"
      ],
      "tests": [
       {
@@ -705,7 +712,12 @@
       {
        "name": "correction_p3",
        "kind": "computation",
-       "statement": "In W_2 for p = 3, 3r = 0 forces r in 3 W_2, reducing to 0 in W_1."
+       "statement": "In W_2 for p = 3, 3r = 0 forces r in 3 W_2, reducing to 0 in W_1; at the same precision 3*1 = 0 in W_1 with 1 != 0, so the precision must drop; at n + 1 = 1 the conclusion lies in W_0 = 0."
+      },
+      {
+       "name": "orders_superadditive",
+       "kind": "non-example",
+       "statement": "At p = 3, 3 + u in W_2((u)) has order >= 0 and not >= 1, while (3 + u)^2 = 6u + u^2 has order >= 1: only lower bounds for orders add under products."
       }
      ]
     },
