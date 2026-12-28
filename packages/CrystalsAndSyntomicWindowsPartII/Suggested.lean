@@ -10,15 +10,20 @@ that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`, wi
 definitions they need.
 
 A ring `R` with a unit `p`-basis `t` (README 1.2(a), the hypothesis (PB)) is `HasUnitPBasis p t`:
-`p = 0` in `R`, `t` is a unit, and `(c_0, …, c_(p−1)) ↦ Σ c_i^p t^i` is a bijection `R^p → R`. Its
-inverse is the coefficient map `HasUnitPBasis.coeff`; `HasUnitPBasis.pi` is `π x = c_0` and
+`p = 0` in `R`, `t` is a unit, and `(c_0, …, c_(p−1)) ↦ Σ c_i^p t^i` is a bijection `R^p → R`: the
+one-element family `{t}` of units is a `p`-basis of the ring `R` in the sense of
+DerivedDeRhamCohomology §0.27. Its inverse is the coefficient map `HasUnitPBasis.coeff`, the Cartier
+coefficients of `{t}`; `HasUnitPBasis.pi` is `π x = c_0` and
 `HasUnitPBasis.euler` is the Euler derivation `δ(Σ c_i^p t^i) = Σ i·c_i^p t^i` of 1.2(b), written
 as a function by its formula.
 
 Stated here, from the class (Cart) of README 2.4, the clauses that concern the ring alone:
 clause (5) in coordinates (`cartier_surjective`), and the sequence of units
 `1 → R^× → R^× → R → R → 0`, clauses (6)–(8) for every ring with (PB) (`cartier_units_complex`)
-and (9), (10) over strictly henselian rings (`cartier_units_exact`).
+and (9), (10) over strictly henselian rings (`cartier_units_exact`). These clauses also follow from
+the two sections the roadmap adds to its suppliers: (5) from the case `𝔾_aⁿ` of Lang's theorem over
+strictly henselian rings (ReductiveGroupsPartII §RG2.3.11) with `π(x^p) = x`, and (6)–(10) from
+clauses (1), (3), (4) and (5) of the logarithmic sequence of units (GaussManinAndKatzPCurvature §2.5).
 
 Not statable at the pins:
 
@@ -46,7 +51,8 @@ namespace TauCetiRoadmap.CrystalsAndSyntomicWindowsPartII
 
 /-- The hypothesis (PB) of README 1.2(a) for `(R, t)`: `p = 0` in `R`, `t` is a unit, and every
 element of `R` is `Σ_(i<p) c_i^p t^i` for exactly one `p`-tuple `(c_0, …, c_(p−1))` of elements of
-`R`. -/
+`R`; that is, `{t}` is a `p`-basis of the ring `R` (DerivedDeRhamCohomology §0.27) consisting of a
+unit. -/
 structure HasUnitPBasis (p : ℕ) {R : Type*} [CommRing R] (t : R) : Prop where
   /-- `p = 0` in `R`. -/
   natCast_eq_zero : (p : R) = 0
@@ -58,7 +64,8 @@ structure HasUnitPBasis (p : ℕ) {R : Type*} [CommRing R] (t : R) : Prop where
 namespace HasUnitPBasis
 
 /-- The coefficient map `x ↦ (c_0, …, c_(p−1))` of README 1.2(a), the inverse of
-`(c_i) ↦ Σ c_i^p t^i`. -/
+`(c_i) ↦ Σ c_i^p t^i`: the Cartier coefficients of the `p`-basis `{t}` (DerivedDeRhamCohomology
+§0.27). -/
 noncomputable def coeff {p : ℕ} {R : Type*} [CommRing R] {t : R} (h : HasUnitPBasis p t) :
     R ≃ (Fin p → R) :=
   (Equiv.ofBijective _ h.bijective).symm
