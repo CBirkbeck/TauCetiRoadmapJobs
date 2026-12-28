@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThompsonGroupF~10",
+  "head": "61292a5f7540998c121113ac0c5a7b355f86919e",
+  "pr": 7280,
+  "folder": "ThompsonGroupF",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 53 changed lines since e177323: all 53 are the generated PROGRESS.md and STATUS.md, identical to main's copies; README.md, Suggested.lean and metadata.toml unchanged. Checked: previous report had no remark to account for; the relation of 1.2 recomputed at k=1, n=2, t=15/16 (29/32 on both sides); the four supplier citations of 4.5 re-resolved on main (supplier READMEs unchanged); dependency check 0 problems; section check 0 findings; elaboration gives 15 sorry warnings only; 19 fingerprint units classified and read as recorded; pull request text agrees with the head. Set aside as a false positive: the outside-folder check on goals/GRH-items.md and goals/LMFDB-items.md, generated lists identical to main's present copy. No source could be read (3 sources, 0 locators checked).",
+  "text": "2a7f813f7963a846",
+  "supplier_gaps": "add"
+ }
+}
