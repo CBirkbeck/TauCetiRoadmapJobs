@@ -68,7 +68,7 @@ coordinate form of the formal library (3.4) and over every base of characteristi
   object of `Over S` whose structure morphism is separated and of finite type; for a ring map
   `s : k → R` and a group `A` over `Spec k`, the points `A(s)` over `s` form an abelian group, natural in
   ring maps, and a homomorphism of groups is the same as a family of additive maps on points natural in
-  ring maps. In 2.3 and 3.4 an *abelian scheme* over `Spec k` is one in the sense of
+  ring maps. In 1.2(i), 1.2(j), 2.3 and 3.4 an *abelian scheme* over `Spec k` is one in the sense of
   AbelianDualityAndLiftingPartII §1.2(c): a good projective commutative group, that is, a projective
   abelian scheme (AbelianDualityAndLifting §1.1(a)); in 3.7 it is Tau Ceti's
   `TauCeti.AlgebraicGeometry.AbelianScheme`, with no projectivity assumed. A vector extension with
@@ -1349,8 +1349,9 @@ AbelianDualityAndLifting §3.5 (clause (c)); 3.4(h) uses 2.3(f), 2.3(h), SchemeA
 headline of 3.4 uses 2.3(h), 2.3(i), AbelianDualityAndLifting §§1.1 and 3.5 (clause (a) of the first and
 clause (c) of the second) and AbelianDualityAndLiftingPartII §1.2 (clause (c)). 3.7 uses 3.4(a), 3.4(b),
 3.4(d), AbelianSchemesAndArithmeticModuli §§A0.3, A1.2 and A4.2, and AbelianDualityAndLifting §3.5
-(clauses (a) and (c)); its last Check also uses AbelianDualityAndLifting §3.5 (clause (b)) and
-AbelianSchemesAndArithmeticModuli §A3.5.
+(clauses (a) and (c)); its Comparison with 3.4 also uses 2.3(e), 2.3(h), 2.3(i) and
+AbelianDualityAndLiftingPartII §1.2 (its Comparison); its last Check also uses AbelianDualityAndLifting
+§3.5 (clause (b)) and AbelianSchemesAndArithmeticModuli §A3.5.
 
 ## Downstream consumers
 
