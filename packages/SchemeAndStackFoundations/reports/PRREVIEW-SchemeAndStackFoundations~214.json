@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~214",
+  "head": "fb184d9ac95872474aa3ed7171236d2196c4c46b",
+  "pr": 9840,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 45 changed lines since ece7efb. Checked the one added section, 4.27 (Jouanolou's device): its five clauses and three Checks computed on Spec A, P^m_A and P^1_A (negative control); its route through 2.3 (NonabelianH1.mk_eq_one_iff, equivSheafH) and 2.6 (Tau Ceti vanishing on affines, whose cohomology is Sheaf.H on the Zariski site); Mathlib isAffine_of_isAffineOpen_basicOpen at the pin; Asok09 Prop 4.3 and Rem 4.4 read on the author's page (separated Noetherian convention, C03); Jouanolou 1973 Lemme 1.5 paywalled. Duplication: no other owner on main, at the 485 open heads, in Mathlib or in Tau Ceti; the id 4.27 is also added by #7915 (C01). None of the 15 sampled targets lies in the changed or affected text. Dependency check 0 problems; section check 0 findings; the automatic checks passed; Suggested.lean (unchanged) elaborates with only sorry warnings. Corrections: id collision, Tau Ceti carriers missing from the Needs line (C02), the source's narrower hypotheses (C03).",
+  "text": "b7d7dfca13ab4d60",
+  "supplier_gaps": "add"
+ }
+}
