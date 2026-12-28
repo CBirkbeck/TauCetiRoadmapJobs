@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndHeights~1",
+  "head": "9bc99371a897f39f366665fb4ca93f48ad6c2185",
+  "pr": 9780,
+  "folder": "NeronModelsAndHeights",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 2.2, 2.3, 3.4: Stacks 01VW, 01W8, 01WE, 02G1, 047I and OAI26TCD §1.2 p. 2, §13.2.1 p. 64, Def. 13.6 and proof of Lemma 13.7 p. 65 verified; six OAI26lib files opened (closed terms BaseTools, Neron, NeronIdentity as stated); BLR90 paywalled, not verifiable. Supplier additions NeronModelsAndSemistableAbelianVarieties §§1.12, 1.13, 2.10 reviewed. Automatic checks all passed; dependency check and section check rerun clean; Suggested.lean elaborates with sorry only; #check of 11 declarations; one-tactic probe 0/7. Adversarial table 24 rows; ~40 supplier sections resolved. Filed text: no departure (F01 corrections recorded).",
+  "text": "0dce515f8c5b30df",
+  "supplier_gaps": "add"
+ }
+}
