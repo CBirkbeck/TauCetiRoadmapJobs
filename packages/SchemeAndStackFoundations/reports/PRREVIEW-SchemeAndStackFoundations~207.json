@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~207",
+  "head": "0cf6c37d7be0c7a2f0fd983d8d956f4c31183cf5",
+  "pr": 9800,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 63 changed lines since 9ba955a. Checked the one added section, §3.9 at the end of Layer 3: recomputed (i)-(iii) and its four Checks on P^1 with one and with two points removed; read Tate 1968 (Numdam) at both locators; opened JacobianChallenge §B.2 on main and two Tau Ceti declarations at the pin; searched main, the open heads and the pins for duplicates and found none; confirmed the id placement. The previous report read a different pull request (#7685), so none of its findings applies. None of the 15 seeded-sample targets lies in or is affected by the change. Rerun checks: depcheck 0 problems, section check 0 findings, supplier-gap check no gap, Suggested.lean elaborates with exit 0 and sorry warnings only. Corrections: Tate 1968 missing from References; supplier contract and Layer 3 Dependencies omit JacobianChallenge §B.2; §3.9 id also added by #8224, #8268 and #8864.",
+  "text": "7e026eca5ef999df",
+  "supplier_gaps": "add"
+ }
+}
