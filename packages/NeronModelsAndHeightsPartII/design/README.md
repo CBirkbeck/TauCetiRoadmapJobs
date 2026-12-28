@@ -9,8 +9,9 @@ NeronModelsAndHeights, and one each on local factors and heights, stated here; F
 compares them with the objects of the formula. Over the base curves of
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII (a smooth projective geometrically connected curve over
 a finite field of characteristic `p`, with function field `K` and places `v`), this part builds the
-Frobenius polynomial of a commutative group over a finite field, the local polynomial of an abelian
-variety at every place, and heights and regulators of dual pairs. The headline theorems:
+Frobenius polynomial of a commutative group over a finite field, local polynomials of commutative
+groups, in particular of an abelian variety at every place, and heights and regulators of dual pairs.
+The headline theorems:
 
 - *Frobenius polynomials.* For a smooth geometrically connected commutative group scheme `G` of
   dimension `d` over `𝔽_q` there is exactly one monic `P_G ∈ ℚ[X]` with `P_G(0) ≠ 0`, complex roots of
@@ -24,9 +25,9 @@ variety at every place, and heights and regulators of dual pairs. The headline t
   is `P(1)·c_v`, and when `N_v` is connected `P` is the reverse of `P_(N_v)` and `c_v = 1`. No
   semistability is assumed.
 - *Residue tests.* For a henselian, integrally closed local domain of characteristic `p` with residue
-  field `𝔽_q`, the integral closure in an algebraic closure of the fraction field is local, an
-  automorphism acts on residues by the `m`-th power exactly when it inverts the `m`-th power on roots of
-  unity, and some automorphism does so for `m = q`.
+  field `𝔽_q`, the integral closure in an algebraic closure of the fraction field is local, for
+  `m ≥ 1` an automorphism `σ` has `σ(x)^m ≡ x` modulo the maximal ideal for every integral `x` exactly
+  when `σ(ζ)^m = ζ` for every root of unity `ζ`, and some automorphism does so for `m = q`.
 - *Heights and Mordell–Weil.* `A(K)` is finitely generated; for every dual pair `(A, D, P)` there is
   exactly one biadditive `h : A(K) × D(K) → ℚ` giving, at points that extend to a section of good
   models, the degree in units of `log p` of the rigidified extension of `P` along it; `h` has a
@@ -258,21 +259,24 @@ section this roadmap adds at the end of AbelianVarietiesOverFiniteFields Layer 1
 ## Layer 2: Local factors at every place
 
 This layer proves that, in equal positive characteristic, the residue tests for inertia and
-Frobenius agree with the tests on roots of unity; defines the local polynomial of an abelian variety
-at a place of a base by geometric Frobenius on the inertia invariants of first ℓ-adic cohomology;
-proves that it exists and is unique at every place and computes its value at `1` through the special
-fibre of a Néron model; and identifies it with the local Euler factor.
+Frobenius agree with the tests on roots of unity; defines local polynomials of a commutative group
+along a map of fields by geometric Frobenius on the inertia invariants of first ℓ-adic cohomology;
+proves that the local polynomial of an abelian variety at a place of a base exists and is unique and
+computes its value at `1` through the special fibre of a Néron model; and identifies it with the local
+Euler factor.
 
 ### 2.1 Residue tests in equal positive characteristic
 
 Let `O` be a henselian local domain of prime characteristic `p` that is integrally closed in its
 fraction field `F`, with finite residue field of `q` elements. Let `F^alg` be an algebraic closure of
 `F`, `Gal_F` the group of `F`-automorphisms of `F^alg`, and `O^alg` the integral closure of `O` in
-`F^alg`; every `σ ∈ Gal_F` maps `O^alg` onto itself. For `m ≥ 1`, say that `σ` *acts on residues by
-the `m`-th power* if for every `x ∈ O^alg` the element `σ(x)^m − x` is not a unit of `O^alg`. Prove:
+`F^alg`; every `σ ∈ Gal_F` maps `O^alg` onto itself. For `m ≥ 1`, say that `σ` *inverts the `m`-th
+power on residues* if for every `x ∈ O^alg` the element `σ(x)^m − x` is not a unit of `O^alg`: the
+`m`-th power of the residue of `σ(x)` is the residue of `x`, so on residues `σ` undoes the `m`-th power
+map rather than applying it. Prove:
 
 - (a) `O^alg` is a local ring;
-- (b) for every `m ≥ 1`, `σ` acts on residues by the `m`-th power if and only if `σ(ζ)^m = ζ` for every
+- (b) for every `m ≥ 1`, `σ` inverts the `m`-th power on residues if and only if `σ(ζ)^m = ζ` for every
   root of unity `ζ ∈ F^alg`; for `m = 1`, if and only if `σ` fixes every root of unity;
 - (c) some `σ ∈ Gal_F` has `σ(ζ)^q = ζ` for every root of unity `ζ`.
 
@@ -283,10 +287,11 @@ field, so `c^(#𝔽 − 1) = 1` (Mathlib `FiniteField.pow_card_sub_one_eq_one`):
 roots of unity, and `C ⊂ O^alg`. The residue map `r : O^alg → κ` is injective on the field `C`, and
 onto: `κ` is algebraic over the finite residue field of `O`, so each nonzero element of `κ` is a root
 of `X^n − 1` for some `n` prime to `p`, and the `n` distinct roots of `X^n − 1` in `C` map
-injectively to the at most `n` roots in `κ`. (b) If `σ` acts by the `m`-th power and `ζ` is a root of
-unity, `w = σ(ζ) ∈ C` has `r(w^m) = r(ζ)`, so `w^m = ζ`. Conversely, for `x ∈ O^alg` choose `z ∈ C` with
-`r(z) = r(x)` (`z = 0` if `x` is not a unit); then `r(σ(x)^m) = r(σ(z))^m = r(σ(z)^m) = r(z) = r(x)`, as
-`σ(x) − σ(z)` lies in the maximal ideal and `σ(z)^m = z`, so `σ(x)^m − x` is not a unit. (c) An element
+injectively to the at most `n` roots in `κ`. (b) If `σ` inverts the `m`-th power on residues and `ζ`
+is a root of unity, `w = σ(ζ) ∈ C` has `r(w^m) = r(ζ)`, so `w^m = ζ`. Conversely, for `x ∈ O^alg`
+choose `z ∈ C` with `r(z) = r(x)` (`z = 0` if `x` is not a unit); then
+`r(σ(x)^m) = r(σ(z))^m = r(σ(z)^m) = r(z) = r(x)`, as `σ(x) − σ(z)` lies in the maximal ideal and
+`σ(z)^m = z`, so `σ(x)^m − x` is not a unit. (c) An element
 of `F` algebraic over `𝔽_p` is integral over `O`, hence in `O` (integrally closed), and the residue map
 is injective on such elements; Hensel's lemma puts the `q` roots of `X^q − X` in `O`; so
 `F ∩ C = 𝔽_q`. Then `F ⊗_(𝔽_q) C` is the field `FC ⊂ F^alg`, its automorphism `1 ⊗ φ⁻¹`, with `φ` the
@@ -298,11 +303,12 @@ which is onto because `F^alg` is algebraic over `F`. Status: T1.
 
 **Checks.**
 
-- *Characteristic `p` is needed.* For `O = ℤ_p` (characteristic `0`, residue field `𝔽_p`),
-  `ℚ_p(ζ_p)/ℚ_p` is totally ramified, so some `σ` in the inertia group of `ℚ_p` moves `ζ_p`; such a `σ`
-  acts trivially on the residue field of `O^alg`, so `σ(x) − x` lies in the maximal ideal for every
-  `x ∈ O^alg`, while `σ(ζ_p) ≠ ζ_p`. The residue test for `m = 1` holds and the root-of-unity test
-  fails.
+- *Characteristic `p` is needed.* For `O = ℤ_p` (characteristic `0`, residue field `𝔽_p`) and `ζ` a
+  primitive `p²`-th root of unity (`ζ = i` when `p = 2`), `ℚ_p(ζ)/ℚ_p` is totally ramified of degree
+  `p(p − 1) ≥ 2`, so some `σ` in the inertia group of `ℚ_p` moves `ζ`; such a `σ` acts trivially on the
+  residue field of `O^alg`, so `σ(x) − x` lies in the maximal ideal for every `x ∈ O^alg`, while
+  `σ(ζ) ≠ ζ`. The residue test for `m = 1` holds and the root-of-unity test fails. A primitive `p`-th
+  root of unity would not do for `p = 2`: it is `−1 ∈ ℚ_2`, fixed by every `σ`.
 - *Integral closedness is needed for (c).* `O = 𝔽_p + t·𝔽_(p²)[[t]]` is a complete, hence henselian,
   local domain with residue field `𝔽_p` and fraction field `𝔽_(p²)((t))`. Every `σ ∈ Gal_F` fixes
   `𝔽_(p²) ⊂ F`, but `σ(ζ)^p = ζ` would force `σ(ζ) = ζ^p ≠ ζ` for `ζ ∈ 𝔽_(p²) ∖ 𝔽_p`: no automorphism
@@ -311,15 +317,22 @@ which is onto because `F^alg` is algebraic over `F`. Status: T1.
   `σ(ζ)² = ζ` for every root of unity: on `C` it would invert the squaring map, which is not additive.
 - For `O = 𝔽_q[[t]]`: an automorphism acting on `t^(1/n)` through `μ_n` (`n` prime to `p`) and trivially
   on `C` passes the test for `m = 1`; one acting on `𝔽_q((t)) ⊗ 𝔽̄_q` by `1 ⊗ φ⁻¹` passes it for `m = q`.
+- *Direction.* For `O = 𝔽_2[[t]]` and `m = q = 2`, `1 ⊗ φ⁻¹` passes the test and `1 ⊗ φ`, which squares
+  the constants, fails it: for `a ∈ 𝔽_8` with `a³ + a + 1 = 0`, `1 ⊗ φ⁻¹` sends `a` to `a⁴` and
+  `(a⁴)² = a⁸ = a`, while `(a²)² = a⁴ = a² + a ≠ a`.
 
 ### 2.2 Local polynomials at the places of a base
 
-Fix a base `B`, an abelian variety `A` over `K` and a place `v`.
+Clauses (a) and (b) are made for every field `K`, every map of fields `K → K_v` and every commutative
+group `A` over `K`, proper or not. The later clauses name their own data: (d) is made for every
+abelian variety over every field; (c), (e), (f) and (g) at a place `v` of a base `B`, with `K` its
+function field and `K → K_v` the map `loc_v`, and (c) and (e) for an abelian variety `A` over `K`.
 
-**(a) Local Galois data.** Let `K → K_v` be a map of fields, `K_v^alg` an algebraic closure of `K_v`
-and `Gal_v` the group of `K_v`-automorphisms of `K_v^alg`. An element `σ ∈ Gal_v` is *inertia* if it
-fixes every root of unity of `K_v^alg`, and a *geometric Frobenius for* a natural number `q` if
-`σ(x)^q = x` for every root of unity `x` of `K_v^alg`. Let `K̄` be the algebraic closure of `K` inside
+**(a) Local Galois data.** Let `K` be a field, `A` a commutative group over `K`, `K → K_v` a map of
+fields, `K_v^alg` an algebraic closure of `K_v` and `Gal_v` the group of `K_v`-automorphisms of
+`K_v^alg`. An element `σ ∈ Gal_v` is *inertia* if it fixes every root of unity of `K_v^alg`, and a
+*geometric Frobenius for* a natural number `q` if `σ(x)^q = x` for every root of unity `x` of
+`K_v^alg`. Let `K̄` be the algebraic closure of `K` inside
 `K_v^alg`; every `σ` restricts to a `K`-automorphism of `K̄`, and acts on `A_K̄ = A ×_K K̄` by
 `id × Spec(σ|_K̄)`. For a prime `ℓ`, `H_ℓ(A)` is the first `ℓ`-adic cohomology of `A_K̄`: `ℚ_ℓ` tensored
 with the inverse limit of the `H¹(A_K̄, ℤ/ℓ^n)` (Conventions). `σ` acts on `H_ℓ(A)` by pullback along
@@ -331,8 +344,9 @@ invSpace.)
 `σ ∈ Gal_v` is a geometric Frobenius for `q`; for every prime `ℓ` nonzero in `K`, `H_ℓ(A)` is
 finite-dimensional over `ℚ_ℓ`; and for every such `ℓ` and every geometric Frobenius `σ` for `q`, `σ`
 maps `H_ℓ(A)^I` into itself and `P(t) = det(1 − (t/q)·σ | H_ℓ(A)^I)` for every `t ∈ ℚ_ℓ`. At a place
-`v`, the map is `loc_v` and `q = q_v`. §2.8 identifies `P(t)` with the factor `P_v(A, T)` of
-ArithmeticGaloisRepresentations §6.3 at `T = t/q_v`. (OAI26lib, LocalPoly.lean, IsLocalPoly.)
+`v` of a base, the map is `loc_v` and `q = q_v`. For an abelian variety at a place, §2.8 identifies
+`P(t)` with the factor `P_v(A, T)` of ArithmeticGaloisRepresentations §6.3 at `T = t/q_v`. (OAI26lib,
+LocalPoly.lean, IsLocalPoly.)
 
 **(c) The local factors theorem.** Prove: for every base `B`, every abelian variety `A` over `K` and
 every place `v`, with the map `loc_v` and `q = q_v`, there is exactly one local polynomial `P` of `A` at
@@ -419,11 +433,11 @@ it acts on them by the inverse of the `q_v`-th power, which is the test for `q_v
 equivalences in the form of residues.
 
 **(g) The local setup.** For a place `v` let `O_v^alg` be the integral closure of `Ô_v` in `K_v^alg`,
-and say that `σ ∈ Gal_v` acts on residues by the `m`-th power if for every `x ∈ O_v^alg` there is
-`y ∈ O_v^alg` with `y = σ(x)` and `y^m − x` not a unit. Prove: for every base and every place,
-`O_v^alg` is a local ring; `σ` acts on residues by the first power if and only if `σ` is inertia; `σ`
-acts on residues by the `q_v`-th power if and only if `σ` is a geometric Frobenius for `q_v`; and some
-`σ` is a geometric Frobenius for `q_v`.
+and say that `σ ∈ Gal_v` inverts the `m`-th power on residues if for every `x ∈ O_v^alg` there is
+`y ∈ O_v^alg` with `y = σ(x)` and `y^m − x` not a unit (§2.1). Prove: for every base and every place,
+`O_v^alg` is a local ring; `σ` inverts the first power on residues, that is acts trivially on them, if
+and only if `σ` is inertia; `σ` inverts the `q_v`-th power on residues if and only if `σ` is a geometric
+Frobenius for `q_v`; and some `σ` is a geometric Frobenius for `q_v`.
 
 Route. `Ô_v` is a complete discrete valuation ring of characteristic `p` with residue field of `q_v`
 elements (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (b)), henselian as it is adically
@@ -456,6 +470,12 @@ EtaleCohomologyFoundations §F.3a; Mathlib `CategoryTheory.Sheaf.H`,
 - *The normalization `t/q`.* With `det(1 − tσ)` in (b) in place of `det(1 − (t/q)σ)`, split
   multiplicative reduction would give `1 − t`, whose value at `1` is `0`; the clause `P(1) > 0` of (c)
   excludes that normalization.
+- *A group that is not proper.* For `A = 𝔾_m` over the function field `K` of a base and a place `v`,
+  Kummer theory gives `H¹(𝔾_(m,K̄), μ_(ℓ^n)) = ℤ/ℓ^n`, generated by the class of the coordinate, which is
+  defined over `K`; so `H_ℓ(𝔾_m) = ℚ_ℓ(−1)`, fixed by inertia, and a geometric Frobenius for `q_v` acts
+  on it by `q_v` (Conventions). The local polynomial of `𝔾_m` at `v` is `det(1 − (t/q_v)·q_v) = 1 − t`,
+  with value `0` at `1`: (a) and (b) apply to `𝔾_m`, and (c) asserts `P(1) > 0` for abelian varieties
+  only.
 
 ### 2.7 The local polynomial through the identity component over a local field
 
@@ -632,9 +652,12 @@ exactly one height for `(A, D, P)` (§3.3 (b)), a height witness exists (§3.3 (
 Route.
 
 - (1) *Identity models.* Let `N` and `M` be the Néron models of `A` and `D` and `G ⊂ N`, `J ⊂ M` their
-  identity models (NeronModelsAndHeights §2.3 (b), (c)): good and quasi-projective, open immersions
-  of groups, with unique extension of homomorphisms from good groups with a cartesian arrow over `η`,
-  and with `G(X) → A(K)`, `J(X) → D(K)` injective with finite cokernels.
+  identity components, which satisfy every clause of an identity model but quasi-projectivity
+  (NeronModelsAndHeights §2.3 (b), (c)): good, open immersions of groups, with unique extension of
+  homomorphisms from good groups with a cartesian arrow over `η`, and with `G(X) → A(K)`, `J(X) → D(K)`
+  injective with finite cokernels. They are quasi-projective when `N` and `M` are, as
+  NeronModelsAndHeights §2.2 (b) (2) gives under the resolution statement (R₀); only the library's route
+  below uses that.
 - (2) *Extension.* `G ×_X J` is smooth over the regular `X`, hence regular (Tau Ceti
   `TauCeti.AlgebraicGeometry.IsRegular.of_smooth`) with factorial local rings (PurityForFlatCohomology
   §7.4), and the inclusion of its generic fibre is a flat monomorphism with noetherian source, so `P`
@@ -876,7 +899,9 @@ of the classes of the components of the special fibre).
 `c_v(G)`), §2.2 (b) (the class of Néron models, with clause (4): bijectivity of `N(s) → N(t)` along every
 local map `O_v → R` to a discrete valuation ring with `m_v R = m_R`), §2.3 (b) and (c) (identity models:
 good, quasi-projective, open immersions of groups into `N`, unique extension of homomorphisms from good
-groups, injective evaluation with finite cokernel; their class), §3.4 (c) (the local volume
+groups, injective evaluation with finite cokernel; their class; the identity component of every Néron
+model satisfies every clause but quasi-projectivity, and that one when the Néron model is
+quasi-projective, as §2.2 (b) (2) there gives under (R₀)), §3.4 (c) (the local volume
 `#G(κ(v))/#Lie_v(G)`), and its addition (A2) to NeronModelsAndSemistableAbelianVarieties (finite index of
 the sections of the identity model) on the route of addition (5). The base tools of §1.1 (d) there
 enter only the library's route recorded in §3.4.

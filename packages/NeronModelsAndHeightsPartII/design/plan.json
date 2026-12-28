@@ -2,7 +2,7 @@
  "roadmap": "NeronModelsAndHeightsPartII",
  "title": "Néron models and heights, part II: Frobenius polynomials, local factors and heights",
  "parent": "NeronModelsAndHeights",
- "summary": "Frobenius polynomials of commutative groups over finite fields (existence, uniqueness, Tate-module characterization), residue tests in equal characteristic, local polynomials of abelian varieties at every place of a global function field with their values through Neron models and comparison with local Euler factors, absolute degrees, heights, witnesses, regulators, the Mordell-Weil package and heights on proper models; serving the function-field Birch-Swinnerton-Dyer statement of DivisorClassesOnSurfacesOverFiniteFields through FunctionFieldLeadingTerms.",
+ "summary": "Frobenius polynomials of commutative groups over finite fields (existence, uniqueness, Tate-module characterization), residue tests in equal characteristic, local polynomials of commutative groups, in particular of abelian varieties at every place of a global function field with their values through Neron models and comparison with local Euler factors, absolute degrees, heights, witnesses, regulators, the Mordell-Weil package and heights on proper models; serving the function-field Birch-Swinnerton-Dyer statement of DivisorClassesOnSurfacesOverFiniteFields through FunctionFieldLeadingTerms.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -178,7 +178,7 @@
      "id": "2.1",
      "kind": "theorem",
      "name": "ResidueTests.equalChar",
-     "statement": "Let O be a henselian, integrally closed local domain of prime characteristic p with residue field of q elements, F its fraction field, F^alg an algebraic closure and O^alg the integral closure of O in F^alg. Then O^alg is local; for every m >= 1 an F-automorphism sigma has sigma(x)^m - x a non-unit for all x in O^alg iff sigma(zeta)^m = zeta for every root of unity zeta; and some sigma has sigma(zeta)^q = zeta for every root of unity.",
+     "statement": "Let O be a henselian, integrally closed local domain of prime characteristic p with residue field of q elements, F its fraction field, F^alg an algebraic closure and O^alg the integral closure of O in F^alg. Then O^alg is local; for every m >= 1 an F-automorphism sigma inverts the m-th power on residues (sigma(x)^m - x a non-unit for all x in O^alg) iff sigma(zeta)^m = zeta for every root of unity zeta; and some sigma has sigma(zeta)^q = zeta for every root of unity.",
      "hypotheses": [
       "O henselian local domain",
       "O integrally closed in F",
@@ -201,7 +201,7 @@
       {
        "name": "mixed_char",
        "kind": "non-example",
-       "statement": "O = Z_p: an inertia element moving zeta_p passes the residue test for m = 1 but not the root-of-unity test."
+       "statement": "O = Z_p and zeta a primitive p^2-th root of unity (zeta = i for p = 2): Q_p(zeta)/Q_p is totally ramified of degree p(p-1) >= 2, so an inertia element moving zeta passes the residue test for m = 1 but not the root-of-unity test; zeta_p = -1 lies in Q_2 and would not do for p = 2."
       },
       {
        "name": "non_normal",
@@ -217,6 +217,11 @@
        "name": "Fq_tt",
        "kind": "computation",
        "statement": "For O = F_q[[t]], tame inertia passes the test for m = 1 and 1 (x) phi^{-1} passes it for m = q."
+      },
+      {
+       "name": "direction",
+       "kind": "non-example",
+       "statement": "O = F_2[[t]], m = q = 2, a in F_8 with a^3 + a + 1 = 0: 1 (x) phi^{-1} sends a to a^4 and (a^4)^2 = a; 1 (x) phi, squaring the constants, gives (a^2)^2 = a^4 = a^2 + a != a and fails the test."
       }
      ]
     },
@@ -224,9 +229,10 @@
      "id": "2.2a",
      "kind": "definition",
      "name": "LocalPoly.inertia",
-     "statement": "For K -> K_v and an algebraic closure K_v^alg: sigma in Aut(K_v^alg/K_v) is inertia if it fixes every root of unity, a geometric Frobenius for q if sigma(x)^q = x for every root of unity; K-bar is the algebraic closure of K in K_v^alg; H_l(A) is Q_l tensor the limit of H^1(A_{K-bar}, Z/l^n) with sigma acting by pullback along id x Spec(sigma|K-bar); H_l(A)^I the vectors fixed by all inertia.",
+     "statement": "For a field K, a commutative group A over K, a map of fields K -> K_v and an algebraic closure K_v^alg: sigma in Aut(K_v^alg/K_v) is inertia if it fixes every root of unity, a geometric Frobenius for q if sigma(x)^q = x for every root of unity; K-bar is the algebraic closure of K in K_v^alg; H_l(A) is Q_l tensor the limit of H^1(A_{K-bar}, Z/l^n) with sigma acting by pullback along id x Spec(sigma|K-bar); H_l(A)^I the vectors fixed by all inertia.",
      "hypotheses": [
-      "A a commutative group over K",
+      "K a field and K -> K_v a map of fields",
+      "A a commutative group over K (not necessarily proper)",
       "l a prime"
      ],
      "locator": {
@@ -245,7 +251,11 @@
      "kind": "definition",
      "name": "IsLocalPoly",
      "statement": "P in Q[T] is a local polynomial of A at K -> K_v for q if a geometric Frobenius for q exists, H_l(A) is finite-dimensional for every prime l nonzero in K, and for every such l and every geometric Frobenius sigma for q, sigma preserves H_l(A)^I and P(t) = det(1 - (t/q) sigma | H_l(A)^I) for all t in Q_l.",
-     "hypotheses": [],
+     "hypotheses": [
+      "K a field and K -> K_v a map of fields",
+      "A a commutative group over K (not necessarily proper)",
+      "q a natural number"
+     ],
      "locator": {
       "source": "OAI26lib",
       "where": "FunctionFieldBSD/NeronModels/LocalPoly.lean, IsLocalPoly"
@@ -259,6 +269,11 @@
        "name": "normalization",
        "kind": "non-example",
        "statement": "With det(1 - t sigma), split multiplicative reduction gives 1 - t, with value 0 at 1, violating P(1) > 0 of 2.2c."
+      },
+      {
+       "name": "Gm",
+       "kind": "computation",
+       "statement": "A = G_m over the function field of a base at a place v: H_l(G_m) = Q_l(-1) by Kummer theory, fixed by inertia, a geometric Frobenius for q_v acts by q_v; the local polynomial is 1 - t with value 0 at 1, so P(1) > 0 of 2.2c is particular to abelian varieties."
       }
      ]
     },
@@ -354,7 +369,7 @@
      "id": "2.2g",
      "kind": "theorem",
      "name": "LocalSetup",
-     "statement": "For every base and every place: the integral closure of the completion O_v-hat in K_v^alg is local; sigma acts on residues by the first power iff it is inertia; by the q_v-th power iff it is a geometric Frobenius for q_v; and a geometric Frobenius for q_v exists.",
+     "statement": "For every base and every place: the integral closure of the completion O_v-hat in K_v^alg is local; sigma inverts the first power on residues (acts trivially on them) iff it is inertia; sigma inverts the q_v-th power on residues (sigma(x)^{q_v} - x a non-unit for every integral x) iff it is a geometric Frobenius for q_v; and a geometric Frobenius for q_v exists.",
      "hypotheses": [
       "B a base",
       "v a place"
