@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianDualityOnTori~1",
+  "head": "3f6cbd817eb2d3ab905beb4ad42890476ecc2785",
+  "pr": 9832,
+  "folder": "AbelianDualityOnTori",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample 1.1-1.5, 1.13, 2.6-2.8, 2.14, 3.9-3.12 checked against MilneADT (II 2.3, 2.4, 2.6, 3.1, 3.3, 5.2; III 8.1; B.4-B.5), Stacks 59.75 and 59.57.6, OAI26TCD 13.2.1 and Thm 1.2, OAI26lib Spec/Splits/Lock; four supplier additions reviewed; 48 supplier citations resolved; adversarial pass with computed values; dependency check 0 problems, section check 0 findings, all automatic checks passed; Suggested.lean elaborates with sorry only; one-tactic probe fails; filed text: no departures; scope in by maintainers' decision 1.",
+  "text": "3b833123372764d1",
+  "supplier_gaps": "add"
+ }
+}
