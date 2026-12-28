@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartVI~2",
+  "head": "9fd16aa9235ae3a7588af7da3a800cebc5133e0c",
+  "pr": 9837,
+  "folder": "CrystalsAndSyntomicWindowsPartVI",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review at an unchanged head; the previous review's four small corrections and one format note are still open (C04 narrowed to two roadmaps). Sample: all eight sections (0.8, 1.1, 2.2, 2.3, 2.4, 3.5, 3.6, 3.7): 255 OAI26lib declaration names found in their files, six OAI26TCD page locators and Stacks 13.9.1 checked. 35 supplier citations resolved on main and at the open heads (AbelianDualityAndLiftingPartII against its board design text). Adversarial table of 28 rows with computed values. Dependency check 0 problems, section check 0 findings, elaboration with sorry as the only warning, one-tactic probe closes none of the seven theorems, no change outside the folder. Filed text: 7 sections, no departures.",
+  "text": "4e22f77fa6138b26",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9fd16aa9235ae3a7588af7da3a800cebc5133e0c",
+   "head": "bf1adeaa817f3fe0b20984846937cbd35cbf1e46",
+   "findings": 4,
+   "lines": 125,
+   "folders": [
+    "CrystalsAndSyntomicWindowsPartVI"
+   ],
+   "corrections": true
+  }
+ }
+}
