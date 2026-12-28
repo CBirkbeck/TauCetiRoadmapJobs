@@ -31,12 +31,13 @@ Headline theorems stated here (README section, Lean name):
 
 Not statable at the pins, with the carrier each lacks:
 
-* 1.1 and 1.5, weak universality of a universal vector extension on test rings: universal vector
-  extensions in cocycle form (AbelianDualityAndLiftingPartII §1.2 (c)), vector extensions of an
-  abelian scheme by `𝔾_aⁿ` with chosen coordinates on the kernel that are universal for normalised
-  cocycles and splittings over every ring, are absent from Mathlib and Tau Ceti at the pins, and so
-  are the projective abelian schemes of that roadmap's conventions as a class of commutative group
-  objects.
+* 1.1 and 1.5, weak universality of a universal vector extension on test rings: the pins have
+  abelian schemes as group objects of `Over S` whose structure morphism is proper and smooth with
+  geometrically connected fibres (Tau Ceti `TauCeti.AlgebraicGeometry.AbelianScheme`), but universal
+  vector extensions in cocycle form (AbelianDualityAndLiftingPartII §1.2 (c)), vector extensions of
+  an abelian scheme by `𝔾_aⁿ` with chosen coordinates on the kernel that are universal for
+  normalised cocycles and splittings over every ring, are absent from Mathlib and Tau Ceti at the
+  pins.
 -/
 
 @[expose] public section

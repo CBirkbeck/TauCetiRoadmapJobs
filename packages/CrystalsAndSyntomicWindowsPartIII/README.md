@@ -866,8 +866,8 @@ uniqueness in 4.4(f) uses only the regularity of `p` and `p`-adic separation.
   maximal ideals `2R` and `3R`, so Jacobson radical `6R`, and take `p = 6`, `m = 4`. Then `2`, `3` and `4`
   divide `6⁴ = 1296` already in `ℤ` (`1296 = 4·324`), and `5` is a unit of `R`. In `ℤ`, where `6` is not in
   the Jacobson radical, `5` does not divide `1296`.
-- Separation is needed in (ii): in `ℚ`, `p` is a unit, so the only ring `T` under `ℚ` with `p^(2m+2) = 0` is
-  `0`, `p` divides every `v`, and every `v ∈ ℚ^I` is a weak logarithm of every point.
+- Separation is needed in (ii): in `ℚ`, for `p ≥ 1`, `p` is a unit, so the only ring `T` under `ℚ` with
+  `p^(2m+2) = 0` is `0`, `p` divides every `v`, and every `v ∈ ℚ^I` is a weak logarithm of every point.
 - Regularity is needed in (ii), and so in the test rings of 4.4(f): `ℤ/4` is weakly complete at `2` (as
   `2² = 0`), but `2` is neither `0` nor a nonzerodivisor there. On `𝔾_m` over `ℤ/4` with the basis
   `1 + εr ↦ r`, both `v = 0` and `v = 2` are weak logarithms at `2` of `1`: `2` divides both, and for every
@@ -1095,8 +1095,9 @@ complete discrete valuation ring. Its route rests on §F1.5 and the pinned libra
 module `F` is the sum of the images of the maps `Γ(X, F ⊗ L^n) ⊗ L^(−n) → F`, `n ≥ 1`); the facts on dagger
 rings it argues there (the extension property, `A†/pⁿA† = A/pⁿA`, Noetherianity and dagger-finiteness of `C†`
 for `C` of finite type over a dagger-finite ring, flatness of `C → C†`) are, for every `p`,
-AbelianDualityAndLiftingPartII §1.1(a)(ii), (iii) and (v), and the clauses (a) and (b) of the section on weak
-completeness relative to a subring above. Status: (i) is stated as the formal library states it and
+AbelianDualityAndLiftingPartII §1.1(a)(ii), (iii) and (v) and clause (a) of the section on weak
+completeness relative to a subring above, and, for `p` prime, its clause (b).
+Status: (i) is stated as the formal library states it and
 is proved there; (iii) for `F = O_X` is the step from which the library derives (i), and for a general `F` it
 is the library's statement for modules over the chart rings of `ℙ^ι` over `R`, read on `X` through the
 reduction to the chart rings; the route of §F1.19 is an outline of the library's (T2) (OAI26lib,
