@@ -48,7 +48,7 @@ locator = "p. 541 (the rank and leading-coefficient formulas when one primary pa
 url = "https://doi.org/10.1007/s00222-003-0299-2"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; cited by its locator without the text; the locator is the one OAI26TCD gives (p. 541); same key as DivisorClassesOnSurfacesOverFiniteFields (PR #8015); provenance only (the formal library's instance replaces the syntomic comparison part of this work)"
+version_note = "paywalled; cited by its locator without the text; the locator is the one OAI26TCD gives (p. 541); same key as DivisorClassesOnSurfacesOverFiniteFields; provenance only (the formal library's instance replaces the syntomic comparison part of this work)"
 cited_for = ["3.7"]
 
 [[source]]
