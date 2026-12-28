@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~27",
+  "head": "acdd3a36d8e029246f64d3ace7f6d188b17c1d37",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 75 changed lines since fc2f848: the folder's changed lines are main's, merged without conflict (README §2.1 and §8.9, metadata core = true, progress files); the pull request's new fingerprint record was read entry by entry, the 32 editorial units with own-text or signature changes compared on main and at the head (Lyndon length structure and IsFree opened at the Tau Ceti pin), no editorial kind found wrong; previous C04 repaired, C01, C02, N01, N02 carried, C03 partly repaired; live description read; no seeded-sample target in a changed passage; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning (12), no set_option.",
+  "text": "e8bd60aa6c4167c4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "acdd3a36d8e029246f64d3ace7f6d188b17c1d37",
+   "head": "29c84988eb2e2455f3c470030f898133e562ba2a",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "FreeGroupsAndLimitGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
