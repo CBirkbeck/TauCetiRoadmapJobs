@@ -190,7 +190,8 @@ Prove:
 
 The operator `π` of (d) is the constant-root map of the unit `p`-basis `T` of `L_p` at `0` and of `T⁻¹` at
 `∞` (CrystalsAndSyntomicWindowsPartII 1.2(a) and its *Laurent examples*); it is the same map for both, since
-the coefficients lie in `𝔽_p`, where the `p`-th root is the identity. The facts (a)–(d) are the facts
+for either basis `(πb)^p` is the part of `b` whose exponents are divisible by `p`; over `𝔽_p`, where the
+`p`-th root is the identity, this gives `(πb)[j] = b[pj]`. The facts (a)–(d) are the facts
 (i)–(v) about `diff` that the route of 1.2(d) uses: (i) is the kernel in (a), (ii) the surjectivity in (a),
 (iii) the formula in (d), (iv) the image clause in (d), and (v) is (c).
 
@@ -267,6 +268,16 @@ Section 3, Theorem 2, p. 155; JacobianChallenge §B.2 at a closed point of resid
 `a_0·z·dT/T` has residue `(ι_0(z)·a_0)[0]`, and at `∞`, `dT/T = −dS/S`, so `a_∞·z·dT/T` has residue
 `−(ι_∞(z)·a_∞)[0]`; their sum is `⟨a, z⟩`. For `z = T^(−i)` it is `diff a (i)` by 0.11 (b). (c) Linear algebra
 over `𝔽_p`. This identification is not used by the route of 1.2 (d), which takes the direct route of 0.11.
+
+The group of (a) is formed with the completions at `0` and `∞`. It is not the étale cohomology with compact
+support of EtaleCohomologyFoundations §F.2.5, which here is `H¹(ℙ¹, j_!O)` for the inclusion `j : U_p → ℙ¹`:
+the sequence `0 → j_!O → O → i_*i^*O → 0`, `i` the inclusion of `{0, ∞}`, whose last term has global sections
+`O^h_0 × O^h_∞` (the henselian local rings at the two points) and no higher cohomology, gives
+`H¹(ℙ¹, j_!O) = (O^h_0 × O^h_∞)/𝔽_p`, which is `(K^h_0 × K^h_∞)/ι(G_p)` for their fraction fields `K^h_v ⊂ L_p`,
+as `H¹(ℙ¹, O) = 0`; this is a proper subgroup of `(L_p × L_p)/ι(G_p)`, the `K^h_v` being countable (the third
+Check of SchemeAndStackFoundations §3.9). Nor is the pairing of (b) the residue character of
+AutomorphicLFunctionsAndLocalFactors §AL.0.6.1, a character of the completion-valued adeles of a global
+function field, with its product formula.
 
 *Status.* T1.
 
@@ -611,7 +622,9 @@ projection `U.p : U.E → X`, the sequence `0 → R^n → U.E(s) → X(s) → 0`
 `Frob`, presenting `X′` as the Frobenius twist of `X` (AbelianDualityAndLifting 3.5): an additive bijection
 `c.pt : X′(s) → X(twist s)`, natural in `s`, with the relative Frobenius `F = c.fr : X → X′` and, `X` being
 smooth, the Verschiebung `V = c.versch : X′ → X` (AbelianDualityAndLifting 3.5(a)); `d : Y′ → Y` is one for
-`Y`, with `F : Y → Y′` and `V : Y′ → Y`. All groups are read through their plain albums unless said otherwise.
+`Y`, with `F : Y → Y′` and, for `Y` smooth, `V : Y′ → Y`; the statements that use `V` on `Y` or its tangent map
+`J` (2.4(b), and `cLaw` wherever it occurs) take `Y` smooth, as it is in every dual pair. All groups are read
+through their plain albums unless said otherwise.
 
 ### 2.4 The two exact sequences
 
@@ -940,7 +953,7 @@ AbelianDualityOnTori 2.6(c) from AbelianDualityOnTori 3.10(c) for `σ`, that sur
 
 *Status.* T2 for (a), whose comparison of boundaries is the library's; T1 for (b)–(d) given (a).
 
-*Needs:* §§1.2, 2.4, 2.5 and 3.7; and the sections of AbelianDualityOnTori that the Dependencies of this layer
+*Needs:* §§1.2, 2.4, 2.5, 2.6 and 3.7; and the sections of AbelianDualityOnTori that the Dependencies of this layer
 list for this section.
 
 **Checks.**
@@ -1089,7 +1102,7 @@ finiteness of `Ш`.
 
 *Status.* Comparison only; no statement of this roadmap is derived from these texts.
 
-*Needs:* nothing beyond the libraries: this section compares, and no statement or route depends on it.
+*Needs:* nothing beyond the libraries.
 
 ### 3.12 The test at `p` and the duality theorem without class arguments
 
@@ -1152,9 +1165,10 @@ CrystalsAndSyntomicWindowsPartII that the Dependencies of this layer list for th
 ### Dependencies
 
 3.7 uses 1.1, 1.2, 2.4, 2.6, AbelianDualityOnTori §§1.1, 2.8(b) and 3.10(c), and AbelianDualityAndLifting
-§3.6(d). 3.8 uses 1.2, 2.4, 2.5, 3.7, and AbelianDualityOnTori §§2.6(a), 2.6(c), 2.8(b), 2.8(d), 3.10(c) and
-3.10(e). 3.9 uses 1.3, 3.8, AbelianDualityOnTori §§1.1(c), 1.1(d), 1.3(c), 1.4(b), 1.5(b), 2.6(b), 2.6(d), 2.8(e),
-3.9(b)–3.9(e), 3.10(c), 3.10(e), 3.11(c), 3.11(d) and 3.12(c), AbelianDualityAndLifting §§1.1(b), 2.3, 2.4,
+§3.6(d). 3.8 uses 1.2, 2.4, 2.5, 2.6, 3.7, AbelianDualityOnTori §§2.6(a), 2.6(c), 2.8(b), 2.8(d), 3.10(c) and
+3.10(e), and AbelianDualityAndLifting §3.5(a) (for a Check only). 3.9 uses 1.3, 3.8, AbelianDualityOnTori
+§§1.1(c), 1.1(d), 1.3(c), 1.4(b), 1.5(b), 2.6(b), 2.6(d), 2.8(e), 3.9(b)–3.9(e), 3.10(c), 3.10(e), 3.11(c), 3.11(d)
+and 3.12(c), AbelianDualityOnTori §3.11(a) (for a Check only), AbelianDualityAndLifting §§1.1(b), 2.3, 2.4,
 3.5(a), 3.5(b), 3.5(c), 3.6(c) and 3.6(e), AbelianDualityAndLiftingPartII §1.2(e), CrystalsAndSyntomicWindows
 §3.4, and CrystalsAndSyntomicWindowsPartII §§2.4, 3.5(d) and 3.5(e). 3.10 uses no section. 3.12 uses 1.2, 3.9,
 SchemeAndStackFoundations Layer 2 (its section on torsion of cohomology above the non-torsion locus),
