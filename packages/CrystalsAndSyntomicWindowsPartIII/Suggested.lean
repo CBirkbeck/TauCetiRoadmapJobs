@@ -54,7 +54,8 @@ noncomputable section
 
 /-- **Conventions.** The points of a group `G` over `Spec K` with values in a `K`-algebra `R`: the
 morphisms over `Spec K` from `Spec R`, with its structure map. For a commutative group object `G`
-they form a commutative group (Mathlib's `Hom.commGroup`, written multiplicatively). -/
+they form a commutative group (Mathlib's `CategoryTheory.Hom.commGroup`, written
+multiplicatively). -/
 abbrev Points {K : Type u} [CommRing K] (G : Over (Spec (CommRingCat.of K))) (R : Type u)
     [CommRing R] [Algebra K R] : Type u :=
   Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K R))) ⟶ G

@@ -56,14 +56,18 @@ really use (4.7). Layers 1, 2 and 3 are independent of each other; Layer 4 uses 
   statements this roadmap says only that Lean accepts a proof, by the repository's own account;
   nothing was built for it.
 - **The natural number `p`.** `p ∈ ℕ` is arbitrary unless a statement says it is prime: the prime is
-  assumed in 3.3(c), 4.4(b), 4.4(c), the existence clause of 4.4(f) and 4.7(i), and `p` is odd in the
+  assumed in 3.3(c), 4.4(b), 4.4(c) and the existence clause of 4.4(f), and `p` is odd in the
   Comparison of 4.4. *Weakly complete at `p`*, the
   *dagger ring* `A†` (the weak completion of `A` at `p` relative to the image of `ℤ`), *test ring at `p`*
   (weakly complete, with `p = 0` or `p` a nonzerodivisor) and *dagger-finite at `p`* (a quotient of `B†`
   for `B` of finite type over `ℤ`) are those of AbelianDualityAndLiftingPartII §1.1(a); the Lean file
   writes weak completeness and test rings out as `IsWeaklyComplete` and `IsTestRing` (not Tau Ceti's
   `TauCeti.IsTestRing`, another notion). Two facts on dagger rings are used throughout, for every `p`: `A†` is weakly complete at `p`, and every ring map
-  from `A` to a ring weakly complete at `p` extends in exactly one way to `A†`. A *good test ring at
+  from `A` to a ring weakly complete at `p` extends in exactly one way to `A†`. They are clause (a) of
+  the section on weak completeness relative to a subring that AbelianDualityAndLiftingPartII adds to
+  AdicSpacesPartIV Layer F1, which also gives, for every `p`, `A†/pⁿA† = A/pⁿA`, that `p` is a
+  nonzerodivisor of `A†` when it is one of `A`, and that `1 − pr` is a unit for every element `r` of a
+  ring weakly complete at `p`, so that `p` lies in its Jacobson radical. A *good test ring at
   `p`* is a ring weakly complete at `p` in which `p` is a nonzerodivisor.
 - **Groups given by their points.** `K` is a base ring. A commutative group `G` over `Spec K` is the
   notion of the Conventions of AbelianDualityAndLifting, whose §1.1(a) treats these groups: a commutative
@@ -238,8 +242,10 @@ clause (ii) by one element of `Alg†`, whose images under the maps `Alg† → 
 rings, the form of (b). Equalities in a ring `T` are tested after the ring maps from `T` to the
 localisations at its maximal ideals, in which the point lies in one chart; in a weakly complete `T`
 they are tested after the maps to the dagger rings of the localisations of the quotients `T/pᵐ` at
-their maximal ideals, each of which gives back the localisation modulo `pᵐ`, `T` being `p`-adically
-separated. (OAI26lib, WeakCompletion/Discrepancy.lean: detect, detect_weak, Theorem.weak_glue,
+their maximal ideals, each of which gives back the localisation modulo `pᵐ` (`A†/pᵐA† = A/pᵐA`, clause (a)
+of the section on weak completeness relative to a subring that AbelianDualityAndLiftingPartII adds to
+AdicSpacesPartIV Layer F1), `T` being `p`-adically separated. (OAI26lib, WeakCompletion/Discrepancy.lean:
+detect, detect_weak, Theorem.weak_glue,
 Discrepancy, Sections, Primitive, exists_primitive, realize, algebraize; WeakCompletion/H1.lean: h1;
 NumberTheory/Transcendence/Geo/Proj/BaseChange.lean: IsProjective.of_isPullback;
 WeakCompletion/Noetherian.lean: DagFinite.daggerRing_of_ft.)
@@ -309,7 +315,8 @@ AbelianDualityAndLiftingPartII 1.2 (universal vector extensions); CrystalsAndSyn
 descent to dagger-finite rings, lifting of points); SchemeAndStackFoundations §0.8;
 SchemeAndStackFoundations Layer 4 (its section on Jouanolou's device, which CrystalsAndSyntomicWindows
 adds); AdicSpacesPartIV Layer F1 (its
-section on algebraic and weakly complete Čech cochains on projective schemes over dagger-finite rings);
+section on algebraic and weakly complete Čech cochains on projective schemes over dagger-finite rings, and
+its section on weak completeness relative to a subring, which AbelianDualityAndLiftingPartII adds);
 Tau Ceti
 `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`,
 `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyOn_succ_of_isAffineOpen`.
@@ -336,7 +343,8 @@ of `K_λ`, and `Spec K ×_(K_λ) V(J)` is empty, so `J·K = K`: `1 = Σ_j a_j f_
 Then `K₀ = K_λ[a_1, …, a_r] ⊆ K` is finitely generated over `ℤ`, `J·K₀ = K₀`, so `Spec K₀` maps into `Ω`,
 and `A₀ = A_λ ×_(K_λ) K₀` is an abelian scheme over `K₀` with `A = A₀ ×_(K₀) K`. (3) *A dagger-finite
 base.* `K₁ = K₀†` is dagger-finite at `p`; the restriction `s₀` of `s` to `K₀` extends uniquely to
-`s₁ : K₁ → R`, `R` being weakly complete (AbelianDualityAndLiftingPartII §1.1(a)); `A₁ = A₀ ×_(K₀) K₁` is
+`s₁ : K₁ → R`, `R` being weakly complete (clause (a) of the section on weak completeness relative to a
+subring that AbelianDualityAndLiftingPartII adds to AdicSpacesPartIV Layer F1); `A₁ = A₀ ×_(K₀) K₁` is
 an abelian scheme over `K₁`. (4) *Probes.* Let `P₀ = Spec B₀` be a probe of `A₀` (1.1(a)). Its base
 changes `P = P₀ ×_(K₀) K` and `P₁ = P₀ ×_(K₀) K₁` are probes of `A` and `A₁`: affineness, smoothness and
 geometrically connected fibres are stable under base change, and a morphism `Spec T → A` gives
@@ -353,19 +361,32 @@ universality of `U` over `K` for all rings, and nothing about `K`.
 **Checks.**
 
 - `K = 𝔽_p(t)` is not dagger-finite at `p`: a ring dagger-finite at `p` in which `p = 0` is a quotient
-  of `B†/pB† = B/pB` (AbelianDualityAndLiftingPartII §1.1(a)), a finitely generated ring, and a field
-  finitely generated as a ring is finite. So 1.1 does not apply to abelian varieties over `𝔽_p(t)`, and
-  1.5 does.
+  of `B†/pB† = B/pB` (clause (a) of the section on weak completeness relative to a subring that
+  AbelianDualityAndLiftingPartII adds to AdicSpacesPartIV Layer F1), a finitely generated ring, and a
+  field finitely generated as a ring is finite. So 1.1 does not apply to abelian varieties over
+  `𝔽_p(t)`, and 1.5 does; but there `p = 0` in every ring under `K`, so every such ring is a test ring
+  at `p` (AbelianDualityAndLiftingPartII §1.1(a)(i)), and 1.5 is the definition of a universal vector
+  extension.
+- A base where 1.5 has content and 1.1 does not apply: `p` prime, `K = R = ℤ_p[[t]]`, `s = id`. It is
+  `p`-adically complete and separated with `p` a nonzerodivisor, hence a test ring at `p`
+  (AbelianDualityAndLiftingPartII §1.1(a)(i)), while not every ring under it is one: in `ℤ_p[[t]][1/p]`
+  the element `p` is a unit, so `⋂ pⁿT = T ≠ 0`. It is not dagger-finite at `p`: modulo `p` a ring
+  dagger-finite at `p` is a quotient of a finitely generated `𝔽_p`-algebra, hence countable, while
+  `K/pK = 𝔽_p[[t]]` is uncountable.
 - For `K = ℚ` and `p` prime, a test ring `R` at `p` receiving a map from `ℚ` has `p` a unit, so
   `⋂ pⁿR = R` and `R = 0`; over the zero ring every statement is empty, and 1.5 says nothing more there.
 
 *Needs:* §1.1; AbelianDualityAndLifting 1.1; AbelianDualityAndLiftingPartII 1.1;
-CrystalsAndSyntomicWindows 1.2 (testers); SchemeAndStackFoundations §§0.8 and 0.9.
+AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring, which
+AbelianDualityAndLiftingPartII adds); CrystalsAndSyntomicWindows 1.2 (testers);
+SchemeAndStackFoundations §§0.8 and 0.9.
 
 ### Examples
 
 - `p = 0`: 1.1 is the definition of a universal vector extension over `s`.
-- An abelian variety over `𝔽_p(t)` with a universal vector extension: 1.5 applies, 1.1 does not.
+- An abelian scheme over `ℤ_p[[t]]` with a universal vector extension: 1.5 applies, with content, and
+  1.1 does not; over `𝔽_p(t)` 1.5 applies too, and is there the definition of a universal vector
+  extension.
 - The probe `Spec K` of the abelian scheme `Spec K`.
 
 ### Dependencies
@@ -375,10 +396,12 @@ AbelianDualityAndLiftingPartII 1.2(b), AbelianDualityAndLiftingPartII 1.2(c),
 CrystalsAndSyntomicWindows 1.2(d), CrystalsAndSyntomicWindows 1.2(h), CrystalsAndSyntomicWindows 1.2(i),
 SchemeAndStackFoundations §0.8, SchemeAndStackFoundations Layer 4 (the section on Jouanolou's device that
 CrystalsAndSyntomicWindows adds), AdicSpacesPartIV Layer F1 (its section on algebraic and weakly complete Čech
-cochains on projective schemes over dagger-finite rings), and Tau Ceti's Čech comparison and affine
+cochains on projective schemes over dagger-finite rings, and clause (a) of its section on weak completeness
+relative to a subring, which AbelianDualityAndLiftingPartII adds), and Tau Ceti's Čech comparison and affine
 vanishing. 1.5 uses 1.1, AbelianDualityAndLifting 1.1(a),
-AbelianDualityAndLiftingPartII 1.1(a), CrystalsAndSyntomicWindows 1.2(d) and SchemeAndStackFoundations §§0.8
-and 0.9.
+AbelianDualityAndLiftingPartII 1.1(a), AdicSpacesPartIV Layer F1 (clause (a) of the section on weak
+completeness relative to a subring, which AbelianDualityAndLiftingPartII adds),
+CrystalsAndSyntomicWindows 1.2(d) and SchemeAndStackFoundations §§0.8 and 0.9.
 
 ## Layer 2: Gluing of points and points near zero
 
@@ -537,7 +560,8 @@ laws of `tiny` from those of `jet` T1; (c)–(f) T1.
 
 *Needs:* AbelianDualityAndLifting 1.1 (groups over a base, tangent modules); CrystalsAndSyntomicWindows 2.3
 (tangent maps and tangent bases); CrystalsAndSyntomicWindowsPartII 1.1 (the logarithmic derivative along a
-derivation, for the clause (f) only); NeronModelsAndSemistableAbelianVarietiesPartII §1.1; Mathlib
+derivation, for the clause (f) only); NeronModelsAndSemistableAbelianVarietiesPartII §1.1;
+ReductiveGroupsPartII §RG2.0.3 (the name *congruence subgroup* in (c), for the name only); Mathlib
 `DualNumber`, `DualNumber.lift`, `Derivation`, `IsRegular`, `Ideal.Quotient.mk`.
 
 ### Examples
@@ -549,8 +573,8 @@ derivation, for the clause (f) only); NeronModelsAndSemistableAbelianVarietiesPa
 
 2.2 uses AbelianDualityAndLifting 1.1(a), AbelianDualityAndLifting 1.1(g),
 CrystalsAndSyntomicWindows 2.3(a), CrystalsAndSyntomicWindows 2.3(g),
-CrystalsAndSyntomicWindowsPartII 1.1(c)–(e) (for (f)) and NeronModelsAndSemistableAbelianVarietiesPartII
-§1.1 (the home of (a)).
+CrystalsAndSyntomicWindowsPartII 1.1(c)–(e) (for (f)), NeronModelsAndSemistableAbelianVarietiesPartII
+§1.1 (the home of (a)) and ReductiveGroupsPartII §RG2.0.3 (for the name *congruence subgroup* in (c)).
 
 ## Layer 3: Coordinates of universal vector extensions
 
@@ -670,7 +694,8 @@ divides `pᵐ` in `R`. Induction on `m`; for `m = 0`, `l = 1`. Let `0 < l ≤ m 
 `l = p·l′`; then `0 < l′ < l`, so `l′ ≤ m + 1`, `l′` divides `pᵐ` by induction and `l` divides `p^(m+1)`. If
 `p` does not divide `l`, then, `p` being prime, there are integers `a`, `b` with `a·p + b·l = 1`; in `R`,
 `b·l = 1 − a·p` is a unit, `1 − pr` being a unit for every `r` in a ring weakly complete at `p`
-(AbelianDualityAndLiftingPartII §1.1(a)); so `l` is a unit of `R`. (ii) (T2) `ℤ†` is weakly complete, so
+(clause (a) of the section on weak completeness relative to a subring that AbelianDualityAndLiftingPartII
+adds to AdicSpacesPartIV Layer F1); so `l` is a unit of `R`. (ii) (T2) `ℤ†` is weakly complete, so
 by (i) there are `w_m ∈ ℤ†` with `(m + 1)·w_m = pᵐ`; let `j : ℤ† → R` be the ring map. The additive map
 `R[X] → R`, `r·Xᵐ ↦ j(w_m)·r`, extends to `(R[X])†` (the library's extension of an additive map that keeps
 the growth condition, the side conditions being the library's). For `z = r·X^(m+1)`:
@@ -685,10 +710,12 @@ all `x ∈ S`. Prove: for `p` prime, every good test ring `R` at `p` has an arc.
 `ι` the constants; `λ`, `ρ` the extensions of the evaluations at `0` and at `p` (`R` is weakly complete);
 `t = X`; `δ` the extension of `d/dX` to `(R[X])†` (CrystalsAndSyntomicWindows §1.6, for the weak
 completion relative to the image of `ℤ`, which `d/dX` kills), so that `δ∘ι = 0`; `L` that of (b). `p` is a
-nonzerodivisor of `R[X]`, which is flat over `R`, hence of its dagger ring (AbelianDualityAndLiftingPartII
-§1.1(a)), and `S` is weakly complete, so `S` is a good test ring. The identity for `L` holds on polynomials
-by (b)(ii), and two additive maps from `(R[X])†` to the `p`-adically separated `R` that agree on `R[X]` are
-equal: `(R[X])† = R[X] + pⁿ(R[X])†` for every `n`, and an additive map is `ℤ`-linear. (OAI26lib,
+nonzerodivisor of `R[X]`, which is flat over `R`, hence of its dagger ring (clause (a) of the section on
+weak completeness relative to a subring that AbelianDualityAndLiftingPartII adds to
+AdicSpacesPartIV Layer F1), and `S` is weakly complete, so `S` is a good test ring. The identity for `L`
+holds on polynomials by (b)(ii), and two additive maps from `(R[X])†` to the `p`-adically separated `R`
+that agree on `R[X]` are equal: `(R[X])† = R[X] + pⁿ(R[X])†` for every `n` (`A†/pⁿA† = A/pⁿA`, by the
+same clause), and an additive map is `ℤ`-linear. (OAI26lib,
 CrystallineCohomology/Point.lean: GoodTest; CrystallineCohomology/Arc.lean: Arc, exists_dagger_derivative,
 exists_arc; NumberTheory/Transcendence/PeriodRelations/MonskyWashnitzer/WeakRing.lean: isRegular.)
 
@@ -807,28 +834,38 @@ them: another object.
   `27`, and the `3`-adic `log(4)` is `≡ 21` modulo `27` as well.
 
 *Needs:* §§2.2 and 3.3; AbelianDualityAndLifting 1.1; AbelianDualityAndLiftingPartII 1.1;
-CrystalsAndSyntomicWindows 1.2 (lifting of points); CrystalsAndSyntomicWindows 1.6 (derivations of weak
-completions); CrystalsAndSyntomicWindows 2.3 (tangent bases); CrystalsAndSyntomicWindows 1.1 (for the first
-Check only);
+AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring, which
+AbelianDualityAndLiftingPartII adds); CrystalsAndSyntomicWindows 1.2 (lifting of points);
+CrystalsAndSyntomicWindows 1.6 (derivations of weak completions); CrystalsAndSyntomicWindows 2.3 (tangent
+bases); CrystalsAndSyntomicWindows 1.1 (for the first Check only);
 CrystalsAndSyntomicWindowsPartII 1.1 (the logarithmic derivative, through 2.2(f));
 HeightsRationalPointsAndObstructions §§1.15b and 1.16 (for the Comparison only); Mathlib `Polynomial`,
 `Polynomial.derivative`, `Derivation`, `IsRegular`, `DualNumber`.
 
 ### 4.7 Divisibility and uniqueness under weaker hypotheses
 
-Prove: (i) if `p` is a prime and `p` lies in the Jacobson radical of `R`, then for every `m ≥ 0` every integer
-`l` with `0 < l ≤ m + 1` divides `pᵐ` in `R`; (ii) for every natural number `p` and every ring `R` in which
-either `p = 0`, or `p` is a nonzerodivisor and `⋂ₙ pⁿR = 0`, two weak logarithms at `p` of one point of
-`G(s)` are equal. 4.4(b)(i) and the uniqueness clause of 4.4(f) follow from these statements, a ring weakly
-complete at `p` having `p` in its Jacobson radical and being `p`-adically separated
-(AbelianDualityAndLiftingPartII §1.1(a)). Route, written here: the routes of 4.4(b)(i) and of uniqueness in
-4.4(f) use only that `1 − a·p` is a unit (true when `p` is in the Jacobson radical), and the regularity of
-`p` with `p`-adic separation.
+Prove: (i) if the natural number `p` lies in the Jacobson radical of `R`, then for every `m ≥ 0` every
+integer `l` with `0 < l ≤ m + 1` divides `pᵐ` in `R`; (ii) for every natural number `p` and every ring `R`
+in which either `p = 0`, or `p` is a nonzerodivisor and `⋂ₙ pⁿR = 0`, two weak logarithms at `p` of one
+point of `G(s)` are equal. 4.4(b)(i), the case of a prime `p`, and the uniqueness clause of 4.4(f) follow
+from these statements, a ring weakly complete at `p` having `p` in its Jacobson radical (clause (a) of the
+section on weak completeness relative to a subring that AbelianDualityAndLiftingPartII adds to
+AdicSpacesPartIV Layer F1) and being `p`-adically separated (by the definition of weak completeness,
+AbelianDualityAndLiftingPartII §1.1(a)). Route, written here. (i) Write `l = l₁·l₂` with every prime
+factor of `l₁` dividing `p` and `l₂` prime to `p`. There are integers `a`, `b` with `a·p + b·l₂ = 1`, so
+`b·l₂ = 1 − a·p` is a unit of `R`, `p` being in its Jacobson radical, and `l₂` is a unit. And `l₁` divides
+`pᵐ` already in `ℤ`: for a prime `q` dividing `l₁`, `ord_q(l₁) ≤ log₂(l) ≤ log₂(m + 1) ≤ m ≤ m·ord_q(p)`;
+for `p = 0`, `l₁ = l` divides `0ᵐ = 0` when `m ≥ 1`, and `l = 1` when `m = 0`. (ii) The route of
+uniqueness in 4.4(f) uses only the regularity of `p` and `p`-adic separation.
 
 **Checks.**
 
 - In `ℤ`, where `3` is not in the Jacobson radical, `2` does not divide `3`: (i) fails for `p = 3`, `m = 1`;
   in `ℤ_(3)` it holds, `2` being a unit.
+- (i) for a composite `p`: let `R` be the ring of fractions of `ℤ` with denominators prime to `6`, with
+  maximal ideals `2R` and `3R`, so Jacobson radical `6R`, and take `p = 6`, `m = 4`. Then `2`, `3` and `4`
+  divide `6⁴ = 1296` already in `ℤ` (`1296 = 4·324`), and `5` is a unit of `R`. In `ℤ`, where `6` is not in
+  the Jacobson radical, `5` does not divide `1296`.
 - Separation is needed in (ii): in `ℚ`, `p` is a unit, so the only ring `T` under `ℚ` with `p^(2m+2) = 0` is
   `0`, `p` divides every `v`, and every `v ∈ ℚ^I` is a weak logarithm of every point.
 - Regularity is needed in (ii), and so in the test rings of 4.4(f): `ℤ/4` is weakly complete at `2` (as
@@ -837,7 +874,9 @@ complete at `p` having `p` in its Jacobson radical and being `p`-adically separa
   `m` and every `φ : ℤ/4 → T` with `2^(2m+2) = 0` in `T`, `tiny_(2^(m+1))(φ(v)) = 1 + 2^(m+1)·φ(v) = 1`,
   as `2^(m+1)·2 = 0` in `ℤ/4`.
 
-*Needs:* §§2.2 and 4.4; AbelianDualityAndLiftingPartII 1.1; Mathlib `Ring.jacobson`, `IsRegular`.
+*Needs:* §§2.2 and 4.4; AbelianDualityAndLiftingPartII 1.1; AdicSpacesPartIV Layer F1 (its section on
+weak completeness relative to a subring, which AbelianDualityAndLiftingPartII adds); Mathlib
+`Ring.jacobson`, `IsRegular`.
 
 ### Examples
 
@@ -848,12 +887,15 @@ complete at `p` having `p` in its Jacobson radical and being `p`-adically separa
 ### Dependencies
 
 4.4 uses 2.2 (all clauses), 3.3 (for (g)(iii)), AbelianDualityAndLifting 1.1(a),
-AbelianDualityAndLiftingPartII 1.1(a), CrystalsAndSyntomicWindows 1.2(i), CrystalsAndSyntomicWindows 1.6
+AbelianDualityAndLiftingPartII 1.1(a), AdicSpacesPartIV Layer F1 (clause (a) of the section on weak
+completeness relative to a subring, which AbelianDualityAndLiftingPartII adds), CrystalsAndSyntomicWindows 1.2(i),
+CrystalsAndSyntomicWindows 1.6
 (for (c)), CrystalsAndSyntomicWindows 2.3(g), CrystalsAndSyntomicWindows 1.1(e) and
 CrystalsAndSyntomicWindows 1.1(f)(i)
 (for the first Check), CrystalsAndSyntomicWindowsPartII 1.1(c)–(e) (through 2.2(f)) and
-HeightsRationalPointsAndObstructions §§1.15b and 1.16 (for the Comparison). 4.7 uses 2.2(e), 4.4(a) and
-AbelianDualityAndLiftingPartII 1.1(a).
+HeightsRationalPointsAndObstructions §§1.15b and 1.16 (for the Comparison). 4.7 uses 2.2(e), 4.4(a),
+AbelianDualityAndLiftingPartII 1.1(a) and AdicSpacesPartIV Layer F1 (clause (a) of the section on weak
+completeness relative to a subring, which AbelianDualityAndLiftingPartII adds).
 
 ## Downstream consumers
 
@@ -904,8 +946,9 @@ It leaves to named roadmaps:
 - spreading out and fibre loci, used in 1.5: SchemeAndStackFoundations §§0.8 and 0.9;
 - the formal logarithm with its radius, with which 4.4 is compared: HeightsRationalPointsAndObstructions
   §§1.15b and 1.16;
-- the crystal of a universal vector extension, its data and laws, and the good test rings over which they
-  are stated: CrystalsAndSyntomicWindowsPartIV; the Artin–Schreier sequence: CrystalsAndSyntomicWindows;
+- the crystal of a universal vector extension, its data and its laws: CrystalsAndSyntomicWindowsPartIV,
+  stated over the good test rings of the Conventions above; the Artin–Schreier sequence:
+  CrystalsAndSyntomicWindows;
   the Cartier sequence: CrystalsAndSyntomicWindowsPartII.
 
 Already in the library, and cited where used: for affine groups, Tau Ceti has the congruence subgroups
@@ -955,10 +998,11 @@ kernel of reduction on points over `R[ε]`, `R`-modules through `ε ↦ aε`, na
 
 ### From TauCetiRoadmap.AbelianDualityAndLiftingPartII
 
-- §1.1(a): weak completeness at `p`, the dagger ring `A†` with its extension property and `A†/pⁿA† = A/pⁿA`,
-  test rings, dagger-finite rings (Noetherian and weakly complete), `C†` dagger-finite for `C` of finite type
-  over a dagger-finite ring, `1 − pr` a unit in a weakly complete ring, `p` a nonzerodivisor of `A†` when it is
-  one of `A`; §1.1(b): reductions; §1.1(c): homomorphisms over two bases; §1.1(d): rings with free flat
+- §1.1(a): the definitions of weak completeness at `p`, of the dagger ring `A†` and of dagger-finite rings,
+  test rings, and its clauses (i) (`p`-adically complete and separated rings are weakly complete, and rings
+  in which `p = 0` are test rings) and (iii) (dagger-finite rings are Noetherian and weakly complete, and `C†`
+  is dagger-finite for `C` of finite type over a dagger-finite ring); §1.1(b): reductions; §1.1(c):
+  homomorphisms over two bases; §1.1(d): rings with free flat
   modules, principal ideal domains among them.
 - §§1.2(b) and 1.2(c): vector extensions with coordinates, normalised cocycles, splittings, universality for a
   class of rings, universal vector extensions.
@@ -1018,10 +1062,13 @@ for `r > e/(p − 1)` an isomorphism of `(𝔪^r)^g` with addition): the Compari
 ### From TauCetiRoadmap.AdicSpacesPartIV
 
 The section on weak completeness relative to a subring that AbelianDualityAndLiftingPartII adds at the end of
-Layer F1 (its clauses (a)–(c): the extension property and `A†/pⁿA† = A/pⁿA` for every `p`; for `p` prime,
+Layer F1 (its clauses (a)–(c): for every `p`, the weak completeness of `A†`, the extension property,
+`A†/pⁿA† = A/pⁿA`, `p` a nonzerodivisor of `A†` when it is one of `A`, and `1 − pr` a unit for every element
+`r` of a ring weakly complete at `p`, so that `p` lies in its Jacobson radical; for `p` prime,
 Noetherianity of `B†` for `B` of finite type over `ℤ` and dagger-finiteness of `C†` for `C` of finite type over a
 dagger-finite ring; free flat modules over a Noetherian weakly complete ring with `p` a nonzerodivisor and a
-reduction onto a ring with free flat modules), used in 3.3(c).
+reduction onto a ring with free flat modules): clause (a) in the Conventions, 1.1(c), 1.5, 4.4 and 4.7,
+clauses (b) and (c) in 3.3(c).
 
 §F1.19, the section this roadmap adds at the end of Layer F1: algebraic and weakly complete Čech cochains on
 projective schemes over dagger-finite rings, for every natural number `p`. Its setting defines linear growth,
