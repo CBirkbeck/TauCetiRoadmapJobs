@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroupSchemesOverABase~39",
+  "head": "71c17c1b78390c12bd432ef54404dfddcba81d7a",
+  "pr": 9810,
+  "folder": "GroupSchemesOverABase",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 25 changed lines since 8c4420f. Checked the added supplier section 5.6 (multiplication by an invertible integer is étale on a smooth commutative group scheme over any base): statement, route and the three Checks computed; supplier citations SchemeAndStackFoundations 3.8 and 4.1 resolved on main and at this head; no duplicate on main, at the open heads, in Mathlib or in the pinned Tau Ceti; the seeded sample does not fall in the changed text. depcheck 0 problems, sections 0 findings, all worker checks passed; Suggested.lean (unchanged) elaborates with 28 sorry warnings and no error; a probe stating 5.6 at the pins elaborates. Corrections: 5.6 has no Lean declaration although statable; the route uses naturality of the 3.8 isomorphism, which 3.8 does not state; two untouched-text remarks carried from an earlier review. Format note: Layer 5 Dependencies, supplier contracts and downstream consumers not extended for 5.6.",
+  "text": "6c6f50705412cffd",
+  "supplier_gaps": "add"
+ }
+}
