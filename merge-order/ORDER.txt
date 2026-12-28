@@ -555,6 +555,7 @@ NeronModelsAndHeights
 NeronModelsAndHeightsPartII
 CrystalsAndSyntomicWindows
 CrystalsAndSyntomicWindowsPartII
+CrystalsAndSyntomicWindowsPartVI
 CrystalsAndSyntomicWindowsPartIII
 AbelianDualityOnToriPartII
 ArithmeticTensorProductFormula
