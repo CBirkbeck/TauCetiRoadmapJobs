@@ -72,7 +72,7 @@ sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
-cited_for = ["1.1", "1.13", "2.14", "3.11", "Scope and ownership", "Provenance", "EtaleCohomologyFoundations F.9", "ArithmeticGaloisDuality R02.4.9", "ArithmeticGaloisDuality R02.4.10"]
+cited_for = ["1.1", "Scope and ownership", "Exact supplier contracts", "Provenance", "EtaleCohomologyFoundations F.9", "ArithmeticGaloisDuality R02.4.9", "ArithmeticGaloisDuality R02.4.10"]
 
 [[source]]
 id = "Stacks"
@@ -89,4 +89,4 @@ sha256 = "e0f4a21321ff69c8de32016733b735e1d5305df21cd48474d3e5978afb9675bb"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
-cited_for = ["1.2", "3.11", "EtaleCohomologyFoundations F.0.A3", "ArithmeticGaloisDuality R02.4.10"]
+cited_for = ["1.2", "Exact supplier contracts", "EtaleCohomologyFoundations F.0.A3", "ArithmeticGaloisDuality R02.4.10"]

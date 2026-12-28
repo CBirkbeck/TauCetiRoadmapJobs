@@ -1,0 +1,6 @@
+{"additions": [
+ {"slug": "specialization-criterion", "supplier": "EtaleCohomologyFoundations", "layer": "Layer EC.2: Étale sheaves and monodromy", "id": "F.0.A3", "title": "Specialization maps and finite locally constant sheaves"},
+ {"slug": "compact-support-henselian-fibre", "supplier": "EtaleCohomologyFoundations", "layer": "Layer EC.5: Compact supports, finiteness and traits", "id": "F.9", "title": "Compact support on a curve as a fibre over the henselian local fields"},
+ {"slug": "open-curve-top-duality", "supplier": "ArithmeticGaloisDuality", "layer": "Layer R02.4: Arithmetic duality and local–global obstruction groups", "id": "R02.4.9", "title": "Top-degree duality on an open curve over a finite field"},
+ {"slug": "open-curve-gm-trace", "supplier": "ArithmeticGaloisDuality", "layer": "Layer R02.4: Arithmetic duality and local–global obstruction groups", "id": "R02.4.10", "title": "A trace on compactly supported `H³` of `𝔾_m` on an open curve"}
+]}
