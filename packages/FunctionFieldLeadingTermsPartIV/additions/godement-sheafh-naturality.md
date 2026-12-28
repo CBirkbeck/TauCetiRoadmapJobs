@@ -1,0 +1,61 @@
+### 2.27 Naturality of the Godement comparison on the Zariski and small étale sites
+
+Let `X` be a scheme and `C` either the Zariski site of `X` (the opens of its underlying space) or its small
+étale site. On the Zariski site, the points are the points of `X`; on the étale site, fix a set `P` of
+geometric points `p : Spec Ω_p → X`, `Ω_p` separably closed, meeting every point of `X`, each a point of the
+site (Mathlib `AlgebraicGeometry.Scheme.pointSmallEtale`) with stalk functor `p^{-1}` left adjoint to the
+skyscraper functor `p_*`. For an abelian sheaf `F` on `C` let `G(F)` be the product over the points of the
+skyscraper sheaves of the stalks of `F` (`∏_x (i_x)_* F_x` on the Zariski site, `∏_(p∈P) p_* p^{-1}F` on the
+étale site), `F → G(F)` its unit, and `G^•(F)` the Godement resolution obtained by iterating it. Its terms
+are acyclic for global sections, and `H^n` of `Γ(X, G^•(F))` is identified with Mathlib's `Sheaf.H F n` by
+the isomorphism `γ_n(F)` induced by any map over `F` from `G^•(F)` into an injective resolution of `F`, the
+identity in degree `0`. Prove:
+
+- *godement_comparison_natural*: `γ_n(F)` is natural in `F`, and for every short exact sequence
+  `0 → F′ → F → F″ → 0` of abelian sheaves on `C` it carries the connecting map of the short exact sequence
+  of complexes `0 → Γ(X, G^•(F′)) → Γ(X, G^•(F)) → Γ(X, G^•(F″)) → 0` to the connecting map of `Sheaf.H`;
+  so the `γ_n` form an isomorphism of `δ`-functors.
+- *godement_comparison_pullback*: let `f : Y → X` be a morphism of schemes, `C_X`, `C_Y` the sites of the
+  same kind, and, on the étale sites, the point sets chosen so that `f ∘ q` lies in the set of `X` for every
+  `q` in the set of `Y`. The map `f^{-1}G_X(F) → G_Y(f^{-1}F)` that projects onto the factors indexed by the
+  points `f(y)` (Zariski) or `f ∘ q` (étale), applied at each stage of the resolution, and the adjunction
+  `Γ(X, −) → Γ(Y, f^{-1}(−))` give a map of complexes `Γ(X, G_X^•(F)) → Γ(Y, G_Y^•(f^{-1}F))`, natural in
+  `F`; through `γ_n` on both sides it induces the pullback `Sheaf.H F n → Sheaf.H (f^{-1}F) n` of §2.1
+  (Tau Ceti `CategoryTheory.Sheaf.H.pullback` for the inverse image of `f`).
+
+Route. The functor `F ↦ G(F)` is exact, stalks and products of abelian groups being exact, so
+`F ↦ G^•(F)` is an exact functor to complexes. Its terms are acyclic for global sections: on the Zariski
+site they are flasque (§2.5); on the étale site `p_*` is exact and preserves injectives, sheaves on the
+small étale site of a separably closed field being abelian groups (§2.15), so a product of the `p_*A_p` is
+acyclic. A map of sheaves lifts to a map of injective resolutions compatible with the comparison maps
+from the Godement resolutions, unique up to homotopy, which gives naturality. For a short exact sequence,
+the horseshoe lemma gives a short exact sequence of injective resolutions; the comparison map of the middle
+term, corrected by a homotopy extended along the termwise split injection of Godement complexes, restricts
+to that of `F′` and induces that of `F″`, which gives the connecting maps. For pullback, inverse image is
+exact, so both composites `Sheaf.H F n → Sheaf.H (f^{-1}F) n` are maps of `δ`-functors in `F` out of the
+universal (effaceable) `δ`-functor `Sheaf.H (−) n`, the second by the compatibility of the pullback of
+§2.1 with connecting maps (Tau Ceti `CategoryTheory.Sheaf.H.pullback_δ`), and they agree in degree `0`,
+where both are the restriction of sections; so they are equal. On a topological space, for sheaves of modules over a commutative ring, the
+isomorphism and its naturality in `F` are Tau Ceti's: the inverse of
+`TauCeti.Topology.rightDerivedΓIsoGodement` after forgetting the module structure, followed by
+`TauCeti.Topology.moduleCohomologyForgetComparison`.
+
+*Needs:* §2.1, §2.5, §2.15; Mathlib `CategoryTheory.Sheaf.H`, `AlgebraicGeometry.Scheme.pointSmallEtale`,
+`AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`; Tau Ceti `TauCeti.Topology.godementResolution`,
+`TauCeti.Topology.rightDerivedΓIsoGodement`, `TauCeti.Topology.moduleCohomologyForgetComparison`,
+`CategoryTheory.Sheaf.H.pullback`, `CategoryTheory.Sheaf.H.pullback_δ`.
+
+**Checks.**
+- In degree `0`, `H⁰` of `Γ(X, G^•(F))` is the equaliser of the two cofaces `Γ(X, G(F)) ⇉ Γ(X, G²(F))`,
+  which is `Γ(X, F)`, and `γ_0(F)` is the identity of `Γ(X, F) = Sheaf.H F 0`; the first Godement term alone
+  would not do: for `X = Spec 𝔽_p` on the étale site with `P` all geometric points, `Γ(X, G(ℤ))` has one
+  factor `ℤ` for each point of `P`, while `Sheaf.H ℤ 0 = ℤ`.
+- On a one-point space with coefficients `𝔽₂`, `γ_0` is the identity of the two-element group and both
+  sides vanish in positive degrees.
+- For `f` the identity of `X`, the projection map is the identity of `Γ(X, G^•(F))` and the pullback is the
+  identity; for the inclusion of an open `U ⊂ X` on the Zariski site, the projection onto the factors at
+  the points of `U` is the restriction of sections of `G^•(F)` to `U`, and the statement is the
+  compatibility of `γ_n` with restriction.
+- A point set of `Y` whose images miss the set of `X` gives no projection map: for `f : Spec Ω → Spec k`
+  with `Ω` a separably closed extension of `k` and the set of `Spec k` one point over another separably
+  closed field, the factor at `f ∘ id_Ω` is absent.
