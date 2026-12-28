@@ -1,0 +1,10 @@
+{"additions": [
+ {"slug": "isomorphism-locus-open-closed", "supplier": "AbelianSchemesAndArithmeticModuli", "layer": "Layer A1: Rigidity and normalized line bundles", "id": "A1.10", "title": "The isomorphism locus of a homomorphism"},
+ {"slug": "duality-locus-open-closed", "supplier": "AbelianSchemesAndArithmeticModuli", "layer": "Layer A2: Duality, polarizations and ample classes", "id": "A2.11", "title": "The duality locus"},
+ {"slug": "biextensions-by-gm", "supplier": "AbelianSchemesAndArithmeticModuli", "layer": "Layer A2: Duality, polarizations and ample classes", "id": "A2.12", "title": "Biextensions by the multiplicative group"},
+ {"slug": "line-bundles-trivial-pullback-characters", "supplier": "AbelianSchemesAndArithmeticModuli", "layer": "Layer A3: Isogenies, finite-flat quotients, torsion and pairings", "id": "A3.14", "title": "Line bundles with trivial pullback along an isogeny"},
+ {"slug": "boundary-and-splittings-gm-extensions", "supplier": "AbelianSchemesAndArithmeticModuli", "layer": "Layer A7: Semi-abelian schemes and 1-motives", "id": "A7.10", "title": "The boundary map on `A[n]` and splittings of extensions by `𝔾_m`"},
+ {"slug": "iterated-frobenius-verschiebung", "supplier": "ShimuraCompactifications", "layer": "Layer 6: degenerations of polarized abelian schemes", "id": "6.19", "title": "Iterated Frobenius and Verschiebung"},
+ {"slug": "multiplication-etale-over-base", "supplier": "GroupSchemesOverABase", "layer": "Layer 5: smooth group schemes over a base", "id": "5.6", "title": "Multiplication by an invertible integer"},
+ {"slug": "tangent-modules-group-scheme-over-base", "supplier": "SchemeAndStackFoundations", "layer": "Layer 3: curves, divisors and Picard objects", "id": "3.15", "title": "Tangent modules of a group scheme over a base"}
+]}
