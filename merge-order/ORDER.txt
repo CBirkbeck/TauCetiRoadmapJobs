@@ -557,6 +557,7 @@ CrystalsAndSyntomicWindows
 CrystalsAndSyntomicWindowsPartII
 CrystalsAndSyntomicWindowsPartIII
 CrystalsAndSyntomicWindowsPartIV
+CrystalsAndSyntomicWindowsPartV
 CrystalsAndSyntomicWindowsPartVI
 AbelianDualityOnTori
 FunctionFieldLeadingTerms
