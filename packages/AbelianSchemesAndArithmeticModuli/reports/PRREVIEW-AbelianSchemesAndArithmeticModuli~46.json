@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~46",
+  "head": "0da11d37f12722e961cb068f7a70fb806852e097",
+  "pr": 9810,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 203 changed lines since 8c4420f. Checked the five added supplier sections (A1.10, A2.11, A2.12, A3.14, A7.10) and the Lean theorem for A1.10: statements, routes and Checks recomputed (sign of the boundary map against the convention of A3.5 and A7.2 included), the 7 supplier citations opened, 8 library declarations opened at the pins, EGA IV4 Corollaires 17.9.5 and 18.12.6 and Stacks 054F read at their locators; SGA 7 I Expose VII not readable. Seeded sample falls outside the changed text. Automatic checks all passed; dependency check 0 problems; section check 0 findings; elaboration 22 sorry warnings only; one-tactic probes of the new theorem fail. Previous review had no finding; its description correction is repaired, its references correction is not. Filed text: none found.",
+  "text": "eccc954572f1fab1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0da11d37f12722e961cb068f7a70fb806852e097",
+   "head": "323d26a66a13337949be1a50dcf0480b50b7d554",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli"
+   ],
+   "corrections": true,
+   "onto": "205cb48bce93b81beb33902809a5fc478a933096"
+  }
+ }
+}
