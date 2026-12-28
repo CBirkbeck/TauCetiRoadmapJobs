@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FatouComponentsOfRationalMaps~9",
+  "head": "61292a5f7540998c121113ac0c5a7b355f86919e",
+  "pr": 7280,
+  "folder": "FatouComponentsOfRationalMaps",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 46 changed lines since cc81feb: the change is STATUS.md and PROGRESS.md, generated files identical to main's, brought in by the merge of main; README.md and Suggested.lean unchanged. Checked: no previous finding to repair; §4.1 (cited by the new files) recomputed on three instances and against the pinned Tau Ceti; the two Tau Ceti declarations of §0.1 at the pin; the pull request's title and description against this folder's change; fingerprint kinds (0.1 strengthened, 5.1 editorial); dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 14 sorry warnings only. The outside-folder check on goals/GRH-items.md and goals/LMFDB-items.md set aside: both files are identical to main's. No seeded-sample locator falls in a changed passage.",
+  "text": "2a7f813f7963a846",
+  "supplier_gaps": "add"
+ }
+}
