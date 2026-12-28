@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CollisionInvariantsAndHTheorem~1",
+  "head": "f0e6429e135728d3af91dd573a816145753ce5eb",
+  "pr": 9846,
+  "folder": "CollisionInvariantsAndHTheorem",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (mainstream mathematics). All 15 sampled sections and every Check recomputed by hand, values in the adversarial table. Source locators: Baranger-Mouhot pp. 2-3 and Villani p. 18, (2.4) verified against the texts; Chapman-Cowling and Lifshitz-Pitaevskii not readable legally (listed as not verifiable). 22 cross-roadmap citations resolved on main; 19 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe closes none of the 13. Two questions left for the human reviewers (a declaration shared with the author's own public formalisation; the unread main source).",
+  "text": "3949c5fb3d9c135b",
+  "supplier_gaps": "add"
+ }
+}
