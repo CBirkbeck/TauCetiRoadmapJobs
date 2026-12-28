@@ -1,0 +1,924 @@
+{
+ "roadmap": "CrystalsAndSyntomicWindowsPartIII",
+ "title": "Crystals and syntomic windows, part III: weak universality, points near zero and the weak logarithm",
+ "parent": "CrystalsAndSyntomicWindows",
+ "summary": "Supplier part of the CrystalsAndSyntomicWindows family serving the finiteness of Ш and the Birch–Swinnerton-Dyer formula over global function fields (DivisorClassesOnSurfacesOverFiniteFields) through Parts IV–VI and FunctionFieldLeadingTermsPartIV: weak universality of universal vector extensions on weakly complete test rings (over dagger-finite and over arbitrary base rings), gluing of points along two quotients and points near zero of a group with a tangent basis (jets, tiny points, congruence subgroups, first-order parts, the congruence for the logarithmic derivative), coordinates of universal vector extensions, and the weak logarithm of points trivial modulo a prime over test rings, p = 2 included; one addition to AdicSpacesPartIV Layer F1 (algebraic versus weakly complete Čech cochains on projective schemes over dagger-finite rings).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Weak universality of universal vector extensions",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "weakUniversality",
+     "statement": "A universal vector extension U = (E, q, i) of rank n of A over a ring K dagger-finite at p is universal for the test rings at p over every s : K → R with R a test ring at p: every normalised cocycle on test rings under R has a splitting (1), two splittings of one cocycle are equal (2), and every natural T-valued function of two points of A on test rings is constant (3).",
+     "hypotheses": [
+      "p a natural number",
+      "K dagger-finite at p",
+      "A a commutative group over Spec K",
+      "U a universal vector extension of A of rank n",
+      "R a test ring at p",
+      "s : K → R a ring map"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/WeakUniversality.lean: WeakUniversality; WeakCompletion/WeakUniversalityProof.lean: weakUniversality; Assembly/BirchSwinnertonDyer.lean: WeakUniversality.functionBSD"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2",
+      "roadmap:CrystalsAndSyntomicWindows §1.2",
+      "target:1.1a",
+      "target:1.1c",
+      "target:1.1d",
+      "target:1.1e",
+      "target:1.1f",
+      "target:1.1g"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "restriction",
+       "kind": "compatibility",
+       "statement": "The restriction to test rings of the splitting of a normalised cocycle on all rings is a splitting on test rings, and the only one."
+      },
+      {
+       "name": "p_zero",
+       "kind": "degenerate",
+       "statement": "At p = 0 every ring is a test ring and dagger-finite means of finite type over ℤ; (1)–(3) are the definition of universality over s."
+      },
+      {
+       "name": "rank_zero",
+       "kind": "degenerate",
+       "statement": "For A = Spec K, n = 0, every cocycle and splitting is 0 and every function is constant; Spec K is a probe of itself, while an abelian scheme of positive dimension is not affine, hence not a probe of itself."
+      }
+     ]
+    },
+    {
+     "id": "1.1a",
+     "kind": "theorem",
+     "name": "Probe.nonempty",
+     "statement": "Definition: a probe of an abelian scheme A over K is an affine Spec B with π : Spec B → A affine, smooth, with geometrically connected fibres, through which every morphism Spec T → A factors. Every abelian scheme has a probe; the base map K → B is flat and Taylor-good; two probes P, Q have a probe P ×_A Q forming a fibre square over A.",
+     "hypotheses": [
+      "A an abelian scheme over Spec K (projective, smooth, geometrically connected fibres)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Probe.lean: Probe, good, flat, nonempty, Product; NumberTheory/Transcendence/PeriodRelations/LocalMotives/Pair/AffineLift.lean: exists_space"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:CrystalsAndSyntomicWindows §1.2",
+      "roadmap:SchemeAndStackFoundations Layer 4 (section on Jouanolou's device, added by TransferToTheTorus)",
+      "roadmap:SchemeAndStackFoundations §0.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1b",
+     "kind": "definition",
+     "name": "Probe.H1Surj",
+     "statement": "Matched pairs (x, y : B → T over i∘s with π∘x = π∘y), transitions a(x, y) natural in morphisms, cocycle transitions, scalars b(x); P is H¹-surjective for a class 𝒯 over s if every cocycle transition on 𝒯 is a + (b(y) − b(x)) with a a cocycle transition on all rings and b a scalar on 𝒯.",
+     "hypotheses": [
+      "P a probe of A",
+      "𝒯 a class of rings",
+      "s : K → R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Relation.lean: Match, Transition, Scalar, Cocycle, H1Surj"
+     },
+     "prerequisites": [
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "Probe.h1Surj_of_daggerFinite",
+     "statement": "If R is dagger-finite at p and s : K → R, every probe of A is H¹-surjective for the rings weakly complete at p over s.",
+     "hypotheses": [
+      "R dagger-finite at p",
+      "s : K → R",
+      "A an abelian scheme over K",
+      "P a probe of A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Discrepancy.lean: Discrepancy, Sections, exists_primitive, realize, algebraize; WeakCompletion/H1.lean: h1; WeakCompletion/Noetherian.lean: DagFinite.daggerRing_of_ft"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "roadmap:CrystalsAndSyntomicWindows §1.2",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyOn_succ_of_isAffineOpen",
+      "gap:weakly-complete-cech-comparison"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "Probe.h1Surj_descend",
+     "statement": "If K is dagger-finite at p, R a test ring at p, s : K → R, and P is H¹-surjective for the weakly complete rings over every s′ : K → B′ with B′ dagger-finite, then P is H¹-surjective for the test rings over s.",
+     "hypotheses": [
+      "K dagger-finite at p",
+      "R a test ring at p",
+      "P a probe as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/H1Descend.lean: transition, reflect, h1_descend"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "roadmap:CrystalsAndSyntomicWindows §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1e",
+     "kind": "theorem",
+     "name": "UVE.split",
+     "statement": "If R is a test ring at p, s : K → R and P a probe H¹-surjective for the test rings over s, every normalised cocycle on test rings has a splitting.",
+     "hypotheses": [
+      "R a test ring at p",
+      "P H¹-surjective for test rings over s",
+      "U a universal vector extension"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Split.lean: Triv, exists_triv, algebraize, pickCocy, split"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "roadmap:CrystalsAndSyntomicWindows §1.2",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "UVE.functionOn_eq_zero",
+     "statement": "Functions on E (splittings of the zero cocycle): over a test ring R, one for the test rings extends to one for the weakly complete rings; one for the weakly complete rings vanishes on rings where a power of p is 0; over a test ring one for the test rings is 0. Hence uniqueness of splittings and rigidity.",
+     "hypotheses": [
+      "R a test ring at p",
+      "U a universal vector extension",
+      "P a probe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Unique.lean: FunctionOn, extend, eq_zero_nil, eq_zero, split_unique, constant"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "roadmap:CrystalsAndSyntomicWindows §1.2",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1g",
+     "kind": "theorem",
+     "name": "WeakUniversality.universal",
+     "statement": "Assembly: for K dagger-finite and R a test ring, (c) and (d) make every probe H¹-surjective for the test rings over s; (a) gives a probe; (e) gives (1) and (f) gives (2) and (3).",
+     "hypotheses": [
+      "as in 1.1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/Unique.lean: universal"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1c",
+      "target:1.1d",
+      "target:1.1e",
+      "target:1.1f"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "weakUniversality_of_any",
+     "statement": "For every ring K, abelian scheme A over K with a universal vector extension U, test ring R at p and s : K → R, U is universal for the test rings at p over s. Route: descend A to an abelian scheme over a finitely generated K₀ ⊆ K (spreading out, openness of the geometrically integral locus), pass to the dagger-finite K₀†, transport H¹-surjectivity of a probe along base change, and apply 1.1(e), (f).",
+     "hypotheses": [
+      "p a natural number",
+      "K any ring",
+      "A an abelian scheme over K",
+      "U a universal vector extension of A",
+      "R a test ring at p",
+      "s : K → R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "WeakCompletion/H1Descend.lean: h1_descend (the only use of dagger-finiteness of K in the library's route)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.1a",
+      "target:1.1c",
+      "target:1.1d",
+      "target:1.1e",
+      "target:1.1f",
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1",
+      "roadmap:CrystalsAndSyntomicWindows §1.2",
+      "roadmap:SchemeAndStackFoundations §0.8",
+      "roadmap:SchemeAndStackFoundations §0.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Fp_t",
+       "kind": "non-example",
+       "statement": "𝔽_p(t) is not dagger-finite at p (a dagger-finite ring with p = 0 is a quotient of B/pB, finitely generated), so 1.1 does not cover abelian varieties over 𝔽_p(t) while 1.5 does."
+      },
+      {
+       "name": "Q_base",
+       "kind": "degenerate",
+       "statement": "For K = ℚ and p prime the only test ring at p under ℚ is 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Gluing of points and points near zero",
+   "targets": [
+    {
+     "id": "2.2a",
+     "kind": "theorem",
+     "name": "glue",
+     "statement": "For a scheme X and surjections f : R → A, g : R → B with ker f ∩ ker g = 0: R-points with equal images over A and B are equal; points over A and B with one image over every common target glue to an R-point. The same for points of a commutative group over a base map; the joint quotient of two surjections.",
+     "hypotheses": [
+      "X a scheme",
+      "f, g surjective ring maps",
+      "ker f ∩ ker g = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/MilnorLocal.lean: ext; CrystallineCohomology/Milnor.lean: glue; CrystallineCohomology/MilnorPt.lean: exists_joint_quotient"
+     },
+     "prerequisites": [
+      "roadmap:NeronModelsAndSemistableAbelianVarietiesPartII §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2b",
+     "kind": "definition",
+     "name": "TangentBasis.tiny",
+     "statement": "jet(v) ∈ G(R[ε]) the point reducing to 0 with tangent coordinates v; jet is an injective homomorphism onto the kernel of reduction, natural, jet(r·v) the image under ε ↦ rε. For a² = 0, tiny_a(v) = G(ev_a)(jet v), additive, natural (G(φ)tiny_a v = tiny_φ(a)(φ∘v)), tiny_a(r·v) = tiny_(ar)(v), tiny_0 = 0, tiny_ε = jet over R[ε].",
+     "hypotheses": [
+      "G a commutative group over Spec K with a tangent basis indexed by I",
+      "s : K → R",
+      "a ∈ R with a² = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Tiny.lean: jet, evalTiny, tiny, mapPt_tiny, tiny_smul, tiny_zero_dir, tiny_eps"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §1.1",
+      "roadmap:CrystalsAndSyntomicWindows §2.3",
+      "mathlib:DualNumber.lift"
+     ],
+     "api": [
+      {
+       "name": "tiny_add",
+       "role": "additivity",
+       "statement": "tiny_a(v + w) = tiny_a(v) + tiny_a(w)"
+      },
+      {
+       "name": "map_tiny",
+       "role": "naturality",
+       "statement": "G(φ)(tiny_a v) = tiny_(φ(a))(φ∘v)"
+      },
+      {
+       "name": "tiny_smul",
+       "role": "scaling",
+       "statement": "tiny_a(r·v) = tiny_(ar)(v)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Gm_Z4",
+       "kind": "computation",
+       "statement": "On 𝔾_m over ℤ/4, tiny_2(v) = 1 + 2v, so tiny_2(0) = 1, tiny_2(1) = 3."
+      }
+     ]
+    },
+    {
+     "id": "2.2c",
+     "kind": "theorem",
+     "name": "TangentBasis.faint_iff_tiny",
+     "statement": "Trivial modulo a (dies under every φ with φ(a) = 0) defines the congruence subgroup at aR, with its laws. If a² = 0: every tiny_a(v) is trivial modulo a, every point trivial modulo a is some tiny_a(w), and tiny_a(v) = tiny_a(w) iff a·v = a·w; so (aR)^I ≅ congruence subgroup at aR.",
+     "hypotheses": [
+      "G with a tangent basis indexed by I",
+      "a ∈ R with a² = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/TinyExact.lean: Faint, faint_tiny, exists_tiny, tiny_eq_iff; CrystallineCohomology/Faint.lean: faintSubgroup, faint_of_quot"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "target:2.2b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a_zero",
+       "kind": "degenerate",
+       "statement": "a = 0: only 0 is trivial modulo 0 and all tiny_0(v) = 0."
+      },
+      {
+       "name": "Ga",
+       "kind": "computation",
+       "statement": "On 𝔾_a, tiny_a(v) = a·v and the congruence subgroup is aR."
+      },
+      {
+       "name": "Gm_Z4_iff",
+       "kind": "characterisation",
+       "statement": "On 𝔾_m over ℤ/4 at a = 2, tiny_2(v) = tiny_2(w) iff v ≡ w mod 2, both directions."
+      },
+      {
+       "name": "Z8_square",
+       "kind": "non-example",
+       "statement": "Over ℤ/8 with a = 2 (a² ≠ 0) the units ≡ 1 mod 2 form ℤ/2 × ℤ/2, not ≅ aR ≅ ℤ/4."
+      }
+     ]
+    },
+    {
+     "id": "2.2d",
+     "kind": "theorem",
+     "name": "TangentBasis.faint_nsmul",
+     "statement": "If x is trivial modulo a and the natural number p divides a, then p·x is trivial modulo p·a; if x is trivial modulo p, p^m·x is trivial modulo p^(m+1); over R[ε], jet(v) is trivial modulo a if a divides v.",
+     "hypotheses": [
+      "G with a tangent basis",
+      "x trivial modulo a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Faint.lean: faint_nsmul, faint_pow_nsmul, faint_jet"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "target:2.2c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2e",
+     "kind": "definition",
+     "name": "TangentBasis.First",
+     "statement": "v is a first-order part of x at a natural number d if G(φ)(x) = tiny_d(φ∘v) for every φ : R → T with d² = 0 in T. A point trivial modulo d has one; 0 is one of 0; they add and are natural; changing v by multiples of d keeps it; if d is a nonzerodivisor, two first-order parts differ by a multiple of d.",
+     "hypotheses": [
+      "G with a tangent basis",
+      "d a natural number"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/First.lean: First, exists_first, first_zero, add, map, change, unique_mod"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "target:2.2c",
+      "mathlib:IsRegular"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "d_one",
+       "kind": "degenerate",
+       "statement": "d = 1: every point is trivial modulo 1 and every family is a first-order part."
+      },
+      {
+       "name": "regularity",
+       "kind": "non-example",
+       "statement": "Over ℤ[y]/(2y), G = 𝔾_a, d = 2: y and 0 are both first-order parts of 0 at 2, but 2 does not divide y; (iv) needs d regular."
+      }
+     ]
+    },
+    {
+     "id": "2.2f",
+     "kind": "theorem",
+     "name": "TangentBasis.cLog_first",
+     "statement": "For a derivation δ of R with δ∘s = 0 and cLog_δ the tangent coordinates of the logarithmic derivative: if v is a first-order part of x at d, then d² divides cLog_δ(x) − d·δ(v); if x is trivial modulo d, d divides cLog_δ(x).",
+     "hypotheses": [
+      "G with a tangent basis",
+      "δ a ℤ-linear derivation of R with δ∘s = 0",
+      "v a first-order part of x at d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/FirstD.lean: cLog, jet_cLog, cLog_first, cLog_dvd_of_faint"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "target:2.2e",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.1",
+      "mathlib:Derivation"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Gm_power_series",
+       "kind": "computation",
+       "statement": "𝔾_m over ℤ[[t]], δ = d/dt, x = 1 + dt, v = t: cLog − dδv = −d²t/(1 + dt)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Coordinates of universal vector extensions",
+   "targets": [
+    {
+     "id": "3.3a",
+     "kind": "theorem",
+     "name": "Coord.exists_of_aBasis",
+     "statement": "Every tangent basis of A indexed by {1, …, n} is the first component of coordinates for a universal vector extension U of rank n.",
+     "hypotheses": [
+      "U a universal vector extension of A over K of rank n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/CoordMake.lean: exists_of_aBasis"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §2.3",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.3b",
+     "kind": "theorem",
+     "name": "Coord.exists_of_ffree",
+     "statement": "Over a nonzero ring K over which finite flat modules are free, every universal vector extension has coordinates.",
+     "hypotheses": [
+      "K nonzero with free flat modules"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/ModelCoord.lean: Coord.exists_of_ffree"
+     },
+     "prerequisites": [
+      "target:3.3a",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1",
+      "roadmap:CrystalsAndSyntomicWindows §2.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.3c",
+     "kind": "theorem",
+     "name": "Model.exists_coord",
+     "statement": "For a model π : R → k at a prime p of (A, U), U and the universal vector extension U_B of the model's group have coordinates.",
+     "hypotheses": [
+      "p prime",
+      "π : R → k a model at p (R weakly complete and dagger-finite, p regular, π a reduction, k a PID)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/ModelCoord.lean: ffree, exists_coord, exists_coordB"
+     },
+     "prerequisites": [
+      "target:3.3b",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1",
+      "roadmap:AbelianDualityAndLiftingPartII §3.5",
+      "roadmap:AdicSpacesPartIV Layer F1 (section on weak completeness relative to a subring, added by AbelianDualityAndLiftingPartII)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.3d",
+     "kind": "theorem",
+     "name": "tan_mapOver",
+     "statement": "For a homomorphism of fibres f with lift f̃: Tan(q′)∘Tan(f̃) = Tan(f)∘Tan(q), and Tan(f̃)(i(εv)) = i′(ε·L_f(v)).",
+     "hypotheses": [
+      "U, V universal vector extensions",
+      "f a homomorphism of fibres"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/TanOver.lean: tan_p_mapOver, tan_mapOver_tanI"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §2.3",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "Coord.nonempty_iff_free",
+     "statement": "For every ring K, a universal vector extension U of rank n of A has coordinates iff the tangent module of A at the identity point of K is free.",
+     "hypotheses": [
+      "K any ring",
+      "U a universal vector extension of A of rank n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/ModelCoord.lean: Coord.exists_of_ffree (the case of free flat modules)"
+     },
+     "prerequisites": [
+      "target:3.3a",
+      "roadmap:CrystalsAndSyntomicWindows §2.3",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "field",
+       "kind": "degenerate",
+       "statement": "Over a field, coordinates always exist; over K = 0 both sides hold."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The weak logarithm",
+   "targets": [
+    {
+     "id": "4.4a",
+     "kind": "definition",
+     "name": "TangentBasis.HasLog",
+     "statement": "v is a weak logarithm at p of x if p divides v and v is a first-order part of p^(m+1)·x at p^(m+1) for every m ≥ 0.",
+     "hypotheses": [
+      "G with a tangent basis indexed by I",
+      "p a natural number"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/HasLog.lean: HasLog"
+     },
+     "prerequisites": [
+      "target:2.2e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Gm_Z3",
+       "kind": "computation",
+       "statement": "On 𝔾_m over ℤ_3, x = 4: 4⁹ ≡ 28 = 1 + 9·3 mod 81 forces v ≡ 3 mod 9; the rescaled 3v fails."
+      }
+     ]
+    },
+    {
+     "id": "4.4b",
+     "kind": "theorem",
+     "name": "primitive_moment",
+     "statement": "For p prime and R weakly complete at p: m + 1 divides p^m in R for every m ≥ 0; there is an additive L : (R[X])† → R with p·L(z′) = z(p) − z(0) for every polynomial z.",
+     "hypotheses": [
+      "p prime",
+      "R weakly complete at p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Moment.lean: extend_moment, weight_dvd, primitive_moment"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLiftingPartII §1.1",
+      "mathlib:Polynomial.derivative"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "small",
+       "kind": "computation",
+       "statement": "p = 2, m = 1: 2 | 2; m = 3: 4 | 8; p = 3, m = 2: 3 | 9; p = 2, m = 2: 3 | 4 as 3 is a unit."
+      },
+      {
+       "name": "Zp_moment",
+       "kind": "computation",
+       "statement": "R = ℤ_p, z = X²: L(2X) = p and p·L(z′) = p²."
+      }
+     ]
+    },
+    {
+     "id": "4.4c",
+     "kind": "theorem",
+     "name": "Arc.exists_arc",
+     "statement": "Arcs: a good test ring S with ι : R → S, λ, ρ : S → R retractions of ι, t with λ(t) = 0, ρ(t) = p, a derivation δ with δ∘ι = 0 and an additive L with p·L(δx) = ρ(x) − λ(x). For p prime every good test ring has an arc, S = (R[X])†.",
+     "hypotheses": [
+      "p prime",
+      "R a good test ring at p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Arc.lean: Arc, exists_dagger_derivative, exists_arc; CrystallineCohomology/Point.lean: GoodTest"
+     },
+     "prerequisites": [
+      "target:4.4b",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1",
+      "roadmap:CrystalsAndSyntomicWindows §1.2",
+      "mathlib:Derivation"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.4d",
+     "kind": "theorem",
+     "name": "UVE.arcLiftable",
+     "statement": "Arc-liftable at p: points lift along surjections of weakly complete rings with kernel in pT. The total space of a universal vector extension of an abelian scheme is arc-liftable at every p.",
+     "hypotheses": [
+      "p a natural number",
+      "U a universal vector extension of an abelian scheme"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Interpolate.lean: ArcLiftable; CrystallineCohomology/LogCoord.lean: arcLiftable"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindows §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.4e",
+     "kind": "theorem",
+     "name": "TangentBasis.interpolate",
+     "statement": "For an arc over R at p, G arc-liftable at p and x trivial modulo p, there is y ∈ G(ι∘s), trivial modulo p, with G(λ)(y) = 0 and G(ρ)(y) = p·x.",
+     "hypotheses": [
+      "an arc over R at p",
+      "G arc-liftable at p",
+      "x trivial modulo p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Interpolate.lean: interpolate"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "target:2.2c",
+      "target:2.2d",
+      "target:4.4c",
+      "target:4.4d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.4f",
+     "kind": "theorem",
+     "name": "TangentBasis.exists_log",
+     "statement": "For p prime, G arc-liftable, R a test ring at p and x trivial modulo p, x has a weak logarithm. For every p: 0 is one of 0, they add, they are natural in ring maps, and over a test ring they are unique.",
+     "hypotheses": [
+      "p prime for existence",
+      "G arc-liftable at p",
+      "R a test ring at p",
+      "x ∈ G(s) trivial modulo p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/HasLog.lean: HasLog.zero, exists_log, HasLog.unique, HasLog.add, HasLog.map"
+     },
+     "prerequisites": [
+      "target:4.4a",
+      "target:4.4c",
+      "target:4.4e",
+      "target:2.2d",
+      "target:2.2e",
+      "target:2.2f"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "torsion",
+       "kind": "computation",
+       "statement": "−1 ∈ 𝔾_m(ℤ₂) is trivial modulo 2 and killed by 2; its weak logarithm is 0."
+      }
+     ]
+    },
+    {
+     "id": "4.4g",
+     "kind": "theorem",
+     "name": "TangentBasis.hasLog_tiny",
+     "statement": "For every p: if a² = 0 and p divides a·v, a·v is a weak logarithm of tiny_a(v); if p divides v, ε·v is one of jet(v), and jet(v) is trivial modulo p iff p divides v; for a universal vector extension with coordinates, (0, v) is one of i(v) when p divides v, and i(v) is trivial modulo p iff p divides v.",
+     "hypotheses": [
+      "p a natural number",
+      "a² = 0 where used",
+      "U with coordinates for the last clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/LogJet.lean: hasLog_tiny, hasLog_jet, faint_jet_iff; CrystallineCohomology/LogCoord.lean: hasLog_snd, faint_i_iff"
+     },
+     "prerequisites": [
+      "target:4.4a",
+      "target:2.2b",
+      "target:2.2d",
+      "target:3.3a",
+      "roadmap:CrystalsAndSyntomicWindows §2.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.4h",
+     "kind": "theorem",
+     "name": "hasLog_formalLogarithm",
+     "statement": "Comparison: for p odd, O the integers of a finite extension of ℚ_p, G smooth separated of finite type commutative over O with étale identity coordinates t, and the tangent basis t(z) = εw: for x ∈ G(O) trivial modulo p, log t(x) is the weak logarithm of x.",
+     "hypotheses": [
+      "p odd",
+      "O the integers of a finite extension of ℚ_p",
+      "G smooth separated finite type commutative over O",
+      "t étale identity coordinates"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/HasLog.lean: HasLog (the definition compared; the comparison is not in the library)"
+     },
+     "prerequisites": [
+      "target:4.4a",
+      "target:4.4f",
+      "target:2.2c",
+      "target:2.2d",
+      "roadmap:HeightsRationalPointsAndObstructions §1.15b",
+      "roadmap:HeightsRationalPointsAndObstructions §1.16",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.7",
+     "kind": "theorem",
+     "name": "hasLog_unique_of_separated",
+     "statement": "(i) If p is prime and lies in the Jacobson radical of R, every integer l with 0 < l ≤ m + 1 divides p^m in R. (ii) If p = 0 in R, or p is a nonzerodivisor and ⋂ pⁿR = 0, two weak logarithms of one point are equal.",
+     "hypotheses": [
+      "p prime and p ∈ Jac(R) for (i)",
+      "p = 0 or (p regular and R p-adically separated) for (ii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CrystallineCohomology/Moment.lean: weight_dvd; CrystallineCohomology/HasLog.lean: HasLog.unique (the routes generalised)"
+     },
+     "prerequisites": [
+      "target:2.2e",
+      "target:4.4a",
+      "roadmap:AbelianDualityAndLiftingPartII §1.1",
+      "mathlib:Ring.jacobson"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Z_vs_Z3",
+       "kind": "non-example",
+       "statement": "In ℤ, 2 does not divide 3; in ℤ_(3), 2 is a unit."
+      },
+      {
+       "name": "Q_nonunique",
+       "kind": "non-example",
+       "statement": "Over ℚ every v is a weak logarithm of every point: separation is needed."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "commutative groups over a base, abelian schemes, tangent modules"
+  },
+  {
+   "roadmap": "AbelianDualityAndLiftingPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§3.5"
+   ],
+   "what": "weak completions, test and dagger-finite rings, reductions, homomorphisms over two bases, free flat modules, universal vector extensions in cocycle form, models"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3"
+   ],
+   "what": "W(R) a good test ring (a Check), dual numbers of weakly complete rings, testers, Taylor-good maps and descent, lifting of points; tangent maps, lifts, dimensions, tangent bases and coordinates"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "edges, fixed points, the logarithmic derivative along a derivation"
+  },
+  {
+   "roadmap": "TransferToTheTorus",
+   "sections": [
+    "Addition (4)(ii) (its section added to SchemeAndStackFoundations Layer 4)"
+   ],
+   "what": "Jouanolou's device"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.8",
+    "§0.9",
+    "Layer 4"
+   ],
+   "what": "rational_point_component, flat_proper_fibre_loci, finite_presentation_limits; the section on Jouanolou's device"
+  },
+  {
+   "roadmap": "NeronModelsAndSemistableAbelianVarietiesPartII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Ferrand pushouts (finite pinching of two surjections)"
+  },
+  {
+   "roadmap": "ReductiveGroupsPartII",
+   "sections": [
+    "§RG2.0.3"
+   ],
+   "what": "the name congruence subgroup"
+  },
+  {
+   "roadmap": "HeightsRationalPointsAndObstructions",
+   "sections": [
+    "§1.15b",
+    "§1.16"
+   ],
+   "what": "formal identity charts and the formal logarithm, for the Comparison"
+  },
+  {
+   "roadmap": "AdicSpacesPartIV",
+   "sections": [
+    "Layer F1"
+   ],
+   "what": "the section on weak completeness relative to a subring added by AbelianDualityAndLiftingPartII, and the section on weakly complete Čech cochains added by this roadmap"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartIV",
+   "what": "good test rings, 1.1, 2.2(b), (c), (f), 3.3(c), 4.4(a), (c)–(g)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartV",
+   "what": "3.3(d)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "what": "good test rings"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "1.1 through the closed term WeakUniversality.functionBSD"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "weakly-complete-cech-comparison",
+   "title": "Algebraic and weakly complete Čech cochains on projective schemes over dagger-finite rings",
+   "neededBy": [
+    "1.1c"
+   ],
+   "detail": "For R dagger-finite at p (any natural number p) and X closed in Spec R × ℙ^ι, ι finite: (i) compatible local functions and chart 1-cocycles for weakly complete rings come from all rings up to a local function for weakly complete rings; (iii) for every quasi-coherent F, the Čech complex of F on the chart cover maps quasi-isomorphically to the complex with terms O(U_S)† ⊗ F(U_S). The filed text places it beside §F1.8; §F1.17(a) is its affine neighbour over a complete discrete valuation ring.",
+   "needs": "AdicSpacesPartIV states no comparison of algebraic and weakly complete Čech cochains of quasi-coherent modules on a projective scheme over a dagger-finite ring.",
+   "supplier": "AdicSpacesPartIV",
+   "section": "Layer F1: dagger geometry and overconvergent de Rham complexes"
+  }
+ ]
+}
