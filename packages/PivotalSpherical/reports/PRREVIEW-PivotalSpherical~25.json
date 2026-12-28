@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PivotalSpherical~25",
+  "head": "62d2d5302bc50576be53123e794de5d4a47a41f4",
+  "pr": 9794,
+  "folder": "PivotalSpherical",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 33 changed lines since ce70b86. Checked: every declaration named in the new In Tau Ceti lines of 6.1, 6.2, 11.1, 11.2 and 11.7 and in the corrected supplier-contract entry, against the pinned Tau Ceti (two 11.7 names are only on Tau Ceti main, after the pin: C01); the previous review's three corrections (two repaired, one partly: C02); the fingerprint record (6 units, editorial, right); sampled locators in changed sections ([ENO] Prop. 5.4 p. 21 for 11.1, [NS07] Thm 4.1 and Remark 4.3 p. 10 for 11.7); the pull request's text against the head; overlap with OcneanuRigidity, BraidedFusionAndModularData, PresentationsOfMonoidalCategories. Automatic checks: all passed; depcheck 0 problems; sections 0 findings; Suggested.lean elaborates with 24 sorry warnings only.",
+  "text": "94bb0096489ed316",
+  "supplier_gaps": "add"
+ }
+}
