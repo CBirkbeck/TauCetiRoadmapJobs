@@ -648,7 +648,7 @@ Prove (b)–(d); (a) is cited:
 `Suggested.lean` states (b′) as `exists_verschiebung_adjunction` and (c′) as `exists_verschiebung_isogeny`,
 for the twists `(Over.pullback F_S^n)` of Mathlib and the Frobenius
 `AlgebraicGeometry.Scheme.iterateRelativeFrobeniusCommGrpHom` of Tau Ceti; the Verschiebung there is the
-homomorphism `V` with `F ∘ V`, in Lean `F ≫ V`, equal to `pⁿ` times the identity, which by the uniqueness
+homomorphism `V` with `V ∘ F`, in Lean `F ≫ V`, equal to `pⁿ` times the identity, which by the uniqueness
 in (a) is `V_d`, respectively `V_a`. The first identity of (b′) is stated; the second is the first for `P^t`.
 
 Route. (a) For `n ≥ 1` the cited section is this clause for the twist `G^(pⁿ)`, and `c` identifies `H` with it.
@@ -793,7 +793,10 @@ extensions by the multiplicative group).
 
 - `n = 1`: `A[1] = 0`, so (divide) gives `z = y` and (realize) gives `y = 0` with `s` the identity followed by
   the splitting at `0`.
-- `A = D = S`: every group is `0`.
+- `A = D = S`: `A[n]`, `D[n]` and the characters of `A[n]` are `0`, and so are the points `y` and `z`, but
+  every row extension is `𝔾_m`, not `0` (over `S = Spec 𝔽₃` it has the two rational points `1` and `2`);
+  the only homomorphism from `A` or `A[n]` to it is its unit section, so (divide) holds with `z = 0` and
+  (realize) with `y = 0` and `s` the unit section.
 - *The trivial biextension.* `L = O` with `l = r = 0` is a biextension of every `(X, Y)`; its row extension at
   every `x` is the split `𝔾_m × Y`, and its class `0` makes `(A, D, 0)` a dual pair only for `A = D = S`.
 - *The sign of the row extension.* For a point `y` of order `3` of `A^∨`, the frames of the line of `y` under
@@ -1176,8 +1179,8 @@ and 2.4; §§10.6 and 10.7 are named in the section on provenance only.
 
 §E.1 (cube and square), §E.2 (abelian varieties are projective; commutativity), §E.3 (the dual abelian variety), §E.4
 (the dual homomorphism, characterised by `(f × 1)^*P_B ≅ (1 × f^∨)^*P_A`: the field case of the last clause of §1.1
-(e)), §E.5 (polarisations), §E.7 (multiplication by `n ≠ 0` is finite locally free of degree `|n|^(2g)`, étale iff `n`
-is nonzero in the field).
+(e)), §E.5 (polarisations), §E.7 (multiplication by `n ≠ 0` is finite locally free of degree `|n|^(2g)`, and, for
+`g > 0`, étale iff `n` is nonzero in the field).
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
