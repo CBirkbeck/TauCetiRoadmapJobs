@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianVarietiesOverFiniteFields~22",
+  "head": "ec8eeecbd44cf77b3839ed8a3865e73abdbed615",
+  "pr": 9835,
+  "folder": "AbelianVarietiesOverFiniteFields",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 60 changed lines since 8c4420f, the supplier addition §1.9 (Frobenius polynomials of smooth connected commutative groups) at the end of Layer 1, with no list line added. Checked statements (a)-(d), the route and the four Checks by computation (G_m, norm-one torus, G_a, W_2, an elliptic curve over F_5, G_m x E); the five supplier citations (NeronModelsAndSemistableAbelianVarieties §2.3, ReductiveGroupsPartII §RG2.3.7, AdditivePolynomialsAndWoundUnipotentGroups §§4.2-4.3, AdelicAlgebraicGroups §2.4, WeightsInEtaleCohomology §2.1), all on main and stating what is used; the pinned declarations TauCeti.GroupScheme.surjective_langMap, TauCeti.TateModule and FiniteField.algEquivExtension; duplication by object on main and the neighbouring open heads (none); the consumer NeronModelsAndHeightsPartII §1.6. Seeded sample: only 1.9 falls in the change, and it cites no source. Dependency check 0 problems, section check 0 findings, Suggested.lean unchanged and elaborating with four sorry warnings; the worker's automatic checks all passed. Two small corrections: the torus step of the route lacks a provider for the Tate module of a torus, and the lists (Layer 1 Dependencies, supplier contracts, Downstream consumers) do not record §1.9.",
+  "text": "ec8e4fc0157ed28a",
+  "supplier_gaps": "add"
+ }
+}
