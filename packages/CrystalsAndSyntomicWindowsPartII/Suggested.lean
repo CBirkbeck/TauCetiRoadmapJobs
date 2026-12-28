@@ -33,7 +33,8 @@ Not statable at the pins:
 * The identity `v^[p] = Frob_*(dV v)` for smooth commutative group schemes (2.8) and the class
   (RV) (3.5(e)). They need the restricted `p`-power of tangent vectors (2.3(c)) and the
   Verschiebung of a smooth commutative group scheme over a base (ShimuraCompactifications §6.18);
-  Tau Ceti has the Verschiebung of elliptic curves only.
+  the pinned library does not provide Verschiebung for an arbitrary smooth commutative group
+  scheme over a base.
 * The existence of a pulse, the class (Pulse) (3.5(d)). It needs biextensions by `𝔾_m` in frame
   coordinates, universal vector extensions in cocycle form, dual pairs of abelian schemes and the
   classes (Dual), (Rig), (FV) and (AS); none of them is at the pins.

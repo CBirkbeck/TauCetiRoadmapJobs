@@ -142,8 +142,8 @@ the iteration of `D′ ∘ φ = φ ∘ D`; the third is Hochschild's formula of 
 With `S = R`, `i = id` and `D = aE`, (i) is Hochschild's formula (PCurvature §0.3,
 `Derivation.pPow_smul`); (ii) is the vanishing of the rank-one `p`-curvature of the connection
 `d − du/u` (PCurvature §1.4, `Derivation.pow_add_iterate_eq_of_unit` with `a = −u⁻¹Du` and
-`b = −u⁻¹D^p u`). Route (complete): by induction on `n ≤ p`, `Dⁿ x_0 = Σ_(1≤k≤n) c_(n,k)·x_k` with
-`c_(1,1) = a` and `c_(n+1,k) = D(c_(n,k)) + a·c_(n,k−1)`, so `c_(n,n) = aⁿ`, `c_(n,1) = D^(n−1)(a)`, and
+`b = −u⁻¹D^p u`). Route (complete): by induction on `1 ≤ n ≤ p`, `Dⁿ x_0 = Σ_(1≤k≤n) c_(n,k)·x_k` with
+`c_(1,1) = a` and `c_(n+1,k) = D(c_(n,k)) + a·c_(n,k−1)` (`c_(n,0) = c_(n,n+1) = 0`), so `c_(n,n) = aⁿ`, `c_(n,1) = D^(n−1)(a)`, and
 each `c_(n,k)` is one polynomial with integer coefficients in `a, Da, D²a, …`. It remains that `c_(p,k)`
 is `0` modulo `p` for `1 < k < p`. In `C = 𝔽_p[a_0, a_1, …, y_0, y_1, …]` with the derivation
 `a_j ↦ a_(j+1)`, `y_j ↦ a_0·y_(j+1)`, `D^p y_0 = Σ_k c_(p,k)(a_0, a_1, …)·y_k`. On `C[1/a_0]` the
