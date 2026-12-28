@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~70",
+  "head": "5e3058669a6a2cbd3723ff8702cc6a6c4be37f0d",
+  "pr": 7685,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-28",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 98 changed lines since 0eaa575: the nine README lines (renumbered citations of SchemeAndStackFoundations and the new Layer 1 Dependencies sentence) resolved against SchemeAndStackFoundations at this head; R01 the Dependencies sentence cites §2.28 (Godement cochains) where §2.29 is meant; R02 the merge commit rewrites goals/GRH-items.md and goals/LMFDB-items.md and the head conflicts with main in both (git merge-tree). Dependency check 0 problems, section check 0 findings, sign check one line in untouched text, elaboration of Suggested.lean with ten sorry warnings only; fingerprint kinds not verifiable (no merge to check). Previous C01 repaired with a slip (R01), C02 repaired, C03 and N01-N04 carried.",
+  "text": "a978695cff0aaedb",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The merge of `main` rewrites `goals/GRH-items.md` and `goals/LMFDB-items.md`, which lie outside the pull request's folders, and the head now conflicts with `main` in both",
+    "where": "restore goals/GRH-items.md and goals/LMFDB-items.md to their text on main",
+    "raised": "PRREVIEW-AlgebraicModuliForArithmeticGeometry~70"
+   }
+  ]
+ }
+}
