@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15996 mistakes recorded on the board: 8957 misprints, 4218 errors, 2295 gaps, 526 unparsed bullets.
+15999 mistakes recorded on the board: 8958 misprints, 4220 errors, 2295 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15067,6 +15067,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §18, topological motivation, printed p. 118, milne-notes line 4635: the source says the compact-X specialization is H_c^r(U,F)=H^r(X,F); it should be H^r(X,j_!F), as in Definition 18.1; F is originally defined only on U; affects a stated result. Found by CohomologicalPointCounting (ERRATA-CohomologicalPointCounting at 4bd7237, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at §29, before Lemma 29.25, printed p. 174, milne-notes line 6731: the source says z(α) is the order of α; it should be the order of its centralizer Z(α) in G; α itself maps to −1 in Z and has infinite order; affects the proof. Found by CohomologicalPointCounting (ERRATA-CohomologicalPointCounting at 4bd7237, 2026-10-23, codex gpt-6-astra).
 
+## MilneADT
+
+- **Misprint** at III, paragraph following Lemma 5.8, printed p. 270: the source says the source attributes Cartier semilinearity to clause (ii); it should be refer to clause (i); affects nothing. Found by CrystalsAndSyntomicWindowsPartII (#48181 at f2fd8a4, 2026-12-28, codex gpt-6-astra).
+- **Error** at III, proof of Theorem 5.6, printed p. 269: the source says connected schemes étale over the smooth perfect-base scheme are integral; it should be use reducedness, which suffices; affects the proof; A connected reducible perfect scheme, with the identity smooth map and identity étale cover, refutes integrality. Found by CrystalsAndSyntomicWindowsPartII (#48181 at f2fd8a4, 2026-12-28, codex gpt-6-astra).
+
 ## MilneCFT
 
 - **Gap** at Ch. II Remark 3.5, p. 81 (MilneCFT line 3813–3817): the source says the periodicity isomorphism is cup product with the class of the chosen character and postpones the proof; it should be proved, as 8.4 plans; affects a stated result. Found by CohomologyOfGroups (#15095 at 7bfdf06, 2026-11-14, claude fable).
@@ -19762,6 +19767,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Lemma 2.12, p.18 (proof; also ¶2.7): the source says the cyclotomic factor stays irreducible after reduction modulo a prime ℓ (over 𝔽_ℓ) in the local-chart Taylor comparison; it should be an argument using only separability and handling every irreducible factor: Φ₅ splits over 𝔽₁₁ with roots 3, 4, 5, 9; affects the proof. Found by  (#155 at , 2026-10-23, backfill from earlier reviews (claude opus)).
 - **Misprint** at Lemma 4.2(a), pp. 52–53: the source says the truncation τ*_n is a left adjoint; it should be a right adjoint, as the displayed formula shows; affects nothing. Found by  (#149 at , 2026-10-23, backfill from earlier reviews (claude opus)).
 - **Misprint** at Lemma B.2, p.77 (two-term localisation resolution): the source says the differential multiplies by the q-factorial P_i; it should be multiplication by 1−q^(i+1) (corrected sign/index), so the augmentation vanishes on the image (with P₁ the defect is q/((1−q)(1+q))≠0); affects the proof. Found by  (#156 at , 2026-10-23, backfill from earlier reviews (claude opus)).
+- **Error** at Remark A.7, printed p. 72: the source says for x in J and n ≥ 1 the iterated q-divided power γ_q^(n)(x) equals y_0 + Σ_{i≥1} p^(−2(p^(i−1)+⋯+1)) (q−1)^(p−2+i) y_i in (D⊗ℚ)[[q−1]], with every y_i in D and y_0 admitting divided powers; it should be y_0 is a polynomial in q−1 of degree less than p−1 with coefficients in D, whose constant coefficient admits divided powers, and y_i lies in D for i ≥ 1; for p = 2 this is the printed statement; affects a stated result; With P = ℤ_p[x]^∧_p, δ(x) = 0, S = ℤ_p and J = (x) one has γ_q(x) = (x^p/p)·(p/[p]_q), whose coefficient of q−1 is −((p−1)/2)·x^p/p; at p = 3 this is −x³/3, a nonzero element of D, while the printed sum starts at (q−1)² and y_0 does not depend on q. Read in the arXiv copy (version 2), text extraction. The corrected form is the one proved in the Tau Ceti library (TauCeti.QCrys.exists_iterate_gamma_eq_add). The source says the remark is not needed for its Theorem A.1; where else the source uses the remark was not examined; a journal version was not compared.. Found by HabiroCohomologyFoundations (? at , 2026-12-27, claude fable).
 
 ## Wagner, q-Witt vectors and q-Hodge complexes, arXiv:2410.23078v5
 
