@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Commit 25d68c0 (the head of github.com/openai/math on 2026-12-25), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by CrystallineCohomology/Theory.lean; the other 34 files of the locator were read at the same commit. Same key as the family's other manifests."
-cited_for = ["1.1", "1.5", "2.2", "2.3", "3.4", "3.6"]
+cited_for = ["1.1", "2.2", "2.3", "3.4"]
 
 [[source]]
 id = "OAI26TCD"
