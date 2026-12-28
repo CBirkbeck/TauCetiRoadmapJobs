@@ -1,0 +1,1179 @@
+{
+ "roadmap": "AbelianDualityOnToriPartII",
+ "title": "Abelian duality on tori, part II: local laws, the residue character of vector groups, the Frobenius and Verschiebung steps, and the duality at the characteristic",
+ "parent": "AbelianDualityOnTori",
+ "summary": "Part II of AbelianDualityOnTori: the step at the characteristic of the duality for abelian schemes over the torus Spec F_p[T, T^-1] with supports through the two Laurent ends. Residue duality on the torus (Layer 0), laws and the residue character of vector groups (Layer 1), the Verschiebung and Frobenius sequences (Layer 2), the loom formula, the two watches, the test at p and the instance of the duality class under fourteen classes, with a class-free test at p (Layer 3). Clause targets carry flattened ids: 1.1a is the README's 1.1(a), and so on. Serves the finiteness of Sha and the BSD formula over global function fields (DivisorClassesOnSurfacesOverFiniteFields) through FunctionFieldLeadingTermsPartII.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Residue duality on the torus",
+   "targets": [
+    {
+     "id": "0.11a",
+     "kind": "definition",
+     "name": "residueDiff",
+     "statement": "For a commutative ring R and a = (a_0, a_inf) in R((T)) x R((T)), diff a (i) = a_0[i] - a_inf[-i]; for z in R[T, T^-1], <a, z> = Res_0(iota_0(z) a_0 dT/T) + Res_inf(iota_inf(z) a_inf dT/T), with Res_0(b dT/T) = b[0] and Res_inf(b dT/T) = -b[0] (dT/T = -dS/S, S = T^-1 the variable of R((T)) at infinity).",
+     "hypotheses": [
+      "R a commutative ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Residue.lean (diff)"
+     },
+     "prerequisites": [
+      "mathlib:LaurentSeries",
+      "mathlib:LaurentPolynomial",
+      "mathlib:HahnSeries",
+      "tauceti:TauCeti.LaurentSeries.residueForm",
+      "roadmap:NeronModelsAndHeights §1.1(a)"
+     ],
+     "api": [
+      {
+       "name": "diff_linear",
+       "role": "linearity",
+       "statement": "diff is R-linear"
+      },
+      {
+       "name": "pairing_monomial",
+       "role": "evaluation",
+       "statement": "<a, T^j> = diff a (-j)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "param_at_infinity",
+       "kind": "non-example",
+       "statement": "diff(iota T) = 0 for iota T = (T, T^-1); reading a_inf in T instead of S gives diff(iota T)(1) = 1"
+      },
+      {
+       "name": "sign_at_infinity",
+       "kind": "computation",
+       "statement": "over Z, <iota(1), 1> = 1 + (-1) = 0; without the sign of dT/T = -dS/S it would be 2"
+      }
+     ]
+    },
+    {
+     "id": "0.11",
+     "kind": "theorem",
+     "name": "residueDuality_torus",
+     "statement": "(a) diff is onto R^Z with kernel iota(R[T, T^-1]), so (R((T)) x R((T)))/iota(R[T, T^-1]) = R^Z; (b) <a, z> = sum_j z[j] diff a (-j), <iota w, z> = 0, and a -> <a, .> is an R-linear bijection from the quotient onto Hom_R(R[T, T^-1], R); (c) diff(iota(T^i) a)(0) = diff a (-i); (d) over F_p, with (pi b)[j] = b[pj] and C1 = pi - 1 at both ends, diff(C1 a)(i) = diff a (pi) - diff a (i), i.e. <C1 a, z> = <a, z^p - z>; the kernel of z -> z^p - z on G_p is F_p; the class of a is in the image of C1 iff diff a (0) = 0.",
+     "hypotheses": [
+      "R a commutative ring; (d) for R = F_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Residue.lean (diagonal, sequences, anti, anti_spec, diff_wild, diff_T)"
+     },
+     "prerequisites": [
+      "target:0.11a",
+      "tauceti:TauCeti.LaurentSeries.residueForm_single_right",
+      "roadmap:NeronModelsAndHeights §1.1(a)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2(a) (Laurent examples)",
+      "roadmap:JacobianChallenge §B.2",
+      "gap:completed-compact-cohomology-residue-duality"
+     ],
+     "api": [
+      {
+       "name": "quotient_equiv",
+       "role": "isomorphism",
+       "statement": "(R((T))^2)/iota(R[T,T^-1]) = R^Z through diff"
+      },
+      {
+       "name": "residue_dual_equiv",
+       "role": "duality",
+       "statement": "the quotient is the full R-linear dual of R[T, T^-1]"
+      },
+      {
+       "name": "C1_transpose",
+       "role": "transposition",
+       "statement": "<C1 a, z> = <a, z^p - z> over F_p"
+      }
+     ],
+     "tests": [
+      {
+       "name": "residue_example",
+       "kind": "computation",
+       "statement": "a = (T^-1, 0): <a, T> = 1 = diff a (-1), diff a (0) = 0"
+      },
+      {
+       "name": "transpose_example",
+       "kind": "computation",
+       "statement": "a = (T^-1, 0): <C1 a, T> = -1 = diff a (-p) - diff a (-1)"
+      },
+      {
+       "name": "image_of_C1",
+       "kind": "non-example",
+       "statement": "the class of (1, 0) has diff (0) = 1 and pairs to 1 with 1 in ker(z^p - z), so it is not in im C1"
+      },
+      {
+       "name": "zero_ring",
+       "kind": "degenerate",
+       "statement": "R = 0: all modules vanish"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Laws and scalars on the torus over F_p",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "album",
+     "statement": "An album is a commutative group A.gp over U_p with abelian groups val_A(s) for ring maps s : G_p -> R, additive bijections code_s from the points A.gp(s), and additive move_phi along phi with phi o s = t, code carrying the maps of points to move; plain albums; the albums of G_m (val = R^x) and G_a (val = R).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Law.lean"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityAndLifting §1.1(a)",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1(f)"
+     ],
+     "api": [
+      {
+       "name": "move_comp",
+       "role": "functoriality",
+       "statement": "move along a composite is the composite of moves; move_id = id"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.1b",
+     "kind": "definition",
+     "name": "seed",
+     "statement": "A seed for s : G_p -> R is (PB) for (R, s(T)); it gives delta with delta(sT) = sT, pi, dlog1 a = a^-1 delta a and C1 = pi - 1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Gen.lean"
+     },
+     "prerequisites": [
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2(a)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2(b)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "seed_values",
+       "kind": "computation",
+       "statement": "on G_p: pi(T) = 0, C1(T) = -T, pi(T^p) = T, dlog1 T = 1"
+      },
+      {
+       "name": "pi_variant",
+       "kind": "non-example",
+       "statement": "pi(sum c_i^p t^i) = c_0^p would give pi(T^p) = T^p"
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "definition",
+     "name": "lead",
+     "statement": "A lead f : A -> B is a family act_s : val_A(s) -> val_B(s) over local rings with seeds, commuting with move.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Law.lean"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1d",
+     "kind": "definition",
+     "name": "locus",
+     "statement": "s : X -> U_p is a locus when X is locally noetherian with regular local rings and G_p -> O_x has a seed at every geometric point x.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Gen.lean"
+     },
+     "prerequisites": [
+      "mathlib:IsRegularLocalRing",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing",
+      "target:1.1b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "non_locus",
+       "kind": "non-example",
+       "statement": "Spec G_p[X] -> U_p is regular with T a unit but its strict local rings at closed points have rank p^2 over their p-th powers, so no one-element p-basis"
+      }
+     ]
+    },
+    {
+     "id": "1.1e",
+     "kind": "construction",
+     "name": "law",
+     "statement": "A law is a lead with maps of etale sheaves et_s : (A.gp)_s -> (B.gp)_s on every locus, equal to act on stalks (through code); every lead extends to a law (make), uniquely; pull, comp, zero, add, id, modeled and raw.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Law.lean; CompactSupportDuality/LawEt.lean"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "target:1.1d",
+      "target:1.1f",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2(a)",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2(c)"
+     ],
+     "api": [
+      {
+       "name": "make",
+       "role": "constructor",
+       "statement": "every lead extends to a law"
+      },
+      {
+       "name": "ext",
+       "role": "extensionality",
+       "statement": "laws with equal act have equal et on every locus"
+      },
+      {
+       "name": "pull",
+       "role": "naturality",
+       "statement": "et commutes with pull-back between loci"
+      }
+     ],
+     "tests": [
+      {
+       "name": "raw_power",
+       "kind": "compatibility",
+       "statement": "raw of the p-th power on the plain album of G_m has act a -> a^p"
+      }
+     ]
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "specialization_criterion",
+     "statement": "For X locally noetherian and F an etale sheaf with injective specialization maps: compatible stalk families are sections, compatible stalk maps are maps of sheaves; if X has regular local rings, O_x -> O_y is injective and the sheaf of points of a separated commutative group over a locally noetherian base has injective specialization maps.",
+     "hypotheses": [
+      "X locally noetherian",
+      "for the last clause: regular local rings, B separated of finite type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Gen.lean"
+     },
+     "prerequisites": [
+      "roadmap:AbelianDualityOnTori §1.2(b)",
+      "tauceti:TauCeti.IsRegularLocalRing.isDomain",
+      "mathlib:Module.Flat",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2(a)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "separatedness",
+       "kind": "non-example",
+       "statement": "two copies of Spec of a DVR glued along the generic point: a non-separated group whose sheaf of points has a non-injective specialization map"
+      }
+     ]
+    },
+    {
+     "id": "1.1g",
+     "kind": "theorem",
+     "name": "short_four_exact",
+     "statement": "Short f g and Four f g k (conditions over strictly henselian local rings with seeds) give exact sequences of sheaves on every locus; on global points of a locus Spec R, act determines et.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/LawEt.lean"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.1f",
+      "mathlib:AlgebraicGeometry.Scheme.isConservative_pointSmallEtale"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1h",
+     "kind": "theorem",
+     "name": "law_pocket",
+     "statement": "The identity, the ends iota_v and cG are seeds; Spec R of a principal ideal domain with a seed is a locus; a law gives a map of pockets and f.compact i on HC^i, compatible with comp, add, zero, id; tails is endPair after code, onto when H^1(U_p, A) = 0, and f.compact 1 (tails a) = tails(act a_v).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/PocketLaw.lean"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.1g",
+      "tauceti:LaurentPolynomial.instIsPrincipalIdealRing",
+      "roadmap:AbelianDualityOnTori §1.5(b)",
+      "roadmap:AbelianDualityOnTori §2.8(c)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2(e)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2 (Laurent examples)",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1(e)",
+      "roadmap:CrystalsAndSyntomicWindowsPartVI §1.1(f)",
+      "roadmap:NeronModelsAndHeights §1.1(a)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2a",
+     "kind": "theorem",
+     "name": "logCartier_four",
+     "statement": "Under (Cart), 0 -> G_m -> G_m -> G_a -> G_a -> 0 by power, dlog, wild is a Four; power.compact i = p.",
+     "hypotheses": [
+      "(Cart)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Scalar.lean"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.1g",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.7",
+      "roadmap:AbelianDualityOnTori §2.8(b)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "global_sections",
+       "kind": "non-example",
+       "statement": "on G_p, C1 misses 1; after G_p[x]/(x^p - x + 1), C1(x^p) = 1: exact as sheaves, not on sections"
+      }
+     ]
+    },
+    {
+     "id": "1.2b",
+     "kind": "theorem",
+     "name": "QC_vanishing",
+     "statement": "(QC): H^i(X_et, O_X) = 0 for affine X, i > 0. Under (QC): H^i(X, G_a) = 0 for affine X over U_p, HC^i(G_a) = 0 for i > 1, tails onto HC^1(G_a). (QC) holds on Mathlib's small etale site.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EtaleCohomology/QC.lean; CompactSupportDuality/Scalar.lean"
+     },
+     "prerequisites": [
+      "target:1.1h",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "roadmap:SchemeAndStackFoundations §2.10",
+      "roadmap:SchemeAndStackFoundations §2.27",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine",
+      "mathlib:CategoryTheory.Sheaf.H",
+      "roadmap:AbelianDualityOnTori §2.8(c)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2c",
+     "kind": "theorem",
+     "name": "tails_Ga",
+     "statement": "tails a = 0 iff a = iota(z); wild.compact 1 (tails a) = tails(C1 a); (scale z).compact 1 (tails a) = tails(iota(z) a).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Scalar.lean"
+     },
+     "prerequisites": [
+      "target:1.1h",
+      "roadmap:AbelianDualityOnTori §2.8(c)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2d",
+     "kind": "theorem",
+     "name": "signal_residue",
+     "statement": "Under (Cart), signal tr = tr o delta_E2 o delta_E1 kills wild.compact 1; under (Cart) and (QC), for tr rich: detection, source, and an additive f : F_p -> Q/Z with value 1/p with f(diff a (0)) = signal tr (tails a); so signal is f applied to the residue pairing. As (Cart) and (QC) hold, these hold for every rich trace.",
+     "hypotheses": [
+      "(Cart)",
+      "(QC)",
+      "tr rich"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Residue.lean (signal_detect, signal_source)"
+     },
+     "prerequisites": [
+      "target:0.11",
+      "target:1.2a",
+      "target:1.2b",
+      "target:1.2c",
+      "roadmap:AbelianDualityOnTori §2.6(a)",
+      "roadmap:AbelianDualityOnTori §2.8(d)",
+      "roadmap:AbelianDualityOnTori §3.10(d)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "signal_on_1",
+       "kind": "computation",
+       "statement": "signal tr (tails(1, 0)) = f(1) != 0, while signal kills im wild"
+      },
+      {
+       "name": "zero_trace",
+       "kind": "non-example",
+       "statement": "the zero trace is not rich and detection fails for it"
+      }
+     ]
+    },
+    {
+     "id": "1.2e",
+     "kind": "theorem",
+     "name": "vectorGroup_duality",
+     "statement": "For column m, single, proj, dot z: (proj i).compact n x = 0 for all i implies x = 0; under (QC) HC^n(G_a^m) = 0 for n > 1; under (Cart) and (QC), for tr rich, x -> dual tr x is a bijection HC^1(G_a^m) -> Hom(G_p^m, Q/Z).",
+     "hypotheses": [
+      "(Cart)",
+      "(QC)",
+      "tr rich"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Column.lean (source)"
+     },
+     "prerequisites": [
+      "target:1.2d",
+      "roadmap:AbelianDualityOnTori §2.7(c)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m_zero",
+       "kind": "degenerate",
+       "statement": "m = 0: both sides are 0"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Wp",
+     "statement": "(W_p): every p-torsion element of H^2(Spec k[T, T^-1], G_m) is 0, from SchemeAndStackFoundations §2.16; the library's route uses (QC), (Cart) and the surjectivity of C1 on k[T, T^-1].",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/WildBr.lean (wild_br)"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §2.16",
+      "target:1.1h",
+      "target:1.2a",
+      "target:1.2b",
+      "roadmap:CrystalsAndSyntomicWindows §1.1(f)(ii)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4",
+      "roadmap:AbelianDualityOnTori §3.11(b)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "geometric_needed",
+       "kind": "non-example",
+       "statement": "on G_p, (C1 b)[0] = 0 always, so the route fails on U_p"
+      },
+      {
+       "name": "C1_example",
+       "kind": "computation",
+       "statement": "p = 2, c = T: b = T has C1(b) = T"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The Frobenius and Verschiebung steps",
+   "targets": [
+    {
+     "id": "2.4a",
+     "kind": "theorem",
+     "name": "verschiebung_step",
+     "statement": "vup = vtilde o c.pt : X'(s) -> U.E(s) is natural with U.p o vup = V; under (AS) it is injective with image ker pc; under (AS) Short vLift pcLaw; with no class Short vector (raw U.p); HC^i(V) = (raw U.p).compact i o vLift.compact i.",
+     "hypotheses": [
+      "(AS) where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Steps.lean"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.1h",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(h)",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(i)",
+      "roadmap:CrystalsAndSyntomicWindows §3.4",
+      "roadmap:AbelianDualityAndLifting §3.5",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(b)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(c)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "X = Y = 0: all groups vanish"
+      },
+      {
+       "name": "pc_vtilde",
+       "kind": "compatibility",
+       "statement": "pc o vtilde = 0 gives pcLaw o vLift = 0 with no class"
+      }
+     ]
+    },
+    {
+     "id": "2.4b",
+     "kind": "theorem",
+     "name": "frobenius_step",
+     "statement": "u = dlog_delta o d.pt in P.basis coordinates; under (RV) with (Y, X, [B^t]) a dual pair, J has (Cross); under (Cart) F(Y(s)) = ker u; under (Cart) and (RV) with the dual pair, Four F u cLaw.",
+     "hypotheses": [
+      "(Cart)",
+      "(RV)",
+      "(Y, X, [B^t]) a dual pair"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Steps.lean"
+     },
+     "prerequisites": [
+      "target:1.1g",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.1(e)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.8",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §3.5(c)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §3.5(e)",
+      "roadmap:AbelianDualityAndLifting §1.1(b)",
+      "roadmap:AbelianDualityAndLifting §1.1(g)",
+      "roadmap:AbelianDualityAndLifting §3.5(a)",
+      "roadmap:AbelianDualityAndLifting §3.6(a)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cross_needed",
+       "kind": "non-example",
+       "statement": "for G_m with J = 0, C(dlog1 T) = pi(1) = 1 != 0"
+      }
+     ]
+    },
+    {
+     "id": "2.4c",
+     "kind": "theorem",
+     "name": "global_points",
+     "statement": "u, pc, U.i and vup commute with the maps from global points; basePC = pc on U.E(U_p) -> G_p^n.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Steps.lean"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "target:2.4b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "cartier_transposition",
+     "statement": "asOp z = basePC(U.i z); local identity z.C(w) = C1(z^(p).w) + pc(U.i z).w; the square for asOp z = 0; under (Cart) dual tr (cLaw.compact 1 x) z = dual tr x (asOp z); under (Cart) and (QC), tr rich, detection of im cLaw.compact 1.",
+     "hypotheses": [
+      "(Cart)",
+      "(QC) and tr rich for detection"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Transpose.lean"
+     },
+     "prerequisites": [
+      "target:1.1h",
+      "target:1.2d",
+      "target:1.2e",
+      "target:2.4a",
+      "target:2.4b",
+      "roadmap:CrystalsAndSyntomicWindows §2.3(h)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2(a)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §3.5(c)",
+      "roadmap:AbelianDualityOnTori §2.6(a)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scalar_case",
+       "kind": "compatibility",
+       "statement": "n = 1, M = L = 1: asOp z = z^p - z, cLaw = wild, equals 0.11(d)"
+      },
+      {
+       "name": "local_identity_n1",
+       "kind": "computation",
+       "statement": "z C(w) = pi(z^p w) - l z w; dropping pc(U.i z).w fails at z = w = 1, l = 0"
+      }
+     ]
+    },
+    {
+     "id": "2.6a",
+     "kind": "construction",
+     "name": "shift",
+     "statement": "shift sigma x y a = sigma(x^(p), d.pt y) + p.a: a morphism of biextensions B' -> B' over (F o V, id), equal to p.a on the axes.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Shift.lean"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "roadmap:AbelianDualityAndLifting §3.5",
+      "roadmap:AbelianDualityAndLifting §3.6(a)",
+      "roadmap:AbelianDualityAndLifting §3.6(b)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "axes",
+       "kind": "degenerate",
+       "statement": "shift sigma 0 y a = p.a"
+      }
+     ]
+    },
+    {
+     "id": "2.6b",
+     "kind": "construction",
+     "name": "whistle",
+     "statement": "whistle P d x y a = P(x, d.pt y, a), with properties (1)-(6): natural and additive, vanishing at (x, F y, p a), dlog1 a on the axes, the vector formula, C1(whistle) = pc(x).u(y), vanishing at (vup x, y, shift).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Whistle.lean"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "target:2.6a",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §1.2(b)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §3.5(c)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_groups",
+       "kind": "degenerate",
+       "statement": "X = Y = 0: whistle = dlog1 a and (5) is C1 o dlog1 = 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Pairings on boundaries, the test at p and the duality theorem",
+   "targets": [
+    {
+     "id": "3.7a",
+     "kind": "theorem",
+     "name": "grid_boundaries",
+     "statement": "In a grid of short exact sequences of cochain complexes in an abelian category with t o m = 0 and the four commutations, delta_L(delta_bot x) = -delta_top(delta_R(f x)).",
+     "hypotheses": [
+      "abelian category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Grid.lean"
+     },
+     "prerequisites": [
+      "mathlib:CochainComplex",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact.δ",
+      "mathlib:CategoryTheory.Abelian.Pseudoelement"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "explicit_grid",
+       "kind": "computation",
+       "statement": "the explicit grid over Z of the README: delta_L delta_bot (1) = alpha, delta_top delta_R (1) = -alpha"
+      }
+     ]
+    },
+    {
+     "id": "3.7b",
+     "kind": "construction",
+     "name": "unwind_shuttle",
+     "statement": "Unwinds of B at x into an album and shuttles from (B, x) to (C, x') over g, with their laws; edge, projection and ends on pockets.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Weave.lean"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.1h",
+      "roadmap:AbelianDualityAndLifting §3.6(d)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7c",
+     "kind": "theorem",
+     "name": "loom_formula",
+     "statement": "Under (Cart), for a loom over (B, x, C, x', g, l, z), a pocket I, b with 0 -> Y -> Y' -> I -> 0 short exact, a with a o b = l and w in H^1(C(I)): cap(tr, B^t)(delta w)(x) = -dual tr (H^1(C(a)) w) z.",
+     "hypotheses": [
+      "(Cart)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Loom.lean"
+     },
+     "prerequisites": [
+      "target:3.7a",
+      "target:3.7b",
+      "target:1.2a",
+      "target:1.2d",
+      "target:1.2e",
+      "roadmap:AbelianDualityOnTori §3.10(c)",
+      "roadmap:AbelianDualityAndLifting §3.6(d)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_loom",
+       "kind": "degenerate",
+       "statement": "X = Y = 0: both sides vanish"
+      }
+     ]
+    },
+    {
+     "id": "3.7d",
+     "kind": "construction",
+     "name": "two_looms",
+     "statement": "loomF x over (B, U.p x, B', F(U.p x), F_Y, u, basePC x) and loomV y over (B'^t, y, C, y, vLift, pcLaw, u y).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Grids.lean"
+     },
+     "prerequisites": [
+      "target:3.7c",
+      "target:2.4c",
+      "target:2.6a",
+      "target:2.6b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8a",
+     "kind": "theorem",
+     "name": "cotype_formula",
+     "statement": "Under (Cart), with a bend sigma and the four-term hypothesis e: for x with V x = 0, vup x = U.i z, asOp z = 0, and y, w with delta_snd w = H^2(C(e.lift)) y: cap(tr, B'^t)(y)(x) = dual tr w z, no sign.",
+     "hypotheses": [
+      "(Cart)",
+      "bend sigma",
+      "hypothesis e"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Cotype.lean"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.6a",
+      "target:2.6b",
+      "target:3.7c",
+      "roadmap:AbelianDualityOnTori §2.8(b)",
+      "roadmap:AbelianDualityOnTori §2.8(d)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8b",
+     "kind": "theorem",
+     "name": "cotype_lifting",
+     "statement": "Under (QC): delta_snd onto; under (QC) and (AS), tr rich: lifting, zero and onto-ness.",
+     "hypotheses": [
+      "(QC)",
+      "(AS)",
+      "tr rich"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Cotype.lean"
+     },
+     "prerequisites": [
+      "target:3.8a",
+      "target:1.2e",
+      "target:2.4a",
+      "target:2.5",
+      "roadmap:AbelianDualityOnTori §2.6(a)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8c",
+     "kind": "theorem",
+     "name": "F_watch",
+     "statement": "Under (Cart), (QC), (AS), tr rich: the F-character given e; given (RV), the dual pair (Y, X, [B^t]) and sigma, a watch for (B^t, B'^t, F_Y, V_X).",
+     "hypotheses": [
+      "(Cart)",
+      "(QC)",
+      "(AS)",
+      "(RV) for the watch",
+      "tr rich"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Wild.lean; CompactSupportDuality/Watch.lean; CompactSupportDuality/Lock.lean"
+     },
+     "prerequisites": [
+      "target:3.8b",
+      "target:3.7d",
+      "target:2.4b",
+      "roadmap:AbelianDualityOnTori §2.6(c)",
+      "roadmap:AbelianDualityOnTori §3.10(c)",
+      "roadmap:AbelianDualityOnTori §3.10(e)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "signs_cancel",
+       "kind": "computation",
+       "statement": "cap(tr, B^t)(y)(U.p x~) = -psi(basePC x~) = chi(U.p x~)"
+      }
+     ]
+    },
+    {
+     "id": "3.8d",
+     "kind": "theorem",
+     "name": "V_watch",
+     "statement": "Under the same classes, tr rich, a bend sigma, no (RV) and no dual pair: the V-character and a watch for (B', B, V_X, F_Y).",
+     "hypotheses": [
+      "(Cart)",
+      "(QC)",
+      "(AS)",
+      "tr rich"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Wild.lean; CompactSupportDuality/Watch.lean"
+     },
+     "prerequisites": [
+      "target:3.7d",
+      "target:1.2e",
+      "target:2.4a",
+      "target:2.4b",
+      "roadmap:AbelianDualityOnTori §2.6(c)",
+      "roadmap:AbelianDualityOnTori §3.10(c)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lock_n1",
+       "kind": "degenerate",
+       "statement": "Lock(d, d, 1, 1) holds for every pairing d"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "duality_instance",
+     "statement": "Given the fourteen classes, for every prime p and every proof h that the compact frame of G_m over U_p is good, there is a trace calibrated for h that satisfies duality; on the way, the test at p for every rich trace and dual pair under the nine classes at p, and the two watches.",
+     "hypotheses": [
+      "(Dual)",
+      "(Isog)",
+      "(Rig)",
+      "(FV)",
+      "(Ext)",
+      "(UV)",
+      "(Pulse)",
+      "(RV)",
+      "(Cart)",
+      "(AS)",
+      "(Top)",
+      "(Tame)",
+      "(RE) at universe 0",
+      "(QC)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Duality.lean (watch_both, test_char, duality, theory); Assembly/BirchSwinnertonDyer.lean (Flat.Theory.functionBSD)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.8c",
+      "target:3.8d",
+      "roadmap:AbelianDualityOnTori §1.1(d)",
+      "roadmap:AbelianDualityOnTori §1.3(c)",
+      "roadmap:AbelianDualityOnTori §1.4(b)",
+      "roadmap:AbelianDualityOnTori §1.5(b)",
+      "roadmap:AbelianDualityOnTori §2.6(b)",
+      "roadmap:AbelianDualityOnTori §2.6(d)",
+      "roadmap:AbelianDualityOnTori §2.8(e)",
+      "roadmap:AbelianDualityOnTori §3.9(b)",
+      "roadmap:AbelianDualityOnTori §3.9(c)",
+      "roadmap:AbelianDualityOnTori §3.9(d)",
+      "roadmap:AbelianDualityOnTori §3.9(e)",
+      "roadmap:AbelianDualityOnTori §3.10(c)",
+      "roadmap:AbelianDualityOnTori §3.10(e)",
+      "roadmap:AbelianDualityOnTori §3.11(c)",
+      "roadmap:AbelianDualityOnTori §3.11(d)",
+      "roadmap:AbelianDualityOnTori §3.12(c)",
+      "roadmap:AbelianDualityAndLifting §1.1(b)",
+      "roadmap:AbelianDualityAndLifting §2.3",
+      "roadmap:AbelianDualityAndLifting §2.4",
+      "roadmap:AbelianDualityAndLifting §3.5(a)",
+      "roadmap:AbelianDualityAndLifting §3.5(b)",
+      "roadmap:AbelianDualityAndLifting §3.5(c)",
+      "roadmap:AbelianDualityAndLifting §3.6(c)",
+      "roadmap:AbelianDualityAndLifting §3.6(e)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(e)",
+      "roadmap:CrystalsAndSyntomicWindows §3.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §3.5(d)",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §3.5(e)",
+      "roadmap:SchemeAndStackFoundations §2.28"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_pair",
+       "kind": "degenerate",
+       "statement": "A = D = U_p: HC^i(A) = 0 and the zero pairing splits"
+      },
+      {
+       "name": "calibration",
+       "kind": "computation",
+       "statement": "u = (T, 1): tr(cup_n(endPair(T, 1))) = 1/n"
+      },
+      {
+       "name": "VF_degree",
+       "kind": "compatibility",
+       "statement": "deg(V o F) = p^2 = deg [p] on an elliptic curve"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "example",
+     "name": "comparison",
+     "statement": "Comparison with Milne III 5.1, 5.6, 5.9-5.11, 8.1, 8.2, 8.5, 9.1-9.7 and II 5.1-5.2, Suzuki 3.1.3, 3.2.1, 3.4.1, 4.1.4, 4.2.2-4.2.11 and the manuscript Section 13.2.1; no statement depends on it.",
+     "hypotheses": [],
+     "locator": {
+      "source": "MilneADT",
+      "where": "III, Theorem 8.2 (p. 290) and the other locators of the README"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "testAtP_classFree",
+     "statement": "(a) For every prime p, rich trace tr and biextension B of (X, Y) with (X, Y, [B]) a dual pair, the test at p for B holds, with no class argument. (b) Given (Top) and (RE), the duality class holds.",
+     "hypotheses": [
+      "(b): (Top) and (RE)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CompactSupportDuality/Duality.lean (test_char, duality), with the classes replaced by their owners' theorems"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "target:1.2b",
+      "target:1.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.3",
+      "roadmap:AbelianDualityAndLifting §2.3",
+      "roadmap:AbelianDualityAndLifting §2.4",
+      "roadmap:AbelianDualityAndLifting §3.5(b)",
+      "roadmap:AbelianDualityAndLifting §3.5(c)",
+      "roadmap:AbelianDualityAndLifting §3.6(e)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.2(e)",
+      "roadmap:AbelianDualityAndLiftingPartII §1.6",
+      "roadmap:CrystalsAndSyntomicWindows §3.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.4",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §2.8",
+      "roadmap:CrystalsAndSyntomicWindowsPartII §3.5(d)",
+      "roadmap:AbelianDualityOnTori §1.3(d)",
+      "roadmap:AbelianDualityOnTori §2.8(e)",
+      "roadmap:AbelianDualityOnTori §3.11(c)",
+      "roadmap:AbelianDualityOnTori §3.12(c)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_pair",
+       "kind": "degenerate",
+       "statement": "X = Y = 0: the lock and the torsion clause are trivial"
+      },
+      {
+       "name": "not_for_Gm",
+       "kind": "non-example",
+       "statement": "(G_m, G_m) is not a dual pair; HC^3(G_m) has nonzero p-torsion where a rich trace takes 1/p"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "AbelianDualityOnTori",
+   "sections": [
+    "§1.1",
+    "§1.1(d)",
+    "§1.2(b)",
+    "§1.3(c)",
+    "§1.3(d)",
+    "§1.4(b)",
+    "§1.5(b)",
+    "§2.6(a)-(d)",
+    "§2.7(c)",
+    "§2.8(b)-(e)",
+    "§3.9(a)-(e)",
+    "§3.10(c)-(e)",
+    "§3.11(a)-(d)",
+    "§3.12(c)"
+   ],
+   "what": "the base: pockets, HC, endPair, traces, cap, locks, Splits, watches, the duality class, the calibrated trace and the step away from p"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "sections": [
+    "§1.1(e)",
+    "§1.2(a)",
+    "§1.2(b)",
+    "§1.2(e)",
+    "§1.2 (Laurent examples)",
+    "§2.4",
+    "§2.7",
+    "§2.8",
+    "§3.5(c)",
+    "§3.5(d)",
+    "§3.5(e)"
+   ],
+   "what": "unit p-bases, delta, pi, dlog, the Cartier class, its etale form, (Cross) from Verschiebung, pulses, (Pulse), (RV)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindows",
+   "sections": [
+    "§1.1(f)(ii)",
+    "§2.3(h)",
+    "§2.3(i)",
+    "§3.4"
+   ],
+   "what": "Artin-Schreier on k, pc, the lift of Verschiebung, (AS)"
+  },
+  {
+   "roadmap": "CrystalsAndSyntomicWindowsPartVI",
+   "sections": [
+    "§1.1(e)",
+    "§1.1(f)"
+   ],
+   "what": "pockets, compact complexes, the pocket of a group"
+  },
+  {
+   "roadmap": "AbelianDualityAndLifting",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(b)",
+    "§1.1(g)",
+    "§2.3",
+    "§2.4",
+    "§3.5",
+    "§3.5(a)-(c)",
+    "§3.6(a)-(e)"
+   ],
+   "what": "groups over a base, dual pairs, tangent modules, (Isog), (Dual), F, V, (FV), the degree of V, biextensions, bends, row extensions, (Ext), (Rig)"
+  },
+  {
+   "roadmap": "AbelianDualityAndLiftingPartII",
+   "sections": [
+    "§1.2(b)",
+    "§1.2(c)",
+    "§1.2(e)",
+    "§1.6"
+   ],
+   "what": "universal vector extensions and (UV)"
+  },
+  {
+   "roadmap": "NeronModelsAndHeights",
+   "sections": [
+    "§1.1(a)",
+    "§1.1(b)"
+   ],
+   "what": "G_p, L_p, the end maps, the torus and its ends"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+   "sections": [
+    "§1.2(a)-(c)"
+   ],
+   "what": "the etale sheaf of points of a commutative group scheme; its SchemeAndStackFoundations section 2.28 is (RE)"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§2.6",
+    "§2.10",
+    "§2.16",
+    "§2.27",
+    "§2.28",
+    "§3.1",
+    "§3.3",
+    "§3.11 (planned)"
+   ],
+   "what": "quasi-coherent cohomology, comparison of topologies, G_m on curves, Godement cochains, (RE), and the planned residue duality for completed cohomology with supports"
+  },
+  {
+   "roadmap": "JacobianChallenge",
+   "sections": [
+    "§B.2"
+   ],
+   "what": "the residue trace and the residue theorem"
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A0.3"
+   ],
+   "what": "rigidity, giving (Rig)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartII",
+   "what": "plans to apply the duality class (3.9, 3.12(b))"
+  },
+  {
+   "roadmap": "FunctionFieldLeadingTermsPartIV",
+   "what": "plans to name the closed term of the instance"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "completed-compact-cohomology-residue-duality",
+   "title": "Completed cohomology with supports of a vector bundle on an affine curve, and its residue duality",
+   "neededBy": [
+    "0.11"
+   ],
+   "detail": "For X smooth projective geometrically irreducible over a field k, S a nonempty finite set of closed points, U = X - S and E locally free of finite rank: (i) Gamma(U, E) embeds discretely in the sum of the completed stalks, the quotient is H^1 of the fibre of RGamma(U, E) -> sum RGamma(Spec K^_x, E^_x) (Zariski or etale), its only nonzero cohomology, and equals lim_n H^1(X, E(-nD)); (ii) the residue pairing with Gamma(U, E^v (x) Omega^1) (residues of JacobianChallenge §B.2) is a bijection onto the full k-linear dual; (iii) over F_q, with the trace to F_p and an injective F_p -> Q/Z, onto all additive characters. Filed home: SchemeAndStackFoundations §3.3, after curve_serre_duality; planned as the section at the end of its Layer 3 (§3.11, §3.9 and §3.10 being claimed by open work).",
+   "needs": "A statement that the completed cohomology with supports of a vector bundle on an affine curve is the full k-linear dual of the sections of its dual twisted by differentials under the residue pairing.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 3: curves, divisors and Picard objects"
+  }
+ ]
+}
