@@ -258084,10 +258084,42 @@
    "reported": "2026-12-28",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48181#issuecomment-8136804742"
+  },
+  {
+   "kind": "misprint",
+   "source": "MilneADT",
+   "locator": "III, the paragraph after Lemma 5.8, printed p. 270",
+   "says": "clause (ii) gives the semilinearity of the Cartier operator",
+   "should": "clause (i)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "job": "REV-DESIGN-CrystalsAndSyntomicWindowsPartII~2",
+   "board_pr": 48181,
+   "head": "77877f6",
+   "reported": "2026-12-28",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48181#issuecomment-8138199291"
+  },
+  {
+   "kind": "error",
+   "source": "MilneADT",
+   "locator": "III, proof of Theorem 5.6, printed p. 269",
+   "says": "connected schemes étale over `X` are integral",
+   "should": "reduced, which is what the vanishing uses (a perfect base may be reducible and connected)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "CrystalsAndSyntomicWindowsPartII",
+   "job": "REV-DESIGN-CrystalsAndSyntomicWindowsPartII~2",
+   "board_pr": 48181,
+   "head": "77877f6",
+   "reported": "2026-12-28",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48181#issuecomment-8138199291"
   }
  ],
- "scanned_to": "2026-12-28T02:31:50Z",
- "updated": "2026-12-28T02:39:23Z",
+ "scanned_to": "2026-12-28T03:42:40Z",
+ "updated": "2026-12-28T03:53:47Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
