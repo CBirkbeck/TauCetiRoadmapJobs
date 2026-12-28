@@ -1,0 +1,5 @@
+{"additions": [
+ {"slug": "neron-regular-base-change", "supplier": "NeronModelsAndSemistableAbelianVarieties", "layer": "Layer 1: Néron models and their uniqueness", "id": "1.12", "title": "Base change along regular maps of discrete valuation rings"},
+ {"slug": "lie-bundle-smooth-group", "supplier": "NeronModelsAndSemistableAbelianVarieties", "layer": "Layer 1: Néron models and their uniqueness", "id": "1.13", "title": "The Lie bundle of a smooth group scheme"},
+ {"slug": "neron-identity-finite-index", "supplier": "NeronModelsAndSemistableAbelianVarieties", "layer": "Layer 2: special fibres and component groups", "id": "2.10", "title": "Finite index of the sections of the identity component"}
+]}
