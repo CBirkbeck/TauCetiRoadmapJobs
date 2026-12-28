@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~50",
+  "head": "de06a880c680d8552730aad6a163015fd8ba45d9",
+  "pr": 9792,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 121 changed lines since 83e3e2c. Checked the added sections 1.3, 1.4 and 3.4 statement by statement with computed instances (Vec(C2), Fibonacci, Fib x Fib, Rep(A5), C3 over Q(z), Rep(C3) and Vec(C3) over Q); read Nikshych Corollary 4.8 and the proof of Theorem 3.2, EGNO Definition 7.13.1 and Proposition 8.5.1, DGNO Proposition 3.7 at their locators; resolved the 14 PresentationsOfMonoidalCategories citations of 3.4 on main; opened TauCeti.globalDim_ne_zero and Mathlib's Center declarations at the pins; the added list lines are true. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 15 sorry warnings only. The previous review's corrections are repaired except the numbering collision with two other open pull requests, kept as the one small correction.",
+  "text": "ab78ab8728823318",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "de06a880c680d8552730aad6a163015fd8ba45d9",
+   "head": "de06a880c680d8552730aad6a163015fd8ba45d9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The pull request that merges second renumbers its added section and every citation of that section when it is rebased onto the first.",
+    "where": "the rebase of whichever of #9792, #7707 (§1.3) and #6762 (§3.4) merges second",
+    "raised": "PRREVIEW-BraidedFusionAndModularData~50"
+   }
+  ]
+ }
+}
