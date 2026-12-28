@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldLeadingTerms~3",
+  "head": "8ed44a0359411f7933ff2088c2a430451b0d6f30",
+  "pr": 9842,
+  "folder": "FunctionFieldLeadingTerms",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 107 changed lines since 2bc5d87; verified R01 ownership repair and retained C01 numbering collision, changed seeded item 1.27 against OAI26lib DualAbelianFamily.lean, all five supplier citations, consumers, filed ownership, changed wording and PR prose. All worker automatic checks passed; independent dependency and section checks passed; Suggested.lean and six elaborated signatures checked with only sorry warnings. Previous scope and licence questions retained for human reviewers.",
+  "text": "ceb201df70441f18",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8ed44a0359411f7933ff2088c2a430451b0d6f30",
+   "head": "8ed44a0359411f7933ff2088c2a430451b0d6f30",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The second supplier pull request to merge must renumber its addition in `TauCetiRoadmap/EtaleCohomologyFoundations/README.md` and its citations; the four compact-support references in `TauCetiRoa",
+    "where": "EtaleCohomologyFoundations addition in the second of #8224 and #9832 to merge",
+    "raised": "PRREVIEW-FunctionFieldLeadingTerms~3"
+   }
+  ]
+ }
+}
