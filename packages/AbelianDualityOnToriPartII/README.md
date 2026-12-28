@@ -127,8 +127,8 @@ the two watches whose composite is the test at `p`, and assembles the duality th
   3.4; CrystalsAndSyntomicWindowsPartII §§1.1, 1.2, 2.4, 2.7, 2.8 and 3.5, with the paragraph *Laurent
   examples* of its §1.2; CrystalsAndSyntomicWindowsPartVI §1.1; AbelianDualityAndLifting §§1.1, 2.3, 2.4, 3.5
   and 3.6; AbelianDualityAndLiftingPartII §1.2; NeronModelsAndHeights §1.1). The needs line of a section
-  names these roadmaps without ids, and the `### Dependencies` of each layer lists, section by section,
-  the ids used.
+  names these roadmaps without ids, except NeronModelsAndHeights, which it cites by section, and the
+  `### Dependencies` of each layer lists, section by section, the ids used.
 - **Locators.** Paths in OAI26lib locators are relative to the folder
   `lean/OAI/AlgebraicGeometry/FunctionFieldBSD` of the repository at the commit the references give; CSD
   is its subfolder `CompactSupportDuality` and ASM the file `Assembly/BirchSwinnertonDyer.lean`.
@@ -219,7 +219,7 @@ over `𝔽_p`, through residue duality on curves, is 0.13.
 
 *Needs:* Mathlib `LaurentSeries`, `LaurentPolynomial`, `LaurentPolynomial.invert`, `HahnSeries`; Tau Ceti
 `LaurentPolynomial.toLaurentSeries`, `LaurentSeries.contract`, `TauCeti.LaurentSeries.residueForm`,
-`TauCeti.LaurentSeries.residueForm_single_right`; and the sections of NeronModelsAndHeights and
+`TauCeti.LaurentSeries.residueForm_single_right`; NeronModelsAndHeights §1.1; and the sections of
 CrystalsAndSyntomicWindowsPartII that the Dependencies of this layer list for this section.
 
 **Checks.**
@@ -282,8 +282,7 @@ function field, with its product formula.
 *Status.* T1.
 
 *Needs:* §0.11; SchemeAndStackFoundations Layer 3 (its section on completed cohomology with supports of a
-vector bundle on an affine curve); JacobianChallenge §B.2; and the sections of NeronModelsAndHeights that
-the Dependencies of this layer list for this section.
+vector bundle on an affine curve); JacobianChallenge §B.2; NeronModelsAndHeights §1.1.
 
 **Checks.**
 
@@ -401,8 +400,10 @@ Route. (f) T2, the library's route: for a section `t` over an étale neighbourho
 (by compatibility) and under specialisation (by injectivity of the specialization maps), and so is its
 complement; both are then unions of irreducible components of the locally noetherian `W`, hence closed, so
 the set is open and closed and contains the connected component of `x`; the local sections so obtained glue,
-sections with the same germs being equal. Injectivity of `O_x → O_y`: `O_x`
-is a regular local ring, hence a domain (Tau Ceti `TauCeti.IsRegularLocalRing.isDomain`), and `O_y` is
+sections with the same germs being equal. Injectivity of `O_x → O_y`: `O_x`, the colimit of the étale
+neighbourhoods of a regular local ring of `X` pointed at `x`, is regular (Tau Ceti
+`TauCeti.StrictHenselization.isRegularLocalRing`), hence a domain (Tau Ceti
+`TauCeti.IsRegularLocalRing.isDomain`), and `O_y` is
 flat over it and nonzero, so an element killed in `O_y` acts by `0` on a nonzero flat module, which forces
 it to be `0`. For `B`: since `O_x → O_y` is injective, `Spec O_y → Spec O_x` is schematically dense, and two
 points of the separated `B` over `O_x` that agree over `O_y` agree, their equaliser being a closed subscheme
@@ -427,11 +428,12 @@ clopen-locus argument is the library's.
 
 *Needs:* Mathlib `IsRegularLocalRing`, `Module.Flat`, `IsPrincipalIdealRing`,
 `AlgebraicGeometry.Scheme.smallEtaleTopology`, `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`;
-Tau Ceti `TauCeti.IsRegularLocalRing.isDomain`, `TauCeti.IsStrictlyHenselianLocalRing`,
-`LaurentPolynomial.instIsPrincipalIdealRing`; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; and the
-sections of CrystalsAndSyntomicWindowsPartII, CrystalsAndSyntomicWindowsPartVI, AbelianDualityOnTori,
-AbelianDualityAndLifting and NeronModelsAndHeights that the Dependencies of this layer list for this
-section.
+Tau Ceti `TauCeti.StrictHenselization.isRegularLocalRing`, `TauCeti.IsRegularLocalRing.isDomain`,
+`TauCeti.IsStrictlyHenselianLocalRing`,
+`LaurentPolynomial.instIsPrincipalIdealRing`; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2;
+NeronModelsAndHeights §1.1; and the sections of CrystalsAndSyntomicWindowsPartII,
+CrystalsAndSyntomicWindowsPartVI, AbelianDualityOnTori and AbelianDualityAndLifting that the Dependencies of
+this layer list for this section.
 
 **Checks.**
 
@@ -623,7 +625,8 @@ projection `U.p : U.E → X`, the sequence `0 → R^n → U.E(s) → X(s) → 0`
 `c.pt : X′(s) → X(twist s)`, natural in `s`, with the relative Frobenius `F = c.fr : X → X′` and, `X` being
 smooth, the Verschiebung `V = c.versch : X′ → X` (AbelianDualityAndLifting 3.5(a)); `d : Y′ → Y` is one for
 `Y`, with `F : Y → Y′` and, for `Y` smooth, `V : Y′ → Y`; the statements that use `V` on `Y` or its tangent map
-`J` (2.4(b), and `cLaw` wherever it occurs) take `Y` smooth, as it is in every dual pair. All groups are read
+`J` (in 2.4(b), the clause on (Cross) and the Four, not the one on the kernel of `u`; and `cLaw` wherever it
+occurs) take `Y` smooth, as it is in every dual pair. All groups are read
 through their plain albums unless said otherwise.
 
 ### 2.4 The two exact sequences
@@ -664,7 +667,7 @@ follows from CrystalsAndSyntomicWindowsPartII 2.8 for the smooth `Y` with no cla
 `J` by CrystalsAndSyntomicWindowsPartII 2.8, and (AS) by CrystalsAndSyntomicWindows 3.4 given the degree class
 of AbelianDualityAndLifting 3.5(c).
 
-*Needs:* §1.1; and the sections of CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartII,
+*Needs:* §§1.1 and 1.2; and the sections of CrystalsAndSyntomicWindows, CrystalsAndSyntomicWindowsPartII,
 AbelianDualityAndLifting and AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this
 section.
 
@@ -776,7 +779,7 @@ that the Dependencies of this layer list for this section.
 
 ### Dependencies
 
-2.4 uses 1.1, CrystalsAndSyntomicWindows §§2.3(h), 2.3(i) and 3.4, CrystalsAndSyntomicWindowsPartII §§1.1(e),
+2.4 uses 1.1, 1.2, CrystalsAndSyntomicWindows §§2.3(h), 2.3(i) and 3.4, CrystalsAndSyntomicWindowsPartII §§1.1(e),
 2.4, 2.8, 3.5(c) and 3.5(e), AbelianDualityAndLifting §§1.1(b), 1.1(g), 3.5(a), 3.5(c) and 3.6(a), and
 AbelianDualityAndLiftingPartII §§1.2(b) and 1.2(c). 2.5 uses 1.1, 1.2, 2.4, CrystalsAndSyntomicWindows
 §2.3(h), CrystalsAndSyntomicWindowsPartII §§1.2(a), 2.4 and 3.5(c), and AbelianDualityOnTori §2.6(a). 2.6
@@ -1027,7 +1030,7 @@ suffix functionBSD), several of which rest on deep terms of the parts named.
 theorem with no class argument are 3.12. (OAI26lib, CSD/Duality.lean
 (watch_both, test_char, duality, theory), CSD/Spec.lean, ASM (Flat.Theory.functionBSD).)
 
-*Needs:* §§1.3 and 3.8; and the sections of AbelianDualityOnTori, AbelianDualityAndLifting,
+*Needs:* §§1.2, 1.3 and 3.8; and the sections of AbelianDualityOnTori, AbelianDualityAndLifting,
 AbelianDualityAndLiftingPartII, CrystalsAndSyntomicWindows and CrystalsAndSyntomicWindowsPartII that the
 Dependencies of this layer list for this section.
 
@@ -1166,7 +1169,7 @@ CrystalsAndSyntomicWindowsPartII that the Dependencies of this layer list for th
 
 3.7 uses 1.1, 1.2, 2.4, 2.6, AbelianDualityOnTori §§1.1, 2.8(b) and 3.10(c), and AbelianDualityAndLifting
 §3.6(d). 3.8 uses 1.2, 2.4, 2.5, 2.6, 3.7, AbelianDualityOnTori §§2.6(a), 2.6(c), 2.8(b), 2.8(d), 3.10(c) and
-3.10(e), and AbelianDualityAndLifting §3.5(a) (for a Check only). 3.9 uses 1.3, 3.8, AbelianDualityOnTori
+3.10(e), and AbelianDualityAndLifting §3.5(a) (for a Check only). 3.9 uses 1.2, 1.3, 3.8, AbelianDualityOnTori
 §§1.1(c), 1.1(d), 1.3(c), 1.4(b), 1.5(b), 2.6(b), 2.6(d), 2.8(e), 3.9(b)–3.9(e), 3.10(c), 3.10(e), 3.11(c), 3.11(d)
 and 3.12(c), AbelianDualityOnTori §3.11(a) (for a Check only), AbelianDualityAndLifting §§1.1(b), 2.3, 2.4,
 3.5(a), 3.5(b), 3.5(c), 3.6(c) and 3.6(e), AbelianDualityAndLiftingPartII §1.2(e), CrystalsAndSyntomicWindows
@@ -1261,6 +1264,9 @@ coefficients, and does not plan flat duality on curves (Milne, III, Theorem 8.2)
 - `TauCeti.LaurentSeries.residueForm` and `TauCeti.LaurentSeries.residueForm_single_right`: the residue form
   `(f, g) ↦ (f·g)[−1]` on `R((T))`, with `residueForm f (T^n·r) = f[−1 − n]·r`; so `Res_0(b dT/T) = b[0]` is
   `residueForm b T⁻¹` (0.11).
+- `TauCeti.StrictHenselization.isRegularLocalRing`: the colimit of the étale neighbourhoods of a regular local
+  ring, pointed in a field through a local map (the strict henselisation among them), is a regular local ring
+  (1.1(f)).
 - `TauCeti.IsRegularLocalRing.isDomain`: a regular local ring is a domain (1.1(f)).
 - `TauCeti.IsStrictlyHenselianLocalRing`: strictly henselian local rings (1.1(g)).
 - `LaurentPolynomial.instIsPrincipalIdealRing`: `K[T, T⁻¹]` is a principal ideal domain for every field `K`
