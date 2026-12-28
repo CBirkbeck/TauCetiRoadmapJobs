@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~28",
+  "head": "29c84988eb2e2455f3c470030f898133e562ba2a",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since acdd3a3; checked: the two §11.4 repairs against IFT pp. 7, 100-104 (locator of Proposition 4, the retraction of t2 t1^-1 under both conventions, the chain for [x1,y1]=d), the two library theorems at the pin, the pull request's title and description against the head (previous C03 repaired), the fingerprint report (record stale for §11.4 after the repair: one small correction), elaboration (sorry the only warning, 12 times), the automatic checks (all passed), dependency check 0 problems, section check 0 findings; seeded sample: no target in the changed passage; two format notes carried over",
+  "text": "c4f8d1e6d2ba2f8b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "29c84988eb2e2455f3c470030f898133e562ba2a",
+   "head": "29c84988eb2e2455f3c470030f898133e562ba2a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `goals/fingerprint-changes/FreeGroupsAndLimitGroups-corrections.toml`, the `to_fp` of the `[[section]]` entry `FreeGroupsAndLimitGroups.11.4` must become `4613daa1691c` (it is `7694d7b9e3ee`).",
+    "where": "goals/fingerprint-changes/FreeGroupsAndLimitGroups-corrections.toml, the to_fp of two entries",
+    "raised": "PRREVIEW-FreeGroupsAndLimitGroups~28"
+   }
+  ]
+ }
+}
