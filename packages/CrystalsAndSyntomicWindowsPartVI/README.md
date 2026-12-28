@@ -67,10 +67,13 @@ coefficients (3.6), and tails, spans and the comparison with its constant (3.7).
   separably closed residue field). Rings and schemes lie in one universe; Godement cochains on the
   small étale site are products over geometric points and lie one universe higher
   (SchemeAndStackFoundations, its section on Godement cochains on the small étale site), and so do the
-  complexes of 1.1(e)–(i) and of Layer 3. The formal library OAI26lib works in universe `0`; where a
-  section says that the collection's Lean development proves a statement, the universe-`0` case is
-  meant, it follows from the general statement by specialisation, and this roadmap says of it only
-  that Lean accepts a proof, by the repository's own account; nothing was built for it.
+  complexes of 1.1(e)–(i) and of Layer 3 and the sheaf that 3.5(a) builds from a presheaf on charts,
+  whose sections are families over geometric points; wherever that sheaf or its sections are compared
+  with a sheaf or a group in the universe of `X` (3.5(a)(ii), 3.5(b), 3.6(c) and the Checks of 3.5),
+  the latter is first lifted to the universe above. The formal library OAI26lib works in universe `0`;
+  where a section says that the collection's Lean development proves a statement, the universe-`0`
+  case is meant, it follows from the general statement by specialisation, and this roadmap says of it
+  only that Lean accepts a proof, by the repository's own account; nothing was built for it.
 - **The prime and the rings of the punctured line.** `p` is a prime. `G = 𝔽_p[T, T⁻¹]`; the ends are
   `v ∈ {0, ∞}`, with `Lᵥ = 𝔽_p((T))` and `ιᵥ : G → Lᵥ` sending `T` to `T` at `0` and to `T⁻¹` at `∞`
   (NeronModelsAndHeights §1.1(a)). `k` is the algebraic closure of `𝔽_p`, `a` its arithmetic
@@ -831,7 +834,7 @@ Status: (a)–(c) T2; (d), (e) T1 given (a)–(c). (OAI26lib, SyntomicCohomology
 SyntomicCohomology/ProbeResolution.lean: upgrade, botBar_surjective, liftP_injective, pair, diff,
 liftP_of_zero, lift_cycle.)
 
-*Needs:* §2.3; ReductiveGroupsPartII Layer RG2.3 (the section on Lang's theorem over a strictly
+*Needs:* §§2.2, 2.3; ReductiveGroupsPartII Layer RG2.3 (the section on Lang's theorem over a strictly
 henselian ring that CrystalsAndSyntomicWindowsPartII adds to it as its Addition 3); Tau Ceti
 `TauCeti.IsStrictlyHenselianLocalRing`; and the sections of CrystalsAndSyntomicWindows,
 CrystalsAndSyntomicWindowsPartII, AbelianDualityAndLifting and AbelianDualityAndLiftingPartII that the
@@ -872,14 +875,14 @@ AbelianDualityAndLifting §1.1 (its clause (a), points of a group), AbelianDuali
 models), CrystalsAndSyntomicWindowsPartIV §2.3 (its clause (c), the index set of a model),
 CrystalsAndSyntomicWindowsPartIV §3.4 (its clause (e), packages), CrystalsAndSyntomicWindows §2.3 (its
 clauses (h) and (i)), CrystalsAndSyntomicWindowsPartII §1.1 (its clause (e)) and
-CrystalsAndSyntomicWindowsPartII §2.4 (its clause (5)). 2.4 needs 2.3, Tau Ceti's strictly henselian
-local rings and, for (a), the case `𝔾_aⁿ` of the section on Lang's theorem that
-CrystalsAndSyntomicWindowsPartII adds to ReductiveGroupsPartII Layer RG2.3 as its Addition 3; of the
-family it uses CrystalsAndSyntomicWindows §2.3 (its clauses (h) and (i)), CrystalsAndSyntomicWindows
-§3.4 (the Artin–Schreier statement), CrystalsAndSyntomicWindowsPartII §2.4 (the Cartier statement),
-CrystalsAndSyntomicWindowsPartII §3.5 (its clause (e)), AbelianDualityAndLifting §1.1 (its clause (b),
-dual pairs) and AbelianDualityAndLiftingPartII §1.2 (its clause (c): a group with a universal vector
-extension is an abelian scheme).
+CrystalsAndSyntomicWindowsPartII §2.4 (its clause (5)). 2.4 needs 2.2 (Euler lifts and unit
+`p`-bases), 2.3, Tau Ceti's strictly henselian local rings and, for (a), the case `𝔾_aⁿ` of the
+section on Lang's theorem that CrystalsAndSyntomicWindowsPartII adds to ReductiveGroupsPartII Layer
+RG2.3 as its Addition 3; of the family it uses CrystalsAndSyntomicWindows §2.3 (its clauses (h) and
+(i)), CrystalsAndSyntomicWindows §3.4 (the Artin–Schreier statement), CrystalsAndSyntomicWindowsPartII
+§2.4 (the Cartier statement), CrystalsAndSyntomicWindowsPartII §3.5 (its clause (e)),
+AbelianDualityAndLifting §1.1 (its clause (b), dual pairs) and AbelianDualityAndLiftingPartII §1.2 (its
+clause (c): a group with a universal vector extension is an abelian scheme).
 
 ## Layer 3: Coefficient systems, the window and the syntomic window comparison
 
@@ -1063,7 +1066,7 @@ exist.
 Routes. (a) T1 given 3.5(a): by induction on `n` along `0 → M̄_n → M̄_(n+1) → (I → S) → 0` (first map
 `x ↦ p·x` on representatives, second the reduction `ν`), a triple at every probe: injective since
 `p^(n+1) | p x` implies `pⁿ | x` (`p` regular), exact since `ker ν = p·M`, onto since `ρ` is; the case
-`n = 0` is the empty power, and the quotient is the `I`-th power of the structure presheaf
+`n = 0` is the zero system, and the quotient is the `I`-th power of the structure presheaf
 (3.5(a)(iii), (iv)). The tails: the reading of `φ x` is `φ_W` applied to the coefficients of the
 reading of `x`, so orders are kept. (b) T1. (i) In the long exact sequence
 `⋯ → H^(i−1)(∏ L) → Hⁱ(tot) → Hⁱ(U × ∏ D) → Hⁱ(∏ L) → ⋯` the groups `H^q(U)` and `H^q(Lᵥ)` vanish for
@@ -1274,7 +1277,7 @@ with trivial reduction, which has a filtration with coherent graded pieces, and 
 topology than Zariski's (OAI26TCD, §13.3.1, pp. 68–69, after Definition 13.10); here the
 corresponding step for the module coefficients of 3.6(a) is (QC).
 
-*Needs:* §§0.8, 1.1, 2.3, 2.4, 3.5, 3.6; SchemeAndStackFoundations §§2.10 and 2.11;
+*Needs:* §§0.8, 1.1, 2.2, 2.3, 2.4, 3.5, 3.6; SchemeAndStackFoundations §§2.10 and 2.11;
 SchemeAndStackFoundations Layer 2 (its section on étale direct images along integral morphisms); Tau
 Ceti `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine`; and the sections of
 AbelianDualityAndLifting, AbelianDualityAndLiftingPartII, CrystalsAndSyntomicWindows,
@@ -1284,7 +1287,9 @@ layer list for this section.
 **Checks.**
 - *The constant.* For `a = 0`, `b = 1` the constant `a + 2b + 2 = 4` gives, at `n = 1`, `j ≥ 4` and
   `⌊j/2⌋ ≥ 2 ≥ b·n`. The choice `C = a + b = 1` would allow `j = 1`, where `⌊j/2⌋ = 0 < b·n = 1` and
-  the bottom window `(0, 0)` is empty. For `a = b = 0` the choice `C = a + 2b = 0` would allow `j = 0`,
+  the bottom window `(0, 0)` is empty. For `a = 0`, `b = 3` and `n = 1` the choice
+  `C = a + b + 2 = 5` would allow `j = 5`, where `⌊j/2⌋ = 2 < b·n = 3`, while `a + 2b + 2 = 8` gives
+  `⌊j/2⌋ ≥ 4 ≥ 3`. For `a = b = 0` the choice `C = a + 2b = 0` would allow `j = 0`,
   where 3.6(b)(i) fails (its second Check), and `C = a + 2b + 1 = 1` would allow `j = 1`, where the
   bottom depth `⌊j/2⌋` is `0`. So both the `2b` and the `+ 2` are used.
 - *Degrees.* For `T`, `M`, `B` with cohomology in degree `1` only, `fibre α` has cohomology in degrees
@@ -1313,7 +1318,8 @@ the small étale site), Mathlib's affine étale site and Tau Ceti's strictly hen
 needs 1.1, 2.2, 2.3, 3.5 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (its clause (a),
 stalks); of the family it uses CrystalsAndSyntomicWindows §1.1 (its clauses (d), (f), (i), (j) and
 (k): Laurent coefficients in `ℤ_p`, readings, supports, tails and the window projection with its
-rule). 3.7 needs 0.8 (its clause (f)), 1.1, 2.3, 2.4, 3.5 and 3.6 and, for (g),
+rule). 3.7 needs 0.8 (its clause (f)), 1.1, 2.2 (the local probes, and for (g) its
+clauses (e)(ii) and (h)), 2.3, 2.4, 3.5 and 3.6 and, for (g),
 SchemeAndStackFoundations §§2.10 and 2.11 and SchemeAndStackFoundations Layer 2 (its section on étale
 direct images along integral morphisms); of the family it uses AbelianDualityAndLifting §1.1 (its
 clause (b)), AbelianDualityAndLiftingPartII §3.5 (its clause (e)), CrystalsAndSyntomicWindows §1.1

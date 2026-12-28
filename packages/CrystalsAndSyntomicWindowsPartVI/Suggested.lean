@@ -21,8 +21,8 @@ with the few definitions they need.
 Frames are stated, as README Layer 0 states them, for cochain complexes in an abelian category;
 the fibre of a map of complexes is Mathlib's mapping cocone (the mapping cone shifted by `-1`),
 and a commutative square induces the map of fibres
-`CochainComplex.mappingCocone.mapOfHomotopy` of Tau Ceti, applied to the square. The headline theorems stated here
-are:
+`CochainComplex.mappingCocone.mapOfHomotopy` of Tau Ceti, applied to the square.
+The headline theorems stated here are:
 
 * README 0.8(b): the cup product of a good frame commutes with the connecting map of a short exact
   sequence of frames with no sign (`Frame.cup_comp_δ`), with the connecting map of a fibre
