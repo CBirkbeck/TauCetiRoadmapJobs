@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChernSimonsMatrixModels~2",
+  "head": "e3c975d142bcff4cef815baaf368a53f8914e629",
+  "pr": 9864,
+  "folder": "ChernSimonsMatrixModels",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full re-review. Both earlier findings repaired (Andreief and Schur/bialternant now consumed from pinned Tau Ceti). All eleven sampled sections recomputed: SU(2) integrals by quadrature against the closed forms, Morton sum, exact Laurent division, Jones formula, MMR limit, Hopf and modular normalisations, U(N) closed form, Adams sum, U(2)->SU(2), Weyl ratio and HOMFLY by exact Gaussian expansion, including q<0. Locators checked in Brini-Eynard-Marino, Lin-Zheng and Marino 2005 (the Marino section locators are wrong: small correction); Morton 1995, Jones 1987, Rosso-Jones 1993 not readable. 24 library declarations opened at the pins; 6 cross-roadmap citations resolved on main. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 22 sorry warnings only; one-tactic probe closes none.",
+  "text": "9da4f6eae83b7195",
+  "supplier_gaps": "add"
+ }
+}
