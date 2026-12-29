@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TransportTheoremsForMovingDomainsAndLevelSets~1",
+  "head": "953c4928e4cf0fcab9c957ba44d51b94dba3aa13",
+  "pr": 9999,
+  "folder": "TransportTheoremsForMovingDomainsAndLevelSets",
+  "date": "2026-12-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Scope check passed (first form). Seeded sample 1.1-5.2: every statement, formula and Check recomputed by hand and found true; none of the 8 cited books could be read legally, so 0 of 20 source locators were checked against the text (listed under Not verifiable). Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 20 sorry warnings only; one-tactic probe closes none of the 20; 6 Tau Ceti declarations and 15 modules opened at the pin; 8 cross-roadmap citations resolved on main; no duplicate owner found. One P2 from the downstream-use check (no provider for det DX != 0 along the flow, needed by the flux conservation of 3.3), with a Lean witness.",
+  "text": "f11f75391d3f8dc3",
+  "supplier_gaps": "add"
+ }
+}
