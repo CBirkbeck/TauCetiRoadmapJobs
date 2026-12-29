@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShoenfieldAbsoluteness~4",
+  "head": "47b5ba0fb92e88fc8f83ec03bacd2b106d4a9340",
+  "pr": 10161,
+  "folder": "ShoenfieldAbsoluteness",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 9b2c6b9: the previous small correction (Kanamori chapter) and format note N02 are repaired, the import note is carried; the changed passages (Mostowski 1959 reference and its citation in 2.1, Kanamori entry and its removal from 2.4, 'in particular' in 3.1) checked, bibliographic data of Mostowski 1959 and Kanamori's chapter checked against public records, no cited text readable; Suggested.lean unchanged and elaborates with 17 sorry warnings only; dependency check 0 problems, section check 0 findings, no supplier gap, no fingerprint change, nothing outside the folder; one small correction on the description (still says Mostowski 1955).",
+  "text": "5f9db05f95d020c3",
+  "supplier_gaps": "add"
+ }
+}
