@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SelfDualAutomorphicRepresentationsWithPrescribedRamification~1",
+  "head": "d56fc6fb423732ffedba40cc3c645bbc4158d8bd",
+  "pr": 9949,
+  "folder": "SelfDualAutomorphicRepresentationsWithPrescribedRamification",
+  "date": "2026-12-29",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Scope check passed (mainstream number theory, Chenevier-Clozel JAMS 2009). Sources: CC09 (arXiv v2) read in Chapters 1-5 and every cited numbered statement checked, Chenevier 2007 Lemma 4 checked; Arthur ITF II and Rogawski could not be fetched, the references marked 'cited after CC09' were not read in the original. Seeded sample of 15 targets checked (4.4 not verifiable). Adversarial pass computed with values (table in the report). 66 supplier-citation rows resolved on main, the substantive ones read. Dependency check: 0 problems; section check: 0 findings; targeted build and elaboration pass with sorry only; one-tactic probe closes nothing; supplier-gap check set aside as a false positive (the README only says it does not close two gaps other roadmaps already record). Findings: R01 Thm 2.12(ii) false when the centralizer has no compact torus; R02 norm criterion for ellipticity false at the identity of GL_2(R); R03 centre of the twisted centralizer misdescribed; R04 missing weight hypothesis in 5.3; R05 unowned prerequisite in 2.4.",
+  "text": "34716eb3a783ef6f",
+  "supplier_gaps": "add"
+ }
+}
