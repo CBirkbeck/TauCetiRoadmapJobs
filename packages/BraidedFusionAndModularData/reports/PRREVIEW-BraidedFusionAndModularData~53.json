@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~53",
+  "head": "5dd7727eeef6fde49f18daa4007ba7f33c86dd7a",
+  "pr": 7707,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 122 changed lines since a9661a8. Checked: the new section 1.5 with its overview clause, supplier and reference lines and three Lean statements; 5 source locators read in DGNO and EGNO (the seeded sample where it falls in the change: 1.5); 4 supplier sections on main and 5 library declarations at the pin; adversarial table with computed values on Fibonacci, Yang-Lee, Ising, semion, toric code, Rep(C2), Vec(C3), Rep(S3); elaboration (18 sorry warnings only) and one-tactic probes; dependency check 0 problems, section check 0 findings, all automatic checks passed; fingerprint record: 17 transitions editorial, correct (D01 resolved); description read against the head (one small correction on the conflict with #6418 in Suggested.lean).",
+  "text": "6cb2d3a7693d3094",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5dd7727eeef6fde49f18daa4007ba7f33c86dd7a",
+   "head": "5c4a7a888a010c2ffd7134d8a0b99197fdd24175",
+   "findings": 2,
+   "lines": 9,
+   "folders": [
+    "BraidedFusionAndModularData"
+   ],
+   "corrections": true
+  }
+ }
+}
