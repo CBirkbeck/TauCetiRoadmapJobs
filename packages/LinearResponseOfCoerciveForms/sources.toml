@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LinearResponseOfCoerciveForms"
+
+[[source]]
+id = "AKM19"
+authors = "Scott Armstrong, Tuomo Kuusi, Jean-Christophe Mourrat"
+title = "Quantitative stochastic homogenization and large-scale regularity"
+year = 2017
+venue = "Grundlehren der mathematischen Wissenschaften, Vol. 352 (2019)"
+doi = "10.1007/978-3-030-15545-2"
+arxiv = "1705.05300v2"
+locator_scheme = "theorem"
+locator = "Proposition 10.3"
+url = "https://arxiv.org/abs/1705.05300v2"
+fetched_from = "https://arxiv.org/pdf/1705.05300v2"
+fetched_at = "2026-12-29T12:42:34Z"
+sha256 = "f881368eb345a79505ee053e419f26191e1ef00dd1d470487d1d5dacb1d5150a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-29"
+version_note = "arXiv v2"
+cited_for = ["1.3"]
