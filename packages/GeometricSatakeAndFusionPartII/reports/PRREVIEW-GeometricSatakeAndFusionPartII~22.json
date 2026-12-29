@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricSatakeAndFusionPartII~22",
+  "head": "1b3bfd8c3e8f6955f8dcf2f52500b06e52533af3",
+  "pr": 9927,
+  "folder": "GeometricSatakeAndFusionPartII",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since 0497947. Checked: the corrected M_Dr of 6.5 against RZ17 Definition 3.3, Proposition 3.6, Remarks 3.9(ii), Definition 3.8 and section 5, and SW 21.7 p. 204; the new n=3 Check recomputed (dimensions 9; pieces 3,2,1; graded ranks (0,1,2); non-flatness; n=2 clause); 6.6 and the n=2 Check unaffected; the four supplier citations of 6.5 resolved on main; fingerprint record strengthened is right; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry only; no seeded target falls in changed or affected text. Two small corrections (SW locator clause; inherited gaps, untouched) and one format note (extraction line locators, untouched).",
+  "text": "f144215e86c79697",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1b3bfd8c3e8f6955f8dcf2f52500b06e52533af3",
+   "head": "3233ae6d599cc7e33b8b4122157e770b1398bd5c",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "GeometricSatakeAndFusionPartII"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
