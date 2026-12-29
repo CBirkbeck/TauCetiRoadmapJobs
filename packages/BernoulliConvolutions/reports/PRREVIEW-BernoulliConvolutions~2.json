@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BernoulliConvolutions~2",
+  "head": "4c2a8e666c1eea3d1da533875d08ef69fa27ebba",
+  "pr": 10163,
+  "folder": "BernoulliConvolutions",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full re-review of all nine seeded sections and the 21 Lean declarations; previous seven corrections and two notes assessed. All worker checks passed; dependency and section checks independently rerun with zero findings; direct Lean elaboration and scratch signatures/one-tactic probes completed. Three legal source texts read; seven primary texts inaccessible. Open-problem status at 2/3 remains unverified after a December 2026 announcement. No PR files changed.",
+  "text": "7b8825d3dfe29f82",
+  "supplier_gaps": "add"
+ }
+}
