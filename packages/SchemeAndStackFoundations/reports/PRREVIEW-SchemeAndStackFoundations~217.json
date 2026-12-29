@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~217",
+  "head": "37595ddda7c896ef1a387c69884922235c4ac320",
+  "pr": 9835,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 53 changed lines since 8c4420f. Checked: the new section 3.9 with its route and three Checks (recomputed), the added consumers sentence and reference entry, all 8 EGA IV4 locators read at the text, the cited Tau Ceti declarations at the pin, both consumers' uses, the previous review's two findings and three remarks (all repaired). Seeded sample: only 3.4 touches the change. Dependency check 0 problems, section check 0 findings, elaboration exit 0 with sorry the only warning. One small correction (the non-example Check needs a proper model), one format note (shared id 3.9).",
+  "text": "0d80c9cc27ccd526",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "37595ddda7c896ef1a387c69884922235c4ac320",
+   "head": "6b51b47b4a9531e1213acf11ef2eeb6dc90c77ad",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "4d234cb69559677cbddd80ab54fcf42e9a9e660d"
+  }
+ }
+}
