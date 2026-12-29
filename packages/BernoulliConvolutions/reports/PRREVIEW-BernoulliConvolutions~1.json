@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BernoulliConvolutions~1",
+  "head": "7d0118a3b5a2dfbc31a7b11b2452e9bfb8aae20e",
+  "pr": 10163,
+  "folder": "BernoulliConvolutions",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed. All nine sampled targets recomputed (moments, Viete product, continuity, Jessen-Wintner, Erdos and Garsia routes, three transversality double zeros, cover of (1/2,1)); statements confirmed against Varju's survey (arXiv 1608.04210), the only source that could be opened; the README's numbered locators in Jessen-Wintner, Garsia, Peres-Solomyak and Peres-Schlag-Solomyak are unconfirmed (hosts refused or paywalled). 15 pinned declarations opened; 3 supplier citations resolved on main and state what is used. Dependency check 0 problems, section check 0 findings, no supplier gap; Suggested.lean elaborates with sorry as the only warning. One form check failed (a backticked proposed name not declared), reported as a format note; none set aside.",
+  "text": "fe67183a851a7be2",
+  "supplier_gaps": "add"
+ }
+}
