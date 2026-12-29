@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~51",
+  "head": "6b51b47b4a9531e1213acf11ef2eeb6dc90c77ad",
+  "pr": 9835,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 9 changed lines since ec8eeec. Checked: the previous report's C01 and C02 repaired, C03 deferred (D01 stands), N01 not repaired and written again; the four added passages against A5.7, EtaleCohomologyFoundations F.0.4 on main and NeronModelsAndHeightsPartII 2.8, with computed instances; the title and description against the head (one small correction: the fingerprint-change record is not named); 18 fingerprint changes of Layer A4, all editorial, confirmed; no seeded sample target falls in the changed text; worker checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: After #9836, the coordinated rebase must give this pull request's first-cohomology addition the next available id and update its six citations in `TauCetiRoadmap/NeronModelsAndHeightsPartII/READM",
+    "where": "coordinated rebase and NeronModelsAndHeightsPartII citations",
+    "raised": "PRREVIEW-AbelianSchemesAndArithmeticModuli~48"
+   }
+  ],
+  "text": "798f38b50a778ec8",
+  "supplier_gaps": "add"
+ }
+}
