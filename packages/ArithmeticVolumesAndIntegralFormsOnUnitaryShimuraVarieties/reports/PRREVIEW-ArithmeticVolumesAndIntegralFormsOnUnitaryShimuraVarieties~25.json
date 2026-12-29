@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties~25",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 84083f4: the EllipticCohomology supplier contract now cites §1.4 (previous C01 repaired; §1.4 opened at this head and states the ring used in 8.19b, ranks computed in weights 12, 36 and 4); title and description checked against this head (91 READMEs, 15 Suggested.lean, 1 record file; this folder only citations); seeded sample: only 8.19b touches the change, Damerell locator re-read; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with the sorry warning only; fingerprint kinds not verifiable (no merge to check); one question for the author carried over.",
+  "text": "899e79e237947971",
+  "supplier_gaps": "add"
+ }
+}
