@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelEquivalenceRelations~12",
+  "head": "0ffdcfa2f72d63c917913a20089ef9ab5f7fccea",
+  "pr": 10120,
+  "folder": "BorelEquivalenceRelations",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 21 changed lines since c076895. Checked: the six rewritten out-of-scope bullets against GlimmEffros, HigherRecursionTheory, InvariantDescriptiveSetTheory and CountableStructureSpaces on main (9 section or layer references, all found and stating the attributed result; degenerate instances computed for Glimm-Effros, coanalytic Silver and Burgess); untouched passages on the same exclusions for contradiction; the record (6 layers kept, nothing removed); the pull request text against the head. None of the seeded sample falls in changed or affected text. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only.",
+  "text": "70858c53d11d4e77",
+  "supplier_gaps": "add"
+ }
+}
