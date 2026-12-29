@@ -1,0 +1,44 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~219",
+  "head": "17cf8a35b9c77395174920d58ebd791fe41d234f",
+  "pr": 9893,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 85 changed lines since 10d011f. Checked the one added section, 2.27 (statement, route, five Checks, Needs line) with computed instances; 9 library declarations opened at the pins; the etale Godement section it relies on read at the RankGapsOnThickCrosses head; ownership search; dependency check (0 problems), section check (0 findings) and elaboration of Suggested.lean (exit 0, sorry the only warning) rerun; no seeded sample target falls in the change; no filed text. Four small corrections, one question, no finding.",
+  "text": "05aad24064eb688b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17cf8a35b9c77395174920d58ebd791fe41d234f",
+   "head": "ce6a0fe61b49df52ddf0feff3f0c0f3468251ef8",
+   "findings": 4,
+   "lines": 25,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "ba41abd1100af164b0911775064d3bd651646716"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: At this head §2.27 is the next free id of Layer 2 on `main`.",
+    "where": "the rebase after the other Layer 2 §2.27 adders (#7685, #8268, #8864) merge",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~219"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: The section on Godement cochains on the small étale site exists only at the RankGapsOnThickCrosses head, as §2.28.",
+    "where": "the rebase after the RankGapsOnThickCrosses pull request (#7685) merges",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~219"
+   }
+  ]
+ }
+}
