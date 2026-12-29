@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TweedieDistributions~1",
+  "head": "2fd68c9ef8a218aec43aef08408534c4abb4bdd2",
+  "pr": 9954,
+  "folder": "TweedieDistributions",
+  "date": "2026-12-29",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (venues of Jorgensen 1987 and Dunn-Smyth 2005 confirmed in Crossref). All twelve sampled sections recomputed by hand (adversarial table); the README has no source locators, so none could be checked; Nolan chapter 1 read for the S0/S1 relation and Lemma 1.10; Jorgensen 1987, Jorgensen 1997 and Dunn-Smyth 2005 not readable. Folder has no Suggested.lean (worker's checks did not run); README code block and three headline statements probed in scratch and elaborate. Dependency check 0 problems, section check 0 findings (run by the reviewer). 11 StandardDistributions sections resolved on main; 11 Tau Ceti declarations opened at the pin.",
+  "text": "b707ead3f41bc70a",
+  "supplier_gaps": "add"
+ }
+}
