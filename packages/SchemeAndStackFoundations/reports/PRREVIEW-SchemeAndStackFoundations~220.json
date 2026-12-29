@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~220",
+  "head": "d3b83dd93ae11fe9f2b4064e507a7f239c9c03d8",
+  "pr": 9840,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since aac8f86: the two repairs in §4.27 (Tau Ceti declarations on its Needs line, opened at the pin under their qualified names; the scope clause on Asok's Proposition 4.3, checked against the note's convention) are correct; C02 and C03 of the previous review repaired, C01 (id §4.27 shared with #7915) now stated in the description and kept as the one non-blocking remark. Title and description checked against the head and the three other heads they name: no contradiction. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning. No sampled target lies in the changed passage.",
+  "text": "e06f2b02d6d05c91",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d3b83dd93ae11fe9f2b4064e507a7f239c9c03d8",
+   "head": "cb7d38ba14cbc89ea899797a13f458b2225ec4e8",
+   "findings": 1,
+   "lines": 46,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
