@@ -243,7 +243,6 @@
      },
      "prerequisites": [
       "target:1.1",
-      "gap:tangent-modules-group-scheme-over-base",
       "roadmap:FunctorOfPoints §4.4",
       "roadmap:FunctorOfPoints §5.1",
       "roadmap:DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1",
@@ -927,17 +926,6 @@
    "supplier": "GroupSchemesOverABase",
    "section": "§5.6 (new, at the end of Layer 5: smooth group schemes over a base)",
    "detail": "Addition 6 (filed as a paragraph of Layer 5 with its own hypotheses). For a smooth commutative group scheme G over any S and n invertible in Gamma(S, O_S), [n] is etale. Route: [n]^* acts on omega_G by n; Omega^1 = pi^* omega_G (SchemeAndStackFoundations §3.8); lifts across first-order thickenings correspond bijectively (§4.1 smooth_lifting_torsor); formally etale and lfp, hence etale (§4.1 etale_iff_formallyEtale). Checks: [n] on G_m over Z[1/n]; [p] on G_a over F_p is 0."
-  },
-  {
-   "slug": "tangent-modules-group-scheme-over-base",
-   "title": "Tangent modules of a group scheme over a base",
-   "neededBy": [
-    "1.1g"
-   ],
-   "needs": "SchemeAndStackFoundations §3.8 has omega_G = e^*Omega for a group scheme over a base but not the kernel of reduction on dual-number points over an R-point as an R-module under the group law, identified with Hom_R(s^*omega_G, R) and, for G smooth, with sections of Lie(G).",
-   "supplier": "SchemeAndStackFoundations",
-   "section": "§3.15 (new, at the end of Layer 3: curves, divisors and Picard objects)",
-   "detail": "Addition 8 (filed as a clause of §3.8). For a group scheme G over S, a ring R and an R-point s of S: ker(G(R[eps]) -> G(R)) over s is a group under the group law, isomorphic to Hom_R(s^*omega_G, R) by the universal property of differentials, R-linearly for a acting through eps |-> a eps, naturally in G and R, compatibly with base change; for G smooth these are the sections over Spec R of the pullback of Lie(G) = Hom(omega_G, O_S). Route: universal property of differentials; R[eps] x_R R[eps] = R[eps1, eps2]/(eps1, eps2)^2; the group law is the identity on the axes. The affine case is Tau Ceti derivationLinearEquivTangentKer. Checks: G_m: {1 + b eps} = R; G_a: {b eps}. Stated without FunctorOfPoints, which is downstream of SchemeAndStackFoundations; this roadmap's 1.1(g) makes the comparison with FunctorOfPoints 5.1."
   }
  ]
 }

@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AbelianDualityAndLifting~3",
+  "head": "323d26a66a13337949be1a50dcf0480b50b7d554",
+  "pr": 9810,
+  "folder": "AbelianDualityAndLifting",
+  "date": "2026-12-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 71c17c1: the repaired kernel clause of 1.1 (e) recomputed on three instances (correct); previous C01-C03 repaired, N01 not; title and description read against the head (no contradiction); the section check fails for real: SchemeAndStackFoundations 3.15, cited in eleven places including the Needs line of 1.1, is on neither main nor this branch since the pull request withdrew that supplier addition (R01, P1), with FunctorOfPoints 5.1 and JetSchemesAndArcSpaces 5.2 read as the owners to cite; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning.",
+  "text": "df0d1cce7db10124",
+  "supplier_gaps": "add"
+ }
+}
