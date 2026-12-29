@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldLeadingTermsPartIII~2",
+  "head": "a19e192fbaa4d16104f0eb4a49609041d88d016d",
+  "pr": 9939,
+  "folder": "FunctionFieldLeadingTermsPartIII",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review at the head the previous review read (no change since). Sample: all 11 sections (1.1-1.3, 2.4-2.8, 3.9, 3.10, 3.12) against OAI26lib (91 declaration names in 34 files, 17 statements read), OAI26TCD and Dwo62 locators; adversarial table with computed values for every sampled section, the four headlines and the supplier addition RD.6.100; 43 supplier citations opened at the open heads (AbelianDualityAndLiftingPartII at f94006c); 29 Mathlib names elaborated, 7 Tau Ceti names read; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, one-tactic probe closes nothing; filed text 11 sections, no departure. Two small corrections: sign-free AbelianDualityAndLiftingPartII citations hide that supplier (merge order lacks #9941); one sentence on where Part IV names 3.10. One licence question for the human reviewers.",
+  "text": "63eafd9167724b8d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a19e192fbaa4d16104f0eb4a49609041d88d016d",
+   "head": "9a79767cdcd6d617030d338b9579001aa3c82eae",
+   "findings": 2,
+   "lines": 21,
+   "folders": [
+    "FunctionFieldLeadingTermsPartIII"
+   ],
+   "corrections": true,
+   "onto": "fbca9e020bc0a57375976e1f07d0867e0b44c25a"
+  }
+ }
+}
