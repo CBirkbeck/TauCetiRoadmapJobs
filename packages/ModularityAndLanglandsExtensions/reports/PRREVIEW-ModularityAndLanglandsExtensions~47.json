@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~47",
+  "head": "3926cdb84dbd4430607d32194e255b8b58ddbf6f",
+  "pr": 10086,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 9db03a8. Checked the re-pointed citations (AutomorphicFormsOnReductiveGroups 5.8a; EnhancedDerivedSheaves E0.2, E0.4, E5:presentability.1) against the supplier READMEs, all 24 supplier citations of 1.2, 5.7 and 5.8, the reader's parse of the rewritten Needs lines (read_citations, drop_ambiguous, gen_goals Closure), the fingerprint kinds (3 editorial, correct), the description, and trial merges with #4629 (conflict on lines 2754 and 2796) and #6810. Previous review's C01 was repaired on the Needs line but not in the body; its C02 was repaired in substance as unsigned lists (R01). The seeded sample lies outside the change. Automatic checks all passed; reruns: depcheck 0 problems, sections 0 findings; Suggested.lean unchanged, elaborates with only the sorry warning.",
+  "text": "a15c566665b1e054",
+  "supplier_gaps": "add"
+ }
+}
