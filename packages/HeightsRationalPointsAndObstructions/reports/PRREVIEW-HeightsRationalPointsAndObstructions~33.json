@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~33",
+  "head": "37595ddda7c896ef1a387c69884922235c4ac320",
+  "pr": 9835,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 15 changed lines since 8c4420f; checked that the previous finding R01 is repaired (section 1.20 over any constant field), recomputed its five clauses, route and four Checks with c = log q or 1, resolved its 10 supplier citations and the added consumer line, Milne locators re-read; the seeded sample lies outside the change; automatic checks all passed, dependency and section checks 0 problems, Suggested.lean elaborates with sorry the only warning; D01 stands; one small correction on untouched text",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The entries for §1.20 in the supplier contract and in the Dependencies of Layer 1 can only land together with a classification record in `goals/fingerprint-changes/`, a file outside the two this ",
+    "where": "the contract and Layer 1 Dependencies entries need a goals/fingerprint-changes record",
+    "raised": "PRREVIEW-HeightsRationalPointsAndObstructions~32"
+   }
+  ],
+  "text": "0d80c9cc27ccd526",
+  "supplier_gaps": "add"
+ }
+}
