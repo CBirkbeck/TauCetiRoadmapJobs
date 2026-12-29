@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~218",
+  "head": "aac8f86a5d86c4fed3be49de7b3a1993f0026694",
+  "pr": 9840,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 45 changed lines since ece7efb; the added section 4.27 (Jouanolou's device) checked clause by clause with computed instances, its route through 2.3 and 2.6 and the pinned Mathlib and Tau Ceti declarations opened, Asok09 Proposition 4.3 and Remark 4.4 read at their locators (Jouanolou 1973 paywalled, not verifiable), duplication searched on main, open heads and pins, its citations in CrystalsAndSyntomicWindows read at this head; none of the fifteen sampled targets lies in changed or affected text; dependency check 0 problems, section check 0 findings, automatic checks all passed, Suggested.lean elaborates with sorry the only warning; the previous review's three small corrections are unrepaired and carried, none blocking",
+  "text": "b7d7dfca13ab4d60",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "aac8f86a5d86c4fed3be49de7b3a1993f0026694",
+   "head": "d3b83dd93ae11fe9f2b4064e507a7f239c9c03d8",
+   "findings": 3,
+   "lines": 7,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  }
+ }
+}
