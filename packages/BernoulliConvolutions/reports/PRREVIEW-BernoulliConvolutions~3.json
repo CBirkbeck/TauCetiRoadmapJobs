@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BernoulliConvolutions~3",
+  "head": "fe93d93fdde687e4cd3f3e6178493006ba91e8b5",
+  "pr": 10163,
+  "folder": "BernoulliConvolutions",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 15 changed lines since 4c2a8e6; checked all three previous corrections, qualified announcement, affected seeded sections 0.1, 4.2 and 4.3, two Shmerkin–Solomyak locators, affected supplier citations, computed moment and double-zero witnesses, PR description and 21 elaborated signatures. Worker automatic checks including targeted build passed; independently reran full gate, dependency and section checks, and direct Lean elaboration (14 sorry warnings only). Earlier primary-source verification limits retained.",
+  "text": "27793ee9e454bbb7",
+  "supplier_gaps": "add"
+ }
+}
