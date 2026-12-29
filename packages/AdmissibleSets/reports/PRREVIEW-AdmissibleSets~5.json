@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdmissibleSets~5",
+  "head": "64693e69b9aa79cd26d8247d1aa30562a25e5acd",
+  "pr": 6756,
+  "folder": "AdmissibleSets",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since 84ead1c: both points of the previous review (C01, the limit-case witness index of §2.4; N01, the gloss of Σ₁-elementarity) are repaired; the new index L_{γ+n} was checked by a rank count and the gloss against TransitiveModelsAndAbsoluteness §1.2 on main and the Lean hypothesis; the description was read against the head; automatic checks all passed, dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 42 sorry warnings only. No source was read anew; Barwise and Devlin remain unverifiable.",
+  "text": "5d4aa84937aac877",
+  "supplier_gaps": "add"
+ }
+}
