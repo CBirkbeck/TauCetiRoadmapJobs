@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianDualityAndLiftingPartII~2",
+  "head": "e1bce957a493635314cf936e10e15b2dc21f3967",
+  "pr": 9941,
+  "folder": "AbelianDualityAndLiftingPartII",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read. Seeded sample 1.1, 1.2, 1.6, 2.3, 2.4, 3.5, 3.7, 3.8, 3.9 checked against 15 files of OAI26lib at commit 25d68c0 and 13 Stacks tags; 81 cross-roadmap citations resolved on main and at the heads of #8015, #8589, #9810; 27 Tau Ceti and 5 Mathlib declarations opened at the pins; eight supplier sections reviewed as additions. Automatic checks all passed (dependency check 0 problems, section check 0 findings, targeted elaboration with sorry as the only warning); one-tactic probe closed none of the three theorems. Filed text: 5 sections compared, no departure. Scope line in the second form: the general headlines 1.6, 3.7-3.9 have no refereed source and are outside the maintainers' decision 1.",
+  "text": "a0f69a04d4c315d8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e1bce957a493635314cf936e10e15b2dc21f3967",
+   "head": "3f2f71e87919478892e85cb983a6f2fe54ca87a3",
+   "findings": 4,
+   "lines": 12,
+   "folders": [
+    "AbelianDualityAndLiftingPartII"
+   ],
+   "corrections": true,
+   "onto": "d0c8153737de34fdde18b4af5ae2bc0e5965e004"
+  }
+ }
+}
