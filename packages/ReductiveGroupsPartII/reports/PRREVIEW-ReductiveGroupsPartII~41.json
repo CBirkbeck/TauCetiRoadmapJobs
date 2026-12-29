@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~41",
+  "head": "5238cd416f6bd5109da152ae29a53bebca6f6523",
+  "pr": 10020,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 127 changed lines since fe246a6. Checked the new section RG2.5.4 (definition, five targets with proof routes, six Checks), the extended Scope line and two reference entries: 13 adversarial rows with computed values; Arthur 2003 section 4 p. 44 read, Borel section 15.1 not readable (publisher refuses); two supplier citations (ReductiveGroups 4.1, 9B.1) resolved on main; the TauCeti.Langlands.LGroup declarations are absent at the pinned Tau Ceti and were read on Tau Ceti main (small correction); dependency check and section check rerun with 0 problems; Suggested.lean elaborates with 11 sorry warnings only; no seeded sample target falls in the changed passages; all automatic checks passed.",
+  "text": "076a09da91e1ec26",
+  "supplier_gaps": "add"
+ }
+}
