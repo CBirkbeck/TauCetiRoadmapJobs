@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CounterMachinesAndTagSystems~3",
+  "head": "4acd9957f1f761d1ef45d741772669e43522485d",
+  "pr": 10160,
+  "folder": "CounterMachinesAndTagSystems",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 101 changed lines since 63f9df6: all previous remarks (R01, C01-C03, N01-N02) checked and repaired; the three new undecidability theorems elaborated, probed with one tactic (none closes) and reduced by hand to the simulation theorems; Wang 1963 section 2 read in the GDZ scan; Hopcroft-Ullman 1979 chapter locator not verifiable (question); dependency check 0 problems, section check 0 findings, targeted build and supplier-gap check passed; pull request text checked against the head (one small correction).",
+  "text": "77753efec1e8ff1c",
+  "supplier_gaps": "add"
+ }
+}
