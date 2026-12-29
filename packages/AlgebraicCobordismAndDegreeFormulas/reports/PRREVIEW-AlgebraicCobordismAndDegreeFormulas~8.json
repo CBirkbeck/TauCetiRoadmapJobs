@@ -1,0 +1,39 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicCobordismAndDegreeFormulas~8",
+  "head": "8cfbaaab9834c5f2f6b52b9f03f2264cb891a8c7",
+  "pr": 7211,
+  "folder": "AlgebraicCobordismAndDegreeFormulas",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 11 changed lines since 9b45194; checked the rewritten route of 'Degrees prime to l' in section 3.1 by direct argument (zero-cycle of degree deg(f) on the generic fibre, the blow-up of P^2 as negative control, a pointless conic with l = 2 and l = 3), the section's supplier citation (ResolutionOfSingularitiesCharacteristicZero 7.5) and the Chow sections the route uses (SchemeAndStackFoundations 5.2, 5.6; missing from the Needs line, C01), core = true in metadata.toml (deferred D01 resolved), the title and description against the head, and the empty diff outside the pull request's own folders. No seeded-sample statement changed. All worker automatic checks passed; dependency and section reruns passed; Lean elaboration gave five sorry warnings only. Haesemeyer-Weibel's proof of Corollary 8.8 and Levine-Morel could not be read.",
+  "text": "2f896ebf6b1b62d7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8cfbaaab9834c5f2f6b52b9f03f2264cb891a8c7",
+   "head": "77ffc652f3478e76c36fad8c58f816d19f38726d",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "AdicCoefficientsAndComparisonsPartII",
+    "AlgebraicCobordismAndDegreeFormulas",
+    "ArithmeticKTheory",
+    "EllipticKTheory",
+    "K2SymbolsBrauerPartII",
+    "K3BlochGroups",
+    "KTheoryFiniteLocalFields",
+    "LefschetzPencilsAndVanishingCycles",
+    "LogicAndDefinabilityInNumberTheoryPartII",
+    "MotivicEtaleKTheory",
+    "QuadraticFormInvariantsPartII",
+    "SchemeKTheoryOperations"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
