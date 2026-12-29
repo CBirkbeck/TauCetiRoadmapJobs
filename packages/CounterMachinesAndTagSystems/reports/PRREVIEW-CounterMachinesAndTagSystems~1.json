@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CounterMachinesAndTagSystems~1",
+  "head": "05724df593da0e7075854c2c9c4955ff9a828b76",
+  "pr": 10160,
+  "folder": "CounterMachinesAndTagSystems",
+  "date": "2026-12-29",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all six sections (0.1-0.3, 1.1, 1.2, 2.1). Cook 2004 read at its locator; Minsky 1961/1967, Cocke-Minsky 1964, Conway 1972/1987, Barzdin, Schroeppel not readable (listed as not verifiable). One-counter horizon brute-forced for S<=3 and sampled S=4; PRIMEGAME run 600000 steps; tag and cyclic-tag routes traced by hand. Dependency check and section check clean; targeted build passed; probe copy elaborated. Findings: undecidability headlines statable but absent from Suggested.lean; generic execution semantics owned twice (with open TuringMachines).",
+  "text": "8e8717ac37a8f032",
+  "supplier_gaps": "add"
+ }
+}
