@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldLeadingTermsPartIII~1",
+  "head": "a19e192fbaa4d16104f0eb4a49609041d88d016d",
+  "pr": 9939,
+  "folder": "FunctionFieldLeadingTermsPartIII",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 1.3, 2.4-2.8, 3.9, 3.10, 3.12 checked against the cached OAI26lib declarations (26 files, about 45 declarations), OAI26TCD sections 1.1, 13.2, 13.4 and Dwo62 section 2; adversarial table with computed values for every sampled target, the four headlines and the supplier addition RD.6.100. All 44 supplier citations resolved at the suppliers' heads, AbelianDualityAndLiftingPartII at #9941. Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with only sorry warnings; one-tactic padding probe closes nothing; the two Lean headlines match OAI26lib trace_formula and conclude. Scope: third form, maintainers' decision 1 (OAI26lib carries all headlines).",
+  "text": "63eafd9167724b8d",
+  "supplier_gaps": "add"
+ }
+}
