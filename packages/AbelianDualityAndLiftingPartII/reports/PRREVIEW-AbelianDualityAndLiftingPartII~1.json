@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianDualityAndLiftingPartII~1",
+  "head": "e1bce957a493635314cf936e10e15b2dc21f3967",
+  "pr": 9941,
+  "folder": "AbelianDualityAndLiftingPartII",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 1.6, 2.3, 2.4, 3.5, 3.7, 3.8, 3.9 checked against OAI26lib at 25d68c0 (9 files read) and the Stacks project (9 tags read); 76 supplier citations resolved on main and at the heads of #8015, #8589, #9810; the eight supplier sections added to AbelianSchemesAndArithmeticModuli, AdicSpacesPartIV, PadicDifferentialEquationsAndRigidCohomology and SchemeAndStackFoundations reviewed. Worker gate: every check passed; dependency check 0 problems; section check 0 findings; Suggested.lean and the supplier's Suggested.lean elaborate with only sorry warnings; one-tactic probe negative. Filed text: 5 sections, no departure. Scope line of the second form: the general headlines 1.6, 3.7-3.9 are outside OAI26lib with no refereed source.",
+  "text": "38854c06644afd33",
+  "supplier_gaps": "add"
+ }
+}
