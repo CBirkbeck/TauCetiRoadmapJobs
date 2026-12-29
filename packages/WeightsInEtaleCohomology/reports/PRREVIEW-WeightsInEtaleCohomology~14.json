@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightsInEtaleCohomology~14",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "WeightsInEtaleCohomology",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since ff00df2; the pull request's title and description read against this head (the sentences bearing on this folder, the 91 READMEs / 15 Suggested.lean count, EllipticCurves 3 -> 6) and not contradicted; the three EllipticCurves §3.4 citations resolved at this head; Hasse instance recomputed over F_7 and F_3; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; all automatic checks passed; fingerprint kinds not verifiable (no fingerprint report at this head)",
+  "text": "899e79e237947971",
+  "supplier_gaps": "add"
+ }
+}
