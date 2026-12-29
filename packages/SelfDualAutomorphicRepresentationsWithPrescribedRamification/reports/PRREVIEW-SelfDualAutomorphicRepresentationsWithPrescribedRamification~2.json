@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SelfDualAutomorphicRepresentationsWithPrescribedRamification~2",
+  "head": "c6f140555d83459c148ca816a823cf65f1ae029c",
+  "pr": 9839,
+  "folder": "SelfDualAutomorphicRepresentationsWithPrescribedRamification",
+  "date": "2026-12-29",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. The folder is identical to the text reviewed on #9949; its five findings are unrepaired and raised again (R01-R05), plus one new finding (R06, omega must be unitary in 4.1/6.4). Sample of 15 targets checked against CC09 (arXiv v2) except 4.4 ([Ro]) and the [A2] locators of 5.1, not verifiable. Dependency check 0 problems; section check 0 findings; targeted build and elaboration pass with sorry warnings only; one-tactic probe closed none of the four theorems; supplier-gap check set aside as a false positive (sentences about gaps other roadmaps record on main). 66 supplier citations resolved on main. Scope: mainstream (JAMS 22 (2009), Compos. Math. 143 (2007), verified via Crossref).",
+  "text": "35db9341ef4eb5fa",
+  "supplier_gaps": "add"
+ }
+}
