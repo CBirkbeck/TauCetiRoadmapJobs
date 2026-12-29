@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TweedieDistributions~2",
+  "head": "fa68c020488d68548f2323fc0a26f143d79928b3",
+  "pr": 9954,
+  "folder": "TweedieDistributions",
+  "date": "2026-12-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01-R04 repaired except the inverse-tilt identity (new R01: Mathlib tilted_neg_same). All 12 sampled sections recomputed; 11 of 17 source locators read (Dunn-Smyth preprint, Nolan ch. 1); Jorgensen 1999 and Nisa et al. not readable. Suggested.lean elaborates (sorry only), one-tactic probe closes nothing; dependency check 0 problems, section check 0 findings; automatic checks all passed. Scope: mainstream mathematics.",
+  "text": "b707ead3f41bc70a",
+  "supplier_gaps": "add"
+ }
+}
