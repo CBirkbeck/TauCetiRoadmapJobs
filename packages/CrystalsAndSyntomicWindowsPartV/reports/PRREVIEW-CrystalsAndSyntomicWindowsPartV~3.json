@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartV~3",
+  "head": "123463ed4129c5c1fe982acd0bfd1a8a202e7b16",
+  "pr": 9838,
+  "folder": "CrystalsAndSyntomicWindowsPartV",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 2fbda04; checked the Witt-vector citation repair in section 2.2(c), affected supplier clauses and source route, previous C01/C02/N01/N02, current PR title/description and summary block, filed paragraph and supplier edits where consumed. Recorded computed completeness/reduction witnesses. All automatic checks passed; independent dependency and section checks, targeted build, direct Lean elaboration and all seven signature checks passed.",
+  "text": "58e90535f542d5ab",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "123463ed4129c5c1fe982acd0bfd1a8a202e7b16",
+   "head": "61c392d2652ac49bd272230a3ec3717b605a9a47",
+   "findings": 1,
+   "lines": 0,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli"
+   ],
+   "corrections": true,
+   "outside": true
+  },
+  "rewrote": {
+   "from": "0a4cb5fe97661441",
+   "to": "58e90535f542d5ab"
+  }
+ }
+}
