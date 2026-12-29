@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianVarietiesOverFiniteFields~24",
+  "head": "6b51b47b4a9531e1213acf11ef2eeb6dc90c77ad",
+  "pr": 9835,
+  "folder": "AbelianVarietiesOverFiniteFields",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 39 changed lines since ec8eeec; checked the repaired torus route, pinned library declarations, five supplier citations and consumer, previous corrections, computed Frobenius and torsion examples, PR title and description, overlap and outside-folder changes. No seeded target changed. All recorded automatic checks pass; independent dependency and section checks pass; direct Lean elaboration and all 15 signature probes pass with four sorry warnings.",
+  "text": "52a98412261ca495",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6b51b47b4a9531e1213acf11ef2eeb6dc90c77ad",
+   "head": "0cb9f20de6cc0a6bb9bd11ed634e6312cc41d701",
+   "findings": 1,
+   "lines": 0,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli",
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "outside": true
+  },
+  "rewrote": {
+   "from": "798f38b50a778ec8",
+   "to": "52a98412261ca495"
+  }
+ }
+}
