@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HanfNumbers~15",
+  "head": "0ffdcfa2f72d63c917913a20089ef9ab5f7fccea",
+  "pr": 10120,
+  "folder": "HanfNumbers",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 9 changed lines since c076895. Checked: the three new out-of-scope bullets against GlimmEffros 4.1 and 5.1, HigherRecursionTheory 8.1-8.4 and InvariantDescriptiveSetTheory 1.5 as they are on main (all exist and state the results assigned); layers, headings and Lean declarations unchanged against the merge base; no seeded-sample target lies in the changed text; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 24 sorry warnings only; all automatic checks passed; pull request text agrees with the head; no filed text.",
+  "text": "70858c53d11d4e77",
+  "supplier_gaps": "add"
+ }
+}
