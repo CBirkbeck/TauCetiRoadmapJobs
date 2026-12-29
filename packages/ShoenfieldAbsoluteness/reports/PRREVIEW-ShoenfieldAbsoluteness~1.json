@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShoenfieldAbsoluteness~1",
+  "head": "f8bec287049a86cbb9c7fd902649d0cc66349f2b",
+  "pr": 10161,
+  "folder": "ShoenfieldAbsoluteness",
+  "date": "2026-12-29",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (mainstream set theory; venues verified by DOI registrant). All 13 sampled sections read and put through the adversarial pass with computed instances; 9 supplier citations resolved against the roadmaps on main; 9 library declarations opened at the pin. Suggested.lean elaborated (16 sorry warnings only), signatures compared with the README, one-tactic probe closed none of the 16, and a direct statement of the forcing headline elaborated in scratch. Dependency check and section check clean; no supplier gap, no fingerprint change, nothing outside the folder. No cited source could be read legally, so the 13 source locators and the wording and arrangement comparison are not verified. Findings: ZF grounds in Layer 3 against a supplier that states ZFC grounds; Cohen and collapse constructions planned again beside Forcing 8.3 and 8.5; sharpness at level 3 overclaimed; forcing headline stated through an existential translation.",
+  "text": "c426c199ad42612d",
+  "supplier_gaps": "add"
+ }
+}
