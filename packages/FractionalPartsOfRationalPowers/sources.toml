@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FractionalPartsOfRationalPowers"
+
+[[source]]
+id = "FLP95"
+locator_scheme = "theorem"
+locator = "Theorem 1.4"
+url = "http://matwbn.icm.edu.pl/ksiazki/aa/aa70/aa7023.pdf"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/aa/aa70/aa7023.pdf"
+fetched_at = "2026-12-29T19:05:17Z"
+sha256 = "f6f16cc1ac35c139a6dc68d4da5a8bf58469924b3d5ec44a029eb7d459ac8aeb"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-29"
+cited_for = ["1.1"]
