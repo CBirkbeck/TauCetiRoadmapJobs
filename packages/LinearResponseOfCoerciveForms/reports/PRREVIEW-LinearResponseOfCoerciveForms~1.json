@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinearResponseOfCoerciveForms~1",
+  "head": "ae8100f4554249fcc6608fb9c50754bbca99b927",
+  "pr": 10045,
+  "folder": "LinearResponseOfCoerciveForms",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (first form). Seeded sample: all eight sections 1.1-1.5, 2.1-2.3 recomputed (adversarial table, 22 rows). Sources: Armstrong-Kuusi-Mourrat Proposition 10.3 and (10.7) verified in the arXiv text; Lifshitz-Pitaevskii and Fannjiang-Papanicolaou not readable legally (8 locators unverified). Library declarations opened at the pins; no target already proved. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 7 sorry warnings only; one-tactic probe closes none of the 7. No filed text.",
+  "text": "bcdc30cc09444e4a",
+  "supplier_gaps": "add"
+ }
+}
