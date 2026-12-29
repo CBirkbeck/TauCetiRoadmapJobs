@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~40",
+  "head": "4e128d622adb5477fbe0e192e6b31d1400b818d0",
+  "pr": 9836,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 28 changed lines since 7c16df9; checked the revised affine-open and square-zero lifting route, five pinned declarations, both repaired corrections, the consumer citation, PR title and description, ownership search, record and outside-folder diff. No seeded target intersects the changed passages. Targeted build and supplier-gap results passed; dependency and section checks rerun with zero problems; Lean elaboration passed with 11 sorry warnings. One inherited format note; outside-folder flag set aside for an explicitly included separately reviewed folder.",
+  "text": "879d9e44e475be17",
+  "supplier_gaps": "add"
+ }
+}
