@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrthogonalTamagawaAndLatticeMass~32",
+  "head": "6ac5c4cda574791ece6885e39c9162f56d758d6d",
+  "pr": 10062,
+  "folder": "OrthogonalTamagawaAndLatticeMass",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 98 changed lines since 9167e2f. Checked: the new section 3.3 recomputed exactly (odd unimodular full mass against the class lists in ranks 1-16, against the section 2.3 formula with the displayed dyadic densities in ranks 2-32, against Belolipetsky-Gan Theorems 6.2-6.3 and their table; the counts modulo 8 in ranks 1-4); the four source locators of the change read in the text; 12 library declarations opened at the pins; the two supplier citations of 3.3 resolved on main; Suggested.lean elaborated (sorry the only warning), #check of the new declarations, one-tactic probe; dependency check and section check run, both clean; the worker's automatic checks all passed; fingerprint kinds read (26 editorial, Layer 3 strengthened, both right); the README at the merge base compared (nothing removed); overlap with IntegralLattices and the open OddUnimodularLatticesAndShadows read (nothing shared). Of the seeded sample only 3.1 and 3.2 stand beside the change. Small corrections: the pinned Tau Ceti has the generalized Bernoulli number that chiFourBernoulli defines by hand; the supplier contracts do not list what 3.3 uses. Filed text: none.",
+  "text": "1d5d5a2a089c12e3",
+  "supplier_gaps": "add"
+ }
+}
