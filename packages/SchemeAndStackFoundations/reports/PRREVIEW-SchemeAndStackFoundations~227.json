@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~227",
+  "head": "6c4f0aae8958fbaec8defffbb4a6f843fa825ee3",
+  "pr": 9941,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since f94006c; checked the nonzero-principal repair in sampled section 4.27 against Stacks 06GD, sections 4.2 and 4.6, and the affected consumer; prior points and deferred D01; PR title/description and base diff; automatic gate results; dependency and section checks rerun successfully; Suggested.lean elaborated with 66 sorry warnings only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the pull request must add a record file `goals/fingerprint-changes/SchemeAndStackFoundations-<hash>.toml` (`tauceti-roadmap fingerprints --pr 9941 --kinds FILE` writes it).",
+    "where": "a goals/fingerprint-changes/ record in this pull request classifying the 46 units",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~224"
+   }
+  ],
+  "text": "7bdf8af5d0e66718",
+  "supplier_gaps": "add"
+ }
+}
