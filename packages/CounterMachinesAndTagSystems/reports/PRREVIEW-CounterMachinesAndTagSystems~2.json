@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CounterMachinesAndTagSystems~2",
+  "head": "63f9df61d8654216e3522fed99618e7f86dd7b65",
+  "pr": 10160,
+  "folder": "CounterMachinesAndTagSystems",
+  "date": "2026-12-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. Earlier findings: R02, C01-C04, N01 repaired; R01 partly (tag and cyclic-tag undecidability still absent from Suggested.lean; three probe statements elaborate at the pins). Sample: all six sections; Cook 2004 read in the publisher's copy (3 locators checked, section 2.2 ends on p. 8); Minsky 1961/1967, Cocke-Minsky 1964, Conway 1987/1972, Barzdin, Yao, Schroeppel not readable. Computed: one-counter horizon on all machines with S <= 3 and random S = 4, 5 (0 violations); PRIMEGAME and its route to 400000 steps; tag and cyclic-tag routes by hand; FRACTRAN lockstep. Automatic checks all passed (dependency check 0 problems, section check 0 findings, targeted build, supplier-gap check); elaboration with sorry as the only warning; one-tactic probes close nothing.",
+  "text": "b43b741841a1a1a6",
+  "supplier_gaps": "add"
+ }
+}
