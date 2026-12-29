@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarietiesPartII~13",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "NeronModelsAndSemistableAbelianVarietiesPartII",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since ff00df2; checked current PR title and description against the base diff and head, both prior format notes, unchanged pins and four elaborated signatures, pinned replacements, affine A2 and five binary-model computations. No changed passage intersects the seeded sample. All worker automatic checks passed; independent dependency and section checks and Lean elaboration passed. Fingerprint classifications not verifiable because the head conflicts with the target branch.",
+  "text": "9d8b97b7b5f36468",
+  "supplier_gaps": "add"
+ }
+}
