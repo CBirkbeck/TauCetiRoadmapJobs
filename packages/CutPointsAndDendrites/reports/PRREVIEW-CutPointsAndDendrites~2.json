@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CutPointsAndDendrites~2",
+  "head": "ae8dcea874965b2b87990fcb9c07a5a8846bafd1",
+  "pr": 9923,
+  "folder": "CutPointsAndDendrites",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since 2d662b5: the paragraph added to the module docstring of Suggested.lean. Both previous small corrections (C01, C02) repaired. All 17 names of the new paragraph resolve with the sections given; its claims about the sanity-check declarations and the path-connectedness instance confirmed by proofs on a copy of the file. Suggested.lean elaborates, sorry the only warning; dependency check 0 problems; section check 0 findings; no change outside the folder. The scan for sorry in instance bodies is set aside (four Prop-valued instances). Pull request text agrees with the head. Book sources remain unreadable, left to the human reviewers as before.",
+  "text": "bd9d558901fc2553",
+  "supplier_gaps": "add"
+ }
+}
