@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneWeightsAndPurity~25",
+  "head": "622e470e67ae92bfbcb91f03ce5684225baa1a09",
+  "pr": 9893,
+  "folder": "DeligneWeightsAndPurity",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 60 changed lines since 0c284aa: all in PROGRESS.md and STATUS.md, brought by a merge of main and identical to main's copies; README and Suggested.lean unchanged. Checked: previous report had no remarks to carry; the 7 supplier citations of section 4.8 and the layer-summary citation re-resolved (supplier folders unchanged); four computed rows for section 4.8; fingerprint record unchanged, 6 editorial entries; automatic checks all passed; dependency check 0 problems and section check 0 findings re-run; Suggested.lean elaborates at the moved pin with 5 sorry warnings only; no change outside the pull request's own folders; pull request text agrees with the head. No seeded-sample target lies in a changed passage.",
+  "text": "8d6e89c62dea5c7a",
+  "supplier_gaps": "add"
+ }
+}
