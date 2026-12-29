@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinearSystemsAndControl~6",
+  "head": "0c20a8e14215a7c29968daf023d6a3d9349850ea",
+  "pr": 9693,
+  "folder": "LinearSystemsAndControl",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 0c20a8e. Checked: the pull request's title and description against the head and the folder's change against the merge base (the earlier correction on the description is repaired; no sentence is contradicted by the head); the four earlier remarks accounted for (one repaired, three carried as two small corrections and one format note); section 5.6 recomputed on four instances; the one supplier citation resolved on main; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 23 sorry warnings only, no set_option; fingerprint record read (1 strengthened, 22 editorial, kinds right); automatic checks all passed; nothing changed outside the pull request's own folders and record.",
+  "text": "aa9daa9d59f819d1",
+  "supplier_gaps": "add"
+ }
+}
