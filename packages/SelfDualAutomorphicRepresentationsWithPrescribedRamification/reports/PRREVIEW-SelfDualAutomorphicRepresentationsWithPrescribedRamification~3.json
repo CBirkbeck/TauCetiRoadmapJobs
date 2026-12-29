@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelfDualAutomorphicRepresentationsWithPrescribedRamification~3",
+  "head": "cb5d1c58685f2a0f5779c5c92798a21aa6bfbcef",
+  "pr": 9949,
+  "folder": "SelfDualAutomorphicRepresentationsWithPrescribedRamification",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full re-review. The five findings of the previous review (R01-R05) and the unitarity finding raised on the same text under #9839 are repaired; every statement recomputed (adversarial table). Sample of 15 targets checked against CC09 (arXiv v2), Chenevier 2007, Shimizu 2022, Zelevinsky 1980, Bernstein-Zelevinsky 1977, Henniart-Lemaire and Harris 2012; Arthur [A2], [Ro] and [HC66] not readable, listed as not verifiable. All automatic checks passed: dependency check 0 problems, section check 0 findings, targeted build and elaboration with sorry warnings only; one-tactic probe closed none of the four theorems. 66 supplier citations resolved on main. One small correction: the description does not say that #9839 carries this folder at its previous commit. Scope: mainstream (JAMS 22 (2009), Compositio 143 (2007), confirmed in Crossref).",
+  "text": "85a2e62c72047db6",
+  "supplier_gaps": "add"
+ }
+}
