@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-FractionalPartsOfRationalPowers~1",
+  "head": "136572bfb0c8266bb0e394a4144bebd6a204bbff",
+  "pr": 10162,
+  "folder": "FractionalPartsOfRationalPowers",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 (scope and fit) only; the review stopped there. Read both files of the folder; read Flatto-Lagarias-Pollington 1995 in the publisher's archive (Theorems 1.1-1.4, Corollary 1.4a); confirmed the venues of Dubickas 2009 and Strauch 2021 from journal pages (texts not read); web searches for the unsourced headline statements found no refereed source. No other step was made: no adversarial pass, no build, no duplication audit.",
+  "text": "987f27b9cf05c6df",
+  "supplier_gaps": "add"
+ }
+}
