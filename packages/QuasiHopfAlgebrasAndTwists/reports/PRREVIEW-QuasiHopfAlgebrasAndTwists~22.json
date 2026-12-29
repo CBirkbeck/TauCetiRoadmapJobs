@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiHopfAlgebrasAndTwists~22",
+  "head": "d99c94908006b0f47974370d7d20a3763f6d1e6f",
+  "pr": 5469,
+  "folder": "QuasiHopfAlgebrasAndTwists",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 32 changed lines since 0497947. The change replaces the inline class-equation proof of the order bound in 4.4 by a citation of FiniteGroupConjugacyAndCentralizers 0.1 (added by the same pull request) and lists that supplier; no statement, layer or Lean declaration changes. Adversarial rows computed for r_alpha>=2k(G)-1, k(G)<=Q, the bound Q^(2^(Q-1)) at Q=1,2,4, the supplier's induction (trivial group, S3, Q8) and the alpha=1 comparison with HopfBraidingAndDoubles 3.7 (4 against 81 at R=3). 2 cross-roadmap citations of the changed section resolved (FiniteGroupConjugacyAndCentralizers 0.1 at this head, CohomologyOfGroups 6.1 on main). Sample: 4.4, [CGR] Theorem 4 printed p. 27 confirmed. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning. Fingerprint kind editorial for 4.4 checked against base and head and stands. One small correction (the alpha=1 sentence points to sections that state no bound and the bound differs from 3.7's). Kassel locators (untouched) not verifiable.",
+  "text": "04a59030f269d0b4",
+  "supplier_gaps": "add"
+ }
+}
