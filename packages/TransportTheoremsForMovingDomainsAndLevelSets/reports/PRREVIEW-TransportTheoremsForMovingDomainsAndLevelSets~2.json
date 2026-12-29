@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TransportTheoremsForMovingDomainsAndLevelSets~2",
+  "head": "ad5fa1fc00602ee9c3889dd7dd7aeb7bbe20bba4",
+  "pr": 9999,
+  "folder": "TransportTheoremsForMovingDomainsAndLevelSets",
+  "date": "2026-12-29",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full review of all 11 sampled sections and 34 declarations. Previous R01/C01/N01 repaired. All worker checks passed; independent dependency and section checks passed; original Lean elaborates with 22 sorry warnings only. Signature, 22 one-tactic, downstream-use and counterexample-value probes completed. Eight source texts unavailable; exact locators, source wording/arrangement and lean-plasma claims remain unverified.",
+  "text": "caaef32b77ea84e2",
+  "supplier_gaps": "add"
+ }
+}
