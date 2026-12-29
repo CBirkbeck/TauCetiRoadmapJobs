@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GuilleminKazhdan~1",
+  "head": "3713dd35511a0f11507cf1ef3b5ac4301993ff4d",
+  "pr": 10210,
+  "folder": "GuilleminKazhdan",
+  "date": "2026-12-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full scope and mathematical review; all 15 seeded targets examined against PSU and pinned APIs; GK and Lee paywalled, implementation background unavailable. All eight signatures checked. Original Lean elaboration and worker targeted build pass; dependency and section checks pass; TeX form failures reflected in N01. Absolute differentiated reconstruction probe elaborates with explicit standing binders; one-tactic orbit inversion probe passes. Main/open ownership and supplier citations audited; no filed text.",
+  "text": "aeed1bd68936a8de",
+  "supplier_gaps": "add"
+ }
+}
