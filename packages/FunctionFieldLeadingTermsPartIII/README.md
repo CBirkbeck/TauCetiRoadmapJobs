@@ -1420,6 +1420,7 @@ with `c < M`.
   2026 edition, same repository, not peer reviewed: §1.1 (p. 2), §13.2 "The leading coefficient" (p. 63),
   §13.4 "The Frobenius polynomial" (pp. 69–70), and its reference [39].
 - [KT03] K. Kato, F. Trihan, *On the conjectures of Birch and Swinnerton-Dyer in characteristic `p > 0`*,
-  Invent. Math. 153 (2003), 537–592: the main theorem of Chapter I, p. 541, as OAI26TCD cites it.
+  Invent. Math. 153 (2003), 537–592: p. 541 (and pp. 537, 541 for the conditional theorem in general),
+  as OAI26TCD cites it.
 - [Dwo62] B. Dwork, *On the zeta function of a hypersurface*, Publ. Math. IHÉS 12 (1962), 5–68: §2, the
   characteristic series as a limit over finite truncations (pp. 19–20).
