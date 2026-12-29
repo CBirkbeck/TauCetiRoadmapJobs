@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThompsonGroupF~11",
+  "head": "89e4deac2c76912f4a107ea9e990f112e74f069a",
+  "pr": 7280,
+  "folder": "ThompsonGroupF",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 61292a5; the folder's diff is empty, so the round read the pull request's title and description against the head: its account of this folder (suppliers dropped and added, definitions of 4.3 and 4.5, 12 declarations added to Suggested.lean, nothing outside the roadmap folders but the fingerprint record) agrees with the head, with one small correction (thompsonSeq is named under Conventions, not in an item). Recomputed three adversarial rows (supports of the conjugates of 4.3, the growth statement of 4.5 at n = 0, 1, the four-point condition on a square in Z^2); re-resolved the 4 supplier citations of 4.5 on main; all automatic checks passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 15 sorry warnings only; fingerprints 19 units classified as recorded. No source locator could be checked (3 sources unreadable legally), left to the human reviewers.",
+  "text": "3cde74810f23450a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "89e4deac2c76912f4a107ea9e990f112e74f069a",
+   "head": "5f228055e9c295afcf1932207cf118efda1dd3a7",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true,
+   "outside": true
+  },
+  "rewrote": {
+   "from": "d6b61b294b0ecbf6",
+   "to": "3cde74810f23450a"
+  }
+ }
+}
