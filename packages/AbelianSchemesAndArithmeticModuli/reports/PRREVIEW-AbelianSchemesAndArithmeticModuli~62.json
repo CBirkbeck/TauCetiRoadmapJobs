@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~62",
+  "head": "6c4f0aae8958fbaec8defffbb4a6f843fa825ee3",
+  "pr": 9941,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since e1bce95; checked the pull request's title and description against the head (one omission, C02: the ids A1.10 and A2.11 are also added by #9810); reread A1.10's uses of SchemeAndStackFoundations 4.27 and 4.28, which changed since e1bce95, and its other supplier citations; previous report had no findings, its small corrections stand except the order against #9836, now stated; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 22 sorry warnings and no error; one automatic check (a #check line in AdicSpacesPartIV, another folder of the pull request) set aside; no seeded sample target lies in changed text",
+  "text": "7bdf8af5d0e66718",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6c4f0aae8958fbaec8defffbb4a6f843fa825ee3",
+   "head": "a563ecfc3f6860c3bd3a2bad317c7588ee68b77b",
+   "findings": 4,
+   "lines": 40,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "083eafc0a9a3fe83",
+   "to": "5c29377faea98d81"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the clause naming A1.10's base belongs in a pull request that revises AbelianSchemesAndArithmeticModuli.",
+    "where": "a revision pull request of this roadmap's Layer A1 opening and overview",
+    "raised": "PRREVIEW-AbelianSchemesAndArithmeticModuli~62"
+   }
+  ]
+ }
+}
