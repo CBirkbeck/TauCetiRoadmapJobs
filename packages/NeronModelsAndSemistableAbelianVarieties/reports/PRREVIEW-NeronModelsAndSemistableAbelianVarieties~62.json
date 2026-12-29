@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~62",
+  "head": "2ed540619a7edad49f9ae4e46edf59621cfbe80f",
+  "pr": 9869,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 68 changed lines since 01b6db9; checked the added section 6.16 (statement (a)-(d), route, three Checks) on computed instances, its 3 Milne locators against the text, its 5 supplier citations (4 on main, 1 deferred as D01), the 4 added list entries, the fingerprint kinds (Layer 6 strengthened, 6.0-6.15 editorial), the description against the head; previous R01 half repaired in folder and otherwise deferred (D01), C01 deferred (D02), C02 repaired; all automatic checks passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§6.16 derives (a) and (b) from two sections that are on neither main nor this head, and cites them only by description, as whole layers",
+    "where": "rebase onto DivisorClassesOnSurfacesOverFiniteFieldsPartIII's pull request; this unit becomes §6.17, citing §6.16",
+    "raised": "PRREVIEW-NeronModelsAndSemistableAbelianVarieties~58"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: this pull request and #8864 both add a §6.16 at the end of Layer 6, the next free id on main, so neither id is wrong at this head.",
+    "where": "renumbering by whichever §6.16 adder to this roadmap merges second",
+    "raised": "PRREVIEW-NeronModelsAndSemistableAbelianVarieties~58"
+   }
+  ],
+  "text": "cf714b276dfeb7f1",
+  "supplier_gaps": "add"
+ }
+}
