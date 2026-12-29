@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExchangeableHypergraphs~4",
+  "head": "88eeaa71cb5318b97cf941551b4a1e1757728d8c",
+  "pr": 5467,
+  "folder": "ExchangeableHypergraphs",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 111 changed lines since ef57c53. Checked: the previous report's C01, C02, N01-N03, all repaired; the two existence theorems of 5.2 recomputed at k = 0 after the removal of 1 <= k; Austin Theorem 4.1 (p. 126) read again for the symmetry credit; seven qualified Tau Ceti names confirmed at the pin by #check; the six Layer 4-5 names matched to Suggested.lean; 3.1 needs with 1.4 (acyclic). Elaboration: eleven sorry warnings only. Dependency check: 0 problems; section check unavailable in the checkout. One automatic check (a fully qualified Tau Ceti name read as an own declaration) set aside as a false positive. Kallenberg 2005 not readable. Title and description not contradicted.",
+  "text": "0b61a713b71667fd",
+  "supplier_gaps": "add"
+ }
+}
