@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~40",
+  "head": "12214f410f45a9213252372c0c9d55bf142f5fca",
+  "pr": 9991,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since e145b3d. The rewritten Milestone A sentence was checked against the Needs lines of every section of Layers 0-4 and 7-10. All 9 QuantumEnvelopingAlgebras, ReductiveGroups and KacMoodyPartII citations it makes were resolved on main a9661a8. The Needs closure of KacMoodyPartII 7.5 has no crystal-basis section. The 2.1 normalisation was recomputed against 7.5. The previous review's small correction is repaired. The four small corrections: the list still omits ReductiveGroups, QuantumGroups, ArtinAlgebras and TemperleyLieb sections; the description calls the list complete; the description gives no order with #6828; and, in untouched text, three places miss a supplier section. Automatic checks all passed: dependency check 0 problems, section check 0 findings. Suggested.lean (unchanged) elaborates with exit 0, sorry the only warning. The fingerprint record (80 editorial units, opening material only) is right. Seeded sample: no sampled target lies in the changed text. Filed text: none.",
+  "text": "e8e343ee58ef37e4",
+  "supplier_gaps": "add"
+ }
+}
