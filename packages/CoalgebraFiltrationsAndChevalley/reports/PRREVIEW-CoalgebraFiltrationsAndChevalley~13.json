@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoalgebraFiltrationsAndChevalley~13",
+  "head": "c6b93de6e73b190bbb907a2288f4081eea750af4",
+  "pr": 6418,
+  "folder": "CoalgebraFiltrationsAndChevalley",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 21 changed lines since 158e1d9: previous C01 (core key) and N01 (translate on units) both repaired; the two restated theorems skewPrimitive_translate and skewPrimitive_difference computed by hand and proved without sorry at the pins in a probe copy, one-tactic probe does not close them; IsGroupLikeElem and Coalgebra.IsSkewPrimitiveElem opened at the pinned Mathlib; Suggested.lean elaborates with sorry the only warning; automatic checks all passed, dependency check (0 problems) and section check (0 findings) rerun; no change outside the pull request's own folders; pull request text checked against the head; seeded sample falls in no changed passage.",
+  "text": "33e454f0cfe213cd",
+  "supplier_gaps": "add"
+ }
+}
