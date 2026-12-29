@@ -1,0 +1,76 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FiniteGroupConjugacyAndCentralizers"
+
+[[source]]
+id = "CGR"
+authors = "A. Coste, T. Gannon, Ph. Ruelle"
+title = "Finite Group Modular Data"
+year = 2000
+venue = "Nucl.Phys. B581 (2000) 679-717"
+doi = "10.1016/S0550-3213(00)00285-6"
+arxiv = "hep-th/0001158v2"
+locator_scheme = "theorem"
+locator = "Theorem 2"
+url = "https://arxiv.org/abs/hep-th/0001158v2"
+fetched_from = "https://arxiv.org/pdf/hep-th/0001158v2"
+fetched_at = "2026-12-29T05:30:55Z"
+sha256 = "7e742a8c70c525cc9271d0677c34c25a7b931f6e5d39a26839f6db06049e8533"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-29"
+version_note = "arXiv v2"
+cited_for = ["0.3"]
+
+[[source]]
+id = "PS20"
+arxiv = "2009.12963"
+locator_scheme = "page"
+locator = "pp. 1-6"
+url = "https://arxiv.org/abs/2009.12963"
+fetched_from = "https://arxiv.org/pdf/2009.12963"
+fetched_at = "2026-12-29T05:35:13Z"
+sha256 = "cb2959fa20cf78d02902bdc0b7a29e9fd96cca0e8ceb8f807206ee56bc6935df"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-29"
+version_note = "arXiv, latest version"
+cited_for = ["3.5"]
+
+[[source]]
+id = "VLnil85"
+locator_scheme = "theorem"
+locator = "Theorem 2"
+url = "https://www.numdam.org/item/RSMUP_1985__73__209_0.pdf"
+fetched_from = "https://www.numdam.org/item/RSMUP_1985__73__209_0.pdf"
+fetched_at = "2026-12-29T05:35:17Z"
+sha256 = "7d229cc15a9eb1ff4c0491cf57edd72a3053a1349e8d15dc5d3fc54b69b740af"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-29"
+cited_for = ["2.2"]
+
+[[source]]
+id = "VLsocle86"
+locator_scheme = "theorem"
+locator = "Theorems 1-4"
+url = "https://eudml.org/doc/42759"
+fetched_from = "https://eudml.org/doc/42759"
+fetched_at = "2026-12-29T05:35:32Z"
+sha256 = "aa7d6d3576ec2f231aec979d1c3f20c6d64095152f1860cd9987099cc7a7658d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-29"
+cited_for = ["3.1"]
+
+[[source]]
+id = "VLproperties86"
+locator_scheme = "theorem"
+locator = "Theorem 2"
+url = "https://eudml.org/doc/42752"
+fetched_from = "https://eudml.org/doc/42752"
+fetched_at = "2026-12-29T05:35:34Z"
+sha256 = "67dff5dac6c641240239e27f9ef586c7d55151c5ee7b6602ca054efe5d852901"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-29"
+cited_for = ["3.5"]
