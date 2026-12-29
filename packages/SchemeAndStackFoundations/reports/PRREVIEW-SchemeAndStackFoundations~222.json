@@ -1,0 +1,49 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~222",
+  "head": "0c284aac40d5a8ac9b378bf039d774451a59883e",
+  "pr": 9893,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 25 changed lines since 17cf8a3: the three changed hunks of §2.27 (both forms of the Godement resolution, the Tau Ceti sentence of the route, Checks 1 and 2) recomputed on a one-point space with ℤ and checked against §2.5, the pinned Tau Ceti (3 declarations opened) and the étale Godement section at the RankGapsOnThickCrosses head; previous C03 and C04 repaired, C01 and C02 deferred (D01, D02 stand); title and description read against the head: one small correction (the Validation clause on paths outside the folder); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning (66); no seeded sample target lies in the changed lines.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: At this head §2.27 is the next free id of Layer 2 on `main`.",
+    "where": "the rebase after the other Layer 2 §2.27 adders (#7685, #8268, #8864) merge",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~219"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: The section on Godement cochains on the small étale site exists only at the RankGapsOnThickCrosses head, as §2.28.",
+    "where": "the rebase after the RankGapsOnThickCrosses pull request (#7685) merges",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~219"
+   }
+  ],
+  "text": "8d6e89c62dea5c7a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c284aac40d5a8ac9b378bf039d774451a59883e",
+   "head": "622e470e67ae92bfbcb91f03ce5684225baa1a09",
+   "findings": 1,
+   "lines": 46,
+   "folders": [
+    "DeligneWeightsAndPurity",
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "outside": true
+  },
+  "rewrote": {
+   "from": "6e90857315cb3595",
+   "to": "8d6e89c62dea5c7a"
+  }
+ }
+}
