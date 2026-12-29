@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~59",
+  "head": "0cb9f20de6cc0a6bb9bd11ed634e6312cc41d701",
+  "pr": 9835,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 0cb9f20; checked current title and description against the base diff, repaired C01, retained N01 and deferred D01; recomputed the Frobenius-twist witness; verified fingerprint counts and cited supplier and consumer passages. No seeded source target intersects changed text. All worker checks passed, including targeted build and supplier-gap check; rerun dependency and section checks passed; Lean elaborated with 21 sorry warnings only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: After #9836, the coordinated rebase must give this pull request's first-cohomology addition the next available id and update its six citations in `TauCetiRoadmap/NeronModelsAndHeightsPartII/READM",
+    "where": "coordinated rebase and NeronModelsAndHeightsPartII citations",
+    "raised": "PRREVIEW-AbelianSchemesAndArithmeticModuli~48"
+   }
+  ],
+  "text": "e11047c7c6b98527",
+  "supplier_gaps": "add"
+ }
+}
