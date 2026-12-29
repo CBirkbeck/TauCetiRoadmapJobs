@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~36",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since ff00df2; this round checked the pull request's title and description against the folder's change and the head (6A divided into 6 sections, text moved, order of needs; the counts 2469 = 2421 + 48 in 86 roadmaps and 91 READMEs / 15 Suggested.lean recomputed). Previous C01, N01, N02 not taken up and written again. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with 25 sorry warnings only; no change outside the pull request's own folders. Seeded sample: no changed passage, so none checked. Fingerprint kinds not verifiable (head conflicts with main in four other folders).",
+  "text": "899e79e237947971",
+  "supplier_gaps": "add"
+ }
+}
