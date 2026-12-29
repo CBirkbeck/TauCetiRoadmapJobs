@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NeukirchUchidaWithRestrictedRamification~6",
+  "head": "00c9248943a188b3c2f60c33def9094fac6cdf09",
+  "pr": 9839,
+  "folder": "NeukirchUchidaWithRestrictedRamification",
+  "date": "2026-12-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full re-review. All six findings of the previous review are repaired. One P2 finding: a false bound in the proof of Lemma 4.5 (section 9.5), with an instance over Q(i); the lemma itself holds. Seeded sample of 15 targets checked: 55 source locators read in Shimizu 2022 (arXiv v4), Ivanov 2017, Ivanov 2014 and Chenevier-Clozel 2009; NSW could not be opened through the sources service and is listed as not verifiable. 41 supplier citations resolved on main or in the stacked supplier of this pull request. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with six sorry warnings only; one-tactic probe closes none of the six theorems. Scope: mainstream mathematics. Filed text: none.",
+  "text": "c77c3d41942c56ff",
+  "supplier_gaps": "add"
+ }
+}
