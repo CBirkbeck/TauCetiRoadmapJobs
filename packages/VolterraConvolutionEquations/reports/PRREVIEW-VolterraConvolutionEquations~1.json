@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VolterraConvolutionEquations~1",
+  "head": "c891e3a0b584ec5d3b60c6689e726abee428165c",
+  "pr": 10056,
+  "folder": "VolterraConvolutionEquations",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. All twelve sampled sections recomputed as mathematics (every Check, formula and proof route); only the [MV] locators (Lemma 3.6, pp. 28-29) could be read against the text, [GLS] and [Pr] are paywalled and listed as not verifiable. 19 library declarations opened at the pins. Automatic checks all passed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry only; one-tactic probe closes 0 of 27 theorems; downstream-use probe elaborated (C01: missing IsBoundedSMul and IsScalarTower instances for operators acting on E).",
+  "text": "948e5f665e778d32",
+  "supplier_gaps": "add"
+ }
+}
