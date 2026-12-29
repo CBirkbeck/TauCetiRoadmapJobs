@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FastPhasesAndAdiabaticInvariants~1",
+  "head": "966bf7ab1dfa04fe56dab013a834cc56a2f7461d",
+  "pr": 10037,
+  "folder": "FastPhasesAndAdiabaticInvariants",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. All eleven sampled targets (1.1-5.2) recomputed by hand and the numerical Checks of 1.1, 4.3, 5.1, 5.2 recomputed (one third-digit difference in 5.2, C01). Suggested.lean elaborates with 12 sorry warnings; one-tactic probe closes nothing; library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; section check 0 findings. No cited source could be read legally (Springer, APS, Interscience): all locators are under Not verifiable. Scope: mainstream mathematics, venues verified from Crossref records.",
+  "text": "3c394689ad0fb811",
+  "supplier_gaps": "add"
+ }
+}
