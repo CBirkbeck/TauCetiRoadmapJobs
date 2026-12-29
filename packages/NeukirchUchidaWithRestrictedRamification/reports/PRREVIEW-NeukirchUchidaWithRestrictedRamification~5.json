@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NeukirchUchidaWithRestrictedRamification~5",
+  "head": "19e7a246722ce7c4001c29d234d253e59cba0e95",
+  "pr": 9839,
+  "folder": "NeukirchUchidaWithRestrictedRamification",
+  "date": "2026-12-29",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (mainstream mathematics). Previous R01, C01, C02 repaired. Seeded sample of 15 targets and all other sections read against Shimizu 2022 (arXiv:2009.10431v4), Ivanov 2017 (arXiv:1309.3046v1), Ivanov 2014 (arXiv:1309.2801v1), Chenevier-Clozel (arXiv:0706.3336v2) and arXiv:2303.02931; NSW, Labute and Ivanov 2016 not opened. All supplier citations resolved on main or in the stacked pull request. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; one-tactic probes close nothing; Theorem B elaborated from a scratch statement at the pins (R06). Findings: unjustified step in 7.5 (R01), l = 2 coverage in Layer 8 (R02), false Check in 8.1 (R03), false identity in 7.2 (R04), false clause in 9.1 (R05), Theorem B absent from Suggested.lean (R06).",
+  "text": "35db9341ef4eb5fa",
+  "supplier_gaps": "add"
+ }
+}
