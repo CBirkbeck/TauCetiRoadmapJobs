@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianVarietiesOverFiniteFields~23",
+  "head": "ec8eeecbd44cf77b3839ed8a3865e73abdbed615",
+  "pr": 9835,
+  "folder": "AbelianVarietiesOverFiniteFields",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 60 changed lines since 8c4420f. Checked the supplier addition 1.9 (statements (a)-(d), route, four Checks) by computation on G_m, the norm-one torus, G_a, an elliptic curve and G_m x E; resolved its five supplier citations on main and opened its library declarations at the pins; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; the worker's automatic checks all passed. Seeded sample: 1.9 only falls in the change (no source cited); the other 14 targets are untouched. Two small corrections (torus step of the route; the roadmap's lists), none blocking.",
+  "text": "0d80c9cc27ccd526",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ec8eeecbd44cf77b3839ed8a3865e73abdbed615",
+   "head": "4d234cb69559677cbddd80ab54fcf42e9a9e660d",
+   "findings": 2,
+   "lines": 39,
+   "folders": [
+    "AbelianVarietiesOverFiniteFields"
+   ],
+   "corrections": true,
+   "onto": "d4c4b1403fe7e98a3e875f25fd6b4c50037005d1"
+  }
+ }
+}
