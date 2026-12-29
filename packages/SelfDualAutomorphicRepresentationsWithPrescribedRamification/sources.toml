@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SelfDualAutomorphicRepresentationsWithPrescribedRamification"
+
+[[source]]
+id = "CC09"
+authors = "Gaetan Chenevier, Laurent Clozel"
+title = "Corps de nombres peu ramifies et formes automorphes autoduales"
+year = 2007
+arxiv = "0706.3336v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.2"
+url = "https://arxiv.org/abs/0706.3336v2"
+fetched_from = "https://arxiv.org/pdf/0706.3336v2"
+fetched_at = "2026-12-29T05:58:58Z"
+sha256 = "1516f50c0a64e4c4541a7e1287f496723e60257ccb50fe7a4e5737dc3f44eb3b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-29"
+version_note = "arXiv v2"
+cited_for = ["6.5"]
+
+[[source]]
+id = "Chenevier2007"
+authors = "Gaetan Chenevier"
+title = "On number fields with given ramification"
+year = 2004
+arxiv = "math/0409141v2"
+locator_scheme = "theorem"
+locator = "Lemma 4"
+url = "https://arxiv.org/abs/math/0409141v2"
+fetched_from = "https://arxiv.org/pdf/math/0409141v2"
+fetched_at = "2026-12-29T06:03:28Z"
+sha256 = "93daa84171e945c872df90e7fbc3d6a11ba65f17c286063b8ecc33c1edab5798"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-29"
+version_note = "arXiv v2"
+cited_for = ["7.2"]
