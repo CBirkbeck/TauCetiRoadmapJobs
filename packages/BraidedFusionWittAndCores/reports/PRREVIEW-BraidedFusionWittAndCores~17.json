@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionWittAndCores~17",
+  "head": "c41f2cf9a1c749a6b32107be5d1b7779995eac07",
+  "pr": 6418,
+  "folder": "BraidedFusionWittAndCores",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since c6b93de; this round checks the pull request's title and description against the head: every sentence about this roadmap holds (core key in all six added metadata files, empty Suggested module, suppliers of 4.3), and the new opening section's claims about the three changed files, the pins and the fingerprint counts hold. Supplier BraidedFusionAndModularData 4.1, changed at this head, still states what 3.2 uses (recomputed on Ising and the semion). Dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with no message.",
+  "text": "5de28b7109ec9097",
+  "supplier_gaps": "add"
+ }
+}
