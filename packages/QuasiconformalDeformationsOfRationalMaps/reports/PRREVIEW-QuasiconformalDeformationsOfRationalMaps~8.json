@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiconformalDeformationsOfRationalMaps~8",
+  "head": "89e4deac2c76912f4a107ea9e990f112e74f069a",
+  "pr": 7280,
+  "folder": "QuasiconformalDeformationsOfRationalMaps",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since e177323; checked the previous accepted review, PR title and description against the base diff, outside-folder scope, fingerprints, unchanged pins and supplier passages; no seeded-sample passage changed; computed holomorphy and ramification examples; worker automatic checks all passed, including targeted build and supplier-gap check; fresh dependency and section checks passed; direct Lean elaboration passed with 13 sorry warnings. One nonblocking description correction; previous source-access limitations retained.",
+  "text": "d6b61b294b0ecbf6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "89e4deac2c76912f4a107ea9e990f112e74f069a",
+   "head": "89e4deac2c76912f4a107ea9e990f112e74f069a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "80c3711d9f54c4a2",
+   "to": "d6b61b294b0ecbf6"
+  }
+ }
+}
