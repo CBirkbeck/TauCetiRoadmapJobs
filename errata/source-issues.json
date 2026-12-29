@@ -258356,6 +258356,36 @@
    "reported": "2026-12-28",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/48300#issuecomment-8152050023"
+  },
+  {
+   "kind": "error",
+   "source": "C. Haesemeyer and C. A. Weibel, The Norm Residue Theorem in Motivic Cohomology, Annals of Mathematics Studies 200, Princeton University Press, 2019 (authors' version of 27 June 2018)",
+   "locator": "Theorem 7.5(b)",
+   "says": "for a dominant morphism f : W → X of projective varieties of the same dimension over an ℓ-special field of characteristic 0, of degree prime to ℓ, the push-forward f_* on the Borel–Moore groups H^BM_{−1,−1} is surjective; the proof moves every closed point of X into the open set over which f is finite and flat by a chain of curves",
+   "should": "require X to be smooth: a closed point then lies on a curve that is regular at the point and meets that open set, and the boundary of one symbol on the curve moves a class at the point into it; parts (a) and (c) are as printed",
+   "affects": "a stated result",
+   "note": "For ℓ = 2, k = ℝ and the normalization f : ℙ¹ → X of a nodal cubic with non-split node p (degree 1), [p, −1] is not in the image of f_*. The point q over p has residue field ℂ. By the localization sequences of (ℙ¹, q) and (X, p), which f_* maps to one another, the boundary into H^BM_{−1,−1}(p) = ℝˣ has image in the norms from ℂ, and a class of ℙ¹ whose image is supported at p is [q, β], with image [p, N(β)]; so [p, −1] in the image would make a negative number a norm from ℂ. The roadmap's uses of the theorem (its §§3.6, 4.3, 5.1, 5.2) need (b) only for smooth X; the uses inside the book were not all examined. Only the authors' version of 27 June 2018 was read; the published book was not compared.",
+   "roadmap": "NormVarietiesAndRostVarieties",
+   "job": "",
+   "reported": "2026-12-29",
+   "reporter": "claude fable",
+   "comment": "",
+   "found_in": "review of the pull request that adds the norm residue roadmaps; read in the authors' version (hand entry)"
+  },
+  {
+   "kind": "gap",
+   "source": "C. Haesemeyer and C. A. Weibel, The Norm Residue Theorem in Motivic Cohomology, Annals of Mathematics Studies 200, Princeton University Press, 2019 (authors' version of 27 June 2018)",
+   "locator": "Corollary 8.8, proof, induction step",
+   "says": "the induction step chooses an irreducible component Y′ of Y ×_X X′ whose function field has degree prime to ℓ over that of Y",
+   "should": "take for Y′ the closure of a closed point of degree prime to ℓ on the generic fibre of Y ×_X X′ → Y, which exists because the pull-back of the k(Y)-point of X along the base change of f is a zero-cycle of degree deg(f) on that fibre; the corollary is as printed",
+   "affects": "the proof",
+   "note": "An irreducible component that is generically finite over Y need not exist: for the blow-up X′ of the plane at a rational point p and Y = p, the fibre product is a line. Only the authors' version of 27 June 2018 was read; the published book was not compared.",
+   "roadmap": "AlgebraicCobordismAndDegreeFormulas",
+   "job": "",
+   "reported": "2026-12-29",
+   "reporter": "claude fable",
+   "comment": "",
+   "found_in": "review of the pull request that adds the norm residue roadmaps; read in the authors' version (hand entry)"
   }
  ],
  "scanned_to": "2026-12-28T13:40:53Z",
