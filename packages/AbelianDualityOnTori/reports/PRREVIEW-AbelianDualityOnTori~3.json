@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianDualityOnTori~3",
+  "head": "149600b7df3d3eeb43e4772401f61e9dc5287012",
+  "pr": 9832,
+  "folder": "AbelianDualityOnTori",
+  "date": "2026-12-28",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 3f6cbd8. Checked: the title and description against this head and the whole diff of the pull request (one omission, C02); the four supplier sections this roadmap cites (EtaleCohomologyFoundations F.0.A3 and F.9, ArithmeticGaloisDuality R02.4.9 and R02.4.10) as repaired since 3f6cbd8, against every passage of the README that names them, with the trace identity of R02.4.10 recomputed in its new fibre convention and its new Checks evaluated (one contract out of date, C01); 4 Stacks locators of the changed supplier text; the new citations of R02.4.10 resolved at the open heads. The previous report had no findings; its C01 and N03 are repaired, its C02 is deferred (D01 stands). Automatic checks all passed; dependency check rerun (0 problems), section check rerun (0 findings); Suggested.lean elaborates with sorry as the only warning. The seeded sample falls in no changed passage of the folder.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: whichever of the two pull requests merges second must renumber its EtaleCohomologyFoundations §F.9 and every citation of it.",
+    "where": "renumbering at the rebase after the other EtaleCohomologyFoundations §F.9 merges first",
+    "raised": "PRREVIEW-AbelianDualityOnTori~2"
+   }
+  ],
+  "text": "387f2b3879e0d72f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "149600b7df3d3eeb43e4772401f61e9dc5287012",
+   "head": "63da61592885db5aacfa10a631c5611cbce624dc",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "AbelianDualityOnTori"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3aee089cb54fd76d",
+   "to": "387f2b3879e0d72f"
+  }
+ }
+}
