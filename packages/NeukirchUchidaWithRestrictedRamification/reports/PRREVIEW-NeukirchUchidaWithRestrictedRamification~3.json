@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NeukirchUchidaWithRestrictedRamification~3",
+  "head": "04d122e16d3a9b7e6616cbc8e4c1b02340a1d0a9",
+  "pr": 9839,
+  "folder": "NeukirchUchidaWithRestrictedRamification",
+  "date": "2026-12-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 04d122e; the files are unchanged and the title and description were rewritten. Checked: the previous finding against the files (not repaired, carried as R01) and its counterexample against Shimizu 2022 Thm. 5.1 and Cor. 5.2 reopened on arXiv; the previous description correction (repaired); every claim of the rewritten description against the head, with 8 source locators in Shimizu 2022 and Ivanov 2017 and the supplier list against the README's Needs lines; ownership of the Chenevier-Clozel input across main and open heads; all automatic checks passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with five sorry warnings only.",
+  "text": "380dec6374edc868",
+  "supplier_gaps": "add"
+ }
+}
