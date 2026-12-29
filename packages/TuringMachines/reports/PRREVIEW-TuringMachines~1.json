@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TuringMachines~1",
+  "head": "8d4faf5992c3bd00f310c9c206a50d2ffafd96fc",
+  "pr": 10158,
+  "folder": "TuringMachines",
+  "date": "2026-12-29",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (venues verified in Crossref metadata). Seeded sample 0.1, 0.2, 1.1, 1.2, 2.1, 2.2 recomputed by hand; one source read (Yedidia-Aaronson arXiv v1); Rado, Turing, Hartmanis-Stearns, Ben-Amram-Petersen not legally readable (listed as not verifiable, three questions). Suggested.lean elaborates, sorry the only warning; scratch probe proves evalN is Mathlib's iterate of flip bind and that StateTransition.tr_eval_dom gives the halting transfer. Dependency check 0 problems, section check 0 findings. Two real automatic hits kept as format notes (letI in signatures, undeclared backticked names); none set aside.",
+  "text": "53c044804da77acb",
+  "supplier_gaps": "add"
+ }
+}
