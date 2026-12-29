@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldLeadingTermsPartII~3",
+  "head": "26b81659b05ed31b63c1a85f3cfec91706ce78b9",
+  "pr": 9869,
+  "folder": "FunctionFieldLeadingTermsPartII",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 21 changed lines since ccd0601: the two repaired corrections checked (heading of HeightsRationalPointsAndObstructions §1.20 at its open head; Mathlib AddMonoidAlgebra.scalarTensorEquiv and scalarTensorEquiv_tmul opened at the pin and computed on an instance); supplier citations of the changed Needs lines of 1.4 and 2.24 resolved at the current heads; title and description read against the head (one sentence wrong, a small correction); one contract sentence made out of date by the repair of the added section 6.16 (a small correction); deferred D01 stands. Automatic checks all passed; dependency check 0 problems, section check 0 findings, no supplier gap; Suggested.lean elaborates with sorry as the only warning. Seeded sample: 1.4 falls in the changed passages and was checked; the other sampled targets are untouched and stand as in the previous review.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: once the pull request adding DivisorClassesOnSurfacesOverFiniteFieldsPartIII (#8864) merges, the heading `### 6.16 Connected Néron localization over an open of a curve over a finite field` in `Ta",
+    "where": "the NeronModelsAndSemistableAbelianVarieties addition, renumbered §6.17 after DivisorClassesOnSurfacesOverFiniteFieldsPartIII merges",
+    "raised": "PRREVIEW-FunctionFieldLeadingTermsPartII~2"
+   }
+  ],
+  "text": "9881e686d3cbf00c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "26b81659b05ed31b63c1a85f3cfec91706ce78b9",
+   "head": "88534f5c1567bbeb46fa2bc8d1e073922581bf6c",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "FunctionFieldLeadingTermsPartII"
+   ],
+   "corrections": true,
+   "outside": true
+  },
+  "rewrote": {
+   "from": "cf714b276dfeb7f1",
+   "to": "9881e686d3cbf00c"
+  }
+ }
+}
