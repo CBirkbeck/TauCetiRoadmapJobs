@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFunctionalsWithSingularEndpoints~1",
+  "head": "eb49fc95d860cc2ff881f246c3145a49aa51d7af",
+  "pr": 10000,
+  "folder": "QuadraticFunctionalsWithSingularEndpoints",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All 13 sampled sections recomputed by hand (identities, Riccati equation, limits, jump), numeric Checks recomputed by series (2*gamma, D=-0.7589, outer energies, quadratures). Suggested.lean elaborated: 25 sorry warnings only; one-tactic probe closes none. Tau Ceti and Mathlib declarations opened at the pins; cross-roadmap citations resolved on main; dependency check and section check clean; all automatic checks passed. None of the five cited books readable legally: 0 of 11 source locators verified; principal solutions verified in arXiv:1910.13117v2 section 4. Scope: mainstream mathematics.",
+  "text": "a2b75e34c1d13abf",
+  "supplier_gaps": "add"
+ }
+}
