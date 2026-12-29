@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~50",
+  "head": "513efd493d47088ed6bcceec60dda95b15111e63",
+  "pr": 9838,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 42 changed lines since ece7efb; the one supplier addition §R07.1.45 recomputed (statement, construction steps, three Checks), Stix 2012 Proposition 48 read at printed p. 43, TauCeti.derivationLinearEquivTangentKer and SchemeAndStackFoundations §0.29 opened, consumer use in CrystalsAndSyntomicWindowsPartV §1.1 (b) checked; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; no seeded target lies in the changed or affected text; folder unchanged since the previous review, whose small correction C01 is carried",
+  "text": "7435ac01dfb8c2b5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "513efd493d47088ed6bcceec60dda95b15111e63",
+   "head": "123463ed4129c5c1fe982acd0bfd1a8a202e7b16",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "FiniteFlatGroupsAndIntegralPadicHodgeTheory"
+   ],
+   "corrections": true,
+   "onto": "3906560e364490310cd22c43c25134e1708d239b"
+  }
+ }
+}
