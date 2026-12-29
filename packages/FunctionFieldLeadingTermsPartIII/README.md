@@ -77,9 +77,11 @@ length test) and the class of the sign.
   3.7 (`§§1, 3, 6, 7`); CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7 (`§§1, 7`);
   AbelianDualityAndLiftingPartII §§1.2, 3.5 and 3.9 (`§§2, 5`); NeronModelsAndHeights §3.4 (`§4`);
   NeronModelsAndHeightsPartII §§1.1 and 3.3 (`§§1, 3`); AbelianDualityOnTori §2.6 (`§6`);
-  DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3 (`§3` for the class on `Ш`). The
-  family's citations of the first section of TransferToTheTorus (its clauses (a) and (c)–(f): families,
-  L-fractions, the statement over the torus, the torus class and the transfer) are carried in 3.10:
+  DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3 (`§3` for the class on `Ш`).
+  FunctionFieldLeadingTerms §4.23, CrystalsAndSyntomicWindowsPartVI §0.8 and
+  AbelianDualityAndLiftingPartII §3.9 are cited by this roadmap itself, and no family citation names
+  them. The family's citations of the first section of TransferToTheTorus (its clauses (a) and
+  (c)–(f): families, L-fractions, the statement over the torus, the torus class and the transfer) are carried in 3.10:
   families and L-fractions are those of FunctionFieldLeadingTerms §§1.27 and 1.26, fractions and leads
   those of FunctionFieldLeadingTerms §§1.1 and 1.3, the leading-term statement `KT(f)`, the torus class
   and the transfer class those of FunctionFieldLeadingTermsPartIV §§4.16(b), 4.17(a) and 4.17(b), and
@@ -812,7 +814,8 @@ Mathlib `Padic.valuation_ratCast`; FunctionFieldLeadingTerms §1.3.
 - The coefficient family of the constant matrix `1` and the fraction `L = (1 − X/p, 1 − X)`: they match
   at every `(M, n)` with `M ≥ 1` (the Checks of 2.6), and for `m ≥ 1`,
   `L(1 + p^m) = ((p − 1 − p^m)/p)/(−p^m)` has valuation `−1 − m`, as `p − 1 − p^m ≡ −1` modulo `p`
-  (for `p = 2`, `m = 1`: `L(3) = 1/4`, of valuation `−2`). Both bounds are needed. At the empty window
+  (for `p = 2`, `m = 1`: `L(3) = 1/4`, of valuation `−2`). Both lower bounds, `M ≥ 1` and `m ≥ 1`, are
+  needed. At the empty window
   `M = 0` the window trace is `0` and the discrepancy is `−p^d(1 − p^(−d)) = 1 − p^d`, of valuation `0`, so
   they match at `(0, n)` only for `n = 0`. At `m = 0` and `p = 2` the point is `2`, where the numerator
   `1 − 2/2` vanishes, so `L(2) = 0` has valuation `0` (Conventions), not `−1`.
@@ -1095,14 +1098,14 @@ named class; the arithmetic package is FunctionFieldLeadingTermsPartII §3.12(b)
 FunctionFieldLeadingTermsPartII §4.21(b); the class of the twisted length test is
 FunctionFieldLeadingTerms §5.20(c) applied to the class of cells (FunctionFieldLeadingTerms §2.7(e)),
 which stays a hypothesis: FunctionFieldLeadingTerms states it as a class and gives a route to its
-instance through the cells of a cut of the torus (FunctionFieldLeadingTerms §2.25), as a known theorem
-and not as one of its targets; rationality on the torus is FunctionFieldLeadingTerms §4.23(d); and `Ш`
-is torsion by DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3(a). (c) (b), with `a > 0` from the class of the
+instance through the cells of a cut of the torus (FunctionFieldLeadingTerms §2.25, not used here), as a
+known theorem and not as one of its targets; rationality on the torus is FunctionFieldLeadingTerms
+§4.23(d); and `Ш` is torsion by DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3(a). (c) (b), with `a > 0` from the class of the
 sign, so `|a| = a`; the same step turns (a) into 3.10. Status: (a) T2, as 3.10; (b), (c) T2, and as far
 as the named owners prove their statements: several of them are T2 at their homes. The crystalline
 trace identity is stated by its home given six inputs, the class of cells is a class at its home, and
-the class of the sign is FunctionFieldLeadingTermsPartIV §3.9(c) given the resolution statement (R₀)
-over `𝔽_p` for every prime `p`, so none of the three is discharged here.
+the class of the sign is FunctionFieldLeadingTermsPartIV §3.9(c) (not used here) given the resolution
+statement (R₀) over `𝔽_p` for every prime `p`, so none of the three is discharged here.
 
 *Needs:* §3.10; CrystalsAndSyntomicWindowsPartIII §1.1; CrystalsAndSyntomicWindowsPartIV §3.4;
 CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §3.7;
@@ -1146,14 +1149,16 @@ CrystalsAndSyntomicWindowsPartV §2.2.
 
 ## Downstream consumers
 
-- FunctionFieldLeadingTermsPartIV, which states `KT(f)`, the torus class and the transfer class (its
-  §§4.16 and 4.17), names 3.10 in the provenance of its assembly (its §5.14), as the place where the
-  formal library's closed term of the torus class is derived from twelve classes, and deduces the rank
-  and leading-coefficient formula over every base from the transfer class and five classes of other
-  roadmaps (its §4.10). The torus class proved here is a hypothesis of the proof of the transfer class
-  that TransferToTheTorus plans; 3.12 gives it under the crystalline trace identity, the class of cells
-  and the class of the sign, the last of which FunctionFieldLeadingTermsPartIV §3.9(c) proves given the
-  resolution statement (R₀) over `𝔽_p` for every prime `p`.
+- The consumer of the torus class proved here is the proof of the transfer class
+  (FunctionFieldLeadingTermsPartIV §4.17(b)) that TransferToTheTorus plans, of which it is a hypothesis;
+  3.12 gives it under the crystalline trace identity, the class of cells and the class of the sign, the
+  last of which FunctionFieldLeadingTermsPartIV §3.9(c) proves given the resolution statement (R₀) over
+  `𝔽_p` for every prime `p`.
+- FunctionFieldLeadingTermsPartIV, a supplier of this roadmap, states `KT(f)`, the torus class and the
+  transfer class (its §§4.16 and 4.17), and names 3.10 only in the provenance of its assembly (its
+  §5.14), which is no prerequisite, as the place where the formal library's closed term of the torus
+  class is derived from twelve classes; it deduces the rank and leading-coefficient formula over every
+  base from the transfer class and five classes of other roadmaps (its §4.10).
 - Through FunctionFieldLeadingTermsPartIV the family reaches the formal library's form of the joint of
   DivisorClassesOnSurfacesOverFiniteFields at which the formula follows from one finite primary part of
   `Ш`; that link is prose.
@@ -1254,9 +1259,10 @@ a finite field (Mathlib `FiniteField.sum_pow_units`), the reduction modulo `p` o
 2.6(b); the index of a sublattice as a determinant and the index of `n·M` (Mathlib
 `Submodule.natAbs_det_basis_change`, `AddSubgroup.index_range_nsmul`); the triangle of the mapping cones
 of a composite (Mathlib `HomotopyCategory.mappingConeCompTriangleh_distinguished`). Tau Ceti's
-`CochainComplex.bockstein` is the Bockstein of the quotient model `M/p` for complexes with `p`-torsion-free
-terms, a special case of `β_a` of 1.1(d) up to the shift and the sign; 1.1(d) is stated for every complex
-and every `a`.
+`CochainComplex.bockstein` is the Bockstein of the quotient model `M/p` for complexes `M` with `p`-torsion-free
+terms, in every degree `n`; for such `M`, `(x, y) ↦ y mod p` identifies `M ⫽ p` with `M/p` shifted by one,
+so `H¹(M[n] ⫽ p) ≅ Hⁿ(M/p)`, and its degree-`n` map is `β_p` of 1.1(d) for the shifted complex `M[n]`, up
+to the sign; 1.1(d) is stated for every complex and every `a`.
 
 ## Exact supplier contracts
 

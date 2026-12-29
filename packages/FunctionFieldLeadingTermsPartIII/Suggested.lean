@@ -40,7 +40,7 @@ open LaurentPolynomial
 
 /-! ## Layer 2: Windows of overconvergent Laurent matrices at the characteristic -/
 
-/-- The window matrix of README 2.6(a): for a ring map `f : S →+* R`, an integer `q` and a
+/-- The window matrix of README 2.6(a): for a ring map `f : S →+* R`, a natural number `q` and a
 matrix `V` of Laurent polynomials over `S`, the matrix on `I × {a : ℤ | -M < a < M}` whose entry at
 `((i, a), (j, b))` is `f` of the coefficient of `T ^ (a - q * b)` in `V i j`. -/
 noncomputable def windowMatrix {S R I : Type*} [CommRing S] [CommRing R] (f : S →+* R)
