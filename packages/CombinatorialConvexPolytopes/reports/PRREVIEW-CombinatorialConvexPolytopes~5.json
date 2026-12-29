@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CombinatorialConvexPolytopes~5",
+  "head": "f99333038fc4ae4a346345f21975ea19586396b8",
+  "pr": 4859,
+  "folder": "CombinatorialConvexPolytopes",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 86 changed lines since b1c0a15. Checked: previous R01 (polygon boundary now cited from DiscreteAndEuclideanGeometryDictionary §1.6, read on main) and N01 (label of 2.1) both repaired; the new transport in the route of 2.4 recomputed on a triangle in R^3 (extreme points, exposed faces both directions, dimensions, angles); 13 Mathlib declarations named by the route opened at the pin; supplier citation table for 2.4; pull request text against the head. Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean (unchanged) elaborates with 14 sorry warnings only. Seeded source sample: no changed passage carries a source locator; Ziegler, Bruggesser-Mani and McMullen remain unread (human reviewers).",
+  "text": "9d3e4f902ffba18e",
+  "supplier_gaps": "add"
+ }
+}
