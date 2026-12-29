@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~223",
+  "head": "e1bce957a493635314cf936e10e15b2dc21f3967",
+  "pr": 9941,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 117 changed lines since c622521; checked the supplier sections 1.35, 4.27, 4.28 and 5.14 against their cited sections (0.3, 0.14, 1.15, 1.31, 2.6, 4.1, 4.2, 4.6, 4.14, 5.4), the Stacks locators 02HX (part 4), 02VL and 0CZU in the cached chapter texts, and the consumer AbelianDualityAndLiftingPartII's uses; seeded sample outside the changed text; dependency check 0 problems, section check 0 findings, hand-run gate clean except outside-folder for the pull request's own new folder, Suggested.lean elaborates with sorry warnings only; R01: 4.27(b)-(c) use 4.6's obstruction for any kernel killed by the maximal ideal, 4.6 states it for small extensions only",
+  "text": "38854c06644afd33",
+  "supplier_gaps": "add"
+ }
+}
