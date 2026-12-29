@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ChernSimonsMatrixModels~1",
+  "head": "388adab6ad82b0f5a083a2ae7cd38ee8b26f30e9",
+  "pr": 9864,
+  "folder": "ChernSimonsMatrixModels",
+  "date": "2026-12-29",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (four venues verified by DOI record). All eleven sampled sections recomputed: Gaussian and Seifert integral, Morton sum (exact Laurent arithmetic on ten parameter triples), Jones, Melvin-Morton-Rozansky limit, Hopf link and modular data, U(N) closed form, Adams sum, Weyl-ratio form, HOMFLY specialisation; sign and handedness conventions opened in the pinned Tau Ceti. Six supplier citations resolved on main. Findings: Andreief's identity (R01) and the bialternant Schur polynomial (R02) are already in the pinned Tau Ceti. Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only. Automatic checks that failed (TeX delimiters, import of another roadmap's module) are real and raised as format notes. Morton 1995 and Jones 1987 not readable; Brini-Eynard-Marino read for the matrix integral.",
+  "text": "9da4f6eae83b7195",
+  "supplier_gaps": "add"
+ }
+}
