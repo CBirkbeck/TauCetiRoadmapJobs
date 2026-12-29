@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~60",
+  "head": "37595ddda7c896ef1a387c69884922235c4ac320",
+  "pr": 9835,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 90 changed lines since 8c4420f. Checked the added sections 5.8 and 5.9 (statements, routes, Checks, computed instances), the three added list lines, 9 supplier citations resolved at this head, the fingerprint record (21 editorial, all right), the previous review's one finding (repaired) and four corrections (three repaired, the description one carried as C01). Automatic checks all passed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry the only warning. Seeded sample: only 5.8 lies in changed text.",
+  "text": "0d80c9cc27ccd526",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "37595ddda7c896ef1a387c69884922235c4ac320",
+   "head": "37595ddda7c896ef1a387c69884922235c4ac320",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
