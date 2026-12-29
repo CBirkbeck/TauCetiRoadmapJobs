@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FaithfulLawsAndMarkovEquivalence~2",
+  "head": "bd04b55bb0e03e22d22b5d770e37518a95636f4c",
+  "pr": 9361,
+  "folder": "FaithfulLawsAndMarkovEquivalence",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full re-review. All eight earlier findings repaired. All 15 sampled sections and the five headline theorems checked by computation (adversarial table); 8 of 16 locators read in Chickering, Meek and Hauser-Buhlmann; Andersson-Madigan-Perlman, Geiger-Verma-Pearl, Frydenberg and Dawid not readable. Suggested.lean elaborates with sorry as the only warning; one-tactic probe run; local definitions compared with the supplier's. Dependency check and section check clean; no supplier gap; no change outside the folder. Two form checks set aside as false positives.",
+  "text": "344f8b34dee09109",
+  "supplier_gaps": "add"
+ }
+}
