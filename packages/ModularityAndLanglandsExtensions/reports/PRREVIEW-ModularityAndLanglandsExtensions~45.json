@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~45",
+  "head": "5238cd416f6bd5109da152ae29a53bebca6f6523",
+  "pr": 10020,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 81 changed lines since fe246a6. Checked: the restated 5.2, the changed bullet of 5.6, the new 5.12 and the new supplier-contract entries, each statement and Check computed; ten supplier citations resolved at this head; Arthur 2003 pp. 44-45 read at its locator (Borel 1979 not readable); the seeded sample lies outside the changed passages; the Tau Ceti names RG2.5.4 relies on looked for at the pin and not found (R01); automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; fingerprint record (2 strengthened) agrees with the change.",
+  "text": "076a09da91e1ec26",
+  "supplier_gaps": "add"
+ }
+}
