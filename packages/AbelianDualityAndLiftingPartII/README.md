@@ -12,8 +12,8 @@ dual it uses.
 
 It works over a henselian pair `(R, I)` with an integer `p ≥ 1` that vanishes in `R/I`. It builds
 universal vector extensions in cocycle form, the embedded deformation theory that lifts a
-projectively embedded abelian scheme, and weakly complete rings, in which every series `Σ pⁿ xₙ` whose terms grow at most linearly in degree has a sum. Its headline
-theorems are these.
+projectively embedded abelian scheme, and weakly complete rings, in which every series `Σ pⁿ xₙ`
+whose terms grow at most linearly in degree has a sum. Its headline theorems are these.
 
 - *Lifting with a separating class.* Let `(R, I)` be a henselian pair with `R/I` Noetherian, `p ≥ 1`
   an integer zero in `R/I`, `G` an abelian scheme over `R/I` with a relatively ample line bundle, and
@@ -200,8 +200,11 @@ generated `ℤ_p`-algebra `ℤ_p⟨Y⟩†/J` (Tau Ceti `TauCeti.Dagger.IsWeakly
 *Status.* Complete route for the definitions, for (c), (d) and for (i), (ii) and (iv); the
 statements (iii) on dagger-finite rings have a complete route (AdicSpacesPartIV §F1.19(b)) for `p`
 prime and the library's route for other `p`, which is that the `p`-adic completion of `B`, a
-Noetherian ring, is faithfully flat over `B†`, whence `B†` is Noetherian; (v) is proved in the formal
-library for every `p ∈ ℕ`, with a complete route for `p` prime and the library's route otherwise.
+Noetherian ring, is faithfully flat over `B†`, whence `B†` is Noetherian. (c), (d), the statements
+(ii) on weak completions and the statements (iii) and (iv) on dagger-finite rings, the last three
+for every `p ∈ ℕ`, are proved in the formal library with no class argument; (v) is proved there for
+every `p ∈ ℕ`, also with no class argument, with a complete route for `p` prime and the library's
+route otherwise.
 
 *Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; AdicSpacesPartIV §F1.5;
 AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring); Mathlib
@@ -288,9 +291,10 @@ given `λ` there is at most one, functions on `A_T` being constant (AbelianSchem
 §A0.3(1), which for the abelian scheme `A × A` gives the last clause of (c)), and there is one exactly
 when the classes agree. So `E` is universal over `s` if and only if `λ ↦ [λ_*E_T]`,
 `Hom_T(Tⁿ, T) → H¹(A_T, O)`, is bijective; this map is `Θ_T(λ ∘ u)`, where `Θ_T(μ) = [μ_*E(A)_T]` is
-the bijection of §A4.2 for `F = O` followed by `Ext¹(A_T, 𝔾_a) → H¹(A_T, O)`. That last map is
-injective: a section `σ` of an extension with `σ(0) = 0` is additive, `σ(x + y) − σ(x) − σ(y)` being a
-function on `A_T × A_T` vanishing at `0`. By §A4.2 (naturality, base change), `Θ_T` is the base change
+the bijection of AbelianSchemesAndArithmeticModuli §A4.2 for `F = O` followed by
+`Ext¹(A_T, 𝔾_a) → H¹(A_T, O)`. That last map is injective: a section `σ` of an extension with
+`σ(0) = 0` is additive, `σ(x + y) − σ(x) − σ(y)` being a function on `A_T × A_T` vanishing at `0`. By
+AbelianSchemesAndArithmeticModuli §A4.2 (naturality, base change), `Θ_T` is the base change
 of `Θ_K`, a linear map of finite locally free `K`-modules of rank `n`
 (AbelianSchemesAndArithmeticModuli §§A1.3, A2.1(2) and A4.4(1)) that is injective, hence bijective,
 on field fibres: an isomorphism. So `E` is universal over every `s` exactly when `u` is an
@@ -339,7 +343,7 @@ isomorphism, universal by the Comparison of 1.2. Only if: for a universal vector
 `n`, the Comparison at `T = K` makes `Hom_K(Kⁿ, K) → H¹(A, O_A)`, `λ ↦ [λ_*E]`, a `K`-linear
 bijection. So 1.2(e) and (UV) follow from 1.6 for the Tau Ceti objects, without (Rig), (BC), the
 lower bound or the domain hypothesis: over a ring with free flat modules, `H¹(A, O_A)`, finite
-locally free by §A4.4(1), is free.
+locally free by AbelianSchemesAndArithmeticModuli §A4.4(1), is free.
 
 **Checks.**
 
@@ -436,8 +440,9 @@ with no class argument.
 
 *Needs:* DivisorClassesOnSurfacesOverFiniteFields §10.1; SchemeAndStackFoundations §§0.14, 1.31,
 4.2 and 4.14; SchemeAndStackFoundations Layer 4 (its sections on embedded deformations of regularly
-immersed subschemes and on smoothness of Hilbert schemes at a point); Mathlib `HenselianRing`; Tau
-Ceti `TauCeti.henselianRing_iff_forall_comp_surjective`; AbelianDualityAndLifting §1.1.
+immersed subschemes and on smoothness of Hilbert schemes at a point);
+AlgebraicModuliForArithmeticGeometry §8.4; Mathlib `HenselianRing`; Tau Ceti
+`TauCeti.henselianRing_iff_forall_comp_surjective`; AbelianDualityAndLifting §1.1.
 
 ### 2.4 The lifting criterion, separation of `p`-torsion and the direction lemma
 
@@ -541,8 +546,8 @@ vector field with value `v`.
   `L + p·H = O((p + 1)·0)`, `K = E[p + 1]`, and `E[p + 1][p] = E[gcd(p, p + 1)] = 0`. Twisting by `H`
   instead of `p·H` fails at `p = 2`: `L + H = O(2·0)` has `K = E[2]` and `E[2][2] = E[2] ≠ 0`.
 - (d) for a plane cubic: `E ⊆ ℙ²` by `|3·0|`, `L = O(3·0)`, `K(L) = E[3]`; for `p = char k ≠ 3`,
-  `K(L)[p] = 0`, and the Euler sequence gives `H⁰(i^*T_ℙ) → H¹(O) → H¹(L³) = 0`, so `∂⁰` is onto the line
-  `H¹(E, O)` and `β` is a bijection between two lines, as (d2) says.
+  `K(L)[p] = 0`, and the Euler sequence gives `H⁰(i^*T_ℙ) → H¹(O) → H¹(E, L)³ = 0`, so `∂⁰` is onto
+  the line `H¹(E, O)` and `β` is a bijection between two lines, as (d2) says.
 - (a), step (2): in `∧V` with `V` of dimension two and basis `e₁, e₂`, the coproduct component of
   `e₁ ∧ e₂` in `V ⊗ V` is `e₁ ⊗ e₂ − e₂ ⊗ e₁ ≠ 0` in every characteristic, so `e₁ ∧ e₂` is not primitive.
 
@@ -569,7 +574,8 @@ AbelianDualityAndLifting §§1.1, 1.2 and 2.4.
 ### Dependencies
 
 2.3 needs DivisorClassesOnSurfacesOverFiniteFields §10.1, AbelianDualityAndLifting §1.1 (Cartesian
-arrows), SchemeAndStackFoundations §§0.14, 1.31, 4.2, 4.14, 4.27 and 4.28. 2.4 needs 2.3,
+arrows), SchemeAndStackFoundations §§0.14, 1.31, 4.2, 4.14, 4.27 and 4.28, and
+AlgebraicModuliForArithmeticGeometry §8.4 (tangent spaces of Hilbert spaces). 2.4 needs 2.3,
 AbelianDualityAndLifting §§1.1, 1.2 and 2.4,
 AbelianSchemesAndArithmeticModuli §§A1.10, A2.3, A3.6 and A4.4, and SchemeAndStackFoundations
 §§4.27, 4.28 and 5.14.
@@ -685,8 +691,9 @@ rank `d²`, so it is killed by `d²` (Deligne's theorem, Tau Ceti
 `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank`), an integer invertible on
 `S`; multiplication by `d²` is then zero and acts on the Lie algebra of each fibre as a unit, so the
 fibres are étale and `ker λ` is finite étale, with the nondegenerate alternating pairing of
-AbelianSchemesAndArithmeticModuli §A3.6 étale locally (`λ` is `φ_L` étale locally, §A2.6); so the type
-`D = (d₁ | ⋯ | d_g)` of `ker λ`, étale locally `(⊕ ℤ/dᵢ)²`, is locally constant. `Spec S` is
+AbelianSchemesAndArithmeticModuli §A3.6 étale locally (`λ` is `φ_L` étale locally,
+AbelianSchemesAndArithmeticModuli §A2.6); so the type `D = (d₁ | ⋯ | d_g)` of `ker λ`, étale
+locally `(⊕ ℤ/dᵢ)²`, is locally constant. `Spec S` is
 quasi-compact, so these invariants are constant on the pieces of a finite decomposition
 `S = ∏ S_j`; its idempotents lift to `R` (SchemeAndStackFoundations §0.14), `R = ∏ R_j` with
 `(R_j, I R_j)` henselian (Tau Ceti `RingHom.henselianRing_of_surjective`), and it suffices to treat
@@ -694,8 +701,9 @@ one piece. (2) `d_g` is a unit of `S`, hence of `R`, as `I` lies in the Jacobson
 `Spec R → Spec ℤ[1/d_g]`. (3) The Siegel moduli stack `A_(g,D,1)` over `ℤ[1/d_g]` (PELModuli §M5.2)
 is a smooth separated algebraic stack of finite type with finite diagonal (PELModuli §§M2.4 and
 M2.8); at level `1` its objects are abelian schemes of relative dimension `g` with a polarisation
-whose kernel has type `D`, the liftability condition of PELModuli §M1.5 being the type of the kernel.
-`(G, λ)` is a point of it over `Spec S`. (4) Its base change to `Spec R` is smooth over `Spec R` with
+whose kernel has type `D`, the liftability condition of PELModuli §M1.5 being the type of the kernel;
+for `g = 0` it is the base `A_(0,∅,1) = Spec ℤ` of PELModuli §M5.2. `(G, λ)` is a point of it over
+`Spec S`. (4) Its base change to `Spec R` is smooth over `Spec R` with
 finite, hence quasi-affine, diagonal, so SchemeAndStackFoundations §1.31 (*Stacks.henselian_essSurj*)
 gives a point over `Spec R` restricting to `(G, λ)` up to isomorphism. (5) `H` is projective: the graph
 bundle `M = (id, μ)^*P` has `M³` relatively very ample and `π_*(M³)` locally free
@@ -748,8 +756,9 @@ to `(G, φ_L)` gives `H`.
 **Checks.**
 
 - `G = Spec S`: every class has `K = 0`, and `H = Spec R`.
-- An elliptic curve `E` over `𝔽_p` with `P = O(0)` and `H₀ = O(0)`: `L = O((1 + pn)·0)` has
-  `deg φ_L = (1 + pn)²`, prime to `p`, so 3.7 applies; with `P = O(p·0)` instead, `K(P)[p] = E[p] ≠ 0`
+- An elliptic curve `E` over `𝔽_p` with `P = O(0)` and `H₀ = O(0)`: for `L = O((1 + pn)·0)` the
+  polarisation `φ_L = [1 + pn]` has degree `d = χ(L) = 1 + pn` (its kernel `E[1 + pn]` has rank
+  `(1 + pn)²`), prime to `p`, so 3.7 applies; with `P = O(p·0)` instead, `K(P)[p] = E[p] ≠ 0`
   and the hypothesis fails, although for `E` supersingular `E[p]` has no nonzero point over any field:
   the condition is on the group scheme, not on its points over fields.
 - `p = 1`: then `S = 0`, `I = R`, and `I` in the Jacobson radical forces `R = 0`; the statement is
@@ -826,8 +835,9 @@ AlgebraicModuliForArithmeticGeometry §1.4. 3.9 needs 1.6, 3.8, AbelianSchemesAn
 
 - CrystalsAndSyntomicWindows and its Parts II–VII use the weak completions, test rings and
   reductions of 1.1(a), (b), the homomorphisms over two bases of 1.1(c), the free flat modules of
-  1.1(d), the vector extensions with coordinates and universality of 1.2(b), (c), the existence 1.2(e),
-  3.5(d) and the models of 3.5(e); its Part III also uses AdicSpacesPartIV §F1.19(b), (c) through
+  1.1(d), the additive cocycles, vector extensions with coordinates and universality of 1.2(a)–(c)
+  with the Comparison of 1.2, the existence 1.2(e), the henselian surjections of 2.3(a), 3.5(d) and
+  the models of 3.5(e); its Part III also uses AdicSpacesPartIV §F1.19(b), (c) through
   1.1. Its weak universality on weakly complete test rings is its own.
 - AbelianDualityOnToriPartII uses 1.2(b), (c) and (e).
 - FunctionFieldLeadingTermsPartIII uses 1.2(e) and 3.5(e); FunctionFieldLeadingTermsPartIV uses
@@ -849,7 +859,7 @@ schemes along henselian pairs with its consequences, models and the class (Mod) 
 Lifting abelian schemes along henselian pairs is the subject of this roadmap, so 3.7 is stated here
 rather than as a consequence in PELModuli, whose smooth moduli stacks it uses.
 
-It leaves to the named roadmaps, each earlier in the merge order:
+It leaves to the named roadmaps:
 
 - AbelianDualityAndLifting: commutative groups over a base, the formal library's abelian schemes,
   sections, Cartesian arrows, pairings, biadditivity, duality by `P`, dual pairs, rows and faithful
@@ -924,7 +934,7 @@ universality on weakly complete test rings are not this roadmap's.
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 
-The first part of this pair, before this roadmap in the merge order. §1.1: commutative groups over a
+The first part of this pair. §1.1: commutative groups over a
 base with their points and sections, Cartesian arrows, pairings and their values; in (a) the
 comparison of the good projective commutative groups over `S` with the abelian schemes of
 AbelianSchemesAndArithmeticModuli §A0.1 that are projective over `S`; in (b) biadditivity, duality by

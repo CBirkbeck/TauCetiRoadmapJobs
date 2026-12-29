@@ -41,7 +41,7 @@ The headline theorems stated here are:
 
 The headline theorems not statable at the pins:
 
-* README 1.6 and the classes (BC) and (UV) of 1.2: an abelian scheme over a ring `K` has a
+* README 1.6 and the class (UV) of 1.2: an abelian scheme over a ring `K` has a
   universal vector extension in cocycle form exactly when `H¹(A, O_A)` is free. The pins have no
   vector extension with coordinates and no universal vector extension of an abelian scheme; the
   cocycle form quantifies, for every ring map out of `K`, over the normalised cocycles and the
@@ -102,8 +102,9 @@ def SeparatesTorsionOnFibres {S : Scheme.{u}} (G : AbelianScheme S)
 `π : R → S` a surjection whose kernel makes `(R, ker π)` a henselian pair, and `p > 0` an integer
 that is zero in `S`. A projective abelian scheme `G` over `S` with a line-bundle class `P` that
 separates `p`-torsion on the fibres is the base change along `π` of a projective abelian scheme
-over `R`. Proved in the formal library OAI26lib given four named classes; it follows from
-README 3.8. -/
+over `R`. The formal library OAI26lib proves the corresponding statement for its own groups and
+line classes, in universe `0`, given four named classes; for the Tau Ceti objects stated here it
+follows from README 3.8. -/
 theorem exists_lift_of_separatesTorsionOnFibres_of_isPrincipalIdealRing
     {R S : Type u} [CommRing R] [IsNoetherianRing R] [CommRing S] [IsDomain S]
     [IsPrincipalIdealRing S] (π : R →+* S) (hπ : Function.Surjective π)
