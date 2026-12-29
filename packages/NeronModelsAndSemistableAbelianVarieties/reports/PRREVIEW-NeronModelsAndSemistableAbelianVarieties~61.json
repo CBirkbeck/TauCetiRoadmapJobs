@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~61",
+  "head": "8baeff7f3ea707fe809d6bd3329c964385cba199",
+  "pr": 9849,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 94 changed lines since ece7efb. Folder unchanged since the previously reviewed head. Recomputed every clause, the route and the five Checks of the added 2.11 (adversarial table with values); opened 5 Mathlib and 1 Tau Ceti declarations at the pins; resolved SchemeAndStackFoundations 3.8 and the three neighbour citations on main; read the two added list lines against CrystalsAndSyntomicWindowsPartVII at this head. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only, no change outside the pull request's folders. Seeded sample lies outside the changed and affected passages. Three small corrections carried from the previous review (unclassified fingerprints, overlap with 1.13, unneeded separatedness in clause (ii)).",
+  "text": "882eb52619cc5ab2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8baeff7f3ea707fe809d6bd3329c964385cba199",
+   "head": "435acd96dc14d4907a057a5a6fa31d95b39d637d",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarieties"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the pull request needs a record file `goals/fingerprint-changes/NeronModelsAndSemistableAbelianVarieties-ed9e1465.toml` classifying the ten Layer 2 units below as `editorial`, because a PRREVIEW ",
+    "where": "goals/fingerprint-changes/NeronModelsAndSemistableAbelianVarieties-ed9e1465.toml, ten editorial entries",
+    "raised": "PRREVIEW-NeronModelsAndSemistableAbelianVarieties~61"
+   }
+  ]
+ }
+}
