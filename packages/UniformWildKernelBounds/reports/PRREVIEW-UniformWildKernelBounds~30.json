@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UniformWildKernelBounds~30",
+  "head": "5ec944d51a5d652414f7fa5e6f08b598b4989951",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/UniformWildKernelBounds",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 84083f4. Checked: the five repointed citations of AutomorphicGaloisRepresentationsPartII (AG2.2.3, AG2.5.3, AG2.5.12) opened on main, each existing under the quoted title and stating what is used; the previous small correction C01 is repaired; needs-line ids of 4.4 and 4.8 resolved; title and description read against the head (91 READMEs, 15 Suggested.lean, one classification file; this folder: citations only). Of the seeded sample only 4.8 has a changed line, with no source locator. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with no message and is unchanged. One small correction: the route of 4.8(0) uses AG2.5.3 (conjugate self-dual) for a polarized representation without naming the twist of AG2.2.3. Fingerprint kinds not verifiable at this head.",
+  "text": "899e79e237947971",
+  "supplier_gaps": "add"
+ }
+}
