@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindows~3",
+  "head": "d3b83dd93ae11fe9f2b4064e507a7f239c9c03d8",
+  "pr": 9840,
+  "folder": "CrystalsAndSyntomicWindows",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 6a693d6; verified the 1.1(k) source-file correction and computed window/projection values, checked the supplier-section delta, previous corrections, filed locator and PR title/description; all worker automatic checks passed; reran dependency and section checks, targeted Lake build, direct Lean elaboration and all three elaborated signatures. Deferred D01 and D02 stand; previous human scope and order questions retained.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C05: the overlap report confirms that the SchemeAndStackFoundations revision and this pull request each add a §4.27 at the end of that roadmap's Layer 4.",
+    "where": "SchemeAndStackFoundations Layer 4, numbered by whichever §4.27 addition merges second",
+    "raised": "PRREVIEW-CrystalsAndSyntomicWindows~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N01: the addition §4.27 needs §§0.1, 0.2, 2.3 and 2.6, and the Layer 4 Dependencies paragraph of SchemeAndStackFoundations should say so in a sentence.",
+    "where": "SchemeAndStackFoundations README, its Layer 4 Dependencies and downstream consumers",
+    "raised": "PRREVIEW-CrystalsAndSyntomicWindows~1"
+   }
+  ],
+  "text": "e06f2b02d6d05c91",
+  "supplier_gaps": "add"
+ }
+}
