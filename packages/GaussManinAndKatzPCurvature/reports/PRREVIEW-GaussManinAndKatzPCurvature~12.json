@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussManinAndKatzPCurvature~12",
+  "head": "719b22fb9d8bdcc85bdf0077dbd25116d2cb95a3",
+  "pr": 9836,
+  "folder": "GaussManinAndKatzPCurvature",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 7c16df9; the title and description were read against this head (every sentence on this folder holds; the unclassified fingerprint change of section 2.4 is unstated: C02, C04); section 2.5(1) and (3) recomputed on F_3[T,1/T]; the previous C01-C03, N01, N02 carried unrepaired; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no message; TeX-in-code and the outside-folder hit on AbelianSchemesAndArithmeticModuli set aside as false positives",
+  "text": "dcae4b6ea86693ff",
+  "supplier_gaps": "add"
+ }
+}
