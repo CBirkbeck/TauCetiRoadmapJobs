@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TemperedDistributionsHomogeneousAndPrincipalValue~4",
+  "head": "19045ea2f6a86b9f96c80e0aed4f7cb144371fb8",
+  "pr": 9997,
+  "folder": "TemperedDistributionsHomogeneousAndPrincipalValue",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 589 changed lines since acdc368. Scope: a maintainer decided the pull request is in scope; the Scope line states the facts (textbook distribution theory, venues from Crossref records). Checked: every statement of the new sections 2.4-2.7 recomputed by hand, with the degenerate dimensions n = 0, 1, 2 tried on each Lean signature (adversarial table, 16 rows with values); the numerical Checks of 2.5-2.7 reproduced by quadrature (finite part, truncated forms, dilation, jump formula, the transform W(F phi) = int m phi). Sampled targets 2.4-2.7 fall in the change; 1.1, 1.3, 2.1, 2.2, 2.3 checked as used by them. Source locators: 0 of about 29 checked, since Grafakos, Mitrea, Hormander, Duistermaat-Kolk and Gilbarg-Trudinger are not readable legally (Not verifiable; flagged to the human reviewers; wording not compared). 12 pinned declarations and 7 Tau Ceti files of the new Needs lines present at the pins; no duplication in the pinned Tau Ceti or in the neighbouring roadmaps (7 cross-roadmap citations of the changed scope text resolved on main). Merge base against head: no layer, heading or declaration removed. Fingerprint record: Layer 2 strengthened, 20 editorial, all right. Dependency check: 0 problems; section check: 0 findings. Suggested.lean elaborates with 38 sorry warnings only; one-tactic probe closes none of the 13 new theorems. One automatic form check set aside as a false positive (section comment over the #check block). One small correction (the description cites Mitrea Proposition 4.73, which the README does not) and two format notes.",
+  "text": "f48a3468f2decf90",
+  "supplier_gaps": "add"
+ }
+}
