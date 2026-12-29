@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~30",
+  "head": "d99c94908006b0f47974370d7d20a3763f6d1e6f",
+  "pr": 5469,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 365 changed lines since 0497947. Sections 3.3-3.8 read in full and recomputed (double basis, R-matrices, monodromy and ribbon formulas, block decomposition, sigma/tau on commuting pairs, trace comparison, rank bound; ranks of all 33 models by orbit count, maximum 49; S-separation of the five equal-order equal-rank sets). Locators into CGR and EGNO checked at the text; 12 library declarations opened at the pin; 7 supplier citations resolved; dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with two sorry warnings only. Previous review had no finding; its remarks are settled. Two small corrections (docstring does not name the new headlines as not statable; description silent on the order against the conflicting Layer 4 revision) and one format note.",
+  "text": "04a59030f269d0b4",
+  "supplier_gaps": "add"
+ }
+}
