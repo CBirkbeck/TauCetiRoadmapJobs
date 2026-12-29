@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LinearizedCollisionOperatorsAndLinearTransport~1",
+  "head": "7467ae2b9791cbe6a66b8b6acc54049e308f8907",
+  "pr": 10046,
+  "folder": "LinearizedCollisionOperatorsAndLinearTransport",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0 under the scope rule. Verified publication venues, author/repository ownership, research connection and contact with pinned library carriers. Read Baranger–Mouhot Theorems 1.1–1.2 and Lerner–Morimoto–Pravda-Starov–Xu Theorem 2.3 to assess provenance of the sharp comparison headline. No refereed source for that general sharp comparison was established. The seeded sample, automatic-check adjudication, adversarial pass, dependency audit and Lean elaboration were not performed.",
+  "text": "35c15202513b42bf",
+  "supplier_gaps": "add"
+ }
+}
