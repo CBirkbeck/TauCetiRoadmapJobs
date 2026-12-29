@@ -42,7 +42,7 @@ authors = "The Stacks project authors"
 title = "The Stacks project"
 year = 2026
 locator_scheme = "tag"
-locator = "More on Morphisms, Lemma 37.12.1 (02HX), p. 39: smoothness at a point by lifting along small extensions; Descent, Lemma 35.23.29 (02VL), p. 59: smoothness is fpqc local on the base; Quot and Hilbert Spaces, Remark 99.7.9 (0CZU), p. 22: the obstruction class of a quotient in an Ext^1 group"
+locator = "More on Morphisms, Lemma 37.12.1 (02HX), p. 39: smoothness at a point by lifting along small extensions; Descent, Lemma 35.23.29 (02VL), p. 59: smoothness is fpqc local on the base; Quot and Hilbert Spaces, Remark 99.7.9 (0CZU), p. 22: the obstruction class of a quotient in an Ext^1 group; Limits of Schemes, Lemmas 32.4.10 (05F4) p. 6, 32.4.13 (01Z6) p. 8, 32.4.15 (09MT) p. 9, 32.8.10 (07RP) p. 21, 32.8.15 (07RR) p. 22, 32.10.1 (01ZM) p. 26, 32.10.3 (0B8W) p. 28: descent along directed limits; More on Morphisms, Lemmas 37.28.3 (055F) p. 84, 37.28.6 (055I) p. 86, 37.50.3 (0D2S) p. 150: geometric connected components of fibres, ampleness on fibres"
 url = "https://stacks.math.columbia.edu/tag/02HX"
 fetched_from = "https://stacks.math.columbia.edu/download/more-morphisms.pdf#nameddest=02HX"
 fetched_at = "2026-12-25T17:15:57Z"
@@ -50,7 +50,7 @@ sha256 = "a58ad63bf5d7167eeceb06450e722e360bb789b0deed774041f9ab51184f5c64"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
-version_note = "Chapter PDFs as served on 2026-12-25; page numbers are those printed in the running heads of each chapter PDF. Descent and Quot chapters retained below."
-cited_for = ["1.2", "1.6", "2.3", "2.4"]
-additional_fetched_from = ["https://stacks.math.columbia.edu/download/descent.pdf#nameddest=02VL", "https://stacks.math.columbia.edu/download/quot.pdf#nameddest=0D01"]
-additional_sha256 = ["90a60ab0e7182cf97328cbca6eb4be261dd6ab6e8089e40c6a0b15122ccbe3c2", "0db55d0d246f66a1f1242763b0d3100bd86454752c747a827605c55c1c04186e"]
+version_note = "Chapter PDFs as served on 2026-12-25 (Limits of Schemes on 2026-12-29); page numbers are those printed in the running heads of each chapter PDF. Descent, Quot and Limits chapters retained below."
+cited_for = ["1.2", "1.6", "2.3", "2.4", "3.7"]
+additional_fetched_from = ["https://stacks.math.columbia.edu/download/descent.pdf#nameddest=02VL", "https://stacks.math.columbia.edu/download/quot.pdf#nameddest=0D01", "https://stacks.math.columbia.edu/download/limits.pdf#nameddest=01YT"]
+additional_sha256 = ["90a60ab0e7182cf97328cbca6eb4be261dd6ab6e8089e40c6a0b15122ccbe3c2", "0db55d0d246f66a1f1242763b0d3100bd86454752c747a827605c55c1c04186e", "b19b610b1cfba5f876022ef80da849c427c9f31e934fbde0e8137667ecbd9e91"]

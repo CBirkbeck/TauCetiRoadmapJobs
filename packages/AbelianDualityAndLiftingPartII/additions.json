@@ -5,5 +5,6 @@
  {"slug": "addition-3-hilbert-smoothness", "supplier": "SchemeAndStackFoundations", "layer": "Layer 4: deformations, formal schemes, models and alterations", "id": "4.28", "title": "Smoothness of Hilbert schemes at a point and lifting over henselian pairs"},
  {"slug": "addition-4-euler-sequence", "supplier": "SchemeAndStackFoundations", "layer": "Layer 5: intersection theory and Riemann–Roch", "id": "5.14", "title": "The Euler sequence and first-order motions of maps to projective space"},
  {"slug": "addition-5-weak-completeness-relative", "supplier": "AdicSpacesPartIV", "layer": "Layer F1: dagger geometry and overconvergent de Rham complexes", "id": "F1.19", "title": "weak completeness relative to a subring"},
- {"slug": "addition-6-weakly-complete-henselian", "supplier": "PadicDifferentialEquationsAndRigidCohomology", "layer": "Layer RD.3: Frames, convergent and overconvergent coefficients", "id": "RD.3.56", "title": "Rings weakly complete over a subring are henselian along `p`"}
+ {"slug": "addition-6-weakly-complete-henselian", "supplier": "PadicDifferentialEquationsAndRigidCohomology", "layer": "Layer RD.3: Frames, convergent and overconvergent coefficients", "id": "RD.3.56", "title": "Rings weakly complete over a subring are henselian along `p`"},
+ {"slug": "polarized-limit-descent", "supplier": "AbelianSchemesAndArithmeticModuli", "layer": "Layer A2: Duality, polarizations and ample classes", "id": "A2.11", "title": "Polarized abelian schemes over directed colimits of rings"}
 ]}
