@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartII~4",
+  "head": "4e128d622adb5477fbe0e192e6b31d1400b818d0",
+  "pr": 9836,
+  "folder": "CrystalsAndSyntomicWindowsPartII",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 719b22f; checked prior remarks, the biextension functoriality contract and its use in sampled section 3.5, filed Addition 2(b), PR title and description, current supplier overlap and outside-folder diff. Reviewed worker automatic checks; reran dependency and section checks and Lean elaboration with all eight explicit signatures. No sampled statement or source locator changed; one outside-folder check false positive explained.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: both open pull requests take `§A4.15`, the next free id of AbelianSchemesAndArithmeticModuli Layer A4 on main (this one for *The vector extension of a biextension*, NeronModelsAndHeightsPartII's ",
+    "where": "renumbering by whichever §A4.15 adder to AbelianSchemesAndArithmeticModuli merges second",
+    "raised": "PRREVIEW-CrystalsAndSyntomicWindowsPartII~1"
+   }
+  ],
+  "text": "879d9e44e475be17",
+  "supplier_gaps": "add"
+ }
+}
