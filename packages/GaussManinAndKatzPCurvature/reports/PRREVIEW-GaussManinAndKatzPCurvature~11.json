@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussManinAndKatzPCurvature~11",
+  "head": "7c16df901637befec1188809c0ce40c218d32f07",
+  "pr": 9836,
+  "folder": "GaussManinAndKatzPCurvature",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 59 changed lines since 8c4420f. Folder unchanged since the previous review's head; the added §2.5 (supplier addition) recomputed clause by clause with its route and Checks at p = 2, 3; PCurvature §§0.3, 1.4, 2.3 resolved on main and their Tau Ceti declarations opened at the pin; consumer citations in CrystalsAndSyntomicWindowsPartII resolved at this head. Dependency check 0 problems, section check 0 findings, no supplier gap, Suggested.lean elaborates (exit 0, declares nothing). TeX scan (466 hits in multi-line code spans, untouched text) set aside as a false positive. Small corrections: PCurvature contract omits §§0.3, 1.4, 2.3; §2.4 fingerprint change unclassified (editorial); untouched §0.1 Needs line. Two format notes.",
+  "text": "151ad06f798d9c41",
+  "supplier_gaps": "add"
+ }
+}
