@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BrascampLieb~1",
+  "head": "cd9647cc596b741ec09f7330b427b88ac59b0a49",
+  "pr": 10181,
+  "folder": "BrascampLieb",
+  "date": "2026-12-29",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "Full review: 15 seeded source targets plus five further prose comparisons; adversarial computations for every section and all 33 theorem targets; 77 elaborated signatures; source independence, main/open ownership and supplier audit. Targeted build passed; independent elaboration and Gaussian-optimality probe passed. Dependency and section checks clear; no supplier-gap failure. TeX and PR-label flags retained as format notes; external GeometricBrascampLieb declaration flag verified false positive. Supplementary inaccessible reading recorded without blocking the review.",
+  "text": "c7d9a971455e8c65",
+  "supplier_gaps": "add"
+ }
+}
