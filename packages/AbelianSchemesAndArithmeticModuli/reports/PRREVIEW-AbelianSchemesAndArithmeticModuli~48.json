@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~48",
+  "head": "ec8eeecbd44cf77b3839ed8a3865e73abdbed615",
+  "pr": 9835,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 33 changed lines since 8c4420f; A4.15 comparison, polarization, equivariance, proof route and Checks; prior nonblocking remarks; sources and supplier citation; main/open/pinned ownership; all automatic checks passed, independent dependency and section checks passed, original Lean and all 28 elaborated signatures passed with sorry warnings only. Seeded targets do not fall in changed or affected text.",
+  "text": "0d80c9cc27ccd526",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ec8eeecbd44cf77b3839ed8a3865e73abdbed615",
+   "head": "d4c4b1403fe7e98a3e875f25fd6b4c50037005d1",
+   "findings": 3,
+   "lines": 9,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli"
+   ],
+   "corrections": true,
+   "onto": "37595ddda7c896ef1a387c69884922235c4ac320"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: After #9836, the coordinated rebase must give this pull request's first-cohomology addition the next available id and update its six citations in `TauCetiRoadmap/NeronModelsAndHeightsPartII/READM",
+    "where": "coordinated rebase and NeronModelsAndHeightsPartII citations",
+    "raised": "PRREVIEW-AbelianSchemesAndArithmeticModuli~48"
+   }
+  ]
+ }
+}
