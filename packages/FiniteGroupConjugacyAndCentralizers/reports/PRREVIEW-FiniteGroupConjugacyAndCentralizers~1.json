@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupConjugacyAndCentralizers~1",
+  "head": "d99c94908006b0f47974370d7d20a3763f6d1e6f",
+  "pr": 5469,
+  "folder": "FiniteGroupConjugacyAndCentralizers",
+  "date": "2026-12-29",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (finite group theory, refereed sources). All 15 sampled targets and the remaining sections recomputed (orders, class sizes, centralizer types, kappa); locators checked in CGR, PS20 and VLnil85; Landauer, VLsocle86, VLproperties86, VL85/VL86 not readable. Folder has no Suggested.lean, so the targeted build and the scanners did not run (finding R01, a real failure); dependency check and section check run by the reviewer: 0 problems. A probe stating three headlines elaborates at the pins.",
+  "text": "04a59030f269d0b4",
+  "supplier_gaps": "add"
+ }
+}
