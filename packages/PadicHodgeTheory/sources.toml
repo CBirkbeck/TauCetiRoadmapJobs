@@ -120,3 +120,21 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 cited_for = ["4.7"]
+
+[[source]]
+id = "Ohkubo"
+authors = ["Shun Ohkubo"]
+title = "On Lie algebras arising from p-adic representations in the imperfect residue field case"
+year = 2013
+arxiv = "1307.8107v2"
+version_note = "arXiv v2 of 31 July 2013; theorem and page numbers are those of this version."
+locator_scheme = "theorem"
+locator = "Theorem 3.1, p. 3"
+url = "https://arxiv.org/abs/1307.8107v2"
+fetched_from = "https://arxiv.org/pdf/1307.8107v2"
+fetched_at = "2026-12-29T02:57:37Z"
+sha256 = "d95c116d554823df777a4dc8367cab4dd9dd03002d63064c9572792e3ca02e78"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-29"
+cited_for = ["4.4"]
