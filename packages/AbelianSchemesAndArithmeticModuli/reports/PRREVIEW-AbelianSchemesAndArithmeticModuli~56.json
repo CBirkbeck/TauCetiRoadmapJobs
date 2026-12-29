@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~56",
+  "head": "e1bce957a493635314cf936e10e15b2dc21f3967",
+  "pr": 9941,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "review of the change against main: 144 changed lines since c622521. Checked the supplier additions A1.10 and A2.11 and the new Lean target eq_of_restrict_jacobson with an adversarial pass (12 rows with computed values), the 7 supplier citations of the new sections (SchemeAndStackFoundations 0.9, 3.8, 4.1, 4.27, 4.28; JacobianChallenge C.2; EllipticSurfacesAndUniruledness 0.4), ten Stacks tags and Oort 1971 Lemma 2.2.2 and Propositions 2.2.5-2.2.6, the pinned Tau Ceti rigidity declarations and Mathlib inputs, and the downstream use in AbelianDualityAndLiftingPartII 2.4 and 3.7. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 22 sorry warnings and no error. Seeded sample outside the changed text. Main correction: the homomorphism case of A1.10(1) is A1.9(3), with no Noetherian hypothesis needed.",
+  "text": "38854c06644afd33",
+  "supplier_gaps": "add"
+ }
+}
