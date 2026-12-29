@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~48",
+  "head": "e1bce957a493635314cf936e10e15b2dc21f3967",
+  "pr": 9941,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2026-12-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 41 changed lines since c622521; checked RD.3.56, its polynomial construction and both Checks, the intersecting Lemma sample, supplier citations, prior remarks, preservation, ownership and PR prose; all automatic checks passed; independent dependency and section checks passed, Lean elaboration passed with 14 sorry warnings only; unchanged-head Scope line carried forward.",
+  "text": "a0f69a04d4c315d8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e1bce957a493635314cf936e10e15b2dc21f3967",
+   "head": "d0c97ac8d062455c0c33ae8e434cbd5c3c2c7028",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "PadicDifferentialEquationsAndRigidCohomology"
+   ],
+   "corrections": true,
+   "onto": "3f2f71e87919478892e85cb983a6f2fe54ca87a3"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: After #9802, #9941 must renumber its addition in `TauCetiRoadmap/AdicSpacesPartIV/README.md:6444` and every citation of that addition, including this roadmap's lines 6629, 6640, 6657 and the new ",
+    "where": "coordinated AdicSpacesPartIV renumbering and all citations on rebase",
+    "raised": "PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~48"
+   }
+  ]
+ }
+}
