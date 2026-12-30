@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HigsonKasparov~4",
+  "head": "0e1285323e9102949bf9e24898d54c88829552d5",
+  "pr": 10264,
+  "folder": "HigsonKasparov",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 76 changed lines since b1b3bea. Checked: the previous R01 and C01 (both repaired); the new theorem bijective_unitizationK_map_fromFull against README 10.2 and the pinned Tau Ceti declarations it uses (UnitizationKZero/KOne and their maps, regularAlgebra, fromFull, FullCrossedProduct), on instances (trivial group, Z, F_2, compact, rho = 0, SL(3,Z)); the new Check of 10.2; the six OperatorKTheory citations of 10.2; the pull request's text. Seeded sample: 10.2 falls in the change and was checked by derivation, its source page (Higson-Kasparov p. 26) being paywalled. Automatic checks all passed; depcheck 0 problems, sections 0 findings; elaboration gives two sorry warnings only; one-tactic probe of the new theorem does not close it.",
+  "text": "cd006e589f139d9b",
+  "supplier_gaps": "add"
+ }
+}
