@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GuilleminKazhdan~2",
+  "head": "6523844c3a39faeee91fce471883dbf58f9cdae8",
+  "pr": 10210,
+  "folder": "GuilleminKazhdan",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. The four remarks of the previous review are repaired. All 15 sampled targets and every statement of Suggested.lean recomputed on instances (flat frame, round sphere columns, conformal chart, low tensor ranks, degenerate actions); 7 citation groups and 2 reading notes of Paternain-Salo-Uhlmann read at their locators; Guillemin-Kazhdan (paywalled) not readable. 34 pinned declarations opened; 7 supplier citations resolved on main. Suggested.lean elaborates with 14 sorry warnings only; 37 elaborated signatures compared with the README; one-tactic padding probe closed none of the 14 targets; a scratch statement composing surface_realization with curvature_identity elaborates. Automatic checks all passed; dependency check 0 problems; section check 0 findings; no supplier gap; no fingerprint change. One licence question left for the human reviewers.",
+  "text": "aeed1bd68936a8de",
+  "supplier_gaps": "add"
+ }
+}
