@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FloatingPointArithmetic~7",
+  "head": "35c40b0598597257c69902a88fa94886adbe5981",
+  "pr": 10416,
+  "folder": "FloatingPointArithmetic",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 9 changed lines since 1ea7162. Checked: the previous C01 and C02 (both repaired); the family of instances added to the Check of 6.3, by exact computation of Kahan's recursion over all consistent tie choices for p = 2..40 (sum 16*2^p - 13; error 45 for p = 5..40, ratio tending to 45/16; errors 19, 19, 3 at p = 4, 3, 2, hence one small correction on the range of p); the Kahan target after the removed sentence, against the Summary, the Checks and exists_kahanSum_eq_sum_mul; the fingerprint record (6.3 strengthened, 22 editorial); the title and description against the head. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 36 sorry warnings and no error. Sources H and M could not be read (not verifiable).",
+  "text": "a6407cef26a3a3a0",
+  "supplier_gaps": "add"
+ }
+}
