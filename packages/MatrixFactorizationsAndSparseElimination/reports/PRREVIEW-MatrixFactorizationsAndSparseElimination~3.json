@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MatrixFactorizationsAndSparseElimination~3",
+  "head": "9cd1201140c973dd8902e87cd5b3a9da4ac806f2",
+  "pr": 10470,
+  "folder": "MatrixFactorizationsAndSparseElimination",
+  "date": "2026-12-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 235 changed lines since 93b9b6d; checked changed QR and least-squares statements, all eleven removed declarations against pinned replacements, affected Checks and seeded-section computations, 65 elaborated signatures, suppliers, overlaps, 27 editorial fingerprint transitions, PR description, automatic checks and independent elaboration. Dependency and section checks pass. Suggested.lean elaborates with 36 sorry warnings and one inherited deprecation warning; all seven removed admitted targets are recovered by a successful library-compatibility probe. Seven literature texts were unavailable; source locators and wording comparison are not certified.",
+  "text": "477e1e2cbd90c36b",
+  "supplier_gaps": "add"
+ }
+}
