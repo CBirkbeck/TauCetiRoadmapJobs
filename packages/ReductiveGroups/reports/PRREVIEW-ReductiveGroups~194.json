@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~194",
+  "head": "49c64a3911e0dbf6e82864c3dc00e16ad632cc52",
+  "pr": 10315,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 28 changed lines since cdcf0f5. Checked the reworded 9A.1 and its new needs line, the comparison moved into 9B.1 (lattice isomorphic over Z to Lie(G), base change, composite with the represented action) on SL2, PGL2, Gm and the empty datum, its SL2/PGL2 Check mod 2, the fingerprint kinds (9A and 9A.1 editorial, 9B.1 strengthened: correct), the description against the head, Conrad Thm 5.1.13 and Cor 5.1.12 in the cached text, and the pinned Tau Ceti root-vector tangent API. Seeded sample 3.1-8.2 untouched by the change. Dependency check 0 problems; section check 0 findings; Suggested.lean unchanged, elaborates with 15 sorry warnings only. Three small corrections (a locator for the comparison, naming the pinned root-vector declarations, and an untouched Tau Ceti name absent at the pin); no findings.",
+  "text": "bd7a503879ca87f2",
+  "supplier_gaps": "add"
+ }
+}
