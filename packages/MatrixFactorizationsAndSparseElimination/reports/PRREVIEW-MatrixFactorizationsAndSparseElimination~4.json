@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatrixFactorizationsAndSparseElimination~4",
+  "head": "1e5d63513d6d7a003faa58ecd4029423cb28b2fa",
+  "pr": 10470,
+  "folder": "MatrixFactorizationsAndSparseElimination",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 133 changed lines since 9cd1201; verified repairs of R01 and R02, changed QR and least-squares statements and pinned providers, restored supplier and ownership boundaries, base comparison and all 27 editorial fingerprints, PR prose and outside changes; computed adversarial cases; dependency and section checks pass; targeted build and independent elaboration exit 0 with inherited deprecation warning; all 65 declarations checked in a scratch signature probe. Changed seeded source sample 5.2 and least-squares locators in 6.1–6.2 remain uncertified because TB, B, GVL and SB were unavailable through legal sources.",
+  "text": "95818a1c715faf8e",
+  "supplier_gaps": "add"
+ }
+}
