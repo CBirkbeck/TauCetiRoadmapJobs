@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SpecialFunctionsEiLiErfIncompleteGamma"
+
+[[source]]
+id = "DLMF-8.19"
+locator_scheme = "equation"
+locator = "8.19.25"
+url = "https://dlmf.nist.gov/8.19"
+fetched_from = "https://dlmf.nist.gov/8.19"
+fetched_at = "2026-12-30T16:19:33Z"
+sha256 = "75f6efd741183d1a2de248980e2b83b4e99873253669dc735a219c312fd1f39d"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-30"
+cited_for = ["7.5"]
