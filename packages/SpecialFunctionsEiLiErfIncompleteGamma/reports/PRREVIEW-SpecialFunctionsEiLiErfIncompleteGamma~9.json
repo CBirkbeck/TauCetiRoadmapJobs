@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpecialFunctionsEiLiErfIncompleteGamma~9",
+  "head": "5c4a6ce68818f8e126078b6e07e0bdd8c888d083",
+  "pr": 10478,
+  "folder": "SpecialFunctionsEiLiErfIncompleteGamma",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 13 changed lines since 91099eb. Checked: every sentence the diff adds to 7.5 (the Re b > 0 explanation and the negative control of 8.19.25), recomputed by quadrature; DLMF 8.19.3, 8.19.6 and 8.19.25 read at the source (8.19.25 carries Re b > 0 since DLMF 1.2.9, hence the two small corrections); the fingerprint record (strengthened, left as recorded); merge base against head (no layer, heading or declaration changed); the pull request's text; the dependency check and the section check (0 problems each); elaboration of Suggested.lean (sorry warnings only); all automatic checks passed. No sampled target falls in the changed passages.",
+  "text": "89ec8e42c4a7460e",
+  "supplier_gaps": "add"
+ }
+}
