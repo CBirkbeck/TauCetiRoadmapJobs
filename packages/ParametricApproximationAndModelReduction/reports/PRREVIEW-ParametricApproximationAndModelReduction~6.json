@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ParametricApproximationAndModelReduction~6",
+  "head": "74da151eeaaa05544f4d1ebc8a09627fdf080b78",
+  "pr": 10501,
+  "folder": "ParametricApproximationAndModelReduction",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 19 changed lines since 42ec43d; checked the corrected statement of 5.2, its route and the new tied-cutoff Check by hand computation (W^T V = I, P W = V S_r, Q V = W S_r, both congruences; A + A^T = diag(0,-2), charpoly l^2 + l + 1, A_r = B_r = C_r = 0), the unchanged Lean signature against the README, the fingerprint record (strengthened, correct), LinearSystemsAndControl 5.2 and MatrixFunctionsAndMatrixEquations 6.2 on main, the pull request's text; seeded sample falls in the change only at 5.2, whose BGW locator could not be read (paywalled); automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; section check 0 findings; Suggested.lean elaborates with 35 sorry warnings only; one small correction (the Hurwitz clause is attached to balancedTruncation_spec, which does not state it).",
+  "text": "57bf89e0a3cb5efe",
+  "supplier_gaps": "add"
+ }
+}
