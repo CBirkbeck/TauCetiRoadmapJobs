@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinearizedCollisionOperatorsAndLinearTransport~2",
+  "head": "1058c38f281f82e91d8436fccbddd59e1be4ba5e",
+  "pr": 10046,
+  "folder": "LinearizedCollisionOperatorsAndLinearTransport",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review after the scope check of round 1. Sample: all seven sections 1.1-2.2; 15 of 22 source locators read at the text (Baranger-Mouhot, Mouhot, Mouhot-Strain, Lerner et al.), 7 not readable (Bobylev, Lifshitz-Pitaevskii). Eigenvalues, gaps, the constant of the Landau route and the eight coefficients recomputed. 22 supplier citations of 6 roadmaps resolved (3 on main, 3 at open heads). Automatic checks all passed: targeted build, dependency check (0 problems), section check (0 findings), supplier-gap check. Suggested.lean elaborates with 8 sorry warnings only; one-tactic probe closes 0 of 8; 9 copied definitions identical to CollisionInvariantsAndHTheorem's.",
+  "text": "d4ab5f426a075f99",
+  "supplier_gaps": "add"
+ }
+}
