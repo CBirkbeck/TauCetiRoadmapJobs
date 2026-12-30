@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealisationOfMatrixRankFunctionals~7",
+  "head": "a68f83381e2d3d2dc46eae330cee43c6101873a5",
+  "pr": 7014,
+  "folder": "RealisationOfMatrixRankFunctionals",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since a68f833; this round read the pull request's title and description against the head (summary block and four paragraphs, sentence by sentence against the README and Suggested.lean): no sentence contradicted, the previous C01 repaired; N01 carried as a format note; D01 stands. Dependency check 0 problems, section check 0 findings, outside-folder diff empty, Suggested.lean elaborates with eight sorry warnings only; four adversarial rows computed for the statements the description cites; consumers' and supplier's sections resolved at their open heads.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the line `core = true` belongs after `topic = \"math.RA\"` in `metadata.toml`.",
+    "where": "TauCetiRoadmap/RealisationOfMatrixRankFunctionals/metadata.toml, which this round may not edit",
+    "raised": "PRREVIEW-RealisationOfMatrixRankFunctionals~5"
+   }
+  ],
+  "text": "a0a735d7286710fa",
+  "supplier_gaps": "add"
+ }
+}
