@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChordalSchrammLoewnerEvolution~1",
+  "head": "6988790b633fb79d6303a43e08bc4216d3a13b21",
+  "pr": 10360,
+  "folder": "ChordalSchrammLoewnerEvolution",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. Scope passed (Rohde-Schramm, Annals 161 (2005), venue read on the journal's page). Seeded sample: all 14 sections; 16 source locators read in RS (arXiv v4) and the Berestycki-Norris notes; adversarial table of 18 rows with computed values; 25 pinned declarations opened; 19 supplier sections in 5 roadmaps on main resolved; Suggested.lean elaborates with 28 sorry warnings only; one-tactic probe closes none; dependency check 0 problems, section check 0 findings; the two failed automatic checks (TeX delimiters and TeX macros in the README) are real and are one format note. No filed text.",
+  "text": "7078927f38ef4552",
+  "supplier_gaps": "add"
+ }
+}

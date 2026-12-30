@@ -1,0 +1,34 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ChordalSchrammLoewnerEvolution"
+
+[[source]]
+id = "RS"
+authors = "Steffen Rohde, Oded Schramm"
+title = "Basic properties of SLE"
+year = 2001
+venue = "Annals Math. 161 (2005) 879-920"
+arxiv = "math/0106036v4"
+locator_scheme = "theorem"
+locator = "Theorem 4.1"
+url = "https://arxiv.org/abs/math/0106036v4"
+fetched_from = "https://arxiv.org/pdf/math/0106036v4"
+fetched_at = "2026-12-30T12:00:55Z"
+sha256 = "c99b1f570d8f7f2ad3aec13cdd918d81050f8cdac50bc6296e1790c06bafb622"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-30"
+version_note = "arXiv v4"
+cited_for = ["5.1"]
+
+[[source]]
+id = "BN"
+locator_scheme = "theorem"
+locator = "Theorem 9.1"
+url = "https://homepage.univie.ac.at/nathanael.berestycki/wp-content/uploads/2022/05/sle.pdf"
+fetched_from = "https://homepage.univie.ac.at/nathanael.berestycki/wp-content/uploads/2022/05/sle.pdf"
+fetched_at = "2026-12-30T12:01:02Z"
+sha256 = "c867dd1049103c0da16ecae4b3644450b143268c0c2ae3ec441a323a71fe763d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-30"
+cited_for = ["2.3"]
