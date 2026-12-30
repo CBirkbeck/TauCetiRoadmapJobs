@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BiserialAlgebras~14",
+  "head": "f71ca021a55cb472d9a429d89fabe539ba92f7dc",
+  "pr": 9357,
+  "folder": "RepresentationTheory/BiserialAlgebras",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 38 changed lines since ad099e2; checked the four previous remarks, changed passages in §§1.2, 1.4, 1.5, 4.9 and 7.3, revised Lean documentation, supplier sections on main, source wording and MRS20 publication metadata, fingerprints and PR text. Computed eight adversarial rows. Targeted build, direct elaboration, 51 signature checks, dependency and section checks pass; worker supplier-gap check did not fail. Preserved-heading anchor scan set aside. One nonblocking correction remains for unavailable DyckArea declaration names.",
+  "text": "8913856a75f046f2",
+  "supplier_gaps": "add"
+ }
+}
