@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightsInEtaleCohomology~15",
+  "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+  "pr": 4629,
+  "folder": "WeightsInEtaleCohomology",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 35 changed lines since 5ec944d; generated progress/status updates are inherited from main, README and Suggested.lean unchanged. Verified three Hasse supplier citations, finite-field point counts, PR prose and file scope, overlap ownership, automatic checks including supplier gaps, fresh dependency and section checks, targeted build, direct elaboration and both signatures. No seeded source target changed; fingerprint classifications not verifiable.",
+  "text": "89d89c20104b1a79",
+  "supplier_gaps": "add"
+ }
+}
