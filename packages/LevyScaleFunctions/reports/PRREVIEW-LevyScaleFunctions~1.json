@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LevyScaleFunctions~1",
+  "head": "5968a1773d2a225582b4f01e90784736d4f0cf75",
+  "pr": 10357,
+  "folder": "LevyScaleFunctions",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at scope step 0. Verified publisher venues and author/owner comparisons; inspected KKR arXiv:1104.1280v1 for standard scale-function context; searched for the mixed-stable logarithmic exit headline; inspected pinned path and Levy-process carriers. No seeded mathematical review, adversarial pass, automatic-check assessment or Lean elaboration performed.",
+  "text": "f9959933f81b660a",
+  "supplier_gaps": "add"
+ }
+}
