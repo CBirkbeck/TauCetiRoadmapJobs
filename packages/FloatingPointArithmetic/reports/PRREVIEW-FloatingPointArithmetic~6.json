@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FloatingPointArithmetic~6",
+  "head": "1ea716233e9d54ad5b64431e878ad2f020d94b5f",
+  "pr": 10416,
+  "folder": "FloatingPointArithmetic",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since 48c660c. Checked: the changed Kahan target of 6.3, its two changed Checks, the Summary line and exists_kahanSum_eq_sum_mul, by exact rational computation over all tie choices (the 12-bit instance returns 65568, error 45; the family at p = 12, 16, 20, 26 keeps ratio 45/16, so the constant 2 on main is false for every C; random exhaustive tests and the first-order analysis agree with 3u and with 2u when s - t is exact; the negative control values 5/2, 8/3, 3 recomputed). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 36 sorry warnings and no error. Fingerprint record read: 6.3 strengthened, 22 editorial, correct. Sources H and M could not be read (not verifiable); the pinned Tau Ceti has no Kahan module. Two small corrections, none blocking.",
+  "text": "a103d595042338b9",
+  "supplier_gaps": "add"
+ }
+}
