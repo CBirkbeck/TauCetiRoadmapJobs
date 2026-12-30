@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~195",
+  "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+  "pr": 4629,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 212 changed lines since 47be388. Checked: the new units 3.6 and 3A.8 (statements, routes, Checks computed, pinned declarations opened); the division of Layer 5 into 5.1-5.3 against the merge-base README, with the sampled targets 5.1, 5.2, 5.3 and every Milne locator in them read in the text; the re-pointed Layer 5 citations (6.1, 6.2, 6.3, 6A.4, 7.1, 7.3, 9D); the supplier citation of SchemeAndStackFoundations 1.13-1.15 (C01: 1.5 is the section used for the quotient); the consumers' citations; the description against the head. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 15 sorry warnings only, every automatic check passed. Fingerprint kinds not verifiable (no worker report). Previous C01 and N01 not repaired, carried; N02 notes the shared new id 3A.8 with another open pull request.",
+  "text": "07c7b49544a53a10",
+  "supplier_gaps": "add"
+ }
+}
