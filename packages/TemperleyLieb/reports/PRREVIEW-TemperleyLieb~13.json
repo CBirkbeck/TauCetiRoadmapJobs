@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TemperleyLieb~13",
+  "head": "109f617ce930c8f4641417104901256498fc62a2",
+  "pr": 10410,
+  "folder": "TemperleyLieb",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since b709440: the Check added to section 3.1a was recomputed (self-duality on F_2^2 with loop 0, scalar law r^2 = r, non-additivity of the tensor-square functor on 1 + e_1, hypotheses of TLCat.lift_unique for it); Mathlib Functor.Linear opened at the pin; the previous report had no finding and its format note N01 is answered; fingerprint record (3.1a strengthened) and the description read against the head; the seeded sample has no target in the changed passage; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with five sorry warnings only.",
+  "text": "50e5dcee8e14e027",
+  "supplier_gaps": "add"
+ }
+}
