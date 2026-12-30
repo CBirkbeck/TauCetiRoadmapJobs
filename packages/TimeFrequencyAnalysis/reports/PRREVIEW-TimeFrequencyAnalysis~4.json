@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-TimeFrequencyAnalysis~4",
+  "head": "e70d374f5d3dc05de36733956c848f26758c286b",
+  "pr": 10555,
+  "folder": "TimeFrequencyAnalysis",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 597 changed lines since da77a0f; scope check of additions, cited venues and the new first-moment converse in section 9.5. The cited APR Theorem 1.6 and equation (5.2) were read; no refereed statement of the converse was identified. Review stopped at step 0. The supplied automatic checks all passed; the seeded sample, full mathematical review and independent elaboration were not performed.",
+  "text": "ef943f084d0f8096",
+  "supplier_gaps": "add"
+ }
+}
