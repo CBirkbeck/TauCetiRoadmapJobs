@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RealisationOfMatrixRankFunctionals~5",
+  "head": "88c90c4f59957f5fc18bc2c6e79259765e31db43",
+  "pr": 7014,
+  "folder": "RealisationOfMatrixRankFunctionals",
+  "date": "2026-12-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. R01 (P1): filed sections 1-5 (labelled functionals and their realisation) dropped at this head; three open roadmaps cite the removed sections 4-9. R02 (P2): the four headline theorems of the Summary are statable at the pins (scratch probe elaborated) and absent from Suggested.lean. Seeded sample 1.1-3.4 checked against six files of AAC26 at commit 91ea0fd; every kept statement recomputed; 16 supplier citations resolved in ContinuousRankLatticesAndFiltrations at its open head; automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with two sorry warnings; one-tactic probe closes neither theorem. Scope: in scope by maintainers' decision 1.",
+  "text": "ce2263d02f45bb2b",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the line `core = true` belongs after `topic = \"math.RA\"` in `metadata.toml`.",
+    "where": "TauCetiRoadmap/RealisationOfMatrixRankFunctionals/metadata.toml, which this round may not edit",
+    "raised": "PRREVIEW-RealisationOfMatrixRankFunctionals~5"
+   }
+  ]
+ }
+}
