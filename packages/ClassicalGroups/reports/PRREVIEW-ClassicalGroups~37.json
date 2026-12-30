@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~37",
+  "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+  "pr": 4629,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since 5ec944d: the change is two docstring lines of Suggested.lean that a merge of main brought in (the folder's diff against the merge base 47be388 is the README alone, 38 lines); the declaration the new sentence names, TauCeti.SymmetricFunction.plethysm, opened at the pin; Suggested.lean elaborated (25 sorry warnings only); dependency check 0 problems, section check 0 findings; all automatic checks passed; description's counts recomputed (2422 editorial + 48 strengthened = 2470 in 86 roadmaps; 91 READMEs, 15 Suggested.lean, 1 record file) and agree; no path changed outside the folders named as the pull request's own; the previous review had no finding; its C01, N01, N02 are not taken up and are written again; fingerprint kinds not verifiable (no fingerprint report).",
+  "text": "89d89c20104b1a79",
+  "supplier_gaps": "add"
+ }
+}
