@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DenseEigenvalueAlgorithms~8",
+  "head": "ed0c81bc932a19aa2320f6fead188e3777645bbb",
+  "pr": 10469,
+  "folder": "DenseEigenvalueAlgorithms",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since ed0c81b; this round checked the pull request's title and description against the change and the head: the four links opened at the pinned Tau Ceti commit and the eleven named declarations found in their line ranges, the sentences on Suggested.lean and the fingerprint record confirmed; previous small corrections accounted for (title repaired, two carried); elaboration (23 sorry, 2 deprecation warnings, no error), dependency check (0 problems) and section check (0 findings) rerun; fingerprint record 27 editorial confirmed; adversarial rows computed for the interlacing and Gram statements the description cites; the targeted build's deprecation warnings set aside as not errors",
+  "text": "f53215f517488793",
+  "supplier_gaps": "add"
+ }
+}
