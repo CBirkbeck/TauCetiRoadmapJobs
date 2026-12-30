@@ -30,3 +30,89 @@ status = "certified"
 accessed = "2026-12-02"
 version_note = "arXiv, latest version"
 cited_for = ["2.1"]
+
+[[source]]
+id = "MRS20"
+authors = "Rene Marczinzik, Martin Rubey, Christian Stump"
+title = "A combinatorial classification of 2-regular simple modules for Nakayama algebras"
+year = 2018
+arxiv = "1811.05846v2"
+locator_scheme = "theorem"
+locator = "Proposition 2.8"
+url = "https://arxiv.org/abs/1811.05846v2"
+fetched_from = "https://arxiv.org/pdf/1811.05846v2"
+fetched_at = "2026-12-30T12:18:26Z"
+sha256 = "99a8704a3fa8d5f2e87679d54cbecfc14d2d64067cbf361c0cf66725a7c145b2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-30"
+version_note = "arXiv v2"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Kl24"
+authors = "Carlo Klapproth"
+title = "When does the Auslander-Reiten translation operate linearly on the Grothendieck group? -- Part I"
+year = 2022
+doi = "10.1016/j.jpaa.2023.107571"
+arxiv = "2203.06238v3"
+locator_scheme = "theorem"
+locator = "Theorem 2.10"
+url = "https://arxiv.org/abs/2203.06238v3"
+fetched_from = "https://arxiv.org/pdf/2203.06238v3"
+fetched_at = "2026-12-30T12:18:34Z"
+sha256 = "0ec3841fd02d7ae865c722bfcdbb59a9aa0b195e0cd629fe0a1ca1b3d6a1e823"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-30"
+version_note = "arXiv v3"
+cited_for = ["1.4"]
+
+[[source]]
+id = "STV"
+authors = "Sibylle Schroll, Hipolito Treffinger, Yadira Valdivieso"
+title = "On band modules and $τ$-tilting finiteness"
+year = 2019
+arxiv = "1911.09021v4"
+locator_scheme = "theorem"
+locator = "Theorem 6.1"
+url = "https://arxiv.org/abs/1911.09021v4"
+fetched_from = "https://arxiv.org/pdf/1911.09021v4"
+fetched_at = "2026-12-30T12:18:43Z"
+sha256 = "634cbb812a28e1bfc53250737ae725f9e0d1341a534039a475e6a7f5b2594a6b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-30"
+version_note = "arXiv v4"
+cited_for = ["7.3"]
+
+[[source]]
+id = "EG71"
+locator_scheme = "theorem"
+locator = "Criterion 4.2"
+url = "https://eisenbud.github.io/papers/pdfs/1971-001.pdf"
+fetched_from = "https://eisenbud.github.io/papers/pdfs/1971-001.pdf"
+fetched_at = "2026-12-30T12:19:33Z"
+sha256 = "703afcf5a3c330a9bdc68f461e77aa78f3bf0334f26b09857d778856f9734943"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-30"
+cited_for = ["1.4"]
+
+[[source]]
+id = "CPS"
+authors = "Ilke Canakci, David Pauksztello, Sibylle Schroll"
+title = "On extensions for gentle algebras"
+year = 2017
+arxiv = "1707.06934v3"
+locator_scheme = "theorem"
+locator = "Theorems A–E"
+url = "https://arxiv.org/abs/1707.06934v3"
+fetched_from = "https://arxiv.org/pdf/1707.06934v3"
+fetched_at = "2026-12-30T12:20:10Z"
+sha256 = "a63dabcebb003a4360e9751ead1bc402b5b1b48491cb0d5b99d8faebe74295fc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-30"
+version_note = "arXiv v3"
+cited_for = ["4.10"]
