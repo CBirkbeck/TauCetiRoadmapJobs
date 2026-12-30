@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GaussianLinearModels~2",
+  "head": "c186c17319da0f453020cffe79a8b7c08c7de4e6",
+  "pr": 10466,
+  "folder": "GaussianLinearModels",
+  "date": "2026-12-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 111 changed lines since 93b9b6d. Checked: sections 1.1 and 1.3, the Layer 1 Dependencies, the scope section, the Tau Ceti contracts and the Layer 1 part of Suggested.lean against the README at the merge base; the 13 pinned Tau Ceti declarations the change names (and 4 more) opened at the pin and compared with the statements; worked instances recomputed for 1.1, 1.3 and the multiplier form of 1.4; Suggested.lean elaborated (12 sorry warnings and the #check outputs only); dependency check and section check run, both clean; all automatic checks passed; fingerprint record read (5 editorial, right). One finding (P1): 1.1 and part of 1.3 reduced to declaration names and moved to 'Not owned here'. The one source locator in the changed text (Chua §3.1 p. 39, unchanged) could not be re-read.",
+  "text": "d29e70fb509e9152",
+  "supplier_gaps": "add"
+ }
+}
