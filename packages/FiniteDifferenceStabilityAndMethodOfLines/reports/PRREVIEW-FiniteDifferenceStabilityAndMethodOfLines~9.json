@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteDifferenceStabilityAndMethodOfLines~9",
+  "head": "2e7c32278a327922d0baa4ef5891fdeff0bd754e",
+  "pr": 10472,
+  "folder": "FiniteDifferenceStabilityAndMethodOfLines",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 9 changed lines since 32a9a1c. The changed Check of 5.3 was recomputed (m = 9, theta = 0, 1/4, 2/5, at the threshold and at 1.05 times it; eigenvalue formula and direct matrix powers agree with the new values); the statement of 5.3, its Lean signature, its Needs citation of OneStepMethodsForODEs 5.1, the fingerprint record and the description were checked. Automatic checks all passed; dependency check 0 problems; section check 0 findings. Sampled locator [HV] for 5.3 could not be read.",
+  "text": "5ccb5d19bdffe838",
+  "supplier_gaps": "add"
+ }
+}
