@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PDE~36",
+  "head": "e71ca44a570f5c63918b6cec0834386b2e001da8",
+  "pr": 10409,
+  "folder": "PDE",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 48c660c. Checked: every assertion of the rewritten Mihlin-Hörmander sentence of §2.3, by computation (the counterexample symbol, Hörmander's integral condition, the dyadic estimate for N > n + δ) and at the pin (Mathlib's multiplier is 0 without temperate growth; Tau Ceti's Mihlin-Hörmander and Hörmander-condition theorems). No seeded-sample target lies in the change; Grafakos and Stein not readable (locators untouched). Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates (22 sorry warnings only); the targeted build, which had failed on a missing compiled Tau Ceti file, completes after the imported modules are built and is set aside as a false positive. Fingerprint kind strengthened is right.",
+  "text": "44f51b2d9b8ebd2e",
+  "supplier_gaps": "add"
+ }
+}
