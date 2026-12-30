@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticSpectra~2",
+  "head": "ac14a9126cbda8bb14bf33cf366c951f238175ce",
+  "pr": 10399,
+  "folder": "AsymptoticSpectra",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 10 changed lines since f9e444c; checked affected seeded sample sections 2.3–2.4, the native fractional-colouring comparison (proved in Lean), supplier citations, editorial fingerprint, prior remarks and PR text. All supplied automatic checks passed; dependency and section checks rerun successfully; original Suggested.lean elaborated with 21 sorry warnings only, 44 signatures printed, 21 one-tactic probes. Survey locator unverified; Zuiddam 2019 checked independently.",
+  "text": "6554ad07e323c3e8",
+  "supplier_gaps": "add"
+ }
+}
