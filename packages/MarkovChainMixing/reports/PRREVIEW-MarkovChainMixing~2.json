@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovChainMixing~2",
+  "head": "f5166ff1120380d3e7377fbbce74ce658171b9d6",
+  "pr": 10482,
+  "folder": "MarkovChainMixing",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 5 changed lines since 527337b. Checked: the rewritten Check of 4.3 recomputed in exact arithmetic for n = 1..8 and p in {0, 1/10, 1/2, 1} (all four assertions true; the replaced sentence was false at n <= 2); LPW Section 5.3.2 read at its locator (the sampled target 4.3, the only one the change touches); Mathlib IsReversible and bernoulliMeasure opened at the pin; fingerprint record (4.3 strengthened) read against both texts; title and description against the head; the automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning. The one small correction and two format notes are in untouched text and do not block.",
+  "text": "81e05bba6a08743d",
+  "supplier_gaps": "add"
+ }
+}
