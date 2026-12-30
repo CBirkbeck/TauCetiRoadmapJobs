@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianLinearModels~3",
+  "head": "41f78dc21a4c519807dad8ab3e5f026738411237",
+  "pr": 10466,
+  "folder": "GaussianLinearModels",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 102 changed lines since c186c17. Checked: R01 repaired (1.1 and 1.3 carry their statements as at the merge base, with In Tau Ceti lines; scope section restored), C01-C03 and N01 repaired; the 17 Tau Ceti declarations named were opened at the pin (9843f4f) and compared with the bullets; adversarial rows computed for 1.1, 1.3 and 1.4; pull request text read against the head. Sample: 1.1 falls in the changed text, its Chua locator unchanged and not re-read. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with 12 sorry warnings and 13 #check outputs only; fingerprint record 3 units, editorial, correct. One small correction (bare code-font names in 1.1 and 1.3 no longer declared in Suggested.lean).",
+  "text": "4e860af8a46229a7",
+  "supplier_gaps": "add"
+ }
+}
