@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BiserialAlgebras~15",
+  "head": "91e44d37a16276ca423ce344122a979b00d07616",
+  "pr": 9357,
+  "folder": "RepresentationTheory/BiserialAlgebras",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since f71ca02. Checked: the previous small correction C01 (supplier-table row for the Dyck area bijection) is repaired and the description agrees; MacdonaldParkingFunctions §1.1 on main states the bijection and Mathlib's DyckWord.card_dyckWord_semilength_eq_catalan exists at the pin; adversarial rows computed for §1.2 on (1), (2,2,1), (3,2,1) and for the Lean prefix condition; dependency check 0 problems, section check 0 findings, direct elaboration exit 0 with 21 sorry warnings only; fingerprints 64 editorial, 8 strengthened, 0 unclassified; no change outside the folder. One anchor-tag scan hit set aside as a false positive (kept old heading anchor).",
+  "text": "5f96d91974f2ed7b",
+  "supplier_gaps": "add"
+ }
+}
