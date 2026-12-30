@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~44",
+  "head": "4e93485f41d1387a5931e449d32ce83d3e59fa18",
+  "pr": 10235,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 27 changed lines since 86d392c. Checked: the direct-sum coset decomposition of 1.7 on a rank-one torus, GL2, SL2 and PGL2; the new citations of QuantumEnvelopingAlgebras 6.1 and 2.2 (and the unchanged citations of the changed sections) resolved on main; the Scope sentence repaired since the previous review; sections citing 1.7; the 80 editorial fingerprint entries; the description. No sampled target lies in changed text and no locator changed. Automatic checks all passed; dependency and section checks rerun with 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only.",
+  "text": "5d071697f640176b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4e93485f41d1387a5931e449d32ce83d3e59fa18",
+   "head": "c03d57d17378353dd168f1c67eb79104a9cade7d",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "QuantumGroupsAtRootsOfUnity"
+   ],
+   "corrections": true
+  }
+ }
+}
