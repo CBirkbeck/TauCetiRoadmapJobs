@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VirtualFundamentalClass~10",
+  "head": "6ce1b3bdfe0f5e1de00a299524e4c93e038f04d5",
+  "pr": 10408,
+  "folder": "VirtualFundamentalClass",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 7 changed lines since 48c660c. Checked the changed criterion of 4.1 in full: counterexample recomputed, the criterion with an fppf epimorphism derived, three Behrend-Fantechi locators (pp. 9, 12, 13) read; seeded sample checked where it falls in the change (4.1). Dependency check 0 problems, section check 0 findings, elaboration clean (no declaration), fingerprint kind 'strengthened' confirmed, pinned Tau Ceti searched for the criterion (absent). One question for the author on the description's Tau Ceti reference.",
+  "text": "f31a2a6ce8802023",
+  "supplier_gaps": "add"
+ }
+}
