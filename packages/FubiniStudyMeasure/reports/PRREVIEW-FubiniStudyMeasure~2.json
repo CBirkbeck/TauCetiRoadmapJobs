@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FubiniStudyMeasure~2",
+  "head": "12dfbfb16af2cad1d518d83b631ff313f172789a",
+  "pr": 10205,
+  "folder": "FubiniStudyMeasure",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 102 changed lines since 16a20c1. Checked: the four points of the previous review (R01, R02, C01, N01), all repaired; the changed passages of README sections 0.1, 1.1, 1.2, 1.3, 2.1, 2.3, 3.1, 3.2 and the Conventions, with the seeded sample where it falls in them; the four added Lean statements and the ofVector definition against computed instances (n = 0, 1; zero and non-unit vectors); the pinned declarations they use; six supplier citations resolved on main; Suggested.lean elaborated (sorry the only warning) and a scratch copy with seven probes (no padding among the additions); all automatic checks passed, dependency check 0 problems, section check 0 findings, no supplier gap, no change outside the folder; pull request text read against the head. Knapp 2017 Theorem 6.18 remains unread.",
+  "text": "25c2dc30eba2a1dd",
+  "supplier_gaps": "add"
+ }
+}
