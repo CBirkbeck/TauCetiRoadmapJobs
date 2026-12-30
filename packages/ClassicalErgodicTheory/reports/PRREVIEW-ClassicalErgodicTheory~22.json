@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalErgodicTheory~22",
+  "head": "c157a5104d18dc78ed32c3110fae695278625f7d",
+  "pr": 10412,
+  "folder": "ClassicalErgodicTheory",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 4 changed lines since 788d2e9: the reworded first Check of 3.5 recomputed (hypotheses of item 2, translation as a realization, consistency with item 2's uniqueness); previous format note on it repaired; fingerprint record read (2 strengthened, 0 unclassified); no sampled section in changed text; automatic checks all passed, dependency check 0 problems, section check 0 findings, elaboration 39 sorry warnings and nothing else; pull request text agrees with the head.",
+  "text": "19c15923fc635d92",
+  "supplier_gaps": "add"
+ }
+}
