@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineLocalGlobalCompatibilityCM~16",
+  "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+  "pr": 4629,
+  "folder": "CrystallineLocalGlobalCompatibilityCM",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 45 changed lines since 5ec944d: all in generated PROGRESS.md and STATUS.md brought in by a merge of main; README and Suggested.lean unchanged. Re-resolved the eight supplier citations the pull request changed (AutomorphicGaloisRepresentationsPartII, SmoothRepresentationsOfLocalGroups) at this head; checked the description's entry and its file counts (91 READMEs, 15 Suggested.lean, one record file); two adversarial rows with computed values (9.2, 4.4a); elaboration gives sorry as the only warning; automatic checks all passed; dependency check 0 problems; section check 0 findings; pinned Tau Ceti searched for the 9.2 lemma (absent). Seeded sample lies in untouched text and was not rechecked; fingerprint kinds not verifiable.",
+  "text": "07c7b49544a53a10",
+  "supplier_gaps": "add"
+ }
+}
