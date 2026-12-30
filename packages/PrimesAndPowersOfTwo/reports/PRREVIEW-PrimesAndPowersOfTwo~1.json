@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrimesAndPowersOfTwo~1",
+  "head": "519ce94450412e505260ecd230b4c5b8533bbd1e",
+  "pr": 10539,
+  "folder": "PrimesAndPowersOfTwo",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Scope: mainstream (Gallagher, Invent. Math. 29 (1975) and 11 (1970), Montgomery-Vaughan, Acta Arith. 27 (1975), read in library scans). Seeded sample of 15 targets: 12 checked against the sources at their locators, 3 (1.2, 2.1, 2.2, Nathanson's book) not readable and checked by computation. Every Check and finite statement recomputed (Erdos's progression, covering system, singular series, mean value of 3.6, representation counts). Dependency check and section check: 0 problems; elaboration: 48 sorry warnings only; one-tactic probe: nothing closes; 8 supplier citations resolved on main. Corrections: local copy of TauCeti.primeExpSum, divisor bound not named in Needs, CircleMethodThreePrimes 4.2 cited beyond what it states, choice in mainCoeff, relation of the exceptional predicate to its suppliers'.",
+  "text": "4bcf7d3560bd595e",
+  "supplier_gaps": "add"
+ }
+}
