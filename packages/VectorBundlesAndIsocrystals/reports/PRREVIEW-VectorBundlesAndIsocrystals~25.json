@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystals~25",
+  "head": "208f5bc880631ebe21248253e92ec13726608a11",
+  "pr": 10447,
+  "folder": "VectorBundlesAndIsocrystals",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 208f5bc; checked the pull request's title and description against the head and the change from the merge base (fragment 22 -> 0 occurrences, link to PrismaticCohomologyPartIII §7.0 resolves on main, the four FilteredBundle interfaces named there, conflict with the other open revision now stated); previous C01 repaired, three format notes carried; automatic checks all passed, dependency check 0 problems, section check 0 findings, 5 fingerprint changes editorial as recorded, Suggested.lean elaborates with sorry the only warning; no sampled locator falls in a changed passage",
+  "text": "7c858365affd7271",
+  "supplier_gaps": "add"
+ }
+}
