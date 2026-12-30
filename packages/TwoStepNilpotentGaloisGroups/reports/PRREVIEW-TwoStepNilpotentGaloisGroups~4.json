@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwoStepNilpotentGaloisGroups~4",
+  "head": "51ecab0f3733285f9f6f1cb485edcf71b536d994",
+  "pr": 10398,
+  "folder": "TwoStepNilpotentGaloisGroups",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since f9e444c. Checked: the changed paragraph of 0.1 (K^2 as the separable part of the fixed field of lambda_2(G_K); perfect and imperfect K computed, F_p(t) with t^(1/p)); the untouched passages that use it (Summary, 0.2); the seeded sample where it falls in the change (0.1); the abelian analogue in the pinned Tau Ceti; the fingerprint record (0.1 strengthened, right); the pull request's text (one small correction: a Tau Ceti declaration named in the description is not at the pin). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only.",
+  "text": "6ed0e84076ed9440",
+  "supplier_gaps": "add"
+ }
+}
