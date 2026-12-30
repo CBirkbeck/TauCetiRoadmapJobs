@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondKindIntegralEquations~5",
+  "head": "61f8e5d1839ecd8678090c932145fcfc4c623928",
+  "pr": 10477,
+  "folder": "SecondKindIntegralEquations",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 91099eb. The rewritten Dirac-measure Check of 1.2 was recomputed (operator, norm, range, rank in both cases, the instance G=[0,1], p=0, k(x,y)=y) and is correct and consistent with the headlines of 1.2; fingerprint kind strengthened is right; description agrees with the head; no layer or item removed; nothing outside the folder but the PR's own fingerprint record. Automatic checks all pass; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only. Source locators (the seeded sample) not verifiable: no legal copy of the four books; the change touches none.",
+  "text": "ffdcb50438b1285a",
+  "supplier_gaps": "add"
+ }
+}
