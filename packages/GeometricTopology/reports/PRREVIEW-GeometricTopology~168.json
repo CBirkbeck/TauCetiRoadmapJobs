@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~168",
+  "head": "cbedc92a9a3d27b0ab094c7b5e80777f70c78f06",
+  "pr": 10374,
+  "folder": "GeometricTopology",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 74b10d4. Checked the corrected 7.4 statements (path-connected fibre gives pi1 onto Z; R as the mapping torus of the shift on discrete Z; compact connected manifold, virtually fibered implies pi1 infinite, with its component step) against the pinned Tau Ceti MappingTorus, MappingTorusPresentation, FibersOverCircle, IsVirtuallyFibered and IsFiniteCover definitions; the affected Check on finite fundamental groups; the strengthened fingerprint record; consumers of 7.4; the description. Seeded sample outside the change, not checked. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 40 sorry warnings only; all automatic checks passed.",
+  "text": "c50ff37a6044a1ba",
+  "supplier_gaps": "add"
+ }
+}
