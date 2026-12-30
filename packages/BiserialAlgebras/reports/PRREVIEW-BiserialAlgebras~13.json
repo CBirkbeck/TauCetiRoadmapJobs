@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BiserialAlgebras~13",
+  "head": "ad099e2f7afd1b6601b93f48a1b57eb48de3fa13",
+  "pr": 9357,
+  "folder": "RepresentationTheory/BiserialAlgebras",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 641 changed lines since 83b55e7. Checked by hand on small instances: the Kupisch counts of 1.2, sections 1.4, 1.5, 6.3, 7.3, the additions to 4.7, 4.9 and Layer 10, and the sampled sections 4.3-4.5, 4.11, 4.12 with 1.1, 6.2, 7.1-7.2 as context. Sources read at their locators: MRS20, Kl24, EG71, STV, CPS; CB25, BR87, Kr91, CB89M not readable this round. Suggested.lean elaborates with 21 sorry warnings and no error; the one-tactic probe closes none; signatures checked with #check. Dependency check 0 problems, section check 0 findings, targeted build and supplier-gap check did not fail; fingerprint record 8 strengthened, 64 editorial, all read as recorded. One anchor-tag scan hit set aside as a false positive. Two small corrections (a Tau Ceti declaration cited that is not at the pin; three Lean statements on free variables) and two format notes.",
+  "text": "a4fdbc8fddf94874",
+  "supplier_gaps": "add"
+ }
+}
