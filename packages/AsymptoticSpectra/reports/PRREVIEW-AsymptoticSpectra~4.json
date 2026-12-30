@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticSpectra~4",
+  "head": "7e65a1b6e445d02eeb63e546a4d908fed873549b",
+  "pr": 10437,
+  "folder": "AsymptoticSpectra",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 14 changed lines since 2761b16. Checked: each of the five edits; the Strassen-preorder fields of the positive pairs and of the order on N[x] recomputed by hand, with the gap example (phi x = 2, subrank 1); LovaszThetaFunction 3.2, 4.1, 5.2, 5.3 on main (theta of C5 from 4.1 at n = 5 equals sqrt 5); survey Remark 3.32 read in the authors' copy (page differs by one from the README's, untouched locator, left to the human reviewers); elaboration (21 sorry warnings only); dependency and section checks rerun (0 problems); all automatic checks passed, none set aside; fingerprint record (3 editorial, correct); title and description against the head. Two format notes on untouched text.",
+  "text": "ff6f40ab9e57d08d",
+  "supplier_gaps": "add"
+ }
+}
