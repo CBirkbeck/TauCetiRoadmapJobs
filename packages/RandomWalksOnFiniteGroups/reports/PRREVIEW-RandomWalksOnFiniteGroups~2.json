@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomWalksOnFiniteGroups~2",
+  "head": "c8644015ee1f9a70baaf8b29e359ea9e215ab633",
+  "pr": 10406,
+  "folder": "RandomWalksOnFiniteGroups",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since 48c660c. The changed statement (the distinguishing-statistic bound of 3.3) recomputed with and without the new hypothesis and read against Levin-Peres Proposition 7.9, p. 93; its use in the route of 3.3 and the unaffected 4.3 checked; fingerprint kind (editorial) read against both texts; dependency check and section check rerun with 0 problems; all automatic checks passed; one source gap recorded.",
+  "text": "f3c9a370304aeeaf",
+  "supplier_gaps": "add"
+ }
+}
