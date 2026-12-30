@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TuttePathsInPlaneGraphs~2",
+  "head": "6aa043d76c5b6236d752d7d0bccab73472ae6054",
+  "pr": 10266,
+  "folder": "TuttePathsInPlaneGraphs",
+  "date": "2026-12-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings R01-R06 and C01 all repaired. New: three items of 2.2 lack the plane hypothesis (K_{2,3} genus-one witness computed), a false sentence in 2.3 (K_2 has a face of length two), the Summary's two-edge theorem omits that the arc is a path. Source sample: all 15 targets; Ozeki 2014 read in full (15 locators), Thomas-Yu (2.1)-(2.8), Schmid-Schmidt Theorem 2, Lemma 18, section 3.4, Liu-Yu Lemma 2.9; Tutte 1956, Thomassen 1983, Sanders 1996/1997 not readable. Supplier sections resolved on main (PlanarMaps, EdgeSeparatorsOfMinorSparseGraphs, GraphConnectivityAndFlows, HamiltonianCycles). Automatic checks all passed; dependency and section checks rerun with 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probes close none of the ten theorems. Scope: mainstream mathematics.",
+  "text": "0850ee7a5c8394dd",
+  "supplier_gaps": "add"
+ }
+}
