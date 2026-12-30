@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialLinearPredictionAndLikelihood~5",
+  "head": "631a74f3f236a5ad653e82c2d8c73edf0485366b",
+  "pr": 10468,
+  "folder": "SpatialLinearPredictionAndLikelihood",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 11 changed lines since 93b9b6d. Checked: the replaced negative-control Check of 2.5 (every vector is a contrast at p = 0; variances 1 and 2; mean squared errors 1 + w^2 and 2 - 2w + 2w^2; best weights 0 and 1/2, all recomputed) against the theorem of 2.5, its Lean statement and the p = 0 Checks of 2.1 and 2.2; the record at the merge base (7 layers, nothing removed); the fingerprint record (2.5, strengthened); elaboration (51 sorry warnings, no error); dependency check 0 problems; section check 0 findings; the pull request text. Sample: only 2.5 lies in changed text, and its sources could not be read legally. One automatic form check set aside as a false positive (the header over the #check block).",
+  "text": "8f63e95bb3d3cc07",
+  "supplier_gaps": "add"
+ }
+}
