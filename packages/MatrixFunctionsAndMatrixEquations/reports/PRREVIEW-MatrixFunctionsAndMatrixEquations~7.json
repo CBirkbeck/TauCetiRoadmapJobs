@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatrixFunctionsAndMatrixEquations~7",
+  "head": "20fa5a7f95363bd0b482687b5435e2ec70624e79",
+  "pr": 10505,
+  "folder": "MatrixFunctionsAndMatrixEquations",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 31 changed lines since 42ec43d; checked the previous report, Sylvester-map library replacement and affected signatures, seeded sample sections 5.1–5.3 within the change, exact rational and scalar adversarial cases, supplier citations and open-head overlap, preserved README units, editorial fingerprints, core metadata and PR description. Targeted build and direct Lean elaboration succeeded; 71 signatures emitted and five comparison/one-lemma probes passed. Dependency and section checks report zero problems; no supplier-gap failure. The targeted-build flag was checked to be a valid deprecated alias warning, retained as a nonblocking format note. SS and H96 texts unavailable; Hb paywalled, locators uncertified. No PR files changed.",
+  "text": "1ee8615ebb9de223",
+  "supplier_gaps": "add"
+ }
+}
