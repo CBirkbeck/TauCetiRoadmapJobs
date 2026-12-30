@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LowRankRandomizedAndTensorApproximation~10",
+  "head": "91262a59e2d7cc289ea7ae4bd30d9ad1ffc4c71a",
+  "pr": 10494,
+  "folder": "LowRankRandomizedAndTensorApproximation",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since a7a83c1. Checked the rewritten second Check of 5.2 by computation: paired frames give the SVD truncation (general identity, diag(3,1), I2 with a rotation); T = I2, k = 1 with frames e0, e1 gives projection 0, squared error 2, bound 2 attained, SVD error 1; the instance satisfies the hypotheses of hosvd_projection_error_sq_le and is consistent with 5.2 and 5.3. Fingerprint record (5.2, strengthened) read; pull request text agrees with the head. Seeded sample: only 5.2 is touched, its HT locators not readable (text not held), unchanged by the diff. Automatic checks all pass: dependency check 0 problems, section check 0 findings, elaboration 42 sorry warnings and nothing else; no change outside the folder.",
+  "text": "f18445006002c442",
+  "supplier_gaps": "add"
+ }
+}
