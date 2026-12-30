@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TuringMachines~4",
+  "head": "4b156fc48bb3c0cf4de03de667b715f60dc8a72b",
+  "pr": 10158,
+  "folder": "TuringMachines",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 7 changed lines since 26a5bb4: one sentence of the Conventions comparing BB_space with the space function of Ben-Amram-Petersen 2002. Recomputed the read-cell against scanned-cell counts on 1RZ--- and a 2-state machine (difference 0 or 1; space <= time), and the 0.1 Check and the 2.1 ordering that rest on the convention. The previous report had no finding; its format note on Hopcroft-Ullman chapter locators is carried. The seeded sample falls outside the changed passage except through the convention 0.1 and 2.1 use. Automatic checks rerun: all pass (depcheck 0 problems, sections 0 findings, supplier-gap check passed, no fingerprint changes); Suggested.lean unchanged and elaborates with 11 sorry warnings only. Pull request text read against the head: nothing contradicted. Ben-Amram-Petersen 2002 is paywalled and was not read.",
+  "text": "e4ed3b6281bd6560",
+  "supplier_gaps": "add"
+ }
+}
