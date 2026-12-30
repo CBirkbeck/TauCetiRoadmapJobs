@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VStackSheavesAndLisseCategories~11",
+  "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+  "pr": 4629,
+  "folder": "VStackSheavesAndLisseCategories",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 71 changed lines since 5ec944d: all in the generated PROGRESS.md and STATUS.md, brought by a merge of main; the pull request's own 9 README citation lines re-resolved at this head (14 unit titles in VectorBundlesAndIsocrystals, 3 sections of AdicCoefficientsAndComparisons). Seeded sample has no changed passage. Automatic checks all passed; depcheck (0 problems), section check (0 findings) and elaboration (3 sorry warnings only) rerun. Pull request text checked against the head. Two small corrections carried (C01, C02 untouched text); one open question; fingerprint kinds not verifiable.",
+  "text": "89d89c20104b1a79",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+   "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
