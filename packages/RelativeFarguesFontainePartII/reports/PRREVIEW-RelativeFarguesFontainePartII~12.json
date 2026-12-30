@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontainePartII~12",
+  "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+  "pr": 4629,
+  "folder": "RelativeFarguesFontainePartII",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 58 changed lines since 5ec944d: all in the generated STATUS.md and PROGRESS.md, brought in by a merge of main; README.md and Suggested.lean unchanged. Checked: scope line carried; no previous R finding, N01 and N02 carried; D01 stands; title and description against the head; 8 pinned declarations reopened after the pin moved; adversarial rows for §0.1 and §2.3 with computed values; Suggested.lean elaborates (four sorry warnings only); dependency check 0 problems, section check 0 findings; all automatic checks passed; no seeded-sample target in a changed passage. Fingerprint kinds not verifiable.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the three remaining contracts each have to become a new section at the end of its supplier's layer, after which this README cites those sections and drops the paragraphs (old lines 2230, 2240, 22",
+    "where": "new sections in VectorBundlesAndIsocrystals Layer 5, PerfectoidSpaces Layer P3, LubinTateFormalModulesAndQuasiCanonicalLifts Layer 3",
+    "raised": "PRREVIEW-RelativeFarguesFontainePartII~8"
+   }
+  ],
+  "text": "07c7b49544a53a10",
+  "supplier_gaps": "add"
+ }
+}
