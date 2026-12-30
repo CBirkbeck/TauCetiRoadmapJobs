@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CombinatorialHeegaardFloer~11",
+  "head": "56064e86c0fe6a35dcf8de2ff311928c76986337",
+  "pr": 10407,
+  "folder": "CombinatorialHeegaardFloer",
+  "date": "2026-12-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 48c660c. Checked: the changed passage of 5.2 and its Needs line, the sentences of 5.2-5.3 resting on it, OSS09 Definition 3.1, Propositions 6.9-6.10 and Theorem 6.11 against the text, the Tau Ceti declarations at the pin 9843f4f and on Tau Ceti main 2e8097d, the fingerprint record (strengthened, right), the pull request's text. Automatic checks all pass; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with four sorry warnings. R01 (P2): the d^2 = 0 target still rests on the counted-domain description for every nice diagram. C01: IsConnectedCrossingSign is not at the pin. C02: the condition depends on crossing signs. N01: untouched text, 5.4 needs 5.5.",
+  "text": "e106d307c7b84c23",
+  "supplier_gaps": "add"
+ }
+}
