@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~43",
+  "head": "325f35b2c9a680785ac8b665936207bb7d9701f8",
+  "pr": 10235,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since 86d392c. Checked the direct-sum coset decomposition of 1.7 on GL2, a torus, SL2 and PGL2, where the old product claim fails for infinite X/ZPhi; the untouched sections that cite 1.7 (4.1, 7.1, 7.3, 9.3, 9.5, 10.3, 10.7); the new citations of QuantumEnvelopingAlgebras 2.2 and 6.1, resolved on main; the previous review's C01, now repaired; the 80 editorial fingerprint transitions; the description; and the overlaps with #6828 and #6810. Seeded sample: 1.7 and 2.1 lie in changed text, the rest in untouched text. Reran the dependency check (0 problems) and the section check (0 findings); every automatic check passed and none was set aside. Suggested.lean is unchanged and elaborates with only sorry warnings. One small correction: the Scope sentence on QuantumEnvelopingAlgebras Layers 5-7 omits the 6.1 that the change now cites.",
+  "text": "d3b1b3ca80a87aed",
+  "supplier_gaps": "add"
+ }
+}
