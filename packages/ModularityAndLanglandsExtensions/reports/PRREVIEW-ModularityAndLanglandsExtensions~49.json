@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~49",
+  "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+  "pr": 4629,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since 47be388. Checked: the eleven changed citation lines (AutomorphicGaloisRepresentationsPartII §§AG2.6.11-AG2.6.13, SerreModularityByCompatibleSystems §§S7.6-S7.7) resolved at this head and compared with what each line uses; the previous review's two small corrections, both repaired; the pull request's text and record counts; the seeded sample lies outside the changed passages. Automatic checks all passed; elaboration: sorry the only warning; dependency check 0 problems; section check 0 errors. Fingerprint kinds not verifiable.",
+  "text": "07c7b49544a53a10",
+  "supplier_gaps": "add"
+ }
+}
