@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwoStepNilpotentGaloisGroups~5",
+  "head": "15118abb013287735caa86443285cbee7ae7a036",
+  "pr": 10398,
+  "folder": "TwoStepNilpotentGaloisGroups",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 51ecab0: the one changed sentence of 0.1 (characteristic p named) checked by computation over F_p(t); previous C01 and N01 both repaired; description and title checked against the head; fingerprint record (0.1 strengthened) checked; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 14 sorry warnings only; seeded sample falls in the change only at 0.1",
+  "text": "95d14d7b54a78aa6",
+  "supplier_gaps": "add"
+ }
+}
