@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~196",
+  "head": "49c64a3911e0dbf6e82864c3dc00e16ad632cc52",
+  "pr": 10315,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 28 changed lines since cdcf0f5. Checked the reworded 9A.1 and its needs line, the comparison of the Chevalley lattice with Lie(G) moved to 9B.1 (computed on SL2, PGL2, G_m, the empty datum, modulo 2 and over Q), its Check, the fingerprint kinds (9A, 9A.1 editorial; 9B.1 strengthened), the description, Conrad Corollary 5.1.12 and Theorem 5.1.13 in the cached text, and the pinned declarations the comparison rests on. Dependency check 0 problems, section check 0 findings, signs 0 problems, Suggested.lean elaborates with 15 sorry warnings only; all automatic checks passed. The seeded sample lies in untouched text. Four small corrections (one on untouched text), none blocking.",
+  "text": "bd7a503879ca87f2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "49c64a3911e0dbf6e82864c3dc00e16ad632cc52",
+   "head": "898921be309f32f7075ef8ffa2d4ef8053eb68f3",
+   "findings": 3,
+   "lines": 14,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
