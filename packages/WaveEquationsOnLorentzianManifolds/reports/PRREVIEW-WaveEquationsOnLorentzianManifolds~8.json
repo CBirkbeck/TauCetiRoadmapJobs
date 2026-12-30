@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WaveEquationsOnLorentzianManifolds~8",
+  "head": "3b1012da0756eb537b94cd06ed783e01083db19e",
+  "pr": 10414,
+  "folder": "WaveEquationsOnLorentzianManifolds",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since e88039d: the one changed sentence of the Summary recomputed in ranks 0 and 1 on Minkowski space and read against section 1.1; previous finding R01 repaired; fingerprint record read (61 transitions, all editorial); section 1.1's supplier citations resolved on main; no seeded-sample target lies in the change and no source locator changed; automatic checks all pass, dependency check and section check 0 problems, Suggested.lean elaborates with 20 sorry warnings and no error; one small correction on the description.",
+  "text": "0cd6ac8ab8b63637",
+  "supplier_gaps": "add"
+ }
+}
