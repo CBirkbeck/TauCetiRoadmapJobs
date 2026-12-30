@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DegreeOfRationalApproximation~3",
+  "head": "925cff0951a20340a7e8b9312b19e755609be7da",
+  "pr": 10500,
+  "folder": "DegreeOfRationalApproximation",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 42ec43d. Checked: the rewritten route of 5.3 (scale (4m)!, sign (-1)^(m+1), both integrals at m = 1, 2, 3 and x = 1, 2.5, the polynomial identity exactly at 169 points, the factor 27^(-m)) and the extended Check (49 and 245) by computation; the unchanged headline against its Lean signature; the supplier citation MatrixFunctionsAndMatrixEquations 4.1 on main; dependency check and section check clean; Suggested.lean elaborates with sorry the only warning; no layer or item removed; nothing changed outside the folder but the pull request's own fingerprint record. C01: the record says strengthened where the statement is unchanged. N01: Lean syntax and a long line in a Check. One automatic form check set aside as a false positive. The locator into Braess could not be read legally.",
+  "text": "d3e492cd79cfef8f",
+  "supplier_gaps": "add"
+ }
+}
