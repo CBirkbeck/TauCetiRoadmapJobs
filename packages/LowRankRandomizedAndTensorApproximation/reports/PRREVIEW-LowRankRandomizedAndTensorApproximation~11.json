@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LowRankRandomizedAndTensorApproximation~11",
+  "head": "e5cae17a21c0ab91e6e213c48262bc48dd98ff33",
+  "pr": 10495,
+  "folder": "LowRankRandomizedAndTensorApproximation",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 7 changed lines since a7a83c1. Checked: the rewritten Check of 6.1 recomputed by exact elimination (cut ranks (2,2,2) and (1,2,2); at most 2 on 100 random sums of two products) and against hasTensorTrain_iff_cutRank_le and cutUnfold; the merge-base README against the head (7 layers kept); the fingerprint record (6.1, strengthened, not a pure rewording); the pull request's text; no sampled target lies in the changed or affected passages and no locator changed; elaboration exit 0 with 42 sorry warnings only; dependency check 0 problems, section check 0 findings, all automatic checks pass.",
+  "text": "0ba03c8f182f9c57",
+  "supplier_gaps": "add"
+ }
+}
