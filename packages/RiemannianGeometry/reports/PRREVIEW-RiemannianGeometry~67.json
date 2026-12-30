@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiemannianGeometry~67",
+  "head": "775fb188057c8245a849174a79d83bebf5e4bf8d",
+  "pr": 10440,
+  "folder": "RiemannianGeometry",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 9f7510f. Checked: both changed link fragments against the headings of the GeneralizedCohomology README (old fragment matches no heading, new one is the anchor of section 4.0, which holds G4.0b); that G4.0b states the smooth HP carrier, Hopf submersion and homogeneous-space diffeomorphism section 1.3 uses (dimensions computed on both sides); the other supplier citations of section 1.3 (ComplexKahlerGeometry K7.1, TopologicalKTheory T6.6); the fingerprint record (1.3, editorial, correct); the pull request's text; no change outside the folder. Dependency check 0 problems, section check 0 findings, automatic checks all passed, Suggested.lean elaborates with 30 sorry warnings only. Seeded sample: only 1.3 holds changed text, and the change cites no source; O'Neill is uncertified and was not opened.",
+  "text": "08e508144928b350",
+  "supplier_gaps": "add"
+ }
+}
