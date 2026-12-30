@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIII~24",
+  "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+  "pr": 4629,
+  "folder": "AdicSpacesPartIII",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 26 changed lines since 5ec944d: both changed passages (the finite part over a henselian local base with its Checks, and the Suggested.lean docstring paragraph on F0.4-F0.8) came by a merge of main and are not the pull request's own text; the changed statement and its new Check were recomputed and EGA IV_4 18.5.11 c) was read at pp. 130-131 (the seeded-sample target in the changed passage); Mathlib LocallyQuasiFinite and Tau Ceti FormalScheme/Coh opened at the pin; previous C01 carried as untouched text, previous C02 repaired, one new untouched-text correction; title and description read against the head; automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only (22); Conrad-MR locator and fingerprint kinds not verifiable.",
+  "text": "07c7b49544a53a10",
+  "supplier_gaps": "add"
+ }
+}
