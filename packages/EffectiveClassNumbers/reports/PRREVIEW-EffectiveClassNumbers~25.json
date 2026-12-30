@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveClassNumbers~25",
+  "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+  "pr": 4629,
+  "folder": "EffectiveClassNumbers",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 56 changed lines since 5ec944d: all 56 came with a merge of main (README.md lines 680 and 1163-1165 on AutomorphicLFunctionsAndLocalFactors sections, and the generated PROGRESS.md and STATUS.md); the pull request's own change to the folder is unchanged (five citation lines of README.md). Checked: the six supplier section citations of those lines (EllipticCurves 3.4; EllipticCurveModularity R29.3.5, R29.4.3, R29.4.4) and the ten AutomorphicLFunctionsAndLocalFactors headings of the merged passages resolve at this head; AL.3.3.3, AL.3.6.1 and AL.3.6.3 read for what is used. Title and description read against the head; 91 READMEs, 15 Suggested.lean files, 48 strengthened and 2422 editorial sections recounted. Adversarial rows computed for the Hasse bound on the conductor-37 curve at p = 2..13, the divisor bound up to 3000 and the factor 2 of the simple zero. No seeded-sample target lies in a changed passage. Automatic checks all pass: dependency check 0 problems, section check 0 findings, elaboration with ten sorry warnings only. One small correction on untouched text (a Needs list without section signs) and three format notes carried over. Not verifiable: the fingerprint kinds (no fingerprint report) and the description's whole-pull-request counts of layers and roadmaps.",
+  "text": "07c7b49544a53a10",
+  "supplier_gaps": "add"
+ }
+}
