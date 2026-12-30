@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperellipticCurves~18",
+  "head": "84b73bdbeff1c7c0a96fa14b225ceb54d6728595",
+  "pr": 4629,
+  "folder": "HyperellipticCurves",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 59 changed lines since 5ec944d: all 59 are in the generated PROGRESS.md and STATUS.md, brought by a merge of main; README.md, Suggested.lean and metadata.toml are unchanged. Checked: the pull request's one changed clause (3.4 citing EllipticCurves §4.5b.2) resolves at this head and states what is used; three statements of 3.4 recomputed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 16 sorry warnings only; title and description against this head (91 READMEs, 15 Suggested.lean files). The seeded source sample falls in no changed text and was not re-read; the fingerprint report was unavailable.",
+  "text": "07c7b49544a53a10",
+  "supplier_gaps": "add"
+ }
+}
