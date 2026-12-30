@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealisationOfMatrixRankFunctionals~6",
+  "head": "a68f83381e2d3d2dc46eae330cee43c6101873a5",
+  "pr": 7014,
+  "folder": "RealisationOfMatrixRankFunctionals",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. All 10 sampled sections read against 5 files of AAC26 at commit 91ea0fd; 16 supplier citations opened in ContinuousRankLatticesAndFiltrations at 6aa627a; the four restated supplier definitions compared body by body; adversarial table with computed values for every section and each of the 8 sorried theorems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none; dependency check 0 problems, section check 0 findings; all automatic checks passed. Previous R02, C02, N01, N02 repaired; R01 not repaired and no longer raised (no filed text held, roadmap new to main); C01 deferred as D01, which stands. Left to humans: consumers still cite the removed sections 4-9; folder name against content; licence of AAC26.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the line `core = true` belongs after `topic = \"math.RA\"` in `metadata.toml`.",
+    "where": "TauCetiRoadmap/RealisationOfMatrixRankFunctionals/metadata.toml, which this round may not edit",
+    "raised": "PRREVIEW-RealisationOfMatrixRankFunctionals~5"
+   }
+  ],
+  "text": "ce2263d02f45bb2b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a68f83381e2d3d2dc46eae330cee43c6101873a5",
+   "head": "a68f83381e2d3d2dc46eae330cee43c6101873a5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
