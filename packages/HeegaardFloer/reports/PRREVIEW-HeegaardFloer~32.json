@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeegaardFloer~32",
+  "head": "54a3e0681e728c4f942df6edc11ef050cdd8d131",
+  "pr": 10441,
+  "folder": "HeegaardFloer",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 9f7510f. Checked the one changed sentence (step 2 of F2.7, the link to PDE 3.2 (C13)): the new anchor resolves, the old one is absent from PDE, PDE 3.2 states the pinned weak maximum principle and its hypotheses fit the use (two Tau Ceti declarations opened at the pin), the mean-value identity and the subharmonic bound recomputed on explicit discs; both fingerprint records are editorial, correctly. None of the seeded sample lies in changed or affected text. All automatic checks passed; depcheck 0 problems, section check 0 findings; Suggested.lean elaborates with six sorry warnings only. Four small corrections, all in untouched text.",
+  "text": "7a91b746028c5b25",
+  "supplier_gaps": "add"
+ }
+}
