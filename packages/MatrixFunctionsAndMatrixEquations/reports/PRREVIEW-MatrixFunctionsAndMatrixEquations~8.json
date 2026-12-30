@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatrixFunctionsAndMatrixEquations~8",
+  "head": "20fa5a7f95363bd0b482687b5435e2ec70624e79",
+  "pr": 10505,
+  "folder": "MatrixFunctionsAndMatrixEquations",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 20fa5a7; checked the pull request's title and description sentence by sentence against the head (pin, linked library file, removed declarations, #check lines, the import conflict with #10191 and its stated order); previous C01 repaired, C02 and N01 carried as untouched text; dependency check 0 problems, section check 0 findings, elaboration exit 0 with sorry warnings and one deprecation warning (targeted build set aside as a false positive for that reason); fingerprint record editorial for 5.1 and B.1 confirmed; no source locator changed, book texts not readable",
+  "text": "896b5d525a7f4136",
+  "supplier_gaps": "add"
+ }
+}
