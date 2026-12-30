@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FloatingPointArithmetic~8",
+  "head": "91715c4361110ff36787b4e32784ac53cb1b623b",
+  "pr": 10416,
+  "folder": "FloatingPointArithmetic",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 35c40b0: the previous small correction C01 (the family of the second Check of 6.3 needs p >= 5) is repaired; the family was recomputed in exact arithmetic over every tie choice for p = 2..40 (error 45 from p = 5 on, sum 16*2^p - 13, ratio tending to 45/16; errors at most 19 for p <= 4); the twelve-bit instance recomputed (65523, 65568, error 45). Seeded sample met only in 6.3, in a Check without locator. Automatic checks all passed; dependency check 0 problems; section check 0 findings; elaboration 36 sorry warnings, no error, no set_option. Fingerprint record: 6.3 strengthened, 22 editorial, both right. Title and description agree with the head. H and M not readable (not verifiable); scope note for the humans on the constant 3 carried over.",
+  "text": "a6407cef26a3a3a0",
+  "supplier_gaps": "add"
+ }
+}
