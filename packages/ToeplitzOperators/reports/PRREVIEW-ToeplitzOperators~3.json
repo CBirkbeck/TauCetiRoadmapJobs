@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToeplitzOperators~3",
+  "head": "494b1029a796f23dc68aa5f63c55c482ad6e2144",
+  "pr": 10442,
+  "folder": "OperatorTheory/ToeplitzOperators",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 10 changed lines since 9f7510f; checked all five replacement supplier links on main, prior remarks, affected section 4.1 and contracts, adversarial quotient/shift examples, overlap scopes, fingerprint classification and PR text. Dependency and section checks pass; targeted build, original Lean and 37 signature checks succeed with only sorry and deprecated-alias warnings. Targeted-build scanner warnings classified as nonblocking alias deprecations. Böttcher section 7 locator not certified because source service refused publisher host; other seeded sections unchanged and unaffected.",
+  "text": "8a1a5fe113b6e78b",
+  "supplier_gaps": "add"
+ }
+}
