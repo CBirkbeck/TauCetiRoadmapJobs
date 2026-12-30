@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~169",
+  "head": "e3e3b4704936a1f8f93eb1b10045697ae27f2fe3",
+  "pr": 10374,
+  "folder": "GeometricTopology",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since 74b10d4. Checked the corrected statements of 7.4 (path-connected fibre gives pi_1 onto Z; R as the mapping torus of the shift on discrete Z; compact connected manifold virtually fibered implies pi_1 infinite; the component step) with computed instances against the pinned TauCeti mapping-torus and virtual-fibering definitions; both small corrections of the previous review are repaired; the strengthened fingerprint kind is right; all automatic checks passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 40 sorry warnings only. The seeded sample lies outside the changed text and was not checked.",
+  "text": "c50ff37a6044a1ba",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e3e3b4704936a1f8f93eb1b10045697ae27f2fe3",
+   "head": "e3e3b4704936a1f8f93eb1b10045697ae27f2fe3",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
