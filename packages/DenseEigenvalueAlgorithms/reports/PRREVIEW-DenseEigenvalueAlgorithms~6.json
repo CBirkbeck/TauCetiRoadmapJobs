@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DenseEigenvalueAlgorithms~6",
+  "head": "631ae5621102384b730b8b803c02084f0f20a17a",
+  "pr": 10469,
+  "folder": "DenseEigenvalueAlgorithms",
+  "date": "2026-12-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 276 changed lines since 93b9b6d. Checked: the changed passages of the README (Summary, sections 2.1-2.3, scope, supplier contracts) against the merge base item by item; the 11 Tau Ceti declarations opened at the pin; Suggested.lean elaborated (sorry and two deprecation warnings on untouched lines); dependency check and section check clean; fingerprint record read for 2.1-2.3 (editorial stands); adversarial table with computed values for 2.1-2.3. Sample: 2.1, 2.2, 2.3 fall in the change; their textbook locators could not be read. One P1: completed items of 2.1 and 2.3 reduced to declaration names.",
+  "text": "eb6a905a71c0698e",
+  "supplier_gaps": "add"
+ }
+}
