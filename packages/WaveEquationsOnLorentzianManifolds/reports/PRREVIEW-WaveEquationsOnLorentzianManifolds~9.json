@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WaveEquationsOnLorentzianManifolds~9",
+  "head": "3b1012da0756eb537b94cd06ed783e01083db19e",
+  "pr": 10414,
+  "folder": "WaveEquationsOnLorentzianManifolds",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 3b1012d; this round checked the pull request's title and description against the head and the change against the merge base (no sentence contradicted, the previous small correction C01 repaired in the description). Adversarial rows computed for the section 1.1 statement the description cites (rank 1 and rank 0 on R^{1,1}). Seeded sample: no target in a changed passage, no source opened. Automatic checks all pass; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 20 sorry warnings and no error; fingerprint record 61 transitions, all editorial, none unclassified. One question left to the human reviewers (the editorial kind of section 1.1).",
+  "text": "807d0ae6dc3f3aac",
+  "supplier_gaps": "add"
+ }
+}
