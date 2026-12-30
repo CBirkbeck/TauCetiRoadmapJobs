@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanarGaussianFreeField~1",
+  "head": "fa0725f3d416dd3fe8af7ce7c43af3f1c7936fad",
+  "pr": 10340,
+  "folder": "PlanarGaussianFreeField",
+  "date": "2026-12-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "Full review. Scope check passed (Berestycki-Powell, CUP 2025; Duplantier-Sheffield, Invent. Math. 185, 2011; venues from Crossref). All 12 sampled sections checked: 16 locators in the Berestycki-Powell author manuscript and 3 in Duplantier-Sheffield arXiv v2 read at the text. Adversarial table over every section with computed values. 5 supplier citations and 6 scope citations resolved on main; 14 pinned declarations opened. Dependency check 0 problems, section check 0 findings, no change outside the folder. Suggested.lean elaborates with 32 sorry warnings only; one-tactic probe closed none. The only automatic checks that failed are the two on TeX delimiters and macros (format note N01); none set aside. One small correction: regularPart_smooth states ContDiffOn with exponent top (analytic) where the README says smooth.",
+  "text": "8d8d00be71943971",
+  "supplier_gaps": "add"
+ }
+}
