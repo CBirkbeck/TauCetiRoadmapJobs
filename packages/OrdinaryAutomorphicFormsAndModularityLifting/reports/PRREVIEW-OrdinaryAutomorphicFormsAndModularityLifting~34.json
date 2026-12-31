@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~34",
+  "head": "e1ea9945292c4050ce96444e8ccd8e09eacd08be",
+  "pr": 10603,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since 22d6af4. Checked: the changed text of sections 1.2 and 1.5 (action formula, index, independence of the trace, compatibility with the adjoint Hecke action, two new Checks) by a written coset argument and exact matrix computations for (p,a,b) = (3,1,2), (2,1,2), (2,1,3), (5,1,2), (3,2,3); SW99 pp. 34-35 read in the Numdam copy; sampled target 1.4 (affected) against p. 34; PadicFamilies 5.2, 5.3, 5.5 at this head; five supplier citations resolved; dependency check and section check rerun with no problem; Suggested.lean elaborates with sorry warnings only; fingerprint kinds (strengthened) right; no change outside the pull request's own folders. Four small corrections, one of them in untouched text; no findings.",
+  "text": "76d6b3f87f8ed550",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e1ea9945292c4050ce96444e8ccd8e09eacd08be",
+   "head": "fa9c40607d41e721838a8c1bd0407d9c1c510514",
+   "findings": 3,
+   "lines": 6,
+   "folders": [
+    "OrdinaryAutomorphicFormsAndModularityLifting"
+   ],
+   "corrections": true,
+   "onto": "2673cfe57960c3772688129adea41dcf488f01e9"
+  }
+ }
+}
