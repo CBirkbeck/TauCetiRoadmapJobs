@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~25",
+  "head": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+  "pr": 9170,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 2 changed lines since 3420867: the import line of Suggested.lean (module TauCeti.Algebra.Order.Group.ConvexSubgroup.Basic, opened at the pin; the two statements using TauCeti.ConvexSubgroup unchanged); direct elaboration (16 sorry warnings, no error); dependency check 0 problems; section check 0 findings; the three supplier citations of 8.5 resolved at this head (DerivedDeRhamCohomology 0.23 and the p-bases-of-fields section, now 0.29; LocalFieldsRamificationPartII 5.3); description read against the head (C01); previous C01 partly repaired, N01-N03 carried; one automatic-check hit about the DerivedDeRhamCohomology folder set aside for this folder; no source reopened (seeded sample falls in no changed passage).",
+  "text": "51bea0472a68e03f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+   "head": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
