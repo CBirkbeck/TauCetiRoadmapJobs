@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartII~5",
+  "head": "9dfa4a842861699cea3d7cd64e0646566dbcd586",
+  "pr": 9181,
+  "folder": "ResolutionInPositiveCharacteristicPartII",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 28 changed lines since 2a39658: the 14 README lines renumber DerivedDeRhamCohomology's section p-bases of rings from 0.27 to 0.28; every changed citation resolved against the supplier at this head (clauses a, d, f, g) and three adversarial rows computed; the changed Needs lines of 3.3, 4.5 and 8.2 tabled item by item; seeded sample checked where it falls in the change (3.1, 8.2); previous small corrections C01 and C02 repaired in the description; dependency check and section check pass, elaboration gives only three sorry warnings, outside diff empty; the two reports on SaturationAndQuantifierElimination set aside (the pull request's own folder); D01 stands; one small correction on the description.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: An addition must carry the next free id of its layer on main, and the worker's check refuses any other.",
+    "where": "whichever pull request merges second renumbers its addition and its citations",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristicPartII~2"
+   }
+  ],
+  "text": "5e6e58a93bdc36eb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9dfa4a842861699cea3d7cd64e0646566dbcd586",
+   "head": "9dfa4a842861699cea3d7cd64e0646566dbcd586",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
