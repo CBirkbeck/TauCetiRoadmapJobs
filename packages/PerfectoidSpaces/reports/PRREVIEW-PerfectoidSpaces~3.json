@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectoidSpaces~3",
+  "head": "016903de24deb97bccd7e1995df18500b02fa41a",
+  "pr": 10624,
+  "folder": "PerfectoidSpaces",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 42 changed lines since 0c7c5a9. Checked the corrected P1.25 and isPerfectoidTateRing_iff_integral: the counterexample (prod O_Cp)[1/t] recomputed (R° = A bounded and integral perfectoid, no pseudo-uniformizer with p-th power dividing p), the forward direction supplying the new clause (P1.17(b)), the converse route step by step against BMS Lemmas 3.9, 3.10 and 3.20 (arXiv v3, pp. 21-27; venue Publ. IHES 128 (2018) via Crossref), the in-folder uses (P7.13, P7.14 via P5.1) and the citing roadmaps on main. Elaboration exits 0 with 100 sorry warnings; scratch #check matches the README. Dependency check 0 problems; section check 0 findings; fingerprint record strengthened, read as such. The seeded sample lies in untouched, unaffected text and was not re-verified. Set aside: the sorry-in-instance hits (all Prop-valued classes) and 16 linked anchor lines. One small correction (the R+/p-varpi step of the route has no cited section), three format notes on untouched text.",
+  "text": "a07a4dad5fd76870",
+  "supplier_gaps": "add"
+ }
+}
