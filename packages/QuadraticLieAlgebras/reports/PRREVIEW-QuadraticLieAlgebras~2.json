@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuadraticLieAlgebras~2",
+  "head": "13e07f0b2b913a9a0325d8c1855e9b0b11cb8976",
+  "pr": 10633,
+  "folder": "QuadraticLieAlgebras",
+  "date": "2026-12-31",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. Scope check passed (refereed sources: Ann. Sci. ENS 1985 read on Numdam; Linear Algebra Appl. 2017, co-authored by the pull request's author, and J. Math. Phys. 1996 read on arXiv). All six findings and four small corrections of the previous review are repaired. All 14 sampled sections checked by computation and against Medina-Revoy, Benito-de-la-Concepcion-Laliena (arXiv v2), Figueroa-O'Farrill-Stanciu and Ovando section 4 (22 locators); Medina (Tohoku), O'Neill and Helgason not readable. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry only; one-tactic probe closes none of the six theorems. Findings: the exponential-coordinates headline is statable with the pinned mulInvariantExp and absent (the probe statement elaborates); 4.1 restates library results (leftInvariantBilinearForm and its smoothness, lieInvariant_iff_adjoint_invariant) and the positive-definite case of RiemannianGeometry 1.3 is not named; the L = L* sentence of 0.2 is false in infinite dimension. No filed text.",
+  "text": "883b865087e03c5e",
+  "supplier_gaps": "add"
+ }
+}
