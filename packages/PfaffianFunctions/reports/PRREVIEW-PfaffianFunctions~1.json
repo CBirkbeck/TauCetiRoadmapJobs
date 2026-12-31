@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-PfaffianFunctions~1",
+  "head": "7604c54cd6934233d63f9a662286100d56329e42",
+  "pr": 10667,
+  "folder": "PfaffianFunctions",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review. Read: README.md and Suggested.lean at the head; Zell arXiv:math/0401079v1 §1.1 (Definitions 1.1-1.4, Theorems 1.10 and 1.16, Corollary 1.12, Definition 1.14). Not readable: Khovanskii, Fewnomials (no legal copy found); Gabrielov-Vorobjov (linked page not shown to be an author's; venue from Crossref); the PfaffianTubes repository (not found on a public request; in the pull request author's namespace). No maintainers' decision on scope covers this roadmap (decision 1 concerns two other formal developments). No other step of the review was made.",
+  "text": "98c507e0f2774331",
+  "supplier_gaps": "add"
+ }
+}
