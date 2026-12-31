@@ -81,7 +81,7 @@ pr_label = "roadmap-worker"
 # The pool: operators who act for one another on managed roadmap pull requests (the label above and the
 # body marker). A pull request whose author is in the pool gets gate rounds any pool member may take; a
 # pool member's reply counts as the author's; the repair is pushed onto the pull request's own branch.
-pool = ["CBirkbeck", "kim-em", "roed-math", "WilliamCoram", "robin-carlier"]
+pool = ["CBirkbeck", "kim-em", "roed-math", "WilliamCoram"]
 # The review identity: logins of GitHub Apps (`<slug>[bot]`) under which the project's hosts write their
 # AI reviews, replies, notes, labels and description edits on roadmap pull requests
 # (`[worker] review_token_command` in a host's overlay). A comment under a listed login is read as the same
