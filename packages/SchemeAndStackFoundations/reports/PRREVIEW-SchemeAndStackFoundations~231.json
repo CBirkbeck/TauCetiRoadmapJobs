@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~231",
+  "head": "d15c48cecc9f7b08598ae5c350f90e79b6e77890",
+  "pr": 7915,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since f0368bc; checked the pull request's title and description against the head (the previous C01 on the description is repaired: #9840 and #9941 are now named), the consumer's renumbered citations of SchemeAndStackFoundations §§4.27-4.28 outside the folder (10 places), the record against the merge base (100 lines added, none removed, no id changed); seeded sample: none of the 15 targets lies in changed text; automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 66 sorry warnings only.",
+  "text": "6779f76662f7becd",
+  "supplier_gaps": "add"
+ }
+}
