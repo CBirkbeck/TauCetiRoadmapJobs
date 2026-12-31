@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HamiltonJacobiAndConservationLaws~8",
+  "head": "bcccdd75080b561397f66d210a0ecfeaa8e0c168",
+  "pr": 10651,
+  "folder": "HamiltonJacobiAndConservationLaws",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 32 changed lines since ea3a862. The one added paragraph (In Tau Ceti, section 1.2) was checked name by name: 28 of 28 declarations opened at the pinned Tau Ceti and compared with the section's statements and Checks, with computed instances; fingerprint record (editorial) confirmed; dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean unchanged and elaborates with sorry warnings only. Seeded sample falls in the change at 1.2 only; its two source locators (Evans, Crandall-Evans-Lions) are in untouched text and could not be read.",
+  "text": "54f190093365913d",
+  "supplier_gaps": "add"
+ }
+}
