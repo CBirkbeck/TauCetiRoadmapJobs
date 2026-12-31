@@ -1,0 +1,40 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "KatzKlemmVafa"
+
+[[source]]
+id = "PT14"
+authors = "R. Pandharipande, R. P. Thomas"
+title = "The Katz-Klemm-Vafa conjecture for K3 surfaces"
+year = 2014
+venue = "Forum of Math, Pi 4, 2016"
+doi = "10.1017/fmp.2016.2"
+arxiv = "1404.6698v3"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/1404.6698v3"
+fetched_from = "https://arxiv.org/pdf/1404.6698v3"
+fetched_at = "2026-12-31T15:34:01Z"
+sha256 = "2f1736c465f5e06a8317a6a8b2e09cae80c9e26f2f5c07e94138011e0457e6ba"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-31"
+version_note = "arXiv v3"
+cited_for = ["headline"]
+
+[[source]]
+id = "PP12"
+authors = "R. Pandharipande, A. Pixton"
+title = "Gromov-Witten/Pairs correspondence for the quintic 3-fold"
+year = 2012
+arxiv = "1206.5490v2"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/1206.5490v2"
+fetched_from = "https://arxiv.org/pdf/1206.5490v2"
+fetched_at = "2026-12-31T15:34:19Z"
+sha256 = "0041f8e9fd358c81c0c17627eb4328730657a91519aa86e63f72a30df5b3612c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-31"
+version_note = "arXiv v2"
+cited_for = ["headline"]

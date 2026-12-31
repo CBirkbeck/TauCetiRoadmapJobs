@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KatzKlemmVafa~1",
+  "head": "76d908402560bb10270e86a1c7e28d852533cab9",
+  "pr": 10669,
+  "folder": "KatzKlemmVafa",
+  "date": "2026-12-31",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (headline refereed: Pandharipande-Thomas, Forum Math. Pi 2016; Layer 5 rests on a 2026 arXiv preprint tied to a refereed conjecture). All 15 sampled targets checked against Pandharipande-Thomas (arXiv v3), Oberdieck-Pandharipande (arXiv v1) and Pandharipande-Pixton (arXiv v2): 36 locators hold, every formula recomputed. 14 supplier citations resolved on main or at the open heads. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; one-tactic probe run on a scratch copy. The only failed automatic checks were the two on TeX syntax (form; format note N01); none set aside. Findings: unowned toric GW/pairs input in 4.3; uncited, unstated Pardon families correspondence and no carrier for the twistor family in 5.3; stable-pair definitions duplicated with DonaldsonThomasTheoryDictionary Layer 11. Not opened: Kawai-Yoshioka, Pardon, Kool-Thomas, Maulik-Pandharipande. The sources service did not finish fetching Oberdieck-Pandharipande; it was read from arXiv directly.",
+  "text": "e8930a9339991d77",
+  "supplier_gaps": "add"
+ }
+}
