@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FirstOrderInterpretability~2",
+  "head": "dca8b4961eae353b219b06505b60647501a9feaf",
+  "pr": 10625,
+  "folder": "FirstOrderInterpretability",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 72 changed lines since 1131670: the three earlier small corrections checked as repaired (new supplier citation in 0.2 resolved on main; contract sentences compared with Tau Ceti at 301569e5; DM section 2.7, 2.8 Theorem 1, Lemmas 9(1) and 10 read in arXiv v2); four new docstrings confirmed by one-term proofs on a copy; Suggested.lean elaborates with 56 sorry warnings only; dependency check 0 problems, section check 0 findings; TeX delimiter checks fail and are a format note; pull request text read against the head; journal page numbers of FV and Friedman's notes not verifiable.",
+  "text": "11d603efbd55115a",
+  "supplier_gaps": "add"
+ }
+}
