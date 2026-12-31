@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonpositiveCurvatureAndDiscreteGroupsDictionary~5",
+  "head": "9309b7a598f48064170874ed13c0c61e57975f3f",
+  "pr": 8513,
+  "folder": "NonpositiveCurvatureAndDiscreteGroupsDictionary",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 4c26f82: the Busemann file path in the Tau Ceti supplier contract checked against the pinned Tau Ceti (previous C01 repaired); the supplier's change to RealSemisimpleLieGroups §2.6 (Jordan decomposition without connectedness) read against the citations of 3.1 and 3.2 and the supplier contracts (one small correction); the pull request's title and description read against this head, nothing to correct; adversarial rows computed for the Busemann statement and the Jordan projection; elaboration gives three sorry warnings only; dependency check 0 problems, section check 0 findings, no supplier gap, no fingerprint change; the outside-folder check set aside as a false positive (the pull request's own supplier folder).",
+  "text": "6463b2323cab672d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9309b7a598f48064170874ed13c0c61e57975f3f",
+   "head": "cf0c6210ceca5d455d988775edbb4f33fc5c6dad",
+   "findings": 1,
+   "lines": 23,
+   "folders": [
+    "NonpositiveCurvatureAndDiscreteGroupsDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
