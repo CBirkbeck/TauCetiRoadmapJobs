@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SobolevDifferentialForms~7",
+  "head": "7b412644faea6836a2042b6dc4daa0be1e1b1c7f",
+  "pr": 10629,
+  "folder": "SobolevDifferentialForms",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since ece7efb. Checked: both changed README passages against FiniteElementExteriorCalculus (in this pull request) and MixedAndNonconformingFiniteElements §8.1 on main; the 31 editorial fingerprint kinds; dependency check 0 problems; section check 0 findings; elaboration exit 0 with 5 sorry warnings and one deprecation warning in untouched Lean (targeted build set aside, format note N01); adversarial table with computed values for §7.4; no sampled section is changed or affected, so no source locator re-read.",
+  "text": "2485d80fdabd7efa",
+  "supplier_gaps": "add"
+ }
+}
