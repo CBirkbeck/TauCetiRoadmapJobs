@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoulombAndRieszGases~6",
+  "head": "e5220ee9a922e31074d439e7bc77d2ac25d0060e",
+  "pr": 10627,
+  "folder": "CoulombAndRieszGases",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since 0c7c5a9. Checked: the reworded opening of the Summary clause by clause against the sections (true); the core key against the filing rule and the neighbours' keys (valid; the classification is left to the maintainers); the 21 editorial fingerprint changes (unit texts identical at base and head); the description's claims against the head and main; dependency check (0 problems), section check (0 findings), elaboration of Suggested.lean (60 sorry warnings, no error); no change outside the folder but the PR's own record. The seeded source sample does not fall in the changed passage. Three small corrections and one format note, all in untouched text; one question carried over.",
+  "text": "4ba35147bfa5a11a",
+  "supplier_gaps": "add"
+ }
+}
