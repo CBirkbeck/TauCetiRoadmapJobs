@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TweedieDistributions~4",
+  "head": "2a06a330f0e17bac29b7e0f44b21fa6aed9ea54f",
+  "pr": 9954,
+  "folder": "TweedieDistributions",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 87 changed lines since 369b26b: the §0.2 additions (precision-weighted averaging, convolution root, infinite divisibility for every reproductive model) and the §4.2 rewrite recomputed on Gamma and Poisson instances; the three new Lean theorems compared with the prose, probed with one tactic, and the infinite-divisibility target derived from the root target in a separate copy; the new supplier citation InfinitelyDivisibleLawsAndTriangularArrays §2.1 resolved on main and the cited Tau Ceti declarations opened at the pin; dependency and section checks rerun (0 problems), elaboration with sorry warnings only; all automatic checks passed, none set aside; pull request text checked (one small correction: new supplier unstated); previous format note on PDF-page locators carried.",
+  "text": "b707ead3f41bc70a",
+  "supplier_gaps": "add"
+ }
+}
