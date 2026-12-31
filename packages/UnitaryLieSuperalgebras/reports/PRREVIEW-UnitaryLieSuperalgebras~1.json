@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-UnitaryLieSuperalgebras~1",
+  "head": "b8a463e59da8ba8a193f940a563453041fc85251",
+  "pr": 10636,
+  "folder": "UnitaryLieSuperalgebras",
+  "date": "2026-12-31",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Scope: mainstream mathematics (venues verified from DOI registry records). All 23 sections recomputed (adversarial table with values); no false statement found. Findings: the targeted build fails at this head on the import of the LieSuperalgebras roadmap module, which is not in the tree (real failure; a scratch copy with the supplier's file in front elaborates with sorry only); section 0.5 restates the conjugacy of compact conjugations owned by LieGroups 7.10 on main; no theorem has a source locator. Sampled targets could not be checked against sources: no cited paper readable legally (listed under Not verifiable). Dependency check: 0 problems; section check: 0 findings; 23 Needs lines resolved against LieSuperalgebras at its open head; nine library declarations opened at the pins. No filed text.",
+  "text": "091fdc9e03f99bb6",
+  "supplier_gaps": "add"
+ }
+}
