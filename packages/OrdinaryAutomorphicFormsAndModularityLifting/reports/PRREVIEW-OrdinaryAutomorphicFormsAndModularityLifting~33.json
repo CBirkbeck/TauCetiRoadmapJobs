@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~33",
+  "head": "e1ea9945292c4050ce96444e8ccd8e09eacd08be",
+  "pr": 10603,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since 22d6af4; checked the rewritten sections 1.2 and 1.5 and the two new Checks against Skinner-Wiles 1999 pp. 27-35 (Numdam) and by exact coset computations for (p,a,b) = (2,1,2), (3,1,2), (2,1,3), (3,2,3), (5,1,2); seeded sample checked where it falls in the change (1.2, locator p. 34); previous format note on 2.16 not repaired, carried as an untouched-text correction; automatic checks all passed (targeted build, dependency check 0 problems, section check 0 findings, supplier-gap check); Suggested.lean unchanged and elaborates with sorry warnings only; both fingerprint changes correctly classified strengthened; core = true kept; filed text none.",
+  "text": "3c0d1e9a24049cef",
+  "supplier_gaps": "add"
+ }
+}
