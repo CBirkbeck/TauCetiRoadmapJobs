@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~35",
+  "head": "078d2a289a06d63f345f4a69d4f899ecf810ad61",
+  "pr": 9181,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 9dfa4a8: the two deleted lines are the merge-conflict marker after the Checks of §0.28 and its blank line (previous C01, repaired); no conflict marker left in the pull request's folders; folder against main is 143 insertions, no deletion, all §0.28; no statement, locator or declaration changed, so none of the seeded sample falls in the change; adversarial row computed for the last Check of §0.28; title and description read against the head and hold for this folder; dependency check 0 problems, section check 0 findings, no supplier gap, Suggested.lean elaborates with 11 sorry warnings only; the outside-folder check on SaturationAndQuantifierElimination set aside (the pull request's own folder). Carried, not blocking: STATUS.md line 20 (untouched text) and the citation of §0.27 by title.",
+  "text": "6826004c711277a8",
+  "supplier_gaps": "add"
+ }
+}
