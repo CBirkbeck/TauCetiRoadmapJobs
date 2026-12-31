@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~26",
+  "head": "9d8259e0290abbb9296a6f73a47e252af136a564",
+  "pr": 9165,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 5,
+  "notes": "incremental re-review of 2 changed lines since 00fcf61: the one changed line is the Tau Ceti import of Suggested.lean (ConvexSubgroup -> ConvexSubgroup.Basic), brought in by the merge of main; module and carrier opened at the pin; Suggested.lean elaborated (15 sorry warnings only); dependency check 0 problems, section check 0 findings; all automatic checks passed; the previous review had no findings; title and description read against the head (one small correction: SchemeAndStackFoundations section id 0.32 vs 0.36); seeded sample untouched by the change; one adversarial row computed for the statement using the imported carrier.",
+  "text": "c1af328000855b13",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9d8259e0290abbb9296a6f73a47e252af136a564",
+   "head": "9d8259e0290abbb9296a6f73a47e252af136a564",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
