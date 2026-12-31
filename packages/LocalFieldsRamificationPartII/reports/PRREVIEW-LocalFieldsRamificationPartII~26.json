@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalFieldsRamificationPartII~26",
+  "head": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+  "pr": 9170,
+  "folder": "LocalFieldsRamificationPartII",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 116 changed lines since 9fa96fc. Checked: the new section 5.7 clause by clause with computed instances, its route, its four Checks and its added list lines; the new Lean declaration (elaborates, twelve sorry warnings only, one-tactic probe leaves it open); kkv16 definition (8) and Corollary 2.2 at their printed pages; library declarations at the pins (the pinned Tau Ceti has Valuation.gaussRatFunc, a small correction); ClassicalAdicEtaleCohomology 5.3 on main; dependency check 0 problems, section check 0 findings; 8 fingerprint transitions agreed editorial; the seeded sample lies outside the changed passages; D01 resolved, D02 stands.",
+  "deferred": [
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: I confirmed the collision at the open heads: - #8690 (`fc2506a`) adds `**5.7 Overrings and convex subgroups.**`.",
+    "where": "the rebase of whichever pull request adding a §5.7 here merges second",
+    "raised": "PRREVIEW-LocalFieldsRamificationPartII~22"
+   }
+  ],
+  "text": "51bea0472a68e03f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+   "head": "c21305bdebd9ead0737caab2ed0275a418b82156",
+   "findings": 1,
+   "lines": 23,
+   "folders": [
+    "LocalFieldsRamificationPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
