@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PerfectoidQuotientsPartII~7",
+  "head": "b5af3e87a9f1b94d52c9b132dc778bd4305698b3",
+  "pr": 10737,
+  "folder": "PerfectoidQuotientsPartII",
+  "date": "2026-12-31",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since 46c633c; checked the Q6.6 route, its Needs line and the P1.25 contract entry against PerfectoidSpaces P1.24-P1.25 (main), PerfectoidQuotients 0.2 (main and open revision) and BMS1 Lemmas 3.9 and 3.20, CS24 p. 15; the Needs line through the repository's citation reader; fingerprint record (2 strengthened, correct); title and description; automatic checks all passed (depcheck 0 problems, section check 0 findings), elaboration 16 sorry warnings only; seeded sample falls outside the changed passages; previous review had no findings to check",
+  "text": "6f7d248080efaa15",
+  "supplier_gaps": "add"
+ }
+}
