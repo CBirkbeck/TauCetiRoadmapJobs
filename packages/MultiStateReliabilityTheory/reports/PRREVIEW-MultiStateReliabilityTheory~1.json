@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MultiStateReliabilityTheory~1",
+  "head": "da6719901fa51f9ffa092b733172ee3ad732eb6e",
+  "pr": 7198,
+  "folder": "MultiStateReliabilityTheory",
+  "date": "2026-12-31",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "Full review. All 12 sampled sections computed in the adversarial table; no source could be read legally (no locator checked, listed under Not verifiable). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry only; one-tactic probe closed 10 of 11 candidates; 7 cross-roadmap citations resolved on main; 8 Mathlib declarations opened at the pin. Findings: 4.3 bounds absent from Suggested.lean (P2), association inequality re-planned instead of citing ImportanceSamplingAndVarianceReduction 4.1 (P2), Layer 1 restates Mathlib (P2).",
+  "text": "5fdcfd52b4c64a68",
+  "supplier_gaps": "add"
+ }
+}
