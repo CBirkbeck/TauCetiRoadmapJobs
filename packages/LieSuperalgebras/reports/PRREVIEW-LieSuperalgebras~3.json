@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieSuperalgebras~3",
+  "head": "132f18ed942f77cbc1e3966f2ccb750032f66e27",
+  "pr": 10635,
+  "folder": "LieSuperalgebras",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 116 changed lines since 2eceec6. Checked: the new section 1.7 (both laws of a Lie algebra object recomputed with the signed braiding, the Check, the supplier citation MonoidalSupercategories 0.1 at its open head), the repaired sentence of 3.5, the rewritten paragraph of 4.1 against the two Tau Ceti declarations at the pin, every claim of the section on prior formalization against 10 Lean files and 2 licence files at the cited commits, the pull request's text. Seeded sample: 3.5 and 4.1 fall in the changed passages and were recomputed; no source could be read legally, as before. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning (13). One automatic hit (three letters x in 2.2) set aside as a false positive; the TeX hits are format note N01.",
+  "text": "e6ef9a2393b18fae",
+  "supplier_gaps": "add"
+ }
+}
