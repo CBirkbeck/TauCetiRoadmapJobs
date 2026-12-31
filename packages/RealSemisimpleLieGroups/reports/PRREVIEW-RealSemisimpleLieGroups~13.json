@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealSemisimpleLieGroups~13",
+  "head": "4c26f822e60a5804d34ebcc3f631b0d603851c24",
+  "pr": 8513,
+  "folder": "RealSemisimpleLieGroups",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 120 changed lines since 4ced384. Checked: §2.6 and §5.9 in full (statements, routes, all Checks recomputed), the new target existsUnique_jordanDecomposition (elaborated type against the README, one-tactic probe), the added list entries, Kostant1973 Prop. 2.1 and Qui02 §§II.2.4-II.2.5 at their locators, LieGroups Layer 9 on main, the two Mathlib declarations at the pin, the consumer's citations of §5.9. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning. D01 resolved (the addition is §5.9). Four small corrections (two on untouched text), no format note.",
+  "text": "fd5ede7d00fe996a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4c26f822e60a5804d34ebcc3f631b0d603851c24",
+   "head": "9309b7a598f48064170874ed13c0c61e57975f3f",
+   "findings": 2,
+   "lines": 19,
+   "folders": [
+    "RealSemisimpleLieGroups"
+   ],
+   "corrections": true,
+   "onto": "102ea813f0b9f706ca026e5ea6c60ef8b5d4f7ec"
+  }
+ }
+}
