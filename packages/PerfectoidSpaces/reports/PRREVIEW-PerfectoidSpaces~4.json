@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectoidSpaces~4",
+  "head": "016903de24deb97bccd7e1995df18500b02fa41a",
+  "pr": 10624,
+  "folder": "PerfectoidSpaces",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 42 changed lines since 0c7c5a9. Checked: P1.25 and isPerfectoidTateRing_iff_integral recomputed (counterexample, forward clause via P1.17(b), converse route step by step, degenerate cases); [BMS] Definition 3.5, Lemmas 3.9, 3.10, 3.20 read at their locators in arXiv v3; uses of the converse in P7.13, P7.14 and in other roadmaps on main; elaboration exits 0 with only sorry warnings; one-tactic probe leaves the goal; dependency check 0 problems; section check 0 findings; fingerprint record strengthened, read so. Seeded sample lies in untouched text, not re-verified. Previous review's C01 not repaired (same head), carried as C01. Set aside as false positives: sorry in Prop-valued instances; sixteen linked anchor lines.",
+  "text": "a07a4dad5fd76870",
+  "supplier_gaps": "add"
+ }
+}
