@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~36",
+  "head": "c21305bdebd9ead0737caab2ed0275a418b82156",
+  "pr": 9170,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 0d7bd27. Checked: the pull request's title and description against the head (14 statements, none contradicted; the earlier stale dependency phrase is repaired); the two earlier small corrections (one repaired, one carried as an Untouched text correction on README 0.23 and Suggested.lean lines 63 and 73); adversarial rows for 0.29(a) and 0.29(c) with computed values; no seeded sample target lies in a changed passage; automatic checks all passed, dependency check (0 problems) and section check (0 findings) run again; lake env lean on Suggested.lean succeeds with 14 sorry warnings only; no change outside the pull request's named folders; no fingerprint change in this folder.",
+  "text": "224dc71414632df9",
+  "supplier_gaps": "add"
+ }
+}
