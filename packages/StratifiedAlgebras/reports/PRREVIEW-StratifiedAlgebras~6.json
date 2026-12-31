@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-StratifiedAlgebras~6",
+  "head": "357aeeceefcdc85213c7f40b55d22fdd65ca60f5",
+  "pr": 10718,
+  "folder": "RepresentationTheory/StratifiedAlgebras",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 492 changed lines since a20341a; stopped at the scope check of what the change adds (S4.5-S4.9). Read the diff, the description, [Kül] Definition 42 and Lemma 43 and [CK] Definitions 2.2-2.5 and the proof of Lemma 4.4 (arXiv texts); [MSX] not readable legally. No other step was made.",
+  "text": "38cfeb154c06554a",
+  "supplier_gaps": "add"
+ }
+}
