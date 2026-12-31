@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrationsPartIV~5",
+  "head": "e08375073d57cec89d9cdd705180fc5889f5e03e",
+  "pr": 7652,
+  "folder": "ContinuousRankLatticesAndFiltrationsPartIV",
+  "date": "2026-12-31",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. R01 (P2): shift lattices, L2 points, their distance and the shift lattice of filtrations are owned both here (2.2(a)-(f), 2.3(d),(e)) and by the open roadmap LatticeSystemsWithRealScalingAndPlaces (its 1.1, 1.2, 1.4, 1.5(a), 2.4), with no citation either way. Mathematics of all 16 sections recomputed, including the new routes of 2.2 and 2.3; seeded sample of 15 sections checked against LSABC26 (66 declarations) and Cor18 (6 locators); 25 supplier citation rows resolved at the open heads and on main; 15 Mathlib names opened at the pin. Automatic checks all passed (dependency check 0 problems, section check 0 findings, targeted build); Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 10 theorems. Scope carried as in scope by a maintainer's decision.",
+  "text": "8edb5d8891e2bac8",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Shift lattices, their L² points and distance, and the shift lattice of decreasing families have two owners: this roadmap and LatticeSystemsWithRealScalingAndPlaces",
+    "where": "LatticeSystemsWithRealScalingAndPlaces §§1.1, 1.2, 1.4, 1.5, 2.4 cite this roadmap's §§2.2, 2.3",
+    "raised": "PRREVIEW-ContinuousRankLatticesAndFiltrationsPartIV~5"
+   }
+  ]
+ }
+}
