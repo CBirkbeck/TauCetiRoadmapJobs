@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LieSuperalgebras~1",
+  "head": "236c4a779d789eb124751a08eff5207bf1a951db",
+  "pr": 10635,
+  "folder": "LieSuperalgebras",
+  "date": "2026-12-31",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (mainstream; venues of three sources verified by DOI). Every statement and Check recomputed by hand; the osp(2|2n) generators, brackets and form values of 3.5 verified by exact machine computation for n = 1, 2, 3. 22 library declarations opened at the pins. Dependency check and section check run: no problem. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; the missing osp uniqueness statement elaborates in a scratch copy. No cited source could be read legally, and the README has no locators (R01). Overlap read against UnitaryLieSuperalgebras, MonoidalSupercategories and RepresentationTheory/LieHighestWeight.",
+  "text": "4da7d51d4c1c8b19",
+  "supplier_gaps": "add"
+ }
+}
