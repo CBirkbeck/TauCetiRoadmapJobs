@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrationsPartIII~6",
+  "head": "3044083b5a9a6fabbd6793878da2318fb61a8e83",
+  "pr": 7443,
+  "folder": "ContinuousRankLatticesAndFiltrationsPartIII",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 targets and every other statement recomputed on instances (adversarial table, 19 rows); 22 LSABC26 locators and 6 Loc10 locators read at their places; 66 Mathlib and 8 Tau Ceti names opened at the branch's pins (one Tau Ceti name exists only at main's newer pin: C01); supplier citations of ContinuousRankLatticesAndFiltrations resolved on main; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 14 sorry warnings only; one-tactic probe leaves all 14 theorems open; the scan of backticked names set aside as a false positive (three Mathlib declarations); no filed text.",
+  "text": "6eda97aa330eac29",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3044083b5a9a6fabbd6793878da2318fb61a8e83",
+   "head": "c40d997c04a105b8b81c13b70ec5d0093a4c5038",
+   "findings": 2,
+   "lines": 12,
+   "folders": [
+    "ContinuousRankLatticesAndFiltrationsPartIII"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
