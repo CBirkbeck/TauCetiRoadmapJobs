@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieSuperalgebras~2",
+  "head": "2eceec6b52112281661a9510e27fa5cf443d5264",
+  "pr": 10635,
+  "folder": "LieSuperalgebras",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings R01-R03 repaired. All 15 sampled targets and both headline theorems recomputed (osp(2|2n) relations and form values by machine for n=1,2,3); 31 library declarations opened at the pins; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 13 theorems; dependency check 0 problems, section check 0 findings; no change outside the folder. No cited source could be read legally, so the 39 locator groups are unverified against the texts (reported under Not verifiable and to the human reviewers). Work-marker scan set aside as a false positive (xxx in the confluence argument of 2.2); TeX delimiters raised as a format note.",
+  "text": "db2a7b5908c32492",
+  "supplier_gaps": "add"
+ }
+}
