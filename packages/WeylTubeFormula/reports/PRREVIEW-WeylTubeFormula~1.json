@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-WeylTubeFormula~1",
+  "head": "4a703edbd8fd33e241bbb7c15004fb454ad45487",
+  "pr": 10668,
+  "folder": "WeylTubeFormula",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0 (scope). Layer 3 (sections 3.1-3.3), a headline of the Summary, cites as its only source the repository PfaffianTubes under the pull request author's account; both links to it return not found, and the README names no refereed source for the signed angular identity or the affine slice estimate. No maintainers' decision covers that repository. Weyl 1939 (Amer. J. Math. 61) and Federer 1959 (Trans. AMS 93) carry the other headlines; their texts were not opened. No other step of the review was made; the automatic checks were read but not weighed.",
+  "text": "9c4c7a9b3f188974",
+  "supplier_gaps": "add"
+ }
+}
