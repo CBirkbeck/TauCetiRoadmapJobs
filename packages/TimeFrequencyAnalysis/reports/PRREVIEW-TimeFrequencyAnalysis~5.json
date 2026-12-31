@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TimeFrequencyAnalysis~5",
+  "head": "78c908a94a13bf0bbe072197f1b034081601cb44",
+  "pr": 10555,
+  "folder": "TimeFrequencyAnalysis",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 618 changed lines since da77a0f. A maintainer has ruled the pull request in scope, so the whole change was reviewed; the Scope line still records that the necessity half of 9.5 has no refereed source. Checked: every statement of Layers 6-9 and the 21 new Lean declarations recomputed (16 adversarial rows with values); the seeded sample where it falls in the change (6.2, 7.2, 7.4, 9.2, 9.3, 9.5) and 19 source locators read in 8 fetched texts (Daubechies not readable); 2 supplier Needs citations and 3 contract citations resolved on main; library conventions opened at the pin (Hermite matrix elements, regularized gamma, Cauchy transform, BV translation bound); dependency check and section check rerun, 0 problems; Suggested.lean elaborates with sorry warnings only, signature pass on the 21 new declarations, one-tactic probe closes none; 27 fingerprint changes editorial as recorded; no layer removed. Four small corrections (description omits new suppliers; HilbertBasis.stft found nowhere; Fock declarations beyond the pin not flagged in the README; a free-variable Lean statement for 9.1).",
+  "text": "ef943f084d0f8096",
+  "supplier_gaps": "add"
+ }
+}
