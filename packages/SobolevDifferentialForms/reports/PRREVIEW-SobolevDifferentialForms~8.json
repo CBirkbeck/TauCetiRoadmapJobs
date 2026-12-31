@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SobolevDifferentialForms~8",
+  "head": "d3aa788911a8754f2c078c8f527236c4103c6f2c",
+  "pr": 10629,
+  "folder": "SobolevDifferentialForms",
+  "date": "2026-12-31",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 30 changed lines since 7b41264. Checked: the new section 3.7 (statement computed for n = 1 and n = 2, sign against the definition of 2.1, its Check, its Needs line against IncompressibleFluids 1.1 on main and TauCeti.HasWeakDivergenceOn at the pin), the theorem it names (absent at the pinned Tau Ceti f98bd9c, present at the later commit 38ecd6e: finding R01), the new supplier entry and the rewritten consumers paragraph against FiniteElementExteriorCalculus 3.3; previous C01 repaired, previous C02 and N01 carried as untouched text. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates (exit 0, 5 sorry warnings and one deprecation warning, the targeted build's hit set aside as a false positive), 31 editorial fingerprint changes confirmed. No sampled section lies in the changed text; no source locator re-read.",
+  "text": "2af8433736ea48bd",
+  "supplier_gaps": "add"
+ }
+}
