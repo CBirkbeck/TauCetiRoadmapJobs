@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanarLoopSoupIsomorphism~2",
+  "head": "3c32eed17bacc3b5c8ab0c87a7249028351c00b2",
+  "pr": 10655,
+  "folder": "PlanarLoopSoupIsomorphism",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 65 changed lines since f0a15d4. Checked: R01 repaired (the disk density is cited from the pinned TestFunction.exists_seq_tendsto_eLpNorm_sub; a scratch derivation of DenseTests for smoothTests on the unit disk elaborates with no message); the changed paragraph of 4.2, its Needs line, the supplier contracts and the module docstring; the new source notes against LJ arXiv:0802.2478v3 (pp. 36, 38, 39) and ALS arXiv:1805.09204v1 (pp. 12, 13, 15); the seeded sample where it falls in the change (4.2). Suggested.lean elaborates with 28 sorry warnings only; dependency check 0 problems; section check 0 findings; no supplier gap, no change outside the folder, no fingerprint change. Set aside as a false positive: the undeclared-name report for test_cov, which is PlanarGaussianFreeField's declaration. Format notes: TeX in the README, the import of another roadmap's module, an unused definition.",
+  "text": "65350dd01a318f30",
+  "supplier_gaps": "add"
+ }
+}
