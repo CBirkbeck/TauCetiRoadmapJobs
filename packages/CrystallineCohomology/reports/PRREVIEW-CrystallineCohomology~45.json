@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~45",
+  "head": "b5af3e87a9f1b94d52c9b132dc778bd4305698b3",
+  "pr": 10737,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 6 changed lines since 46c633c; checked both changed passages (PerfectoidSpaces contract entry, Needs label of the CR.4.4 base-change target) against PerfectoidSpaces P1.25 on main, the untouched passages citing P1.25 (lines 5457, 10339), the fingerprint record (110 units, editorial, correct), the pull request text (C01); seeded sample: none in changed or affected text; depcheck 0 problems, sections 0 findings, worker's checks all passed, Suggested.lean unchanged and elaborates with two sorry warnings; previous format notes carried as untouched-text N01, N02",
+  "text": "6f7d248080efaa15",
+  "supplier_gaps": "add"
+ }
+}
