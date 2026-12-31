@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FirstOrderInterpretability~1",
+  "head": "1131670fcac2cdcb9d85d44abe8ee0bab0282441",
+  "pr": 10625,
+  "folder": "FirstOrderInterpretability",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Scope passed. Sample of 15 targets plus headlines checked by computation (adversarial table, 19 rows). Sources read: Friedman-Visser (arXiv text, venue confirmed on the publisher's page), Daniyarova-Myasnikov arXiv v2, Enayat arXiv v2; Friedman's lecture notes not readable from an accepted place (request recorded). Suggested.lean elaborates with 56 sorry warnings only; one-term probe closed 4 statements (C02). Dependency check 0 problems, section check 0 findings; only the TeX-delimiter form checks failed (N01). Supplier citations resolved on main (4 rows). Tau Ceti declarations named in the README are absent at the pin but present at a descendant commit (C01).",
+  "text": "11d603efbd55115a",
+  "supplier_gaps": "add"
+ }
+}
