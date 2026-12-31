@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StokesReciprocity~3",
+  "head": "84627efdcde4c40913ab45651c926dd23c5b93a1",
+  "pr": 10649,
+  "folder": "StokesReciprocity",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 26 changed lines since ea3a862. Checked: all 22 Tau Ceti declarations named by the new Layer 3 paragraph opened at the pin and compared with the layer's statements (values computed in dimension one); layers at the merge base against the head (none removed or retitled); fingerprint kind editorial confirmed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with ten sorry warnings only; no change outside the folder; the seeded sample named no target and the change adds no source locator.",
+  "text": "2dfc6c4157adb6a6",
+  "supplier_gaps": "add"
+ }
+}
