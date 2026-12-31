@@ -1,0 +1,10 @@
+# Review of PfaffianFunctions (pull request #10667 at 7604c54)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the personal-mathematics test fails for Layer 5. The bound of §5.2 with exhaustion degree γ, `2^C(s,2) · ∏bᵢ · (∑(bᵢ−1) + a_s + γ − 1)^s`, a headline of the Summary, is stated in no refereed source I could read; the one readable source states a different bound (Zell, arXiv:math/0401079v1, Theorem 1.16), and the README's source for the argument is PfaffianTubes, a repository in the pull request author's own GitHub namespace that is not publicly readable. The other tests pass.
+
+Field: real analytic geometry (Pfaffian functions, fewnomials), mathematics. The global bound of §4.1 and the fewnomial bound of §4.2 are Khovanskii's: Zell's thesis (arXiv:math/0401079v1, Theorem 1.10, Corollary 1.12, read) attributes them to *Fewnomials*, AMS 1991, §3.12, Corollary 5 (the book itself not readable legally; venue not verified from the publisher). Gabrielov–Vorobjov is a chapter of *Normal Forms, Bifurcations and Finiteness Problems in Differential Equations*, Springer Netherlands 2004 (Crossref, DOI 10.1007/978-94-007-1025-2_5; text not readable: the linked page is not shown to be an author's). Domains with an exhausting function of degree γ are Zell's Definition 1.14, but his Theorem 1.16 carries an extra factor γ/2 and `min(n+1, ℓ)·α`, so it is not the bound of §5.2; the nested-leaf formulation of §§5.1–5.2 with the degrees `a_s` has no locator at all. PfaffianTubes returns "not found" to a public request; its owner name is the pull request author's login (Paul-Lez), and the description calls it "a source for the proof and examples". Fit: the global theorem is stated in `Suggested.lean` on Mathlib's multivariate polynomials, analytic functions and Fréchet derivatives, so the lowest rung is close to what is formalised.
+
+## For the human reviewers
+
+- Does the roadmap belong in the project while its Layer 5 bound (README §5.2, lines 188–211) differs from the published one (Zell, Theorem 1.16) and rests on PfaffianTubes, the author's own repository, which is not publicly readable? Layers 1–4 are Khovanskii's published theorem.
