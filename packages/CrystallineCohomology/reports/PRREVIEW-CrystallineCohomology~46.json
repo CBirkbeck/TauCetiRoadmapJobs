@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~46",
+  "head": "b5af3e87a9f1b94d52c9b132dc778bd4305698b3",
+  "pr": 10737,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 6 changed lines since 46c633c. Checked the two changed passages (PerfectoidSpaces contract entry, Needs line of the CR.4.4 finite Witt base change) against PerfectoidSpaces P1.25 on main, with computed instances (C_p, the product counterexample, forward direction); every untouched citation of P1.25; the 110 editorial fingerprint entries; the description (one small correction). None of the 15 seeded sample targets lies in changed or affected text. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only.",
+  "text": "6f7d248080efaa15",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b5af3e87a9f1b94d52c9b132dc778bd4305698b3",
+   "head": "b5af3e87a9f1b94d52c9b132dc778bd4305698b3",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
