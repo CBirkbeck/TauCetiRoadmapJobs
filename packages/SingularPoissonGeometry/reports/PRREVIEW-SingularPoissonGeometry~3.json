@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularPoissonGeometry~3",
+  "head": "885e64a4b8ee47b0d154647d18a35201c57d32e1",
+  "pr": 10052,
+  "folder": "SingularPoissonGeometry",
+  "date": "2026-12-31",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full folder review: all 15 seeded targets examined mathematically; ACG source portions read, remaining unavailable locators listed explicitly. Automatic checks all passed; independent dependency and section checks passed; direct Lean elaboration and nine signature inspections passed; four one-tactic probes and an elaborating missing-headline probe completed. Ownership and scope checked against main, supplied open heads and pinned libraries.",
+  "text": "db143339021005a6",
+  "supplier_gaps": "add"
+ }
+}
