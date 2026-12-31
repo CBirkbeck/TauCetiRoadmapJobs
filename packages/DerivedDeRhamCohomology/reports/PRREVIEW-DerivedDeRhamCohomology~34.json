@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~34",
+  "head": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+  "pr": 9170,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 96 changed lines since 9fa96fc; reviewed section 0.29, three appended Lean signatures, consumer entries and previous corrections; none of the 15 seeded targets lies in changed or affected text. All supplied automatic checks passed; independent dependency and section checks, Lean elaboration, all 21 #check signatures and a PowerSeries specialization passed. Computed edge cases, source inputs, ownership and source independence checked; Matsumura section 26 full text unavailable.",
+  "text": "51bea0472a68e03f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+   "head": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
