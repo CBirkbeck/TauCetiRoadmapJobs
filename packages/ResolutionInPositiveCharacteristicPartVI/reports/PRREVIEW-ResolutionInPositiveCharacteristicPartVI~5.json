@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartVI~5",
+  "head": "9d8259e0290abbb9296a6f73a47e252af136a564",
+  "pr": 9165,
+  "folder": "ResolutionInPositiveCharacteristicPartVI",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 00fcf61: nine citations of SchemeAndStackFoundations renumbered from §0.32 to §0.36 after the merge of main; the section, its clause (b) and its Lean signatures read at §0.36; the five supplier addition ids checked for uniqueness; previous findings accounted for (D02 stands); pull request text read against the head (two small corrections); no sampled target in a changed passage; gate, dependency check, section check and supplier-gap check all pass; Suggested.lean and the supplier's Suggested.lean elaborate with sorry the only warning.",
+  "deferred": [
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: whichever of the pull requests that add the same id merges second has to renumber its addition, and its own citations of it, to the next id that is free once the first one is on main.",
+    "where": "the second of the colliding pull requests to merge renumbers its addition",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristicPartVI~3"
+   }
+  ],
+  "text": "c1af328000855b13",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9d8259e0290abbb9296a6f73a47e252af136a564",
+   "head": "9d8259e0290abbb9296a6f73a47e252af136a564",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
