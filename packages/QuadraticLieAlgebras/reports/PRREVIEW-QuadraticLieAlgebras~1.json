@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuadraticLieAlgebras~1",
+  "head": "9416c4a3152723c8da03e2da47bb516cbb378776",
+  "pr": 10633,
+  "folder": "QuadraticLieAlgebras",
+  "date": "2026-12-31",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (refereed sources: Ann. Sci. ENS 1985, Linear Algebra Appl. 2017, Tohoku Math. J. 1985, J. Math. Phys. 1996; the author's co-authored paper is refereed). All 14 sampled sections checked by computation and, for Layers 0-3, against Medina-Revoy (Numdam), Benito-de-la-Concepcion-Laliena (arXiv v2) and Figueroa-O'Farrill-Stanciu (arXiv); Medina (Tohoku) and O'Neill/Milnor not readable. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry only. One-tactic probes elaborated: center_eq_orthogonal_derived follows from pinned Tau Ceti, expMetric_zero/neg close in one line, the form clause of exists_surjective_freeNilpotent holds for any surjection, Medina-Revoy is statable in internal form. No filed text.",
+  "text": "883b865087e03c5e",
+  "supplier_gaps": "add"
+ }
+}
