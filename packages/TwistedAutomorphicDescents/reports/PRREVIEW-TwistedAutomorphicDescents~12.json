@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwistedAutomorphicDescents~12",
+  "head": "fb62941c8cea0b98f785e79a1a30f77ed5f370b3",
+  "pr": 10617,
+  "folder": "TwistedAutomorphicDescents",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since b346716. Checked: the new supplier citation of section 0.3 against OrthogonalConjugacyClasses 5.1-5.5 and 1.1 at this head, with Bessel-partition, signature (2,2) and very-even instances computed on both sides; all six Needs citations of 0.3 resolved; the narrowed inherited contract; the editorial fingerprint kind of 0.3; layers at merge base and head; the pull request's description. No sampled target lies in the changed passages. Automatic checks all passed; dependency check and section check rerun clean; Suggested.lean elaborates with no warning. No filed text.",
+  "text": "ad8da9264dfafd6a",
+  "supplier_gaps": "add"
+ }
+}
