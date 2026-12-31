@@ -1,0 +1,10 @@
+# Review of TopologicalAntiProperties (pull request #10623 at 76c9cbb)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the tests of personal mathematics and of importance and fit are in doubt. The headline of Layer 5 (anti-hyperconnected spaces are the quasi-sober T₁ spaces, with the anti-ultraconnected and anti-sober classifications) was found in no refereed source: only in arXiv:1510.09139, Theorem 1.5 (D. de la Concepción, 2015, no journal version found) and in IsarMathLib `Topology_ZF_7`, which the README credits to the same name. No maintainers' decision covers it.
+
+The field is general topology (math.GN): that test passes. Bankston, Illinois J. Math. 23 (1979), 241–252 (venue read from the article's first page, on its author's departmental page) carries the spectrum, Anti, Proposition 1.2 and the anti-compact and anti-Lindelöf material; it has no anti-separation axiom, no anti-normal, hyperconnected, sober, ultraconnected, Luzin or resolvable statement and no KC or US spaces. Wilansky, Amer. Math. Monthly 74 (1967), was not readable. The classification of anti-normal spaces is in Gauld, Reilly and Vamanamurthy, Bull. Austral. Math. Soc. 23 (1981), which the README does not cite. The README's formal source is the IsarMathLib repository, with four theories attributed to D. de la Concepción; the pull request's author is `dan323`, whose public profile gives the first name Daniel and shows that repository; the identity is not established. The constructions of 4.3 and 5.2 carry no source. Line of research served: total negation after Bankston (Reilly–Vamanamurthy 1980; Matier–McMaster, 1990s); no refereed text using the Layer 5 or Layer 7 spectra was found. Lowest rung: directly on Mathlib's general topology; all thirty declarations elaborate against the pin. Decision 1 of the maintainers concerns two other formal developments and does not cover this one.
+
+## For the human reviewers
+
+- Whether the roadmap belongs in the project: Layer 5's headline rests on an unrefereed preprint and a formalisation that appear to be the pull request author's own, and the total-negation literature is small.

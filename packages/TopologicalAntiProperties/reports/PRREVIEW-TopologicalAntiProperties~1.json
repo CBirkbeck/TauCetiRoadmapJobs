@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-TopologicalAntiProperties~1",
+  "head": "76c9cbbfdb2729bb1d834af2aa3842b7eed7b308",
+  "pr": 10623,
+  "folder": "TopologicalAntiProperties",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review; no other step was made. Checked: Bankston 1979 read in full on its author's page (the sources service could not fetch Project Euclid and recorded a block page as text; that manifest entry was removed); arXiv:1510.09139 read (Theorem 1.5); IsarMathLib Topology_ZF_7 page read; Wilansky 1967 not readable; web searches for a refereed source of the anti-hyperconnected, anti-sober and anti-ultraconnected classifications found none. The worker's automatic checks all passed at this head.",
+  "text": "f78aad5e9427170c",
+  "supplier_gaps": "add"
+ }
+}
