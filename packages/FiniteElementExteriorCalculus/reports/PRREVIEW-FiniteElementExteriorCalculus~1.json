@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteElementExteriorCalculus~1",
+  "head": "7b412644faea6836a2042b6dc4daa0be1e1b1c7f",
+  "pr": 10629,
+  "folder": "FiniteElementExteriorCalculus",
+  "date": "2026-12-31",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review of all 23 numbered sections and Suggested.lean; all 15 seeded targets checked against readable legal sources, with inaccessible CW, Arnold and original Dupont citations recorded. Computed adversarial witnesses, 41 Needs supplier references, closest main/open roadmap ownership, source independence and PR description reviewed. Targeted build and direct elaboration passed; all 43 declarations inspected with #check; simplification and native-carrier convergence probes run. Dependency and section checks passed; no supplier-gap failure reported. TeX form failures recorded; the whitney choice warning verified as a false positive. Two findings: unavailable pinned prerequisites and omitted statable mixed convergence headline. No PR files changed.",
+  "text": "2485d80fdabd7efa",
+  "supplier_gaps": "add"
+ }
+}
