@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ToricMirrorTheorem~1",
+  "head": "4d00be4a185f20b47166374556218a9783ba5c18",
+  "pr": 10666,
+  "folder": "ToricMirrorTheorem",
+  "date": "2026-12-31",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review of all 13 seeded sections, three legal source texts, all seven Lean declarations, direct supplier citations and closest-roadmap ownership. Targeted build, supplier-gap, dependency and section checks passed. Independent Lean elaboration produced only four sorry warnings; seven explicit signatures retained their binders. Four one-tactic probes attempted. Both automatic TeX form failures retained; no false positives set aside. Source-locator limits and source errata recorded.",
+  "text": "b1832020bc246025",
+  "supplier_gaps": "add"
+ }
+}
