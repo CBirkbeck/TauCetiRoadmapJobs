@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealSemisimpleLieGroups~14",
+  "head": "9309b7a598f48064170874ed13c0c61e57975f3f",
+  "pr": 8513,
+  "folder": "RealSemisimpleLieGroups",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 4c26f82; checked previous C01–C04, changed §2.6 and its Lean signature against Kostant Proposition 2.1, the connected projection and §5.9 docstring, supplier and consumer citations, PR title/description against base-to-head changes, disconnected and degenerate examples, all named elaborated signatures, and one-tactic probes. All automatic checks passed; independent dependency and section checks and Lean elaboration passed. Two nonblocking corrections concern inherited text; one source proof error recorded.",
+  "text": "6463b2323cab672d",
+  "supplier_gaps": "add"
+ }
+}
