@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartIII~4",
+  "head": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+  "pr": 9170,
+  "folder": "ResolutionInPositiveCharacteristicPartIII",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 34 changed lines since 3420867: all 34 renumber citations of DerivedDeRhamCohomology §0.27 to §0.29; each resolved at this head and clauses (a)-(c) checked against their uses in 2.4, 3.2 and 4.1 with computed instances (p = 2, 3 on k(t)); previous corrections C01 and C02 repaired; description checked against this head and the heads of #9181 and #9143 (two small corrections: PartV is on main; the id skips the free §0.28); dependency check 0 problems, section check 0 findings, elaboration with sorry as the only warning; supplier-gap check and targeted build passed; the seeded source sample has no locator in the changed lines and stands from the earlier review.",
+  "text": "51bea0472a68e03f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+   "head": "0d7bd2728324c00d073af95dcebe888dd8a95048",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: in `TauCetiRoadmap/DerivedDeRhamCohomology/`, the added section *p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases* has to take the id §0.28.",
+    "where": "DerivedDeRhamCohomology README and Suggested.lean: renumber the added §0.29 to §0.28",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristicPartIII~4"
+   }
+  ]
+ }
+}
