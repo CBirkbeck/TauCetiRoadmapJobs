@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~234",
+  "head": "461e0b64b27fa15da349909891be97e7096a06b6",
+  "pr": 8015,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 67 changed lines since 0a8d8fc: the rewritten statement, route and Needs line of §2.31. Previous R01 (isomorphism already in Tau Ceti) and N01 (§2.11 used by a Check) are repaired. Opened at the pins every declaration the changed text names (Tau Ceti Sheaf.H.uliftEquiv, uliftEquiv_apply, the injective-preservation theorem and its small-étale instance, Sheaf.H.pullback with pullback_naturality and pullback_δ; Mathlib Ext.mapExactFunctor_comp, _mk₀, _extClass, Sheaf.H.map, δ, δ_naturality) and checked the three compatibilities by computation in Ext and on Spec ℝ and Spec ℂ → Spec ℝ. One small correction (the pullback route invokes universality of δ-functors, which nothing pinned provides; a direct Ext computation suffices) and one format note (an unwrapped line). Dependency check, section check and signs check: 0 problems; worker's checks all passed; Suggested.lean unchanged from main and elaborates with sorry as the only warning. Seeded sample lies outside the changed passages and was not re-checked.",
+  "text": "fa9a90d690955c86",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "461e0b64b27fa15da349909891be97e7096a06b6",
+   "head": "023b73661fddc91fbd3ff4e56ab4a49f89a8471c",
+   "findings": 1,
+   "lines": 31,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  }
+ }
+}
