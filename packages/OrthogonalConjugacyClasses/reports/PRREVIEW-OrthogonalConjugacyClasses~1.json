@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-OrthogonalConjugacyClasses~1",
+  "head": "fb62941c8cea0b98f785e79a1a30f77ed5f370b3",
+  "pr": 10617,
+  "folder": "OrthogonalConjugacyClasses",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at scope step 0: checked the field, publication venues, author-owned provenance, research connection and contact with pinned library carriers. The full generality of the commuting-pair headline has no verified refereed source. Maintainers decision 1 does not cover GSpinGGP. Seeded locator sample, adversarial pass, automatic checks and Lean elaboration were not reviewed because the scope gate stopped the review.",
+  "text": "ad8da9264dfafd6a",
+  "supplier_gaps": "add"
+ }
+}
