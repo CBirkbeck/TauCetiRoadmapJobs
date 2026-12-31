@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChordalConformalRestriction~1",
+  "head": "ce30d0d8ef4019eaac1d9b7387d41a1577db89ea",
+  "pr": 10685,
+  "folder": "ChordalConformalRestriction",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. Scope check passed (LSW, J. Amer. Math. Soc. 16 (2003), Theorems 6.1 and 6.5). All 12 sampled sections checked against the six cited sources, each read at its locator (BN, LSW, L, LM, Brownian measures, Lupu). Every displayed identity and Check recomputed; adversarial table with values. Suggested.lean elaborated: exit 0, 23 sorry warnings only; one-tactic probe closed none. Dependency check 0 problems, section check 0 findings, no fingerprint change, nothing outside the folder. Form checks on TeX delimiters and on roadmap imports raised as format notes; the identifier check on a Tau Ceti Path theorem set aside as a false positive.",
+  "text": "0f6718db388c7d72",
+  "supplier_gaps": "add"
+ }
+}
