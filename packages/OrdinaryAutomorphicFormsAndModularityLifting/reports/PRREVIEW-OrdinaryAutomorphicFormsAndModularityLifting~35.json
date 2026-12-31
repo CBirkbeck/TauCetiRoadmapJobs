@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~35",
+  "head": "fa9c40607d41e721838a8c1bd0407d9c1c510514",
+  "pr": 10603,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since e1ea994: the definition of p_p in sections 1.2 and 1.5 (computed at an unramified and a ramified place) and the completed Needs line of 1.5 (5 cross-roadmap citations resolved, PadicFamilies 5.2-5.3 read at this head); the previous small corrections C01-C03 are repaired, C04 is untouched text and carried; title and description read against the head and found accurate; sampled target 1.5 locator re-read in SW99 p. 35; automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; fingerprint record reads strengthened for 1.2 and 1.5.",
+  "text": "1dcc88976bf26571",
+  "supplier_gaps": "add"
+ }
+}
