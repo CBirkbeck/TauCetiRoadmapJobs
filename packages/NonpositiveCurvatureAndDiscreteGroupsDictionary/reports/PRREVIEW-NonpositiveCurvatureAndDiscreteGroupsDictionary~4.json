@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonpositiveCurvatureAndDiscreteGroupsDictionary~4",
+  "head": "4c26f822e60a5804d34ebcc3f631b0d603851c24",
+  "pr": 8513,
+  "folder": "NonpositiveCurvatureAndDiscreteGroupsDictionary",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since e035924: the six re-citations of the spectral radius formula (RealSemisimpleLieGroups §5.8 to §5.9) resolved against the supplier at this head and on main, with the witnesses recomputed; the changed import of Suggested.lean checked against the pinned Tau Ceti and the file elaborated (three sorry warnings only); dependency check 0 problems, section check 0 findings, no supplier gap, no fingerprint change; the outside-folder check set aside as a false positive (the pull request's own supplier folder); previous C01 repaired; deferred D01 resolved; pull request text read against the head; one small correction (a stale Tau Ceti file path in the supplier contracts).",
+  "text": "fd5ede7d00fe996a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4c26f822e60a5804d34ebcc3f631b0d603851c24",
+   "head": "102ea813f0b9f706ca026e5ea6c60ef8b5d4f7ec",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "NonpositiveCurvatureAndDiscreteGroupsDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
