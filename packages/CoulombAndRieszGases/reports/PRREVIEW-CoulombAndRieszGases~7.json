@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoulombAndRieszGases~7",
+  "head": "ea34a02b99d63c785f66df7a81b6d301752e0222",
+  "pr": 10680,
+  "folder": "CoulombAndRieszGases",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 35 changed lines since ea95538. Checked: the three corrections of the previous review, each repaired (docstring's Ginibre bridge against the pinned Tau Ceti; the gloss of 2.4 against MarkovDiffusionOperators 9.2 with computed instances s = 0, 1/2, -1/2, -1; six locators of [S] read by printed page in arXiv:2407.21194v1); word-level diff shows no other change; 21 fingerprint changes rightly editorial; dependency check 0 problems; section check 0 findings; elaboration 60 sorry warnings, no error; nothing changed outside the folder but the PR's own fingerprint record. One small correction (the description calls the Ginibre eigenvalue density still missing; the pin proves it), one format note in untouched text, one question carried. TeX-syntax scan set aside as a false positive (code spans broken over line ends).",
+  "text": "400664b0bdf77ed6",
+  "supplier_gaps": "add"
+ }
+}
