@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReducedGromovWitten~1",
+  "head": "ffe8f22fba6234073c6dcc8c6c1d3a4c45a644af",
+  "pr": 10665,
+  "folder": "ReducedGromovWitten",
+  "date": "2026-12-31",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. Scope check passed (first form). All 13 sampled sections read against Kool-Thomas (arXiv v4), Schurg (arXiv v1), Schurg-Toen-Vezzosi and Pridham; 6 of 6 locators verified. Adversarial table of 18 rows with computed values; no false statement found. Findings: Picard scheme used without its owner (AlgebraicModuliForArithmeticGeometryPartII 2.1, 2.5); relative de Rham cohomology and Griffiths transversality used without their owner (GaussManinAndKatzPCurvature 3.1, 3.4). 19 cross-roadmap citations resolved on main or at the open AlgebraicGromovWittenTheory head. Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; one-tactic probe run. No automatic check set aside; the only failed scanners were about TeX delimiters (format note). No filed text.",
+  "text": "c066b8f8fbdb9b72",
+  "supplier_gaps": "add"
+ }
+}
