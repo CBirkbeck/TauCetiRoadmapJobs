@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~230",
+  "head": "f0368bcd8a114329c8ffe67e6be1e07ebbf2c44d",
+  "pr": 7915,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 100 changed lines since c2642d6. Read §§4.27 and 4.28 in full; §4.28(a) and its two replacements of asymptotic Riemann-Roch checked against Stacks Lemmas 33.48.1-33.48.3 and Proposition 33.45.13; 8 Tau Ceti declarations opened at the pin; StableReduction §4.1 and the own sections cited resolved; previous C01 repaired, N01 open. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning (file untouched). None of the 15 sampled targets lies in the change.",
+  "text": "57d420647ed5a01c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f0368bcd8a114329c8ffe67e6be1e07ebbf2c44d",
+   "head": "f0368bcd8a114329c8ffe67e6be1e07ebbf2c44d",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
