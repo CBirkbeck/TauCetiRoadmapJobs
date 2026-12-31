@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-UnitaryLieSuperalgebras~2",
+  "head": "f585b04db6d133b757492426c5b170fdc658479a",
+  "pr": 10636,
+  "folder": "UnitaryLieSuperalgebras",
+  "date": "2026-12-31",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 132 changed lines since b8a463e. Checked: the seven previous remarks (R01 not repaired, R02 partly, R03, C01, C02 repaired, N01 not, N02 partly); the changed passages (source paragraphs, Needs line of 3.3, scope and contract sentences, Lean docstrings); the seeded sample's locators could not be read against any source (publisher refusals, paywalls), page ranges only; targeted build fails on the import of the LieSuperalgebras module (real, R01), scratch copy with the supplier's file elaborates with sorry only; dependency check 0 problems, section check 0 findings; library declarations on compact conjugations opened at the pin; LieGroups 7.10 and RealSemisimpleLieGroups 0.2-0.3 read on main; title and description agree with the head.",
+  "text": "1d5860534e424667",
+  "supplier_gaps": "add"
+ }
+}
