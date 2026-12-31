@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GalerkinMethodsAndLagrangeFiniteElements~4",
+  "head": "d3aa788911a8754f2c078c8f527236c4103c6f2c",
+  "pr": 10629,
+  "folder": "GalerkinMethodsAndLagrangeFiniteElements",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 22 changed lines since ece7efb. Checked the added section 2.2.1 (statement, route, both Checks, recomputed in d = 1, on the bowtie and on two disjoint triangles) against the pinned Set.IsLipschitzDomain and HasConnectedStars, and stated it in scratch at the pin; the added supplier-contract line; scope of the addition against Ern-Guermond's quasi-interpolation paper; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 42 sorry and no error; no change outside the pull request's own folders. One small correction (the named declaration is not in the pinned Tau Ceti) and one format note.",
+  "text": "2af8433736ea48bd",
+  "supplier_gaps": "add"
+ }
+}
