@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisorClassesOnSurfacesOverFiniteFields~4",
+  "head": "0a8d8fcac08173c000167d2db0d855e526ad81a9",
+  "pr": 8015,
+  "folder": "DivisorClassesOnSurfacesOverFiniteFields",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since c50e9ee: the renumbered citation SchemeAndStackFoundations §2.31 resolved against the section this pull request adds (statement unchanged, route re-read), no stale §2.26 left; the new ownership sentence on §8.1 checked against AlgebraicModuliForArithmeticGeometry Layer 4 and TwistedBundlesAndHermitianPencils §4.3 on main; sampled §10.2 checked where the diff touches it; previous C01 repaired, N01 carried, D01 and D03 resolved, D02 stands; description read against the head (one small correction); automatic checks all passed, dependency check 0 problems, section check 0 findings, lake env lean on Suggested.lean exit 0 with no message.",
+  "deferred": [
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N02: The Downstream consumers of JacobianChallenge and of SchemeAndStackFoundations should each gain an entry naming DivisorClassesOnSurfacesOverFiniteFields as the user of the sections it cites (Jaco",
+    "where": "Downstream consumers of JacobianChallenge and SchemeAndStackFoundations",
+    "raised": "PRREVIEW-DivisorClassesOnSurfacesOverFiniteFields~2"
+   }
+  ],
+  "text": "58713bc4b8d60fc3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0a8d8fcac08173c000167d2db0d855e526ad81a9",
+   "head": "0a8d8fcac08173c000167d2db0d855e526ad81a9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
