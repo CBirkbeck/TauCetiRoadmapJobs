@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~27",
+  "head": "078d2a289a06d63f345f4a69d4f899ecf810ad61",
+  "pr": 9181,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 9dfa4a8. Checked: the pull request's title and description against the head and the folder's change against the merge base (no sentence contradicted, no change unstated); the supplier citations of §§2.7 and 8.5 at this head, on main and at the head of #9170; Checks of §§2.7 and 8.5 recomputed; dependency check 0 problems, section check 0 findings, elaboration with 15 sorry warnings only; 12 fingerprint transitions editorial. Carried: one small correction and two format notes on untouched text; D01 and D02 stand. Set aside: the outside-folder rule on SaturationAndQuantifierElimination, a folder of this pull request.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of #9170 and this pull request merges second has to renumber its §8.5 of DefectOfValuedFields (with the \"README §8.5(b)\" reference in the docstring of its appended Lean theorem) and eve",
+    "where": "renumbering at the rebase of whichever of #9170 and this pull request merges second",
+    "raised": "PRREVIEW-DefectOfValuedFields~13"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: either this branch is rebased on #9170 (first in the merge order), with §2.7 then citing #9170's §8.5 for the definition and the existence criterion and keeping (a), (b) and (d), or #9170's Defec",
+    "where": "rebase this branch on #9170, or #9170's §8.5 cites §2.7 here",
+    "raised": "PRREVIEW-DefectOfValuedFields~13"
+   }
+  ],
+  "text": "6826004c711277a8",
+  "supplier_gaps": "add"
+ }
+}
