@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~33",
+  "head": "9dfa4a842861699cea3d7cd64e0646566dbcd586",
+  "pr": 9181,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-31",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 145 changed lines since fb0459e. Checked: every clause, route and Check of the added §0.28 (adversarial table with computed values), its one source locator (StacksAlg Lemma 10.44.2) at the text, its library names at the pins, its three citations of sections of this roadmap, the description against the head; none of the 15 seeded targets lies in the change. Dependency check 0 problems, section check 0 findings, elaboration 11 sorry warnings only, no supplier gap, nothing outside the pull request's folders. Small corrections: a merge-conflict marker line left in README line 617 (delete it); untouched STATUS.md line 20. One format note. The outside-folder check on SaturationAndQuantifierElimination set aside as that folder is the pull request's own.",
+  "text": "5e6e58a93bdc36eb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9dfa4a842861699cea3d7cd64e0646566dbcd586",
+   "head": "078d2a289a06d63f345f4a69d4f899ecf810ad61",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "DerivedDeRhamCohomology"
+   ],
+   "corrections": true
+  }
+ }
+}
