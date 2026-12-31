@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicFamilies~42",
+  "head": "e1ea9945292c4050ce96444e8ccd8e09eacd08be",
+  "pr": 10603,
+  "folder": "PadicFamilies",
+  "date": "2026-12-31",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 11 changed lines since 22d6af4. Checked the changed §§5.2 and 5.5 and the affected §§5.6 and 5.14 against Skinner–Wiles §3.2 pp. 28–35 (cached Numdam scan): seeded targets 5.2 and 5.5, the other thirteen untouched. Recomputed every coset decomposition, the new Check and the twisted maps; the level-lowering identity was checked with exact rational matrices. Supplier citations of 5.2 and 5.5 resolved on main. Dependency check 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with three sorry warnings only; worker's automatic checks all passed. Fingerprints: both units strengthened, correct. R01 (P2): the §5.5 sentence that the trace need not preserve the image of e is false; the trace maps it into p^{d(b−a)} times the image of e.",
+  "text": "3c0d1e9a24049cef",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the note of the `[[section]]` entry `PadicFamilies.5.5` in the pull request's record file repeats the false reason, and this round may not edit that file.",
+    "where": "note of PadicFamilies.5.5 in goals/fingerprint-changes/OrdinaryAutomorphicFormsAndModularityLifting-1e5d8a48.toml",
+    "raised": "PRREVIEW-PadicFamilies~42"
+   }
+  ]
+ }
+}
