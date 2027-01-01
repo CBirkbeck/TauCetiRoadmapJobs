@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RamificationOfCompleteDiscretelyValuedFields~30",
+  "head": "0505c8f9bf116f25ffc4444e74eeeb991153bf47",
+  "pr": 10853,
+  "folder": "RamificationOfCompleteDiscretelyValuedFields",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 34 changed lines since 3dfba67. Checked: the one changed declaration, the 4a.2 open-subgroup pin, and its docstring. In Lean: the old binder was automatic (synth finds L.instAlgebraSubtypeMem, inferInstance proves the tower over L); the new binders find the canonical algebra and do not infer the tower; the K-tower follows from the others; the README's subfield case is an instance of the new pin. By hand: 12 adversarial rows (L = K, u = -1, unramified, non-Galois Q_3(cbrt 3), shifted index at Q_3(zeta_9), hO' needed). Full file elaborates with the nine sorry warnings only. Fingerprint of 4a.2 is strengthened, which is right. Description checked sentence by sentence. Overlap with FieldOfNorms, PadicExtensionFamilies, FilteredLocalGaloisGroups, LocalFieldsRamification: nothing shared. Serre 1961 n. 3.1 Prop 4 and Remarque at p. 128 checked; seeded sample (untouched text) spot-checked against Serre 1961 n. 3.4-3.5. Automatic checks: the gate, the dependency check (0 problems) and the section check (0 findings) all pass. One small correction: name Tau Ceti's injectivity and range theorems for mapOfAlgebra in the docstring.",
+  "text": "c593a74ad7a1a674",
+  "supplier_gaps": "add"
+ }
+}
