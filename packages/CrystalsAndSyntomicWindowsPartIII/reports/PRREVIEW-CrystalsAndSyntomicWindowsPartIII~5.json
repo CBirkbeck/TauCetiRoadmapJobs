@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystalsAndSyntomicWindowsPartIII~5",
+  "head": "053c260b5c5e8249c36c070b77f0b4071853f985",
+  "pr": 9802,
+  "folder": "CrystalsAndSyntomicWindowsPartIII",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 5628443: the one changed line of Suggested.lean (the kernel in IsArcLiftable written for the underlying ring map) checked on Z/9 -> Z/3 and on the degenerate cases, against README 4.4 (d); Suggested.lean elaborated with sorry as the only warning; README and the AdicSpacesPartIV addition confirmed unchanged; every automatic check passed, dependency check (0 problems) and section check (0 findings) run again; title and description read against the head; previous format note N01 carried, one new format note on a 101-character line; seeded source sample carried forward, none of its targets changed.",
+  "text": "ed15ab8d4a747d35",
+  "supplier_gaps": "add"
+ }
+}
