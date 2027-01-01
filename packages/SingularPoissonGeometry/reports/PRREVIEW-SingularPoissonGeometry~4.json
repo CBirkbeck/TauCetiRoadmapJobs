@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularPoissonGeometry~4",
+  "head": "50e828fa1d4187fac2d20396ef37311e59674596",
+  "pr": 10052,
+  "folder": "SingularPoissonGeometry",
+  "date": "2027-01-01",
+  "findings": 12,
+  "blocking": 12,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review of 23 sections and all eight earlier findings. Examined the 15 seeded targets, checked ACG in the author copy, and listed unavailable texts and pagination. All automatic checks passed, including the targeted build, dependency, section and supplier-gap checks. Direct Lean elaboration, 14 signature checks, six one-tactic probes, two omitted headline signatures and 11 external prerequisite citations checked.",
+  "text": "b2aa9d7fa45b4308",
+  "supplier_gaps": "add"
+ }
+}
