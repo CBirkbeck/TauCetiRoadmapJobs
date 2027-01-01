@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StructuralRamseyAndTopologicalDynamics~4",
+  "head": "084332305a3a83394962982b3bf5fc89e4aedb6a",
+  "pr": 10880,
+  "folder": "StructuralRamseyAndTopologicalDynamics",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since 01816cc. The one changed passage (a scope entry naming GraphRamseyNumbers) was checked sentence by sentence: non-induced copies read in GraphRamseyNumbers at this head; induced Ramsey graphs derived from §2.4 with the ordered edge and the point as coloured structures, on degenerate instances; no roadmap targets induced Ramsey numbers (search of main and the open heads). No sampled section falls in or is affected by the change; no locator added. The previous review had no findings. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with 24 sorry warnings only; no fingerprint change; pull request text agrees with the head for this folder.",
+  "text": "c483833889bf5ef3",
+  "supplier_gaps": "add"
+ }
+}
