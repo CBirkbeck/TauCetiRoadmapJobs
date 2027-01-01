@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MultiStateReliabilityTheory~2",
+  "head": "4f58eaa89964f999b329d4c73a3fded73e1b69dc",
+  "pr": 7198,
+  "folder": "MultiStateReliabilityTheory",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01-R03 repaired. All eleven sampled sections and the headline statements instantiated and computed (adversarial table); no source text could be read legally, so 0 locators checked against the text (listed under Not verifiable); 12 Mathlib declarations opened at the pin; 8 cross-roadmap citations resolved on main; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry the only warning; one-tactic probe closed 7 sorried statements (C01, C02). One form scan hit set aside as a false positive (a Mathlib name in the supplier table).",
+  "text": "5fdcfd52b4c64a68",
+  "supplier_gaps": "add"
+ }
+}
