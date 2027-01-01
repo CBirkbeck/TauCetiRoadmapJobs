@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~29",
+  "head": "9d8259e0290abbb9296a6f73a47e252af136a564",
+  "pr": 9165,
+  "folder": "DefectOfValuedFields",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 0 changed lines since 9d8259e; checked: the folder's diff since that head (empty) and against main (the 29 README lines of section 4.2); the pull request's title and description against the head (the earlier small correction on the SchemeAndStackFoundations id is repaired, no sentence contradicted); the one cross-roadmap Needs citation of 4.2 resolved on main; Suggested.lean elaborated (15 sorry warnings only); dependency check and section check rerun (0 problems, 0 findings); all automatic checks passed; two Checks of 4.2 recomputed (p = 7, p = 2).",
+  "text": "5a6c08cb5cc5cdc3",
+  "supplier_gaps": "add"
+ }
+}
