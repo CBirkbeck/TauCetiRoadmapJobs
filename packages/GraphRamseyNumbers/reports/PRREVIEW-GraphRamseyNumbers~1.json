@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GraphRamseyNumbers~1",
+  "head": "084332305a3a83394962982b3bf5fc89e4aedb6a",
+  "pr": 10880,
+  "folder": "GraphRamseyNumbers",
+  "date": "2027-01-01",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "Full review. Scope check passed (mainstream combinatorics). Adversarial pass over every statement with computed values; all numbered theorems and Lean statements held, three false sentences found (7.1 route, Summary's Burr bound, Conventions junk value). Sources: Gerencsér–Gyárfás read at its locators (one wrong page); DS1, both Cockayne–Lorimer papers and Chvátal could not be read and are listed as not verifiable. 31 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning; one-tactic padding probe closed nothing. No filed text.",
+  "text": "c483833889bf5ef3",
+  "supplier_gaps": "add"
+ }
+}
