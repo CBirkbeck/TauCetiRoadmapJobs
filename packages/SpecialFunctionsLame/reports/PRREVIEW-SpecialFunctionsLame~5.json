@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SpecialFunctionsLame~5",
+  "head": "bf5a224e516b3b955f997a3c8ba36a56144f1095",
+  "pr": 10862,
+  "folder": "SpecialFunctionsLame",
+  "date": "2027-01-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since ab18e07. Checked: the restricted item of 1.1 (expansion k^2 sn^2 = u^-2 + (1+k^2)/3 at iK', indicial roots nu+1 and -nu, the cases nu = 0, -1), its citation of SpecialFunctionsJacobiElliptic 2.3 on main, the affected passage 5.3 step (i) and the 3.2 negative control; DLMF 29.2(i) read on the NIST site (states the points and regularity, not the exponents: C02). R01 (P2): the fingerprint-change record marks SpecialFunctionsLame.1.1 editorial although a hypothesis is added and the conclusion at nu = 0, -1 is reversed; repair is kind = strengthened. C01: the description places the coexistence argument in Layer 3, it is 5.3. Seeded sample: only 1.1 falls in the changed passage. Automatic checks: two hits set aside as false positives (choice in lameHermitePoly, header over #check lines); dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 22 sorry warnings only; no change outside the folder beyond the pull request's own record file. No previous findings to repair.",
+  "text": "c83cd8c73f5d4c40",
+  "supplier_gaps": "add"
+ }
+}
