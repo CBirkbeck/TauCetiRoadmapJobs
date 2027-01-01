@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RamificationOfCompleteDiscretelyValuedFields~31",
+  "head": "baaf98160eea8cd4279ef2142fd7e7268c3f73bd",
+  "pr": 10853,
+  "folder": "RamificationOfCompleteDiscretelyValuedFields",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 36 changed lines since 3dfba67. Checked: the corrected Lean pin of 4a.2 and its docstring (Lean probes of the old and new tower binders, the hypotheses of the two Tau Ceti theorems the docstring names, hand computations on L = K, u = -1, Q_3(cbrt 3) and Q_3(zeta_9)); the previous review's small correction is repaired; seeded sample locators read in Serre 1961, Serre 1960 and Brinon-Conrad; elaboration gives nine sorry warnings only; all automatic checks, the dependency check and the section check pass; fingerprint record strengthened is right. Serre, Local Fields is uncertified and unread.",
+  "text": "c593a74ad7a1a674",
+  "supplier_gaps": "add"
+ }
+}
