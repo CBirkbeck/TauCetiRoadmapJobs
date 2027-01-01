@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~52",
+  "head": "2be42ddbc246316f3242211a7802d4d2fa9da2a1",
+  "pr": 10919,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2027-01-01",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 7 changed lines since 56b665d. Checked the seeded sample where affected, RD.6.5, RD.6.16, Dwork applications, primary-space counterexamples, source locators, suppliers, overlaps, all three fingerprints and PR text. Automatic checks including targeted build, dependency, section and supplier-gap checks passed. Lean elaborated with 14 sorry warnings, 18 signatures compared, 0 of 14 closed in the tactic probe. Monsky III unavailable.",
+  "text": "0c85c33e1a3b7536",
+  "supplier_gaps": "add"
+ }
+}
