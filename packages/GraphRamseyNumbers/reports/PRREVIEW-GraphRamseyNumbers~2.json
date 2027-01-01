@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GraphRamseyNumbers~2",
+  "head": "65fb60bd25d448dfe2999ace53b7acd91f4d7a03",
+  "pr": 10880,
+  "folder": "GraphRamseyNumbers",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 104 changed lines since 0843323. All three findings repaired. Checked the changed sample and dependencies, path proof on pp. 168–169, small graph cases, ownership and PR description. All automatic checks passed, including the targeted build, dependency, section and supplier-gap checks. Lean elaborated 45 declarations with only sorry warnings. DS1, Károlyi–Rosta, Chvátal and Goodman could not be read. One correction to the PR description.",
+  "text": "c483833889bf5ef3",
+  "supplier_gaps": "add"
+ }
+}
