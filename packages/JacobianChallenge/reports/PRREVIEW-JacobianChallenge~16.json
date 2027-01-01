@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JacobianChallenge~16",
+  "head": "186deeb78162ebe3cd2416a896c203170dd73e02",
+  "pr": 8015,
+  "folder": "JacobianChallenge",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 43 changed lines since 023b736: all 43 are main's section F.4, its Scope clause and its reference, brought in by a merge of main; the folder's diff against main is the pull request's 59 lines (E.8 and three list lines), unchanged. Checked: F.4's identities for source and target, its constant-map Check, its 6 library names at the pins; E.8's 3 supplier citations re-resolved; fingerprint record (8 editorial, right kind); title and description against the head; dependency check 0 problems, section check 0 findings, supplier-gap check passed, Suggested.lean elaborates with sorry warnings only. Seeded sample lies in untouched text and was not read again. One small correction on untouched text (formalFunctionsIso given as existing).",
+  "text": "fa9a90d690955c86",
+  "supplier_gaps": "add"
+ }
+}
