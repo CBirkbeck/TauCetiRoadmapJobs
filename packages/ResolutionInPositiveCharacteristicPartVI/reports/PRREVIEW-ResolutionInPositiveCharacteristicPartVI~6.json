@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartVI~6",
+  "head": "9d8259e0290abbb9296a6f73a47e252af136a564",
+  "pr": 9165,
+  "folder": "ResolutionInPositiveCharacteristicPartVI",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 9d8259e: the pull request's title and description read sentence by sentence against the head (supplier additions and their ids, the clauses of p-bases of rings, the open suppliers, the summary block against the README's Summary); previous C01 and C02 repaired in the description, N01 carried; one adversarial row computed (ProfiniteCohomologyPartII 1.7); automatic checks run again and all passed (gate, dependency check 0 problems, section check 0 findings, supplier-gap check); Suggested.lean elaborates with sorry the only warning. No source locator reopened: no passage of the folder changed.",
+  "deferred": [
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: whichever of the pull requests that add the same id merges second has to renumber its addition, and its own citations of it, to the next id that is free once the first one is on main.",
+    "where": "the second of the colliding pull requests to merge renumbers its addition",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristicPartVI~3"
+   }
+  ],
+  "text": "1e1d6a8038034391",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9d8259e0290abbb9296a6f73a47e252af136a564",
+   "head": "c5961f43143c30ad7b85adfaecce0a3d54495dfc",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "ResolutionInPositiveCharacteristicPartVI"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "5a6c08cb5cc5cdc3",
+   "to": "1e1d6a8038034391"
+  }
+ }
+}
