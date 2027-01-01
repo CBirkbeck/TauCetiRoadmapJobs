@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HolomorphicDiscreteSeriesOfUnitaryGroups~15",
+  "head": "d771a4de0e821c6ab1eed3e5b00f8d8b2f3e935d",
+  "pr": 10852,
+  "folder": "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 4 changed lines since 3dfba67. Checked 5.4 (a) at this head by computation: the counterexample at main (g = 1, c < 0); U(1,1) values; the compact signature; c = 0; the reduction from c = h. Also checked it against the [ShortProof] statement norm_dsCoeff_le_pow at its pinned commit (c : ℕ, c ≤ h), its uses in 9.7 and in the consumer roadmaps on main (none takes a negative exponent), 5.4 (c) left as written (true for negative c), the fingerprint record (strengthened, correct), and the title and description (no sentence contradicted). The seeded sample falls in no changed passage. Dependency check 0 problems; section check 0 findings; Suggested.lean unchanged and elaborates with only the sorry warning; all automatic checks passed. Three format notes on untouched text are carried over from the previous review.",
+  "text": "b3c0576ca9cb6237",
+  "supplier_gaps": "add"
+ }
+}
