@@ -245,17 +245,18 @@ timeout_minutes = 360
 # the model per family and leave the family to the worker. Reviews run only on the review models.
 # Owner, 2026-12-22: Fable is the Claude review model again. The CLI can continue a session that started on Opus 5.6
 # on Opus 5.5, the authoring model, so a review recorded as Opus 5.6 was not always independent of its author.
+# Owner, 2027-01-01: the Codex review model is gpt-6.3-astra (it was gpt-6-astra); Codex reviewers go first.
 [agents.lanes.review]
 # Package and design reviews: Astra on Codex, Opus 5.6 on Claude, and no other model: a Claude worker started
 # on another model leaves these jobs. (Owner, 2026-12-21: Opus 5.6 in place of Fable. The authoring lanes stay
 # on `[agents] claude_model`, another model, which is what `[review] separation = "agent"` asks for.)
-codex_model = "gpt-6-astra"
+codex_model = "gpt-6.3-astra"
 claude_model = "fable"
 
 [agents.lanes.prreview]
 # Pull-request reviews: Astra on Codex, Opus 5.6 on Claude, and no other model (owner, 2026-12-21: Opus 5.6
 # in place of Fable). The repair such a review hands over runs on Opus 5.5 (`[prreview] repair_models`).
-codex_model = "gpt-6-astra"
+codex_model = "gpt-6.3-astra"
 claude_model = "fable"
 
 [review]
