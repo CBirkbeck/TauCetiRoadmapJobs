@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HolomorphicDiscreteSeriesOfUnitaryGroups~16",
+  "head": "d771a4de0e821c6ab1eed3e5b00f8d8b2f3e935d",
+  "pr": 10852,
+  "folder": "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 4 changed lines since 3dfba67. Checked: 5.4 (a) by computation (counterexample g = 1 at the base, the range 0 <= c <= h at the head), its uses in 5.5 (e), 9.7 and the consumers on main, the fingerprint record (strengthened), the description against the head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, all automatic checks passed. The seeded sample falls in no changed or affected passage; no source opened. Three format notes on untouched text.",
+  "text": "b3c0576ca9cb6237",
+  "supplier_gaps": "add"
+ }
+}
