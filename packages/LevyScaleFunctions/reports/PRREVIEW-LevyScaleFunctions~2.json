@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevyScaleFunctions~2",
+  "head": "d0b4cc365720710122c8e75e6c563916efa64cf6",
+  "pr": 10357,
+  "folder": "LevyScaleFunctions",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review of all eight seeded targets and all Lean declarations; adversarial drift, Brownian, positive-root compound-Poisson, stable and logarithmic-mixture cases. KKR v1 and VT v1 read; BGT, paywalled Kyprianou and external Lean claims remain uncertified as specified in the report. Targeted build, direct elaboration, 34 signature checks, 18 one-tactic probes and canonical downstream exit probe completed. Dependency check: 160 roadmaps, 1120 edges, zero problems; section check: zero findings; no supplier-gap failure. Choice warning checked and set aside; TeX and lemma syntax recorded as format notes. Main/open/board/library ownership checked; worktree unchanged.",
+  "text": "b4da98cdda2a49a3",
+  "supplier_gaps": "add"
+ }
+}
