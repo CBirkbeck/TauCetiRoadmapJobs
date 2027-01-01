@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MeansMajorizationAndDiscreteInequalities~3",
+  "head": "290dfe9eae38fed4cc18f356c348109c0ded19ac",
+  "pr": 10861,
+  "folder": "MeansMajorizationAndDiscreteInequalities",
+  "date": "2027-01-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since ab18e07; checked the separable-sum implications, dimensions, interval edge cases and additive counterexample, the cited Karamata input, previous remarks, overlap, fingerprint classification and PR text; all automatic checks passed; dependency and section checks rerun successfully; Lean and 55 signature checks elaborate with only sorry warnings; source theorem text uncertified.",
+  "text": "95e4114b829b77b5",
+  "supplier_gaps": "add"
+ }
+}
