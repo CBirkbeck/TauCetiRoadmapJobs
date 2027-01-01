@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetricUltraproductsOfNormedRings~5",
+  "head": "75a120dad6136725961ecece47190012c0f87be2",
+  "pr": 7675,
+  "folder": "MetricUltraproductsOfNormedRings",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 24 changed lines since bab5dad: the new body of inftyRingOfMemℓp and the two proof terms of nullIdeal read and elaborated (12 sorry warnings, no error, rfl example against lp.inftyRing passes); the changed contracts sentence checked against the definition and Mathlib at the pin; previous C01 repaired; dependency check 0 problems, section check 0 findings, all automatic checks passed; no change outside the folder; title and description read against the head (C03); three small corrections, none blocking.",
+  "text": "f6ad758951d3e51f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "75a120dad6136725961ecece47190012c0f87be2",
+   "head": "d61f64e97363038a9697d4b241f0b47e75c2720b",
+   "findings": 3,
+   "lines": 8,
+   "folders": [
+    "MetricUltraproductsOfNormedRings"
+   ],
+   "corrections": true
+  }
+ }
+}
