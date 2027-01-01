@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrations~6",
+  "head": "406d12baba58db334d83546024fc5276b77e33b0",
+  "pr": 10754,
+  "folder": "ContinuousRankLatticesAndFiltrations",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 173 changed lines since 8d78605. Every changed or new statement (1.3(d), 1.3(e), 8.1(c), 8.3, 8.4, 8.5) and every new Check recomputed; routes followed against the cited sections, the pinned Tau Ceti CAT(0) declarations and LSABC26 Sum.lean and CatZero/Basic.lean; seeded sample: 1.3 checked against AAC26 DirectedPartialSups.lean, the other sampled targets lie in untouched text. Suggested.lean elaborates with 17 sorry warnings only; one-tactic probe closes only 1.1 (C01). Dependency check 0 problems, section check 0 findings, every automatic check passed, no change outside the folder besides the fingerprint record; 48 fingerprint transitions read. Same head as the previous review: its C01-C03 and N01 are unrepaired and repeated, none blocking. The live head of the pull request is ed870d0, not reviewed here.",
+  "text": "04c57cb45e0d55b0",
+  "supplier_gaps": "add"
+ }
+}
