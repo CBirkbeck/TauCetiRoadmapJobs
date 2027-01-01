@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RefinedTraceMethodsPartII~9",
+  "head": "a309255195bad2accc88254373523cfbe2a8f2cc",
+  "pr": 10918,
+  "folder": "RefinedTraceMethodsPartII",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 56b665d. Checked the corrected pre-prismatic definition of 8.1 against akn-delta Definition 2.2: the old wording accepted (Z[sqrt(-5)], Z[sqrt(-5)]/9) at p = 3, the new one refuses it, as the source does. Proved the added every-generator sentence, and recomputed the 8.1 Checks for (Z_p, F_p) and (Z_p, Z/p^2). The affected 8.3 agreement property was checked against Definition 9.2, (\\$) and Proposition 9.15. Sample: 8.1 and 8.3 are the sampled targets in changed or affected text. Automatic checks all pass (targeted build; dependency check 0 problems; section check 0 findings); elaboration gives 3 sorry warnings only; the fingerprint record's 'strengthened' is right. Two small corrections on untouched text: the inherited gap bigwitt-ptypical-decomposition is now stated by QWittVectors 1.10, and 73 extraction line-number locators remain.",
+  "text": "064b2a1a4febe4e6",
+  "supplier_gaps": "add"
+ }
+}
