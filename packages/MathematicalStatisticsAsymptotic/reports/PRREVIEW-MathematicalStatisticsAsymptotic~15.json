@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MathematicalStatisticsAsymptotic~15",
+  "head": "46e49dcda16a9c9c71d590e51527c1e8573f279b",
+  "pr": 10863,
+  "folder": "MathematicalStatisticsAsymptotic",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 7 changed lines since ab18e07. Checked: the restated L2-continuity hypothesis of 9.6 (lower integral) against the README, against the earlier Bochner form (new implies old, proved in a scratch file that elaborates) and against Hjort-Pollard Thm 2.2 and section 3D read on arXiv; Jurecková-Sen not readable. Elaboration exit 0, 87 sorry warnings and one deprecation warning in untouched text (format note N01; the targeted build set aside with that reason). Dependency check 0 problems; section check 0 findings. Fingerprint record editorial for 9.6: statement requires less, no completion recorded; left to the human reviewers to confirm. No sampled section lies in the change. Pull-request text agrees with the head.",
+  "text": "8e962942008f5ce5",
+  "supplier_gaps": "add"
+ }
+}
