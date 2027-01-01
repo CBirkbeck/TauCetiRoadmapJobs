@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RamseyNumbers~2",
+  "head": "084332305a3a83394962982b3bf5fc89e4aedb6a",
+  "pr": 10880,
+  "folder": "RamseyNumbers",
+  "date": "2027-01-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since 01816cc; checked the new ownership paragraph, GraphRamseyNumbers complete-target comparison, affected section 1.1 and pinned definitions, closest-roadmap ownership and PR description; no sampled theorem or locator changed; all worker automatic checks passed; independent dependency and section checks passed; Lean elaboration, 18 explicit signature checks, two proved comparison probes and 380 finite copy/clique comparisons passed. Previous review had no blocking findings.",
+  "text": "c483833889bf5ef3",
+  "supplier_gaps": "add"
+ }
+}
