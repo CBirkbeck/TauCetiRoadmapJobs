@@ -1,0 +1,70 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GrowthBoundsAndRankEstimatesForDepthMatrices"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+version_note = "Commit 0364b3e (the merge that added the December 25 manuscripts and formalizations; the folder BSD/Bound is unchanged at the December 31 head a2bbc6f), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by BSD/Bound/Defs.lean; BSD/Bound/{Growth, Rating, Grading, Stretched, Grading/StretchedSum}.lean, BSD/TameSys.lean, BSD/TameSys/Preserves.lean, BSD/Growth/Refine.lean, BSD/Cascade/Cascade.lean, BSD/Ad/Moments.lean, BSD/LC/LCDefs.lean, BSD/Obs.lean and NonemptyInterval/Mesh.lean read at the same commit. Same key name as the collection's other manifests."
+locator_scheme = "section"
+locator = "folder lean/OAI/NumberTheory/BirchSwinnertonDyer: BSD/Bound/Defs.lean and the files named in the filed Source lines"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Defs.lean"
+fetched_at = "2027-01-02T09:55:42Z"
+sha256 = "32db34083f4cbf58854e327e973535cbd904e1eb923c2cb22b0ea6f08235cbe6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["Provenance"]
+
+[[source]]
+id = "OAI26SAC2"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology II. Comparison to Galois cohomology"
+year = 2026
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026 of the authors' repository openai/math, commit 0364b3e, Apache-2.0; machine-written, not refereed. Lemma 57.2 with its proof is on printed page 400; printed page numbers equal page positions there."
+locator_scheme = "theorem"
+locator = "Lemma 57.2"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T09:56:50Z"
+sha256 = "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["16"]
+
+[[source]]
+id = "OAI26SAC3"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology III. Periods, heights and regulators"
+year = 2026
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026 of the authors' repository openai/math, commit 0364b3e, Apache-2.0; machine-written, not refereed. §38.1 and Definition 38.1 are on printed page 269; printed page numbers equal page positions there."
+locator_scheme = "theorem"
+locator = "§38.1 and Definition 38.1"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T09:58:20Z"
+sha256 = "7aafcdcb865bf740f43ac0350369b9ae04b6d8720c0a382fa5f5ffc1e0a05aad"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["16"]
+
+[[source]]
+id = "OAI26SAC4"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology IV. L-functions of abelian varieties"
+year = 2026
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026 of the authors' repository openai/math, commit 0364b3e, Apache-2.0; machine-written, not refereed. Definition 20.1 is on printed page 95; printed page numbers equal page positions there."
+locator_scheme = "theorem"
+locator = "Definition 20.1"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T09:58:54Z"
+sha256 = "17902720d960885cfbbc030cdcfc591b33c1ad3f1a65ef50dca17a8475caadb6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["16"]
