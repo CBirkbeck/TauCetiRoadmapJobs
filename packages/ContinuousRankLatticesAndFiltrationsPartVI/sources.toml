@@ -1,0 +1,39 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ContinuousRankLatticesAndFiltrationsPartVI"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD: P2/Score (Defs, Trace, Pairing, Distance); P2/SimpleScoreCore.lean; P2/SimpleScore (Levels, Add, Lovasz, Single, Pair, Distance, Event, Apply, Submodular); LawDefs.lean; SharedCat/LatticeDefs.lean; special cases P2/H (Output, Sandwich, RIso/Pitch), P2/Grid/Upgrade.lean, P2/Score/Indicator.lean, P2/Primary/Transport/Proof/Rec.lean, H/Restrict (Body/Clamp, Zone, Moment, Reserve, Geo/Snapshot), P7/Energy/Mean.lean, P2/Floor.lean, SharedCat/Parts/Score.lean, FullSha/Terminal/Margin.lean, FullSha/Thermal/Setup/Shadow.lean, P2/SimpleScore (BoxInt, Purity, Rect/Product, Metric)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Score/Trace.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Score/Trace.lean"
+fetched_at = "2027-01-02T12:24:25Z"
+sha256 = "3ce0450ca9f0febc343a3eb51f9109f875592c741a8e59ee3bfae600764f96d8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Commit a2bbc6f (2026-12-31) of github.com/openai/math, Apache-2.0 (LICENSE and lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by P2/Score/Trace.lean; the other 35 files of the locator were read at the same commit through the sources service. Same key, commit and licence class as the manifest of ContinuousRankLatticesAndFiltrationsPartV. Locators only."
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "3.6", "3.7", "3.8"]
+
+[[source]]
+id = "Cor18"
+authors = "Christophe Cornut"
+title = "On Harder-Narasimhan filtrations and their compatibility with tensor products"
+year = 2018
+venue = "Confluentes Mathematici 10 (2018), no. 2, 3-49"
+doi = "10.5802/cml.49"
+arxiv = "1703.08047v2"
+locator_scheme = "section"
+locator = "2.2.3, 2.2.9, 2.2.10"
+url = "https://arxiv.org/abs/1703.08047v2"
+fetched_from = "https://arxiv.org/pdf/1703.08047v2"
+fetched_at = "2027-01-02T12:24:44Z"
+sha256 = "c286640913aae4e4bb1fe8fcb8dbd045af9cacc41c308f4cc2171304234f58e4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "arXiv v2, whose numbering is used; same key and DOI as the manifests of ContinuousRankLatticesAndFiltrationsPartIV and PartV. Classical comparison for modular lattices of finite length: the sum of R-filtrations (2.2.3), their lattice (2.2.9) and the superadditive extension of a degree function (2.2.10, Lemma 3)."
+cited_for = ["3.6", "3.8"]
