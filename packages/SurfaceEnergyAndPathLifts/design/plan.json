@@ -254,7 +254,7 @@
      "id": "1.3a",
      "kind": "definition",
      "name": "Charge",
-     "statement": "A charge on a pseudometric space M assigns to every second countable surface X (in a fixed universe) and every map f : X → M a Borel measure c_f on X with (C1) c_f(X ∖ Reg f) = 0 and (C2) c_g(p s) = c_f(s) for every patch p from X to Y, all f, g with f = g ∘ p near s, and measurable s ⊆ dom p.",
+     "statement": "A charge on a pseudometric space M assigns to every second countable surface X (in the lowest universe, which contains ℂ) and every map f : X → M a Borel measure c_f on X with (C1) c_f(X ∖ Reg f) = 0 and (C2) c_g(p s) = c_f(s) for every patch p from X to Y, all f, g with f = g ∘ p near s, and measurable s ⊆ dom p.",
      "hypotheses": [
       "M pseudometric space",
       "X, Y second countable (SecondCountableTopology)"
@@ -529,7 +529,7 @@
       {
        "name": "metricSpeed_sqrt_default",
        "kind": "degenerate",
-       "statement": "At 0 the map z ↦ |z|^(1/2) has no speed in any direction, so σ_0 is the constant κ."
+       "statement": "At 0 the map z ↦ |z|^(1/2) has no speed in any direction v ≠ 0 (the quotients t^(−1/2)|v|^(1/2) tend to ∞), so σ_0(v) = κ for v ≠ 0, while σ_0(0) = 0, as for every map."
       }
      ]
     },
@@ -1136,10 +1136,10 @@
      "id": "3.6c",
      "kind": "theorem",
      "name": "ksEnergyOn_le_dirichletCharge",
-     "statement": "For Ω ⊆ ℂ open with the flat metric, X a complete metric space and f : Ω → X locally Lipschitz: f ∈ W^(1,2)_loc(Ω, X) of HarmonicMapsDictionary §1.2, its energy density is (1/π)∫₀^(2π) σ_z(e^(iθ))² dθ, and E(f; U) = ∫_U (circle average of F_z) dA ≤ dir_f(U) for every open U ⊆ Ω, with equality when X satisfies (Q).",
+     "statement": "For Ω ⊆ ℂ open with the flat metric, M a complete metric space and f : Ω → M locally Lipschitz: f ∈ W^(1,2)_loc(Ω, M) of HarmonicMapsDictionary §1.2, its energy density is (1/π)∫₀^(2π) σ_z(e^(iθ))² dθ, and E(f; U) = ∫_U (circle average of F_z) dA ≤ dir_f(U) for every open U ⊆ Ω, with equality when M satisfies (Q).",
      "hypotheses": [
       "Ω ⊆ ℂ open",
-      "X complete metric space",
+      "M complete metric space",
       "f locally Lipschitz"
      ],
      "locator": {
@@ -1215,7 +1215,7 @@
      "name": "Cost.FrameData",
      "statement": "A cost (δ, μ) has frame data with a predicate 𝒫 on s if for every chart c and measurable u ⊆ dom c with c(u) ⊆ s there is m, almost everywhere measurable on u, with μ(c u) = ∫_u max(m, 0) dA, such that at almost every z ∈ u, m(z) ≥ 0 and some q satisfies (i) δ(c(z + r g(r)), c(z))/r² → q(v) whenever g(r) → v, (ii) q̄(v) = (q(v) + q(iv))/2 ≤ m(z) on the unit circle, (iii) 𝒫(m(z), q̄). Frame-bounded, frame-attained and frame-exact are 𝒫 true, attained at some unit vector, attained at every unit vector.",
      "hypotheses": [
-      "X, Y are surfaces: ChartedSpace ℂ X with IsManifold 𝓘(ℂ) ω X (holomorphic coordinate changes), no separation axiom, Borel σ-algebra (any measurable structure)",
+      "X, Y are surfaces: ChartedSpace ℂ X with IsManifold 𝓘(ℂ) ω X (holomorphic coordinate changes), no separation axiom, any measurable structure",
       "s ⊆ X any set"
      ],
      "locator": {
@@ -1262,7 +1262,7 @@
      "name": "Cost.FrameData.imp",
      "statement": "Frame data pass to weaker predicates; frame-exact ⇒ frame-attained ⇒ frame-bounded; 0 is frame-exact; sums of frame data with 𝒫, 𝒫′ have frame data with any 𝒫″ closed under the sum, giving frame-bounded + frame-bounded, frame-exact + frame-exact, and frame-attained + frame-exact (either order); k · e inherits frame data for predicates stable under k.",
      "hypotheses": [
-      "X, Y are surfaces: ChartedSpace ℂ X with IsManifold 𝓘(ℂ) ω X (holomorphic coordinate changes), no separation axiom, Borel σ-algebra",
+      "X, Y are surfaces: ChartedSpace ℂ X with IsManifold 𝓘(ℂ) ω X (holomorphic coordinate changes), no separation axiom, any measurable structure",
       "s ⊆ X"
      ],
      "locator": {
@@ -1288,7 +1288,7 @@
       {
        "name": "frame_attained_sum_fails",
        "kind": "non-example",
-       "statement": "cost(f) + cost(f ∘ ρ) for the ℓ¹ identity f and ρ the rotation by π/4: m = 4, max of q̄ + q̄′ = 2 + √2 < 4; frame-bounded, not frame-attained."
+       "statement": "cost(f) + cost(f ∘ ρ) for the ℓ¹ identity f and ρ the rotation by π/4: frame-bounded with measure 4A; in the identity chart on u = B(0, 1) the limits (i) force q̄ + q̄′, of maximum 2 + √2 on the unit circle, so attainment would give m ≤ 2 + √2 almost everywhere on u and ∫_u max(m, 0) dA ≤ (2 + √2)π < 4π; not frame-attained. The function m is not determined (7/2 on Re z < 0 and 9/2 on Re z ≥ 0 also has integral 4π)."
       }
      ]
     },
@@ -1529,7 +1529,7 @@
      "id": "5.1b",
      "kind": "theorem",
      "name": "taylorAt_mul",
-     "statement": "On functions analytic at z, T_z is additive, multiplicative, commutes with finite sums and powers, sends constants to constants and id to z + X; and T_z f = TauCeti.taylorSeries f z.",
+     "statement": "For f analytic at z, T_z f = TauCeti.taylorSeries f z. The ring laws follow, as the laws of ClassicalArithmeticCompletion §2.5 translated to z or as Tau Ceti's laws for its series through this identification: on functions analytic at z, T_z is additive, multiplicative, commutes with finite sums and powers, sends constants to constants and id to z + X.",
      "hypotheses": [
       "f, g, fᵢ analytic at z"
      ],
@@ -1620,9 +1620,18 @@
      },
      "prerequisites": [
       "target:5.1a",
-      "mathlib:Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le"
+      "mathlib:Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le",
+      "target:5.1b",
+      "tauceti:DiffContOnCl.norm_coeff_taylorSeries_le_of_forall_mem_sphere_norm_le",
+      "tauceti:DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le"
      ],
-     "api": [],
+     "api": [
+      {
+       "name": "norm_coeff_taylorAt_le_of_ball",
+       "role": "compatibility",
+       "statement": "(b′) for f complex differentiable and bounded by B on the open disk B(z, r): Tau Ceti DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le through the identification of 5.1b, not a target of its own; (b) is also Tau Ceti DiffContOnCl.norm_coeff_taylorSeries_le_of_forall_mem_sphere_norm_le through it."
+      }
+     ],
      "tests": [
       {
        "name": "cauchy_sharp",
@@ -1633,39 +1642,11 @@
        "name": "cauchy_n_zero",
        "kind": "degenerate",
        "statement": "n = 0: |f(z)| ≤ B."
-      }
-     ]
-    },
-    {
-     "id": "5.2c",
-     "kind": "theorem",
-     "name": "norm_coeff_taylorAt_le_of_ball",
-     "statement": "If f is complex differentiable on the open disk B(z, r), r > 0, and |f| ≤ B there, then the n-th coefficient of T_z f has absolute value at most B/rⁿ.",
-     "hypotheses": [
-      "r > 0",
-      "f DifferentiableOn ℂ on B(z, r)",
-      "|f| ≤ B on B(z, r)"
-     ],
-     "locator": {
-      "source": "OAI26SAClib",
-      "where": "BSD/P4/Interp/Taylor.lean, lemma norm_coeff_taylor (the closed-disk case it generalises); the open-disk bound for TauCeti.taylorSeries is cited"
-     },
-     "prerequisites": [
-      "target:5.1b",
-      "tauceti:DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le",
-      "tauceti:DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le"
-     ],
-     "api": [],
-     "tests": [
+      },
       {
        "name": "cauchy_open_geometric",
        "kind": "computation",
        "statement": "1/(1 − w) on B(0, 1) is unbounded, while on B(0, 1/2) it is bounded by 2 and its coefficients 1 satisfy 1 ≤ 2 · 2ⁿ."
-      },
-      {
-       "name": "cauchy_open_implies_closed",
-       "kind": "compatibility",
-       "statement": "5.2b follows from 5.2c applied on B(z, r)."
       }
      ]
     }
@@ -1758,7 +1739,7 @@
    "neededBy": [
     "1.1b"
    ],
-   "detail": "For a charted space over a real normed space whose structure groupoid consists of locally bi-Lipschitz maps, the locus where a map into a pseudometric space is locally Lipschitz in charts: one chart suffices and the locus is open (R1); invariance under local groupoid maps (R2); agreement with the locally Lipschitz locus when a compatible metric makes the charts bi-Lipschitz (R3); stability under distance domination (R4). QuasiregularMaps §2.8 treats continuous maps between Riemannian manifolds only.",
+   "detail": "For a charted space over a real normed space whose structure groupoid consists of locally bi-Lipschitz maps, the locus where a map into a pseudometric space is locally Lipschitz in charts: one chart suffices and the locus is open (R1); invariance under local groupoid maps (R2); agreement with the locally Lipschitz locus when a compatible pseudometric makes a covering family of charts of the maximal atlas locally bi-Lipschitz (R3); stability under distance domination (R4). QuasiregularMaps §2.8 treats continuous maps between Riemannian manifolds only.",
    "needs": "A section at the end of QuasiregularMaps Layer 2 proving (R1)–(R4) for maps locally Lipschitz in charts of a charted space with a locally bi-Lipschitz groupoid.",
    "supplier": "QuasiregularMaps",
    "section": "Layer 2: quasiregular maps and the outer distortion"

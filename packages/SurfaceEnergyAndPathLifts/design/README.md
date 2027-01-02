@@ -54,7 +54,8 @@ their frame tests and the two comparison theorems. Layer 5 treats Taylor coeffic
   with `T2Space X` these are the Riemann surfaces of BelyiMaps §8.1. A surface carries its Borel
   σ-algebra (`MeasurableSpace X`, `BorelSpace X`) except where Layer 4 says otherwise, and second
   countability (`SecondCountableTopology X`) is assumed where stated. All surfaces range over the
-  types of one fixed universe; a charge quantifies over them, so it lives one universe higher.
+  types of the lowest universe, the one that contains ℂ, so that ℂ itself is a surface and §1.4 can
+  test a charge on maps ℂ → M; a charge quantifies over them, so it lives one universe higher.
 - **Patches and charts.** A patch from X to Y is an `OpenPartialHomeomorph X Y` p such that
   p is `ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω` on its source dom p and its inverse is so on its target im p:
   the data of Mathlib's `PartialDiffeomorph 𝓘(ℂ) 𝓘(ℂ) X Y ω`. Both p and its inverse are total
@@ -267,8 +268,8 @@ patch of ℂ with q(c′⁻¹(t)) = d′⁻¹(t) and (f ∘ d′) ∘ q = f ∘ 
 π_c′(t) = π_d′(t) by (L2). Chart images are open and countably many cover X, so Tau Ceti
 `TauCeti.existsUnique_restrict_eq` gives exactly one measure c_f whose restriction to each im c′ is
 that of π_c′; this is the chart formula (✱). (C1): by §1.2(c) for equality with the zero measure on
-the open complement of Reg(f), it suffices that c_f(c′(t)) = 0 when c′(t) misses Reg(f); then
-t ⊆ ℂ ∖ Lip(f ∘ c′) by (R1), and (✱) and (L1) apply. (C2): by §1.2(e) it suffices to treat a
+the measurable set X ∖ Reg(f) (closed, Reg(f) being open by (R1)), it suffices that c_f(c′(t)) = 0
+when c′(t) misses Reg(f); then t ⊆ ℂ ∖ Lip(f ∘ c′) by (R1), and (✱) and (L1) apply. (C2): by §1.2(e) it suffices to treat a
 measurable t ⊆ s ∩ im q′ for a chart q′ of X; with u = q′⁻¹(t), (✱) for q′ and for the chart
 p ∘ q′ of Y gives c_f(t) = m(f ∘ q′)(u) and c_g(p(t)) = m(g ∘ p ∘ q′)(u), equal by (L2) for the
 identity patch, since f ∘ q′ = g ∘ p ∘ q′ near u. On the plane, (✱) for the identity chart gives
@@ -347,9 +348,9 @@ domination of measures for s ⊆ U.
 - The map f(z) = |Re z| into ℝ has speed σ_0(v) = |Re v| at 0 but is not metrically
   differentiable there: for u = 1, v = −1 and U = u, V = v, the quotients
   d(f(t), f(−t))/t are 0, while σ_0(u − v) = 2.
-- At 0 the map z ↦ |z|^(1/2) has no speed in any direction (the quotients are t^(−1/2)|v|^(1/2)),
-  so σ_0 is the constant κ: off Lip(f) speeds are default values, which is why only Lip(f) is
-  integrated over.
+- At 0 the map z ↦ |z|^(1/2) has no speed in any direction v ≠ 0 (the quotients are
+  t^(−1/2)|v|^(1/2) → ∞), so σ_0(v) = κ for every v ≠ 0, while σ_0(0) = 0, as for every map: off
+  Lip(f) speeds are default values, which is why only Lip(f) is integrated over.
 
 *Needs:* GeometricCurrents Layer G3 (its section on the metric differential); GeometricMeasureTheory
 Layer 1 (its section on metric differentiation); Tau Ceti `TauCeti.metricDerivative`,
@@ -370,13 +371,13 @@ dirDensity; RS/Density.lean, def frameSq). Prove:
   K real; in particular if f is K-Lipschitz near z.
 - **(c)** If z ∈ Lip(f), with no differentiability assumed, then σ_z(v)² ≤ 2 D_f(z) for every
   |v| = 1.
-- **(e)** For every set s ⊆ Lip(f), D_f is almost everywhere measurable for the restriction of A
+- **(d)** For every set s ⊆ Lip(f), D_f is almost everywhere measurable for the restriction of A
   to s.
 
 (OAI26SAClib, RS/Density.lean, lemmas dirDensity_nonneg, dirDensity_le, dirDensity_congr,
 HasSpeed.continuous_frameSq, HasSpeed.frame_unit_le, HasSpeed.exists_frame, HasSpeed.frame_smul, HasSpeed.frame_le,
 HasSpeed.sq_le, HasSpeed.dir_bound, HasSpeed.dir_bound_lip, LipAt.speed_sq_le and
-aemeasurable_dirDensity.) The conformal change, item (d) of the density's theory, is §2.3.
+aemeasurable_dirDensity.) The conformal change of the density is §2.3.
 
 *Route.* (a): the numbers F_z(v) are nonnegative and the unit circle is not empty; speeds depend on
 germs (§2.1(a)). (b): σ_z is a continuous seminorm (§2.1(a)), so F_z is continuous and homogeneous
@@ -384,7 +385,7 @@ of degree 2 and attains its maximum on the compact circle; for v ≠ 0 apply thi
 σ_z(v)² ≤ 2F_z(v). Under the bound, 0 ≤ σ_z(v) ≤ K for |v| = 1, so F_z ≤ K² there. (c): let f
 be K-Lipschitz near z and C = max(K, |κ|). For |w| = 1 the quotients d(f(z + tw), f(z))/t lie
 in [0, K] for small t > 0, so σ_z(w) ∈ [0, K] if the limit exists and σ_z(w) = κ otherwise. So
-F_z ≤ C² on the circle, D_f(z) is a true supremum and σ_z(v)² ≤ 2F_z(v) ≤ 2D_f(z). (e): for a
+F_z ≤ C² on the circle, D_f(z) is a true supremum and σ_z(v)² ≤ 2F_z(v) ≤ 2D_f(z). (d): for a
 dense sequence (dₙ) of the unit circle each z ↦ F_z(dₙ) is almost everywhere measurable on s
 (§2.1(b)), hence so is their supremum (Mathlib `AEMeasurable.iSup`); at the points of metric
 differentiability, almost all of s, it equals D_f(z) by continuity of F_z.
@@ -428,8 +429,8 @@ I(σ_z) = D_f(z) at points of metric differentiability (§2.2(b)). So:
 (OAI26SAClib, RS/Density.lean, lemmas HasSpeed.dir_comp and HasSpeed.conj, which prove the last two
 items directly.)
 
-*Route.* General statement: by the chain rule of §2.1(a), `σ(g ∘ h, x, v) = σ(g, h(x), λRv) =
-λ σ(g, h(x), Rv); apply homogeneity and invariance. Plane: a rotation v ↦ ωv, |ω| = 1`, carries the
+*Route.* General statement: by the chain rule of §2.1(a), σ(g ∘ h, x, v) = σ(g, h(x), λRv) =
+λ σ(g, h(x), Rv); apply homogeneity and invariance. Plane: a rotation v ↦ ωv, |ω| = 1, carries the
 frame (v, iv) to (ωv, iωv); conjugation carries it to (v̄, −iv̄), whose mean is that at v̄ since
 seminorms are even. Both permute the unit circle, and with conjugation the rotations make up the
 orthogonal group. As a real map, a complex derivative a is |a| times the rotation by a/|a| (the
@@ -498,7 +499,7 @@ dir_mass_eq. The library takes dir by choice among the charges with this propert
 is only one.)
 
 *Route.* By §1.4(b) it suffices that m(f), the measure s ↦ ∫ over s ∩ Lip(f) of D_f dA, is a plane law; its
-integrand is almost everywhere measurable on Lip(f) (§2.2(e)). (L1) is clear. (L2): let p, f, g,
+integrand is almost everywhere measurable on Lip(f) (§2.2(d)). (L1) is clear. (L2): let p, f, g,
 s be as there and s′ = s ∩ Lip(f). For z ∈ s, p(z) ∈ Lip(g) if and only if z ∈ Lip(f) (§1.1,
 (R2) and (R3)), so p(s) ∩ Lip(g) = p(s′). On dom p, p is injective and holomorphic, so Tau Ceti
 `TauCeti.lintegral_image_eq_lintegral_enorm_deriv_sq_mul` gives
@@ -533,7 +534,7 @@ integrable_speed_sq, dir_mass_bound and dir_mass_bound_lip.)
 
 *Route.* Absolute continuity and the formula follow from (4) by Mathlib
 `MeasureTheory.withDensity_apply` and restriction. The real version uses
-`MeasureTheory.Measure.real` and `MeasureTheory.integral_eq_lintegral_of_nonneg_ae` with §2.2(a) and (e).
+`MeasureTheory.Measure.real` and `MeasureTheory.integral_eq_lintegral_of_nonneg_ae` with §2.2(a) and (d).
 Integrability: D_f ≥ 0 is almost everywhere measurable on s with finite integral, and
 σ_z(v)² ≤ 2|v|² D_f(z) almost everywhere on s (§§2.1(b) and 2.2(b)), the left side being almost
 everywhere measurable. Bounds: D_f ≤ K² at the points of metric differentiability of s
@@ -633,10 +634,10 @@ Prove:
   agreeing in every chart almost everywhere on the locally Lipschitz locus, and the comparison stated
   there for this Φ is the inequality (6) of §4.6.
 - **Korevaar–Schoen energy.** Let Ω ⊆ ℂ be open with the flat metric, a second countable surface,
-  X a complete metric space and f : Ω → X locally Lipschitz. Then f lies in W^(1,2)_loc(Ω, X) of
+  M a complete metric space and f : Ω → M locally Lipschitz. Then f lies in W^(1,2)_loc(Ω, M) of
   HarmonicMapsDictionary §1.2, its energy density there is z ↦ (1/π)∫ from 0 to 2π of σ_z(e^(iθ))² dθ, twice the
   circle average of the frame mean F_z, and for every open U ⊆ Ω its energy satisfies
-  E(f; U) = ∫ over U of (1/2π)∫ from 0 to 2π of F_z(e^(iθ)) dθ dA(z) ≤ dir_f(U), with equality when X satisfies (Q).
+  E(f; U) = ∫ over U of (1/2π)∫ from 0 to 2π of F_z(e^(iθ)) dθ dA(z) ≤ dir_f(U), with equality when M satisfies (Q).
 
 *Route.* Smooth maps: σ_z(v) = ‖Lv‖ (§2.1(a)), and for |v| = 1 the pair (v, iv) is an orthonormal
 basis, so F_z(v) = ½‖L‖²_F by Tau Ceti `TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_apply`,
@@ -741,10 +742,14 @@ km and kq.
 - The sum of two frame-attained costs need not be frame-attained, which is why only the three sums
   above are stated. Let f be the identity of ℂ into ℝ² with the norm |x| + |y| and ρ the
   rotation z ↦ e^(iπ/4) z. By §4.3 cost(f) and cost(f ∘ ρ) are frame-attained on ℂ; in the
-  identity chart their functions are m = m′ = 2, q̄(e^(iθ)) = 1 + |sin 2θ| and
-  q̄′(e^(iθ)) = 1 + |cos 2θ|. For the sum the function m is forced to be 4 almost everywhere by its
-  measure 4A, and the limits (i) force the sum q̄ + q̄′, whose largest value on the unit circle is
-  2 + √2 < 4, reached at θ = π/8. So the sum is frame-bounded and not frame-attained.
+  identity chart §4.3 gives them the functions m = m′ = 2, and the limits (i) force
+  q̄(e^(iθ)) = 1 + |sin 2θ| and q̄′(e^(iθ)) = 1 + |cos 2θ|. The sum is frame-bounded (by the
+  calculus above) and has measure 4A. For the sum, in the identity chart with u = B(0, 1), the
+  limits (i) force the sum q̄ + q̄′, whose largest value on the unit circle is 2 + √2, reached at
+  θ = π/8; attainment would give m ≤ 2 + √2 almost everywhere on u, so
+  ∫ over u of max(m, 0) dA ≤ (2 + √2)A(u) < 4A(u), the measure of the sum. So the sum is not
+  frame-attained. (The function m of the sum is not determined: 7/2 on {Re z < 0} and 9/2 on
+  {Re z ≥ 0} also has integral 4A(u) over u and lies above q̄ + q̄′.)
 
 *Needs:* §4.1.
 
@@ -820,8 +825,9 @@ c(u) ⊆ s and tend to c(z) ∈ s, so δ ≤ δ′ at (c(z + r g(r)), c(z)) for 
 - For e = e′ frame-attained, (5) is an equality.
 - Attainment of the smaller cost is needed. On X = ℂ the cost e = (0, A) is frame-bounded (in a
   chart c take m = |c′|², by Tau Ceti `TauCeti.lintegral_image_eq_lintegral_enorm_deriv_sq_mul`, and
-  q = 0) but not frame-attained (q̄ = 0 < |c′|² = m), and e′ = 0 is frame-exact with δ = δ′ = 0;
-  on s = B(0, 1), μ(s) = π > 0 = μ′(s).
+  q = 0) but not frame-attained (in the identity chart with u = B(0, 1) the limits (i) force q = 0,
+  so attainment would force m = q̄ = 0 almost everywhere on u, while the measure of u is π > 0),
+  and e′ = 0 is frame-exact with δ = δ′ = 0; on s = B(0, 1), μ(s) = π > 0 = μ′(s).
 
 *Needs:* §§1.2, 4.1 and 4.4.
 
@@ -885,13 +891,15 @@ For f : ℂ → ℂ and z ∈ ℂ let T_z f be the Taylor series at 0 of Classic
 §2.5 applied to w ↦ f(z + w). Prove that its n-th coefficient is f⁽ⁿ⁾(z)/n!, where f⁽ⁿ⁾ is
 Mathlib's `iteratedDeriv` (each differentiation gives 0 at points where the function is not
 differentiable), by Mathlib `iteratedDeriv_comp_const_add`; that T_z f depends only on the germ of f
-at z (Mathlib `Filter.EventuallyEq.iteratedDeriv_eq`); that its constant term is f(z); and that for
-f, g and a finite family (fᵢ) of functions analytic at z and every n ∈ ℕ,
-T_z(f + g) = T_z f + T_z g, T_z(Σᵢ fᵢ) = Σᵢ T_z fᵢ, T_z(f g) = T_z f · T_z g and T_z(fⁿ) = (T_z f)ⁿ;
-a constant function with value a has series a, and T_z id = z + X. For f analytic at z,
-T_z f = TauCeti.taylorSeries f z, the two having the coefficients f⁽ⁿ⁾(z)/n! (Tau Ceti
-`AnalyticAt.coeff_taylorSeries_eq_iteratedDeriv_div`); Tau Ceti's series is defined through iterated
-divided differences for every f. (OAI26SAClib, BSD/P4/Interp/Taylor.lean, def taylor, which
+at z (Mathlib `Filter.EventuallyEq.iteratedDeriv_eq`); that its constant term is f(z); that
+T_z id = z + X; and that for f analytic at z, T_z f = TauCeti.taylorSeries f z, the two having the
+coefficients f⁽ⁿ⁾(z)/n! (Tau Ceti `AnalyticAt.coeff_taylorSeries_eq_iteratedDeriv_div`); Tau Ceti's
+series is defined through iterated divided differences for every f. The ring laws follow: for f, g
+and a finite family (fᵢ) of functions analytic at z and every n ∈ ℕ,
+T_z(f + g) = T_z f + T_z g, T_z(Σᵢ fᵢ) = Σᵢ T_z fᵢ, T_z(f g) = T_z f · T_z g and T_z(fⁿ) = (T_z f)ⁿ,
+and a constant function with value a has series a; these are the laws of ClassicalArithmeticCompletion
+§2.5 translated to z, and equally Tau Ceti's laws for its series through the identification (route
+below). (OAI26SAClib, BSD/P4/Interp/Taylor.lean, def taylor, which
 takes the coefficients f⁽ⁿ⁾(z)/n! directly, and lemmas coeff_taylor, constantCoeff_taylor,
 taylor_congr, taylor_const, taylor_add, taylor_mul, taylor_pow, taylor_sum and taylor_id.)
 
@@ -919,9 +927,18 @@ Prove:
   `PowerSeries.order`) equals the order of vanishing `analyticOrderAt f z`, in ℕ ∪ {∞}.
 - **(b) Cauchy bound.** Let r > 0, let f be analytic at every point of B̄(z, r) and |f| ≤ B on
   B̄(z, r). Then the n-th coefficient of T_z f has absolute value at most B/rⁿ, for every n.
+
+The bound (b) and its open-disk form (b′) follow from the library through the identification
+T_z f = TauCeti.taylorSeries f z of §5.1:
+
 - **(b′) Open disks.** More generally, if f is complex differentiable on B(z, r), r > 0, and
   |f| ≤ B there, then the n-th coefficient of T_z f has absolute value at most B/rⁿ; (b) is the
-  case of a function analytic on a neighbourhood of the closed disk.
+  case of a function analytic on a neighbourhood of the closed disk. Through the identification this
+  is Tau Ceti `DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le`.
+- Through the identification, (b) is also the case of Tau Ceti
+  `DiffContOnCl.norm_coeff_taylorSeries_le_of_forall_mem_sphere_norm_le`, whose hypotheses are
+  weaker: f complex differentiable on B(z, r) and continuous on B̄(z, r), with the bound B asked on
+  the circle |w − z| = r only.
 
 (OAI26SAClib, BSD/P4/Interp/Taylor.lean, lemmas order_taylor and norm_coeff_taylor. The bound (b) is the
 form in which OAI26SAC3 uses Cauchy's inequality for jet bounds on disks, in the proofs of Theorem 12.2,
@@ -935,7 +952,9 @@ so T_z f = TauCeti.taylorSeries f z (§5.1), and the bound is Tau Ceti
 `DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le` for that series; equivalently,
 `DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le` gives |f⁽ⁿ⁾(z)| ≤ n! B/rⁿ, divided by
 n!. (b) follows from (b′); it is also Mathlib `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le`
-with the bound on the circle.
+with the bound on the circle, and Tau Ceti
+`DiffContOnCl.norm_coeff_taylorSeries_le_of_forall_mem_sphere_norm_le` for the series of §5.1, a function
+analytic at every point of B̄(z, r) being complex differentiable on B(z, r) and continuous on B̄(z, r).
 
 **Checks.**
 
@@ -946,7 +965,8 @@ with the bound on the circle.
 *Needs:* §5.1; Mathlib `PowerSeries.nat_le_order_iff`, `natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero`,
 `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le`; Tau Ceti
 `DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le`,
-`DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le`.
+`DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le`,
+`DiffContOnCl.norm_coeff_taylorSeries_le_of_forall_mem_sphere_norm_le`.
 
 ### Examples
 
@@ -997,9 +1017,9 @@ It leaves to other roadmaps, and cites:
   Taylor series with its ring laws and Cauchy estimate to the pinned library;
 - the Riemann-surface carrier with Hausdorff separation to BelyiMaps §8.1.
 
-The doubled disks, path flags and lifts of weighted samples of the same family are
-SurfaceEnergyAndPathLiftsPartII's. Energies on Riemannian domains, harmonic maps, the tension field and
-the Hopf differential are HarmonicMapsDictionary's.
+The doubled disks, path flags and lifts of weighted samples of the same family are outside this
+roadmap; they are planned as SurfaceEnergyAndPathLiftsPartII. Energies on Riemannian domains,
+harmonic maps, the tension field and the Hopf differential are HarmonicMapsDictionary's.
 
 ## Exact supplier contracts
 
@@ -1066,11 +1086,13 @@ the Hopf differential are HarmonicMapsDictionary's.
   `TauCeti.taylorSeries_sum`, `TauCeti.taylorSeries_pow`, `TauCeti.taylorSeries_const`,
   `TauCeti.taylorSeries_congr`, `TauCeti.constantCoeff_taylorSeries` and
   `AnalyticAt.coeff_taylorSeries_eq_iteratedDeriv_div` (`TauCeti/Analysis/Analytic/TaylorSeries.lean`);
-  `DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le` and
-  `DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le`
+  `DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le`,
+  `DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le` and
+  `DiffContOnCl.norm_coeff_taylorSeries_le_of_forall_mem_sphere_norm_le`
   (`TauCeti/Analysis/Complex/Taylor/CauchyEstimate.lean`): the Taylor series at a point and Cauchy's
   estimate on an open disk, |f⁽ⁿ⁾(c)| ≤ n! C/Rⁿ and |coefficient n of TauCeti.taylorSeries f c| ≤ C/Rⁿ
-  for f complex differentiable and bounded by C on B(c, R).
+  for f complex differentiable and bounded by C on B(c, R), and the same coefficient bound for f
+  complex differentiable on B(c, R), continuous on its closure and bounded by C on the circle.
 
 ### From TauCetiRoadmap.QuasiregularMaps
 
@@ -1083,17 +1105,22 @@ x in its source, and let Reg(f) be the set of such x. Prove: (R1) one chart of t
 at x suffices to test membership, and Reg(f) is open; (R2) if h : X → Y agrees near x with an
 open partial homeomorphism whose chart representatives lie in the groupoid, and g : Y → M, then
 h(x) ∈ Reg(g) if and only if x ∈ Reg(g ∘ h); (R3) if a pseudometric inducing the topology of X
-makes the charts of some atlas covering X locally bi-Lipschitz, then Reg(f) = Lip(f), in particular
-for X = E with its own chart; (R4) if x ∈ Reg(f) and d(g(a), g(b)) ≤ C d(f(a), f(b)) for (a, b)
-near (x, x), C real, then x ∈ Reg(g). The groupoids `contDiffGroupoid n 𝓘(𝕜, E)` for n ≥ 1 and
-𝕜 = ℝ or ℂ satisfy the hypothesis (Mathlib `ContDiffAt.exists_lipschitzOnWith`). Route: compose
+makes every chart of some family of charts of the maximal atlas of G covering X locally
+bi-Lipschitz, then Reg(f) = Lip(f), in particular for X = E with its own chart; (R4) if
+x ∈ Reg(f) and d(g(a), g(b)) ≤ C d(f(a), f(b)) for (a, b) near (x, x), C real, then x ∈ Reg(g).
+The groupoids `contDiffGroupoid n 𝓘(𝕜, E)` for n ≥ 1 and 𝕜 = ℝ or ℂ satisfy the hypothesis
+(Mathlib `ContDiffAt.exists_lipschitzOnWith`). Route: compose
 Lipschitz bounds on smaller neighbourhoods; for openness, a ball on which f ∘ φ⁻¹ is Lipschitz is a
 neighbourhood of each of its points; (R2) and (R3) are the same argument applied to the map and its
 local inverse; for (R4) multiply a chart bound for f by |C|. Checks: the map x ↦ |x|^(1/2) of
 ℝ has Reg = ℝ ∖ {0}; for the groupoid of all homeomorphisms of ℝ the chart x ↦ x³ at 0 makes
 the identity map fail the test while the identity chart passes it, so the bi-Lipschitz hypothesis on
-G is needed for (R1). It complements §2.8, whose maps go between Riemannian manifolds and are
-continuous by definition. (OAI26SAClib, Lip.lean and RS/RSCore.lean, def NiceAt and class GoodMetric.)
+G is needed for (R1); in (R3) the charts must lie in the maximal atlas: for the smooth groupoid of
+ℝ and the pseudometric |x^(1/3) − y^(1/3)|, the homeomorphism x ↦ x^(1/3), which is not in the
+maximal atlas, is an isometry onto ℝ, and as a map into ℝ it is in Lip at every point but not in
+Reg at 0, since composed with the identity chart it is not Lipschitz near 0. It complements §2.8,
+whose maps go between Riemannian manifolds and are continuous by definition. (OAI26SAClib, Lip.lean
+and RS/RSCore.lean, def NiceAt and class GoodMetric.)
 *Needs:* Mathlib `StructureGroupoid`, `StructureGroupoid.maximalAtlas`, `HasGroupoid`,
 `LipschitzOnWith`, `ContDiffAt.exists_lipschitzOnWith`.
 
@@ -1166,7 +1193,7 @@ Consumed: the joint form at almost every point of an open set on which f is Lips
 
 - §1.1: the energy density ½|du|² of a differentiable map, for the normalisation (Conventions, §3.6).
 - §1.2: the Korevaar–Schoen approximate densities e_ε with c₂ = 1/π, the energy E(u; U) and the
-  energy density of a map in W^(1,2)_loc(Ω, X), as stated there (§3.6).
+  energy density of a map in W^(1,2)_loc(Ω, M) into a complete metric space M, as stated there (§3.6).
 
 **A section the package adds at the end of HarmonicMapsDictionary Layer 1: the infinitesimal
 parallelogram law.** Let E be a real normed space and M a metric space satisfying the quadrilateral
