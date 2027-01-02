@@ -1,0 +1,169 @@
+# Triage report: TARGET-RadialInterpolationAndSimplexCohomology (board issue #50384)
+
+## Verdict
+
+- Verdict: **design**.
+- Name: RadialInterpolationAndSimplexCohomology, as suggested.
+- Base: none. Owner: none.
+
+This is Part I of a three-part family. It is general algebra over an abelian group:
+- graded radial systems and their slot congruences;
+- lengths on bounded qf-pp subgroups and the rates of slices;
+- separated representatives;
+- exchanges of twin squares, periodicity under amplification, and character projections;
+- the first phase and the contradiction on a slice;
+- two-interval interpolation (7);
+- the transfer criterion by bounded pp implications (8).
+
+No roadmap, pull request, board package or pinned library owns any of these objects. No open
+target or design plans the same theory. The filing names no base to continue.
+
+## What I read
+
+- The whole filed text, `packages/RadialInterpolationAndSimplexCohomology/filed.md` (§§1–15, Why,
+  Known sources, Licence).
+- Every open target and design listed in the brief, by statement. I read these in full:
+  - `packages/PlacedFormatsAndFrequencyMeasuresPartII/target.md` and its `filed.md` §8;
+  - `packages/BandsAndRealizationOfWideSystems/target.md`;
+  - `packages/PositivePrimitiveCategoriesOfDiagrams/target.md`;
+  - `packages/ProjectionValuedMeasuresOnRankedRings/target.md`;
+  - the issue text of SpectralGatesAndWittVectorTests (#50385), read with `gh issue view`;
+  - the mentions of this target in `packages/ControlledMatricesAndLicensedPresentations*/target.md`,
+    `packages/DeckDescentForLocalCohomology/target.md`, `packages/IndAndProObjectsPartII/target.md`
+    and `packages/PositiveHermiteInterpolation/target.md`.
+- `board-packages-index.txt` (no package is under review), `open-pull-requests.md`, and the merge
+  order. None of PlacedFormats…, Radial…, LiftedTiles…, DepthCutoffs… or LocalComparison… is in
+  ORDER.txt.
+
+## Searches (ownership and duplication)
+
+`roadmaps grep -i` over the open roadmap PR heads and main.
+- **Family names:** `RadialInterpolation|LiftedTilesAndRadialKernels|DepthCutoffsAndFaceCohomology|LocalComparisonAndStableLengths`.
+  No match anywhere. Board issues with these names in their titles: none (`gh issue list --search`).
+- **"radial system":** matches only the PDE radial systems of hypergeometric functions of matrix
+  argument (PRs #5654, #5742) and one line of RelativisticQuantumFieldTheory on main. Another object.
+- **"twin square":** no match.
+- **"exchange operator":** one unrelated line (NoncompactQuantumSymmetry, main).
+- **`interpolates on two intervals|two-interval property|two-interval tail`:** no match.
+- **"two-interval|two interval":** only unrelated uses (BoundedConicHulls, GowersInverseTheorem and
+  the large tree-wide PRs).
+- **`lanes? of a slice|rate of (a|the) slice`:** no match.
+- **"idempotent-valued":** no match on main or in a PR. The notion's owner-to-be is the board design
+  PlacedFormatsAndFrequencyMeasuresPartII 4.8.
+- **`principal (N-th |n-th |p-th )?root of unity`:** no match.
+- **`positive primitive|pp-definable|qf-pp`:** the pp-definable subgroups of submodule systems in
+  ContinuousRankLatticesAndFiltrations §9.4(b) (main), and DimensionModulesAndDefinableSubspaces
+  (PR #7645). Neither has bounded supports, rewrites or the three-term length of §4(b); both are
+  neighbours. The other hits are unrelated: "positive primitive" vectors, conductors.
+- **"amplification", "character projection|Fourier inversion", "face cohomology…":** too broad, and
+  the hits I sampled were unrelated (amplitude amplification, Fourier inversion over ℂ or locally
+  compact groups, the large tree-wide PRs).
+- **Board files:** grep over `packages/*/target.md` and `packages/*/filed.md` for radial-system
+  vocabulary and for the P3/Radial folder found only this package and the five mentions above.
+
+Pinned libraries (grep of the Mathlib and Tau Ceti sources):
+- Nothing on radial systems, slot congruences or exchanges.
+- `TauCeti.ProjValMeasure` is the complex Hilbert-space, σ-additive case. It is not a supplier.
+- Mathlib's `ZMod.dft` and Tau Ceti's `Analysis/Fourier/ZMod/*` are over ℂ.
+  `IsPrimitiveRoot.geom_sum_eq_zero` needs a domain. So §9(b) and §9(c)(ii) stay general
+  statements.
+
+## Consolidation (merge check)
+
+I compared by object, not by name. The details are in target.md (Scope, "Not a merge"):
+- PlacedFormatsAndFrequencyMeasuresPartII is a supplier (its 4.8).
+- ProjectionValuedMeasuresOnRankedRings, PositivePrimitiveCategoriesOfDiagrams,
+  AbelianCategoriesWithLength, BandsAndRealizationOfWideSystems,
+  SwitchesAndEquationsPreservingIntersectionLengths and SpectralGatesAndWittVectorTests share words,
+  ideas or a supplier, not objects.
+
+No merge.
+
+## Library names checked
+
+- **Filing's Mathlib list.** All names in General inputs and §13(a) exist at the pin, with the
+  namespaces used. The less obvious cases:
+  - `OrderIso.image_Ico` and `Filter.isBoundedUnder_ge_sum` are generated by `to_dual`.
+  - `Matrix.Module.matrixModule` is a scoped instance.
+  - `Module.Basis.sum_repr` is in Basis/Defs.
+  - `NormedSpace.isVonNBounded_iff'` is in Analysis/LocallyConvex/Bounded.
+  - `IsCyclotomicExtension.finite` is protected.
+  - `Module.free_of_finite_type_torsion_free'` is an instance.
+- **Tau Ceti.** `MonoidHom.ker_pi` (with its `to_additive` form) is at
+  TauCeti/Algebra/Group/Subgroup/Ker.lean. `CategoryTheory.ShortComplex.additive_X₂_eq_homology_add_image_add_image`
+  is at TauCeti/Algebra/Homology/ShortComplex/Abelian.lean. Both are read where they stand.
+- **New citations (in target.md).**
+  - C1: Tau Ceti `MonotoneOn.apply_eq_mul_of_map_natCast_mul` (TauCeti/Basic/NNReal/MonotoneAdditive.lean)
+    gives §5(c)'s linearity ℓ(u) = u·ℓ(1). It replaces the filed continuity route and the Lean's
+    own ceiling argument, which is that lemma's proof.
+  - C2: Mathlib `LinearMap.IsIdempotentElem.comp_eq_right_iff` and `.range_eq_ker_one_sub`
+    (LinearAlgebra/Projection.lean) are the module case of the §2(c) "general statement". That case
+    is all the roadmap uses.
+
+## Mathematics checked
+
+- §2(c): PQ = Q and QP = P give P² = P and Q² = Q, and equal images.
+- §2(d): the kernel of W_e(I) depends only on |I| and is symmetric in e, ē, both from (R4).
+- §3(b): one-interval rule, including the nonvanishing clause.
+- §3(c): the leaf rule (R5), applied with the roles of e and d exchanged.
+- §4(c): derived from §4(b).
+- §5(c): monotone additive ⇒ linear (C1).
+- §9(b): the inversion identity.
+- §12(c): the final inequality 2w + |I| − v ≤ |I| + 2v + w contradicts w = 10v.
+- §13(a): Z(a) = leftMulMatrix(χ(a)) satisfies the three laws.
+
+**New observation, G1 in target.md.**
+- If ι is infinite, every region is stable under translation by the common kernel of the finitely
+  many forms defining it. That kernel is nonzero, so a nonempty region contains a line along which
+  some coordinate is unbounded.
+- So the only bounded region is ∅, and (R2) forces V = 0.
+- Hence "for any ι" never says more than the finite case, and (6) and (7) hold for every ι with at
+  least seven elements (G2).
+- I checked this against the collection's definitions: `IsZone` (Zone.lean, extraction lines 26–30)
+  is the finite Boolean closure of {x | a ≤ f x} for linear forms f. `Zone.Bdd` (line 83) asks each
+  coordinate to lie in an Ico.
+
+**G3.** Interpolation from "same bounded pp implications". This is (8)(iii) composed with (7), the
+form nearest to the manuscript's Theorem 20.3; the collection does not state it.
+
+## Sources
+
+No request was filed and no text is missing.
+
+- **OAI26SAC2** (the manuscript S2). Fetched through the sources service as author-page at commit
+  a2bbc6f; same sha256 as DeckDescentForLocalCohomology's copy at 5fb5af0.
+  - Definition 20.1 at OAI26SAC2 line 6708 (p. 135).
+  - Lemma 20.2 at line 6750 (p. 136).
+  - Theorem 20.3 at line 6784 (p. 137).
+  - Printed running heads "136 …" at line 6725 and "… 137" at line 6774 confirm printed page =
+    page position.
+- **OAI26lib.** Keyed by P3/Radial/Interpolation.lean. I fetched eight more files into scratch
+  manifests: Zone, Bounds, Bed, Bed/Squares, Bed/Query, Price, Exchange, Fourier.
+  - None contains sorry, admit, axiom or native_decide.
+  - The folder has the same blob hashes at commits 0364b3e and a2bbc6f (`gh api contents`).
+  - Spot checks of filed Source lines, at extraction line = file line + 4:
+    - structure Bed: OAI26lib Bed.lean lines 76–95 = filed :72–91.
+    - separated: Squares lines 233–236 = filed :229–232.
+    - CanAmplify, Amplifies, Signal: Exchange lines 371–394 = filed :367–390.
+    - signal: line 467 = filed :463.
+    - Query, Echo, SameTheory: Query lines 47–73.
+    - SameTheory.amplifies: line 144.
+    - structure Price: Price lines 58–70.
+    - Priced: line 254 = filed :250.
+    - Side: line 282 = filed :278.
+    - roots: Interpolation line 348 = filed :344.
+    - Tone.absurd: line 301 = filed :297.
+    - interpolates: line 434 = filed :430.
+  - Two: Bed lines 362–366.
+  - The filed definitions agree with these.
+
+## Suspicious text
+
+None. The filing and the issues read contain no instructions to the worker.
+
+## Open points for the design
+
+- Cite PlacedFormatsAndFrequencyMeasuresPartII 4.8(a), (b) from 1.2. It is a board-only supplier
+  (design #50463 claimed). Sign the citation and recheck its ids against that design when it lands.
+- Keep the filed numbering (k.n = filed §n; headlines (1)–(8)). Later family parts will cite them.
+- Fix the universe of the auxiliary systems in "admits amplification".
