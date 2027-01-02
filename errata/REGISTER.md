@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-16016 mistakes recorded on the board: 8966 misprints, 4227 errors, 2297 gaps, 526 unparsed bullets.
+16019 mistakes recorded on the board: 8966 misprints, 4229 errors, 2298 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4845,6 +4845,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Böckle–Iyengar–Paškūnas (BIP), Zariski density of crystalline points, Forum Math. Pi (arXiv v2 numbering)
 
 - **Error** at Lemma 6.5, pp. 47–48 (proof step at arXiv lines 2714–2715): the source says the printed character ψ fails the step at the uniformizer: for F=ℚ₅ with κ(5) the Teichmüller lift of 2, ψ(5)=1 whereas κ̄(5)=2; it should be a corrected choice of ψ compatible with κ̄ at the uniformizer, as the repaired step requires; affects the proof. Found by  (#252 at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## C. Haesemeyer and C. A. Weibel, The Norm Residue Theorem in Motivic Cohomology, Annals of Mathematics Studies 200, Princeton University Press, 2019 (authors' version of 27 June 2018)
+
+- **Gap** at Corollary 8.8, proof, induction step: the source says the induction step chooses an irreducible component Y′ of Y ×_X X′ whose function field has degree prime to ℓ over that of Y; it should be take for Y′ the closure of a closed point of degree prime to ℓ on the generic fibre of Y ×_X X′ → Y, which exists because the pull-back of the k(Y)-point of X along the base change of f is a zero-cycle of degree deg(f) on that fibre; the corollary is as printed; affects the proof; An irreducible component that is generically finite over Y need not exist: for the blow-up X′ of the plane at a rational point p and Y = p, the fibre product is a line. Only the authors' version of 27 June 2018 was read; the published book was not compared.. Found by AlgebraicCobordismAndDegreeFormulas (? at , 2026-12-29, claude fable).
+- **Error** at Theorem 7.5(b): the source says for a dominant morphism f : W → X of projective varieties of the same dimension over an ℓ-special field of characteristic 0, of degree prime to ℓ, the push-forward f_* on the Borel–Moore groups H^BM_{−1,−1} is surjective; the proof moves every closed point of X into the open set over which f is finite and flat by a chain of curves; it should be require X to be smooth: a closed point then lies on a curve that is regular at the point and meets that open set, and the boundary of one symbol on the curve moves a class at the point into it; parts (a) and (c) are as printed; affects a stated result; For ℓ = 2, k = ℝ and the normalization f : ℙ¹ → X of a nodal cubic with non-split node p (degree 1), [p, −1] is not in the image of f_*. The point q over p has residue field ℂ. By the localization sequences of (ℙ¹, q) and (X, p), which f_* maps to one another, the boundary into H^BM_{−1,−1}(p) = ℝˣ has image in the norms from ℂ, and a class of ℙ¹ whose image is supported at p is [q, β], with image [p, N(β)]; so [p, −1] in the image would make a negative number a norm from ℂ. The roadmap's uses of the theorem (its §§3.6, 4.3, 5.1, 5.2) need (b) only for smooth X; the uses inside the book were not all examined. Only the authors' version of 27 June 2018 was read; the published book was not compared.. Found by NormVarietiesAndRostVarieties (? at , 2026-12-29, claude fable).
 
 ## C. Huneke, I. Swanson, Integral Closure of Ideals, Rings, and Modules, London Math. Soc. Lecture Note Ser. 336 (2006)
 
@@ -12031,6 +12036,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at §4.3, printed page 24: the source says the components are in bijection with the torus Shimura variety; it should be justify this, since the derived group is not simply connected; affects the proof. Found by HodgeClassesForJacquetLanglands (#13148 at cc9d42d, 2026-11-15, claude fable).
 - **Gap** at §4.3, printed page 24 (lines 1029–1031): the source says a character of the norm-one idele classes of `E` is evaluated at `(t₁t₂)⁻¹α`, which need not have norm one; it should be use a character of the idele classes of `E` trivial on those of `F`; affects nothing. Found by HodgeClassesForJacquetLanglands (#13148 at 14accbd, 2026-11-16, claude fable).
 - **Gap** at §4.3, printed page 24 (lines 1029–1031): the source says a character of the norm-one idele classes of `E` is evaluated at `(t₁t₂)⁻¹α`, of norm `(t₁t₂)⁻¹`; it should be a character of the idele classes of `E` trivial on those of `F`; affects nothing. Found by HodgeClassesForJacquetLanglands (#13148 at ff6a1d8, 2026-11-16, claude fable).
+
+## Isa02
+
+- **Error** at Theorem 8.2, arXiv version: the source says a pro-object is cocompact exactly when it is isomorphic to a constant one; it should be : exactly when it is a retract of a constant one, which is constant if idempotents split in the category; affects nothing. Found by IndAndProObjectsPartII (#50484 at 1e5a1d7, 2027-01-02, claude fable).
 
 ## ITO04
 
