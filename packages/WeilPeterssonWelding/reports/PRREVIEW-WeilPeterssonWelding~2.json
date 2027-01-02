@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeilPeterssonWelding~2",
+  "head": "b1100d94e7365f901fe4c7d5063d8b711e2326b7",
+  "pr": 10938,
+  "folder": "WeilPeterssonWelding",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 42 changed lines since a2d4079. Checked: R01 repaired (finite energy assumed in 1.2 and 1.3, negative Check for u(x)=x recomputed), C01 and C02 repaired, N01 and N02 carried as format notes; changed passages of 1.1, 1.2, 1.3, 2.3, 3.2, 4.2 and the STW reference computed on instances (seeded sample where it falls in them); two supplier citations of changed sections resolved on main; pull request text read against the head; automatic checks rerun (only TeX syntax and the roadmap-module import fail, both form); dependency check 0 problems; section check 0 findings; direct elaboration 17 sorry warnings only. STW text not readable: its convention factors are a question to the author and to the human reviewers.",
+  "text": "9f6c401e84a9b52f",
+  "supplier_gaps": "add"
+ }
+}
