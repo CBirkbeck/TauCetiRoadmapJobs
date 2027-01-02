@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularPoissonGeometry~9",
+  "head": "62d2beca45872e9977622d62d28054c6e12dce8c",
+  "pr": 10052,
+  "folder": "SingularPoissonGeometry",
+  "date": "2027-01-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 42 changed lines since 0097bca. Checked prior R01, §§3.3(4) and 3.4 including sampled polar step, Michor, supplier citations and compact Lean specialization, ownership, PR description and outside changes. Targeted build, supplier-gap, dependency and section checks passed. Direct elaboration gave only sorry warnings. Two GRH files outside the roadmap folders block acceptance.",
+  "text": "f683fc76b80841a8",
+  "supplier_gaps": "add"
+ }
+}
