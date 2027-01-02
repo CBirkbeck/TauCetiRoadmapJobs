@@ -984,7 +984,7 @@
      ],
      "locator": {
       "source": "OAI26SAC2",
-      "where": "Lemma 55.3(1), p. 389, and the second sentence of Theorem 55.6, p. 391 (graph form, manuscript); no declaration in the collection"
+      "where": "Lemma 55.3(1), p. 389, and the third sentence of Theorem 55.6, p. 391 (graph form, manuscript); no declaration in the collection"
      },
      "prerequisites": [
       "mathlib:Quiver",
@@ -1032,7 +1032,7 @@
  "consumers": [
   {
    "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatricesPartIII",
-   "what": "the grading by slack 4.15(c) for rank estimates; instances of 0.2(e)"
+   "what": "the grading by slack 4.15(c) for rank estimates; instances of 0.2(e) (its sections 2(c), (d) and 13 in the family's numbering)"
   },
   {
    "roadmap": "RankTestsAndFrameConditionsPartIII",
