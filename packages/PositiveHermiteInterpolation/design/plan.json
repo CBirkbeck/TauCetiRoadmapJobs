@@ -586,7 +586,7 @@
      "prerequisites": [
       "mathlib:HasCompactSupport.contDiff_convolution_left",
       "tauceti:HasCompactSupport.iteratedFDeriv_convolution_left",
-      "mathlib:MeasureTheory.Measure.addHaar_sphere",
+      "mathlib:MeasureTheory.Measure.addHaar_sphere_of_ne_zero",
       "mathlib:tsupport_iteratedFDeriv_subset",
       "mathlib:LowerSemicontinuous.measurable",
       "mathlib:IsOpen.mul_left"
@@ -654,7 +654,7 @@
    "sections": [
     "§0.12"
    ],
-   "what": "unordered sums of absolutely seminorm-summable families in quasi-complete locally convex spaces, applied to E_a(J;V)"
+   "what": "unordered sums of absolutely seminorm-summable families in quasi-complete locally convex spaces, applied to E_a(J;V) for complete V"
   }
  ],
  "consumers": [
