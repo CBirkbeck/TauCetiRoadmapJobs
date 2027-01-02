@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PositiveHermiteInterpolationPartII"
+
+[[source]]
+id = "OAI26AHPI"
+authors = "OpenAI"
+title = "Artin holomorphy and positive interpolation"
+year = 2026
+venue = "OpenAI Math Release preprint, December 25, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Section 6: Theorem 6.4 with (6.3), (6.4) (p. 23); Corollary 6.5 (p. 23); Lemma 6.7 and the product (6.5) (p. 24); Lemma 6.8, Definition 6.9 with (6.6), Lemma 6.10 with (6.7) (p. 25); Lemma 6.11 (p. 26); proof of Theorem 6.4 and Remark 6.12 (pp. 27-28)"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T10:37:14Z"
+sha256 = "3e1c369c635ffd3428b690c7afb231ba6f17d754a9d49a4ccdcbccd12d303d99"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Folder preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026 of openai/math at commit 0364b3e, Apache-2.0; the same blob (same sha256) as at the head a2bbc6f of 2026-12-31, and the same key as in the base PositiveHermiteInterpolation. Printed page numbers equal the page positions (running heads checked on pp. 22, 23, 24 and 25). Section 6 occupies pp. 22-28."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+[[source]]
+id = "OAI26AHPIlib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Blaschke.lean and the files named in version_note"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Blaschke.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Blaschke.lean"
+fetched_at = "2027-01-02T10:37:23Z"
+sha256 = "7ca7e6b155e1e8cd33b2dcf2ed62970921ecf31aef2cd3d6762d9d1b95a4bc84"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Commit a2bbc6f of openai/math, Apache-2.0; the same key as in the base PositiveHermiteInterpolation (which keys it by BSD/P1/Decay.lean). Keyed here by BSD/P1/Interpolation/Blaschke.lean; BSD/P1/Interpolation/{Cluster, Contours, Inversion, Rademacher, CoinLaw/Average, Majorant, Packets, Step}.lean and BSD/P1/{Vertical, Padding}.lean were read at the same commit through the same service. The P1/Interpolation files are the same blobs at commit 0364b3e. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8"]
