@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EntropyTopologiesAndProbes"
+
+[[source]]
+id = "OAI26SAC1"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology I. Construction and Riemann–Roch"
+year = 2026
+venue = "OpenAI Math Release preprint, December 25, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definitions 47.1–47.3 (pp. 354–355) and Proposition 47.4 (pp. 355–356)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T09:58:18Z"
+sha256 = "21323c3f3258581e5b81f430eeedfbe57edfb272678686cc890a12df74741ac7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026 of openai/math at commit a2bbc6f, Apache-2.0. Printed page numbers equal the page positions (checked at pp. 355 and 356). Section 47 (Definitions 47.1–47.3, pp. 354–355; Proposition 47.4, pp. 355–356). Compared only (filed section 17); no statement rests on it."
+cited_for = ["17"]
+
+[[source]]
+id = "OAI26SAC2"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology II. Comparison to Galois cohomology"
+year = 2026
+venue = "OpenAI Math Release preprint, December 25, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definitions 9.5 and 9.7 (p. 50), Proposition 9.8 (pp. 51–52) and Definition 9.9 (p. 52)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T09:59:22Z"
+sha256 = "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026 of openai/math at commit a2bbc6f, Apache-2.0. Printed page numbers equal the page positions (checked at pp. 50, 51, 52). Definitions 9.5 and 9.7 (p. 50), Proposition 9.8 (pp. 51–52), Definition 9.9 (p. 52). Compared only (filed sections 3 and 17); no statement rests on it."
+cited_for = ["3", "17"]
+
+[[source]]
+id = "OAI26SAClib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/ProbeCore.lean and the folder BSD/Probe"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/ProbeCore.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/ProbeCore.lean"
+fetched_at = "2027-01-02T09:59:23Z"
+sha256 = "6fcd0f91b1d998678ea8d5133822484061effecf8bce9c301a53ec7149082a51"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Commit a2bbc6f of openai/math, Apache-2.0. Keyed by BSD/ProbeCore.lean; the fourteen files BSD/Probe/{Logic, Topology, Sheaf, Sheafify, PreAb/Kernel, Limits, Product, Preadditive, Abelian, Part, RAb/Part/PartOps, PartProd, Capacity, Kit/RealDim}.lean were read at the same commit through the same service. The folder BirchSwinnertonDyer does not exist at commit 25d68c0, where the OAI26lib key of other packages of this collection is pinned, so this is a separate snapshot. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
