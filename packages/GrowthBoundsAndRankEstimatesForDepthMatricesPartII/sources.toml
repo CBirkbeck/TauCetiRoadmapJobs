@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GrowthBoundsAndRankEstimatesForDepthMatricesPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+version_note = "Commit 0364b3e (the merge that added the December 25 manuscripts and formalizations), the same commit as the base's key; the files of this part have the same blob hashes at the December 31 head a2bbc6f. Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by BSD/Depth/Chain.lean; BSD/Chain.lean, TopCat.lean, BSD/Depth/{Mat, MatChain, Mat/Map, Mat/Rescale, Biproduct, Shape, System, Defs, DepthBasic, Label, Regular, MPath/MPathCount, DepthCat, MatSystem}.lean read at the same commit; none contains sorry or axiom. Same key name as the collection's other manifests."
+locator_scheme = "section"
+locator = "folder lean/OAI/NumberTheory/BirchSwinnertonDyer: BSD/Depth/Chain.lean and the files named in the filed Source lines"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean"
+fetched_at = "2027-01-02T12:30:56Z"
+sha256 = "eefbd924ad0a7813dc8a68d216141e0bb3217ed83aa74eb3694d6402b0699191"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["0.1", "0.2", "0.3", "0.4", "0.5", "1.6", "1.7", "2.8", "2.9", "2.10", "3.11", "3.12", "3.13", "4.14", "4.15", "4.16", "4.17"]
+
+[[source]]
+id = "OAI26SAC2"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology II. Comparison to Galois cohomology"
+year = 2026
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026 of the authors' repository openai/math, commit 0364b3e, Apache-2.0; machine-written, not refereed. Definition 55.2 and Lemma 55.3 are on printed page 389, the entry convention of 55.2 and Definition 55.5 on page 390, Theorem 55.6 with its proof on page 391, Corollary 55.13 on page 394; printed page numbers equal page positions there."
+locator_scheme = "theorem"
+locator = "Definition 55.2, Lemma 55.3, Definition 55.5, Theorem 55.6, Corollary 55.13"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T12:31:56Z"
+sha256 = "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["What the manuscripts state"]
+
+[[source]]
+id = "OAI26SAC3"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology III. Periods, heights and regulators"
+year = 2026
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026 of the authors' repository openai/math, commit 0364b3e, Apache-2.0; machine-written, not refereed. Definition 39.1 is on printed page 273, Lemma 39.2 and Theorem 39.3 on page 274; printed page numbers equal page positions there."
+locator_scheme = "theorem"
+locator = "Definition 39.1, Lemma 39.2, Theorem 39.3"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T12:32:59Z"
+sha256 = "7aafcdcb865bf740f43ac0350369b9ae04b6d8720c0a382fa5f5ffc1e0a05aad"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["What the manuscripts state"]
