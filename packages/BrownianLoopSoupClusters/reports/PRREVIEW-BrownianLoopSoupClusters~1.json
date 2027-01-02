@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BrownianLoopSoupClusters~1",
+  "head": "7d61611302fff1af9299db3a79ab2b3f59502b43",
+  "pr": 10936,
+  "folder": "BrownianLoopSoupClusters",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 5,
+  "notes": "Full review. Sample: sections 1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 4.1, each recomputed (adversarial table of 20 rows). Locators: SW Lemmas 9.6-9.7 and VCL Lemma 4.5 read at arXiv v3 and v2; vdB (4) not readable. 15 library declarations opened at the pins; 6 Needs citations of PlanarBrownianLoopSoup resolved on main. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; signatures checked with #check; simp probe closes no sorried theorem. Form checks that failed (TeX delimiters, import of a roadmap module) are format notes. No filed text.",
+  "text": "265f632e357b2c48",
+  "supplier_gaps": "add"
+ }
+}
