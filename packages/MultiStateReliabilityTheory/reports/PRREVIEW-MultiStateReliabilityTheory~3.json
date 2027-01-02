@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MultiStateReliabilityTheory~3",
+  "head": "5de847f107634c866a970346529bd766a893bb1b",
+  "pr": 7198,
+  "folder": "MultiStateReliabilityTheory",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 42 changed lines since 4f58eaa. Checked previous repairs, the affected sample in §§2.1–2.2, 3.2–3.3 and 4.2–4.3, suppliers, overlap, and PR text. Targeted build, dependency, section and supplier-gap checks passed. Lean elaborated with 42 sorry warnings only. All 108 types agree and seven check probes closed. TeX remains. One Mathlib name was a false positive. External texts were unavailable.",
+  "text": "475420c1cf3ecbad",
+  "supplier_gaps": "add"
+ }
+}
