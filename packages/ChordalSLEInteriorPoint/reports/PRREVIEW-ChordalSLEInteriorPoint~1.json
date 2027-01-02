@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ChordalSLEInteriorPoint~1",
+  "head": "58eefd6c1cebf6766d912ecaa644b9314b440002",
+  "pr": 10935,
+  "folder": "ChordalSLEInteriorPoint",
+  "date": "2027-01-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Checked all seven sampled sections against S v2, L §3.2 and RS v4, the 46 supplier references, overlaps, PR text, fingerprints and automatic checks. Targeted build, dependency, section and supplier-gap checks passed. Direct elaboration, 38 signatures, 20 one-tactic probes, the stronger filtration clause and a downstream application checked. TeX and import form issues. Bonanno comparison unavailable.",
+  "text": "2aa72aa72718422e",
+  "supplier_gaps": "add"
+ }
+}
