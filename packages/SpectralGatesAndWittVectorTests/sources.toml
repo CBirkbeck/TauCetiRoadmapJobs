@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SpectralGatesAndWittVectorTests"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 0364b3e of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by BSD/H/Gates/Spectrum.lean; Shop, Boost, Bin, Ink, Clock, Sign, Selector and Knob/SelectorPair, SelectorRun, SelectorBoost of the same folder, and H/Placement.lean, were read at the same commit through the same service. Read as text, not built; cited by path and declaration name only."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Gates"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Gates/Spectrum.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Gates/Spectrum.lean"
+fetched_at = "2027-01-02T14:10:18Z"
+sha256 = "7886c1ef7c27a409e67ad7ab58c3986bc63e7b518c9d65934a53995eb5a6ee6b"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math, commit 25d68c0 (the same file, sha256 and key as in the other packages of this collection), Apache-2.0. Printed page numbers equal page positions: Section 3.6.3 with Definitions 3.113 and 3.114 on p. 244, Lemma 3.122 on p. 251, Definition 3.123 on p. 252. Compared only; no statement rests on it."
+locator_scheme = "theorem"
+locator = "Section 3.6.3, Definitions 3.113 and 3.114; Lemma 3.122; Definition 3.123"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2027-01-02T14:21:06Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["2", "10", "15", "17"]
