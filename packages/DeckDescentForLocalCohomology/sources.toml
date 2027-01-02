@@ -1,0 +1,57 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DeckDescentForLocalCohomology"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory/BirchSwinnertonDyer)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Deck: Defs.lean, Source.lean, Target.lean, Group.lean, Datum.lean, Datum/, Total/, Pair/, Compare.lean (theorem compare), SourceImpl/, API.lean (theorems sourceGood_disc and sourceGood_laur); BSD/LocalDegree.lean, BSD/Modular/TameRoot.lean, BSD/Common/Slice.lean, BSD/Common/Rep.lean, BSD/Common/CRep/Ambient.lean, BSD/ZHat.lean"
+url = "https://raw.githubusercontent.com/openai/math/5fb5af031f96140e0879663415a68e2969072960/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Deck/Compare.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/5fb5af031f96140e0879663415a68e2969072960/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Deck/Compare.lean"
+fetched_at = "2027-01-02T10:01:32Z"
+sha256 = "9700989df842a97ba0feb60439fb1759cd1ccf86d328f786688b1db0c22babb8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Commit 5fb5af0 of openai/math (2026-12-27), Apache-2.0; the folder BSD/P3/Deck is unchanged at the repository head of 2026-12-31. Keyed by P3/Deck/Compare.lean, the deck comparison theorem compare of the filing's section 7; API.lean and Defs.lean were read at the same commit through the same service. None of the three files has a sorry, an admit or an axiom; the other files of the locator were not read in triage. Machine-written, not refereed; read as text, not built; cited by file and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+[[source]]
+id = "OAI26SAC2"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology II. Comparison to Galois cohomology"
+year = 2026
+venue = "OpenAI Math Release preprint, December 25, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Section 22 (pp. 151-156): Theorem 22.1 (p. 151), Lemma 22.2 (p. 151, named only), Definition 22.3 (p. 152), Lemma 22.4 (p. 152), Lemma 22.5 (p. 154), conclusion of the proof of Theorem 22.1 (p. 155), Corollary 22.6 (p. 156, named only)"
+url = "https://raw.githubusercontent.com/openai/math/5fb5af031f96140e0879663415a68e2969072960/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/5fb5af031f96140e0879663415a68e2969072960/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T10:02:21Z"
+sha256 = "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026 of openai/math at commit 5fb5af0, Apache-2.0; S2 of the filing. Printed page numbers equal the page positions (running head read on p. 151). Compared only (section 10 of the filing); no statement of this roadmap rests on it."
+cited_for = ["10"]
+
+[[source]]
+id = "Fust2022"
+authors = "Paulina Fust"
+title = "Continuous Group Cohomology and Ext-Groups"
+year = 2021
+arxiv = "2106.04473v2"
+locator_scheme = "theorem"
+locator = "Lemma 2.1 (exponential law and coinduction from the trivial subgroup); Lemma 2.3 (contraction of the augmented homogeneous complex)"
+url = "https://arxiv.org/abs/2106.04473v2"
+fetched_from = "https://arxiv.org/pdf/2106.04473v2"
+fetched_at = "2027-01-02T10:02:28Z"
+sha256 = "a6bb6ed7e2b16f83b9831a0f47feb21307f58a1c6e2789ee6b51a04843455c08"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2027-01-02"
+venue = "Muenster J. Math. 15 (2022), 279-304; cited from the arXiv version read"
+version_note = "arXiv v2 (21 Jan 2022), read; the published numbering was not checked, so the arXiv v2 numbering is cited. Lemma 2.1 identifies homogeneous cochains in n+1 variables with continuous maps into n-variable cochains and continuous maps on G with coinduction from the trivial subgroup; Lemma 2.3 contracts the augmented homogeneous complex by evaluation at 1. Cited for the topological-coefficient steps of the general results of sections 1 and 8."
+cited_for = ["1", "8"]
