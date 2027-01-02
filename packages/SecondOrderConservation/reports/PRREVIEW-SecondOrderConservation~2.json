@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SecondOrderConservation~2",
+  "head": "40d4df9320e438f24bf8a246bf76d5e44d002b04",
+  "pr": 10924,
+  "folder": "SecondOrderConservation",
+  "date": "2027-01-02",
+  "findings": 10,
+  "blocking": 10,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "All 13 sampled sections, 51 adversarial rows, 27 supplier citations, overlap and pin audit. Targeted build, dependency, section and supplier-gap checks passed. One signature style hit. Direct Lean elaboration had only 32 sorry warnings. Checked 76 types, 32 tactic probes, downstream applications and a Lean countermodel. Publisher records verified. Full texts S, DM and H unavailable.",
+  "text": "31b6c685437f71c3",
+  "supplier_gaps": "add"
+ }
+}
