@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SwitchesAndEquationsPreservingIntersectionLengths"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Box.lean and the files named in version_note"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Box.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Box.lean"
+fetched_at = "2027-01-02T12:09:13Z"
+sha256 = "d98c69c633d5b61ffc375ff6978fb23f5ea545d4d0a9927c44710c57bfeea596"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Commit a2bbc6f (head of 2026-12-31) of openai/math, Apache-2.0; the BirchSwinnertonDyer/BSD folder is absent from the December 19 commit 25d68c0. The same key as OAI26lib in the other packages of this collection. Keyed by BSD/P2/Ops/Box.lean; the files BSD/P2/Ops/OpsCover.lean, Split.lean, Board.lean, Cubes.lean, Presentation.lean, Axis.lean and Cells.lean were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7"]
