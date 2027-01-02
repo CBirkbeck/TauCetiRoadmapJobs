@@ -2,7 +2,7 @@
  "roadmap": "ControlledMatricesAndLicensedPresentations",
  "title": "Controlled matrices and licensed presentations",
  "parent": null,
- "summary": "General algebra of idempotent matrix families: size controls and their ideals, the idempotent-complete additive category P(C) of idempotents modulo an ideal (equivalent to a Karoubi envelope of a quotient), transforms, reindexing and external products with their comparison isomorphisms and the pentagon, idempotent matrices over a ring with supports and change of rings, budgets, tame structures, matrix functions and local nets of subrings, and licensed projective families, equivalent to idempotents modulo the zero ideal and closed under tensor products over commuting supports. It serves the leading-term theorem for L-functions of abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties), through ControlledMatricesAndLicensedPresentationsPartII and the family roadmaps built on licensed families.",
+ "summary": "General algebra of idempotent matrix families: size controls and their ideals, the idempotent-complete additive category P(C) of idempotents modulo an ideal (equivalent to a Karoubi envelope of a quotient), transforms, reindexing and external products with their comparison isomorphisms and the pentagon, idempotent matrices over a ring with supports and change of rings, budgets, tame structures, matrix functions and local nets of subrings, and licensed projective families, equivalent to idempotents modulo the zero ideal and closed under tensor products over commuting supports. It serves the leading-term theorem for L-functions of abelian varieties over number fields (the planned LeadingTermsOfLFunctionsOfAbelianVarieties), through the planned ControlledMatricesAndLicensedPresentationsPartII and the planned family roadmaps to be built on licensed families.",
  "baseline": {
   "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
   "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
@@ -47,7 +47,7 @@
       {
        "name": "not_size_control_card_le_one",
        "kind": "non-example",
-       "statement": "The property 'every m_i has at most one element' is not closed under m + n, so it is the allowed property of no size control."
+       "statement": "Over a nonempty index set, the property 'every m_i has at most one element' is not closed under m + n, so it is the allowed property of no size control; over the empty index set it holds of the only shape family."
       },
       {
        "name": "integer_size_control",
@@ -274,7 +274,7 @@
       {
        "name": "zero_transform",
        "kind": "degenerate",
-       "statement": "T = 0 with sh = id is a transform and P(T) sends every object to a zero object."
+       "statement": "From C to itself, T = 0 with sh = id is a transform and P(T) sends every object to a zero object; when some C-allowed shape family is not D-allowed, T = 0 is no transform from C to D, its zero family not being D-good."
       }
      ]
     },
@@ -293,8 +293,7 @@
      "prerequisites": [
       "target:2.4.a",
       "target:1.2.c",
-      "mathlib:CategoryTheory.Idempotents.Karoubi",
-      "mathlib:CategoryTheory.Idempotents.functorExtension₂"
+      "mathlib:CategoryTheory.Idempotents.Karoubi"
      ],
      "api": [],
      "tests": []
@@ -506,8 +505,7 @@
       "target:2.5.d",
       "target:1.3",
       "mathlib:Matrix.kronecker_assoc",
-      "mathlib:Matrix.reindex",
-      "tauceti:Matrix.reindex_finProdFinEquiv_kroneckerMap_swap"
+      "mathlib:Matrix.reindex"
      ],
      "api": [],
      "tests": [
@@ -684,7 +682,7 @@
      "id": "3.8.a",
      "kind": "definition",
      "name": "Idem.Sent",
-     "statement": "For φ : R → R′, f ↦_φ f′ when the matrix of f′ is φ applied entrywise to that of f (same shapes); the relation is compatible with reindexing, Kronecker products, identities and products, and carries entries in S to S′ when φ(S) ⊆ S′.",
+     "statement": "For φ : R → R′, f ↦_φ f′ when the matrix of f′ is φ applied entrywise to that of f (same shapes); the relation is compatible with reindexing (a deduction from Matrix.submatrix_map, apart from the reindexing of columns by bijections), Kronecker products, identities and products, and carries entries in S to S′ when φ(S) ⊆ S′.",
      "hypotheses": [
       "φ : R → R′ a ring homomorphism"
      ],
@@ -750,8 +748,8 @@
       "where": "Log/LogDefs.lean (Budget, basic, u, comp, bump, Le, Fits)"
      },
      "prerequisites": [
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.1",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.2"
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.2"
      ],
      "api": [],
      "tests": [
@@ -781,8 +779,8 @@
      },
      "prerequisites": [
       "target:4.9.a",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.1",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.2"
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.2"
      ],
      "api": [],
      "tests": []
@@ -801,7 +799,7 @@
      },
      "prerequisites": [
       "target:4.9.a",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.1"
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1"
      ],
      "api": [],
      "tests": []
@@ -820,8 +818,8 @@
      },
      "prerequisites": [
       "target:4.9.c",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.2",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.3",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.2",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.3",
       "mathlib:Nat.card_sigma",
       "mathlib:Asymptotics.isBigO_top",
       "mathlib:Asymptotics.IsBigO.comp_tendsto",
@@ -852,7 +850,7 @@
      },
      "prerequisites": [
       "target:4.9.a",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.2"
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.2"
      ],
      "api": [],
      "tests": [
@@ -1373,7 +1371,7 @@
  "consumers": [
   {
    "roadmap": "ControlledMatricesAndLicensedPresentationsPartII",
-   "what": "Changes of coefficients, vectors and spanning sets, parameter-indexed subpresheaves, budget relaxation and bundles; cites 1.2(d), 1.3(a), 2.4(c), 2.5(b)-(d), 2.6, 3.7(b)-(d), 3.8, 4.9, 4.10(a), (c), 4.11(d), 5.12(a), (b), 5.13, 5.14(b), 5.15(b)."
+   "what": "Changes of coefficients, vectors and spanning sets, parameter-indexed subpresheaves, budget relaxation and bundles; planned, it is to cite 1.2(d), 1.3(a), 2.4(c), 2.5(b)-(d), 2.6, 3.7(b)-(d), 3.8, 4.9, 4.10(a), (c), 4.11(d), 5.12(a), (b), 5.13, 5.14(b), 5.15(b)."
   },
   {
    "roadmap": "ArithmeticModelsForRestriction",
