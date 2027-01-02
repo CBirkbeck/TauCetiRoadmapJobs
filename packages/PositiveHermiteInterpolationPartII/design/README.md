@@ -1,4 +1,4 @@
-# Roadmap: positive hermite interpolation, part ii: the blaschke product of the nodes, contour isolation of clusters, strip inversion, a positive majorant from random signs, and the iteration
+# Roadmap: positive Hermite interpolation, part II: the Blaschke product of the nodes, contour isolation of clusters, strip inversion, a positive majorant from random signs, and the iteration
 
 **Summary.** The end goal this roadmap serves, stated given named inputs, is that for each abelian
 variety over a number field the order of vanishing of its L-function at s = 1 equals the rank of its
@@ -22,14 +22,16 @@ of the half-plane Re z > −R/2 with zeros at the nodes converges on a strip and
 a power of 2 + |n| on the boundaries of rectangles Q_n that separate the nodes into clusters. A
 Gaussian contour integral of Hermite's type against B_m interpolates a holomorphic function on one
 cluster with Gaussian decay in Im z, and inverse transforms of such functions are bounded in 𝓔_b.
-A Rademacher series X = Σ ε_i π/(2y) over the positive nodes gives a function q = E φ_b(· − X) with
-q ≥ e^{−b|x|} whose transform vanishes to order m(y) at every nonzero node. Cutting translated
+A Rademacher series X = Σ ε_i π/(2y) over the positive nodes gives a function
+q = e^{b(1+σ)}·E φ_b(· − X), where φ_b(x) = e^{−b√(1 + x²)} and σ² = E X², with q ≥ e^{−b|x|} and
+with transform vanishing to order m(y) at every nonzero node. Cutting translated
 packets with intervals of E and iterating the discarded tails, which contract, proves the theorem.
 
 PositiveHermiteInterpolation supplies the function spaces and the matching calculus; Tau Ceti's
 half-plane Blaschke products, contour cycles and Mellin inversion carry the complex analysis;
 ProbabilisticAndMetricNumberTheoryPartII carries the two-sided transform, to which this roadmap adds
-weighted derivative bounds for the inverse transform on a strip; SeriesOfIndependentRandomVariables
+weighted derivative bounds for the inverse transform on a strip; MellinTransformOnWeightedSpaces
+carries the inversion theorem on a strip; SeriesOfIndependentRandomVariables
 and Tau Ceti's Rademacher law carry the random signs.
 
 Layer 1 builds the product, the contours, the cluster transforms with Hermite's contour formula,
@@ -38,12 +40,12 @@ construction and the iteration that proves the theorem.
 
 ## Conventions
 
-- **Numbering.** The family cites this roadmap's sections as §1–§8 with their clause letters; the
-  minor id is that number and every clause letter is kept: §§1–4 are 1.1–1.4 and §§5–8 are
-  2.5–2.8, so the clause §7(c) is 2.7(c). Added clauses take the next free letter: 1.3(e) (Hermite's
-  contour formula for cycles of absolutely continuous curves) and 2.8(d) (the theorem for
-  0 < a ≤ B, C > 0 and every logarithmically sparse m). The comparison with the manuscript is the
-  section *Comparison with the manuscript* near the end.
+- **Numbering.** The sections are numbered continuously through both layers, 1.1–1.4 in Layer 1
+  and 2.5–2.8 in Layer 2, and the clauses of a section carry letters: the clause (c) of section 2.7
+  is 2.7(c). Two clauses generalise the clauses before them: 1.3(e) (Hermite's contour formula for
+  cycles of absolutely continuous curves) and 2.8(d) (the theorem for 0 < a ≤ B, C > 0 and every
+  logarithmically sparse m). The comparison with the manuscript is the section *Comparison with
+  the manuscript* near the end.
 - **The base.** The first four sections of PositiveHermiteInterpolation are cited as its §§1.1–1.4,
   clause letters kept. From it: 𝓔_a, the seminorms ‖·‖_{a,k} (stated only for
   families bounded in 𝓔_a) and p_{w,k}, translates τ_t f(x) = f(x − t), the transform and its bounds,
@@ -77,9 +79,9 @@ construction and the iteration that proves the theorem.
 - **Constants.** "There are k, H, M_j depending only on (a, B, C, D) such that for every m, δ, E,
   T, J, f …" fixes the constants before the data: the order of the quantifiers is the one written.
   log is the natural logarithm and conj is complex conjugation.
-- **Status.** Each section carries the status the family gives it. *T1*: the route follows from
-  Mathlib, Tau Ceti, earlier sections and the cited sections, including the supplier addition named
-  in the section. *Definition(s)*: the defining items of a section, which carry no route. *General
+- **Status.** Each section ends with a status line, which says what its route rests on. *T1*: the
+  route follows from Mathlib, Tau Ceti, earlier sections and the cited sections, including the
+  section this roadmap adds to a supplier where the section names it. *Definition(s)*: the defining items of a section, which carry no route. *General
   statement*: a known result stated in general form, with its instance carrying T1.
 - **Sources.** OAI26AHPI is the manuscript, cited by printed number and page; OAI26AHPIlib is the
   formal library of the same collection, cited by file (relative to
@@ -206,9 +208,10 @@ heights h_n (n ∈ ℤ) with:
 - (iii) m(h_n) = 0 for every n, and every node lies in (h_n, h_{n+1}) for exactly one n.
 
 Such heights are a *system of boxes for (a, b, m, M)*, and the nodes in (h_n, h_{n+1}), with their
-multiplicities, are the *n-th cluster*. Explicitly, with c_h = (36R² + 64·I_0)·κ·D and
-c_w = 2R²·(1 + 4/a)², every natural M > max(2c_h, 2c_w·κ·D) works (OAI26AHPI, Lemma 6.8 and
-Definition 6.9, p. 25).
+multiplicities, are the *n-th cluster* (OAI26AHPI, Lemma 6.8 and Definition 6.9, p. 25).
+Explicitly, with c_h = (36R² + 64·I_0)·κ·D and c_w = 2R²·(1 + 4/a)², every natural
+M > max(2c_h, 2c_w·κ·D) works (the route below; OAI26AHPIlib, the proof of choose_boxes in
+P1/Interpolation/Contours.lean).
 
 Route (T1). Put ℓ(x) = log(1 + 2R²/x²) with ℓ(0) = 0, and ϖ(x) = −log|x| for 0 < |x| ≤ 1, else 0.
 1. ℓ(x) ≤ 18R²/W(x)² + 2ϖ(x), by cases x = 0, |x| ≥ 1 (log(1 + u) ≤ u and W(x) ≤ 3|x|) and
@@ -287,7 +290,7 @@ place of F; this gives the identities of (c) at every z of U off ∂Q_n. As the 
 z, holomorphy and orders in (c) are proved directly. For polynomial B with all zeros inside Γ, H is
 the Hermite interpolant of F at the zeros of B (ArithmeticInterpolationDeterminants §1.1,
 `Polynomial.ordinaryHermiteJet_bijective`; H = 0 for constant B), and F − H = B·r is the error
-formula (OAI26AHPI, proof of Lemma 6.10, p. 25, after Hermite's letter to Borchardt; Berenstein and
+formula (OAI26AHPI, proof of Lemma 6.10, p. 25, which gives the classical reference; Berenstein and
 Taylor, p. 132, (44), for interpolation on groups of zeros).
 
 Route (T1 for (a)–(c); (d), (e) general statements with the route written).
@@ -321,12 +324,12 @@ Route (T1 for (a)–(c); (d), (e) general statements with the route written).
 `TauCeti.Contour.Cycle.IsNullHomologous`,
 `TauCeti.Contour.Cycle.cauchyIntegralFormula_nullHomologous`,
 `TauCeti.Contour.Cycle.differentiableOn_integral_div_sub`,
-`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`, `Polynomial.ordinaryHermiteJet_bijective`
-(the polynomial instance after (e)).
+`TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`.
 
 Comparisons: the Cauchy-kernel case of the error formula at simple polynomial nodes is
 RungePhenomenonAndLebesgueConstants §3.1 (Tau Ceti `Lagrange.X_sub_C_mul_interpolate_inv_sub`); the
-polynomial Hermite jet map is ArithmeticInterpolationDeterminants §1.1; Tau Ceti
+polynomial Hermite jet map is ArithmeticInterpolationDeterminants §1.1, and Tau Ceti
+`Polynomial.ordinaryHermiteJet_bijective` identifies H in the polynomial instance after (e); Tau Ceti
 `AnalyticOnNhd.exists_polynomial_sub_eq_prod_pow_mul_and_iteratedDeriv_eq` gives a polynomial that
 agrees with a holomorphic function to prescribed orders at finitely many points.
 
@@ -359,29 +362,35 @@ on the strip |Re z| ≤ b* if b > 0, N ≥ 0, and at each z with |Re z| ≤ b, F
 ‖G^∨‖_{b,k} ≤ e^{kb + (k+1)²/2}·W(t)^k·N for every k, and on |Re z| < b the transform of G_j^∨ is
 G_j, with equal k-th derivatives for every k.
 
-Route (T1). (b) is the instance F = G_j, for every k, of the inverse-transform bounds that this
-roadmap adds to ProbabilisticAndMetricNumberTheoryPartII (the section *The inverse bilateral
-transform on a strip with weighted derivative bounds*, under From
-TauCetiRoadmap.ProbabilisticAndMetricNumberTheoryPartII below). For |Re z| ≤ b, s = |Im z − t| and
-l ≤ k: |z| ≤ W(t)·e^{b + s}, so max(1, |z|)^l·|G_j(z)| ≤ W(t)^k e^{kb}·e^{ks − s²/2}·N ≤
+Route (T1). The bound of (b) is the instance, for every k, of the section this roadmap adds to
+ProbabilisticAndMetricNumberTheoryPartII (the section *The inverse bilateral transform on a strip
+with weighted derivative bounds*, under From TauCetiRoadmap.ProbabilisticAndMetricNumberTheoryPartII
+below) on the strip −b < Re w < b, with base line Re w = 0 and F(w) = G_j(−w): its inverse transform
+is then G_j^∨, and both of its one-sided weights are e^{−b|x|}. For |Re z| ≤ b and s = |Im z − t|:
+max(1, |z|) ≤ W(t)·e^{b + s}, so max(1, |z|)^k·|G_j(z)| ≤ W(t)^k e^{kb}·e^{ks − s²/2}·N ≤
 e^{kb + (k+1)²/2}·W(t)^k·N·e^{−s}, since (k + 1)s − s²/2 ≤ (k + 1)²/2. Hence G_j(σ + iy) → 0 as
 |y| → ∞ uniformly for |σ| ≤ b, and the constant A_k of the addition is at most
-2·e^{kb + (k+1)²/2}·W(t)^k·N (∫ e^{−|y − t|} dy = 2), with 2/(2π) ≤ 1. Equality of the transform
-with G_j on the open strip gives equality of all derivatives there. The same conclusions also follow
-directly: differentiate under the integral (`hasDerivAt_integral_of_dominated_loc_of_deriv_le`) and
+2·e^{kb + (k+1)²/2}·W(t)^k·N (∫ e^{−|y − t|} dy = 2), with 2/(2π) ≤ 1. The transform identity is
+MellinTransformOnWeightedSpaces §3.2 for G_j on the strip |Re w| < b, whose hypotheses the same
+decay bound gives: G_j^∨(x) = `mellinInv 0 G_j (e^x)`, and the absolute convergence of the Mellin
+transform of `mellinInv 0 G_j` to G_j(z) is, by the Mellin bullet of
+ProbabilisticAndMetricNumberTheoryPartII §2.5 (u = e^x), the absolute convergence of
+∫ e^{zx} G_j^∨(x) dx to G_j(z). Equality of the transform with G_j on the open strip gives equality
+of all derivatives there.
+
+*Needs:* PositiveHermiteInterpolation §1.1; ProbabilisticAndMetricNumberTheoryPartII §2.5;
+ProbabilisticAndMetricNumberTheoryPartII Layer 2 (its section on the inverse bilateral transform on
+a strip with weighted derivative bounds, which this roadmap adds); MellinTransformOnWeightedSpaces
+§3.2.
+
+Another route, whose inputs are not prerequisites of this section, gives the same conclusions:
+differentiate under the integral (Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`) and
 shift the line to Re z = ±b by the sign of x for the bound; Fourier inversion
 (PositiveHermiteInterpolation §1.1(d)) for y ↦ G_j(iy), which is continuous and integrable with
 transform x ↦ 2π·G_j^∨(−x), integrable by that bound, gives the transform of G_j^∨ equal to G_j on
 the imaginary axis; the transform is holomorphic on |Re z| < b by the decay bound, and the identity
-theorem on the strip (`AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`) extends the equality.
-
-*Needs:* PositiveHermiteInterpolation §1.1; ProbabilisticAndMetricNumberTheoryPartII §2.5;
-ProbabilisticAndMetricNumberTheoryPartII Layer 2 (its section on the inverse bilateral transform on
-a strip with weighted derivative bounds); MellinTransformOnWeightedSpaces §3.2; Mathlib
-`hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
-`AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`, `Real.contDiff_fourier`,
-`Real.iteratedDeriv_fourier`; Tau Ceti `TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le`,
-`TauCeti.norm_mellinInv_le`, `TauCeti.mellin_mellinInv_eq`.
+theorem on the strip (Mathlib `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`) extends the
+equality.
 
 Locators: OAI26AHPI, proof of Lemma 6.10 (the function v_n and the shift of the line to
 Re z = ±b), pp. 25–26; OAI26AHPIlib, P1/Interpolation/Inversion.lean (StripGaussian, inverse,
@@ -417,9 +426,10 @@ cost, estimate, smooth, shift, iterated_bound, transform, jet, decay_and_norm) a
 1.1 uses PositiveHermiteInterpolation §1.2 (the kernel bound, for the summability of the factors
 and the Blaschke condition) and DiracScatteringAndNonlinearFourierTransform §7.1 (half-plane
 factors, through Tau Ceti's upper half-plane products). 1.2 uses 1.1 and PositiveHermiteInterpolation
-§1.2. 1.3 uses 1.1 and 1.2. 1.4 uses PositiveHermiteInterpolation §1.1 (the spaces 𝓔_b and Fourier
-inversion), ProbabilisticAndMetricNumberTheoryPartII §2.5, the section this roadmap adds at the end
-of ProbabilisticAndMetricNumberTheoryPartII Layer 2, and MellinTransformOnWeightedSpaces §3.2.
+§1.2. 1.3 uses 1.1 and 1.2. 1.4 uses PositiveHermiteInterpolation §1.1 (the spaces 𝓔_b),
+ProbabilisticAndMetricNumberTheoryPartII §2.5 (the Mellin adapter), the section this roadmap adds at
+the end of ProbabilisticAndMetricNumberTheoryPartII Layer 2 (the weighted bounds), and
+MellinTransformOnWeightedSpaces §3.2 (the transform identity).
 
 ## Layer 2: The positive correction, packets and the iteration
 
@@ -470,9 +480,10 @@ y ≠ 0 and k < m(y).
 
 **(d) Existence.** For b > 0 and D > 0 there are H > 0 and C_k > 0 (k ≥ 0), depending only on
 (b, D), such that every even multiplicity function m, logarithmically sparse with constant D and
-with gap δ from zero, has a positive majorant q for (b, m) with ‖q‖_{b,k} ≤ C_k·e^{H/δ} for every k.
-Explicitly, with Θ = κ·D·log 2, x_0 = bπ/2 and c = (3π/2)√Θ: H = b·c + 9x_0Θ and
-C_k = 1 + 2‖φ_b‖_{b,k}·exp(b(1 + c) + 9x_0²Θ) (OAI26AHPI, Lemma 6.7, p. 24).
+with gap δ from zero, has a positive majorant q for (b, m) with ‖q‖_{b,k} ≤ C_k·e^{H/δ} for every k
+(OAI26AHPI, Lemma 6.7, p. 24). Explicitly, with Θ = κ·D·log 2, x_0 = bπ/2 and c = (3π/2)√Θ:
+H = b·c + 9x_0Θ and C_k = 1 + 2‖φ_b‖_{b,k}·exp(b(1 + c) + 9x_0²Θ) (the route below; OAI26AHPIlib,
+the proof of exists_majorant in P1/Interpolation/Majorant.lean).
 
 **(e) Adding the majorant.** Let b > 0, q a positive majorant for (b, m), v a complex family bounded
 in 𝓔_b and N ≥ ‖v‖_{b,0}. Then p = Re v + N·q, with the same q at every label, is a nonnegative real
@@ -554,7 +565,8 @@ convolution theorem of (b)).
 **(a) Lifts.** Let 0 < a ≤ b, (h_n) a system of boxes for (a, b, m, M) and g a complex family on J.
 Put peak_n(g) = the supremum of 0 and all |ĝ_j(z)| with j ∈ J and z ∈ ∂Q_n, and
 lift_n(g)_j = (C_n ĝ_j)^∨ (both read with the total conventions). If g is bounded in 𝓔_a:
-- peak_n(g) ≤ 2^l·(4/a)·3^l·‖g‖_{a,l}/W(n)^l for every l ≥ 0 (OAI26AHPI, (6.6), p. 25);
+- peak_n(g) ≤ 2^l·(4/a)·3^l·‖g‖_{a,l}/W(n)^l for every l ≥ 0, an explicit form of OAI26AHPI, (6.6),
+  p. 25 (the constant as in OAI26AHPIlib, edgeCost and peak_rapid in P1/Interpolation/Packets.lean);
 - peak_n(τ_t g) ≤ e^{a|t|}·peak_n(g) for every real t.
 
 If moreover m is logarithmically sparse with constant D:
@@ -789,8 +801,7 @@ majorants with their existence and addition (2.5); peaks, lifts and packets (2.6
 one step and the contracting step (2.7); the iteration, interpolants, the working form, positive
 Hermite interpolation and its general form (2.8).
 
-The three general statements are stated here, at the generality their uses and the family call for,
-because the roadmaps nearest to them state narrower results: SeriesOfIndependentRandomVariables
+The three general statements are stated here, at the generality their uses call for, because the roadmaps nearest to them state narrower results: SeriesOfIndependentRandomVariables
 §3.4 states the almost sure criterion for ℕ-indexed random sign series, RungePhenomenonAndLebesgueConstants
 §3.1 the polynomial error formula at simple nodes, and Tau Ceti has the Mellin convolution of two
 functions (`TauCeti.hasMellin_mellinConv`).
@@ -802,8 +813,9 @@ Left to named owners and cited:
 - ProbabilisticAndMetricNumberTheoryPartII §2.5: the two-sided transform and its adapters; and the
   weighted derivative bounds for the inverse bilateral transform on a strip, a section this roadmap
   adds at the end of that roadmap's Layer 2 (under From TauCetiRoadmap.ProbabilisticAndMetricNumberTheoryPartII
-  below), of which 1.4(b) is an instance.
-- MellinTransformOnWeightedSpaces §3.2: transform-side inversion on a strip.
+  below), of which the bound of 1.4(b) is an instance.
+- MellinTransformOnWeightedSpaces §3.2: transform-side inversion on a strip, which gives the
+  transform identity of 1.4(b).
 - DiracScatteringAndNonlinearFourierTransform §7.1: Blaschke factors of the upper half-plane and
   meromorphic inner functions; Tau Ceti's half-plane Blaschke products with infinitely many zeros
   are used through the substitution ζ = i(z + R/2).
@@ -838,11 +850,17 @@ This roadmap does not treat the application to Artin zeros (OAI26AHPI, Corollary
   `Complex.integral_boundary_rect_eq_zero_of_differentiableOn`.
 - `Mathlib/Analysis/Analytic/Order.lean`: `natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero`,
   `analyticOrderAt_mul`.
-- `Mathlib/Analysis/Analytic/IsolatedZeros.lean`: `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`.
+- `Mathlib/Analysis/Analytic/IsolatedZeros.lean`: `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`
+  (the other route of 1.4).
 - `Mathlib/Analysis/Calculus/ParametricIntegral.lean`:
   `hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
 - `Mathlib/Analysis/Fourier/FourierTransformDeriv.lean`: `Real.contDiff_fourier`,
-  `Real.iteratedDeriv_fourier`.
+  `Real.iteratedDeriv_fourier` (the Fourier transform of a function with integrable moments up to
+  order n is `C^n`, with derivatives the transforms of the moments; in the route of the section this
+  roadmap adds to ProbabilisticAndMetricNumberTheoryPartII).
+- `Mathlib/Analysis/LocallyConvex/SeparatingDual.lean`: `SeparatingDual.eq_iff_forall_dual_eq`
+  (continuous linear functionals separate the points of a complex normed space; in the same route,
+  to pass from scalar to vector values).
 - `Mathlib/Probability/HasLawExists.lean`: `ProbabilityTheory.exists_iid`.
 - `Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean`: `MeasureTheory.lintegral_liminf_le` (Fatou).
 - `Mathlib/Probability/Moments/ComplexMGF.lean`: `ProbabilityTheory.complexMGF`,
@@ -889,17 +907,21 @@ This roadmap does not treat the application to Artin zeros (OAI26AHPI, Corollary
 - `TauCeti/Analysis/Calculus/ContDiff/PiecewiseC1On/AbsolutelyContinuous.lean`:
   `TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval`.
 - `TauCeti/LinearAlgebra/HermiteInterpolation.lean`: `Polynomial.ordinaryHermiteJet_bijective`
-  (a polynomial of degree below the total multiplicity is determined by its jets at the nodes; used
-  for the polynomial instance of 1.3(d)).
+  (a polynomial of degree below the total multiplicity is determined by its jets at the nodes;
+  comparison for the polynomial instance of 1.3(d)).
 - `TauCeti/LinearAlgebra/Lagrange.lean`: `Lagrange.X_sub_C_mul_interpolate_inv_sub`;
   `TauCeti/Analysis/Analytic/HermiteInterpolation.lean`:
   `AnalyticOnNhd.exists_polynomial_sub_eq_prod_pow_mul_and_iteratedDeriv_eq` (comparisons for 1.3).
-- `TauCeti/Analysis/MellinInversion.lean`: `TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le`
+- `TauCeti/Analysis/MellinInversion.lean`, in the route of the section this roadmap adds to
+  ProbabilisticAndMetricNumberTheoryPartII: `TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le`
   (shifting a Mellin inversion line between σ₀ ≤ σ₁ under analyticity on the closed strip off a
   finite set, integrability on both lines and uniform decay of the horizontal sides),
   `TauCeti.norm_mellinInv_le` (‖mellinInv σ f x‖ ≤ x^{−σ}/(2π)·∫‖f(σ + it)‖ dt for x ≥ 0),
+  `ContinuousLinearMap.map_mellinInv` (a continuous linear map between complex Banach spaces
+  commutes with the Mellin inverse on an integrable line, at x > 0),
   `TauCeti.mellin_mellinInv_eq` (for G integrable and continuous on the line Re s = σ with the
-  Mellin transform of its inverse convergent at σ, that transform recovers G on the line).
+  Mellin transform of its inverse convergent at σ, that transform recovers G on the line; the line
+  case on which MellinTransformOnWeightedSpaces §3.2 rests, a comparison here).
 - `TauCeti/Probability/Distributions/Rademacher/Basic.lean`: `TauCeti.Probability.rademacherMeasure`,
   `TauCeti.Probability.integral_rademacherMeasure`, `TauCeti.Probability.mgf_rademacherMeasure`
   (moment generating function cosh t).
@@ -930,35 +952,49 @@ This roadmap does not treat the application to Artin zeros (OAI26AHPI, Corollary
 - §2.5: the two-sided transform as `TauCeti.HasLaplace f s z volume`, the Mellin adapter u = e^t and
   translation.
 - **A section the package adds at the end of ProbabilisticAndMetricNumberTheoryPartII Layer 2: the
-  inverse bilateral transform on a strip with weighted derivative bounds.** Let b > 0, k ≥ 0 and F
-  holomorphic on |Re z| < b with F(σ + iy) → 0 as |y| → ∞ uniformly on closed substrips, with
-  y ↦ max(1, |σ + iy|)^k·F(σ + iy) integrable for every |σ| < b and
-  A_k = sup_{|σ|<b} ∫ max(1, |σ + iy|)^k·|F(σ + iy)| dy finite. Then
-  g(x) = (2π)⁻¹ ∫ e^{−iyx}F(iy) dy is C^k, with g^{(l)}(x) = (2π)⁻¹ ∫ (−σ − iy)^l e^{−(σ+iy)x}
-  F(σ + iy) dy for every |σ| < b and l ≤ k, satisfies sup_{x∈ℝ, l≤k} e^{b|x|}|g^{(l)}(x)| ≤ A_k/(2π),
-  and ∫ e^{zx}g(x) dx = F(z), absolutely convergent, on |Re z| < b. Route, through Tau Ceti and
-  Mathlib: (2π)⁻¹ ∫ e^{−(σ+iy)x}F(σ + iy) dy is `mellinInv σ F (e^x)`, so
-  `TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le` with no poles, between the lines
-  Re z = min(0, σ) and max(0, σ) (F is integrable on both, A_k being finite, and the uniform decay
-  controls the horizontal sides), gives g(x) = `mellinInv σ F (e^x)` for every |σ| < b; since
-  ∫ |σ + iy|^l |F(σ + iy)| dy ≤ A_k for l ≤ k, `Real.contDiff_fourier` and
-  `Real.iteratedDeriv_fourier` applied to x ↦ e^{σx}g(x) show that g is C^k with the formula above,
-  whence e^{σx}|g^{(l)}(x)| ≤ A_k/(2π) (`TauCeti.norm_mellinInv_le` for (−z)^l F(z) at e^x); let
-  σ → ±b by the sign of x. The transform identity at z with Re z = σ is `TauCeti.mellin_mellinInv_eq`
-  after u = e^x (F is integrable and continuous on that line, and the transform converges
-  absolutely since |g(x)| ≤ e^{−b|x|}A_0/(2π) and |σ| < b), read through the Mellin bullet of §2.5.
-  Its Checks: for F(z) = e^{z²}, g(x) = e^{−x²/4}/(2√π) and ∫ e^{zx}g(x) dx = e^{z²}; for
-  F(z) = e^{z²+z}, g peaks at x = 1. It needs §2.5, Mathlib `Real.contDiff_fourier`,
-  `Real.iteratedDeriv_fourier` and Tau Ceti `TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le`,
-  `TauCeti.norm_mellinInv_le`, `TauCeti.mellin_mellinInv_eq`; the line independence and the
-  transform identity are also the instance in t = e^x of MellinTransformOnWeightedSpaces §3.2, a
-  comparison only inside that section.
+  inverse bilateral transform on a strip with weighted derivative bounds.** It is stated in that
+  roadmap's setting: values in a complex Banach space V, the kernel e^{−st} of §2.5 and any strip.
+  Let a < b be real, c ∈ (a, b), k ∈ ℕ, and F : ℂ → V holomorphic on a < Re s < b, with
+  F(σ + iy) → 0 as |y| → ∞ uniformly for σ in each closed subinterval of (a, b), with
+  y ↦ max(1, |σ + iy|)^k·F(σ + iy) integrable for every σ ∈ (a, b), and with
+  A_k = sup_{a<σ<b} ∫ max(1, |σ + iy|)^k·‖F(σ + iy)‖ dy finite. Put
+  f(t) = (2π)⁻¹ ∫ e^{(c+iy)t} F(c + iy) dy. Then f is k times continuously differentiable on ℝ; for
+  l ≤ k its l-th derivative is the inverse transform on the same line of s^l·F(s),
+  f^{(l)}(t) = (2π)⁻¹ ∫ (c + iy)^l e^{(c+iy)t} F(c + iy) dy; and for l ≤ k, σ ∈ (a, b) and real t,
+  e^{−σt}‖f^{(l)}(t)‖ ≤ (2π)⁻¹ ∫ max(1, |σ + iy|)^k·‖F(σ + iy)‖ dy, so that
+  ‖f^{(l)}(t)‖ ≤ (A_k/2π)·e^{at} for t ≥ 0 and ‖f^{(l)}(t)‖ ≤ (A_k/2π)·e^{bt} for t ≤ 0. Route,
+  through Tau Ceti and Mathlib: with F̌(w) = F(−w), f(t) = `mellinInv (−c) F̌ (e^t)`. For every
+  continuous linear functional ℓ on V, `TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le`
+  with no poles, applied to ℓ ∘ F̌ between the lines Re w = −max(c, σ) and Re w = −min(c, σ) (F̌ is
+  integrable on both, A_k being finite, and the uniform decay controls the horizontal sides), moves
+  the line from c to σ; Tau Ceti's `ContinuousLinearMap.map_mellinInv` and Mathlib's
+  `SeparatingDual.eq_iff_forall_dual_eq` then give f(t) = (2π)⁻¹ ∫ e^{(σ+iy)t} F(σ + iy) dy for
+  every σ ∈ (a, b). For fixed σ, e^{−σt}f(t) is the Fourier transform of v ↦ F(σ − 2πiv), whose
+  moments of order l ≤ k are integrable since ∫ |y|^l‖F(σ + iy)‖ dy ≤ A_k; `Real.contDiff_fourier`
+  and `Real.iteratedDeriv_fourier` make it k times continuously differentiable with j-th derivative
+  (2π)⁻¹ ∫ (iy)^j e^{iyt} F(σ + iy) dy, and Leibniz's rule for f(t) = e^{σt}·(e^{−σt}f(t)) gives the
+  formula for f^{(l)} on the line Re s = σ. The bound at σ is `TauCeti.norm_mellinInv_le` for
+  w ↦ (−w)^l·F̌(w) at e^t, with |σ + iy|^l ≤ max(1, |σ + iy|)^k; let σ → a for t ≥ 0 and σ → b for
+  t ≤ 0. Its Checks, for F(s) = e^{s² + s} and c = 0: f(t) = e^{−(t+1)²/4}/(2√π) peaks at t = −1, in
+  agreement with the translation bullet of §2.5, and the kernel e^{−(c+iy)t} would put the peak at
+  t = 1; f′(0) = −e^{−1/4}/(4√π) ≈ −0.10985, and the multiplier −s in place of s would give
+  +0.10985; at l = 0 the bound e^{−σt}|f(t)| ≤ e^{σ² + σ}/(2√π) holds with equality at t = −2σ − 1,
+  while the weight e^{σt} in place of e^{−σt} fails at σ = −1, where sup_t e^{−t}f(t) = e²/(2√π)
+  ≈ 2.0844 exceeds 1/(2√π) ≈ 0.2821. It needs §2.5 (for the first Check only), Mathlib
+  `Real.contDiff_fourier`, `Real.iteratedDeriv_fourier`, `SeparatingDual.eq_iff_forall_dual_eq` and
+  Tau Ceti `TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le`,
+  `ContinuousLinearMap.map_mellinInv`, `TauCeti.norm_mellinInv_le`. The
+  independence of f from the line and the identity ∫ e^{−st} f(t) dt = F(s) on the strip are not
+  among its conclusions (its route moves the line only as a step): they are
+  MellinTransformOnWeightedSpaces §3.2 read through the Mellin bullet of §2.5, from which 1.4(b)
+  takes them.
 
 ### From TauCetiRoadmap.MellinTransformOnWeightedSpaces
 
 - §3.2: for F holomorphic on a strip, decaying uniformly on closed substrips and integrable on
   vertical lines, `mellinInv c F x` does not depend on c in the strip and its Mellin transform
-  converges absolutely to F; in t = e^x this is the transform identity of 1.4(b).
+  converges absolutely to F; read through the Mellin bullet of ProbabilisticAndMetricNumberTheoryPartII
+  §2.5 (u = e^x), this is the transform identity of 1.4(b).
 
 ### From TauCetiRoadmap.DiracScatteringAndNonlinearFourierTransform
 

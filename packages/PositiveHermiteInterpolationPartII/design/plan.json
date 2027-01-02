@@ -2,7 +2,7 @@
   "roadmap": "PositiveHermiteInterpolationPartII",
   "title": "Positive Hermite interpolation, part II: the Blaschke product of the nodes, contour isolation of clusters, strip inversion, a positive majorant from random signs, and the iteration",
   "parent": "PositiveHermiteInterpolation",
-  "summary": "Supplier roadmap for the end goal, stated given named inputs, that the order of vanishing at s = 1 of the L-function of an abelian variety over a number field equals its rank with the predicted leading coefficient (LeadingTermsOfLFunctionsOfAbelianVarieties). On the base PositiveHermiteInterpolation (§§1.1–1.4) it proves positive Hermite interpolation (2.8(c)): nonnegative families bounded in 𝓔_B, vanishing off a set with the interior corkscrew condition, whose transform jets at even logarithmically sparse imaginary nodes match those of a real family bounded in 𝓔_a up to common real offsets at zero, with the gap factor e^{H/δ}; and its general form for 0 < a ≤ B, C > 0 and every logarithmically sparse m (2.8(d)). Layer 1: half-plane Blaschke product of the nodes on a strip, systems of boxes, Gaussian cluster transforms with Hermite's contour formula (general statement, also for Tau Ceti cycles), strip inversion. Layer 2: the Rademacher series theorem for countable index sets, weighted Young inequality and convolution theorem (general statements), positive majorants, packets, steps kept in E, the contracting step and the iteration. One addition: the inverse bilateral transform on a strip with weighted derivative bounds, a section at the end of ProbabilisticAndMetricNumberTheoryPartII Layer 2.",
+  "summary": "Supplier roadmap for the end goal, stated given named inputs, that the order of vanishing at s = 1 of the L-function of an abelian variety over a number field equals its rank with the predicted leading coefficient (LeadingTermsOfLFunctionsOfAbelianVarieties). On the base PositiveHermiteInterpolation (§§1.1–1.4) it proves positive Hermite interpolation (2.8(c)): nonnegative families bounded in 𝓔_B, vanishing off a set with the interior corkscrew condition, whose transform jets at even logarithmically sparse imaginary nodes match those of a real family bounded in 𝓔_a up to common real offsets at zero, with the gap factor e^{H/δ}; and its general form for 0 < a ≤ B, C > 0 and every logarithmically sparse m (2.8(d)). Layer 1: half-plane Blaschke product of the nodes on a strip, systems of boxes, Gaussian cluster transforms with Hermite's contour formula (general statement, also for Tau Ceti cycles), strip inversion. Layer 2: the Rademacher series theorem for countable index sets, weighted Young inequality and convolution theorem (general statements), positive majorants, packets, steps kept in E, the contracting step and the iteration. One addition: regularity, derivatives and weighted bounds of the inverse two-sided transform on a strip, a section at the end of ProbabilisticAndMetricNumberTheoryPartII Layer 2; the transform identity of 1.4(b) is MellinTransformOnWeightedSpaces §3.2.",
   "baseline": {
     "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
     "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
@@ -173,8 +173,7 @@
             "tauceti:TauCeti.Contour.Cycle.IsNullHomologous",
             "tauceti:TauCeti.Contour.Cycle.cauchyIntegralFormula_nullHomologous",
             "tauceti:TauCeti.Contour.Cycle.differentiableOn_integral_div_sub",
-            "tauceti:TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval",
-            "tauceti:Polynomial.ordinaryHermiteJet_bijective"
+            "tauceti:TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval"
           ],
           "api": [
             {
@@ -233,14 +232,7 @@
             "roadmap:PositiveHermiteInterpolation §1.1",
             "roadmap:ProbabilisticAndMetricNumberTheoryPartII §2.5",
             "roadmap:MellinTransformOnWeightedSpaces §3.2",
-            "gap:addition-1-inverse-bilateral-transform-on-a-strip",
-            "mathlib:hasDerivAt_integral_of_dominated_loc_of_deriv_le",
-            "mathlib:AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq",
-            "mathlib:Real.contDiff_fourier",
-            "mathlib:Real.iteratedDeriv_fourier",
-            "tauceti:TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le",
-            "tauceti:TauCeti.norm_mellinInv_le",
-            "tauceti:TauCeti.mellin_mellinInv_eq"
+            "gap:addition-1-inverse-bilateral-transform-on-a-strip"
           ],
           "api": [
             {
@@ -592,14 +584,14 @@
       "sections": [
         "§2.5"
       ],
-      "what": "The two-sided transform as TauCeti.HasLaplace with the Mellin adapter u = e^t and translation (§2.5); and a section this roadmap adds at the end of its Layer 2, the inverse bilateral transform on a strip with weighted derivative bounds (gap addition-1-inverse-bilateral-transform-on-a-strip)."
+      "what": "The two-sided transform as TauCeti.HasLaplace with the Mellin adapter u = e^t and translation (§2.5); and a section this roadmap adds at the end of its Layer 2, regularity, derivatives and weighted bounds of the inverse two-sided transform on a strip (gap addition-1-inverse-bilateral-transform-on-a-strip)."
     },
     {
       "roadmap": "MellinTransformOnWeightedSpaces",
       "sections": [
         "§3.2"
       ],
-      "what": "Transform-side inversion on a strip: mellinInv independent of the line, Mellin transform converging absolutely to F."
+      "what": "Transform-side inversion on a strip: mellinInv independent of the line, Mellin transform converging absolutely to F; read through the Mellin adapter of ProbabilisticAndMetricNumberTheoryPartII §2.5 it gives the transform identity of 1.4(b)."
     },
     {
       "roadmap": "DiracScatteringAndNonlinearFourierTransform",
@@ -626,8 +618,8 @@
       ],
       "supplier": "ProbabilisticAndMetricNumberTheoryPartII",
       "section": "Layer 2: Transfer operators and convergent transforms",
-      "needs": "No section states weighted derivative bounds sup e^{b|x|}|g^{(l)}(x)| for the inverse bilateral Laplace transform g(x) = (2π)⁻¹∫e^{−iyx}F(iy)dy of a function holomorphic on a strip with integrable, uniformly decaying vertical lines, nor the identity ∫e^{zx}g(x)dx = F(z) on the strip in the bilateral form.",
-      "detail": "A new section at the end of Layer 2. Let b > 0, k ≥ 0, F holomorphic on |Re z| < b, F(σ + iy) → 0 as |y| → ∞ uniformly on closed substrips, y ↦ max(1, |σ + iy|)^kF(σ + iy) integrable for every |σ| < b, A_k = sup_{|σ|<b}∫max(1, |σ + iy|)^k|F(σ + iy)|dy < ∞. Then g is C^k, g^{(l)}(x) = (2π)⁻¹∫(−σ − iy)^le^{−(σ+iy)x}F(σ + iy)dy for |σ| < b, l ≤ k, sup_{x, l≤k} e^{b|x|}|g^{(l)}(x)| ≤ A_k/(2π), and ∫e^{zx}g(x)dx = F(z), absolutely convergent, on |Re z| < b. Route through Tau Ceti and Mathlib only: mellinInv σ F (e^x) is the line integral; TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le with no poles between Re z = min(0, σ) and max(0, σ); Real.contDiff_fourier and Real.iteratedDeriv_fourier for x ↦ e^{σx}g(x); TauCeti.norm_mellinInv_le for (−z)^lF(z); σ → ±b by the sign of x; TauCeti.mellin_mellinInv_eq after u = e^x, read through the Mellin bullet of §2.5. MellinTransformOnWeightedSpaces §3.2 is a comparison only, so the addition adds no roadmap edge. Checks: F = e^{z²} gives g = e^{−x²/4}/(2√π); F = e^{z² + z} gives g peaking at x = 1."
+      "needs": "No section states that the inverse two-sided Laplace transform f(t) = (2π)⁻¹∫e^{(c+iy)t}F(c+iy)dy of a function F holomorphic on a strip a < Re s < b, with values in a complex Banach space, uniformly decaying on closed substrips and with A_k = sup_σ∫max(1,|σ+iy|)^k‖F(σ+iy)‖dy finite, is C^k with f^{(l)} the inverse transform of s^lF(s), and satisfies the weighted bounds e^{−σt}‖f^{(l)}(t)‖ ≤ (2π)⁻¹∫max(1,|σ+iy|)^k‖F(σ+iy)‖dy for every σ ∈ (a, b). The independence of the line and the transform identity are MellinTransformOnWeightedSpaces §3.2 read through ProbabilisticAndMetricNumberTheoryPartII §2.5, and are not part of this entry.",
+      "detail": "A new section at the end of Layer 2, in the setting of §2.5 (values in a complex Banach space V, kernel e^{−st}, any strip). Let a < b be real, c ∈ (a, b), k ∈ ℕ, F : ℂ → V holomorphic on a < Re s < b, F(σ + iy) → 0 as |y| → ∞ uniformly for σ in each closed subinterval of (a, b), y ↦ max(1, |σ + iy|)^kF(σ + iy) integrable for every σ ∈ (a, b), and A_k = sup_{a<σ<b}∫max(1, |σ + iy|)^k‖F(σ + iy)‖dy < ∞. Put f(t) = (2π)⁻¹∫e^{(c+iy)t}F(c + iy)dy. Then f is C^k on ℝ; for l ≤ k, f^{(l)}(t) = (2π)⁻¹∫(c + iy)^le^{(c+iy)t}F(c + iy)dy; and for l ≤ k, σ ∈ (a, b) and real t, e^{−σt}‖f^{(l)}(t)‖ ≤ (2π)⁻¹∫max(1, |σ + iy|)^k‖F(σ + iy)‖dy, so ‖f^{(l)}(t)‖ ≤ (A_k/2π)e^{at} for t ≥ 0 and ≤ (A_k/2π)e^{bt} for t ≤ 0. Route through Tau Ceti and Mathlib only: with F̌(w) = F(−w), f(t) = mellinInv (−c) F̌ (e^t); TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le with no poles, applied to ℓ ∘ F̌ for every continuous linear functional ℓ between the lines Re w = −max(c, σ) and −min(c, σ), with ContinuousLinearMap.map_mellinInv (Tau Ceti) and SeparatingDual.eq_iff_forall_dual_eq (Mathlib), moves the line from c to σ; Real.contDiff_fourier and Real.iteratedDeriv_fourier for t ↦ e^{−σt}f(t), the Fourier transform of v ↦ F(σ − 2πiv), and Leibniz's rule give the derivatives; TauCeti.norm_mellinInv_le for w ↦ (−w)^lF̌(w) gives the bound at σ; σ → a for t ≥ 0, σ → b for t ≤ 0. Checks, for F(s) = e^{s²+s}, c = 0: f(t) = e^{−(t+1)²/4}/(2√π) peaks at t = −1 (the kernel e^{−(c+iy)t} would put it at 1); f′(0) = −e^{−1/4}/(4√π) ≈ −0.10985 (the multiplier −s gives +0.10985); at l = 0 equality at t = −2σ − 1, and the weight e^{σt} fails at σ = −1 (2.0844 against 0.2821). Needs §2.5 for the first Check only. The consumer 1.4(b) is the case (a, b) = (−b, b), c = 0, F(w) = G_j(−w); it takes the line independence and the transform identity from MellinTransformOnWeightedSpaces §3.2 through §2.5, which this section does not cite, so the addition adds no roadmap edge."
     }
   ]
 }
