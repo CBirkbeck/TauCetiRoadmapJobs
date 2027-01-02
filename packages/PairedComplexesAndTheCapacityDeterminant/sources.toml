@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PairedComplexesAndTheCapacityDeterminant"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Paired: Blocks.lean (Blocks, IsDiff, Inter, Sums, std, d, block'_sq_iff, d_sq; 2, 3), Tag.lean (tags and their targets; 2); Pair.lean (Pair, Hom, induced functors; 4); Complex.lean (complex', complexFunctor', changeSums, complexCompare'; 3, 4); Pair/Limits.lean (isLimitOfEval, isColimitOfEval, isZero_iff, mono_iff, epi_iff, the Abelian instance, exact_iff, shortExact_iff; 5); Sandwich.lean (of_jointly_mono, of_jointly_epi, basic, sandwich, compress, compressRetract, expand, expandRetract; 2, 6); Homotopy.lean (boundary, nullHomotopy, contraction, acyclic, retractEquiv, expandEquiv, compressEquiv; 7); Step.lean (StepBlocks, stepX, shiftMap, shiftHomotopy, shiftIter, shiftIterHomotopy; 8); Cover.lean (Cover, isDiff, chainMap; 9); Flip.lean (flip, flipNeg, flipNegIso, acyclic_iff, acyclic_flip_iff; 10); and lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/BinSum.lean (binary biproduct data and their matrix calculus; 1)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Paired/Pair.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Paired/Pair.lean"
+fetched_at = "2027-01-02T10:16:57Z"
+sha256 = "00bc267c781cd05121e097e280a653b625600f99ef3d0288b144d560986234b5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Commit a2bbc6f (head of 2026-12-31) of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by BSD/P3/Paired/Pair.lean; Blocks, Tag, Sandwich, Complex, Pair/Limits, Homotopy, Step, Cover, Flip and BSD/BinSum were read at the same commit through the same service, and none of the eleven files has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
