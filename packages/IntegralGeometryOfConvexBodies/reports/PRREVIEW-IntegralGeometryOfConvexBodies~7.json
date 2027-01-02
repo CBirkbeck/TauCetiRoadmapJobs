@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralGeometryOfConvexBodies~7",
+  "head": "1c6380baa3bd0e24fe31fc89d9fcea476246cec0",
+  "pr": 10931,
+  "folder": "IntegralGeometryOfConvexBodies",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 17c6c1f. Checked: the new Sources line of 5.4 against the 5.4 bullet (14.35, p. 614) and 3.1; the mixed-volume formula as the j = d case; intrinsicVolume_zonoid and intrinsicVolume_zonotope on computed instances; the editorial fingerprint kind; the title and description against the head; no other citation of (14.39) or p. 615. Seeded sample: only 5.4 is in the change, and Schneider-Weil is paywalled, so no locator was checked against the text. Automatic checks: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 43 sorry warnings only; no change outside the folder besides the pull request's own fingerprint record; one form hit (the section comment over the #check lines) set aside as a false positive.",
+  "text": "0e41566dcfa2e59e",
+  "supplier_gaps": "add"
+ }
+}
