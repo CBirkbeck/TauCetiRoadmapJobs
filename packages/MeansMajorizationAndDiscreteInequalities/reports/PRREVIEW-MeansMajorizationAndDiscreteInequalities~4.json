@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MeansMajorizationAndDiscreteInequalities~4",
+  "head": "624725c997096b4b37eaa4a4420a426c1bad9dca",
+  "pr": 10941,
+  "folder": "MeansMajorizationAndDiscreteInequalities",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since c36cd47. Checked the rewritten strong-form route of 6.1 step by step and on two computed instances (adversarial table, 7 rows); the editorial fingerprint kind for 6.1 (targets unchanged); Lean signature of the strong form against the README; pinned Tau Ceti declarations opened (one small correction in untouched text: the pin proves the strong form). Suggested.lean elaborates, 44 sorry warnings only; automatic checks all passed, none set aside; depcheck 0 problems; section check 0 findings. Seeded sample: only 6.1 falls in the changed text; its Shaked-Shanthikumar locators are untouched and the book is paywalled (not verifiable).",
+  "text": "89c6e76c76394d2f",
+  "supplier_gaps": "add"
+ }
+}
