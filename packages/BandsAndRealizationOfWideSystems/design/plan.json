@@ -245,7 +245,7 @@
      "id": "2.3_b",
      "kind": "definition",
      "name": "IntervalDiagram.IsExact",
-     "statement": "A band: for k ≤ l ≤ m, B[l, m) → B[k, m) → B[k, l) is a TauCeti.IsKernelCokernelPair (composite through B[l, l) = 0). Deductions: the five-clause form is equivalent; restricted to k ≤ l it is the case P = ℝ, A(i, j) = B[−j, −i), of GeneralAlgebraicKTheory §5.15, and B is recovered by extension by zero.",
+     "statement": "A band: for k ≤ l ≤ m, B[l, m) → B[k, m) → B[k, l) is a TauCeti.IsKernelCokernelPair (composite through B[l, l) = 0). Deduction: the five-clause form is equivalent. The comparison with exact interval diagrams over a linearly ordered set and the recovery are 2.15.",
      "hypotheses": [
       "C preadditive"
      ],
@@ -261,8 +261,7 @@
       "tauceti:TauCeti.IsKernelCokernelPair.lift",
       "tauceti:TauCeti.IsKernelCokernelPair.desc",
       "mathlib:CategoryTheory.Limits.KernelFork.IsLimit.ofι",
-      "mathlib:CategoryTheory.Limits.CokernelCofork.IsColimit.ofπ",
-      "gap:exact-interval-diagrams-linear-order"
+      "mathlib:CategoryTheory.Limits.CokernelCofork.IsColimit.ofπ"
      ],
      "api": [],
      "tests": [
@@ -347,7 +346,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "P4/WideBasic.lean: Data.Exact, Wide"
+      "where": "P4/WideBasic.lean: Data.Exact, the structure BSD.P4.Wide"
      },
      "prerequisites": [
       "target:2.4_a",
@@ -402,7 +401,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "P4/WideBasic.lean: raise, lower, exists_high_ge, raise_away"
+      "where": "P4/WideBasic.lean: Data.raise, Data.lower, Data.exists_high_ge, Data.raise_away"
      },
      "prerequisites": [
       "target:2.4_b"
@@ -424,7 +423,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "P4/WideBasic.lean: short_read"
+      "where": "P4/WideBasic.lean: Data.short_read"
      },
      "prerequisites": [
       "target:2.4_a"
@@ -714,8 +713,7 @@
       "target:2.5_e",
       "target:2.6_d",
       "mathlib:IsOrderedAddMonoid",
-      "mathlib:Finsupp.degree",
-      "gap:exact-interval-diagrams-linear-order"
+      "mathlib:Finsupp.degree"
      ],
      "api": [],
      "tests": [
@@ -728,6 +726,39 @@
        "name": "linearity needed",
        "kind": "non-example",
        "statement": "ℤ² with product order: summand at incomparable (k0, l0) breaks 2.3(c)"
+      }
+     ]
+    },
+    {
+     "id": "2.15",
+     "kind": "theorem",
+     "name": "Band.toExactIntervalDiagram",
+     "statement": "(a) A band restricted to the intervals with k ≤ l, A(i, j) = B[−j, −i), is an exact interval diagram over P = ℝ for the class of all kernel–cokernel pairs (GeneralAlgebraicKTheory §5.15); B is recovered by extension by zero up to the natural isomorphism that is the identity on k ≤ l. (b) General statement: the same for Γ-bands (2.14) with P = Γ.",
+     "hypotheses": [
+      "C preadditive",
+      "Γ linearly ordered abelian group (for (b))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: BandData, BandData.Exact (the bands compared; the comparison is a deduction here)"
+     },
+     "prerequisites": [
+      "target:2.3_b",
+      "target:2.14",
+      "mathlib:CategoryTheory.Limits.IsZero",
+      "gap:exact-interval-diagrams-linear-order"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "indexing computed",
+       "kind": "computation",
+       "statement": "filtration band, triple 0 ≤ 1 ≤ 2: A(0,1) = B[−1,0), A(0,2) = B[−2,0), A(1,2) = B[−2,−1), dims 1, 2, 1"
+      },
+      {
+       "name": "wrong indexing",
+       "kind": "non-example",
+       "statement": "A(i, j) = B[i, j) would need B[0,1) → B[0,2), raising an endpoint; no transition of B does"
       }
      ]
     }
@@ -821,10 +852,31 @@
      "tests": []
     },
     {
-     "id": "3.7_e",
+     "id": "3.13",
+     "kind": "definition",
+     "name": "index",
+     "statement": "Index (a)–(m): kernel–cokernel pair (Tau Ceti), splitting (Mathlib), splits (TauCeti.ConflationClass.split), and pointers to 2.3, 2.4; (k) the band of a wide system at v.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: SES, Splitting, Splits, band (namespace BSD.P4.Wide), Bump.trans, Data.raise, Data.lower"
+     },
+     "prerequisites": [
+      "target:2.3_b",
+      "target:2.4_c",
+      "target:3.7_a",
+      "tauceti:TauCeti.ConflationClass.split",
+      "mathlib:LE.le.trans",
+      "mathlib:Set.EqOn.trans"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.16",
      "kind": "theorem",
      "name": "WideData.Frame.general_pole_group",
-     "statement": "General statement: frames over a linearly ordered abelian group Γ, with (5), (b)–(d).",
+     "statement": "General statement: frames over a linearly ordered abelian group Γ (Γ-diagrams and Γ-wide data of 2.14), with the statements (5), (b)–(d) of 3.7.",
      "hypotheses": [
       "Γ linearly ordered abelian group"
      ],
@@ -834,28 +886,8 @@
      },
      "prerequisites": [
       "target:2.14",
-      "target:3.7_a"
-     ],
-     "api": [],
-     "tests": []
-    },
-    {
-     "id": "3.13",
-     "kind": "definition",
-     "name": "index",
-     "statement": "Index (a)–(m): kernel–cokernel pair (Tau Ceti), splitting (Mathlib), splits (TauCeti.ConflationClass.split), and pointers to 2.3, 2.4; (k) the band of a wide system at v.",
-     "hypotheses": [],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "P4/WideBasic.lean: SES, Splitting, Splits, Wide.band, Bump.trans, Data.raise, Data.lower"
-     },
-     "prerequisites": [
-      "target:2.3_b",
-      "target:2.4_c",
       "target:3.7_a",
-      "tauceti:TauCeti.ConflationClass.split",
-      "mathlib:LE.le.trans",
-      "mathlib:Set.EqOn.trans"
+      "tauceti:TauCeti.IsKernelCokernelPair.of_splitting"
      ],
      "api": [],
      "tests": []
@@ -1246,7 +1278,7 @@
     "§5.2",
     "§5.15 (added by this roadmap's package)"
    ],
-   "what": "exact interval diagrams over a linearly ordered set (the addition), compared with the bands at P = ℝ and P = Γ; the S-diagrams of §5.2 for the comparison"
+   "what": "exact interval diagrams over a linearly ordered set for a class of conflations (the addition), compared in 2.15 with the bands at P = ℝ and P = Γ for the class of all kernel-cokernel pairs; the S-diagrams of §5.2 for the comparison"
   },
   {
    "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatrices",
@@ -1254,7 +1286,7 @@
     "§1.1 (its filed §1(a), (b)(i)–(v))",
     "§1.3 (its filed §3(a))"
    ],
-   "what": "allowances, polynomial bounds and moderate size with their rules (G1)–(G3), and sums over finite fibres (G4); a triaged board target, cited in the bare form"
+   "what": "allowances, polynomial bounds and moderate size with their rules (G1)–(G3), and sums over finite fibres (G4); a triaged board target with no design, cited after its name as (§§1.1 and 1.3), its filed §§1 and 3 in the L.k reading"
   }
  ],
  "consumers": [
@@ -1296,11 +1328,10 @@
    "slug": "exact-interval-diagrams-linear-order",
    "title": "Exact interval diagrams over a linearly ordered set",
    "neededBy": [
-    "2.3_b",
-    "2.14"
+    "2.15"
    ],
-   "detail": "GeneralAlgebraicKTheory §5.15 (end of Layer 5). For a linearly ordered set P and a preadditive category C, with the pairs i ≤ j of P ordered componentwise, an exact interval diagram is a functor A from these pairs to C with every A(i, i) a zero object and, for i ≤ j ≤ k, A(i, j) → A(i, k) → A(j, k) a kernel-cokernel pair (TauCeti.IsKernelCokernelPair; composite through A(j, j) = 0). These are the diagrams of Waldhausen's S-construction indexed by P with kernel-cokernel pairs as the short exact sequences (for P = [n], the diagrams of §5.2 with pairs in place of cofibrations with chosen quotients). Morphisms: natural transformations. API: restriction along order embeddings; A(i,j) → A(i,k) monic and A(i,k) → A(j,k) epic; additive functors preserving pairs preserve exact interval diagrams. Checks: P = {0 < 1}: a single object; P = {0 < 1 < 2} in vector spaces: dim A(0,2) = dim A(0,1) + dim A(1,2), determined by the mono A(0,1) → A(0,2). Filed as an addition to GeneralAlgebraicKTheory by the filing of this roadmap.",
-   "needs": "GeneralAlgebraicKTheory states S-diagrams for Waldhausen categories over [n] (§5.2) but no exact interval diagrams over a linearly ordered set in a preadditive category with kernel-cokernel pairs as the exact sequences.",
+   "detail": "GeneralAlgebraicKTheory §5.15 (end of Layer 5). For a linearly ordered set P, a preadditive category C and a class E of conflations of C (TauCeti.ConflationClass: isomorphism-closed, each a kernel-cokernel pair), with the pairs i ≤ j of P ordered componentwise, an exact interval diagram over P for E is a functor A from these pairs to C with every A(i, i) a zero object and, for i ≤ j ≤ k, A(i, j) → A(i, k) → A(j, k) a conflation of E (composite through A(j, j) = 0). Morphisms: natural transformations. Cases: E = all kernel-cokernel pairs (closed under isomorphism by TauCeti.IsKernelCokernelPair.of_iso) gives the filed form, the S-construction indexed by P with kernel-cokernel pairs as short exact sequences, used here in 2.15; E an exact structure (TauCeti.ExactStructure) and P = [n] gives the diagrams A_ij ↣ A_ik ↠ A_jk of §5.2 for (C, E) as a Waldhausen category (§5.1). API: restriction along order embeddings; E ⊆ E′ makes diagrams for E diagrams for E′; A(i,j) → A(i,k) monic and A(i,k) → A(j,k) epic; an additive functor carrying conflations of E to conflations of E′ carries diagrams for E to diagrams for E′. Checks: P = {0 < 1}: a single object when E contains 0 → X → X and X → X → 0 (exact structures, the split class, all pairs do); empty E: no diagram over a nonempty P; in Ab, ℤ →(·2) ℤ → ℤ/2 over {0 < 1 < 2} is a diagram for all pairs and not for the split class; P = {0 < 1 < 2} in vector spaces: dim A(0,2) = dim A(0,1) + dim A(1,2), and for all pairs the diagram is determined by the mono A(0,1) → A(0,2). Filed as an addition to GeneralAlgebraicKTheory by the filing of this roadmap, in the case of all kernel-cokernel pairs; stated for a conflation class, the generality of the supplier's exact categories.",
+   "needs": "GeneralAlgebraicKTheory states S-diagrams for Waldhausen categories and exact categories over [n] (§5.2) but no exact interval diagrams over a linearly ordered set in a preadditive category relative to a class of conflations.",
    "supplier": "GeneralAlgebraicKTheory",
    "section": "Layer 5: Waldhausen filtrations and deloopings (a new section 5.15 at its end, after 5.14)"
   }
