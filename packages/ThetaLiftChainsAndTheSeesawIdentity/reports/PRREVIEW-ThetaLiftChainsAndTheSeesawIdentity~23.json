@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaLiftChainsAndTheSeesawIdentity~23",
+  "head": "5dd7dc393408b5ff2a44bdb35ff172f88f808072",
+  "pr": 10930,
+  "folder": "ShortGRH/ThetaLiftChainsAndTheSeesawIdentity",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 6 changed lines since 17c6c1f. Checked: the corrected level character of 2.11 and the table row against the source's Lean files (psiN is built from the self-dual character), against WeilRepresentationsOnBanachSpacesOfData sections 3.1, 3.2 and 6.2 (d), and against the pinned Tau Ceti (selfDualAddChar, finiteDatum_apply, and TauCeti.ThetaLift lift laws stated for an arbitrary function psi). 2.13 is affected and is now true. The fingerprint record (2.11 and 2.13 strengthened, 51 editorial) was confirmed by reading. Seeded sample: 2.11, the only target in changed text. Dependency check: 0 problems. Section check: 0 findings. Elaboration of Suggested.lean: clean. Automatic checks: all passed. One small correction and three format notes, all on untouched text (the three notes repeat the previous review's). Scope line flags the unrefereed main source for the human reviewers.",
+  "text": "4d164a2d609f5b78",
+  "supplier_gaps": "add"
+ }
+}
