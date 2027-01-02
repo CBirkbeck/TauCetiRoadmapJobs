@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularPoissonGeometry~8",
+  "head": "0097bca98f276ec25a31896caeac8d07298495da",
+  "pr": 10052,
+  "folder": "SingularPoissonGeometry",
+  "date": "2027-01-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 56 changed lines since 91ba109. Checked: previous R01 (repaired, against the pinned reduced-algebra file and the reflection counterexample), previous R02 (not repaired, text unchanged; re-read MotivicEtaleKTheory §3.5 at the head of #7211 and main) and C01 (repaired, Michor Lemma 3.2 read at pp. 11-12); the changed passages of §3.2, the Layer 4 opening and §4.1 with computed rows; the title and description against the head; dependency check 0 problems, section check 0 findings, direct elaboration with only sorry warnings; two automatic form hits set aside as false positives.",
+  "text": "dc4619934734e83e",
+  "supplier_gaps": "add"
+ }
+}
