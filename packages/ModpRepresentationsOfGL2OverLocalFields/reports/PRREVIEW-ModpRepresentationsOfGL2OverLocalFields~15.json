@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModpRepresentationsOfGL2OverLocalFields~15",
+  "head": "98c452bc06b375bb665c06b31df68094edc07f63",
+  "pr": 10929,
+  "folder": "ModpRepresentationsOfGL2OverLocalFields",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since 17c6c1f. Checked: the new defining sentence of §3.5 against BP12 Proposition 13.1 and Corollary 13.2 (pp. 75-76, read at the locator) and BHHMS23 §1.3.1, Remark 6.3.6(ii), Lemma 6.4.3; the pull request's counterexample (p = 17, also p = 3) and existence argument recomputed; the socle and decomposition claims; the three Checks and API of §3.5 and the downstream uses of D0 (§§2 Check, 6.4, 6.7, 7.3; HilbertModularVarietiesAndShimuraCurvesPartII §3.4); the two cross-roadmap citations of §3.5; the fingerprint record (strengthened, correct); the pull request's text. Seeded sample: no target in a changed or affected passage. Automatic checks all passed (gate OK, depcheck 0 problems, sections 0 findings); Suggested.lean elaborates with 7 sorry warnings only. Two small corrections, both untouched text: the Layer 3 Example's description of D0 (52 vs 36 dimensions) and the inherited supplier gap of §1.6.",
+  "text": "a895a173718e363e",
+  "supplier_gaps": "add"
+ }
+}
