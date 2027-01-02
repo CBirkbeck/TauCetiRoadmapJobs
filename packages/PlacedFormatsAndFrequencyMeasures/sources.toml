@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PlacedFormatsAndFrequencyMeasures"
+
+[[source]]
+id = "OAI26AHP"
+authors = "OpenAI"
+title = "Artin holomorphy and positive interpolation"
+year = 2026
+venue = "OpenAI Math Release preprint, December 25, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+version_note = "Folder preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026 of openai/math at commit 0364b3e, Apache-2.0. Printed page numbers equal the page positions (checked at pp. 11 and 13): Definitions 3.6 and 3.7 are on p. 10, Definition 3.12 on p. 12, the paragraph on a common height after it on pp. 12-13. Compared only (the comparison section); no statement rests on it."
+locator_scheme = "theorem"
+locator = "Definitions 3.6, 3.7 and 3.12, and the paragraph after Definition 3.12"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T10:26:40Z"
+sha256 = "3e1c369c635ffd3428b690c7afb231ba6f17d754a9d49a4ccdcbccd12d303d99"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["16"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 0364b3e of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by BSD/H/HFormat.lean; H/Layout, H/Factor, H/Mean, H/CPlusModel, H/CPlus, H/Norms, H/Plus/CPlusImpl, BSD/FieldBasic and BSD/FieldWeights were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H: HFormat.lean, Layout.lean, Factor.lean, Mean.lean, CPlusModel.lean, CPlus.lean, Norms.lean, Plus/CPlusImpl.lean; BSD/FieldBasic.lean, BSD/FieldWeights.lean"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/HFormat.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/HFormat.lean"
+fetched_at = "2027-01-02T10:27:05Z"
+sha256 = "dc41b37366eb9e0ff79cee33f8fa578d5137213055300b5b78f0315f9f2351da"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
