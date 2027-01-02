@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralGeometryOfConvexBodies~8",
+  "head": "1c6380baa3bd0e24fe31fc89d9fcea476246cec0",
+  "pr": 10931,
+  "folder": "IntegralGeometryOfConvexBodies",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 17c6c1f. Checked the changed Sources line of 5.4 against the 5.4 bullet and 3.1, recomputed the zonotope and zonoid formulas on five instances, confirmed the editorial fingerprint kind, ran the dependency check (0 problems), the section check (0 findings) and the elaboration (43 sorry warnings only). Schneider-Weil is paywalled: p. 614 not verified against the book, left to the human reviewers. One form check set aside as a false positive.",
+  "text": "0e41566dcfa2e59e",
+  "supplier_gaps": "add"
+ }
+}
