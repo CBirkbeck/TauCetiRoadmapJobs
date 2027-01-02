@@ -1,0 +1,1370 @@
+{
+ "roadmap": "IndAndProObjectsPartII",
+ "title": "ind-objects and pro-objects, part II: morphisms and prolongation of functors",
+ "parent": "IndAndProObjects",
+ "summary": "Part II of IndAndProObjects, serving the Birch–Swinnerton-Dyer formula for abelian varieties over number fields stated by LeadingTermsOfLFunctionsOfAbelianVarieties, through ArithmeticSectionsAndRefinableOperators, BandsAndRealizationOfWideSystemsPartIII, CellCochainsAndColouredContractionsPartIII, FormalFacesAndTheTowerTestOnPinnedSections, LocalComparisonAndStableLengthsPartIII and IndAndProObjectsPartIII. For C with morphisms in Type v: Hom formulas for Ind and Pro, compactness, cancellation at a stage and the unique additive structure for every preadditive C; the ind-pro Hom formula; level representations and the regular criterion for monos and epis; the isomorphism criterion for level maps with the calculus of witnesses; prolongation of functors and transformations (Ind Φ, Pro α, Ind α, iterates, finite diagrams); exactness of prolongations, prolongation of adjunctions and the passage from finite and filtered colimits to all colimits.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Regular categories",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "theorem",
+     "name": "CategoryTheory.Regular.of_abelian",
+     "statement": "Every abelian category is regular (CategoryTheory.Regular); GrpCat.{v} is regular and its regular epimorphisms are exactly the surjective homomorphisms; in a regular category the factorization f = m ∘ e, e the coequalizer of the kernel pair of f and m a monomorphism, is functorial: a commutative square v ∘ f = f′ ∘ u induces exactly one t with t ∘ e = e′ ∘ u and m′ ∘ t = v ∘ m, so a natural transformation φ : F → G of functors K → A factors naturally as μ ∘ ε with ε_k coequalizers of kernel pairs and μ_k monomorphisms.",
+     "hypotheses": [
+      "A abelian, or A = GrpCat.{v}, or A regular for the factorization",
+      "K any category"
+     ],
+     "locator": {
+      "source": "Gran21",
+      "where": "Definition 1.9, Examples 1.10 and Theorem 1.11"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Regular",
+      "mathlib:CategoryTheory.Regular.strongEpiMonoFactorisation",
+      "mathlib:CategoryTheory.Abelian.hasFiniteLimits",
+      "mathlib:CategoryTheory.Abelian.hasFiniteColimits",
+      "mathlib:CategoryTheory.regularEpiCategoryOfNormalEpiCategory",
+      "mathlib:CategoryTheory.Abelian.epi_pullback_of_epi_f",
+      "mathlib:CategoryTheory.MorphismProperty.regularEpi",
+      "mathlib:CategoryTheory.Limits.IsKernelPair",
+      "mathlib:GrpCat.hasLimits",
+      "mathlib:GrpCat.forget_preservesLimits",
+      "mathlib:GrpCat.epi_iff_surjective",
+      "mathlib:QuotientGroup.mk'",
+      "mathlib:QuotientGroup.lift",
+      "mathlib:QuotientGroup.kerLift",
+      "mathlib:QuotientGroup.kerLift_injective"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Regular.of_abelian",
+       "role": "instance",
+       "statement": "An abelian category is regular."
+      },
+      {
+       "name": "GrpCat.regular",
+       "role": "instance",
+       "statement": "The category of groups is regular."
+      },
+      {
+       "name": "GrpCat.isRegularEpi_iff_surjective",
+       "role": "characterisation",
+       "statement": "A homomorphism of groups is a regular epimorphism iff it is surjective."
+      },
+      {
+       "name": "CategoryTheory.Regular.imageFactorisationFunctorial",
+       "role": "functoriality",
+       "statement": "The kernel-pair factorization is functorial in commutative squares, hence in natural transformations."
+      }
+     ],
+     "tests": [
+      {
+       "name": "grp_factor_two_on_Z4",
+       "kind": "computation",
+       "statement": "x ↦ 2x on ℤ/4 factors as ℤ/4 → ℤ/2 (quotient by {0,2}) followed by ℤ/2 → ℤ/4, 1 ↦ 2; the first factor is a regular epimorphism, the non-surjective inclusion {0,2} → ℤ/4 is not."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Hom formulas, compactness and the additive structure",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.homEquiv",
+     "statement": "Cited, not restated: for small cofiltered Y : I → C, Z : J → C, Hom(“lim” Y, “lim” Z) ≅ lim_j colim_{i ∈ Iᵒᵖ} Hom(Y_i, Z_j); coordinate j is the class of g iff g represents f at (i, j); composition with formal limits of level maps acts by h ↦ b_j ∘ h ∘ a_i; Hom(“lim” Y, c(A)) ≅ colim_i Hom(Y_i, A).",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "I, J small cofiltered"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Remark 22.5 (Tag 05PX); KS06 §6.1 by duality"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.Pro.homStage",
+      "tauceti:TauCeti.Pro.homEquiv",
+      "tauceti:TauCeti.Pro.homEquiv_π_apply_eq_ι_iff",
+      "tauceti:TauCeti.Pro.homEquiv_naturality",
+      "tauceti:TauCeti.Pro.homStageMap_app_app_apply",
+      "tauceti:TauCeti.Pro.homConstEquiv"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.exists_π_comp_const_map_eq",
+     "statement": "Cited, not restated: every map “lim” Y → c(A) is c(g) ∘ π_i; c(g) ∘ π_i = c(g′) ∘ π_{i′} iff g ∘ Y(a) = g′ ∘ Y(b) for some a : k → i, b : k → i′, detected by any faithful functor; maps c(X) → “lim” Y are the compatible families X → Y_i, with these as stage projections.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "I small cofiltered"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Presentation.lean, the pro-object stage lemmas stage and stage_eq_iff"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.Pro.exists_π_comp_const_map_eq",
+      "tauceti:TauCeti.Pro.π_comp_const_map_eq_iff",
+      "tauceti:TauCeti.Pro.π_comp_const_map_map_eq_iff",
+      "tauceti:TauCeti.Pro.constHomEquiv",
+      "tauceti:TauCeti.Pro.constHomEquiv_symm_π"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "construction",
+     "name": "CategoryTheory.Ind.homEquiv",
+     "statement": "For small filtered F : I → C and G : J → C, a bijection Hom(“colim” F, “colim” G) ≅ lim_{i ∈ Iᵒᵖ} colim_j Hom(F_i, G_j), whose coordinate at i is the class of g : F_i → G_j iff g represents f at (i, j), natural in level maps a : F′ → F, b : G → G′ acting by h ↦ b_j ∘ h ∘ a_i.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "I, J small filtered"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Remark 22.4 (Tag 05PW); KS06 §6.1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:IndAndProObjects §1.2",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Ind.homEquiv_π_apply_eq_ι_iff",
+       "role": "evaluation",
+       "statement": "Coordinates are classes of representatives."
+      },
+      {
+       "name": "CategoryTheory.Ind.homEquiv_naturality",
+       "role": "naturality",
+       "statement": "Naturality in level maps of both diagrams."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ind_hom_finite_sets",
+       "kind": "non-example",
+       "statement": "For C the finite sets, F the inclusions {0} ⊂ {0,1} ⊂ ⋯ and P a point, Hom(y(P), “colim” F) = ℕ and Hom(“colim” F, y(P)) is a point; a formula with the colimit outside gives one element for the first."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "CategoryTheory.Ind.exists_ι_comp_yoneda_map_eq",
+     "statement": "Every map y(A) → “colim” G is ι_j ∘ y(h); ι_j ∘ y(h) = ι_{j′} ∘ y(h′) iff G(a) ∘ h = G(b) ∘ h′ for some a : j → k, b : j′ → k; maps “colim” F → y(B) are compatible families F_i → B; for Z : K → Ind C with K filtered essentially small, colim_k Hom(y(A), Z_k) → Hom(y(A), colim Z) is bijective, and dually for Z : K → Pro C cofiltered essentially small and Hom(−, c(A)); the finitely presentable objects of Ind C are the retracts of the y(A), and, C idempotent complete (e.g. abelian), exactly the objects isomorphic to some y(A), y being an equivalence onto their full subcategory.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "I, J small filtered",
+      "K filtered (cofiltered) and essentially small",
+      "C idempotent complete for the last clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Presentation.lean, CategoryTheory.Ind.stage, stage_eq_iff and the pro-object stage lemmas (statements 1, 2, 4); Stacks Definition 26.1 (Tag 0FWX); Isa02 Definition 8.1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:IndAndProObjects §1.4",
+      "roadmap:IndAndProObjects §3.1",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3",
+      "roadmap:IndAndProObjects §6.1",
+      "tauceti:CategoryTheory.Ind.isFinitelyPresentable_iff",
+      "mathlib:CategoryTheory.IsIdempotentComplete",
+      "mathlib:CategoryTheory.Idempotents.isIdempotentComplete_of_abelian",
+      "mathlib:CategoryTheory.Limits.exists_hom_of_preservesColimit_coyoneda",
+      "mathlib:CategoryTheory.Limits.exists_eq_of_preservesColimit_coyoneda",
+      "mathlib:CategoryTheory.equivSmallModel",
+      "mathlib:CategoryTheory.Limits.preservesColimitsOfShape_of_equiv"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Ind.yoneda_map_eq_iff",
+       "role": "characterisation",
+       "statement": "Equality of two stage factorizations."
+      },
+      {
+       "name": "CategoryTheory.Ind.preservesColimitsOfShape_coyoneda_of_essentiallySmall",
+       "role": "preservation",
+       "statement": "Hom(y(A), −) preserves filtered essentially small colimits."
+      },
+      {
+       "name": "TauCeti.Pro.preservesLimitsOfShape_yoneda_const_of_essentiallySmall",
+       "role": "preservation",
+       "statement": "Hom(−, c(A)) turns cofiltered essentially small limits into colimits."
+      },
+      {
+       "name": "CategoryTheory.Ind.isFinitelyPresentable_iff_exists_iso_yoneda",
+       "role": "characterisation",
+       "statement": "For idempotent complete C, finitely presentable iff isomorphic to some y(A)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "idempotent_monoid",
+       "kind": "non-example",
+       "statement": "C with one object and endomorphisms {1, e}, e² = e: the retract R splitting y(e) is finitely presentable, End(R) has one element, End(y(*)) two, so R ≇ y(*)."
+      },
+      {
+       "name": "cantor_target_not_constant",
+       "kind": "non-example",
+       "statement": "For finite sets and P the formal limit of the {0,1}ᵏ, the identity of P is not in the image of colim_k Hom(c({0,1}ᵏ), P)."
+      },
+      {
+       "name": "nat_shape_all_universes",
+       "kind": "degenerate",
+       "statement": "ℕ in Type 0 is essentially small for every v, so colimits of shape ℕ are covered for every v."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.epi_π_tfae",
+     "statement": "Representatives compose: g at (i, j) and h at (j, k) give h ∘ g at (i, k), for formal limits and colimits. For Y : I → C small cofiltered and a stage i, TFAE: every Y(u), u : k → i, is epi; π_i is epi in Pro C; c(g) ∘ π_i = c(g′) ∘ π_i implies g = g′. Dually for G : J → C small filtered and ι_j with monomorphisms.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "I small cofiltered, J small filtered"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P5/Delta/Completion.lean, FiniteObs.ext (a related cancellation for honest limits over ℕᵒᵖ; the criterion is this roadmap's route)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3",
+      "tauceti:TauCeti.Pro.π_naturality",
+      "tauceti:TauCeti.Pro.exists_nonempty_iso_mk",
+      "tauceti:TauCeti.Pro.const.fullyFaithful",
+      "tauceti:TauCeti.Pro.hom_ext"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Pro.represents_comp",
+       "role": "composition",
+       "statement": "Composition on representatives."
+      },
+      {
+       "name": "CategoryTheory.Ind.mono_ι_tfae",
+       "role": "dual",
+       "statement": "The filtered dual with monomorphisms."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tower_mult_p",
+       "kind": "non-example",
+       "statement": "Tower ⋯ → ℤ → ℤ along ×p: g = ℤ → ℤ/p and g′ = 0 agree after one transition, so π_0 is not epi though the limit in abelian groups is 0."
+      },
+      {
+       "name": "tower_surjections",
+       "kind": "computation",
+       "statement": "For ⋯ → ℤ/p² → ℤ/p every π_i is epi."
+      },
+      {
+       "name": "one_object_index",
+       "kind": "degenerate",
+       "statement": "For a one-object index π_i is an isomorphism and all conditions hold."
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "construction",
+     "name": "TauCeti.Pro.proAdditive",
+     "statement": "For C preadditive with no limits or colimits: Pro C has exactly one preadditive structure with c additive and Ind C exactly one with y additive; finite biproducts from finite coproducts (Ind) or products (Pro); sums at a common stage f + f′ = c(g ∘ Y(a) + g′ ∘ Y(b)) ∘ π_k and dually; the bijections of 1.1 and 1.3 are additive; formal limits and colimits of level maps are additive; every W(C) carries the structure with additive embeddings; with binary biproducts it is the only preadditive structure, so it agrees with IndAndProObjects Layer 4 (abelian C; Mathlib's structure for small C with finite colimits; its opposite on Pro C for small C with finite limits).",
+     "hypotheses": [
+      "C preadditive with morphisms in Type v, objects in any universe",
+      "no limit or colimit hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IndBasic.lean, CategoryTheory.Ind.preadditive (the case of C with finite colimits) and the additivity instances for abelian C"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:IndAndProObjects §1.3",
+      "roadmap:IndAndProObjects §1.4",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3",
+      "roadmap:IndAndProObjects §4.1",
+      "roadmap:IndAndProObjects §4.2",
+      "roadmap:IndAndProObjects §4.3",
+      "roadmap:IndAndProObjects §6.7",
+      "tauceti:TauCeti.Pro.mkConeIsLimit",
+      "tauceti:TauCeti.Pro.hom_ext",
+      "tauceti:TauCeti.Pro.π_naturality",
+      "tauceti:TauCeti.Pro.lim_map_π",
+      "mathlib:CategoryTheory.Limits.HasFiniteBiproducts.of_hasFiniteCoproducts",
+      "mathlib:CategoryTheory.Limits.HasFiniteBiproducts.of_hasFiniteProducts",
+      "mathlib:AddCommGrpCat.forget_preservesLimits",
+      "mathlib:CommGrpCat.FilteredColimits.forget_preservesFilteredColimits",
+      "mathlib:CategoryTheory.Limits.HasZeroMorphisms.ext",
+      "mathlib:CategoryTheory.subsingleton_preadditive_of_hasBinaryBiproducts"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Ind.indAdditive",
+       "role": "construction",
+       "statement": "The preadditive structure on Ind C with y additive."
+      },
+      {
+       "name": "TauCeti.Pro.const_additive",
+       "role": "compatibility",
+       "statement": "c is additive; y is additive for the ind structure."
+      },
+      {
+       "name": "TauCeti.Pro.proAdditive_unique",
+       "role": "uniqueness",
+       "statement": "Any preadditive structure on Pro C with c additive equals it."
+      },
+      {
+       "name": "TauCeti.Pro.add_eq_π_comp_const_map",
+       "role": "evaluation",
+       "statement": "Sum formula at a common stage."
+      },
+      {
+       "name": "TauCeti.Pro.lim_map_add",
+       "role": "additivity",
+       "statement": "Formal limit of a sum of level maps."
+      },
+      {
+       "name": "TauCeti.Pro.homEquiv_add",
+       "role": "additivity",
+       "statement": "The Hom bijections are additive."
+      },
+      {
+       "name": "TauCeti.Pro.proAdditive_eq",
+       "role": "compatibility",
+       "statement": "Agreement with Mathlib and IndAndProObjects Layer 4 when binary biproducts exist."
+      }
+     ],
+     "tests": [
+      {
+       "name": "transported_addition",
+       "kind": "non-example",
+       "statement": "C one object with End ℤ; σ swapping primes 2 and 3 transports + to +′ with 1 +′ 1 = 3; the two structures on C give two structures on Pro C, differing on Hom(c(*), c(*)), so uniqueness is relative to C and Pro C has no binary biproducts."
+      },
+      {
+       "name": "sum_common_stage",
+       "kind": "computation",
+       "statement": "On “lim” ℤ/pⁿ, f at stage 1 by id and f′ at stage 2 by the projection: f + f′ = c(2·proj) ∘ π_2 = 2f."
+      },
+      {
+       "name": "one_object_index_additive",
+       "kind": "degenerate",
+       "statement": "Over a one-object index the formulas say c is additive on Hom(A, A′)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Morphisms of ind-pro objects",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "construction",
+     "name": "TauCeti.IndPro.homEquiv",
+     "statement": "For P : I → Pro A, Q : K → Pro A over small filtered I, K, with fixed presentations P(i) ≅ “lim” X_i, Q(k) ≅ “lim” Y_k, a bijection Hom(“colim” P, “colim” Q) ≅ lim_i colim_k lim_b colim_j Hom_A(X_i(j), Y_k(b)), the inner double limit standing for Hom(P(i), Q(k)) and the transitions transported along the fixed isomorphisms; for I with one object, Hom(y(P), Y) ≅ colim_k Hom(P, Q(k)).",
+     "hypotheses": [
+      "A with morphisms in Type v",
+      "I, K small filtered",
+      "X_i, Y_k small cofiltered"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P4/Wide/Band/Maps.lean, tailMap and laurMap (special case)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "tauceti:TauCeti.Pro.exists_nonempty_iso_mk"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pruefer",
+       "kind": "computation",
+       "statement": "Hom(y(c(ℤ)), “colim” c(ℤ/pᵏ)) along ×p is the Prüfer group ℤ[1/p]/ℤ; a limit in place of the outer colimit gives ℤ/p."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "TauCeti.IndPro.represents_comp",
+     "statement": "If φ represents f at (i, k) and ψ represents f′ at (k, l) then ψ ∘ φ represents f′ ∘ f at (i, l); if g represents φ at (j, b) and h represents ψ at (b, d), read through the fixed isomorphisms, h ∘ g represents ψ ∘ φ at (j, d).",
+     "hypotheses": [
+      "as in 2.1",
+      "R : L → Pro A over small filtered L with fixed presentations"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P4/Wide/Band/Maps.lean, tailMap_tailMap and laurMap_comp (special case)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "TauCeti.IndPro.homEquiv_add",
+     "statement": "For preadditive A every set in the formula of 2.1 is an abelian group, transitions are additive, the bijection is a group isomorphism for the structures of 1.6, and sums are represented by sums of representatives at common indices.",
+     "hypotheses": [
+      "A preadditive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P4/Wide/Band/Maps.lean, laurMap_add (special case)"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "TauCeti.IndPro.hom_ext_of_epi_of_mono",
+     "statement": "If every transition of every X_i is an epimorphism and every transition Q(k) → Q(k′) a monomorphism, representatives at one stage determine their classes, so morphisms X → Y are equal iff their representatives at one common k are equal, and these iff their representatives at one common j are equal for every b; one representative at (b, j) determines the coordinates b′ with b → b′ but in general not φ.",
+     "hypotheses": [
+      "as in 2.1",
+      "epimorphic transitions of the X_i",
+      "monomorphic transitions of Q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P4/Wide/Band/Maps.lean, laurMap_injective and laurFunctor (special case)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:CategoryTheory.Limits.Types.FilteredColimit.isColimit_eq_iff'",
+      "mathlib:CategoryTheory.Limits.Types.limit_ext"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_rep_not_enough",
+       "kind": "non-example",
+       "statement": "X_i = ℤ, Y_k = (ℤ → 0) on b₁ → b₀: “lim” Y_k ≅ c(ℤ); zero and identity agree at b₀ and differ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Level representations, reindexing, monomorphisms and epimorphisms",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.exists_nonempty_arrow_mk_iso_lim_map",
+     "statement": "Cited, not restated: every morphism of Pro C is isomorphic as an arrow to “lim” φ over one small cofiltered index, explicitly via the category of representatives (levelArrowIso); every chain of n ≥ 0 composable morphisms likewise, with a cofinite directed index; every morphism of Ind C is isomorphic to “colim” φ over one small filtered index.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Section 3 and Theorem 3.3; KS06 Proposition 6.1.13 by duality"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.Pro.exists_nonempty_arrow_mk_iso_lim_map",
+      "tauceti:TauCeti.Pro.levelArrowIso",
+      "tauceti:TauCeti.Pro.exists_nonempty_iso_comp_lim",
+      "tauceti:TauCeti.Pro.exists_cofinite_directed_nonempty_iso_comp_lim",
+      "mathlib:CategoryTheory.Ind.exists_nonempty_arrow_mk_iso_ind_lim"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.isIso_reindex",
+     "statement": "Cited, not restated: reindex G Y : “lim” Y → “lim” (Y ∘ G) has projections π_{G(k)}, is an isomorphism for G initial, with inverse computed by inv_reindex_π_eq_π_comp_const_map; the stage projections form an initial functor into maps to constants.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "G : K → I between small cofiltered categories"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Section 2 (cofinal reindexing to cofinite directed index sets)"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.Pro.reindex",
+      "tauceti:TauCeti.Pro.isIso_reindex",
+      "tauceti:TauCeti.Pro.inv_reindex_π_eq_π_comp_const_map",
+      "tauceti:TauCeti.Pro.initial_toStructuredArrow"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.mono_iff_exists_levelwise_mono",
+     "statement": "Cited: levelwise monos (epis) give monos (epis) of Pro C; the isomorphism test on constant targets; the pro-group mono criterion. New: for A regular, a morphism of Pro A (of Ind A) is a monomorphism iff isomorphic as an arrow to “lim” φ (“colim” φ) of a level map with monomorphic components; if Aᵒᵖ is regular, the same with epimorphisms; both for abelian A; the pro-group criterion is the case A = GrpCat.",
+     "hypotheses": [
+      "A regular with morphisms in Type v",
+      "Aᵒᵖ regular for the epimorphism form"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Section 5 (essentially levelwise maps; related, the regular criterion is this roadmap's route)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.2",
+      "target:3.1",
+      "target:3.4",
+      "roadmap:IndAndProObjects §1.2",
+      "roadmap:IndAndProObjects §1.3",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3",
+      "roadmap:IndAndProObjects §4.2",
+      "roadmap:IndAndProObjects §4.3",
+      "roadmap:IndAndProObjects §6.3",
+      "tauceti:TauCeti.Pro.mono_lim_map",
+      "tauceti:TauCeti.Pro.epi_lim_map",
+      "tauceti:TauCeti.Pro.isIso_iff_bijective_comp_const",
+      "tauceti:TauCeti.Pro.mono_iff_exists_nonempty_arrow_mk_iso_lim_map_injective",
+      "tauceti:TauCeti.Pro.mkConeIsLimit",
+      "mathlib:CategoryTheory.Regular",
+      "mathlib:CategoryTheory.Limits.colimitLimitToLimitColimit_isIso",
+      "mathlib:GrpCat.mono_iff_injective"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Ind.mono_iff_exists_levelwise_mono",
+       "role": "dual",
+       "statement": "The Ind form."
+      },
+      {
+       "name": "TauCeti.Pro.epi_iff_exists_levelwise_epi",
+       "role": "dual",
+       "statement": "The epimorphism form for Aᵒᵖ regular."
+      }
+     ],
+     "tests": [
+      {
+       "name": "pro_zero_tower",
+       "kind": "non-example",
+       "statement": "The level map from the tower with zero transitions to 0 has no mono component but its formal limit is an isomorphism."
+      },
+      {
+       "name": "grp_mult_two",
+       "kind": "computation",
+       "statement": "c(2) on ℤ in GrpCat is mono, not epi: c(q) ∘ c(2) = c(0) ∘ c(2) with q : ℤ → ℤ/2."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "CategoryTheory.Ind.exists_nonempty_iso_comp_ind_lim",
+     "statement": "For every C: chains of n ≥ 0 composable morphisms of Ind C are formal colimits of chains of level maps over a nonempty directed partial order with finite lower sets; final reindexing gives isomorphisms; levelwise monos (epis) give monos (epis); f is an isomorphism iff every Hom(y(A), f) is bijective.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Section 1 (ind-categories as opposites of pro-categories) and Section 3"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3",
+      "tauceti:TauCeti.Pro.mono_lim_map",
+      "tauceti:TauCeti.Pro.epi_lim_map",
+      "tauceti:TauCeti.Pro.isIso_iff_bijective_comp_const",
+      "mathlib:CategoryTheory.Functor.Final.colimitIso"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "countable_set",
+       "kind": "degenerate",
+       "statement": "n = 0: ℕ as an ind-object of finite sets is the chain of {0,…,n}."
+      },
+      {
+       "name": "iso_test_needs_all_A",
+       "kind": "non-example",
+       "statement": "“colim”{0,…,n} → y({0}) is bijective on maps from y(∅) but not from y({0})."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "When a level map is an isomorphism",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.isIso_lim_map_iff",
+     "statement": "For α : F → G of functors I → C, I small cofiltered, “lim” α is an isomorphism iff for every i there are a : j → i and r : G_j → F_i with r ∘ α_j = F(a) and α_i ∘ r = G(a); no hypothesis on C or I beyond this.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "I small cofiltered"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ProIso.lean, NatTrans.IsProIso.isIso_pro (sufficiency); BSD/P3/Replay/Precision.lean, GoodSequence.pro_iso (special case)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3",
+      "tauceti:TauCeti.Pro.exists_π_comp_const_map_eq",
+      "tauceti:TauCeti.Pro.π_comp_const_map_eq_iff",
+      "tauceti:TauCeti.Pro.lift",
+      "tauceti:TauCeti.Pro.hom_ext",
+      "tauceti:TauCeti.Pro.lim_map_π",
+      "tauceti:TauCeti.Pro.π_naturality"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_tower",
+       "kind": "computation",
+       "statement": "Tower with zero transitions to 0: r = 0, j = i + 1 is a witness; the ×p tower has none."
+      },
+      {
+       "name": "left_witness_only",
+       "kind": "non-example",
+       "statement": "0 → constant ℤ has left witnesses but no right ones; not an isomorphism."
+      },
+      {
+       "name": "sets_tower",
+       "kind": "non-example",
+       "statement": "F_n = {k ≥ n} in sets: limit empty but “lim” F → c({0}) is not an isomorphism."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "CategoryTheory.Ind.isIso_lim_map_iff",
+     "statement": "For I small filtered, “colim” α is an isomorphism iff for every i there are a : i → j and r : G_i → F_j with r ∘ α_i = F(a) and α_j ∘ r = G(a).",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "I small filtered"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ProIso.lean, NatTrans.IsProIso (dual form by this roadmap's route)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_sequence",
+       "kind": "computation",
+       "statement": "ℤ → ℤ → ⋯ with zero transitions: witnesses r = 0, formal colimit zero."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "CategoryTheory.Functor.hasScaledProInverse_one_iff",
+     "statement": "Comparisons: isIso_lift_mapCone_iff is the constant-source case of 4.1 in a one-stage form; isIso_mapPro_map_lim_map is only sufficient; HasScaledProInverse α 1 (scalars ℕ, any index) is the witness condition, equivalent for abelian C to α ∈ proIsomorphisms; the two-out-of-three property of proIsomorphisms and whiskerRight_of_map_smul are cases of 4.4(3) and 4.4(2).",
+     "hypotheses": [
+      "C preadditive (abelian for the pro-isomorphism clause)",
+      "any index category"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Definition 22.1 (Tag 05PU), essentially constant pro-objects"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.4",
+      "tauceti:TauCeti.Pro.isIso_lift_mapCone_iff",
+      "tauceti:TauCeti.Pro.mkConstIso",
+      "tauceti:CategoryTheory.Functor.isIso_mapPro_map_lim_map",
+      "tauceti:CategoryTheory.Functor.HasScaledProInverse",
+      "tauceti:CategoryTheory.Functor.HasScaledProInverse.whiskerRight_of_map_smul",
+      "tauceti:CategoryTheory.Functor.HasScaledProInverse.isProTorsionBy_kernel",
+      "tauceti:CategoryTheory.Functor.HasScaledProInverse.isProTorsionBy_cokernel",
+      "tauceti:CategoryTheory.Functor.hasScaledProInverse_of_isProTorsionBy",
+      "tauceti:CategoryTheory.Functor.isProTorsionBy_one_iff",
+      "tauceti:CategoryTheory.Functor.proIsomorphisms",
+      "tauceti:CategoryTheory.Functor.proIsomorphisms_iff",
+      "mathlib:CategoryTheory.Linear.preadditiveNatLinear"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.NatTrans.hasWitnesses_iff_proIsomorphisms",
+       "role": "characterisation",
+       "statement": "For abelian C: witnesses iff pro-isomorphism."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scalar_zero",
+       "kind": "non-example",
+       "statement": "Every level map has a 0-scaled pro-inverse, including the ×p tower to 0, which has no witnesses."
+      },
+      {
+       "name": "mult_two_on_Z2n",
+       "kind": "computation",
+       "statement": "×2 on ℤ/2ⁿ: kernel tower pro-zero, cokernel constant ℤ/2 not pro-zero, so not a pro-isomorphism; on ℤ/3ⁿ a levelwise isomorphism."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "definition",
+     "name": "CategoryTheory.NatTrans.HasWitnesses",
+     "statement": "α has witnesses if for every i there are a : j → i, r : G_j → F_i with r ∘ α_j = F(a), α_i ∘ r = G(a). Closed under isomorphisms, whiskering (with converse for fully faithful H), composition and both cancellations, split left/right witnesses, restriction along P with the lifting hypothesis; under the square condition composition with α is a bijection on cones (cocones dually), and limits of c ∘ F, c ∘ G in Pro C exist together and correspond.",
+     "hypotheses": [
+      "I and C any categories",
+      "square condition for 6 and 7",
+      "C with morphisms in Type v for 7"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ProIso.lean, NatTrans.IsProIso with of_isIso, whiskerRight, of_whiskerRight, comp, left_of_comp, right_of_comp, of_left_right, whiskerLeft, isIso_lim and IsProIso.isIso_pro"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "tauceti:TauCeti.Pro.mkConeIsLimit"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.NatTrans.HasWitnesses.of_isIso",
+       "role": "closure",
+       "statement": "Isomorphisms have witnesses."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.HasWitnesses.whiskerRight",
+       "role": "closure",
+       "statement": "Whiskering by any functor; converse for fully faithful."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.HasWitnesses.comp",
+       "role": "closure",
+       "statement": "Composition and two-out-of-three."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.HasWitnesses.of_left_right",
+       "role": "constructor",
+       "statement": "Separate left and right witnesses suffice."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.HasWitnesses.whiskerLeft",
+       "role": "restriction",
+       "statement": "Restriction along P with the lifting hypothesis."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.HasWitnesses.conesEquiv",
+       "role": "universal property",
+       "statement": "Bijection of cones of every vertex under the square condition."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.HasWitnesses.isIso_limMap_const",
+       "role": "comparison",
+       "statement": "Limits of c ∘ F and c ∘ G correspond."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cospan_counterexample",
+       "kind": "non-example",
+       "statement": "On the cospan 1 → 0 ← 2 a level map of set-valued functors with witnesses has lim F = ∅ and lim G a point: the square condition is needed."
+      },
+      {
+       "name": "even_stages",
+       "kind": "computation",
+       "statement": "P(n) = 2n on ℕᵒᵖ satisfies the restriction hypothesis."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Prolongation of functors and natural transformations",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "CategoryTheory.Functor.faithful_of_mapPro",
+     "statement": "Cited: Pro Φ = mapPro Φ with its levelwise and constant comparisons, representatives, functoriality in Φ, faithfulness/fullness. New: Φ is faithful, respectively full, whenever Pro Φ is.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Map.lean (Pro.map, constCompMapIso, mapIdIso, mapCompIso) and FullyFaithful.lean (instances for Pro.map)"
+     },
+     "prerequisites": [
+      "tauceti:CategoryTheory.Functor.mapPro",
+      "tauceti:CategoryTheory.Functor.mapPro_obj",
+      "tauceti:CategoryTheory.Functor.constCompMapProIso",
+      "tauceti:CategoryTheory.Functor.limCompMapProIso",
+      "tauceti:CategoryTheory.Functor.limCompMapProIso_hom_app_π",
+      "tauceti:CategoryTheory.Functor.mapPro_map_limCompMapProIso_hom_app_π",
+      "tauceti:CategoryTheory.Functor.mapProIdIso",
+      "tauceti:CategoryTheory.Functor.mapProCompIso",
+      "tauceti:CategoryTheory.Functor.Faithful.mapPro",
+      "tauceti:CategoryTheory.Functor.Full.mapPro",
+      "tauceti:CategoryTheory.Functor.FullyFaithful.mapPro",
+      "tauceti:TauCeti.Pro.const.fullyFaithful",
+      "mathlib:CategoryTheory.Functor.Faithful.of_comp",
+      "mathlib:CategoryTheory.Functor.Full.of_iso",
+      "mathlib:CategoryTheory.Functor.Full.of_comp_faithful"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Functor.full_of_mapPro",
+       "role": "converse",
+       "statement": "Φ is full when Pro Φ is."
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "5.2",
+     "kind": "construction",
+     "name": "CategoryTheory.NatTrans.mapPro",
+     "statement": "Pro α : Pro Φ → Pro Ψ for α : Φ → Ψ: levelwise the formal limit of the α_{Y_i}, at c(X) equal to c(α_X), functorial in α, compatible with whiskering, and α ↦ Pro α is a bijection.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "B, E with morphisms in Type v for whiskering"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Map.lean, Pro.mapNatTrans, mapNatTrans_const, mapNatTrans_id, mapNatTrans_comp"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:IndAndProObjects §1.3",
+      "tauceti:CategoryTheory.Functor.mapPro_obj",
+      "tauceti:CategoryTheory.Functor.limCompMapProIso",
+      "tauceti:CategoryTheory.Functor.limCompMapProIso_hom_app_π",
+      "tauceti:CategoryTheory.Functor.mapPro_map_limCompMapProIso_hom_app_π",
+      "tauceti:CategoryTheory.Functor.constCompMapProIso",
+      "tauceti:CategoryTheory.Functor.mapProCompIso",
+      "tauceti:TauCeti.Pro.hom_ext",
+      "tauceti:TauCeti.Pro.const.fullyFaithful",
+      "mathlib:CategoryTheory.Functor.mapIso"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.NatTrans.mapPro_app_lim",
+       "role": "evaluation",
+       "statement": "Levelwise description."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.mapPro_app_const",
+       "role": "evaluation",
+       "statement": "Value at constants."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.mapPro_id",
+       "role": "functoriality",
+       "statement": "Identity."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.mapPro_comp",
+       "role": "functoriality",
+       "statement": "Composition."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.mapPro_whisker",
+       "role": "compatibility",
+       "statement": "Whiskering on both sides."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.mapProEquiv",
+       "role": "bijection",
+       "statement": "α ↦ Pro α is a bijection."
+      }
+     ],
+     "tests": [
+      {
+       "name": "mult_two_transformation",
+       "kind": "computation",
+       "statement": "α = 2 on the identity of abelian groups: Pro α is multiplication by 2, iso on “lim” ℤ/3ⁿ, not on “lim” ℤ/2ⁿ."
+      },
+      {
+       "name": "identity_transformation",
+       "kind": "degenerate",
+       "statement": "Pro of the identity is the identity."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "construction",
+     "name": "CategoryTheory.Functor.mapInd",
+     "statement": "Ind Φ : Ind C → Ind D, the functor corresponding under the duality of IndAndProObjects §3.2 to the opposite of Pro(Φᵒᵖ), with Ind Φ ∘ y ≅ y ∘ Φ, Ind Φ(“colim” F) ≅ “colim”(Φ ∘ F) naturally, representatives, functoriality in Φ, faithfulness/fullness with converses; Ind α with the properties dual to 5.2 and the bijection α ↦ Ind α.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Lemma 26.2 (Tag 0FWY), for a small subcategory of compact objects; KS06 §6.1"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3",
+      "roadmap:IndAndProObjects §6.1"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Functor.yonedaCompMapIndIso",
+       "role": "compatibility",
+       "statement": "Ind Φ ∘ y ≅ y ∘ Φ."
+      },
+      {
+       "name": "CategoryTheory.Functor.limCompMapIndIso",
+       "role": "compatibility",
+       "statement": "Ind Φ commutes with formal colimits."
+      },
+      {
+       "name": "CategoryTheory.Functor.mapIndIdIso",
+       "role": "functoriality",
+       "statement": "Ind of the identity."
+      },
+      {
+       "name": "CategoryTheory.Functor.mapIndCompIso",
+       "role": "functoriality",
+       "statement": "Ind of a composite."
+      },
+      {
+       "name": "CategoryTheory.NatTrans.mapInd",
+       "role": "construction",
+       "statement": "Ind α with its properties and the bijection."
+      }
+     ],
+     "tests": [
+      {
+       "name": "not_y_colim",
+       "kind": "non-example",
+       "statement": "For Φ the identity of abelian groups and F = (ℤ →p ℤ →p ⋯), Ind Φ(“colim” F) = “colim” F has no nonzero map from y(ℤ[1/p]), so Ind Φ ≠ y ∘ colim."
+      },
+      {
+       "name": "fully_faithful_inclusion",
+       "kind": "compatibility",
+       "statement": "Ind of the inclusion of finitely generated abelian groups is fully faithful."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "construction",
+     "name": "CategoryTheory.Functor.mapWord",
+     "statement": "For every finite word W, W(Φ) : W(C) → W(D) and W(α) by iteration, with embedding comparisons, functoriality in α and in Φ, and the value of W(α) on images of objects of C; cases IP(Φ), PIP(Φ).",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/SharedCat/PIP.lean, IP.map, PIP.map, IP.mapNatTrans, PIP.mapNatTrans, IP.constCompMapIso, PIP.constCompMapIso (special case)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:IndAndProObjects §6.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_word",
+       "kind": "degenerate",
+       "statement": "W empty: W(Φ) = Φ."
+      },
+      {
+       "name": "word_PIP",
+       "kind": "computation",
+       "statement": "(Pro, Ind, Pro): W(Φ) = PIP(Φ), sending the image of X to that of Φ(X)."
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "CategoryTheory.Functor.isIso_mapPro_map_lim_map_iff",
+     "statement": "Pro Φ(“lim” α) is an isomorphism iff for every i there are a : j → i and r : Φ(G_j) → Φ(F_i) with r ∘ Φ(α_j) = Φ(F(a)) and Φ(α_i) ∘ r = Φ(G(a)); dually for Ind Φ(“colim” α).",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "I small cofiltered (filtered for Ind)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ProIso.lean, IsProIso.isIso_pro applied to Φ ∘ α (sufficiency)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:5.1",
+      "target:5.3",
+      "tauceti:CategoryTheory.Functor.limCompMapProIso",
+      "tauceti:CategoryTheory.Functor.isIso_mapPro_map_lim_map"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tensor_Zp",
+       "kind": "computation",
+       "statement": "Φ = − ⊗ ℤ/p and the ×p tower to 0: no Φ(α_i) invertible but r = 0 is a witness, so Pro Φ(“lim” α) is an isomorphism while “lim” α is not."
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.functorCategoryComparison_fullyFaithful",
+     "statement": "For a small K with finitely many objects and morphisms, the comparisons Pro(Fun(K, C)) → Fun(K, Pro C) and Ind(Fun(K, C)) → Fun(K, Ind C), built from the prolongations of the evaluation functors, are fully faithful; they are equivalences if the objects of K can be listed so that non-identity morphisms increase the index, and more generally if K is finite and loopless.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "K small (objects and morphisms in Type v) with finitely many objects and morphisms",
+      "ordering, or loopless, for the equivalence"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Theorem 3.1 and Remark 3.5"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.1",
+      "target:3.2",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:IndAndProObjects §2.3",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3",
+      "tauceti:TauCeti.Pro.levelArrowIso",
+      "mathlib:CategoryTheory.Limits.colimitLimitToLimitColimit_isIso",
+      "mathlib:CategoryTheory.nonempty_indParallelPairPresentation"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Pro.functorCategoryComparison",
+       "role": "construction",
+       "statement": "The comparison functor."
+      },
+      {
+       "name": "TauCeti.Pro.functorCategoryComparison_isEquivalence",
+       "role": "equivalence",
+       "statement": "Equivalence for ordered or loopless finite K."
+      }
+     ],
+     "tests": [
+      {
+       "name": "infinite_discrete_K",
+       "kind": "non-example",
+       "statement": "K discrete on ℕ: two maps distinct at every stage have the same image; not faithful."
+      },
+      {
+       "name": "arrow_category",
+       "kind": "compatibility",
+       "statement": "K = (0 → 1): level representations of 3.1."
+      },
+      {
+       "name": "walking_iso",
+       "kind": "degenerate",
+       "statement": "Two isomorphic objects: loopless, not orderable; both sides ≃ Pro C."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Exactness of prolongations and prolongation of adjunctions",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "CategoryTheory.Functor.mapInd_preservesFilteredColimits",
+     "statement": "For every Φ, Ind Φ preserves colimits of every filtered essentially small shape and Pro Φ limits of every cofiltered essentially small shape.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Map.lean (filtered-colimit and cofiltered-limit instances for Ind.map and Pro.map) and Presentation.lean (essentially small shapes)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.4",
+      "target:5.3",
+      "roadmap:IndAndProObjects §3.1",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3",
+      "mathlib:CategoryTheory.Limits.isIndObject_iff",
+      "mathlib:CategoryTheory.Functor.Final.colimitIso",
+      "mathlib:CategoryTheory.equivSmallModel",
+      "mathlib:CategoryTheory.IsFiltered.of_equivalence",
+      "mathlib:CategoryTheory.Limits.preservesColimitsOfShape_of_equiv",
+      "mathlib:CategoryTheory.Limits.preservesLimitsOfShape_of_equiv"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Functor.mapPro_preservesCofilteredLimits",
+       "role": "dual",
+       "statement": "The Pro form."
+      }
+     ],
+     "tests": [
+      {
+       "name": "forget_initial",
+       "kind": "non-example",
+       "statement": "Ind of the forgetful functor Ab → Set sends y(0) to y({0}), not initial."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "CategoryTheory.Functor.mapInd_preservesFiniteLimits",
+     "statement": "If C has finite limits and Φ preserves them, Ind Φ and Pro Φ preserve finite limits (D arbitrary); dually for finite colimits; additive Φ gives additive prolongations for 1.6; exact Φ between abelian categories gives exact prolongations; hence Ind Φ preserves all small colimits when C has finite colimits preserved by Φ, and Pro Φ all small limits when C has finite limits preserved by Φ.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v",
+      "C with finite limits (colimits) preserved by Φ",
+      "C, D preadditive, Φ additive",
+      "C, D abelian, Φ exact"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IndExact.lean (preservation and additivity instances for Ind.map and Pro.map) and All.lean (PreservesColimits for Ind.map, PreservesLimits for Pro.map)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.6",
+      "target:5.3",
+      "target:6.1",
+      "target:6.4",
+      "roadmap:IndAndProObjects §1.4",
+      "roadmap:IndAndProObjects §3.2",
+      "roadmap:IndAndProObjects §3.3",
+      "roadmap:IndAndProObjects §4.2",
+      "roadmap:IndAndProObjects §4.3",
+      "roadmap:IndAndProObjects §6.1",
+      "mathlib:CategoryTheory.IsFiltered.final_fst",
+      "mathlib:CategoryTheory.IsFiltered.final_snd",
+      "mathlib:CategoryTheory.Functor.Final.colimitIso",
+      "mathlib:CategoryTheory.nonempty_indParallelPairPresentation",
+      "mathlib:CategoryTheory.IndParallelPairPresentation.parallelPairIsoParallelPairCompIndYoneda",
+      "mathlib:CategoryTheory.Limits.preservesFiniteLimits_of_preservesEqualizers_and_finiteProducts",
+      "mathlib:CategoryTheory.Limits.preservesFiniteColimits_of_preservesCoequalizers_and_finiteCoproducts"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Functor.mapInd_preservesFiniteColimits",
+       "role": "dual",
+       "statement": "Finite colimits."
+      },
+      {
+       "name": "CategoryTheory.Functor.mapInd_additive",
+       "role": "additivity",
+       "statement": "Additivity for the structures of 1.6."
+      },
+      {
+       "name": "CategoryTheory.Functor.mapInd_preservesColimits",
+       "role": "consequence",
+       "statement": "All small colimits."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tensor_Z2_not_left_exact",
+       "kind": "non-example",
+       "statement": "Φ = − ⊗ ℤ/2: y(×2) is mono but Ind Φ sends it to y(0 : ℤ/2 → ℤ/2), not mono."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "construction",
+     "name": "CategoryTheory.Adjunction.mapPro",
+     "statement": "An adjunction F ⊣ G prolongs to Pro F ⊣ Pro G and Ind F ⊣ Ind G, with unit and counit the prolongations of those of F ⊣ G corrected by the comparisons; Pro F, Ind F preserve all existing colimits and Pro G, Ind G all existing limits.",
+     "hypotheses": [
+      "C, D with objects in any universe and morphisms in Type v"
+     ],
+     "locator": {
+      "source": "KS06",
+      "where": "§6.1 (prolongation of functors, as cited in Tau Ceti's Pro/Map.lean); the adjunction is this roadmap's route"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.3",
+      "tauceti:CategoryTheory.Functor.mapProIdIso",
+      "tauceti:CategoryTheory.Functor.mapProCompIso",
+      "mathlib:CategoryTheory.Adjunction.mkOfUnitCounit",
+      "mathlib:CategoryTheory.Adjunction.leftAdjoint_preservesColimits",
+      "mathlib:CategoryTheory.Adjunction.rightAdjoint_preservesLimits"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Adjunction.mapInd",
+       "role": "dual",
+       "statement": "The Ind form."
+      },
+      {
+       "name": "CategoryTheory.Adjunction.mapPro_unit_app_const",
+       "role": "evaluation",
+       "statement": "Unit at constants."
+      }
+     ],
+     "tests": [
+      {
+       "name": "free_forget",
+       "kind": "computation",
+       "statement": "Free ⊣ forget for abelian groups: the unit at c(S) is c of S → ℤ[S]."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "CategoryTheory.Limits.preservesColimitsOfSize_of_finite_and_filtered",
+     "statement": "For F : C → D (any universes) and a family indexed in Type w: if the finite partial coproducts and their colimit over finite subsets exist and are preserved, the colimit is a coproduct preserved by F; hence if C has finite colimits and F preserves them and every existing filtered colimit of shape in Type w, F preserves every existing colimit of shape in Type w; dually for limits.",
+     "hypotheses": [
+      "F any functor",
+      "shapes in Type w",
+      "C with finite colimits (limits)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "All.lean, preservesColimits_of_finite_and_filtered and preservesLimits_of_finite_and_cofiltered; preservesCoproducts_of_finite_and_filtered (special case of the first statement)"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Limits.CoproductsFromFiniteFiltered.liftToFinsetColimitCocone",
+      "mathlib:CategoryTheory.Limits.PreservesColimitsOfSize",
+      "mathlib:CategoryTheory.Limits.preservesColimits_of_preservesCoequalizers_and_coproducts",
+      "mathlib:CategoryTheory.Limits.preservesLimits_of_preservesEqualizers_and_products"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Limits.isColimitCoproductOfFinsetColimit",
+       "role": "construction",
+       "statement": "The colimit of finite partial coproducts is a coproduct."
+      },
+      {
+       "name": "CategoryTheory.Limits.preservesLimitsOfSize_of_finite_and_cofiltered",
+       "role": "dual",
+       "statement": "The limit form."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finset_inclusion",
+       "kind": "computation",
+       "statement": "FinSet ⊂ Set preserves every existing colimit though FinSet lacks the colimit of {0} ⊂ {0,1} ⊂ ⋯."
+      },
+      {
+       "name": "empty_family",
+       "kind": "degenerate",
+       "statement": "Empty family: the colimit over {∅} of the initial object is initial."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "IndAndProObjects",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.3",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§6.1",
+    "§6.3",
+    "§6.7"
+   ],
+   "what": "carriers, presentations and limits of Ind C and Pro C; equivalences induce equivalences; the duality Ind C ≃ (Pro Cᵒᵖ)ᵒᵖ and the translation by duality; the abelian structures of Layer 4; the embeddings y and c and the finite words W(C)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "IndAndProObjectsPartIII",
+   "what": "§§1.2, 1.3, 1.4, 1.6, 5.1–5.3 and Layer 5, §§6.1, 6.2, 6.4; compares the Kan-extension prolongations with Layer 5"
+  },
+  {
+   "roadmap": "ArithmeticSectionsAndRefinableOperators",
+   "what": "Layer 4 (isomorphism criterion for level maps)"
+  },
+  {
+   "roadmap": "BandsAndRealizationOfWideSystemsPartIII",
+   "what": "Layer 2 (ind-pro Hom formula with composition)"
+  },
+  {
+   "roadmap": "CellCochainsAndColouredContractionsPartIII",
+   "what": "Layer 5 (prolongation of functors and transformations)"
+  },
+  {
+   "roadmap": "FormalFacesAndTheTowerTestOnPinnedSections",
+   "what": "Layer 1 (Hom formulas)"
+  },
+  {
+   "roadmap": "LocalComparisonAndStableLengthsPartIII",
+   "what": "Layer 6 (exactness of prolongations)"
+  },
+  {
+   "roadmap": "CompactResiduesAndPortConstancyPartV",
+   "what": "uses this Part"
+  },
+  {
+   "roadmap": "RectangleLawsAndFilteredStarSystemsPartV",
+   "what": "uses this Part"
+  },
+  {
+   "roadmap": "ResidueRecurrenceAndMarkedQuotients",
+   "what": "uses this Part"
+  }
+ ],
+ "gaps": []
+}
