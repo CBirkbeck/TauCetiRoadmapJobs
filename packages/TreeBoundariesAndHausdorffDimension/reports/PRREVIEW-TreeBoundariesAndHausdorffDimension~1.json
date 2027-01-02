@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TreeBoundariesAndHausdorffDimension~1",
+  "head": "b2aff369e03d17c03323fe54e0a7896a28b1144d",
+  "pr": 10932,
+  "folder": "TreeBoundariesAndHausdorffDimension",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. Scope check passed (Lyons–Peres, CUP 2016). Sample: 1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 3.3, all computed against the pinned definitions; 6 Lyons–Peres locators read in the authors' corrected version (§15.4, pp. 527–529). Supplier sections PercolationOnGaltonWatsonTrees §3.6 and DimensionOfMeasuresAndDigitSets §2.1 read on main. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry only; one-tactic probe closes none of the 17 theorems; bgw_dimension derived in scratch from dimension and the supplier's signature. Automatic checks that reported (TeX delimiters, letI in signatures) are format notes.",
+  "text": "4d3949cf32c4dcfa",
+  "supplier_gaps": "add"
+ }
+}
