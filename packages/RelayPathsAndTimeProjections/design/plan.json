@@ -1,0 +1,1192 @@
+{
+ "roadmap": "RelayPathsAndTimeProjections",
+ "title": "Relay paths and time projections, part I",
+ "parent": null,
+ "summary": "Supplier roadmap serving LeadingTermsOfLFunctionsOfAbelianVarieties through FaceCompletionAndRecurrenceOnRootWindowsPartIV, which is to prove the block laws of the paired layout built here. Relay packets over a preadditive category (objects on finite sets of vertices with Boolean actions of difference-constraint algebras, insertions and removals under ten laws), their construction from anchored removals, relay paths with fitting times, budgets and delays, and the persistence of offsets; matrices of signed paths and their goodness; the recipes of the paired layout with cost 10000(floor(H/a)+1)(N+1)^4 and delays in [a,6H], [0,3H], [0,2H]; lanes, projection, section and block laws as conditions; and the filtration by time gaps with vanishing at depth. Layer 0 states the general inputs: separation, commuting idempotents, Boolean actions, Levi's lemma for paths, Fourier-Motzkin elimination for difference constraints, linearization over a commutative semiring, matrices and the two-sided Peirce decomposition over categories enriched in commutative monoids, and block data on lanes.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "General inputs: separation, commuting idempotents, Boolean actions, paths, difference constraints, linear categories and block data",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "theorem",
+     "name": "CategoryTheory.Preadditive.ext_of_sum_comp",
+     "statement": "Let u = sum over a finite set S of endomorphisms e_i of X. Arrows f, g : W -> X with f u = f, g u = g and f e_i = g e_i for all i are equal; dually for arrows out of X. No idempotence or orthogonality is assumed.",
+     "hypotheses": [
+      "C a preadditive category",
+      "S a finite set, e : S -> End X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Basic.lean (ext_dst, ext_src, for root projectors)"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Preadditive.comp_sum",
+      "mathlib:CategoryTheory.Preadditive.sum_comp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fixedness_needed",
+       "kind": "non-example",
+       "statement": "On Q with S = {1} and e_1 = 0, the identity and 0 agree after every e_i and differ; only 0 is fixed by u = 0."
+      },
+      {
+       "name": "halves",
+       "kind": "computation",
+       "statement": "e_1 = e_2 = 1/2 on Q: u = 1 and f/2 = g/2 forces f = g."
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "theorem",
+     "name": "AddMonoid.End.fixedPoints_comp_of_commute",
+     "statement": "For commuting idempotent additive endomorphisms e, f of an additive commutative group M, with Fix e = eqLocus(e, id): (a) im e = Fix e; (b) Fix(e f) = Fix e meet Fix f; (c) e f = e gives Fix e <= Fix f; (d) e f = 0 gives f = 0 on Fix e; (e) h e = e' h for additive h : M -> N gives h(Fix e) <= Fix e'.",
+     "hypotheses": [
+      "M an additive commutative group",
+      "e, f idempotent, e f = f e"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Gauge.lean (the rules of Inside, for postcomposition by the actions of a packet)"
+     },
+     "prerequisites": [
+      "mathlib:AddMonoidHom.eqLocus",
+      "mathlib:Function.inter_subset_fixedPoints_comp",
+      "mathlib:Function.Semiconj.mapsTo_fixedPoints"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "commutation_needed",
+       "kind": "non-example",
+       "statement": "On Q^2, e(x,y) = (x,0), f(x,y) = (x,x): Fix(e f) = Q x {0} but Fix e meet Fix f = {0}."
+      },
+      {
+       "name": "postcomposition",
+       "kind": "compatibility",
+       "statement": "x -> x c for an idempotent c of Y is an idempotent additive endomorphism of Hom(T, Y) (Preadditive.rightComp); commuting idempotents give commuting endomorphisms."
+      }
+     ]
+    },
+    {
+     "id": "0.3",
+     "kind": "definition",
+     "name": "CategoryTheory.BooleanAction",
+     "statement": "A Boolean action of a Boolean algebra B on X with unit u (u idempotent) is a Boolean algebra hom from B to the idempotents of a commutative subring of the corner ring of u with identity u. (a) Equivalent to c(bot) = 0, c(s meet t) = c(s) c(t), c(compl s) = u - c(s), c(top) = u. (b) Calculus: idempotent, commuting, fixed by u, monotone, disjoint gives product 0 and additive join, c(s) = c(s meet t) + c(s meet compl t). (c) Finite additivity over pairwise disjoint families. (d) Pullback along Boolean algebra homs. (e) Unit 0 forces c = 0.",
+     "hypotheses": [
+      "C preadditive",
+      "B a Boolean algebra",
+      "u an idempotent endomorphism of X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Sector.lean (PartialSectorProj and its lemmas)"
+     },
+     "prerequisites": [
+      "mathlib:IsIdempotentElem.Corner",
+      "mathlib:Subring.closure",
+      "tauceti:Set.PairwiseDisjoint.map_finset_sup"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.BooleanAction.mk_of_laws",
+       "role": "construction",
+       "statement": "A map satisfying the four laws is a Boolean action."
+      },
+      {
+       "name": "CategoryTheory.BooleanAction.map_finset_sup",
+       "role": "calculus",
+       "statement": "c of a finite disjoint join is the sum of the values."
+      }
+     ],
+     "tests": [
+      {
+       "name": "complement_law_independent",
+       "kind": "non-example",
+       "statement": "B = {bot, s, compl s, top} on Q, u = 1, c = 0 except c(top) = 1: preserves bot, top and meets but c(compl s) != 1 - c(s)."
+      },
+      {
+       "name": "coordinate_projections",
+       "kind": "computation",
+       "statement": "Subsets of {1,2} on Q^2 by diag(1,0), diag(0,1): values sum to 1 and multiply to 0."
+      },
+      {
+       "name": "partial_unit",
+       "kind": "degenerate",
+       "statement": "On Q^2 with u = diag(1,0), c(top) = c({1}) = u, c({2}) = c(empty) = 0 is a Boolean action whose top value is not the identity."
+      }
+     ]
+    },
+    {
+     "id": "0.4",
+     "kind": "theorem",
+     "name": "Quiver.Path.comp_eq_comp_iff",
+     "statement": "Levi's lemma: if a b = c d for paths a : v -> w1, b : w1 -> z, c : v -> w2, d : w2 -> z of a quiver, then a = c e and d = e b for some path e : w2 -> w1, or c = a e and b = e d for some e : w1 -> w2.",
+     "hypotheses": [
+      "Q a quiver"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Path.lean (the splitting lemma used by Budget.split)"
+     },
+     "prerequisites": [
+      "mathlib:Quiver.Path",
+      "mathlib:Quiver.Path.comp",
+      "mathlib:Quiver.Path.length",
+      "mathlib:Quiver.Path.exists_eq_comp_of_le_length",
+      "mathlib:Quiver.Path.vertices_comp_get_length_eq",
+      "mathlib:Quiver.Path.comp_inj'"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lists",
+       "kind": "compatibility",
+       "statement": "One vertex: List.append_eq_append_iff."
+      },
+      {
+       "name": "empty_factor",
+       "kind": "degenerate",
+       "statement": "a empty: second alternative with e = c."
+      },
+      {
+       "name": "proper_overlap",
+       "kind": "computation",
+       "statement": "a = x, b = y w, c = x y, d = w: second alternative with e = y."
+      }
+     ]
+    },
+    {
+     "id": "0.5",
+     "kind": "theorem",
+     "name": "DifferenceConstraints.project_mem",
+     "statement": "For a linearly ordered additive commutative group G, variables V and finite I <= V, D_G(I) is the Boolean subalgebra of sets of functions V -> G generated by {x : x_i - x_j <= a}, i, j in I. (a) Monotone in I; trivial for |I| <= 1; contains strict and interval constraints. (b) Membership depends only on the differences on I. (c) For G nontrivial and densely ordered, K <= I and S in D_G(I), the set of x agreeing on K with some member of S lies in D_G(K) (Fourier-Motzkin elimination).",
+     "hypotheses": [
+      "G a linearly ordered additive commutative group",
+      "for (c): G nontrivial and densely ordered"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Sector.lean (IsSector, IsSector.congr_mem); P4/SectorProjection.lean (IsSector.project_of_subset, IsSector.project)"
+     },
+     "prerequisites": [
+      "mathlib:BooleanSubalgebra.closure",
+      "mathlib:exists_between"
+     ],
+     "api": [
+      {
+       "name": "DifferenceConstraints.congr_mem",
+       "role": "invariance",
+       "statement": "Membership depends only on differences on I."
+      }
+     ],
+     "tests": [
+      {
+       "name": "strict_needs_density",
+       "kind": "computation",
+       "statement": "{x0 < x1 < x2} projects to {x0 < x2} on K = {0,2}."
+      },
+      {
+       "name": "one_variable",
+       "kind": "degenerate",
+       "statement": "For K = {k}, a nonempty S projects to everything."
+      },
+      {
+       "name": "pairing_needed",
+       "kind": "non-example",
+       "statement": "{x1 <= x0} meet {x2 <= x1} projects to {x2 <= x0}; keeping only constraints on K would give everything."
+      }
+     ]
+    },
+    {
+     "id": "0.6",
+     "kind": "definition",
+     "name": "CategoryTheory.SemiringLinearization",
+     "statement": "For a commutative semiring S and a category C, S[C] has the objects of C and, as arrows x -> y, finitely supported functions from C(x,y) to S, composed bilinearly. (a) A category with S-modules of arrows and bilinear composition; C -> S[C] a functor. (b) Universal property for functors into categories with S-bilinear composition. (c) Change of coefficients. (d) For S a commutative ring it is CategoryTheory.Free S C; for one object it is the monoid algebra.",
+     "hypotheses": [
+      "S a commutative semiring",
+      "C a category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Word.lean (Expr, Expr.comp, Expr.neg, card_comp, collect, Expr.eval)"
+     },
+     "prerequisites": [
+      "mathlib:Finsupp",
+      "mathlib:MonoidAlgebra",
+      "mathlib:CategoryTheory.Free",
+      "mathlib:CategoryTheory.Free.lift"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.SemiringLinearization.lift",
+       "role": "universal property",
+       "statement": "Unique S-linear extension of a functor."
+      }
+     ],
+     "tests": [
+      {
+       "name": "integers",
+       "kind": "compatibility",
+       "statement": "S = Z: CategoryTheory.Free Z C."
+      },
+      {
+       "name": "signed_terms",
+       "kind": "computation",
+       "statement": "In N[C2]-linearization [1]p + [-1]p is nonzero with two terms and maps to 0 in Z."
+      }
+     ]
+    },
+    {
+     "id": "0.7",
+     "kind": "definition",
+     "name": "CategoryTheory.CMonEnriched.Mat",
+     "statement": "For a category A whose hom-sets are additive commutative monoids with biadditive composition, Mat(A) has finite families of objects and matrices of arrows, entrywise addition, diagonal identities and matrix multiplication. (a) Mat(A) is again so enriched. (b) A -> Mat(A) is fully faithful. (c) The empty family is a zero object. (d) For A preadditive it agrees with CategoryTheory.Mat_.",
+     "hypotheses": [
+      "A a category enriched in commutative monoids"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Recipe.lean (Fan, Fan.comp, entry_comp)"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Mat_",
+      "mathlib:CategoryTheory.Mat_.Hom.comp",
+      "mathlib:Finset.sum_comm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order_of_product",
+       "kind": "computation",
+       "statement": "F from (A) to (B1,B2), G to (D): F G = F11 G11 + F12 G21."
+      },
+      {
+       "name": "abelian_groups",
+       "kind": "compatibility",
+       "statement": "For abelian groups Mat(A) is CategoryTheory.Mat_."
+      }
+     ]
+    },
+    {
+     "id": "0.8",
+     "kind": "theorem",
+     "name": "CategoryTheory.CMonEnriched.peirceEquiv",
+     "statement": "For pairwise orthogonal idempotents e_i on X with sum u and f_k on Y with sum v in a category enriched in commutative monoids: (a) g -> (e_i g f_k) is an isomorphism from {g : u g v = g} onto the product of {h : e_i h f_k = h}, inverse summation; (b) with a third family it takes composition to matrix multiplication; (c) criterion: u g v = g and e_i g f_k = h_ik give g = sum h_ik.",
+     "hypotheses": [
+      "A enriched in commutative monoids",
+      "finite families of pairwise orthogonal idempotents"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Fan/Evaluations.lean (eval_eq); P4/Relay/Recipe.lean (entry values of Fan.eval)"
+     },
+     "prerequisites": [
+      "target:0.7",
+      "mathlib:Finset.sum_comm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ring_case",
+       "kind": "compatibility",
+       "statement": "Ring with a complete family: Tau Ceti CompleteOrthogonalIdempotents.isInternal_cornerSubmodule."
+      },
+      {
+       "name": "orthogonality_needed",
+       "kind": "non-example",
+       "statement": "Boolean semiring {0,1}: e1 = e2 = 1, families (1,0) and (1,1) sum to the same arrow."
+      }
+     ]
+    },
+    {
+     "id": "0.9",
+     "kind": "definition",
+     "name": "Lanes.Blocks",
+     "statement": "For lanes R indexed by an additive commutative group with 1 and tags p, a, c, b with targets i, i+1, i+1, i+2: block data, the differential identities (D1) a_i a_(i+1) + b_i p_(i+2) = 0, (D2) a_i b_(i+1) + b_i c_(i+2) = 0, (D3) p_i a_i + c_i p_(i+1) = 0, (D4) p_i b_i + c_i c_(i+1) = 0; basic blocks (p = 1, others 0); intertwiners; binary biproduct data (bicone with fst inl + snd inr = 1), lifts, descents and direct sums; biproduct choices; the assembled operator d_j with components a_(j-1), b_(j-1), p_j, c_j. (a) basic blocks differential; (b) intertwiner calculus; (c) biproduct data are bilimits and compose componentwise; (d) differential iff d_j d_(j+1) = 0, intertwining iff compatible with d.",
+     "hypotheses": [
+      "C preadditive",
+      "I an additive commutative group with 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Paired/Blocks.lean (Blocks, IsDiff, Inter, Blocks.basic, Blocks.d); P3/Paired/Tag.lean (Tag, Tag.dst); BinSum.lean (BinSum, lift, desc, map, mat)"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Limits.BinaryBicone",
+      "mathlib:CategoryTheory.Limits.BinaryBiproductData",
+      "mathlib:CategoryTheory.Limits.isBinaryBilimitOfTotal"
+     ],
+     "api": [
+      {
+       "name": "Lanes.Blocks.d",
+       "role": "construction",
+       "statement": "The assembled operator from a biproduct choice."
+      },
+      {
+       "name": "Lanes.Blocks.isDiff_iff_d_comp_d",
+       "role": "characterisation",
+       "statement": "Differential iff consecutive operators compose to 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "square_zero",
+       "kind": "computation",
+       "statement": "Constant blocks (1,-1,-1,1) on Q: matrix [[1,-1],[1,-1]] squares to 0."
+      },
+      {
+       "name": "non_example",
+       "kind": "non-example",
+       "statement": "(1,-1,1,1) violates (D3); its matrix squares to [[0,-2],[2,0]]."
+      },
+      {
+       "name": "basic_blocks",
+       "kind": "degenerate",
+       "statement": "d_j of the basic blocks has the single component 1 from new to old."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Relay packets",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Relay.chamber",
+     "statement": "Ranges s = (a,b,H), 0 < a <= b <= H. Root order i <=_t j iff (t_i, i) <= (t_j, j) lexicographically. Chambers Ch(I,r) = times at which r is the least vertex of I: in D(I), empty for r not in I, a partition of all times for I nonempty, restricting along I <= J, and (1) Ch(I+j, i) = Ch(I, i) minus Ch(I+j, j) for i in I. Diameter bounds Sp(I,H) in D(I) with the criterion at the root and the edge criterion. Rooms (I, r) and regions Reg_s = Ch meet Sp.",
+     "hypotheses": [
+      "times t : N -> R",
+      "faces finite subsets of N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Defs.lean (Scale, Room, earlier, chamber, chamber_on_add, chamber_disjoint, spanCut, spanCut_chamber, spanCut_add, Room.region)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "mathlib:Prod.Lex.instLinearOrder",
+      "mathlib:Prod.Lex.toLex_le_toLex",
+      "mathlib:Set.exists_min_image",
+      "mathlib:Finset.min'_insert",
+      "mathlib:Metric.diam_le_of_forall_dist_le_of_nonempty"
+     ],
+     "api": [
+      {
+       "name": "Relay.chamber_on_add",
+       "role": "headline (1)",
+       "statement": "Ch(I+j, i) = Ch(I,i) minus Ch(I+j, j)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smallest_case",
+       "kind": "computation",
+       "statement": "I = {0}, j = 1: Ch({0,1},0) = {t0 <= t1}, containing the tie."
+      },
+      {
+       "name": "tie_break_needed",
+       "kind": "non-example",
+       "statement": "Without the index tie-break, t0 = t1 lies in both chambers of {0,1}."
+      },
+      {
+       "name": "degenerate_span",
+       "kind": "degenerate",
+       "statement": "Sp({i},H) is everything for H >= 0 and empty for H < 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "Relay.Packet",
+     "statement": "Relay operations: objects X_I with Boolean actions c_I of D(I), insertions ins(I,j) : X_I -> X_(I+j), removals rm(I,j) back; unit u_I = c_I(top), root projector rho_(I,r) = c_I(Ch(I,r)), leaf = ins c(Ch(J,j)^c), sw = ins rho_(J,j). A relay packet satisfies (P1) u_empty = 0, (P2)-(P3) units, (P4)-(P5) cuts, (P6) rho_(J,j) rm = 0, (P7) leaf rm = u_I, (P8) ins ins commute, (P9) rm rm commute, (P10) leaf(I+i,j) rm(I+j,i) = rm(I,i) leaf(I,j). Full, window [lo,hi], horizon H, fits s. Maps of packets; they are the natural transformations between functors out of a fixed path category.",
+     "hypotheses": [
+      "C preadditive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Defs.lean (Ops, Packet, Packet.Full, Packet.Window, Packet.Horizon, Packet.FitsRange, Packet.Map)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:0.5",
+      "target:1.1",
+      "gap:idempotent-valued-measures",
+      "mathlib:CategoryTheory.Paths",
+      "mathlib:CategoryTheory.Paths.lift",
+      "mathlib:CategoryTheory.Paths.liftNatTrans",
+      "mathlib:CategoryTheory.NatTrans.naturality"
+     ],
+     "api": [
+      {
+       "name": "Relay.Packet.Map",
+       "role": "structure",
+       "statement": "Maps of packets commuting with actions, insertions and removals."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_packet",
+       "kind": "degenerate",
+       "statement": "All objects and arrows zero: a full packet fitting every range."
+      },
+      {
+       "name": "window_at_old_root",
+       "kind": "compatibility",
+       "statement": "The window multiplies by rho_(J,r) for r in I; at r = j (P6) already kills the arrow."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Relay.Packet.ins_rm",
+     "statement": "(a) Given (P1), root projectors are orthogonal idempotents summing to u_I, and arrows fixed by u_I are separated by them. (b)-(d) Units, cuts and root projectors commute with leaf, switch and removal as stated. (e) (2) ins rm = u_I and ins = leaf + sw. (f) Leaf insertions commute. (g) Maps commute with leaf and sw, compose, units form a map, full packets have X_empty zero. (h) The cube of insertions is a functor on finite sets, unique, and maps are natural transformations.",
+     "hypotheses": [
+      "R a relay packet (relay operations for (a), (b))",
+      "(I, j) an edge, J = I + j"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Basic.lean (sum_root, ext_dst, ext_src, ins_rm, ins_eq, leaf_leaf, Map.id, Map.comp, Full.isZero_empty); P4/Relay/Defs.lean (Packet.cube, cube_map, Map.cube)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.3",
+      "target:1.1",
+      "target:1.2",
+      "gap:idempotent-valued-measures",
+      "mathlib:CategoryTheory.Limits.IsZero.iff_id_eq_zero",
+      "tauceti:CategoryTheory.Functor.ofCubeEdges",
+      "tauceti:CategoryTheory.Functor.ofCubeEdges_map_of_covBy",
+      "tauceti:CategoryTheory.Functor.ext_of_covBy",
+      "tauceti:CategoryTheory.NatTrans.ofCubeEdges",
+      "tauceti:CategoryTheory.NatTrans.ofCovBy"
+     ],
+     "api": [
+      {
+       "name": "Relay.Packet.ins_eq",
+       "role": "headline (2)",
+       "statement": "ins = leaf + sw."
+      },
+      {
+       "name": "Relay.Packet.cube",
+       "role": "construction",
+       "statement": "The functor of insertions on finite sets."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_face",
+       "kind": "degenerate",
+       "statement": "leaf(empty,j) = 0 and sw(empty,j) = ins(empty,j); (2) reads ins rm = 0."
+      },
+      {
+       "name": "retraction_one_way",
+       "kind": "non-example",
+       "statement": "rm ins = u_J would force rho_(J,j) = 0."
+      },
+      {
+       "name": "P1_needed",
+       "kind": "degenerate",
+       "statement": "For I empty the sum over roots is empty."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Relay.Attach.packet",
+     "statement": "(3) For 0 < lo, attachment data with window [lo,hi] (objects, Boolean actions, insertions, anchored removals A(I,j,r) for r in I, with laws (A1)-(A9)) give a relay packet with window [lo,hi] via rm(I,j) = sum_r A(I,j,r) rho_(I,r); rho_(J,r) rm = rho_(J,r) A(I,j,r); compatible families are maps of packets. If hi < lo all units vanish.",
+     "hypotheses": [
+      "0 < lo",
+      "attachment data with window [lo, hi]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Attach.lean (Attach, ops, rm_eq, packet, root_packet_rm, window, map)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "gap:idempotent-valued-measures"
+     ],
+     "api": [
+      {
+       "name": "Relay.Attach.window",
+       "role": "headline (3)",
+       "statement": "The packet has window [lo, hi]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_window",
+       "kind": "degenerate",
+       "statement": "hi < lo: all units vanish."
+      },
+      {
+       "name": "lo_positive_needed",
+       "kind": "non-example",
+       "statement": "lo = 0, J = {0,1}, j = 0, r = 1: ties lie in W and in Ch(J,0); step (i) fails."
+      },
+      {
+       "name": "one_root",
+       "kind": "computation",
+       "statement": "I = {r}: rm = A(I,j,r) u_I."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Relay paths and their delays",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "Relay.Path.Fits",
+     "statement": "Quiver of steps on rooms: leaf, switch, drop and cut steps; relay paths; plain steps; switch counts; kept vertices; constant root. Guards in D(I). Times (t,u) fit a step when in the regions, in the guard, equal on common vertices; fitting of paths is the RelCat-valued extension. (d) Fitting pairs lie in the regions, the root time falls, kept vertices keep their time, and fitting of p q splits through an intermediate time.",
+     "hypotheses": [
+      "s a range"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Path.lean (Step, Path, Step.guard, Step.Plain, Step.switches, Step.Fits, Fits, fits_comp)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:1.1",
+      "mathlib:Quiver.Path",
+      "mathlib:CategoryTheory.Paths.lift",
+      "mathlib:CategoryTheory.RelCat",
+      "mathlib:SetRel.mem_comp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "switch_fit",
+       "kind": "computation",
+       "statement": "t0 = u0 = 0, u1 = -H fit the switch ({0},0) -> ({0,1},1)."
+      },
+      {
+       "name": "leaf_vs_switch",
+       "kind": "non-example",
+       "statement": "No pair with u1 < u0 fits the leaf step ({0},0) -> ({0,1},0)."
+      },
+      {
+       "name": "drop_guard",
+       "kind": "computation",
+       "statement": "s = (1,2,5/2): t1 = 1 fits the drop of 1 from ({0,1},0); t1 = 5/2 does not."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Relay.Budget.le",
+     "statement": "Budgets: least relation with (B1) a kept vertex gives H, (B2) constant root gives 0, (B3) additivity under composition, (B4) monotone. Budgets are >= 0, empty paths have 0, steps have H, budgets of p q are budgets of p and q, and (4) a budget bounds the delay t_(r_x) - u_(r_y) of every fitting pair. Delay intervals [lo,hi]: monotone, [0,h] from a budget h, additive under composition.",
+     "hypotheses": [
+      "s a range"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Path.lean (Budget, Budget.upper, Budget.split, Delays, Delays.comp)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:2.5"
+     ],
+     "api": [
+      {
+       "name": "Relay.Budget.split",
+       "role": "restriction",
+       "statement": "Budgets of a composite restrict to its factors."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sharp_for_switch",
+       "kind": "computation",
+       "statement": "The switch witness has delay exactly H."
+      },
+      {
+       "name": "not_additive",
+       "kind": "computation",
+       "statement": "Two switches keeping 0 have budget H < 2H."
+      },
+      {
+       "name": "leaf_step",
+       "kind": "degenerate",
+       "statement": "A leaf step has budget 0."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "Relay.Path.val",
+     "statement": "Value of a step: rho_x atom rho_y; the Karoubi-valued functor on the path category; values of leaf, switch and drop steps in a packet. (a) Naturality under maps of packets, also for finite signed sums. (b) A set A in D of every face along p commutes with the value of p.",
+     "hypotheses": [
+      "R relay operations; a relay packet for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Path.lean (Ops.atom, Ops.val, path_f, expr_f); P4/Relay/Support.lean (cut_step, cut_path)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.5",
+      "mathlib:CategoryTheory.Paths.lift",
+      "mathlib:CategoryTheory.Idempotents.Karoubi",
+      "mathlib:CategoryTheory.Paths.liftNatTrans",
+      "mathlib:CategoryTheory.NatTrans.naturality",
+      "mathlib:CategoryTheory.Preadditive.sum_comp",
+      "mathlib:CategoryTheory.Preadditive.comp_sum"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_paths_split_unit",
+       "kind": "computation",
+       "statement": "Empty paths at the two rooms of {0,1} have values summing to u_I."
+      },
+      {
+       "name": "cut_of_everything",
+       "kind": "degenerate",
+       "statement": "The cut of all times has the value of the empty path."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "Relay.Packet.exists_fits",
+     "statement": "For a packet fitting s: (a) c(Reg_s(x)) = rho_x, and step values absorb target regions and guards. (b) (5) If c(A) [p] c(B) != 0 for A in D(I_x), B in D(I_y), then some (t,u) with t in A, u in B fits p; in particular nonzero paths carry fitting times and the bounds of 2.6 apply.",
+     "hypotheses": [
+      "R a relay packet that fits s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Support.lean (cut_region, step_region, guard_step, exists_fits_cut, exists_fits)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7"
+     ],
+     "api": [
+      {
+       "name": "Relay.Packet.exists_fits_cut",
+       "role": "headline (5)",
+       "statement": "Fitting times in given constraint sets."
+      }
+     ],
+     "tests": [
+      {
+       "name": "converse_fails",
+       "kind": "non-example",
+       "statement": "In the zero packet all values vanish although fitting pairs exist."
+      },
+      {
+       "name": "empty_path",
+       "kind": "degenerate",
+       "statement": "For the empty path the statement is nonemptiness of A meet Reg meet B."
+      },
+      {
+       "name": "one_elimination",
+       "kind": "computation",
+       "statement": "Drop of 1 from ({0,1},0): the projected set U is everything."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Matrices of signed paths",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "Relay.Fan",
+     "statement": "(a) Signed path multisets: arrows of the N[C2]-linearization of the path category of steps; number of terms additive and multiplicative; values extend the value functor. (b) Path matrices: arrows of Mat of that linearization between the rooms of two faces; values sum the entries; additive, fixed by units, entry identity rho_(I,i)[F]rho_(J,k) = [F_ik], [F G] = [F][G], natural in maps of packets, and the criterion. (c) Elementary matrices 1_I, Leaf, Rm, Sw, Ins with values u_I, leaf, rm, sw, ins.",
+     "hypotheses": [
+      "s a range",
+      "R a relay packet for the value identities"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Word.lean (Expr, card_comp, Expr.eval); P4/Relay/Recipe.lean (Fan, Fan.comp, Fan.eval, eval_comp, naturality); P4/Relay/Fan/Evaluations.lean (eval_eq, eval_leaf, eval_rm, eval_swap, eval_ins); P4/Relay/Layout.lean (Fan.unit_eval, Fan.eval_unit)"
+     },
+     "prerequisites": [
+      "target:0.6",
+      "target:0.7",
+      "target:0.8",
+      "target:1.2",
+      "target:1.3",
+      "target:2.5",
+      "target:2.7",
+      "mathlib:MonoidAlgebra",
+      "mathlib:Multiset.toFinsupp",
+      "mathlib:Multiset.card_product",
+      "mathlib:Multiset.card_map"
+     ],
+     "api": [
+      {
+       "name": "Relay.Fan.eval_comp",
+       "role": "multiplicativity",
+       "statement": "[F G] = [F][G]."
+      },
+      {
+       "name": "Relay.Fan.eval_eq",
+       "role": "criterion",
+       "statement": "A fixed arrow with the right entries is the value."
+      }
+     ],
+     "tests": [
+      {
+       "name": "signs_keep_terms",
+       "kind": "computation",
+       "statement": "Leaf - Leaf has two terms per diagonal entry and value 0."
+      },
+      {
+       "name": "empty_face",
+       "kind": "degenerate",
+       "statement": "Leaf(empty,j), Sw(empty,j) have no entries; ins(empty,j) = 0 by (P1), (P2)."
+      },
+      {
+       "name": "criterion_needs_fixedness",
+       "kind": "non-example",
+       "statement": "All-zero packet on X_I = Q: the identity has zero entries but is not 0."
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Relay.Fan.Good.comp",
+     "statement": "Goodness with data (N, l; lo, hi): plain steps, faces in [N], lengths <= l, delays in [lo,hi], at most 2^l terms per entry. (G0) zero, monotone, negation; (G1) sums and differences with l + 1 or l + l' + 1; (G2) finite sums with l + |T|; (G3) (6) F G good with (N, l + l' + N; lo + lo', hi + hi'); (G4) new delay bounds, upper bound H under a common kept vertex; (G5) elementary matrices.",
+     "hypotheses": [
+      "s a range"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Recipe.lean (Fan.Good); P4/Relay/Fan/Good.lean (Good.zero, Good.mono, Good.add, Good.sum, Good.comp, Good.lower, Good.persist, Good.unit, Good.leaf, Good.rm, Good.swap, Good.ins)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.6",
+      "target:3.9"
+     ],
+     "api": [
+      {
+       "name": "Relay.Fan.Good.sum",
+       "role": "finite sums",
+       "statement": "(G2)."
+      },
+      {
+       "name": "Relay.Fan.Good.persist",
+       "role": "kept vertex",
+       "statement": "(G4), upper bound H."
+      }
+     ],
+     "tests": [
+      {
+       "name": "term_beyond_l_plus_l_prime",
+       "kind": "computation",
+       "statement": "(Ins({0},1)+Ins({0},1))(Sw({0,1},2)+Sw({0,1},2)) has 8 > 2^2 terms at (0,2); 8 <= 2^5."
+      },
+      {
+       "name": "G5_not_sharp",
+       "kind": "computation",
+       "statement": "Ins(I,j) has one term per entry, so it is good with (N,1;0,H)."
+      },
+      {
+       "name": "kept_vertex",
+       "kind": "computation",
+       "statement": "Two switches keeping 0: (6) gives 2H, (G4) gives H."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The recipes of the paired layout and their bounds",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "definition",
+     "name": "Relay.Recipe",
+     "statement": "Prefix products Pi_k(I); on [n]: Res_n = Pi_(n+)([n]), Pre_n, Err_n (one switch per path), approximants, fuel(n) = d(n+ + 1), latch Lambda_n; last-direction matrices Leaf_n, Sw_n, Ins_n, Rm_n; N0_n = Lambda_n Res_n, O_n = Lambda_(n+1) Rm_n, S0_n = Res_n Leaf_n, W0_n = -(Sw_n O_n), W_n = Res_n W0_n, P_n, U_n, J_n, N_n, S_n; projections qo_n = O_(n-1), qn_n = N_(n-1), section io_n = S_(n-1) and Res_n; perturbation blocks Delta[a], Delta[c] = W U, W P, Delta[b] = W (J - U P_(n+1)), Delta[p] = -W; cost(N) = 10000 d (N+1)^4 with d = floor(H/a) + 1.",
+     "hypotheses": [
+      "s a range"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Recipe.lean (prefixProj, residual, pre, error, approx, fuel, latch, projRawNew, projOld, secRawOld, wRaw, w, p, u, j, projNew, secOld, deltaA, deltaB, deltaC, deltaP, cost); P4/Relay/Layout.lean (qOld, qNew, iOld, delta)"
+     },
+     "prerequisites": [
+      "target:0.9",
+      "target:1.1",
+      "target:3.9",
+      "gap:paired-blocks-on-lanes",
+      "mathlib:Nat.floor"
+     ],
+     "api": [
+      {
+       "name": "Relay.Recipe.residual",
+       "role": "definition",
+       "statement": "Res_n."
+      },
+      {
+       "name": "Relay.Recipe.latch",
+       "role": "definition",
+       "statement": "Lambda_n."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_faces",
+       "kind": "degenerate",
+       "statement": "For n <= 0 all matrices on [n] have no entries."
+      },
+      {
+       "name": "one_vertex",
+       "kind": "computation",
+       "statement": "Res_1 = Lambda_1 = 1_[1]."
+      },
+      {
+       "name": "two_vertices",
+       "kind": "computation",
+       "statement": "Err_2 is the single path ({0,1},1) -> ({1},1) -> ({0,1},0) with sign -1."
+      },
+      {
+       "name": "root_factor",
+       "kind": "computation",
+       "statement": "In Res_2 the subtracted matrix of the factor at 1 has only the entry (0,0)."
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "Relay.Recipe.bounds",
+     "statement": "(7) For every range and n in Z, with c = cost: Res_n good with (n+, c(n+); 0, 0); Lambda_n with (n+, c(n+); 0, H); qo_n, qn_n with (n+, c(n+); 0, 3H); io_n with (n+, c(n+); 0, 2H); W0_n with ((n+1)+, c((n+1)+); a, 2H); each Delta[t]_n with ((n+2)+, c((n+2)+); a, 6H).",
+     "hypotheses": [
+      "s a range"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Layout.lean (Recipe.Bounds); P4/Relay/Bounds.lean (Keeps, keeps_approx, wRaw_lower, good_approx, good_latch, good_wRaw, good_delta, bounds_impl)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.6",
+      "target:3.9",
+      "target:3.10",
+      "target:4.11"
+     ],
+     "api": [
+      {
+       "name": "Relay.Recipe.keeps_latch",
+       "role": "kept vertex",
+       "statement": "n is kept along every path of Lambda_(n+1)."
+      },
+      {
+       "name": "Relay.Recipe.wRaw_lower",
+       "role": "lower bound",
+       "statement": "Delays of W0_n are at least a."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant_size",
+       "kind": "computation",
+       "statement": "s = (1,2,5/2): d = 3, cost(1) = 480000; Res_1 good with (1,0;0,0)."
+      },
+      {
+       "name": "path_of_W0_1",
+       "kind": "computation",
+       "statement": "W0_1 is the single path switch 1, drop 0, switch 0, drop 1 from ({0},0); times t0 = 0, v1 = -1, v'0 = -2, u0 = -2 fit it with delay 2 in [1,5]."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The paired layout",
+   "targets": [
+    {
+     "id": "5.13",
+     "kind": "definition",
+     "name": "Relay.Packet.BlockLaws",
+     "statement": "Lanes L_n = X_[n]; res_n = [Res_n], lambda_n = [Lambda_n]; perturbation delta with delta[t]_n = [Delta[t]_n]; blocks B = basic + delta, p-block 1 - [W_n]. For a biproduct choice E_n of (L_(n-1), L_n): q_n lift of [qo_n], [qn_n]; sec_n descent of [io_n], res_n; both_n = res_(n-1) (+) res_n; (b) fixed by units, zero for n <= 0. (c) Block laws (BL1)-(BL8) as conditions. (d) Under the block laws res intertwines B, lambda q = q, ins q = 0. (e) Naturality under maps of packets.",
+     "hypotheses": [
+      "R a relay packet",
+      "s a range"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Layout.lean (Packet.lane, residual, delta, blocks, q, sec, both, latch, BlockLaws, BlockLaws.residual_inter, BlockLaws.latch_q, BlockLaws.ins_q, Map.residual_f, Map.inter, Map.q_f, Map.sec_f)"
+     },
+     "prerequisites": [
+      "target:0.9",
+      "target:1.2",
+      "target:1.3",
+      "target:3.9",
+      "target:4.11",
+      "gap:paired-blocks-on-lanes"
+     ],
+     "api": [
+      {
+       "name": "Relay.Packet.q",
+       "role": "construction",
+       "statement": "The projection to E_n."
+      },
+      {
+       "name": "Relay.Packet.sec",
+       "role": "construction",
+       "statement": "The section from E_n."
+      }
+     ],
+     "tests": [
+      {
+       "name": "BL8_automatic",
+       "kind": "computation",
+       "statement": "res_1 = u_[1], q_1 = u_[1] inr and sec_1 = snd u_[1] in every packet."
+      },
+      {
+       "name": "BL2_automatic",
+       "kind": "computation",
+       "statement": "res_n is a product of commuting idempotents u - rm leaf, by (P7), (P9), (P10) and 1.3(f)."
+      },
+      {
+       "name": "lanes_nonpositive",
+       "kind": "degenerate",
+       "statement": "L_n for n <= 0 is X_empty with unit 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The filtration by time gaps",
+   "targets": [
+    {
+     "id": "6.14",
+     "kind": "definition",
+     "name": "Relay.Gauge.band",
+     "statement": "Gauge: range s, size bound m, prefix length k, kind low or far. Gap of level g: g a <= D, and H < D if far. Band Bd(l,I): times with a vertex j in I (k <= j if low), a level g and nonempty A <= I with l <= g(m+1) + |A| and gaps of level g from every i in A to j. (a) In D(I), monotone in I. (b) Switch raises the level by 1. (c) Removal of i < k with offset in [a,b] keeps the level when |I+i| <= m. (d) Disjoint from Sp(I,H') for |I| <= m, l >= (floor(H'/a)+1)(m+1). (e) Low: empty on I <= [k], everything at level 0 otherwise. (f) Far: disjoint from Sp(I,H), level 0 is Sp(I,H)^c.",
+     "hypotheses": [
+      "a gauge G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Gauge.lean (Gauge, Gauge.ok, Gauge.band, sector_band, band_mono, band_switch, band_rm, band_disjoint, band_empty, band_univ, band_disjoint_high, band_high)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:1.1",
+      "mathlib:Nat.le_floor"
+     ],
+     "api": [
+      {
+       "name": "Relay.Gauge.band_rm",
+       "role": "removal",
+       "statement": "(c)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "band_level_7",
+       "kind": "computation",
+       "statement": "I = {0,1}, low, m = 2, k = 0, t = (0, 2a): in Bd(7,I), not in Bd(8,I)."
+      },
+      {
+       "name": "i_lt_k_needed",
+       "kind": "non-example",
+       "statement": "Low, k = 0, I = {0}, i = 1, t = (0, a): in Bd(m+2,{0,1}) but not in Bd(m+2,{0})."
+      },
+      {
+       "name": "far_band",
+       "kind": "computation",
+       "statement": "Far, t = (0, 2H): in Bd(l,I) exactly for l <= floor(2H/a)(m+1) + 1."
+      }
+     ]
+    },
+    {
+     "id": "6.15",
+     "kind": "theorem",
+     "name": "Relay.Packet.Deep.vanish",
+     "statement": "Concentration of x : T -> X_I on sigma in D(I): x c_I(sigma) = x. Rules (C1)-(C5) from 0.2. Depth >= l: concentrated on Bd(l,I). (a) x u_I = x. (b) leaf keeps depth, sw raises it by 1. (c) With window [a,b], i < k, |I+i| <= m, removal keeps depth. (d) (8) x c_I(Sp(I,H')) = 0 for |I| <= m, l >= (floor(H'/a)+1)(m+1); (9) in a packet fitting s, x = 0 for |I| <= m, l >= d(m+1). (e) Low gauges; (f) far gauges.",
+     "hypotheses": [
+      "R a relay packet",
+      "G a gauge"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Relay/Gauge.lean (Packet.Inside, Inside.mono, narrow, disjoint, push_ins, push_rm; Packet.Deep, Deep.leaf, swap, rm, vanishing, vanish, low_zero, low, high_clip, high)"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:0.3",
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:6.14",
+      "gap:idempotent-valued-measures",
+      "mathlib:CategoryTheory.Preadditive.rightComp",
+      "mathlib:AddMonoidHom.eqLocus"
+     ],
+     "api": [
+      {
+       "name": "Relay.Packet.Deep.vanishing",
+       "role": "headline (8)",
+       "statement": "Vanishing on diameter bounds at depth."
+      }
+     ],
+     "tests": [
+      {
+       "name": "threshold",
+       "kind": "computation",
+       "statement": "s = (1,2,5/2), m = 2: threshold 9; the band of level 7 meets Sp({0,1},5/2)."
+      },
+      {
+       "name": "far_and_horizon",
+       "kind": "degenerate",
+       "statement": "With horizon H, depth >= 0 for a far gauge forces x = 0."
+      },
+      {
+       "name": "switch_raises_depth",
+       "kind": "computation",
+       "statement": "Low, k = 0: arrows into X_{0} fixed by the unit have depth 1; after sw({0},1) depth 2."
+      }
+     ]
+    },
+    {
+     "id": "6.16",
+     "kind": "example",
+     "name": "manuscript_comparison",
+     "statement": "Comparison with OAI26SAC3 section 45, one item per numbered item: Definition 45.1 (setting: integer constants T >= 120, H >= T, nonempty faces, rational cuts, offsets [10, T - 20], split idempotents) against 1.2 and 0.5; Definition 45.2 (delays by subdivision) against 2.5-2.6; Lemma 45.3 (closures and compactness, and the (H+1)n switch bound) against (5), (4), the fuel and (9); Definition 45.4 (residual summands, commuting factors) against 4.11 and the Check of 5.13; Theorem 45.5 (deformation retraction, delays [10,6H], 3H, 2H, polynomial sizes, O_H(n) switches) against (7) and 5.13(c). No target.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26SAC3",
+      "where": "Section 45 and 45.1, Definitions 45.1, 45.2, Lemma 45.3 (p. 309); proof of Lemma 45.3, 45.2, Definition 45.4, Theorem 45.5 (p. 310)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:2.6",
+      "target:2.8",
+      "target:4.11",
+      "target:4.12",
+      "target:5.13",
+      "target:6.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "offset_window",
+       "kind": "computation",
+       "statement": "T = 120, H = 120 give s = (10, 100, 120); the bound 10 of Theorem 45.5 is a."
+      },
+      {
+       "name": "degree_zero",
+       "kind": "compatibility",
+       "statement": "The retraction in degree zero reads one vertex: q_1 = u_[1] inr here."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [],
+ "consumers": [
+  {
+   "roadmap": "FaceCompletionAndRecurrenceOnRootWindowsPartIV",
+   "what": "is to prove the block laws of 5.13(c) for packets that fit a range, from Layers 1-6"
+  },
+  {
+   "roadmap": "FaceCompletionAndRecurrenceOnRootWindowsPartII",
+   "what": "packets, paths, matrices and the paired layout (named in the filed text)"
+  },
+  {
+   "roadmap": "FaceCompletionAndRecurrenceOnRootWindowsPartIII",
+   "what": "packets, paths, matrices and the paired layout (named in the filed text)"
+  },
+  {
+   "roadmap": "FaceCompletionAndRecurrenceOnRootWindowsPartV",
+   "what": "packets, paths, matrices and the paired layout (named in the filed text)"
+  },
+  {
+   "roadmap": "FaceCompletionAndRecurrenceOnRootWindowsPartVI",
+   "what": "packets, paths, matrices and the paired layout (named in the filed text)"
+  },
+  {
+   "roadmap": "LongRecurrenceAndLayerProjectionPartIII",
+   "what": "packets, paths, matrices and the paired layout (named in the filed text)"
+  },
+  {
+   "roadmap": "LongRecurrenceAndLayerProjectionPartVI",
+   "what": "packets, paths, matrices and the paired layout (named in the filed text)"
+  },
+  {
+   "roadmap": "StarWindowsAndRibbonCostsPartII",
+   "what": "packets, paths, matrices and the paired layout (named in the filed text)"
+  },
+  {
+   "roadmap": "LeadingTermsOfLFunctionsOfAbelianVarieties",
+   "what": "the end goal, reached through the roadmaps above"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "idempotent-valued-measures",
+   "title": "Boolean actions: finitely additive measures with values in the idempotents of a corner ring",
+   "neededBy": [
+    "1.2",
+    "1.3",
+    "1.4",
+    "6.15"
+   ],
+   "detail": "The filed text takes idempotent-valued measures from PlacedFormatsAndFrequencyMeasuresPartII §8. That roadmap is a triaged target only, not on main and in no open pull request, so the part used here, Boolean actions of a Boolean algebra on an object of a preadditive category with a possibly partial unit, is stated and proved here as 0.3.",
+   "needs": "Boolean actions with unit u, their four laws, calculus, finite additivity and pullback.",
+   "supplier": "RelayPathsAndTimeProjections",
+   "section": "Layer 0: General inputs: separation, commuting idempotents, Boolean actions, paths, difference constraints, linear categories and block data"
+  },
+  {
+   "slug": "paired-blocks-on-lanes",
+   "title": "Block data on lanes, the differential identities, intertwiners, binary biproduct data and the assembled operator",
+   "neededBy": [
+    "4.11",
+    "5.13"
+   ],
+   "detail": "The filed text takes the tags, blocks, differential relations, intertwiners, reference blocks and chosen biproducts from PairedComplexesAndTheCapacityDeterminant (Notation and conventions, §§1(a)-(c), 2(a)-(c), 3(a)). That roadmap is a triaged target only, not on main and in no open pull request, so the notions used here are stated and proved here as 0.9.",
+   "needs": "Tags with targets, block data, (D1)-(D4), basic blocks, intertwiners, binary biproduct data, biproduct choices and the assembled operator with its square-zero criterion.",
+   "supplier": "RelayPathsAndTimeProjections",
+   "section": "Layer 0: General inputs: separation, commuting idempotents, Boolean actions, paths, difference constraints, linear categories and block data"
+  }
+ ]
+}
