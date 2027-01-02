@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuantumHarmonicAnalysis~2",
+  "head": "c9883775d0cdf6f517fbd160ec855271e1696031",
+  "pr": 10928,
+  "folder": "QuantumHarmonicAnalysis",
+  "date": "2027-01-02",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 688 changed lines since 17c6c1f. Checked all 19 added sections, 15 sampled sections, affected passages, sources, suppliers, overlap, PR description and 37 editorial fingerprints. Targeted build, dependency, section and supplier-gap checks passed. Both name hits are pinned declarations. Compared 64 elaborated types, probed 42 proofs and elaborated three missing headline statements. Four P2 findings. W inaccessible and RV journal pagination unconfirmed.",
+  "text": "b03d6450dcb398cf",
+  "supplier_gaps": "add"
+ }
+}
