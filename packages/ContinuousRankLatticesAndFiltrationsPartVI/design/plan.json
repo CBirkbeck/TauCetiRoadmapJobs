@@ -1,0 +1,873 @@
+{
+ "roadmap": "ContinuousRankLatticesAndFiltrationsPartVI",
+ "title": "Continuous rank lattices and their filtrations, part VI",
+ "parent": "ContinuousRankLatticesAndFiltrations",
+ "summary": "Integrated degrees ID_D(F) of arbitrary families into a bounded poset for arbitrary D; L¹ filtrations of a continuous rank lattice, their trace and degrees at an element; the integrated rank distance d₁ with its non-expansion and Lipschitz images, and superadditivity for Lipschitz supermodular degrees; mixed moments through degrees, shift inequalities, and the comparison of two pairs of filtrations with a general statement on finite measures with ordered stop-loss transforms on [0, ∞); finite-step filtrations of a bounded lattice (the step maps of MatroidOptimization §4.7 for ℝ) with their sum, images, duals and convolution along a map as a pointwise left Kan extension; their signed Stieltjes measures for arbitrary D, with moments, positivity, trace and d₁; cuts (the marked elements of HyperfiniteLengthCategoriesPartIV §3.14 for ℝ), the measure of a cut and images of joint measures in a modular lattice, additivity and superadditivity with the Lovász comparison. Section ids L.n follow the filed numbering §n (1.1–1.3, 2.4–2.5, 3.6–3.8); 2.4e, 2.5f and 3.8d are the README's added general forms 2.4(e), 2.5(f) and 3.8(d). Served end goal: leading terms of L-functions of abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties), through the family's parts.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Integrated degrees, L¹ filtrations and the trace",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "integratedDegree",
+     "statement": "For a bounded poset P, D : P → ℝ and F : ℝ → P, Δ_D = D(⊤) − D(⊥) and I_F(t) = D(F(t)) − D(⊥) − [t ≤ 0]·Δ_D; F is D-integrable if I_F is Lebesgue integrable, and ID_D(F) = ∫ I_F. (a) On 𝔉(L), D-integrability is convergence of the two integrals of the integrated degree of D − D(⊥) (CRLF Layer 8), with the same value; ID_val = m. (b) ID_D(F(· − c)) = ID_D(F) + c·Δ_D, integrability both ways. (c) If F = ⊤ on (−∞, a], ⊥ on (b, ∞) and D∘F integrable on (a, b], then ID_D(F) = a·Δ_D + ∫_a^b (D(F(t)) − D(⊥)) dt. (d) ID_D(F(·/t)) = t·ID_D(F) for t > 0; D ↦ ID_D(F) is linear on the vector space of D for which F is D-integrable. (e) If E(⊥) = D(⊥), E(⊤) = D(⊤), F D-integrable, G E-integrable and D(F(t)) ≤ E(G(t)) a.e., then ID_D(F) ≤ ID_E(G); if D is strictly increasing, F ≤ G decreasing, F(t) the greatest lower bound of the F(s), s < t, and ID_D(F) = ID_D(G), then F = G.",
+     "hypotheses": [
+      "P a bounded poset",
+      "D : P → ℝ and F : ℝ → P arbitrary",
+      "(e) rigidity: D strictly increasing, F, G decreasing, F ≤ G, F left-continuous, both D-integrable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/SimpleScore/Lovasz.lean (lovasz, lovasz_shift, lovasz_scale, lovasz_le, lovasz_eq_integral_Ioc) for finite-step filtrations; general form on the route"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §5.1",
+      "mathlib:MeasureTheory.integral_comp_mul_left_Ioi",
+      "mathlib:MeasureTheory.integrableOn_Ioi_comp_mul_left_iff",
+      "mathlib:integral_comp_neg_Iic",
+      "mathlib:MeasureTheory.Measure.dense_of_ae",
+      "mathlib:MeasureTheory.Integrable.add",
+      "mathlib:MeasureTheory.integral_add",
+      "mathlib:MeasureTheory.integral_smul",
+      "mathlib:MeasureTheory.integral_mono_ae",
+      "mathlib:MeasureTheory.integral_eq_zero_iff_of_nonneg_ae"
+     ],
+     "api": [
+      {
+       "name": "integratedDegree_translate",
+       "role": "translation",
+       "statement": "ID_D(F(· − c)) = ID_D(F) + c·(D(⊤) − D(⊥))"
+      },
+      {
+       "name": "integratedDegree_box",
+       "role": "box formula",
+       "statement": "F = ⊤ on (−∞, a], ⊥ on (b, ∞): ID_D(F) = a·Δ_D + ∫_a^b (D(F t) − D ⊥)"
+      },
+      {
+       "name": "integratedDegree_dilate",
+       "role": "dilation",
+       "statement": "ID_D(F(·/t)) = t·ID_D(F), t > 0"
+      },
+      {
+       "name": "integratedDegree_linear",
+       "role": "linearity in D",
+       "statement": "D ↦ ID_D(F) linear on D-integrable D"
+      },
+      {
+       "name": "integratedDegree_le",
+       "role": "comparison",
+       "statement": "E(⊥) = D(⊥), E(⊤) = D(⊤), D∘F ≤ E∘G a.e. ⇒ ID_D F ≤ ID_E G"
+      },
+      {
+       "name": "eq_of_integratedDegree_eq",
+       "role": "rigidity",
+       "statement": "strictly increasing D, F ≤ G decreasing, F left-continuous, equal ID ⇒ F = G"
+      }
+     ],
+     "tests": [
+      {
+       "name": "const translate",
+       "kind": "computation",
+       "statement": "On ⊥ < ⊤ with D = (0, 1): ID_D(const_0) = 0 and ID_D(const_c) = c"
+      },
+      {
+       "name": "correction term",
+       "kind": "non-example",
+       "statement": "without [t ≤ 0]·Δ_D the integrand of const_0 is 1 on (−∞, 0]; without subtracting D(⊥), D ≡ 1 gives 1 on (0, ∞)"
+      },
+      {
+       "name": "monotone D needed",
+       "kind": "non-example",
+       "statement": "chain ⊥ < m < ⊤, D = (0, 2, 1): F = ⊤, m, ⊥ on (−∞,0], (0,1], (1,∞) lies below const_1, ID_D(F) = 2 > 1"
+      },
+      {
+       "name": "left-continuity needed",
+       "kind": "non-example",
+       "statement": "F = ⊤ on (−∞, 0), ⊥ on [0, ∞) lies below const_0 with the same ID 0"
+      },
+      {
+       "name": "non-monotone degree",
+       "kind": "computation",
+       "statement": "subspaces of K², D(K²) = 1, D(line) = 2: flag K², ℓ, 0 with levels −1, 1 has ID 3"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "IsL1Filtration",
+     "statement": "For a continuous rank lattice L, 𝔉¹(L) is the set of x ∈ ℛ(L) with τ_x integrable, equivalently val-integrable, equivalently μ_x of finite first moment; tr x = ID_val(x) = ∫ s dμ_x; 𝔉(L) ⊆ 𝔉¹(L), tr = m there. (b) 𝔉¹(L) contains the bounded real filtrations and everything between two of its members, and is closed under ⊓, ⊔, ∗, shift_c and t·x (t ≥ 0). (c) tr is increasing and modular, tr(x ∗ y) = tr x + tr y, tr(const_c) = c·val(⊤), tr(shift_c x) = tr x + c·val(⊤), tr(t·x) = t·tr x, tr(x^op) = −tr x in L^op with val(⊤) − val, tr x − tr y = ∫ (val(x_a) − val(y_a)) da, and the box formula. (d) x ≤ y with tr y ≤ tr x forces x = y; val′(x′_a) = c·val(x_a) for all a, c ≥ 0, gives x′ ∈ 𝔉¹(L′) and tr x′ = c·tr x.",
+     "hypotheses": [
+      "L a continuous rank lattice with its complete-lattice structure",
+      "x ∈ ℛ(L)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Defs.lean (L1, trace); P2/Score/Trace.lean (trace_layer, L1.integrable_layer, trace_const … trace_mono, trace_interval, trace_sub, trace_sup_add_inf, eq_of_le_of_trace)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §2.5",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §2.6",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §3.8",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §1.2",
+      "mathlib:Antitone.measurable",
+      "mathlib:MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul",
+      "mathlib:MeasureTheory.Integrable.mono'",
+      "mathlib:MeasureTheory.integral_map",
+      "mathlib:MeasureTheory.integrable_map_measure",
+      "mathlib:MeasureTheory.integral_add"
+     ],
+     "api": [
+      {
+       "name": "trace",
+       "role": "definition",
+       "statement": "tr x = ID_val x = ∫ s dμ_x"
+      },
+      {
+       "name": "isL1Filtration_iff_integrable_id",
+       "role": "criterion",
+       "statement": "x ∈ 𝔉¹(L) ⟺ μ_x has finite first moment"
+      },
+      {
+       "name": "trace_mono",
+       "role": "monotonicity",
+       "statement": "x ≤ y ⇒ tr x ≤ tr y"
+      },
+      {
+       "name": "trace_sup_add_trace_inf",
+       "role": "modularity",
+       "statement": "tr(x ⊔ y) + tr(x ⊓ y) = tr x + tr y"
+      },
+      {
+       "name": "trace_conv",
+       "role": "additivity",
+       "statement": "tr(x ∗ y) = tr x + tr y"
+      },
+      {
+       "name": "trace_op",
+       "role": "duality",
+       "statement": "tr(x^op) = −tr x"
+      },
+      {
+       "name": "eq_of_le_of_trace_le",
+       "role": "rigidity",
+       "statement": "x ≤ y, tr y ≤ tr x ⇒ x = y"
+      }
+     ],
+     "tests": [
+      {
+       "name": "strict inclusions",
+       "kind": "non-example",
+       "statement": "density ∝ abs(s)^(−5/2): in 𝔉¹ ∖ 𝔉; Cauchy: in ℛ ∖ 𝔉¹"
+      },
+      {
+       "name": "flag of F₂²",
+       "kind": "computation",
+       "statement": "𝔽₂² for a ≤ 1, a line on (1, 4], 0 after: tr = 5"
+      },
+      {
+       "name": "dual of 1_S",
+       "kind": "compatibility",
+       "statement": "tr((1_S)^op) = −val(S)"
+      },
+      {
+       "name": "rigidity needs comparability",
+       "kind": "non-example",
+       "statement": "1_(ℓ₁), 1_(ℓ₂) equal traces, distinct"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "degAt",
+     "statement": "For x ∈ 𝔉¹(L) and U ∈ L, deg_x(U) = ∫ (val(x_a ⊓ U) − [a ≤ 0]·val(U)) da = ID_(val(·⊓U))(x), the trace of a ↦ x_a ⊓ U in [⊥, U], = ∫ s dσ_(x,U); deg_x(⊥) = 0, deg_x(⊤) = tr x, deg_x(U) = M(1_U, x) on 𝔉(L). (b) U ↦ deg_x(U) supermodular; increments increase with x; (x_a ⊓ T) ⊔ S is an L¹ filtration of [S, T] with trace deg_x(T) − deg_x(S). (c) Shift, dilation; for const_a ≤ x ≤ const_b: box formula, a·(val T − val S) ≤ deg_x(T) − deg_x(S) ≤ b·(val T − val S) for S ≤ T (lower bound needs only const_a ≤ x, upper only x ≤ const_b), abs(deg_x(S) − deg_x(T)) ≤ max(abs a, abs b)·rd(S, T). (d) deg_x(x_a) − a·val(x_a) = ∫ max(u − a, 0) dμ_x(u) ≥ deg_x(U) − a·val(U). (e) deg_x(U) + deg_y(U) ≤ deg_(x∗y)(U).",
+     "hypotheses": [
+      "L a continuous rank lattice",
+      "x, y ∈ 𝔉¹(L)",
+      "U, S ≤ T in L"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Pairing.lean (deg, deg_layer, deg_supermodular, deg_interval, deg_delta_abs, deg_own, deg_shift_max, deg_add)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §1.4",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §2.5",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §3.8",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §3.9",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "mathlib:Antitone.measurable",
+      "mathlib:MeasureTheory.lintegral_eq_lintegral_meas_le"
+     ],
+     "api": [
+      {
+       "name": "degAt_bot",
+       "role": "value",
+       "statement": "deg_x(⊥) = 0"
+      },
+      {
+       "name": "degAt_top",
+       "role": "value",
+       "statement": "deg_x(⊤) = tr x"
+      },
+      {
+       "name": "degAt_supermodular",
+       "role": "supermodularity",
+       "statement": "deg_x(S) + deg_x(T) ≤ deg_x(S ⊔ T) + deg_x(S ⊓ T)"
+      },
+      {
+       "name": "degAt_level_sub",
+       "role": "stop-loss",
+       "statement": "deg_x(x_a) − a·val(x_a) = ∫ max(u − a, 0) dμ_x"
+      },
+      {
+       "name": "degAt_conv_ge",
+       "role": "superadditivity",
+       "statement": "deg_x U + deg_y U ≤ deg_(x∗y) U"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "deg_(const_c)(U) = c·val(U)"
+      },
+      {
+       "name": "two lines",
+       "kind": "computation",
+       "statement": "1_(ℓ₁): degrees 1/2, 0, 1/2, 0 at ℓ₁, ℓ₂, K², 0; 1_(ℓ₃) gives strict supermodularity"
+      },
+      {
+       "name": "not increasing",
+       "kind": "non-example",
+       "statement": "deg_(const_(−1))(U) = −val(U)"
+      },
+      {
+       "name": "stop-loss",
+       "kind": "compatibility",
+       "statement": "measure algebra: E[X·1_(X≥a)] − a·P(X ≥ a) = E[(X − a)⁺]"
+      },
+      {
+       "name": "strict superadditivity",
+       "kind": "computation",
+       "statement": "1_(ℓ₁), 1_(ℓ₂) at U = ℓ₃: 0 + 0 < 1/2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The integrated rank distance and mixed moments",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "integratedRankDist",
+     "statement": "For x, y ∈ 𝔉¹(L), d₁(x, y) = ∫ rd(x_a, y_a) da is a metric on 𝔉¹(L), equal to tr(x ⊔ y) − tr(x ⊓ y) = I(x, y, 0) + I(y, x, 0) = ∫ abs(s − t) dν_(x,y), the rank distance of the positive valuation tr; d₁ = tr y − tr x for x ≤ y; d₁ ≤ val(⊤)^(1/2)·d on 𝔉(L). (b) shift invariance, d₁(t·x, t·y) = t·d₁(x, y). (c) ⊓ z, ⊔ z and ∗ z do not increase d₁. (d) For φ : L → L′ as in Part V 1.4(a) with rd′(φ u, φ v) ≤ C·rd(u, v) and φ_*x, φ_*y ∈ 𝔉¹(L′) (automatic when φ fixes ⊥, ⊤): d₁(φ_*x, φ_*y) ≤ C·d₁(x, y), equality for equality; val-preserving maps have C = 1.",
+     "hypotheses": [
+      "L, L′ continuous rank lattices",
+      "x, y, z ∈ 𝔉¹(L)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Defs.lean (d₁); P2/Score/Trace.lean (d₁_trace … d₁_triangle, d₁_sup, d₁_inf, d₁_add, d₁_scale, d₁_shift); P2/Score/Distance.lean (d₁_excess, d₁_sq_le); (d) on the route"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §1.4",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §2.5",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §3.9",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §6.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §1.1",
+      "mathlib:MeasureTheory.lintegral_prod"
+     ],
+     "api": [
+      {
+       "name": "integratedRankDist_eq_trace",
+       "role": "formula",
+       "statement": "d₁(x, y) = tr(x ⊔ y) − tr(x ⊓ y)"
+      },
+      {
+       "name": "integratedRankDist_eq_integral",
+       "role": "formula",
+       "statement": "d₁(x, y) = ∫ abs(s − t) dν_(x,y)"
+      },
+      {
+       "name": "exists_metricSpace_integratedRankDist",
+       "role": "metric",
+       "statement": "d₁ is a metric on 𝔉¹(L)"
+      },
+      {
+       "name": "integratedRankDist_conv_le",
+       "role": "non-expansion",
+       "statement": "d₁(x ∗ z, y ∗ z) ≤ d₁(x, y)"
+      },
+      {
+       "name": "integratedRankDist_map_le",
+       "role": "Lipschitz images",
+       "statement": "d₁(φ_*x, φ_*y) ≤ C·d₁(x, y)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "d₁(const_0, const_c) = abs(c)·val(⊤) = val(⊤)^(1/2)·d"
+      },
+      {
+       "name": "two lines",
+       "kind": "computation",
+       "statement": "d₁(1_(ℓ₁), 1_(ℓ₂)) = 1 by all three formulas"
+      },
+      {
+       "name": "trace difference",
+       "kind": "non-example",
+       "statement": "abs(tr x − tr y) = 0 for the two lines while d₁ = 1"
+      },
+      {
+       "name": "strict image",
+       "kind": "computation",
+       "statement": "val-preserving map sending every line to ℓ₁ collapses 1_(ℓ₂), 1_(ℓ₃)"
+      }
+     ]
+    },
+    {
+     "id": "2.4e",
+     "kind": "theorem",
+     "name": "integratedDegree_add_le_conv",
+     "statement": "Let deg : L → ℝ be supermodular on L and K-Lipschitz for rd. Every x ∈ 𝔉¹(L) is deg-integrable, abs(ID_deg x − ID_deg y) ≤ K·d₁(x, y), and ID_deg(x) + ID_deg(y) ≤ ID_deg(x ∗ y) for x, y ∈ 𝔉¹(L). 1.3(e) is deg = val(· ⊓ U); CRLF §8.2 with P = L is the finite-step case.",
+     "hypotheses": [
+      "deg supermodular on L",
+      "deg K-Lipschitz for rd",
+      "x, y ∈ 𝔉¹(L)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no Lean proof at this generality; route by density of finite-step filtrations (general form added beside filed 1.3(e))"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §2.5",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §2.6",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §3.8",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §3.9",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §1.1",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [
+      {
+       "name": "integratedDegree_lipschitz",
+       "role": "continuity",
+       "statement": "abs(ID_deg x − ID_deg y) ≤ K·d₁(x, y)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "supermodularity needed",
+       "kind": "non-example",
+       "statement": "deg = −val² on K²: ID(1_(ℓ₁)) + ID(1_(ℓ₂)) = −1/2 > −1 = ID(const_1)"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "integral_degAt_eq_mixedMoment",
+     "statement": "(a) For x, y ∈ 𝔉(L), a ↦ deg_x(y_a) − [a ≤ 0]·deg_x(⊤) is integrable with integral M(x, y); M(t·x, y) = t·M(x, y) (t ≥ 0), M(const_c, x) = c·m(x). (b) For x ∈ 𝔉(L), const_a ≤ y ≤ const_b: y ∈ 𝔉(L) and M(x, y) = a·tr x + ∫_a^b deg_x(y_t) dt. (c) For f ≤ g, h in 𝔉(L): const_a ≤ h ⇒ a·(tr g − tr f) ≤ M(g, h) − M(f, h); h ≤ const_b ⇒ M(g, h) − M(f, h) ≤ b·(tr g − tr f); const_0 ≤ h ⇒ M(f, h) ≤ M(g, h); const_(−b) ≤ h ≤ const_b ⇒ abs(M(f, h) − M(f′, h)) ≤ b·d₁(f, f′). (d) x ≤ shift_c(y) ⟺ s − t ≤ c ν_(x,y)-a.e.; both shift inequalities ⟺ abs(s − t) ≤ c a.e.; then for c ≥ 0 and p > q > 0, ∫ abs(s − t)^p dν ≤ c^(p−q)·∫ abs(s − t)^q dν in [0, ∞]; d(x, y)² ≤ c·d₁(x, y) on 𝔉(L). (e) For x, y ∈ 𝔉(L), s, t ∈ 𝔉(K) with I(s, t, r) + I(t, s, r) ≤ I(x, y, r) + I(y, x, r) for r ≥ 0: ∫ φ(abs(u − w)) dν_(s,t) ≤ ∫ φ(abs(u − w)) dν_(x,y) for increasing convex φ on [0, ∞) with φ(0) = 0; d(s, t) ≤ d(x, y), d₁(s, t) ≤ d₁(x, y); (d₁(x, y) − d₁(s, t))^p ≤ val_L(⊤)^(p−1)·(A_p − B_p) for p > 1, A_p finite. General statement: finite measures μ, λ on [0, ∞) with ∫ max(u − r, 0) dλ ≤ ∫ max(u − r, 0) dμ < ∞ for r ≥ 0 satisfy ∫ φ dλ ≤ ∫ φ dμ and (∫ u dμ − ∫ u dλ)^p ≤ μ([0, ∞))^(p−1)·(∫ u^p dμ − ∫ u^p dλ).",
+     "hypotheses": [
+      "L, K continuous rank lattices",
+      "x, y, f, g, h ∈ 𝔉(L) where stated; x, y ∈ ℛ(L) in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Pairing.lean (const_inner, scale_inner, inner_layer, inner_interval, inner_mono, mul_le_inner_sub, inner_sub_le_mul, abs_inner_sub_le_d₁); P2/Score/Distance.lean (pair_aele, d₂_sq_le, loss_of_excess_le)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:2.4",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §2.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §1.1",
+      "mathlib:MeasureTheory.lintegral_prod",
+      "mathlib:ConvexOn.comp",
+      "tauceti:MeasureTheory.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le",
+      "tauceti:ConvexOn.integral_le_integral_of_integral_max_sub_zero_le",
+      "tauceti:ConvexOn.integrable_of_integral_max_sub_zero_le"
+     ],
+     "api": [
+      {
+       "name": "le_shift_iff_ae",
+       "role": "shift inequality",
+       "statement": "x ≤ shift_c y ⟺ ∀ᵐ (s, t) ∂ν_(x,y), s − t ≤ c"
+      },
+      {
+       "name": "lintegral_le_of_stopLoss_le",
+       "role": "general statement",
+       "statement": "ordered stop-loss transforms on [0, ∞) order ∫ φ for increasing convex φ with φ(0) = 0"
+      },
+      {
+       "name": "moment_gap_le",
+       "role": "moment inequality",
+       "statement": "(∫ u dμ − ∫ u dλ)^p ≤ μ(univ)^(p−1)·(∫ u^p dμ − ∫ u^p dλ)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "mixed moment",
+       "kind": "computation",
+       "statement": "x = y = 1_ℓ in K²: integral 1/2 = M(1_ℓ, 1_ℓ)"
+      },
+      {
+       "name": "bounds attained",
+       "kind": "computation",
+       "statement": "f = const_0, g = const_1, h = const_c: difference c·val(⊤)"
+      },
+      {
+       "name": "shift inequalities",
+       "kind": "computation",
+       "statement": "const_0, const_1: x ≤ shift_c y ⟺ c ≥ −1; d² ≤ c·d₁ ⟺ c ≥ 1"
+      },
+      {
+       "name": "two pairs",
+       "kind": "computation",
+       "statement": "μ = δ_2, λ = δ_1: 1 ≤ 2, (2 − 1)² ≤ 3"
+      },
+      {
+       "name": "unequal masses",
+       "kind": "non-example",
+       "statement": "μ = δ_2, λ = 2·δ_1: φ ≡ 1 violates; transforms not ordered at r = −1"
+      }
+     ]
+    },
+    {
+     "id": "2.5f",
+     "kind": "theorem",
+     "name": "lintegral_comp_abs_sub_le",
+     "statement": "For x, y ∈ ℛ(L) with ∫ rd(x_a, y_a) da < ∞ and s, t ∈ ℛ(K) with I(s, t, r) + I(t, s, r) ≤ I(x, y, r) + I(y, x, r) in [0, ∞] for every r ≥ 0, the φ-comparison and the moment inequality of 2.5(e) hold; d₁(s, t) ≤ d₁(x, y) on 𝔉¹. The filed 2.5(e) follows.",
+     "hypotheses": [
+      "x, y ∈ ℛ(L), ∫ rd(x_a, y_a) da < ∞",
+      "s, t ∈ ℛ(K)",
+      "the ordered integrated relative ranks for r ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "route only (general form added beside filed 2.5(e))"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §2.5",
+      "mathlib:MeasureTheory.lintegral_prod"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Finite-step filtrations of a bounded lattice",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "IsFiniteStepFiltration",
+     "statement": "(a) A finite-step filtration of a bounded lattice L is a step map ℝ → L of MatroidOptimization §4.7 (field ℝ): levels β₁ < ⋯ < β_p, values ⊤ = S₁ ≥ ⋯ ≥ S_p, ⊤ up to β₁, S_i on (β_(i−1), β_i], ⊥ after β_p; right limits; β(a); weighted join example. (b) Levelwise ⊓, ⊔, const_c, shift_c, t·x finite-step; (x ∗ y)_t = ⋁{x_a ⊓ y_b : a + b ≥ t} = grid join; finite-step, commutative, increasing, unit const_0, x ∗ const_c = shift_c x; join-closed subsets and sublattices; shifts and dilations; const_a ∗ const_b = const_(a+b); (x ∗ y)_t ≤ x_a ⊔ y_b for a + b ≤ t. (c) On a continuous rank lattice: in 𝔉(L), sum = Part V 3.8 = CRLF §7.1. (d) Images under monotone f fixing ⊥, ⊤; inequalities for meet-/join-preserving f; equality for BoundedLatticeHom. (e) B(x, y)_t = ⋁{B(x_a, y_b) : a + b ≥ t} for B increasing with B(⊤, ⊤) = ⊤, B(u, ⊥) = B(⊥, v) = ⊥: pointwise left Kan extension along addition, finite-step, criteria, universal property, monotone, shifts, dilations, join preservation. (f) x^op, (x^op)^op = x, order reversal; in modular L: w ≤ (x ∗ y)_t ⟺ w ≤ x_a ⊔ y_b for a + b < t; criteria for z ≤ x ∗ y and z = x ∗ y; (x ∗ y)^op = x^op ∗ y^op.",
+     "hypotheses": [
+      "L, M, N bounded lattices",
+      "f monotone fixing ⊥, ⊤",
+      "B increasing in each argument, B(⊤, ⊤) = ⊤, B(u, ⊥) = B(⊥, v) = ⊥",
+      "(f) criteria: L modular"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/SimpleScoreCore.lean (Fits, SimpleScore, const, relabel, shift, scale, op); P2/SimpleScore/Levels.lean (atoms, level_inf, IsMap, map); P2/SimpleScore/Add.lean (sumAtoms, add_comm_score, add_const, staircase_step, le_add_iff, add_eq_iff, op_add, map_add_ge, map_add_le)"
+     },
+     "prerequisites": [
+      "roadmap:MatroidOptimization §4.7",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartV §3.8",
+      "roadmap:ContinuousRankLatticesAndFiltrations §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+      "mathlib:BoundedLatticeHom",
+      "mathlib:IsModularLattice",
+      "mathlib:CategoryTheory.Functor.pointwiseLeftKanExtensionIsPointwiseLeftKanExtension",
+      "mathlib:CategoryTheory.Functor.IsLeftKanExtension"
+     ],
+     "api": [
+      {
+       "name": "stepSum",
+       "role": "sum",
+       "statement": "(x ∗ y)_t = ⋁{x_a ⊓ y_b : a + b ≥ t}"
+      },
+      {
+       "name": "stepSum_le_sup",
+       "role": "upper inclusion",
+       "statement": "(x ∗ y)_t ≤ x_a ⊔ y_b for a + b ≤ t"
+      },
+      {
+       "name": "convAlong",
+       "role": "convolution along B",
+       "statement": "B(x, y)_t = ⋁{B(x_a, y_b) : a + b ≥ t}"
+      },
+      {
+       "name": "convAlong_le_iff",
+       "role": "universal property",
+       "statement": "B(x, y) ≤ z ⟺ ∀ a b, B(x_a, y_b) ≤ z_(a+b)"
+      },
+      {
+       "name": "le_stepSum_iff",
+       "role": "modular criterion",
+       "statement": "L modular: w ≤ (x ∗ y)_t ⟺ ∀ a + b < t, w ≤ x_a ⊔ y_b"
+      },
+      {
+       "name": "stepSum_op",
+       "role": "duality",
+       "statement": "L modular: (x ∗ y)^op = x^op ∗ y^op"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two lines",
+       "kind": "computation",
+       "statement": "1_(ℓ₁) ∗ 1_(ℓ₂) = const_1, 1_ℓ ∗ 1_ℓ = 2·1_ℓ"
+      },
+      {
+       "name": "pentagon",
+       "kind": "non-example",
+       "statement": "c ≤ every x_a ⊔ y_b with a + b < 3/2 but c ≰ (x ∗ y)_(3/2) = a"
+      },
+      {
+       "name": "tensor product",
+       "kind": "computation",
+       "statement": "B = ⊗ on subspaces: B(1_U, 1_U′) = V⊗W, U⊗W + V⊗U′, U⊗U′, 0"
+      },
+      {
+       "name": "one-step dual",
+       "kind": "computation",
+       "statement": "(1_S)^op = shift_(−1) of the one-step filtration of S in L^op"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "stepLaw",
+     "statement": "(a) For a bounded lattice L, D : L → ℝ and finite-step x, y: law_D(x) = image under s ↦ −s of the Stieltjes vector measure of s ↦ D(x_(−s)) − D(⊥), mass D(x_a) − D(x_(>a)) at a; law_D(x, y) has mass D(x_a ⊓ y_b) − D(x_(>a) ⊓ y_b) − D(x_a ⊓ y_(>b)) + D(x_(>a) ⊓ y_(>b)) at (a, b). (b) Tails law_D(x)([c, ∞)) = D(x_c) − D(⊥), law_D(x, y)(Q(a, b)) = D(x_a ⊓ y_b) − D(⊥), determining finite signed measures; total mass, marginals, swap, diagonal, linearity in D, dependence on values, shifts, images. (c) ∫ s dlaw_D(x) = ID_D(x); ∫ st dlaw_D(x, y) = ID_g(x), g(w) = ID_(D(·⊓w))(y); square expansion. (d) D increasing ⇒ law_D(x) ≥ 0; law_D(x, y) ≥ 0 for all x, y ⟺ D increasing and supermodular; g supermodular for isotone valuations; intervals for modular D. (e) d₁ for a metric ρ, comparison; modular identity for modular D; for a positive valuation val with val(⊥) = 0: trace rules, tr(x ∗ y) = tr x + tr y, d₁ formulas, non-expansion, invariances and bounds, agreeing with 1.2 and 2.4.",
+     "hypotheses": [
+      "L a bounded lattice",
+      "D : L → ℝ arbitrary",
+      "x, y finite-step filtrations of L",
+      "(e) ρ a metric on L; val a positive valuation with val(⊥) = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LawDefs.lean (law, pair, localLaw, deg, gr); P2/SimpleScore/Single.lean (law_tail … law_nonneg, law_map, deg_super); P2/SimpleScore/Pair.lean (pair_rect, FiniteLaw.ext_rect, pair_swap, pair_nonneg, inner_deg, dsq_expand); P2/SimpleScore/Distance.lean (trace, d₁); SharedCat/LatticeDefs.lean (IsSize, LengthLattice)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "target:3.6",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.2",
+      "tauceti:BoundedVariationOn.stieltjesMeasure_Ioc",
+      "tauceti:BoundedVariationOn.eq_stieltjesMeasure_of_apply_Ioc",
+      "mathlib:IncidenceAlgebra.moebius_inversion_top",
+      "mathlib:MeasureTheory.VectorMeasure.ext_of_generateFrom",
+      "mathlib:MeasureTheory.integral_add"
+     ],
+     "api": [
+      {
+       "name": "stepLaw_Ici",
+       "role": "tails",
+       "statement": "law_D(x)([c, ∞)) = D(x_c) − D(⊥)"
+      },
+      {
+       "name": "stepPairLaw_Ici_prod_Ici",
+       "role": "tails",
+       "statement": "law_D(x, y)(Q(a, b)) = D(x_a ⊓ y_b) − D(⊥)"
+      },
+      {
+       "name": "integral_stepLaw",
+       "role": "mean",
+       "statement": "∫ s dlaw_D(x) = ID_D(x)"
+      },
+      {
+       "name": "stepPairLaw_nonneg_iff",
+       "role": "positivity",
+       "statement": "law_D(x, y) ≥ 0 for all x, y ⟺ D increasing and supermodular"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "law_D(const_c) = (D(⊤) − D(⊥))·δ_c; law_D(1_S) = (D(⊤) − D(S))·δ_0 + (D(S) − D(⊥))·δ_1"
+      },
+      {
+       "name": "negative mass",
+       "kind": "non-example",
+       "statement": "chain ⊥ < m < ⊤, D = (0, 2, 1): law_D(1_m) = −δ_0 + 2·δ_1"
+      },
+      {
+       "name": "supermodularity needed",
+       "kind": "non-example",
+       "statement": "D = 0 at 0 and 1 elsewhere on subspaces of K²: joint mass −1 at (1, 1)"
+      },
+      {
+       "name": "two lines",
+       "kind": "compatibility",
+       "statement": "law_val(1_(ℓ₁), 1_(ℓ₂)) = (δ_(1,0) + δ_(0,1))/2 = ν"
+      },
+      {
+       "name": "trace of a sum on a chain",
+       "kind": "computation",
+       "statement": "1_(1/2) ∗ 1_(3/10) on [0, 1] has trace 1/2 + 3/10"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "stepPairLaw_cut",
+     "statement": "(a) Cuts for A ⊆ G (grid of levels) in any bounded lattice: ⊤ for G, ⊥ for ∅, x_a, x_(>a), y_b, y_(>b); meets and joins; images under bounded lattice homomorphisms; F(U) for upper sets U. In modular L with modular D: cuts are monotone in A and unique (HLC IV §3.14), law_D(x, y)(A) = D(w) − D(⊥) for every cut w, F(U ∩ U′) = F(U) ⊓ F(U′), law_D(x, y)(U) = D(F(U)) − D(⊥). (b) For φ : G → ℝ and u finite-step with x_β ⊓ y_γ ≤ u_(φ(β,γ)) and u_(>φ(β,γ)) ≤ x_(>β) ⊔ y_(>γ): u_c, u_(>c) are cuts, u is determined by φ, law_D(u) = φ_* law_D(x, y), law_D(u, v) = (φ, ψ)_* law_D(x, y); existence by joins; (x ∗ y)_c = F({β + γ ≥ c}), law_D(x ∗ y) = (s + t)_* law_D(x, y). (c) For L, D modular: ID_D(x ∗ y) = ID_D(x) + ID_D(y); for deg supermodular on a sublattice P ∋ values of x, y: values of x ∗ y in P and ID_deg(x) + ID_deg(y) ≤ ID_deg(x ∗ y); Lovász comparison through v(U) = deg(F(U)) (CRLF IV §5.3).",
+     "hypotheses": [
+      "L a bounded lattice; modular where stated",
+      "D : L → ℝ modular where stated",
+      "x, y finite-step filtrations"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/SimpleScore/Event.lean (Event, sect_unique, comparable_unique, mass, Reads, law); P2/SimpleScore/Apply.lean (apply₂, reads_apply₂, law_add); P2/SimpleScore/Submodular.lean (lovasz_add_le_on, lovasz_add_le, lovasz_add)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.6",
+      "target:3.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.14",
+      "roadmap:MatroidOptimization §4.7",
+      "roadmap:ContinuousRankLatticesAndFiltrations §2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §5.3",
+      "mathlib:IsModularLattice",
+      "mathlib:BoundedLatticeHom"
+     ],
+     "api": [
+      {
+       "name": "IsCut",
+       "role": "definition",
+       "statement": "w is a cut for A ⊆ G"
+      },
+      {
+       "name": "IsCut.le_of_subset",
+       "role": "order",
+       "statement": "L modular, cuts w, w′ for A ⊆ A′ ⇒ w ≤ w′"
+      },
+      {
+       "name": "stepPairLaw_apply_of_isCut",
+       "role": "mass of a cut",
+       "statement": "law_D(x, y)(A) = D(w) − D(⊥)"
+      },
+      {
+       "name": "stepLaw_stepSum",
+       "role": "sum image",
+       "statement": "law_D(x ∗ y) = (s + t)_* law_D(x, y)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "pentagon cuts",
+       "kind": "non-example",
+       "statement": "a and c are both cuts for A = {(1,1), (2,0), (2,1)}"
+      },
+      {
+       "name": "two lines",
+       "kind": "computation",
+       "statement": "cut K² for A = G ∖ {(0,0)}; law_val(A) = 1"
+      },
+      {
+       "name": "max and min",
+       "kind": "compatibility",
+       "statement": "φ = max gives x ⊔ y, φ = min gives x ⊓ y"
+      },
+      {
+       "name": "modular degree",
+       "kind": "compatibility",
+       "statement": "D = val: tr(x ∗ y) = tr x + tr y"
+      }
+     ]
+    },
+    {
+     "id": "3.8d",
+     "kind": "theorem",
+     "name": "integratedDegree_stepSum_ge_of_sublattice",
+     "statement": "For any bounded lattice L, finite-step x, y and a sublattice P containing their values: deg supermodular on P ⇒ ID_deg(x) + ID_deg(y) ≤ ID_deg(x ∗ y); D modular on P ⇒ ID_D(x ∗ y) = ID_D(x) + ID_D(y). Instance of MatroidOptimization §4.7 in P (the sublattice form of filed 3.8(c) without modularity).",
+     "hypotheses": [
+      "L a bounded lattice",
+      "P a sublattice containing the values of x and y",
+      "deg supermodular on P, or D modular on P"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "route only (general form added beside filed 3.8(c))"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.6",
+      "roadmap:MatroidOptimization §4.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "chain sublattice",
+       "kind": "computation",
+       "statement": "P = {0, ℓ₁, K²}, deg = −val²: ID(1_(ℓ₁) ∗ 2·1_(ℓ₁)) = −3/4 = −1/4 − 1/2"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§5.1",
+    "§5.2",
+    "§5.3",
+    "§7.1",
+    "§7.2",
+    "§8.1",
+    "§8.2"
+   ],
+   "what": "continuous rank lattices, complete-lattice structure and intervals; staircase identity and two-chain formula; square-integrable and finite-step filtrations, reparametrisation; joint rank measures, moments and images; I, d and the levelwise L¹ bound; sup-convolution and M(x ∗ y, x ∗ y); the integrated degree of Layer 8, layer-cake identities and superadditivity for finite-step filtrations"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§3.1",
+    "§3.2",
+    "§4.1",
+    "§6.1"
+   ],
+   "what": "rules of relative rank, rank pseudometric and contractions, subadditivity, positive valuations and metric lattices, modularity, continuous rank lattices as complete metric lattices, val-preserving maps"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§5.1",
+    "§5.3"
+   ],
+   "what": "measurability of decreasing families, tails, the finite-step formula and the Lovász extension sums"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§2.5",
+    "§2.6",
+    "§3.8",
+    "§3.9"
+   ],
+   "what": "real filtrations, their lattice, direct images, rank/joint/slice measures, reparametrisation and laws, convolution and its rules (board design)"
+  },
+  {
+   "roadmap": "MatroidOptimization",
+   "sections": [
+    "§4.7"
+   ],
+   "what": "step maps of a bounded lattice over a linearly ordered field, their sum and step integral, superadditivity exactly for supermodular functions (the section HyperfiniteLengthCategoriesPartIV adds at the end of Layer 4)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§3.14"
+   ],
+   "what": "elements of a bounded modular lattice marked by two step maps: uniqueness, order, join formula, integral identities with the defect"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "FlagsInLatticesWithLength",
+   "what": "Layers 1 and 2 (traces, degrees, mixed moments), as filed"
+  },
+  {
+   "roadmap": "ArithmeticFlagsAndTheTwoFactorTheorem",
+   "what": "Layer 3 (finite-step filtrations, signed measures, cuts), as filed; its Part II also 1.3"
+  },
+  {
+   "roadmap": "GaussianFamiliesOfFlags",
+   "what": "2.4(d) is the L¹ form of its bound for images of square-integrable filtrations"
+  }
+ ],
+ "gaps": []
+}
