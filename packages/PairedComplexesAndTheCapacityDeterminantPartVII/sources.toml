@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PairedComplexesAndTheCapacityDeterminantPartVII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec: SAC/Poles.lean, SAC/StatementsSACSections.lean, SAC/StatementsSACSensors.lean, SAC/StatementsSACStock.lean, SAC/Pencil.lean, Laurent/Survey.lean, Laurent/Site.lean, Laurent/Dimensioned.lean, Laurent/Plaza.lean, Laurent/Rig.lean, Laurent/Scope.lean"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/SAC/Poles.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/SAC/Poles.lean"
+fetched_at = "2027-01-02T10:38:44Z"
+sha256 = "4defa8603ede805cddc4ff28430ea03cf33aa5042b0dd92d4bf8e3e78e119ba5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Head a2bbc6f (2026-12-31) of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by BSDSpec/SAC/Poles.lean; the other ten files of the locator were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"]
+
+[[source]]
+id = "Milne-ANT"
+authors = "James S. Milne"
+title = "Algebraic Number Theory (course notes)"
+year = 2020
+venue = "Version 3.08, July 19, 2020; author's web page"
+locator_scheme = "theorem"
+locator = "Theorem 3.34 (p. 59); Proposition 8.2 (p. 136); the paragraph Decomposition groups and Proposition 8.10 with its proof (p. 139)"
+url = "https://www.jmilne.org/math/CourseNotes/ANT.pdf"
+fetched_from = "https://www.jmilne.org/math/CourseNotes/ANT.pdf"
+fetched_at = "2027-01-02T10:38:58Z"
+sha256 = "24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Version 3.08; page numbers are the printed ones, read from the running heads (p. 59, 'Factorization in extensions 59'; p. 136, '136 8. Global Fields'; p. 139, 'Decomposition groups 139'). For the finite-Galois clauses of the addition of filed §1 only."
+cited_for = ["1"]
