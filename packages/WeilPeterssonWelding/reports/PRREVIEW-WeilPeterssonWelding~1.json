@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeilPeterssonWelding~1",
+  "head": "a2d40794037e6e1036b8b7806e0029fb9a94cd15",
+  "pr": 10938,
+  "folder": "WeilPeterssonWelding",
+  "date": "2027-01-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Reviewed all 12 sampled sections and headline results. VW v2 checked, STW venue verified but full text unavailable through the source service. Targeted build, dependency, section and supplier-gap checks passed. TeX and roadmap-import flags confirmed. Direct Lean elaboration, 45 signatures, 17 one-tactic probes and a downstream application checked.",
+  "text": "9f6c401e84a9b52f",
+  "supplier_gaps": "add"
+ }
+}
