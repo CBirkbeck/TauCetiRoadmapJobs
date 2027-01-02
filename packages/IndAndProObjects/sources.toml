@@ -1,0 +1,35 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "IndAndProObjects"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory/BirchSwinnertonDyer)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer: IndBasic.lean (CategoryTheory.Ind.preadditive, CategoryTheory.Ind.abelian, the Grothendieck instance, additivity of Ind.yoneda; BSD.SharedCat.Pro, Pro.const with full faithfulness, preservation of colimits and finite limits, additivity) (4, 6); Presentation.lean (hasFilteredColimitsOfShape_small, hasCofilteredLimitsOfShape_small, hasExactFilteredColimitsOfShape_small, hasExactCofilteredLimitsOfShape_small, the essentially small shape instances, presentationCone, presentationIsLimit) (1, 5); Extension.lean (presentationCocone, presentationIsColimit) (1); Pro.lean (zero_test_cover, cover_inf, cover_fin, zero_test_bounded) (6); special cases: BSD/P4/Filament/Thread.lean (lift_epi, ses) (5), BSD/P4/Rect/Pane.lean (AMap) (5, 6), BSD/P4/Basin/Rigging.lean (loom_ses, loom_mono) (6), BSD/SharedCat/PIP.lean (IP, PIP, IP.const, PIP.const, PIP.ofPro) (6)"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c/lean/OAI/NumberTheory/BirchSwinnertonDyer/IndBasic.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c/lean/OAI/NumberTheory/BirchSwinnertonDyer/IndBasic.lean"
+fetched_at = "2027-01-02T10:11:58Z"
+sha256 = "49ca8c65204d82d2d6ce8b90f5afaf03d8b9b7ee19b78a5c79e4145505652b5e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Commit 0364b3e of openai/math (the same blobs at head a2bbc6f, 2026-12-31), Apache-2.0; the same key as OAI26lib in the other packages of the family. Keyed by IndBasic.lean; the other seven files named in the locator were read at the same commit through the same service, and none has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by file and declaration name only."
+cited_for = ["1", "4", "5", "6"]
+
+[[source]]
+id = "KS06"
+authors = "Masaki Kashiwara, Pierre Schapira"
+title = "Categories and Sheaves"
+year = 2006
+venue = "Grundlehren der mathematischen Wissenschaften"
+doi = "10.1007/3-540-27950-4"
+locator_scheme = "theorem"
+locator = "Theorem 6.1.8; Propositions 6.1.16, 6.1.17, 6.1.18"
+url = "https://doi.org/10.1007/3-540-27950-4"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text. Numbering as cited in the Mathlib docstrings of Mathlib/CategoryTheory/Limits/Indization (Category.lean, FilteredColimits.lean, Equalizers.lean, Products.lean); not read here."
+cited_for = ["1"]
