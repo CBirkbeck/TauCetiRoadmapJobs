@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-ReversibleEmbeddings~1",
+  "head": "4b0c660f07a08976e66b942a3440ac061f36aca4",
+  "pr": 10940,
+  "folder": "ReversibleEmbeddings",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only. Read Maslov-Dueck (Theorem 1, p. 1499) and Soeken et al. arXiv 1408.3586v1 §II.A; verified the venue of Yokoyama-Axelsen-Gluck 2012 by Crossref (text not readable); Bennett 1973 not readable from a legal place. Compared the pull request author's public profile with the authors and owner of the cited paper and repository. No maintainers' decision on scope covers the roadmap. No other step of the review was made.",
+  "text": "beaacac7574e811e",
+  "supplier_gaps": "add"
+ }
+}

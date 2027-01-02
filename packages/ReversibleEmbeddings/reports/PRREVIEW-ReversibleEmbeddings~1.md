@@ -1,0 +1,10 @@
+# Review of ReversibleEmbeddings (pull request #10940 at 4b0c660)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the personal-mathematics test fails. The pull request's author (GitHub profile: Tetsuo Yokoyama) is first author of the cited Yokoyama–Axelsen–Glück paper, and the cited repository is yokoyama-lab/cslib-reversible. The composition bounds of §2.1 and §3.3 are sourced only to those two; the completion criterion for arbitrary finite alphabets and the borrowed-register criterion of §3.1, and the group-valued construction of §4.1, cite no source that states them. No maintainers' decision covers this: neither named development carries these statements.
+
+Field: reversible logic, theoretical computer science, elementary finite counting. Sources: Maslov–Dueck, IEEE Trans. Computer-Aided Design 23(11), 2004, Theorem 1, p. 1499 (read on Dueck's page), states the binary bound ⌈log₂ μ⌉ of §3.2 and the wire equation; Soeken–Wille–Keszocze–Miller–Drechsler, arXiv 1408.3586v1, §II.A (read), states μ(f) and the same bound as "not hard to see". Yokoyama–Axelsen–Glück, 2012 Third International Conference on Networking and Computing (IEEE), pp. 379–387 (venue from Crossref; text paywalled, not read), is cited for equations (5), (9), (14). Bennett 1973 is linked on a course page and was not read. README lines 373–378 call the repository a prior formalization of Layers 1, 2 and §3.3; its statements `fiberWidth_comp_le` and `garbageBits_comp_le` are the only citations for the composition inequalities. Theory served: garbage minimisation in reversible circuit synthesis (Maslov–Dueck; Soeken et al.); no refereed source using the Layer 2 to 4 statements was found. Lowest rung: directly on Mathlib's finite types and `Equiv.Perm.exists_extending_pair`; every target is a short counting argument.
+
+## For the human reviewers
+
+- Does a roadmap belong in the project when only §3.2 (and the encoding criterion behind it) is stated in refereed literature by other authors, and Layers 2 to 4 rest on the pull request author's own paper and repository or on no cited source?
