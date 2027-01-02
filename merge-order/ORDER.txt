@@ -214,6 +214,7 @@ CompletedCohomologyPartII
 CohomologyComparisons
 CstConjectureForDaggerVarieties
 AutomorphicBundles
+PairedComplexesAndTheCapacityDeterminantPartVII
 HilbertModularForms
 HodgeTateAndCanonicalSubgroups
 PerfectoidShimuraVarieties
