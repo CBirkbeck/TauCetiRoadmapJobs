@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeukirchUchidaWithRestrictedRamification~10",
+  "head": "2e511b37736b70e28b3c3297643aba0f4c8864a3",
+  "pr": 10925,
+  "folder": "NeukirchUchidaWithRestrictedRamification",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 186 changed lines since 17c6c1f. Checked: the five-term sequence of §7.1 against ProfiniteCohomology §5.5 and IntegralIwasawaTheory §2.4a, dualized by hand; the ten new Lean declarations ((F), (⋆_l), Theorem B §9.3, density form §9.5, three forms of §9.6) against the README and Shimizu 2022 Defs. 1.12, 1.16, Thms. 5.1, 5.5-5.8 (14 locators, including the sampled §§7.5, 7.6, 9.5); 8 pinned declarations opened; 12 cross-roadmap citations resolved; elaboration gives 11 sorry warnings only; one-tactic probe closes nothing; dependency check 0 problems, section check 0 findings; all automatic checks passed; 8 fingerprint changes read and agreed as editorial; no layer or section removed; description agrees with the head. NSW not readable (paywall).",
+  "text": "24fab371ae8ab151",
+  "supplier_gaps": "add"
+ }
+}
