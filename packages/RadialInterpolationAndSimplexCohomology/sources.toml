@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RadialInterpolationAndSimplexCohomology"
+
+[[source]]
+id = "OAI26SAC2"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology II. Comparison to Galois cohomology"
+year = 2026
+venue = "OpenAI Math Release preprint, December 25, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Section 20 (from p. 135): Definition 20.1 (Radial system, p. 135), Lemma 20.2 (Separated representatives, p. 136), Theorem 20.3 (Two-interval interpolation, p. 137)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T14:01:07Z"
+sha256 = "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026 of openai/math at commit a2bbc6f (2026-12-31), Apache-2.0; the same file (same sha256) as at commit 5fb5af0. S2 of the filing. Printed page numbers equal the page positions (running heads read on pp. 136 and 137). Compared only (filed section 15); no statement of this roadmap rests on it."
+cited_for = ["15"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory/BirchSwinnertonDyer)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Radial: Zone.lean, Bounds.lean, Bed.lean (structure Bed), Bed/Squares.lean (theorem separated), Bed/Query.lean (SameTheory.amplifies), Price.lean (structure Price, Priced, len_lane), Exchange.lean (CanAmplify, Signal, signal), Fourier.lean, Interpolation.lean (roots, Tone.absurd, interpolates)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Radial/Interpolation.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Radial/Interpolation.lean"
+fetched_at = "2027-01-02T14:01:36Z"
+sha256 = "07f283c511cb9eb3a5311dc74535fc48c7f87a490984da72fd1f663b26d6e54b"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Commit a2bbc6f of openai/math (2026-12-31), Apache-2.0; the folder BSD/P3/Radial has the same file hashes at commit 0364b3e (2026-12-27). Keyed by P3/Radial/Interpolation.lean, which holds the two-interval interpolation theorem interpolates; the other eight files of the locator were read at the same commit through the same service. None of the nine files has a sorry, an admit, an axiom or native_decide. Machine-written, not refereed; read as text, not built; cited by file and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]
