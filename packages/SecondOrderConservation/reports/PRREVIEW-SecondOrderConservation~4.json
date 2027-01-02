@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondOrderConservation~4",
+  "head": "453896b9353425b4311d7402ea219dd91d9f10d6",
+  "pr": 10924,
+  "folder": "SecondOrderConservation",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 5cec995. Verified C01, C02 and N01, the sampled truth and separation arguments, both PRA reduct instances, suppliers, overlap and PR description. All automatic checks passed, including targeted build, dependency, section and supplier-gap checks. Lean elaborated with 29 sorry warnings. No new external locators.",
+  "text": "63960f05c977186b",
+  "supplier_gaps": "add"
+ }
+}
