@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularPoissonGeometry~5",
+  "head": "4169151b038e2c619f7d49293b33fb0238fa75bd",
+  "pr": 10052,
+  "folder": "SingularPoissonGeometry",
+  "date": "2027-01-02",
+  "findings": 10,
+  "blocking": 10,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review of 23 sections and 15 sampled targets, 12 prior findings, ACG and Michor texts, ownership and 14 direct supplier citations. Sources unavailable for detailed checks are listed in the report. Targeted build, dependency, section and supplier-gap checks passed. Three local action warnings set aside. Direct Lean elaboration had eight sorry warnings. Checked 17 signatures, one-tactic probes, the lost smooth-action binder and two missing headline clauses.",
+  "text": "7f379588145ac2f3",
+  "supplier_gaps": "add"
+ }
+}
