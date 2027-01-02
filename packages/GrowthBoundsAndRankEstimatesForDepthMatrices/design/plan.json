@@ -170,7 +170,7 @@
     {
      "id": "1.3d",
      "kind": "theorem",
-     "name": "Asymptotics.isBigO_finsetSup",
+     "name": "GrowthBounds.isBigO_finsetSup",
      "statement": "For finitely many filters F_a on X, f = O(g) along sup_a F_a iff along each F_a (empty sup = bottom); covers by finitely many reindexings or subsets transfer polynomial and moderate bounds, also at a scale; finite sums of scaled-moderate families.",
      "hypotheses": [
       "f with values in a normed type, g in a seminormed additive commutative group, A finite"
@@ -270,7 +270,7 @@
       {
        "name": "empty_system_not_lawful",
        "kind": "non-example",
-       "statement": "no good families, or only empty ones, is not lawful"
+       "statement": "no good families is not lawful; on a category with an object, neither is the system whose good families are the empty ones (with no object it is the system of all families, lawful)"
       }
      ]
     },
@@ -968,7 +968,7 @@
    "neededBy": [
     "2.9"
    ],
-   "detail": "For a ring K of subsets of S (MeasureTheory.IsSetRing), additive commutative monoids V, W, N, a pairing beta : V x W -> N additive in each variable and zero when either argument is zero, and an additive content mu : K -> W (MeasureTheory.AddContent): a unique additive I from the finite sums sum_i v_i 1_(K_i) to N with I(v 1_K) = beta(v, mu K), equal to sum_i beta(v_i, mu K_i) for every expansion (overlaps allowed); R-linear when V, N are R-modules and beta is R-linear in v; for V, N nonunital nonassociative semirings, multiplicative iff beta(v, mu K) beta(w, mu L) = beta(vw, mu(K cap L)). Instances: compact clopens of a space; SR.1.1 finite-sum integration; Tau Ceti CompactOpensAddContent.integral (other orientation). Route: common refinement by Tau Ceti Finpartition.exists_forall_le_or_disjoint in the generalized Boolean algebra of members of K.",
+   "detail": "For a ring K of subsets of S (MeasureTheory.IsSetRing), additive commutative monoids V, W, N, a pairing beta : V x W -> N additive in each variable and zero when either argument is zero, and an additive content mu : K -> W (MeasureTheory.AddContent): a unique additive I from the finite sums sum_i v_i 1_(K_i) to N with I(v 1_K) = beta(v, mu K), equal to sum_i beta(v_i, mu K_i) for every expansion (overlaps allowed); R-linear when V, N are R-modules and beta is R-linear in v; for V, N nonunital nonassociative semirings, multiplicative iff beta(v, mu K) beta(w, mu L) = beta(vw, mu(K cap L)). Instances: compact clopens of a space; SR.1.1 finite-sum integration; Tau Ceti CompactOpensAddContent.integral (other orientation); Tau Ceti MeasureTheory.AddContent.integralSimple (real simple functions, real content on a ring of sets containing the measurable sets) and StochasticCalculus 0.0 (algebra-simple functions, finite nonnegative content on a set algebra), both the real case V = W = N = R with beta the product. Route: common refinement by Tau Ceti Finpartition.exists_forall_le_or_disjoint in the generalized Boolean algebra of members of K.",
    "needs": "SmoothRepresentationsOfLocalGroups integrates only against an A-valued Haar measure on a Hausdorff group, with no ring-of-sets form and no general biadditive pairing.",
    "supplier": "SmoothRepresentationsOfLocalGroups",
    "section": "Layer SR.1: Hecke algebras over rings (a new section SR.1.6 at its end, after SR.1.5)"
