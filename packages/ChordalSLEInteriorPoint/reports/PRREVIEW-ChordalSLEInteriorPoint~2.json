@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChordalSLEInteriorPoint~2",
+  "head": "cca067b509583e984e7276adca6cbedfcd2eeef3",
+  "pr": 10935,
+  "folder": "ChordalSLEInteriorPoint",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 55 changed lines since 58eefd6. Checked: R01 repaired (diffusion fixes G as the driver history stopped at the inverse clock; time-zero counterexample excluded, G determined up to null modification, tau construction of 1.2 is a monotone family of stopping times), C01 repaired, N01 and N02 carried as format notes. S equation (2) p. 4 read in arXiv v2; Ito computation of 2.1 recomputed at kappa=6. Library names opened at the pins (ambientNullAugmentation, IsStoppingTime.measurableSpace, rightCont). 14 supplier citations of sections 1.2 and 2.1 resolved on main. Suggested.lean elaborates with 20 sorry warnings only; dependency check 0 problems, section check 0 findings; no targeted-build or supplier-gap failure; three form checks (TeX delimiters, TeX commands, roadmap import) are the format notes. Nothing changed outside the folder. Title and description agree with the head. Not verifiable: Bonanno's Lean file.",
+  "text": "2aa72aa72718422e",
+  "supplier_gaps": "add"
+ }
+}
