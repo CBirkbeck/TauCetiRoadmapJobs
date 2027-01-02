@@ -1,0 +1,1153 @@
+{
+ "roadmap": "PlacedFormatsAndFrequencyMeasuresPartII",
+ "title": "Placed formats and frequency measures, part II",
+ "parent": "PlacedFormatsAndFrequencyMeasures",
+ "summary": "Part II of a three-part family serving LeadingTermsOfLFunctionsOfAbelianVarieties through PlacedFormatsAndFrequencyMeasuresPartIII and SpectralGatesAndWittVectorTests: placement spaces B × T^d with pages and the fixed space ℝ⁴ × T⁷ with affine functionals and adjoints (Layer 1); the law π_V with ν_t, Λ and w cited from ArithmeticTensorProductFormulaPartII §1.1 and ArithmeticTensorProductFormula §1.1, open intervals of the positive half-line, integral boxes (Layer 2); frequency cells and partitions modulo null sets (Layer 3); the extension theorem for finitely additive idempotent-valued measures and cell projection systems (Layer 4); the logarithmic norm filtration, band algebras, transport relations, words, contractive homomorphisms, Galois-closed tests and local levels (Layer 5); intermediate points in ℓ² products and reels (Layer 6); the comparison with the manuscripts (Layer 7). Section ids k.n carry the filed §n. One plan target per README section; its statement lists the README clauses.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Placement spaces",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "PlacementSpace",
+     "statement": "Tripod T (cited: ArithmeticTensorProductFormulaPartX §3.1, the star on {0,1,2}) with rays ray_i and scaling δ_t; T is the metric wedge of three copies of [0,∞) and a real tree (ContinuumRandomTrees §1.1 via the planned §1.6). Oriented lines L = (i⁺, i⁻) with positive and negative legs, cited from ArithmeticTensorProductFormulaPartX §3.1: isometric, L(0) = 0, reversal x ↦ L(−x), δ_t∘L = L(t·) for t ≥ 0, any two points on one line. X(B,d) = B × T^d, E(B,d) = B × ℝ^d with the ℓ² distance for finite d and pseudometric B; pages, placement maps, apartments, P[i ↦ L], origin, dilations. (d)(1) any two points of X(B,d) lie in one apartment; (d)(2) General fact: coordinatewise products of distance-preserving maps of finitely many pseudometric spaces preserve the ℓᵖ distance, 1 ≤ p ≤ ∞; placement maps preserve distances and are injective; (d)(3) P(0) = 0 and P(t·x) is the dilation of P(x), t ≥ 0. (e) base maps ι, f_X, ι_E, f_E with P∘ι_E = ι, P(y + ι_E x) = τ_x(P y), P∘f_E = f_X∘P.",
+     "hypotheses": [
+      "B a type (pseudometric for distances, an additive group or real vector space or normed real vector space where said)",
+      "d a type (finite for distances)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Placement.lean (Tripod, Tripod.ray, Tripod.dilate, TLine, TLine.place, TLine.rev, TLine.two, Space, Span, Pages, Pages.place, Pages.two, Pages.dist_place, Pages.isometry, Pages.place_zero, Pages.dilate_place, Space.ofBase, Space.map, Span.ofBase, Span.map, Pages.place_ofBase, Pages.place_add_ofBase, Pages.place_map)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormulaPartX §3.1",
+      "roadmap:ContinuumRandomTrees §1.1",
+      "gap:metric-wedge",
+      "mathlib:WithLp",
+      "mathlib:PiLp",
+      "mathlib:PiLp.dist_eq_sum",
+      "mathlib:WithLp.prod_dist_eq_add",
+      "mathlib:Isometry.piMap",
+      "mathlib:Isometry.prodMap",
+      "mathlib:Isometry.withLpProdMap"
+     ],
+     "api": [
+      {
+       "name": "Pages.place",
+       "role": "definition",
+       "statement": "The placement map E(B,d) → X(B,d) of a page."
+      },
+      {
+       "name": "exists_page_mem_apartment",
+       "role": "theorem",
+       "statement": "Any two points of X(B,d) lie in the apartment of one page."
+      },
+      {
+       "name": "isometry_piLp_map",
+       "role": "theorem",
+       "statement": "General fact: a coordinatewise product of distance-preserving maps of finitely many pseudometric spaces preserves the ℓᵖ distance, 1 ≤ p ≤ ∞."
+      },
+      {
+       "name": "Pages.isometry",
+       "role": "theorem",
+       "statement": "For finite d and pseudometric B a placement map preserves distances and is injective."
+      },
+      {
+       "name": "Pages.place_add_ofBase",
+       "role": "theorem",
+       "statement": "P(y + ι_E x) = τ_x(P y) for B a normed real vector space."
+      }
+     ],
+     "tests": [
+      {
+       "name": "placement_across_origin",
+       "kind": "computation",
+       "statement": "B = ℝ, d = {∗}, page (0,1): (0,2) and (0,−1) go to (0, ray_0 2) and (0, ray_1 1), at distance 3 = |2 − (−1)|."
+      },
+      {
+       "name": "three_tips_no_apartment",
+       "kind": "non-example",
+       "statement": "(0, ray_i 1), i = 0,1,2, are pairwise at distance 2 in X(ℝ,{∗}); no apartment contains all three, so (d)(1) is about pairs."
+      },
+      {
+       "name": "negative_dilation",
+       "kind": "non-example",
+       "statement": "δ_(−1)(L(1)) = 0 ≠ L(−1) = (1,1) for L = (0,1): homogeneity only for t ≥ 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "FixedSpace",
+     "statement": "X = X(ℝ⁴,7), E = E(ℝ⁴,7) = ℝ⁴ × ℝ⁷ (inner product space of dimension 11, Lebesgue measure vol); axes e (unit vectors of ℝ⁴) with horizontal coordinate h_e(q) = ⟨ι_E e, q⟩ = ⟨e, q₀⟩. (b) Pairs A = (x,a) ∈ V × ℝ read as A(q) = ⟨x,q⟩ + a, A(0) = a, linear in A; f_*(x,a) = (f x, a). (c) For a linear isometry f of finite-dimensional real inner product spaces: f†∘f = id, f† = f⁻¹ if bijective, A(f†q) = (f_*A)(q); ι_E†(q) = q₀; ℓ_e†(q) = ⟨e,q⟩.",
+     "hypotheses": [
+      "V, W finite-dimensional real inner product spaces",
+      "f : V → W a linear isometry"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Placement.lean (Base, Point, Plane, Page, Axis, horizontal, Pair, Pair.eval, Pair.mapX); H/FrequencyDefs.lean (adj, inner_adj, adj_apply, Pair.eval_adj, adj_equiv, adj_plane, rayIso, adj_rayIso)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:ContinuousAffineMap.decompLinearIsometryEquiv",
+      "mathlib:InnerProductSpace.toDualMap",
+      "mathlib:ContinuousLinearMap.adjoint_inner_right",
+      "mathlib:LinearIsometry.adjoint_comp_self",
+      "mathlib:LinearIsometryEquiv.adjoint_eq_symm",
+      "mathlib:ContinuousLinearMap.adjoint_toSpanSingleton",
+      "mathlib:EuclideanSpace"
+     ],
+     "api": [
+      {
+       "name": "Pair.eval",
+       "role": "definition",
+       "statement": "A(q) = ⟨x,q⟩ + a."
+      },
+      {
+       "name": "Pair.eval_adj",
+       "role": "theorem",
+       "statement": "A(f†q) = (f_*A)(q)."
+      },
+      {
+       "name": "adj_plane",
+       "role": "theorem",
+       "statement": "ι_E†(q) = q₀."
+      }
+     ],
+     "tests": [
+      {
+       "name": "adjoint_left_inverse_only",
+       "kind": "non-example",
+       "statement": "ι_E∘ι_E† sends (q₀, v) to (q₀, 0) ≠ (q₀, v) for v ≠ 0."
+      },
+      {
+       "name": "pairs_along_axis",
+       "kind": "computation",
+       "statement": "A = (s,a): A(ℓ_e†q) = s⟨e,q⟩ + a = ((ℓ_e)_*A)(q)."
+      },
+      {
+       "name": "horizontal_ignores_tripods",
+       "kind": "computation",
+       "statement": "h_e(q₀, v) = ⟨e, q₀⟩ for all v; (ι_E e, −1) is h_e − 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Frequency laws, intervals and integral boxes",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "piLaw",
+     "statement": "On a finite-dimensional real inner product space V (Borel): γ_V = stdGaussian; ρ = chi(2,1) Rayleigh; π_V = law of r·g, (r,g) ~ ρ ⊗ γ_V. ν_t and Λ are ArithmeticTensorProductFormulaPartII §1.1's (cited); Deductions: ν_t = c_t Σ_(n≥0) law((t/(n+1))u), u ~ π_V, off 0, c_t = 2/t (t > 0), 0 (t ≤ 0); Λ = √(2π)·image of Leb|(0,∞) ⊗ γ_V under (r,g) ↦ r⁻¹g off 0; unused Deduction: polar form √(2π)E‖G‖τ⁻²dτσ(dθ) and ∫(1 − cos⟨u,x⟩)dΛ = π‖u‖. w = ArithmeticTensorProductFormula §1.1 (cited). (e) push-forward is Measure.map (0 off a.e.-measurable maps); coordinate law finite, = γ_V for Borel. (f) General statement, cited from Tau Ceti eq_measure_univ_smul_map_smul_const with haarProb: unique invariant Borel probability on a compact metrisable homogeneous space, every finite invariant measure is its mass times it. (g) Deduction: ρ is the norm law in dimension 2; π_V = SL(0,id) of StandardDistributions §11.7 (planned), characteristic function 1/(1+‖u‖²), unit projections Laplace(0,1).",
+     "hypotheses": [
+      "V a finite-dimensional real inner product space with its Borel σ-algebra",
+      "t ∈ ℝ",
+      "for (f): K compact metrisable group acting continuously and transitively on a nonempty compact metrisable space"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/FrequencyDefs.lean (Frequency.mapOrZero, Frequency.coordinateGaussian, Frequency.coordinateGaussian_eq, Frequency.ray, Frequency.packet, Frequency.packet_eq_map, nu, Lam, Lam_eq_restrict, gwidth, gwidth_eq)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormulaPartII §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §1.4",
+      "roadmap:ArithmeticTensorProductFormula §1.1",
+      "roadmap:StandardDistributions §3.1",
+      "gap:symmetric-multivariate-laplace",
+      "mathlib:ProbabilityTheory.stdGaussian",
+      "mathlib:ProbabilityTheory.stdGaussian_eq_map_pi_orthonormalBasis",
+      "mathlib:stdOrthonormalBasis",
+      "mathlib:MeasureTheory.Measure.map",
+      "mathlib:MeasureTheory.Measure.map_apply_of_aemeasurable",
+      "mathlib:MeasureTheory.Measure.ext_of_charFun",
+      "mathlib:Real.map_volume_mul_left",
+      "tauceti:TauCeti.Probability.chiMeasure",
+      "tauceti:TauCeti.Probability.chiMeasure_eq_withDensity",
+      "tauceti:TauCeti.Probability.chiPDFReal_of_pos",
+      "tauceti:TauCeti.Probability.stdGaussian_map_norm",
+      "tauceti:TauCeti.Probability.charFun_laplaceMeasure",
+      "tauceti:MeasureTheory.eq_measure_univ_smul_map_smul_const",
+      "tauceti:TauCeti.haarProb",
+      "tauceti:TauCeti.isHaarMeasure_haarProb",
+      "tauceti:TauCeti.Probability.stdGaussian_map_sphereDirection_prod_norm"
+     ],
+     "api": [
+      {
+       "name": "charFun_piLaw",
+       "role": "theorem",
+       "statement": "The characteristic function of π_V is u ↦ 1/(1 + ‖u‖²)."
+      },
+      {
+       "name": "map_inner_piLaw",
+       "role": "theorem",
+       "statement": "For a unit θ the image of π_V under ⟨θ,·⟩ is the Laplace law of location 0 and scale 1."
+      },
+      {
+       "name": "nu_eq_series",
+       "role": "theorem",
+       "statement": "ν_t (ArithmeticTensorProductFormulaPartII §1.1) equals c_t Σ_(n≥0) law((t/(n+1))u) off 0."
+      },
+      {
+       "name": "lambda_eq_inverse",
+       "role": "theorem",
+       "statement": "Λ (ArithmeticTensorProductFormulaPartII §1.1) equals √(2π)·image of Leb|(0,∞) ⊗ γ_V under (r,g) ↦ r⁻¹g off 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rayleigh_not_exponential",
+       "kind": "non-example",
+       "statement": "On ℝ the characteristic function of π_ℝ at 1 is 1/2; with an exponential radius of mean 1 it would be e^(1/2)√(2π)(1 − Φ(1)) ≈ 0.6557."
+      },
+      {
+       "name": "half_line_masses",
+       "kind": "compatibility",
+       "statement": "On ℝ, ν_t({z > a}) = q/(t(1 − q)), q = e^(−a/t), ≈ 0.5820 at a = t = 1, as ArithmeticTensorProductFormulaPartII §1.5(e); Λ({z > 1}) = 1."
+      },
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "ν_t = 0 for t ≤ 0; on V = {0}, π_V = δ_0 and ν_t = Λ = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "PosInterval",
+     "statement": "An open interval of the positive half-line is (a,b) with 0 < a < b; range (a,b); reciprocal length 1/a − 1/b > 0 (mass for dx/x²); logarithmic length log(b/a) > 0 (mass for dx/x, integral_inv); inside (strict) and sub-interval (non-strict); grown interval I[x] = (a − x, b + x) for x ∈ ((a − b)/2, a), I[x] = I otherwise, I[0] = I. Comparison: the bands of PressureLawsAndTaggedPackets (Conventions) and the slab masses of its §1.2.",
+     "hypotheses": [
+      "0 < a < b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/HBand.lean (Band, mass, len, range, inside, sub, mass_pos, len_pos, interval, zero_mem, grow, grow_a, grow_b, grow_zero, interval_mem)"
+     },
+     "prerequisites": [
+      "mathlib:integral_inv",
+      "mathlib:Set.Ioo",
+      "roadmap:PressureLawsAndTaggedPackets §1.2"
+     ],
+     "api": [
+      {
+       "name": "grow_a_pos",
+       "role": "theorem",
+       "statement": "a − x > 0 and a − x < b + x for x ∈ ((a − b)/2, a)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "lengths",
+       "kind": "computation",
+       "statement": "(1,2): reciprocal length 1/2, logarithmic length log 2 ≈ 0.6931."
+      },
+      {
+       "name": "growth_range",
+       "kind": "non-example",
+       "statement": "I = (1,2): I[1/4] = (3/4, 9/4), I[−1/4] = (5/4, 7/4); x = −1/2 and x = 1 are outside the range, where the formula would give (3/2,3/2) and (0,3)."
+      },
+      {
+       "name": "inside_vs_sub",
+       "kind": "characterisation",
+       "statement": "I is a sub-interval of itself but not inside itself."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "box_unique",
+     "statement": "For a field K with a ℤ-basis (β_i) of 𝓞: Box_n = {0 ≤ x_i < n} increases with n and contains 0 for n > 0; congruence modulo n𝓞 within Box_n is equality. For a number field: every class modulo n𝓞 has exactly one representative in Box_n (n > 0), Box_n ≅ residue tuples, #Box_n = n^[K:ℚ] for all n ≥ 0. For additive f : 𝓞 → ℤ^κ, κ finite, some C ∈ ℤ has |f(x)_j| ≤ C·n on Box_n. (e) General form for a free ℤ-module with a basis.",
+     "hypotheses": [
+      "K a field whose ring of integers has a ℤ-basis (β_i)",
+      "n a natural number",
+      "for (c): K a number field",
+      "for (d): finite basis, κ finite, f additive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Cube.lean (InCube, zero, mono, unique, exists_mod, equiv, finite, card, bound)"
+     },
+     "prerequisites": [
+      "mathlib:Module.Basis.equivFun",
+      "mathlib:ZSpan.exist_unique_vadd_mem_fundamentalDomain",
+      "mathlib:ZMod.val_intCast",
+      "mathlib:Submodule.natAbs_det_basis_change",
+      "mathlib:NumberField.RingOfIntegers.rank",
+      "mathlib:Matrix.linfty_opNorm_def",
+      "tauceti:Matrix.lipschitzWith_linfty_opNNNorm_mulVec_add"
+     ],
+     "api": [
+      {
+       "name": "box_card",
+       "role": "theorem",
+       "statement": "#Box_n = n^[K:ℚ] for a number field, every n."
+      },
+      {
+       "name": "box_bound",
+       "role": "theorem",
+       "statement": "|f(x)_j| ≤ C·n on Box_n with C the largest row sum of the matrix of f."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gaussian_integers",
+       "kind": "computation",
+       "statement": "ℚ(i), basis (1,i): Box_2 = {0,1,i,1+i}, one in each class of ℤ[i]/2ℤ[i]; Box_0 = ∅."
+      },
+      {
+       "name": "trace_bound",
+       "kind": "computation",
+       "statement": "Trace: C = 2 and |2a| ≤ 2n on Box_n."
+      },
+      {
+       "name": "half_open",
+       "kind": "non-example",
+       "statement": "With [0,n] the elements 0 and n of ℤ would be congruent modulo nℤ, against (b)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Frequency cells",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "IsFreqCell",
+     "statement": "Cells of E: sets {⟨x_k,q⟩ < b_k, k = 1..n}, b_k ≠ 0 (x_k = 0 allowed); E, ∅ cells; closed under ∩ (meet-semilattice, ⊤ = E, ⊥ = ∅); open, convex, measurable; induction principle. cut(x,b) (cut(x,0) = E); opposite cuts disjoint and a.e. covering. A cell avoiding 0 lies in some cut(x,b) with b < 0. Dilation t∗U = {t⁻¹q ∈ U}: a cell; 0∗U = E or ∅; laws; order automorphism for t ≠ 0; t∗cut(x,b) = cut(x,tb) for t > 0. Slabs slab(x;a,b), slab_e, I_e = slab_e(a_I,b_I) with 0 ∉ I_e. (f) General form on every finite-dimensional real inner product space. Comparison: the cells of PressureLawsAndTaggedPackets §1.1 contain these, strictly in dimension ≥ 2.",
+     "hypotheses": [
+      "E the model apartment of 1.2 (any finite-dimensional real inner product space for (f))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Cell.lean (IsCell, Cell, Cell.cut, induction_on, convex, isOpen, measurableSet, away_cut, dilate, dilateIso, dilate_cut, disjoint_cut, ae_cut, slab, dilate_slab, band, Band.cell, Band.zero_notMem_cell)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.4",
+      "mathlib:isOpen_lt",
+      "mathlib:convex_halfSpace_lt",
+      "mathlib:Convex.inter",
+      "mathlib:Finset.inf_induction",
+      "mathlib:Set.preimage_mono",
+      "mathlib:Set.preimage_inter",
+      "mathlib:Set.preimage_comp",
+      "mathlib:MeasureTheory.Measure.addHaar_affineSubspace",
+      "roadmap:PressureLawsAndTaggedPackets §1.1"
+     ],
+     "api": [
+      {
+       "name": "away_cut",
+       "role": "theorem",
+       "statement": "A cell U with 0 ∉ U lies in cut(x,b) for some b < 0."
+      },
+      {
+       "name": "dilateIso",
+       "role": "construction",
+       "statement": "U ↦ t∗U is an order automorphism of the cells for t ≠ 0."
+      },
+      {
+       "name": "ae_cut",
+       "role": "theorem",
+       "statement": "For b ≠ 0, vol-a.e. q lies in cut(x,b) or cut(−x,−b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "halfspace_through_origin",
+       "kind": "non-example",
+       "statement": "{h_e < 0} misses 0 but approaches it, so by (c) it is no cell; b = 0 would admit it."
+      },
+      {
+       "name": "comparison_strict",
+       "kind": "non-example",
+       "statement": "{⟨e,·⟩ > 1, ⟨f,·⟩ < 0} (e,f orthonormal) is a cell of PressureLawsAndTaggedPackets §1.1 but not here: a facet spans a hyperplane through 0."
+      },
+      {
+       "name": "negative_zero_dilation",
+       "kind": "computation",
+       "statement": "(−1)∗cut(x,b) = cut(−x,b) ≠ cut(x,−b); 0∗cut(x,1) = E, 0∗cut(x,−1) = ∅."
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "exists_tiles",
+     "statement": "Partitions of a cell S modulo null sets by finite families of cells (empty members allowed). (b) If 0 ∈ S, exactly one member contains 0. (c) Intersections, common refinements, dilations (t = 0 included) and opposite cuts give partitions; {S} and the empty family of ∅. (d) General statement (chamber decomposition): sign regions of finitely many affine conditions on a finite-dimensional real vector space are disjoint open convex polyhedra covering the space off the level sets, null unless (f_k,c_k) = (0,0), and every Boolean combination of the half-spaces contains or misses each region. Instance: every finite set of cells is refined by a finite set of cells partitioning E; every cell lies in a finite partition of E. (e) General form on every finite-dimensional real inner product space.",
+     "hypotheses": [
+      "S a cell, (U_i)_(i∈s) cells with s finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Cell.lean (Tiling, Tiles, Tiling.exists_mem_zero, Tiling.inter, Tiling.dilate, Tiling.pair, tiles, tiles_singleton, Cell.exists_tiles_mem, exists_tiles); H/Prism.lean (proj_bot)"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "mathlib:IsOpen.ae_eq_empty_iff_eq",
+      "mathlib:MeasureTheory.Measure.quasiMeasurePreserving_smul",
+      "mathlib:MeasureTheory.Measure.addHaar_affineSubspace"
+     ],
+     "api": [
+      {
+       "name": "Tiling.exists_mem_zero",
+       "role": "theorem",
+       "statement": "A partition of a cell containing 0 has a member containing 0."
+      },
+      {
+       "name": "chamber_decomposition",
+       "role": "theorem",
+       "statement": "General statement of (d)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "null_sets_needed",
+       "kind": "non-example",
+       "statement": "E is connected and cells open, so an exact partition has one nonempty member; {cut(x,1), cut(−x,−1)} covers E off a null hyperplane."
+      },
+      {
+       "name": "excluded_pair",
+       "kind": "degenerate",
+       "statement": "(f_k,c_k) = (0,0) gives the whole space, (0,1) the empty set."
+      },
+      {
+       "name": "zero_dilation",
+       "kind": "degenerate",
+       "statement": "0∗ of a partition of E is E at the central member and ∅ elsewhere; of a partition of S ∌ 0 all ∅."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Idempotent-valued measures and cell projection systems",
+   "targets": [
+    {
+     "id": "4.8",
+     "kind": "theorem",
+     "name": "IsFinAddIdemMeasure.extend",
+     "statement": "General statement. For a Boolean algebra 𝔅 and a ring R with 1, e : 𝔅 → R with e(⊤) = 1 and e(a ⊓ b) = e(a)e(b) is finitely additive iff e(aᶜ) = 1 − e(a). (a) Meet-multiplicative maps into semigroups have commuting idempotent values with the order laws; the calculus of e; equivalently a Boolean homomorphism into the idempotents of a commutative subring. (b) Module criteria: e(a)m = m iff e(aᶜ)m = 0 iff e(b)m = 0 for all b disjoint from a (finitely many b with join aᶜ suffice); monotonicity. (c) Extension: if 𝒮 ∋ ⊤ is ⊓-closed and every element of 𝔅 is a finite disjoint join of members of 𝒮, every e₀ : 𝒮 → R with e₀(⊤) = 1, multiplicative on meets and additive on disjoint decompositions inside 𝒮 extends uniquely.",
+     "hypotheses": [
+      "𝔅 a Boolean algebra",
+      "R a ring with 1, not necessarily commutative",
+      "for (c): 𝒮 ⊆ 𝔅 containing ⊤, closed under ⊓, generating by finite disjoint joins"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "general argument written here; no file of the collection (applied in H/Prism.lean through 4.9(b))"
+     },
+     "prerequisites": [
+      "mathlib:IsIdempotentElem"
+     ],
+     "api": [
+      {
+       "name": "finAdd_iff_compl",
+       "role": "theorem",
+       "statement": "Given e(⊤) = 1 and multiplicativity, finite additivity iff e(aᶜ) = 1 − e(a)."
+      },
+      {
+       "name": "toIdempotentHom",
+       "role": "construction",
+       "statement": "e as a Boolean homomorphism into the idempotents of the commutative subring generated by its values."
+      },
+      {
+       "name": "extend",
+       "role": "theorem",
+       "statement": "Unique extension from a generating meet-semilattice."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant_one",
+       "kind": "non-example",
+       "statement": "e ≡ 1 is multiplicative with e(⊤) = 1 but e(aᶜ) = 1 ≠ 0."
+      },
+      {
+       "name": "noncommutative_ring",
+       "kind": "computation",
+       "statement": "Subsets of {1,2} into 2×2 rational matrices, e({1}) = P = rows (1,1),(0,0), e({2}) = 1 − P: P² = P, P(1 − P) = 0."
+      },
+      {
+       "name": "atoms",
+       "kind": "characterisation",
+       "statement": "On subsets of {1,2,3} with 𝒮 the atoms, ∅, ⊤: pairwise orthogonal idempotents summing to 1."
+      }
+     ]
+    },
+    {
+     "id": "4.9",
+     "kind": "definition",
+     "name": "CellProjectionSystem",
+     "statement": "A cell projection system on a commutative ring A: additive maps π^P_U, P a page, U a cell, with (P1) π^P_E = id, (P2) π^P_U∘π^P_V = π^P_(U∩V), (P3) additivity on partitions, (P4) product support, (P5) absorption across pages with P(d) = Q(e). (b) Page by page, the restriction to cells of a unique finitely additive idempotent-valued measure on the Boolean algebra of finite unions of cells modulo null sets, valued in End(A); fixed-point criterion; opposite cuts sum to id. (c) π^P_U(1) = [0 ∈ U]. (d) Change of page for cuts and slabs along the base. (e) Products. (f) Dilates. (g) Induced systems along jointly injective ring homomorphisms with weights. (h) General form for X(B₀,d), B₀ finite-dimensional inner product space, d finite.",
+     "hypotheses": [
+      "A a commutative ring",
+      "for (g): B a commutative ring, f_j : B → A jointly injective ring homomorphisms, w_j > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Prism.lean (Prism, proj_idem, proj_bot, proj_disjoint, proj_eq_iff, proj_one_eq_zero, proj_one, proj_eq_mono, proj_zero_mono, proj_cut_add, proj_cut_eq, proj_cut_base, proj_band, proj_sum_eq, proj_prod_eq, mul_support, proj_dilate_prod, proj_dilate_pow, induce, induce_proj)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.6",
+      "target:3.7",
+      "target:4.8",
+      "mathlib:Convex.interior_closure_eq_interior_of_nonempty_interior",
+      "mathlib:Filter.Germ",
+      "mathlib:MeasureTheory.ae"
+     ],
+     "api": [
+      {
+       "name": "proj_one",
+       "role": "theorem",
+       "statement": "π^P_U(1) = 1 if 0 ∈ U and 0 otherwise."
+      },
+      {
+       "name": "proj_cut_eq",
+       "role": "theorem",
+       "statement": "P(d) = Q(e) and P(−d) = Q(−e) give π^P_(cut(d,b)) = π^Q_(cut(e,b))."
+      },
+      {
+       "name": "induce",
+       "role": "construction",
+       "statement": "The induced system on B along jointly injective f_j with weights w_j."
+      }
+     ],
+     "tests": [
+      {
+       "name": "point_model",
+       "kind": "computation",
+       "statement": "π^P_U = id if 0 ∈ U and 0 otherwise is a cell projection system on every commutative ring."
+      },
+      {
+       "name": "identity_fails",
+       "kind": "non-example",
+       "statement": "π ≡ id violates (P3) on {cut(x,1), cut(−x,−1)} and (c) when A ≠ 0."
+      },
+      {
+       "name": "zero_ring",
+       "kind": "degenerate",
+       "statement": "On A = 0 every family is a cell projection system."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Band algebras and tests",
+   "targets": [
+    {
+     "id": "5.10",
+     "kind": "theorem",
+     "name": "Deep.mul",
+     "statement": "x ∈ 𝔽_b iff N(x) ≤ exp(−b); levels decrease, 𝔽_0 = {N ≤ 1}, x ∈ 𝔽_(−log|N x|) (log 0 = 0), 𝔽_b = ⋂_(a<b) 𝔽_a, order comparisons. (b) In seminormed groups levels are closed balls, closed, contain 0, stable under negation; ultrametric: additive subgroups; normed: x = y iff x − y in every level. (c) 𝔽_a·𝔽_b ⊆ 𝔽_(a+b) in seminormed rings and under bounded scalars; with ‖1‖ = 1: 1 ∈ 𝔽_b iff b ≤ 0, powers, finite products; if ‖xⁿ‖ = ‖x‖ⁿ (n > 0) then xⁿ ∈ 𝔽_(nb) gives x ∈ 𝔽_b; c·1 has exactly the levels of c.",
+     "hypotheses": [
+      "N a real function; then a seminorm",
+      "ultrametric where said",
+      "‖1‖ = 1 where said"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Deep.lean (Deep, norm_le, mono, of_norm_le, zero_iff, of_log, of_forall_lt, add, sub, sum, eq, mul, one_iff, pow, of_pow, prod, smul, algebraMap_iff)"
+     },
+     "prerequisites": [
+      "mathlib:IsUltrametricDist.norm_add_le_max",
+      "mathlib:IsUltrametricDist.closedBall_openSubgroup",
+      "mathlib:IsUltrametricDist.closedBall_eq_of_mem",
+      "mathlib:norm_mul_le",
+      "mathlib:norm_pow_le",
+      "mathlib:norm_smul_le",
+      "mathlib:norm_algebraMap'",
+      "roadmap:PressureLawsAndTaggedPackets §1.4"
+     ],
+     "api": [
+      {
+       "name": "Deep.of_pow",
+       "role": "theorem",
+       "statement": "‖xⁿ‖ = ‖x‖ⁿ and xⁿ ∈ 𝔽_(nb) give x ∈ 𝔽_b."
+      },
+      {
+       "name": "Deep.eq",
+       "role": "theorem",
+       "statement": "In a normed group x = y iff x − y lies in every level."
+      }
+     ],
+     "tests": [
+      {
+       "name": "a_level",
+       "kind": "computation",
+       "statement": "‖x‖ = e^(−2): x ∈ 𝔽_b iff b ≤ 2."
+      },
+      {
+       "name": "not_ultrametric",
+       "kind": "non-example",
+       "statement": "In ℝ, 𝔽_0 = [−1,1] and 1 + 1 ∉ 𝔽_0."
+      },
+      {
+       "name": "nilpotent",
+       "kind": "non-example",
+       "statement": "In K[ε]/(ε²) with the max norm, ε² = 0 is in every level, ‖ε‖ = 1, ε ∉ 𝔽_1."
+      }
+     ]
+    },
+    {
+     "id": "5.11",
+     "kind": "definition",
+     "name": "BandAlgebra",
+     "statement": "A band algebra over a nontrivially normed field K: a commutative complete ultrametric normed K-algebra with ‖1‖ = 1 and power-multiplicative norm, with a cell projection system of K-linear contractions. Deduction: the norm of K is ultrametric. (b) A ≠ 0; projections continuous and preserve levels; idempotents in 𝔽_0. (c) For finite L every K-algebra homomorphism e : K^L → A has ‖e(f)‖ ≤ max‖f(i)‖ (contraction_of_isPowMul), so preserves levels. Comparison: signal models of PressureLawsAndTaggedPackets §1.3.",
+     "hypotheses": [
+      "K a nontrivially normed field",
+      "L finite for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/BandAlg.lean (BandAlg, deep_proj, continuous_proj, deep_idem, deep_listen)"
+     },
+     "prerequisites": [
+      "target:4.9",
+      "target:5.10",
+      "mathlib:IsPowMul",
+      "mathlib:contraction_of_isPowMul",
+      "mathlib:NormOneClass",
+      "mathlib:IsUltrametricDist",
+      "mathlib:NormedAlgebra",
+      "mathlib:CompleteSpace",
+      "roadmap:PressureLawsAndTaggedPackets §1.3"
+     ],
+     "api": [
+      {
+       "name": "deep_proj",
+       "role": "theorem",
+       "statement": "π^P_U maps 𝔽_b into 𝔽_b."
+      },
+      {
+       "name": "deep_listen",
+       "role": "theorem",
+       "statement": "A K-algebra homomorphism K^L → A, L finite, maps functions with values in 𝔽_b into 𝔽_b."
+      }
+     ],
+     "tests": [
+      {
+       "name": "qp_power",
+       "kind": "computation",
+       "statement": "ℚ_p^L (L finite nonempty) with the sup norm and the point model is a band algebra over ℚ_p."
+      },
+      {
+       "name": "no_archimedean",
+       "kind": "non-example",
+       "statement": "No band algebra over ℝ or ℂ: |1 + 1| = 2 > 1."
+      },
+      {
+       "name": "empty_L",
+       "kind": "degenerate",
+       "statement": "K^∅ = 0 has no K-algebra homomorphism to A ≠ 0."
+      }
+     ]
+    },
+    {
+     "id": "5.12",
+     "kind": "definition",
+     "name": "TransportRelation",
+     "statement": "A transport relation from A to B (band algebras): relations R_h, h ∈ ℝ, increasing, closed, (0,0) ∈ R_h, (1,1) ∈ R_0, stable under scalars and sums, R_h·R_h′ ⊆ R_(h+h′), loss: (x,y) ∈ R_h, x ∈ 𝔽_b give y ∈ 𝔽_(b−h). Without closedness and loss: an increasing multiplicative ℝ-filtration by K-submodules (SetLike.GradedMonoid). Consequences: negation, differences, finite sums, powers in R_(nh), finite products in R_(Σa_i).",
+     "hypotheses": [
+      "A, B band algebras over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/BandAlg.lean (Shuttle, Shuttle.neg, Shuttle.sub, Shuttle.pow, Shuttle.sum, Shuttle.prod)"
+     },
+     "prerequisites": [
+      "target:5.10",
+      "target:5.11",
+      "mathlib:SetLike.GradedMonoid"
+     ],
+     "api": [
+      {
+       "name": "Shuttle.prod",
+       "role": "theorem",
+       "statement": "(x_i,y_i) ∈ R_(a_i) give (∏x_i, ∏y_i) ∈ R_(Σa_i)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_transport",
+       "kind": "computation",
+       "statement": "R_h = diagonal for h ≥ 0 and {(0,0)} for h < 0 satisfies every axiom."
+      },
+      {
+       "name": "loss_excludes_negative",
+       "kind": "non-example",
+       "statement": "The diagonal at all h fails loss: (1,1) ∈ R_(−1), 1 ∈ 𝔽_0, 1 ∉ 𝔽_1."
+      }
+     ]
+    },
+    {
+     "id": "5.13",
+     "kind": "theorem",
+     "name": "exists_level_testWord",
+     "statement": "(a) Words: Mathlib first-order terms of the language with constants c ∈ K, binary +, ·, unary proj_(P,U); band algebras are structures; evaluation is Term.realize; substitution (realize_subst); derived words. (b) Lower bounds: for φ : M → ℝ ∪ {+∞} superadditive on products, min-additive on sums, non-decreasing along projections and κ bounding constants, φ(w[f]) ≥ λ_p(w) whenever φ(f(i)) ≥ p(i), by a substructure of M × ℝ_κ (Term.realize_mem); instance in band algebras with φ = −log‖·‖. (c) For finite L, s : L → D and a test word w over D, one b serves every band algebra A over K and every K-algebra homomorphism e : K^L → A.",
+     "hypotheses": [
+      "K a nontrivially normed field",
+      "L finite",
+      "s : L → D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/BandAlg.lean (Word, TestWord, Word.eval, Word.bind, Word.eval_bind, Word.lower, Word.lower_eval, exists_lower_testWord)"
+     },
+     "prerequisites": [
+      "target:5.10",
+      "target:5.11",
+      "mathlib:FirstOrder.Language.Term",
+      "mathlib:FirstOrder.Language.Term.realize",
+      "mathlib:FirstOrder.Language.Term.realize_subst",
+      "mathlib:FirstOrder.Language.Substructure",
+      "mathlib:FirstOrder.Language.Term.realize_mem",
+      "roadmap:PressureLawsAndTaggedPackets §1.3"
+     ],
+     "api": [
+      {
+       "name": "lower_eval",
+       "role": "theorem",
+       "statement": "φ(w[f]) ≥ λ_p(w) when φ(f(i)) ≥ p(i) for all atoms."
+      },
+      {
+       "name": "realize_subst",
+       "role": "theorem",
+       "statement": "(w∘g)[f] = w[i ↦ g(i)[f]]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sums_take_min",
+       "kind": "non-example",
+       "statement": "In ℚ_p (p odd) x = y = p: x + y = 2p has level exactly log p = min; reading + as + would claim 2 log p."
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "κ(0) = 0 and 0 lies in every level; κ(p) = log p and ‖p·1‖ = 1/p."
+      }
+     ]
+    },
+    {
+     "id": "5.14",
+     "kind": "definition",
+     "name": "ContractiveHom",
+     "statement": "(a) Contractive algebra homomorphisms on bounded functions l : K^D → A (levels preserved); finite D: every homomorphism; pull-back l∘s^*; l⟨w⟩ for test words; bounded levels for finite D. (b) Galois-closed tests: fixed by extentClosure of the polar Galois connection for \"l⟨w⟩ ∈ 𝔽_b\"; equivalently conjunctions of atomic tests; closure properties incl. \"l⟨u⟩ = l⟨v⟩\" and pull-back. (c) Refinement (Preorder.lift): preserves Galois-closed tests and projected levels. (d) Local levels n_q(x) = inf over cells U ∋ q of ‖π^P_U x‖ and their calculus.",
+     "hypotheses": [
+      "A, B band algebras over K",
+      "F a type in the lowest universe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Listener.lean (Listener, ofFinite, comp, hear, exists_lower, MicTest, ClosedTest, ClosedTest.and, ClosedTest.eq, ClosedTest.comp, Refines, Refines.test, Refines.proj, DeepAt, DeepAt.proj, deepAt_proj_iff, DeepAt.add, DeepAt.near, Listener.Refines.deepAt)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.6",
+      "target:4.9",
+      "target:5.10",
+      "target:5.11",
+      "target:5.13",
+      "mathlib:upperPolar",
+      "mathlib:gc_upperPolar_lowerPolar",
+      "mathlib:extentClosure",
+      "mathlib:Preorder.lift",
+      "roadmap:PressureLawsAndTaggedPackets §1.3"
+     ],
+     "api": [
+      {
+       "name": "ClosedTest",
+       "role": "definition",
+       "statement": "Tests fixed by extentClosure; equivalently conjunctions of atomic tests."
+      },
+      {
+       "name": "Refines.test",
+       "role": "theorem",
+       "statement": "Refinement preserves Galois-closed tests."
+      },
+      {
+       "name": "DeepAt.near",
+       "role": "theorem",
+       "statement": "Local level b at q gives local level a < b near q."
+      }
+     ],
+     "tests": [
+      {
+       "name": "point_model_local_levels",
+       "kind": "computation",
+       "statement": "In ℚ_p^L with the point model, n_0(x) = ‖x‖ and n_q(x) = 0 for q ≠ 0."
+      },
+      {
+       "name": "one_point",
+       "kind": "degenerate",
+       "statement": "For D a point the only homomorphism is c ↦ c·1, in 𝔽_b iff ‖c‖ ≤ e^(−b)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Intermediate points and reels",
+   "targets": [
+    {
+     "id": "6.15",
+     "kind": "theorem",
+     "name": "defect_ge",
+     "statement": "(a) Isometries keep t-intermediate points (PlacedFormatsAndFrequencyMeasures §2.6(a)); (1 − t)x + ty is t-intermediate for 0 ≤ t ≤ 1. (b) D_t = (1 − t)d(x,z)² + t d(y,z)² − t(1 − t)d(x,y)²: 0 at intermediate points; for 0 ≤ t ≤ 1 at least a sum of two squares, ≥ 0, = 0 only at intermediate points (pseudometric suffices, Deduction); in inner product spaces D_t = ‖(1 − t)x + ty − z‖² (Stewart), so intermediate points are (1 − t)x + ty. (c) In ℓ² products of metric spaces intermediate points are coordinatewise; Deduction: ℓᵖ, 1 < p < ∞, finitely many pseudometric factors. (d) In X, τ_c with c = (1 − t)a + tb carries intermediate points of (x,y) to those of (τ_a x, τ_b y).",
+     "hypotheses": [
+      "0 ≤ t ≤ 1 where said",
+      "pseudometric or metric spaces as said"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Reel.lean (defect, defect_ge, defect_nonneg, defect_eq, eq, dist_sq, of_defect, prod, shift)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §2.6",
+      "mathlib:Isometry.dist_eq",
+      "mathlib:dist_lineMap_lineMap",
+      "mathlib:EuclideanGeometry.dist_affineCombination_const_sq",
+      "mathlib:WithLp.prod_dist_eq_add",
+      "mathlib:strictConvexOn_rpow"
+     ],
+     "api": [
+      {
+       "name": "defect_eq",
+       "role": "theorem",
+       "statement": "In a real inner product space D_t = ‖(1 − t)x + ty − z‖²."
+      },
+      {
+       "name": "of_defect",
+       "role": "theorem",
+       "statement": "D_t = 0 and 0 ≤ t ≤ 1 give z t-intermediate."
+      },
+      {
+       "name": "shift",
+       "role": "theorem",
+       "statement": "Translations of the base by a, b, (1 − t)a + tb keep intermediate points in X."
+      }
+     ],
+     "tests": [
+      {
+       "name": "stewart_line",
+       "kind": "computation",
+       "statement": "x = 0, y = 2, t = 1/4: z = 1/2 gives D = 0; z = 1 gives D = 1/4 = ‖1/2 − 1‖²."
+      },
+      {
+       "name": "t_outside",
+       "kind": "non-example",
+       "statement": "t = 2, x = 0, y = 1, z = 2: D_2 = 0 but z is not 2-intermediate."
+      },
+      {
+       "name": "exponent",
+       "kind": "non-example",
+       "statement": "ℓ^∞ and ℓ¹ on ℝ² have intermediate points that are not coordinatewise."
+      }
+     ]
+    },
+    {
+     "id": "6.16",
+     "kind": "definition",
+     "name": "Reel",
+     "statement": "(a) Countably incomplete ultrafilters with a witness n : J → positive integers (inverse temperatures) tending to ∞; standard: 𝔲 with the identity (PlacedFormatsAndFrequencyMeasures §4.12). (b) Reels: families of label factors over (X, K, L); index-wise commutative monoid; loc(c); cash, rec_x(s), f^*, g_*, sh_d, r^*, the last four monoid homomorphisms. (c) Laws of cash, records, pull-backs, push-forwards, shifts and reindexing. (d) Attachment att(c,s) = sh_c∘s^* with its composition and record laws.",
+     "hypotheses": [
+      "J, J′ index types",
+      "K with a zero (a commutative monoid with zero for the monoid)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Reel.lean (Zoom, uZoom, Reel, locs, Reel.cash, Reel.record, Reel.pull, Reel.map, Reel.reindex, Reel.shift, Reel.attach, cash_add … reindex_attach)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §3.7",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §3.8",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §3.9",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §4.12",
+      "roadmap:LengthSpacesAndPointedLimitsDictionary §1.7",
+      "mathlib:Ultrafilter",
+      "mathlib:Filter.Tendsto",
+      "mathlib:Filter.atTop",
+      "mathlib:Pi.commMonoid",
+      "mathlib:MonoidHom.pi"
+     ],
+     "api": [
+      {
+       "name": "Reel.attach",
+       "role": "construction",
+       "statement": "att(c,s) = sh_c∘s^*."
+      },
+      {
+       "name": "attach_attach",
+       "role": "theorem",
+       "statement": "att(d,s′)∘att(c,s) = att(c + d, s∘s′)."
+      },
+      {
+       "name": "shift_record",
+       "role": "theorem",
+       "statement": "sh_d rec_(loc c)(s) = rec_(loc(c+d))(s)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "principal_no_witness",
+       "kind": "non-example",
+       "statement": "A principal ultrafilter admits no witness tending to ∞."
+      },
+      {
+       "name": "shift_moves_records",
+       "kind": "computation",
+       "statement": "τ_(d_i)(ι c_i) = ι(c_i + d_i)."
+      },
+      {
+       "name": "attachment_order",
+       "kind": "characterisation",
+       "statement": "att(d,s′)∘att(c,s) pulls back along s∘s′, not s′∘s."
+      }
+     ]
+    },
+    {
+     "id": "6.17",
+     "kind": "theorem",
+     "name": "Interp.shift",
+     "statement": "(a) Eventual zero-error recoverability along 𝔷 and its passage to coarser targets, factors, equal tails, pull-backs, push-forwards, shifts, attachments, reindexing along compatible maps; absorption; constants and records. (b) Reels on S ⊆ X. (c) Eventual Int_t with cash, records and push-forwards; products and label pull-backs. (d) Int_t of scored layouts and label factors is moved by maps f,g,k with k(z) intermediate for f(x), g(y); isometries; translations by a, b, (1 − t)a + tb; for reels: g_* with eventually isometric g_i, attachments, shifts and attachments at a, b, (1 − t)a + tb.",
+     "hypotheses": [
+      "𝔷 a countably incomplete ultrafilter with a witness on J",
+      "t ∈ ℝ, in [0,1] where said"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Reel.lean (Zoom.Holds, Holds.of_dvd, Holds.mul, Holds.pull, Holds.map, Holds.shift, Holds.attach, Holds.reindex, holds_record, Holds.mul_record, Zoom.On, Zoom.Interp, Interp.refl, Interp.mul, Interp.product, Interp.pull, Interp.map, Interp.cash, Interp.record, Layout.Interp.relocate, Interp.relocate, Interp.isometry, Interp.shift, Interp.attach, attach_same)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:6.15",
+      "target:6.16",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §1.2",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §1.3",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §2.5",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §2.6",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §3.8",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §3.9",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §3.10",
+      "roadmap:PlacedFormatsAndFrequencyMeasures §3.11",
+      "mathlib:Filter.tendsto_def",
+      "mathlib:Filter.Tendsto.eventually",
+      "mathlib:Filter.Eventually.and"
+     ],
+     "api": [
+      {
+       "name": "Holds.attach",
+       "role": "theorem",
+       "statement": "Recoverability at loc(c) passes to att(d,f)F at loc(c + d) for s∘f."
+      },
+      {
+       "name": "Interp.relocate",
+       "role": "theorem",
+       "statement": "Int_t is moved by (f,g,k) keeping intermediate points."
+      },
+      {
+       "name": "Interp.shift",
+       "role": "theorem",
+       "statement": "Int_t(F,G,H) gives Int_t(sh_a F, sh_b G, sh_c H) for c = (1 − t)a + tb, t ∈ [0,1]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "eventually_not_always",
+       "kind": "characterisation",
+       "statement": "F_1 = 1, F_i = rec_(x_i)(s) for i ≥ 2: s recoverable along a nonprincipal 𝔷 though not from F_1."
+      },
+      {
+       "name": "interpolated_cash",
+       "kind": "non-example",
+       "statement": "Int_(1/2)(cash 0, cash 2, cash 1) holds and Int_(1/2)(cash 0, cash 2, cash 2) fails when labels exist and 1 ≠ 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The comparison with the manuscripts",
+   "targets": [
+    {
+     "id": "7.18",
+     "kind": "example",
+     "name": "comparison_manuscripts",
+     "statement": "Comparison, no statement beyond one Deduction: OAI26RHE Definition 3.1 (p. 113) and OAI26AHP before Definition 3.6 (p. 10) against 1.1–1.2; OAI26RHE Definitions 3.4 (p. 114) and 3.57 (p. 178) against 2.3, with the Deduction Λ = √(2π)∫₀^∞ Law(G/u)du from the mean √(π/2) of the Rayleigh law; OAI26AHP Definition 3.10 (p. 11) against 2.5; OAI26RHE §3.4.9.1 and Definition 3.63 (p. 186) against 3.6, 4.9, 5.11, 5.13, 5.14; OAI26AHP Definition 3.11 (pp. 11–12) against 4.9(g).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Definitions 3.1, 3.4, 3.57, 3.63 and §3.4.9.1 (pp. 113, 114, 178, 186); OAI26AHP the paragraph before Definition 3.6, Definitions 3.10–3.11 and reference [26] (pp. 10–12, 34)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.3",
+      "target:2.5",
+      "target:3.6",
+      "target:4.9",
+      "target:5.11",
+      "target:5.13",
+      "target:5.14",
+      "tauceti:TauCeti.Probability.integral_id_chiMeasure",
+      "mathlib:Real.Gamma_one",
+      "mathlib:Real.Gamma_add_one",
+      "mathlib:Real.Gamma_one_half_eq"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartX",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "The tripod (star on {0,1,2}), rays, scaling and oriented lines with their isometry, reversal, homogeneity and the two-point clause (1.1(a), (b))."
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartII",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.5",
+    "§4.6"
+   ],
+   "what": "ν_t and Λ (2.3(b), (c)); the density of Λ (unused Deduction); half-space masses (a Check); the CN inequality (compared in 6.15)."
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "The √(2π)-normalised Gaussian width w (2.3(d))."
+  },
+  {
+   "roadmap": "LowRankRandomizedAndTensorApproximation",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "The Gaussian width, through ArithmeticTensorProductFormula §1.1."
+  },
+  {
+   "roadmap": "StandardDistributions",
+   "sections": [
+    "§3.1",
+    "§11.7"
+   ],
+   "what": "The Laplace law on ℝ (2.3(g)); the planned symmetric multivariate Laplace law SL(m,S) (2.3(g))."
+  },
+  {
+   "roadmap": "ContinuumRandomTrees",
+   "sections": [
+    "§1.1",
+    "§1.6"
+   ],
+   "what": "Real trees; the planned metric wedge (1.1(a))."
+  },
+  {
+   "roadmap": "PlacedFormatsAndFrequencyMeasures",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§2.5",
+    "§2.6",
+    "§3.7",
+    "§3.8",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§4.12"
+   ],
+   "what": "Relocation, Freiman homomorphisms, scored layouts, t-intermediate points and Int_t, label factors with their monoid, operations, records, recoverability, supports and interpolation, and the temperature ultrafilter (6.15–6.17). Board design without a pull request: cited on needs lines without ids and signed in the Dependencies paragraphs."
+  },
+  {
+   "roadmap": "LengthSpacesAndPointedLimitsDictionary",
+   "sections": [
+    "§1.7"
+   ],
+   "what": "Countably incomplete ultrafilters and witnesses (6.16(a))."
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4"
+   ],
+   "what": "Cells, bands and slab masses, signal models, symbols, words and depth: comparisons only (2.4, 3.6, 5.10, 5.11, 5.13, 5.14)."
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§2.2"
+   ],
+   "what": "Reels of shots, compared by name in 6.16."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PlacedFormatsAndFrequencyMeasuresPartIII",
+   "what": "Planned to use the pairs and adjoints of 1.2(b), (c), the laws π_V, ν_t and Λ of 2.3(a)–(c) and the comparison 7.18 for frequency densities and prices of positive parts of affine functionals."
+  },
+  {
+   "roadmap": "SpectralGatesAndWittVectorTests",
+   "what": "Planned to use oriented lines with legs, reversal, negative and positive parts (1.1(b)), the horizontal coordinate and pairs (1.2) and the intervals of 2.4."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "metric-wedge",
+   "title": "Metric wedges of pointed metric spaces and wedges of real trees",
+   "neededBy": [
+    "1.1"
+   ],
+   "detail": "Filed as a general result with nearest roadmap ContinuumRandomTrees beside its §1.1; Mathlib Metric.GlueSpace glues two spaces only and Tau Ceti TauCeti.WedgeSum is topological. Planned as ContinuumRandomTrees §1.6 at the end of its Layer 1: the metric wedge of any family of pointed metric spaces is a metric space with isometric summands; a wedge of real trees is a real tree (empty wedge a point); nonempty closed intervals of ℝ, bounded or not, are real trees; in a wedge of at least two copies of [0,∞) the two-leg lines are isometric embeddings and any two points lie on one.",
+   "needs": "The metric wedge of pointed metric spaces is a metric space in which each summand embeds isometrically, and a wedge of real trees is a real tree.",
+   "supplier": "ContinuumRandomTrees",
+   "section": "Layer 1: real trees"
+  },
+  {
+   "slug": "symmetric-multivariate-laplace",
+   "title": "The symmetric multivariate Laplace law SL(m, S)",
+   "neededBy": [
+    "2.3"
+   ],
+   "detail": "Filed as a general result with nearest roadmap StandardDistributions, Layer 11, next to its §11.1 (the multivariate t law). StandardDistributions §11.6 is taken by an open revision, so the planned id is §11.7. SL(m,S) = image of N(0,S) ⊗ χ²(2) under (z,v) ↦ m + √v z: probability, characteristic function e^(i⟨m,u⟩)/(1 + ⟨u,Su⟩), mean m, covariance 2S, affine images SL(Mm + c, MSMᵀ), projections Laplace(⟨θ,m⟩, ⟨θ,Sθ⟩^(1/2)) or Dirac, instance SL(0,1).",
+   "needs": "For finite ι, m ∈ ℝ^ι and positive semidefinite S, the law SL(m,S) with its characteristic function, moments, affine images and one-dimensional projections.",
+   "supplier": "StandardDistributions",
+   "section": "Layer 11: multivariate t and Gaussian transformations"
+  }
+ ]
+}
