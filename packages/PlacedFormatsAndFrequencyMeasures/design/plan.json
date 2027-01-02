@@ -677,12 +677,12 @@
       {
        "name": "local_to_position",
        "kind": "computation",
-       "statement": "From rec_p(id) every f is recoverable at p; at q ≠ p only constants."
+       "statement": "If 1 ≠ 0 in K: from rec_p(id) every f is recoverable at p; at q ≠ p only constants. For K with one element no labels are confusable and the identity is recoverable at q."
       },
       {
        "name": "record_score_zero",
        "kind": "non-example",
-       "statement": "A record on leg(p, w) with w ≠ 0 would not be fixed by sc_t."
+       "statement": "If 1 ≠ 0 in K and t ≠ 1, a record on leg(p, w) with w(f(l)) ≠ 0 for some l would not be fixed by sc_t."
       }
      ]
     },
@@ -717,7 +717,7 @@
       {
        "name": "not_cancellative",
        "kind": "non-example",
-       "statement": "rec_p(id) on two labels satisfies R·R = R·1 but R ≠ 1: the monoid is not cancellative."
+       "statement": "If 1 ≠ 0 in K, rec_p(id) on two labels satisfies R·R = R·1 but R ≠ 1: the monoid is not cancellative."
       }
      ]
     },
@@ -751,7 +751,7 @@
       {
        "name": "support_record",
        "kind": "computation",
-       "statement": "supp rec_p(f) is {p} if f is not constant and ∅ otherwise."
+       "statement": "If 1 ≠ 0 in K, supp rec_p(f) is {p} if f is not constant and ∅ otherwise; for K with one element it is ∅ for every f."
       }
      ]
     },
@@ -1080,6 +1080,7 @@
       "where": "Definitions 3.6 and 3.7 (pp. 10–11), Definition 3.12 (p. 12), the paragraph on a common height after Definition 3.12 (pp. 12–13)"
      },
      "prerequisites": [
+      "target:1.2",
       "target:3.8",
       "target:3.9",
       "target:4.12",
@@ -1152,9 +1153,9 @@
    "roadmap": "QuadraticFormInvariantsPartII",
    "sections": [
     "§6.1",
-    "§6.7"
+    "Layer 6"
    ],
-   "what": "Coefficient fields (compared); §6.7 maximal subfields of local rings, a section planned at the end of Layer 6 (0.2, 4.14)."
+   "what": "Coefficient fields (compared); maximal subfields of local rings, a section planned at the end of Layer 6 and cited by layer and title (0.2, 4.14)."
   },
   {
    "roadmap": "BilinearComplexityAndBorderRank",
@@ -1238,7 +1239,7 @@
     "0.2",
     "4.14b"
    ],
-   "detail": "Filed addition (1) to QuadraticFormInvariantsPartII §6.1. On main §6.1 gives a coefficient field of a henselian valuation ring of residue characteristic 0 but neither maximal subfields nor coefficient fields containing a given subfield; planned as QuadraticFormInvariantsPartII §6.7 at the end of Layer 6 (after the §6.6 on maximal subfields of henselian valuation rings that ValuationsOfOrderedFields plans there, whose statement is its residue-characteristic-0 valuation-ring case).",
+   "detail": "Filed addition (1) to QuadraticFormInvariantsPartII §6.1. On main §6.1 gives a coefficient field of a henselian valuation ring of residue characteristic 0 but neither maximal subfields nor coefficient fields containing a given subfield; planned at the end of QuadraticFormInvariantsPartII Layer 6 and cited by layer and title, since ValuationsOfOrderedFields plans a section on maximal subfields of henselian valuation rings at the end of the same layer (as §6.6); that section is the residue-characteristic-0 valuation-ring case of this one and gives neither henselianity of valuation rings of algebraically closed fields nor residue characteristic p.",
    "needs": "In a local ring A containing a field, every subfield lies in a maximal subfield S; κ is algebraic over S̄, purely inseparable if A is henselian; S is relatively algebraically closed (perfect) when A is integrally closed in a (perfect) field; so S is a coefficient field when A is henselian of residue characteristic 0 or henselian and integrally closed in a perfect field; a valuation ring of an algebraically closed field containing a field is henselian with algebraically closed maximal subfields that are coefficient fields.",
    "supplier": "QuadraticFormInvariantsPartII",
    "section": "Layer 6: coefficient fields, real places and the dimension theorem"
@@ -1262,7 +1263,7 @@
     "0.2",
     "4.14b"
    ],
-   "detail": "Filed addition (2), second part; it uses the planned QuadraticFormInvariantsPartII §6.7 and algebraic closedness of the algebraic ultrapower, and is planned here as 0.2, a section of its own.",
+   "detail": "Filed addition (2), second part; it uses the section on maximal subfields of local rings planned at the end of QuadraticFormInvariantsPartII Layer 6 and algebraic closedness of the algebraic ultrapower, and is planned here as 0.2, a section of its own.",
    "needs": "For an algebraically closed normed field K and an ultrafilter U, the algebraic ultrapower is algebraically closed and its finite part has a maximal subfield containing the constants that maps isomorphically onto the metric ultrapower.",
    "supplier": "PlacedFormatsAndFrequencyMeasures",
    "section": "0.2 (a section of its own; belongs with MetricUltraproductsOfNormedRings Layer 3: Ultraproducts)"
