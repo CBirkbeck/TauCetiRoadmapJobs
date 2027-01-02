@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DifferentialGeometry~44",
+  "head": "62d2beca45872e9977622d62d28054c6e12dce8c",
+  "pr": 10052,
+  "folder": "DifferentialGeometry",
+  "date": "2027-01-02",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 102 changed lines since bedeb34. Checked §1.6, all five examples, the eight unchanged seeded passages, three source locators, the Lean signatures and scalar specialization, both consumers, ownership and the PR description. Targeted build, dependency, section and supplier-gap checks passed. The outside-folder check found two GRH files. Competing ownership in #7211 is the other blocker. Malgrange and Tougeron were unavailable.",
+  "text": "f683fc76b80841a8",
+  "supplier_gaps": "add"
+ }
+}
