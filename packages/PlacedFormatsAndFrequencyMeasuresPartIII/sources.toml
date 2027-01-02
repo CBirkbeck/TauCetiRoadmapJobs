@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PlacedFormatsAndFrequencyMeasuresPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 0364b3e of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed here by BSD/H/Frequency/Lam.lean; Frequency/Nu, Frequency/Mix, Frequency/CW/Uniqueness, Frequency/Moments/Moments, Bose, Mask, Frequency/Gaussian and Frequency.lean of the folder BSD/H, and BSD/Flat/TF.lean, were read at the same commit through the same service. Every file:line range of the filed Source lines falls on the declarations it names at this commit. Consulted as text, not built; cited by path and declaration name only."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H: Frequency/Lam.lean, Frequency/Nu.lean, Frequency/Mix.lean, Frequency/CW/Uniqueness.lean, Frequency/Moments/Moments.lean, Bose.lean, Mask.lean, Frequency/Gaussian.lean, Frequency.lean; BSD/Flat/TF.lean"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Frequency/Lam.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Frequency/Lam.lean"
+fetched_at = "2027-01-02T13:57:59Z"
+sha256 = "3f666e04f3b526ffb81750e185574b42e05c8d4d19e10ca7a0b6a71903b1f5af"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math, read at commit 25d68c0 (the same file, sha256 and key as in the other packages of this collection), Apache-2.0. Printed page numbers equal the page positions (checked at p. 182): Definitions 3.55 and 3.56 p. 177; Definition 3.57 p. 178; the paragraph 'One row and one tap' and Definition 3.58 p. 179; Definition 3.59 and the paragraph 'A general profile on one row' p. 180; Definition 3.60 p. 181; Definition 3.61 and Example 3.62 p. 182. It is reference [44] of OAI26SAC1. Compared only (the comparison section); no statement rests on it. The filed PDF line numbers do not match the text of the PDF."
+locator_scheme = "theorem"
+locator = "Definitions 3.55-3.61 and Example 3.62 (pp. 177-182), with the paragraphs 'One row and one tap' (p. 179) and 'A general profile on one row' (p. 180)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2027-01-02T14:00:32Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["11"]
+
+[[source]]
+id = "OAI26SAC1"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology I. Construction and Riemann–Roch"
+year = 2026
+venue = "OpenAI Math Release preprint, December 25, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026 of openai/math at commit a2bbc6f, Apache-2.0; the same file, sha256 and key as in the other packages of this collection. Printed page numbers equal the page positions (checked at pp. 366, 367 and 368): §48.2.1 and Definition 48.11 begin on p. 366, where the constant C_d is defined; the calculation after it runs to p. 368; reference [44] is on p. 439. Compared only (the comparison section); no statement rests on it. The filed PDF line numbers do not match the text of the PDF."
+locator_scheme = "section"
+locator = "§48.2.1 and Definition 48.11 with the calculation after it (pp. 366-368); reference [44] (p. 439)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T14:01:22Z"
+sha256 = "21323c3f3258581e5b81f430eeedfbe57edfb272678686cc890a12df74741ac7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["11"]
