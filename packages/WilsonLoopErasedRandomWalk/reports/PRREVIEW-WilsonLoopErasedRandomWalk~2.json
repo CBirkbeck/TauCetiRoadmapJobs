@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WilsonLoopErasedRandomWalk~2",
+  "head": "574d8a22b3b6890434194884c2fa90d38bdf0ec5",
+  "pr": 10937,
+  "folder": "WilsonLoopErasedRandomWalk",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 108 changed lines since eebfa34: the six previous remarks accounted for (R01, C01-C03, N02 repaired; N01 carried as a format note); the rewritten 2.1 checked against the pinned occupation-measure, killed-visits, mean-hitting-time and Mathlib declarations it cites; Green values recomputed on the unit triangle (4/3, 2/3, total mass 2) and the branch masses on the weighted triangle (5/11, 6/11); Suggested.lean elaborates with sorry the only warning (8 declarations), green_eq_tsum proved; dependency check 0 problems, section check 0 findings, no supplier gap, nothing outside the folder; the choice scan on branch set aside as a false positive; LP Corollaries 4.3-4.4 not reopened (read in the previous round).",
+  "text": "63010d77ead986c6",
+  "supplier_gaps": "add"
+ }
+}
