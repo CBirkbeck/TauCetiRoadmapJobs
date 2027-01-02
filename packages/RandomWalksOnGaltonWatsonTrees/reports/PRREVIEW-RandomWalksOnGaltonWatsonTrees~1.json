@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomWalksOnGaltonWatsonTrees~1",
+  "head": "b5d9c345895bf7c814f5a65bf817459b8e9dd969",
+  "pr": 10933,
+  "folder": "RandomWalksOnGaltonWatsonTrees",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Scope passes (Lyons-Peres, CUP 2016; original in ETDS 15, 1995). All 11 source locators read in the authors' paperback PDF of 19 August 2026; seeded sample 1.1-3.3 recomputed (speed formula, augmented law, density of 2.2, first-entrance identity of 2.3, ergodicity argument of 2.4, transfer of 3.3). 31 Tau Ceti names and 4 supplier citations resolved at the pin and on main; dependency and section checks clean; Suggested.lean elaborates with 22 sorry warnings only; one-tactic probe closes none. The automatic text checks on TeX syntax are real and raised as a format note; the choice in the body of degree is raised as a small correction. The sources service recorded the book under the key LP in the package manifest.",
+  "text": "5fcb26923e77e7ec",
+  "supplier_gaps": "add"
+ }
+}
