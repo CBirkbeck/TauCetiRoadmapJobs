@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DifferentialGeometry~45",
+  "head": "d6281be93ae8631620283f9062f3ad823f58e388",
+  "pr": 10052,
+  "folder": "DifferentialGeometry",
+  "date": "2027-01-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 48 changed lines since 62d2bec. Checked both findings, §1.6 and three Lean signatures, Burgos and Michor, consumer specialization, competing ownership in #7211 and the PR description. None of eight seeded passages changed. Worker checks, targeted build, dependency, section, supplier-gap and elaboration checks passed. The standalone folder check only flagged the separately reviewed SingularPoissonGeometry files.",
+  "text": "4e37f2d4695386b5",
+  "supplier_gaps": "add"
+ }
+}
