@@ -1,0 +1,25 @@
+{
+  "additions": [
+    {
+      "slug": "globalfields-galois-conjugation-of-places",
+      "supplier": "GlobalFields",
+      "layer": "Layer 0: places and absolute values on a field",
+      "id": "0.5",
+      "title": "Galois conjugation of places and the space of places of an algebraic extension"
+    },
+    {
+      "slug": "algebraiccurves-arcs-and-zero-schemes",
+      "supplier": "AlgebraicCurves",
+      "layer": "Layer 12: the dictionary — function fields ↔ curves, and the comparison contracts",
+      "id": "12H",
+      "title": "Orders of vanishing through formal arcs and zero schemes of sections"
+    },
+    {
+      "slug": "rank-distance-of-any-function",
+      "supplier": "PairedComplexesAndTheCapacityDeterminantPartVII",
+      "layer": "Layer 2: positive dimension functions, sections and vanishing",
+      "id": "2.4",
+      "title": "The valuation distance on a lattice"
+    }
+  ]
+}

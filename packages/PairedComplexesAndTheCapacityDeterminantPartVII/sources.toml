@@ -34,7 +34,7 @@ sha256 = "24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2027-01-02"
-version_note = "Version 3.08; page numbers are the printed ones, read from the running heads (p. 59, 'Factorization in extensions 59'; p. 136, '136 8. Global Fields'; p. 139, 'Decomposition groups 139'). For the finite-Galois clauses of the section this roadmap adds to GlobalFields (used in 1.1(i))."
+version_note = "Version 3.08; page numbers are the printed ones, read from the running heads (p. 136, '136 8. Global Fields'; p. 139, 'Decomposition groups 139'). Cited for the degree sum and the equal local degrees behind 1.1(i) and GlobalFields §0.5."
 cited_for = ["1.1"]
 
 [[source]]
