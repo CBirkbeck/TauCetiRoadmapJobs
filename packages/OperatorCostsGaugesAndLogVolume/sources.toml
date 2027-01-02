@@ -1,0 +1,51 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "OperatorCostsGaugesAndLogVolume"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "OpenAI Math Release: formal library (lean/OAI, Lean 4 with Mathlib)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol: Cost, Topology, WeightDefs, WeightBasic, Tame, CostRank (restated in §§1-11); Scalars and Ban/VolCost (conventions and §12); BSD/Bound/Defs (allowances); BirchSwinnertonDyer/TopCat (§4(b))"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Cost.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Cost.lean"
+fetched_at = "2027-01-02T10:16:59Z"
+sha256 = "56c711f9ffac9cc03eb01f7310c9aa7969491b9a214024232fc790493523a2f7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "openai/math at commit a2bbc6fd79ca (2026-12-31); the BirchSwinnertonDyer/BSD folder is absent from the December 19 commit 25d68c0. Apache License 2.0. This entry records Cost.lean; the other files named in the locator were read at the same commit through the sources service, one file each, and the filed file:line positions were checked against them. Cited by folder, file and declaration."
+cited_for = ["§§1-11", "§12"]
+
+[[source]]
+id = "OAI26SAC2"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology II. Comparison to Galois cohomology"
+year = 2026
+locator_scheme = "theorem"
+locator = "Definition 55.1 and the remarks after it (p. 388); Definition 55.2 with (55.1), the remarks after it and Lemma 55.3 (p. 389); the proof of Lemma 55.3 (p. 390)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T10:17:53Z"
+sha256 = "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "December 25, 2026 edition (OpenAI Math Release preprint), folder preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026 of openai/math at commit a2bbc6fd79ca; 546 pages, printed page numbers read from the running heads. The filing's line numbers (l.) do not match the text of this PDF; cite printed statement numbers and pages only."
+cited_for = ["§12"]
+
+[[source]]
+id = "Chi10"
+authors = "Vyacheslav V. Chistyakov"
+title = "Modular metric spaces, I: Basic concepts"
+year = 2010
+venue = "Nonlinear Analysis: Theory, Methods & Applications 72"
+doi = "10.1016/j.na.2009.04.057"
+url = "https://doi.org/10.1016/j.na.2009.04.057"
+locator_scheme = "section"
+locator = "whole paper (attribution of the notion of a metric modular only; no statement is taken from it)"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text. Optional background: every general statement on metric modulars in §§2-3 carries its own complete route."
+cited_for = ["§1(a)", "§2"]
