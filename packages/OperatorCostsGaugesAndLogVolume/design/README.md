@@ -34,13 +34,15 @@ The headline theorems are these.
   `F_n → f`, `d` is summable and `κ(F_(j+1) − F_j) ≤ d_j` for all `j`.
 
 Mathlib provides preadditive and linear categories, additive group norms and completeness;
-GrowthBoundsAndRankEstimatesForDepthMatrices provides polynomial allowances, moderate size and the
-scale `σ`; SNumbers provides the entropy numbers behind the classical model; and
+SNumbers provides the entropy numbers behind the classical model; and
 CoarseGeometryOfGroupsDictionary the coarse Lipschitz maps compared with large-scale Lipschitz
-constants.
+constants. The polynomial allowances, moderate size and the scale `σ` belong with the planned
+roadmap GrowthBoundsAndRankEstimatesForDepthMatrices; what Layer 2 uses of them is stated here, in
+a section of its own.
 
 Below, Layer 1 builds the modular, the induced metric and its topology, Layer 2 scaled weights and
-tame morphisms, and Layer 3 the modular rank; Layers 2 and 3 each rest on Layer 1 only.
+tame morphisms, with the polynomial allowances they use, and Layer 3 the modular rank; Layers 2 and
+3 each rest on Layer 1 only.
 
 ## Conventions
 
@@ -71,42 +73,51 @@ tame morphisms, and Layer 3 the modular rank; Layers 2 and 3 each rest on Layer 
   their intertwiners are Mathlib's `CategoryTheory.Action` and `CategoryTheory.Action.Hom`, with
   `CategoryTheory.Action.res` for restriction, `CategoryTheory.Functor.mapAction` with
   `CategoryTheory.Functor.mapAddHom` for additive functors, `CategoryTheory.Iso.conj` for transport,
-  and `CategoryTheory.isUnit_iff_isIso` for units of `End(X)`. A family `p_i : X → Y_i` separates
+  and `CategoryTheory.isUnit_iff_isIso` for units of `End(X)`. A ring map `R → End(X)` sends
+  negatives, differences and integer casts to the corresponding endomorphisms, and units of `R` to
+  units of `End(X)`, which are the automorphisms of `X`. Intertwiners of actions on objects of a
+  preadditive category are added and negated in Mathlib's preadditive structure on
+  `CategoryTheory.Action` (Mathlib/CategoryTheory/Action/Limits.lean). When `R` is commutative, each
+  operator of an action of its multiplicative monoid on `X` intertwines that action with itself,
+  since `ρ(a)∘ρ(b) = ρ(ab) = ρ(ba) = ρ(b)∘ρ(a)`. A family `p_i : X → Y_i` separates
   endomorphisms of `X` if `u ↦ (p_i∘u)_i` is injective on `End(X)`; a jointly monomorphic family
   (Mathlib `CategoryTheory.JointlyMono₂` for two members) is a special case. Operators on `X` that are
   intertwined, along such a family, with operators on the `Y_i` satisfying the ring map laws satisfy
-  them too, by biadditivity of composition; dually for a jointly epimorphic family.
+  them too, by biadditivity of composition; dually for a jointly epimorphic family. The same
+  cancellation checks whether an endomorphism of `X` intertwines two operators on `X`, and an
+  isomorphism `φ` with `φ∘a = b∘φ` has `a∘φ⁻¹ = φ⁻¹∘b`, so its inverse intertwines too.
 - **Polynomial bounds.** Polynomial allowances, polynomial bounds and moderate size are those of
-  GrowthBoundsAndRankEstimatesForDepthMatrices §1.1: an allowance is a nonnegative nondecreasing
-  `P : ℝ → ℝ` with `P(x) ≤ (2 + x)^n` for all `x ≥ 0` and some natural `n`; a real family `f` on an
-  index set is polynomially bounded in `v` if `|f_k| ≤ P(|v_k|)` for one allowance and all `k`, and
-  of moderate size in `v` if `ℓ(f)` is polynomially bounded in `v`, where `ℓ(x) = log(1 + |x|)`;
-  with its rules of domination, reindexing, change of parameter, arithmetic and composition with
-  allowances. The scale is `σ(T) = max(1, T)` and moderate size at a scale is that of
-  GrowthBoundsAndRankEstimatesForDepthMatrices §1.2. These rules hold for index sets in every
-  universe, the bounds being pointwise with one majorant throughout.
+  2.12: an allowance is a nonnegative nondecreasing `P : ℝ → ℝ` with `P(x) ≤ (2 + x)^n` for all
+  `x ≥ 0` and some natural `n`; a real family `f` on an index set is polynomially bounded in `v` if
+  `|f_k| ≤ P(|v_k|)` for one allowance and all `k`, and of moderate size in `v` if `ℓ(f)` is
+  polynomially bounded in `v`, where `ℓ(x) = log(1 + |x|)`; with the rules of domination,
+  reindexing, change of parameter, arithmetic and composition with allowances stated there. The scale
+  is `σ(T) = max(1, T)` and moderate size at a scale is that of 2.12 (d). These rules hold for index
+  sets in every universe, the bounds being pointwise with one majorant throughout.
 - **Names.** The norm `μ` of 1.2 (c) is called the induced norm. The formal library calls it a
-  gauge; the gauges of OperatorCostsGaugesAndLogVolumePartII are other objects, and this roadmap
-  does not use the word for `μ`. The modular rank of 3.10 is a number attached to one morphism; it
-  is not a modular rank function on a lattice in the sense of Tau Ceti's Harder–Narasimhan files
-  (`TauCeti/Order/HarderNarasimhan/Basic.lean`).
+  gauge; the gauges planned for OperatorCostsGaugesAndLogVolumePartII are other objects, and this
+  roadmap does not use the word for `μ`. The modular rank of 3.10 is a number attached to one
+  morphism; it is not a modular rank function on a lattice in the sense of Tau Ceti's
+  Harder–Narasimhan files (`TauCeti/Order/HarderNarasimhan/Basic.lean`).
 - **Statuses.** *T1*: the route written in the section is complete from the axioms of 1.1, earlier
   sections, the Mathlib and Tau Ceti declarations and the roadmap sections named, and the rules for
-  polynomial bounds above. Every route of this roadmap is T1. *Definitions*: a section or clause that
+  polynomial bounds of 2.12. Every route of this roadmap is T1. *Definitions*: a section or clause that
   only defines. *General statement*: a statement made for an arbitrary metric modular (1.2 (a), (b),
   1.3 (a), (c)) or another general fact stated where it is first used, then applied. Each definition
-  and numbered statement of §§1.1–3.11 is the one the formal library states in the files the
+  and numbered statement of §§1.1–3.11 and 2.12 is the one the formal library states in the files the
   provenance section below names for that section, where each statement is proved, apart from the
   deductions, which each section lists, and the general facts stated for an instance, which are
   standard and carry no source.
 - **Locators.** V, W and B abbreviate folders of the formal library OAI26lib, listed in the provenance
   section below; a locator into the formal library names a file and a declaration of it.
-- **Numbering.** Sections are numbered consecutively across the layers, with minor ids `1` to `11`:
-  Layer 1 holds §§1.1–1.4, Layer 2 §§2.5–2.8 and Layer 3 §§3.9–3.11. Clause letters name the clauses
-  of a section. The headline statements carry the labels (1)–(14).
-- **Citation form.** GrowthBoundsAndRankEstimatesForDepthMatrices is cited by the section ids
-  `1.1` (its growth classes: allowances, polynomial bounds, moderate size and their rules, with the
-  notation `ℓ`) and `1.2` (its scaled bounds: `σ` and moderate size at a scale).
+- **Numbering.** Sections are numbered consecutively across the layers, with minor ids `1` to `12`:
+  Layer 1 holds §§1.1–1.4, Layer 2 §§2.5–2.8 and 2.12 and Layer 3 §§3.9–3.11, 2.12 standing last in
+  Layer 2. Clause letters name the clauses of a section. The headline statements carry the labels
+  (1)–(14).
+- **Citation form.** The growth classes (allowances, polynomial bounds, moderate size and their
+  rules, with the notation `ℓ`) and the scaled bounds (`σ` and moderate size at a scale) that Layer 2
+  uses belong with Layer 1 of GrowthBoundsAndRankEstimatesForDepthMatrices, a planned roadmap; they
+  are stated in 2.12, a section of its own, and cited by that id.
 
 **Checks.**
 
@@ -145,7 +156,7 @@ A *metric modular* on a set `M` is a family of maps `ω_r : M × M → [0, ∞]`
 symmetric, has `ω_r(x, x) = 0` for all `r`, has `x = y` whenever `ω_r(x, y) = 0` for all `r`, and
 satisfies `ω_(r+s)(x, y) ≤ ω_r(x, z) + ω_s(z, y)`. Its *modular space* at `x₀` is the set of `x` with
 `ω_r(x, x₀) → 0` as `r → ∞`. The terminology follows Chistyakov's modular metric spaces (Chi10).
-On an additive group, `ω` is translation invariant if `ω_r(x + z, y + z) = ω_r(x, y)`.
+On an additive group, `ω` is translation invariant if `ω_r(z + x, z + y) = ω_r(x, y)` for all `x, y, z`.
 
 For `f, g : X → Y` and `r > 0` put `ω_r(f, g) = c_(f−g)(log r)`. As a deduction, by (O1), (O2), (O7)
 and (O3) with `e^u = r + s`, `ω` is a translation-invariant metric modular on `Hom(X, Y)`, and by (O8)
@@ -334,7 +345,9 @@ tendsto_zero_iff_ocost).
 
 (c) *Two-radius inequalities.* For a metric modular `ω`, let `x_i → x` and `y_i → y` along `l` and
 `0 < r < R`. Then `limsup ω_R(x_i, y_i) ≤ ω_r(x, y)`, and if `l` is nontrivial,
-`ω_R(x, y) ≤ liminf ω_r(x_i, y_i)` (general statement). In the instance `x_i = F_i`, `x = f`,
+`ω_R(x, y) ≤ liminf ω_r(x_i, y_i)` (general statement). As a deduction, the second inequality also
+holds along the trivial filter, where the liminf in `[0, ∞]` is `∞`; nontriviality is kept for its
+use in (e). In the instance `x_i = F_i`, `x = f`,
 `y_i = y = 0`, `r = e^s`, `R = e^t`: if `F_i → f`, `s < t` and `c_f(s) < a` for an `a ∈ [0, ∞]`, then
 `c_(F_i)(t) < a` eventually (V/Topology.lean, eventually_ocost_lt).
 
@@ -382,7 +395,9 @@ deductions.
   inequality of (c) fails at `R = r`; for every `R > 1`, `ω_R(x_i, 0) = 0` once `1 + 1/i ≤ R`.
 - *The filter must be nontrivial.* Along the trivial filter `⊥` every `F_i → f` holds for every `f`,
   and every eventual bound holds, so without nontriviality (e) would give `c_f(t) ≤ 0` for every `f`
-  and `t`, and by (O7) every morphism would be `0`.
+  and `t`, and by (O7) every morphism would be `0`. The inequalities of (c) still hold along `⊥`,
+  where every limsup in `[0, ∞]` is `0` and every liminf is `∞`; nontriviality enters (e) at the
+  step from an eventual bound `c_(F_i)(s) ≤ a` to `liminf c_(F_i)(s) ≤ a`.
 
 ### 1.4 Continuity of composition and of scalars
 
@@ -483,7 +498,7 @@ API:
 
 Status. Definitions.
 
-*Needs:* 1.1; GrowthBoundsAndRankEstimatesForDepthMatrices §§1.1 and 1.2.
+*Needs:* 1.1, 2.12.
 
 **Checks.**
 
@@ -492,7 +507,7 @@ Status. Definitions.
   `e^(−1) < log 2`, so (W) says that the value on its left is `0`. Hence `F` has weight `≤ w` at
   `(u, T)` if and only if `‖F_i‖ ≤ exp(w_i + σ(T_i)·Q(|u_i|))` for one allowance `Q` and all `i` (take
   `Q(x) = P(x + 1)`; conversely `P = Q`). Equivalently, `i ↦ ‖F_i‖·e^(−w_i)` is of moderate size in `u`
-  at scale `T` in the sense of GrowthBoundsAndRankEstimatesForDepthMatrices §1.2.
+  at scale `T` in the sense of 2.12 (d).
 - *One allowance for the family.* On `Hom(ℝ, ℝ)` with the covering-number modular, let
   `F_i = exp(e^i)·id_ℝ` for `i ∈ ℕ`. Each one-member family `(F_i)` has weight `≤ 0` at parameter `0`,
   with the constant allowance `e^i`, since `c_(F_i)(e^i) = 0`. The whole family does not: by the
@@ -557,7 +572,7 @@ API:
 Status. T1. The sufficiency of the single choice in (b) is a deduction, and sequential detection for
 an arbitrary countable family of sets is a general statement, whose instance the formal library proves.
 
-*Needs:* 1.1, 2.5; GrowthBoundsAndRankEstimatesForDepthMatrices §1.1; Lean core
+*Needs:* 1.1, 2.5, 2.12; Lean core
 `Classical.axiomOfChoice`.
 
 **Checks.**
@@ -636,7 +651,7 @@ API: the nine permanence rules (a)–(i), each as stated.
 
 Status. T1.
 
-*Needs:* 1.1, 1.3, 2.5, 2.6; GrowthBoundsAndRankEstimatesForDepthMatrices §§1.1 and 1.2.
+*Needs:* 1.1, 1.3, 2.5, 2.6, 2.12.
 
 **Checks.**
 
@@ -687,7 +702,7 @@ morphisms and weighted families.
 
 Status. Definition; T1. The stretched-exponential decay is a deduction.
 
-*Needs:* 1.1, 2.5, 2.6, 2.7; GrowthBoundsAndRankEstimatesForDepthMatrices §1.1.
+*Needs:* 1.1, 2.5, 2.6, 2.7, 2.12.
 
 **Checks.**
 
@@ -696,6 +711,96 @@ Status. Definition; T1. The stretched-exponential decay is a deduction.
   positive at every radius.
 - *Stretched decay.* If `f` is tame with the allowance `P(x) = (2 + max(0, x))^2`, so `n = 2`: at
   `t = 16 ≥ 3²`, `h = 4 − 2 = 2 ≥ 1` and `P(2) = 16`, so `c_f(16) ≤ c_f(P(2)) ≤ e^(−2) = e²·exp(−√16)`.
+
+### 2.12 Polynomial allowances and scaled bounds
+
+This section belongs with Layer 1 of GrowthBoundsAndRankEstimatesForDepthMatrices (growth classes,
+requirements and tame systems), a planned roadmap; it is stated here in a section of its own, and
+2.5–2.8 cite it. In this section `K` is a set, in any universe and possibly empty, `v, f, g : K → ℝ`
+are families, and `v` is the parameter; every bound is pointwise on `K`, with one majorant for all
+`k ∈ K`.
+
+(a) *Allowances.* A *polynomial allowance* (briefly, an allowance) is a nonnegative nondecreasing
+`P : ℝ → ℝ` such that `P(x) ≤ (2 + x)^n` for all `x ≥ 0` and some natural `n` (formal library,
+W/Defs.lean, the structure Growth). Every constant `c ≥ 0` and `x ↦ x⁺ = max(0, x)` are allowances,
+and for allowances `P, Q` so are `P + Q`, `P·Q`, the powers `P^m` and the composite `P∘Q`
+(W/Growth.lean, const, id, the sum, product and power of allowances, comp); as a deduction, so is
+`x ↦ P(x + 1)`. In particular `P + 1` and `P_n(x) = (2 + x⁺)^n` are allowances.
+
+(b) *Polynomial bounds.* `f` is *polynomially bounded in `v`* if there is one allowance `P` with
+`|f_k| ≤ P(|v_k|)` for all `k ∈ K` (W/Defs.lean, Poly). As a deduction, this holds exactly when there
+is a natural `n` with `|f_k| ≤ (2 + |v_k|)^n` for all `k`, that is, when `f` is bounded by
+`k ↦ (2 + |v_k|)^n` with constant `1` along the top filter of `K`, in the sense of Mathlib's
+`Asymptotics.IsBigOWith` read through `Asymptotics.isBigOWith_top`. The class obeys these rules
+(W/Basic.lean):
+
+- (i) constant families and `v` itself are polynomially bounded in `v`, and for `K` empty every
+  family is (Poly.const, Poly.refl);
+- (ii) *domination*: if `|g_k| ≤ |f_k|` for all `k` and `f` is polynomially bounded in `v`, so is `g`
+  (Poly.of_le);
+- (iii) *reindexing*: if `f` is polynomially bounded in `v` and `r : K′ → K` is a map from a set `K′`,
+  then `f∘r` is polynomially bounded in `v∘r` (Poly.comp);
+- (iv) *arithmetic*: if `f` and `g` are polynomially bounded in `v`, so are `−f`, `|f|`, `f + g`,
+  `f − g`, `f·g`, `max(f, g)` and `min(f, g)` (Poly.neg, abs, add, sub, mul, max and min);
+- (v) *change of parameter*: if `f` is polynomially bounded in `v` and `v` is polynomially bounded in
+  `v′ : K → ℝ`, then `f` is polynomially bounded in `v′` (Poly.mono);
+- (vi) *composition with an allowance*: if `f` is polynomially bounded in `v` and `P` is an
+  allowance, then `k ↦ P(f_k)` is polynomially bounded in `v` (Poly.growth).
+
+(c) *Moderate size.* With `ℓ(x) = log(1 + |x|)`, `f` is *of moderate size in `v`* if `k ↦ ℓ(f_k)`
+is polynomially bounded in `v` (W/Defs.lean, ell and Moderate); equivalently, there is an allowance
+`P` with `|f_k| ≤ exp(P(|v_k|))` for all `k` (W/Basic.lean, Moderate.bound, for the forward
+direction). Constant families are of moderate size in every parameter, and a family polynomially
+bounded in `v` is of moderate size in `v` (Moderate.const and Poly.moderate).
+
+(d) *Scaled bounds.* For `T : K → ℝ` the scale is `σ(T_k) = max(1, T_k)` (W/Scale.lean, scale), so
+`σ(T_k) ≥ 1`, with equality exactly when `T_k ≤ 1`. The family `f` is *of moderate size in `v` at
+scale `T`* if `k ↦ ℓ(f_k)/σ(T_k)` is polynomially bounded in `v`; equivalently, there is an allowance
+`P` with `|f_k| ≤ exp(σ(T_k)·P(|v_k|))` for all `k`. When every `T_k ≤ 1`, in particular for `T = 0`,
+this is moderate size in `v`.
+
+*Route.* (a) For `x ≥ 0`, `2 + x ≥ 2`: a constant `c ≥ 0` is at most `2^m ≤ (2 + x)^m` for some `m`;
+`x⁺ = x ≤ 2 + x`; `(2 + x)^n + (2 + x)^m ≤ 2·(2 + x)^(max(n, m)) ≤ (2 + x)^(max(n, m) + 1)`; products
+add exponents and powers multiply them; `P(Q(x)) ≤ (2 + Q(x))^n` because `Q(x) ≥ 0`, and `(2 + Q)^n`
+is an allowance, hence bounded on `x ≥ 0` by a power of `2 + x`; and `P(x + 1) ≤ (3 + x)^n ≤
+(2 + x)^(2n)`, as `3 + x ≤ (2 + x)^2`. Each operation keeps nonnegativity and monotonicity. (b) An
+allowance with exponent `n` has `P(|v_k|) ≤ (2 + |v_k|)^n`; conversely `x ↦ (2 + x⁺)^n` is an
+allowance equal to `(2 + x)^n` on `x ≥ 0`. (i) The allowances `|c|` and `x⁺`. (ii), (iii) The same
+allowance serves. (iv) `−f` and `|f|` take the allowance of `f`; `|f| + |g|` dominates `f ± g`,
+`max(f, g)` and `min(f, g)`, with the allowance
+`P + Q`, and `P·Q` bounds `f·g`. (v) `|f_k| ≤ P(|v_k|) ≤ P(Q(|v′_k|))`, `P` being nondecreasing, so
+`P∘Q` serves. (vi) `0 ≤ P(f_k) ≤ P(|f_k|) ≤ P(Q(|v_k|))`. (c) `|f| ≤ 1 + |f| = e^(ℓ(f))`; conversely,
+`|f| ≤ e^a` with `a ≥ 0` gives `ℓ(f) ≤ log(1 + e^a) ≤ a + log 2`, and `P + log 2` is an allowance. The
+value `ℓ(c)` is a constant, and `ℓ(x) ≤ |x|`. (d) As in (c), with `a = σ(T_k)·P(|v_k|) ≥ 0`:
+`ℓ(f) ≤ σP` gives `|f| ≤ e^(σP)`, and conversely `ℓ(f) ≤ σP + log 2 ≤ σ·(P + log 2)`, as `σ ≥ 1`.
+
+API:
+
+- *(a)* Closure of allowances under sums, products, powers, composition and the shift
+  `x ↦ P(x + 1)`, with the constants and `x⁺` as allowances.
+- *(b)* The rules (i)–(vi) of polynomial bounds, and their form with the single majorant
+  `(2 + |v|)^n`.
+- *(c)*, *(d)* The two forms of moderate size and of moderate size at a scale, constants and
+  polynomially bounded families being of moderate size, and the agreement at every scale `T ≤ 1`.
+
+Status. Definitions; T1. Moderate size at a scale, the equivalent forms in (b), (c) and (d), the
+shift `x ↦ P(x + 1)` and the case of an empty index set are deductions.
+
+*Needs:* Mathlib `Asymptotics.IsBigOWith`, `Asymptotics.isBigOWith_top`.
+
+**Checks.**
+
+- *What the power bound excludes.* `x ↦ e^x` is nonnegative and nondecreasing but not an allowance:
+  `e^x ≥ x^(n+1)/(n+1)!`, so `e^x/(2 + x)^n → ∞` for every fixed `n`; already
+  `e^2 ≈ 7.39 > 4 = (2 + 2)^1` and `e^6 ≈ 403 > 64 = (2 + 6)^2`. The identity `x ↦ x` satisfies the power bound but is not an
+  allowance, being negative at `x = −1`; `x⁺` is.
+- *One majorant for the family.* On `K = ℕ`, the family `f_k = k` is polynomially bounded in `v_k = k`,
+  with the allowance `x⁺`, but not in the constant parameter `0`, which would need `k ≤ P(0)` for all
+  `k`. A definition letting the allowance depend on `k` would accept it, and would make every family
+  polynomially bounded.
+- *The scale matters.* On `K = ℕ` with `v = 0` and `T_k = k`, the family `f_k = e^k` has
+  `|f_k| ≤ exp(σ(k)·1)` for all `k`, so it is of moderate size in `0` at scale `T` with `P = 1`; it is
+  not of moderate size in `0`, which would need `log(1 + e^k) ≤ P(0)` for all `k`.
 
 ### Examples
 
@@ -706,11 +811,9 @@ Status. Definition; T1. The stretched-exponential decay is a deduction.
 
 ### Dependencies
 
-Section 2.5 needs 1.1 and GrowthBoundsAndRankEstimatesForDepthMatrices §§1.1 and 1.2. Section 2.6
-needs 1.1 and 2.5, the rules of GrowthBoundsAndRankEstimatesForDepthMatrices §1.1, and choice.
-Section 2.7 needs 1.1, 1.3, 2.5 and 2.6, with GrowthBoundsAndRankEstimatesForDepthMatrices §§1.1 and
-1.2. Section 2.8 needs 1.1, 2.5, 2.6 and 2.7, with GrowthBoundsAndRankEstimatesForDepthMatrices §1.1.
-Layer 2 uses nothing of Layer 3.
+Section 2.12 needs only Mathlib's bounds along the top filter. Section 2.5 needs 1.1 and 2.12.
+Section 2.6 needs 1.1, 2.5 and the rules of 2.12, and choice. Section 2.7 needs 1.1, 1.3, 2.5 and
+2.6, with 2.12. Section 2.8 needs 1.1, 2.5, 2.6 and 2.7, with 2.12. Layer 2 uses nothing of Layer 3.
 
 ## Layer 3: The modular rank
 
@@ -923,7 +1026,7 @@ nothing of Layer 2.
 
 ## Downstream consumers
 
-The filed text of this roadmap names these planned roadmaps as using it:
+Planned roadmaps that use this one:
 
 - OperatorCostsGaugesAndLogVolumePartII (gauges and upper-real-valued norms on reduced abelian
   sheaves, Haar log volumes, precision), OperatorCostsGaugesAndLogVolumePartIII (the `𝕜`-linear metric
@@ -936,7 +1039,7 @@ The filed text of this roadmap names these planned roadmaps as using it:
 - LocalConditionsAndMatricesAtFinitePrecisionPartIV, MomentBoundsTimeOperatorsAndPrecision,
   MomentBoundsTimeOperatorsAndPrecisionPartII, RapidListsPropagatorsAndMatrixDecayPartV,
   RapidListsPropagatorsAndMatrixDecayPartVI, ShortStarsAndFiniteDepthTransfers and
-  CostsOfOperatorsAndHalfSpaceProjectorsPartII, the family members that cite it most often;
+  CostsOfOperatorsAndHalfSpaceProjectorsPartII, among further roadmaps of the same family;
 - LeadingTermsOfLFunctionsOfAbelianVarieties, which states the end goal.
 
 ## Provenance: the formal library and the manuscript
@@ -959,6 +1062,9 @@ lean/OAI/NumberTheory/BirchSwinnertonDyer is written B. Declarations are named a
   allowances, Poly, Moderate) and W/Scale.lean (scale, the function `σ`).
 - §§2.6 and 2.7: V/WeightBasic.lean, the declarations named in the sections.
 - §2.8: V/Tame.lean, the declarations named in the section.
+- §2.12: W/Defs.lean (ell, the structure Growth, Poly, Moderate), W/Growth.lean (const, id, the sum,
+  product and power of allowances, comp), W/Basic.lean (the declarations named in the section) and
+  W/Scale.lean (scale).
 - §§3.9–3.11: V/CostRank.lean, the declarations named in the sections.
 - The conventions on scalars: V/Scalars.lean (scalar operators as ring maps into `End(X)`, their
   intertwiners and restriction).
@@ -979,7 +1085,8 @@ site. The comparison, one line each:
   that convergence is convergence in the metric of 1.2. For the manuscript's category, under the
   collection's saturation hypothesis, the formal library states the existence of a `𝕜`-linear metric
   modular in the sense of 1.1, whose value at `t` is that price (V/Ban/VolCost.lean,
-  exists_cost_structure); OperatorCostsGaugesAndLogVolumePartIII treats it.
+  exists_cost_structure); it is outside this roadmap, planned as
+  OperatorCostsGaugesAndLogVolumePartIII.
 - After the definition (pp. 388–389) the manuscript states the bounds for composites and for sums at
   `t + log 2`, uniqueness of a limit, joint continuity of composition, and that a bound passes to a
   limit at `t + ε` for every `ε > 0`. Here the first bound is (O4) and the second is the case of (O3) in
@@ -1001,11 +1108,11 @@ site. The comparison, one line each:
   preserves the bound by (O6). The formal library differs in three points: it has the scale `T`, which
   the manuscript's definition has not; its weights are real, with no value `−∞`; and its tameness (2.8)
   is said of one morphism, at parameter `0`, with 2.8 (d), (e) relating it to families.
-- The manuscript states (p. 389) four further facts: a change of `w` by a quantity polynomially bounded
-  in `u` does not change the estimate (2.7 (c)); a nonzero scalar `λ` adds `log|λ|` to the weight
-  (2.7 (g), with `b = log‖a‖` for `a ≠ 0`); reindexing is allowed when the new parameter bounds the old
-  one polynomially (2.7 (a) with 2.6 (c)); a uniform estimate makes the choice of map part of the index
-  set (the form of 2.5).
+- Four further remarks of the manuscript (p. 389) correspond to statements here: 2.7 (c) is its
+  invariance of a weight under changes of `w` of polynomial size in `u`; 2.7 (g), taken with
+  `b = log‖a‖` for `a ≠ 0`, is its rule for multiplying by a nonzero scalar; 2.7 (a) with 2.6 (c) is
+  its reindexing along a new parameter that bounds the old one polynomially; and 2.5, which
+  quantifies one allowance over the whole family, is its notion of an estimate uniform in the map.
 - Lemma 55.3 (p. 389) treats sums of composites along paths of a graph, matrices, series of maps and
   maps of small rank; of these, the files restated here hold the composite of two families and the sum
   of two ((8), 2.7 (e)). In its proof (p. 390), with reference to its Propositions 4.6 and 4.10, the
@@ -1032,19 +1139,21 @@ growth rate (3.10) and the countable triangle inequality for a lower semicontinu
 What it leaves to named roadmaps:
 
 - Polynomial allowances, polynomial bounds, moderate size, the scale `σ` and moderate size at a scale
-  are stated by GrowthBoundsAndRankEstimatesForDepthMatrices (its §§1.1 and 1.2), and cited above.
+  belong with Layer 1 of GrowthBoundsAndRankEstimatesForDepthMatrices, a planned roadmap; this
+  roadmap states what Layer 2 uses of them in 2.12 above, in a section of its own.
 - Entropy numbers of operators are stated by SNumbers (its §§SN-D01–SN-D04 and SN-D09) and realised in
   Tau Ceti; covering numbers and covering exponents are Mathlib's. They enter only the classical Checks.
 - Coarse Lipschitz maps are stated by CoarseGeometryOfGroupsDictionary §1.2; 3.9 compares large-scale
   Lipschitz constants with them.
 - Gauges and upper-real-valued norms on reduced abelian sheaves, Haar log volumes, nonexpansive
-  potentials and precision are treated in OperatorCostsGaugesAndLogVolumePartII. Automatic continuity,
-  the metric modular on the Banach objects over a probe site and the rank as the slope of the modular
-  are treated in OperatorCostsGaugesAndLogVolumePartIII, and the provenance section above names that
-  construction only as a comparison. Haar log volume on saturated probes, closed subobjects, the Fubini
-  defect, metric modulars on bounded products and finite Banach rank are treated in
-  OperatorCostsGaugesAndLogVolumePartIV; volume tests, closed images, compact towers and exact
-  completion in OperatorCostsGaugesAndLogVolumePartV.
+  potentials and precision are outside this roadmap; planned as OperatorCostsGaugesAndLogVolumePartII.
+  Automatic continuity, the metric modular on the Banach objects over a probe site and the rank as the
+  slope of the modular are outside this roadmap; planned as OperatorCostsGaugesAndLogVolumePartIII,
+  and the provenance section above names that construction only as a comparison. Haar log volume on
+  saturated probes, closed subobjects, the Fubini defect, metric modulars on bounded products and
+  finite Banach rank are outside this roadmap; planned as OperatorCostsGaugesAndLogVolumePartIV.
+  Volume tests, closed images, compact towers and exact completion are outside this roadmap; planned
+  as OperatorCostsGaugesAndLogVolumePartV.
 
 This roadmap does not treat the remaining rules of the manuscript's Lemma 55.3 (sums along paths of a
 graph, matrices, series of maps, maps of small rank), and it does not construct a bundled category of
@@ -1077,6 +1186,9 @@ in the Checks of Layer 1, where each axiom is verified on bounded linear maps.
   `tendsto_sum_nat_add`, the additive forms of `multipliable_nat_add_iff` and `tendsto_prod_nat_add`
   (Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean), `Summable.sum_le_tsum`, the additive form of
   `Multipliable.prod_le_tprod` (Mathlib/Topology/Algebra/InfiniteSum/Order.lean).
+- Asymptotics: `Asymptotics.IsBigOWith` (Mathlib/Analysis/Asymptotics/Defs.lean) and
+  `Asymptotics.isBigOWith_top` (Mathlib/Analysis/Asymptotics/Lemmas.lean): along the top filter, a
+  bound with constant `c` holds exactly when `‖f(x)‖ ≤ c·‖g(x)‖` for every `x`. Used by 2.12.
 - Order: `IsLeast` (Mathlib/Order/Bounds/Defs.lean), `IsLeast.unique` (Mathlib/Order/Bounds/Basic.lean),
   `IsUpperSet.Ici_subset` (Mathlib/Order/UpperLower/Basic.lean).
 - Covering numbers (comparison and Checks): `Metric.externalCoveringNumber` and
@@ -1104,12 +1216,15 @@ in the Checks of Layer 1, where each axiom is verified on bounded linear maps.
 
 ### From TauCetiRoadmap.GrowthBoundsAndRankEstimatesForDepthMatrices
 
-- §1.1: allowances (nonnegative nondecreasing `P : ℝ → ℝ` with `P(x) ≤ (2 + x)^n` on `x ≥ 0`), polynomial
-  bounds and moderate size in a parameter, uniformly over an index set of any universe, with `ℓ(x) =
-  log(1 + |x|)`, and their rules: constants and the parameter pass every test, reindexing, domination,
-  arithmetic, change of parameter, composition with allowances, and the closure of allowances under
-  sums, products and powers. Used by 2.5–2.8.
-- §1.2: the scale `σ(T) = max(1, T)` and moderate size at a scale, with the equivalent form
+No section of this planned roadmap is cited. What Layer 2 uses of its Layer 1 is planned in this
+roadmap, in a section of its own, 2.12 above:
+
+- allowances (nonnegative nondecreasing `P : ℝ → ℝ` with `P(x) ≤ (2 + x)^n` on `x ≥ 0`) and their
+  closure under sums, products, powers, composition and the shift `x ↦ P(x + 1)`; polynomial bounds
+  and moderate size in a parameter, uniformly over an index set of any universe, with
+  `ℓ(x) = log(1 + |x|)`, and their rules: constants and the parameter pass every test, domination,
+  reindexing, arithmetic, change of parameter and composition with allowances. Used by 2.5–2.8.
+- the scale `σ(T) = max(1, T)` and moderate size at a scale, with the equivalent form
   `|f_i| ≤ exp(σ(T_i)·P(|u_i|))`. Used by 2.5 and 2.7.
 
 ### From TauCetiRoadmap.SNumbers

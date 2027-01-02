@@ -7,7 +7,7 @@ authors = "OpenAI"
 title = "OpenAI Math Release: formal library (lean/OAI, Lean 4 with Mathlib)"
 year = 2026
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol: Cost.lean (§1.1), Topology.lean (§§1.2-1.4), WeightDefs.lean (§2.5), WeightBasic.lean (§§2.6-2.7), Tame.lean (§2.8), CostRank.lean (§§1.1(c), 3.9-3.11); Scalars.lean (conventions) and Ban/VolCost.lean (provenance comparison); BSD/Bound/Defs.lean and BSD/Bound/Scale.lean (allowances, scale); BirchSwinnertonDyer/TopCat.lean (§1.4(b)); cited by file and declaration"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol: Cost.lean (§1.1), Topology.lean (§§1.2-1.4), WeightDefs.lean (§2.5), WeightBasic.lean (§§2.6-2.7), Tame.lean (§2.8), CostRank.lean (§§1.1(c), 3.9-3.11); Scalars.lean (conventions) and Ban/VolCost.lean (provenance comparison); BSD/Bound/Defs.lean, BSD/Bound/Growth.lean, BSD/Bound/Basic.lean and BSD/Bound/Scale.lean (§2.12: allowances, polynomial bounds, moderate size, scale); BirchSwinnertonDyer/TopCat.lean (§1.4(b)); cited by file and declaration"
 url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Cost.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Cost.lean"
 fetched_at = "2027-01-02T10:16:59Z"
@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
 version_note = "openai/math at commit a2bbc6fd79ca (2026-12-31); the BirchSwinnertonDyer/BSD folder is absent from the December 19 commit 25d68c0. Apache License 2.0. This entry records Cost.lean; the other files named in the locator, and the import closure BSD/Bound/Growth.lean, BSD/Bound/Basic.lean and BSD/Bound/Tactic/Tactic.lean, were read at the same commit through the sources service, one file each. Cited by folder, file and declaration."
-cited_for = ["§§1.1-1.4", "§§2.5-2.8", "§§3.9-3.11", "Provenance"]
+cited_for = ["§§1.1-1.4", "§§2.5-2.8", "§2.12", "§§3.9-3.11", "Provenance"]
 
 [[source]]
 id = "OAI26SAC2"

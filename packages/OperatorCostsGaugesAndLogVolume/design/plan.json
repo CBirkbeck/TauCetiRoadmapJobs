@@ -187,9 +187,9 @@
      "id": "1.3",
      "kind": "theorem",
      "name": "MetricModularCat.tendsto_iff_modular",
-     "statement": "(a) Headline (2): for a metric modular, x_i->x in d_omega iff omega_r(x_i,x)->0 for all r>0; F_i->f iff c_(F_i-f)(t)->0 for every real t. (b) Headline (3): Hom(X,Y) is complete. (c) For a metric modular, x_i->x, y_i->y, 0<r<R: limsup omega_R(x_i,y_i)<=omega_r(x,y), and for nontrivial l omega_R(x,y)<=liminf omega_r(x_i,y_i); instance: F_i->f, s<t, c_f(s)<a imply c_(F_i)(t)<a eventually. (d) F_i->f, a>0 give s with c_(F_i)(s)<a eventually. (e) Headline (4): l nontrivial, F_i->f, s<t, c_(F_i)(s)<=a eventually imply c_f(t)<=a.",
+     "statement": "(a) Headline (2): for a metric modular, x_i->x in d_omega iff omega_r(x_i,x)->0 for all r>0; F_i->f iff c_(F_i-f)(t)->0 for every real t. (b) Headline (3): Hom(X,Y) is complete. (c) For a metric modular, x_i->x, y_i->y, 0<r<R: limsup omega_R(x_i,y_i)<=omega_r(x,y), and for nontrivial l omega_R(x,y)<=liminf omega_r(x_i,y_i) (deduction: also along bot, where the liminf is inf; nontriviality serves (e)); instance: F_i->f, s<t, c_f(s)<a imply c_(F_i)(t)<a eventually. (d) F_i->f, a>0 give s with c_(F_i)(s)<a eventually. (e) Headline (4): l nontrivial, F_i->f, s<t, c_(F_i)(s)<=a eventually imply c_f(t)<=a.",
      "hypotheses": [
-      "l a filter; nontrivial for the liminf inequality and (e)",
+      "l a filter; nontrivial for the liminf inequality (kept for (e)) and (e)",
       "0<r<R, s<t"
      ],
      "locator": {
@@ -314,8 +314,8 @@
      },
      "prerequisites": [
       "target:1.1",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.2"
+      "target:2.12",
+      "gap:polynomial-allowances-and-scaled-bounds"
      ],
      "api": [
       {
@@ -367,7 +367,8 @@
      "prerequisites": [
       "target:1.1",
       "target:2.5",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1"
+      "target:2.12",
+      "gap:polynomial-allowances-and-scaled-bounds"
      ],
      "api": [
       {
@@ -426,8 +427,8 @@
       "target:1.3",
       "target:2.5",
       "target:2.6",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.2"
+      "target:2.12",
+      "gap:polynomial-allowances-and-scaled-bounds"
      ],
      "api": [
       {
@@ -486,7 +487,8 @@
       "target:2.5",
       "target:2.6",
       "target:2.7",
-      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1"
+      "target:2.12",
+      "gap:polynomial-allowances-and-scaled-bounds"
      ],
      "api": [
       {
@@ -520,6 +522,63 @@
        "name": "stretched_decay",
        "kind": "computation",
        "statement": "P=(2+x)^2, t=16: c_f(16)<=e^-2"
+      }
+     ]
+    },
+    {
+     "id": "2.12",
+     "kind": "definition",
+     "name": "PolynomialAllowance",
+     "statement": "A section of its own, belonging with GrowthBoundsAndRankEstimatesForDepthMatrices Layer 1. (a) An allowance is a nonnegative nondecreasing P: R -> R with P(x)<=(2+x)^n on x>=0 for some n; constants c>=0, x+ = max(0,x), P+Q, P*Q, P^m, P.Q and x -> P(x+1) are allowances. (b) f: K -> R is polynomially bounded in v if |f_k|<=P(|v_k|) for one allowance P and all k; equivalently |f_k|<=(2+|v_k|)^n for one n (IsBigOWith 1 along top); rules: constants and v; domination; reindexing along r: K' -> K; -f, |f|, f+g, f-g, fg, max, min; change of parameter; composition with an allowance. (c) moderate size: ell(f) polynomially bounded, ell(x)=log(1+|x|); equivalently |f_k|<=exp(P(|v_k|)); constants and polynomially bounded families are moderate. (d) scale sigma(T)=max(1,T); moderate size at scale T: ell(f)/sigma(T) polynomially bounded, equivalently |f_k|<=exp(sigma(T_k) P(|v_k|)); at T<=1 it is moderate size.",
+     "hypotheses": [
+      "K a set of any universe, possibly empty",
+      "v, f, g, T: K -> R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Defs.lean: ell, Growth, Poly, Moderate; Growth.lean: Growth.const, Growth.id, Add/Mul/Pow instances, Growth.comp; Basic.lean: Poly.const, refl, of_le, comp, neg, abs, add, sub, mul, max, min, mono, growth, Moderate.const, Poly.moderate, Moderate.bound; Scale.lean: scale"
+     },
+     "prerequisites": [
+      "mathlib:Asymptotics.IsBigOWith",
+      "mathlib:Asymptotics.isBigOWith_top"
+     ],
+     "api": [
+      {
+       "name": "PolynomialAllowance.comp",
+       "role": "structure",
+       "statement": "(a) closure of allowances under sums, products, powers, composition and x -> P(x+1)"
+      },
+      {
+       "name": "IsPolyBounded.mono",
+       "role": "functoriality",
+       "statement": "(b)(v) change of parameter"
+      },
+      {
+       "name": "IsPolyBounded.comp_allowance",
+       "role": "structure",
+       "statement": "(b)(vi) composition with an allowance"
+      },
+      {
+       "name": "IsModerateAtScale_iff",
+       "role": "characterisation",
+       "statement": "(d) the equivalent form |f_k|<=exp(sigma(T_k) P(|v_k|))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exp_not_allowance",
+       "kind": "non-example",
+       "statement": "e^x is nonnegative nondecreasing but no power of 2+x bounds it; x -> x fails nonnegativity"
+      },
+      {
+       "name": "one_majorant",
+       "kind": "non-example",
+       "statement": "f_k=k on N is polynomially bounded in v_k=k, not in the constant parameter 0"
+      },
+      {
+       "name": "scale_matters",
+       "kind": "computation",
+       "statement": "f_k=e^k, T_k=k, v=0: moderate at scale T with P=1, not moderate in 0"
       }
      ]
     }
@@ -726,14 +785,6 @@
  ],
  "suppliers": [
   {
-   "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatrices",
-   "sections": [
-    "§1.1",
-    "§1.2"
-   ],
-   "what": "polynomial allowances, polynomial bounds and moderate size with their rules (ell(x)=log(1+|x|)); the scale sigma(T)=max(1,T) and moderate size at a scale"
-  },
-  {
    "roadmap": "SNumbers",
    "sections": [
     "§SN-D01",
@@ -782,5 +833,20 @@
    "what": "the end goal (planned)"
   }
  ],
- "gaps": []
+ "gaps": [
+  {
+   "slug": "polynomial-allowances-and-scaled-bounds",
+   "title": "Polynomial allowances, polynomial bounds, moderate size and scaled bounds, with their rules",
+   "neededBy": [
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8"
+   ],
+   "needs": "Allowances, polynomial bounds and moderate size with their rules (domination, reindexing, arithmetic, change of parameter, composition with allowances, closure of allowances under P+Q and P+1), the scale sigma(T)=max(1,T) and moderate size at a scale with its equivalent form. Their owner, GrowthBoundsAndRankEstimatesForDepthMatrices (the growth classes and scaled bounds of its Layer 1), is a triaged package with no design: not on main, not in an open pull request and not in the merge order, so none of its sections can be cited.",
+   "supplier": "OperatorCostsGaugesAndLogVolume",
+   "section": "2.12 (a section of its own, last in Layer 2; belongs with GrowthBoundsAndRankEstimatesForDepthMatrices Layer 1: growth classes, requirements and tame systems)",
+   "detail": "Stated as section 2.12 of this roadmap: (a) allowances and their closure under sums, products, powers, composition and x -> P(x+1); (b) polynomial bounds, their form with the single majorant (2+|v|)^n (Mathlib Asymptotics.IsBigOWith with isBigOWith_top) and the rules (i) constants and the parameter, (ii) domination, (iii) reindexing, (iv) arithmetic, (v) change of parameter, (vi) composition with an allowance; (c) moderate size and its exponential form; (d) the scale sigma and moderate size at a scale with its equivalent form. OAI26lib BSD/Bound/Defs.lean, Growth.lean, Basic.lean, Scale.lean. When the supplier's roadmap exists, the package cites its sections instead and this entry leaves the plan."
+  }
+ ]
 }
