@@ -3,8 +3,8 @@
 **Summary.** The result this roadmap serves is the rank and leading-term formula of Birch and
 Swinnerton-Dyer for abelian varieties over number fields: the order of vanishing of the L-function of
 an abelian variety at `s = 1` equals the rank of its group of rational points, and the leading
-coefficient is the predicted one. LeadingTermsOfLFunctionsOfAbelianVarieties states that formula given
-named inputs, and the later roadmaps of this family stand between, among them
+coefficient is the predicted one. LeadingTermsOfLFunctionsOfAbelianVarieties is planned to state that
+formula given named inputs, and the later roadmaps of this family are planned to stand between, among them
 DyadicGermsAndRelativeTorsion, PropagationAndResidueComplexesPartII and
 RestrictionOfPairedComplexesAtFixedGrowth. What they take from this roadmap is a piece of general
 homological algebra: paired complexes over a preadditive category and the cochain complexes they
@@ -32,13 +32,16 @@ differential. The main theorems are these.
   naturally in `X`; translating the lanes by `t ∈ I` reindexes `K(X, σ)` by `t`.
 
 Mathlib supplies binary biproducts, homological complexes and their homotopies, and the joint
-reflection of limits and exactness; Tau Ceti supplies iterated homotopies and the closure of additive
-functors under limits and colimits. QuiverRepresentationsPartII receives the general notion of which
-paired complexes are an instance: representations of a quiver with relations in a preadditive
-category.
+reflection of limits and exactness; Tau Ceti supplies bicones with a finite total identity, iterated
+homotopies, the closure of additive functors under limits and colimits, and two-sided ideals of
+preadditive categories with their quotients.
+Paired complexes are an instance of a general notion that Layer 2 states, representations of a quiver
+with relations in a preadditive category; QuiverRepresentations treats representations of finite
+quivers in vector spaces over a field.
 
 Layer 1 below builds the matrix calculus of given (not chosen) binary biproduct data. Layer 2 defines
-block data, paired complexes and the assembled complex, and proves square zero and functoriality.
+block data, paired complexes and the assembled complex, proves square zero and functoriality, and
+states representations of a quiver with relations in a preadditive category.
 Layer 3 computes limits, colimits and exactness lane by lane. Layer 4 builds compression and expansion
 along lanewise retracts, boundary maps and the homotopy equivalences. Layer 5 treats the shift map and
 epimorphisms onto retracts in the Karoubi envelope. Layer 6 treats translation of lanes, sign twists and
@@ -120,8 +123,9 @@ For data `s` of `(A, B)` with apex `P` and `t` of `(X, Y)` with apex `Q`, define
 - Lifts, descents, matrices and direct sums are additive in their entries, and `K`-linear when `C` is
   `K`-linear.
 - For isomorphisms `i : A ≅ X` and `j : B ≅ Y`, `i ⊕ j` is an isomorphism with inverse `i⁻¹ ⊕ j⁻¹`; for
-  two data `s, s'` of the same `(A, B)`, `1 ⊕ 1 : s → s'` is an isomorphism commuting with all four legs,
-  and for standard data it is Mathlib's `biprod.uniqueUpToIso`.
+  two data `s, s'` of the same `(A, B)`, `1 ⊕ 1 : s → s'` is an isomorphism commuting with all four legs;
+  it is the comparison of the two limit binary fans (Mathlib `IsLimit.conePointUniqueUpToIso`), and for
+  standard data it is Mathlib's `biprod.uniqueUpToIso`.
 - On standard data the lift, descent and direct sum are Mathlib's `biprod.lift`, `biprod.desc` and
   `biprod.map` (`biprod.lift_eq`, `biprod.desc_eq`, and the projection formulas of `biprod.map` with the
   total identity); when `C` has binary biproducts, the matrix is `Biprod.ofComponents`, and the product
@@ -143,31 +147,39 @@ from Mathlib.
 *Needs:* Mathlib `BinaryBicone`, `BinaryBiproductData`, `getBinaryBiproductData`,
 `isBinaryBilimitOfTotal`, `IsBilimit.binary_total`, `hasBinaryBiproduct_of_total`, `biprod.lift`,
 `biprod.desc`, `biprod.lift_eq`, `biprod.desc_eq`, `biprod.map`, `biprod.mapIso`,
-`biprod.uniqueUpToIso`, `Biprod.ofComponents`, `Biprod.ofComponents_comp`,
+`biprod.uniqueUpToIso`, `IsLimit.conePointUniqueUpToIso`, `Biprod.ofComponents`, `Biprod.ofComponents_comp`,
 `CategoryTheory.Preadditive.add_comp`, `CategoryTheory.Preadditive.comp_add`.
 
 ### 1.2 Matrix calculus over finite bicones with a total identity
 
 Let `(A_j)_{j∈J}` and `(B_k)_{k∈K'}` be families of objects, `P` a bicone over the first and `Q` a bicone
 over the second (Mathlib `Bicone`), and `S ⊆ J`, `T ⊆ K'` finite subsets with `Σ_{j∈S} π_j·ι_j = 1_P` and
-`Σ_{k∈T} π_k·ι_k = 1_Q`. Prove:
+`Σ_{k∈T} π_k·ι_k = 1_Q`; for finite families one takes `S = J` and `T = K'`. The index sets may be
+infinite. By Tau Ceti's `CategoryTheory.Limits.Bicone.isZero_of_total_of_notMem`, `A_j` is a zero
+object for `j ∉ S` and `B_k` for `k ∉ T` (since `ι_j = ι_j·Σ_{i∈S} π_i·ι_i = 0`), and by Tau Ceti's
+`CategoryTheory.Limits.isBilimitOfTotalFinset` (of which Mathlib's `isBilimitOfTotal` is the case of a
+finite index set with `S = J`), `P` and `Q` are bilimit bicones, so that `P` is a coproduct of the `A_j`
+and `Q` a product of the `B_k`. Prove:
 
-- `A_j` is a zero object for `j ∉ S` and `B_k` for `k ∉ T` (since `ι_j = ι_j·Σ_{i∈S} π_i·ι_i = 0`); for
-  finite families one takes `S = J` and `T = K'`.
 - `φ ↦ (ι_j·φ·π_k)_{j,k}` is a bijection from maps `P → Q` to matrices of maps `A_j → B_k`, with inverse
   `u ↦ Σ_{j∈S, k∈T} π_j·u_{jk}·ι_k`; it is additive, `K`-linear when `C` is, sends `1_P` to the Kronecker
   matrix when `Q = P`, and sends a composite `P → Q → Q'` (with `Q'` a further such bicone) to the matrix
   product `(u·v)_{jl} = Σ_{k∈T} u_{jk}·v_{kl}`.
-- `P` is a coproduct of the `A_j` and `Q` a product of the `B_k`; composing their universal properties
-  (Mathlib `IsColimit.homIso`, `IsLimit.homIso`), the bijection holds for any product `Q` of the `B_k`,
-  with inverse sending `u` to the map whose `k`-th projection is `Σ_{j∈S} π_j·u_{jk}`.
+- Composing the universal properties of the coproduct `P` and of a product `Q` (Mathlib
+  `IsColimit.homIso`, `IsLimit.homIso`), the bijection holds for any product `Q` of the `B_k`, with
+  inverse sending `u` to the map whose `k`-th projection is `Σ_{j∈S} π_j·u_{jk}`.
 - `Σ_{k∈T} g_k·ι_k` is the unique `f : W → Q` with `f·π_k = g_k` for all `k`, and dually
-  `Σ_{j∈S} π_j·h_j` is the unique `f : P → W` with `ι_j·f = h_j` for all `j`.
+  `Σ_{j∈S} π_j·h_j` is the unique `f : P → W` with `ι_j·f = h_j` for all `j` (these sums are the lift
+  and the descent of the bilimit structure `CategoryTheory.Limits.isBilimitOfTotalFinset`).
 - For `J = K'` and `S = T`, the direct sum `Σ_{j∈S} π_j·f_j·ι_j` has entries `δ_{jk}·f_j`; when every
-  `f_j` is invertible it is invertible, with inverse the direct sum of the `f_j⁻¹`.
+  `f_j` is invertible it is invertible, with inverse the direct sum of the `f_j⁻¹` (on chosen finite
+  biproducts, Mathlib's `biproduct.mapIso`).
 - On chosen finite biproducts the bijection is Mathlib's `biproduct.matrixEquiv`, the inverse is
   `biproduct.matrix`, and the lift, descent and composition formulas are `biproduct.lift_matrix`,
-  `biproduct.matrix_desc`, `biproduct.matrix_map` and `biproduct.map_matrix`.
+  `biproduct.matrix_desc`, `biproduct.matrix_map` and `biproduct.map_matrix`. For `Q = P` a bilimit
+  bicone over finitely many copies of one object `M`, the bijection is Tau Ceti's ring isomorphism
+  `CategoryTheory.Limits.Bicone.IsBilimit.endRingEquivMatrix` from `End P` to matrices over `End M`,
+  with rows and columns exchanged, since multiplication in `End M` is composition in the reverse order.
 
 The binary calculus of 1.1 is the case `J = K' = {1, 2}`.
 
@@ -185,11 +197,19 @@ identities.
 
 *Needs:* 1.1; Mathlib `Bicone`, `isBilimitOfTotal`, `IsBilimit.total`, `IsColimit.homIso`,
 `IsLimit.homIso`, `biproduct.matrix`, `biproduct.matrixEquiv`, `biproduct.lift_matrix`,
-`biproduct.matrix_desc`, `biproduct.matrix_map`, `biproduct.map_matrix`.
+`biproduct.matrix_desc`, `biproduct.matrix_map`, `biproduct.map_matrix`, `biproduct.mapIso`; Tau Ceti
+`CategoryTheory.Limits.Bicone.isZero_of_total_of_notMem`, `CategoryTheory.Limits.isBilimitOfTotalFinset`,
+`CategoryTheory.Limits.Bicone.IsBilimit.endRingEquivMatrix`.
 
 ### 1.3 Image data under additive functors
 
-Let `F : C → D` be additive. Prove that `F` carries binary biproduct data `s` of `(A, B)` to binary
+Let `F : C → D` be additive. Prove that `F` carries a bicone `P` over a family `(A_j)_{j∈J}` with a total
+identity `Σ_{j∈S} π_j·ι_j = 1_P` over a finite `S ⊆ J` (1.2) to the bicone `F(P)` over `(F A_j)`, with legs
+`F(π_j)` and `F(ι_j)` (Mathlib `Functor.mapBicone`), which has the total identity
+`Σ_{j∈S} F(π_j)·F(ι_j) = 1_{F P}` over the same `S` (Mathlib `Functor.map_sum`); and that for such
+bicones `P`, `Q` and `φ : P → Q` the matrix of `F φ` from `F(P)` to `F(Q)` is `(F u_{jk})` when `φ` has
+matrix `(u_{jk})`. On chosen finite biproducts the comparison `F(⨁ A_j) ≅ ⨁ F A_j` is Mathlib's
+`Functor.mapBiproduct`. In particular `F` carries binary biproduct data `s` of `(A, B)` to binary
 biproduct data `F(s)` of `(F A, F B)` (Mathlib `Functor.mapBinaryBicone`, with
 `isBinaryBilimitOfPreserves` and `Functor.preservesFiniteBiproductsOfAdditive`), and carries lifts,
 descents, matrices and direct sums entrywise: `F⟨f, g⟩ = ⟨F f, F g⟩`, `F[h; k] = [F h; F k]`,
@@ -197,11 +217,18 @@ descents, matrices and direct sums entrywise: `F⟨f, g⟩ = ⟨F f, F g⟩`, `F
 these are Mathlib's `biprod.map_lift_mapBiprod` and `biprod.mapBiprod_hom_desc`, and the comparison
 `F(A ⊞ B) ≅ F A ⊞ F B` of `Functor.mapBiprod` is `1 ⊕ 1` from the image data to the standard data.
 
-Status: T1 (OAI26lib, BinSum.lean: image, image_lift, image_desc, image_mat, image_map).
+Status: T1 (OAI26lib, BinSum.lean: image, image_lift, image_desc, image_mat, image_map); the clause on
+families is a general statement, of which these declarations prove the binary case. Route: apply `F` to
+the bicone identities, to the total identity and to the entries `ι_j·φ·π_k`.
 
-*Needs:* 1.1; Mathlib `Functor.mapBinaryBicone`, `isBinaryBilimitOfPreserves`,
-`Functor.preservesFiniteBiproductsOfAdditive`, `Functor.mapBiprod`, `biprod.map_lift_mapBiprod`,
-`biprod.mapBiprod_hom_desc`.
+**Checks.**
+- For `S = ∅` the total identity says `1_P = 0`, and its image says `1_{F P} = F(0) = 0`. Additivity is
+  needed: the constant functor at `ℤ` on abelian groups (every map sent to `1_ℤ`) sends the bicone with apex
+  `0` over the empty family to one with apex `ℤ`, where `1_ℤ = 0` fails.
+
+*Needs:* 1.1, 1.2; Mathlib `Functor.mapBicone`, `Functor.map_sum`, `Functor.mapBiproduct`,
+`Functor.mapBinaryBicone`, `isBinaryBilimitOfPreserves`, `Functor.preservesFiniteBiproductsOfAdditive`,
+`Functor.mapBiprod`, `biprod.map_lift_mapBiprod`, `biprod.mapBiprod_hom_desc`.
 
 ### 1.4 Exchange of summands and transport along isomorphisms
 
@@ -248,7 +275,7 @@ T1: naturality makes `α_P` a cone map, then uniqueness.
 
 ### Dependencies
 
-1.1 needs Mathlib only. 1.2 and 1.4 need 1.1. 1.3 needs 1.1. 1.5 needs 1.1 and 1.3.
+1.1 needs Mathlib only. 1.2 and 1.4 need 1.1. 1.3 needs 1.1 and 1.2. 1.5 needs 1.1 and 1.3.
 
 ## Layer 2: Paired complexes and their assembled cochain complexes
 
@@ -298,20 +325,19 @@ For a functor `F : C → D`, let `F(x)` be the block data `(F x_{t,i})` on the l
 - `F` carries intertwiners to intertwiners, and conversely when `F` is faithful;
 - for `D` preadditive and `F` additive, `F(β_R) = β_{F R}`, `x ↦ F(x)` is additive, and `F(x)` satisfies
   the differential identities when `x` does, conversely when `F` is faithful;
-- for `C`, `D` and `F` linear over `K`, `F(λ·x) = λ·F(x)`.
+- for `C`, `D` and `F` linear over `K`, `F(λ·x) = λ·F(x)` (Mathlib `Functor.map_smul`).
 
 Status: T1 (OAI26lib, Blocks.lean: Blocks.map, map_add, map_smul, IsDiff.map, isDiff_map_iff,
 Inter.map, inter_map_iff; Sandwich.lean: map_basic).
 
 *Needs:* 2.1; Mathlib `Functor.Additive`, `Functor.Linear`, `Functor.map_injective`,
-`Functor.map_comp`.
+`Functor.map_comp`, `Functor.map_smul`.
 
 ### 2.3 Detection of relations in quiver representations
 
 Let `Q` be a quiver, `C` preadditive and `ρ` a set of relations, finite `ℤ`-linear combinations of
-parallel paths, with the notion of a representation satisfying `ρ` of
-QuiverRepresentationsPartII Layer 0 (its section on representations of a quiver with relations). For a representation `V` of `Q` in `C`
-prove (general statement):
+parallel paths, with the notion of a representation satisfying `ρ` of 2.12. For a representation `V` of
+`Q` in `C` prove (general statement):
 
 - (1) If, for every vertex `w` and every `u : A → V(w)`, `u·f_w = 0` for all natural `f : V → W` with `W`
   satisfying `ρ` implies `u = 0`, then `V` satisfies `ρ`.
@@ -334,7 +360,7 @@ IsDiff.of_jointly_mono, IsDiff.of_jointly_epi, IsDiff.of_mono, IsDiff.of_epi). R
   dually (4) fails for `0 → V`. Block data violating the differential identities (the second example of
   2.1) witness both.
 
-*Needs:* 2.1; QuiverRepresentationsPartII Layer 0 (its section on representations of a quiver with relations); Mathlib `cancel_epi`, `cancel_mono`.
+*Needs:* 2.1, 2.12; Mathlib `cancel_epi`, `cancel_mono`.
 
 ### 2.4 Biproduct choices and the assembled operator
 
@@ -398,8 +424,10 @@ Blocks.complex', complex'_d, Blocks.complex, complex_X, complex_d).
 - If `b = 0` and `p = 0`, the identities say that `(R, a)` and `(R, c)` are complexes, and `K(x, σ)` is
   the direct sum of `(R, c)` (the summands `R_j` in degree `j`) and of `(R, a)` moved up one degree (the
   summands `R_{j−1}` in degree `j`), without signs.
-- If `1 = 0`, `K(x, σ)` is a single object `σ_0` with an endomorphism of square zero, and `K(x, σ)` is
-  exact at `0` exactly when the kernel of `d_0` equals its image.
+- If `1 = 0`, the shape relates each degree `j` to itself only, every `σ_j` carries the endomorphism
+  `d_j(x, σ)` of square zero, and `K(x, σ)` is exact at `j` exactly when the kernel of `d_j` equals its
+  image. Only for `I = 0` is there a single object `σ_0`: for `I = ℤ/2` with distinguished element `0`,
+  `K(x, σ)` has the two objects `σ_0` and `σ_1`, each with its own endomorphism, and no map between them.
 
 *Needs:* 2.4, 2.5; Mathlib `CochainComplex.of`, `ComplexShape.up`, `BinaryBiproduct.bicone`.
 
@@ -413,8 +441,9 @@ Prove:
   `K`-linear when `C` is `K`-linear;
 - each lane evaluation `ev_i : Pair(C, I) → C` is additive, and `K`-linear when `C` is;
 - a morphism is an isomorphism if and only if every component is, the inverse having components
-  `f_i⁻¹`; isomorphisms `e_i : R_i(X) ≅ R_i(Y)` whose forward maps intertwine `x(X)` with `x(Y)` give an
-  isomorphism `X ≅ Y` with components `e_i`.
+  `f_i⁻¹` (for natural transformations, the two directions are Mathlib's `NatIso.isIso_of_isIso_app` and
+  `NatIso.isIso_app_of_isIso`); isomorphisms `e_i : R_i(X) ≅ R_i(Y)` whose forward maps intertwine
+  `x(X)` with `x(Y)` give an isomorphism `X ≅ Y` with components `e_i`.
 
 Status: T1 (OAI26lib, Pair.lean: Pair, Hom, hom_ext, the Preadditive and Linear instances, eval,
 isIso_of_components, isoOfComponents).
@@ -427,7 +456,7 @@ isIso_of_components, isoOfComponents).
   Check of 6.3), and no nonzero scalar `λ` intertwines them, since `λ·(−1) = 1·λ` forces `λ = 0`.
 
 *Needs:* 2.1; Mathlib `CategoryTheory.Preadditive`, `CategoryTheory.Linear`,
-`NatIso.isIso_of_isIso_app`.
+`NatIso.isIso_of_isIso_app`, `NatIso.isIso_app_of_isIso`.
 
 ### 2.8 Paired complexes as representations of a quiver with relations
 
@@ -435,14 +464,15 @@ Prove that `Pair(C, I)` is equivalent to the full subcategory of `Paths(Q_I) ⥤
 representations satisfying the relations `ρ_I` of 2.1, by an equivalence that commutes with the
 evaluations at the vertices and is additive, and `K`-linear when `C` is. Consequently the preadditive and
 linear structures of 2.7 are those of the full subcategory of the functor category (Mathlib
-`functorCategoryPreadditive`, `functorCategoryLinear`), and general results on representations with
-relations apply to paired complexes.
+`functorCategoryPreadditive`, `functorCategoryLinear`), and the general results on representations with
+relations (2.3, 2.12) apply to paired complexes.
 
 Status: deduction (no declaration in OAI26lib). Route T1: a functor on `Paths(Q_I)` is determined by its
 values on arrows (Mathlib `Paths.lift`, `Paths.lift_unique`), natural transformations by their
 components (`Paths.liftNatTrans`), and the relations are the differential identities (2.1).
 
-*Needs:* 2.1, 2.7; QuiverRepresentationsPartII Layer 0 (its section on representations of a quiver with relations); Mathlib `Paths.lift`, `Paths.lift_unique`, `Paths.liftNatTrans`, `ObjectProperty.FullSubcategory`, `functorCategoryPreadditive`, `functorCategoryLinear`.
+*Needs:* 2.1, 2.7, 2.12; Mathlib `Paths.lift`, `Paths.lift_unique`, `Paths.liftNatTrans`,
+`ObjectProperty.FullSubcategory`, `functorCategoryPreadditive`, `functorCategoryLinear`.
 
 ### 2.9 Induced functors and transformations
 
@@ -501,6 +531,58 @@ complexCompare_hom_app_f, complexCompare_inv_app_f).
 *Needs:* 1.3, 1.5, 2.9, 2.10; Mathlib `Functor.mapHomologicalComplex`,
 `HomologicalComplex.Hom.isoOfComponents`, `NatIso.ofComponents`, `biprod.lift`, `biprod.desc`.
 
+### 2.12 Representations of a quiver with relations in a preadditive category
+
+Let `Q` be a quiver, with any sets of vertices and arrows, and `C` a preadditive category. A
+*representation* of `Q` in `C` is a functor `V : Paths(Q) → C` on the path category, equivalently a
+prefunctor from `Q` to `C` (Mathlib `Paths.lift`, `Paths.lift_unique`); its morphisms are the natural
+transformations, determined by their components at the vertices (`Paths.liftNatTrans`). Let `ℤQ` be the
+free preadditive category on `Paths(Q)` (Mathlib `CategoryTheory.Free` over `ℤ`): its objects are the
+vertices, and its maps from `v` to `w` are the finite `ℤ`-linear combinations of paths from `v` to `w`. A
+*relation* from `v` to `w` is such a combination, and `ρ` is a set of relations. Every representation `V`
+has a unique additive extension `V̂ : ℤQ → C`, sending `Σ n_γ·γ` to `Σ n_γ·V(γ)` (Mathlib `Free.lift`,
+`Free.embeddingLiftIso`, with uniqueness by `Free.ext`, additive functors being `ℤ`-linear by
+`Functor.intLinear`), and `V` *satisfies* `ρ` if `V̂(r) = 0` for every `r ∈ ρ`. Let `⟨ρ⟩` be the
+two-sided ideal of `ℤQ` generated by `ρ` (Tau Ceti `TauCeti.MorphismIdeal`). Prove:
+
+- (a) the maps from `v` to `w` in `⟨ρ⟩` are the finite sums of composites `u·r·u'` with `r ∈ ρ`, and `V`
+  satisfies `ρ` if and only if `V̂` kills `⟨ρ⟩`, that is, if and only if `V̂` factors through the
+  quotient functor `ℤQ → ℤQ/⟨ρ⟩` (Tau Ceti `TauCeti.MorphismIdeal.exists_quotientFunctor_comp_eq_iff`),
+  by a unique functor, which is additive (`TauCeti.MorphismIdeal.lift`);
+- (b) the representations satisfying `ρ` form a full subcategory `Rep(Q, ρ; C)` of `Paths(Q) ⥤ C`
+  (Mathlib `ObjectProperty.FullSubcategory`), preadditive with the pointwise operations and `K`-linear
+  when `C` is (`functorCategoryPreadditive`, `functorCategoryLinear`);
+- (c) sending `V` to the factorization of (a) is an equivalence from `Rep(Q, ρ; C)` to the category
+  `ℤQ/⟨ρ⟩ ⥤+ C` of additive functors (Mathlib `AdditiveFunctor`), with quasi-inverse the restriction
+  along `Paths(Q) → ℤQ → ℤQ/⟨ρ⟩`; it commutes with evaluation at the vertices and keeps the components of
+  natural transformations, so it is additive, and `K`-linear when `C` is.
+
+Status: general statement (no declaration in OAI26lib); the definitions, and (a)–(c) T1 from the library
+inputs named. Route: (a) the kernel of the additive functor `V̂` is an ideal (Tau Ceti
+`CategoryTheory.Functor.kerIdeal`), which contains `ρ` exactly when it contains `⟨ρ⟩`; (c) a natural
+transformation `V → W` is natural for `V̂` and `Ŵ`, naturality being additive in the map, and descends
+along the quotient functor, which is surjective on maps (Mathlib `CategoryTheory.Quotient.natTransLift`).
+Mathlib's `Free.lift` asks the target to lie in the universes of the path category; in general the
+extension is given by the same formula.
+
+**Checks.**
+- On the quiver with one vertex and one loop `x`, the relation `x·x − x` is satisfied in abelian groups
+  exactly when `V(x)` is idempotent, as for `V = ℤ` with `V(x) = 1`, where neither path of the relation
+  acts by zero: reading "satisfies `ρ`" as "every path occurring in a relation acts by zero" is wrong.
+- The relation `1_v` (the trivial path at `v`) is satisfied exactly when `V(v)` is a zero object, and the
+  ideal it generates contains every map of `ℤQ` through `v`; for `ρ = ∅` every representation satisfies
+  `ρ` and the quotient is `ℤQ` itself.
+- Additivity in (c) is needed: for the quiver with one vertex and no arrow and `ρ = ∅`, `ℤQ` is the ring
+  `ℤ` as a one-object category and the representations are the objects of `C`, while in abelian groups
+  `n ↦ n²·1_ℤ` is a functor from `ℤ` that is not additive (`(1 + 1)² = 4 ≠ 2`).
+
+*Needs:* Mathlib `Paths.lift`, `Paths.lift_unique`, `Paths.liftNatTrans`, `CategoryTheory.Free`,
+`Free.lift`, `Free.embeddingLiftIso`, `Free.ext`, `Functor.intLinear`, `ObjectProperty.FullSubcategory`,
+`functorCategoryPreadditive`, `functorCategoryLinear`, `AdditiveFunctor`,
+`CategoryTheory.Quotient.natTransLift`; Tau Ceti `TauCeti.MorphismIdeal`,
+`CategoryTheory.Functor.kerIdeal`, `TauCeti.MorphismIdeal.lift`,
+`TauCeti.MorphismIdeal.exists_quotientFunctor_comp_eq_iff`.
+
 ### Examples
 
 - The basic paired complex `β_R` on any lanes, with `K(β_R, σ)` contractible (4.6).
@@ -509,10 +591,9 @@ complexCompare_hom_app_f, complexCompare_inv_app_f).
 
 ### Dependencies
 
-2.1 needs Mathlib only; 2.2 needs 2.1; 2.3 needs 2.1 and QuiverRepresentationsPartII Layer 0 (its section on representations of a quiver with relations); 2.4 needs 1.1 and 2.1;
-2.5 needs 1.1, 2.1 and 2.4; 2.6 needs 2.4 and 2.5; 2.7 needs 2.1; 2.8 needs 2.1, 2.7 and
-QuiverRepresentationsPartII Layer 0 (its section on representations of a quiver with relations); 2.9 needs 2.2 and 2.7; 2.10 needs 1.1, 2.5, 2.6 and
-2.7; 2.11 needs 1.3, 1.5, 2.9 and 2.10.
+2.1 needs Mathlib only; 2.2 needs 2.1; 2.3 needs 2.1 and 2.12; 2.4 needs 1.1 and 2.1; 2.5 needs 1.1, 2.1
+and 2.4; 2.6 needs 2.4 and 2.5; 2.7 needs 2.1; 2.8 needs 2.1, 2.7 and 2.12; 2.9 needs 2.2 and 2.7; 2.10
+needs 1.1, 2.5, 2.6 and 2.7; 2.11 needs 1.3, 1.5, 2.9 and 2.10; 2.12 needs Mathlib and Tau Ceti only.
 
 ## Layer 3: Limits, colimits and exactness of paired complexes
 
@@ -548,7 +629,7 @@ transformation `ev_i → ev_{t(i)}` with components `x_{t,i}(X)`. Prove:
 
 - (a) a cone `s` over `F` is a limit cone as soon as every `ev_i(s)` is; read through 2.8, this is
   Mathlib's `evaluationJointlyReflectsLimits` for a full subcategory of a functor category (a
-  deduction);
+  deduction, remarked only: the route below does not use 2.8);
 - (b) given limit cones `s_i` over `F ⋙ ev_i`, the maps of limit points induced by the transformations of
   the tags whiskered by `F` (Mathlib `IsLimit.map`) are block data on the lanes `(apex of s_i)_i`
   satisfying the differential identities (2.3(1)); the legs of the `s_i` are intertwiners, and the cone
@@ -600,8 +681,8 @@ Prove that a short complex in `Pair(C, I)` is exact (short exact) if and only if
 categories preserve finite limits and finite colimits and are jointly faithful, they jointly reflect
 isomorphisms (`JointlyFaithful.jointlyReflectsIsomorphisms`), and a short complex is exact (short exact)
 if and only if every `E_k` of it is (`JointlyReflectIsomorphisms.exact_iff`,
-`JointlyReflectIsomorphisms.shortExact_iff`). Through 2.8, the abelian structure is also an instance of
-3.5 (a deduction).
+`JointlyReflectIsomorphisms.shortExact_iff`). Read through 2.8 and 2.12(c), the abelian structure is also
+an instance of 3.5 (a deduction, remarked only: the route above uses none of 2.8, 2.12 and 3.5).
 
 Status: T2; the exactness criterion in its general form is cited from Mathlib (OAI26lib,
 Pair/Limits.lean: the IsNormalMonoCategory, IsNormalEpiCategory and Abelian instances, exact_iff,
@@ -688,13 +769,13 @@ Let `V` be a representation of a quiver `Q` in a category, `e` a natural endomor
 vertex `v` let `i_v : W_v → V(v)` and `r_v : V(v) → W_v` satisfy `i_v·r_v = 1` and `r_v·i_v = e_v`.
 Prove (general statement) that `W(α) = i_v·V(α)·r_w` for `α : v → w` defines a representation `W`, that
 `i : W → V` and `r : V → W` are natural with `i·r = 1`, and that, when the category is preadditive and
-`V` satisfies relations `ρ` (2.3), so does `W`. This splits `e` in the Karoubi envelope (Mathlib
+`V` satisfies relations `ρ` (2.12), so does `W`. This splits `e` in the Karoubi envelope (Mathlib
 `Idempotents.Karoubi`; Stacks, Tags 09SG and 09SH).
 
 Status: general statement, of which OAI26lib proves the instance 4.3. Route T1: `i·e = i` and `e·r = r`
 give naturality; `W` satisfies `ρ` by 2.3(3) along the split monomorphism `i`.
 
-*Needs:* 2.3; QuiverRepresentationsPartII Layer 0 (its section on representations of a quiver with relations); Mathlib `Idempotents.Karoubi`, `CategoryTheory.Retract`.
+*Needs:* 2.3, 2.12; Mathlib `Idempotents.Karoubi`, `CategoryTheory.Retract`.
 
 ### 4.3 Compression
 
@@ -769,7 +850,8 @@ category, with every term `K^j` given binary biproduct data of `(A^j, B^j)`, and
 component `φ_j : B^j → A^{j+1}` of the differential `d^j` is invertible for every `j`. Let
 `h^j : K^j → K^{j−1}` be the matrix whose only nonzero component is `φ_{j−1}⁻¹ : A^j → B^{j−1}`. Prove
 that `d^j·h^{j+1} + h^j·d^{j−1} = 1` for every `j`, so that `1_K` is homotopic to `0` and `K` is exact in
-every degree where it has homology. This is the simultaneous form of Gaussian elimination
+every degree where it has homology (when every degree has homology, this last step is Tau Ceti's
+`Homotopy.acyclic`). This is the simultaneous form of Gaussian elimination
 (BarNatan07, Lemma 4.2, eliminates one invertible component).
 
 (b) *Instance.* If every pivot `p_i` of a paired complex `X` is an isomorphism, then for every choice `σ`,
@@ -792,7 +874,7 @@ In (b), `o(p⁻¹) = 0` by the third differential identity.
 
 *Needs:* 1.1, 4.5; Mathlib `Homotopy`, `Homotopy.ofEq`, `Homotopy.trans`, `Homotopy.homologyMap_eq`,
 `IsZero.iff_id_eq_zero`, `HomologicalComplex.exactAt_iff_isZero_homology`,
-`HomologicalComplex.Acyclic`.
+`HomologicalComplex.Acyclic`; Tau Ceti `Homotopy.acyclic`.
 
 ### 4.7 The retract criterion for homotopy equivalences
 
@@ -801,7 +883,11 @@ Let `c` be any complex shape, `K`, `L` homological complexes of shape `c` in a p
 homotopy equivalence `K ≃ L` (Stacks, Tag 0113) whose homotopy from `i·r` to `1_L` is the equality
 if and only if `1_K − r·i` is homotopic to `0` (Mathlib `Homotopy.equivSubZero`). For `c = ComplexShape.up ℤ` the data
 `(i, r)` with a null-homotopy of `1_K − r·i`, as a cochain of degree `−1`, is a Tau Ceti
-`TauCeti.Contraction` of `K` onto `L`, and the equivalence is `TauCeti.Contraction.homotopyEquiv`.
+`TauCeti.Contraction` of `K` onto `L`, and the equivalence is `TauCeti.Contraction.homotopyEquiv`. For any
+shape, the "if" direction is also Tau Ceti's `HomotopyEquiv.ofKernel` (the kernel of a null-homotopic
+idempotent `e` is a deformation retract, with homotopy inverse `1 − e`) for the idempotent
+`e = 1_K − r·i`, once `L` is identified with the kernel of `e` through `i`; 4.7 differs in taking the
+splitting `(i, r)` as data, so that no kernel is chosen, and in the converse.
 
 Status: general statement, of which OAI26lib proves the instance in 4.8 (Homotopy.lean:
 retractEquiv). Route: both conditions say that `1_K − r·i = d·h + h·d`.
@@ -813,7 +899,7 @@ retractEquiv). Route: both conditions say that `1_K − r·i = d·h + h·d`.
   homotopy equivalent to `0`, as the criterion predicts.
 
 *Needs:* Mathlib `Homotopy`, `HomotopyEquiv`, `Homotopy.equivSubZero`, `Homotopy.ofEq`; Tau Ceti
-`TauCeti.Contraction`, `TauCeti.Contraction.homotopyEquiv`.
+`TauCeti.Contraction`, `TauCeti.Contraction.homotopyEquiv`, `HomotopyEquiv.ofKernel`.
 
 ### 4.8 Homotopy equivalences from retracts, expansion and compression
 
@@ -853,7 +939,7 @@ Status: T2 (OAI26lib, Homotopy.lean: boundary_eq, retractEquiv, expandEquiv, com
 
 ### Dependencies
 
-4.1 needs 2.1; 4.2 needs 2.3 and QuiverRepresentationsPartII Layer 0 (its section on representations of a quiver with relations); 4.3 needs 2.3, 2.7, 4.1 and 4.2; 4.4 needs 2.3, 2.7, 4.1 and 4.3; 4.5 needs 1.1, 2.4, 2.6 and
+4.1 needs 2.1; 4.2 needs 2.3 and 2.12; 4.3 needs 2.3, 2.7, 4.1 and 4.2; 4.4 needs 2.3, 2.7, 4.1 and 4.3; 4.5 needs 1.1, 2.4, 2.6 and
 2.10; 4.6 needs 1.1 and 4.5; 4.7 needs Mathlib and Tau Ceti only; 4.8 needs 2.7, 2.10, 4.3, 4.4, 4.5 and
 4.7.
 
@@ -1000,8 +1086,8 @@ previous degree of `j + 1` equal to `j` and the next equal to `j + 2`; acyclicit
 Status: T1 (OAI26lib, Flip.lean: exactAt_succ_iff, acyclic_iff).
 
 **Checks.**
-- If `1 = 0`, the short complex has the single operator in both places, and exactness is "kernel equals
-  image" (2.6, Checks).
+- If `1 = 0`, the short complex at `j` has `d_j` in both places, and exactness at `j` is "the kernel of
+  `d_j` equals its image", degree by degree (2.6, Checks).
 
 *Needs:* 2.6, 2.7; Mathlib `HomologicalComplex.exactAt_iff'`, `ComplexShape.prev_eq'`,
 `ComplexShape.next_eq'`, `HomologicalComplex.Acyclic`.
@@ -1106,12 +1192,12 @@ family intertwines at `0` and `1` (2.7); the standard choice for the flip at `j`
 
 ## Downstream consumers
 
-- The later parts of this family, which build on paired complexes, their contractions and the shift
-  map; the filing names among them DyadicGermsAndRelativeTorsion, PropagationAndResidueComplexesPartII,
+- The later parts of this family, planned to build on paired complexes, their contractions and the
+  shift map, among them DyadicGermsAndRelativeTorsion, PropagationAndResidueComplexesPartII,
   RestrictionOfPairedComplexesAtFixedGrowth, LatticeReadingsAndLocalLandingPartIV,
   FaceCompletionAndRecurrenceOnRootWindowsPartII, CollarsAndPairedDisksPartIV,
   ResidueRecurrenceAndMarkedQuotientsPartVI and TriangularArrangementsAndListBundlesPartV, on the way to
-  LeadingTermsOfLFunctionsOfAbelianVarieties.
+  LeadingTermsOfLFunctionsOfAbelianVarieties, which is planned to state the end goal.
 - Any roadmap needing the contraction of a complex with invertible connecting components over a general
   index group (4.6), or two-term complexes twisted by a pivot over a preadditive category.
 
@@ -1122,26 +1208,33 @@ element, paired complexes and their category `Pair(C, I)`, biproduct choices and
 with its functoriality, the lanewise computation of limits, colimits and exactness in `Pair(C, I)`, the
 Hom action, compression, expansion, boundary maps and the homotopy equivalences above, the shift map
 with its iterated homotopies, epimorphisms onto retracts in the Karoubi envelope, translation, sign
-twists and parity reversal. It also owns the general statements it needs: the matrix calculus of given finite bicones with a total identity (1.2), the family change of
-summands and the components at a preserved limit (1.4(c), 1.5), detection of relations (2.3), the joint
-reflection and zero-object criteria (3.1), the exactness criterion for additive functor categories
-(3.5), pointwise splitting of a natural idempotent (4.2), the simultaneous contraction (4.6(a)), the
-retract criterion for any complex shape (4.7), the naturality of iterated homotopies (5.3), and
-translation and sign twists over any `I` (6.2, 6.3).
+twists and parity reversal. It also owns the general statements it needs: the matrix calculus of
+given finite bicones with a total identity (1.2) and their images under additive functors (1.3), the
+family change of summands and the components at a preserved limit (1.4(c), 1.5), representations of a
+quiver with relations in a preadditive category and their description by additive functors (2.12),
+detection of relations (2.3), the joint reflection and zero-object criteria (3.1), the exactness
+criterion for additive functor categories (3.5), pointwise splitting of a natural idempotent (4.2), the
+simultaneous contraction (4.6(a)), the retract criterion for any complex shape (4.7), the naturality of
+iterated homotopies (5.3), and translation and sign twists over any `I` (6.2, 6.3).
 
 It leaves to others, by name:
 
-- QuiverRepresentationsPartII states, as a section added to its Layer 0, the representations of a quiver
-  with relations in a preadditive category: the full subcategory of functors on the path category
-  satisfying the relations, its preadditive and linear structure, and its equivalence with additive
-  functors on the free preadditive category modulo the ideal of the relations. 2.3, 2.8 and 4.2 cite it.
-  Representations over a field, path algebras and bound quiver algebras are QuiverRepresentations' (§1.1,
-  §3.2).
+- Representations of finite quivers in vector spaces over a field, path algebras and bound quiver
+  algebras are QuiverRepresentations' (§1.1, §3.2), whose conventions fix a field and finite quivers;
+  2.12 states representations of a quiver with relations for any quiver, with `ℤ`-linear relations, in a
+  preadditive category, as paired complexes over `I = ℤ` need.
+- That the summands of a bicone with a finite total identity off its support are zero, and that such a
+  bicone is bilimit, are already in Tau Ceti (`CategoryTheory.Limits.Bicone.isZero_of_total_of_notMem`,
+  `CategoryTheory.Limits.isBilimitOfTotalFinset`), and so is the matrix ring of a bilimit bicone of
+  copies of one object (`CategoryTheory.Limits.Bicone.IsBilimit.endRingEquivMatrix`); 1.2 cites them.
 - The abelian structure of additive functor categories is already in the library (3.5);
   NoncommutativeFlatness §0.1 treats the case with target abelian groups, the category `Mod C`.
 - Gaussian elimination of a single invertible component, for bounded complexes over `ℤ`, is
   EquivariantGlNLinkHomology §1.5, with Tau Ceti's `TauCeti.Contraction`; 4.6(a) is the simultaneous
-  elimination of every connecting component over any `I`, which that section does not state.
+  elimination of every connecting component over any `I`, which that section does not state. Tau Ceti's
+  `LinearMap.blockEliminationContraction` eliminates a block of generators at once for a square-zero
+  endomorphism of a free module, a different carrier from the complexes with given biproduct data in a
+  preadditive category of 4.6(a).
 - Homotopies, homotopy equivalences, homology, complex shapes and their embeddings are Mathlib's; the
   iterated homotopy `Homotopy.idPow` is Tau Ceti's.
 - The capacity determinant of the family's name, and everything the later parts build on paired
@@ -1160,12 +1253,19 @@ It leaves to others, by name:
   `biproduct.matrix_map`, `biproduct.map_matrix`, `biproduct.reindex`, `Functor.mapBinaryBicone`,
   `isBinaryBilimitOfPreserves`, `Functor.preservesFiniteBiproductsOfAdditive`, `Functor.mapBiprod`,
   `biprod.map_lift_mapBiprod`, `biprod.mapBiprod_hom_desc`, `IsLimit.ofIsoLimit`,
-  `IsLimit.whiskerEquivalence`, `IsLimit.map`, `IsLimit.homIso`, `IsColimit.homIso`. Assumed: in
-  preadditive `C` the bilimit binary bicones are exactly those with the total identity.
+  `IsLimit.whiskerEquivalence`, `IsLimit.map`, `IsLimit.homIso`, `IsColimit.homIso`,
+  `IsLimit.conePointUniqueUpToIso`, `biproduct.mapIso`, `Functor.mapBicone`, `Functor.map_sum`,
+  `Functor.mapBiproduct`. Assumed: in preadditive `C` the bilimit binary bicones are exactly those with
+  the total identity; `Functor.mapBicone` needs only the preservation of zero morphisms, and
+  `Functor.mapBiproduct` a preserved biproduct, which additive functors give for finite families.
 - Quivers and functor categories (Layer 2): `Paths.lift`, `Paths.lift_unique`, `Paths.liftNatTrans`
   (`Mathlib/CategoryTheory/PathCategory/MorphismProperty.lean`), `functorCategoryPreadditive`,
   `functorCategoryLinear`, `ObjectProperty.FullSubcategory`, `NatIso.isIso_of_isIso_app`,
-  `NatIso.ofComponents`, `Functor.whiskeringRight`, `Functor.FullyFaithful.whiskeringRight`.
+  `NatIso.isIso_app_of_isIso`, `NatIso.ofComponents`, `Functor.whiskeringRight`,
+  `Functor.FullyFaithful.whiskeringRight`, `Functor.map_smul`, `CategoryTheory.Free`, `Free.lift`,
+  `Free.embeddingLiftIso`, `Free.ext` (`Mathlib/Algebra/Category/ModuleCat/Adjunctions.lean`),
+  `Functor.intLinear`, `AdditiveFunctor`, `CategoryTheory.Quotient.natTransLift`. Assumed: `Free.lift`
+  is stated for a target category in the universes of the source category.
 - Complexes (Layers 2, 4–6): `CochainComplex.of`, `CochainComplex.ofHom`, `ComplexShape.up`,
   `Functor.mapHomologicalComplex`, `HomologicalComplex.Hom.isoOfComponents`, `Homotopy`,
   `Homotopy.nullHomotopicMap'`, `Homotopy.nullHomotopy'`, `Homotopy.nullHomotopicMap'_f`,
@@ -1206,17 +1306,24 @@ It leaves to others, by name:
   comparison of 4.7.
 - `TauCeti.ModCat` (`TauCeti/CategoryTheory/Preadditive/ModCat/Basic.lean`), whose abelian instance is
   obtained by the route of 3.5; used in a Check of 3.5.
-
-### From TauCetiRoadmap.QuiverRepresentationsPartII
-
-- A section the package adds at the end of QuiverRepresentationsPartII Layer 0 (its section on
-  representations of a quiver with relations): for a quiver `Q`, relations `ρ` (finite `ℤ`-linear
-  combinations of parallel paths) and a preadditive category `C`, the representations of `Q` in `C`
-  satisfying `ρ` form a full subcategory of the functors from the path category of `Q` to `C`,
-  preadditive with pointwise operations and `K`-linear when `C` is, and equivalent to the additive
-  functors to `C` from the free preadditive category on `Q` (Mathlib's `CategoryTheory.Free ℤ` of the path
-  category) modulo the two-sided ideal generated by `ρ` (Mathlib's `Quotient.preadditive` and
-  `Quotient.linear`). Used in 2.3, 2.8 and 4.2.
+- `CategoryTheory.Limits.Bicone.isZero_of_total_of_notMem` and
+  `CategoryTheory.Limits.isBilimitOfTotalFinset`
+  (`TauCeti/CategoryTheory/Limits/Shapes/Biproduct/FiniteSupport.lean`): in a preadditive category, a
+  bicone over a family indexed by any type whose idempotents `π_j·ι_j` sum to the identity over a finite
+  set `S` is bilimit, and its summands off `S` are zero objects; used in 1.2.
+- `CategoryTheory.Limits.Bicone.IsBilimit.endRingEquivMatrix`
+  (`TauCeti/CategoryTheory/Preadditive/BiproductEnd.lean`): for a bilimit bicone over finitely many
+  copies of one object `M`, the ring isomorphism from `End` of its apex to matrices over `End M`, with
+  entry `ι_j·φ·π_i` in row `i` and column `j`; used in 1.2.
+- `TauCeti.MorphismIdeal`, `CategoryTheory.Functor.kerIdeal`, `TauCeti.MorphismIdeal.lift` and
+  `TauCeti.MorphismIdeal.exists_quotientFunctor_comp_eq_iff`
+  (`TauCeti/CategoryTheory/Preadditive/MorphismIdeal/Basic.lean`): two-sided ideals of a preadditive
+  category, the quotient category with its additive and linear structure, and the factorization of an
+  additive functor through the quotient exactly when it kills the ideal; used in 2.12.
+- `Homotopy.acyclic` and `HomotopyEquiv.ofKernel` (`TauCeti/Algebra/Homology/Homotopy.lean`): for any
+  complex shape in a preadditive category, a complex whose identity is null-homotopic is acyclic (every
+  degree having homology), and the kernel of a null-homotopic idempotent is a deformation retract;
+  used in the comparisons of 4.6 and 4.7.
 
 ## References
 

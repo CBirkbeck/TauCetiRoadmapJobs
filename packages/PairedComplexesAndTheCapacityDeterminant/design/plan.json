@@ -2,7 +2,7 @@
  "roadmap": "PairedComplexesAndTheCapacityDeterminant",
  "title": "Paired complexes and the capacity determinant, part I: paired complexes and their assembled cochain complexes",
  "parent": null,
- "summary": "Serves the Birch-Swinnerton-Dyer rank and leading-term formula for abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties, given named inputs) through the later parts of the family. Over a preadditive category C and an additive commutative group I with a distinguished 1, paired complexes (lanes with blocks a, b, c and pivots p satisfying four identities) form a preadditive category, abelian when C is, with lanewise limits and exactness; a biproduct choice assembles them into cochain complexes over I, square zero iff the identities hold, functorially and independently of the choice; invertible pivots give contractions, retracts with the pivot condition, expansion and compression give homotopy equivalences; the shift map is homotopic to the identity; epimorphisms onto retracts in the Karoubi envelope transfer the identities; translation reindexes the complex and parity reversal over Z/2 preserves acyclicity.",
+ "summary": "Serves the Birch-Swinnerton-Dyer rank and leading-term formula for abelian varieties over number fields (planned to be stated, given named inputs, by LeadingTermsOfLFunctionsOfAbelianVarieties) through the planned later parts of the family. Over a preadditive category C and an additive commutative group I with a distinguished 1, paired complexes (lanes with blocks a, b, c and pivots p satisfying four identities) form a preadditive category, abelian when C is, with lanewise limits and exactness; a biproduct choice assembles them into cochain complexes over I, square zero iff the identities hold, functorially and independently of the choice; invertible pivots give contractions, retracts with the pivot condition, expansion and compression give homotopy equivalences; the shift map is homotopic to the identity; epimorphisms onto retracts in the Karoubi envelope transfer the identities; translation reindexes the complex and parity reversal over Z/2 preserves acyclicity.",
  "baseline": {
   "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
   "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
@@ -16,7 +16,7 @@
      "id": "1.1",
      "kind": "construction",
      "name": "BinaryBiproductData.mat",
-     "statement": "For binary biproduct data s of (A,B) with apex P and t of (X,Y) with apex Q: lift <f,g> = f.i1 + g.i2, descent [h;k] = p1.h + p2.k, matrix M(u) with i_k.M(u).p'_l = u_kl, direct sum f+g = M(f,0,0,g); uniqueness of lifts/descents, the composition formulas <f,g>.[h;k] = f.h+g.k, M(u).M(v) = M(w) with w_kl = u_k1.v_1l + u_k2.v_2l, bijectivity of M, additivity and K-linearity, inverse of i+j is i^-1+j^-1, 1+1 comparison iso of two data, agreement with biprod.lift/desc/map/Biprod.ofComponents on standard data.",
+     "statement": "For binary biproduct data s of (A,B) with apex P and t of (X,Y) with apex Q: lift <f,g> = f.i1 + g.i2, descent [h;k] = p1.h + p2.k, matrix M(u) with i_k.M(u).p'_l = u_kl, direct sum f+g = M(f,0,0,g); uniqueness of lifts/descents, the composition formulas <f,g>.[h;k] = f.h+g.k, M(u).M(v) = M(w) with w_kl = u_k1.v_1l + u_k2.v_2l, bijectivity of M, additivity and K-linearity, inverse of i+j is i^-1+j^-1, 1+1 comparison iso of two data (IsLimit.conePointUniqueUpToIso of the two limit fans), agreement with biprod.lift/desc/map/Biprod.ofComponents on standard data.",
      "hypotheses": [
       "C a preadditive category",
       "K a semiring with C K-linear, for the linearity clauses"
@@ -37,7 +37,8 @@
       "mathlib:CategoryTheory.Limits.biprod.mapIso",
       "mathlib:CategoryTheory.Limits.biprod.uniqueUpToIso",
       "mathlib:CategoryTheory.Biprod.ofComponents",
-      "mathlib:CategoryTheory.Biprod.ofComponents_comp"
+      "mathlib:CategoryTheory.Biprod.ofComponents_comp",
+      "mathlib:CategoryTheory.Limits.IsLimit.conePointUniqueUpToIso"
      ],
      "api": [
       {
@@ -83,7 +84,7 @@
      "id": "1.2",
      "kind": "theorem",
      "name": "Bicone.matrixEquivOfTotal",
-     "statement": "For bicones P over (A_j) and Q over (B_k) with total identities over finite S, T: A_j = 0 off S; phi |-> (i_j.phi.p_k) is a bijection Hom(P,Q) -> matrices, inverse u |-> sum p_j.u_jk.i_k, additive, K-linear, identity to Kronecker, composition to matrix product; valid for any product Q; lifts and descents unique; direct sums of invertible maps invertible; agrees with biproduct.matrixEquiv on chosen biproducts.",
+     "statement": "For bicones P over (A_j) and Q over (B_k), index sets possibly infinite, with total identities over finite S, T (so A_j = 0 off S and P, Q bilimit, by Tau Ceti Bicone.isZero_of_total_of_notMem and isBilimitOfTotalFinset): phi |-> (i_j.phi.p_k) is a bijection Hom(P,Q) -> matrices, inverse u |-> sum p_j.u_jk.i_k, additive, K-linear, identity to Kronecker, composition to matrix product; valid for any product Q; lifts and descents unique (the lift and descent of isBilimitOfTotalFinset); direct sums of invertible maps invertible (biproduct.mapIso on chosen biproducts); agrees with biproduct.matrixEquiv on chosen biproducts, and for Q = P over finitely many copies of M with Tau Ceti Bicone.IsBilimit.endRingEquivMatrix up to transposition.",
      "hypotheses": [
       "C a preadditive category",
       "S, T finite with sum_{j in S} p_j.i_j = 1_P and sum_{k in T} p_k.i_k = 1_Q"
@@ -103,14 +104,13 @@
       "mathlib:CategoryTheory.Limits.biproduct.lift_matrix",
       "mathlib:CategoryTheory.Limits.biproduct.matrix_desc",
       "mathlib:CategoryTheory.Limits.biproduct.matrix_map",
-      "mathlib:CategoryTheory.Limits.biproduct.map_matrix"
+      "mathlib:CategoryTheory.Limits.biproduct.map_matrix",
+      "mathlib:CategoryTheory.Limits.biproduct.mapIso",
+      "tauceti:CategoryTheory.Limits.Bicone.isZero_of_total_of_notMem",
+      "tauceti:CategoryTheory.Limits.isBilimitOfTotalFinset",
+      "tauceti:CategoryTheory.Limits.Bicone.IsBilimit.endRingEquivMatrix"
      ],
      "api": [
-      {
-       "name": "Bicone.isZero_of_not_mem",
-       "role": "structure",
-       "statement": "A_j is zero for j outside S"
-      },
       {
        "name": "Bicone.matrixEquivOfTotal_comp",
        "role": "composition",
@@ -134,7 +134,7 @@
      "id": "1.3",
      "kind": "theorem",
      "name": "BinaryBiproductData.map",
-     "statement": "An additive functor F carries binary biproduct data s of (A,B) to data F(s) of (FA,FB) and carries lifts, descents, matrices and direct sums entrywise; on chosen biproducts this is biprod.map_lift_mapBiprod and biprod.mapBiprod_hom_desc, and Functor.mapBiprod is 1+1 from the image data to the standard data.",
+     "statement": "An additive functor F carries a bicone P over (A_j) with a total identity over a finite S to the bicone F(P) over (F A_j) (Functor.mapBicone) with the total identity over the same S, and the matrix of F(phi) is (F u_jk); on chosen finite biproducts the comparison is Functor.mapBiproduct. In particular F carries binary biproduct data s of (A,B) to data F(s) of (FA,FB) and carries lifts, descents, matrices and direct sums entrywise; on chosen biproducts this is biprod.map_lift_mapBiprod and biprod.mapBiprod_hom_desc, and Functor.mapBiprod is 1+1 from the image data to the standard data.",
      "hypotheses": [
       "C a preadditive category",
       "D preadditive",
@@ -142,7 +142,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "BSD/BinSum.lean: image, image_lift, image_desc, image_mat, image_map"
+      "where": "BSD/BinSum.lean: image, image_lift, image_desc, image_mat, image_map (binary case; the family clause is a general statement)"
      },
      "prerequisites": [
       "target:1.1",
@@ -151,10 +151,20 @@
       "mathlib:CategoryTheory.Functor.preservesFiniteBiproductsOfAdditive",
       "mathlib:CategoryTheory.Functor.mapBiprod",
       "mathlib:CategoryTheory.Limits.biprod.map_lift_mapBiprod",
-      "mathlib:CategoryTheory.Limits.biprod.mapBiprod_hom_desc"
+      "mathlib:CategoryTheory.Limits.biprod.mapBiprod_hom_desc",
+      "target:1.2",
+      "mathlib:CategoryTheory.Functor.mapBicone",
+      "mathlib:CategoryTheory.Functor.map_sum",
+      "mathlib:CategoryTheory.Functor.mapBiproduct"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "empty_family_image",
+       "kind": "degenerate",
+       "statement": "S empty: 1_P = 0 gives 1_{FP} = F(0) = 0; the constant functor at Z (not additive) sends the apex 0 to Z, where 1 = 0 fails"
+      }
+     ]
     },
     {
      "id": "1.4",
@@ -282,7 +292,8 @@
       "target:2.1",
       "mathlib:CategoryTheory.Functor.Additive",
       "mathlib:CategoryTheory.Functor.Linear",
-      "mathlib:CategoryTheory.Functor.map_injective"
+      "mathlib:CategoryTheory.Functor.map_injective",
+      "mathlib:CategoryTheory.Functor.map_smul"
      ],
      "api": [],
      "tests": []
@@ -302,7 +313,7 @@
      },
      "prerequisites": [
       "target:2.1",
-      "gap:quiver-relations-preadditive",
+      "target:2.12",
       "mathlib:CategoryTheory.cancel_epi",
       "mathlib:CategoryTheory.cancel_mono"
      ],
@@ -426,7 +437,7 @@
       {
        "name": "one_equals_zero",
        "kind": "degenerate",
-       "statement": "1 = 0: one object with a square-zero endomorphism"
+       "statement": "1 = 0: each sigma_j carries the square-zero endomorphism d_j and K is exact at j iff ker d_j = im d_j; a single object sigma_0 only for I = 0 (I = Z/2 with 1 = 0 has sigma_0, sigma_1 and no map between them)"
       }
      ]
     },
@@ -447,7 +458,8 @@
       "target:2.1",
       "mathlib:CategoryTheory.Preadditive",
       "mathlib:CategoryTheory.Linear",
-      "mathlib:CategoryTheory.NatIso.isIso_of_isIso_app"
+      "mathlib:CategoryTheory.NatIso.isIso_of_isIso_app",
+      "mathlib:CategoryTheory.NatIso.isIso_app_of_isIso"
      ],
      "api": [
       {
@@ -490,7 +502,7 @@
      "prerequisites": [
       "target:2.1",
       "target:2.7",
-      "gap:quiver-relations-preadditive",
+      "target:2.12",
       "mathlib:CategoryTheory.Paths.lift",
       "mathlib:CategoryTheory.Paths.lift_unique",
       "mathlib:CategoryTheory.Paths.liftNatTrans",
@@ -594,6 +606,75 @@
      ],
      "api": [],
      "tests": []
+    },
+    {
+     "id": "2.12",
+     "kind": "theorem",
+     "name": "Quiver.relationRepEquivAdditiveFunctor",
+     "statement": "For a quiver Q (any vertex and arrow sets), a set rho of relations (finite Z-linear combinations of parallel paths, maps of the free preadditive category ZQ = Free Z (Paths Q)) and a preadditive category C: a representation V : Paths(Q) => C satisfies rho when its additive extension V^ : ZQ => C (Free.lift) kills every r in rho; (a) the ideal <rho> generated by rho consists of the finite sums of u.r.u', and V satisfies rho iff V^ kills <rho> iff V^ factors, uniquely and additively, through ZQ/<rho>; (b) the representations satisfying rho form a full subcategory Rep(Q,rho;C) of Paths(Q) => C, preadditive pointwise and K-linear when C is; (c) V |-> the factorization is an equivalence Rep(Q,rho;C) ~ (ZQ/<rho> =>+ C), with quasi-inverse restriction along Paths(Q) -> ZQ -> ZQ/<rho>, commuting with evaluation at vertices, additive and K-linear.",
+     "hypotheses": [
+      "Q a quiver",
+      "C a preadditive category",
+      "rho a set of relations of Q",
+      "K a semiring with C K-linear, for the linearity clauses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no declaration in OAI26lib (general statement, the setting of 2.3, 2.8, 4.2); library inputs Mathlib CategoryTheory.Free, Tau Ceti TauCeti.MorphismIdeal"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Paths.lift",
+      "mathlib:CategoryTheory.Paths.lift_unique",
+      "mathlib:CategoryTheory.Paths.liftNatTrans",
+      "mathlib:CategoryTheory.Free",
+      "mathlib:CategoryTheory.Free.lift",
+      "mathlib:CategoryTheory.Free.embeddingLiftIso",
+      "mathlib:CategoryTheory.Free.ext",
+      "mathlib:CategoryTheory.Functor.intLinear",
+      "mathlib:CategoryTheory.ObjectProperty.FullSubcategory",
+      "mathlib:CategoryTheory.functorCategoryPreadditive",
+      "mathlib:CategoryTheory.functorCategoryLinear",
+      "mathlib:CategoryTheory.AdditiveFunctor",
+      "mathlib:CategoryTheory.Quotient.natTransLift",
+      "tauceti:TauCeti.MorphismIdeal",
+      "tauceti:CategoryTheory.Functor.kerIdeal",
+      "tauceti:TauCeti.MorphismIdeal.lift",
+      "tauceti:TauCeti.MorphismIdeal.exists_quotientFunctor_comp_eq_iff"
+     ],
+     "api": [
+      {
+       "name": "Quiver.Satisfies",
+       "role": "predicate",
+       "statement": "V satisfies rho: its additive extension kills every relation"
+      },
+      {
+       "name": "Quiver.satisfies_iff_factors",
+       "role": "characterisation",
+       "statement": "V satisfies rho iff its additive extension factors through ZQ/<rho>"
+      },
+      {
+       "name": "Quiver.relationRepEquivAdditiveFunctor",
+       "role": "equivalence",
+       "statement": "Rep(Q,rho;C) is equivalent to additive functors ZQ/<rho> => C, compatibly with evaluation"
+      }
+     ],
+     "tests": [
+      {
+       "name": "idempotent_loop",
+       "kind": "non-example",
+       "statement": "one loop x, relation x.x - x: satisfied iff V(x) idempotent, e.g. V = Z with V(x) = 1, where no path of the relation acts by zero"
+      },
+      {
+       "name": "trivial_path_relation",
+       "kind": "degenerate",
+       "statement": "relation 1_v: satisfied iff V(v) is zero, and <1_v> contains every map through v; rho empty: all representations, quotient ZQ"
+      },
+      {
+       "name": "additivity_needed",
+       "kind": "non-example",
+       "statement": "one vertex, no arrow, rho empty: ZQ is the ring Z, representations are objects of C, while n |-> n^2 on Z is a non-additive functor from Z to abelian groups"
+      }
+     ]
     }
    ]
   },
@@ -801,7 +882,7 @@
      },
      "prerequisites": [
       "target:2.3",
-      "gap:quiver-relations-preadditive",
+      "target:2.12",
       "mathlib:CategoryTheory.Idempotents.Karoubi",
       "mathlib:CategoryTheory.Retract"
      ],
@@ -916,7 +997,8 @@
       "mathlib:Homotopy",
       "mathlib:Homotopy.homologyMap_eq",
       "mathlib:CategoryTheory.Limits.IsZero.iff_id_eq_zero",
-      "mathlib:HomologicalComplex.exactAt_iff_isZero_homology"
+      "mathlib:HomologicalComplex.exactAt_iff_isZero_homology",
+      "tauceti:Homotopy.acyclic"
      ],
      "api": [],
      "tests": [
@@ -941,7 +1023,7 @@
      "id": "4.7",
      "kind": "theorem",
      "name": "HomotopyEquiv.ofRetract",
-     "statement": "For complexes of any shape and chain maps i : L -> K, r : K -> L with i.r = 1: r and i form a homotopy equivalence with i.r = 1 on the nose iff 1_K - r.i is null-homotopic; for c = up Z this is a TauCeti.Contraction and its homotopyEquiv.",
+     "statement": "For complexes of any shape and chain maps i : L -> K, r : K -> L with i.r = 1: r and i form a homotopy equivalence with i.r = 1 on the nose iff 1_K - r.i is null-homotopic; for c = up Z this is a TauCeti.Contraction and its homotopyEquiv; the 'if' direction is also Tau Ceti HomotopyEquiv.ofKernel for the idempotent 1_K - r.i.",
      "hypotheses": [
       "i.r = 1_L"
      ],
@@ -954,7 +1036,8 @@
       "mathlib:Homotopy.equivSubZero",
       "mathlib:Homotopy.ofEq",
       "tauceti:TauCeti.Contraction",
-      "tauceti:TauCeti.Contraction.homotopyEquiv"
+      "tauceti:TauCeti.Contraction.homotopyEquiv",
+      "tauceti:HomotopyEquiv.ofKernel"
      ],
      "api": [],
      "tests": [
@@ -1228,7 +1311,7 @@
       {
        "name": "one_equals_zero",
        "kind": "degenerate",
-       "statement": "1 = 0: kernel of the single operator equals its image"
+       "statement": "1 = 0: the short complex at j has d_j in both places; exactness at j is ker d_j = im d_j, degree by degree"
       }
      ]
     },
@@ -1332,15 +1415,7 @@
    ]
   }
  ],
- "suppliers": [
-  {
-   "roadmap": "QuiverRepresentationsPartII",
-   "sections": [
-    "Layer 0"
-   ],
-   "what": "a section the package adds at the end of Layer 0: representations of a quiver with relations in a preadditive category (full subcategory of functors on the path category, preadditive and K-linear structure, equivalence with additive functors on the free preadditive category modulo the ideal of the relations)"
-  }
- ],
+ "suppliers": [],
  "consumers": [
   {
    "roadmap": "DyadicGermsAndRelativeTorsion",
@@ -1359,19 +1434,5 @@
    "what": "end goal of the family, named in the filing (not yet filed as a roadmap)"
   }
  ],
- "gaps": [
-  {
-   "slug": "quiver-relations-preadditive",
-   "title": "Representations of a quiver with relations in a preadditive category",
-   "neededBy": [
-    "2.3",
-    "2.8",
-    "4.2"
-   ],
-   "detail": "For a quiver Q, relations rho (finite Z-linear combinations of parallel paths) and a preadditive category C: the representations of Q in C satisfying rho form a full subcategory of Paths(Q) => C, preadditive with pointwise operations and K-linear when C is, equivalent to the additive functors to C from the free preadditive category on Q (Mathlib CategoryTheory.Free Z of the path category) modulo the two-sided ideal generated by rho (Mathlib Quotient.preadditive, Quotient.linear). Carried as filed: the filing writes this addition to QuiverRepresentationsPartII.",
-   "needs": "The notion of a representation of a quiver satisfying relations in a preadditive category, with its structure and its description by additive functors on a quotient of the free preadditive category.",
-   "supplier": "QuiverRepresentationsPartII",
-   "section": "Layer 0: integer multisegments and maximal peeling"
-  }
- ]
+ "gaps": []
 }
