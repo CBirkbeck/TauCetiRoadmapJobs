@@ -509,12 +509,11 @@
       "tauceti:TauCeti.FiniteMeasuredSets.mk_le_mk_iff",
       "tauceti:TauCeti.FiniteMeasuredSets.dist_sup_sup_le",
       "tauceti:TauCeti.FiniteMeasuredSets.dist_inf_inf_le",
+      "tauceti:TauCeti.tendsto_measure_symmDiff_iUnion_of_monotone",
       "mathlib:DenseRange.induction_on",
       "mathlib:IsClosed.mem_of_tendsto",
       "mathlib:MeasurableSet.exists_isCompact_sdiff_lt",
-      "mathlib:MeasureTheory.NullMeasurableSet.exists_measurable_subset_ae_eq",
-      "mathlib:MeasureTheory.tendsto_measure_iUnion_atTop",
-      "mathlib:MeasureTheory.tendsto_measure_iInter_atTop"
+      "mathlib:MeasureTheory.NullMeasurableSet.exists_measurable_subset_ae_eq"
      ],
      "api": [
       {
