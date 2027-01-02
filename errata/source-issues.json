@@ -258386,10 +258386,26 @@
    "reporter": "claude fable",
    "comment": "",
    "found_in": "review of the pull request that adds the norm residue roadmaps; read in the authors' version (hand entry)"
+  },
+  {
+   "kind": "error",
+   "source": "Isa02",
+   "locator": "Theorem 8.2, arXiv version",
+   "says": "a pro-object is cocompact exactly when it is isomorphic to a constant one",
+   "should": ": exactly when it is a retract of a constant one, which is constant if idempotents split in the category",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "IndAndProObjectsPartII",
+   "job": "REV-DESIGN-IndAndProObjectsPartII",
+   "board_pr": 50484,
+   "head": "1e5a1d7",
+   "reported": "2027-01-02",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/50484#issuecomment-8309763308"
   }
  ],
- "scanned_to": "2026-12-28T13:40:53Z",
- "updated": "2026-12-28T13:50:26Z",
+ "scanned_to": "2027-01-02T15:06:35Z",
+ "updated": "2027-01-02T15:38:55Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
