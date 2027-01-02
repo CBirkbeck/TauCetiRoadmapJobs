@@ -16,7 +16,7 @@
      "id": "1.1",
      "kind": "definition",
      "name": "PlacementSpace",
-     "statement": "Tripod T (cited: ArithmeticTensorProductFormulaPartX §3.1, the star on {0,1,2}) with rays ray_i and scaling δ_t; T is the metric wedge of three copies of [0,∞) and a real tree (ContinuumRandomTrees §1.1 via the planned §1.6). Oriented lines L = (i⁺, i⁻) with positive and negative legs, cited from ArithmeticTensorProductFormulaPartX §3.1: isometric, L(0) = 0, reversal x ↦ L(−x), δ_t∘L = L(t·) for t ≥ 0, any two points on one line. X(B,d) = B × T^d, E(B,d) = B × ℝ^d with the ℓ² distance for finite d and pseudometric B; pages, placement maps, apartments, P[i ↦ L], origin, dilations. (d)(1) any two points of X(B,d) lie in one apartment; (d)(2) General fact: coordinatewise products of distance-preserving maps of finitely many pseudometric spaces preserve the ℓᵖ distance, 1 ≤ p ≤ ∞; placement maps preserve distances and are injective; (d)(3) P(0) = 0 and P(t·x) is the dilation of P(x), t ≥ 0. (e) base maps ι, f_X, ι_E, f_E with P∘ι_E = ι, P(y + ι_E x) = τ_x(P y), P∘f_E = f_X∘P.",
+     "statement": "Tripod T (cited: ArithmeticTensorProductFormulaPartX §3.1, the star on {0,1,2}) with rays ray_i and scaling δ_t; T is the metric wedge of three copies of [0,∞) and a real tree (ContinuumRandomTrees §1.1 via the planned §1.6). Oriented lines L = (i⁺, i⁻) with positive and negative legs, cited from ArithmeticTensorProductFormulaPartX §3.1: isometric, L(0) = 0, reversal x ↦ L(−x), δ_t∘L = L(t·) for t ≥ 0, any two points on one line; for a wedge of copies of [0,∞) indexed by a set with at least two elements (the star of that section) the two-leg lines and the two-point clause are cited from ArithmeticTensorProductFormulaPartX §3.1(i). X(B,d) = B × T^d, E(B,d) = B × ℝ^d with the ℓ² distance for finite d and pseudometric B; pages, placement maps, apartments, P[i ↦ L], origin, dilations. (d)(1) any two points of X(B,d) lie in one apartment; (d)(2) General fact: coordinatewise products of distance-preserving maps of finitely many pseudometric spaces preserve the ℓᵖ distance, 1 ≤ p ≤ ∞; placement maps preserve distances and are injective; (d)(3) P(0) = 0 and P(t·x) is the dilation of P(x), t ≥ 0. (e) base maps ι, f_X, ι_E, f_E with P∘ι_E = ι, P(y + ι_E x) = τ_x(P y), P∘f_E = f_X∘P.",
      "hypotheses": [
       "B a type (pseudometric for distances, an additive group or real vector space or normed real vector space where said)",
       "d a type (finite for distances)"
@@ -150,7 +150,7 @@
      "id": "2.3",
      "kind": "definition",
      "name": "piLaw",
-     "statement": "On a finite-dimensional real inner product space V (Borel): γ_V = stdGaussian; ρ = chi(2,1) Rayleigh; π_V = law of r·g, (r,g) ~ ρ ⊗ γ_V. ν_t and Λ are ArithmeticTensorProductFormulaPartII §1.1's (cited); Deductions: ν_t = c_t Σ_(n≥0) law((t/(n+1))u), u ~ π_V, off 0, c_t = 2/t (t > 0), 0 (t ≤ 0); Λ = √(2π)·image of Leb|(0,∞) ⊗ γ_V under (r,g) ↦ r⁻¹g off 0; unused Deduction: polar form √(2π)E‖G‖τ⁻²dτσ(dθ) and ∫(1 − cos⟨u,x⟩)dΛ = π‖u‖. w = ArithmeticTensorProductFormula §1.1 (cited). (e) push-forward is Measure.map (0 off a.e.-measurable maps); coordinate law finite, = γ_V for Borel. (f) General statement, cited from Tau Ceti eq_measure_univ_smul_map_smul_const with haarProb: unique invariant Borel probability on a compact metrisable homogeneous space, every finite invariant measure is its mass times it. (g) Deduction: ρ is the norm law in dimension 2; π_V = SL(0,id) of StandardDistributions §11.7 (planned), characteristic function 1/(1+‖u‖²), unit projections Laplace(0,1).",
+     "statement": "On a finite-dimensional real inner product space V (Borel): γ_V = stdGaussian; ρ = chi(2,1) Rayleigh; π_V = law of r·g, (r,g) ~ ρ ⊗ γ_V. ν_t and Λ are ArithmeticTensorProductFormulaPartII §1.1's (cited); Deductions: ν_t = c_t Σ_(n≥0) law((t/(n+1))u), u ~ π_V, off 0, c_t = 2/t (t > 0), 0 (t ≤ 0); Λ = √(2π)·image of Leb|(0,∞) ⊗ γ_V under (r,g) ↦ r⁻¹g off 0; unused Deduction: polar form √(2π)E‖G‖τ⁻²dτσ(dθ) and ∫(1 − cos⟨u,x⟩)dΛ = π‖u‖. w = ArithmeticTensorProductFormula §1.1 (cited). (e) push-forward is Measure.map (0 off a.e.-measurable maps); coordinate law finite, = γ_V for Borel. (f) General statement, cited from Tau Ceti eq_measure_univ_smul_map_smul_const with haarProb: unique invariant Borel probability on a compact metrisable homogeneous space, every finite invariant measure is its mass times it. (g) Deduction: ρ is the norm law in dimension 2; π_V = SL(0,id) of the section planned at the end of StandardDistributions Layer 11, characteristic function 1/(1+‖u‖²), unit projections Laplace(0,1).",
      "hypotheses": [
       "V a finite-dimensional real inner product space with its Borel σ-algebra",
       "t ∈ ℝ",
@@ -164,6 +164,7 @@
       "roadmap:ArithmeticTensorProductFormulaPartII §1.1",
       "roadmap:ArithmeticTensorProductFormulaPartII §1.4",
       "roadmap:ArithmeticTensorProductFormula §1.1",
+      "roadmap:LowRankRandomizedAndTensorApproximation §3.1",
       "roadmap:StandardDistributions §3.1",
       "gap:symmetric-multivariate-laplace",
       "mathlib:ProbabilityTheory.stdGaussian",
@@ -1063,9 +1064,9 @@
    "roadmap": "StandardDistributions",
    "sections": [
     "§3.1",
-    "§11.7"
+    "Layer 11"
    ],
-   "what": "The Laplace law on ℝ (2.3(g)); the planned symmetric multivariate Laplace law SL(m,S) (2.3(g))."
+   "what": "The Laplace law on ℝ (2.3(g)); the symmetric multivariate Laplace law SL(m,S), planned at the end of Layer 11 under the next free id of that layer (2.3(g))."
   },
   {
    "roadmap": "ContinuumRandomTrees",
@@ -1133,7 +1134,7 @@
    "neededBy": [
     "1.1"
    ],
-   "detail": "Filed as a general result with nearest roadmap ContinuumRandomTrees beside its §1.1; Mathlib Metric.GlueSpace glues two spaces only and Tau Ceti TauCeti.WedgeSum is topological. Planned as ContinuumRandomTrees §1.6 at the end of its Layer 1: the metric wedge of any family of pointed metric spaces is a metric space with isometric summands; a wedge of real trees is a real tree (empty wedge a point); nonempty closed intervals of ℝ, bounded or not, are real trees; in a wedge of at least two copies of [0,∞) the two-leg lines are isometric embeddings and any two points lie on one.",
+   "detail": "Filed as a general result with nearest roadmap ContinuumRandomTrees beside its §1.1; Mathlib Metric.GlueSpace glues two spaces only and Tau Ceti TauCeti.WedgeSum is topological. Planned as ContinuumRandomTrees §1.6 at the end of its Layer 1: the metric wedge of any family of pointed metric spaces is a metric space with isometric summands; a wedge of real trees is a real tree (empty wedge a point); closed half-lines and ℝ are real trees (bounded nonempty closed intervals are by a Check of ContinuumRandomTrees §1.1). The lines of a wedge of at least two copies of [0,∞) are not restated: ArithmeticTensorProductFormulaPartX §3.1(i) states them for its star, and 1.1(b) cites it.",
    "needs": "The metric wedge of pointed metric spaces is a metric space in which each summand embeds isometrically, and a wedge of real trees is a real tree.",
    "supplier": "ContinuumRandomTrees",
    "section": "Layer 1: real trees"
@@ -1144,7 +1145,7 @@
    "neededBy": [
     "2.3"
    ],
-   "detail": "Filed as a general result with nearest roadmap StandardDistributions, Layer 11, next to its §11.1 (the multivariate t law). StandardDistributions §11.6 is taken by an open revision, so the planned id is §11.7. SL(m,S) = image of N(0,S) ⊗ χ²(2) under (z,v) ↦ m + √v z: probability, characteristic function e^(i⟨m,u⟩)/(1 + ⟨u,Su⟩), mean m, covariance 2S, affine images SL(Mm + c, MSMᵀ), projections Laplace(⟨θ,m⟩, ⟨θ,Sθ⟩^(1/2)) or Dirac, instance SL(0,1).",
+   "detail": "Filed as a general result with nearest roadmap StandardDistributions, Layer 11, next to its §11.1 (the multivariate t law). Planned at the end of Layer 11 under the next free id of that layer when the package writes it, and cited from here by layer and subject. SL(m,S) = image of N(0,S) ⊗ χ²(2) under (z,v) ↦ m + √v z: probability, characteristic function e^(i⟨m,u⟩)/(1 + ⟨u,Su⟩), mean m, covariance 2S, affine images SL(Mm + c, MSMᵀ), projections Laplace(⟨θ,m⟩, ⟨θ,Sθ⟩^(1/2)) or Dirac, instance SL(0,1).",
    "needs": "For finite ι, m ∈ ℝ^ι and positive semidefinite S, the law SL(m,S) with its characteristic function, moments, affine images and one-dimensional projections.",
    "supplier": "StandardDistributions",
    "section": "Layer 11: multivariate t and Gaussian transformations"
