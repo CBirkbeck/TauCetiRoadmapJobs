@@ -3,11 +3,12 @@
 **Summary.** The end goal this roadmap serves is the Birch–Swinnerton-Dyer formula for abelian
 varieties over number fields (the order of vanishing of the L-function at `s = 1` equals the rank
 of the group of rational points, and the leading coefficient is the predicted one), which
-LeadingTermsOfLFunctionsOfAbelianVarieties states given named inputs. It is reached through the
-roadmaps of that family that work with ind- and pro-objects of abelian categories, among them
-ArithmeticPacketsAndBandTestsPartII, CellCochainsAndColouredContractionsPartIII,
-CompactResiduesAndPortConstancy and ResidueRecurrenceAndMarkedQuotientsPartIV, and through the two
-sequels IndAndProObjectsPartII and IndAndProObjectsPartIII, which build on this Part.
+LeadingTermsOfLFunctionsOfAbelianVarieties is planned to state given named inputs. It is to be
+reached through the planned roadmaps of that family that will work with ind- and pro-objects of
+abelian categories, among them ArithmeticPacketsAndBandTestsPartII,
+CellCochainsAndColouredContractionsPartIII, CompactResiduesAndPortConstancy and
+ResidueRecurrenceAndMarkedQuotientsPartIV, and through the two planned sequels
+IndAndProObjectsPartII and IndAndProObjectsPartIII, which will build on this Part.
 
 This roadmap is the general library of ind-objects and pro-objects of a category `C` whose
 morphisms lie in one universe `Type v` and whose objects lie in any universe. The ind-category
@@ -36,8 +37,8 @@ The headline theorems are these.
 
 Mathlib supplies the ind-category, its limits and colimits, and its abelian structure for a small
 abelian `C`; Tau Ceti supplies the pro-category, its constant embedding and formal limits, and the
-functors induced by equivalences, which AdicSpacesPartII planned. The two sequels treat the Hom
-formulas, prolongation of functors and realization on top of this Part.
+functors induced by equivalences, which AdicSpacesPartII planned. The two planned sequels will treat
+the Hom formulas, prolongation of functors and realization on top of this Part.
 
 The layers below follow the dependencies: carriers and their limits (Layer 1), transport along
 equivalences (Layer 2), the duality between Ind and Pro (Layer 3), the abelian structure (Layer 4),
@@ -66,8 +67,9 @@ and their composites (Layer 6).
   `(i, j)` when `π_j ∘ f = c(g) ∘ π_i`; a morphism `g : F_i → G_j` represents
   `f : “colim” F → “colim” G` at `(i, j)` when `f ∘ ι_i = ι_j ∘ y(g)`.
 - **Iterates.** `IP(C) = Ind(Pro C)` and `PIP(C) = Pro(Ind(Pro C))`.
-- **Prolongations.** `Ind Φ` and `Pro Φ` denote the prolongations of a functor `Φ`, which
-  IndAndProObjectsPartII §5 treats; this Part does not use them.
+- **Prolongations.** `Ind Φ` and `Pro Φ` denote the prolongations of a functor `Φ`; they are
+  outside this roadmap, planned as IndAndProObjectsPartII, in its §5, and this Part does not use
+  them.
 - **Exactness.** An *exact functor* preserves finite limits and finite colimits. Short exact
   sequences are written `0 → X → Y → Z → 0` and are Mathlib's `ShortComplex.ShortExact`. Exact
   colimits and limits of a shape are Mathlib's `HasExactColimitsOfShape` and
@@ -163,7 +165,8 @@ Prove the corresponding statements for `Pro C`, for every `C` with morphisms in 
   colimits whenever `C` has the colimits of the same kind;
 - `Pro C` has products of a given finite shape indexed in `Type v`, or equalizers, whenever `C`
   has them; products indexed in `Type v` when `C` has finite products; and all small limits when
-  `C` has finite limits (for finite limits, Isa02, Proposition 3.2).
+  `C` has finite limits (for limits of finite loopless shapes, which give all finite limits through
+  finite products and equalizers, Isa02, Proposition 3.2).
 
 Prove also the statements for essentially small shapes: for every `C`, `Ind C` has colimits of
 every filtered essentially small shape and `Pro C` has limits of every cofiltered essentially small
@@ -204,8 +207,12 @@ and `CategoryTheory.Limits.hasLimitsOfShape_of_equivalence`.
 **Checks.**
 
 - If `C` is empty, so are `Ind C` and `Pro C` (§2.3), and the statements on filtered and
-  cofiltered shapes hold with no diagram to test; the statements with a hypothesis on `C` are not
-  triggered, since an empty category has neither an initial nor a terminal object.
+  cofiltered shapes hold with no diagram to test. The statements whose hypothesis includes the
+  empty diagram (finite or small limits and colimits, finite products and coproducts, products and
+  coproducts indexed by an empty type) are not triggered, since an empty category has neither an
+  initial nor a terminal object. Those on equalizers, coequalizers and products or coproducts of a
+  nonempty shape are triggered, since an empty category has every limit and colimit of a nonempty
+  shape, there being no diagram of that shape in it; they hold, again with no diagram to test.
 - The order `ℕ`, whose objects and morphisms lie in `Type 0`, is a category in `Type v` only for
   `v = 0`, but it is essentially small for every `v`; so `Ind C` has colimits of shape `ℕ` and
   `Pro C` limits of shape `ℕᵒᵖ` for every `C` and every `v`. A statement that required the shape
@@ -421,14 +428,17 @@ functors `J → D` (`CategoryTheory.Functor.opUnopEquiv`), and under this equiva
 functor of shape `Jᵒᵖ` on `Dᵒᵖ` is isomorphic to the opposite of the colimit functor of shape `J` on
 `D` (`CategoryTheory.Limits.limitOpIsoOpColimit`, naturally in the diagram). A functor preserves
 finite limits exactly when its opposite preserves finite colimits
-(`CategoryTheory.Limits.preservesFiniteColimits_op`, `CategoryTheory.Limits.preservesFiniteLimits_op`),
-and an equivalence preserves both.
+(`CategoryTheory.Limits.preservesFiniteColimits_op`, `CategoryTheory.Limits.preservesFiniteLimits_op`
+from a functor to its opposite, `CategoryTheory.Limits.preservesFiniteLimits_of_op`,
+`CategoryTheory.Limits.preservesFiniteColimits_of_op` back), and an equivalence preserves both.
 
 *Needs:* Mathlib `CategoryTheory.HasExactColimitsOfShape`, `CategoryTheory.HasExactLimitsOfShape`,
 `CategoryTheory.Limits.hasLimitsOfShape_op_of_hasColimitsOfShape`,
 `CategoryTheory.Functor.opUnopEquiv`, `CategoryTheory.Limits.limitOpIsoOpColimit`,
 `CategoryTheory.Limits.preservesFiniteColimits_op`,
 `CategoryTheory.Limits.preservesFiniteLimits_op`,
+`CategoryTheory.Limits.preservesFiniteLimits_of_op`,
+`CategoryTheory.Limits.preservesFiniteColimits_of_op`,
 `CategoryTheory.ShortComplex.shortExact_iff_op`.
 
 **Checks.**
@@ -459,7 +469,7 @@ uses only Mathlib.
 Mathlib makes `Ind C` abelian for a small abelian `C` (§4.1). This layer removes the smallness
 (§4.2), dualizes to `Pro A` and iterates (§4.3). The preadditive structure appears here only as part
 of the abelian one; the preadditive structure of `Ind C` and `Pro C` for a merely preadditive `C` is
-left to IndAndProObjectsPartII (see Scope and ownership).
+outside this roadmap and planned as IndAndProObjectsPartII (see Scope and ownership).
 
 ### 4.1 Mathlib's structures for a small category
 
@@ -473,7 +483,7 @@ colimits, `Ind C` is preadditive with finite biproducts (the anonymous instances
 OAI26lib proves the Grothendieck instance again (IndBasic.lean, the instance after
 CategoryTheory.Ind.abelian) and a preadditive structure with finite biproducts on `Ind C` for every
 preadditive `C` with finite colimits (IndBasic.lean, CategoryTheory.Ind.preadditive); that general
-preadditive structure is treated in IndAndProObjectsPartII.
+preadditive structure is outside this roadmap and planned as IndAndProObjectsPartII.
 
 *Needs:* §1.1, §1.2; Mathlib the anonymous instances of
 `Mathlib/CategoryTheory/Abelian/Indization.lean` and `Mathlib/CategoryTheory/Preadditive/Indization.lean`,
@@ -483,8 +493,8 @@ preadditive structure is treated in IndAndProObjectsPartII.
 ### 4.2 Ind of an abelian category
 
 Let `C` be abelian with morphisms in `Type v` and objects in any universe. Prove that `Ind C` is
-abelian (proved in OAI26lib, IndBasic.lean, CategoryTheory.Ind.abelian; for the dual statement on
-pro-objects, Isa02, §7). Prove the sum formula: if `f, g : X → Y` are presented over one small filtered index
+abelian (proved in OAI26lib, IndBasic.lean, CategoryTheory.Ind.abelian; the dual statement on
+pro-objects is stated in Isa02, §7, with the proof referred to Artin–Mazur). Prove the sum formula: if `f, g : X → Y` are presented over one small filtered index
 `I`, that is, there are isomorphisms `X ≅ “colim” F` and `Y ≅ “colim” G` and natural
 transformations `φ, ψ : F → G` such that `f` and `g` correspond to `“colim” φ` and `“colim” ψ`,
 then `f + g` corresponds to `“colim” (φ + ψ)` under the same isomorphisms; equivalently, the
@@ -546,7 +556,8 @@ instances of `Mathlib/CategoryTheory/Limits/Indization/Category.lean` at lines 1
 
 ### 4.3 Pro of an abelian category; iterates
 
-Let `A` be abelian with morphisms in `Type v`. Prove that `Pro A` is abelian (Isa02, §7); for a small
+Let `A` be abelian with morphisms in `Type v`. Prove that `Pro A` is abelian (stated in Isa02, §7,
+with the proof referred to Artin–Mazur); for a small
 `A` this is also the instance of §4.1 for `Aᵒᵖ`, read in the opposite. Prove that `IP(A) = Ind(Pro A)`
 is abelian by §4.2, and, by induction, that every category obtained from `A` by finitely many
 applications of Ind and Pro is abelian. The route is by duality from §4.2: `Aᵒᵖ` is abelian (the
@@ -555,7 +566,7 @@ abelian by §4.2, and so is its opposite `Pro A`; the iterates follow from §4.2
 induction on the number of letters, since each stage again has morphisms in `Type v` (§1.1, §1.3).
 This route is an outline.
 
-*Needs:* §1.3, §3.3, §4.2; Mathlib the anonymous instance of
+*Needs:* §1.1, §1.3, §3.3, §4.1, §4.2; Mathlib the anonymous instance of
 `Mathlib/CategoryTheory/Abelian/Opposite.lean` at line 25.
 
 **Checks.**
@@ -580,7 +591,7 @@ This route is an outline.
 
 ### Dependencies
 
-§4.1 is Mathlib's; §4.2 uses §1.2, §1.4, §4.1 and Mathlib; §4.3 uses §1.3, §3.3 and §4.2.
+§4.1 is Mathlib's; §4.2 uses §1.2, §1.4, §4.1 and Mathlib; §4.3 uses §1.1, §1.3, §3.3, §4.1 and §4.2.
 
 ## Layer 5: Exact filtered colimits in Ind and exact cofiltered limits in Pro
 
@@ -596,9 +607,9 @@ Mathlib proves that for every small filtered `J` in `Type v` colimits of shape `
 lines 32 and 36): the colimit functor from diagrams `J → Ind C` to `Ind C` preserves finite limits.
 
 Prove the general form: for every `C` with morphisms in `Type v` such that `Ind C` has finite limits,
-and for every filtered essentially small `J`, colimits of shape `J` are exact in `Ind C` (proved in
-OAI26lib, Presentation.lean, hasExactFilteredColimitsOfShape_small, for `C` with finite limits, with
-the passage to essentially small shapes in the lemmas before it). The route (an outline): for
+and for every filtered essentially small `J`, colimits of shape `J` are exact in `Ind C` (OAI26lib
+proves the case of `C` with finite limits: Presentation.lean, hasExactFilteredColimitsOfShape_small,
+with the passage to essentially small shapes in the lemmas before it). The route (an outline): for
 `J` small, the inclusion of `Ind C` into presheaves creates colimits of shape `J` (the anonymous
 instance of `Mathlib/CategoryTheory/Limits/Indization/Category.lean` at line 132); it preserves every
 limit that exists in `Ind C`, since its value at `A` is `Hom(y(A), −)` (`CategoryTheory.yonedaEquiv`,
@@ -731,8 +742,8 @@ this identification the limit of the morphism, followed by the isomorphism to th
 vertex, is the induced morphism from `X`. For the instance, a cofiltered category is connected and
 `Pro A` is abelian (§4.3).
 
-*Needs:* §4.3, §5.3; Mathlib `CategoryTheory.NatTrans.epi_iff_epi_app`,
-`CategoryTheory.Limits.isLimitConstCone`.
+*Needs:* Mathlib `CategoryTheory.NatTrans.epi_iff_epi_app`, `CategoryTheory.Limits.isLimitConstCone`;
+and, for the instance in `D = Pro A`, §4.3 and §5.3.
 
 **Checks.**
 
@@ -751,7 +762,8 @@ vertex, is the induced morphism from `X`. For the instance, a cofiltered categor
 ### Dependencies
 
 §5.1 uses §1.1, §1.2 and §1.4; §5.2 uses §1.4, §4.2 and §5.1; §5.3 uses §1.4, §3.3, §3.4 and §5.1;
-§5.4 uses §3.3, §3.4, §4.3, §5.2 and §5.3; §5.5 uses §4.3 and §5.3.
+§5.4 uses §3.3, §3.4, §4.3, §5.2 and §5.3; §5.5 uses only Mathlib for its statement on an arbitrary
+abelian `D`, and §4.3 and §5.3 for its instance in `D = Pro A`.
 
 ## Layer 6: The two embeddings
 
@@ -801,8 +813,9 @@ sends an initial object `A` to an initial object `c(A)` (`CategoryTheory.Limits.
 ### 6.3 Colimits and finite limits under the constant embedding
 
 For every `C` with morphisms in `Type v`, prove that `c` preserves every colimit that exists in `C`,
-of any shape and size, and every finite limit that exists in `C` (proved in OAI26lib, IndBasic.lean,
-the instances for Pro.const). The route (an outline): `c` is obtained from the ind-embedding of `Cᵒᵖ` by passing to
+of any shape and size, and every finite limit that exists in `C` (OAI26lib proves the case of shapes
+in `Type v` and the finite limits: IndBasic.lean, the instances for Pro.const; the extension to shapes
+of every size is deduced in the route). The route (an outline): `c` is obtained from the ind-embedding of `Cᵒᵖ` by passing to
 opposites (`TauCeti.Pro.const`); that embedding preserves limits of every size and finite colimits
 (§6.1 for `Cᵒᵖ`), and `CategoryTheory.Limits.preservesColimitsOfSize_rightOp`, for every pair of
 universe levels of the shape, and `CategoryTheory.Limits.preservesFiniteLimits_rightOp` give the
@@ -991,7 +1004,7 @@ Under the exactness hypothesis, the colimit of the `S_t(j)` maps monomorphically
 their supremum `V_t`, hence isomorphically, and pullback along `u` commutes with this colimit; so the
 pullbacks have supremum `R`.
 
-*Needs:* §1.2, §3.1, §3.3, §6.1, §6.2; Mathlib `CategoryTheory.Ind.isSeparating_range_yoneda`,
+*Needs:* §1.2, §3.1, §3.3, §4.3, §6.1, §6.2; Mathlib `CategoryTheory.Ind.isSeparating_range_yoneda`,
 `CategoryTheory.IsCardinalPresentable.exists_hom_of_isColimit`,
 `CategoryTheory.IsCardinalPresentable.exists_eq_of_isColimit`; Tau Ceti the anonymous instance of
 `TauCeti/CategoryTheory/Presentable/Ind.lean` at line 61.
@@ -1026,22 +1039,29 @@ pullbacks have supremum `R`.
 
 §6.1 uses §§1.1–1.2; §6.2 uses §1.3; §6.3 uses §1.3 and §6.1; §6.4 uses §§6.1–6.3; §6.5 uses §4.2,
 §4.3, §6.1, §6.3 and §6.4; §6.6 uses §4.1, §6.1 and §6.2; §6.7 uses §1.1, §1.3, §4.2, §4.3 and
-§§6.1–6.5; §6.8 uses §1.2, §3.1, §3.3, §6.1 and §6.2.
+§§6.1–6.5; §6.8 uses §1.2, §3.1, §3.3, §6.1 and §6.2, and also §4.3 for its two consequences, which
+concern the zero morphisms of `Pro C` for an abelian `C`.
 
 ## Downstream consumers
 
-- IndAndProObjectsPartII, the sequel that treats the Hom formulas, the additive structure of `Ind C`
-  and `Pro C` for a preadditive `C`, level representations and the prolongation of functors, uses
-  §1.4, §§3.1–3.3, §§4.1–4.3, §6.1, §6.3 and §6.7; its abelian statements rest on §4.2 and §4.3.
-- IndAndProObjectsPartIII, the sequel that treats realization, the universal property of `Ind C`,
-  extension-closed essential images, ind-objects of noetherian objects and the comparison of Ext
-  groups, uses §1.2, §1.4, §3.3, §4.2, §4.3, §5.1, §5.2, §6.1, §6.4, §6.5 and §6.7.
-- In the family of the end goal: ArithmeticPacketsAndBandTestsPartII uses Layer 4 and Layer 5
-  (the abelian structure and exact cofiltered limits in `Pro A`);
-  CellCochainsAndColouredContractionsPartIII uses Layer 6 (the embeddings and their composites);
-  CompactResiduesAndPortConstancy uses §5.3, §5.4 and Layer 6; ResidueRecurrenceAndMarkedQuotientsPartIV
-  uses Layer 6. BandsAndRealizationOfWideSystemsPartIII, ChangeOfPoolAndArithmeticLieCoordinatesPartIV
-  and CourseArenasFeesAndRoundsPartIII also use this Part.
+- IndAndProObjectsPartII, the planned sequel that will treat the Hom formulas, the additive structure
+  of `Ind C` and `Pro C` for a preadditive `C`, level representations and the prolongation of
+  functors, will use §1.4, §§3.1–3.3, §§4.1–4.3, §6.1, §6.3 and §6.7; its abelian statements, those
+  of IndAndProObjectsPartII §3(c) and IndAndProObjectsPartII §6(b), will rest on §4.2 and §4.3, and
+  the additive structures of IndAndProObjectsPartII §1(f) and IndAndProObjectsPartII §2(c) will not
+  rest on Layer 4.
+- IndAndProObjectsPartIII, the planned sequel that will treat realization, the universal property of
+  `Ind C`, extension-closed essential images, ind-objects of noetherian objects and the comparison of
+  Ext groups, will use §1.2, §1.4, §3.3, §4.2, §4.3, §5.1, §5.2, §6.1, §6.4, §6.5 and §6.7; its
+  statements in IndAndProObjectsPartIII §2, IndAndProObjectsPartIII §4 and IndAndProObjectsPartIII §5
+  will rest on §4.2 and §4.3.
+- In the family of the end goal, planned roadmaps: ArithmeticPacketsAndBandTestsPartII will use
+  Layer 4 and Layer 5 (the abelian structure and exact cofiltered limits in `Pro A`);
+  CellCochainsAndColouredContractionsPartIII will use Layer 6 (the embeddings and their composites);
+  CompactResiduesAndPortConstancy will use §5.3, §5.4 and Layer 6;
+  ResidueRecurrenceAndMarkedQuotientsPartIV will use Layer 6. BandsAndRealizationOfWideSystemsPartIII,
+  ChangeOfPoolAndArithmeticLieCoordinatesPartIV and CourseArenasFeesAndRoundsPartIII will also use
+  this Part.
 
 ## Scope and ownership
 
@@ -1071,12 +1091,13 @@ and of initial objects (Tau Ceti, §6.2). AdicSpacesPartII §R0.19.9 plans the p
 formula and AdicSpacesPartII §R0.19.12 the change of index universe; Tau Ceti realises both, and this
 roadmap uses them through those declarations.
 
-Left to the sequels: the Hom formulas, the preadditive structure of `Ind C` and `Pro C` for every
-preadditive `C` with the additivity of `y` and `c` there, level representations, the isomorphism test
-and the prolongation of functors are treated in IndAndProObjectsPartII; realization, the universal
-property of `Ind C`, extension-closed essential images, ind-objects of noetherian objects and the
-comparison of Ext groups in IndAndProObjectsPartIII. §6.6 is the special case, for Mathlib's
-structure on a small preadditive `C`, of the general additivity that IndAndProObjectsPartII states;
+Outside this roadmap and planned as its sequels: the Hom formulas, the preadditive structure of
+`Ind C` and `Pro C` for every preadditive `C` with the additivity of `y` and `c` there, level
+representations, the isomorphism test and the prolongation of functors are planned as
+IndAndProObjectsPartII; realization, the universal property of `Ind C`, extension-closed essential
+images, ind-objects of noetherian objects and the comparison of Ext groups as
+IndAndProObjectsPartIII. §6.6 is the special case, for Mathlib's structure on a small preadditive
+`C`, of the general additivity that IndAndProObjectsPartII is planned to state;
 the two preadditive structures agree by `CategoryTheory.subsingleton_preadditive_of_hasBinaryBiproducts`.
 This roadmap does not treat ∞-categorical or stable ind-categories.
 
@@ -1118,6 +1139,7 @@ This roadmap does not treat ∞-categorical or stable ind-categories.
   `CategoryTheory.Limits.limitOpIsoOpColimit`, `CategoryTheory.Limits.hasLimitsOfShape_op_of_hasColimitsOfShape`,
   `CategoryTheory.Limits.hasLimitsOfShape_of_hasColimitsOfShape_op`,
   `CategoryTheory.Limits.preservesFiniteColimits_op`, `CategoryTheory.Limits.preservesFiniteLimits_op`,
+  `CategoryTheory.Limits.preservesFiniteLimits_of_op`, `CategoryTheory.Limits.preservesFiniteColimits_of_op`,
   `CategoryTheory.Limits.preservesColimitsOfSize_rightOp`, `CategoryTheory.Limits.preservesFiniteLimits_rightOp`,
   `CategoryTheory.Functor.rightOp_additive`, the anonymous instance `Abelian Cᵒᵖ` of
   `Mathlib/CategoryTheory/Abelian/Opposite.lean` (line 25), `CategoryTheory.ShortComplex.shortExact_iff_op`.

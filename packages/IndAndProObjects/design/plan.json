@@ -2,7 +2,7 @@
  "roadmap": "IndAndProObjects",
  "title": "ind-objects and pro-objects",
  "parent": null,
- "summary": "General library of ind-objects and pro-objects of a category C with morphisms in Type v and objects in any universe, serving the Birch–Swinnerton-Dyer formula for abelian varieties stated by LeadingTermsOfLFunctionsOfAbelianVarieties through the family roadmaps that use ind- and pro-objects of abelian categories and the sequels IndAndProObjectsPartII and IndAndProObjectsPartIII. It adds the limits and colimits of Pro C and essentially small shapes, equivalences induced by equivalences of categories, the duality Ind C ≌ (Pro Cᵒᵖ)ᵒᵖ, exactness under opposites, the abelian structure of Ind A and Pro A and all finite iterates for every abelian A, exact filtered colimits in Ind and exact cofiltered limits (AB5*) in Pro, and the properties of the embeddings y and c and their composites along finite words.",
+ "summary": "General library of ind-objects and pro-objects of a category C with morphisms in Type v and objects in any universe, serving the Birch–Swinnerton-Dyer formula for abelian varieties planned to be stated by LeadingTermsOfLFunctionsOfAbelianVarieties through the planned family roadmaps that will use ind- and pro-objects of abelian categories and the planned sequels IndAndProObjectsPartII and IndAndProObjectsPartIII. It adds the limits and colimits of Pro C and essentially small shapes, equivalences induced by equivalences of categories, the duality Ind C ≌ (Pro Cᵒᵖ)ᵒᵖ, exactness under opposites, the abelian structure of Ind A and Pro A and all finite iterates for every abelian A, exact filtered colimits in Ind and exact cofiltered limits (AB5*) in Pro, and the properties of the embeddings y and c and their composites along finite words.",
  "baseline": {
   "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
   "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
@@ -100,7 +100,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "Presentation.lean, hasFilteredColimitsOfShape_small, hasCofilteredLimitsOfShape_small and the essentially small shape instances; KS06 Theorem 6.1.8 and Propositions 6.1.16–6.1.18 for the Ind half; Isa02 Proposition 3.2 for finite limits in Pro C"
+      "where": "Presentation.lean, hasFilteredColimitsOfShape_small, hasCofilteredLimitsOfShape_small and the essentially small shape instances; KS06 Theorem 6.1.8 and Propositions 6.1.16–6.1.18 for the Ind half; Isa02 Proposition 3.2 for limits of finite loopless shapes in Pro C, which give all finite limits through finite products and equalizers"
      },
      "prerequisites": [
       "target:1.1",
@@ -152,7 +152,7 @@
       {
        "name": "empty category",
        "kind": "degenerate",
-       "statement": "For C empty, Ind C and Pro C are empty; the filtered and cofiltered clauses hold vacuously and the clauses with a hypothesis on C are not triggered (no initial or terminal object)."
+       "statement": "For C empty, Ind C and Pro C are empty; the filtered and cofiltered clauses hold vacuously. The clauses whose hypothesis includes the empty diagram (finite or small limits and colimits, finite products and coproducts, products and coproducts indexed by an empty type) are not triggered (no initial or terminal object); those on equalizers, coequalizers and products or coproducts of a nonempty shape are triggered, since C has every limit and colimit of a nonempty shape vacuously, and hold vacuously."
       },
       {
        "name": "ℕ as an essentially small shape",
@@ -425,6 +425,8 @@
       "mathlib:CategoryTheory.Limits.limitOpIsoOpColimit",
       "mathlib:CategoryTheory.Limits.preservesFiniteColimits_op",
       "mathlib:CategoryTheory.Limits.preservesFiniteLimits_op",
+      "mathlib:CategoryTheory.Limits.preservesFiniteLimits_of_op",
+      "mathlib:CategoryTheory.Limits.preservesFiniteColimits_of_op",
       "mathlib:CategoryTheory.ShortComplex.shortExact_iff_op"
      ],
      "api": [
@@ -494,7 +496,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "IndBasic.lean, CategoryTheory.Ind.abelian; Isa02 Section 7 for the dual statement on pro-objects"
+      "where": "IndBasic.lean, CategoryTheory.Ind.abelian; the dual statement on pro-objects is stated in Isa02 Section 7, with the proof referred to Artin–Mazur"
      },
      "prerequisites": [
       "target:1.2",
@@ -564,11 +566,13 @@
      ],
      "locator": {
       "source": "Isa02",
-      "where": "Section 7 (opening paragraph)"
+      "where": "Section 7 (opening paragraph: stated, with the proof referred to Artin–Mazur)"
      },
      "prerequisites": [
+      "target:1.1",
       "target:1.3",
       "target:3.3",
+      "target:4.1",
       "target:4.2",
       "mathlib:CategoryTheory.instAbelianOpposite"
      ],
@@ -615,7 +619,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "Presentation.lean, hasExactFilteredColimitsOfShape_small and the lemmas before it"
+      "where": "Presentation.lean, hasExactFilteredColimitsOfShape_small and the lemmas before it: the case of C with finite limits"
      },
      "prerequisites": [
       "target:1.1",
@@ -866,7 +870,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "IndBasic.lean, the instances for Pro.const"
+      "where": "IndBasic.lean, the instances for Pro.const: the case of shapes in Type v (PreservesColimits, that is PreservesColimitsOfSize.{v, v}) and the finite limits; the extension to shapes of every size is deduced in the route"
      },
      "prerequisites": [
       "target:1.3",
@@ -1076,6 +1080,7 @@
       "target:1.2",
       "target:3.1",
       "target:3.3",
+      "target:4.3",
       "target:6.1",
       "target:6.2",
       "mathlib:CategoryTheory.Ind.isSeparating_range_yoneda",
@@ -1135,11 +1140,11 @@
  "consumers": [
   {
    "roadmap": "IndAndProObjectsPartII",
-   "what": "Hom formulas, the preadditive structure for preadditive C, level representations, prolongation of functors; uses §1.4, §§3.1–3.3, §§4.1–4.3, §6.1, §6.3, §6.7"
+   "what": "Hom formulas, the preadditive structure for preadditive C, level representations, prolongation of functors; will use §1.4, §§3.1–3.3, §§4.1–4.3, §6.1, §6.3, §6.7; IndAndProObjectsPartII §3(c) and §6(b) will rest on 4.2 and 4.3, its §1(f) and §2(c) not"
   },
   {
    "roadmap": "IndAndProObjectsPartIII",
-   "what": "realization, universal property of Ind C, extension-closed essential images, noetherian objects, Ext comparison; uses §1.2, §1.4, §3.3, §4.2, §4.3, §5.1, §5.2, §6.1, §6.4, §6.5, §6.7"
+   "what": "realization, universal property of Ind C, extension-closed essential images, noetherian objects, Ext comparison; will use §1.2, §1.4, §3.3, §4.2, §4.3, §5.1, §5.2, §6.1, §6.4, §6.5, §6.7; IndAndProObjectsPartIII §2, §4 and §5 will rest on 4.2 and 4.3"
   },
   {
    "roadmap": "ArithmeticPacketsAndBandTestsPartII",
@@ -1159,15 +1164,15 @@
   },
   {
    "roadmap": "BandsAndRealizationOfWideSystemsPartIII",
-   "what": "uses this Part (named in the filed text)"
+   "what": "will use this Part (named in the filed text)"
   },
   {
    "roadmap": "ChangeOfPoolAndArithmeticLieCoordinatesPartIV",
-   "what": "uses this Part (named in the filed text)"
+   "what": "will use this Part (named in the filed text)"
   },
   {
    "roadmap": "CourseArenasFeesAndRoundsPartIII",
-   "what": "uses this Part (named in the filed text)"
+   "what": "will use this Part (named in the filed text)"
   }
  ],
  "gaps": []
