@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PositiveHermiteInterpolation"
+
+[[source]]
+id = "OAI26AHPI"
+authors = "OpenAI"
+title = "Artin holomorphy and positive interpolation"
+year = 2026
+venue = "OpenAI Math Release preprint, December 25, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definitions 6.1, 6.2 and 6.3, with (6.1) and (6.2)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T10:19:00Z"
+sha256 = "3e1c369c635ffd3428b690c7afb231ba6f17d754a9d49a4ccdcbccd12d303d99"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Folder preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026 of openai/math at commit a2bbc6f, Apache-2.0. Printed page numbers equal the page positions (running heads checked on pp. 22 and 23). Section 6.1, p. 22: Definition 6.1 (exponential decay), Definition 6.2 (Hermite data) with (6.1), Definition 6.3 (room at a point) with (6.2). Theorem 6.4 (p. 23) belongs to Part II and is compared only."
+cited_for = ["1", "2", "3"]
+
+[[source]]
+id = "OAI26AHPIlib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Decay.lean and the files named in version_note"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Decay.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Decay.lean"
+fetched_at = "2027-01-02T10:20:32Z"
+sha256 = "03f530eeb8b6b378531678ccf1ffcd854772430fdbfa4fb992306d93a373ddd0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Commit a2bbc6f of openai/math, Apache-2.0. Keyed by BSD/P1/Decay.lean; the files BSD/P1/{DecayBasic, DecayExp, Laplace, Inversion, Window, Continuous, Interpolation/Match, Sparse, Room, InterpolationUpper, InterpolationMain}.lean and BSD/CommonStep.lean were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6"]
