@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularPoissonGeometry~6",
+  "head": "400e1e6773ee486c97678338a53398b16fee121f",
+  "pr": 10052,
+  "folder": "SingularPoissonGeometry",
+  "date": "2027-01-02",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review of 23 sections, all 15 sampled targets and 10 previous findings. Checked ACG and Michor in author copies and recorded unavailable texts. Tested signs, boundary cases and the three headline uses. Checked the pins, main, open work, supplier citations, PR description and fingerprints. Targeted build, dependency, section and supplier-gap checks passed. Three local action bindings were false positives. Direct elaboration gave only sorry warnings. Checked all 19 elaborated signatures, 10 tactic probes and a downstream reduction statement.",
+  "text": "dc4619934734e83e",
+  "supplier_gaps": "add"
+ }
+}
