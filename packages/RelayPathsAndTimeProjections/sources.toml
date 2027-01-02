@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RelayPathsAndTimeProjections"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P4/Relay: Defs.lean, Basic.lean, Attach.lean, Path.lean, Support.lean, Recipe.lean, Fan/Evaluations.lean, Fan/Good.lean, Layout.lean, Bounds.lean, Gauge.lean; BSD/P4/Word.lean, BSD/P4/Sector.lean"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P4/Relay/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P4/Relay/Defs.lean"
+fetched_at = "2027-01-02T12:52:51Z"
+sha256 = "7f0c64424f4378ee66cfc8d7f484193acd0d588e32fab9dedf3bf7210599b6d9"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Commit a2bbc6f (head of 2026-12-31) of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by BSD/P4/Relay/Defs.lean; Basic, Attach, Path, Support, Recipe, Fan/Evaluations, Fan/Good, Layout, Bounds and Gauge under BSD/P4/Relay, and BSD/P4/Word and BSD/P4/Sector, were read at the same commit through the same service, and none of the thirteen files has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
+
+[[source]]
+id = "OAI26SAC3"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology III. Periods, heights and regulators"
+year = 2026
+venue = "OpenAI Math Release preprint, December 25, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Section 45 (From face cochains to paired terms, p. 309): Subsection 45.1, Definition 45.1 (Relay), Definition 45.2 (Delay of a path) and Lemma 45.3 (Persistence of offsets) on p. 309, its proof continuing on p. 310; Subsection 45.2, Definition 45.4 (Residual summands) and Theorem 45.5 (Paired cochain complex) on p. 310"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T12:55:08Z"
+sha256 = "7aafcdcb865bf740f43ac0350369b9ae04b6d8720c0a382fa5f5ffc1e0a05aad"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026 of openai/math at commit 0364b3e, Apache-2.0; the same key and blob as OAI26SAC3 in the other packages of this collection (paper.pdf is unchanged at the head a2bbc6f of 2026-12-31). Printed page numbers read from the running heads of pp. 309 and 310. Compared only (the comparison section); no statement rests on it."
+cited_for = ["16"]
