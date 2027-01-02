@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ControlledMatricesAndLicensedPresentationsPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+version_note = "Commit a2bbc6f (the December 31 head), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by BSD/Log/BaseChange.lean; BSD/Log/{Based, VPVector, VectorTensor, Scope, Relax, Bundle}.lean, BSD/ControlVector.lean and BSD/SharedCatVector.lean read at the same commit (same blobs as at 0364b3e; no sorry or axiom). Same key as the collection's other manifests."
+locator_scheme = "section"
+locator = "folder lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD: Log/BaseChange.lean and the files named in the filed Source lines"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Log/BaseChange.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Log/BaseChange.lean"
+fetched_at = "2027-01-02T12:58:02Z"
+sha256 = "c73d6c804e03d5fe739ef1e29ff6373d95e381d436de965b18c15bdccd6c9c95"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["provenance"]
+
+[[source]]
+id = "OAI26SAC1"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology I. Construction and Riemann–Roch"
+year = 2026
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026 of the authors' repository openai/math, commit a2bbc6f, Apache-2.0; machine-written, not refereed. Printed page numbers equal the page positions (checked at pp. 54-55). Compared only (filed section 13); no statement rests on it."
+locator_scheme = "theorem"
+locator = "Definition 9.2 (pp. 54-55); Definition 9.4 (p. 55)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T13:00:48Z"
+sha256 = "21323c3f3258581e5b81f430eeedfbe57edfb272678686cc890a12df74741ac7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["13"]
+
+[[source]]
+id = "OAI26SAC2"
+authors = "OpenAI"
+title = "Synthetic arithmetic cohomology II. Comparison to Galois cohomology"
+year = 2026
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026 of openai/math, commit a2bbc6f, Apache-2.0; machine-written, not refereed. Printed page numbers equal the page positions (checked at pp. 46-47). Compared only (filed section 13)."
+locator_scheme = "theorem"
+locator = "Definition 8.11 (p. 46); Corollary 8.13 with its proof (p. 47)"
+url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf"
+fetched_at = "2027-01-02T13:01:33Z"
+sha256 = "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["13"]
