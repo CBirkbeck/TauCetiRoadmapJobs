@@ -220,8 +220,8 @@ Let `Y : I → C` be small cofiltered and `A` an object of `C`. By Tau Ceti:
 
 The first two statements say that `c(A)` is cocompact for the cofiltered limit `“lim” Y` of the
 objects `c(Y_i)`; §1.4 extends this to cofiltered limits of arbitrary pro-objects. OAI26lib proves
-the first two statements for limits of arbitrary diagrams in `Pro C` (Presentation.lean, the
-pro-object stage lemmas stage and stage_eq_iff).
+the first two statements for limits of essentially small cofiltered diagrams of arbitrary pro-objects
+(Presentation.lean, the pro-object stage lemmas stage and stage_eq_iff).
 
 *Needs:* Tau Ceti `TauCeti.Pro.exists_π_comp_const_map_eq`, `TauCeti.Pro.π_comp_const_map_eq_iff`,
 `TauCeti.Pro.π_comp_const_map_map_eq_iff`, `TauCeti.Pro.constHomEquiv`,
@@ -562,10 +562,11 @@ cancels a monomorphism and an epimorphism as in §2.4.
 
 **Checks.**
 
-- One representative does not determine `φ`. Let `A` be the abelian groups, `X_i = ℤ` over the index
-  with one object, and `Y_k` the diagram `ℤ → 0` on the category `b₁ → b₀`, whose transition maps
-  are epimorphisms; `b₁` is initial, so `“lim” Y_k ≅ c(ℤ)`. The zero map and the identity of `c(ℤ)`
-  have the same coordinate at `b₀`, the unique element of `Hom(ℤ, 0)`, and differ.
+- One representative does not determine `φ`. Let `A` be the abelian groups, `I` and `K` each have
+  one object and only its identity, `X_i = ℤ` over the index with one object, and `Y_k` the diagram
+  `ℤ → 0` on the category `b₁ → b₀`. The hypotheses of the section hold, the only transition maps of
+  `X_i` and of `Q` being identities; `b₁` is initial, so `“lim” Y_k ≅ c(ℤ)`. The zero map and the
+  identity of `c(ℤ)` have the same coordinate at `b₀`, the unique element of `Hom(ℤ, 0)`, and differ.
 
 ### Examples
 
@@ -883,10 +884,14 @@ witness `(j, a, r)` at `i` put `t_i = r ∘ s_j`; for `u : i → i′` and witne
 the two constructions are inverse, as `α_i ∘ r ∘ s_j = G(a) ∘ s_j = s_i` and
 `r ∘ α_j ∘ t_j = F(a) ∘ t_j = t_i`. The colimit form is dual. (7): (2) with `H = c`, then (6); for
 `I` small cofiltered, `lim(c ∘ F)` is `“lim” F` with its stage projections
-(`TauCeti.Pro.mkConeIsLimit`). Statements 1–5 and the limit form of statement 6 are proved in
-OAI26lib (ProIso.lean: NatTrans.IsProIso with of_isIso, whiskerRight, of_whiskerRight, comp,
-left_of_comp, right_of_comp, of_left_right, whiskerLeft and isIso_lim), and statement 7 there too
-(IsProIso.isIso_pro); the colimit form of statement 6 rests on the route above.
+(`TauCeti.Pro.mkConeIsLimit`). Statements 1–5 are proved in OAI26lib (ProIso.lean:
+NatTrans.IsProIso with of_isIso, whiskerRight, of_whiskerRight, comp, left_of_comp, right_of_comp,
+of_left_right and whiskerLeft). OAI26lib proves the case of the limit form of statement 6 in which
+`I` is cofiltered or empty and both limits exist, with the conclusion that the induced map of limits
+is an isomorphism (isIso_lim), and the case of statement 7 in which `I` is cofiltered or empty and
+`Pro C` has all limits of shape `I` (IsProIso.isIso_pro); the rest of statements 6 and 7, the
+bijection of cones, the transfer of existence and the colimit form included, rests on the route
+above.
 
 *Needs:* §§4.1 and 4.2; Tau Ceti `TauCeti.Pro.mkConeIsLimit`.
 
@@ -1260,13 +1265,15 @@ both halves and IndAndProObjects Layer 4. Additivity: for `f, f′ : X → X′`
 `X′ ≅ “colim” G`, so `f + f′ = ι_j ∘ y(h + h′)` (§1.6), and `Ind Φ ∘ y ≅ y ∘ Φ` is additive (§§5.3
 and 1.6); `Pro Φ` by duality. Fourth, all small colimits: `Ind C` has finite colimits and small
 filtered colimits (IndAndProObjects §1.4), `Ind Φ` preserves both (the third step and §6.1), and §6.4
-with `w = v` applies; `Pro Φ` by the dual half of §6.4. The preservation of finite limits and
-finite colimits is proved in OAI26lib (IndExact.lean, the preservation instances for Ind.map and
-Pro.map), and so is the consequence for all small colimits and limits (All.lean, the
-PreservesColimits instance for Ind.map and the PreservesLimits instance for Pro.map); OAI26lib proves
-the case of additivity for abelian `C` and `D` (IndExact.lean, the additivity instances for Ind.map
-and Pro.map) and the case of the consequence for shapes in `Type 0` (All.lean, the instances of
-priority 50).
+with `w = v` applies; `Pro Φ` by the dual half of §6.4. OAI26lib proves the case of the
+preservation of finite limits, respectively finite colimits, in which `D` also has finite limits,
+respectively finite colimits (IndExact.lean, the preservation instances for Ind.map and Pro.map),
+and the case of the consequence for all small colimits and limits in which `D` also has finite
+colimits, respectively finite limits (All.lean, the PreservesColimits instance for Ind.map and the
+PreservesLimits instance for Pro.map), with its restriction to shapes in `Type 0` (All.lean, the
+instances of priority 50); it proves the case of additivity for abelian `C` and `D` (IndExact.lean,
+the additivity instances for Ind.map and Pro.map). The rest of the statement rests on the route
+above.
 
 *Needs:* §§1.4, 1.6, 5.3, 6.1 and 6.4; IndAndProObjects §§1.4, 3.2, 3.3, 4.2, 4.3 and 6.1; Mathlib
 the anonymous instances of `Mathlib/CategoryTheory/Limits/Indization/Category.lean` at lines 236 and
@@ -1341,11 +1348,13 @@ so `colim X` is a colimit of that diagram, and `F`, preserving it and each `Q_S`
 `colim X`. The dual is the same argument in `Cᵒᵖ`. When `C` has all colimits of filtered shapes in
 `Type w`, `CategoryTheory.Limits.preservesColimits_of_preservesCoequalizers_and_coproducts` with the
 first statement is a shorter route, and dually
-`CategoryTheory.Limits.preservesLimits_of_preservesEqualizers_and_products`. The global statements
-are proved in OAI26lib (All.lean, preservesColimits_of_finite_and_filtered and
-preservesLimits_of_finite_and_cofiltered); OAI26lib proves the case of the first statement in which
-`C` has finite coproducts and filtered colimits of shapes in `Type w` and `F` preserves them (All.lean,
-preservesCoproducts_of_finite_and_filtered).
+`CategoryTheory.Limits.preservesLimits_of_preservesEqualizers_and_products`. OAI26lib proves the
+case of the second statement in which `C` has all colimits of filtered shapes in `Type w`, and the
+case of the third in which `C` has all limits of cofiltered shapes in `Type w` (All.lean,
+preservesColimits_of_finite_and_filtered and preservesLimits_of_finite_and_cofiltered), and the case
+of the first statement in which `C` has finite coproducts and filtered colimits of shapes in
+`Type w` and `F` preserves them (All.lean, preservesCoproducts_of_finite_and_filtered); the rest of
+the three statements rests on the route above.
 
 *Needs:* Mathlib `CategoryTheory.Limits.CoproductsFromFiniteFiltered.liftToFinsetColimitCocone`,
 `CategoryTheory.Limits.PreservesColimitsOfSize`,

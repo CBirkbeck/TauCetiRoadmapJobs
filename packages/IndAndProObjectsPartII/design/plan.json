@@ -113,7 +113,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "Presentation.lean, the pro-object stage lemmas stage and stage_eq_iff"
+      "where": "Presentation.lean, the pro-object stage lemmas stage and stage_eq_iff (limits of essentially small cofiltered diagrams of arbitrary pro-objects)"
      },
      "prerequisites": [
       "tauceti:TauCeti.Pro.exists_π_comp_const_map_eq",
@@ -244,8 +244,8 @@
       "I small cofiltered, J small filtered"
      ],
      "locator": {
-      "source": "OAI26lib",
-      "where": "BSD/P5/Delta/Completion.lean, FiniteObs.ext (a related cancellation for honest limits over ℕᵒᵖ; the criterion is this roadmap's route)"
+      "source": "proved here",
+      "where": "the route of §1.5 from §1.2 and the Tau Ceti stage lemmas; OAI26lib's BSD/P5/Delta/Completion.lean, FiniteObs.ext, is a related cancellation for honest limits over ℕᵒᵖ, not this criterion, and is not cited for it"
      },
      "prerequisites": [
       "target:1.2",
@@ -474,7 +474,7 @@
       {
        "name": "one_rep_not_enough",
        "kind": "non-example",
-       "statement": "X_i = ℤ, Y_k = (ℤ → 0) on b₁ → b₀: “lim” Y_k ≅ c(ℤ); zero and identity agree at b₀ and differ."
+       "statement": "I and K with one object and only its identity, X_i = ℤ, Y_k = (ℤ → 0) on b₁ → b₀: the hypotheses hold (the transitions of X_i and of Q are identities); “lim” Y_k ≅ c(ℤ); zero and identity agree at b₀ and differ."
       }
      ]
     }
@@ -682,8 +682,8 @@
       "I small filtered"
      ],
      "locator": {
-      "source": "OAI26lib",
-      "where": "ProIso.lean, NatTrans.IsProIso (dual form by this roadmap's route)"
+      "source": "proved here",
+      "where": "§4.1 by duality through IndAndProObjects §§3.2–3.3"
      },
      "prerequisites": [
       "target:4.1",
@@ -760,7 +760,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "ProIso.lean, NatTrans.IsProIso with of_isIso, whiskerRight, of_whiskerRight, comp, left_of_comp, right_of_comp, of_left_right, whiskerLeft, isIso_lim and IsProIso.isIso_pro"
+      "where": "ProIso.lean, NatTrans.IsProIso with of_isIso, whiskerRight, of_whiskerRight, comp, left_of_comp, right_of_comp, of_left_right and whiskerLeft (statements 1–5); special case: isIso_lim (statement 6 for I cofiltered or empty with both limits existing, the map of limits an isomorphism) and IsProIso.isIso_pro (statement 7 for I cofiltered or empty when Pro C has all limits of shape I); the rest by this roadmap's route"
      },
      "prerequisites": [
       "target:4.1",
@@ -1171,7 +1171,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "IndExact.lean (preservation and additivity instances for Ind.map and Pro.map) and All.lean (PreservesColimits for Ind.map, PreservesLimits for Pro.map)"
+      "where": "special case: IndExact.lean (preservation instances for Ind.map and Pro.map, with D also having finite limits, respectively finite colimits; additivity instances for abelian C and D) and All.lean (PreservesColimits for Ind.map, PreservesLimits for Pro.map, with D also having finite colimits, respectively finite limits); the rest by this roadmap's route"
      },
      "prerequisites": [
       "target:1.4",
@@ -1227,8 +1227,8 @@
       "C, D with objects in any universe and morphisms in Type v"
      ],
      "locator": {
-      "source": "KS06",
-      "where": "§6.1 (prolongation of functors, as cited in Tau Ceti's Pro/Map.lean); the adjunction is this roadmap's route"
+      "source": "proved here",
+      "where": "prolongation of the unit and the counit (§§5.2–5.3) and CategoryTheory.Adjunction.mkOfUnitCounit"
      },
      "prerequisites": [
       "target:5.2",
@@ -1271,7 +1271,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "All.lean, preservesColimits_of_finite_and_filtered and preservesLimits_of_finite_and_cofiltered; preservesCoproducts_of_finite_and_filtered (special case of the first statement)"
+      "where": "special case: All.lean, preservesColimits_of_finite_and_filtered and preservesLimits_of_finite_and_cofiltered (C with all colimits of filtered shapes, respectively all limits of cofiltered shapes, in Type w), and preservesCoproducts_of_finite_and_filtered (the first statement when C has finite coproducts and filtered colimits of shapes in Type w and F preserves them); the rest by this roadmap's route"
      },
      "prerequisites": [
       "mathlib:CategoryTheory.Limits.CoproductsFromFiniteFiltered.liftToFinsetColimitCocone",

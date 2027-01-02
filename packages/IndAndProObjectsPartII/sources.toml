@@ -8,7 +8,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer: Presentation.lean (1.2, 1.4, 6.1); IndBasic.lean (1.6); ProIso.lean (4.1, 4.2, 4.4, 5.5); Map.lean (5.1, 5.2, 5.3, 6.1); FullyFaithful.lean (5.1, 5.3); IndExact.lean (3.1, 6.2); All.lean (6.2, 6.4); special cases BSD/P5/Delta/Completion.lean (1.5, 1.6), BSD/P4/Wide/Band/Maps.lean (2.1–2.4), BSD/P3/Replay/Precision.lean (4.1), BSD/SharedCat/PIP.lean (5.4); declarations are named in the README"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer: Presentation.lean (1.2, 1.4, 6.1); ProIso.lean (4.1, 4.4, 5.5; statements 6 and 7 of 4.4 as special cases); Map.lean (5.1, 5.2, 5.3, 6.1); FullyFaithful.lean (5.1, 5.3); IndExact.lean (3.1); special cases IndBasic.lean (1.6), IndExact.lean (6.2), All.lean (6.2, 6.4), BSD/P5/Delta/Completion.lean (1.6), BSD/P4/Wide/Band/Maps.lean (2.1–2.4), BSD/P3/Replay/Precision.lean (4.1), BSD/SharedCat/PIP.lean (5.4); declarations are named in the README"
 url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c/lean/OAI/NumberTheory/BirchSwinnertonDyer/ProIso.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c/lean/OAI/NumberTheory/BirchSwinnertonDyer/ProIso.lean"
 fetched_at = "2027-01-02T12:41:16Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
 version_note = "Commit 0364b3e of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of the family. Keyed by ProIso.lean; the other ten files in the locator were read at the same commit through the same service, and none has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cite by file and declaration name only."
-cited_for = ["1.2", "1.4", "1.5", "1.6", "2.1", "2.2", "2.3", "2.4", "3.1", "4.1", "4.2", "4.4", "5.1", "5.2", "5.3", "5.4", "5.5", "6.1", "6.2", "6.4"]
+cited_for = ["1.2", "1.4", "1.6", "2.1", "2.2", "2.3", "2.4", "3.1", "4.1", "4.4", "5.1", "5.2", "5.3", "5.4", "5.5", "6.1", "6.2", "6.4"]
 
 [[source]]
 id = "Isa02"
@@ -51,7 +51,7 @@ url = "https://doi.org/10.1007/3-540-27950-4"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text. Locators as cited in the docstrings of TauCeti/CategoryTheory/Pro/Hom.lean and Pro/Map.lean (Section 6.1, by duality) and TauCeti/CategoryTheory/Pro/LevelRepresentation.lean (Proposition 6.1.13, by duality); not read here."
-cited_for = ["1.1", "1.3", "3.1", "5.3", "6.3"]
+cited_for = ["1.1", "1.3", "3.1", "5.3"]
 
 [[source]]
 id = "Stacks"
