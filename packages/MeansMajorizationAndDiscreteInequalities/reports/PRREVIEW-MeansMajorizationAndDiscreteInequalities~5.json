@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MeansMajorizationAndDiscreteInequalities~5",
+  "head": "629d14b8ed49357cb44e72a70b2b417fb470b826",
+  "pr": 10861,
+  "folder": "MeansMajorizationAndDiscreteInequalities",
+  "date": "2027-01-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 290dfe9: previous R01 repaired (fingerprint record for 5.1 now strengthened, read as such by the check); 5.1 separable-sum statement and its counterexample recomputed; title and description checked against the head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only, all automatic checks passed, none set aside; one small correction on untouched text of 6.1; Marshall-Olkin-Arnold 3.C.1 not readable (paywalled).",
+  "text": "95e4114b829b77b5",
+  "supplier_gaps": "add"
+ }
+}
