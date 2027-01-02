@@ -1,6 +1,6 @@
 # Roadmap: switches and equations preserving intersection lengths, part I: boxes, boards and their subdivisions
 
-**Summary.** The end goal this roadmap serves is the theorem, stated in the source collection given inputs it names, that for every abelian variety over a number field the order of vanishing of its L-function at s = 1 equals the rank of its group of rational points and the leading coefficient there is the predicted one (LeadingTermsOfLFunctionsOfAbelianVarieties). It is reached through the later parts of this roadmap, among them SwitchesAndEquationsPreservingIntersectionLengthsPartII, SwitchesAndEquationsPreservingIntersectionLengthsPartV, SwitchesAndEquationsPreservingIntersectionLengthsPartVI and SwitchesAndEquationsPreservingIntersectionLengthsPartVII, and through SectionTestsAndAssemblyOfRigidOperatorPresentationsPartIII, SectionTestsAndAssemblyOfRigidOperatorPresentationsPartVII, WideningAndDisplayOfScalarFramesPartIV and FlagsInLatticesWithLengthPartIV, which take from this first part the geometry of boxes and the order theory of lattice-valued boards.
+**Summary.** The end goal this roadmap serves is the theorem, stated in the source collection given inputs it names, that for every abelian variety over a number field the order of vanishing of its L-function at s = 1 equals the rank of its group of rational points and the leading coefficient there is the predicted one (the planned roadmap LeadingTermsOfLFunctionsOfAbelianVarieties). The programme plans to reach it through the later parts of this roadmap, among them SwitchesAndEquationsPreservingIntersectionLengthsPartII, SwitchesAndEquationsPreservingIntersectionLengthsPartV, SwitchesAndEquationsPreservingIntersectionLengthsPartVI and SwitchesAndEquationsPreservingIntersectionLengthsPartVII, and through SectionTestsAndAssemblyOfRigidOperatorPresentationsPartIII, SectionTestsAndAssemblyOfRigidOperatorPresentationsPartVII, WideningAndDisplayOfScalarFramesPartIV and FlagsInLatticesWithLengthPartIV, all of them planned, which will take from this first part the geometry of boxes and the order theory of lattice-valued boards.
 
 This part is general mathematics. Its objects are boxes, families of nonempty closed real intervals indexed by an arbitrary type d of coordinates, with the volume vol_D on a finite set D of coordinates; *gauges*, a ring A (not necessarily commutative) acting on a lattice L with least element ⊥ that carries a size μ, strictly monotone and modular on an ideal of finite elements; and *boards* on D, maps W from boxes to finite elements of L with μ(W(B)) = ρ·vol_D(B) for a density ρ ≥ 0, monotone in the sides in D, whose values meet in ⊥ whenever one box lies before the other in a coordinate of D. On these it builds shift bounds of ring elements, models of presentations by letters and polynomial equations, and the tilings and subdivisions of board values on meshes.
 
@@ -11,13 +11,13 @@ Among its headline theorems:
 - *Point letters act as translations.* In a model of a presentation on D, with values in a ring A, every polynomial with a unit certificate on a subset of D maps to a unit, and the point letter λ(i, a) at a coordinate i ∈ D acts by φ(λ(i, a))·W(B) = W(B + e_i({a})).
 - *Tilings.* For a board on D, a mesh N > 0 and any box B, W(B) is the join of the values of B with its D-sides clamped into the mesh cells [k/N, (k + 1)/N]; and the value of the translated cube [0, ns]^D + x is the join of the values of its n^|D| translated subcubes.
 
-The roadmap stands on Mathlib's nonempty intervals, finite products and suprema, multivariate polynomials and graded monoids, and on Tau Ceti's exact interval sums, restriction of variables, additivity on supremum-independent families and the monotone Cauchy equation. It takes positive valuations, their rigidity and the modular law from ContinuousRankLatticesAndFiltrationsPartIII, applied to the finite elements of a gauge, and it adds to the first layer of IntervalArithmeticAndVerifiedEnclosures the cancellation and width rules of intervals over ordered monoids. Lebesgue measure, Mathlib's box-additive maps and Hadwiger's theorem in IntegralGeometryOfConvexBodies are comparisons only.
+The roadmap stands on Mathlib's nonempty intervals, finite products and suprema, multivariate polynomials and graded monoids, and on Tau Ceti's exact interval sums, restriction of variables and additivity on supremum-independent families. It takes positive valuations, their rigidity and the modular law from ContinuousRankLatticesAndFiltrationsPartIII, applied to the finite elements of a gauge, and it adds to the first layer of IntervalArithmeticAndVerifiedEnclosures the cancellation and width rules of intervals over ordered monoids. Lebesgue measure, Mathlib's box-additive maps, Tau Ceti's monotone Cauchy equation and Hadwiger's theorem in IntegralGeometryOfConvexBodies are comparisons only.
 
 Below, Layer 1 treats boxes, volume on D, clamps and splitting. Layer 2 proves the uniqueness of volume and the rules for strictly monotone modular sizes on an ideal of a lattice. Layer 3 defines gauges and boards and proves splitting, the meet formula and covering by volume and by interiors. Layer 4 treats shift bounds and frozen boards, Layer 5 presentations, models and unit certificates, Layer 6 box filtrations of rings, mesh tilings, cubical subdivisions and inner parallel bodies, and Layer 7 coordinates arranged in axes.
 
 ## How to read the build
 
-The sections are numbered through the seven layers by the numbers 1–20 of the specification, so the minor number of a section is fixed once and for all: 1.1–1.3, 2.4–2.5, 3.6–3.10, 4.11–4.12, 5.13–5.15, 6.16–6.19 and 7.20. Lettered clauses are cited with their section (3.8(c), 6.17(e)). A section the roadmap adds beyond those twenty takes the next free number and stands where its dependencies put it: 2.21 comes before 2.5, which uses it. Clauses added beside the specified ones, in more generality, take the next free letter: 2.4(e), 5.13(d), 5.14(c), 5.15(e) and 6.17(f).
+The sections keep one running number, 1–20, across the seven layers, so the minor number of a section is fixed once and for all: 1.1–1.3, 2.4–2.5, 3.6–3.10, 4.11–4.12, 5.13–5.15, 6.16–6.19 and 7.20. Lettered clauses are cited with their section (3.8(c), 6.17(e)). A section the roadmap adds beyond those twenty takes the next free number and stands where its dependencies put it: 2.21 comes before 2.5, which uses it. Clauses added beside the specified ones, in more generality, take the next free letter: 2.4(e), 5.13(d), 5.14(c), 5.15(e) and 6.17(f).
 
 Layer 1 needs only the libraries and IntervalArithmeticAndVerifiedEnclosures, and Layer 2 needs Layer 1 and ContinuousRankLatticesAndFiltrationsPartIII. Layer 3 needs Layers 1 and 2; Layer 4 needs Layer 3; Layer 5 needs Layer 4; Layer 6 needs Layers 1–3; Layer 7 needs Layer 1 only. The section after the layers lists the consumers.
 
@@ -155,7 +155,7 @@ This layer proves that volume is the only nonnegative (or bounded below), transl
 
 (a) Archimedean form. For reals a, b, c, if n·a ≤ n·b + c for every natural n, then a ≤ b.
 
-(b) Cauchy's equation on the half-line under a one-sided bound (general statement). Let g be a real function on [0, ∞) with g(x + y) = g(x) + g(y) for all x, y ≥ 0, and bounded below on some interval [a, b] with 0 ≤ a < b. Then g(x) = x·g(1) for every x ≥ 0. Its instance where g ≥ 0 on [0, ∞), which makes g monotone there, is Tau Ceti `Monotone.apply_eq_mul_of_map_add` (for additive monotone maps on ℝ≥0); the collection proves that instance for a real function g on ℝ with g ≥ 0 everywhere and g additive on [0, ∞). Compare WW19, Theorem 1 (ii), p. 3, the same conclusion for a function additive on an initial interval [0, a] and bounded below there; its proof extends such a function to an additive function on ℝ and applies Ostrowski's theorem, as stated there on p. 5, that an additive function on ℝ bounded above on a set of positive measure is linear.
+(b) Cauchy's equation on the half-line under a one-sided bound (general statement). Let g be a real function on [0, ∞) with g(x + y) = g(x) + g(y) for all x, y ≥ 0, and bounded below on some interval [a, b] with 0 ≤ a < b. Then g(x) = x·g(1) for every x ≥ 0. Its instance where g ≥ 0 on [0, ∞), which makes g monotone there, is Tau Ceti `Monotone.apply_eq_mul_of_map_add` (for additive monotone maps on ℝ≥0); the collection proves that instance for a real function g on ℝ with g ≥ 0 everywhere and g additive on [0, ∞). Compare WW19, Theorem 1 (ii), p. 3, the same conclusion for a function additive on an initial interval [0, a] and bounded below there. There, case (i) of that theorem, bounded above, is proved on pp. 4–5 by extending the function to an additive function on ℝ and applying the theorem of Ostrowski and Kestelman, quoted on p. 5, that an additive function on ℝ bounded above on a set of positive measure is linear; case (ii) follows in Appendix A, p. 14, by passing to −f.
 
 (c) The one-coordinate case of (d). Let f be a real function on intervals with f(s) ≥ 0, f(s + {a}) = f(s) for every real a, and f(s ⊔ t) = f(s) + f(t) whenever s⁺ = t⁻. Then f(s) = |s|·f([0, 1]) for every interval s.
 
@@ -177,7 +177,9 @@ Route.
 - (d) Induction on D (`Finset.induction_on`). For D = ∅, mix_∅(□(1), B) = B and vol_∅ = 1 (1.2(b)). Adding i ∉ D: (c) for s ↦ f(B[i↦s]) gives f(B) = |B_i|·f(B′) with B′ = B[i↦[0, 1]]; apply the case D at B′, with mix_D(□(1), B′) = mix_(D∪{i})(□(1), B) and vol_D(B′) = vol_D(B) (1.2(c)), and `Finset.prod_insert`. The second claim: mix_D(□(1), B) and □(1) have the same sides in D.
 - (e) The same route: x ↦ f(B[i↦[0, x]]) is additive on [0, ∞) and bounded below by m, so (b) applies.
 
-*Needs:* §§1.1, 1.2 and 1.3; Mathlib `exists_nat_gt`, `Nat.floor_le`, `Nat.lt_floor_add_one`, `Finset.induction_on`, `Finset.prod_insert`; Tau Ceti `Monotone.apply_eq_mul_of_map_add`.
+*Needs:* §§1.1, 1.2 and 1.3; Mathlib `exists_nat_gt`, `Nat.floor_le`, `Nat.lt_floor_add_one`, `Finset.induction_on`, `Finset.prod_insert`.
+
+The nonnegative instance named in (b) is Tau Ceti `Monotone.apply_eq_mul_of_map_add`, a comparison used by no route.
 
 **Checks.**
 
@@ -186,7 +188,7 @@ Route.
 - A bound is needed. Let h : ℝ → ℝ be ℚ-linear but not ℝ-linear; it exists because ℝ has a basis over ℚ (Mathlib `Module.Basis.ofVectorSpace`). For D = {i}, f(B) = h(|B_i|) is translation invariant and additive under cutting side i, as |s ⊔ t| = |s| + |t| for adjacent s, t, yet it is no multiple of vol_D; by (b) it is unbounded below on every interval of lengths, so it fails the hypothesis of (d) and of (e).
 - (b) allows negative slopes: g(x) = −x is bounded below by −1 on [0, 1] and linear, while a nonnegativity hypothesis would exclude it.
 - At D = ∅ the formula of (d) is f(B) = f(B)·1. The cube formula max(x, 0)^|D| gives vol_D(□(−1)) = 0 for D ≠ ∅ and 1 for D = ∅.
-- For D ≠ ∅, (e) shows that a bounded-below f as in (d) is nonnegative: f(mix_D(□(1), B)) depends only on the sides of B off D, while vol_D(B) takes every value in [0, ∞) for fixed sides off D, so f(mix_D(□(1), B))·vol_D(B) ≥ m for all of them forces f(mix_D(□(1), B)) ≥ 0. For D = ∅ the hypotheses of (d) are empty and f is arbitrary.
+- For D ≠ ∅, (e) shows that a bounded-below f as in (d) is nonnegative: f(mix_D(□(1), B)) depends only on the sides of B off D, while vol_D(B) takes every value in [0, ∞) for fixed sides off D, so f(mix_D(□(1), B))·vol_D(B) ≥ m for all of them forces f(mix_D(□(1), B)) ≥ 0. For D = ∅ the invariance and additivity hypotheses are empty, and f is any function bounded below, the constant −1 for instance: the formula reads f(B) = f(B)·1.
 
 Status: T1; a general statement. The general form of (b), and (e), have no collection proof; the collection proves the nonnegative instance of (b) and the nonnegative forms of (c) and (d). Locator: OAI26lib, Ops/Split.lean (mul_of_nat_bounds for (a); mass_linear, the nonnegative instance of (b); mass_interval for (c); Box.cube, cube_volOn, mass_mix and mass_eq for (d)); proved in the collection's Lean development, the general forms of (b) and (e) excepted.
 
@@ -272,7 +274,8 @@ Route. a·⊥ = a·(0·⊥) = (a·0)·⊥ = 0·⊥ = ⊥. For a unit, x ↦ a·x
 **Checks.**
 
 - Two gauges. For a commutative ring A and an A-module M, the submodules of M with a·N = aN, the submodules of finite length as finite elements and the length as size form a gauge. For a field k and a k-vector space V, the subspaces of V with A = End_k(V), a·W = a(W), the finite-dimensional subspaces as finite elements and the dimension as size form a gauge over a noncommutative ring.
-- The product axiom is not automatic. The support action, a·x = x for a ≠ 0 and 0·x = ⊥, satisfies every axiom of (a)(ii) over a ring without zero divisors, for any size as in (a)(i). Over ℤ/6ℤ it is no gauge: (2·3)·x = 0·x = ⊥, while 2·(3·x) = x for x ≠ ⊥.
+- The product axiom is not automatic. The support action, a·x = x for a ≠ 0 and 0·x = ⊥, satisfies every axiom of (a)(ii) over a nonzero ring without zero divisors, for any size as in (a)(i). Over ℤ/6ℤ it is no gauge: (2·3)·x = 0·x = ⊥, while 2·(3·x) = x for x ≠ ⊥.
+- The zero ring has no zero divisors, but over it a gauge exists only on the one-element lattice: 1 = 0 gives x = 1·x = 0·x = ⊥. So the support action over the zero ring, where every a·x is ⊥, fails 1·x = x on L = {⊥ < ⊤} with μ(⊤) = 1.
 - Meets need a unit. In End_k(k²), the projection a onto the line ℓ₁ along the line ℓ₂ is not a unit; for a third line ℓ₃, a(ℓ₁ ⊓ ℓ₃) = a(0) = 0, while a(ℓ₁) ⊓ a(ℓ₃) = ℓ₁ ⊓ ℓ₁ = ℓ₁.
 - For the empty family, (Σ_∅ a_j)·x = 0·x = ⊥, the empty join.
 
@@ -308,8 +311,8 @@ The comparison in (a) uses Mathlib `Set.disjoint_pi` and `Set.Ioo_disjoint_Ioo`.
 
 **Checks.**
 
-- The Lebesgue board. For finite D, let L be the lattice of classes of Lebesgue measurable subsets of ℝ^D up to null sets, the classes of finite measure being finite and μ the measure, with the support action of a ring without zero divisors (3.6, Checks). With ρ = 1 and W(B) the class of the product of the sides B_i, i ∈ D, this is a board on D: (iii) is `Real.volume_Icc_pi`, and in (iv) the two products meet in a subset of the hyperplane x_i = B_i⁺, a null set.
-- The separation must be weak. The halves [0, 1] and [1, 2] of [0, 2] at i ∈ D are separated, and in the Lebesgue board their values meet in ⊥. With strict separation (B_i⁺ < C_i⁻) axiom (iv) would say nothing about adjacent halves, and the splitting of 3.8(a) would not follow.
+- The Lebesgue board. For finite D, let L be the lattice of classes of Lebesgue measurable subsets of ℝ^D up to null sets, the classes of finite measure being finite and μ the measure, with the support action of a nonzero ring without zero divisors (3.6, Checks). With ρ = 1 and W(B) the class of the product of the sides B_i, i ∈ D, this is a board on D: (iii) is `Real.volume_Icc_pi`, and in (iv) the two products meet in a subset of the hyperplane x_i = B_i⁺, a null set.
+- The separation is stated weakly. The halves [0, 1] and [1, 2] of [0, 2] at i ∈ D are separated, and in the Lebesgue board their values meet in ⊥. Given (i)–(iii), the strict form of (iv), for B_i⁺ < C_i⁻ only, is equivalent to it. Let B_i⁺ ≤ C_i⁻ and z = W(B) ⊓ W(C). If |B_i| = 0, then W(B) = ⊥ by (ii), (iii) and 2.5(a). Otherwise, for 0 < ε < |B_i|, let B_ε be B with side [B_i⁻, B_i⁺ − ε] at i: the strict form gives z ⊓ W(B_ε) ≤ W(C) ⊓ W(B_ε) = ⊥, so μ(z) + μ(W(B_ε)) = μ(z ⊔ W(B_ε)) ≤ μ(W(B)) by 2.5(a) and (i), whence μ(z) ≤ ρ·(vol_D(B) − vol_D(B_ε)) = ρ·ε·vol_(D∖{i})(B) by (iii) and 1.2(c); letting ε → 0 gives μ(z) ≤ 0 and z = ⊥. On D = {i} with B_i = [0, 1], C_i = [1, 2] and ρ = 1, μ(z) ≤ ε for every ε ∈ (0, 1). The weak form is stated because it is the one 3.8(a) applies to adjacent halves.
 - The comparison needs positive lengths: for D = {i}, B_i = {0} and C_i = [−1, 1], the open sides ∅ and (−1, 1) are disjoint, but neither box lies before the other.
 
 Status: T1; (b) definitions; the comparison in (a) has no collection proof. Locator: OAI26lib, Ops/Cubes.lean (Apart, Apart.mono, Apart.symm, Apart.irrefl, Apart.ne, Board.W_apart); Ops/Board.lean (Board, W_mono, W_congr, W_eq_bot_of_volume); Ops/Split.lean (W_eq_bot); proved in the collection's Lean development, the comparison excepted.
@@ -390,7 +393,7 @@ Status: T1. Locator: OAI26lib, Ops/OpsCover.lean (W_avoid_one, W_avoid, W_cover_
 ### Examples
 
 - The gauges of submodules of finite length with the length, and of finite-dimensional subspaces under End_k(V) with the dimension.
-- The Lebesgue board on finite D, with density ρ and the support action of a ring without zero divisors.
+- The Lebesgue board on finite D, with density ρ and the support action of a nonzero ring without zero divisors.
 - The splitting of [0, 2] into [0, 1] and [1, 2], and the meet of two overlapping and of two disjoint boxes.
 
 ### Dependencies
@@ -630,7 +633,7 @@ The comparisons use Mathlib `Set.image_update_Icc`, `BoxIntegral.Prepartition.sp
 
 - n = 2, D = {1, 2}, s = 1, x = 0: the four unit squares with corners (0, 0), (1, 0), (0, 1), (1, 1) have values joining to W([0, 2]²), and any two of them are separated, those sharing an edge weakly.
 - n = 0 and D ≠ ∅: there is no map D → {0, …, −1}, so the right side is the empty join ⊥, and Q_D(0, x) = pt(x) has vol_D = 0, so the left side is ⊥ too. For D = ∅ there is one map, and both sides are W(pt(x)).
-- (d) at e = 1 and r = 3: `exists_nat_gt` gives n = 4, and s = 3/4.
+- (d) at e = 1 and r = 3: the route asks for a natural n > r/e = 3, which `exists_nat_gt` provides; n = 4 serves, with s = 3/4 ≤ 1 and 4·(3/4) = 3.
 
 Status: T1. Locator: OAI26lib, Ops/Cubes.lean (patch, patch_at, patch_off, patch_vol, patch_zero, patch_nonneg, patch_mono, patch_add_patch, corner, tile_le, tile_width, Board.cell, cell_vol, cell_add, step_le, separated, W_children, W_tiled); proved in the collection's Lean development, the comparisons excepted.
 
@@ -703,9 +706,9 @@ Status: T1. Locator: OAI26lib, Ops/Axis.lean (Coord, axes, axis, mem_axes, mem_a
 
 ## Downstream consumers
 
-- The later parts of this roadmap, among them SwitchesAndEquationsPreservingIntersectionLengthsPartII, SwitchesAndEquationsPreservingIntersectionLengthsPartV, SwitchesAndEquationsPreservingIntersectionLengthsPartVI and SwitchesAndEquationsPreservingIntersectionLengthsPartVII, cite its sections by number.
-- SectionTestsAndAssemblyOfRigidOperatorPresentationsPartIII, SectionTestsAndAssemblyOfRigidOperatorPresentationsPartVII, WideningAndDisplayOfScalarFramesPartIV and FlagsInLatticesWithLengthPartIV, parts of the same programme, use this part; with the later parts of this roadmap, seventeen parts of the programme use it.
-- The end goal, LeadingTermsOfLFunctionsOfAbelianVarieties, is reached through these parts.
+- The planned later parts of this roadmap, among them SwitchesAndEquationsPreservingIntersectionLengthsPartII, SwitchesAndEquationsPreservingIntersectionLengthsPartV, SwitchesAndEquationsPreservingIntersectionLengthsPartVI and SwitchesAndEquationsPreservingIntersectionLengthsPartVII, will cite its sections by number.
+- SectionTestsAndAssemblyOfRigidOperatorPresentationsPartIII, SectionTestsAndAssemblyOfRigidOperatorPresentationsPartVII, WideningAndDisplayOfScalarFramesPartIV and FlagsInLatticesWithLengthPartIV, planned parts of the same programme, will use this part; with the later parts of this roadmap, seventeen planned parts of the programme are to use it.
+- The end goal, the planned LeadingTermsOfLFunctionsOfAbelianVarieties, is to be reached through these parts.
 - General users: finitely additive, translation-invariant content on boxes without measure theory (2.4), and lattice-valued set functions with a modular size (Layer 3).
 
 ## Scope and ownership
@@ -716,7 +719,7 @@ Already in the libraries and cited, not restated: the nonempty intervals with th
 
 Stated by other roadmaps and cited: isotone and positive valuations, their nonnegativity, subadditivity and disjoint additivity, their rigidity and the modular law they force (ContinuousRankLatticesAndFiltrationsPartIII §§2.3, 3.1 and 3.2), which 2.5 applies to the finite elements of a gauge. This roadmap adds one section to IntervalArithmeticAndVerifiedEnclosures, at the end of its Layer 1: cancellation, monotone length and the length of adjacent hulls for intervals over ordered monoids and groups, whose real cases 1.1 and 1.3 use.
 
-Compared and not used: Lebesgue measure on ℝ^D and its translation invariance, Mathlib's box-additive maps, splittings and unit partitions of `BoxIntegral`, `ZSpan.floor`, and Hadwiger's characterization of continuous or increasing motion-invariant valuations on convex bodies (IntegralGeometryOfConvexBodies §3.3), which concerns convex bodies under rigid motions, where 2.4 concerns boxes, translations in the coordinates of D and cuts of one side. This part does not treat the switches and equations of the roadmap's title, which are the subject of its later parts.
+Compared and not used: Lebesgue measure on ℝ^D and its translation invariance, Mathlib's box-additive maps, splittings and unit partitions of `BoxIntegral`, `ZSpan.floor`, and Hadwiger's characterization of continuous or increasing motion-invariant valuations on convex bodies (IntegralGeometryOfConvexBodies §3.3), which concerns convex bodies under rigid motions, where 2.4 concerns boxes, translations in the coordinates of D and cuts of one side. This part does not treat the switches and equations of the roadmap's title, which are the subject of the planned later parts.
 
 ## Exact supplier contracts
 
@@ -737,7 +740,7 @@ Compared and not used: Lebesgue measure on ℝ^D and its translation invariance,
 - `NonemptyInterval.coe_add`, `NonemptyInterval.add_mem_add`, `NonemptyInterval.add_le_add` (TauCeti/Algebra/Order/Interval/Pointwise.lean): the sum of two intervals is the set of sums, over a cancellative ordered additive monoid with differences of comparable elements; sums are monotone for inclusion under monotone addition.
 - `Set.Icc_add_Icc_of_semilatticeSup`, the additive form of `Set.Icc_mul_Icc_of_semilatticeSup` (TauCeti/Algebra/Order/Group/Pointwise/Interval.lean): Icc a b + Icc c e = Icc (a + c) (b + e) for a ≤ b and c ≤ e.
 - `Finset.SupIndep.map_finset_sup` (TauCeti/Order/Disjoint.lean): a map from a lattice with ⊥ to an additive commutative monoid that sends ⊥ to 0 and disjoint binary joins to sums sends supremum-independent finite joins to sums.
-- `Monotone.apply_eq_mul_of_map_add` (TauCeti/Basic/NNReal/MonotoneAdditive.lean): a monotone additive function f : ℝ≥0 → ℝ has f(t) = t·f(1).
+- `Monotone.apply_eq_mul_of_map_add` (TauCeti/Basic/NNReal/MonotoneAdditive.lean): a monotone additive function f : ℝ≥0 → ℝ has f(t) = t·f(1); the nonnegative instance of 2.4(b), a comparison used by no route.
 - `MvPolynomial.restrictVars`, `MvPolynomial.restrictVars_eq_self_iff` (TauCeti/Algebra/MvPolynomial/Supported.lean): over a commutative semiring, the algebra endomorphism keeping the variables of a set and killing the others, which fixes exactly the polynomials supported in the set.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartIII
@@ -761,4 +764,4 @@ Compared and not used: Lebesgue measure on ℝ^D and its translation invariance,
 ## References
 
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI/NumberTheory), commit a2bbc6f, 2026; files under lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops (Box.lean, Split.lean, OpsCover.lean, Board.lean, Cubes.lean, Presentation.lean, Axis.lean, Cells.lean), named by declaration at each section. Machine-written, not refereed.
-- [WW19] V. J. Wright and S. Weigert, *Gleason-type theorems from Cauchy's functional equation*, Found. Phys. 49 (2019), 594; arXiv:1905.12751v2, whose numbering and page numbers are cited: Theorem 1 (ii), p. 3, and its proof, pp. 3–5, quoting the theorem of Ostrowski (Jahresber. Dtsch. Math.-Ver. 38 (1929), 54) and Kestelman on additive functions bounded on a set of positive measure.
+- [WW19] V. J. Wright and S. Weigert, *Gleason-type theorems from Cauchy's functional equation*, Found. Phys. 49 (2019), 594; arXiv:1905.12751v2, whose numbering and page numbers are cited: Theorem 1 (ii), p. 3; the proof of its case (i), pp. 4–5, quoting the theorem of Ostrowski (Jahresber. Dtsch. Math.-Ver. 38 (1929), 54) and Kestelman on additive functions bounded above on a set of positive measure; the proof of its case (ii), Appendix A, p. 14.

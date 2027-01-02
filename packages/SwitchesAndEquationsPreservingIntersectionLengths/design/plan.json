@@ -245,21 +245,20 @@
      "id": "2.4b",
      "kind": "theorem",
      "name": "TauCeti.Boards.apply_eq_mul_of_map_add_of_bddBelow",
-     "statement": "(b) general statement: g real on [0,inf), additive for x,y >= 0, bounded below on some [a,b] with 0 <= a < b, then g(x) = x g(1) for x >= 0. The nonnegative instance is Tau Ceti Monotone.apply_eq_mul_of_map_add.",
+     "statement": "(b) general statement: g real on [0,inf), additive for x,y >= 0, bounded below on some [a,b] with 0 <= a < b, then g(x) = x g(1) for x >= 0. The nonnegative instance is Tau Ceti Monotone.apply_eq_mul_of_map_add (a comparison, used by no route).",
      "hypotheses": [
       "g(x+y) = g(x)+g(y) for x,y >= 0",
       "g bounded below on [a,b], 0 <= a < b"
      ],
      "locator": {
       "source": "WW19",
-      "where": "Theorem 1 (ii), p. 3, and its proof, pp. 3-5 (Ostrowski's theorem as quoted there); the nonnegative instance: OAI26lib lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (mass_linear)"
+      "where": "Theorem 1 (ii), p. 3; proof of case (i) pp. 4-5 (the theorem of Ostrowski and Kestelman as quoted there), of case (ii) Appendix A, p. 14; the nonnegative instance: OAI26lib lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (mass_linear)"
      },
      "prerequisites": [
       "target:2.4",
       "mathlib:exists_nat_gt",
       "mathlib:Nat.floor_le",
-      "mathlib:Nat.lt_floor_add_one",
-      "tauceti:Monotone.apply_eq_mul_of_map_add"
+      "mathlib:Nat.lt_floor_add_one"
      ],
      "api": [],
      "tests": [
@@ -499,7 +498,7 @@
       {
        "name": "zero_divisors",
        "kind": "non-example",
-       "statement": "support action over Z/6: (2*3).x = bot but 2.(3.x) = x"
+       "statement": "support action over Z/6: (2*3).x = bot but 2.(3.x) = x; it is a gauge over a nonzero ring without zero divisors; over the zero ring a gauge exists only on the one-element lattice (x = 1.x = 0.x = bot)"
       },
       {
        "name": "meets_need_units",
@@ -557,12 +556,12 @@
       {
        "name": "lebesgue_board",
        "kind": "compatibility",
-       "statement": "measure algebra of R^D, finite-measure classes, support action, rho = 1, W(B) = class of the product of D-sides"
+       "statement": "measure algebra of R^D, finite-measure classes, support action of a nonzero ring without zero divisors, rho = 1, W(B) = class of the product of D-sides"
       },
       {
        "name": "weak_separation",
        "kind": "characterisation",
-       "statement": "[0,1] and [1,2] are separated; strict separation would not give 3.8(a)"
+       "statement": "[0,1] and [1,2] are separated and their Lebesgue values meet in bot; given (i)-(iii), the strict form of (iv) is equivalent to the weak one (shrink B_i by epsilon, mu(W(B) meet W(C)) <= rho*epsilon*vol_(D minus i)(B), let epsilon -> 0)"
       },
       {
        "name": "comparison_needs_positive_lengths",
@@ -1362,39 +1361,39 @@
  "consumers": [
   {
    "roadmap": "SwitchesAndEquationsPreservingIntersectionLengthsPartII",
-   "what": "later part of this roadmap"
+   "what": "planned later part of this roadmap"
   },
   {
    "roadmap": "SwitchesAndEquationsPreservingIntersectionLengthsPartV",
-   "what": "later part of this roadmap"
+   "what": "planned later part of this roadmap"
   },
   {
    "roadmap": "SwitchesAndEquationsPreservingIntersectionLengthsPartVI",
-   "what": "later part of this roadmap"
+   "what": "planned later part of this roadmap"
   },
   {
    "roadmap": "SwitchesAndEquationsPreservingIntersectionLengthsPartVII",
-   "what": "later part of this roadmap"
+   "what": "planned later part of this roadmap"
   },
   {
    "roadmap": "SectionTestsAndAssemblyOfRigidOperatorPresentationsPartIII",
-   "what": "part of the same programme that uses this part"
+   "what": "planned part of the same programme that is to use this part"
   },
   {
    "roadmap": "SectionTestsAndAssemblyOfRigidOperatorPresentationsPartVII",
-   "what": "part of the same programme that uses this part"
+   "what": "planned part of the same programme that is to use this part"
   },
   {
    "roadmap": "WideningAndDisplayOfScalarFramesPartIV",
-   "what": "part of the same programme that uses this part"
+   "what": "planned part of the same programme that is to use this part"
   },
   {
    "roadmap": "FlagsInLatticesWithLengthPartIV",
-   "what": "part of the same programme that uses this part"
+   "what": "planned part of the same programme that is to use this part"
   },
   {
    "roadmap": "LeadingTermsOfLFunctionsOfAbelianVarieties",
-   "what": "the end goal, reached through the parts above"
+   "what": "the planned end goal, to be reached through the parts above"
   }
  ],
  "gaps": [
