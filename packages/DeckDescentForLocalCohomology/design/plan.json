@@ -75,7 +75,7 @@
      "id": "1.2",
      "kind": "theorem",
      "name": "relativeCochains.homotopyEquivOfRetraction",
-     "statement": "For continuous K-equivariant a, b : S -> S', the prism (hf)(x0..x_{n-1}) = sum_j (-1)^j f(a x0,..,a xj, b xj,..,b x_{n-1}) maps C(S'; K, M) to C(S; K, M) and satisfies delta h + h delta = b* - a*. Hence for equivariant i : S -> S', r : S' -> S with r i = id, i* is a chain homotopy equivalence with homotopy inverse r* (filed case S = K).",
+     "statement": "For continuous K-equivariant a, b : S -> S', the prism (hf)(x0..x_{n-1}) = sum_j (-1)^j f(a x0,..,a xj, b xj,..,b x_{n-1}) maps C(S'; K, M) to C(S; K, M) and satisfies delta h + h delta = b* - a*. Hence for equivariant i : S -> S', r : S' -> S with r i = id, i* is a chain homotopy equivalence with homotopy inverse r* (the case S = K is the one 1.3 uses).",
      "hypotheses": [
       "a, b, i, r continuous and K-equivariant",
       "r i = id"
@@ -576,7 +576,7 @@
      "id": "5.1",
      "kind": "construction",
      "name": "finiteInertiaQuotient",
-     "statement": "J_F = image of ker(deg) in G/F. If deg is surjective and w(W) = deg^-1(Z): ker(deg) <= w(W); a degree homomorphism s : W -> Z with deg w(x) = s(x), unique; phi with s(phi) = 1 and r_j with s(r_j) = 0, iota(w(r_j))F = j. The image of w(W) in D/K_F is an extension of Z by ker(deg)/K_F = J_F. J_F finite for compact G.",
+     "statement": "J_F = image of ker(deg) in G/F. If deg is surjective and w(W) = deg^-1(Z): ker(deg) <= w(W); a degree homomorphism s : W -> Z with deg w(x) = s(x), unique; phi with s(phi) = 1 and r_j with s(r_j) = 0, iota(w(r_j))F = j. The image of w(W) in D/K_F is an extension of Z by ker(deg)/K_F = J_F. J_F is finite when G, or D, is a compact topological group (a compact topology on a group is not enough).",
      "hypotheses": [
       "deg surjective",
       "w(W) = deg^-1(Z)"
@@ -601,6 +601,11 @@
        "name": "no_frobenius",
        "kind": "non-example",
        "statement": "deg with image 2 Zhat: no phi with s(phi) = 1"
+      },
+      {
+       "name": "compact_topology_not_enough",
+       "kind": "non-example",
+       "statement": "G0 = Z with open sets the sets missing 1 and the cofinite sets (compact, {0} open of infinite index); D = G = G0 x Zhat, deg the projection, F = {0} x Zhat: J_F = Z infinite; translation by -1 is not continuous"
       }
      ]
     },
@@ -630,7 +635,7 @@
      "id": "5.3",
      "kind": "theorem",
      "name": "source_good",
-     "statement": "D compact, M Hausdorff, F a level factoring M, source conditions (only S3 at F): the induced data on Cov_F over C(G; D, M), i = inc, are good in every degree, and so are their images under every exact Phi.",
+     "statement": "D compact, M Hausdorff, F a level factoring M, source conditions (only S3 at F): J_F is finite (5.1, D compact) and the induced data on Cov_F over C(G; D, M), i = inc, are good in every degree, and so are their images under every exact Phi.",
      "hypotheses": [
       "D compact",
       "M Hausdorff",
@@ -644,6 +649,7 @@
       "target:2.3",
       "target:2.5",
       "target:3.2",
+      "target:5.1",
       "target:5.2",
       "tauceti:TauCeti.zHat.denseRange_zpow_gen"
      ],
@@ -665,8 +671,9 @@
      "id": "5.4",
      "kind": "theorem",
      "name": "target_good",
-     "statement": "For a lift at F, the induced data on Y over X, i = u, are good in every degree (via coinduction over Q = W/w^-1(K_F) with finite normal J and Q/J = Z).",
+     "statement": "For a lift at F with J_F finite (true when G or D is a compact topological group, 5.1), the induced data on Y over X, i = u, are good in every degree (via coinduction over Q = W/w^-1(K_F) with finite normal J and Q/J = Z).",
      "hypotheses": [
+      "J_F finite",
       "a lift at F",
       "choices of 5.1"
      ],
@@ -678,12 +685,19 @@
       "target:3.2",
       "target:4.1",
       "target:4.2",
+      "target:5.1",
       "target:5.2",
       "gap:coinduced-infinite-cyclic-quotient",
       "tauceti:Rep.quotientToInvariantsCoindBotIso"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "infinite_inertia",
+       "kind": "non-example",
+       "statement": "D = G = Z x Zhat with Z discrete, iota = id, deg the second projection, F = 0 x Zhat, W = Z x Z: K_F = 0 and J_F = Z, so cuts and goodness are undefined; G is not compact"
+      }
+     ]
     }
    ]
   },
@@ -725,6 +739,7 @@
      "prerequisites": [
       "target:2.4",
       "target:2.5",
+      "target:4.1",
       "target:4.2",
       "target:4.3",
       "target:5.1",
@@ -752,7 +767,10 @@
       "where": "P3/Deck/Compare.lean, theorem compare"
      },
      "prerequisites": [
+      "target:2.5",
       "target:3.3",
+      "target:4.1",
+      "target:4.3",
       "target:5.1",
       "target:5.3",
       "target:5.4",
@@ -851,7 +869,7 @@
      "id": "7.2",
      "kind": "theorem",
      "name": "frobeniusDifferences",
-     "statement": "D compact, iota : D -> G injective continuous into a profinite G, deg continuous, M finite discrete: (S3) holds at every level. When deg is onto it is also an instance of 7.1.",
+     "statement": "D compact, iota : D -> G injective continuous into a profinite G, deg continuous, M finite discrete: (S3) holds at every level.",
      "hypotheses": [
       "D compact",
       "iota injective",
@@ -924,7 +942,7 @@
      "id": "7.3.b",
      "kind": "theorem",
      "name": "sourceConditions_integral_zHat_secondCountable",
-     "statement": "The filed form: as 7.3 with G also second countable; it follows from 7.3.",
+     "statement": "The form the formal source states: as 7.3 with G also second countable; it follows from 7.3.",
      "hypotheses": [
       "G second countable"
      ],
@@ -959,6 +977,10 @@
      "prerequisites": [
       "mathlib:PadicInt.ideal_eq_span_pow_p",
       "mathlib:Subgroup.quotient_finite_of_isOpen",
+      "mathlib:AddSubgroup.nsmul_index_mem",
+      "mathlib:PadicInt.unitCoeff_spec",
+      "mathlib:PadicInt.ker_toZModPow",
+      "mathlib:ZMod.ringHom_surjective",
       "gap:open-subgroups-prod-padic"
      ],
      "api": [],
@@ -1063,7 +1085,7 @@
       {
        "name": "Qp_Zl",
        "kind": "computation",
-       "statement": "K = Qp, M = Z/l: H^1(Cov_F) = Z/l, z(1) has value 1 at (1, iota(tau))"
+       "statement": "E = Qp, M = Z/l: H^1(Cov_F) = Z/l, z(1) has value 1 at (1, iota(tau))"
       }
      ]
     },
@@ -1080,7 +1102,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "P3/API.lean, theorem sourceGood_laur (K = Qp, second countable G); BSD/LocalDegree.lean; general form drawn here"
+      "where": "P3/API.lean, theorem sourceGood_laur (E = Qp, second countable G); BSD/LocalDegree.lean; general form drawn here"
      },
      "prerequisites": [
       "target:1.3",
@@ -1112,7 +1134,7 @@
      "id": "8.4.b",
      "kind": "theorem",
      "name": "sourceConditions_laurent_Qp",
-     "statement": "The filed form: K = Qp and G also second countable; follows from 8.4 (Qp is a nonarchimedean local field).",
+     "statement": "The form the formal source states: E = Qp and G also second countable; follows from 8.4 (Qp is a nonarchimedean local field).",
      "hypotheses": [
       "p prime",
       "G second countable"
@@ -1170,19 +1192,19 @@
  "consumers": [
   {
    "roadmap": "LocalComparisonAndStableLengths",
-   "what": "builds lifts from the synthetic complexes and applies 6.3, 6.4, 7.3, 8.4"
+   "what": "planned roadmap: builds lifts from the synthetic complexes and applies 6.3, 6.4, 7.3, 8.4"
   },
   {
    "roadmap": "LocalComparisonAndStableLengthsPartVII",
-   "what": "the same local comparison, later part"
+   "what": "planned roadmap: the same local comparison, later part"
   },
   {
    "roadmap": "CohomologyOfDiagramsAndExactnessInALength",
-   "what": "descent in a range (3.3) and the length form of (L5)"
+   "what": "planned roadmap: descent in a range (3.3) and the length form of (L5)"
   },
   {
    "roadmap": "LeadingTermsOfLFunctionsOfAbelianVarieties",
-   "what": "the end goal, through the roadmaps above"
+   "what": "planned roadmap: the end goal, through the roadmaps above"
   }
  ],
  "gaps": [

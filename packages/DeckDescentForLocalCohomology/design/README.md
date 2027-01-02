@@ -3,10 +3,11 @@
 **Summary.** The result this roadmap serves is the formula of Birch and Swinnerton-Dyer for
 abelian varieties over number fields: for each such abelian variety the order of vanishing of its
 L-function at `s = 1` is the rank of its group of rational points, and the leading coefficient is
-the predicted one, as LeadingTermsOfLFunctionsOfAbelianVarieties states it given named inputs. It is
-reached through the local comparison of that proof at the primes away from the coefficients, carried
-out by LocalComparisonAndStableLengths, LocalComparisonAndStableLengthsPartVII and
-CohomologyOfDiagramsAndExactnessInALength; this roadmap states the descent step of that comparison.
+the predicted one, as the planned roadmap LeadingTermsOfLFunctionsOfAbelianVarieties is to state it
+given named inputs. It is reached through the local comparison of that proof at the primes away from
+the coefficients, which the planned roadmaps LocalComparisonAndStableLengths,
+LocalComparisonAndStableLengthsPartVII and CohomologyOfDiagramsAndExactnessInALength are to carry out;
+this roadmap states the descent step of that comparison.
 
 Let `D` and `G` be compact groups with continuous homomorphisms `ι : D → G` and `deg : D → Ẑ`,
 and let `M` be a Hausdorff continuous representation of `D` over a commutative ring `R`. The source
@@ -80,8 +81,8 @@ the integral mode for embedded profinite integers and in the Laurent mode for lo
   the inputs on the section's lines of needs and earlier sections, and the formal source OAI26lib
   carries it out; the file named at the end of a section locates its definitions and proofs there.
   General statements (§§1.1–1.5, 7.1, 8.1, 8.2 and the sections added to other roadmaps), the
-  consequences a section draws and the general forms stated beside a filed statement have their
-  routes written here and are not attributed to the formal source.
+  consequences a section draws and the general forms stated beside a form of the formal source have
+  their routes written here and are not attributed to the formal source.
 - **Witnesses.** The sign of the differential is pinned in §1.1 (`δf(x₀, x₁) = f(x₁) − f(x₀)`), the
   direction of the deck action in §2.3 (a left action, checked on `S₃`), and the sign of the first
   cohomology in §1.4 (checked on `ℤ/3`).
@@ -143,8 +144,8 @@ Let `K`, `S`, `S′` and `M` be as in §1.1, and `a, b : S → S′` continuous 
 Prove that `h` maps `C(S′; K, M)` into `C(S; K, M)` (equivariance of `a` and `b`) and that
 `δh + hδ = b* − a*`. Deduce: if `i : S → S′` and `r : S′ → S` are continuous `K`-equivariant maps with
 `ri = id`, then `i*` is a chain homotopy equivalence with homotopy inverse `r*`, since `i*r* = id`
-and the prism for `a = ir`, `b = id` is a homotopy from `r*i*` to the identity. The filed form is the
-case `S = K`, with `K` acting on itself by right multiplication, for `K` a topological group and `M`
+and the prism for `a = ir`, `b = id` is a homotopy from `r*i*` to the identity. The case §1.3 uses is
+`S = K`, with `K` acting on itself by right multiplication, for `K` a topological group and `M`
 with jointly continuous action: given continuous equivariant `i : K → S′` and `r : S′ → K` with
 `ri = id`, `i*` is a chain homotopy equivalence with inverse `r*`. The prism is Tau Ceti's
 `TauCeti.AlexanderSpanier.prism` on all functions on tuples, restricted here to continuous
@@ -590,9 +591,12 @@ that `w(W) = {d ∈ D : deg d ∈ ℤ}`. Prove: `ker(deg) ⊆ w(W)`; every `x �
 `s` is a homomorphism; and there are `φ ∈ W` with `s(φ) = 1` and, for every `j ∈ J_F`, an element
 `r_j ∈ W` with `s(r_j) = 0` and `ι(w(r_j))F = j`. As a consequence drawn here, the image of `w(W)` in
 `D/K_F`, the deck group at `F` (OAI26SAC2, Definition 22.3, p. 152), is by the degree an extension of
-`ℤ` by `ker(deg)/K_F`, and `d ↦ ι(d)F` maps `ker(deg)/K_F` isomorphically onto `J_F`. If `G` is compact,
-`J_F` is finite, since `G/F` is (Mathlib `Subgroup.quotient_finite_of_isOpen`). (OAI26lib,
-P3/Deck/Group.lean.) Status: T1.
+`ℤ` by `ker(deg)/K_F`, and `d ↦ ι(d)F` maps `ker(deg)/K_F` isomorphically onto `J_F`. If `G` is a
+compact topological group (separately continuous multiplication suffices), `J_F` is finite, since
+`G/F` is (Mathlib `Subgroup.quotient_finite_of_isOpen`). If `D` is a compact topological group, `J_F` is
+finite too: `ker(deg)` is closed, hence compact, `K_F` is open in it, and `ker(deg)/K_F ≅ J_F` (the same
+Mathlib lemma applied to `ker(deg)`). (OAI26lib, P3/Deck/Group.lean.) Status: T1; the finiteness for
+compact `D` is drawn here.
 
 *Needs:* §2.1; Tau Ceti `TauCeti.zHat.ofInt_injective`; Mathlib `Subgroup.quotient_finite_of_isOpen`.
 
@@ -601,6 +605,12 @@ P3/Deck/Group.lean.) Status: T1.
 - For `D = G = Ẑ × ℤ/3`, `ι = id`, `deg` the projection, `F = Ẑ × 0` and `W = ℤ × ℤ/3`: `K_F` is trivial,
   `J_F ≅ ℤ/3`, and the deck group `ℤ × ℤ/3` is an extension of `ℤ` by `J_F`.
 - Without surjectivity of `deg` there may be no `φ`: for `deg` with image `2Ẑ`, `s(W) ⊆ 2ℤ`.
+- *Finiteness needs a compact group topology, not a compact topology.* Let `G₀` be `ℤ` with the
+  topology whose open sets are the sets not containing `1` and the cofinite sets: it is compact (an open
+  set containing `1` is cofinite), and `{0}` is an open normal subgroup of infinite index. For
+  `D = G = G₀ × Ẑ`, `ι = id`, `deg` the second projection and `F = {0} × Ẑ`, `G` is compact and
+  `J_F ≅ ℤ` is infinite. Translation by `−1` is not continuous on `G₀` (the preimage of `{0}` is `{1}`),
+  so the Mathlib lemma does not apply.
 
 ### 5.2 Descent data induced by an action of W
 
@@ -619,7 +629,8 @@ Use the choices of §5.1, requiring only the stated properties of `s`, `φ` and 
 ### 5.3 Goodness on the source
 
 Let `D` be compact, `M` Hausdorff, `F` a level through whose quotient `M` factors, and let the source
-conditions of §2.5 hold (only (S3) at `F` is used). Prove that the descent data induced by the deck
+conditions of §2.5 hold (only (S3) at `F` is used). Then `J_F` is finite, `D` being a compact topological
+group (§5.1). Prove that the descent data induced by the deck
 action of `W` through `w` on `Cov_F` over `C(G; D, M)`, with `i = inc`, are good in every degree, and
 so are their images under every additive functor `Φ` from `R`-modules to an abelian category that
 preserves finite limits and finite colimits. Route, by the criterion of §3.2 in each degree: mark one
@@ -632,7 +643,7 @@ Hausdorff), so `deg(S)` is compact and contains `ℤ`, which is dense (Tau Ceti
 `TauCeti.zHat.denseRange_zpow_gen`), hence `S = D` and `f` lies in the image of `inc`; negative degrees
 are zero. For `Φ` apply §3.2. (OAI26lib, P3/Deck/Source.lean.) Status: T1.
 
-*Needs:* §§2.3, 2.5, 3.2 and 5.2; Tau Ceti `TauCeti.zHat.denseRange_zpow_gen`.
+*Needs:* §§2.3, 2.5, 3.2, 5.1 and 5.2; Tau Ceti `TauCeti.zHat.denseRange_zpow_gen`.
 
 **Checks.**
 
@@ -646,10 +657,11 @@ are zero. For `Φ` apply §3.2. (OAI26lib, P3/Deck/Source.lean.) Status: T1.
 
 ### 5.4 Goodness on the target
 
-For a lift at `F` (§4.2) and the choices of §5.1, prove that the descent data induced by `ρ` on `Y`
-over `X`, with `i = u`, are good in every degree. Route: in degree `n`, by (L1) and §4.1, `Yⁿ` is a
-product of copies of `Xⁿ` indexed by `Q = W/w⁻¹(K_F) ≅ w(W)/K_F`, with diagonal `uⁿ`; `J = ker(deg)/K_F ≅
-J_F` is finite and normal in `Q` with `Q/J ≅ ℤ` by `s`, generated by the class of `φ`; so the section
+Assume that `J_F` is finite (it is when `G` or `D` is a compact topological group, §5.1). For a lift
+at `F` (§4.2) and the choices of §5.1, prove that the descent data induced by `ρ` on `Y` over `X`, with
+`i = u`, are good in every degree. Route: in degree `n`, by (L1) and §4.1, `Yⁿ` is a product of copies
+of `Xⁿ` indexed by `Q = W/w⁻¹(K_F) ≅ w(W)/K_F`, with diagonal `uⁿ`; `J = ker(deg)/K_F ≅ J_F` is finite by
+the hypothesis and normal in `Q` with `Q/J ≅ ℤ` by `s`, generated by the class of `φ`; so the section
 added to CohomologyOfGroups on coinduced objects over an infinite cyclic quotient (CohomologyOfGroups
 §1.7) applies: the projection onto the factors indexed by a set of coset representatives is a cut,
 the `J`-fixed part is the product over `Q/J`, and `ρ(φ) − 1` on it is a split epimorphism with kernel the
@@ -657,8 +669,15 @@ diagonal. This gives solving and factoring for §3.2; `u` is a fixed monomorphis
 the fixed part is Tau Ceti's `Rep.quotientToInvariantsCoindBotIso`. (OAI26lib, P3/Deck/Target.lean.)
 Status: T1.
 
-*Needs:* §§3.2, 4.1, 4.2 and 5.2; CohomologyOfGroups Layer 1 (its section on coinduced objects over an
-infinite cyclic quotient); Tau Ceti `Rep.quotientToInvariantsCoindBotIso`.
+*Needs:* §§3.2, 4.1, 4.2, 5.1 and 5.2; CohomologyOfGroups Layer 1 (its section on coinduced objects
+over an infinite cyclic quotient); Tau Ceti `Rep.quotientToInvariantsCoindBotIso`.
+
+**Checks.**
+
+- *The finiteness of `J_F` cannot be dropped.* Take `D = G = ℤ × Ẑ` with `ℤ` discrete, `ι = id`, `deg`
+  the second projection (continuous and onto), `F = 0 × Ẑ` (open and normal) and `W = ℤ × ℤ`, so that
+  `w(W) = deg⁻¹(ℤ)`. Then `ker(deg) = ℤ × 0`, `K_F = 0` and `J_F ≅ ℤ`: the induced data are for an
+  infinite group, for which cuts and goodness (§§3.1 and 3.2) are not defined. `G` is not compact.
 
 ### Examples
 
@@ -667,8 +686,8 @@ In the worked example of §6.3, `J_F` is trivial, `Q = ℤ`, and the target data
 
 ### Dependencies
 
-5.1 needs 2.1; 5.2 needs 3.1 and 5.1; 5.3 needs 2.3, 2.5, 3.2 and 5.2; 5.4 needs 3.2, 4.1, 4.2, 5.2 and
-CohomologyOfGroups §1.7.
+5.1 needs 2.1; 5.2 needs 3.1 and 5.1; 5.3 needs 2.3, 2.5, 3.2, 5.1 and 5.2; 5.4 needs 3.2, 4.1, 4.2, 5.1,
+5.2 and CohomologyOfGroups §1.7.
 
 ## Layer 6: comparison on covers and the deck comparison theorem
 
@@ -702,7 +721,7 @@ projections `g`, `v`; `ker ζ` is the image of `g` (Mathlib
 `d(c′Φ(y)g) = c′Φ(res z)g = r c¹Φ(z) g = d(rv)` and `ρ′(x)rv = rv`, so `g = 0` by §6.1. (OAI26lib,
 P3/Deck/Compare.lean.) Status: T1.
 
-*Needs:* §§2.4, 2.5, 4.2, 4.3, 5.1 and 6.1; Mathlib `CategoryTheory.ShortComplex.mapHomologyIso`,
+*Needs:* §§2.4, 2.5, 4.1, 4.2, 4.3, 5.1 and 6.1; Mathlib `CategoryTheory.ShortComplex.mapHomologyIso`,
 `CategoryTheory.ShortComplex.exact_iff_exact_up_to_refinements`.
 
 ### 6.3 The deck comparison theorem
@@ -722,17 +741,17 @@ Then `Hⁱ(eval) : Hⁱ(Φ(C(G; D, M))) → Hⁱ(X)` is an isomorphism for every
 Hausdorff or totally disconnected, and `ι` need not be injective. (OAI26lib, P3/Deck/Compare.lean,
 theorem compare.) Status: T1.
 
-Route: take `F` and the lift from (4) and the choices from (1) and (2) (§5.1). The descent data for
-`J_F` on `Φ(Cov_F)` over `Φ(C(G; D, M))` and on `Y` over `X` are good (§§5.3, 5.4), and both complexes
-vanish in negative degrees (§4.1). By (L2), `c` commutes with `ρ(r_j)` and `ρ(φ)` and
-`cΦ(inc) = u ∘ eval`. `Hⁱ(c)` is an isomorphism for `i < 0` trivially and for `0 ≤ i ≤ N` by §6.2.
-Apply §3.3 with `f = c` and `g = eval`.
+Route: take `F` and the lift from (4) and the choices from (1) and (2) (§5.1); `J_F` is finite by §5.1,
+`G` being a compact topological group. The descent data for `J_F` on `Φ(Cov_F)` over `Φ(C(G; D, M))` and
+on `Y` over `X` are good (§§5.3, 5.4), and both complexes vanish in negative degrees (§4.1). By (L2),
+`c` commutes with `ρ(r_j)` and `ρ(φ)` and `cΦ(inc) = u ∘ eval`. `Hⁱ(c)` is an isomorphism for `i < 0`
+trivially and for `0 ≤ i ≤ N` by §6.2. Apply §3.3 with `f = c` and `g = eval`.
 
 Consequences drawn here: `Hⁱ(Φ(C(G; D, M))) ≅ Φ(Hⁱ(C(G; D, M)))` canonically, `Φ` being exact (Mathlib
 `CategoryTheory.ShortComplex.mapHomologyIso` in each degree); for `N < 0` both sides vanish in the
 range; in the Laurent mode with `N ≤ 0` the route does not use (L5), which enters only in degree `1`.
 
-*Needs:* §§3.3, 5.1, 5.3, 5.4 and 6.2; Mathlib `CategoryTheory.ShortComplex.mapHomologyIso`.
+*Needs:* §§2.5, 3.3, 4.1, 4.3, 5.1, 5.3, 5.4 and 6.2; Mathlib `CategoryTheory.ShortComplex.mapHomologyIso`.
 
 **Checks.**
 
@@ -755,8 +774,8 @@ Assume the hypotheses of §6.3 and that `ι` is injective and `G` profinite. Pro
 `0 ≤ i ≤ N` there is an isomorphism from `Φ` of the underlying `R`-module of
 `continuousCohomology i M` (Mathlib) to `Hⁱ(X)`: compose the inverse of the isomorphism of §1.3
 (closed embeddings) under `Φ`, `CategoryTheory.ShortComplex.mapHomologyIso`, and `Hⁱ(eval)` from
-§6.3. This is the form in which a consumer reads the theorem. Status: drawn here (the filed text
-records it as a consequence of §6.3).
+§6.3. This is the form in which a consumer reads the theorem. Status: drawn here (a consequence of
+§6.3).
 
 *Needs:* §§1.3 and 6.3; Mathlib `continuousCohomology`, `CategoryTheory.ShortComplex.mapHomologyIso`.
 
@@ -766,15 +785,15 @@ In the Check of §6.3, §6.4 gives `Φ(Hⁱ(Ẑ, M)) ≅ Hⁱ(X)`, that is `M`, 
 
 ### Dependencies
 
-6.1 needs 2.3, 2.4 and 4.2; 6.2 needs 2.4, 2.5, 4.2, 4.3, 5.1 and 6.1; 6.3 needs 3.3, 5.1, 5.3, 5.4 and
-6.2; 6.4 needs 1.3 and 6.3.
+6.1 needs 2.3, 2.4 and 4.2; 6.2 needs 2.4, 2.5, 4.1, 4.2, 4.3, 5.1 and 6.1; 6.3 needs 2.5, 3.3, 4.1, 4.3,
+5.1, 5.3, 5.4 and 6.2; 6.4 needs 1.3 and 6.3.
 
 ## Layer 7: the integral mode: embedded profinite integers
 
 In Layers 7 and 8, outside the general §§7.1, 8.1 and 8.2, `G` is a profinite group (compact,
 Hausdorff and totally disconnected) and `M` is finite with the discrete topology. The formal source
 also assumes `G` second countable; Tau Ceti's continuous sections need no such hypothesis, and the
-filed forms with it are stated beside the general ones.
+forms with it, which the formal source states, are stated beside the general ones.
 
 ### 7.1 Continuous coinduction on a trivialized free space
 
@@ -804,10 +823,8 @@ PadicPeriodRings §0.1, which consumes ProfiniteCohomology. Status: drawn here (
 
 Let `D` be a compact topological group, `ι : D → G` an injective continuous homomorphism, `deg : D → Ẑ`
 a continuous homomorphism and `M` a finite discrete continuous representation of `D` over `R`. Prove
-that (S3) of §2.5 holds at every level `F`. The filed form, with `G` also second countable, is a
-special case. As a consequence drawn here, when `deg` is onto, (S3) is also an instance of §7.1, with
-`S = Gⁿ⁺¹` under `v·d = v·ι(d)` trivialized as in the route, `K = ker(deg)`, `D/K ≅ Ẑ` by `deg`, and `D`
-profinite, being embedded by `ι` as a closed subgroup of `G`.
+that (S3) of §2.5 holds at every level `F`. The form with `G` also second countable, which the formal
+source states, is a special case.
 
 Route. Fix `φ` with `deg φ = 1` (if there is none, (S3) is empty; otherwise `deg` is onto, its image
 being compact and containing the dense `ℤ`). By §1.3 take a continuous `s : G → D` with `s(1) = 1` and
@@ -818,6 +835,10 @@ put `fⱼ = Σ_(i=1..j) φ⁻ⁱ·x`: each `fⱼ` is fixed by `ker(deg)` (normal
 `y(v) = f_(e(v))(v)` is continuous, fixed by `ker(deg)` (as `e(v·ι(d)) = e(v)` for `d ∈ ker(deg)`), hence
 in `Cov_Fⁿ`, and `e(v·ι(φ)) = e(v) + 1` gives `φ·y = y + x`. (OAI26lib, P3/SourceImpl/Cover.lean,
 P3/SourceImpl/Rows.lean, P3/SourceImpl/Impl.lean, BSD/Common/Slice.lean.) Status: T1.
+
+For comparison, and not used by the route: when `deg` is onto, (S3) is also an instance of §7.1, with
+`S = Gⁿ⁺¹` under `v·d = v·ι(d)` trivialized as in the route, `K = ker(deg)`, `D/K ≅ Ẑ` by `deg`, and `D`
+profinite, being embedded by `ι` as a closed subgroup of `G`.
 
 *Needs:* §§1.3, 2.3 and 2.5; Tau Ceti `TauCeti.exists_continuous_rightCosetFactorization`,
 `TauCeti.zHat.toZMod`, `TauCeti.zHat.continuous_toZMod`.
@@ -836,7 +857,8 @@ Let `M` be a finite discrete continuous representation of `Ẑ` over `R` and `ι
 continuous homomorphism.
 
 - **(a)** For `D = Ẑ` and `deg` the identity, the source conditions hold in the integral mode.
-- **(b)** The filed form: the same with `G` also second countable; it follows from (a).
+- **(b)** The form the formal source states: the same with `G` also second countable; it follows
+  from (a).
 
 Route: `deg` is injective, so every `K_F` is trivial and `Cov_F` is the complex of all continuous
 cochains on `G`. (S1) is the acyclicity of the augmented complex `M → Cov_F`: the point `1` splits
@@ -868,8 +890,8 @@ The Check of §6.3 is the integral mode for `G = Ẑ` in the deck comparison the
 
 ## Layer 8: the Laurent mode: local Galois groups away from the residue characteristic
 
-Let `K` be a nonarchimedean local field (Mathlib `IsNonarchimedeanLocalField`) of residue
-characteristic `p`, `D = Field.absoluteGaloisGroup K`, `I` its inertia group (Tau Ceti
+Let `E` be a nonarchimedean local field (Mathlib `IsNonarchimedeanLocalField`) of residue
+characteristic `p`, `D = Field.absoluteGaloisGroup E`, `I` its inertia group (Tau Ceti
 `TauCeti.inertiaSubgroup`), `P ⊆ I` the wild inertia group (Tau Ceti `TauCeti.wildInertiaSubgroup`), and
 `deg : D → Ẑ` the unramified degree, Tau Ceti's `TauCeti.unramifiedZHatHom`: the continuous surjection
 (`TauCeti.unramifiedZHatHom_surjective`) with kernel `I` (`TauCeti.ker_unramifiedZHatHom`) whose value
@@ -881,13 +903,22 @@ the `ℤ_ℓ` over the primes `ℓ ≠ p` (`TauCeti.nonempty_continuousMulEquiv_
 
 For a set `S` of primes, prove that every open subgroup of `∏_(ℓ∈S) ℤ_ℓ` equals `∏_(ℓ∈S) ℓ^(a_ℓ) ℤ_ℓ` for
 integers `a_ℓ ≥ 0`, all but finitely many zero, and is therefore topologically isomorphic to
-`∏_(ℓ∈S) ℤ_ℓ` (multiplication by `ℓ^(a_ℓ)` in each factor). Route: an open subgroup has finite index `n`;
-the product is procyclic, so its subgroup of index `n` is `n` times the product; the primes of `n` lie
-in `S`, and `nℤ_ℓ = ℓ^(v_ℓ(n)) ℤ_ℓ` (for one prime, Mathlib `PadicInt.ideal_eq_span_pow_p`). This
-section belongs with ProfiniteProPGroups, beside its Layer 1 on supernatural orders and indices; that
-roadmap is completed, so the statement is made here. Status: drawn here (general statement).
+`∏_(ℓ∈S) ℤ_ℓ` (multiplication by `ℓ^(a_ℓ)` in each factor). Route: put `A = ∏_(ℓ∈S) ℤ_ℓ`, a compact
+abelian group. An open subgroup `U` of `A` has finite index `n` (Mathlib
+`Subgroup.quotient_finite_of_isOpen`, in its additive form), so `nA ⊆ U` (Mathlib
+`AddSubgroup.nsmul_index_mem`). In each factor `n` is `ℓ^(v_ℓ(n))` times a unit (Mathlib
+`PadicInt.unitCoeff_spec`), so `nℤ_ℓ = ℓ^(v_ℓ(n)) ℤ_ℓ` (the nonzero ideals of `ℤ_ℓ` are the `ℓ^k ℤ_ℓ`,
+Mathlib `PadicInt.ideal_eq_span_pow_p`), `nA = ∏_(ℓ∈S) ℓ^(v_ℓ(n)) ℤ_ℓ`, and `ℤ_ℓ/ℓ^k ℤ_ℓ ≅ ℤ/ℓ^k`
+(Mathlib `PadicInt.ker_toZModPow`, `ZMod.ringHom_surjective`). Hence `A/nA` has order
+`∏_(ℓ∈S, ℓ∣n) ℓ^(v_ℓ(n))`, a divisor of `n`, while `n = [A : U]` divides `[A : nA] = [A : U][U : nA]`;
+so `[A : nA] = n`, `U = nA` and `a_ℓ = v_ℓ(n)`. Multiplication by `ℓ^(a_ℓ)` in each factor is continuous
+and injective on the compact Hausdorff `A`, hence a homeomorphism onto `U`. This section belongs with
+ProfiniteProPGroups, beside its Layer 1 on supernatural orders and indices; that roadmap is completed,
+so the statement is made here. Status: drawn here (general statement).
 
-*Needs:* Mathlib `PadicInt.ideal_eq_span_pow_p`, `Subgroup.quotient_finite_of_isOpen`.
+*Needs:* Mathlib `PadicInt.ideal_eq_span_pow_p`, `Subgroup.quotient_finite_of_isOpen`,
+`AddSubgroup.nsmul_index_mem`, `PadicInt.unitCoeff_spec`, `PadicInt.ker_toZModPow`,
+`ZMod.ringHom_surjective`.
 
 **Checks.**
 
@@ -966,7 +997,7 @@ P3/SourceImpl/Impl.lean, BSD/Modular/TameRoot.lean.) Status: T1.
 - *Order prime to `p` is needed.* For `M = 𝔽_p` every continuous homomorphism `T → 𝔽_p` is zero, as
   `∏_(ℓ≠p) ℤ_ℓ` has no quotient of order `p`, so evaluation at `τ` is not onto `M`.
 - For `m = 1`, `χ = 0` and `z = y = 0`; (S2) holds trivially.
-- For `K = ℚ_p` and `M = ℤ/ℓ`, `ℓ ≠ p`: `H¹(Cov_F) ≅ ℤ/ℓ` through `f ↦ f(1, ι(τ))`, and `z(1)` has value
+- For `E = ℚ_p` and `M = ℤ/ℓ`, `ℓ ≠ p`: `H¹(Cov_F) ≅ ℤ/ℓ` through `f ↦ f(1, ι(τ))`, and `z(1)` has value
   `1` at `(1, ι(τ))`.
 
 ### 8.4 The Laurent mode for local Galois groups
@@ -975,9 +1006,9 @@ Let `M` be a finite discrete continuous representation of `D` over `R` with `p �
 `ι : D → G` an injective continuous homomorphism.
 
 - **(a)** The source conditions hold in the Laurent mode.
-- **(b)** The filed form: for `K = ℚ_p` and `G` also second countable, the source conditions hold in
-  the Laurent mode; it follows from (a), `ℚ_p` being a nonarchimedean local field (Mathlib
-  `IsNonarchimedeanLocalField`).
+- **(b)** The form the formal source states: for `E = ℚ_p` and `G` also second countable, the source
+  conditions hold in the Laurent mode; it follows from (a), `ℚ_p` being a nonarchimedean local field
+  (Mathlib `IsNonarchimedeanLocalField`).
 
 Route: at a level `F` through whose quotient `M` factors, (S1) is the instance `H = K_F` of §8.2 through
 §1.3 (with the change of coefficient ring of Tau Ceti's `TauCeti.ContCohomology.restrictScalarsIntIso`);
@@ -999,7 +1030,7 @@ here.
 
 ### Examples
 
-For `K = ℚ_p` and `M = ℤ/ℓ` with trivial action, `ℓ ≠ p`, §§8.3–8.4 give `H⁰(Cov_F) = H¹(Cov_F) = ℤ/ℓ`, the
+For `E = ℚ_p` and `M = ℤ/ℓ` with trivial action, `ℓ ≠ p`, §§8.3–8.4 give `H⁰(Cov_F) = H¹(Cov_F) = ℤ/ℓ`, the
 class dying on a finer cover `F′` on which the character `χ` mod `ℓ` is constant on cosets.
 
 ### Dependencies
@@ -1009,12 +1040,14 @@ class dying on a finer cover `F′` on which the character `χ` mod `ℓ` is con
 
 ## Downstream consumers
 
-- LocalComparisonAndStableLengths and LocalComparisonAndStableLengthsPartVII build the lifts of §4.2
-  from the synthetic complexes of the manuscript S2 and apply §§6.3, 6.4, 7.3 and 8.4 to the local
-  comparison at a prime `p`, with `D` the decomposition group (Laurent mode) or its unramified quotient
-  (integral mode).
-- CohomologyOfDiagramsAndExactnessInALength uses the descent of §3.3 and the length form of (L5).
-- LeadingTermsOfLFunctionsOfAbelianVarieties states the end goal through these roadmaps.
+- LocalComparisonAndStableLengths and LocalComparisonAndStableLengthsPartVII, planned roadmaps, are to
+  build the lifts of §4.2 from the synthetic complexes of OAI26SAC2 and to apply §§6.3, 6.4, 7.3 and 8.4
+  to the local comparison at a prime `p`, with `D` the decomposition group (Laurent mode) or its
+  unramified quotient (integral mode).
+- CohomologyOfDiagramsAndExactnessInALength, a planned roadmap, is to use the descent of §3.3 and the
+  length form of (L5).
+- LeadingTermsOfLFunctionsOfAbelianVarieties, a planned roadmap, is to state the end goal through these
+  roadmaps.
 
 ## Scope and ownership
 
@@ -1080,8 +1113,10 @@ cochains and their cohomology, valued in `TopModuleCat`), `ContinuousCohomology.
 is a deprecated alias at the pin), `groupCohomology.H0Iso` and `groupCohomology.coindIso` (compared),
 `Representation.coind`, `Rep.quotientToInvariants`, `QuotientGroup.lift`,
 `QuotientGroup.quotientKerEquivRange`, `MonoidHom.ker_prod`, `Subgroup.quotient_finite_of_isOpen`,
-`OpenNormalSubgroup`, `PadicInt.ideal_eq_span_pow_p`, `Field.absoluteGaloisGroup`,
-`IsNonarchimedeanLocalField` (with the instance for `ℚ_p`), `CategoryTheory.Limits.Fan.IsLimit.mk`,
+`OpenNormalSubgroup`, `PadicInt.ideal_eq_span_pow_p`, `PadicInt.unitCoeff_spec`,
+`PadicInt.ker_toZModPow`, `ZMod.ringHom_surjective`, `AddSubgroup.nsmul_index_mem`,
+`Field.absoluteGaloisGroup`, `IsNonarchimedeanLocalField` (with the instance for `ℚ_p`),
+`CategoryTheory.Limits.Fan.IsLimit.mk`,
 `CategoryTheory.Limits.KernelFork.IsLimit.ofι`, `CategoryTheory.SplitEpi`,
 `CategoryTheory.ShortComplex.ShortExact` and `CategoryTheory.ShortComplex.ShortExact.map`,
 `CategoryTheory.Limits.PreservesFiniteLimits`, `CategoryTheory.Limits.PreservesFiniteColimits`,
