@@ -1,0 +1,52 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "IndAndProObjectsPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory/BirchSwinnertonDyer)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+version_note = "Commit 0364b3e of openai/math, Apache-2.0; the same key as OAI26lib in IndAndProObjects and IndAndProObjectsPartII. Keyed by Extension.lean; Probe.lean, Constants.lean, Range.lean, IndExact.lean, FullyFaithful.lean and the BSD/ files in the locator were read at the same commit through the same service, and none has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cite by file and declaration name only. IndExact.lean: the finite-colimit test for Ind and the finite-limit test for Pro assume (co)limits in the target that the filed statements do not assume, so they are special cases."
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer: Extension.lean (1); Probe.lean (1); IndExact.lean (1); BSD/SharedCat/Kan.lean (1); Constants.lean (2); BSD/SharedCat/Pro/Inner.lean (2, 3); Range.lean (3, 4); FullyFaithful.lean (3); BSD/SharedCat/StdD/Tower.lean (5); BSD/SharedCat/StdD/Faithful.lean (5); special cases BSD/P3/Crush.lean (1), BSD/P5/Delta/Completion.lean (1), BSD/P4/Rect/Stability.lean (2), BSD/P3/Stable/Two/Thin.lean (3, 4), BSD/P4/Wake/Landing.lean (5)"
+url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c/lean/OAI/NumberTheory/BirchSwinnertonDyer/Extension.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c/lean/OAI/NumberTheory/BirchSwinnertonDyer/Extension.lean"
+fetched_at = "2027-01-02T14:07:28Z"
+sha256 = "a3017f9e8115999a790c97c9cdcb72bc7c3b6ca05fc4c7c77d7a31ccd79483a4"
+licence_class = "author-page"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["1", "2", "3", "4", "5"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project, chapter Derived Categories"
+year = 2026
+version_note = "Read from the chapter PDF, version 586f51c0. Tag 06XU: every class of Ext^i (i >= 1) is the class of a Yoneda extension, which gives the effacement used for §5(d); Tag 0FCL: for a Serre subcategory with the sub-lifting condition, D^-(B) -> D^-_B(A) is an equivalence, a relative of the lifting hypothesis of §5(d)."
+locator_scheme = "tag"
+locator = "Tags 06XU (Lemma 13.27.5), 0FCL (Lemma 13.17.4)"
+url = "https://stacks.math.columbia.edu/tag/06XU"
+fetched_from = "https://stacks.math.columbia.edu/download/derived.pdf#nameddest=06XU"
+fetched_at = "2027-01-02T14:07:49Z"
+sha256 = "e10066b56819843906a32214d429d8a9cac41d355de3947150d516ebb57d42b9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["5"]
+
+[[source]]
+id = "KS06"
+authors = "Masaki Kashiwara, Pierre Schapira"
+title = "Categories and Sheaves"
+year = 2006
+venue = "Grundlehren der mathematischen Wissenschaften"
+doi = "10.1007/3-540-27950-4"
+locator_scheme = "section"
+locator = "Chapter 6, Section 6.3"
+url = "https://doi.org/10.1007/3-540-27950-4"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text. Chapter 6 and Section 6.3 as cited in the docstrings of Mathlib Limits/Indization/IndObject.lean (Chapter 6) and of Tau Ceti Limits/Indization/Adjunction.lean and Pro/Flatten.lean (Section 6.3); not read here."
+cited_for = ["1"]
